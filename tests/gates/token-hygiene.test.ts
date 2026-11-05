@@ -62,6 +62,13 @@ export interface TokenHygieneViolation {
 const isOffLadder = (value: string): boolean =>
     !VAR_FUNCTION.test(value) && RAW_LENGTH.test(value) && !/^\s*0\s*$/.test(value);
 
+// A blur radius is ONE rung, never a rung-shaped literal riding a `var()`: the sheet
+// halo's `blur(calc(34px * var(--glass-level)))` passed the radius rule (it carries a
+// `var(`) while minting the heaviest blur in the library (U design pass 1, P1-dock-5).
+// Inside `blur()`, any raw length is off the ladder.
+const isOffLadderBlur = (value: string): boolean =>
+    RAW_LENGTH.test(value) && !/^\s*0\s*$/.test(value);
+
 const radiusProperty = (property: string): boolean =>
     property === "border-radius" ||
     /^border-(?:(?:top|bottom)-(?:left|right)|(?:start|end)-(?:start|end))-radius$/.test(property);
@@ -115,7 +122,7 @@ export const scanTokenHygiene = (file: string, text: string): TokenHygieneViolat
             BLUR_FUNCTION.lastIndex = 0;
             let blur: RegExpExecArray | null;
             while ((blur = BLUR_FUNCTION.exec(declaration.value)) !== null) {
-                if (!isOffLadder(blur[1])) continue;
+                if (!isOffLadderBlur(blur[1])) continue;
                 violations.push({
                     file,
                     line: lineOffset + (declaration.source?.start?.line ?? 1),
@@ -182,6 +189,7 @@ describe("gate:token-hygiene — radius/backdrop-blur literals off the ladder", 
                 ".c { border-start-start-radius: 12px; }",
                 ".d { BORDER-RADIUS: 23px; }",
                 ".e { BACKDROP-FILTER: BLUR(7px); }",
+                ".f { backdrop-filter: blur(calc(34px * var(--glass-level))); }",
             ].join("\n"),
         );
 
@@ -191,6 +199,7 @@ describe("gate:token-hygiene — radius/backdrop-blur literals off the ladder", 
             "3:radius",
             "4:radius",
             "5:backdrop-blur",
+            "6:backdrop-blur",
         ]);
     });
 

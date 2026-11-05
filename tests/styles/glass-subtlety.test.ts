@@ -125,11 +125,12 @@ describe("glass ink ladder — the veil climbs wash → overlay", () => {
     it("keeps the CONTENT band under the transmission ceiling in both modes", () => {
         // Occlusion is bought with radius, legibility with ink — never with alpha. The
         // content band must leave the backdrop's structure legible through it, which
-        // caps its ink at 0.20. The chrome band may sit above: it claims occlusion, and
-        // buys it one rung further up the RADIUS axis.
+        // caps its ink at 0.22 on the subtle register (an 8px kernel keeps far more of
+        // the structure than the 16px it replaced, so the ink budget grows with it). The
+        // chrome band may sit above: it claims occlusion, and buys it by INK.
         for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
             for (const rung of ["wash", "quiet", "resting"] as const) {
-                expect(ink(map, rung), `${mode} ${rung}`).toBeLessThanOrEqual(0.2);
+                expect(ink(map, rung), `${mode} ${rung}`).toBeLessThanOrEqual(0.22 + 1e-9);
             }
             expect(ink(map, "wash"), `${mode} wash`).toBeGreaterThan(0);
             expect(ink(map, "overlay"), `${mode} overlay`).toBeLessThan(1);
@@ -177,17 +178,17 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", () 
     const RUNGS = ["wash", "quiet", "resting", "floating", "overlay"] as const;
 
     it("resolves the light-arm composed rungs to the ladder radii", () => {
-        expect(blurRadius(light, "--glass-blur-wash")).toBe(10);
-        expect(blurRadius(light, "--glass-blur-quiet")).toBe(14);
-        expect(blurRadius(light, "--glass-blur-resting")).toBe(16);
-        expect(blurRadius(light, "--glass-blur-floating")).toBe(20);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(22);
+        expect(blurRadius(light, "--glass-blur-wash")).toBe(4);
+        expect(blurRadius(light, "--glass-blur-quiet")).toBe(6);
+        expect(blurRadius(light, "--glass-blur-resting")).toBe(8);
+        expect(blurRadius(light, "--glass-blur-floating")).toBe(10);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(12);
     });
 
     it("climbs STRICTLY and stays inside the calm band at every rung", () => {
         // The thickness axis is the one that buys occlusion, so it may never plateau:
-        // two rungs at one radius are two names for one material. 10px is the least
-        // radius that reads as a lens; 22px is where cost climbs faster than the read.
+        // two rungs at one radius are two names for one material. 4px is the least
+        // radius that still reads as glass; past 12px data behind a plate smears.
         const band = RUNGS.map((rung) => blurRadius(light, `--glass-blur-${rung}`));
         for (let i = 1; i < band.length; i += 1) {
             expect(band[i], `${RUNGS[i]} must exceed ${RUNGS[i - 1]}`).toBeGreaterThan(
@@ -195,8 +196,8 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", () 
             );
         }
         for (const radius of band) {
-            expect(radius).toBeGreaterThanOrEqual(10);
-            expect(radius).toBeLessThanOrEqual(22);
+            expect(radius).toBeGreaterThanOrEqual(4);
+            expect(radius).toBeLessThanOrEqual(12);
         }
     });
 
@@ -229,7 +230,7 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", () 
            to 20/22px the "deep" decoration THINNED the surfaces it decorates. The
            axis is now the +5px delta it always encoded, added to the rung's own
            radius, so `deep > plain` survives any calm-ladder retune. */
-        expect(deep.get("--glass-blur-deep-boost")).toBe("5px");
+        expect(deep.get("--glass-blur-deep-boost")).toBe("3px");
         expect(deep.get("--glass-blur-deep-radius")).toBeUndefined();
     });
 
@@ -239,7 +240,7 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", () 
         const raw = read("src/styles/tokens/light-dark.css").replace(/\/\*[\s\S]*?\*\//g, "");
         expect(raw).not.toMatch(/min-resolution/);
         expect(raw).not.toMatch(/--glass-blur-overlay-radius/);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(22);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(12);
     });
 
     it("keeps the content and overlay tiers distinct after the pull", () => {
@@ -1097,3 +1098,29 @@ describe("grasp register — the material answers the hand", () => {
     });
 });
 
+
+// U design pass 1 (P1-dock-2/-3/-24, P1-layout-16): the dock reads the ladder, and
+// elevation is a shadow in both modes.
+describe("dock register — reads the subtle ladder, never glows", () => {
+    const shell = stripComments(read("src/components/dock/styles/shell.css"));
+
+    it("re-declares NO dock-scoped blur recipe and carries no brightness leg", () => {
+        expect(shell).not.toMatch(/--glass-blur-resting\s*:/);
+        expect(shell).not.toMatch(/brightness\(/);
+        expect(shell).toMatch(/--dock-surface-blur:\s*var\(--glass-blur-resting\)/);
+    });
+
+    it("pins a DARK shadow colour on the dark arm, so a dark shadow is not an ivory halo", () => {
+        const darkShadow = declMap(read("src/styles/tokens/dark-arm.css")).get("--shadow-color");
+        expect(darkShadow, "dark arm declares no --shadow-color").toBeDefined();
+        const l = Number.parseFloat(darkShadow!.match(/oklch\(\s*([\d.]+)/)![1]);
+        expect(l).toBeLessThan(0.25);
+    });
+
+    it("seats the dock with a faint shadow, not a slab", () => {
+        const decl = declMap(read("src/styles/tokens/shadow.css")).get("--shadow-dock")!;
+        const [, blur, alpha] = decl.match(/0 0 (\d+)px .*?(\d+)%/)!;
+        expect(Number(blur)).toBeLessThanOrEqual(12);
+        expect(Number(alpha)).toBeLessThanOrEqual(8);
+    });
+});

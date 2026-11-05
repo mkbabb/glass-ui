@@ -54,7 +54,9 @@
                 var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
             )
         );
-        backdrop-filter: var(--glass-blur-floating);
+        /* NO backdrop sampler: the capsule is a control, and it rests on paper or
+           inside a plate that already samples (one backdrop sample per plate — U design
+           pass 1, P1-dock-7). The warm ink fill and the rim carry it. */
         /* The lifted-plate composite: the directional rim (bright top catch-light +
            warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
            PLUS a layered glass under-shadow lifting the plate ~2-3px off the quiet
@@ -78,7 +80,6 @@
        target; `proof:no-layout-animation` holds). */
     .glass-capsule-track {
         background: var(--glass-plate-quiet);
-        backdrop-filter: var(--glass-blur-quiet);
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),

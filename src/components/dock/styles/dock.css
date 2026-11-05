@@ -68,12 +68,11 @@
            `.glass-dock` border-radius; the plate inherits it) so the plate's bg/border/
            backdrop round-clip to the same silhouette on every shape. */
         border-radius: inherit;
-        /* The backdrop lens — reads the dock-scoped resolved blur the shell composes
-           (`--dock-surface-blur: var(--glass-blur-resting)`, the 16px calibration-host
-           radius + its saturate companion; the `.dark .glass-dock` glow arm + the
-           `prefers-reduced-transparency` → `--glass-level: 0` bracket both reach it via
-           the inheriting token). ONE backdrop-filter in the dock — the box no longer
-           carries it (no double-blur). */
+        /* The backdrop lens — `--dock-surface-blur` is the `:root` resting rung (the
+           shell binds it; no dock-scoped re-compose, no brightness leg). The
+           `prefers-reduced-transparency` → `--glass-level: 0` bracket reaches it through
+           the rung's own level term. ONE backdrop-filter in the dock — the box carries
+           none (no double-blur). */
         backdrop-filter: var(--dock-surface-blur);
         /* THE VISIBLE-EXTENT MORPH — paint-only clip off the ONE plate scalar. Reads
            `--dock-t` (S2: the plate is the sole reader). Transitionally the collapse
@@ -123,7 +122,7 @@
         );
         @apply glass-plate;
         /* The grasp register's host inputs (glass/grasp.css): the dock plate is one of
-           the two named consumers, and its 16px resting radius IS the calibration host
+           the two named consumers, and its resting radius IS the calibration host
            the 1.625× held optic derives from. */
         --glass-grasp-rest-filter: var(--dock-surface-blur);
         --glass-grasp-radius: var(--glass-blur-resting-radius);
