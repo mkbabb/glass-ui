@@ -118,6 +118,9 @@
     .segmented-indicator {
         position: absolute;
         z-index: 0;
+        /* The size-correction scale grows from the leading corner; `translate` carries
+           that corner (useSelectionIndicator). */
+        transform-origin: 0 0;
         border-radius: var(--bouncy-slider-radius);
     }
 
@@ -154,10 +157,11 @@
        writes; every channel it owns is animated here, in one list. */
     @media (prefers-reduced-motion: no-preference) {
         .segmented-indicator--js {
+            /* Position glides; size is a compositor `scale` the writer runs on this
+               same clock (useSelectionIndicator, motion canon P5 — design pass 2,
+               P2-motion-13). `width`/`height` are layout and never transition. */
             transition:
                 translate var(--tab-indicator-duration) var(--spring-dock),
-                width var(--tab-indicator-duration) var(--spring-dock),
-                height var(--tab-indicator-duration) var(--spring-dock),
                 opacity var(--duration-fast) ease;
         }
     }
@@ -302,5 +306,22 @@
 
     .segmented-tabs--underline .segmented-tab:hover {
         color: color-mix(in oklab, var(--foreground) 70%, transparent);
+    }
+
+    /* THE COARSE-POINTER HIT-SLOP (design pass 2, P2-filters-47). The small rung paints
+       30px, under the 44px floor. The paint keeps its rung; a transparent centred
+       `::after` extends the pointer target to `--touch-target` in each axis — the
+       ToggleGroup item's idiom (toggle-group/styles.css), at every size rung.
+       `max(100%, …)` is self-limiting. */
+    @media (pointer: coarse) {
+        .segmented-tab::after {
+            content: "";
+            position: absolute;
+            inset-block-start: 50%;
+            inset-inline-start: 50%;
+            inline-size: max(100%, var(--touch-target, 2.75rem));
+            block-size: max(100%, var(--touch-target, 2.75rem));
+            transform: translate(-50%, -50%);
+        }
     }
 }
