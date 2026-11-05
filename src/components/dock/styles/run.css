@@ -497,9 +497,10 @@
        there is NOTHING to scroll the timeline is inactive and the plate paints its base
        corner — no cap on a run that hides nothing, with no attribute asked to say so. */
     .glass-dock .dock-plate {
+        --dock-cap-ease: linear;
         animation:
-            gl-dock-cap-inline-start linear both,
-            gl-dock-cap-inline-end linear both;
+            gl-dock-cap-inline-start var(--dock-cap-ease) both,
+            gl-dock-cap-inline-end var(--dock-cap-ease) both;
         animation-timeline: --dock-run, --dock-run;
         animation-range:
             0 var(--dock-pitch),
@@ -509,13 +510,36 @@
 
     .glass-dock.vertical .dock-plate {
         animation:
-            gl-dock-cap-block-start linear both,
-            gl-dock-cap-block-end linear both;
+            gl-dock-cap-block-start var(--dock-cap-ease) both,
+            gl-dock-cap-block-end var(--dock-cap-ease) both;
         animation-timeline: --dock-run, --dock-run;
         animation-range:
             0 var(--dock-pitch),
             calc(100% - var(--dock-pitch)) 100%;
         animation-direction: normal, reverse;
+    }
+
+    /* REDUCED MOTION: THE CAP SNAPS, IT DOES NOT SCRUB (U design pass 1, P1-motion-14).
+       The scrub deforms the plate's corners continuously with scroll, which is spatial
+       motion, and it ran under `reduce`. Under `reduce` the same timeline drives a
+       one-step curve: `steps(1, jump-end)` holds the rest corner across the pitch and
+       lands the cut only when a whole pitch is hidden that way, so the "more that way"
+       cue survives as a discrete state with no tween. */
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock .dock-plate {
+            --dock-cap-ease: steps(1, jump-end);
+        }
+    }
+
+    /* A SETTLED COLLAPSED DOCK CARRIES ONE RADIUS (U design pass 1, P1-dock-17). Its run
+       is hidden, yet the run's timeline stayed live, so the plate painted the cap's
+       16px rest corner inside a box drawn as a circle (morph.css): two radius
+       authorities, a rounded square in a round shadow. Settled collapsed, the plate
+       drops the cap and inherits the box's corner — the circle when the box is square,
+       the bar corner when it holds two cells. Mid-morph (`data-morphing`) the box wears
+       the expanded footprint and the cap stays. */
+    .glass-dock.collapsed:not([data-morphing]) .dock-plate {
+        animation: none;
     }
 
     /* ── THE LIVE REGION ─────────────────────────────────────────────────────────

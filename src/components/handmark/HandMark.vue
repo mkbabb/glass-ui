@@ -481,10 +481,11 @@ defineExpose({ play });
         transition: transform var(--spring-world-duration) var(--spring-world);
     }
     .hm-ink {
-        /* A spring owns its own clock — the settle rides `--spring-present` and the
-           duration that curve was solved for, never a literal that drifts away from it
-           the first time the preset is retuned. */
-        animation: hm-settle var(--spring-present-duration) var(--spring-present) both;
+        /* The ink settle is an EFFECT (opacity alone), so it rides the effects
+           register — a bezier on the fast clock — never a spring: a fade on a spring
+           curve reads as a wobble or a hesitation (motion canon P1). The mark's
+           spatial settle keeps its own spring on `.hm-mark--settling`. */
+        animation: hm-settle var(--duration-fast) var(--ease-out) both;
     }
 }
 @keyframes hm-settle {
