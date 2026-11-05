@@ -161,8 +161,9 @@
    thumb paints a slim paper notch inscribed in the capsule (thumb ≤ track, the
    inscription law): full track height, a third of it wide, `--card` body with a
    hairline ink edge so it reads on the warm fill and on the bare groove alike. The
-   one-value scrubber keeps its invisible thumb. Keyboard focus rings the focused
-   NOTCH, since with two thumbs a ribboned track cannot say which end moves. */
+   one-value scrubber keeps its invisible thumb. Keyboard focus rings the track as on
+   every scrubber AND the focused notch, since with two thumbs the track alone cannot
+   say which end moves. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
     --slider-notch-w: max(0.375rem, calc(var(--slider-track-height, 0.375rem) / 3));
     width: var(--slider-notch-w);
@@ -172,10 +173,6 @@
     border: 1px solid color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
     border-radius: calc(var(--slider-notch-w) / 2);
     box-shadow: var(--shadow-sm);
-}
-
-.glass-slider[data-range]:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
-    box-shadow: none;
 }
 
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {

@@ -35,10 +35,12 @@ The owner's order of 2026-11-03: "far too much blur" on the dock and the drawers
 - **Motion.** The dock cut-cap snaps (`steps(1, jump-end)`) under reduced motion, and a
   settled collapsed dock drops the cap so its plate carries the box's one radius. The
   HandMark ink settle rides `--duration-fast` / `--ease-out`, not a spring.
-- **keyframes.js moves to 6.1.0**: the dev dependency is exact `6.1.0`, the peer floor
-  `^6.1.0` (the package contract keeps every `@mkbabb` peer a caret range). The K-1 compensation in `useDragMorph` stays:
-  without it the `SegmentedTabs.glide` drag-out-and-back cases red in Chromium and
-  Firefox on 6.1.0.
+- **keyframes.js stays on ^6.0.0, and the K-1 compensation in `useDragMorph` stays.** On
+  6.1.0 the `SegmentedTabs.glide` drag-out-and-back cases red in Chromium and Firefox
+  without the compensation (8 of 8 at `--repeat-each=2`), and 6.1.0 with its value.js
+  4.1.0 lifts the demo's eager graph to 523,412 B, over the boot-graph ceiling of
+  503,808 B. The retirement waits on a keyframes.js release that settles a release on
+  the snap centre it already sits on.
 
 ### The figure dock's hover and corner (`u/b8r-glass`, U/B8r I-2 and I-3)
 
