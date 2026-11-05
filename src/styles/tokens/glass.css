@@ -20,14 +20,21 @@
          wash        4px      .10 / .14          content
          quiet       6px      .14 / .18          content
          resting     8px      .18 / .22          content   (the consumer plate)
-         floating   10px      .22 / .26          chrome
-         overlay    12px      .26 / .30          chrome
+         floating    6px      .22 / .26          chrome    (paper over the ink)
+         overlay     8px      .26 / .30          chrome    (paper over the ink)
 
        THE SUBTLE REGISTER (U design pass 1, the owner's "far too much blur"). The
        content band tops at .18/.22, under the 0.22 ceiling: an 8px kernel keeps far
        more of the backdrop's structure than the 16px it replaced, so the ink budget the
        80%-structure-kept target allows grows with it. The chrome band claims OCCLUSION
        and buys it by INK, one step up the ladder, never by a heavier kernel.
+
+       DESIGN PASS 2 (P2-dock-2, the owner's order restated). The chrome band's kernel
+       caps at the content band's: floating 6px, overlay 8px, and saturate 1.05. A chrome
+       surface carries text over live data (hover card, popover, menu, tooltip, sheet),
+       so its body is PAPER — `--card` at `--glass-chrome-paper` over the rung's ink
+       (glass/ladder.css) — and the kernel under it is a quiet frost at the edge, never
+       the occluder. The ink ladder still climbs; the radius no longer has to.
        ═══════════════════════════════════════════════ */
 
     /* THE INK — the one chromatic writer on the plate body. A warm near-black: the
@@ -73,15 +80,17 @@
     --glass-blur-wash-radius:      4px;
     --glass-blur-quiet-radius:     6px;
     --glass-blur-resting-radius:   8px;
-    --glass-blur-floating-radius: 10px;
-    --glass-blur-overlay-radius:  12px;
+    --glass-blur-floating-radius:  6px;
+    --glass-blur-overlay-radius:   8px;
 
     /* CHROMA — ONE value, mode-invariant. Saturation is a property of the MEDIUM, not
        of the rung or the mode: a thicker plate does not de-saturate what passes through
        it. Tunable in [1.05, 1.25] — a calm medium concentrates light ~1.1–1.2×; past
        that, data colour behind a plate reads louder than the plate's own content. Any
-       move adjudicates on the Safari arm first, where the saturate term diverges most. */
-    --glass-saturate: 1.15;
+       move adjudicates on the Safari arm first, where the saturate term diverges most.
+       Design pass 2 sets the floor: at 1.15 chart colour behind every chrome plate read
+       louder than the plate's own text. */
+    --glass-saturate: 1.05;
     /* The grasp register's own term: a held plate opens, and what comes forward comes
        forward with more chroma, not less. */
     --glass-saturate-grasp: 1.75;
@@ -142,9 +151,14 @@
     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-sheet:   calc(var(--glass-veil-base) + 2 * var(--glass-veil-step));
     /* The side sheet's PAPER share — how much of its plate body is solid `--card` over
-       the rung's ink (sheet/styles.css). A working panel carries forms and lists, so it
-       reads as paper with a hint of glass: ~0.7 effective fill in light, ~0.72 dark. */
-    --glass-sheet-paper:  62%;
+       the rung's ink (sheet/styles.css). A working panel carries forms and lists, and
+       text behind a form must never read as text: ~0.96 effective fill in both modes
+       (design pass 2, P2-dock-10; the 62% share let hero numerals print through). */
+    --glass-sheet-paper:  94%;
+    /* The chrome band's PAPER share (glass/ladder.css `.glass-floating`/`.glass-overlay`):
+       a readout over live data occludes. ~0.89 effective fill light; the dark arm
+       re-declares 88% (~0.91). */
+    --glass-chrome-paper: 86%;
 
     /* The dock control's foreground base — a complete `hsl()` color consumed via
        `var()`; for the muted icon weight the control mixes it down with

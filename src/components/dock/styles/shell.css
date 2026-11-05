@@ -15,14 +15,17 @@
 @layer components {
     .glass-dock {
         /* THE DOCK'S BLUR READS THE LADDER DIRECTLY. `--dock-surface-blur` is the
-           `:root` `--glass-blur-resting` rung — 8px × `--glass-level`, saturate
-           `--glass-saturate` (1.15) — the subtle register the whole library paints, so
+           `:root` `--glass-blur-quiet` rung — 6px × `--glass-level`, saturate
+           `--glass-saturate` (1.05) — the rung its −1 ink footprint shares an alpha with
+           (design pass 2, P2-dock-2: the chrome band caps at 6px; the 8px resting
+           kernel was a ruled exemption that no longer has a ground). The subtle
+           register the whole library paints, so
            a root retune reaches the dock with no dock-scoped re-compose. There is no
            brightness leg in either mode: the ink is the single writer on the L axis,
            and the dark dock dims like every other plate rather than glowing. The
            `prefers-reduced-transparency` → `--glass-level: 0` bracket firms it to
            `blur(0)` through the rung's own `--glass-level` term. */
-        --dock-surface-blur: var(--glass-blur-resting);
+        --dock-surface-blur: var(--glass-blur-quiet);
         /* ~~Vertical-dock max-block + horizontal max-inline caps live as semantic
            tokens… the appropriate axis container scrolls with a mask-fade. Consumers
            override per-instance by setting `--dock-max-block-size` /

@@ -31,9 +31,12 @@
 
     /* Dock pills use an omnidirectional shadow; instances can retune it through
        the dock's local override seam. The subtle register: a faint lift, not a slab —
-       the plate's ink and rim carry the edge, the shadow only seats it on the page. */
-    --shadow-dock:           0 0 12px color-mix(in srgb, var(--shadow-color) 8%, transparent);
-    --shadow-dock-collapsed: 0 0 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+       the plate's ink and rim carry the edge, the shadow only seats it on the page.
+       Design pass 2 (P2-dock-15) halved the LIGHT arm: over a pale page the 8% warm
+       near-black read as a slab under the phone bar. The dark arm keeps 8%/6%
+       (tokens/dark-arm.css), where a near-black shadow recedes into the page. */
+    --shadow-dock:           0 0 12px color-mix(in srgb, var(--shadow-color) 4%, transparent);
+    --shadow-dock-collapsed: 0 0 8px color-mix(in srgb, var(--shadow-color) 3%, transparent);
 
     /* `--glass-material-rim` is NOT declared here. It was — as a non-inset dark 0.5px
        ring — while glass/rim.css declared the same name as the directional inset

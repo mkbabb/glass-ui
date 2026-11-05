@@ -135,6 +135,13 @@
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
             box-shadow var(--spring-press-duration) var(--spring-press);
+        /* PAPER OVER THE INK (design pass 2, P2-dock-2/-4). A floating surface is a
+           readout — hover card, popover, menu, tooltip — over live data, so its body is
+           mostly `--card` and the rung's ink only tones it; the 6px kernel frosts the
+           edge. At 22% ink alone the hovered map smeared through its rows. The grasp
+           register still reaches the ink through `--glass-veil`; reduced transparency
+           resolves the veil to `--card`, so the mix stays solid `--card`. */
+        background: color-mix(in srgb, var(--card) var(--glass-chrome-paper), var(--glass-veil));
         backdrop-filter: var(--glass-blur-floating);
         --glass-border-rung: var(--glass-border-floating);
         border: 1px solid var(--glass-border-accent);
@@ -154,6 +161,8 @@
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
             box-shadow var(--spring-press-duration) var(--spring-press);
+        /* Paper over the ink, as `.glass-floating` above. */
+        background: color-mix(in srgb, var(--card) var(--glass-chrome-paper), var(--glass-veil));
         backdrop-filter: var(--glass-blur-overlay);
         --glass-border-rung: var(--glass-border-overlay);
         border: 1px solid var(--glass-border-accent);
