@@ -165,3 +165,34 @@ describe("Collapsible product contract", () => {
         expect(trigger.attributes("aria-controls")).toBe(content.attributes("id"));
     });
 });
+
+// Design pass 2 (P2-motion-17): a body mounted in either state does not animate; only a
+// state change after mount arms the keyframes.
+describe("Collapsible — animates only on a change after mount", () => {
+    it("mounts closed and open un-armed, and arms on the first toggle", async () => {
+        for (const open of [false, true]) {
+            const wrapper = mountCollapsible(open);
+            await nextTick();
+            const content = () =>
+                document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
+            expect(content().hasAttribute("data-armed")).toBe(false);
+            await wrapper.get("button").trigger("click");
+            await nextTick();
+            expect(content().hasAttribute("data-armed")).toBe(true);
+            wrapper.unmount();
+            document.body.innerHTML = "";
+        }
+    });
+
+    it("keys every disclosure keyframe on the armed attribute", async () => {
+        const { readFileSync } = await import("node:fs");
+        const css = readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8")
+            .replace(/\/\*[\s\S]*?\*\//g, "");
+        for (const m of css.matchAll(/([^{}]+)\{[^{}]*animation-name:\s*disclosure/g)) {
+            expect(m[1]).toContain("[data-armed]");
+        }
+        // The fade leg is its own animation on the effects bezier.
+        expect(css).toMatch(/@keyframes disclosure-open\s*\{\s*from\s*\{\s*block-size: 0;\s*\}/);
+        expect(css).toMatch(/animation-timing-function:\s*var\(--spring-present\),\s*var\(--ease-out\)/);
+    });
+});

@@ -1,23 +1,34 @@
+/* Design pass 2 (P2-motion-17): the SIZE leg and the FADE leg are two animations, so
+   block-size keeps the allowlisted reclaim spring and opacity rides the effects bezier
+   (motion canon P1 — a fade on a spring reads as a hesitation). */
 @keyframes disclosure-open {
     from {
         block-size: 0;
-        opacity: 0;
     }
 
     to {
         block-size: var(--disclosure-content-size);
-        opacity: 1;
     }
 }
 
 @keyframes disclosure-close {
     from {
         block-size: var(--disclosure-content-size);
-        opacity: 1;
     }
 
     to {
         block-size: 0;
+    }
+}
+
+@keyframes disclosure-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes disclosure-fade-out {
+    to {
         opacity: 0;
     }
 }
@@ -93,7 +104,7 @@
         font-size: var(--type-small);
         line-height: var(--leading-small);
         animation-duration: var(--spring-present-duration);
-        animation-timing-function: var(--spring-present);
+        animation-timing-function: var(--spring-present), var(--ease-out);
     }
 
     .disclosure-content[data-disclosure="collapsible"] {
@@ -104,12 +115,16 @@
         --disclosure-content-size: var(--reka-accordion-content-height);
     }
 
-    .disclosure-content[data-state="open"] {
-        animation-name: disclosure-open;
+    /* ANIMATE ONLY ON A STATE CHANGE AFTER MOUNT (design pass 2, P2-motion-17). A body
+       mounted closed (or open) is already where it belongs; without the gate a
+       force-mounted closed body played its close on mount, offscreen. The content
+       component writes `data-armed` on the first open/close the reader makes. */
+    .disclosure-content[data-armed][data-state="open"] {
+        animation-name: disclosure-open, disclosure-fade-in;
     }
 
-    .disclosure-content[data-state="closed"] {
-        animation-name: disclosure-close;
+    .disclosure-content[data-armed][data-state="closed"] {
+        animation-name: disclosure-close, disclosure-fade-out;
     }
 
     .disclosure-content-body {
