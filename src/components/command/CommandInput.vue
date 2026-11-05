@@ -21,11 +21,14 @@ const forwardedAttrs = computed(() => ({
 </script>
 
 <template>
+    <!-- The input rides the shared coarse-pointer 44px floor (`data-control-target`,
+       utilities/responsive.css), as SelectTrigger does (design pass 2, P2-filters-46). -->
     <div class="command__input-wrapper" data-slot="command-input-wrapper">
         <Search class="command__input-icon" aria-hidden="true" />
         <RekaComboboxInput
             v-bind="forwardedAttrs"
             data-slot="command-input"
+            data-control-target
             :model-value="props.modelValue"
             :auto-focus="props.autoFocus"
             :disabled="props.disabled"

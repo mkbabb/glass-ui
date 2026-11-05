@@ -43,8 +43,13 @@ const forwardedAttrs = computed(() => {
        glass-capsule.css — the "ready to open" lift a flat cream pill lacks).
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
+    <!-- `data-control-target` is the shared coarse-pointer 44px floor
+       (utilities/responsive.css), the one Button and ToggleGroup already ride: on a
+       phone the 40px comfort rung grew no taller, so consumers patched `min-h-[44px]`
+       onto every trigger (design pass 2, P2-filters-46). -->
     <RekaSelectTrigger
         data-slot="select-trigger"
+        data-control-target
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         :class="
