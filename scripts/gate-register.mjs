@@ -130,7 +130,7 @@ export const ROSTER_MD_PATH =
 //                 `remainingSeats` is computed from `SEAT_BUDGET` below (:544-545,
 //                 measured at CURE-66-1), never from the roster.
 export const PINNED_ROSTER_SHA256 =
-    "282d05cf8f931876f6001e42f864100fcc3ab6a19ec1f5e0d75b3ec8d9c72939";
+    "808eaf26c1763fcad9f616c49219e8871c082302b90a53fbe87c549488149de7";
 
 // The declared budget, now itself CHECKED against §B.5's heading, family table and sum
 // line rather than standing as the only independent record of the ceiling.

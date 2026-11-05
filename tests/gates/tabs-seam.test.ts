@@ -219,24 +219,23 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             );
         });
 
-        it("the indicator transition is translate/width/height on the dock spring, plus opacity", () => {
+        it("the indicator transition is translate on the dock spring, plus opacity", () => {
+            // Design pass 2 (P2-motion-13): size is never transitioned — the writer runs a
+            // compositor scale on this same clock (useSelectionIndicator).
             const block = css.match(/\.segmented-indicator--js\s*\{[^}]*transition:([^;]*);/);
             expect(block).not.toBeNull();
             const legs = block![1]!
                 .split(/,(?![^(]*\))/)
                 .map((leg) => leg.trim().split(/\s+/)[0]);
-            expect(legs).toEqual(["translate", "width", "height", "opacity"]);
+            expect(legs).toEqual(["translate", "opacity"]);
             expect(block![1]).not.toMatch(/cartoon-punch/);
-            for (const leg of ["translate", "width", "height"]) {
-                expect(block![1]).toMatch(
-                    new RegExp(`${leg} var\\(--tab-indicator-duration\\) var\\(--spring-dock\\)`),
-                );
-            }
+            expect(block![1]).toMatch(/translate var\(--tab-indicator-duration\) var\(--spring-dock\)/);
         });
 
         it("no scale, deform channel or label delay in the tabs sheet", () => {
+            // The one transform-origin is the size-correction scale's leading corner.
             expect(css).not.toMatch(/\bscale\s*:/);
-            expect(css).not.toMatch(/transform-origin/);
+            expect([...css.matchAll(/transform-origin:\s*([^;]+);/g)].map((m) => m[1])).toEqual(["0 0"]);
             expect(css).not.toMatch(/--stretch/);
             expect(css).not.toMatch(/transition-delay/);
         });
