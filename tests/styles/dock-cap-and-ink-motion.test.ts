@@ -27,16 +27,18 @@ describe("dock cut-cap (P1-motion-14, P1-dock-17)", () => {
 
     it("scrubs on the cap curve token, and snaps under reduced motion", () => {
         const plain = rulesIn(run, null);
-        expect(plain.get(".glass-dock .dock-plate")).toMatch(/var\(--dock-cap-ease\) both/);
+        // Design pass 2 (P2-dock-15): the cap rides the BOX, so rim, shadow and plate
+        // share one radius; the plate inherits it.
+        expect(plain.get(".glass-dock")).toMatch(/var\(--dock-cap-ease\) both/);
         const reduce = rulesIn(run, /prefers-reduced-motion:\s*reduce/);
-        expect(reduce.get(".glass-dock .dock-plate")).toMatch(
+        expect(reduce.get(".glass-dock")).toMatch(
             /--dock-cap-ease:\s*steps\(1,\s*jump-end\)/,
         );
     });
 
     it("drops the cap on a settled collapsed dock, so the plate inherits the box corner", () => {
         const plain = rulesIn(run, null);
-        expect(plain.get(".glass-dock.collapsed:not([data-morphing]) .dock-plate")).toMatch(
+        expect(plain.get(".glass-dock.collapsed:not([data-morphing])")).toMatch(
             /animation:\s*none/,
         );
         expect(read("src/components/dock/styles/dock.css")).toMatch(

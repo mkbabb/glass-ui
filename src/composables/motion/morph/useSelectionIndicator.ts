@@ -26,8 +26,9 @@ import type { SelectionValue } from "../../../components/_shared/selection";
  *
  * It owns the JS-measured single-select slider style (the slider geometry, the
  * offset measure, the model/options re-measure watchers, the RO lifecycle). The
- * indicator glides by CSS on the inline `translate`/`width`/`height` this writes, at
- * its own size: nothing here deforms it. The velocity `--stretch` law it once wrote
+ * indicator glides by CSS on the inline `translate` this writes; its size lands at
+ * once and a compositor `scale` carries the old footprint into it (motion canon P5).
+ * The first placement lands without a glide. The velocity `--stretch` law it once wrote
  * (the `plate` and `mark` deforms, the `--tab-indicator-max-stretch` cap) is gone
  * with its last consumer.
  *
@@ -150,6 +151,14 @@ export function useSelectionIndicator<O extends SelectionOption>(
         const btn = buttonRefs.value[idx];
         const containerRect = container.getBoundingClientRect();
         const btnRect = btn.getBoundingClientRect();
+        // An unlaid-out strip (a closed drawer, `display: none`, a tab not yet in the
+        // tree) measures a zero box. Painting it would hand the next real measure a
+        // zero endpoint to glide from, so the indicator stays hidden and UNPLACED.
+        if (btnRect.width === 0 || btnRect.height === 0) {
+            placed = false;
+            singleSliderStyle.value = { ...singleSliderStyle.value, opacity: "0" };
+            return;
+        }
         const x =
             btnRect.left -
             containerRect.left -
@@ -157,7 +166,7 @@ export function useSelectionIndicator<O extends SelectionOption>(
             container.scrollLeft;
         const y =
             btnRect.top - containerRect.top - container.clientTop + container.scrollTop;
-        singleSliderStyle.value = {
+        const next: Record<string, string> = {
             left: "0px",
             top: "0px",
             width: `${btnRect.width}px`,
@@ -165,6 +174,56 @@ export function useSelectionIndicator<O extends SelectionOption>(
             translate: `${x}px ${y}px`,
             opacity: "1",
         };
+        const el = indicatorRef.value;
+        if (!placed) {
+            // THE FIRST PLACEMENT LANDS (design pass 2, P2-motion-13). It used to glide
+            // from the `0px` seed, so every strip in a drawer grew its pill as the drawer
+            // opened. One frame of `transition: none`, then the consumer's own glide
+            // returns for every later selection.
+            placed = true;
+            singleSliderStyle.value = { ...next, transition: "none" };
+            nextTick(() => {
+                if (el) void el.offsetWidth; // commit the un-transitioned frame
+                if (singleSliderStyle.value.transition === "none")
+                    singleSliderStyle.value = next;
+            });
+        } else {
+            singleSliderStyle.value = next;
+            if (el && (lastW !== btnRect.width || lastH !== btnRect.height))
+                flipScale(el, lastW / btnRect.width, lastH / btnRect.height);
+        }
+        lastW = btnRect.width;
+        lastH = btnRect.height;
+    }
+
+    // ── THE SIZE CORRECTION IS A SCALE (motion canon P5, the SIZE/MORPH register) ──
+    // The box takes its settled size at once and a compositor `scale` carries the old
+    // footprint into it, on the clock and curve the consumer gives its `translate`
+    // glide, so the position and the size arrive together. `width`/`height` are never
+    // transitioned. With `transform-origin: 0 0` (the consumer's CSS) the leading edge
+    // rides `translate` and the trailing edge rides the scale.
+    let placed = false;
+    let lastW = 0;
+    let lastH = 0;
+
+    function flipScale(el: HTMLElement, sx: number, sy: number): void {
+        if (typeof el.animate !== "function" || !Number.isFinite(sx) || !Number.isFinite(sy))
+            return;
+        const cs = getComputedStyle(el);
+        const props = splitTopLevel(cs.transitionProperty);
+        const i = props.indexOf("translate");
+        if (i < 0) return; // no glide (reduced motion, or a consumer without one)
+        const durations = splitTopLevel(cs.transitionDuration);
+        const easings = splitTopLevel(cs.transitionTimingFunction);
+        const raw = durations[i % durations.length] ?? "0s";
+        const duration = raw.endsWith("ms")
+            ? Number.parseFloat(raw)
+            : Number.parseFloat(raw) * 1000;
+        if (!(duration > 0)) return;
+        el.animate([{ scale: `${sx} ${sy}` }, { scale: "1 1" }], {
+            duration,
+            easing: easings[i % easings.length] ?? "ease",
+        });
     }
 
     function updateSliders() {
@@ -216,4 +275,22 @@ export function useSelectionIndicator<O extends SelectionOption>(
     });
 
     return { singleSliderStyle };
+}
+
+/** Split a computed comma list at depth 0 (a `linear(…)` easing carries commas). */
+function splitTopLevel(list: string): string[] {
+    const out: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < list.length; i += 1) {
+        const c = list[i];
+        if (c === "(") depth += 1;
+        else if (c === ")") depth -= 1;
+        else if (c === "," && depth === 0) {
+            out.push(list.slice(start, i).trim());
+            start = i + 1;
+        }
+    }
+    out.push(list.slice(start).trim());
+    return out.filter(Boolean);
 }

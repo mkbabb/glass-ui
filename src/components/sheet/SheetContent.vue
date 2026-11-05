@@ -92,6 +92,10 @@ const ladder = computed<readonly number[]>(() =>
     props.detents ? [...props.detents].sort((a, b) => a - b) : [],
 );
 const detented = computed(() => ladder.value.length > 0);
+/** The grabber belongs to the block-edge (bottom/top) sheet only. */
+const grabbable = computed(
+    () => detented.value && (props.side === "bottom" || props.side === "top"),
+);
 
 // Only the inner edge borders; the per-side room corners are `styles.css`'s, off the
 // ROOM rung (PROPORTION:233 binds room to "dialog, sheet, drawer" by name).
@@ -354,9 +358,13 @@ const contentStyle = computed<CSSProperties>(() => ({
                  rungs for the keyboard, and a width that tracks the live scalar for the
                  eye. Its hover affordance is scoped to ITS OWN region — the shipped
                  drawer moved this mark from 456px away because the rule was written
-                 plate-wide, which is a plate reacting to nothing. -->
+                 plate-wide, which is a plate reacting to nothing.
+                 BOTTOM-SHEET REGISTER ONLY (design pass 2, P2-dock-11): a grabber above
+                 the title is the phone sheet's affordance; on a side sheet it printed a
+                 374×44 bar on a right-edge panel. A detented side sheet still drags by
+                 its header (`DRAG_HANDLES`, detents/use.ts). -->
             <div
-                v-if="detented"
+                v-if="grabbable"
                 data-slot="sheet-detent-handle"
                 role="slider"
                 tabindex="0"

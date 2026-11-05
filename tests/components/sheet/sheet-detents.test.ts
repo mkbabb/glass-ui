@@ -59,7 +59,10 @@ describe("SheetContent detents — anatomy", () => {
         wrapper.unmount();
     });
 
-    it("turns the grip's orientation with the anchored axis", async () => {
+    it("grows the grip on the block-edge sheet only — a side ladder has no grabber", async () => {
+        // Design pass 2 (P2-dock-11): the grabber is the bottom sheet's affordance. A
+        // side ladder is still legal (the geometry is a size on whichever axis is
+        // anchored) and still drags by its header; it paints no grabber above its title.
         const Harness = defineComponent({
             components: { Dialog, SheetContent, DialogTitle },
             template: `
@@ -76,9 +79,48 @@ describe("SheetContent detents — anatomy", () => {
         });
         await nextTick();
         await nextTick();
-        // A side ladder is legal: the geometry is a size on whichever axis is anchored,
-        // so there is no axis to fence off and no `[]` sentinel to lie about it.
-        expect(gripHost()!.getAttribute("aria-orientation")).toBe("horizontal");
+        expect(sheetEl().hasAttribute("data-detents")).toBe(true);
+        expect(gripHost()).toBeNull();
+        wrapper.unmount();
+    });
+
+    it("never starts a sheet drag on a slider inside it", async () => {
+        // Design pass 2 (P2-filters-38): the detent recognizer took pointer capture from
+        // a Slider in the sheet, so its handle could not be dragged.
+        const { Slider } = await import("@glass/components/slider");
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogTitle, Slider },
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
+                        <DialogTitle>Filters</DialogTitle>
+                        <Slider :model-value="[20, 80]" aria-label="Enrollment" />
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        await nextTick();
+        await nextTick();
+        const sheet = sheetEl();
+        let captured = 0;
+        sheet.setPointerCapture = () => {
+            captured += 1;
+        };
+        const press = (target: Element) =>
+            target.dispatchEvent(
+                new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 7 }),
+            );
+        const thumb = sheet.querySelector('[role="slider"][aria-label]:not([data-slot])')!;
+        const track = sheet.querySelector(".slider-track")!;
+        press(thumb);
+        press(track);
+        await nextTick();
+        expect(captured).toBe(0);
+        expect(sheet.hasAttribute("data-dragging")).toBe(false);
         wrapper.unmount();
     });
 

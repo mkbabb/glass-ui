@@ -56,8 +56,13 @@ export interface UseSheetDetentsReturn {
     onPointerdown(event: PointerEvent): void;
 }
 
-/** Controls own their gestures; a drag never starts on one. */
-const INTERACTIVE = "button, a[href], input, select, textarea, [contenteditable=true]";
+/** Controls own their gestures; a drag never starts on one. A slider is a control
+ *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+ *  the pointer on them), so a press anywhere on it belongs to the slider: without these
+ *  the sheet took pointer capture from it and a handle could not be dragged (design
+ *  pass 2, P2-filters-38). */
+const INTERACTIVE =
+    'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"]';
 /** The two surfaces that drag unconditionally: the grip, and the header above it. */
 const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
 

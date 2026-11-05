@@ -166,18 +166,49 @@ describe("Slider — range handles", () => {
         expect(single.attributes("data-range")).toBeUndefined();
     });
 
-    it("paints a visible, inscribed notch on a range scrubber's thumbs", async () => {
+    // Design pass 2 (P2-filters-5/-28): the 7×20 notch is a ≥20px squircle with a
+    // ≥3:1 ink edge, each thumb carries a coarse 44px hit-slop, the unselected track is
+    // drawn as a groove, and the fill carries no sampler of its own.
+    const sliderCss = async () => {
         const { readFileSync } = await import("node:fs");
-        const css = readFileSync("src/components/slider/styles.css", "utf8").replace(
+        return readFileSync("src/components/slider/styles.css", "utf8").replace(
             /\/\*[\s\S]*?\*\//g,
             "",
         );
-        const rule = css.match(
-            /\.glass-slider\[data-range\]:not\(\[data-variant="spectrum"\]\) \.slider-thumb\s*\{([^}]*)\}/,
-        )?.[1];
+    };
+    const RANGE = String.raw`\.glass-slider\[data-range\]:not\(\[data-variant="spectrum"\]\)`;
+
+    it("paints a visible handle of at least 20px with a strong ink edge", async () => {
+        const css = await sliderCss();
+        const rule = css.match(new RegExp(`${RANGE} \\.slider-thumb\\s*\\{([^}]*)\\}`))?.[1];
         expect(rule, "no range-thumb rule").toBeTruthy();
         expect(rule).toMatch(/opacity:\s*1/);
-        expect(rule).toMatch(/height:\s*var\(--slider-track-height/);
-        expect(rule).not.toMatch(/width:\s*0\b/);
+        expect(rule).toMatch(/--slider-handle-size:\s*max\(1\.25rem/);
+        expect(rule).toMatch(/width:\s*var\(--slider-handle-size\)/);
+        expect(rule).toMatch(/height:\s*var\(--slider-handle-size\)/);
+        const edge = rule!.match(/border:[^;]*var\(--foreground\)\s*(\d+)%/);
+        expect(Number(edge?.[1])).toBeGreaterThanOrEqual(55);
+    });
+
+    it("gives each handle a coarse-pointer hit-slop at the touch target", async () => {
+        const css = await sliderCss();
+        const slop = css.match(
+            new RegExp(`@media \\(pointer: coarse\\)\\s*\\{\\s*${RANGE} \\.slider-thumb::after\\s*\\{([^}]*)\\}`),
+        )?.[1];
+        expect(slop, "no coarse slop on the range thumb").toBeTruthy();
+        expect(slop).toMatch(/var\(--touch-target/);
+    });
+
+    it("draws the unselected track as a groove distinct from the fill", async () => {
+        const css = await sliderCss();
+        const track = css.match(new RegExp(`${RANGE} \\.slider-track\\s*\\{([^}]*)\\}`))?.[1];
+        expect(track, "no range-track rule").toBeTruthy();
+        expect(track).toMatch(/box-shadow:\s*inset/);
+    });
+
+    it("routes the fill's sampler to none — a control is not a plate", async () => {
+        const css = await sliderCss();
+        const fill = css.match(/(?:^|\n)\.slider-range\s*\{([^}]*)\}/)?.[1];
+        expect(fill).toMatch(/--liquid-fill-blur:\s*none/);
     });
 });
