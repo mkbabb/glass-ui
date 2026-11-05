@@ -139,6 +139,12 @@
     position: absolute;
     height: 100%;
     --liquid-fill-tint: var(--slider-range-bg, var(--glass-capsule-warm));
+    /* NO SAMPLER ON THE FILL (design pass 2, P2-filters-28). A control is not a plate:
+       inside a sheet or card the fill's own `backdrop-filter` was a second sampler
+       under the plate's, frosting nothing but the groove. `none` routes through the
+       register's ONE knob, so the rest filter and the grasp register's rest carrier
+       both read it; the held optic still opens while the hand is on the fill. */
+    --liquid-fill-blur: none;
 }
 
 /* THE INVISIBLE THUMB. The scrubber is ONE continuous glass segment and the filled
@@ -156,23 +162,60 @@
     transition: transform var(--spring-press-duration) var(--spring-press);
 }
 
-/* THE RANGE HANDLES. A two-ended scrubber has two leading edges, and an invisible
-   thumb leaves a solid bar the reader cannot read as a range or grab at an end. Each
-   thumb paints a slim paper notch inscribed in the capsule (thumb ≤ track, the
-   inscription law): full track height, a third of it wide, `--card` body with a
-   hairline ink edge so it reads on the warm fill and on the bare groove alike. The
-   one-value scrubber keeps its invisible thumb. Keyboard focus rings the track as on
-   every scrubber AND the focused notch, since with two thumbs the track alone cannot
-   say which end moves. */
+/* THE RANGE HANDLES (design pass 2, P2-filters-5). A two-ended scrubber has two
+   leading edges, and an invisible thumb leaves a solid bar the reader cannot read as a
+   range or grab at an end. The 7×20 paper notch this replaced read as neither: a 16%
+   edge vanished on the dark fill and the reader could not find where to grab. Each
+   thumb now paints a paper squircle of at least 20px (the md track's height, so on md
+   and lg it is inscribed; on sm it overhangs the 12px groove evenly, centred by the
+   root's flex axis) with an ink edge at 60% foreground — ≥3:1 against the paper sheet
+   and against the warm fill. The one-value scrubber keeps its invisible thumb. Keyboard
+   focus rings the track as on every scrubber AND the focused handle, since with two
+   thumbs the track alone cannot say which end moves. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
-    --slider-notch-w: max(0.375rem, calc(var(--slider-track-height, 0.375rem) / 3));
-    width: var(--slider-notch-w);
-    height: var(--slider-track-height, 0.375rem);
+    --slider-handle-size: max(1.25rem, var(--slider-track-height, 0.375rem));
+    width: var(--slider-handle-size);
+    height: var(--slider-handle-size);
     opacity: 1;
     background: var(--card);
-    border: 1px solid color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
-    border-radius: calc(var(--slider-notch-w) / 2);
+    border: 1.5px solid color-mix(in oklab, var(--foreground) 60%, var(--card));
+    border-radius: calc(var(--slider-handle-size) * 0.4);
     box-shadow: var(--shadow-sm);
+}
+
+@supports (corner-shape: superellipse(2)) {
+    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
+        corner-shape: var(--corner-shape-thumb);
+    }
+}
+
+/* THE COARSE HIT-SLOP, per handle: a transparent centred `::after` extends each
+   thumb's pointer target to `--touch-target`, so a finger lands on the END it means
+   rather than on the track (which moves the nearer thumb). The ToggleGroup item's
+   idiom (toggle-group/styles.css). reka positions the thumb absolutely, so the slop
+   anchors to it. */
+@media (pointer: coarse) {
+    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        inline-size: max(100%, var(--touch-target, 2.75rem));
+        block-size: max(100%, var(--touch-target, 2.75rem));
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* THE UNSELECTED TRACK reads as a recessed groove, so a selection that spans the
+   whole domain still reads as a range between two handles rather than one amber bar:
+   the groove is the capsule track's own recess ink (`--tab-track-recess-ink`, the
+   sunken-well idiom), one step deeper than the bare muted wash. */
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-track {
+    background: var(
+        --glass-slider-track-background,
+        color-mix(in oklab, var(--foreground) 9%, transparent)
+    );
+    box-shadow: inset 0 1px 2px var(--tab-track-recess-ink);
 }
 
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
