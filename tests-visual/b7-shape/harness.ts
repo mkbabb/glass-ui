@@ -333,6 +333,127 @@ const scenes: Record<string, () => Promise<Component>> = {
         }),
 };
 
+// ── Design pass 2 (glass lane) witnesses ─────────────────────────────────────────
+// A data field to read glass over: saturated bars and a hero numeral, the case the
+// owner's "far too much blur" was measured on (a map or chart behind a readout).
+function dataField(): ReturnType<typeof h> {
+    const hues = [25, 55, 95, 150, 200, 255, 300, 340];
+    return h("div", { style: "position:fixed;inset:0;display:grid;grid-template-columns:repeat(16,1fr);gap:6px;padding:24px;z-index:0" },
+        Array.from({ length: 16 }, (_, i) =>
+            h("div", {
+                style: `align-self:end;height:${30 + ((i * 37) % 60)}%;background:oklch(0.68 0.17 ${hues[i % hues.length]});border-radius:4px`,
+            }),
+        ).concat([
+            h("div", { style: "position:fixed;top:140px;right:60px;font:700 72px/1 system-ui;color:var(--foreground)" }, "50 Gbps"),
+            h("div", { style: "position:fixed;top:220px;right:60px;font:600 14px/1 system-ui;letter-spacing:.08em;color:var(--foreground)" }, "FASTEST CONTRACT"),
+        ]),
+    );
+}
+
+scenes["dp2-sheet"] = async () => {
+    const { Dialog, DialogTitle, DialogDescription } = await import("../../src/components/dialog");
+    const { SheetContent } = await import("../../src/components/sheet");
+    const { Slider } = await import("../../src/components/slider");
+    const sel = await import("../../src/components/select");
+    const side = (params.get("side") ?? "right") as "right" | "bottom";
+    return defineComponent(() => {
+        const open = ref(true);
+        const range = ref([20, 80]);
+        const year = ref("2025");
+        const tab = ref("enrollment");
+        w.__commits = 0;
+        w.__range = () => range.value.slice();
+        return () =>
+            h("div", [
+                dataField(),
+                h(Dialog, { open: open.value, modal: false, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                    h(SheetContent, { side, detents: [0.12, 1], detent: 1, "data-witness": "sheet", style: side === "right" ? "max-inline-size:26rem" : undefined }, () => [
+                        h(DialogTitle, () => "Filters"),
+                        h(DialogDescription, { class: "sr-only" }, () => "Filter the view."),
+                        h("div", { style: "display:grid;gap:18px;padding:16px;align-content:start" }, [
+                            h(SegmentedTabs, {
+                                options: [
+                                    { label: "Bandwidth", value: "bandwidth" },
+                                    { label: "Enrollment", value: "enrollment" },
+                                    { label: "Category 2", value: "c2" },
+                                ],
+                                modelValue: tab.value,
+                                "onUpdate:modelValue": (v: string) => (tab.value = v),
+                                ariaLabel: "Measure",
+                                size: "sm",
+                                "data-witness": "tabs",
+                            }),
+                            h(sel.Select, { modelValue: year.value, "onUpdate:modelValue": (v: string) => (year.value = v) }, () => [
+                                h(sel.SelectTrigger, { "aria-label": "School year", "data-witness": "select" }, () => h(sel.SelectValue)),
+                                h(sel.SelectContent, () => [
+                                    h(sel.SelectItem, { value: "2025" }, () => "2025"),
+                                    h(sel.SelectItem, { value: "2024" }, () => "2024"),
+                                ]),
+                            ]),
+                            h("label", { style: "font:600 13px system-ui" }, "Enrollment"),
+                            h(Slider, {
+                                modelValue: range.value,
+                                min: 0,
+                                max: 100,
+                                step: 1,
+                                "aria-label": "Enrollment",
+                                "data-witness": "slider",
+                                "onUpdate:modelValue": (v: number[] | undefined) => v && (range.value = v),
+                                onValueCommit: () => (w.__commits = (w.__commits as number) + 1),
+                            }),
+                        ]),
+                    ]),
+                ]),
+            ]);
+    });
+};
+
+scenes["dp2-readout"] = async () => {
+    const { Surface } = await import("../../src/components/surface");
+    const pop = await import("../../src/components/popover");
+    return defineComponent(() => () =>
+        h("div", [
+            dataField(),
+            h(Surface, { tier: "floating", "data-witness": "readout", style: "position:fixed;top:80px;left:180px;inline-size:320px;padding:16px;z-index:2;display:grid;gap:8px;font:14px system-ui" }, () => [
+                h("strong", "California"),
+                h("div", "Locations served 1,204,551"),
+                h("div", "Awarded $1.86B"),
+                h("div", "Unserved share 7.4%"),
+            ]),
+            h("div", { style: "position:fixed;top:80px;left:620px;z-index:2" }, [
+                h(pop.Popover, { open: true }, () => [
+                    h(pop.PopoverTrigger, { "data-witness": "options-trigger" }, () => "Options"),
+                    h(pop.PopoverContent, { "data-witness": "options" }, () => [
+                        h("div", { style: "display:grid;gap:8px;font:14px system-ui" }, [
+                            h("strong", "Options"),
+                            h("div", "Colour by Awarded"),
+                            h("div", "Show unserved locations"),
+                            h("div", "Scale per capita"),
+                        ]),
+                    ]),
+                ]),
+            ]),
+        ]),
+    );
+};
+
+scenes["dp2-dock"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    return defineComponent(() => () =>
+        h("div", [
+            dataField(),
+            h("div", { style: "position:fixed;left:50%;bottom:24px;translate:-50% 0;inline-size:min(358px, calc(100vw - 32px));z-index:3" }, [
+                h(GlassDock, { collapse: false, "data-witness": "dock" }, () =>
+                    Array.from({ length: 18 }, (_, i) =>
+                        h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
+                    ),
+                ),
+            ]),
+        ]),
+    );
+};
+
 const make = scenes[scene];
 if (!make) throw new Error(`unknown scene "${scene}"`);
 createApp(await make()).mount("#app");
