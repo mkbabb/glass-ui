@@ -155,3 +155,29 @@ describe("Slider", () => {
         expect(thumbs[0]?.attributes("aria-valuemax")).toBe("1");
     });
 });
+
+// U design pass 1 (P1-filters-3): a two-ended scrubber paints its handles. The thumb
+// is invisible only where the fill's leading edge IS the handle — one value.
+describe("Slider — range handles", () => {
+    it("names a two-value slider a range, and a one-value slider not", () => {
+        const range = mount(Slider, { props: { modelValue: [20, 80], "aria-label": "Range" } });
+        const single = mount(Slider, { props: { modelValue: [40], "aria-label": "Value" } });
+        expect(range.attributes("data-range")).toBe("true");
+        expect(single.attributes("data-range")).toBeUndefined();
+    });
+
+    it("paints a visible, inscribed notch on a range scrubber's thumbs", async () => {
+        const { readFileSync } = await import("node:fs");
+        const css = readFileSync("src/components/slider/styles.css", "utf8").replace(
+            /\/\*[\s\S]*?\*\//g,
+            "",
+        );
+        const rule = css.match(
+            /\.glass-slider\[data-range\]:not\(\[data-variant="spectrum"\]\) \.slider-thumb\s*\{([^}]*)\}/,
+        )?.[1];
+        expect(rule, "no range-thumb rule").toBeTruthy();
+        expect(rule).toMatch(/opacity:\s*1/);
+        expect(rule).toMatch(/height:\s*var\(--slider-track-height/);
+        expect(rule).not.toMatch(/width:\s*0\b/);
+    });
+});

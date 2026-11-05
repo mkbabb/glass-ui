@@ -56,7 +56,7 @@ const forwardedAttrs = computed(() => {
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-pill px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                'group/trigger tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-pill px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
                 props.class,
             )
         "
@@ -67,9 +67,12 @@ const forwardedAttrs = computed(() => {
                the `rotate` longhand on the spring's own settle clock
                `--spring-present-duration` + the weighty `--ease-cartoon-punch`
                arrival, PRM re-aliased to non-overshoot. One register, so the
-               Accordion and Configurator carets settle on the SAME clock and curve. -->
+               Accordion and Configurator carets settle on the SAME clock and curve.
+               The rotation keys on the TRIGGER's own state (`group/trigger`), never on
+               any ancestor: the old `in-data` variant matched the open Sheet or Popover
+               around a closed Select and flipped its chevron up. -->
             <ChevronDown
-                class="transition-disclosure in-data-[state=open]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+                class="transition-disclosure group-data-[state=open]/trigger:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
             />
         </RekaSelectIcon>
     </RekaSelectTrigger>

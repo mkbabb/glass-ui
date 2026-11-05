@@ -139,6 +139,14 @@ function writeVeilCentre(): void {
     veil.style.setProperty("--glass-focus-veil-core-y", `${rect.height / 2}px`);
 }
 
+// A TWO-ENDED slider paints its handles (slider/styles.css `[data-range]`): the
+// scrubber's invisible thumb is a one-value idiom, where the fill's leading edge IS
+// the handle. With two values both ends of the fill are handles and the reader must
+// see where to grab each, so the attribute names the shape, never the variant.
+const isRange = computed(
+    () => (props.modelValue ?? props.defaultValue ?? []).length > 1,
+);
+
 // ── The LOUPE (slider/styles.css) ────────────────────────────────────────────────
 // The lens organ over the scrub site. Its geometry is measured ONCE per grasp — the
 // track's own box and the viewport point it hangs from — and the per-value write is
@@ -268,6 +276,7 @@ onMounted(() => {
         :data-invalid="props.invalid || undefined"
         :data-held="isHeld || undefined"
         :data-inverted="props.inverted || undefined"
+        :data-range="isRange || undefined"
         :data-focus-veil="(grasping && graspable) || undefined"
         :data-motion="motionAxis.dataMotion.value"
         :style="hostStyle"
