@@ -86,16 +86,22 @@ describe("SheetContent graded edge", () => {
         expect(sampler, "the sampler needs its own base rule").toBeTruthy();
         expect(sampler).toMatch(/position:\s*fixed/);
         expect(sampler).toMatch(/position-anchor:\s*--[\w-]+/);
-        expect(sampler).toMatch(/backdrop-filter:\s*blur\(/);
+        expect(sampler).toMatch(/backdrop-filter:\s*var\(--glass-blur-[a-z]+\)/);
         for (const side of ["top", "right", "bottom", "left"] as const)
             expect(sampler, `the sampler takes the surface's ${side}`).toMatch(
                 new RegExp(`${side}:\\s*anchor\\(${side}\\)`),
             );
 
-        // the surface itself stays the non-sampler it says it is
-        expect(sheetStyles).toMatch(
-            /\[data-surface="glass"\]\)\s*\{[^}]*backdrop-filter:\s*none/,
+        // the surface itself stays the non-sampler it says it is — and the rule must
+        // OUTRANK `.glass-floating` (0,1,0) on the same element: a `:where()` spelling
+        // (0,0,0) lost, and the plate sampled under the halo (U design pass 1).
+        const surface = sheetStyles.match(
+            /(^|\n)\s*(\S[^{\n]*\[data-surface="glass"\][^{]*)\{([^}]*)\}/,
         );
+        expect(surface, "no glass-surface rule").toBeTruthy();
+        expect(surface![2]).not.toMatch(/:where\(/);
+        expect(surface![3]).toMatch(/backdrop-filter:\s*none/);
+        expect(surface![3]).toMatch(/var\(--card\)\s*var\(--glass-sheet-paper\)/);
         wrapper.unmount();
     });
 

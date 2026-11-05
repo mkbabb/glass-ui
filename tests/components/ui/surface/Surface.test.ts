@@ -205,7 +205,8 @@ describe("G-SM4 TIER-ORTHOGONAL — depth thickens, it never jumps", () => {
         }
         const deeps = resolved.map((r) => r.deep);
         expect(deeps).toEqual([...deeps].sort((a, b) => a - b));
-        expect(deeps).toEqual([11.75, 15.75, 17.75, 23.5, 27]);
+        // The subtle register (U design pass 1): calm 4/6/8/10/12 plus the +3px boost.
+        expect(deeps).toEqual([5.05, 7.05, 9.05, 12.1, 15]);
     });
 
     it("veil and opaque withhold the depth IN PAINT, not in script", () => {

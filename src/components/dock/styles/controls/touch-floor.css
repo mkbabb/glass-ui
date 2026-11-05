@@ -37,11 +37,15 @@
            idiom — `--dock-control-floor`/`--dock-touch-target` names survive per Q4). The
            slop is a transparent child of the button, so a tap anywhere within it fires the
            button; `max(100%, …)` is SELF-LIMITING — a trigger already ≥ floor gets a slop
-           exactly its own size (no-op), so the rule never shrinks nor over-grows a target. */
-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger) {
+           exactly its own size (no-op), so the rule never shrinks nor over-grows a target.
+           The COMPACT icon button takes the same slop (U design pass 1, P1-filters-7): it
+           opted out of the box floor above to keep its compact paint, which left the
+           dock's Filters and Search doors at 29–34px. The slop keeps the paint compact
+           and gives the pointer its 44px. */
+        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger, .dock-icon-button--compact) {
             position: relative;
         }
-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger)::after {
+        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger, .dock-icon-button--compact)::after {
             content: "";
             position: absolute;
             inset-block-start: 50%;

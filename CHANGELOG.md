@@ -4,6 +4,44 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### The subtle register and the filter-drawer fixes (`u/dp1-glass`, U design pass 1)
+
+The owner's order of 2026-11-03: "far too much blur" on the dock and the drawers.
+
+- **The blur ladder is a frost, not a smear.** Radii wash 4 / quiet 6 / resting 8 /
+  floating 10 / overlay 12 px (were 10/14/16/20/22), `--glass-saturate` 1.15 (was 1.5),
+  `--glass-veil-base` 0.18 light / 0.22 dark (was 0.14 / 0.18): occlusion is bought with
+  ink. The deep boost is +3 px (was +5). Every consumer chases by construction.
+- **The dock reads the ladder.** The dock-scoped `--glass-blur-resting` re-composes
+  (light `saturate(1.2)`, dark `saturate(1.3) brightness(1.14)`) are deleted; the dark
+  dock no longer glows. `--shadow-dock` is `0 0 12px` at 8% (was 20px at 14%), and the
+  dark arm pins `--shadow-color` to a warm near-black, so dark elevation is a shadow and
+  not an ivory halo.
+- **Controls carry no backdrop sampler.** `--control-surface-blur` is `none` and
+  `.glass-capsule` / `.glass-capsule-track` paint no `backdrop-filter`: one sample per
+  plate. A control floating alone over live media opts in by re-pointing the token.
+- **The side sheet reads as paper.** The glass sheet's surface rule outranks
+  `.glass-floating` (the `:where()` spelling lost, so the plate sampled under its own
+  halo), and its body is `--glass-sheet-paper` (62%) `--card` over the rung's ink. The
+  halo's off-ladder `blur(calc(34px * …))` binds to the overlay rung, and the
+  token-hygiene gate now reds on any raw length inside `blur()`.
+- **Range sliders paint their handles.** A two-value `Slider` is stamped `data-range`
+  and each thumb is a slim paper notch inscribed in the track; one-value scrubbers keep
+  the invisible thumb.
+- **The Select chevron keys on its own trigger** (`group/trigger`), so an open Sheet or
+  Popover around a closed Select no longer flips it.
+- **Coarse-pointer hit-slops.** Toggle-group items and the dock's compact icon buttons
+  get a transparent 44 px slop; the paint keeps its rung.
+- **Motion.** The dock cut-cap snaps (`steps(1, jump-end)`) under reduced motion, and a
+  settled collapsed dock drops the cap so its plate carries the box's one radius. The
+  HandMark ink settle rides `--duration-fast` / `--ease-out`, not a spring.
+- **keyframes.js stays on ^6.0.0, and the K-1 compensation in `useDragMorph` stays.** On
+  6.1.0 the `SegmentedTabs.glide` drag-out-and-back cases red in Chromium and Firefox
+  without the compensation (8 of 8 at `--repeat-each=2`), and 6.1.0 with its value.js
+  4.1.0 lifts the demo's eager graph to 523,412 B, over the boot-graph ceiling of
+  503,808 B. The retirement waits on a keyframes.js release that settles a release on
+  the snap centre it already sits on.
+
 ### The figure dock's hover and corner (`u/b8r-glass`, U/B8r I-2 and I-3)
 
 - **No dock control scales on hover (I-2).** `.dock-icon-button` and `.dock-tab-button`

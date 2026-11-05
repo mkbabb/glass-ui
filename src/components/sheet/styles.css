@@ -318,7 +318,7 @@
 
     /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
      *
-     * One fixed 34px backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
+     * One overlay-rung backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
      * edge to full depth 120px inward: the near-sharp crown → deep-frost field without
      * animating a blur radius. Ordinary blur() + mask-image, so no url() filter, no parallel
      * clock. Opaque and veil sheets keep their own material and render no band.
@@ -349,8 +349,18 @@
         anchor-name: --glass-sheet-edge;
     }
 
-    :where([data-slot="sheet-content"][data-surface="glass"]) {
+    /* THE WORKING PANEL READS AS PAPER WITH A HINT OF GLASS (U design pass 1,
+       P1-filters-22). Two defects met here. The `:where()` spelling (0,0,0) lost to the
+       `.glass-floating` class on the same element (0,1,0, same layer), so the plate
+       sampled at the floating rung ON TOP of the halo — two samplers, the hero smeared
+       through a 22–26% ink. The rule now outranks the material class (0,2,0) so the
+       plate is the non-sampler it always claimed to be, and its body is mostly `--card`
+       (`--glass-sheet-paper`) over the rung's ink: what bleeds through is the halo's
+       overlay-rung frost, at about a third strength. Under reduced transparency the
+       veil is `--card`, so the mix is solid `--card` unchanged. */
+    [data-slot="sheet-content"][data-surface="glass"] {
         backdrop-filter: none;
+        background: color-mix(in srgb, var(--card) var(--glass-sheet-paper), var(--glass-veil));
     }
 
     :where([data-slot="glass-graded-halo"]) {
@@ -370,8 +380,9 @@
             color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 120px,
             color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 100%
         );
-        backdrop-filter: blur(calc(34px * var(--glass-level)))
-            saturate(var(--glass-saturate));
+        /* The overlay rung (its ink pairs with it), never an off-ladder literal, so a
+           root retune reaches it. Seen through the paper plate, it reads as a frost. */
+        backdrop-filter: var(--glass-blur-overlay);
         mask-image: linear-gradient(
             var(--sheet-edge-direction),
             rgb(0 0 0 / 0.325) 0,

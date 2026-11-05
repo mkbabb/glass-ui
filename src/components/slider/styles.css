@@ -156,6 +156,30 @@
     transition: transform var(--spring-press-duration) var(--spring-press);
 }
 
+/* THE RANGE HANDLES. A two-ended scrubber has two leading edges, and an invisible
+   thumb leaves a solid bar the reader cannot read as a range or grab at an end. Each
+   thumb paints a slim paper notch inscribed in the capsule (thumb ≤ track, the
+   inscription law): full track height, a third of it wide, `--card` body with a
+   hairline ink edge so it reads on the warm fill and on the bare groove alike. The
+   one-value scrubber keeps its invisible thumb. Keyboard focus rings the track as on
+   every scrubber AND the focused notch, since with two thumbs the track alone cannot
+   say which end moves. */
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
+    --slider-notch-w: max(0.375rem, calc(var(--slider-track-height, 0.375rem) / 3));
+    width: var(--slider-notch-w);
+    height: var(--slider-track-height, 0.375rem);
+    opacity: 1;
+    background: var(--card);
+    border: 1px solid color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
+    border-radius: calc(var(--slider-notch-w) / 2);
+    box-shadow: var(--shadow-sm);
+}
+
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-shadow), var(--shadow-sm);
+}
+
 /* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
    tint strength walks 88% → 100% on the material channel, which `liquid-fill.css`
    already transitions. It declares no `box-shadow`, so the register's rim and

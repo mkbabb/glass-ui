@@ -276,7 +276,15 @@
        selection veil moves AWAY from the plate, which in dark means lighter. That is a
        STATE law, not the medium's.) */
     --glass-veil-ink:  oklch(0.17 0.03 70);
-    --glass-veil-base: 0.18;
+    --glass-veil-base: 0.22;
+
+    /* THE DARK SHADOW COLOR. The light arm's `--shadow-color: var(--foreground)` is a
+       warm near-black there; under `.dark` the foreground inverts to ivory, so every
+       elevation shadow (the dock glow, plates, popovers) painted an ivory HALO and the
+       chrome read backlit. Elevation is a shadow in both modes: the dark arm pins a
+       warm near-black, so the drop recedes into the page and the only light on a
+       dark plate's edge is its rim catch-light. */
+    --shadow-color: oklch(0.12 0.02 60);
 
     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a

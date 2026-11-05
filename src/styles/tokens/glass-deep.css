@@ -56,14 +56,15 @@
        and thickness graded BACKWARDS with prominence (wash 18.6 > floating 17.2 >
        overlay 16.0). The +5px DELTA is what the family always encoded; it is now
        what the token says, and it survives any calm-ladder retune by construction.
-       ONE variable, five rungs: `deep(tier) = tier + 5px x depth`, so
-       11.75 / 15.75 / 17.75 / 23.5 / 27px — thicker than plain on every rung and
-       monotone WITH prominence.
+       ONE variable, five rungs: `deep(tier) = tier + boost x depth`. On the subtle
+       register (U design pass 1) the boost is +3px, so 5.05 / 7.05 / 9.05 / 12.1 /
+       15px — thicker than plain on every rung, monotone WITH prominence, and the deep
+       menu stays above the calm overlay (15 > 12) without re-opening the smear.
 
        (The `blur(20px)` Apple push stays retired on its own per-frame grounds; the
        per-rung cost fence belongs to the CALM ladder that sets the base radius, not
-       to a decoration that adds a fixed 5px to whatever that ladder decided.) */
-    --glass-blur-deep-boost:     5px;
+       to a decoration that adds a fixed boost to whatever that ladder decided.) */
+    --glass-blur-deep-boost:     3px;
     --glass-saturate-deep: 1.8; /* Richer than the calm floating tier. */
 
     /* ── The deep LERP is COMPUTED AT THE CONSUMING `.glass-deep` ELEMENT, not here
@@ -84,7 +85,7 @@
        `--glass-blur-tier-radius` PER TIER on the base rung; the composition must
        therefore be declared on `.glass-deep` — the SAME element, at/below the tier-grade
        site — so both resolve to the element's LIVE rung and the ladder PAINTS
-       (11.75 < 15.75 < 17.75 < 23.5 < 27px). Only the BOOST + GRADES stay here (they are
+       (5.05 < 7.05 < 9.05 < 12.1 < 15px). Only the BOOST + GRADES stay here (they are
        literals — no registered-`@property` read — so their `:root` declaration is safe);
        the COMPOSITION moves to the consuming element. */
 
@@ -100,19 +101,19 @@
        ZERO new machinery: the deep recipe already grades blur+saturate on --glass-depth
        (D1), so a grade is a pure per-rung DEFAULT of the EXISTING scalar — no new blur
        family, no new @property, no new compositing seam. The three grades scale the ONE
-       +5px boost: content +1.75px, popover +3.5px, menu +5px — so a deep content
-       control clears its own plain rung (10 → 11.75, 14 → 15.75, 16 → 17.75) and only
-       the menu/overlay rung takes the full boost (22 → 27), saturate 1.61 < 1.71 < 1.8.
+       +3px boost: content +1.05px, popover +2.1px, menu +3px — so a deep content
+       control clears its own plain rung (4 → 5.05, 6 → 7.05, 8 → 9.05) and only
+       the menu/overlay rung takes the full boost (12 → 15).
 
        The grades are NAMED (not magic literals) so a consumer retunes a WHOLE BAND
        from ONE ancestor override (`--glass-depth-popover: …`) — the per-band twin of
        the global `--glass-depth` ancestor dial; the tier rules (glass/deep.css) read
        these, so the override cascades in. */
     --glass-depth-content: 0.35; /* content/button deep (wash/quiet/resting base) — the
-                                    LEAST-prominent deep rung: +1.75px / saturate ~1.61. */
+                                    LEAST-prominent deep rung: +1.05px. */
     --glass-depth-popover: 0.7;  /* popover/dialog/menu-content + Card deep (floating
-                                    base) — the mid rung: +3.5px / saturate ~1.71. */
+                                    base) — the mid rung: +2.1px. */
     --glass-depth-menu:    1;    /* menu/modal (overlay base) — the MOST-prominent deep
-                                    rung, at the full +5px boost / saturate 1.8;
+                                    rung, at the full boost / saturate 1.8;
                                     == the resting --glass-depth initial-value. */
 }

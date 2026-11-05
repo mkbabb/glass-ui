@@ -75,6 +75,27 @@
         user-select: none;
     }
 
+    /* THE COARSE-POINTER TOUCH FLOOR, AS A HIT-SLOP (U design pass 1, P1-filters-6). A
+       filter chip on a phone painted 36px, under the 44px floor. The paint keeps its
+       rung (a row of chips stays a calm row, and the radius stays size / 2 because a chip
+       is a single line); a transparent centred `::after` extends the POINTER target to
+       `--touch-target` in each axis — the dock trigger's slop idiom. `max(100%, …)` is
+       self-limiting, so an item already past the floor gets a slop its own size. */
+    @media (pointer: coarse) {
+        .toggle-group__item {
+            position: relative;
+        }
+        .toggle-group__item::after {
+            content: "";
+            position: absolute;
+            inset-block-start: 50%;
+            inset-inline-start: 50%;
+            inline-size: max(100%, var(--touch-target, 2.75rem));
+            block-size: max(100%, var(--touch-target, 2.75rem));
+            transform: translate(-50%, -50%);
+        }
+    }
+
     /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
     .toggle-group__item[data-shape="bar"] {
         border-radius: var(--radius-bar);

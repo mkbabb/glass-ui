@@ -199,18 +199,16 @@
         color: var(--muted-foreground);
     }
 
-    /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
-       Guarded on a real pointer: a hover answer that fires on a touch tap is a
-       stuck state. The blur leg rides the same W-FROST fence as the fill (an
-       opaque fill makes any backdrop radius inert); the WELL is the leg that
-       paints today, so the affordance is real and not a promise. */
+    /* ── HOVER — the well deepens by one ink rung. Guarded on a real pointer: a
+       hover answer that fires on a touch tap is a stuck state. There is no blur
+       leg: a control carries no backdrop sampler (tokens/glass.css
+       `--control-surface-blur`), so the WELL is the whole affordance. */
     @media (hover: hover) {
         .field-control:hover:not(
                 [data-state="disabled"],
                 [data-state="readonly"]
             ) {
             --field-control-well: var(--ink-edge);
-            --control-surface-blur: var(--glass-blur-floating);
         }
     }
 

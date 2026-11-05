@@ -200,7 +200,7 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", 
         const sheet = stripComments(read("src/components/sheet/styles.css"));
         expect(sheet).not.toContain("mask-composite: intersect");
         expect(sheet).not.toContain("--glass-halo-");
-        expect(sheet).toContain("blur(calc(34px * var(--glass-level)))");
+        expect(sheet).toContain("backdrop-filter: var(--glass-blur-overlay)");
 
         const overlay = read("src/components/dialog/ModalOverlay.vue");
         expect(overlay).toContain("glass-focus-veil");
