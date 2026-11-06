@@ -46,14 +46,16 @@ async function fill(page: Page, selector: string): Promise<{ alpha: number; bf: 
 const desktop = (info: TestInfo) => info.project.name !== "chromium-coarse";
 
 for (const theme of ["light", "dark"] as const) {
-    test(`readout and Options popover occlude on the 6px kernel (${theme})`, async ({ page }, info) => {
+    test(`readout and Options popover occlude on the chrome kernel (${theme})`, async ({ page }, info) => {
         test.skip(!desktop(info));
         await open(page, "dp2-readout", theme === "dark" ? "&theme=dark" : "");
         for (const sel of ['[data-witness="readout"]', '[data-witness="options"]']) {
             const f = await fill(page, sel);
             expect(f.alpha, `${sel} fill`).toBeGreaterThanOrEqual(0.85);
-            expect(f.bf, `${sel} sampler`).toContain("blur(6px)");
-            expect(f.bf).toContain("saturate(1.05)");
+            // Restated by design pass 3 (P3-dock-2): the chrome plate register frosts on
+            // the wash kernel at saturate 1.0.
+            expect(f.bf, `${sel} sampler`).toContain("blur(4px)");
+            expect(f.bf).toContain("saturate(1)");
         }
         await shot(page, info, `readout-options-${theme}`);
     });
@@ -64,12 +66,8 @@ for (const theme of ["light", "dark"] as const) {
         const sheet = await fill(page, '[data-slot="sheet-content"]');
         expect(sheet.alpha).toBeGreaterThanOrEqual(0.94);
         expect(sheet.bf === "" || sheet.bf === "none").toBe(true);
-        const halo = await page.locator('[data-slot="glass-graded-halo"]').evaluate((el) => {
-            const cs = getComputedStyle(el);
-            return cs.backdropFilter || (cs as unknown as Record<string, string>).webkitBackdropFilter;
-        });
-        expect(halo).toContain("blur(8px)");
-        expect(halo).toContain("saturate(1.05)");
+        // Restated by design pass 3 (P3-dock-1): the paper sheet mounts no sampler.
+        expect(await page.locator('[data-slot="glass-graded-halo"]').count()).toBe(0);
         // P2-dock-11: no grabber on a side ladder; the bottom sheet keeps its own.
         expect(await page.locator('[aria-label="Sheet position"]').count()).toBe(side === "right" ? 0 : 1);
         // P2-filters-5/-28: the handles and the fill.

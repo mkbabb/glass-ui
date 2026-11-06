@@ -4,6 +4,50 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### The chrome plate register, the paper sheet and the border progress (`u/dp3-glass`, U design pass 3)
+
+The owner's orders of 2026-11-03 ("far too much blur", "small tweaks ... the dock
+implementations") and of 2026-11-05 20:07 ("more of the actual border and not IN the
+dock. Edge to edge").
+
+- **One chrome plate (P3-dock-2, -7).** The dock plate, Surface floating and overlay,
+  the popover, Select and menu content and the hover card read one register:
+  `--card` at `--glass-chrome-paper` (92%, both modes; the dark arm's 88% is deleted)
+  over the surface's ink, the wash kernel (floating and overlay radii 4 px, were 6 and
+  8), one 1 px `--glass-chrome-rim` (foreground 10%) and one shadow. The medium's
+  `--glass-saturate` is 1.0 (was 1.05). The dock's ink is the wash rung (it lerped up to
+  the 14%/18% dock rung) and its rim pair is gone from its shadow. Select content no
+  longer re-authors a warm floor, a 0.16 border or a four-layer shadow. Consumers delete
+  their own re-skins: atlas's options-popover and lozenge plates.
+- **The working sheet is paper (P3-dock-1, -8, P3-motion-16).** A glass sheet is plain
+  `--card` with no backdrop filter, and the graded halo sampler beside it is retired
+  with its anchor rule; it stayed mounted, viewport-wide, after a sheet closed.
+  `--glass-sheet-paper` is deleted. The background no longer depends on the rung
+  scalar, so it does not restart its colour transition on every opening frame.
+- **`SheetContent` `bare` (P3-dock-7).** Withholds the plate: no fill, edge, shadow or
+  pseudos, click-through. For a detented sheet resting at a door rung; atlas deletes
+  its `:global` pip override.
+- **A flush sheet takes no corner (P3-dock-13).** A detented sheet's room corner is the
+  lesser of the room radius and the gap to the far viewport edge, so a full-rung phone
+  sheet is square.
+- **`GlassDock` `borderProgress` (P3-dock-3).** `ScrollProgressRim` gains a `perimeter`
+  form that strokes the host's own border box as a 1.5 px hairline, following its radius
+  edge to edge, dashed to the fraction; the dock mounts it from `borderProgress`.
+  Atlas deletes its in-dock track.
+- **Select content is never narrower than its trigger (P3-dock-9).**
+- **The grasp and deep registers stay calm (P3-dock-10).** `--glass-saturate-grasp` 1.1
+  (was 1.75), `--glass-saturate-deep` 1.1 (was 1.8), and the held optic dilates by
+  `--glass-grasp-dilation` 1.25× (was a literal 1.625×).
+- **The segmented indicator measures layout pixels and lands off screen (P3-filters-21,
+  P3-motion-25).** A strip measured under a running ancestor transform wrote a pill that
+  many percent too small; the writer now divides by the container's painted/layout
+  ratio. A strip out of view places without a glide, and lands on arrival.
+- **Dark selected pill (P3-filters-22).** In dark mode the pill is a solid foreground
+  step over `--card` on a deeper track: ≥ 3:1 against the track, label ≥ 4.5:1 on it.
+- **Range slider ends are named (P3-filters-13).** Each thumb takes the group's name and
+  its end ("Funding years, from" / "to"), by reference when the group is labelled by
+  id. `valueText` remains the `aria-valuetext` formatter.
+
 ### The subtle register and the filter-drawer fixes (`u/dp1-glass`, U design pass 1)
 
 The owner's order of 2026-11-03: "far too much blur" on the dock and the drawers.
