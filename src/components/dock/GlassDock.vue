@@ -46,6 +46,7 @@ import { useDockClickIntegrity } from "./composables/useDockClickIntegrity";
 // two CSS branches were three moving parts expressing one fact the platform already
 // had.
 import { useDockRun } from "./composables/useDockRun";
+import ScrollProgressRim from "../scroll-progress-rim/ScrollProgressRim.vue";
 
 /* The attrs contract. Fall-through attrs (class, data-testid, aria-*, the container
    styles every gate + consumer targets via `.glass-dock[...]`) belong on the
@@ -423,6 +424,14 @@ defineExpose({
                 ></span>
             </template>
         </div>
+        <!-- THE BORDER PROGRESS (design pass 3, P3-dock-3): a hairline on the dock's own
+             border box, edge to edge, never a track inside the dock. -->
+        <ScrollProgressRim
+            v-if="props.borderProgress != null"
+            class="dock-border-progress"
+            perimeter
+            :value="props.borderProgress"
+        />
 
         <!--
             L1 THE CONTROLS. The normal-flow control run OVER the plate.

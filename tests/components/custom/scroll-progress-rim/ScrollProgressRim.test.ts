@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
 
@@ -118,5 +118,65 @@ describe("ScrollProgressRim — law-12 fill-pill + dots geometry", () => {
             props: { value: 1, orientation: "vertical" },
         });
         expect(vertical.attributes("data-orientation")).toBe("vertical");
+    });
+});
+
+// Design pass 3 (P3-dock-3): the owner's dock order of 2026-11-05 — progress is "more of
+// the actual border and not IN the dock. Edge to edge." The perimeter form strokes the
+// host's own border box, following its radius, dashed to the fraction.
+describe("ScrollProgressRim — the perimeter form", () => {
+    it("strokes the host's border box at the host's radius, dashed to the fraction", async () => {
+        const host = document.createElement("div");
+        document.body.append(host);
+        const real = window.getComputedStyle;
+        const spy = vi.spyOn(window, "getComputedStyle").mockImplementation((node, pseudo) => {
+            const cs = real.call(window, node, pseudo);
+            // The rim's own host (test-utils mounts into a fresh child of `host`).
+            return host.contains(node) && !(node as Element).classList.contains("scroll-progress-rim")
+                ? ({ ...cs, borderTopLeftRadius: "24px" } as CSSStyleDeclaration)
+                : cs;
+        });
+        const proto = HTMLElement.prototype;
+        const ow = Object.getOwnPropertyDescriptor(proto, "offsetWidth");
+        const oh = Object.getOwnPropertyDescriptor(proto, "offsetHeight");
+        Object.defineProperty(proto, "offsetWidth", { configurable: true, get: () => 200 });
+        Object.defineProperty(proto, "offsetHeight", { configurable: true, get: () => 48 });
+        try {
+            const wrapper = mount(ScrollProgressRim, {
+                props: { value: 0.25, perimeter: true },
+                attachTo: host,
+            });
+            await wrapper.vm.$nextTick();
+            expect(wrapper.attributes("data-perimeter")).toBe("true");
+            expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
+            const rect = wrapper.get("rect.scroll-progress-rim__stroke");
+            // Inset by half the 1.5px hairline, so the stroke lies ON the border.
+            expect(Number(rect.attributes("x"))).toBe(0.75);
+            expect(Number(rect.attributes("width"))).toBe(198.5);
+            expect(Number(rect.attributes("height"))).toBe(46.5);
+            expect(Number(rect.attributes("rx"))).toBe(23.25);
+            const length = 2 * (198.5 + 46.5) - 8 * 23.25 + 2 * Math.PI * 23.25;
+            const [dash] = rect.attributes("stroke-dasharray")!.split(" ").map(Number);
+            expect(dash).toBeCloseTo(length, 6);
+            expect(Number(rect.attributes("stroke-dashoffset"))).toBeCloseTo(length * 0.75, 6);
+            wrapper.unmount();
+        } finally {
+            spy.mockRestore();
+            if (ow) Object.defineProperty(proto, "offsetWidth", ow);
+            if (oh) Object.defineProperty(proto, "offsetHeight", oh);
+            host.remove();
+        }
+    });
+
+    it("is what GlassDock's borderProgress mounts, on the dock root", async () => {
+        const { default: GlassDock } = await import("@glass/components/dock/GlassDock.vue");
+        const wrapper = mount(GlassDock, { props: { borderProgress: 0.4 }, attachTo: document.body });
+        const rim = wrapper.find(".glass-dock > .scroll-progress-rim[data-perimeter]");
+        expect(rim.exists()).toBe(true);
+        expect(rim.attributes("aria-valuenow")).toBe("0.4");
+        wrapper.unmount();
+        const bare = mount(GlassDock, { attachTo: document.body });
+        expect(bare.find(".scroll-progress-rim").exists()).toBe(false);
+        bare.unmount();
     });
 });
