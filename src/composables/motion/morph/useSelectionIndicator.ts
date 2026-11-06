@@ -159,28 +159,46 @@ export function useSelectionIndicator<O extends SelectionOption>(
             singleSliderStyle.value = { ...singleSliderStyle.value, opacity: "0" };
             return;
         }
+        // LAYOUT PIXELS, NOT PAINTED ONES (design pass 3, P3-filters-21). The inline
+        // `width` and `translate` this writes are layout lengths, but a client rect is
+        // the box AFTER every ancestor transform. A strip measured while a reveal's
+        // entrance scale or a sheet's slide was still running wrote a pill that many
+        // percent too small, and nothing re-measured once the transform settled, since
+        // a transform is not a resize. Dividing by the container's own painted/layout
+        // ratio returns layout pixels and keeps the fractional precision the rects
+        // carry. `offsetWidth` rounds, so a difference under 1px is rounding, not a
+        // transform.
+        const kx = paintedScale(containerRect.width, container.offsetWidth);
+        const ky = paintedScale(containerRect.height, container.offsetHeight);
         const x =
-            btnRect.left -
-            containerRect.left -
+            (btnRect.left - containerRect.left) / kx -
             container.clientLeft +
             container.scrollLeft;
         const y =
-            btnRect.top - containerRect.top - container.clientTop + container.scrollTop;
+            (btnRect.top - containerRect.top) / ky -
+            container.clientTop +
+            container.scrollTop;
+        const w = btnRect.width / kx;
+        const h = btnRect.height / ky;
         const next: Record<string, string> = {
             left: "0px",
             top: "0px",
-            width: `${btnRect.width}px`,
-            height: `${btnRect.height}px`,
+            width: `${w}px`,
+            height: `${h}px`,
             translate: `${x}px ${y}px`,
             opacity: "1",
         };
         const el = indicatorRef.value;
-        if (!placed) {
+        if (!placed || !inView) {
             // THE FIRST PLACEMENT LANDS (design pass 2, P2-motion-13). It used to glide
             // from the `0px` seed, so every strip in a drawer grew its pill as the drawer
             // opened. One frame of `transition: none`, then the consumer's own glide
             // returns for every later selection.
-            placed = true;
+            // AN OFF-SCREEN STRIP LANDS TOO (design pass 3, P3-motion-25): a group the
+            // reader cannot see re-measures as the page lays out around it, and a glide
+            // there meant a reader could scroll onto a pill mid-flight. It stays
+            // unplaced while out of view, so its arrival measure lands as well.
+            placed = inView;
             singleSliderStyle.value = { ...next, transition: "none" };
             nextTick(() => {
                 if (el) void el.offsetWidth; // commit the un-transitioned frame
@@ -189,11 +207,10 @@ export function useSelectionIndicator<O extends SelectionOption>(
             });
         } else {
             singleSliderStyle.value = next;
-            if (el && (lastW !== btnRect.width || lastH !== btnRect.height))
-                flipScale(el, lastW / btnRect.width, lastH / btnRect.height);
+            if (el && (lastW !== w || lastH !== h)) flipScale(el, lastW / w, lastH / h);
         }
-        lastW = btnRect.width;
-        lastH = btnRect.height;
+        lastW = w;
+        lastH = h;
     }
 
     // ── THE SIZE CORRECTION IS A SCALE (motion canon P5, the SIZE/MORPH register) ──
@@ -203,6 +220,9 @@ export function useSelectionIndicator<O extends SelectionOption>(
     // transitioned. With `transform-origin: 0 0` (the consumer's CSS) the leading edge
     // rides `translate` and the trailing edge rides the scale.
     let placed = false;
+    // Whether the strip intersects the viewport; `true` until an observer says
+    // otherwise, so an engine without IntersectionObserver keeps the plain glide.
+    let inView = true;
     let lastW = 0;
     let lastH = 0;
 
@@ -252,14 +272,28 @@ export function useSelectionIndicator<O extends SelectionOption>(
     // no anchor gate — the Safari-identical guarantee).
 
     let resizeObserver: ResizeObserver | null = null;
+    let intersectionObserver: IntersectionObserver | null = null;
+
+    function onIntersect(entries: IntersectionObserverEntry[]): void {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        inView = entry.isIntersecting;
+        if (!inView) placed = false;
+        else updateSliders();
+    }
 
     watch(
         containerRef,
         (container) => {
             resizeObserver?.disconnect();
+            intersectionObserver?.disconnect();
             if (container) {
                 resizeObserver = new ResizeObserver(updateSliders);
                 resizeObserver.observe(container);
+                if (typeof IntersectionObserver === "function") {
+                    intersectionObserver = new IntersectionObserver(onIntersect);
+                    intersectionObserver.observe(container);
+                }
                 nextTick(updateSliders);
             } else updateSliders();
         },
@@ -272,9 +306,15 @@ export function useSelectionIndicator<O extends SelectionOption>(
 
     onUnmounted(() => {
         resizeObserver?.disconnect();
+        intersectionObserver?.disconnect();
     });
 
     return { singleSliderStyle };
+}
+
+/** The painted/layout ratio on one axis; 1 unless an ancestor transform scales it. */
+function paintedScale(painted: number, layout: number): number {
+    return layout > 0 && Math.abs(painted - layout) >= 1 ? painted / layout : 1;
 }
 
 /** Split a computed comma list at depth 0 (a `linear(…)` easing carries commas). */
