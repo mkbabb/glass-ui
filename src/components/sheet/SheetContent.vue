@@ -44,6 +44,13 @@ export interface SheetContentProps {
     detent?: number | null;
     motion?: Motion;
     scroll?: boolean;
+    /**
+     * Withhold the plate: the surface paints nothing and is click-through, and only its
+     * content shows (a control inside opts back in with `pointer-events: auto`). For a
+     * detented sheet resting at a door rung, where a tab on the edge is the whole
+     * affordance.
+     */
+    bare?: boolean;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -52,6 +59,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
     surface: "glass",
     side: "right",
     scroll: false,
+    bare: false,
     detents: undefined,
     detent: undefined,
 });
@@ -68,6 +76,7 @@ const delegatedProps = computed(() => {
         scroll: _sl,
         detents: _dt,
         detent: _dv,
+        bare: _ba,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -156,7 +165,7 @@ const sheetDetents = useSheetDetents({
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
     // A detented sheet is SIZED by its rung, so it publishes the scalar and translates
-    // nothing at all — the box the frost samples is stationary at every rung.
+    // nothing at all.
     if (detented.value) return { "--detent-t": String(sheetDetents.t.value) };
     // The slide rides the `translate` LONGHAND: an unclamped position drives a
     // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle.
@@ -175,15 +184,6 @@ const held = computed(() =>
 );
 const contentForceMount = computed(() =>
     live.value ? held.value || dialogRoot.open.value : props.forceMount,
-);
-// THE SAMPLER'S PRESENCE IS THE SURFACE'S. It is a portal sibling now, so reka's own
-// `<Presence>` around the content no longer covers it: rendered unguarded it would paint
-// one sampler per MOUNTED SHEET on the page, open or not, and each would anchor to
-// whichever surface happened to precede it. This is the content's own present-condition,
-// spelled once — `forceMount` while the spring holds the exit, `open` otherwise.
-const haloPresent = computed(
-    () =>
-        props.surface === "glass" && (contentForceMount.value || dialogRoot.open.value),
 );
 // A closing sheet is inert (non-interactive, untabbable, out of the a11y tree) while it
 // animates out, so the mounted-but-closing window is never tabbable.
@@ -319,6 +319,7 @@ const contentStyle = computed<CSSProperties>(() => ({
             :data-detents="detented ? '' : undefined"
             :data-dragging="sheetDetents.dragging.value ? '' : undefined"
             :data-scroll="props.scroll ? '' : undefined"
+            :data-bare="props.bare ? '' : undefined"
             :data-motion="motionAxis.dataMotion.value"
             @pointerdown="detented ? sheetDetents.onPointerdown($event) : undefined"
         >
@@ -389,33 +390,10 @@ const contentStyle = computed<CSSProperties>(() => ({
                 />
             </div>
             <!-- One stable inner region: it packs content at intrinsic height, and
-                 `scroll` only changes that region's overflow. The plate and sampler
-                 remain stationary siblings. -->
+                 `scroll` only changes that region's overflow. -->
             <div data-slot="sheet-content-region">
                 <slot />
             </div>
         </RekaDialogContent>
-        <!-- ONE NONINTERACTIVE, MASK-GRADED BACKDROP SAMPLE — and it is the surface's
-             SIBLING, not its child, because a child of this plate CANNOT SAMPLE THE PAGE.
-             The glass recipe carries a `plus-lighter` specular pseudo and a `soft-light`
-             grain pseudo, and a descendant with a blend mode makes its parent an isolated
-             group: every child's backdrop sample stops at the plate it sits on, so the
-             filter landed nothing and a masked gradient tint painted in its place while
-             computed style read `blur(34px) saturate(1.5)` the whole time. The figures and
-             the isolation ladder are at `styles.css`; the cure is measured, not inferred.
-
-             It is authored AFTER the surface so the surface is an acceptable anchor for it
-             (anchor positioning only looks BACKWARD in tree order) — the box is the
-             surface's own, at every rung and through the slide, with no second size law.
-             Paint order is z-index's, one rung under the surface, so DOM order costs
-             nothing. The host's flat blur stays off: this is the sole sampler. -->
-        <span
-            v-if="haloPresent"
-            data-slot="glass-graded-halo"
-            :data-side="props.side"
-            :data-detents="detented ? '' : undefined"
-            :data-modal="dialogRoot.modal.value ? undefined : 'false'"
-            aria-hidden="true"
-        />
     </RekaDialogPortal>
 </template>

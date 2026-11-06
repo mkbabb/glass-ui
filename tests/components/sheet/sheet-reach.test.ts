@@ -345,65 +345,6 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         expect(scrollArm).toMatch(/overflow-y:\s*auto/);
     });
 
-    // R2-4. THE FILE'S OWN HEADER PROMISES (0,0,0) EVERYWHERE so a consumer's utility
-    // wins. A compound written `:where(host) > child` computes (0,1,0) and ships layout at
-    // a specificity the header says it never uses.
-    it("keeps every sampler rule at (0,0,0), the specificity its own header promises", () => {
-        const css = read("src/components/sheet/styles.css");
-        const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
-        const re = /([^{}]+)\{[^{}]*\}/g;
-        const offenders: string[] = [];
-        let match: RegExpExecArray | null;
-        while ((match = re.exec(bare)) !== null) {
-            const selector = match[1]!.trim();
-            if (!selector.includes('[data-slot="glass-graded-halo"]')) continue;
-            if (!selector.startsWith(":where(")) offenders.push(selector);
-            // a combinator OUTSIDE the `:where()` is the (0,1,0) tell
-            else if (/\)\s*[>+~]/.test(selector)) offenders.push(selector);
-        }
-        expect(offenders, "sampler rules must be fully wrapped in :where()").toEqual(
-            [],
-        );
-    });
-
-    // The sampler's box must not be a function of the rung. It was `inset: 0` inside a box
-    // whose extent IS `--detent-t`, so a drag re-derived a viewport-wide backdrop-filter
-    // region on every frame. Each side pins the box to the edge its ramp is anchored at and
-    // releases the opposite inset, so the surplus runs off-screen behind the anchored edge.
-    //
-    // [π-39 CURE II · R2-4] The released inset is PHYSICAL now. The box's side names, its
-    // ramp directions and its placements were already physical; releasing a LOGICAL one
-    // among them put the ramp ±865px off its own edge under `direction: rtl`.
-    it("holds the graded sampler's box CONSTANT across the rung range", () => {
-        const css = read("src/components/sheet/styles.css");
-        const sideBox = (side: string): string =>
-            rulesWhere(
-                css,
-                (selector) =>
-                    selector.includes(`[data-detents][data-side="${side}"]`) &&
-                    selector.includes('[data-slot="glass-graded-halo"]'),
-            ).join("\n");
-
-        for (const [side, extent, released] of [
-            ["bottom", /height:\s*100dvh/, /bottom:\s*auto/],
-            ["top", /height:\s*100dvh/, /top:\s*auto/],
-            ["left", /width:\s*100dvw/, /left:\s*auto/],
-            ["right", /width:\s*100dvw/, /right:\s*auto/],
-        ] as const) {
-            const box = sideBox(side);
-            expect(box, `${side}: the sampler needs a constant extent`).toMatch(extent);
-            expect(box, `${side}: the surplus must run away from the viewport`).toMatch(
-                released,
-            );
-            expect(box, `${side}: the sampler's box may not read the rung`).not.toMatch(
-                /--detent-t/,
-            );
-            expect(box, `${side}: the released inset must be PHYSICAL`).not.toMatch(
-                /inset-(block|inline)-(start|end)/,
-            );
-        }
-    });
-
     it("keeps the footer a row of the flow — never absolute, never margin-pushed", () => {
         const css = read("src/components/sheet/styles.css");
         const footer = rules(css, /\[data-slot="dialog-footer"\]/).join("\n");

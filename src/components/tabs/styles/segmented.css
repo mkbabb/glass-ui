@@ -144,9 +144,18 @@
         border-inline-start: var(--paper-ink-mark-weight) solid var(--paper-ink-mark-color);
     }
 
+    /* The dark arm deepens the pill track under its solid pill (tokens/dark-arm.css);
+       light keeps the capsule track's quiet plate. */
+    .segmented-tabs.glass-capsule-track:not(.segmented-tabs--underline) {
+        background: var(--tab-track-fill, var(--glass-plate-quiet));
+    }
+
     /* The pill's rest paint: the capsule rim over the inset recess it sits in. It is
        one paint, never transitioned, in both themes. */
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
+        /* The dark arm's solid pill (tokens/dark-arm.css); unset in light, where the
+           capsule's own fill stands. */
+        --glass-capsule-fill: var(--tab-indicator-fill);
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),

@@ -14,18 +14,14 @@
 
 @layer components {
     .glass-dock {
-        /* THE DOCK'S BLUR READS THE LADDER DIRECTLY. `--dock-surface-blur` is the
-           `:root` `--glass-blur-quiet` rung — 6px × `--glass-level`, saturate
-           `--glass-saturate` (1.05) — the rung its −1 ink footprint shares an alpha with
-           (design pass 2, P2-dock-2: the chrome band caps at 6px; the 8px resting
-           kernel was a ruled exemption that no longer has a ground). The subtle
-           register the whole library paints, so
-           a root retune reaches the dock with no dock-scoped re-compose. There is no
-           brightness leg in either mode: the ink is the single writer on the L axis,
-           and the dark dock dims like every other plate rather than glowing. The
+        /* THE DOCK'S BLUR READS THE LADDER DIRECTLY: the floating rung, the chrome
+           plate register's frost (design pass 3, P3-dock-2) — the wash kernel's 4px ×
+           `--glass-level` at `--glass-saturate` 1.0, the frost every floating
+           chrome surface shares. A root retune reaches the dock with no dock-scoped
+           re-compose. There is no brightness leg in either mode. The
            `prefers-reduced-transparency` → `--glass-level: 0` bracket firms it to
            `blur(0)` through the rung's own `--glass-level` term. */
-        --dock-surface-blur: var(--glass-blur-quiet);
+        --dock-surface-blur: var(--glass-blur-floating);
         /* ~~Vertical-dock max-block + horizontal max-inline caps live as semantic
            tokens… the appropriate axis container scrolls with a mask-fade. Consumers
            override per-instance by setting `--dock-max-block-size` /
@@ -114,10 +110,8 @@
            (dock/dock.css), which is what lets the observer's measured luminance reach
            the paint. A `--glass-plate-*` colour endpoint bakes `:root`'s luma and
            cannot. */
-        --dock-plate-collapsed-tier: var(--glass-veil-wash);
-        --dock-plate-collapsed-border: var(--glass-border-floating);
-        --dock-plate-expanded-tier: var(--glass-veil-dock);
-        --dock-plate-expanded-border: var(--glass-border-dock);
+        --dock-plate-collapsed-border: var(--glass-chrome-rim);
+        --dock-plate-expanded-border: var(--glass-chrome-rim);
         /* `contain: layout style` — the restyle-scope axes ONLY; `paint` is NOT in the
            value and `.glass-dock` is NOT a clip aperture.
 
@@ -212,9 +206,10 @@
            `--glass-edge-light` ring that fought the (now ≤4% α) `--glass-border-dock`
            perimeter; the navigation band reads its rim from the SAME corrected token
            source as cards/dialogs (no dock-local dark rim re-paste). */
-        box-shadow:
-            var(--glass-rim-top), var(--glass-rim-bottom),
-            var(--shadow-dock-override, var(--shadow-dock));
+        /* ONE shadow (the chrome plate register, design pass 3 P3-dock-2): the
+           directional rim pair stacked a catch-light and an under-shadow on top of the
+           plate's own border, which read as sheen. */
+        box-shadow: var(--shadow-dock-override, var(--shadow-dock));
     }
 
     /* The box IS the reveal aperture (clip-reveal one-clock morph).

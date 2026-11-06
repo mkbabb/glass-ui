@@ -13,109 +13,28 @@ import { SheetContent } from "@glass/components/sheet";
 import type { Surface } from "@glass/components/_shared/axes";
 import type { SidePlacement } from "@glass/components/sheet";
 
-// RELOCATED with the component by W-DIALOG: the side surface is `SheetContent` again,
-// its geometry lives at `sheet/styles.css`, and its slot names are its own. The "belongs
-// only to glass" / "sampler stays on the plate" / "bounded side child" substance is
-// unchanged — only the subject's name is.
+// The side surface's material and its stable content region (`sheet/styles.css`).
 const sheetStyles = readFileSync("src/components/sheet/styles.css", "utf8");
 const presetEditor = readFileSync("demo/shell/configurator/PresetEditor.vue", "utf8");
 
-describe("SheetContent graded edge", () => {
-    // ── π-39 CURE II · R2-5 — THE MATERIAL, WHERE IT ACTUALLY PAINTS ──────────────
-    //
-    // The sampler shipped as a CHILD of the surface and its `backdrop-filter` landed
-    // NOTHING. The cause is the plate's own material: `.glass-floating` carries a
-    // `plus-lighter` specular pseudo and a `soft-light` grain pseudo, and a descendant with
-    // a blend mode MAKES ITS PARENT AN ISOLATED GROUP — a backdrop root. A child's backdrop
-    // sample therefore reaches the plate it sits on and never the page, so what painted was
-    // a masked gradient tint wearing the computed style of frost. Measured as the 24px bin
-    // of each row's luminance over a 24px-period field behind the sheet, 1440×900 dark:
-    //
-    //   bare field                                162.45
-    //   plate, no sampler                         120.41
-    //   sampler AS A CHILD (shipped)   86.64 →  81.55   FLAT — the disease
-    //   …with the plate's blend pseudos normal      0.16 →   0.14   (the cause, isolated)
-    //   sampler AS A SIBLING (cured)   79.57 →   0.00   the designed ramp, in paint
-    //
-    // `contain`, `isolation` and `z-index` were each released and each changed nothing —
-    // the isolation is the plate's own, and no child can escape it. So the sampler is a
-    // SIBLING and takes the surface's box by anchor positioning, which tracks it at every
-    // rung and through the slide with no second size law and no geometry read in JS.
-    it("keeps the sampler OUT of the surface — a child of the plate cannot sample the page", async () => {
-        const Harness = defineComponent({
-            components: { Dialog, SheetContent, DialogDescription, DialogTitle },
-            template: `
-                <Dialog :open="true">
-                    <SheetContent side="bottom" :detents="[0.25, 1]">
-                        <DialogTitle>Material sheet</DialogTitle>
-                        <DialogDescription>Graded edge fixture</DialogDescription>
-                    </SheetContent>
-                </Dialog>
-            `,
-        });
-        const wrapper = mount(Harness, {
-            attachTo: document.body,
-            global: { stubs: { teleport: false } },
-        });
-        await nextTick();
-        await nextTick();
-
-        const halo = document.querySelector<HTMLElement>(
-            '[data-slot="glass-graded-halo"]',
-        );
-        const plate = document.querySelector<HTMLElement>(
-            '[data-slot="sheet-content"]',
-        );
-        expect(halo, "the sampler must render").not.toBeNull();
-        expect(plate).not.toBeNull();
-        expect(
-            plate!.contains(halo!),
-            "a sampler inside the plate is inside the plate's own isolated group",
-        ).toBe(false);
-        // it carries its own keys, since it no longer has the surface as a parent to read
-        expect(halo!.dataset.side).toBe("bottom");
-        expect(halo!.dataset.detents).toBe("");
-
-        // and the CSS binds the two boxes together rather than duplicating a size law
-        expect(sheetStyles).toMatch(
-            /\[data-slot="sheet-content"\][^{]*\{[^}]*anchor-name:\s*--[\w-]+/,
-        );
-        const sampler = sheetStyles.match(
-            /:where\(\[data-slot="glass-graded-halo"\]\)\s*\{[^}]*\}/,
-        )?.[0];
-        expect(sampler, "the sampler needs its own base rule").toBeTruthy();
-        expect(sampler).toMatch(/position:\s*fixed/);
-        expect(sampler).toMatch(/position-anchor:\s*--[\w-]+/);
-        expect(sampler).toMatch(/backdrop-filter:\s*var\(--glass-blur-[a-z]+\)/);
-        for (const side of ["top", "right", "bottom", "left"] as const)
-            expect(sampler, `the sampler takes the surface's ${side}`).toMatch(
-                new RegExp(`${side}:\\s*anchor\\(${side}\\)`),
-            );
-
-        // the surface itself stays the non-sampler it says it is — and the rule must
-        // OUTRANK `.glass-floating` (0,1,0) on the same element: a `:where()` spelling
-        // (0,0,0) lost, and the plate sampled under the halo (U design pass 1).
-        const surface = sheetStyles.match(
-            /(^|\n)\s*(\S[^{\n]*\[data-surface="glass"\][^{]*)\{([^}]*)\}/,
-        );
-        expect(surface, "no glass-surface rule").toBeTruthy();
-        expect(surface![2]).not.toMatch(/:where\(/);
-        expect(surface![3]).toMatch(/backdrop-filter:\s*none/);
-        expect(surface![3]).toMatch(/var\(--card\)\s*var\(--glass-sheet-paper\)/);
-        wrapper.unmount();
-    });
-
-    it("belongs only to glass across all four sides", async () => {
+describe("SheetContent paper plate", () => {
+    // DESIGN PASS 3 (P3-dock-1, P3-dock-8): the working sheet is plain `--card` and
+    // nothing samples beside it. The graded halo this file used to hold up (an overlay-
+    // rung frost mounted as the plate's sibling) showed the page's hero through a 94%
+    // plate as a smear behind the filter chips, and stayed mounted as a zero-height
+    // viewport-wide backdrop filter after the sheet closed.
+    it("mounts no backdrop sampler on any side, at any surface, open or closed", async () => {
         const side = ref<SidePlacement>("right");
         const surface = ref<Surface>("glass");
+        const open = ref(true);
         const Harness = defineComponent({
             components: { Dialog, SheetContent, DialogDescription, DialogTitle },
-            setup: () => ({ side, surface }),
+            setup: () => ({ side, surface, open }),
             template: `
-                <Dialog :open="true">
-                    <SheetContent :side="side" :surface="surface">
+                <Dialog :open="open">
+                    <SheetContent :side="side" :surface="surface" :detents="[0.25, 1]">
                         <DialogTitle>Material sheet</DialogTitle>
-                        <DialogDescription>Graded edge fixture</DialogDescription>
+                        <DialogDescription>Paper fixture</DialogDescription>
                     </SheetContent>
                 </Dialog>
             `,
@@ -126,23 +45,12 @@ describe("SheetContent graded edge", () => {
         });
         await nextTick();
         await nextTick();
-
         for (const edgeSide of ["top", "right", "bottom", "left"] as const) {
             side.value = edgeSide;
             for (const rung of ["glass", "veil", "opaque"] as const) {
                 surface.value = rung;
                 await nextTick();
-                // [CURE II · R2-5] the sampler is the surface's SIBLING now, so it carries
-                // the side itself rather than reading it off a parent it no longer has.
-                const edge = document.querySelector<HTMLElement>(
-                    '[data-slot="glass-graded-halo"]',
-                );
-                if (rung === "glass") {
-                    expect(edge?.getAttribute("aria-hidden")).toBe("true");
-                    expect(edge?.dataset.side).toBe(edgeSide);
-                } else {
-                    expect(edge).toBeNull();
-                }
+                expect(document.querySelector('[data-slot="glass-graded-halo"]')).toBeNull();
                 expect(
                     document.querySelector(
                         '[data-slot="sheet-content"] > [data-slot="sheet-content-region"]',
@@ -150,11 +58,55 @@ describe("SheetContent graded edge", () => {
                 ).not.toBeNull();
             }
         }
-
+        open.value = false;
+        await nextTick();
+        expect(document.querySelector('[data-slot="glass-graded-halo"]')).toBeNull();
         wrapper.unmount();
     });
 
-    it("keeps the sampler beside the plate and delegates the scrolling", async () => {
+    it("paints the glass plate as plain paper and withholds it when bare", async () => {
+        const bare = ref(false);
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogDescription, DialogTitle },
+            setup: () => ({ bare }),
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="right" :bare="bare">
+                        <DialogTitle>Material sheet</DialogTitle>
+                        <DialogDescription>Paper fixture</DialogDescription>
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        await nextTick();
+        const plate = document.querySelector<HTMLElement>('[data-slot="sheet-content"]')!;
+        expect(plate.hasAttribute("data-bare")).toBe(false);
+        bare.value = true;
+        await nextTick();
+        expect(plate.getAttribute("data-bare")).toBe("");
+
+        const css = sheetStyles.replace(/\/\*[\s\S]*?\*\//g, "");
+        const paper = css.match(
+            /\[data-slot="sheet-content"\]\[data-surface="glass"\]\s*\{([^}]*)\}/,
+        );
+        expect(paper, "no glass-surface rule").toBeTruthy();
+        expect(paper![1]).toMatch(/backdrop-filter:\s*none/);
+        expect(paper![1]).toMatch(/background:\s*var\(--card\)/);
+        expect(css).not.toMatch(/glass-graded-halo|anchor-name|position-anchor/);
+        const bareRule = css.match(
+            /\[data-slot="sheet-content"\]\[data-surface\]\[data-bare\]\s*\{([^}]*)\}/,
+        );
+        expect(bareRule, "no bare register").toBeTruthy();
+        expect(bareRule![1]).toMatch(/background:\s*transparent/);
+        expect(bareRule![1]).toMatch(/pointer-events:\s*none/);
+        wrapper.unmount();
+    });
+
+    it("delegates the scrolling to one stable region", async () => {
         const side = ref<SidePlacement>("right");
         const scroll = ref(false);
         const Harness = defineComponent({
@@ -186,18 +138,12 @@ describe("SheetContent graded edge", () => {
         const plate = document.querySelector<HTMLElement>(
             '[data-slot="sheet-content"]',
         )!;
-        const edge = document.querySelector<HTMLElement>(
-            '[data-slot="glass-graded-halo"]',
-        );
         const region = plate.querySelector<HTMLElement>(
             ':scope > [data-slot="sheet-content-region"]',
         );
         expect(plate.className).not.toContain("content-start");
         expect(plate.className).not.toContain("overflow-y-auto");
-        expect(edge).not.toBeNull();
-        expect(plate.contains(edge!)).toBe(false);
         expect(region?.textContent).toContain("Scrollable sheet");
-        expect(region?.querySelector('[data-slot="glass-graded-halo"]')).toBeNull();
         expect(region?.lastElementChild?.getAttribute("data-slot")).toBe(
             "dialog-footer",
         );

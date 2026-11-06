@@ -91,6 +91,28 @@
         );
     }
 
+    /* THE PERIMETER FORM — a hairline on the host's own border box (design pass 3,
+       P3-dock-3). One ink at the foreground's quiet weight, no spectrum and no ground:
+       the host's own border is the ground, and the stroke is the report on it. The
+       dash offset glides on the same dock spring the track's reveal rides. */
+    .scroll-progress-rim__perimeter {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        overflow: visible;
+    }
+
+    .scroll-progress-rim__stroke {
+        fill: none;
+        stroke: var(
+            --scroll-progress-rim-ink,
+            color-mix(in oklab, var(--foreground) 55%, transparent)
+        );
+        stroke-linecap: butt;
+        transition: stroke-dashoffset var(--spring-dock-duration) var(--spring-dock);
+    }
+
     /* The dot recipe is the value-marks register's — the third copy of it in this
        family is DELETED, not maintained. The register's mechanic (a zero-thickness
        positioned line whose `::before` centres the disc) is direction-agnostic and
@@ -98,7 +120,8 @@
        already grows along. */
 
     @media (prefers-reduced-motion: reduce) {
-        .scroll-progress-rim__fill {
+        .scroll-progress-rim__fill,
+        .scroll-progress-rim__stroke {
             transition: none;
         }
     }

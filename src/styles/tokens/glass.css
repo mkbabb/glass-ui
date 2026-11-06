@@ -66,7 +66,7 @@
        reads as glass rather than a tint, 12px the ceiling past which chart colour
        behind a plate turns to a smear instead of a quiet frost. `resting` is the
        calibration host — the grasp register (glass/grasp.css) derives its held optic
-       from it at ×1.625.
+       from it at `--glass-grasp-dilation`.
 
        Every radius is multiplied by the ONE `--glass-level` clarity scalar: level 1
        paints the rung, level 0 paints `blur(0)` (the opaque escape), level > 1 goes
@@ -80,20 +80,27 @@
     --glass-blur-wash-radius:      4px;
     --glass-blur-quiet-radius:     6px;
     --glass-blur-resting-radius:   8px;
-    --glass-blur-floating-radius:  6px;
-    --glass-blur-overlay-radius:   8px;
+    /* The CHROME band frosts on the wash kernel (design pass 3, P3-dock-2): it occludes
+       by paper, so its kernel only softens the edge of what passes behind it. */
+    --glass-blur-floating-radius:  4px;
+    --glass-blur-overlay-radius:   4px;
 
-    /* CHROMA — ONE value, mode-invariant. Saturation is a property of the MEDIUM, not
-       of the rung or the mode: a thicker plate does not de-saturate what passes through
-       it. Tunable in [1.05, 1.25] — a calm medium concentrates light ~1.1–1.2×; past
-       that, data colour behind a plate reads louder than the plate's own content. Any
-       move adjudicates on the Safari arm first, where the saturate term diverges most.
-       Design pass 2 sets the floor: at 1.15 chart colour behind every chrome plate read
-       louder than the plate's own text. */
-    --glass-saturate: 1.05;
-    /* The grasp register's own term: a held plate opens, and what comes forward comes
-       forward with more chroma, not less. */
-    --glass-saturate-grasp: 1.75;
+    /* CHROMA — ONE value, mode-invariant. Saturation is a property of the MEDIUM, not of
+       the rung or the mode: a thicker plate does not de-saturate what passes through it.
+       Design pass 2 set 1.05 (at 1.15 chart colour behind every chrome plate read
+       louder than the plate's own text); design pass 3 (P3-dock-2) sets the medium to
+       1.0: glass over data lends the data no chroma, so a readout over a chart reads
+       the chart's own colour, never a lit one. Any move adjudicates on the Safari arm
+       first, where the saturate term diverges most. */
+    --glass-saturate: 1;
+    /* The grasp register's own term, bounded to the calm band (design pass 3,
+       P3-dock-10): a held plate opens, but at 1.75 the chart colour behind it came
+       forward at ~1.7x chroma, the over-lit register the owner retired. It stays in the
+       calm medium's band [1.05, 1.1]. */
+    --glass-saturate-grasp: 1.1;
+    /* The held optic's dilation over the resting radius. Bounded at 1.25x (it was
+       1.625x, a 26px held frost) so a held dock opens without smearing the field. */
+    --glass-grasp-dilation: 1.25;
 
     /* The composed rung recipes. NO brightness leg — the ink is the single writer on
        the L axis, and two writers on one axis is how a ladder stops being monotone.
@@ -137,7 +144,7 @@
          dock     −1  the sharpest glass in the library — chrome over an unknown field
                       must let that field through. RULED EXEMPTION on the radius: the
                       dock plate holds resting's radius because it is the grasp register's
-                      calibration host (the 26px held optic is 16 × 1.625)
+                      calibration host (the held optic is its radius × `--glass-grasp-dilation`)
          crown    +1  the detented sheet's CONGEAL FLOOR — a sheet at its peek rung is a
                       crown of glass over a page that must still read, and it thickens
                       ONE step to the sheet rung as it commits, so the lerp has two
@@ -150,15 +157,21 @@
     --glass-veil-crown:   calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-sheet:   calc(var(--glass-veil-base) + 2 * var(--glass-veil-step));
-    /* The side sheet's PAPER share — how much of its plate body is solid `--card` over
-       the rung's ink (sheet/styles.css). A working panel carries forms and lists, and
-       text behind a form must never read as text: ~0.96 effective fill in both modes
-       (design pass 2, P2-dock-10; the 62% share let hero numerals print through). */
-    --glass-sheet-paper:  94%;
-    /* The chrome band's PAPER share (glass/ladder.css `.glass-floating`/`.glass-overlay`):
-       a readout over live data occludes. ~0.89 effective fill light; the dark arm
-       re-declares 88% (~0.91). */
-    --glass-chrome-paper: 86%;
+    /* THE CHROME PLATE REGISTER (design pass 3, P3-dock-2). Every floating chrome
+       surface reads ONE subtle plate: the dock, Surface floating and overlay, popover,
+       select and menu content, the hover card. Six materials sat side by side before
+       it (a tinted dock slab, two opaque papers, three glasses at three radii), and
+       the mix read as heavy glass even at a 6px kernel. The register is:
+         paper   `--card` at `--glass-chrome-paper` over the surface's own ink, in both
+                 modes (glass/ladder.css; the dock plate composes it in dock/dock.css);
+         frost   the floating and overlay rungs at the wash kernel's 4px and
+                 `--glass-saturate` 1.0 — a readout over live data occludes by
+                 paper and only softens its edge, and lends the colour behind it no
+                 chroma;
+         rim     one 1px foreground-10% border, `--glass-chrome-rim`;
+         shadow  one elevation shadow, no stacked rim or under-shadow legs. */
+    --glass-chrome-paper: 92%;
+    --glass-chrome-rim: color-mix(in srgb, var(--foreground) 10%, transparent);
 
     /* The dock control's foreground base — a complete `hsl()` color consumed via
        `var()`; for the muted icon weight the control mixes it down with

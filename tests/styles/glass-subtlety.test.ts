@@ -181,8 +181,9 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
         expect(blurRadius(light, "--glass-blur-wash")).toBe(4);
         expect(blurRadius(light, "--glass-blur-quiet")).toBe(6);
         expect(blurRadius(light, "--glass-blur-resting")).toBe(8);
-        expect(blurRadius(light, "--glass-blur-floating")).toBe(6);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(8);
+        // Design pass 3 (P3-dock-2): the chrome band frosts on the wash kernel.
+        expect(blurRadius(light, "--glass-blur-floating")).toBe(4);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(4);
     });
 
     it("climbs STRICTLY through the content band and caps the chrome band", () => {
@@ -216,10 +217,14 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
                 /background:\s*color-mix\(in srgb, var\(--card\) var\(--glass-chrome-paper\), var\(--glass-veil\)\)/,
             );
         }
-        expect(Number.parseFloat(light.get("--glass-chrome-paper")!)).toBeGreaterThanOrEqual(86);
-        const dark = declMap(read("src/styles/tokens/dark-arm.css")).get("--glass-chrome-paper");
-        expect(Number.parseFloat(dark!)).toBeGreaterThanOrEqual(88);
-        expect(Number.parseFloat(light.get("--glass-sheet-paper")!)).toBeGreaterThanOrEqual(94);
+        // Design pass 3 (P3-dock-2): one paper share, 92%, in both modes.
+        expect(Number.parseFloat(light.get("--glass-chrome-paper")!)).toBeGreaterThanOrEqual(92);
+        expect(declMap(read("src/styles/tokens/dark-arm.css")).get("--glass-chrome-paper")).toBeUndefined();
+        // The working sheet is plain paper (design pass 3, P3-dock-1): no share token.
+        expect(light.get("--glass-sheet-paper")).toBeUndefined();
+        expect(read("src/components/sheet/styles.css")).toMatch(
+            /\[data-slot="sheet-content"\]\[data-surface="glass"\]\s*\{\s*backdrop-filter:\s*none;\s*background:\s*var\(--card\);/,
+        );
         expect(Number.parseFloat(light.get("--glass-saturate")!)).toBeLessThanOrEqual(1.05);
     });
 
@@ -262,14 +267,21 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
         const raw = read("src/styles/tokens/light-dark.css").replace(/\/\*[\s\S]*?\*\//g, "");
         expect(raw).not.toMatch(/min-resolution/);
         expect(raw).not.toMatch(/--glass-blur-overlay-radius/);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(8);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(4);
     });
 
-    it("keeps the two chrome rungs distinct — overlay frosts deeper than floating", () => {
-        // Floating now shares quiet's kernel (design pass 2); the chrome band is told
-        // apart from the content band by its paper, and its two rungs by radius.
-        expect(blurRadius(light, "--glass-blur-overlay"))
-            .toBeGreaterThan(blurRadius(light, "--glass-blur-floating"));
+    it("frosts the chrome band as ONE register — the wash kernel, no added chroma", () => {
+        // Design pass 3 (P3-dock-2) restates design pass 2's "overlay frosts deeper":
+        // six chrome materials side by side read as heavy glass, so every floating
+        // chrome surface reads one plate. Floating and overlay share the wash kernel and
+        // lend what passes behind them no chroma; elevation still tells them apart.
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(
+            blurRadius(light, "--glass-blur-wash"),
+        );
+        expect(blurRadius(light, "--glass-blur-floating")).toBe(
+            blurRadius(light, "--glass-blur-wash"),
+        );
+        expect(light.get("--glass-saturate")).toBe("1");
     });
 
     it("PAIRS the two axes at every surface — one radius per ink", () => {
@@ -699,8 +711,10 @@ describe("grasp register — the material answers the hand", () => {
     // The ONE derived ratio, PARSED from the register — not re-typed here. An arm that
     // computes the bound from its own local const is true in any repository state,
     // including one where the file says something else.
+    // The dilation is a token (tokens/glass.css) the register multiplies by; the arm
+    // reads the token's declared value, and checks the register reads the token.
     const phi = Number.parseFloat(
-        /\*\s*([\d.]+)\s*\*\s*\n?\s*var\(--glass-level\)/.exec(graspCss)?.[1] ?? "NaN",
+        declMap(read("src/styles/tokens/glass.css")).get("--glass-grasp-dilation") ?? "NaN",
     );
 
     it("engages as a TRUE 0ms discrete step", () => {
@@ -714,15 +728,22 @@ describe("grasp register — the material answers the hand", () => {
         expect(engage![1]).not.toContain("animation");
     });
 
-    it("DERIVES the held optic from the host rung, never a pinned radius", () => {
-        // A pinned 26px over a 20/22px chrome host peaks at 1.262×/1.31× mid-release,
-        // past the 1.25× bound. At the ratio the peak is √(1+φ²)/φ = 1.174 at EVERY
-        // rung — the breach is unconstructible rather than merely absent. φ is read out
-        // of the file, so this fails if the register is re-tuned past the bound.
+    it("DERIVES the held optic from the host rung, inside the calm band", () => {
+        // The held radius is the host's resting radius × the dilation token, so no pinned
+        // pixel radius can outgrow a smaller host. Design pass 3 (P3-dock-10) bounds the
+        // dilation at 1.25× and the grasp chroma at 1.1: at 1.625× and 1.75 a held plate
+        // pushed the data behind it to ~1.7× chroma, the over-lit register the owner
+        // retired. The mid-release quadrature peak, √(1+φ²) of the resting radius, then
+        // stays at or under 1.61×.
         expect(grasp).toContain("var(--glass-grasp-radius");
+        expect(grasp).toContain("var(--glass-grasp-dilation)");
         expect(grasp).not.toMatch(/blur\(\s*26px/);
         expect(phi, "no derived dilation ratio in the register").toBeGreaterThan(1);
-        expect(Math.sqrt(1 + phi * phi) / phi).toBeLessThanOrEqual(1.25);
+        expect(phi).toBeLessThanOrEqual(1.25);
+        expect(Math.sqrt(1 + phi * phi)).toBeLessThanOrEqual(1.61);
+        const tokens = declMap(read("src/styles/tokens/glass.css"));
+        expect(Number.parseFloat(tokens.get("--glass-saturate-grasp")!)).toBeLessThanOrEqual(1.1);
+        expect(Number.parseFloat(deep.get("--glass-saturate-deep")!)).toBeLessThanOrEqual(1.1);
     });
 
     it("sheds ink toward 0.6× the CLAMPED rest rung, not the raw tier", () => {
@@ -1131,8 +1152,8 @@ describe("dock register — reads the subtle ladder, never glows", () => {
     it("re-declares NO dock-scoped blur recipe and carries no brightness leg", () => {
         expect(shell).not.toMatch(/--glass-blur-resting\s*:/);
         expect(shell).not.toMatch(/brightness\(/);
-        // Design pass 2: the dock's −1 ink pairs with quiet's 6px kernel.
-        expect(shell).toMatch(/--dock-surface-blur:\s*var\(--glass-blur-quiet\)/);
+        // Design pass 3 (P3-dock-2): the dock reads the chrome plate register's frost.
+        expect(shell).toMatch(/--dock-surface-blur:\s*var\(--glass-blur-floating\)/);
     });
 
     it("pins a DARK shadow colour on the dark arm, so a dark shadow is not an ivory halo", () => {

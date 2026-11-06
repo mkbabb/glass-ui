@@ -17,6 +17,14 @@ export interface ScrollProgressRimProps {
     segments?: readonly number[];
     /** The fill axis. @default "horizontal" */
     orientation?: ScrollProgressRimOrientation;
-    /** CSS color anchors for the fill's spectrum. */
+    /** CSS color anchors for the fill's spectrum (the track form). */
     stops?: readonly string[];
+    /**
+     * Stroke the HOST's own border box instead of seating a track: a hairline that
+     * follows the host's border radius edge to edge, drawn from the top-start corner
+     * clockwise to the progress fraction. One ink, `--scroll-progress-rim-ink`;
+     * `orientation`, `segments` and `stops` belong to the track form and are not
+     * read. The host must be positioned. `GlassDock`'s `borderProgress` mounts it.
+     */
+    perimeter?: boolean;
 }

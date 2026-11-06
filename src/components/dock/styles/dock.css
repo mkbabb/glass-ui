@@ -113,20 +113,22 @@
            NO SEPARATE TINT VEIL. A permanently-zero-alpha gradient layer painted over
            the rung is a mechanism's name on an identity: it had exactly one writer, at
            alpha 0, and the axis it was meant to carry IS the veil clamp above. */
-        --glass-veil-tier: calc(
-            var(--dock-plate-collapsed-tier) +
-                (
-                    var(--dock-plate-expanded-tier) -
-                        var(--dock-plate-collapsed-tier)
-                ) * var(--dock-expand-t)
-        );
+        /* THE CHROME PLATE REGISTER (design pass 3, P3-dock-2). The dock read as a
+           grey-tan slab on plain paper: its ink lerped from the wash rung up to the
+           dock rung (14% light, 18% dark) with nothing solid under it. It now reads the
+           register every floating chrome surface reads — `--card` at
+           `--glass-chrome-paper` over the wash-rung ink — so the dock is paper with a
+           quiet tone, not a tint. The ink stays the ONE chromatic writer: the clamp
+           above still earns its darken over a bright backdrop, through `--glass-veil`. */
+        --glass-veil-tier: var(--glass-veil-wash);
         @apply glass-plate;
+        background: color-mix(in srgb, var(--card) var(--glass-chrome-paper), var(--glass-veil));
         /* The grasp register's host inputs (glass/grasp.css): the dock plate is one of
-           the two named consumers, and its resting radius IS the calibration host
-           the 1.625× held optic derives from. */
+           the two named consumers, and its resting radius is the host the held optic
+           dilates by `--glass-grasp-dilation`. */
         --glass-grasp-rest-filter: var(--dock-surface-blur);
-        --glass-grasp-radius: var(--glass-blur-resting-radius);
-        border: 1.5px solid
+        --glass-grasp-radius: var(--glass-blur-wash-radius);
+        border: 1px solid
             color-mix(
                 in srgb,
                 var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),

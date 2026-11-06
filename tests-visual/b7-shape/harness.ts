@@ -454,6 +454,115 @@ scenes["dp2-dock"] = async () => {
     );
 };
 
+// ── Design pass 3 (glass lane) witnesses ─────────────────────────────────────────
+// P3-filters-21 / P3-motion-25: a toggle group mounted while OFF SCREEN, inside a
+// reveal whose entrance scale is still running when the group first measures. It
+// arrives on a card so the dark arm's pill-against-track contrast reads as it does in
+// a plate (P3-filters-22).
+scenes["dp3-tabs"] = async () =>
+    defineComponent(() => {
+        const mounted = ref(false);
+        const revealed = ref(false);
+        const model = ref("all");
+        w.__mountGroup = () => (mounted.value = true);
+        w.__reveal = () => (revealed.value = true);
+        return () =>
+            h("div", { style: "padding:24px" }, [
+                h("div", { style: "block-size:180vh" }, "Above the fold"),
+                h(
+                    "div",
+                    {
+                        "data-witness": "reveal",
+                        style: `inline-size:340px;padding:16px;border-radius:16px;background:var(--card);transform-origin:0 0;transition:scale 400ms ease;scale:${revealed.value ? 1 : 0.6}`,
+                    },
+                    mounted.value
+                        ? [
+                              h(SegmentedTabs, {
+                                  options: [
+                                      { label: "All", value: "all" },
+                                      { label: "School year", value: "school-year" },
+                                      { label: "Month", value: "month" },
+                                  ],
+                                  modelValue: model.value,
+                                  "onUpdate:modelValue": (v: string) => (model.value = v),
+                                  ariaLabel: "By",
+                                  "data-witness": "group",
+                              }),
+                          ]
+                        : [],
+                ),
+                h("div", { style: "block-size:120vh" }),
+            ]);
+    });
+
+// P3-dock-2/-3/-9, P3-filters-24: the chrome plate register on a dock (with its border
+// progress), a popover and a select, over the data field; a Command input for the
+// coarse floor.
+scenes["dp3-chrome"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const pop = await import("../../src/components/popover");
+    const sel = await import("../../src/components/select");
+    const cmd = await import("../../src/components/command");
+    return defineComponent(() => {
+        const section = ref("i");
+        const progress = ref(Number(params.get("progress") ?? "0.5"));
+        w.__progress = (v: number) => (progress.value = v);
+        return () =>
+            h("div", [
+                dataField(),
+                h("div", { style: "position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:3" }, [
+                    h(GlassDock, { collapse: false, borderProgress: progress.value, "data-witness": "dock" }, () =>
+                        Array.from({ length: 4 }, (_, i) =>
+                            h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
+                        ),
+                    ),
+                ]),
+                h("div", { style: "position:fixed;top:24px;left:24px;z-index:2;display:grid;gap:12px;inline-size:277px" }, [
+                    h(sel.Select, { modelValue: section.value, "onUpdate:modelValue": (v: string) => (section.value = v) }, () => [
+                        h(sel.SelectTrigger, { "aria-label": "Section", "data-witness": "pager" }, () => h(sel.SelectValue)),
+                        h(sel.SelectContent, { "data-witness": "menu" }, () => [
+                            h(sel.SelectItem, { value: "i" }, () => "I. Bandwidth"),
+                            h(sel.SelectItem, { value: "v" }, () => "V. Contract expiration"),
+                        ]),
+                    ]),
+                    h(cmd.Command, { "data-witness": "command" }, () => [
+                        h(cmd.CommandInput, { placeholder: "Search by name", "data-witness": "finder" }),
+                    ]),
+                ]),
+                h("div", { style: "position:fixed;top:24px;left:620px;z-index:2" }, [
+                    h(pop.Popover, { open: params.get("popover") !== "0" }, () => [
+                        h(pop.PopoverTrigger, () => "Options"),
+                        h(pop.PopoverContent, { "data-witness": "options" }, () => h("div", "Colour by Awarded")),
+                    ]),
+                ]),
+            ]);
+    });
+};
+
+// P3-dock-1/-8/-13, P3-motion-16: the filter sheet, opened on demand so its opening
+// frames can be counted; `full=1` seats a right detented sheet at the full rung.
+scenes["dp3-sheet"] = async () => {
+    const { Dialog, DialogTitle, DialogDescription } = await import("../../src/components/dialog");
+    const { SheetContent } = await import("../../src/components/sheet");
+    const side = (params.get("side") ?? "right") as "right" | "bottom";
+    return defineComponent(() => {
+        const open = ref(false);
+        w.__open = (v: boolean) => (open.value = v);
+        return () =>
+            h("div", [
+                dataField(),
+                h(Dialog, { open: open.value, modal: false, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                    h(SheetContent, { side, detents: [0.3, 1], detent: 1, "data-witness": "sheet", style: params.get("full") ? undefined : "max-inline-size:26rem" }, () => [
+                        h(DialogTitle, () => "Filters"),
+                        h(DialogDescription, { class: "sr-only" }, () => "Filter the view."),
+                        h("p", { style: "padding:16px" }, "NSLP · Contracted speed"),
+                    ]),
+                ]),
+            ]);
+    });
+};
+
 const make = scenes[scene];
 if (!make) throw new Error(`unknown scene "${scene}"`);
 createApp(await make()).mount("#app");

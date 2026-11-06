@@ -65,7 +65,10 @@
        per-rung cost fence belongs to the CALM ladder that sets the base radius, not
        to a decoration that adds a fixed boost to whatever that ladder decided.) */
     --glass-blur-deep-boost:     3px;
-    --glass-saturate-deep: 1.8; /* Richer than the calm floating tier. */
+    /* Bounded to the calm band (design pass 3, P3-dock-10): at 1.8 an engaged deep
+       tier pushed the data behind it to ~1.7x chroma. Depth now reads as blur, not
+       colour. */
+    --glass-saturate-deep: 1.1;
 
     /* ── The deep LERP is COMPUTED AT THE CONSUMING `.glass-deep` ELEMENT, not here
        (freeze-fix) ────────────────────────────────────────

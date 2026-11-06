@@ -124,6 +124,12 @@ export interface DockProps {
         | (() => HTMLCanvasElement | null)
         | string
         | null;
+    /**
+     * Scroll (or any) progress in [0, 1], stroked as a hairline on the dock's own
+     * border, edge to edge, following its radius (`ScrollProgressRim` in its perimeter
+     * form). Unset, no progress is drawn. The ink is `--scroll-progress-rim-ink`.
+     */
+    borderProgress?: number | null;
     // Splitting and item reordering are consumer composition concerns, not Dock props.
 }
 

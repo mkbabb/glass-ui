@@ -176,7 +176,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
      * R-FIGDOCK §3 G-1..G-3): `expandOn`, `anchor`, `collapsedLabel`, each defaulting to
      * the behaviour the six already had. The set is named, so a tenth member still fails.
      */
-    it("DockProps is the six GF-DOCK members plus the three figure-dock members", () => {
+    // Design pass 3 (P3-dock-3) adds `borderProgress`: progress is the dock's own border.
+    it("DockProps is the six GF-DOCK members, the three figure-dock members and borderProgress", () => {
         const props = interfaceMembers(`${DOCK}/composables/useDockShellProps.ts`, "DockProps");
         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
             [
@@ -189,6 +190,7 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 "expandOn",
                 "anchor",
                 "collapsedLabel",
+                "borderProgress",
             ].sort(),
         );
     });
