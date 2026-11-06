@@ -6,6 +6,7 @@ import {
     onMounted,
     ref,
     useAttrs,
+    useId,
     useTemplateRef,
     watch,
 } from "vue";
@@ -241,6 +242,27 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
     return { ...(motionAxis.hostStyle.value ?? {}), zIndex: "var(--z-overlay)" };
 });
 
+/* EACH END IS NAMED (design pass 3, P3-filters-13). reka names an unlabelled range's
+   thumbs "Minimum" and "Maximum", and a labelled one's both after the group, so a
+   drawer with two range sliders read "Minimum" twice and a screen reader could not say
+   which control, or which end, it was on. A range's thumbs take the group's own name
+   plus the end: "Funding years, from" and "Funding years, to". A group named by
+   `aria-labelledby` is composed by reference, so the visible label stays the one
+   source; one named by `aria-label` is composed as a string. A single thumb takes the
+   group's name as given. */
+const endId = useId();
+function thumbLabel(index: number): string | undefined {
+    const label = attrs["aria-label"] as string | undefined;
+    if (label == null) return undefined;
+    if (!isRange.value) return label;
+    return `${label}, ${index === 0 ? "from" : "to"}`;
+}
+function thumbLabelledBy(index: number): string | undefined {
+    const by = attrs["aria-labelledby"] as string | undefined;
+    if (by == null) return undefined;
+    return isRange.value ? `${by} ${endId}-${index}` : by;
+}
+
 /* The never-nameless floor's DX signal. reka's SliderThumbImpl names the thumb
    `$attrs['aria-label'] || getLabel(index, count)`, and getLabel returns UNDEFINED for
    a single-thumb slider. So a bare single-thumb <Slider> with no `aria-label` yields a
@@ -322,6 +344,13 @@ onMounted(() => {
                 <span class="glass-loupe-mark"></span>
             </span>
         </Teleport>
+        <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
+             group's own label (hidden nodes still name: accname computes from the text of
+             a referenced node whether or not it renders). -->
+        <template v-if="isRange && $attrs['aria-labelledby']">
+            <span :id="`${endId}-0`" hidden>from</span>
+            <span :id="`${endId}-1`" hidden>to</span>
+        </template>
         <SliderTrack class="slider-track track-well">
             <span
                 v-if="marks.length"
@@ -375,8 +404,8 @@ onMounted(() => {
         <SliderThumb
             v-for="(value, key) in values"
             :key="key"
-            :aria-label="($attrs['aria-label'] as string) ?? undefined"
-            :aria-labelledby="($attrs['aria-labelledby'] as string) ?? undefined"
+            :aria-label="thumbLabel(key)"
+            :aria-labelledby="thumbLabelledBy(key)"
             :aria-describedby="($attrs['aria-describedby'] as string) ?? undefined"
             :aria-errormessage="($attrs['aria-errormessage'] as string) ?? undefined"
             :aria-invalid="props.invalid || undefined"
