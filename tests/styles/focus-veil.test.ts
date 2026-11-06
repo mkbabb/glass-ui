@@ -195,12 +195,12 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", 
     it("the Dialog BINDS the shared class instead of re-spelling the recipe", () => {
         // The private FORM-2 recipe is gone from the component tree entirely — and so is
         // the `placement.css` that once held it, since W-DIALOG split the side surface
-        // into its own component. What survives there is FORM 1, the sheet's per-edge
-        // graded EDGE, which is a plate-local material and not a veil.
+        // into its own component. FORM 1, the sheet's graded edge, went with design
+        // pass 3 (P3-dock-1): the working sheet is paper and samples nothing.
         const sheet = stripComments(read("src/components/sheet/styles.css"));
         expect(sheet).not.toContain("mask-composite: intersect");
         expect(sheet).not.toContain("--glass-halo-");
-        expect(sheet).toContain("backdrop-filter: var(--glass-blur-overlay)");
+        expect(sheet).not.toContain("glass-graded-halo");
 
         const overlay = read("src/components/dialog/ModalOverlay.vue");
         expect(overlay).toContain("glass-focus-veil");

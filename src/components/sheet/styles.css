@@ -316,155 +316,44 @@
         }
     }
 
-    /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
+    /* ── THE WORKING SHEET IS PAPER ───────────────────────────────────────────────────
      *
-     * One overlay-rung backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
-     * edge to full depth 120px inward: the near-sharp crown → deep-frost field without
-     * animating a blur radius. Ordinary blur() + mask-image, so no url() filter, no parallel
-     * clock. Opaque and veil sheets keep their own material and render no band.
+     * A sheet carries forms and lists, and text behind a form must never read as text. Design
+     * pass 3 (P3-dock-1) measured the last of the owner's "far too much blur" here, not in the
+     * dock: the plate was 94% `--card` over an overlay-rung frost sampled beside it (the
+     * graded halo), so the hero's "50 Gbps" smeared through directly behind the filter chips.
+     * The plate is now plain `--card` and nothing samples beside it: with an opaque plate the
+     * sampler painted nothing a reader could see and cost a viewport-wide backdrop filter,
+     * which stayed mounted after the sheet closed (P3-dock-8). No translucent sheet remains, so
+     * the sampler is retired rather than kept for a case with no consumer.
      *
-     * WHY IT IS NOT A CHILD OF THE PLATE, AND THE FIGURE THAT SAYS SO. As a child this
-     * sampler's `backdrop-filter` landed NOTHING and what painted was a masked gradient tint
-     * wearing the computed style of frost. The cause is the plate's OWN material: the glass
-     * recipe carries a `plus-lighter` specular pseudo and a `soft-light` grain pseudo, and a
-     * descendant with a blend mode makes its parent an ISOLATED GROUP — a backdrop root — so
-     * a child samples the plate it sits on and can never reach the page. Measured as the 24px
-     * bin of each row's luminance over a 24px-period field behind the sheet (1440×900, dark,
-     * live-behind rung 1), amplitude at the edge → at the ramp's 120px full depth:
-     *
-     *     bare field, no sheet                          162.45
-     *     plate, no sampler                             120.41
-     *     sampler AS A CHILD                86.64 →  81.55   FLAT — the disease
-     *     …plate's blend pseudos normalised   0.16 →   0.14   the cause, isolated
-     *     sampler AS A SIBLING               79.57 →   0.00   the ramp, in paint
-     *
-     * `contain: none`, `isolation: auto` and `z-index: 0` were each released and each changed
-     * nothing: the isolation is the plate's own and no child escapes it. Putting the filter on
-     * the ROOT works, but a mask on the root masks the CONTENT with it and an ungraded frost is
-     * a different material. So the sampler is the surface's SIBLING and takes the surface's own
-     * box by anchor positioning — one box law for both arms and all four sides, tracking the
-     * plate at every rung and through the slide, with no second size law to keep in step and no
-     * geometry read in JS. The surface stays a non-sampler, as its own comment always claimed. */
-    :where([data-slot="sheet-content"]) {
-        anchor-name: --glass-sheet-edge;
-    }
-
-    /* THE WORKING PANEL READS AS PAPER WITH A HINT OF GLASS (U design pass 1,
-       P1-filters-22). Two defects met here. The `:where()` spelling (0,0,0) lost to the
-       `.glass-floating` class on the same element (0,1,0, same layer), so the plate
-       sampled at the floating rung ON TOP of the halo — two samplers, the hero smeared
-       through a 22–26% ink. The rule now outranks the material class (0,2,0) so the
-       plate is the non-sampler it always claimed to be, and its body is mostly `--card`
-       (`--glass-sheet-paper`) over the rung's ink: what bleeds through is the halo's
-       overlay-rung frost, at about a third strength. Under reduced transparency the
-       veil is `--card`, so the mix is solid `--card` unchanged. */
+     * The rule outranks the material class on the same element (0,2,0 against
+     * `.glass-floating`'s 0,1,0, same layer); a `:where()` spelling lost to it once. And the
+     * background is ONE value that no per-frame writer feeds, so the material's colour
+     * transition has nothing to restart while the sheet opens (P3-motion-16). Under reduced
+     * transparency it is the same `--card`. */
     [data-slot="sheet-content"][data-surface="glass"] {
         backdrop-filter: none;
-        background: color-mix(in srgb, var(--card) var(--glass-sheet-paper), var(--glass-veil));
+        background: var(--card);
     }
 
-    :where([data-slot="glass-graded-halo"]) {
-        position: fixed;
-        position-anchor: --glass-sheet-edge;
-        top: anchor(top);
-        right: anchor(right);
-        bottom: anchor(bottom);
-        left: anchor(left);
-        /* one rung under the surface it grades, so the plate is never sampled through it */
-        z-index: calc(var(--z-modal) - 1);
+    /* ── THE BARE REGISTER (`bare`) ─────────────────────────────────────────────────────
+     *
+     * A detented sheet resting at a door rung shows its content and no plate: the surface
+     * paints nothing and is click-through, and a control inside it opts back in to the
+     * pointer. The plate's specular and grain pseudos go with it, or they print a faint
+     * full-height edge down an otherwise invisible lens. (Atlas's filter continuum rests
+     * this way; it used to zero the material from outside.) */
+    [data-slot="sheet-content"][data-surface][data-bare] {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
         pointer-events: none;
-        background: linear-gradient(
-            var(--sheet-edge-direction),
-            color-mix(in oklab, var(--glass-plate-overlay) 10%, transparent) 0,
-            color-mix(in oklab, var(--glass-plate-overlay) 16%, transparent) 40px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 120px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 100%
-        );
-        /* The overlay rung (its ink pairs with it), never an off-ladder literal, so a
-           root retune reaches it. Seen through the paper plate, it reads as a frost. */
-        backdrop-filter: var(--glass-blur-overlay);
-        mask-image: linear-gradient(
-            var(--sheet-edge-direction),
-            rgb(0 0 0 / 0.325) 0,
-            rgb(0 0 0 / 0.45) 40px,
-            black 120px,
-            black 100%
-        );
     }
-
-    /* The live-behind band, one rung under the surface — which is itself one under the dock. */
-    :where([data-slot="glass-graded-halo"][data-modal="false"]) {
-        z-index: calc(var(--z-dock) - 2);
-    }
-
-    /* The ramp's axis and the plate's own two inner corners, per edge. The radii are the
-     * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
-     * a second set that could diverge from it under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-side="top"]) {
-        --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
-        --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="left"]) {
-        --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="right"]) {
-        --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
-    }
-
-    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
-     *
-     * A backdrop sample is re-derived whenever the box it is taken over changes, and on this
-     * arm that box IS the rung, so a drag re-filters a region of a new size on every frame of
-     * the gesture and the sample's own gradient and mask re-raster with it. Pinning the box to
-     * the VIEWPORT-FACING edge — the one the ramp is anchored at — and giving it the largest
-     * extent it can ever need holds the SIZE constant across the whole rung range.
-     *
-     * THE BOX STILL TRANSLATES, and the record carries that cost rather than claiming an
-     * invariance it does not have: the pinned edge tracks the sheet, so the box moves ~810px
-     * across the rung range even though it never changes size. A screen-fixed sampler with the
-     * reveal on the mask channel alone would hold both, and it is not free either — it re-rasters
-     * a viewport-scale mask instead. What is banked here is the size, measured.
-     *
-     * The painted ramp is unchanged at every rung: the stops are absolute pixels measured from
-     * that same edge, and the trailing `100%` stop resolves at or beyond the 120px full-depth
-     * stop either way, so the mask is the identical function of distance-from-edge over the
-     * visible interval. The surplus always runs AWAY from the viewport, off-screen behind the
-     * anchored edge, where the viewport itself cuts it.
-     *
-     * PHYSICAL, per this file's lines 24-26: the side names, the ramp directions and the
-     * placements are all physical, and releasing a LOGICAL inset among them anchored the ramp
-     * ±865px off its own edge under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
-        height: 100dvh;
-        bottom: auto;
-    }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
-        height: 100dvh;
-        top: auto;
-    }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
-        width: 100dvw;
-        left: auto;
-    }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
-        width: 100dvw;
-        right: auto;
-    }
-
-    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-        :where([data-slot="glass-graded-halo"]) {
-            display: none;
-        }
+    [data-slot="sheet-content"][data-surface][data-bare]::before,
+    [data-slot="sheet-content"][data-surface][data-bare]::after {
+        display: none;
     }
 
     /* Top/bottom sheets span the full width and anchor to their edge. */
@@ -571,22 +460,59 @@
     :where([data-slot="sheet-content"]) {
         padding-inline: var(--space-family);
         padding-block: var(--space-family);
+        --sheet-room-radius: var(--radius-3xl);
     }
 
-    :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+    /* A CORNER NEVER OUTGROWS THE GAP IT FACES (design pass 3, P3-dock-13). A detented
+     * sheet's inner edge sits `(1 − t)` of the viewport from the far edge, and at the full
+     * rung it meets it: a phone filter sheet at 390×844 kept 24px corners against the
+     * screen edge and the page showed through in both slivers. The room corner is the
+     * lesser of the room radius and that gap, so it squares off exactly as the sheet
+     * seats flush, and rounds again as it leaves. `--detent-t` is declared on this same
+     * element, so the custom property resolves it here. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="left"],
+        [data-slot="sheet-content"][data-detents][data-side="right"]
+    ) {
+        --sheet-room-radius: min(
+            var(--radius-3xl),
+            (1 - clamp(0, var(--detent-t), 1)) * 100dvw
+        );
     }
-    :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="top"],
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
+    ) {
+        --sheet-room-radius: min(
+            var(--radius-3xl),
+            (1 - clamp(0, var(--detent-t), 1)) * 100dvh
+        );
     }
-    :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+
+    /* THE CORNER TABLE OUTRANKS THE MATERIAL. `.glass-floating` (0,1,0, same layer) paints
+     * `border-radius: var(--radius-ctx)` on all four corners, and the sheet publishes
+     * `--radius-ctx` as the room radius for its nested cards — so the `:where()` table here
+     * (0,0,0) never landed, and every sheet rounded its ANCHORED corners too (design pass 3,
+     * P3-dock-13: 24px corners against the phone's screen edge). The table is (0,2,0): the
+     * anchored corners are square, the inner ones take the room corner. A consumer utility
+     * still wins by layer. */
+    [data-slot="sheet-content"][data-side] {
+        border-radius: 0;
     }
-    :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
+    [data-slot="sheet-content"][data-side="top"] {
+        border-end-start-radius: var(--sheet-room-radius);
+        border-end-end-radius: var(--sheet-room-radius);
+    }
+    [data-slot="sheet-content"][data-side="bottom"] {
+        border-start-start-radius: var(--sheet-room-radius);
+        border-start-end-radius: var(--sheet-room-radius);
+    }
+    [data-slot="sheet-content"][data-side="left"] {
+        border-start-end-radius: var(--sheet-room-radius);
+        border-end-end-radius: var(--sheet-room-radius);
+    }
+    [data-slot="sheet-content"][data-side="right"] {
+        border-start-start-radius: var(--sheet-room-radius);
+        border-end-start-radius: var(--sheet-room-radius);
     }
 }

@@ -51,9 +51,9 @@
        neither is a plate boundary: `.menu__trigger:focus-visible`
        ~~paints the focus ring's `box-shadow`~~ — [2026-08-28 · BK π-CURE · R3] paints
        the focus ring's `outline`; the shadow form was the third site of the
-       one-property collision and is struck at the rule itself — and #81's `[data-slot=
-       "select-content"]` block carries its own `--ink-edge` border plus the
-       cartoon under-stamp.
+       one-property collision and is struck at the rule itself. #81's `[data-slot=
+       "select-content"]` block carried its own `--ink-edge` border and a cartoon
+       under-stamp until design pass 3 folded it onto the register too.
 
        RADIUS THROUGH THE RELAY, not over it. The rung paints
        `border-radius: var(--radius-ctx)`, so the register sets `--radius-ctx`
@@ -275,8 +275,8 @@
     }
 
     /* ── The listbox plate ──────────────────────────────────────────────────
-       The overlay rung's veil with the capsule's warm floor over it — two flat
-       layers, both reading the ONE recipe. There is no adaptive-tint layer and no
+       The chrome plate register over the overlay rung's veil. There is no
+       adaptive-tint layer and no
        `--select-plate-alpha` solidity knob: the veil already carries the earned
        darken, and a second layer pushing the same plate the same way is the
        double-writer the material law forbids. A menu that needs more body needs a
@@ -295,35 +295,11 @@
         --overlay-option-radius: calc(
             var(--radius-card) - var(--overlay-viewport-inset)
         );
-        background-image: linear-gradient(
-            color-mix(
-                in oklab,
-                oklch(0.9 0.05 75 / 0),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
-            ),
-            color-mix(
-                in oklab,
-                oklch(0.9 0.05 75 / 0),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
-            )
-        );
-
-        /* THE BOUNDARY IS ONE INK, and it is the library's own figure for the edge
-           of a floating plate: `--ink-edge` (0.16, color-radius.css §ink — the
-           rung where a drop shadow sits outside the boundary). The rung's generic
-           accent border is overridden here rather than composed beside, so exactly
-           one declaration decides what this edge looks like. */
-        border: 1px solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--ink-edge) * 100%),
-                transparent
-            );
-
-        /* The static cartoon under-stamp beneath the floating stack. */
-        box-shadow:
-            var(--glass-material-rim), var(--glass-under-shadow-vivid),
-            var(--glass-shadow-floating), var(--shadow-cartoon-lg);
+        /* NO EDGE OR FLOOR OF ITS OWN (design pass 3, P3-dock-2). The listbox used to
+           re-author a warm floor image, a 0.16 ink border and a four-layer shadow over
+           its rung, so a section menu dropped from a paper pager read as a different,
+           heavier material. It reads the chrome plate register its rung carries, as
+           the popover and the menu do. */
 
         /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
            measured below or above the trigger, less the 16px collision padding it
@@ -331,6 +307,12 @@
            room shows whole. The plate clips; the viewport inside is the only scroll
            owner, which is what keeps reka's active-option scrolling correct. */
         max-inline-size: min(22rem, 100vw - 2rem);
+        /* NEVER NARROWER THAN ITS TRIGGER (design pass 3, P3-dock-9). A section menu
+           dropped from a 277px pager opened 205px wide, so its longest row ran to the
+           plate's edge. Reka publishes the trigger's width on every popper node; the
+           plate reads it here (precompiled, as the bound above is) and the rows keep
+           the 4px inset plus their own 8px, 12px to the edge. */
+        min-inline-size: max(var(--overlay-min-width), var(--reka-select-trigger-width, 0px));
         max-block-size: var(--reka-select-content-available-height, 100dvh);
         overflow: hidden;
 

@@ -1,7 +1,8 @@
 /* glass/grasp.css
    The GRASP register — the material's answer to the hand.
 
-   A held surface opens: it dilates 1.625× in thickness and sheds 40% of its ink, so
+   A held surface opens: it dilates `--glass-grasp-dilation` (1.25×) in thickness and
+   sheds 40% of its ink, so
    the world behind it comes FORWARD while the finger is down. That is the whole
    behaviour. It is a MATERIAL register — no light response, no scale writer (the
    press ladder owns scale), no colour event.
@@ -11,7 +12,7 @@
    `keepOpen("grasp")` → the dock's `graspHeld`; the slider's own returned edge). It is
    NOT the dock's posture count: an armed search field or an open popover holds the
    dock OPEN, which is a state, and a register that answered it would sit at 0.6× ink
-   and 1.625× blur for minutes at a time with nobody touching anything. Direct
+   and the dilated blur for minutes at a time with nobody touching anything. Direct
    manipulation or nothing.
 
    THE OPT-IN IS THE CARRIERS, NOT A CLASS LIST. A consumer mounts the two filter-only
@@ -64,12 +65,13 @@
    transform channel only and so never touches the ink clock: behaviorally correct for
    engage, stated here so the census of unlayered outranking shorthands is two, not one.
 
-   THE CONSTANTS ARE DERIVED, NOT PINNED. The calibration was measured on a 16px host
-   at 26px held, so the ratio is 26/16 = 1.625 and the ink ratio is 0.6 — and every
-   rung uses THOSE, not the measured pixels. A pinned 26px over a 20px or 22px chrome
-   host peaks at 1.262×/1.31× the held radius mid-release, past the 1.25× bound. At the
-   ratio, the mid-release quadrature peak is √(1 + 1.625²)/1.625 = 1.174 — CONSTANT at
-   every rung, so the breach is unconstructible rather than merely absent.
+   THE CONSTANTS ARE DERIVED, NOT PINNED. The held radius is the host's resting radius
+   times `--glass-grasp-dilation` and the ink ratio is 0.6, so every rung scales the
+   same way and no pinned pixel radius can outgrow a smaller host. The dilation is
+   bounded to the calm band at 1.25× (design pass 3, P3-dock-10; the measured 26/16 =
+   1.625 it replaced was a 13px held frost over a 6px chrome rung). Mid-release the two
+   carriers compose in quadrature, peaking at √(1 + 1.25²) = 1.60× the RESTING radius,
+   down from 1.91× at the old ratio.
 
    A partial of the glass.css cascade; @import-ed AFTER rim.css, its own
    @layer components. */
@@ -167,7 +169,8 @@
     .glass-grasp-carrier[data-grasp="grasp"] {
         backdrop-filter: blur(
                 calc(
-                    var(--glass-grasp-radius, var(--glass-blur-resting-radius)) * 1.625 *
+                    var(--glass-grasp-radius, var(--glass-blur-resting-radius)) *
+                        var(--glass-grasp-dilation) *
                         var(--glass-level)
                 )
             )
@@ -183,8 +186,8 @@
        Order matters and is the whole mechanism. On the release frame the REST carrier
        goes to opacity 1 (same frame, no transition), and only then does the GRASP
        carrier fade out. Mid-fade the two filters compose in quadrature, peaking at
-       √(1 + 1.625²)/1.625 = 1.174× the grasp radius and decaying monotonically to the
-       rung — under the 1.25× bound at every rung, by the arithmetic above.
+       √(1 + 1.25²) = 1.60× the resting radius and decaying monotonically to the rung,
+       by the arithmetic above.
 
        The clock is the EFFECTS register's own: `--ease-standard` over the dock
        spring's settle. (The prototype measured 177.9ms; that is recorded as what it
