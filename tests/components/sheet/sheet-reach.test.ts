@@ -168,6 +168,19 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         expect(gutter, "the header must reserve the ✕'s target").toMatch(
             /padding-inline-end:\s*calc\(var\(--touch-target\)\s*\+\s*var\(--space-atom\)\)/,
         );
+        // Design pass 4 (P4-crit-22): a detented SIDE sheet renders no grip, so its ✕
+        // reaches the header. The gutter keys on the grip's absence, not on detents.
+        const gutterSelectors: string[] = [];
+        rulesWhere(css, (selector) => {
+            if (
+                selector.includes(':has([data-slot="dialog-close"])') &&
+                selector.includes('[data-slot="dialog-header"]')
+            )
+                gutterSelectors.push(selector);
+            return false;
+        });
+        expect(gutterSelectors.join("\n")).toMatch(/:not\(:has\(> \[data-slot="sheet-detent-handle"\]\)\)/);
+        expect(gutterSelectors.join("\n")).not.toMatch(/:not\(\[data-detents\]\)/);
     });
 
     // THE ROOT IS TWO ROWS, and that is the whole of P1's cause. The region used to take

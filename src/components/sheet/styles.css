@@ -235,11 +235,16 @@
      * to the host that renders the button and the sheet is a different host — and here the
      * header is a GRANDCHILD, since the region owns the flow.
      *
-     * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
-     * button that is not there is dead inline space. On a detented sheet the ✕ shares its
-     * row with the 44px grip handle above the region, so it never reaches the header at all;
-     * reserving 52px there would be dead space on every rung. */
-    :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
+     * SCOPED OFF THE GRIP, by the plate's own law that a gutter reserved against a
+     * button that is not there is dead inline space. Where a grip renders (a detented
+     * top or bottom sheet) the ✕ shares its row with the 44px grip above the region, so
+     * it never reaches the header. A detented SIDE sheet has had no grip since design
+     * pass 2 (P2-dock-11), and this rule still keyed on `[data-detents]`, so the ✕ sat
+     * over the header with no gutter and a consumer had to push its title a whole
+     * touch target down, onto a second row under a lone ✕ (design pass 4, P4-crit-22).
+     * The predicate is now the grip itself: no grip, the header and the ✕ share one
+     * row. */
+    :where([data-slot="sheet-content"]:not(:has(> [data-slot="sheet-detent-handle"])):has([data-slot="dialog-close"]))
         :where([data-slot="dialog-header"]) {
         /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
          * gutter must clear the 44px ✕ at every viewport, and the space series transposes
