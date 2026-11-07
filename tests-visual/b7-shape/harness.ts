@@ -563,6 +563,95 @@ scenes["dp3-sheet"] = async () => {
     });
 };
 
+// ── Design pass 4 (glass lane) witnesses ─────────────────────────────────────────
+// P4-filters-10 / P3-crit-14 / P3-crit-13: two range filters on a card, one at its
+// bounds and one narrowed, under a segmented period strip.
+scenes["dp4-filters"] = async () => {
+    const { Slider } = await import("../../src/components/slider");
+    return defineComponent(() => {
+        const bounds = ref([50, 161000]);
+        const narrowed = ref([2000, 90000]);
+        const period = ref("one");
+        return () =>
+            h("div", { style: "padding:24px;max-inline-size:390px" }, [
+                h("div", { style: "display:grid;gap:20px;padding:16px;border-radius:24px;background:var(--card)" }, [
+                    h(SegmentedTabs, {
+                        options: [
+                            { label: "One year", value: "one" },
+                            { label: "All years", value: "all" },
+                            { label: "Compare", value: "compare" },
+                        ],
+                        modelValue: period.value,
+                        "onUpdate:modelValue": (v: string) => (period.value = v),
+                        ariaLabel: "Period",
+                        size: "sm",
+                        "data-witness": "tabs",
+                    }),
+                    h("label", { style: "font:600 13px system-ui", id: "enroll" }, "Enrollment (ADM)"),
+                    h(Slider, {
+                        modelValue: bounds.value,
+                        min: 50,
+                        max: 161000,
+                        step: 50,
+                        "aria-labelledby": "enroll",
+                        "data-witness": "bounds",
+                        "onUpdate:modelValue": (v: number[] | undefined) => v && (bounds.value = v),
+                    }),
+                    h("label", { style: "font:600 13px system-ui", id: "cost" }, "Line total cost"),
+                    h(Slider, {
+                        modelValue: narrowed.value,
+                        min: 0,
+                        max: 120000,
+                        step: 1000,
+                        "aria-labelledby": "cost",
+                        "data-witness": "narrowed",
+                        "onUpdate:modelValue": (v: number[] | undefined) => v && (narrowed.value = v),
+                    }),
+                ]),
+            ]);
+    });
+};
+
+// P4-dock-5 / P4-dock-8: a cockpit pill dock open and a two-cell collapsed bar over a
+// PLAIN page ground, so the band just outside the plate can be read against it.
+scenes["dp4-dock"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    return defineComponent(() => () =>
+        h("div", { style: "min-block-size:100vh;background:var(--background);padding:120px 80px;display:grid;gap:120px;justify-items:start;align-items:start;align-content:start" }, [
+            h(GlassDock, { collapse: false, shape: "pill", "data-preset": "cockpit", "data-witness": "dock" }, () =>
+                ["Options", "Download", "Enlarge", "Close"].map((label) =>
+                    h(DockControl, { "aria-label": label }, () => label[0]),
+                ),
+            ),
+            h(GlassDock, { collapse: "closed", shape: "pill", "data-preset": "cockpit", "data-witness": "bar" }, {
+                persistent: () => h(DockControl, { "aria-label": "Table view" }, () => "T"),
+                collapsed: () => h("span", { "aria-hidden": "true" }, "⋯"),
+                default: () => [h(DockControl, { "aria-label": "Close" }, () => "×")],
+            }),
+        ]),
+    );
+};
+
+// P4-crit-22: a detented right sheet whose title sits in a DialogHeader beside the ✕.
+scenes["dp4-sheet"] = async () => {
+    const { Dialog, DialogTitle, DialogDescription, DialogHeader } = await import("../../src/components/dialog");
+    const { SheetContent } = await import("../../src/components/sheet");
+    return defineComponent(() => {
+        const open = ref(true);
+        return () =>
+            h(Dialog, { open: open.value, modal: false, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                h(SheetContent, { side: "right", detents: [0.3, 1], detent: 1, "data-witness": "sheet", style: "max-inline-size:26rem" }, () => [
+                    h(DialogHeader, { "data-witness": "header" }, () => [
+                        h(DialogTitle, { "data-witness": "title" }, () => "Filters for the school connectivity view"),
+                    ]),
+                    h(DialogDescription, { class: "sr-only" }, () => "Filter the view."),
+                    h("p", { style: "padding:16px" }, "Enrollment (ADM)"),
+                ]),
+            ]);
+    });
+};
+
 const make = scenes[scene];
 if (!make) throw new Error(`unknown scene "${scene}"`);
 createApp(await make()).mount("#app");
