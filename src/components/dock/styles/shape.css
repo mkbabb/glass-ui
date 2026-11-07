@@ -68,6 +68,19 @@
         border-radius: var(--radius-dock);
     }
 
+    /* THE PILL IS A STADIUM (design pass 4, P4-dock-5). `--radius-pill` is a 16px corner
+       — a stadium only on a box up to 32px tall — and the horizontal dock is a 52px
+       single-line control, so `shape="pill"` drew a rounded rectangle whose round ✕
+       fill nearly touched the plate's end. The rounding law gives a single-line control
+       r = size / 2, and the dock's size is its own geometry: one layer plus its block
+       pad on each side. Declared on the box, so the cut cap's rest (run.css), the
+       two-cell collapsed bar (morph.css) and the plate all read the same stadium. A
+       taller horizontal box (a wrapped layer) keeps that corner and does not balloon.
+       The vertical dock is not single-line and keeps its own corner (shell.css). */
+    .glass-dock:not(.vertical) {
+        --radius-dock: calc(var(--dock-layer-height) / 2 + var(--dock-padding-block));
+    }
+
     /* [2026-08-25 · BK #47 W5 CUT] ~~THE ARBITRARY SILHOUETTE — the OPT-IN `clip-path`
        lerp (A1): `--dock-shape-clip` resolved from a `--dock-shape-clip-from`/
        `--dock-shape-clip-to` pair, with `[data-morphing]` and

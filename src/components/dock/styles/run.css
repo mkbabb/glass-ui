@@ -503,38 +503,47 @@
        silhouette around the cut. On the box, the plate takes the cut by its own
        `border-radius: inherit` (dock.css) and the rim and shadow follow it: one radius
        authority. `timeline-scope` on this same box reaches its own animation. */
-    .glass-dock {
-        --dock-cap-ease: linear;
-        animation:
-            gl-dock-cap-inline-start var(--dock-cap-ease) both,
-            gl-dock-cap-inline-end var(--dock-cap-ease) both;
-        animation-timeline: --dock-run, --dock-run;
-        animation-range:
-            0 var(--dock-pitch),
-            calc(100% - var(--dock-pitch)) 100%;
-        animation-direction: normal, reverse;
-    }
-
-    .glass-dock.vertical {
-        animation:
-            gl-dock-cap-block-start var(--dock-cap-ease) both,
-            gl-dock-cap-block-end var(--dock-cap-ease) both;
-        animation-timeline: --dock-run, --dock-run;
-        animation-range:
-            0 var(--dock-pitch),
-            calc(100% - var(--dock-pitch)) 100%;
-        animation-direction: normal, reverse;
-    }
-
-    /* REDUCED MOTION: THE CAP SNAPS, IT DOES NOT SCRUB (U design pass 1, P1-motion-14).
-       The scrub deforms the plate's corners continuously with scroll, which is spatial
-       motion, and it ran under `reduce`. Under `reduce` the same timeline drives a
-       one-step curve: `steps(1, jump-end)` holds the rest corner across the pitch and
-       lands the cut only when a whole pitch is hidden that way, so the "more that way"
-       cue survives as a discrete state with no tween. */
-    @media (prefers-reduced-motion: reduce) {
+    /* ONLY WHERE A SCROLL TIMELINE EXISTS (design pass 4, P4-dock-5). An engine without
+       `animation-timeline` drops that declaration and runs the two cap arms on the
+       document clock at zero duration, filled both ways: the leading arm holds its CUT
+       and the trailing one its rest, so a Firefox dock that hid nothing painted 4px
+       leading corners against stadium trailing ones. Gated on the literal feature, the
+       cap is absent there and the box keeps its one rest corner. The condition names the
+       very declaration the arms make. */
+    @supports (animation-timeline: --dock-run) {
         .glass-dock {
-            --dock-cap-ease: steps(1, jump-end);
+            --dock-cap-ease: linear;
+            animation:
+                gl-dock-cap-inline-start var(--dock-cap-ease) both,
+                gl-dock-cap-inline-end var(--dock-cap-ease) both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        .glass-dock.vertical {
+            animation:
+                gl-dock-cap-block-start var(--dock-cap-ease) both,
+                gl-dock-cap-block-end var(--dock-cap-ease) both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        /* REDUCED MOTION: THE CAP SNAPS, IT DOES NOT SCRUB (U design pass 1, P1-motion-14).
+           The scrub deforms the plate's corners continuously with scroll, which is spatial
+           motion, and it ran under `reduce`. Under `reduce` the same timeline drives a
+           one-step curve: `steps(1, jump-end)` holds the rest corner across the pitch and
+           lands the cut only when a whole pitch is hidden that way, so the "more that way"
+           cue survives as a discrete state with no tween. */
+        @media (prefers-reduced-motion: reduce) {
+            .glass-dock {
+                --dock-cap-ease: steps(1, jump-end);
+            }
         }
     }
 
