@@ -221,7 +221,10 @@ describe("Slider — range handles", () => {
         const rule = css.match(new RegExp(`${RANGE} \\.slider-thumb\\s*\\{([^}]*)\\}`))?.[1];
         expect(rule, "no range-thumb rule").toBeTruthy();
         expect(rule).toMatch(/opacity:\s*1/);
-        expect(rule).toMatch(/--slider-handle-size:\s*max\(1\.25rem/);
+        // Design pass 4: the handle size is declared once on the range root, so the
+        // root can reserve the same box the circle paints.
+        const root = css.match(new RegExp(`${RANGE}\\s*\\{([^}]*)\\}`))?.[1];
+        expect(root).toMatch(/--slider-handle-size:\s*max\(1\.25rem/);
         expect(rule).toMatch(/width:\s*var\(--slider-handle-size\)/);
         expect(rule).toMatch(/height:\s*var\(--slider-handle-size\)/);
         const edge = rule!.match(/border:[^;]*var\(--foreground\)\s*(\d+)%/);
@@ -248,5 +251,85 @@ describe("Slider — range handles", () => {
         const css = await sliderCss();
         const fill = css.match(/(?:^|\n)\.slider-range\s*\{([^}]*)\}/)?.[1];
         expect(fill).toMatch(/--liquid-fill-blur:\s*none/);
+    });
+});
+
+// Design pass 4 (P4-filters-10, P3-crit-14): an untouched range filter painted a 20px
+// saturated slab across its whole domain and read as active. The range is now a thin
+// rail with a quiet fill at its bounds, full ink only once narrowed, and circle handles.
+describe("Slider — the range register", () => {
+    const sliderCss = async () => {
+        const { readFileSync } = await import("node:fs");
+        return readFileSync("src/components/slider/styles.css", "utf8").replace(
+            /\/\*[\s\S]*?\*\//g,
+            "",
+        );
+    };
+    const RANGE = String.raw`\.glass-slider\[data-range\]`;
+    const NOT_SPECTRUM = String.raw`:not\(\[data-variant="spectrum"\]\)`;
+
+    it("marks a range narrowed only when an end moves in from its bound", async () => {
+        const atBounds = mount(Slider, {
+            props: { modelValue: [50, 161000], min: 50, max: 161000, "aria-label": "Enrollment" },
+        });
+        expect(atBounds.attributes("data-narrowed")).toBeUndefined();
+
+        await atBounds.setProps({ modelValue: [5000, 161000] });
+        expect(atBounds.attributes("data-narrowed")).toBe("true");
+
+        await atBounds.setProps({ modelValue: [50, 161000] });
+        expect(atBounds.attributes("data-narrowed")).toBeUndefined();
+
+        const upper = mount(Slider, {
+            props: { modelValue: [0, 80], min: 0, max: 100, "aria-label": "Window" },
+        });
+        expect(upper.attributes("data-narrowed")).toBe("true");
+
+        const single = mount(Slider, { props: { modelValue: [40], "aria-label": "Value" } });
+        expect(single.attributes("data-narrowed")).toBeUndefined();
+    });
+
+    it("narrows an uncontrolled range on its own update", async () => {
+        const wrapper = mount(Slider, {
+            props: { defaultValue: [0, 100], step: 10, "aria-label": "Window" },
+        });
+        await wrapper.vm.$nextTick();
+        expect(wrapper.attributes("data-narrowed")).toBeUndefined();
+        await wrapper.findAll('[role="slider"]')[0]!.trigger("keydown", { key: "ArrowRight" });
+        expect(wrapper.attributes("data-narrowed")).toBe("true");
+    });
+
+    it("draws the range on a rail of at most 6px", async () => {
+        const css = await sliderCss();
+        const root = css.match(new RegExp(`${RANGE}${NOT_SPECTRUM}\\s*\\{([^}]*)\\}`))?.[1];
+        const rail = root?.match(/--slider-rail-height:\s*([\d.]+)rem/)?.[1];
+        expect(Number(rail) * 16).toBeGreaterThanOrEqual(4);
+        expect(Number(rail) * 16).toBeLessThanOrEqual(6);
+        expect(root).toMatch(/--slider-track-height:\s*var\(--slider-rail-height\)/);
+    });
+
+    it("fills quiet at the bounds and with full ink only when narrowed", async () => {
+        const css = await sliderCss();
+        const quiet = css.match(
+            new RegExp(`${RANGE}${NOT_SPECTRUM} \\.slider-range\\s*\\{([^}]*)\\}`),
+        )?.[1];
+        const strength = quiet?.match(/--liquid-fill-strength:\s*var\(--slider-range-quiet,\s*(\d+)%\)/)?.[1];
+        expect(Number(strength)).toBeLessThanOrEqual(30);
+        expect(quiet).toMatch(/box-shadow:\s*none/);
+        const full = css.match(
+            new RegExp(`${RANGE}\\[data-narrowed\\]${NOT_SPECTRUM} \\.slider-range\\s*\\{([^}]*)\\}`),
+        )?.[1];
+        expect(full).toMatch(/--liquid-fill-strength:\s*100%/);
+        // A hover must not ink a range at its bounds.
+        expect(css).toMatch(/:not\(\[data-range\]\):hover \.slider-range/);
+    });
+
+    it("draws the handles as circles", async () => {
+        const css = await sliderCss();
+        const thumb = css.match(
+            new RegExp(`${RANGE}${NOT_SPECTRUM} \\.slider-thumb\\s*\\{([^}]*)\\}`),
+        )?.[1];
+        expect(thumb).toMatch(/border-radius:\s*var\(--radius-circle\)/);
+        expect(css).not.toMatch(new RegExp(`${RANGE}${NOT_SPECTRUM} \\.slider-thumb\\s*\\{[^}]*corner-shape`));
     });
 });

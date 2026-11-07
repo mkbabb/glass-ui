@@ -162,31 +162,51 @@
     transition: transform var(--spring-press-duration) var(--spring-press);
 }
 
-/* THE RANGE HANDLES (design pass 2, P2-filters-5). A two-ended scrubber has two
-   leading edges, and an invisible thumb leaves a solid bar the reader cannot read as a
-   range or grab at an end. The 7×20 paper notch this replaced read as neither: a 16%
-   edge vanished on the dark fill and the reader could not find where to grab. Each
-   thumb now paints a paper squircle of at least 20px (the md track's height, so on md
-   and lg it is inscribed; on sm it overhangs the 12px groove evenly, centred by the
-   root's flex axis) with an ink edge at 60% foreground — ≥3:1 against the paper sheet
-   and against the warm fill. The one-value scrubber keeps its invisible thumb. Keyboard
-   focus rings the track as on every scrubber AND the focused handle, since with two
-   thumbs the track alone cannot say which end moves. */
+/* THE RANGE REGISTER (design pass 4, P4-filters-10 / P3-crit-14). A two-ended
+   scrubber is a FILTER, and a filter at its bounds is not filtering. The 20px warm
+   capsule this replaced painted the whole domain amber at rest, so an untouched filter
+   read as an active one. The range now draws as an analytic rail:
+   · a 5px groove (`--slider-rail-height`), re-pointing the ONE height token every leg
+     already reads, so the coarse floor, the vertical root and the fill follow it;
+   · a QUIET fill while the window spans the whole domain — foreground at
+     `--slider-range-quiet` (24%), no rim, no under-shadow — and FULL INK only once the
+     window is narrowed (`data-narrowed`, written by Slider.vue from the live value), so
+     the strength of the line says whether the filter is doing anything;
+   · the handles are circles (r = size / 2), paper with an ink edge.
+   The root reserves the handle's box so a 20px circle on a 5px rail never overlaps the
+   row beside it; `max()` keeps the coarse target floor where it was. The one-value
+   scrubber keeps its invisible thumb and its warm capsule. `--slider-range-bg` stays
+   the one consumer tint, now the narrowed ink. */
+.glass-slider[data-range]:not([data-variant="spectrum"]) {
+    --slider-rail-height: 0.3125rem;
+    --slider-track-height: var(--slider-rail-height);
+    --slider-handle-size: max(1.25rem, var(--slider-thumb-size, 1rem));
+    min-block-size: max(var(--slider-handle-size), var(--slider-target-floor, 0px));
+}
+
+.glass-slider[data-range][data-orientation="vertical"]:not([data-variant="spectrum"]) {
+    min-block-size: 12rem;
+    min-inline-size: max(var(--slider-handle-size), var(--slider-target-floor, 0px));
+}
+
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-range {
+    --liquid-fill-tint: var(--slider-range-bg, var(--foreground));
+    --liquid-fill-strength: var(--slider-range-quiet, 24%);
+    box-shadow: none;
+}
+
+.glass-slider[data-range][data-narrowed]:not([data-variant="spectrum"]) .slider-range {
+    --liquid-fill-strength: 100%;
+}
+
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
-    --slider-handle-size: max(1.25rem, var(--slider-track-height, 0.375rem));
     width: var(--slider-handle-size);
     height: var(--slider-handle-size);
     opacity: 1;
     background: var(--card);
     border: 1.5px solid color-mix(in oklab, var(--foreground) 60%, var(--card));
-    border-radius: calc(var(--slider-handle-size) * 0.4);
+    border-radius: var(--radius-circle);
     box-shadow: var(--shadow-sm);
-}
-
-@supports (corner-shape: superellipse(2)) {
-    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb {
-        corner-shape: var(--corner-shape-thumb);
-    }
 }
 
 /* THE COARSE HIT-SLOP, per handle: a transparent centred `::after` extends each
@@ -206,10 +226,10 @@
     }
 }
 
-/* THE UNSELECTED TRACK reads as a recessed groove, so a selection that spans the
-   whole domain still reads as a range between two handles rather than one amber bar:
-   the groove is the capsule track's own recess ink (`--tab-track-recess-ink`, the
-   sunken-well idiom), one step deeper than the bare muted wash. */
+/* THE UNSELECTED RAIL reads as a recessed groove, so the quiet fill of a range at its
+   bounds still sits on a visible line: the groove is the capsule track's own recess ink
+   (`--tab-track-recess-ink`, the sunken-well idiom), one step deeper than the bare
+   muted wash. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-track {
     background: var(
         --glass-slider-track-background,
@@ -233,8 +253,11 @@
    register, which sheds the fill's ink to 0.6× while the hand is on it. Two density
    authorities on one channel would multiply (100% × 0.6 = 60%) and the grab would
    read LIGHTER than rest. Touch has no approach, and needs none — the grasp optic is
-   its answer. */
-.glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+   its answer.
+   NOT ON A RANGE: there the fill's strength is the filter's state (quiet at the bounds,
+   full ink when narrowed), and a hover that inked it would say "filtering" when it is
+   not. A range's approach affordance is its handles and the grab cursor. */
+.glass-slider:not([data-variant="spectrum"]):not([data-range]):hover .slider-range {
     --liquid-fill-strength: 100%;
 }
 

@@ -148,6 +148,31 @@ const isRange = computed(
     () => (props.modelValue ?? props.defaultValue ?? []).length > 1,
 );
 
+// NARROWED (design pass 4, P4-filters-10). A range whose window spans the whole domain
+// is not filtering, so it paints quiet; once either end moves in from its bound the fill
+// takes full ink (slider/styles.css, the range register). Read from the LIVE value: the
+// controlled model when there is one, and reka's own update otherwise, so an
+// uncontrolled range narrows on the drag as well.
+const liveValues = ref<number[]>([...(props.modelValue ?? props.defaultValue ?? [])]);
+watch(
+    () => props.modelValue,
+    (value) => {
+        if (value) liveValues.value = [...value];
+    },
+    { deep: true },
+);
+function onLiveValue(value: number[] | undefined): void {
+    if (value) liveValues.value = [...value];
+}
+const isNarrowed = computed(() => {
+    if (!isRange.value) return false;
+    const values = liveValues.value;
+    const lo = values[0];
+    const hi = values[values.length - 1];
+    if (lo == null || hi == null) return false;
+    return lo > (props.min ?? 0) || hi < (props.max ?? 100);
+});
+
 // ── The LOUPE (slider/styles.css) ────────────────────────────────────────────────
 // The lens organ over the scrub site. Its geometry is measured ONCE per grasp — the
 // track's own box and the viewport point it hangs from — and the per-value write is
@@ -299,10 +324,12 @@ onMounted(() => {
         :data-held="isHeld || undefined"
         :data-inverted="props.inverted || undefined"
         :data-range="isRange || undefined"
+        :data-narrowed="isNarrowed || undefined"
         :data-focus-veil="(grasping && graspable) || undefined"
         :data-motion="motionAxis.dataMotion.value"
         :style="hostStyle"
         v-bind="forwarded"
+        @update:model-value="onLiveValue"
     >
         <!--
             The focus veil — the world's half of the grasp, TELEPORTED to `<body>`.
