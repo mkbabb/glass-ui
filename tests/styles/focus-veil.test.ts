@@ -96,7 +96,9 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
         // ONE backdrop sample. A stacked-band ladder (the archive's N-layer proposal)
         // would show as a second `backdrop-filter` in this file.
         expect(veil.match(/backdrop-filter:/g)).toHaveLength(1);
-        expect(veil).toMatch(/backdrop-filter:\s*blur\(var\(--glass-focus-veil-blur\)\)/);
+        // Design pass 6 (P6-dock-6): the veil reads the chrome rung's composed filter,
+        // which is `none`, so no zero-radius filter stays live.
+        expect(veil).toMatch(/backdrop-filter:\s*var\(--glass-blur-floating\);/);
 
         // The product of an x double-ramp and a y double-ramp, both spellings.
         expect(veil).toMatch(/mask-composite:\s*intersect/);
@@ -137,10 +139,10 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
     it("mints the five-value --glass-focus-veil-* cohort, blur BOUND to the ladder", () => {
         // The radius is a rung of the blur ladder, never an off-ladder literal — the
         // whole point of a rung-only gate.
-        expect(glassTokens).toMatch(
-            /--glass-focus-veil-blur:\s*var\(--glass-blur-floating-radius\);/,
-        );
-        // Design pass 5 (P5-dock-2): the rung it binds is 0px, so the veil only dims.
+        // Design pass 6 (P6-dock-6): the veil reads the chrome rung itself, which
+        // composes to `none`; the separate radius token is gone.
+        expect(glassTokens).not.toMatch(/--glass-focus-veil-blur:/);
+        expect(glassTokens).toMatch(/--glass-blur-floating:\s*none;/);
         expect(glassTokens).toMatch(/--glass-blur-floating-radius:\s*0px;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-core-x:\s*13rem;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-core-y:\s*13rem;/);
@@ -329,12 +331,10 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — mutation bites", () => {
 
     it("bite[off-ladder-radius]: a literal blur reds the TOKEN-DRIVEN arm", () => {
         const planted = glassTokens.replace(
-            "--glass-focus-veil-blur:   var(--glass-blur-floating-radius);",
-            "--glass-focus-veil-blur:   11px;",
+            "--glass-blur-floating: none;",
+            "--glass-blur-floating: blur(11px);",
         );
-        expect(planted).not.toMatch(
-            /--glass-focus-veil-blur:\s*var\(--glass-blur-floating-radius\);/,
-        );
+        expect(planted).not.toMatch(/--glass-blur-floating:\s*none;/);
     });
 
     it("bite[unwired-primitive]: a partial no consumer composes reds the APPLIED arm", () => {

@@ -4,6 +4,42 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### One field style, a crisp dock rim and seated chrome (`u/dp6-glass`, U design pass 6)
+
+The owner's orders of 2026-11-03 ("small tweaks, like to the filters, the dock
+implementations (far too much blur)") and 2026-11-06 (no glow or halo on any dock).
+
+- **A palette keeps the search term its host sets (P6-filters-5).** `Command` defaults
+  reka's `resetSearchTermOnSelect` off, so a pick no longer writes the chosen value back
+  into the field. A host that wants the write-back passes the attribute.
+- **An inline finder is a field (P6-filters-6).** Outside `CommandDialog`, the
+  `CommandInput` row composes `.control-surface` and `.glass-control-edge` at
+  `--control-h-md` with a stadium corner, the Select trigger's register.
+  `CommandDialog` provides the `palette` register, where the row stays the plate's
+  header.
+- **The dialog's search field sits inset by the dialog pad (P6-dock-16).** The row pads
+  12px (`--overlay-pad`, r - 4 for the 16 corner) and the focus ring is a stadium around
+  the field.
+- **A phone listbox keeps a gutter and stands on the dock (P6-filters-9).** The sheet
+  form is `100vw - 2rem` wide with four rounded corners, 16px above the foot, and above a
+  `.glass-dock` seated in the lower half of the viewport (`sheetFootRect`).
+- **One crisp dock rim (P6-dock-4).** `--glass-border-dock` is 18% foreground (1.45:1
+  over `--card` in light, 1.66:1 in dark), and the dock plate reads it in both postures.
+- **A highlighted row reads in dark (P6-dock-5).** `--menu-row-bg` is
+  `color-mix(in oklab, var(--foreground) 12%, var(--card))`.
+- **A checked row is marked by its dot and weight (P6-dock-9).** It takes no fill, so
+  the fill means the highlight alone.
+- **The chrome band has no filter (P6-dock-6).** `--glass-blur-floating` and
+  `--glass-blur-overlay` are `none`; the focus veil reads the floating rung, and
+  `--glass-focus-veil-blur` is removed.
+- **Floating and overlay surfaces are seated (P6-dock-7).** `--glass-shadow-floating` is
+  `0 2px 6px` at 10% and `--glass-shadow-overlay` `0 4px 12px` at 12%, with no 0.5px
+  ring leg; `.glass-floating` and `.glass-overlay` read them instead of `--shadow-xl` and
+  `--shadow-2xl`.
+- **Layout animations are named (P6-motion-12).** `tests/styles/layout-animation.test.ts`
+  lists every transition leg on a layout property with its reason; the dock run's seat
+  exchange is one, and a new leg fails the test.
+
 ### Opaque chrome, a crisp dock seat and a quiet progress rim (`u/dp5-glass`, U design pass 5)
 
 The owner's orders of 2026-11-03 ("the dock implementations (far too much blur)") and

@@ -61,6 +61,8 @@ const blurRadius = (map: Map<string, string>, token: string): number => {
     const raw = map.get(token);
     if (raw === undefined) throw new Error(`no declaration for ${token}`);
     const flat = flatten(map, raw);
+    // Design pass 6 (P6-dock-6): the chrome band composes to no filter at all.
+    if (flat.trim() === "none") return 0;
     const calc = flat.match(/blur\(\s*calc\(\s*([\d.]+)px\s*\*\s*([\d.]+)\s*\)\s*\)/);
     if (calc) return Number.parseFloat(calc[1]) * Number.parseFloat(calc[2]);
     const plain = flat.match(/blur\(\s*([\d.]+)px\s*\)/);
@@ -239,7 +241,12 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
         // Two writers on the L axis is how a monotone ladder stops being monotone: the
         // ink is the only one. Saturation is a property of the medium, not of the rung
         // and not of the mode.
-        for (const rung of RUNGS) {
+        // The chrome band composes to `none` (design pass 6, P6-dock-6): no filter, so
+        // no saturate leg either. The content band carries the one saturate.
+        for (const rung of ["floating", "overlay"] as const) {
+            expect(light.get(`--glass-blur-${rung}`)).toBe("none");
+        }
+        for (const rung of ["wash", "quiet", "resting"] as const) {
             const decl = light.get(`--glass-blur-${rung}`)!;
             expect(decl, `${rung} must read the one saturate`).toContain(
                 "saturate(var(--glass-saturate))",

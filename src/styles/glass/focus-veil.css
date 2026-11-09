@@ -69,8 +69,9 @@
         z-index: calc(var(--z-overlay) - 1);
         pointer-events: none;
 
-        backdrop-filter: blur(var(--glass-focus-veil-blur))
-            saturate(var(--glass-saturate));
+        /* The veil reads the chrome rung's composed filter, which is `none` (design
+           pass 6, P6-dock-6): it only dims, with no zero-radius filter left live. */
+        backdrop-filter: var(--glass-blur-floating);
         background: var(--glass-focus-veil-dim);
 
         /* The box-following bloom-frame is the INTERSECT of an x double-ramp and a y

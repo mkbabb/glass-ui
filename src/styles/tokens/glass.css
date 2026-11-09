@@ -111,8 +111,13 @@
     --glass-blur-wash:     blur(calc(var(--glass-blur-wash-radius) * var(--glass-level))) saturate(var(--glass-saturate));
     --glass-blur-quiet:    blur(calc(var(--glass-blur-quiet-radius) * var(--glass-level))) saturate(var(--glass-saturate));
     --glass-blur-resting:  blur(calc(var(--glass-blur-resting-radius) * var(--glass-level))) saturate(var(--glass-saturate));
-    --glass-blur-floating: blur(calc(var(--glass-blur-floating-radius) * var(--glass-level))) saturate(var(--glass-saturate));
-    --glass-blur-overlay:  blur(calc(var(--glass-blur-overlay-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+    /* The chrome band composes to NO filter (design pass 6, P6-dock-6). At a 0px
+       kernel `blur(0) saturate(1)` still mints a live backdrop-filter — and a WebKit
+       compositing layer — on every menu, hover card and dialog while doing nothing.
+       The radius tokens stay for the arithmetic that reads them (the deep tier's
+       boost, the dissolve's rest, the grasp dilation). */
+    --glass-blur-floating: none;
+    --glass-blur-overlay:  none;
 
     /* The FOCUS-VEIL cohort (glass/focus-veil.css, `.glass-focus-veil`): ONE fixed
        full-viewport plate, uniform blur under an intersect double-ramp mask centred on
@@ -135,7 +140,6 @@
     /* Dim-only (design pass 5, P5-dock-2): bound to the chrome band's rung, which is now
        0px, so the veil no longer smears the page around the modal; it only dims, and
        the modal is the opaque chrome plate. */
-    --glass-focus-veil-blur:   var(--glass-blur-floating-radius);
     --glass-focus-veil-core-x: 13rem;
     --glass-focus-veil-core-y: 13rem;
     --glass-focus-veil-bloom:  7rem;
@@ -260,9 +264,12 @@
     --glass-border-floating: color-mix(in srgb, var(--foreground) 5%, transparent);
     --glass-border-overlay:  color-mix(in srgb, var(--foreground) 5%, transparent);
     /* The dock is FLOATING chrome over an UNKNOWN backdrop, unlike a content card on
-       the page, so it earns a readable warm-INK hairline. 8% warm ink is still a
-       whisper (`--foreground` H≈56° → a WARM rim, never a gray line). */
-    --glass-border-dock:     color-mix(in srgb, var(--foreground) 8%, transparent);
+       the page, so it earns a readable warm-INK hairline: ONE crisp rim, no glow
+       (design pass 6, P6-dock-4). At 8-10% it read 1.1:1 over a plate, so the phone
+       bar had no edge where the scroll progress had not reached; 18% reads 1.45:1
+       over `--card` in light and 1.66:1 in dark. The dock plate reads it in both
+       postures (dock/styles/shell.css). */
+    --glass-border-dock:     color-mix(in srgb, var(--foreground) 18%, transparent);
     --glass-border:          var(--glass-border-quiet);
 
     /* The DEFINED control tier. Glass is the maximal default, but its blur is
