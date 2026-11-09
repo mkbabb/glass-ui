@@ -5,9 +5,13 @@
        sample for that visual body, and a row-level filter inside it would be a plate
        nested in a plate for the width of one line of text. (The token home used to
        describe the row as "the quiet tier"; it never resolved a tier.) The fill reads
-       the quiet rung's plate colour so the row still belongs to the ladder. */
+       the quiet rung's plate colour so the row still belongs to the ladder.
+       The fill is a FOREGROUND LIFT over the paper (design pass 6, P6-dock-5). The
+       quiet plate is the warm veil ink over `--card`, so in dark it DARKENED the row
+       into the paper (1.05:1) and a keyboard user lost the highlight; 12% foreground
+       over `--card` reads 1.27:1 in light and 1.40:1 in dark. */
     .glass-menu-row {
-        --menu-row-bg: var(--glass-plate-quiet);
+        --menu-row-bg: color-mix(in oklab, var(--foreground) 12%, var(--card));
         --menu-row-lift: -1px;
         min-block-size: max(2rem, var(--touch-target, 2.75rem));
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
@@ -111,6 +115,19 @@
             var(--foreground) calc(var(--ink-seam) * 100%),
             transparent
         );
+    }
+}
+
+/* THE CHECKED ROW IS MARKED BY ITS DOT AND WEIGHT, NOT A FILL (design pass 6,
+   P6-dock-9). Reka highlights the checked row on open while the pointer may rest on
+   another, so one fill for both states showed two selected rows. The fill belongs to
+   the highlight alone; the checked row keeps its dot and takes the medium weight. */
+@layer components {
+    .glass-menu-row[data-state="checked"] {
+        font-weight: 500;
+    }
+    .glass-menu-row[data-state="checked"]:is(:focus, :hover, [data-highlighted], [data-state="open"]) {
+        background: transparent;
     }
 }
 

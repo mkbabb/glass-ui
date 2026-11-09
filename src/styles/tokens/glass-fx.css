@@ -180,10 +180,12 @@
     --glass-shadow-wash:     var(--shadow-sm);
     --glass-shadow-quiet:    var(--shadow-md);
     --glass-shadow-resting:  var(--shadow-lg);
-    --glass-shadow-floating: var(--shadow-xl),
-        0 0 0 0.5px color-mix(in srgb, var(--shadow-color) 5%, transparent);
-    --glass-shadow-overlay:  var(--shadow-2xl),
-        0 0 0 0.5px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+    /* The chrome rungs are SEATS (design pass 6, P6-dock-7): a menu or hover card sits
+       just above the page, as the dock does, rather than wearing a 24px soft drop
+       (and a dialog a 50px one) — the same smudge under every surface. The rim is the
+       plate's 1px border, so no 0.5px ring leg stacks beside it. */
+    --glass-shadow-floating: 0 2px 6px color-mix(in srgb, var(--shadow-color) 10%, transparent);
+    --glass-shadow-overlay:  0 4px 12px color-mix(in srgb, var(--shadow-color) 12%, transparent);
     /* The CAPSULE indirection. Chrome carrying a capsule footprint (dock controls, a
        segmented pill) reads THIS name, so a chrome consumer never resolves a variant,
        and re-pointing the whole chrome band is one declaration rather than N. It rests

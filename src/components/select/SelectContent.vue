@@ -24,7 +24,7 @@ import {
 } from "reka-ui";
 import SelectScrollButton from "./SelectScrollButton.vue";
 import { cn } from "../_shared/class-names";
-import { useDockParticipation, useSheetWidth } from "../_shared/overlay";
+import { sheetFootRect, useDockParticipation, useSheetWidth } from "../_shared/overlay";
 
 defineOptions({
     name: "SelectContent",
@@ -58,9 +58,16 @@ const selectRoot = injectSelectRootContext(null);
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
 const sheet = useSheetWidth(() => selectRoot?.open.value ?? false);
+/* The sheet stands 16px in from the sides and foot, and on a foot dock's top edge
+ * rather than over it (design pass 6, P6-filters-9, `sheetFootRect`). */
 const viewportFoot = {
     getBoundingClientRect: () =>
-        new DOMRect(0, window.innerHeight, document.documentElement.clientWidth, 0),
+        sheetFootRect(
+            { width: document.documentElement.clientWidth, height: window.innerHeight },
+            Array.from(document.querySelectorAll(".glass-dock"), (dock) =>
+                dock.getBoundingClientRect(),
+            ),
+        ),
 };
 
 /* Body scroll stays free (U/B7 D-2). reka's lock writes `overflow: hidden` onto
@@ -128,7 +135,7 @@ const dock = useDockParticipation({
             :class="
                 cn(
                     'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
-                    sheet ? 'rounded-t-card' : 'rounded-card',
+                    'rounded-card',
                     'glass-floating glass-field-portal',
                     props.class,
                 )

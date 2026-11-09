@@ -349,7 +349,13 @@
        DOCK spring's own emitted `linear()` and clock (tokens/scheme-spring.css) — the
        token is read, never a remembered literal, so a re-tune of the preset re-tunes
        the exchange with it. The "free bulge" is struck: a total width that grows
-       mid-exchange is a lattice that stops being one for the duration of the motion. */
+       mid-exchange is a lattice that stops being one for the duration of the motion.
+
+       A LAYOUT ANIMATION, NAMED (design pass 6, P6-motion-12). The motion canon's P5
+       wants a size morph as `scale()` over a reserved footprint. This one stays a box
+       transition because the open seat carries a label its own box clips, and a scale
+       would scale the label with it. It is on the audited list in
+       tests/styles/layout-animation.test.ts, which fails on any new layout leg. */
     .glass-dock .dock-run > [aria-current]:not([aria-current="false"]),
     .glass-dock .dock-run > :has([aria-current]:not([aria-current="false"])) {
         inline-size: var(--dock-open-seat);

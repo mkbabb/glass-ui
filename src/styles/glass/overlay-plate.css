@@ -333,14 +333,13 @@
     }
 
     /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of
-       the viewport at full width. Only the top corners round; the bottom edge
-       meets the screen edge. */
+       the viewport. It keeps a 16px gutter at the sides and foot and stands on a
+       foot dock rather than over it (design pass 6, P6-filters-9, `sheetFootRect`),
+       so it is a whole plate: four corners at `--radius-card`, its own rim, and the
+       4px viewport inset that makes the rows r - 4. */
     [data-slot="select-content"][data-form="sheet"] {
-        inline-size: 100vw;
+        inline-size: calc(100vw - 2rem);
         max-inline-size: none;
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
-        border-block-end: 0;
         transform-origin: bottom center;
     }
     [data-slot="select-viewport"] [role="option"] {

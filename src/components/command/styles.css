@@ -21,31 +21,58 @@
     .command__input-wrapper {
         display: flex;
         align-items: center;
-        /* The seam under the search field is the SAME in-content ink as the divider
-           between groups (`--ink-seam` 0.08) — it is the same kind of line. */
-        border-block-end: 1px solid
-            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
-        padding-inline: 0.75rem;
-        /* The focus ring's seat (design pass 5, P5-dock-8): the row owns the keyboard
-           indicator, inset from the plate so it never meets the outer edge. */
-        --command-focus-inset: 4px;
         position: relative;
+        padding-inline: 0.75rem;
     }
 
-    /* THE ROW'S FOCUS RING. The field is borderless with no plate, so a ring on the
-       input box was a rectangle run into the dialog's top edge, blind to its corner.
-       The ring sits on the row instead, inset by 4px with radius r - 4 under the
-       rounding law, so it is concentric with the plate's `--radius-card` corner. The
-       ink is the focus ring's own perimeter rung (`.focus-ring`, utilities/base.css). */
+    /* THE TWO ROWS (design pass 6, register.ts). Inline, the row is a FIELD: it
+       composes `.control-surface` + `.glass-control-edge` (CommandInput.vue) — the
+       paper and rim the Select trigger wears — and takes the trigger's height, inline
+       pad and stadium corner, so a finder and a select in one drawer are one field
+       style, flush with the column (P6-filters-6). */
+    .command__input-wrapper[data-register="field"] {
+        min-block-size: var(--control-h-md);
+        border-radius: var(--radius-pill);
+    }
+
+    /* A standalone palette that composes a rung (`<Command class="glass-floating">`,
+       the documented way to plate one) holds its field off the plate edge by the
+       plate pad, as the dialog does. Bare inline — a finder in a drawer — the field is
+       flush with its column. */
+    .command:where(.glass-floating, .glass-overlay) > .command__input-wrapper[data-register="field"] {
+        margin: var(--overlay-pad) var(--overlay-pad) 0;
+    }
+
+    /* In the dialog the row is the plate's header. The field sits inset from the plate
+       by the dialog's pad (12, r - 4 for the 16 corner), so its stadium ring clears the
+       top edge and the corner (P6-dock-16); the seam beneath it is the same in-content
+       ink as the divider between groups (`--ink-seam` 0.08). */
+    .command__input-wrapper[data-register="palette"] {
+        --command-field-inset: var(--overlay-pad);
+        padding-block: var(--command-field-inset) calc(var(--command-field-inset) - 4px);
+        padding-inline: calc(var(--command-field-inset) + 0.75rem);
+        border-block-end: 1px solid
+            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+    }
+
+    /* THE ROW'S FOCUS RING. The input paints no outline; the ring belongs to the
+       field. Inline it is the field's own edge; in the dialog it outlines the inset
+       field box, a stadium with the dialog's pad of clearance on every side. The ink
+       is the focus ring's own perimeter rung (`.focus-ring`, utilities/base.css). */
     .command__input-wrapper::after {
         content: "";
         position: absolute;
-        inset: var(--command-focus-inset);
-        border-radius: calc(var(--radius-card) - var(--command-focus-inset));
+        inset: 0;
+        border-radius: var(--radius-pill);
         box-shadow: inset 0 0 0 var(--focus-ring-width)
             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
         pointer-events: none;
         opacity: 0;
+    }
+
+    .command__input-wrapper[data-register="palette"]::after {
+        inset: var(--command-field-inset) var(--command-field-inset)
+            calc(var(--command-field-inset) - 4px);
     }
 
     .command__input-wrapper:has(.command__input:focus-visible)::after {
@@ -85,7 +112,17 @@
     }
 
     .command-dialog__content .command__input {
-        height: 3rem;
+        height: var(--control-h-lg);
+    }
+
+    /* The field arm's input fills the field: the coarse-pointer 44px floor is the
+       field's own (`min-block-size` above rides `--control-h-md`, which carries the
+       floor), so the input does not stack a second one inside its border. */
+    .command__input-wrapper[data-register="field"] .command__input {
+        height: auto;
+        min-block-size: 0;
+        align-self: stretch;
+        padding-block: 0;
     }
 
     .command__input::placeholder {

@@ -27,5 +27,5 @@ export {
     releaseRootScrollLock,
     useRootScrollLock,
 } from "./root-scroll-lock";
-export { useSheetWidth } from "./sheet-width";
+export { SHEET_GUTTER, sheetFootRect, useSheetWidth } from "./sheet-width";
 export { useModalShortcutBarrier } from "./shortcuts";

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, provide } from "vue";
 import Command from "./Command.vue";
+import { COMMAND_INPUT_REGISTER } from "./register";
 import Dialog from "../dialog/Dialog.vue";
 import DialogContent from "../dialog/DialogContent.vue";
 import type { CommandDialogEmits, CommandDialogProps } from "./types";
@@ -32,6 +33,7 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
     unmountOnHide: undefined,
 });
 const emit = defineEmits<CommandDialogEmits>();
+provide(COMMAND_INPUT_REGISTER, "palette");
 
 /* OMITTED WHEN UNSET, not bound as `undefined` — the same shape `Command.vue`
  * uses for the same reason: the key's absence is the signal reka's passive
