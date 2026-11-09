@@ -4,6 +4,38 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### The range rail, the stadium dock and the short glide (`u/dp4-glass`, U design pass 4)
+
+The owner's order of 2026-11-03 ("small tweaks, like to the filters, the dock
+implementations ... names, legends").
+
+- **A range filter at its bounds is quiet (P4-filters-10, P3-crit-14).** A two-ended
+  `Slider` draws on a 5 px rail (`--slider-rail-height`), and its fill is foreground at
+  `--slider-range-quiet` (24%) with no rim while the window spans the whole domain. The
+  root writes `data-narrowed` once either end moves in from its bound, and only then
+  does the fill take full ink. `--slider-range-bg` is now the narrowed ink (default
+  `--foreground`). The handles are 20 px circles (`--radius-circle`); the root reserves
+  their box. Hover no longer inks a range. The one-value scrubber is unchanged.
+- **The pill dock is a stadium (P4-dock-5).** A horizontal `GlassDock` sets
+  `--radius-dock` to half its single-line size (`--dock-layer-height / 2 +
+  --dock-padding-block`, 26 px for the 52 px cockpit), so `shape="pill"`, the two-cell
+  collapsed bar and the cut cap's rest share one stadium. `--radius-pill` keeps its
+  16 px value for chips and other short controls; the vertical dock keeps its corner.
+- **The cut cap runs only on a scroll timeline (P4-dock-5).** The cap arms sit under
+  `@supports (animation-timeline: --dock-run)`. Without it Firefox ran both arms on the
+  document clock and painted 4 px leading corners on a dock that hid nothing.
+- **A detented side sheet's header shares the ✕ row (P4-crit-22).** The header gutter
+  keys on the grip's absence instead of on `[data-detents]`, so a `DialogHeader` in a
+  right or left detented sheet reserves the ✕ and sits on its row.
+- **The segmented indicator glides on the short rung (U-B9-MO-09).**
+  `--tab-indicator-duration` is `--spring-dock-exit-duration` (126 ms at tempo 1, was
+  210 ms) on the same `--spring-dock` curve.
+- **Witnesses.** `tests-visual/dp4-glass.spec.ts` (Chromium, coarse Chromium, WebKit
+  2287, Firefox): the range register, the 44 px coarse slop on period tabs and range
+  handles at their visual size, the stadium at all four corners, the dark band outside
+  the dock equal to the page ground with every chrome sampler at 4 px or less, the
+  sheet header row, and the indicator settle under 300 ms over six runs with load stated.
+
 ### The chrome plate register, the paper sheet and the border progress (`u/dp3-glass`, U design pass 3)
 
 The owner's orders of 2026-11-03 ("far too much blur", "small tweaks ... the dock

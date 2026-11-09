@@ -29,8 +29,15 @@
        `--duration-normal` (which dragged a sub-pixel undershoot tail past the
        90%-travel point — the "too slow" read) onto `--spring-dock-duration`, the
        settle clock of the row that owns coordinated travel. Consume, never re-mint the
-       spring-duration primitive (owns it). */
-    --tab-indicator-duration: var(--spring-dock-duration);
+       spring-duration primitive (owns it).
+       THE SHORT RUNG (design pass 4, U-B9-MO-09 / H-F4). The full 210ms clock plus the
+       click-to-first-frame latency put the measured settle at the 300ms bound (Firefox
+       299, WebKit 293, 437 under load). The reader's eye is already on the item they
+       pressed, so the pill needs to arrive, not travel: it takes the dock row's own
+       short rung (`--spring-dock-exit-duration`, clamp(120ms, 0.6 × settle, 250ms) ×
+       tempo — 126ms at tempo 1) on the same dead-landing curve. Same spring, same
+       tempo axis, a clock already in the table; nothing re-minted. */
+    --tab-indicator-duration: var(--spring-dock-exit-duration);
     --opacity-disabled: 0.5;
     --opacity-icon-muted: 0.8;
 
