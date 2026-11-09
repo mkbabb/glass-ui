@@ -185,10 +185,12 @@
     --glass-shadow-overlay:  var(--shadow-2xl),
         0 0 0 0.5px color-mix(in srgb, var(--shadow-color) 8%, transparent);
     /* The CAPSULE indirection. Chrome carrying a capsule footprint (dock controls, a
-       segmented pill) reads THIS name, defaulting to the floating rung — so a chrome
-       consumer never resolves a variant, and re-pointing the whole chrome band is one
-       declaration rather than N. */
-    --glass-shadow-capsule:  var(--glass-shadow-floating);
+       segmented pill) reads THIS name, so a chrome consumer never resolves a variant,
+       and re-pointing the whole chrome band is one declaration rather than N. It rests
+       on the WASH rung (design pass 5, P5-dock-3): a capsule sits inside a panel that
+       already carries the floating elevation, so it takes only the rim and the smallest
+       seat — at the floating rung a 'Save view' pill wore the sheet's own 8px halo. */
+    --glass-shadow-capsule:  var(--glass-shadow-wash);
 
     /* UNDER-SHADOW recipe rungs. A liquid-glass surface carries a 0.5px dark hairline
        along the bottom edge, reading as under-shadow / glass thickness. Three rungs cover

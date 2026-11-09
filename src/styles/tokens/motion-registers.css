@@ -130,7 +130,9 @@
        drop, on `brightness` so chroma survives (§9 item 1) and so the alpha channel stays
        free for the cross-fade. Travel is the parallax ratio over the block viewport — the
        same 1:8 that governs the lateral push, spent once. */
-    --route-world-blur: var(--glass-blur-floating-radius);
+    /* Bound to the wash rung since design pass 5 zeroed the chrome band's kernel: the
+       recede keeps its measured 4px, which is a motion term, not a chrome material. */
+    --route-world-blur: var(--glass-blur-wash-radius);
     --route-world-dim: 0.55;
     --route-world-travel: calc(var(--route-parallax) * 100lvb);
     /* The lateral pair, and the whole of "parallax ~1:8": the content offsets by an

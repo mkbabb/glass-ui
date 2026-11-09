@@ -4,6 +4,31 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### Opaque chrome, a crisp dock seat and a quiet progress rim (`u/dp5-glass`, U design pass 5)
+
+The owner's orders of 2026-11-03 ("the dock implementations (far too much blur)") and
+2026-11-06 (no glow or halo on any dock).
+
+- **Chrome over data is opaque paper (P5-dock-1).** `--glass-chrome-paper` is 100% and
+  `--glass-blur-floating-radius` and `--glass-blur-overlay-radius` are 0px, so every
+  menu, listbox, hover card, dialog and the dock share one register: paper, one rim, no
+  frost. At 92% over a 4 px blur the hero's glyphs read through a dark-mode menu. The
+  route recede keeps its 4 px through the wash rung (`--route-world-blur`).
+- **The focus veil only dims (P5-dock-2).** It binds the chrome rung, now 0px.
+- **A capsule takes the wash seat (P5-dock-3).** `--glass-shadow-capsule` is
+  `--glass-shadow-wash` (`--shadow-sm`); only the panel carries the floating shadow.
+- **The dock seat is a crisp drop (P5-dock-4).** `--shadow-dock` and
+  `--shadow-dock-collapsed` are `0 1px 2px` at 8% (light) and 16% (dark), with no
+  all-round glow.
+- **The border progress reads at the rim's weight (P5-dock-5).** The perimeter stroke
+  is 1 px in foreground 20% (one step above the 10% rim; it was 1.5 px at 55%) and
+  starts at the top edge's centre.
+- **The command field's focus ring sits inside the palette (P5-dock-8).** The input row
+  draws it, inset 4 px with radius `--radius-card` minus 4 px.
+- **A range thumb named by reference carries its name (P5-filters-9).** Each thumb also
+  takes the composed string as `aria-label` ("Enrollment (ADM), from"), so reka's
+  minted "Minimum"/"Maximum" no longer sits on the node.
+
 ### The range rail, the stadium dock and the short glide (`u/dp4-glass`, U design pass 4)
 
 The owner's order of 2026-11-03 ("small tweaks, like to the filters, the dock

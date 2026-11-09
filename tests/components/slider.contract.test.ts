@@ -1,4 +1,4 @@
-import { mount } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 
 import * as SliderSurface from "@glass/components/slider";
@@ -65,11 +65,19 @@ describe("Slider", () => {
 
     // Design pass 3 (P3-filters-13): two range sliders in one drawer read "Minimum"
     // twice. Each end now names its group and its end, and `valueText` speaks the value.
-    it("names each end of a range after its group, by reference or by string", () => {
+    it("names each end of a range after its group, by reference or by string", async () => {
+        const label = document.createElement("span");
+        label.id = "fy-label";
+        label.textContent = "Funding year";
+        document.body.append(label);
         const byRef = mount(Slider, {
             props: { modelValue: [2022, 2025], "aria-labelledby": "fy-label" },
             attachTo: document.body,
         });
+        // Design pass 5 (P5-filters-9): read AFTER reka's thumb collection settles. Read
+        // at mount the thumbs had no index yet, so this case passed while every live
+        // range thumb carried reka's minted aria-label "Minimum"/"Maximum".
+        await flushPromises();
         const thumbs = byRef.findAll('[role="slider"]');
         const ends = thumbs.map((t) => {
             const [group, end] = t.attributes("aria-labelledby")!.split(" ");
@@ -77,8 +85,12 @@ describe("Slider", () => {
             return document.getElementById(end!)?.textContent;
         });
         expect(ends).toEqual(["from", "to"]);
-        expect(thumbs.every((t) => t.attributes("aria-label") === undefined)).toBe(true);
+        expect(thumbs.map((t) => t.attributes("aria-label"))).toEqual([
+            "Funding year, from",
+            "Funding year, to",
+        ]);
         byRef.unmount();
+        label.remove();
 
         const byString = mount(Slider, {
             props: {

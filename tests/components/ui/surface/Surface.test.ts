@@ -210,9 +210,9 @@ describe("G-SM4 TIER-ORTHOGONAL — depth thickens, it never jumps", () => {
         const chrome = deeps.slice(3);
         expect(content).toEqual([...content].sort((a, b) => a - b));
         expect(chrome).toEqual([...chrome].sort((a, b) => a - b));
-        // calm 4/6/8 + chrome 4/4 (design pass 3: the chrome plate register frosts on
-        // the wash kernel), plus the +3px boost graded by prominence.
-        expect(deeps).toEqual([5.05, 7.05, 9.05, 6.1, 7]);
+        // calm 4/6/8 + chrome 0/0 (design pass 5, P5-dock-1: the chrome band carries no
+        // frost), plus the +3px boost graded by prominence.
+        [5.05, 7.05, 9.05, 2.1, 3].forEach((want, i) => expect(deeps[i]).toBeCloseTo(want, 6));
     });
 
     it("veil and opaque withhold the depth IN PAINT, not in script", () => {

@@ -285,10 +285,11 @@
        warm near-black, so the drop recedes into the page and the only light on a
        dark plate's edge is its rim catch-light. */
     --shadow-color: oklch(0.12 0.02 60);
-    /* The dock seat, DARK arm: the light arm halved its shadow (tokens/shadow.css,
-       design pass 2); a near-black drop on a dark page recedes, so it keeps 8%/6%. */
-    --shadow-dock:           0 0 12px color-mix(in srgb, var(--shadow-color) 8%, transparent);
-    --shadow-dock-collapsed: 0 0 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    /* The dock seat, DARK arm: the same crisp directional drop as the light arm
+       (design pass 5, P5-dock-4); a near-black drop recedes on a dark page, so it
+       carries a deeper share to read at all. */
+    --shadow-dock:           0 1px 2px color-mix(in srgb, var(--shadow-color) 16%, transparent);
+    --shadow-dock-collapsed: 0 1px 2px color-mix(in srgb, var(--shadow-color) 16%, transparent);
 
     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a

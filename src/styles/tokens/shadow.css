@@ -29,14 +29,13 @@
        separate offset-stamp token. */
     --shadow-card: var(--shadow-md);
 
-    /* Dock pills use an omnidirectional shadow; instances can retune it through
-       the dock's local override seam. The subtle register: a faint lift, not a slab —
-       the plate's ink and rim carry the edge, the shadow only seats it on the page.
-       Design pass 2 (P2-dock-15) halved the LIGHT arm: over a pale page the 8% warm
-       near-black read as a slab under the phone bar. The dark arm keeps 8%/6%
-       (tokens/dark-arm.css), where a near-black shadow recedes into the page. */
-    --shadow-dock:           0 0 12px color-mix(in srgb, var(--shadow-color) 4%, transparent);
-    --shadow-dock-collapsed: 0 0 8px color-mix(in srgb, var(--shadow-color) 3%, transparent);
+    /* The dock SEAT: a crisp directional drop, no omnidirectional glow (design pass 5,
+       P5-dock-4; the owner's dock-halo order of 2026-11-06). An 8-12px all-round blur
+       over a plate of the same paper read as a smudge, not an edge; the rim carries the
+       edge and this 1px/2px drop only seats the dock on the page. Instances retune it
+       through the dock's local override seam. The dark arm is tokens/dark-arm.css. */
+    --shadow-dock:           0 1px 2px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+    --shadow-dock-collapsed: 0 1px 2px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 
     /* `--glass-material-rim` is NOT declared here. It was — as a non-inset dark 0.5px
        ring — while glass/rim.css declared the same name as the directional inset

@@ -80,10 +80,12 @@
     --glass-blur-wash-radius:      4px;
     --glass-blur-quiet-radius:     6px;
     --glass-blur-resting-radius:   8px;
-    /* The CHROME band frosts on the wash kernel (design pass 3, P3-dock-2): it occludes
-       by paper, so its kernel only softens the edge of what passes behind it. */
-    --glass-blur-floating-radius:  4px;
-    --glass-blur-overlay-radius:   4px;
+    /* The CHROME band carries NO frost (design pass 5, P5-dock-1): chrome over data is
+       opaque paper with one rim, so its kernel is zero. At the 4px wash kernel over a
+       92% paper the hero's glyphs read through a dark-mode menu; two menu registers
+       (frosted lists beside the opaque settings plate) collapse to this one. */
+    --glass-blur-floating-radius:  0px;
+    --glass-blur-overlay-radius:   0px;
 
     /* CHROMA — ONE value, mode-invariant. Saturation is a property of the MEDIUM, not of
        the rung or the mode: a thicker plate does not de-saturate what passes through it.
@@ -130,6 +132,9 @@
          • `-dim`      the centre-weighted dim. Rides the `--glass-plate-overlay` mix,
                        NOT `--overlay-scrim`; per-mode arms (light ~50% for parity with
                        the dark ~40% in tokens/dark-arm.css). */
+    /* Dim-only (design pass 5, P5-dock-2): bound to the chrome band's rung, which is now
+       0px, so the veil no longer smears the page around the modal; it only dims, and
+       the modal is the opaque chrome plate. */
     --glass-focus-veil-blur:   var(--glass-blur-floating-radius);
     --glass-focus-veil-core-x: 13rem;
     --glass-focus-veil-core-y: 13rem;
@@ -164,13 +169,11 @@
        the mix read as heavy glass even at a 6px kernel. The register is:
          paper   `--card` at `--glass-chrome-paper` over the surface's own ink, in both
                  modes (glass/ladder.css; the dock plate composes it in dock/dock.css);
-         frost   the floating and overlay rungs at the wash kernel's 4px and
-                 `--glass-saturate` 1.0 — a readout over live data occludes by
-                 paper and only softens its edge, and lends the colour behind it no
-                 chroma;
+         frost   none: the floating and overlay rungs sit at a 0px kernel (design
+                 pass 5, P5-dock-1) — a readout over live data occludes by paper;
          rim     one 1px foreground-10% border, `--glass-chrome-rim`;
          shadow  one elevation shadow, no stacked rim or under-shadow legs. */
-    --glass-chrome-paper: 92%;
+    --glass-chrome-paper: 100%;
     --glass-chrome-rim: color-mix(in srgb, var(--foreground) 10%, transparent);
 
     /* The dock control's foreground base — a complete `hsl()` color consumed via
