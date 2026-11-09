@@ -4,6 +4,35 @@
 
 Merged on local branch `u/b7-glass` (off `release/10.1.1` bbf176f02, with the published `v10.1.2` merged in) from `u/b7-glass-shape` (rows B7-G1 to B7-G6) and `u/b7-glass-perf` (rows B7-G7 to B7-G9). Row numbers follow the relay letter.
 
+### The home hero's carousel and still constellation (`u/hero-glass`, U/HERO)
+
+The owner's order of 2026-11-06: the atlas home previews the dashboards in a slide hero
+over a constellation.
+
+- **`Carousel` takes `autoplay` (ms).** One pass through the strip through the core's
+  own `next()`, stopping at the last member (no wrap). It holds while the pointer is
+  over the carousel, while focus is inside it, while less than half of it is in view
+  and while the tab is hidden, and it ends for the visit once the reader swipes,
+  presses a dot or chevron, presses a paging key or selects text. Reduced motion never
+  plays. The timer is one `setTimeout`, cleared on every hold. The logic is the new
+  `useCarouselAutoplay(deck, root, { interval })`, exported with its context on
+  `useCarousel().autoplay`; the slot also passes `playing` and `toggle`.
+  `useProvideCarousel` takes the root element ref as an optional fourth argument.
+- **`CarouselPlayToggle` (new).** The WCAG 2.2.2 pause control: a quiet icon button
+  named "Pause the slides" or "Play the slides" for the action it takes, disabled
+  once there is nothing left to play. Its press never trips the reading latch
+  (`data-autoplay-toggle`).
+- **`StillConstellation` (new) and `edgeAlpha`.** Real positions in the unit square
+  joined by proximity hairlines, one SVG of four paths, computed once: no canvas, no
+  GPU context, no frame loop. `edgeAlpha(d, link) = 1 − d²/link²` is the falloff law,
+  now exported once and called by both the live lattice's `buildEdges` and the still
+  field's `stillEdges`.
+- **`v-model:active` on `Carousel` is two-way.** A write from outside (a sibling `PagerDots`
+  bound to the same ref) now moves the strip through the core's `go()`; before, the model only
+  reported the index, so a dot rail beside the strip changed its own worm and nothing else.
+- The carousel story's hero exhibit drops its hand-rolled `setInterval` for
+  `autoplay` and the pause control.
+
 ### Opaque chrome, a crisp dock seat and a quiet progress rim (`u/dp5-glass`, U design pass 5)
 
 The owner's orders of 2026-11-03 ("the dock implementations (far too much blur)") and

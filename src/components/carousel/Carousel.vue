@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { cn } from "../_shared/class-names";
 import { useProvideCarousel } from "./useCarousel";
 import type { CarouselEmits, CarouselProps, WithClassAsProps } from "./types";
@@ -23,7 +23,8 @@ const emits = defineEmits<CarouselEmits>();
 /** v-model:active — the active 0-based member. */
 const active = defineModel<number>("active", { default: 0 });
 
-const context = useProvideCarousel(props, emits, active);
+const root = ref<HTMLElement | null>(null);
+const context = useProvideCarousel(props, emits, active, root);
 const accessibleName = computed(() => props.ariaLabel?.trim() || undefined);
 
 defineExpose({ deck: context.deck });
@@ -31,6 +32,7 @@ defineExpose({ deck: context.deck });
 
 <template>
     <div
+        ref="root"
         data-slot="carousel"
         :data-orientation="orientation"
         :class="cn('relative', props.class)"
@@ -44,6 +46,8 @@ defineExpose({ deck: context.deck });
             :can-next="context.deck.canNext.value"
             :can-prev="context.deck.canPrev.value"
             :orientation="orientation"
+            :playing="context.autoplay.playing.value"
+            :toggle="context.autoplay.toggle"
         />
     </div>
 </template>

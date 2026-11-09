@@ -1,6 +1,7 @@
-import { inject, provide, ref, type InjectionKey, type Ref } from "vue";
+import { inject, provide, ref, watch, type InjectionKey, type Ref } from "vue";
 import { useDeck, useDeckSnap, type DeckCore } from "../deck";
 import type { CarouselContext, CarouselEmits, CarouselProps } from "./types";
+import { useCarouselAutoplay } from "./useCarouselAutoplay";
 
 /* The carousel's provide/inject, over the substrate.
    The tween engine is gone and the surface stayed: the strip is a native
@@ -28,6 +29,7 @@ export function useProvideCarousel(
     props: CarouselProps,
     emits: CarouselEmits,
     active: Ref<number>,
+    root: Ref<HTMLElement | null> = ref(null),
 ): CarouselContext {
     const count = ref(0);
     const viewport = ref<HTMLElement | null>(null);
@@ -42,13 +44,24 @@ export function useProvideCarousel(
         },
     });
 
+    // The model is an INPUT as well as an output: a sibling that writes `v-model:active` (the dot
+    // rail beside the strip) moves the strip through the core's one writer. `go` is a no-op on the
+    // index it already holds, so the echo of its own `onChange` write ends here.
+    watch(active, (i) => deck.go(i));
+
     // The inertial travel arm. It commits the settled index from the platform's
     // own snap signal and feeds the continuous channel off the same scroll.
     useDeckSnap({ strip: viewport, deck });
 
+    // The one-pass autoplay rides the same core: it calls `next()`, nothing else.
+    const autoplay = useCarouselAutoplay(deck, root, {
+        interval: () => props.autoplay,
+    });
+
     const context: CarouselContext = {
         deck,
         viewport,
+        autoplay,
         setCount: (n: number) => {
             count.value = n;
         },

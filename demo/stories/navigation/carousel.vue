@@ -11,12 +11,13 @@
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StorySection from "../../chassis/section/StorySection.vue";
 import ShowcaseFrame from "../../chassis/showcase/ShowcaseFrame.vue";
-import { onBeforeUnmount, ref } from "vue";
+import { ref } from "vue";
 import {
     Carousel,
     CarouselContent,
     CarouselItem,
     CarouselPager,
+    CarouselPlayToggle,
 } from "@glass/components/carousel";
 import { PagerDots } from "@glass/components/pager-dots";
 import { FadingScroll } from "@glass/components/fading-scroll";
@@ -46,7 +47,10 @@ const windowed = Array.from({ length: 12 }, (_, i) => ({
     hue: 24 + i * 26,
 }));
 
-// ── Exhibit 1 — hero, with an autoplay a pointer or focus pauses ─────────────
+// ── Exhibit 1 — hero, with the library's one-pass autoplay ──────────────────
+// `autoplay` advances once through and stops; a pointer, focus, a hidden tab or
+// less than half in view holds it, and any swipe, dot, chevron or paging key ends
+// the pass. The pause control rides beside the dots (WCAG 2.2.2).
 const heroActive = ref(0);
 const peekActive = ref(0);
 const wormActive = ref(0);
@@ -54,26 +58,6 @@ const verticalActive = ref(0);
 const windowActive = ref(0);
 
 const AUTOPLAY_MS = 4200;
-let autoplayTimer: ReturnType<typeof setInterval> | null = null;
-const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function startAutoplay() {
-    if (autoplayTimer || prefersReducedMotion) return;
-    autoplayTimer = setInterval(() => {
-        heroActive.value = (heroActive.value + 1) % swatches.length;
-    }, AUTOPLAY_MS);
-}
-function stopAutoplay() {
-    if (autoplayTimer) {
-        clearInterval(autoplayTimer);
-        autoplayTimer = null;
-    }
-}
-startAutoplay();
-onBeforeUnmount(stopAutoplay);
 </script>
 
 <template>
@@ -89,12 +73,12 @@ onBeforeUnmount(stopAutoplay);
             <ShowcaseFrame
                 tier="field"
                 class="mx-auto w-full max-w-md"
-                @pointerenter="stopAutoplay"
-                @pointerleave="startAutoplay"
-                @focusin="stopAutoplay"
-                @focusout="startAutoplay"
             >
-                <Carousel v-model:active="heroActive" projection="travel">
+                <Carousel
+                    v-model:active="heroActive"
+                    projection="travel"
+                    :autoplay="AUTOPLAY_MS"
+                >
                     <CarouselContent>
                         <CarouselItem
                             v-for="(s, i) in swatches"
@@ -119,13 +103,14 @@ onBeforeUnmount(stopAutoplay);
                             </div>
                         </CarouselItem>
                     </CarouselContent>
-                    <div class="mt-4 flex items-center justify-center">
+                    <div class="mt-4 flex items-center justify-center gap-2">
                         <PagerDots
                             v-model:active="heroActive"
                             :count="swatches.length"
                             :slide-label="(i: number) => swatches[i]?.title ?? ''"
                             aria-label="Hero carousel"
                         />
+                        <CarouselPlayToggle />
                     </div>
                 </Carousel>
             </ShowcaseFrame>
