@@ -5,6 +5,13 @@
 // and joins every pair within `link` by the one falloff law, `edgeAlpha`, once. The
 // edges then fall into three opacity buckets, so the paint is three paths however
 // many edges there are, and nothing is ever re-derived.
+//
+// THE DEGREE CAP. Real places cluster: a city holds dozens of points inside one link,
+// and joining every pair there draws a star-shaped knot (n² hairlines stacked on one
+// spot) that reads as a blot at any opacity. So each point keeps at most `degree`
+// hairlines, nearest first, and a pair is drawn only while both ends have room. A
+// cluster then reads as a mesh of near neighbours, the same density as the open
+// country, and the sparse places keep every link they had.
 
 import { edgeAlpha } from "./constellationField";
 
@@ -38,6 +45,7 @@ export function stillEdges(
     points: readonly StillPoint[],
     aspect: number,
     link: number,
+    degree = 3,
 ): StillEdgeBuckets {
     const width = VIEW_W;
     const height = VIEW_W / (aspect > 0 ? aspect : 1);
@@ -45,16 +53,29 @@ export function stillEdges(
     const xy = points.map(([x, y]) => [x * width, y * height] as const);
 
     const nodes = xy.map(([x, y]) => `M${fmt(x)} ${fmt(y)}h0`).join("");
-    const edges: [string[], string[], string[]] = [[], [], []];
+    const pairs: [number, number, number][] = [];
     for (let i = 0; i < xy.length; i++) {
         const [ax, ay] = xy[i];
         for (let j = i + 1; j < xy.length; j++) {
             const [bx, by] = xy[j];
-            const alpha = edgeAlpha(Math.hypot(ax - bx, ay - by), reach);
-            if (alpha <= 0) continue;
-            const k = Math.min(BUCKETS - 1, Math.floor(alpha * BUCKETS));
-            edges[k].push(`M${fmt(ax)} ${fmt(ay)}L${fmt(bx)} ${fmt(by)}`);
+            const d = Math.hypot(ax - bx, ay - by);
+            if (d < reach) pairs.push([d, i, j]);
         }
+    }
+    // Nearest first; ties break on the indices, so the field is the same every build.
+    pairs.sort((p, q) => p[0] - q[0] || p[1] - q[1] || p[2] - q[2]);
+    const used = new Uint16Array(xy.length);
+    const edges: [string[], string[], string[]] = [[], [], []];
+    for (const [d, i, j] of pairs) {
+        if (used[i] >= degree || used[j] >= degree) continue;
+        const alpha = edgeAlpha(d, reach);
+        if (alpha <= 0) continue;
+        used[i] += 1;
+        used[j] += 1;
+        const k = Math.min(BUCKETS - 1, Math.floor(alpha * BUCKETS));
+        const [ax, ay] = xy[i];
+        const [bx, by] = xy[j];
+        edges[k].push(`M${fmt(ax)} ${fmt(ay)}L${fmt(bx)} ${fmt(by)}`);
     }
     return {
         width,

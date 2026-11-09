@@ -65,6 +65,48 @@ describe("stillEdges", () => {
     });
 });
 
+describe("stillEdges — the degree cap", () => {
+    // A tight cluster of twelve points inside one link: uncapped it would draw all 66
+    // pairs, a knot. Capped, no point keeps more than `degree` hairlines.
+    const cluster = Array.from({ length: 12 }, (_, i) => [
+        0.5 + 0.004 * Math.cos(i),
+        0.5 + 0.004 * Math.sin(i),
+    ] as const);
+    const ends = (d: string) =>
+        [...d.matchAll(/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g)].flatMap((m) => [
+            `${m[1]},${m[2]}`,
+            `${m[3]},${m[4]}`,
+        ]);
+
+    it("keeps at most `degree` hairlines per point, nearest first", () => {
+        for (const degree of [1, 2, 3]) {
+            const f = stillEdges(cluster, 1, 0.045, degree);
+            const counts = new Map<string, number>();
+            for (const p of ends(f.edges.join(""))) counts.set(p, (counts.get(p) ?? 0) + 1);
+            expect(Math.max(...counts.values())).toBeLessThanOrEqual(degree);
+            expect((f.edges.join("").match(/M/g) ?? []).length).toBeLessThanOrEqual((12 * degree) / 2);
+        }
+    });
+
+    it("leaves a sparse field's links alone", () => {
+        const f = stillEdges(
+            [
+                [0.1, 0.1],
+                [0.13, 0.1],
+                [0.16, 0.1],
+            ],
+            1,
+            0.045,
+            3,
+        );
+        expect((f.edges.join("").match(/M/g) ?? []).length).toBe(2);
+    });
+
+    it("is the same field every build", () => {
+        expect(stillEdges(cluster, 1, 0.045, 2)).toEqual(stillEdges(cluster, 1, 0.045, 2));
+    });
+});
+
 describe("StillConstellation", () => {
     it("paints one decorative SVG of four paths, with no canvas", () => {
         const wrapper = mount(StillConstellation, {

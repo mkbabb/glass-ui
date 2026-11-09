@@ -8,7 +8,8 @@ import { stillEdges, type StillPoint } from "./stillField";
    It is the constellation's STILL register: no canvas, no GPU context, no frame loop,
    no pointer response. It is not a data-graph renderer either: it draws places and
    proximity, nothing else, and it is decorative (`aria-hidden`). The edges follow the
-   same falloff law as the live lattice (`edgeAlpha`), bucketed into three paths, so
+   same falloff law as the live lattice (`edgeAlpha`), capped at `degree` per point,
+   bucketed into three paths, so
    the DOM is four paths whatever the point count.
 
    Colour comes from `--constellation-node` and `--constellation-edge` (both default to
@@ -23,13 +24,16 @@ const props = withDefaults(
         aspect: number;
         /** The link reach, as a fraction of the width. */
         link?: number;
+        /** The most hairlines one point keeps, nearest first, so a dense cluster reads
+            as a mesh rather than a knot. */
+        degree?: number;
         /** How the field meets its box: whole (`meet`) or filled and cropped (`slice`). */
         fit?: "meet" | "slice";
     }>(),
-    { link: 0.045, fit: "meet" },
+    { link: 0.045, degree: 3, fit: "meet" },
 );
 
-const field = computed(() => stillEdges(props.nodes, props.aspect, props.link));
+const field = computed(() => stillEdges(props.nodes, props.aspect, props.link, props.degree));
 const ratio = computed(() => `xMidYMid ${props.fit}`);
 </script>
 

@@ -32,6 +32,23 @@ over a constellation.
   reported the index, so a dot rail beside the strip changed its own worm and nothing else.
 - The carousel story's hero exhibit drops its hand-rolled `setInterval` for
   `autoplay` and the pause control.
+- **A page turn lands on its snap, in both engines.** `useDeckSnap` feeds a zero
+  velocity once the strip rests (`scrollend`, or 150 ms without a scroll), so the
+  member's interior lag no longer holds its content off its seat. Before, the last
+  scroll frame's velocity stayed fed and the active slide rested up to 8% of its width
+  to the left (WebKit 2287 at 1440: −52 to −84 px; Chromium −14 to −18 px). The arm
+  also re-measures the pitch and re-seats the strip when the strip changes size
+  (ResizeObserver), and seats a member at its own offset rather than `index × pitch`.
+- **A programmatic turn travels on the glass `dock` spring.** A chevron, dot or
+  autoplay turn jumps the strip to the member's exact snap offset and the members
+  travel the distance on a `translate` transition over `--spring-dock`, with a turn
+  in flight carried over by its live offset. The platform's smooth scroll (an
+  engine-private curve, then a 1–2 px snap nudge in Chromium) is gone from this path.
+  A reader's own swipe stays the platform's. Reduced motion jumps with no travel.
+- **`StillConstellation` takes `degree` (default 3).** Each point keeps at most that
+  many hairlines, nearest first, so a dense cluster of real places reads as a mesh of
+  near neighbours instead of a star-shaped knot. `stillEdges` takes it as a fourth
+  argument; the field is the same every build.
 
 ### Opaque chrome, a crisp dock seat and a quiet progress rim (`u/dp5-glass`, U design pass 5)
 

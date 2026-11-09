@@ -557,7 +557,7 @@ painted once as one SVG. It has no canvas, no GPU context, no frame loop and no 
 response, and it is decorative (`aria-hidden`).
 
 ```vue
-<StillConstellation :nodes="points" :aspect="2.67" :link="0.045" fit="meet" />
+<StillConstellation :nodes="points" :aspect="2.67" :link="0.045" :degree="3" fit="meet" />
 ```
 
 - `nodes` are `[x, y]` pairs in the unit square; `aspect` is the field's width over
@@ -565,6 +565,10 @@ response, and it is decorative (`aria-hidden`).
 - Every pair within `link` (a fraction of the width) joins with weight
   `edgeAlpha(d, link) = 1 − d²/link²`. That is the same law the live lattice's
   `buildEdges` runs, exported once so the two registers read as one material.
+- Each point keeps at most `degree` hairlines (default 3), nearest first, and a pair
+  joins only while both ends have room. Real places cluster, and joining every pair in
+  a city draws a star-shaped knot; capped, a cluster reads at the same density as the
+  open country.
 - The edges fall into three opacity buckets, so the DOM is four paths (three edge
   paths and one node path) whatever the point count, and nothing is recomputed after
   the props settle.
