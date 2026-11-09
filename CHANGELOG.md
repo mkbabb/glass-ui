@@ -10,8 +10,8 @@ The owner's orders of 2026-11-03 ("small tweaks, like to the filters, the dock
 implementations (far too much blur)") and 2026-11-06 (no glow or halo on any dock).
 
 - **A palette keeps the search term its host sets (P6-filters-5).** `Command` defaults
-  reka's `resetSearchTermOnSelect` off, so a pick no longer writes the chosen value back
-  into the field. A host that wants the write-back passes the attribute.
+  reka's `resetSearchTermOnSelect` and `resetSearchTermOnBlur` off, so neither a pick nor
+  the close it causes writes the chosen value back into the field. A host that wants the write-back passes the attribute.
 - **An inline finder is a field (P6-filters-6).** Outside `CommandDialog`, the
   `CommandInput` row composes `.control-surface` and `.glass-control-edge` at
   `--control-h-md` with a stadium corner, the Select trigger's register.
@@ -37,8 +37,8 @@ implementations (far too much blur)") and 2026-11-06 (no glow or halo on any doc
   ring leg; `.glass-floating` and `.glass-overlay` read them instead of `--shadow-xl` and
   `--shadow-2xl`.
 - **The bundle ratchet is rebound for passes 5 and 6 (P6-dock-1).** `.bundle-ratchet`
-  moves from 2966097 to 2969115 (+3,018 B), measured after this build; pass 5 was never
-  rebound, so its +976 B and this pass's +2,042 B land in one rebind.
+  moves from 2966097 to 2969145 (+3,048 B), measured after this build; pass 5 was never
+  rebound, so its +976 B and this pass's +2,072 B land in one rebind.
 - **Layout animations are named (P6-motion-12).** `tests/styles/layout-animation.test.ts`
   lists every transition leg on a layout property with its reason; the dock run's seat
   exchange is one, and a new leg fails the test.

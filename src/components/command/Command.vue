@@ -48,14 +48,17 @@ const attrs = useAttrs();
  * simply never opened. Omitting the key is what makes `props.open === undefined`
  * reach reka as "nobody is controlling this", which is the condition its own
  * passive `useVModel` checks. */
-/* THE SEARCH TERM BELONGS TO WHOEVER TYPES IT (design pass 6, P6-filters-5). Reka's
- * `resetSearchTermOnSelect` defaults on, so after a pick the input wrote the chosen
- * value's text back over the term — over a consumer that had just cleared its own
- * `v-model`, so an inline finder printed the choice twice (in the field and on the
- * clear button beneath it). A palette filters; it does not display its value, so the
- * root defaults the write-back off. A host that wants it says so (`attrs` follows). */
+/* THE SEARCH TERM BELONGS TO WHOEVER TYPES IT (design pass 6, P6-filters-5). Reka
+ * writes the chosen value's text back into the input on two paths, both on by
+ * default: on select (`resetSearchTermOnSelect`) and on the close a pick causes, a
+ * millisecond later (`resetSearchTermOnBlur`). Either one wrote over a consumer that
+ * had just cleared its own `v-model`, so an inline finder printed the choice twice
+ * (in the field and on the clear button beneath it). A palette filters; it does not
+ * display its value, so the root defaults both off. A host that wants the write-back
+ * says so (`attrs` follows). */
 const rootProps = computed(() => ({
     resetSearchTermOnSelect: false,
+    resetSearchTermOnBlur: false,
     ...attrs,
     modelValue: props.modelValue,
     ...(props.open === undefined ? {} : { open: props.open }),

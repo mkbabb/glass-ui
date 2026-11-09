@@ -44,7 +44,9 @@ describe("inline Command finder", () => {
         const option = document.querySelector<HTMLElement>('[role="option"]');
         expect(option).not.toBeNull();
         option!.click();
-        await nextTick();
+        // Reka resets the term on CLOSE on a 1ms timer (`resetSearchTermOnBlur`), so the
+        // assertion waits past it: the write-back has two paths, and both are covered.
+        await new Promise((resolve) => setTimeout(resolve, 30));
         await nextTick();
         expect(wrapper.vm.chosen).toBe("2ndgear");
         expect(wrapper.vm.query).toBe("");
