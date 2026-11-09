@@ -42,7 +42,9 @@ over a constellation.
 - **A programmatic turn travels on the glass `dock` spring.** A chevron, dot or
   autoplay turn jumps the strip to the member's exact snap offset and the members
   travel the distance on a `translate` transition over `--spring-dock`, with a turn
-  in flight carried over by its live offset. The platform's smooth scroll (an
+  in flight carried over by its live offset. The strip's snap is suspended for the
+  flight and restored on landing, because a snap area is measured on the transformed
+  box (without the suspension Chromium re-snapped a one-page turn two pages on). The platform's smooth scroll (an
   engine-private curve, then a 1–2 px snap nudge in Chromium) is gone from this path.
   A reader's own swipe stays the platform's. Reduced motion jumps with no travel.
 - **`StillConstellation` takes `degree` (default 3).** Each point keeps at most that
