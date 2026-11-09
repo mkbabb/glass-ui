@@ -36,6 +36,9 @@ implementations (far too much blur)") and 2026-11-06 (no glow or halo on any doc
   `0 2px 6px` at 10% and `--glass-shadow-overlay` `0 4px 12px` at 12%, with no 0.5px
   ring leg; `.glass-floating` and `.glass-overlay` read them instead of `--shadow-xl` and
   `--shadow-2xl`.
+- **The bundle ratchet is rebound for passes 5 and 6 (P6-dock-1).** `.bundle-ratchet`
+  moves from 2966097 to 2969115 (+3,018 B), measured after this build; pass 5 was never
+  rebound, so its +976 B and this pass's +2,042 B land in one rebind.
 - **Layout animations are named (P6-motion-12).** `tests/styles/layout-animation.test.ts`
   lists every transition leg on a layout property with its reason; the dock run's seat
   exchange is one, and a new leg fails the test.
