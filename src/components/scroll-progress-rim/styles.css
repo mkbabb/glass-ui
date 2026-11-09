@@ -92,9 +92,11 @@
     }
 
     /* THE PERIMETER FORM — a hairline on the host's own border box (design pass 3,
-       P3-dock-3). One ink at the foreground's quiet weight, no spectrum and no ground:
-       the host's own border is the ground, and the stroke is the report on it. The
-       dash offset glides on the same dock spring the track's reveal rides. */
+       P3-dock-3). One muted ink, no spectrum and no ground: the host's own border is
+       the ground, and the stroke is the report on it. The ink is ONE step above the
+       chrome rim (foreground 10% -> 20%, design pass 5, P5-dock-5), never foreground
+       strength: at 55% a finished page closed the dock into a hard ring. The dash offset
+       glides on the same dock spring the track's reveal rides. */
     .scroll-progress-rim__perimeter {
         position: absolute;
         inset: 0;
@@ -107,7 +109,7 @@
         fill: none;
         stroke: var(
             --scroll-progress-rim-ink,
-            color-mix(in oklab, var(--foreground) 55%, transparent)
+            color-mix(in oklab, var(--foreground) 20%, transparent)
         );
         stroke-linecap: butt;
         transition: stroke-dashoffset var(--spring-dock-duration) var(--spring-dock);

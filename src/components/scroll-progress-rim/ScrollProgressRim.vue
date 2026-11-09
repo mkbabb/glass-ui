@@ -77,8 +77,14 @@ const marks = computed(() => {
    LAYOUT pixels (`offsetWidth`/`offsetHeight`, untouched by a morph's `scale`), on a
    ResizeObserver, so the stroke follows the host through every size it takes. The
    perimeter length is computed, not left to `pathLength`, so the dash is exact on every
-   engine. */
-const HAIRLINE = 1.5;
+   engine.
+
+   Design pass 5 (P5-dock-5): the stroke is the RIM's own weight (1px), never heavier
+   than the edge it reports on, and it starts at the CREST — the top edge's centre —
+   running clockwise. Started at the top-start corner, a part-read page gave the dock a
+   heavy outline open at one corner; from the crest the report grows symmetric about
+   the dock's axis of reading and the resting rim stays the edge. */
+const HAIRLINE = 1;
 const root = useTemplateRef<HTMLElement>("root");
 const box = ref({ w: 0, h: 0, r: 0 });
 let observer: ResizeObserver | null = null;
@@ -110,15 +116,21 @@ const perimeterRect = computed(() => {
     const ih = Math.max(0, h - HAIRLINE);
     const ir = Math.max(0, Math.min(r - HAIRLINE / 2, iw / 2, ih / 2));
     const length = 2 * (iw + ih) - 8 * ir + 2 * Math.PI * ir;
-    return {
-        x: HAIRLINE / 2,
-        y: HAIRLINE / 2,
-        width: iw,
-        height: ih,
-        rx: ir,
-        length,
-        offset: length * (1 - fraction.value),
-    };
+    const n = (v: number) => Number(v.toFixed(3));
+    const left = HAIRLINE / 2;
+    const top = HAIRLINE / 2;
+    const right = left + iw;
+    const bottom = top + ih;
+    const arc = `A ${n(ir)} ${n(ir)} 0 0 1`;
+    const d = [
+        `M ${n(w / 2)} ${n(top)}`,
+        `H ${n(right - ir)} ${arc} ${n(right)} ${n(top + ir)}`,
+        `V ${n(bottom - ir)} ${arc} ${n(right - ir)} ${n(bottom)}`,
+        `H ${n(left + ir)} ${arc} ${n(left)} ${n(bottom - ir)}`,
+        `V ${n(top + ir)} ${arc} ${n(left + ir)} ${n(top)}`,
+        "Z",
+    ].join(" ");
+    return { d, length, offset: length * (1 - fraction.value) };
 });
 
 const style = computed<CSSProperties>(
@@ -149,14 +161,9 @@ const style = computed<CSSProperties>(
             :viewBox="`0 0 ${box.w} ${box.h}`"
             aria-hidden="true"
         >
-            <rect
+            <path
                 class="scroll-progress-rim__stroke"
-                :x="perimeterRect.x"
-                :y="perimeterRect.y"
-                :width="perimeterRect.width"
-                :height="perimeterRect.height"
-                :rx="perimeterRect.rx"
-                :ry="perimeterRect.rx"
+                :d="perimeterRect.d"
                 :stroke-width="HAIRLINE"
                 :stroke-dasharray="`${perimeterRect.length} ${perimeterRect.length}`"
                 :stroke-dashoffset="perimeterRect.offset"

@@ -26,6 +26,30 @@
         border-block-end: 1px solid
             color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
         padding-inline: 0.75rem;
+        /* The focus ring's seat (design pass 5, P5-dock-8): the row owns the keyboard
+           indicator, inset from the plate so it never meets the outer edge. */
+        --command-focus-inset: 4px;
+        position: relative;
+    }
+
+    /* THE ROW'S FOCUS RING. The field is borderless with no plate, so a ring on the
+       input box was a rectangle run into the dialog's top edge, blind to its corner.
+       The ring sits on the row instead, inset by 4px with radius r - 4 under the
+       rounding law, so it is concentric with the plate's `--radius-card` corner. The
+       ink is the focus ring's own perimeter rung (`.focus-ring`, utilities/base.css). */
+    .command__input-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: var(--command-focus-inset);
+        border-radius: calc(var(--radius-card) - var(--command-focus-inset));
+        box-shadow: inset 0 0 0 var(--focus-ring-width)
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .command__input-wrapper:has(.command__input:focus-visible)::after {
+        opacity: 1;
     }
 
     .command__input-icon {

@@ -140,6 +140,8 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
         expect(glassTokens).toMatch(
             /--glass-focus-veil-blur:\s*var\(--glass-blur-floating-radius\);/,
         );
+        // Design pass 5 (P5-dock-2): the rung it binds is 0px, so the veil only dims.
+        expect(glassTokens).toMatch(/--glass-blur-floating-radius:\s*0px;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-core-x:\s*13rem;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-core-y:\s*13rem;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-bloom:\s*7rem;/);

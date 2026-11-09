@@ -149,16 +149,16 @@ describe("ScrollProgressRim — the perimeter form", () => {
             await wrapper.vm.$nextTick();
             expect(wrapper.attributes("data-perimeter")).toBe("true");
             expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
-            const rect = wrapper.get("rect.scroll-progress-rim__stroke");
-            // Inset by half the 1.5px hairline, so the stroke lies ON the border.
-            expect(Number(rect.attributes("x"))).toBe(0.75);
-            expect(Number(rect.attributes("width"))).toBe(198.5);
-            expect(Number(rect.attributes("height"))).toBe(46.5);
-            expect(Number(rect.attributes("rx"))).toBe(23.25);
-            const length = 2 * (198.5 + 46.5) - 8 * 23.25 + 2 * Math.PI * 23.25;
-            const [dash] = rect.attributes("stroke-dasharray")!.split(" ").map(Number);
+            const stroke = wrapper.get("path.scroll-progress-rim__stroke");
+            // Design pass 5 (P5-dock-5): the stroke is the RIM's weight (1px, inset by
+            // half), and it starts at the crest — the top edge's centre — running
+            // clockwise, so a part-read page never shows an outline open at its corner.
+            expect(Number(stroke.attributes("stroke-width"))).toBe(1);
+            expect(stroke.attributes("d")!.startsWith("M 100 0.5 H 176 A 23.5 23.5 0 0 1 199.5 24")).toBe(true);
+            const length = 2 * (199 + 47) - 8 * 23.5 + 2 * Math.PI * 23.5;
+            const [dash] = stroke.attributes("stroke-dasharray")!.split(" ").map(Number);
             expect(dash).toBeCloseTo(length, 6);
-            expect(Number(rect.attributes("stroke-dashoffset"))).toBeCloseTo(length * 0.75, 6);
+            expect(Number(stroke.attributes("stroke-dashoffset"))).toBeCloseTo(length * 0.75, 6);
             wrapper.unmount();
         } finally {
             spy.mockRestore();

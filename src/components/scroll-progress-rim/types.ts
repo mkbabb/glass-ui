@@ -21,7 +21,7 @@ export interface ScrollProgressRimProps {
     stops?: readonly string[];
     /**
      * Stroke the HOST's own border box instead of seating a track: a hairline that
-     * follows the host's border radius edge to edge, drawn from the top-start corner
+     * follows the host's border radius edge to edge, drawn from the top edge's centre
      * clockwise to the progress fraction. One ink, `--scroll-progress-rim-ink`;
      * `orientation`, `segments` and `stops` belong to the track form and are not
      * read. The host must be positioned. `GlassDock`'s `borderProgress` mounts it.

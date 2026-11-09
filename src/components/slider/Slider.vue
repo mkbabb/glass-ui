@@ -4,6 +4,7 @@ import {
     nextTick,
     onBeforeUnmount,
     onMounted,
+    onUpdated,
     ref,
     useAttrs,
     useId,
@@ -274,10 +275,32 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
    plus the end: "Funding years, from" and "Funding years, to". A group named by
    `aria-labelledby` is composed by reference, so the visible label stays the one
    source; one named by `aria-label` is composed as a string. A single thumb takes the
-   group's name as given. */
+   group's name as given.
+
+   A range named by reference ALSO carries the composed string as `aria-label` (design
+   pass 5, P5-filters-9). reka's thumb writes `$attrs['aria-label'] || getLabel(…)`, so a
+   thumb without one carried reka's "Minimum"/"Maximum" beside the reference: harmless
+   to accname, which reads `aria-labelledby` first, but a second, measure-less name on
+   the node that every attribute reader (and the design-pass census) took as the name.
+   The string is read from the referenced label once mounted, so the visible label
+   stays the one source. */
 const endId = useId();
+const groupText = ref<string>();
+function readGroupText(): void {
+    const by = attrs["aria-labelledby"] as string | undefined;
+    if (by == null || !isRange.value || typeof document === "undefined") return;
+    const text = by
+        .split(/\s+/)
+        .map((id) => document.getElementById(id)?.textContent?.replace(/\s+/g, " ").trim())
+        .filter(Boolean)
+        .join(" ");
+    if (text && text !== groupText.value) groupText.value = text;
+}
+onMounted(readGroupText);
+onUpdated(readGroupText);
 function thumbLabel(index: number): string | undefined {
-    const label = attrs["aria-label"] as string | undefined;
+    const label = (attrs["aria-label"] as string | undefined) ??
+        (attrs["aria-labelledby"] != null ? groupText.value : undefined);
     if (label == null) return undefined;
     if (!isRange.value) return label;
     return `${label}, ${index === 0 ? "from" : "to"}`;

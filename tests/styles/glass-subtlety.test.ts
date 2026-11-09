@@ -181,16 +181,16 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
         expect(blurRadius(light, "--glass-blur-wash")).toBe(4);
         expect(blurRadius(light, "--glass-blur-quiet")).toBe(6);
         expect(blurRadius(light, "--glass-blur-resting")).toBe(8);
-        // Design pass 3 (P3-dock-2): the chrome band frosts on the wash kernel.
-        expect(blurRadius(light, "--glass-blur-floating")).toBe(4);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(4);
+        // Design pass 5 (P5-dock-1): the chrome band carries no frost.
+        expect(blurRadius(light, "--glass-blur-floating")).toBe(0);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(0);
     });
 
     it("climbs STRICTLY through the content band and caps the chrome band", () => {
         // Design pass 2 (P2-dock-2): the CONTENT band (wash → resting) climbs, so two
         // content rungs never share one radius. The CHROME band (floating, overlay)
-        // carries text over live data and occludes with PAPER, not kernel, so its frost
-        // caps at the content band's own top: floating 6 ≤ overlay 8 ≤ resting 8.
+        // carries text over live data and occludes with PAPER, not kernel; design pass 5
+        // (P5-dock-1) takes its frost to zero, so chrome over data is opaque paper.
         const content = (["wash", "quiet", "resting"] as const).map((rung) =>
             blurRadius(light, `--glass-blur-${rung}`),
         );
@@ -198,10 +198,9 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
             expect(content[i]).toBeGreaterThan(content[i - 1]);
         const floating = blurRadius(light, "--glass-blur-floating");
         const overlay = blurRadius(light, "--glass-blur-overlay");
-        expect(floating).toBeLessThanOrEqual(6);
-        expect(overlay).toBeGreaterThanOrEqual(floating);
-        expect(overlay).toBeLessThanOrEqual(content[content.length - 1]);
-        for (const radius of [...content, floating, overlay]) {
+        expect(floating).toBe(0);
+        expect(overlay).toBe(0);
+        for (const radius of content) {
             expect(radius).toBeGreaterThanOrEqual(4);
             expect(radius).toBeLessThanOrEqual(8);
         }
@@ -217,8 +216,9 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
                 /background:\s*color-mix\(in srgb, var\(--card\) var\(--glass-chrome-paper\), var\(--glass-veil\)\)/,
             );
         }
-        // Design pass 3 (P3-dock-2): one paper share, 92%, in both modes.
-        expect(Number.parseFloat(light.get("--glass-chrome-paper")!)).toBeGreaterThanOrEqual(92);
+        // Design pass 5 (P5-dock-1): the paper is whole, 100%, in both modes — at 92%
+        // the hero's glyphs read through a dark-mode menu.
+        expect(Number.parseFloat(light.get("--glass-chrome-paper")!)).toBe(100);
         expect(declMap(read("src/styles/tokens/dark-arm.css")).get("--glass-chrome-paper")).toBeUndefined();
         // The working sheet is plain paper (design pass 3, P3-dock-1): no share token.
         expect(light.get("--glass-sheet-paper")).toBeUndefined();
@@ -267,20 +267,17 @@ describe("glass blur ladder — the content band climbs, the chrome band caps", 
         const raw = read("src/styles/tokens/light-dark.css").replace(/\/\*[\s\S]*?\*\//g, "");
         expect(raw).not.toMatch(/min-resolution/);
         expect(raw).not.toMatch(/--glass-blur-overlay-radius/);
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(4);
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(0);
     });
 
-    it("frosts the chrome band as ONE register — the wash kernel, no added chroma", () => {
+    it("paints the chrome band as ONE register — no frost, no added chroma", () => {
         // Design pass 3 (P3-dock-2) restates design pass 2's "overlay frosts deeper":
         // six chrome materials side by side read as heavy glass, so every floating
         // chrome surface reads one plate. Floating and overlay share the wash kernel and
         // lend what passes behind them no chroma; elevation still tells them apart.
-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(
-            blurRadius(light, "--glass-blur-wash"),
-        );
-        expect(blurRadius(light, "--glass-blur-floating")).toBe(
-            blurRadius(light, "--glass-blur-wash"),
-        );
+        // Design pass 5 (P5-dock-1) retires the wash-kernel frost: one opaque register.
+        expect(blurRadius(light, "--glass-blur-overlay")).toBe(0);
+        expect(blurRadius(light, "--glass-blur-floating")).toBe(0);
         expect(light.get("--glass-saturate")).toBe("1");
     });
 
@@ -1163,10 +1160,26 @@ describe("dock register — reads the subtle ladder, never glows", () => {
         expect(l).toBeLessThan(0.25);
     });
 
-    it("seats the dock with a faint shadow, not a slab", () => {
-        const decl = declMap(read("src/styles/tokens/shadow.css")).get("--shadow-dock")!;
-        const [, blur, alpha] = decl.match(/0 0 (\d+)px .*?(\d+)%/)!;
-        expect(Number(blur)).toBeLessThanOrEqual(12);
-        expect(Number(alpha)).toBeLessThanOrEqual(8);
+    it("seats the dock with a crisp directional drop, never an all-round glow", () => {
+        // Design pass 5 (P5-dock-4): the owner's dock-halo order — no glow on any dock.
+        // A drop with no y offset is omnidirectional; a blur over 2px is a halo.
+        for (const file of ["src/styles/tokens/shadow.css", "src/styles/tokens/dark-arm.css"]) {
+            const map = declMap(read(file));
+            for (const name of ["--shadow-dock", "--shadow-dock-collapsed"]) {
+                const decl = map.get(name)!;
+                const [, y, blur, alpha] = decl.match(/^0 (\d+)px (\d+)px .*?(\d+)%/)!;
+                expect(Number(y), `${file} ${name} y`).toBeGreaterThan(0);
+                expect(Number(blur), `${file} ${name} blur`).toBeLessThanOrEqual(2);
+                expect(Number(alpha), `${file} ${name} alpha`).toBeLessThanOrEqual(16);
+            }
+        }
+    });
+
+    it("seats a capsule on the wash rung, not the floating panel's elevation", () => {
+        // Design pass 5 (P5-dock-3): a capsule inside a sheet wore the sheet's own 8px
+        // halo. Only the panel carries the floating shadow.
+        const fx = declMap(read("src/styles/tokens/glass-fx.css"));
+        expect(fx.get("--glass-shadow-capsule")).toBe("var(--glass-shadow-wash)");
+        expect(fx.get("--glass-shadow-wash")).toBe("var(--shadow-sm)");
     });
 });
