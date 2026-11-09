@@ -33,7 +33,7 @@ import type { DeckCore } from "./useDeck";
    A PAGE TURN IS A SPRING, NOT A SMOOTH SCROLL. A programmatic move (a chevron, a
    dot, the autoplay) jumps the strip to the target's exact snap offset and lets the
    members travel the distance on the glass `dock` spring (a `translate` transition on
-   `--spring-dock`). The platform's smooth scroll is an engine-private curve that
+   `--spring-dock`), with the snap suspended in flight and restored on landing. The platform's smooth scroll is an engine-private curve that
    lands short and is then nudged by the snap; this lands where the snap is, on the
    library's clock. A reader's own swipe is untouched: that stays the platform's.
    Reduced motion jumps with no travel.
@@ -172,8 +172,25 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         return parseFloat(deck.axis.value === "vertical" ? y : x) || 0;
     }
 
-    /** Travel every member from `delta` px back to its seat on the glass dock spring. */
-    function travel(delta: number): void {
+    /** A page turn in flight: its members travel on the spring while the strip's snap
+        is suspended, because a snap area is measured on the TRANSFORMED box and a
+        member translated off its seat moves the snap point under the scroll (Chromium
+        re-snapped a one-page turn to 1995 px of a 1076 px pitch). */
+    let flight: { cancel: () => void } | null = null;
+
+    /** Clear every member's travel. */
+    function clearTravel(kids: HTMLElement[]): void {
+        for (const m of kids) {
+            m.style.removeProperty("transition");
+            m.style.removeProperty("translate");
+        }
+    }
+
+    /**
+     * Travel every member from `delta` px back to its seat on the glass dock spring,
+     * then land: restore the snap on the exact offset and release the commit path.
+     */
+    function travel(el: HTMLElement, to: number, delta: number, release: () => void): void {
         const kids = members();
         const vertical = deck.axis.value === "vertical";
         const at = (d: number) => (vertical ? `0 ${d}px` : `${d}px 0`);
@@ -186,19 +203,50 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
             m.style.translate = at(delta);
             return own && own !== "none" && !own.startsWith("all 0s") ? `${own}, ` : "";
         });
-        void strip.value?.offsetWidth;
+        void el.offsetWidth;
         kids.forEach((m, i) => {
             m.style.transition = `${base[i]}translate var(--spring-dock-duration) var(--spring-dock)`;
             m.style.translate = at(0);
         });
-        const clear = (event: TransitionEvent) => {
-            const m = event.currentTarget as HTMLElement;
-            if (event.target !== m || event.propertyName !== "translate") return;
-            m.style.removeProperty("transition");
-            m.style.removeProperty("translate");
-            m.removeEventListener("transitionend", clear);
+        let done = false;
+        const first = kids[0];
+        const land = () => {
+            if (done) return;
+            done = true;
+            first?.removeEventListener("transitionend", onEnd);
+            clearTimeout(floor);
+            flight = null;
+            clearTravel(kids);
+            el.style.removeProperty("scroll-snap-type");
+            seat(el, to);
+            // The restored snap may echo a snap change; hold the commit path one beat.
+            setTimeout(release, 120);
         };
-        for (const m of kids) m.addEventListener("transitionend", clear);
+        const onEnd = (event: TransitionEvent) => {
+            if (event.target === first && event.propertyName === "translate") land();
+        };
+        first?.addEventListener("transitionend", onEnd);
+        // The floor for an engine that drops the transitionend (a hidden tab).
+        const floor = setTimeout(land, 1500);
+        flight = {
+            cancel: () => {
+                if (done) return;
+                done = true;
+                first?.removeEventListener("transitionend", onEnd);
+                clearTimeout(floor);
+                flight = null;
+                release();
+            },
+        };
+    }
+
+    /** Scroll the strip to `to` at once. */
+    function seat(el: HTMLElement, to: number): void {
+        el.scrollTo(
+            deck.axis.value === "vertical"
+                ? { top: to, behavior: "instant" }
+                : { left: to, behavior: "instant" },
+        );
     }
 
     function onSnapChange(event: Event): void {
@@ -235,25 +283,17 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         if (!el || extent <= 0) return;
         const to = offsetOf(index);
         const from = offset();
-        if (Math.abs(from - to) < 1) return;
-        programmatic += 1;
-        // The members' travel still in flight from a previous turn carries over, so a
-        // turn interrupting a turn starts from where the reader sees the strip.
+        // A turn interrupting a turn starts from where the reader sees the strip: the
+        // travel still in flight carries over.
         const kids = members();
-        const carried = kids[0] ? liveTravel(kids[0]) : 0;
-        el.scrollTo(
-            deck.axis.value === "vertical"
-                ? { top: to, behavior: "instant" }
-                : { left: to, behavior: "instant" },
-        );
-        if (behavior === "smooth" && !reduced.value) travel(to - from + carried);
-        else for (const m of kids) {
-            m.style.removeProperty("transition");
-            m.style.removeProperty("translate");
+        const carried = flight && kids[0] ? liveTravel(kids[0]) : 0;
+        flight?.cancel();
+        if (Math.abs(from - to) < 1 && Math.abs(carried) < 1) {
+            clearTravel(kids);
+            el.style.removeProperty("scroll-snap-type");
+            return;
         }
-        // Release the suppression once the platform has settled the scroll. The
-        // `scrollend` event is the honest signal; the timeout is its floor for an
-        // engine that never fires one (a zero-distance programmatic scroll).
+        programmatic += 1;
         let released = false;
         const release = () => {
             if (released) return;
@@ -262,6 +302,18 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
             el.removeEventListener("scrollend", release);
             rest();
         };
+        if (behavior === "smooth" && !reduced.value) {
+            el.style.scrollSnapType = "none";
+            seat(el, to);
+            travel(el, to, to - from + carried, release);
+            return;
+        }
+        clearTravel(kids);
+        el.style.removeProperty("scroll-snap-type");
+        seat(el, to);
+        // Release the suppression once the platform has settled the scroll. The
+        // `scrollend` event is the honest signal; the timeout is its floor for an
+        // engine that never fires one (a zero-distance programmatic scroll).
         el.addEventListener("scrollend", release, { once: true });
         setTimeout(release, 300);
     }
