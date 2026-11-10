@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "vue";
 import type { DeckAxis, DeckCore } from "../deck";
+import type { CarouselAutoplay } from "./useCarouselAutoplay";
 
 /* The carousel's own vocabulary. It is small now, because the carousel is a
    component register over the windowed-sequence substrate rather than a second
@@ -30,6 +31,12 @@ export interface CarouselProps {
     pattern?: "group" | "tabs";
     /** Index-aligned panel element ids — the tablist↔tabpanel linkage. */
     panelIds?: string[];
+    /**
+     * Advance one member every `autoplay` ms, once through, while nobody is
+     * reading (see `useCarouselAutoplay`). Absent means off. A consumer that sets
+     * it owes the reader a `<CarouselPlayToggle>` (WCAG 2.2.2).
+     */
+    autoplay?: number;
 }
 
 export interface CarouselEmits {
@@ -50,6 +57,8 @@ export interface CarouselContext {
     projection: CarouselProjection;
     pattern: "group" | "tabs";
     panelIds?: string[];
+    /** The one-pass autoplay: its state and the pause control's writer. */
+    autoplay: CarouselAutoplay;
 }
 
 export interface WithClassAsProps {

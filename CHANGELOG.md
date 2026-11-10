@@ -43,6 +43,54 @@ implementations (far too much blur)") and 2026-11-06 (no glow or halo on any doc
   lists every transition leg on a layout property with its reason; the dock run's seat
   exchange is one, and a new leg fails the test.
 
+### The home hero's carousel and still constellation (`u/hero-glass`, U/HERO)
+
+The owner's order of 2026-11-06: the atlas home previews the dashboards in a slide hero
+over a constellation.
+
+- **`Carousel` takes `autoplay` (ms).** One pass through the strip through the core's
+  own `next()`, stopping at the last member (no wrap). It holds while the pointer is
+  over the carousel, while focus is inside it, while less than half of it is in view
+  and while the tab is hidden, and it ends for the visit once the reader swipes,
+  presses a dot or chevron, presses a paging key or selects text. Reduced motion never
+  plays. The timer is one `setTimeout`, cleared on every hold. The logic is the new
+  `useCarouselAutoplay(deck, root, { interval })`, exported with its context on
+  `useCarousel().autoplay`; the slot also passes `playing` and `toggle`.
+  `useProvideCarousel` takes the root element ref as an optional fourth argument.
+- **`CarouselPlayToggle` (new).** The WCAG 2.2.2 pause control: a quiet icon button
+  named "Pause the slides" or "Play the slides" for the action it takes, disabled
+  once there is nothing left to play. Its press never trips the reading latch
+  (`data-autoplay-toggle`).
+- **`StillConstellation` (new) and `edgeAlpha`.** Real positions in the unit square
+  joined by proximity hairlines, one SVG of four paths, computed once: no canvas, no
+  GPU context, no frame loop. `edgeAlpha(d, link) = 1 − d²/link²` is the falloff law,
+  now exported once and called by both the live lattice's `buildEdges` and the still
+  field's `stillEdges`.
+- **`v-model:active` on `Carousel` is two-way.** A write from outside (a sibling `PagerDots`
+  bound to the same ref) now moves the strip through the core's `go()`; before, the model only
+  reported the index, so a dot rail beside the strip changed its own worm and nothing else.
+- The carousel story's hero exhibit drops its hand-rolled `setInterval` for
+  `autoplay` and the pause control.
+- **A page turn lands on its snap, in both engines.** `useDeckSnap` feeds a zero
+  velocity once the strip rests (`scrollend`, or 150 ms without a scroll), so the
+  member's interior lag no longer holds its content off its seat. Before, the last
+  scroll frame's velocity stayed fed and the active slide rested up to 8% of its width
+  to the left (WebKit 2287 at 1440: −52 to −84 px; Chromium −14 to −18 px). The arm
+  also re-measures the pitch and re-seats the strip when the strip changes size
+  (ResizeObserver), and seats a member at its own offset rather than `index × pitch`.
+- **A programmatic turn travels on the glass `dock` spring.** A chevron, dot or
+  autoplay turn jumps the strip to the member's exact snap offset and the members
+  travel the distance on a `translate` transition over `--spring-dock`, with a turn
+  in flight carried over by its live offset. The strip's snap is suspended for the
+  flight and restored on landing, because a snap area is measured on the transformed
+  box (without the suspension Chromium re-snapped a one-page turn two pages on). The platform's smooth scroll (an
+  engine-private curve, then a 1–2 px snap nudge in Chromium) is gone from this path.
+  A reader's own swipe stays the platform's. Reduced motion jumps with no travel.
+- **`StillConstellation` takes `degree` (default 3).** Each point keeps at most that
+  many hairlines, nearest first, so a dense cluster of real places reads as a mesh of
+  near neighbours instead of a star-shaped knot. `stillEdges` takes it as a fourth
+  argument; the field is the same every build.
+
 ### Opaque chrome, a crisp dock seat and a quiet progress rim (`u/dp5-glass`, U design pass 5)
 
 The owner's orders of 2026-11-03 ("the dock implementations (far too much blur)") and

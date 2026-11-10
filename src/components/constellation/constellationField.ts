@@ -258,6 +258,17 @@ export function stepField(
 import type { ConstellationEdge } from "./constellationTypes";
 
 /**
+ * THE ONE EDGE FALLOFF LAW: two points `d` apart, under a link reach of `link`, join
+ * with weight `1 − d²/link²` (0 at and beyond the reach). The live lattice and the
+ * still field (`StillConstellation`) both call this, so the two read as one material.
+ */
+export function edgeAlpha(d: number, link: number): number {
+    if (!(link > 0)) return 0;
+    const t = (d * d) / (link * link);
+    return t >= 1 ? 0 : 1 - t;
+}
+
+/**
  * Scan the proximity graph and return its edge SET (the `1 − d²/reach²` distance-falloff
  * weight per pair within `reach = link·k`). `accentIndex ≥ 0` marks the edges incident on
  * that node (the flagged-node tether). Pure + node-testable; the render loop calls it each
@@ -283,7 +294,7 @@ export function buildEdges(
             const dy = a.y - b.y;
             const d2 = dx * dx + dy * dy;
             if (d2 > reach2) continue;
-            const alpha = 1 - d2 / reach2;
+            const alpha = edgeAlpha(Math.sqrt(d2), reach);
             const accent =
                 accentIndex >= 0 && (i === accentIndex || j === accentIndex) ? 1 : 0;
             edges.push({
@@ -332,7 +343,7 @@ export function appendPointerWeb(
             ay: pointer.y,
             bx: p.x,
             by: p.y,
-            alpha: 1 - d2 / reach2,
+            alpha: edgeAlpha(Math.sqrt(d2), reach),
             accent: 0,
             focus: 1,
         });

@@ -33,6 +33,12 @@ itself all come free and correct in both engines. The settled index arrives from
 `scrollsnapchange`, or from one `IntersectionObserver` where that has not shipped
 — never from scroll arithmetic.
 
+A reader's swipe is the platform's; a programmatic turn (a chevron, a dot, autoplay)
+jumps the strip to the member's exact snap offset and the members travel the distance
+on the `dock` spring, so the turn lands on its snap in every engine. The continuous
+channel rests at velocity 0 once the strip stops (`scrollend`, or an idle floor), so no
+interior lag outlives the motion that produced it.
+
 **Expansion is fired**, on governed spring presets only. The authored page turn is
 the travel arm for a stage that transforms rather than scrolls; it rides the
 `world` preset's emitted curve, so a retune of that row retunes the turn and no
