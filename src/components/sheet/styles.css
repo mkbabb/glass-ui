@@ -84,6 +84,13 @@
         grid-template-rows: auto minmax(0, 1fr);
     }
 
+    /* The region always takes the remainder row. A side ladder renders no grip (P2-dock-11),
+       and an unplaced region would auto-flow into the `auto` track, which Firefox grows to
+       the content's full height, so the sheet stops scrolling and its footer leaves the screen. */
+    :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"]) {
+        grid-row: 2;
+    }
+
     /* THE LIVE-BEHIND LAYER CONTRACT. `<Dialog :modal="false">` is reka's own non-modal arm
      * — it renders no overlay at all, so the page behind keeps focus and pointer events —
      * and the one thing the library owes it is a band: a sheet sharing the page's

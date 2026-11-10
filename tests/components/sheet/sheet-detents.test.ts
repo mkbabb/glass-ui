@@ -6,6 +6,9 @@
 // fork, and the `--drawer-inset-block-end` reserve knob (a sheet whose size IS its rung
 // reserves nothing; the live-behind band is a z-index contract, asserted below).
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { mount } from "@vue/test-utils";
 import { defineComponent, nextTick } from "vue";
 import { describe, expect, it } from "vitest";
@@ -81,6 +84,50 @@ describe("SheetContent detents — anatomy", () => {
         await nextTick();
         expect(sheetEl().hasAttribute("data-detents")).toBe(true);
         expect(gripHost()).toBeNull();
+        wrapper.unmount();
+    });
+
+    it("seats the region on the remainder row when a side ladder renders no grip", async () => {
+        // The detented root is two rows, `auto minmax(0, 1fr)`: the grip, then the rung's
+        // remainder. With no grip (the side ladder above), an unplaced region auto-flowed
+        // into the `auto` track, which Firefox grows to the content's height, so the sheet
+        // stopped scrolling and its footer ("Clear filters" on atlas /ecf) left the screen.
+        // happy-dom runs no grid, so the witness reads the two facts layout is decided by:
+        // the region is the root's only in-flow child, and the stylesheet places it on row 2.
+        const css = readFileSync(
+            resolve(process.cwd(), "src/components/sheet/styles.css"),
+            "utf8",
+        ).replace(/\/\*[\s\S]*?\*\//g, "");
+        const root = css.match(
+            /:where\(\[data-slot="sheet-content"\]\[data-detents\]\)\s*\{([^}]*)\}/,
+        );
+        expect(root?.[1]).toMatch(/grid-template-rows:\s*auto minmax\(0, 1fr\)/);
+        const placements = [
+            ...css.matchAll(
+                /:where\(\[data-slot="sheet-content"\]\[data-detents\] > \[data-slot="sheet-content-region"\]\)\s*\{([^}]*)\}/g,
+            ),
+        ].map((m) => m[1].match(/grid-row:\s*([^;]+);/)?.[1].trim());
+        expect(placements).toContain("2");
+
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogTitle },
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="right" :detents="[0.5, 1]" data-sheet-test>
+                        <DialogTitle>Side ladder</DialogTitle>
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        await nextTick();
+        await nextTick();
+        expect(gripHost()).toBeNull();
+        const region = sheetEl().querySelector(':scope > [data-slot="sheet-content-region"]');
+        expect(region).not.toBeNull();
         wrapper.unmount();
     });
 
