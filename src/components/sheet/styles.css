@@ -260,6 +260,15 @@
         padding-inline-end: calc(var(--touch-target) + var(--space-atom));
     }
 
+    /* THE ✕ ON ITS OWN RUNG (GS-04). On a sheet with no grip the ✕ shares the header's
+     * row, and a positioned child of the region (a header, a sticky title) painted over
+     * it later in tree order, so part of its face did not take the press. One rung above
+     * the region: the whole 44px face is the button's. */
+    :where([data-slot="sheet-content"]:not(:has(> [data-slot="sheet-detent-handle"])))
+        > :where([data-slot="dialog-close"]) {
+        z-index: 2;
+    }
+
     /* ── THE GRIP ──────────────────────────────────────────────────────────────────────
      *
      * The mark IS the ladder: its inline-size lerps across the rung range, so where the
