@@ -302,13 +302,14 @@ describe("W-TOGGLE-ROW — the selection row", () => {
      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
      * `background`/`border-radius` → RED. */
     // U/FOLD G2/4 — the selected chip reads at a glance in both themes: a 20% ink
-    // fill and a 55% ink rim over weight 600; the unselected chip is untouched.
-    it("the selected chip carries fill, rim and weight in one rule for both themes", () => {
+    // fill and a 55% ink rim; the unselected chip is untouched. U/OW GS-05: never a
+    // weight change, so a toggle moves no box (the item stays at the base 500).
+    it("the selected chip carries fill and rim in one rule for both themes, never weight", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
         expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
         expect(on).toContain("border-color: color-mix(in oklab, var(--foreground) 55%, transparent)");
-        expect(on).toContain("font-weight: 600");
+        expect(on).not.toContain("font-weight");
         expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
     });
 

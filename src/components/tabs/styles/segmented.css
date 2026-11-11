@@ -231,6 +231,25 @@
         color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
     }
 
+    /* ── A pill strip SEATED IN A DOCK (GS-05) ──
+       The dock is the track. Inside a GlassDock a pill SegmentedTabs draws no track of
+       its own (no fill, no rim, no recess, no trim), so the strip is one row of the
+       dock's controls; selection is the gliding indicator alone, a 36px capsule on
+       `--spring-dock`, never a weight change. Labels sit at `--type-small`, weight 500,
+       selected or not, so a selection moves the indicator and nothing else. */
+    .glass-dock .segmented-tabs.glass-capsule-track:not(.segmented-tabs--underline) {
+        --bouncy-track-trim: 0px;
+        --bouncy-slider-radius: var(--radius-stadium);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab {
+        min-block-size: 2.25rem;
+        font-size: var(--type-small);
+        font-weight: 500;
+    }
+
     .segmented-tab.is-disabled {
         opacity: 0.4;
         cursor: not-allowed;

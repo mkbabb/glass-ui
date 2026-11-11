@@ -235,7 +235,7 @@
         width: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         height: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         border: 0;
-        border-radius: var(--dock-layer-tab-radius, var(--radius-sm));
+        border-radius: var(--dock-layer-tab-radius, var(--dock-control-radius, var(--radius-stadium)));
         background: transparent;
         /* The rest glyph lifts OFF the low-contrast
            `--muted-foreground` (which read sub-AA over the now-hairline transparent
@@ -344,7 +344,7 @@
         top: 0;
         width: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         opacity: 0;
-        border-radius: var(--dock-layer-tab-radius, var(--radius-sm));
+        border-radius: var(--dock-layer-tab-radius, var(--dock-control-radius, var(--radius-stadium)));
         /* The travelling indicator paints the glass-register
            `--dock-layer-switcher-active` (defaults to `--glass-plate-floating`, the
            "selected reads as glass" register). The inline fallback is the SAME
