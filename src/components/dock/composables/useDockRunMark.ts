@@ -56,10 +56,13 @@ function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
     return false;
 }
 
-/** The run's destination: the first rendered `aria-current` element on its coordinates. */
+/** The run's destination: the first rendered `aria-current` element on its coordinates.
+ * A `<PagerDots>` seat's current dot is a position inside the pager, never the run's
+ * destination (the same limit run.css and useDockRun state). */
 function destinationOf(run: HTMLElement): HTMLElement | null {
     for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
         if (el.getClientRects().length === 0) continue;
+        if (el.closest('[data-slot="pager-dots"]')) continue;
         return insideOwnScroller(el, run) ? null : el;
     }
     return null;

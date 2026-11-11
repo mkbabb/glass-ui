@@ -327,8 +327,13 @@
        `aria-current` is the one expression of selection every arm of this tree agrees
        on (GF-DOCK ratifies it over `role="tab"` for a dock whose seats are routes), and
        it is read as a NEGATION of the false pole so any truthy token — `page`, `true`,
-       `step` — counts. The `:has()` arm catches the common shape where the seat is a
-       wrapper and `RouterLink` stamps the attribute on the anchor inside it.
+       `step` — counts. The `:has(> …)` arm catches the common shape where the seat is a
+       wrapper and `RouterLink` stamps the attribute on the anchor directly inside it.
+       It reads a DIRECT child only, and it never reads a `<PagerDots>` seat: the pager
+       is a composite whose current dot marks a position inside the pager, not the pager
+       as the run's open seat. Read through, it forced the whole pager to the open-seat
+       width, the dots shrank under pips that kept their cells, and the end dots were
+       cut in half (U/FOLD RG/L2-chrome-1).
 
        WHY `m·P − gap` AND NOT A MEASURED WIDTH. `--dock-open-pitches` is AUTHORED, so
        the open seat's extent is known before layout: it is the specific mechanism that
@@ -349,9 +354,15 @@
        DOCK spring's own emitted `linear()` and clock (tokens/scheme-spring.css) — the
        token is read, never a remembered literal, so a re-tune of the preset re-tunes
        the exchange with it. The "free bulge" is struck: a total width that grows
-       mid-exchange is a lattice that stops being one for the duration of the motion. */
+       mid-exchange is a lattice that stops being one for the duration of the motion.
+
+       A LAYOUT ANIMATION, NAMED (design pass 6, P6-motion-12). The motion canon's P5
+       wants a size morph as `scale()` over a reserved footprint. This one stays a box
+       transition because the open seat carries a label its own box clips, and a scale
+       would scale the label with it. It is on the audited list in
+       tests/styles/layout-animation.test.ts, which fails on any new layout leg. */
     .glass-dock .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock .dock-run > :has([aria-current]:not([aria-current="false"])) {
+    .glass-dock .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
         inline-size: var(--dock-open-seat);
         /* The cross axis is untouched: the open seat is WIDER, never taller. */
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
@@ -361,7 +372,7 @@
        transfer complementary — the departing seat has a rule to run BACK to, so the two
        animations are one exchange rather than one growth and one snap. */
     .glass-dock .dock-run > :not([aria-current]:not([aria-current="false"])):not(
-            :has([aria-current]:not([aria-current="false"]))
+            :has(> [aria-current]:not([aria-current="false"]))
         ) {
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
     }
@@ -370,7 +381,7 @@
        extent (96px at the default rungs) rather than the 148px a block-axis m=3 would
        impose around a 24px glyph — a proportion violation with no affordance bought. */
     .glass-dock.vertical .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock.vertical .dock-run > :has([aria-current]:not([aria-current="false"])) {
+    .glass-dock.vertical .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
         inline-size: auto;
         block-size: var(--dock-open-seat);
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
@@ -379,7 +390,7 @@
     .glass-dock.vertical
         .dock-run
         > :not([aria-current]:not([aria-current="false"])):not(
-            :has([aria-current]:not([aria-current="false"]))
+            :has(> [aria-current]:not([aria-current="false"]))
         ) {
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
     }
@@ -532,28 +543,35 @@
        a collapsed dock's run is out of flow and inert behind the summary, and its
        overflow cut the collapsed plate's trailing corners. Under reduced motion the
        corner holds still: the library's scroll-driven register is motion, and the
-       run's peek of its next seat still reports the overflow. */
-    @media (prefers-reduced-motion: no-preference) {
-        .glass-dock:not(.collapsed) .dock-plate {
-            animation:
-                gl-dock-cap-inline-start linear both,
-                gl-dock-cap-inline-end linear both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
-        }
+       run's peek of its next seat still reports the overflow.
 
-        .glass-dock.vertical:not(.collapsed) .dock-plate {
-            animation:
-                gl-dock-cap-block-start linear both,
-                gl-dock-cap-block-end linear both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
+       Only where a scroll timeline exists (U design pass 4, P4-dock-5): an engine without
+       `animation-timeline` drops that declaration and runs both arms on the document
+       clock at zero duration, filled both ways, so the leading corner held its cut on a
+       run that hid nothing. Gated on the literal declaration, the cap is absent there. */
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock:not(.collapsed) .dock-plate {
+                animation:
+                    gl-dock-cap-inline-start linear both,
+                    gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+
+            .glass-dock.vertical:not(.collapsed) .dock-plate {
+                animation:
+                    gl-dock-cap-block-start linear both,
+                    gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
         }
     }
 

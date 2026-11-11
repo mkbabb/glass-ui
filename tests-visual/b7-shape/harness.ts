@@ -501,6 +501,9 @@ scenes["dp3-tabs"] = async () =>
 scenes["dp3-chrome"] = async () => {
     const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
     const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const { default: ScrollProgressRim } = await import(
+        "../../src/components/scroll-progress-rim/ScrollProgressRim.vue"
+    );
     const pop = await import("../../src/components/popover");
     const sel = await import("../../src/components/select");
     const cmd = await import("../../src/components/command");
@@ -512,11 +515,13 @@ scenes["dp3-chrome"] = async () => {
             h("div", [
                 dataField(),
                 h("div", { style: "position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:3" }, [
-                    h(GlassDock, { collapse: false, borderProgress: progress.value, "data-witness": "dock" }, () =>
-                        Array.from({ length: 4 }, (_, i) =>
-                            h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
-                        ),
-                    ),
+                    h(GlassDock, { collapse: false, "data-witness": "dock" }, {
+                        default: () =>
+                            Array.from({ length: 4 }, (_, i) =>
+                                h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
+                            ),
+                        persistent: () => h(ScrollProgressRim, { edge: "border", value: progress.value }),
+                    }),
                 ]),
                 h("div", { style: "position:fixed;top:24px;left:24px;z-index:2;display:grid;gap:12px;inline-size:277px" }, [
                     h(sel.Select, { modelValue: section.value, "onUpdate:modelValue": (v: string) => (section.value = v) }, () => [

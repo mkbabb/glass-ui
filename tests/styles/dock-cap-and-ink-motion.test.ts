@@ -22,25 +22,27 @@ const rulesIn = (css: string, media: RegExp | null): Map<string, string> => {
     return out;
 };
 
-describe("dock cut-cap (P1-motion-14, P1-dock-17)", () => {
+describe("dock cut-cap (P1-motion-14, P1-dock-17; glass 11.1.0 capsule)", () => {
     const run = read("src/components/dock/styles/run.css");
+    const bare = run.replace(/\/\*[\s\S]*?\*\//g, "");
 
-    it("scrubs on the cap curve token, and snaps under reduced motion", () => {
-        const plain = rulesIn(run, null);
-        // Design pass 2 (P2-dock-15): the cap rides the BOX, so rim, shadow and plate
-        // share one radius; the plate inherits it.
-        expect(plain.get(".glass-dock")).toMatch(/var\(--dock-cap-ease\) both/);
-        const reduce = rulesIn(run, /prefers-reduced-motion:\s*reduce/);
-        expect(reduce.get(".glass-dock")).toMatch(
-            /--dock-cap-ease:\s*steps\(1,\s*jump-end\)/,
-        );
+    it("scrubs only under no-preference and only where a scroll timeline exists", () => {
+        // happy-dom has no media, so read the nesting: the cap arms live inside
+        // @media (prefers-reduced-motion: no-preference) > @supports (animation-timeline).
+        const media = bare.indexOf("@media (prefers-reduced-motion: no-preference)");
+        const gate = bare.indexOf("@supports (animation-timeline: --dock-run)");
+        const arm = bare.indexOf("gl-dock-cap-inline-start linear both");
+        expect(media).toBeGreaterThan(-1);
+        expect(gate).toBeGreaterThan(media);
+        expect(arm).toBeGreaterThan(gate);
+        expect(bare.slice(0, media)).not.toMatch(/animation:\s*gl-dock-cap/);
+        // Reduced motion holds the corner still: no arm, no stepped scrub.
+        expect(rulesIn(run, /prefers-reduced-motion:\s*reduce/).size).toBe(0);
     });
 
-    it("drops the cap on a settled collapsed dock, so the plate inherits the box corner", () => {
-        const plain = rulesIn(run, null);
-        expect(plain.get(".glass-dock.collapsed:not([data-morphing])")).toMatch(
-            /animation:\s*none/,
-        );
+    it("rides only an open dock, so a collapsed plate keeps the box's capsule corner", () => {
+        expect(bare).toMatch(/\.glass-dock:not\(\.collapsed\) \.dock-plate\s*\{\s*animation:/);
+        expect(bare).toMatch(/--dock-cap-rest:\s*var\(--dock-corner\)/);
         expect(read("src/components/dock/styles/dock.css")).toMatch(
             /\.dock-plate\s*\{[^}]*border-radius:\s*inherit/,
         );

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
 
@@ -121,75 +121,49 @@ describe("ScrollProgressRim — law-12 fill-pill + dots geometry", () => {
     });
 });
 
-// Design pass 3 (P3-dock-3): the owner's dock order of 2026-11-05 — progress is "more of
-// the actual border and not IN the dock. Edge to edge." The perimeter form strokes the
-// host's own border box, following its radius, dashed to the fraction.
-describe("ScrollProgressRim — the perimeter form", () => {
-    it("strokes the host's border box at the host's radius, dashed to the fraction", async () => {
-        const host = document.createElement("div");
-        document.body.append(host);
-        const real = window.getComputedStyle;
-        const spy = vi.spyOn(window, "getComputedStyle").mockImplementation((node, pseudo) => {
-            const cs = real.call(window, node, pseudo);
-            // The rim's own host (test-utils mounts into a fresh child of `host`).
-            return host.contains(node) && !(node as Element).classList.contains("scroll-progress-rim")
-                ? ({ ...cs, borderTopLeftRadius: "24px" } as CSSStyleDeclaration)
-                : cs;
+// The border edge: the progress is the host's own border. One stroke the border's width,
+// at the host's radius, clipped along the axis; the changing value lives on the stroke,
+// so a tick restyles that one element.
+describe("ScrollProgressRim edge=\"border\"", () => {
+    it("draws one stroke and no track, checkpoint or spectrum", () => {
+        const wrapper = mount(ScrollProgressRim, {
+            props: { value: 0.5, edge: "border", segments: [1, 0.5, 0] },
         });
-        const proto = HTMLElement.prototype;
-        const ow = Object.getOwnPropertyDescriptor(proto, "offsetWidth");
-        const oh = Object.getOwnPropertyDescriptor(proto, "offsetHeight");
-        Object.defineProperty(proto, "offsetWidth", { configurable: true, get: () => 200 });
-        Object.defineProperty(proto, "offsetHeight", { configurable: true, get: () => 48 });
-        try {
-            const wrapper = mount(ScrollProgressRim, {
-                props: { value: 0.25, perimeter: true },
-                attachTo: host,
-            });
-            await wrapper.vm.$nextTick();
-            expect(wrapper.attributes("data-perimeter")).toBe("true");
-            expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
-            const stroke = wrapper.get("path.scroll-progress-rim__stroke");
-            // U/FOLD G1/2: the stroke is 1.5px, inset by half so it lies on the border,
-            // and it starts at the crest — the top edge's centre — running clockwise
-            // (P5-dock-5), so a part-read page never shows an outline open at its corner.
-            expect(Number(stroke.attributes("stroke-width"))).toBe(1.5);
-            expect(stroke.attributes("d")!.startsWith("M 100 0.75 H 176 A 23.25 23.25 0 0 1 199.25 24")).toBe(true);
-            const length = 2 * (198.5 + 46.5) - 8 * 23.25 + 2 * Math.PI * 23.25;
-            const [dash] = stroke.attributes("stroke-dasharray")!.split(" ").map(Number);
-            expect(dash).toBeCloseTo(length, 6);
-            expect(Number(stroke.attributes("stroke-dashoffset"))).toBeCloseTo(length * 0.75, 6);
-            wrapper.unmount();
-        } finally {
-            spy.mockRestore();
-            if (ow) Object.defineProperty(proto, "offsetWidth", ow);
-            if (oh) Object.defineProperty(proto, "offsetHeight", oh);
-            host.remove();
-        }
+        expect(wrapper.attributes("data-edge")).toBe("border");
+        expect(wrapper.findAll(".scroll-progress-rim__stroke")).toHaveLength(1);
+        expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
+        expect(wrapper.find(".glass-value-mark").exists()).toBe(false);
+        expect(wrapper.attributes("style") ?? "").not.toContain("--scroll-progress-rim");
     });
 
-    it("draws no path at zero progress, so the round cap leaves no dot", () => {
-        const wrapper = mount(ScrollProgressRim, { props: { value: 0, perimeter: true } });
-        expect(wrapper.find("path.scroll-progress-rim__stroke").exists()).toBe(false);
-        wrapper.unmount();
+    it("writes the fill on the stroke, with the first stop as its one ink", () => {
+        const wrapper = mount(ScrollProgressRim, {
+            props: { value: 0.5, edge: "border", stops: ["red", "blue"] },
+        });
+        const style = wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "";
+        expect(fillVar(style)).toBe("50.000%");
+        expect(style).toMatch(/--scroll-progress-rim-ink:\s*red/);
     });
 
-    it("inks the travelled edge at 45% foreground with round caps (U/FOLD G1/2)", () => {
-        const css = STYLES.replace(/\/\*[\s\S]*?\*\//g, "");
-        const rule = css.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(rule).toMatch(/color-mix\(in oklab, var\(--foreground\) 45%, transparent\)/);
-        expect(rule).toMatch(/stroke-linecap:\s*round;/);
+    it("keeps the inset edge as the default", () => {
+        const wrapper = mount(ScrollProgressRim, { props: { value: 0.5 } });
+        expect(wrapper.attributes("data-edge")).toBe("inset");
+        expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
     });
 
-    it("is what GlassDock's borderProgress mounts, on the dock root", async () => {
-        const { default: GlassDock } = await import("@glass/components/dock/GlassDock.vue");
-        const wrapper = mount(GlassDock, { props: { borderProgress: 0.4 }, attachTo: document.body });
-        const rim = wrapper.find(".glass-dock > .scroll-progress-rim[data-perimeter]");
-        expect(rim.exists()).toBe(true);
-        expect(rim.attributes("aria-valuenow")).toBe("0.4");
-        wrapper.unmount();
-        const bare = mount(GlassDock, { attachTo: document.body });
-        expect(bare.find(".scroll-progress-rim").exists()).toBe(false);
-        bare.unmount();
+    it("is a border-width stroke at the host radius, clipped along the axis, cut by reduced motion", () => {
+        const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+        expect(stroke).toMatch(/border-radius:\s*inherit/);
+        expect(stroke).toMatch(/clip-path:\s*inset\(0 calc\(100% - var\(--scroll-progress-rim-fill, 0%\)\) 0 0\)/);
+        expect(stroke).toMatch(/transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/);
+        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim__fill,\s*\.scroll-progress-rim__stroke\s*\{\s*transition: none;/);
+    });
+
+    it("strokes at the dock plate's own border width inside a GlassDock", () => {
+        const shell = readFileSync(resolve(process.cwd(), "src/components/dock/styles/shell.css"), "utf8");
+        const dock = readFileSync(resolve(process.cwd(), "src/components/dock/styles/dock.css"), "utf8");
+        expect(shell).toMatch(/--scroll-progress-rim-stroke:\s*var\(--dock-plate-border-width\)/);
+        expect(dock).toMatch(/border:\s*var\(--dock-plate-border-width\) solid/);
     });
 });

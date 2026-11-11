@@ -14,48 +14,14 @@
 
 @layer components {
     .glass-dock {
-        /* The dock's backdrop re-points onto the SHARED
-           `--glass-blur-resting` (the unified 7px material), so the dock reads the
-           SAME `blur(7px)` radius leg as the ordinary `.button`, the
-           default-Card, and the menu-row — ONE liquid-glass material (the
-           resolved-radius peer lock, proof:glass-cal). `--glass-blur-resting`
-           carries a `saturate()` companion (it concentrates light like every
-           other tier — the flat-slab gray-read root stays closed, proof:no-gray
-           dock witnesses follow this source), and it composes `--glass-level` so
-           the `prefers-reduced-transparency` → `--glass-level: 0` a11y bracket
-           firms the dock to `blur(0)` unchanged. The `--glass-blur-dock` tier is
-           RETIRED (the chain orphaned by this peer re-point);
-           the dock reads the unified resting material, there is no dock-own rung. */
-        /* Re-anchor the dock's saturate at 1.2 now the
-           UNIFIED PLATE TINT is the PRIMARY anti-gray. Riding the
-           content-tier `--glass-saturate` (1.4) through the resting peer would
-           over-correct to a "metallic" gray (real
-           liquid glass concentrates light ~1.1-1.25×). The plate-tint self-engage
-           (dock/adaptive-legibility.css) is now the PRIMARY anti-gray device, so saturate
-           no longer carries the whole load and drops off the metallic ceiling to the calm
-           1.2 SECONDARY floor.
-
-           THE SUBSTITUTION-VS-INHERITANCE RETUNE PATH (the recurring trap, honoured): the
-           `:root` `--glass-blur-resting` composes its `saturate(var(--glass-saturate-
-           resting))` AT `:root` — the inner `var()` is fixed at 1.4 there, so re-declaring
-           the `--glass-saturate` KNOB on a descendant does NOT re-resolve the
-           inherited composed blur (the exact --glass-plate-{tier}/--glass-veil-{tier}
-           documented trap). So the dock RE-DECLARES the COMPOSED `--glass-blur-resting`
-           here — the SAME recipe (the `--glass-blur-resting-radius` 7px primitive ×
-           `--glass-level`, so the `prefers-reduced-transparency` → `--glass-level: 0`
-           bracket firms to `blur(0)` unchanged AND the proof:glass-cal 7px PEER LOCK holds
-           by construction — the radius leg is byte-identical), with the pinned
-           `saturate(1.2)`. `--dock-surface-blur: var(--glass-blur-resting)` reads the
-           re-composed dock-scoped value; the content-tier resting plate keeps `:root`'s
-           1.4. The DARK dock read-weight is PRESERVED by the `.dark .glass-dock` arm below
-           (the 1.30 glow — the light 1.2 anchor never bleeds into the luminous-dark
-           register). Machine-locked by proof:no-gray's dock-saturate-anchored-recal
-           witnesses. */
-        --glass-blur-resting: blur(
-                calc(var(--glass-blur-resting-radius) * var(--glass-level))
-            )
-            saturate(1.2);
-        --dock-surface-blur: var(--glass-blur-resting);
+        /* THE DOCK'S BLUR READS THE LADDER DIRECTLY: the floating rung, the chrome
+           plate register's frost (design pass 3, P3-dock-2) — the wash kernel's 4px ×
+           `--glass-level` at `--glass-saturate` 1.0, the frost every floating
+           chrome surface shares. A root retune reaches the dock with no dock-scoped
+           re-compose. There is no brightness leg in either mode. The
+           `prefers-reduced-transparency` → `--glass-level: 0` bracket firms it to
+           `blur(0)` through the rung's own `--glass-level` term. */
+        --dock-surface-blur: var(--glass-blur-floating);
         /* ~~Vertical-dock max-block + horizontal max-inline caps live as semantic
            tokens… the appropriate axis container scrolls with a mask-fade. Consumers
            override per-instance by setting `--dock-max-block-size` /
@@ -144,14 +110,12 @@
            (dock/dock.css), which is what lets the observer's measured luminance reach
            the paint. A `--glass-plate-*` colour endpoint bakes `:root`'s luma and
            cannot. */
-        --dock-plate-collapsed-tier: var(--glass-veil-wash);
-        --dock-plate-collapsed-border: var(--glass-border-floating);
-        --dock-plate-expanded-tier: var(--glass-veil-dock);
+        --dock-plate-collapsed-border: var(--glass-border-dock);
         --dock-plate-expanded-border: var(--glass-border-dock);
         /* The plate's border width, named once: the plate draws it (dock/dock.css) and a
            `ScrollProgressRim edge="border"` seated in this dock strokes over it at the
            same width. */
-        --dock-plate-border-width: 1.5px;
+        --dock-plate-border-width: 1px;
         --scroll-progress-rim-stroke: var(--dock-plate-border-width);
         /* `contain: layout style` — the restyle-scope axes ONLY; `paint` is NOT in the
            value and `.glass-dock` is NOT a clip aperture.
@@ -247,26 +211,10 @@
            `--glass-edge-light` ring that fought the (now ≤4% α) `--glass-border-dock`
            perimeter; the navigation band reads its rim from the SAME corrected token
            source as cards/dialogs (no dock-local dark rim re-paste). */
-        box-shadow:
-            var(--glass-rim-top), var(--glass-rim-bottom),
-            var(--shadow-dock-override, var(--shadow-dock));
-    }
-
-    /* PRESERVE the dark-dock read-weight. The light dock
-       re-composes its blur at saturate 1.2 (the calm secondary anti-gray floor above); the
-       LUMINOUS-DARK register earns a higher saturate glow + the luminosity brightness lift
-       (the "dark glass glows where light passes" model), so the dark dock
-       RE-DECLARES the composed `--glass-blur-resting` back to the dark `:root` recipe
-       (`saturate(1.30) brightness(1.14)`) — otherwise the light `.glass-dock` re-compose
-       (which wins over the dark `:root` value by cascade order) would strip the dark glow
-       to 1.2. This is the plain per-mode pair, the house idiom; the SAME radius primitive
-       (7px × `--glass-level`, peer-lock byte-identical). The dark content-tier resting
-       plate keeps the dark `:root` value untouched (this override is `.glass-dock`-scoped). */
-    .dark .glass-dock {
-        --glass-blur-resting: blur(
-                calc(var(--glass-blur-resting-radius) * var(--glass-level))
-            )
-            saturate(1.3) brightness(1.14);
+        /* ONE shadow (the chrome plate register, design pass 3 P3-dock-2): the
+           directional rim pair stacked a catch-light and an under-shadow on top of the
+           plate's own border, which read as sheen. */
+        box-shadow: var(--shadow-dock-override, var(--shadow-dock));
     }
 
     /* The box IS the reveal aperture (clip-reveal one-clock morph).
