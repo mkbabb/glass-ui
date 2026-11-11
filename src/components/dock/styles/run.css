@@ -327,13 +327,8 @@
        `aria-current` is the one expression of selection every arm of this tree agrees
        on (GF-DOCK ratifies it over `role="tab"` for a dock whose seats are routes), and
        it is read as a NEGATION of the false pole so any truthy token — `page`, `true`,
-       `step` — counts. The `:has(> …)` arm catches the common shape where the seat is a
-       wrapper and `RouterLink` stamps the attribute on the anchor directly inside it.
-       It reads a DIRECT child only, and it never reads a `<PagerDots>` seat: the pager
-       is a composite whose current dot marks a position inside the pager, not the pager
-       as the run's open seat. Read through, it forced the whole pager to the open-seat
-       width, the dots shrank under pips that kept their cells, and the end dots were
-       cut in half (U/FOLD RG/L2-chrome-1).
+       `step` — counts. The `:has()` arm catches the common shape where the seat is a
+       wrapper and `RouterLink` stamps the attribute on the anchor inside it.
 
        WHY `m·P − gap` AND NOT A MEASURED WIDTH. `--dock-open-pitches` is AUTHORED, so
        the open seat's extent is known before layout: it is the specific mechanism that
@@ -354,15 +349,9 @@
        DOCK spring's own emitted `linear()` and clock (tokens/scheme-spring.css) — the
        token is read, never a remembered literal, so a re-tune of the preset re-tunes
        the exchange with it. The "free bulge" is struck: a total width that grows
-       mid-exchange is a lattice that stops being one for the duration of the motion.
-
-       A LAYOUT ANIMATION, NAMED (design pass 6, P6-motion-12). The motion canon's P5
-       wants a size morph as `scale()` over a reserved footprint. This one stays a box
-       transition because the open seat carries a label its own box clips, and a scale
-       would scale the label with it. It is on the audited list in
-       tests/styles/layout-animation.test.ts, which fails on any new layout leg. */
+       mid-exchange is a lattice that stops being one for the duration of the motion. */
     .glass-dock .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
+    .glass-dock .dock-run > :has([aria-current]:not([aria-current="false"])) {
         inline-size: var(--dock-open-seat);
         /* The cross axis is untouched: the open seat is WIDER, never taller. */
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
@@ -372,7 +361,7 @@
        transfer complementary — the departing seat has a rule to run BACK to, so the two
        animations are one exchange rather than one growth and one snap. */
     .glass-dock .dock-run > :not([aria-current]:not([aria-current="false"])):not(
-            :has(> [aria-current]:not([aria-current="false"]))
+            :has([aria-current]:not([aria-current="false"]))
         ) {
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
     }
@@ -381,7 +370,7 @@
        extent (96px at the default rungs) rather than the 148px a block-axis m=3 would
        impose around a 24px glyph — a proportion violation with no affordance bought. */
     .glass-dock.vertical .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock.vertical .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
+    .glass-dock.vertical .dock-run > :has([aria-current]:not([aria-current="false"])) {
         inline-size: auto;
         block-size: var(--dock-open-seat);
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
@@ -390,9 +379,38 @@
     .glass-dock.vertical
         .dock-run
         > :not([aria-current]:not([aria-current="false"])):not(
-            :has(> [aria-current]:not([aria-current="false"]))
+            :has([aria-current]:not([aria-current="false"]))
         ) {
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
+       A run whose destination carries `aria-current` paints ONE selected plate, on the
+       run itself, and `useDockRunMark` moves it between seats on the dock spring
+       (reduced motion cuts it in one frame). The run's `::before` is the plate: its box
+       is the run's scrolled content box, so the mark scrolls with the seats natively,
+       and a pseudo-element is no seat, no snap target and no toolbar child. The script
+       writes the plate's box as five lengths; the stylesheet owns the paint.
+
+       z-index −1 seats it in the dock's stacking context after the glass plate (which
+       comes first in the tree) and under every seat's content. The seat it marks stops
+       painting its own selected fill, so the run never shows two. */
+    .glass-dock .dock-run[data-run-mark]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: var(--dock-run-mark-w);
+        height: var(--dock-run-mark-h);
+        translate: var(--dock-run-mark-x) var(--dock-run-mark-y);
+        border-radius: var(--dock-run-mark-r);
+        background: var(--dock-control-active-bg);
+        pointer-events: none;
+    }
+
+    .glass-dock .dock-run[data-run-mark] [aria-current]:not([aria-current="false"]) {
+        background-color: transparent;
     }
 
     /* THE LABEL BUDGET — and why it is a CLIP, not a token.
@@ -457,8 +475,10 @@
        DOWN, never up. `styles/scroll-driven.css` documents that trap already.
 
        Every shape keyframes from its own finite rest, where no clamp is in play. The
-       pill shape's rest is `--radius-dock` (the 1rem pill rung since U/B7); a rest the
-       engine clamps would hold until the end of the range and then snap.
+       pill shape rests as a capsule (`--radius-dock`, the stadium, which the engine
+       clamps), so its keyframe rest is that capsule stated finitely, `--dock-corner`
+       (shape.css). A rest the engine clamps would hold until the end of the range and
+       then snap.
 
        TWO RUNGS DOWN, ON THE SERIES — never a hand-picked number. The corner series is
        4 · 10 · 16 · 24, and every value below is that series by name: pill 16 → 4
@@ -471,7 +491,7 @@
         timeline-scope: --dock-run;
         /* The rest corner and its two-rung drop, per shape. Each shape names its own
            finite rest so the keyframe never has to guess at a box height. */
-        --dock-cap-rest: var(--radius-dock);
+        --dock-cap-rest: var(--dock-corner);
         --dock-cap-cut: var(--radius-xs);
     }
 
@@ -508,25 +528,16 @@
        there is NOTHING to scroll the timeline is inactive and the plate paints its base
        corner — no cap on a run that hides nothing, with no attribute asked to say so.
 
-       THE CAP RIDES THE BOX, NOT THE PLATE (design pass 2, P2-dock-15). On the plate the
-       cut changed the frost's corners while the box — which paints the rim insets and the
-       drop shadow — kept its rest corner, so the rim and shadow read a second, rounder
-       silhouette around the cut. On the box, the plate takes the cut by its own
-       `border-radius: inherit` (dock.css) and the rim and shadow follow it: one radius
-       authority. `timeline-scope` on this same box reaches its own animation. */
-    /* ONLY WHERE A SCROLL TIMELINE EXISTS (design pass 4, P4-dock-5). An engine without
-       `animation-timeline` drops that declaration and runs the two cap arms on the
-       document clock at zero duration, filled both ways: the leading arm holds its CUT
-       and the trailing one its rest, so a Firefox dock that hid nothing painted 4px
-       leading corners against stadium trailing ones. Gated on the literal feature, the
-       cap is absent there and the box keeps its one rest corner. The condition names the
-       very declaration the arms make. */
-    @supports (animation-timeline: --dock-run) {
-        .glass-dock {
-            --dock-cap-ease: linear;
+       The cap reports the RUN, so it rides only a dock whose run is the face it shows:
+       a collapsed dock's run is out of flow and inert behind the summary, and its
+       overflow cut the collapsed plate's trailing corners. Under reduced motion the
+       corner holds still: the library's scroll-driven register is motion, and the
+       run's peek of its next seat still reports the overflow. */
+    @media (prefers-reduced-motion: no-preference) {
+        .glass-dock:not(.collapsed) .dock-plate {
             animation:
-                gl-dock-cap-inline-start var(--dock-cap-ease) both,
-                gl-dock-cap-inline-end var(--dock-cap-ease) both;
+                gl-dock-cap-inline-start linear both,
+                gl-dock-cap-inline-end linear both;
             animation-timeline: --dock-run, --dock-run;
             animation-range:
                 0 var(--dock-pitch),
@@ -534,39 +545,16 @@
             animation-direction: normal, reverse;
         }
 
-        .glass-dock.vertical {
+        .glass-dock.vertical:not(.collapsed) .dock-plate {
             animation:
-                gl-dock-cap-block-start var(--dock-cap-ease) both,
-                gl-dock-cap-block-end var(--dock-cap-ease) both;
+                gl-dock-cap-block-start linear both,
+                gl-dock-cap-block-end linear both;
             animation-timeline: --dock-run, --dock-run;
             animation-range:
                 0 var(--dock-pitch),
                 calc(100% - var(--dock-pitch)) 100%;
             animation-direction: normal, reverse;
         }
-
-        /* REDUCED MOTION: THE CAP SNAPS, IT DOES NOT SCRUB (U design pass 1, P1-motion-14).
-           The scrub deforms the plate's corners continuously with scroll, which is spatial
-           motion, and it ran under `reduce`. Under `reduce` the same timeline drives a
-           one-step curve: `steps(1, jump-end)` holds the rest corner across the pitch and
-           lands the cut only when a whole pitch is hidden that way, so the "more that way"
-           cue survives as a discrete state with no tween. */
-        @media (prefers-reduced-motion: reduce) {
-            .glass-dock {
-                --dock-cap-ease: steps(1, jump-end);
-            }
-        }
-    }
-
-    /* A SETTLED COLLAPSED DOCK CARRIES ONE RADIUS (U design pass 1, P1-dock-17). Its run
-       is hidden, yet the run's timeline stayed live, so the plate painted the cap's
-       16px rest corner inside a box drawn as a circle (morph.css): two radius
-       authorities, a rounded square in a round shadow. Settled collapsed, the plate
-       drops the cap and inherits the box's corner — the circle when the box is square,
-       the bar corner when it holds two cells. Mid-morph (`data-morphing`) the box wears
-       the expanded footprint and the cap stays. */
-    .glass-dock.collapsed:not([data-morphing]) {
-        animation: none;
     }
 
     /* ── THE LIVE REGION ─────────────────────────────────────────────────────────

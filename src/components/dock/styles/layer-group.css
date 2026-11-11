@@ -351,11 +351,10 @@
            glass tier — NOT the saturated `--primary 15%` warm-red mix. This token
            rule is the sole paint (no baked plate utility to inherit). */
         background: var(--dock-layer-switcher-active, var(--glass-plate-floating));
-        /* Position glides; the size correction is the writer's compositor `scale`
-           on this same clock, from the leading corner (useSelectionIndicator, motion
-           canon P5). */
-        transform-origin: 0 0;
-        transition: translate var(--spring-dock-duration) var(--spring-dock);
+        transition:
+            width var(--spring-dock-duration) var(--spring-dock),
+            height var(--spring-dock-duration) var(--spring-dock),
+            translate var(--spring-dock-duration) var(--spring-dock);
         pointer-events: none;
     }
 

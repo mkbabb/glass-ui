@@ -103,44 +103,19 @@
             calc(var(--dock-live) / max(var(--dock-expanded-px, 1px), 1px)),
             1
         );
-        transform-origin: center center;
         will-change: transform;
     }
 
-    /* `anchor`: the edge the morph grows from (GlassDock `anchor` prop). The size
-       scale and the rigid-content counter-scale pivot on the same edge, so a handle
-       seated at that edge stays put. Logical: `dir="rtl"` mirrors the inline edge. */
-    .glass-dock[data-morphing][data-anchor="end"]:not(.vertical),
-    .glass-dock[data-morphing][data-anchor="end"]:not(.vertical)
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers),
-    .glass-dock[data-morphing][data-anchor="start"]:not(.vertical):dir(rtl),
-    .glass-dock[data-morphing][data-anchor="start"]:not(.vertical):dir(rtl)
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers) {
-        transform-origin: right center;
+    /* [2026-10-28 · 10.1.3 · O-110] ~~`transform-origin: center center`~~ — the scale
+       grows from the morph's measured origin (`--dock-morph-origin`, the fixed point of
+       the painted box and the reserved one, `useDockExpandedSize`'s `anchor`): the
+       anchored edge of an edge-anchored dock, the centre of a centred one. A fixed
+       centre painted an edge-anchored dock's first frame centred in its reserved box. */
+    .glass-dock[data-morphing]:not(.vertical) {
+        transform-origin: var(--dock-morph-origin) center;
     }
-    .glass-dock[data-morphing][data-anchor="start"]:not(.vertical),
-    .glass-dock[data-morphing][data-anchor="start"]:not(.vertical)
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers),
-    .glass-dock[data-morphing][data-anchor="end"]:not(.vertical):dir(rtl),
-    .glass-dock[data-morphing][data-anchor="end"]:not(.vertical):dir(rtl)
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers) {
-        transform-origin: left center;
-    }
-    .glass-dock[data-morphing][data-anchor="end"].vertical,
-    .glass-dock[data-morphing][data-anchor="end"].vertical
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers) {
-        transform-origin: center bottom;
-    }
-    .glass-dock[data-morphing][data-anchor="start"].vertical,
-    .glass-dock[data-morphing][data-anchor="start"].vertical
-        > .dock-controls
-        > :is(.dock-persistent, .dock-layers) {
-        transform-origin: center top;
+    .glass-dock[data-morphing].vertical {
+        transform-origin: center var(--dock-morph-origin);
     }
 
     /* The box RESERVES its expanded footprint (ONE layout solve — the page reflows
@@ -171,6 +146,15 @@
        while its opacity follows the same spring scalar as the box. */
     :where(.glass-dock, .dock-layer-group) .dock-layer {
         transition: visibility 0s linear var(--duration-normal);
+    }
+
+    /* Under reduced motion a posture or face change snaps: the leaving pane is already
+       at opacity 0 (the spring lands in one frame), so it hides at once instead of
+       holding a delayed visibility flip. */
+    @media (prefers-reduced-motion: reduce) {
+        :where(.glass-dock, .dock-layer-group) .dock-layer {
+            transition: none;
+        }
     }
 
     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
@@ -208,6 +192,16 @@
 
     .glass-dock[data-morphing] .dock-layer.is-leaving {
         opacity: calc(1 - var(--dock-morph-t));
+    }
+
+    /* Each pane paints the box it holds (O-110): `anchor` writes the shift from where
+       the reserved layout puts it to that box. The leaving pane holds the box it painted
+       and fades there; a collapse's entering pane holds its rest. */
+    .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-layers > .dock-layer {
+        translate: var(--dock-pane-shift) 0;
+    }
+    .glass-dock[data-morphing].vertical > .dock-controls > .dock-layers > .dock-layer {
+        translate: 0 var(--dock-pane-shift);
     }
 
     /* GU-4 — retain only the witnessed press control through a collapse-triggered

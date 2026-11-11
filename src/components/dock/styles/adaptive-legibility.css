@@ -88,9 +88,10 @@
        value the one recipe already produces. Only the border and the lens are
        per-instance. */
     .glass-dock[data-backdrop-mode="static"] .dock-plate {
-        /* Both rim endpoints stay on the shell's `--glass-border-dock` (shell.css): an
-           opaque static plate needs its edge MORE than a live one, never the 5%
-           floating ring. */
+        /* The EXPANDED endpoint only — the collapsed one already resolves to
+           `--glass-border-floating` on the shell (shell.css), so re-declaring it here
+           was a byte-identical no-op. */
+        --dock-plate-expanded-border: var(--glass-border-floating);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }

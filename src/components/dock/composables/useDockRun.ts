@@ -84,17 +84,13 @@ function seatsOf(run: HTMLElement): HTMLElement[] {
  * thing every expression of "selected" in this tree agrees on is `aria-current` — which
  * `RouterLink` sets natively and which GF-DOCK ratifies over `role="tab"` for a dock
  * whose seats are routes. Read as a NEGATION of the false poles so any truthy token
- * (`"page"`, `"true"`, `"step"`) counts. A wrapper seat is read one level down only,
- * and a `<PagerDots>` seat never: its current dot is a position inside the pager, not the
- * pager as the open seat — the same two limits `run.css` states in its selector.
+ * (`"page"`, `"true"`, `"step"`) counts.
  */
 function openIndexOf(seats: HTMLElement[]): number {
     return seats.findIndex((seat) => {
         const marked = seat.matches("[aria-current]")
             ? seat
-            : seat.matches('[data-slot="pager-dots"]')
-              ? null
-              : seat.querySelector(':scope > [aria-current]:not([aria-current="false"])');
+            : seat.querySelector("[aria-current]");
         const current = marked?.getAttribute("aria-current");
         return current != null && current !== "false";
     });
