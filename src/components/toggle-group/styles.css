@@ -119,9 +119,10 @@
        showed was decided by bundle order. `box-shadow` is the ring's property here,
        and the resting rim's; a selected state does not get to spend it.
 
-       0.12 and 0.16 are the ONLY two fill literals in this sheet, both with a MARKED
-       SEAM (as the gap above), and the 0.12 is licensed only because ink and weight
-       co-carry: fill alone cannot make the distinction against a 1.53 L* noise floor.
+       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
+       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
+       second look in dark, so the on-state also recolours the register's border to
+       55% ink: a state recolour, never a border of its own. One rule, both themes.
 
        A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
@@ -136,13 +137,14 @@
        carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
        this lane's to patch locally with a literal. */
     .toggle-group__item[data-state="on"] {
-        background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+        border-color: color-mix(in oklab, var(--foreground) 55%, transparent);
         color: var(--foreground);
         font-weight: 600;
     }
 
     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
-        background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+        background-color: color-mix(in oklab, var(--foreground) 24%, transparent);
     }
 
     .toggle-group__item:disabled {

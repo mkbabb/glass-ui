@@ -40,8 +40,8 @@ const EM_ASCENT = 1;
 export const BAND_HEIGHT = X_HEIGHT + 0.08;
 /** L4 — the band's bottom edge, below the baseline. */
 const BAND_DROP = 0.06;
-/** The underline seat, below the baseline. */
-const UNDERLINE_DROP = 0.1;
+/** The underline seat, below the baseline: clear of the glyph feet and the comma, not a strike. */
+const UNDERLINE_DROP = 0.18;
 /** The strike seat: the geometric mean of the x-height's midpoint and its top. */
 const STRIKE_SEAT = Math.SQRT1_2 * X_HEIGHT;
 

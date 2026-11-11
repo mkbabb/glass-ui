@@ -66,21 +66,14 @@
 }
 
 /* ── Disclosure chevron register ────────────────
-   ONE canonical chevron-rotate gesture — the SAME settle clock + arrival curve
-   across EVERY disclosure caret (Accordion / Select / Configurator) — ONE register
-   by substitution, never a per-caret re-declaration. Three constraints hold it:
-   the animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*`
-   writes `rotate`, which a `transition: transform` never covers — a caret timed on
-   `transform` flips with zero frames); the clock MUST be the arrival row's OWN
-   settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
-   generic `--duration-*`); and the arrival is the weighty `--ease-cartoon-punch`
-   (the liquid-weight "morph more on move" register — a small quick control that
-   still carries inertia). PRM:
-   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
-   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
-   flips its state with zero overshoot frames — the vestibular floor. */
+   ONE canonical chevron-rotate gesture for EVERY disclosure caret (Accordion /
+   Select / Configurator), by substitution, never a per-caret re-declaration. The
+   animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*` writes
+   `rotate`, which a `transition: transform` never covers). The curve is the press
+   spring with its own settle clock: a small control flips on the press beat with
+   no overshoot (motion order 2026-11-05: nothing overshoots past panel). */
 @utility transition-disclosure {
-    transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
+    transition: rotate var(--spring-press-duration) var(--spring-press);
 }
 
 /* ── The sheet slide-out animation grammar ──

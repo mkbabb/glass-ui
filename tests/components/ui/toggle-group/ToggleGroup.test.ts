@@ -301,6 +301,17 @@ describe("W-TOGGLE-ROW — the selection row", () => {
      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
      * `background`/`border-radius` → RED. */
+    // U/FOLD G2/4 — the selected chip reads at a glance in both themes: a 20% ink
+    // fill and a 55% ink rim over weight 600; the unselected chip is untouched.
+    it("the selected chip carries fill, rim and weight in one rule for both themes", () => {
+        const css = withoutForcedColors(code(LANE_SHEET));
+        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
+        expect(on).toContain("border-color: color-mix(in oklab, var(--foreground) 55%, transparent)");
+        expect(on).toContain("font-weight: 600");
+        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
+    });
+
     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         expect(css).toContain("flex-wrap: wrap");

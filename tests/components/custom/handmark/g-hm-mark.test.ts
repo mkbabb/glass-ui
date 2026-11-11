@@ -340,3 +340,21 @@ describe("G-HM-MARK 8 · DRAW PROFILE — the easing the draw SHIPS, evaluated a
         expect(easingAt(minJerk(), 0.25)).toBeCloseTo(53 / 512, 2);
     });
 });
+
+describe("G-HM-MARK 9 · SEAT — the underline sits under the glyph feet, never on them", () => {
+    // Pairing u with 1−u cancels the shear and the bow; at u ≈ 7% the sag share is
+    // q·sag ≤ 0.26·1.4% of the span, so the pair mean reads the seat itself. A seat
+    // at 0.1em rode the feet and the comma and read as a strike.
+    it.each([1, 2, 3, 5, 8, 13])("seed %i seats between the feet and the descender", (seed) => {
+        const fs = 30.1;
+        const rect = { x: 40, y: 60, width: 260, height: fs * 1.35 };
+        const pts = handLine(rect, { fs, seed, kind: "underline" });
+        const n = pts.length - 1;
+        const i = Math.ceil(n * 0.07);
+        const seat = (pts[i].y + pts[n - i].y) / 2;
+        const baseline = rect.y + (rect.height - 1.2086 * fs) / 2 + fs;
+        const drop = (seat - baseline) / fs;
+        expect(drop, `seed ${seed} drop ${drop.toFixed(3)}em`).toBeGreaterThanOrEqual(0.14);
+        expect(drop, `seed ${seed} drop ${drop.toFixed(3)}em`).toBeLessThanOrEqual(0.21);
+    });
+});

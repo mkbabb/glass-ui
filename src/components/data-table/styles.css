@@ -3,6 +3,14 @@
         overflow: hidden;
     }
 
+    /* The tabular projection owns its container: one rounded card surface the
+       head and last row clip to. The card projection keeps its per-row cards. */
+    .data-table:has(> [data-slot="table-container"]) {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--card);
+    }
+
     .data-table-cards {
         display: flex;
         flex-direction: column;
