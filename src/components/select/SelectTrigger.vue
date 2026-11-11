@@ -69,9 +69,8 @@ const forwardedAttrs = computed(() => {
         <slot />
         <RekaSelectIcon as-child>
             <!-- The chevron rides the ONE `transition-disclosure` register (btn.css):
-               the `rotate` longhand on the spring's own settle clock
-               `--spring-present-duration` + the weighty `--ease-cartoon-punch`
-               arrival, PRM re-aliased to non-overshoot. One register, so the
+               the `rotate` longhand on the press spring and its settle clock,
+               no overshoot. One register, so the
                Accordion and Configurator carets settle on the SAME clock and curve.
                The rotation keys on the TRIGGER's own state (`group/trigger`), never on
                any ancestor: the old `in-data` variant matched the open Sheet or Popover

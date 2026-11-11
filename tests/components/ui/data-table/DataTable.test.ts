@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { mount, type VueWrapper } from "@vue/test-utils";
 import { defineComponent, h, markRaw, type Component, type PropType } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -402,5 +403,18 @@ describe("DataTable row identity", () => {
             { _id: "same", name: "Grace" },
         ];
         expect(() => mountTable(rows)).toThrow("Duplicate row identity same");
+    });
+});
+
+// U/FOLD G2/2 — the tabular projection is one rounded card the head and last row
+// clip to; the card projection keeps its own per-row cards (no box around boxes).
+describe("DataTable container", () => {
+    it("rounds, rims and surfaces the tabular projection only", () => {
+        const css = readFileSync("src/components/data-table/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const body = css.match(/\.data-table:has\(> \[data-slot="table-container"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(body).toContain("border: 1px solid var(--border)");
+        expect(body).toContain("border-radius: var(--radius-card)");
+        expect(body).toContain("background: var(--card)");
+        expect(css).toMatch(/\.data-table\s*\{\s*overflow: hidden;\s*\}/);
     });
 });
