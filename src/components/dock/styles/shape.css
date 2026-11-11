@@ -97,13 +97,22 @@
        half the visible cross extent on both axes: the ends stay round in every frame,
        whatever the content's true height. A host's smaller R paints its own round
        corner. The pill shape only: `rounded` and `card` keep their own corners. */
+    /* GS-03: the box now scales on both axes, so the corner is counter-scaled on both,
+       and R is half the VISIBLE cross size of this frame (the smaller of the two live
+       extents), bounded by `--radius-dock` so a host's bar corner still wins. */
+    .glass-dock.shape-pill[data-morphing] {
+        --dock-morph-corner: min(
+            var(--radius-dock),
+            calc(min(var(--dock-live), var(--dock-live-cross)) / 2)
+        );
+    }
     .glass-dock.shape-pill[data-morphing]:not(.vertical) {
-        border-radius: calc(var(--dock-corner) / max(var(--dock-size-scale, 1), 0.06)) /
-            var(--dock-corner);
+        border-radius: calc(var(--dock-morph-corner) / max(var(--dock-size-scale, 1), 0.06)) /
+            calc(var(--dock-morph-corner) / max(var(--dock-cross-scale, 1), 0.06));
     }
     .glass-dock.shape-pill[data-morphing].vertical {
-        border-radius: var(--dock-corner) /
-            calc(var(--dock-corner) / max(var(--dock-size-scale, 1), 0.06));
+        border-radius: calc(var(--dock-morph-corner) / max(var(--dock-cross-scale, 1), 0.06)) /
+            calc(var(--dock-morph-corner) / max(var(--dock-size-scale, 1), 0.06));
     }
 
     /* [2026-08-25 · BK #47 W5 CUT] ~~THE ARBITRARY SILHOUETTE — the OPT-IN `clip-path`
@@ -140,10 +149,10 @@
        pinch). The liquid weight lives in the DOCK spring's own overshoot tail
        (DOCK-LADDER §8), not a second parallel punch clock. */
     .glass-dock[data-morphing]:not(.vertical) {
-        scale: var(--dock-size-scale, 1) 1;
+        scale: var(--dock-size-scale, 1) var(--dock-cross-scale, 1);
     }
     .glass-dock[data-morphing].vertical {
-        scale: 1 var(--dock-size-scale, 1);
+        scale: var(--dock-cross-scale, 1) var(--dock-size-scale, 1);
     }
 
     /* ── RIGID CONTENT over the morphing box ───────────────
@@ -170,14 +179,16 @@
        byte-rigid, ZERO compositing cost at rest (`proof:no-layout-animation` holds). */
     .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-persistent,
     .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-layers {
-        scale: calc(1 / max(var(--dock-size-scale, 1), 0.06)) 1;
-        transform-origin: var(--dock-morph-origin) center;
+        scale: calc(1 / max(var(--dock-size-scale, 1), 0.06))
+            calc(1 / max(var(--dock-cross-scale, 1), 0.06));
+        transform-origin: var(--dock-morph-origin) var(--dock-cross-origin);
         will-change: transform;
     }
     .glass-dock[data-morphing].vertical > .dock-controls > .dock-persistent,
     .glass-dock[data-morphing].vertical > .dock-controls > .dock-layers {
-        scale: 1 calc(1 / max(var(--dock-size-scale, 1), 0.06));
-        transform-origin: center var(--dock-morph-origin);
+        scale: calc(1 / max(var(--dock-cross-scale, 1), 0.06))
+            calc(1 / max(var(--dock-size-scale, 1), 0.06));
+        transform-origin: var(--dock-cross-origin) var(--dock-morph-origin);
         will-change: transform;
     }
 

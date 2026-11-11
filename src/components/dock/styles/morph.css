@@ -55,8 +55,10 @@
 
     /* Only the outer collapsed/expanded pair arms `[data-morphing]`. Controlled
        face changes run inside DockCrossfade and leave the shell endpoint alone. */
-    .glass-dock.expanded[data-morphing],
-    .glass-dock.always-expanded[data-morphing] {
+    /* A resize morph (`data-morphing="resize"`) moves the expanded plate's extent only:
+       the posture's chrome stays at its expanded endpoint. */
+    .glass-dock.expanded[data-morphing]:not([data-morphing="resize"]),
+    .glass-dock.always-expanded[data-morphing]:not([data-morphing="resize"]) {
         --dock-expand-t: var(--dock-morph-t);
     }
 

@@ -268,11 +268,11 @@
        (`.is-press-keepalive`, layers.css GU-4): its pressed control must stay painted and
        hit-testable where the pointer is until the click resolves, so the box does not
        clip while it is held. */
-    .glass-dock[data-morphing]:not(.vertical):not(:has(.is-press-keepalive)) {
-        overflow-x: clip;
-    }
-    .glass-dock[data-morphing].vertical:not(:has(.is-press-keepalive)) {
-        overflow-y: clip;
+    /* GS-03: the plate now grows on both axes, so the clip is on both: every region
+       (`.dock-persistent`, `.dock-layers`, `.dock-persistent-end`) paints inside the
+       plate's visible extent in every frame of a morph. */
+    .glass-dock[data-morphing]:not(:has(.is-press-keepalive)) {
+        overflow: clip;
     }
 
     /* The vertical-dock max-block-size + internal-scroll CONTRACT.

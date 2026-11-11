@@ -89,21 +89,69 @@
        byte-identical (`.expanded[data-morphing]` derives `--dock-expand-t: --dock-morph-t`);
        only `.collapsed[data-morphing]` (`1−t`) is corrected, so the box now shrinks
        monotonically expanded→collapsed with NO snap. */
+    /* BOTH AXES (GS-03, glass's booked 11.2.0 growing rule). The blend above runs on the
+       morph axis (`--dock-live`, `--dock-size-scale`) and, the same way, across it
+       (`--dock-live-cross`, `--dock-cross-scale`), so a dock whose two boxes differ in
+       both width and height moves both on the one scalar. Where the cross boxes agree
+       the cross scale is 1 by construction.
+
+       Each blend runs FROM an endpoint TO the expanded one on a size scalar. A posture
+       morph runs from the collapsed box on the directional `--dock-expand-t`. A resize
+       morph (`data-morphing="resize"`: the expanded plate following its own content or
+       its host) runs from the box painted before it on the raw progress
+       `--dock-morph-t`, and reserves the larger of its two boxes. */
     .glass-dock[data-morphing] {
+        --dock-size-t: var(--dock-expand-t);
+        --dock-from-px: var(--dock-collapsed-px, var(--dock-expanded-px, 0px));
+        --dock-from-cross-px: var(
+            --dock-collapsed-cross-px,
+            var(--dock-expanded-cross-px, 0px)
+        );
+        /* No fallback: the measure lifts the reservation by making the endpoint invalid
+           (`initial`), and the reserved size must then compute to `auto`. */
+        --dock-reserve-px: var(--dock-expanded-px);
+        --dock-reserve-cross-px: var(--dock-expanded-cross-px);
         --dock-live: calc(
-            var(--dock-collapsed-px, var(--dock-expanded-px, 0px)) +
-                (
-                    var(--dock-expanded-px, 0px) -
-                        var(--dock-collapsed-px, var(--dock-expanded-px, 0px))
-                ) *
-                clamp(0, var(--dock-expand-t), 1)
+            var(--dock-from-px) +
+                (var(--dock-expanded-px, 0px) - var(--dock-from-px)) *
+                clamp(0, var(--dock-size-t), 1)
+        );
+        --dock-live-cross: calc(
+            var(--dock-from-cross-px) +
+                (var(--dock-expanded-cross-px, 0px) - var(--dock-from-cross-px)) *
+                clamp(0, var(--dock-size-t), 1)
         );
         --dock-size-scale: clamp(
             0.06,
-            calc(var(--dock-live) / max(var(--dock-expanded-px, 1px), 1px)),
+            calc(var(--dock-live) / max(var(--dock-reserve-px, 1px), 1px)),
+            1
+        );
+        --dock-cross-scale: clamp(
+            0.06,
+            calc(var(--dock-live-cross) / max(var(--dock-reserve-cross-px, 1px), 1px)),
             1
         );
         will-change: transform;
+    }
+    /* A RESIZE MORPH RESERVES NOTHING. It arms inside the measure's own ResizeObserver
+       delivery, where any change to the box's layout (a reservation, even one rounded by a
+       fraction of a pixel) is a ResizeObserver loop. So the box lays out at its new rest
+       at once and the plate is painted from the old box by scale alone: above 1 while it
+       shrinks, below 1 while it grows, 1 at the end, every region clipped to it. */
+    .glass-dock[data-morphing="resize"] {
+        --dock-size-t: var(--dock-morph-t);
+        --dock-from-px: var(--dock-resize-from-px);
+        --dock-from-cross-px: var(--dock-resize-from-cross-px);
+        --dock-size-scale: clamp(
+            0.06,
+            calc(var(--dock-live) / max(var(--dock-expanded-px, 1px), 1px)),
+            16
+        );
+        --dock-cross-scale: clamp(
+            0.06,
+            calc(var(--dock-live-cross) / max(var(--dock-expanded-cross-px, 1px), 1px)),
+            16
+        );
     }
 
     /* [2026-10-28 · 10.1.3 · O-110] ~~`transform-origin: center center`~~ — the scale
@@ -112,10 +160,10 @@
        anchored edge of an edge-anchored dock, the centre of a centred one. A fixed
        centre painted an edge-anchored dock's first frame centred in its reserved box. */
     .glass-dock[data-morphing]:not(.vertical) {
-        transform-origin: var(--dock-morph-origin) center;
+        transform-origin: var(--dock-morph-origin) var(--dock-cross-origin);
     }
     .glass-dock[data-morphing].vertical {
-        transform-origin: center var(--dock-morph-origin);
+        transform-origin: var(--dock-cross-origin) var(--dock-morph-origin);
     }
 
     /* The box RESERVES its expanded footprint (ONE layout solve — the page reflows
@@ -124,11 +172,13 @@
        matching the morph axis. The `.dock-layers` content lays out at its natural
        size behind the clip (shell.css) — that natural span is the `--dock-expanded-px`
        the ResizeObserver reads. */
-    .glass-dock[data-morphing]:not(.vertical) {
-        inline-size: var(--dock-expanded-px);
+    .glass-dock[data-morphing]:not([data-morphing="resize"]):not(.vertical) {
+        inline-size: var(--dock-reserve-px);
+        block-size: var(--dock-reserve-cross-px);
     }
-    .glass-dock[data-morphing].vertical {
-        block-size: var(--dock-expanded-px);
+    .glass-dock[data-morphing]:not([data-morphing="resize"]).vertical {
+        block-size: var(--dock-reserve-px);
+        inline-size: var(--dock-reserve-cross-px);
     }
 
     /* Horizontal dock content grows visibly when the active layer's natural
@@ -151,9 +201,18 @@
     /* Under reduced motion a posture or face change snaps: the leaving pane is already
        at opacity 0 (the spring lands in one frame), so it hides at once instead of
        holding a delayed visibility flip. */
+    /* GS-03 reduced motion: the size changes at once and the content cross-fades in
+       120 ms, the leaving pane hiding once its fade ends. */
     @media (prefers-reduced-motion: reduce) {
         :where(.glass-dock, .dock-layer-group) .dock-layer {
-            transition: none;
+            transition:
+                opacity 120ms linear,
+                visibility 0s linear 120ms;
+        }
+        :where(.glass-dock, .dock-layer-group) .dock-layer.is-active {
+            transition:
+                opacity 120ms linear,
+                visibility 0s;
         }
     }
 
@@ -190,18 +249,24 @@
         pointer-events: none;
     }
 
+    /* GS-03 content opacity, on the raw progress: the leaving pane is gone by 0.4 (the
+       plate is still large around it), the entering pane rises from 0.4 to 1 (the plate
+       has room for it). A resize morph swaps no pane, so it fades nothing. */
     .glass-dock[data-morphing] .dock-layer.is-leaving {
-        opacity: calc(1 - var(--dock-morph-t));
+        opacity: clamp(0, calc(1 - var(--dock-morph-t) / 0.4), 1);
+    }
+    .glass-dock[data-morphing]:not([data-morphing="resize"]) .dock-layer.is-active {
+        opacity: clamp(0, calc((var(--dock-morph-t) - 0.4) / 0.6), 1);
     }
 
     /* Each pane paints the box it holds (O-110): `anchor` writes the shift from where
        the reserved layout puts it to that box. The leaving pane holds the box it painted
        and fades there; a collapse's entering pane holds its rest. */
     .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-layers > .dock-layer {
-        translate: var(--dock-pane-shift) 0;
+        translate: var(--dock-pane-shift) var(--dock-pane-shift-cross);
     }
     .glass-dock[data-morphing].vertical > .dock-controls > .dock-layers > .dock-layer {
-        translate: 0 var(--dock-pane-shift);
+        translate: var(--dock-pane-shift-cross) var(--dock-pane-shift);
     }
 
     /* GU-4 — retain only the witnessed press control through a collapse-triggered

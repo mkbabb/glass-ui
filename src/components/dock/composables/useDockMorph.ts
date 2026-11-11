@@ -2,7 +2,7 @@ import { useMediaQuery } from "@vueuse/core";
 import { onUnmounted, readonly, ref, watch } from "vue";
 import type { Ref } from "vue";
 import { DOCK_SPRING } from "../constants";
-import type { UseDockExpandedSizeReturn } from "./dockMorphMeasure";
+import type { DockAxes, UseDockExpandedSizeReturn } from "./dockMorphMeasure";
 import { useDockSpring } from "./useDockSpring";
 
 /**
@@ -27,7 +27,8 @@ export interface UseDockMorphOrchestratorOptions {
     geometry: Pick<
         UseDockExpandedSizeReturn,
         "first" | "measure" | "anchor" | "release"
-    >;
+    > &
+        Partial<Pick<UseDockExpandedSizeReturn, "onExpandedResize">>;
 }
 
 export interface UseDockMorphOrchestratorReturn {
@@ -58,14 +59,25 @@ export function useDockMorphOrchestrator(
         return rootEl.value;
     }
 
+    /* THE RESIZE MORPH (GS-03, the growing rule). An expanded dock whose own box changes
+       (a page that changes a label's width or a seat count, a host width class) morphs
+       between the two measured boxes on the same spring and the same scalar, both axes,
+       from the anchored edge. `data-morphing="resize"` keeps the posture's chrome where
+       it is (morph.css): only the plate's extent moves. `resizing` holds the endpoints so
+       a resize that lands mid-resize continues from the live box and velocity. */
+    let resizing: { from: DockAxes; to: DockAxes } | null = null;
+
     function settle(): void {
         leavingLayer.value = null;
+        resizing = null;
         const element = root();
         if (element) {
             // Clear the morph flag before the registered scalar so the settled
             // class endpoint wins in the same style recalculation.
             element.removeAttribute("data-morphing");
             element.style.removeProperty("--dock-morph-t");
+            element.style.removeProperty("--dock-resize-from-px");
+            element.style.removeProperty("--dock-resize-from-cross-px");
             geometry.release();
         }
         options.onMorphActiveChange?.(false);
@@ -81,24 +93,72 @@ export function useDockMorphOrchestrator(
         if (!element) return;
 
         options.onMorphActiveChange?.(true);
+        // A posture change that lands on a resize morph starts the posture's own morph
+        // from its start: the two scalars do not share an origin.
+        const wasResizing = resizing !== null;
+        resizing = null;
+        element.style.removeProperty("--dock-resize-from-px");
+        element.style.removeProperty("--dock-resize-from-cross-px");
         element.setAttribute("data-morphing", "");
 
         const liveScalar = Number.parseFloat(
             element.style.getPropertyValue("--dock-morph-t"),
         );
-        const reversing = dockSpring.live && !Number.isNaN(liveScalar);
+        const reversing = !wasResizing && dockSpring.live && !Number.isNaN(liveScalar);
         const from = reversing ? 1 - liveScalar : 0;
 
         element.style.setProperty("--dock-morph-t", `${from}`);
         geometry.anchor();
         dockSpring.playTo(from, 1, {
-            inheritVelocityScale: reversing ? -1 : 1,
+            inheritVelocityScale: reversing ? -1 : wasResizing ? 0 : 1,
             onFrame: (value) => {
                 root()?.style.setProperty("--dock-morph-t", `${value}`);
             },
             onSettle: settle,
         });
     }
+
+    function resize(from: DockAxes, to: DockAxes): void {
+        const element = root();
+        if (!element || prefersReducedMotion.value) {
+            // Reduced motion: the size changes at once. The endpoints are already written.
+            return;
+        }
+        // Mid-resize, the new morph starts from the box painted now, carrying the
+        // spring's velocity re-scaled to the new travel.
+        const liveScalar = Number.parseFloat(element.style.getPropertyValue("--dock-morph-t"));
+        let start = from;
+        let velocityScale = 0;
+        if (resizing && dockSpring.live && Number.isFinite(liveScalar)) {
+            const t = Math.min(1, Math.max(0, liveScalar));
+            const live = (a: number, b: number) => a + (b - a) * t;
+            start = {
+                main: live(resizing.from.main, resizing.to.main),
+                cross: live(resizing.from.cross, resizing.to.cross),
+            };
+            const before = resizing.to.main - resizing.from.main || resizing.to.cross - resizing.from.cross;
+            const after = to.main - start.main || to.cross - start.cross;
+            velocityScale = after !== 0 && Number.isFinite(before / after) ? before / after : 0;
+        } else if (element.hasAttribute("data-morphing")) {
+            // A posture morph owns the box; it reads its live endpoints itself.
+            return;
+        }
+        resizing = { from: start, to };
+        options.onMorphActiveChange?.(true);
+        element.setAttribute("data-morphing", "resize");
+        element.style.setProperty("--dock-resize-from-px", `${start.main}px`);
+        element.style.setProperty("--dock-resize-from-cross-px", `${start.cross}px`);
+        element.style.setProperty("--dock-morph-t", "0");
+        geometry.anchor();
+        dockSpring.playTo(0, 1, {
+            inheritVelocityScale: velocityScale,
+            onFrame: (value) => {
+                root()?.style.setProperty("--dock-morph-t", `${value}`);
+            },
+            onSettle: settle,
+        });
+    }
+    geometry.onExpandedResize?.(resize);
 
     // The face swap is pre-flush, so the patch that follows carries it, and `first`
     // reads the boxes painted before it (O-110). The ARM is post-flush: by then the new
@@ -124,6 +184,7 @@ export function useDockMorphOrchestrator(
     );
 
     onUnmounted(() => {
+        geometry.onExpandedResize?.(null);
         stopSwap();
         stopArm();
         dockSpring.dispose();

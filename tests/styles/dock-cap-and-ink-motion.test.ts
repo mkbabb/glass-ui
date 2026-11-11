@@ -41,7 +41,8 @@ describe("dock cut-cap (P1-motion-14, P1-dock-17; glass 11.1.0 capsule)", () => 
     });
 
     it("rides only an open dock, so a collapsed plate keeps the box's capsule corner", () => {
-        expect(bare).toMatch(/\.glass-dock:not\(\.collapsed\) \.dock-plate\s*\{\s*animation:/);
+        // On the box (P2-dock-15), never through a morph, which owns the box's corner.
+        expect(bare).toMatch(/\.glass-dock:not\(\.collapsed\):not\(\[data-morphing\]\)\s*\{\s*animation:/);
         expect(bare).toMatch(/--dock-cap-rest:\s*var\(--dock-corner\)/);
         expect(read("src/components/dock/styles/dock.css")).toMatch(
             /\.dock-plate\s*\{[^}]*border-radius:\s*inherit/,

@@ -548,10 +548,17 @@
        Only where a scroll timeline exists (U design pass 4, P4-dock-5): an engine without
        `animation-timeline` drops that declaration and runs both arms on the document
        clock at zero duration, filled both ways, so the leading corner held its cut on a
-       run that hid nothing. Gated on the literal declaration, the cap is absent there. */
+       run that hid nothing. Gated on the literal declaration, the cap is absent there.
+
+       THE CAP RIDES THE BOX (U design pass 2, P2-dock-15, kept on 11.1.0's cap): on the
+       plate the cut changed the frost's corners while the box, which paints the rim and
+       the drop shadow, kept its capsule, so the rim and shadow read a second, rounder
+       silhouette. On the box the plate takes the cut by `border-radius: inherit`. A morph
+       owns the box's corner (shape.css, the counter-scaled capsule), so the cap stands
+       down while `[data-morphing]` is set. */
     @media (prefers-reduced-motion: no-preference) {
         @supports (animation-timeline: --dock-run) {
-            .glass-dock:not(.collapsed) .dock-plate {
+            .glass-dock:not(.collapsed):not([data-morphing]) {
                 animation:
                     gl-dock-cap-inline-start linear both,
                     gl-dock-cap-inline-end linear both;
@@ -562,7 +569,7 @@
                 animation-direction: normal, reverse;
             }
 
-            .glass-dock.vertical:not(.collapsed) .dock-plate {
+            .glass-dock.vertical:not(.collapsed):not([data-morphing]) {
                 animation:
                     gl-dock-cap-block-start linear both,
                     gl-dock-cap-block-end linear both;

@@ -435,7 +435,7 @@ describe("useDockExpandedSize — a capture at rest", () => {
         for (const [name, el] of [["root", dock.root], ["full", dock.full], ["summary", dock.summary]] as const) {
             const set = el.style.setProperty.bind(el.style);
             el.style.setProperty = (property: string, value: string | null, priority?: string) => {
-                const publish = el === dock.root && /^--dock-(expanded|collapsed)-px$/.test(property) && value !== "initial";
+                const publish = el === dock.root && /^--dock-(expanded|collapsed)(-cross)?-px$/.test(property) && value !== "initial";
                 if (!publish) writes.push(`${name} ${property}`);
                 return set(property, value, priority);
             };
@@ -848,5 +848,85 @@ describe("the morph's origins (O-110)", () => {
         expect(full.style.getPropertyValue("--dock-pane-shift")).toBe("0%");
         expect(root.style.getPropertyValue("--dock-expanded-px")).not.toBe("initial");
         unmount();
+    });
+});
+
+// GS-03 (U/OW, glass's booked 11.2.0 growing rule): the morph measures both axes, and an
+// expanded dock whose own box changes morphs to it instead of jumping.
+describe("the growing rule (GS-03)", () => {
+    it("publishes the cross endpoint beside the morph-axis one", () => {
+        const dock = dockModel();
+        const { unmount } = mountMeasure(dock);
+        expect(dock.root.style.getPropertyValue("--dock-expanded-cross-px")).toBe("48px");
+        unmount();
+    });
+
+    it("an expanded dock at rest whose box changes hands both boxes to the resize handler", async () => {
+        const dock = dockModel();
+        const { result, unmount } = mountMeasure(dock);
+        const calls: unknown[] = [];
+        result.onExpandedResize((from, to) => calls.push({ from, to }));
+
+        dock.repane(600);
+        await mutationsSettle();
+
+        expect(calls).toEqual([{ from: { main: 592, cross: 48 }, to: { main: 624, cross: 48 } }]);
+        // The endpoints are already the new box when the handler arms the morph.
+        expect(dock.px("expanded")).toBe("624px");
+        unmount();
+    });
+
+    it("a collapsed dock's pane change re-reads the endpoint and arms nothing", async () => {
+        const dock = dockModel();
+        const { result, unmount } = mountMeasure(dock);
+        const handler = vi.fn();
+        result.onExpandedResize(handler);
+
+        dock.posture("collapsed");
+        dock.repane(136);
+        await mutationsSettle();
+
+        expect(handler).not.toHaveBeenCalled();
+        expect(dock.px("expanded")).toBe("160px");
+        unmount();
+    });
+
+    it("an unchanged box arms nothing", async () => {
+        const dock = dockModel();
+        const { result, unmount } = mountMeasure(dock);
+        const handler = vi.fn();
+        result.onExpandedResize(handler);
+        TestResizeObserver.deliverInitial();
+        expect(handler).not.toHaveBeenCalled();
+        unmount();
+    });
+
+    it("the orchestrator arms a resize morph from the old box, keeping the posture", async () => {
+        const dock = dockModel();
+        let handler: ((from: { main: number; cross: number }, to: { main: number; cross: number }) => void) | null = null;
+        const anchor = vi.fn();
+        const { unmount } = mountComposable(() =>
+            useDockMorphOrchestrator({
+                rootEl: ref(dock.root),
+                outerActiveLayer: computed(() => "full"),
+                geometry: {
+                    first: () => {},
+                    measure: () => {},
+                    anchor,
+                    release: () => {},
+                    onExpandedResize: (h) => (handler = h),
+                },
+            }),
+        );
+        expect(handler).toBeTypeOf("function");
+        handler!({ main: 592, cross: 48 }, { main: 624, cross: 60 });
+        expect(dock.root.getAttribute("data-morphing")).toBe("resize");
+        expect(dock.root.style.getPropertyValue("--dock-resize-from-px")).toBe("592px");
+        expect(dock.root.style.getPropertyValue("--dock-resize-from-cross-px")).toBe("48px");
+        expect(dock.root.style.getPropertyValue("--dock-morph-t")).toBe("0");
+        expect(anchor).toHaveBeenCalledOnce();
+        expect(dock.root.classList.contains("expanded")).toBe(true);
+        unmount();
+        await nextTick();
     });
 });

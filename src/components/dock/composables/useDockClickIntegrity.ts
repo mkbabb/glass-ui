@@ -184,15 +184,21 @@ export function useDockClickIntegrity(
         post-flip envelope? Either is the "a swap may have moved a control under the
         pointer" condition. */
     function inSettleWindow(): boolean {
-        const root = rootEl.value;
-        if (root && root.hasAttribute("data-morphing")) return true;
+        if (morphInFlight()) return true;
         return now() < settleDeadline;
     }
 
-    /** Is a morph ACTIVELY in flight right now (the box geometry is still moving)? */
+    /** Is a POSTURE morph actively in flight right now (the panes are swapping)? A
+        resize morph (`data-morphing="resize"`, the expanded plate following its own
+        content) swaps no pane, so a control under the pointer stays the control: a
+        press during it is the control's, never deferred. */
     function morphInFlight(): boolean {
         const root = rootEl.value;
-        return !!root && root.hasAttribute("data-morphing");
+        return (
+            !!root &&
+            root.hasAttribute("data-morphing") &&
+            root.getAttribute("data-morphing") !== "resize"
+        );
     }
 
     function onPointerEnter(event: PointerEvent): void {
