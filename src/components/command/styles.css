@@ -36,8 +36,11 @@
        composes `.control-surface` + `.glass-control-edge` (CommandInput.vue) — the
        paper and rim the Select trigger wears — and takes the trigger's height, inline
        pad and stadium corner, so a finder and a select in one drawer are one field
-       style, flush with the column (P6-filters-6). */
+       style, flush with the column (P6-filters-6). The row does not shrink: the
+       command is a height-bounded flex column, and a squeezed column took the field
+       below `--control-h-md` (38px beside a 44px Select in a drawer, RG/L2-chrome-7). */
     .command__input-wrapper[data-register="field"] {
+        flex: none;
         block-size: var(--control-h-md);
         border-radius: var(--radius-pill);
     }

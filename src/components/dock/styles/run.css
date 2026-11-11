@@ -327,8 +327,13 @@
        `aria-current` is the one expression of selection every arm of this tree agrees
        on (GF-DOCK ratifies it over `role="tab"` for a dock whose seats are routes), and
        it is read as a NEGATION of the false pole so any truthy token — `page`, `true`,
-       `step` — counts. The `:has()` arm catches the common shape where the seat is a
-       wrapper and `RouterLink` stamps the attribute on the anchor inside it.
+       `step` — counts. The `:has(> …)` arm catches the common shape where the seat is a
+       wrapper and `RouterLink` stamps the attribute on the anchor directly inside it.
+       It reads a DIRECT child only, and it never reads a `<PagerDots>` seat: the pager
+       is a composite whose current dot marks a position inside the rail, not the rail
+       as the run's open seat. Read through, it forced the whole rail to the open-seat
+       width, the dots shrank under pips that kept their cells, and the end dots were
+       cut in half (U/FOLD RG/L2-chrome-1).
 
        WHY `m·P − gap` AND NOT A MEASURED WIDTH. `--dock-open-pitches` is AUTHORED, so
        the open seat's extent is known before layout: it is the specific mechanism that
@@ -357,7 +362,7 @@
        would scale the label with it. It is on the audited list in
        tests/styles/layout-animation.test.ts, which fails on any new layout leg. */
     .glass-dock .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock .dock-run > :has([aria-current]:not([aria-current="false"])) {
+    .glass-dock .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
         inline-size: var(--dock-open-seat);
         /* The cross axis is untouched: the open seat is WIDER, never taller. */
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
@@ -367,7 +372,7 @@
        transfer complementary — the departing seat has a rule to run BACK to, so the two
        animations are one exchange rather than one growth and one snap. */
     .glass-dock .dock-run > :not([aria-current]:not([aria-current="false"])):not(
-            :has([aria-current]:not([aria-current="false"]))
+            :has(> [aria-current]:not([aria-current="false"]))
         ) {
         transition: inline-size var(--spring-dock-duration) var(--spring-dock);
     }
@@ -376,7 +381,7 @@
        extent (96px at the default rungs) rather than the 148px a block-axis m=3 would
        impose around a 24px glyph — a proportion violation with no affordance bought. */
     .glass-dock.vertical .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock.vertical .dock-run > :has([aria-current]:not([aria-current="false"])) {
+    .glass-dock.vertical .dock-run > :has(> [aria-current]:not([aria-current="false"])):not([data-slot="pager-dots"]) {
         inline-size: auto;
         block-size: var(--dock-open-seat);
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
@@ -385,7 +390,7 @@
     .glass-dock.vertical
         .dock-run
         > :not([aria-current]:not([aria-current="false"])):not(
-            :has([aria-current]:not([aria-current="false"]))
+            :has(> [aria-current]:not([aria-current="false"]))
         ) {
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
     }

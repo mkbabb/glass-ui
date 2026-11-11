@@ -451,6 +451,11 @@ const liveMessage = computed(() => {
 
         gap: var(--pager-rail-gap);
         position: relative;
+        /* The rail is never narrower than its pips: a parent that sizes or flexes it
+           (a dock seat, a flex row) would otherwise shrink the hit cells under a bed
+           that keeps its own, and cut the end dots in half. */
+        flex: none;
+        min-inline-size: max-content;
     }
 
     /* THE BED LAYER — N crisp pips, NEVER filtered. */
@@ -562,6 +567,7 @@ const liveMessage = computed(() => {
     .pager-dot {
         position: relative;
         z-index: 1;
+        flex: 0 0 var(--pager-hit-cell);
         /* target ≡ cell, so the inset is identically zero and does not exist */
         width: var(--pager-hit-cell);
         height: var(--pager-hit-cell);

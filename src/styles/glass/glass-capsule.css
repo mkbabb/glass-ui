@@ -128,20 +128,21 @@
        scope keeps the content-box clip off the broad capsule family. This is the ONE
        home of the safe-inset routing (the standalone `padding`/`background-clip`
        sites in the dock-control recipe files collapsed onto it — proof:dock-controls
-       C3). Two legs, ONE token home:
-       • the SHARED fill-inset — the painted plate clips to the content box so the
-         fill insets within the control's own padding / the safe-inset. Applies to
-         the whole dock capsule family (icon active plate + hover register).
+       C3). Two legs, ONE rule, ONE token home:
+       • the fill-inset — the painted plate clips to the content box so the fill
+         insets within the safe-inset. It is the dock's OWN icon control's leg only
+         (the one dock control that composes the capsule classes). Read off the capsule
+         classes, it reached every capsule a consumer set in a dock — a ToggleGroupItem
+         (`glass-capsule-hover`) or a glass Button — and their selected fill shrank to a
+         rectangle the width of the label inside the pill (U/FOLD RG/F2-5).
        • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
          read. A fixed-square icon control needs `padding` to define a content box
          SMALLER than the cell (the plate insets within the square); a text control
          (tab/trigger) uses its OWN text padding as the inset, so the padding leg is
          scoped to the icon shape (`.dock-icon-button`) — it never clobbers a text
          control's or a nested strip's padding. */
-    .glass-dock :is(.glass-capsule, .glass-capsule-hover) {
-        background-clip: content-box;
-    }
     .glass-dock .dock-icon-button {
         padding: var(--dock-icon-padding, var(--dock-control-safe-inset, 0));
+        background-clip: content-box;
     }
 }
