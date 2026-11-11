@@ -300,11 +300,6 @@ export function strokeRibbon(points: Point[], w: number): string {
     return `${serialize(left.concat(right.reverse()))} Z`;
 }
 
-/** A closed polygon — a fill and not a stroke. */
-export function fillPolygon(points: Point[]): string {
-    return points.length ? `${serialize(points)} Z` : "";
-}
-
 /** The default seed: the marked text, salted by the mark's position among its siblings. */
 export function markSeed(text: string, instanceIndex: number): number {
     return (hashString(text) ^ (instanceIndex * 0x9e3779b1)) >>> 0;

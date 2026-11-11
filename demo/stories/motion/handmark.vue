@@ -89,19 +89,19 @@ function replay() {
                 data-story="plex"
                 class="hm-plex paper-grain-overlay flex flex-col gap-5 rounded-card border bg-card p-5 text-foreground"
             >
-                <p data-size="28" class="text-[28px] leading-[1.15]">
+                <p data-size="28">
                     Funding by <HandMark>school year</HandMark> since 2016
                 </p>
-                <p data-size="42" class="text-[42px] leading-[1.1]">
+                <p data-size="42">
                     Who holds the <HandMark>total</HandMark>
                 </p>
-                <p data-size="64" class="text-[64px] leading-[1.05]">
+                <p data-size="64">
                     The <HandMark>share</HandMark> rose
                 </p>
-                <p data-wrap class="max-w-[9ch] text-[42px] leading-[1.1]">
+                <p data-wrap>
                     <HandMark>connected schools</HandMark>
                 </p>
-                <p data-band class="text-[22px] leading-[1.5]">
+                <p data-band>
                     Most of the money went to
                     <HandMark shape="highlight">fiber construction</HandMark>
                     in rural districts.
@@ -142,4 +142,10 @@ function replay() {
 .hm-plex {
     font-family: "IBM Plex Sans", system-ui, sans-serif;
 }
+/* The rule is measured at fixed pixel sizes, so these specimens are set in px. */
+.hm-plex [data-size="28"] { font-size: 28px; line-height: 1.15; }
+.hm-plex [data-size="42"] { font-size: 42px; line-height: 1.1; }
+.hm-plex [data-size="64"] { font-size: 64px; line-height: 1.05; }
+.hm-plex [data-wrap] { max-width: 9ch; font-size: 42px; line-height: 1.1; }
+.hm-plex [data-band] { font-size: 22px; line-height: 1.5; }
 </style>
