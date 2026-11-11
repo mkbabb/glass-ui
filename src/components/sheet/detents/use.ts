@@ -60,9 +60,11 @@ export interface UseSheetDetentsReturn {
  *  with a drag of its own (its root and track are `touch-action: none`, reka captures
  *  the pointer on them), so a press anywhere on it belongs to the slider: without these
  *  the sheet took pointer capture from it and a handle could not be dragged (design
- *  pass 2, P2-filters-38). */
+ *  pass 2, P2-filters-38). An option is picked by its click, and capture retargets the
+ *  pointerup and the click to the sheet, so an inline finder's rows selected nothing
+ *  under a pointer (U/FOLD G1/5, P6-crit-17). */
 const INTERACTIVE =
-    'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"]';
+    'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"], [role="option"]';
 /** The two surfaces that drag unconditionally: the grip, and the header above it. */
 const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
 

@@ -13,9 +13,16 @@
         color: var(--popover-foreground);
     }
 
+    /* THE PALETTE HANGS FROM A FIXED TOP (U/FOLD G1/4). Centred on its own height,
+       the field jumped as the results shrank under the reader's typing; seated at 18dvh
+       it stays put and the list grows downward. The translate keeps the dialog's inline
+       centring and its rebuff channel. The list's bound is `--overlay-max-block`,
+       min(24rem, 60dvh). */
     .command-dialog__content {
         overflow: hidden;
         padding: 0;
+        inset-block-start: 18dvh;
+        translate: calc(-50% + var(--rebuff-x, 0px)) 0;
     }
 
     .command__input-wrapper {
@@ -31,7 +38,7 @@
        pad and stadium corner, so a finder and a select in one drawer are one field
        style, flush with the column (P6-filters-6). */
     .command__input-wrapper[data-register="field"] {
-        min-block-size: var(--control-h-md);
+        block-size: var(--control-h-md);
         border-radius: var(--radius-pill);
     }
 
@@ -181,11 +188,22 @@
         pointer-events: none;
     }
 
+    /* Inline, the empty row is a quiet caption at the field's text inset (the wrapper
+       pad, the icon and its gap, less the list's own pad), so one mistyped letter does
+       not shove a drawer down and back (U/FOLD G1/5). The dialog keeps the centred,
+       roomier row. */
     .command__empty {
-        /* 20, on the space series. The former 24 was the one number in this file that
-           belonged to no rung. */
+        padding-block: 0.5rem;
+        padding-inline-start: calc(0.75rem + 1rem + 0.5rem - var(--overlay-pad));
+        color: var(--muted-foreground);
+        font-size: var(--type-caption);
+    }
+
+    .command-dialog__content .command__empty {
         padding-block: 1.25rem;
+        padding-inline-start: 0;
         text-align: center;
+        color: inherit;
         font-size: var(--dropdown-text);
     }
 

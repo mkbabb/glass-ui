@@ -150,12 +150,12 @@ describe("ScrollProgressRim — the perimeter form", () => {
             expect(wrapper.attributes("data-perimeter")).toBe("true");
             expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
             const stroke = wrapper.get("path.scroll-progress-rim__stroke");
-            // Design pass 5 (P5-dock-5): the stroke is the RIM's weight (1px, inset by
-            // half), and it starts at the crest — the top edge's centre — running
-            // clockwise, so a part-read page never shows an outline open at its corner.
-            expect(Number(stroke.attributes("stroke-width"))).toBe(1);
-            expect(stroke.attributes("d")!.startsWith("M 100 0.5 H 176 A 23.5 23.5 0 0 1 199.5 24")).toBe(true);
-            const length = 2 * (199 + 47) - 8 * 23.5 + 2 * Math.PI * 23.5;
+            // U/FOLD G1/2: the stroke is 1.5px, inset by half so it lies on the border,
+            // and it starts at the crest — the top edge's centre — running clockwise
+            // (P5-dock-5), so a part-read page never shows an outline open at its corner.
+            expect(Number(stroke.attributes("stroke-width"))).toBe(1.5);
+            expect(stroke.attributes("d")!.startsWith("M 100 0.75 H 176 A 23.25 23.25 0 0 1 199.25 24")).toBe(true);
+            const length = 2 * (198.5 + 46.5) - 8 * 23.25 + 2 * Math.PI * 23.25;
             const [dash] = stroke.attributes("stroke-dasharray")!.split(" ").map(Number);
             expect(dash).toBeCloseTo(length, 6);
             expect(Number(stroke.attributes("stroke-dashoffset"))).toBeCloseTo(length * 0.75, 6);
@@ -166,6 +166,19 @@ describe("ScrollProgressRim — the perimeter form", () => {
             if (oh) Object.defineProperty(proto, "offsetHeight", oh);
             host.remove();
         }
+    });
+
+    it("draws no path at zero progress, so the round cap leaves no dot", () => {
+        const wrapper = mount(ScrollProgressRim, { props: { value: 0, perimeter: true } });
+        expect(wrapper.find("path.scroll-progress-rim__stroke").exists()).toBe(false);
+        wrapper.unmount();
+    });
+
+    it("inks the travelled edge at 45% foreground with round caps (U/FOLD G1/2)", () => {
+        const css = STYLES.replace(/\/\*[\s\S]*?\*\//g, "");
+        const rule = css.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(rule).toMatch(/color-mix\(in oklab, var\(--foreground\) 45%, transparent\)/);
+        expect(rule).toMatch(/stroke-linecap:\s*round;/);
     });
 
     it("is what GlassDock's borderProgress mounts, on the dock root", async () => {

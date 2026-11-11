@@ -171,6 +171,52 @@ describe("SheetContent detents — anatomy", () => {
         wrapper.unmount();
     });
 
+    it("never takes the pointer from an inline finder's option, so its click picks", async () => {
+        // U/FOLD G1/5 (P6-crit-17): capture retargeted the pointerup and the click to the
+        // sheet, so a mouse or tap on a Command row in the drawer selected nothing.
+        const { Command, CommandInput, CommandItem, CommandList } = await import(
+            "@glass/components/command"
+        );
+        const picked: string[] = [];
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogTitle, Command, CommandInput, CommandItem, CommandList },
+            setup: () => ({ pick: (v: string) => picked.push(v) }),
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
+                        <DialogTitle>Filters</DialogTitle>
+                        <Command>
+                            <CommandInput />
+                            <CommandList>
+                                <CommandItem value="wake" @select="pick('wake')">Wake</CommandItem>
+                            </CommandList>
+                        </Command>
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        await nextTick();
+        await nextTick();
+        const sheet = sheetEl();
+        let captured = 0;
+        sheet.setPointerCapture = () => {
+            captured += 1;
+        };
+        const row = sheet.querySelector<HTMLElement>('[data-slot="command-item"]')!;
+        row.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 9 }));
+        await nextTick();
+        expect(captured).toBe(0);
+        expect(sheet.hasAttribute("data-dragging")).toBe(false);
+        row.click();
+        await nextTick();
+        expect(picked).toEqual(["wake"]);
+        wrapper.unmount();
+    });
+
     it("publishes the rung scalar the stylesheet sizes from", async () => {
         const wrapper = await mountSheet(':detents="[0.25, 1]" :detent="0.25"');
         // The scalar is bound through the render, so it is on the element the moment the
