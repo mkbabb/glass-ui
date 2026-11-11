@@ -330,8 +330,8 @@
        `step` — counts. The `:has(> …)` arm catches the common shape where the seat is a
        wrapper and `RouterLink` stamps the attribute on the anchor directly inside it.
        It reads a DIRECT child only, and it never reads a `<PagerDots>` seat: the pager
-       is a composite whose current dot marks a position inside the rail, not the rail
-       as the run's open seat. Read through, it forced the whole rail to the open-seat
+       is a composite whose current dot marks a position inside the pager, not the pager
+       as the run's open seat. Read through, it forced the whole pager to the open-seat
        width, the dots shrank under pips that kept their cells, and the end dots were
        cut in half (U/FOLD RG/L2-chrome-1).
 

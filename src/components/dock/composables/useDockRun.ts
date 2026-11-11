@@ -85,8 +85,8 @@ function seatsOf(run: HTMLElement): HTMLElement[] {
  * `RouterLink` sets natively and which GF-DOCK ratifies over `role="tab"` for a dock
  * whose seats are routes. Read as a NEGATION of the false poles so any truthy token
  * (`"page"`, `"true"`, `"step"`) counts. A wrapper seat is read one level down only,
- * and a `<PagerDots>` seat never: its current dot is a position inside the rail, not the
- * rail as the open seat — the same two limits `run.css` states in its selector.
+ * and a `<PagerDots>` seat never: its current dot is a position inside the pager, not the
+ * pager as the open seat — the same two limits `run.css` states in its selector.
  */
 function openIndexOf(seats: HTMLElement[]): number {
     return seats.findIndex((seat) => {
