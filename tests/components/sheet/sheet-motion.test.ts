@@ -30,33 +30,44 @@ import {
     DialogTrigger,
 } from "@glass/components/dialog";
 
-describe("sheetSlideTransform — a translate LONGHAND, never a transform fn", () => {
+describe("sheetSlideTransform — a translate LONGHAND on the --sheet-travel length", () => {
+    const T = (p: number) => `calc(${p} * var(--sheet-travel, 100%))`;
+    /** The value with `--sheet-travel` unset: its fallback, one own dimension. */
+    const unset = (v: string) =>
+        v.replace(/calc\((-?[\d.e-]+) \* var\(--sheet-travel, 100%\)\)/g, (_, k) => `${Number(k) * 100}%`);
+
     it("emits an off-edge longhand pair per placement at p=1", () => {
-        expect(sheetSlideTransform("right", 1)).toBe("100% 0");
-        expect(sheetSlideTransform("left", 1)).toBe("-100% 0");
-        expect(sheetSlideTransform("bottom", 1)).toBe("0 100%");
-        expect(sheetSlideTransform("top", 1)).toBe("0 -100%");
+        expect(sheetSlideTransform("right", 1)).toBe(`${T(1)} 0`);
+        expect(sheetSlideTransform("left", 1)).toBe(`${T(-1)} 0`);
+        expect(sheetSlideTransform("bottom", 1)).toBe(`0 ${T(1)}`);
+        expect(sheetSlideTransform("top", 1)).toBe(`0 ${T(-1)}`);
+    });
+
+    it("without the variable moves exactly as before, on all four sides (GS-04)", () => {
+        const before = { right: (p: number) => `${p * 100}% 0`, left: (p: number) => `${-p * 100}% 0`, bottom: (p: number) => `0 ${p * 100}%`, top: (p: number) => `0 ${-p * 100}%` };
+        for (const side of ["right", "left", "bottom", "top"] as const) {
+            for (const p of [1, 0.5, 0.25, -0.015]) {
+                expect(unset(sheetSlideTransform(side, p)), `${side} @ ${p}`).toBe(before[side](p));
+            }
+        }
     });
 
     it("is at rest (zero magnitude) at p=0 for every placement", () => {
-        expect(sheetSlideTransform("right", 0)).toBe("0% 0");
-        expect(sheetSlideTransform("left", 0)).toBe("0% 0");
-        expect(sheetSlideTransform("bottom", 0)).toBe("0 0%");
-        expect(sheetSlideTransform("top", 0)).toBe("0 0%");
+        for (const side of ["right", "left", "bottom", "top"] as const) {
+            expect(unset(sheetSlideTransform(side, 0))).toMatch(/^(-?0% 0|0 -?0%)$/);
+        }
     });
 
     it("is a longhand pair, NOT a translateX()/translateY() transform function", () => {
         for (const p of ["right", "left", "bottom", "top"] as const) {
             const v = sheetSlideTransform(p, 0.42);
             expect(v).not.toMatch(/translate[XY]?\(/);
-            // A `translate` longhand is one or two <length-percentage> tokens.
-            expect(v).toMatch(/^-?[\d.]+% (0|-?[\d.]+%)$|^0 -?[\d.]+%$/);
+            expect(v).toMatch(/^calc\([^)]*\)\) 0$|^0 calc\([^)]*\)\)$/);
         }
     });
 
     it("leaves p unclamped so the overshoot IS the settle", () => {
-        // p can transiently go < 0 (entrance overshoot) — the helper must not clamp.
-        expect(sheetSlideTransform("right", -0.015)).toBe("-1.5% 0");
+        expect(sheetSlideTransform("right", -0.015)).toBe(`${T(-0.015)} 0`);
     });
 });
 

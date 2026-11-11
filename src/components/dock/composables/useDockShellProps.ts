@@ -101,10 +101,14 @@ export interface DockProps {
      */
     expandOn?: DockExpandOn;
     /**
-     * The edge the size morph grows from. `"center"` (default) grows both ways;
-     * `"end"` keeps the inline end (the block end on a vertical dock) fixed so the box
-     * grows toward the start, `"start"` the reverse. Logical: `dir="rtl"` mirrors it.
-     * The rigid-content counter-scale pivots on the same edge.
+     * A `data-anchor` hook for your own CSS: `"start"`, `"end"`, or `"center"`
+     * (default). A value other than `"center"` is written to the root as
+     * `data-anchor`, and that is all the prop does. It does not move the dock or change
+     * its morph. The morph's origin is measured from layout when it starts, so the dock
+     * grows from whichever edge your layout lays it at, and a dock your layout centres
+     * grows on both sides whatever `anchor` says. The dock centres itself in its own box
+     * with auto inline margins, so to hold it at an edge, place it in a wrapper sized to
+     * its content (a `display: flex` box at the end of a row, say).
      */
     anchor?: DockAnchor;
     /**
@@ -124,12 +128,6 @@ export interface DockProps {
         | (() => HTMLCanvasElement | null)
         | string
         | null;
-    /**
-     * Scroll (or any) progress in [0, 1], stroked as a hairline on the dock's own
-     * border, edge to edge, following its radius (`ScrollProgressRim` in its perimeter
-     * form). Unset, no progress is drawn. The ink is `--scroll-progress-rim-ink`.
-     */
-    borderProgress?: number | null;
     // Splitting and item reordering are consumer composition concerns, not Dock props.
 }
 

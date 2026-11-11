@@ -206,7 +206,9 @@ for (const theme of ["light", "dark"] as const) {
     });
 }
 
-test("reduced motion: the dock cut snaps and the sheet opens without a scrub", async ({ page }, info) => {
+// glass 11.1.0 (brought over by U/OW GS-01): under reduced motion the cut cap holds still
+// (the run's peek still reports the overflow), so no cap arm runs at all.
+test("reduced motion: the dock cut holds still and the sheet opens without a scrub", async ({ page }, info) => {
     test.skip(desktop(info));
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
     await open(page, "dp2-dock", "&theme=dark");
@@ -217,5 +219,5 @@ test("reduced motion: the dock cut snaps and the sheet opens without a scrub", a
             easing: (a.effect as KeyframeEffect | null)?.getComputedTiming().easing ?? "",
         })),
     );
-    expect(anims.filter((a) => a.name.startsWith("gl-dock-cap")).length).toBeGreaterThan(0);
+    expect(anims.filter((a) => a.name.startsWith("gl-dock-cap")).length).toBe(0);
 });

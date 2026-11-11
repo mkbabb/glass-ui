@@ -18,7 +18,7 @@
 // axis-aware expand/collapse transition, and the pointer/focus hold machinery.
 // The fission split facility is DEFINITION-ABSENT (decided-terminal;
 // clean break, no alias — demo-only spectacle + the prime Safari suspect).
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from "vue";
+import { computed, nextTick, ref, useId, useSlots, useTemplateRef, watch } from "vue";
 // The sampled-luminance observer is wired ON for every
 // `backdropMode: "live"` dock (the surface the user reported unreadable over light, and the
 // one most often over a live/bright backdrop). It REFINES the declarative bucket +
@@ -46,7 +46,7 @@ import { useDockClickIntegrity } from "./composables/useDockClickIntegrity";
 // two CSS branches were three moving parts expressing one fact the platform already
 // had.
 import { useDockRun } from "./composables/useDockRun";
-import ScrollProgressRim from "../scroll-progress-rim/ScrollProgressRim.vue";
+import { useDockRunMark } from "./composables/useDockRunMark";
 
 /* The attrs contract. Fall-through attrs (class, data-testid, aria-*, the container
    styles every gate + consumer targets via `.glass-dock[...]`) belong on the
@@ -111,6 +111,8 @@ const statusEl = useTemplateRef<HTMLElement>("statusEl");
    roving tabindex and the announcement all read the SAME lattice arithmetic, so they
    live in one composable rather than three that must agree. */
 const { toolbar } = useDockRun({ runEl: fullEl, statusEl, orientation });
+/* One selected plate for a navigation run, gliding between `aria-current` seats. */
+useDockRunMark({ runEl: fullEl });
 
 /* Wire the sampled-luminance observer ON for
    the dock by default. It writes `--glass-backdrop-luma` + derives the
@@ -201,8 +203,12 @@ provideDockContext({
 
    [2026-10-21 · 10.1.2 · O-101] `measure` goes to the morph orchestrator below, which
    calls it when it arms (post-flush, before `[data-morphing]`), so an expand reserves
-   the box of the pane it opens onto, not a span latched before the pane changed. */
-const { measure } = useDockExpandedSize({
+   the box of the pane it opens onto, not a span latched before the pane changed.
+
+   [2026-10-28 · 10.1.3 · O-110] The orchestrator also has it read the boxes painted
+   before the posture patch and pin the morph's origins to them when it arms, so an
+   edge-anchored dock grows from its anchored edge from the first frame. */
+const geometry = useDockExpandedSize({
     rootEl: dockEl,
     contentEl: layersEl,
     expandedEl: fullEl,
@@ -235,10 +241,23 @@ const {
     onMorphActiveChange: (active) => {
         isTransitioning.value = active;
     },
-    measure,
+    geometry,
 });
 
-const summaryIsDisclosure = computed(() => outerCurrentLayer.value === "summary");
+/* THE PERSISTENT FACE. With no `#collapsed` slot authored and a seat in `#persistent`
+   or `#persistent-end`, those seats ARE the collapsed face: the summary pane is empty
+   (morph.css shrinks it to nothing, so the plate shrink-wraps the seats on the one
+   spring) and it is no disclosure. A summary button beside the seats would put a
+   second control on the collapsed dock, and wrapping a seat in it would nest a button
+   in a button. Expansion follows `expand-on`: a hover or a keyboard focus on a seat, or
+   a long press on a coarse pointer (useDockState); a press on a seat is the seat's. */
+const slots = useSlots();
+const persistentFace = computed(
+    () => !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]),
+);
+const summaryIsDisclosure = computed(
+    () => outerCurrentLayer.value === "summary" && !persistentFace.value,
+);
 async function onSummaryKeydown(event: KeyboardEvent) {
     if (!summaryIsDisclosure.value || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
@@ -291,7 +310,8 @@ function onFullKeydown(event: KeyboardEvent): void {
    overlay's later return to its inert trigger is a no-op on an inert element. An
    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
    stays, and taking it would send its own focus return to a live trigger and re-expand
-   the dock (critic-3 D-1). */
+   the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
+   seat takes it. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
     const active = document.activeElement;
@@ -301,8 +321,12 @@ watch(visualExpanded, async (isExpanded, was) => {
             dockId;
     if (!held) return;
     await nextTick();
-    const summary = summaryEl.value;
-    if (summary && !summary.hasAttribute("inert")) summary.focus({ preventScroll: true });
+    const target = persistentFace.value
+        ? dockEl.value?.querySelector<HTMLElement>(
+              `.dock-persistent :is(${FOCUSABLE_SELECTOR})`,
+          )
+        : summaryEl.value;
+    if (target && !target.hasAttribute("inert")) target.focus({ preventScroll: true });
 });
 
 /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
@@ -424,21 +448,14 @@ defineExpose({
                 ></span>
             </template>
         </div>
-        <!-- THE BORDER PROGRESS (design pass 3, P3-dock-3): a hairline on the dock's own
-             border box, edge to edge, never a track inside the dock. -->
-        <ScrollProgressRim
-            v-if="props.borderProgress != null"
-            class="dock-border-progress"
-            perimeter
-            :value="props.borderProgress"
-        />
 
         <!--
             L1 THE CONTROLS. The normal-flow control run OVER the plate.
             `display: contents` (dock/dock.css) so it GROUPS the controls the SFC places
             WITHOUT interposing a flex context — the controls stay direct flex children of
-            `.glass-dock` (the flex layout is unchanged), and NO ancestor clips them
-            (`overflow: visible` both axes; the box carries no clip/contain).
+            `.glass-dock` (the flex layout is unchanged). At rest no ancestor clips them
+            (`overflow: visible` both axes); while `[data-morphing]` is set the box clips
+            on the morph axis only (dock/styles/shell.css, the morph clip).
         -->
         <div class="dock-controls">
         <!--
@@ -462,7 +479,7 @@ defineExpose({
             No cartoon box-punch; the morph carries ONE
             deformation-free `--dock-size-scale` box morph on the `scale:` channel.
         -->
-        <div v-if="$slots.persistent" class="dock-persistent">
+        <div v-if="$slots.persistent" class="dock-persistent dock-persistent-start">
             <slot name="persistent" />
         </div>
 

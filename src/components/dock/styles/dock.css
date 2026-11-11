@@ -26,8 +26,9 @@
  *        clip-path).
  *
  *   L1 — THE CONTROLS (`.dock-controls`).  A normal-flow flex run OVER the plate,
- *        `overflow: visible` BOTH axes ALWAYS. No ancestor clips it — "afford enough room
- *        from first principles" IS this layer.
+ *        `overflow: visible` BOTH axes ALWAYS. At rest no ancestor clips it — "afford
+ *        enough room from first principles" IS this layer. While the dock morphs, the box
+ *        clips on the morph axis only (shell.css, the morph clip).
  *
  * L2 — TRANSIENT SURFACES. Top-layer popovers — nothing to escape FROM.
  *
@@ -128,7 +129,7 @@
            dilates by `--glass-grasp-dilation`. */
         --glass-grasp-rest-filter: var(--dock-surface-blur);
         --glass-grasp-radius: var(--glass-blur-wash-radius);
-        border: 1px solid
+        border: var(--dock-plate-border-width) solid
             color-mix(
                 in srgb,
                 var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
@@ -159,16 +160,28 @@
         display: none;
     }
 
-    /* The paper-grain overlay — MOVED off `.glass-dock::after` onto the plate (the grain
-       belongs on the glass surface, which is the plate now). Same recipe, byte-identical. */
+    /* The paper grain on the plate: a generated dot field of foreground ink, three
+       gradient dot lattices at co-prime pitches, so the pattern repeats only every few
+       hundred pixels. No `url()` image paints here. Browsers count a `url()` image as
+       page content (Chromium a background, WebKit a mask as well), so an SVG grain
+       became a page's Largest Contentful Paint entry, timed by the dock's late land.
+       Gradients are never LCP candidates in either engine. The ink darkens on light
+       and lifts on dark through the blend. */
     .dock-plate::after {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        background: var(--paper-clean-texture);
+        background-image:
+            radial-gradient(circle at 30% 40%, var(--foreground) 0 0.5px, transparent 0.9px),
+            radial-gradient(circle at 70% 25%, var(--foreground) 0 0.5px, transparent 0.9px),
+            radial-gradient(
+                circle at 45% 75%,
+                color-mix(in srgb, var(--foreground) 50%, transparent) 0 0.6px,
+                transparent 1px
+            );
+        background-size: 7px 7px, 11px 13px, 17px 19px;
         background-repeat: repeat;
-        background-size: var(--paper-texture-size);
         opacity: var(--glass-grain-opacity);
         pointer-events: none;
         mix-blend-mode: overlay;
@@ -179,9 +192,11 @@
     }
 
     /* ── L1 — THE CONTROLS ─────────────────────────────────────────────────────────
-       A normal-flow run OVER the plate, `overflow: visible` BOTH axes ALWAYS. A hover/
-       press plate on an edge control overhangs the plate edge freely — NO ancestor clips
-       it, so "Dock hover items clip" defects are structurally impossible. The control
+       A normal-flow run OVER the plate, `overflow: visible` BOTH axes ALWAYS. At rest no
+       ancestor clips it, so a hover/press plate on an edge control overhangs the plate
+       edge freely. While `[data-morphing]` is set the box clips on the morph axis
+       (shell.css, the morph clip), which cuts only what lies past the plate's moving
+       edge, and the press keepalive lifts that clip. The control
        run inherits the box's flex layout via `display: contents` (it groups the controls
        the SFC places without interposing a flex context of its own — the dock's own
        `display: inline-flex` on `.glass-dock` lays the controls out). */
@@ -189,6 +204,15 @@
         display: contents;
         overflow: visible;
         pointer-events: auto;
+    }
+
+    /* The dock's corner reaches a progress rim seated in a persistent region. The rim is
+       out of flow and fills the dock box, so on its border edge it traces the dock's
+       radius; neither wrapper paints, clips or draws a background, so passing the corner
+       through them changes nothing else. */
+    .glass-dock > .dock-controls,
+    .glass-dock > .dock-controls > .dock-persistent {
+        border-radius: inherit;
     }
 
     /* When a consumer needs the control run to be a real box (a scroll port lands here at

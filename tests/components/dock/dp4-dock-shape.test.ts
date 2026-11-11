@@ -7,22 +7,20 @@ import { describe, expect, it } from "vitest";
 const bare = (path: string) => readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("design pass 4 — dock shape and indicator clock", () => {
-    it("P4-dock-5: a horizontal dock's corner is r = size / 2 of its own single line", () => {
-        const css = bare("src/components/dock/styles/shape.css");
-        const rule = css.match(/\.glass-dock:not\(\.vertical\)\s*\{([^}]*)\}/)?.[1];
-        expect(rule, "no horizontal dock corner rule").toBeTruthy();
-        expect(rule).toMatch(
-            /--radius-dock:\s*calc\(var\(--dock-layer-height\)\s*\/\s*2\s*\+\s*var\(--dock-padding-block\)\)/,
-        );
+    it("P4-dock-5 (glass 11.1.0): every dock rests on the stadium, no per-axis corner rule", () => {
+        const shape = bare("src/components/dock/styles/shape.css");
+        expect(shape).not.toMatch(/\.glass-dock:not\(\.vertical\)\s*\{[^}]*--radius-dock:/);
+        const radius = bare("src/styles/theme/radius.css");
+        expect(radius).toMatch(/--radius-stadium:\s*calc\(infinity \* 1px\)/);
+        expect(radius).toMatch(/--radius-dock:\s*var\(--radius-stadium\)/);
     });
 
     it("P4-dock-5: the cut cap is declared only under a scroll-timeline @supports", () => {
         const css = bare("src/components/dock/styles/run.css");
         const gate = css.indexOf("@supports (animation-timeline: --dock-run)");
         expect(gate).toBeGreaterThan(-1);
-        const first = css.indexOf("gl-dock-cap-inline-start var(");
+        const first = css.indexOf("gl-dock-cap-inline-start linear both");
         expect(first).toBeGreaterThan(gate);
-        // No cap arm outside the gate.
         expect(css.slice(0, gate)).not.toMatch(/animation:\s*\n?\s*gl-dock-cap/);
     });
 

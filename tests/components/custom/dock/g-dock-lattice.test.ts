@@ -176,8 +176,7 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
      * R-FIGDOCK §3 G-1..G-3): `expandOn`, `anchor`, `collapsedLabel`, each defaulting to
      * the behaviour the six already had. The set is named, so a tenth member still fails.
      */
-    // Design pass 3 (P3-dock-3) adds `borderProgress`: progress is the dock's own border.
-    it("DockProps is the six GF-DOCK members, the three figure-dock members and borderProgress", () => {
+    it("DockProps is the six GF-DOCK members plus the three figure-dock members", () => {
         const props = interfaceMembers(`${DOCK}/composables/useDockShellProps.ts`, "DockProps");
         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
             [
@@ -190,7 +189,6 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 "expandOn",
                 "anchor",
                 "collapsedLabel",
-                "borderProgress",
             ].sort(),
         );
     });
@@ -337,8 +335,8 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
 
     /**
      * BOTH ENDPOINTS ARRIVE THROUGH THE TOKEN PAIR, so retargeting a shape is a token
-     * line and never a keyframe edit. U/B7: the pill shape rests on `--radius-dock`
-     * (the 1rem pill rung), a finite corner no clamp pins.
+     * line and never a keyframe edit. The pill shape rests on `--dock-corner`, the
+     * capsule stated finitely (shape.css), so no clamp pins the keyframe rest.
      */
     it("the cap keyframes only through the rest/cut token pair", () => {
         const run = read(`${STYLES}/run.css`);
@@ -350,7 +348,7 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
             }
         }
         const decls = declarations(`${STYLES}/run.css`);
-        expect(decls).toMatch(/--dock-cap-rest:\s*var\(--radius-dock\)/);
+        expect(decls).toMatch(/--dock-cap-rest:\s*var\(--dock-corner\)/);
         // Declarations only: `from: 9999px` is NAMED in the docblock as the rejected
         // alternative, and a detector that cannot tell a rejection from a declaration
         // would RED the file for explaining itself.
@@ -752,11 +750,15 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
         //    A sixth row arriving is a new size authority on this element, and whoever
         //    adds it has to say what it does to the reserve.
         const sized = bandDeclSites(/^\s*(min-|max-)?(width|height|inline-size|block-size)\s*:/)
-            .filter(({ chain }) =>
-                /\.dock-run(?![-\w])|\.dock-layer--full(?![-\w])|\.dock-layer(?![-\w])/.test(
-                    chain.split(/\s+/).pop() ?? "",
-                ),
-            )
+            // A pseudo-element (the run's active mark, `::before`) is its own box, not the
+            // run's element, so it sizes nothing the reserve pads.
+            .filter(({ chain }) => {
+                const subject = chain.split(/\s+/).pop() ?? "";
+                return (
+                    !subject.includes("::") &&
+                    /\.dock-run(?![-\w])|\.dock-layer--full(?![-\w])|\.dock-layer(?![-\w])/.test(subject)
+                );
+            })
             .map(({ file, chain, decl }) => `${file}: ${chain} { ${decl} }`);
         expect(sized).toEqual([
             /* PIN   · a horizontal run's cross (block) axis */
@@ -816,7 +818,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
 
         // 2. The shell's resting corner is one static token read, not a calc().
         expect(declarations(`${STYLES}/shape.css`)).toMatch(
-            /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
+            /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);/,
         );
 
         // 3. The band's ONLY keyframed radius is the cut cap's, on the plate.

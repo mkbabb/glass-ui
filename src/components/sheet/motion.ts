@@ -9,21 +9,26 @@ export type SidePlacement = Exclude<Placement, "center">;
 
 /**
  * The side sheet's slide as a CSS `translate` LONGHAND value ("<lp> <lp>").
- * `p`: 0 = mounted at rest, 1 = one own-dimension offscreen along the anchored
- * axis. This is a `translate` longhand, NOT a `transform` function —
- * `translateX()`/`translateY()` are invalid as a `translate` value and paint
- * nothing (R1). `p` is left unclamped so the spring's overshoot IS the settle.
+ * `p`: 0 = mounted at rest, 1 = one TRAVEL offscreen along the anchored axis. This is a
+ * `translate` longhand, NOT a `transform` function — `translateX()`/`translateY()` are
+ * invalid as a `translate` value and paint nothing (R1). `p` is left unclamped so the
+ * spring's overshoot IS the settle.
+ *
+ * The travel is the CSS length `--sheet-travel`, default `100%` (one own dimension, the
+ * slide as it always was). A floating sheet inset from its edge sets it to its own size
+ * plus the inset (`calc(100% + 20px)`), so its first frame starts wholly off screen.
  */
 export function sheetSlideTransform(placement: SidePlacement, p: number): string {
+    const travel = (sign: 1 | -1) => `calc(${sign * p} * var(--sheet-travel, 100%))`;
     switch (placement) {
         case "right":
-            return `${p * 100}% 0`; // p=1 → "100% 0"   off the right edge
+            return `${travel(1)} 0`; // p=1 → one travel off the right edge
         case "left":
-            return `${-p * 100}% 0`; // p=1 → "-100% 0"  off the left edge
+            return `${travel(-1)} 0`; // p=1 → one travel off the left edge
         case "bottom":
-            return `0 ${p * 100}%`; // p=1 → "0 100%"   off the bottom edge
+            return `0 ${travel(1)}`; // p=1 → one travel off the bottom edge
         case "top":
-            return `0 ${-p * 100}%`; // p=1 → "0 -100%"  off the top edge
+            return `0 ${travel(-1)}`; // p=1 → one travel off the top edge
     }
 }
 

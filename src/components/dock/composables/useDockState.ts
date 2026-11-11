@@ -2,7 +2,12 @@ import { computed, ref, watch, onUnmounted } from "vue";
 import type { ComputedRef, Ref } from "vue";
 import { isTeleportedTarget } from "../../_shared/overlay/isTeleportedTarget";
 import type { DockHoldKind } from "./dockContext";
-import { DOCK_COLLAPSE_DELAY_MS, HOVER_INTENT_MS } from "../constants";
+import {
+    DOCK_COLLAPSE_DELAY_MS,
+    DOCK_LONG_PRESS_MS,
+    DOCK_LONG_PRESS_SLOP_PX,
+    HOVER_INTENT_MS,
+} from "../constants";
 import type { DockExpandOn } from "./useDockShellProps";
 
 export interface UseDockStateOptions {
@@ -171,6 +176,241 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         }
     }
 
+    /* THE PRESS HOLDS THE POSTURE (value.js O-110, ask 2). An environmental expand (a
+       focus-in, a hover-intent dwell) that lands while a press on the dock is still in
+       flight waits for that press to resolve. Chromium focuses a button on press, by
+       pointer (mousedown) and by touch (the tap's compatibility mousedown), and the
+       focus-in expanded the dock before the release was hit-tested: the expand moved a
+       persistent seat on the dock's open side out from under the pointer, and the engine
+       sent the click to the common ancestor. No click guard sees that click, so the cure
+       is here: the morph never moves a press's target before the press resolves.
+
+       A press holds from a `pointerdown` inside the dock while its pointer is down. A
+       mouse or pen press resolves at its `click`, or, with no click (a release off the
+       control), when its `pointerup` task ends: that task dispatches the click, when
+       there is one. A touch press lets go at its `pointerup`, because a touch gesture
+       need not tap: a swipe the run's `touch-action` refuses ends in a `pointerup` with
+       no click and no cancel, and a hold kept past it would defer every later focus and
+       hover. A tap then holds again for its own compatibility mouse dispatch: from the
+       `mousedown` (no `pointerdown` precedes it, and it is what focuses) to its `click`,
+       or the end of its `mouseup` task. The touch press resolves at that click, or at a
+       `pointercancel`. A press of any pointer also ends where the engine ends it without
+       a release: at `dragstart` (WebKit drags a link with no `pointercancel`, `pointerup`
+       or click) and at `contextmenu` (the native menu takes the release); neither is
+       followed by a click. Unresolved, a press lapses at the next primary `pointerdown`
+       anywhere: a new press means the old one is over. The deferred
+       expand runs as the press resolves, before the click reaches its target, which
+       the engine has already hit-tested. A focus that has left the dock (`onFocusOut`)
+       or a pointer that has left it (`onMouseLeave`) withdraws what it asked for. A
+       keyboard focus, with no press holding, expands at once. */
+    let press: "down" | "tap" | "compat" | null = null;
+    let expandOnPressEnd: "focus" | "hover" | null = null;
+    let pressEndTimer: ReturnType<typeof setTimeout> | null = null;
+
+    /* A PRESS ON A PERSISTENT SEAT IS THE SEAT'S. The `#persistent` /
+       `#persistent-end` seats stay live in both postures (a theme toggle, a Play), so a
+       press on one is that control's act, never the dock's expand gesture, on every
+       pointer type. From the seat's `pointerdown` until the pointer leaves the dock or
+       presses anywhere else, no environmental writer expands the dock: the focus the
+       press gives the seat, the hover dwell its arrival started, and a tap's
+       compatibility mouse events all defer to the press and then lapse with it. A
+       hover-opened dock the pointer leaves after a seat press collapses at once: the
+       reader came for the seat, and the patient dwell is for a reader using the dock.
+
+       A coarse pointer has no hover, so it gets one deliberate path that leaves the tap
+       to the seat: a long press. A touch or pen press held still on a collapsed dock's
+       seat for `DOCK_LONG_PRESS_MS` pins the dock open (the Dynamic Island idiom: a tap
+       is the control's, a hold opens the island), and the release that ends it presses
+       nothing. Keyboard focus on a seat, with no press behind it, expands at once. */
+    let seatAct = false;
+    let longPressTimer: ReturnType<typeof setTimeout> | null = null;
+    let longPressOrigin: { x: number; y: number } | null = null;
+    let longPressFired = false;
+
+    const onSeat = (target: EventTarget | null) => {
+        const root = rootEl.value;
+        const seat = target instanceof Element ? target.closest(".dock-persistent") : null;
+        return !!seat && !!root?.contains(seat);
+    };
+
+    function cancelLongPress() {
+        if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+        }
+        longPressOrigin = null;
+        window.removeEventListener("pointermove", onLongPressMove, true);
+    }
+
+    function onLongPressMove(e: PointerEvent) {
+        if (!longPressOrigin) return;
+        const dx = e.clientX - longPressOrigin.x;
+        const dy = e.clientY - longPressOrigin.y;
+        if (Math.hypot(dx, dy) > DOCK_LONG_PRESS_SLOP_PX) cancelLongPress();
+    }
+
+    /* The release that ends a long press is the expand's, not the seat's: its click and
+       the native context menu a held touch raises are swallowed. The swallow lasts
+       until that click, the next press, or a beat after the release (an engine that
+       sends no click for a held touch sends none later either). */
+    let swallowTimer: ReturnType<typeof setTimeout> | null = null;
+    function disarmSwallow() {
+        longPressFired = false;
+        if (swallowTimer) {
+            clearTimeout(swallowTimer);
+            swallowTimer = null;
+        }
+        window.removeEventListener("click", swallowLongPressRelease, true);
+        window.removeEventListener("contextmenu", swallowLongPressRelease, true);
+        window.removeEventListener("pointerup", onLongPressRelease, true);
+    }
+    function onLongPressRelease() {
+        swallowTimer ??= setTimeout(disarmSwallow, DOCK_LONG_PRESS_MS);
+    }
+    function swallowLongPressRelease(e: Event) {
+        if (!longPressFired) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.type === "click") disarmSwallow();
+    }
+
+    function fireLongPress() {
+        cancelLongPress();
+        if (isQuiet() || state.value !== "collapsed") return;
+        longPressFired = true;
+        window.addEventListener("click", swallowLongPressRelease, true);
+        window.addEventListener("contextmenu", swallowLongPressRelease, true);
+        window.addEventListener("pointerup", onLongPressRelease, true);
+        clearTimer();
+        clearHoverIntent();
+        state.value = "pinned";
+        syncDerived();
+    }
+
+    function armLongPress(e: PointerEvent) {
+        cancelLongPress();
+        longPressOrigin = { x: e.clientX, y: e.clientY };
+        window.addEventListener("pointermove", onLongPressMove, true);
+        longPressTimer = setTimeout(fireLongPress, DOCK_LONG_PRESS_MS);
+    }
+
+    /** An environmental expand waits: the press's pointer is down, or its tap's
+     *  compatibility mouse dispatch is running. */
+    const pressHolds = () => press === "down" || press === "compat";
+
+    function endPress() {
+        if (!press) return;
+        press = null;
+        if (pressEndTimer) {
+            clearTimeout(pressEndTimer);
+            pressEndTimer = null;
+        }
+        for (const [type, listener] of pressListeners) {
+            window.removeEventListener(type, listener, true);
+        }
+        cancelLongPress();
+        const deferred = seatAct ? null : expandOnPressEnd;
+        expandOnPressEnd = null;
+        if (deferred && !isQuiet() && state.value === "collapsed") {
+            clearTimer();
+            state.value = "hover";
+            syncDerived();
+        }
+    }
+
+    /** End the press when the current task ends (after the click it dispatches). */
+    function endPressAtTaskEnd() {
+        pressEndTimer ??= setTimeout(endPress, 0);
+    }
+
+    /** A press that never resolved is superseded; what it deferred lapses. */
+    function dropPress() {
+        expandOnPressEnd = null;
+        endPress();
+    }
+
+    const pressListeners: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+        ["click", () => endPress()],
+        ["pointercancel", () => endPress()],
+        ["dragstart", () => endPress()],
+        // An engine that raises its context menu for a held touch before the long press
+        // lapses has recognised the same hold: it is the long press, now.
+        [
+            "contextmenu",
+            (e) => {
+                if (longPressTimer) {
+                    fireLongPress();
+                    swallowLongPressRelease(e);
+                }
+                endPress();
+            },
+        ],
+        [
+            "pointerup",
+            (e) => {
+                // A release before the hold lapses is a tap: the long press is off.
+                cancelLongPress();
+                if (press !== "down") return;
+                if ((e as PointerEvent).pointerType === "touch") press = "tap";
+                else endPressAtTaskEnd();
+            },
+        ],
+        [
+            "mousedown",
+            () => {
+                if (press === "tap") press = "compat";
+            },
+        ],
+        [
+            "mouseup",
+            () => {
+                if (press === "compat") endPressAtTaskEnd();
+            },
+        ],
+        // A new press while this one is unresolved: a touch press whose tap never came,
+        // or a press whose release the engine never sent. A second finger of a
+        // multi-touch gesture is not primary and leaves the first press holding.
+        [
+            "pointerdown",
+            (e) => {
+                if (press === "tap" || (e as PointerEvent).isPrimary) dropPress();
+            },
+        ],
+    ];
+
+    function onPressStart(e: PointerEvent) {
+        if (press) dropPress();
+        press = "down";
+        for (const [type, listener] of pressListeners) {
+            window.addEventListener(type, listener, true);
+        }
+        seatAct = onSeat(e.target);
+        if (seatAct) clearHoverIntent();
+        if (seatAct && e.pointerType !== "mouse" && state.value === "collapsed") armLongPress(e);
+    }
+
+    /* A press anywhere outside the persistent seats ends the seat's claim (the dock's
+       own capture listener has already set it for a press on a seat). */
+    function onAnyPressStart(e: PointerEvent) {
+        if (longPressFired) disarmSwallow();
+        if (!rootEl.value?.contains(e.target as Node)) seatAct = false;
+    }
+
+    watch(
+        rootEl,
+        (root, _, onCleanup) => {
+            if (!root) return;
+            root.addEventListener("pointerdown", onPressStart, true);
+            window.addEventListener("pointerdown", onAnyPressStart, true);
+            onCleanup(() => {
+                root.removeEventListener("pointerdown", onPressStart, true);
+                window.removeEventListener("pointerdown", onAnyPressStart, true);
+            });
+        },
+        // Attached with the ref itself, so no press can precede it.
+        { immediate: true, flush: "sync" },
+    );
+
     let prevState: DockState = state.value;
     function syncDerived() {
         if (getAlwaysExpanded()) {
@@ -272,8 +512,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             clearHoverIntent();
             hoverIntentTimer = setTimeout(() => {
                 hoverIntentTimer = null;
-                if (isQuiet()) return;
+                if (isQuiet() || seatAct) return;
                 if (state.value === "collapsed") {
+                    if (pressHolds()) {
+                        expandOnPressEnd ??= "hover";
+                        return;
+                    }
                     state.value = "hover";
                     syncDerived();
                 }
@@ -287,6 +531,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // A leave cancels any pending hover-intent dwell: a
         // sweeping-edge enter immediately chased by a leave never commits the expand.
         clearHoverIntent();
+        if (expandOnPressEnd === "hover") expandOnPressEnd = null;
+        const afterSeat = seatAct;
+        seatAct = false;
         if (state.value === "hover") {
             // Something is explicitly holding the dock open (dropdown, edit, etc.)
             if (keepOpenCount.value > 0) return;
@@ -301,7 +548,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                     return;
                 if (isTeleportedTarget(e.relatedTarget, dockId)) return;
             }
-            scheduleCollapse();
+            if (afterSeat) collapse();
+            else scheduleCollapse();
         }
         // If pinned, no-op (stays pinned)
     }
@@ -312,6 +560,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (isQuiet() || pressOnly()) return;
         clearTimer();
         if (state.value === "collapsed") {
+            if (pressHolds()) {
+                expandOnPressEnd = "focus";
+                return;
+            }
             state.value = "hover";
             syncDerived();
         }
@@ -319,22 +571,23 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     function onFocusOut(e: FocusEvent) {
         if (isQuiet()) return;
+        const root = e.currentTarget as HTMLElement;
+        const stays =
+            (!!e.relatedTarget && root.contains(e.relatedTarget as Node)) ||
+            // Focus moved to a teleported element (dropdown content, select, popover)
+            isTeleportedTarget(e.relatedTarget, dockId);
+        // A focus that leaves before its press resolves no longer asks for the expand.
+        if (!stays && expandOnPressEnd === "focus") expandOnPressEnd = null;
         if (pressOnly()) {
             // Focus leaving the dock and its portals closes a press-opened dock at once.
             if (!expanded.value || keepOpenCount.value > 0) return;
-            const root = e.currentTarget as HTMLElement;
-            if (e.relatedTarget && root.contains(e.relatedTarget as Node)) return;
-            if (isTeleportedTarget(e.relatedTarget, dockId)) return;
-            if (!e.relatedTarget) return;
+            if (stays || !e.relatedTarget) return;
             collapse();
             return;
         }
         if (state.value !== "hover") return;
         if (keepOpenCount.value > 0) return;
-        const root = e.currentTarget as HTMLElement;
-        if (e.relatedTarget && root.contains(e.relatedTarget as Node)) return;
-        // Focus moved to a teleported element (dropdown content, select, popover)
-        if (isTeleportedTarget(e.relatedTarget, dockId)) return;
+        if (stays) return;
         scheduleCollapse();
     }
 
@@ -453,6 +706,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         clearTimer();
         clearHoverIntent();
         removeClickAwayListener();
+        dropPress();
+        cancelLongPress();
+        disarmSwallow();
     });
 
     return {

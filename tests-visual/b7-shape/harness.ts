@@ -501,6 +501,9 @@ scenes["dp3-tabs"] = async () =>
 scenes["dp3-chrome"] = async () => {
     const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
     const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const { default: ScrollProgressRim } = await import(
+        "../../src/components/scroll-progress-rim/ScrollProgressRim.vue"
+    );
     const pop = await import("../../src/components/popover");
     const sel = await import("../../src/components/select");
     const cmd = await import("../../src/components/command");
@@ -512,11 +515,13 @@ scenes["dp3-chrome"] = async () => {
             h("div", [
                 dataField(),
                 h("div", { style: "position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:3" }, [
-                    h(GlassDock, { collapse: false, borderProgress: progress.value, "data-witness": "dock" }, () =>
-                        Array.from({ length: 4 }, (_, i) =>
-                            h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
-                        ),
-                    ),
+                    h(GlassDock, { collapse: false, "data-witness": "dock" }, {
+                        default: () =>
+                            Array.from({ length: 4 }, (_, i) =>
+                                h(DockControl, { "aria-label": `Item ${i + 1}` }, () => String.fromCharCode(65 + i)),
+                            ),
+                        persistent: () => h(ScrollProgressRim, { edge: "border", value: progress.value }),
+                    }),
                 ]),
                 h("div", { style: "position:fixed;top:24px;left:24px;z-index:2;display:grid;gap:12px;inline-size:277px" }, [
                     h(sel.Select, { modelValue: section.value, "onUpdate:modelValue": (v: string) => (section.value = v) }, () => [
@@ -647,6 +652,128 @@ scenes["dp4-sheet"] = async () => {
                     ]),
                     h(DialogDescription, { class: "sr-only" }, () => "Filter the view."),
                     h("p", { style: "padding:16px" }, "Enrollment (ADM)"),
+                ]),
+            ]);
+    });
+};
+
+// GS-03 (U/OW glass-shell): the growing rule. A vertical dock anchored top-left whose
+// open face carries labels (both axes differ between postures), and an always-open
+// horizontal dock whose label changes width (a resize morph). `expand-on="press"` keeps
+// the pointer out of it; the spec drives `expand()`/`collapse()` and the label.
+scenes["gs-dock"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    return defineComponent(() => {
+        const rail = ref<{ expand: () => void; collapse: () => void } | null>(null);
+        const label = ref("I");
+        w.__expand = () => rail.value?.expand();
+        w.__collapse = () => rail.value?.collapse();
+        w.__label = (v: string) => (label.value = v);
+        const SEATS = ["Overview", "Bandwidth", "Contracts", "Funding"];
+        return () =>
+            h("div", { style: "min-block-size:100vh;background:var(--background);position:relative" }, [
+                h("div", { style: "position:absolute;left:40px;top:40px;display:flex" }, [
+                    h(GlassDock, { ref: rail, orientation: "vertical", collapse: "closed", expandOn: "press", anchor: "start", "data-witness": "rail" }, {
+                        collapsed: () => h("span", { "aria-hidden": "true" }, "≡"),
+                        default: () =>
+                            SEATS.map((name) =>
+                                h(DockControl, { "aria-label": name, "data-witness": "seat" }, () => [
+                                    h("span", { "aria-hidden": "true" }, name[0]),
+                                    h("span", { style: "padding-inline:8px" }, name),
+                                ]),
+                            ),
+                    }),
+                ]),
+                h("div", { style: "position:absolute;left:400px;top:40px;display:flex" }, [
+                    h(GlassDock, { collapse: false, anchor: "start", "data-witness": "bar" }, () => [
+                        h(DockControl, { "aria-label": "Previous" }, () => "‹"),
+                        h("span", { "data-witness": "label", style: "padding-inline:8px;white-space:nowrap" }, label.value),
+                        h(DockControl, { "aria-label": "Next" }, () => "›"),
+                    ]),
+                ]),
+            ]);
+    });
+};
+
+// GS-02: a border rim mounted at 0.5 paints at 0.5 in its first frame (no transition).
+scenes["gs-rim"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const { default: ScrollProgressRim } = await import("../../src/components/scroll-progress-rim/ScrollProgressRim.vue");
+    return defineComponent(() => {
+        const shown = ref(false);
+        w.__mount = () => (shown.value = true);
+        return () =>
+            h("div", { style: "padding:80px;display:flex" }, [
+                h(GlassDock, { collapse: false, "data-witness": "dock" }, {
+                    default: () => ["A", "B", "C"].map((l) => h(DockControl, { "aria-label": l }, () => l)),
+                    persistent: () => (shown.value ? [h(ScrollProgressRim, { edge: "border", value: 0.5, "data-witness": "rim" })] : []),
+                }),
+            ]);
+    });
+};
+
+// GS-04: a floating right sheet inset 20px whose travel clears the inset, and a plain
+// right sheet forced 200px taller than its content.
+scenes["gs-sheet"] = async () => {
+    const { Dialog, DialogTitle, DialogDescription, DialogHeader } = await import("../../src/components/dialog");
+    const { SheetContent } = await import("../../src/components/sheet");
+    const variant = params.get("variant") ?? "inset";
+    return defineComponent(() => {
+        const open = ref(false);
+        w.__open = (v: boolean) => (open.value = v);
+        const style =
+            variant === "inset"
+                ? "top:20px;right:20px;bottom:20px;height:auto;inline-size:22rem;--sheet-travel:calc(100% + 20px)"
+                : "top:0;right:0;inline-size:22rem;block-size:var(--gs-tall)";
+        return () =>
+            h(Dialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                h(SheetContent, { side: "right", "data-witness": "sheet", style }, () => [
+                    h(DialogHeader, { "data-witness": "first" }, () => [h(DialogTitle, () => "Filters")]),
+                    h(DialogDescription, { class: "sr-only" }, () => "Filter the view."),
+                    h("p", { "data-witness": "last", style: "margin:0" }, "Enrollment (ADM)"),
+                ]),
+            ]);
+    });
+};
+
+// GS-05: a pill SegmentedTabs seated in a 52px dock beside a DockTrigger label, and a
+// ToggleGroup whose selection must move no box.
+scenes["gs-segmented"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockTrigger } = await import("../../src/components/dock/DockTrigger.vue");
+    const { DropdownMenu, DropdownMenuContent, DropdownMenuItem } = await import("../../src/components/menu");
+    const { default: ToggleGroup } = await import("../../src/components/toggle-group/ToggleGroup.vue");
+    const { default: ToggleGroupItem } = await import("../../src/components/toggle-group/ToggleGroupItem.vue");
+    return defineComponent(() => {
+        const scene = ref("total");
+        const year = ref("2026");
+        const pick = ref("a");
+        w.__pick = (v: string) => (scene.value = v);
+        w.__toggle = (v: string) => (pick.value = v);
+        return () =>
+            h("div", { style: "min-block-size:100vh;background:var(--background);padding:80px;display:grid;gap:40px;justify-items:start;align-items:start;align-content:start" }, [
+                h(GlassDock, { collapse: false, "data-witness": "dock" }, () => [
+                    h(SegmentedTabs, {
+                        options: [
+                            { label: "Total", value: "total" },
+                            { label: "Per student", value: "per" },
+                        ],
+                        modelValue: scene.value,
+                        "onUpdate:modelValue": (v: string) => (scene.value = v),
+                        ariaLabel: "Measure",
+                        "data-witness": "seg",
+                    }),
+                    h(DropdownMenu, null, () => [
+                        h(DockTrigger, { for: "dropdown", "aria-label": "Year", "data-witness": "trigger" }, () => h("span", { "data-witness": "trigger-label" }, year.value)),
+                        h(DropdownMenuContent, () => [h(DropdownMenuItem, () => "2026")]),
+                    ]),
+                ]),
+                h(ToggleGroup, { type: "single", modelValue: pick.value, "aria-label": "Program", "data-witness": "toggles" }, () => [
+                    h(ToggleGroupItem, { value: "a", "data-witness": "t-a" }, () => "E-Rate"),
+                    h(ToggleGroupItem, { value: "b", "data-witness": "t-b" }, () => "Rural schools"),
+                    h(ToggleGroupItem, { value: "c", "data-witness": "t-c" }, () => "Consortia"),
                 ]),
             ]);
     });

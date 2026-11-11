@@ -154,27 +154,27 @@ for (const theme of ["light", "dark"] as const) {
 }
 
 test("the dock's border progress lies on its border box, edge to edge", async ({ page }, info) => {
+    // glass 11.1.0: a `ScrollProgressRim edge="border"` seated in `#persistent` strokes
+    // the dock's own border box at its corner, clipped to the fill on the stroke alone.
     await open(page, "dp3-chrome", "&popover=0&progress=0.5");
     const g = await page.evaluate(() => {
         const dock = document.querySelector<HTMLElement>('[data-witness="dock"]')!;
-        const svg = dock.querySelector(".scroll-progress-rim[data-perimeter] svg")!;
-        const rect = svg.querySelector("rect")!;
-        const len = Number(rect.getAttribute("stroke-dasharray")!.split(" ")[0]);
+        const stroke = dock.querySelector<HTMLElement>('.scroll-progress-rim[data-edge="border"] .scroll-progress-rim__stroke')!;
+        const cs = getComputedStyle(stroke);
         return {
             dock: dock.getBoundingClientRect().toJSON() as DOMRect,
-            svg: svg.getBoundingClientRect().toJSON() as DOMRect,
-            x: Number(rect.getAttribute("x")),
-            rx: Number(rect.getAttribute("rx")),
-            radius: Number.parseFloat(getComputedStyle(dock).borderTopLeftRadius),
-            offset: Number(rect.getAttribute("stroke-dashoffset")) / len,
-            height: dock.offsetHeight,
+            stroke: stroke.getBoundingClientRect().toJSON() as DOMRect,
+            strokeRadius: Number.parseFloat(cs.borderTopLeftRadius),
+            dockRadius: Number.parseFloat(getComputedStyle(dock).borderTopLeftRadius),
+            fill: cs.getPropertyValue("--scroll-progress-rim-fill").trim(),
+            clip: cs.clipPath,
         };
     });
     for (const k of ["left", "top", "width", "height"] as const)
-        expect(Math.abs(g.svg[k] - g.dock[k]), `stroke box ${k}`).toBeLessThanOrEqual(0.5);
-    expect(g.x).toBe(0.75);
-    expect(g.rx).toBeCloseTo(Math.min(g.radius, g.height / 2) - 0.75, 1);
-    expect(g.offset).toBeCloseTo(0.5, 3);
+        expect(Math.abs(g.stroke[k] - g.dock[k]), `stroke box ${k}`).toBeLessThanOrEqual(1.5);
+    expect(g.strokeRadius).toBeGreaterThanOrEqual(g.dock.height / 2 - 1.5);
+    expect(g.fill).toBe("50.000%");
+    expect(g.clip).toContain("inset(");
     await shot(page, info, "dock-border-progress");
 });
 

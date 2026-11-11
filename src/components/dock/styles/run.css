@@ -395,6 +395,35 @@
         transition: block-size var(--spring-dock-duration) var(--spring-dock);
     }
 
+    /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
+       A run whose destination carries `aria-current` paints ONE selected plate, on the
+       run itself, and `useDockRunMark` moves it between seats on the dock spring
+       (reduced motion cuts it in one frame). The run's `::before` is the plate: its box
+       is the run's scrolled content box, so the mark scrolls with the seats natively,
+       and a pseudo-element is no seat, no snap target and no toolbar child. The script
+       writes the plate's box as five lengths; the stylesheet owns the paint.
+
+       z-index −1 seats it in the dock's stacking context after the glass plate (which
+       comes first in the tree) and under every seat's content. The seat it marks stops
+       painting its own selected fill, so the run never shows two. */
+    .glass-dock .dock-run[data-run-mark]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: var(--dock-run-mark-w);
+        height: var(--dock-run-mark-h);
+        translate: var(--dock-run-mark-x) var(--dock-run-mark-y);
+        border-radius: var(--dock-run-mark-r);
+        background: var(--dock-control-active-bg);
+        pointer-events: none;
+    }
+
+    .glass-dock .dock-run[data-run-mark] [aria-current]:not([aria-current="false"]) {
+        background-color: transparent;
+    }
+
     /* THE LABEL BUDGET — and why it is a CLIP, not a token.
        The open seat is the only labelled one, and its label budget is what the pitch
        leaves over: `open − 2·pad − glyph − gap` = 148 − 24 − 24 − 8 = 92px, about
@@ -457,8 +486,10 @@
        DOWN, never up. `styles/scroll-driven.css` documents that trap already.
 
        Every shape keyframes from its own finite rest, where no clamp is in play. The
-       pill shape's rest is `--radius-dock` (the 1rem pill rung since U/B7); a rest the
-       engine clamps would hold until the end of the range and then snap.
+       pill shape rests as a capsule (`--radius-dock`, the stadium, which the engine
+       clamps), so its keyframe rest is that capsule stated finitely, `--dock-corner`
+       (shape.css). A rest the engine clamps would hold until the end of the range and
+       then snap.
 
        TWO RUNGS DOWN, ON THE SERIES — never a hand-picked number. The corner series is
        4 · 10 · 16 · 24, and every value below is that series by name: pill 16 → 4
@@ -471,7 +502,7 @@
         timeline-scope: --dock-run;
         /* The rest corner and its two-rung drop, per shape. Each shape names its own
            finite rest so the keyframe never has to guess at a box height. */
-        --dock-cap-rest: var(--radius-dock);
+        --dock-cap-rest: var(--dock-corner);
         --dock-cap-cut: var(--radius-xs);
     }
 
@@ -508,65 +539,47 @@
        there is NOTHING to scroll the timeline is inactive and the plate paints its base
        corner — no cap on a run that hides nothing, with no attribute asked to say so.
 
-       THE CAP RIDES THE BOX, NOT THE PLATE (design pass 2, P2-dock-15). On the plate the
-       cut changed the frost's corners while the box — which paints the rim insets and the
-       drop shadow — kept its rest corner, so the rim and shadow read a second, rounder
-       silhouette around the cut. On the box, the plate takes the cut by its own
-       `border-radius: inherit` (dock.css) and the rim and shadow follow it: one radius
-       authority. `timeline-scope` on this same box reaches its own animation. */
-    /* ONLY WHERE A SCROLL TIMELINE EXISTS (design pass 4, P4-dock-5). An engine without
-       `animation-timeline` drops that declaration and runs the two cap arms on the
-       document clock at zero duration, filled both ways: the leading arm holds its CUT
-       and the trailing one its rest, so a Firefox dock that hid nothing painted 4px
-       leading corners against stadium trailing ones. Gated on the literal feature, the
-       cap is absent there and the box keeps its one rest corner. The condition names the
-       very declaration the arms make. */
-    @supports (animation-timeline: --dock-run) {
-        .glass-dock {
-            --dock-cap-ease: linear;
-            animation:
-                gl-dock-cap-inline-start var(--dock-cap-ease) both,
-                gl-dock-cap-inline-end var(--dock-cap-ease) both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
-        }
+       The cap reports the RUN, so it rides only a dock whose run is the face it shows:
+       a collapsed dock's run is out of flow and inert behind the summary, and its
+       overflow cut the collapsed plate's trailing corners. Under reduced motion the
+       corner holds still: the library's scroll-driven register is motion, and the
+       run's peek of its next seat still reports the overflow.
 
-        .glass-dock.vertical {
-            animation:
-                gl-dock-cap-block-start var(--dock-cap-ease) both,
-                gl-dock-cap-block-end var(--dock-cap-ease) both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
-        }
+       Only where a scroll timeline exists (U design pass 4, P4-dock-5): an engine without
+       `animation-timeline` drops that declaration and runs both arms on the document
+       clock at zero duration, filled both ways, so the leading corner held its cut on a
+       run that hid nothing. Gated on the literal declaration, the cap is absent there.
 
-        /* REDUCED MOTION: THE CAP SNAPS, IT DOES NOT SCRUB (U design pass 1, P1-motion-14).
-           The scrub deforms the plate's corners continuously with scroll, which is spatial
-           motion, and it ran under `reduce`. Under `reduce` the same timeline drives a
-           one-step curve: `steps(1, jump-end)` holds the rest corner across the pitch and
-           lands the cut only when a whole pitch is hidden that way, so the "more that way"
-           cue survives as a discrete state with no tween. */
-        @media (prefers-reduced-motion: reduce) {
-            .glass-dock {
-                --dock-cap-ease: steps(1, jump-end);
+       THE CAP RIDES THE BOX (U design pass 2, P2-dock-15, kept on 11.1.0's cap): on the
+       plate the cut changed the frost's corners while the box, which paints the rim and
+       the drop shadow, kept its capsule, so the rim and shadow read a second, rounder
+       silhouette. On the box the plate takes the cut by `border-radius: inherit`. A morph
+       owns the box's corner (shape.css, the counter-scaled capsule), so the cap stands
+       down while `[data-morphing]` is set. */
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock:not(.collapsed):not([data-morphing]) {
+                animation:
+                    gl-dock-cap-inline-start linear both,
+                    gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+
+            .glass-dock.vertical:not(.collapsed):not([data-morphing]) {
+                animation:
+                    gl-dock-cap-block-start linear both,
+                    gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
             }
         }
-    }
-
-    /* A SETTLED COLLAPSED DOCK CARRIES ONE RADIUS (U design pass 1, P1-dock-17). Its run
-       is hidden, yet the run's timeline stayed live, so the plate painted the cap's
-       16px rest corner inside a box drawn as a circle (morph.css): two radius
-       authorities, a rounded square in a round shadow. Settled collapsed, the plate
-       drops the cap and inherits the box's corner — the circle when the box is square,
-       the bar corner when it holds two cells. Mid-morph (`data-morphing`) the box wears
-       the expanded footprint and the cap stays. */
-    .glass-dock.collapsed:not([data-morphing]) {
-        animation: none;
     }
 
     /* ── THE LIVE REGION ─────────────────────────────────────────────────────────

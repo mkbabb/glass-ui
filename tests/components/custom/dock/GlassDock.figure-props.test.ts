@@ -7,8 +7,6 @@
 // pass on both (they guard that existing docks are unchanged).
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { h, nextTick } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
@@ -111,19 +109,13 @@ describe("GlassDock anchor", () => {
         expect(w.attributes("data-anchor")).toBeUndefined();
     });
 
-    it("end: the root carries the anchor and the sheet pivots the morph on that edge", () => {
-        const w = mountDock({ anchor: "end" });
-        expect(w.attributes("data-anchor")).toBe("end");
-        const css = readFileSync(
-            join(process.cwd(), "src/components/dock/styles/layers.css"),
-            "utf8",
-        ).replace(/\/\*[\s\S]*?\*\//g, "");
-        expect(css).toMatch(
-            /\.glass-dock\[data-morphing\]\[data-anchor="end"\]:not\(\.vertical\),[^{]*\{\s*transform-origin:\s*right center;/,
-        );
-        expect(css).toMatch(
-            /\[data-anchor="end"\]:not\(\.vertical\):dir\(rtl\),[^{]*\{\s*transform-origin:\s*left center;/,
-        );
+    // What `anchor` means in paint (the named edge holds through expand and collapse)
+    // is layout, which jsdom cannot do: the engine witness is `tests-visual/u-b7.spec.ts`
+    // ("anchor · …") in Chromium and WebKit.
+    it("start/end: the root carries data-anchor", () => {
+        for (const anchor of ["start", "end"] as const) {
+            expect(mountDock({ anchor }).attributes("data-anchor")).toBe(anchor);
+        }
     });
 });
 
