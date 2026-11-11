@@ -79,12 +79,12 @@ const marks = computed(() => {
    perimeter length is computed, not left to `pathLength`, so the dash is exact on every
    engine.
 
-   Design pass 5 (P5-dock-5): the stroke is the RIM's own weight (1px), never heavier
-   than the edge it reports on, and it starts at the CREST — the top edge's centre —
-   running clockwise. Started at the top-start corner, a part-read page gave the dock a
-   heavy outline open at one corner; from the crest the report grows symmetric about
-   the dock's axis of reading and the resting rim stays the edge. */
-const HAIRLINE = 1;
+   The stroke starts at the CREST — the top edge's centre — running clockwise, so a
+   part-read page grows the report symmetric about the dock's axis of reading (design
+   pass 5, P5-dock-5). It is 1.5px with round caps (U/FOLD G1/2): at the rim's own 1px
+   and one ink step above it, travelled and untravelled edge could not be told apart.
+   At zero progress no path is drawn, so a round cap never leaves a dot on the crest. */
+const HAIRLINE = 1.5;
 const root = useTemplateRef<HTMLElement>("root");
 const box = ref({ w: 0, h: 0, r: 0 });
 let observer: ResizeObserver | null = null;
@@ -162,6 +162,7 @@ const style = computed<CSSProperties>(
             aria-hidden="true"
         >
             <path
+                v-if="fraction > 0"
                 class="scroll-progress-rim__stroke"
                 :d="perimeterRect.d"
                 :stroke-width="HAIRLINE"

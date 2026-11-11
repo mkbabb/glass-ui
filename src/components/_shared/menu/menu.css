@@ -118,16 +118,23 @@
     }
 }
 
-/* THE CHECKED ROW IS MARKED BY ITS DOT AND WEIGHT, NOT A FILL (design pass 6,
-   P6-dock-9). Reka highlights the checked row on open while the pointer may rest on
-   another, so one fill for both states showed two selected rows. The fill belongs to
-   the highlight alone; the checked row keeps its dot and takes the medium weight. */
+/* THE CHECKED ROW IS MARKED BY ITS DOT AND WEIGHT (design pass 6, P6-dock-9); THE
+   FILL IS THE ONE HIGHLIGHT (U/FOLD G1/3). A highlighted or hovered checked row takes
+   `--menu-row-bg` like any other row; stripping it left a 2px focus ring, offset
+   outward to the plate edge, as the only mark on every open. The fill is therefore
+   the one indicator of a highlighted row and the outline stands down; a row focused
+   by keyboard without reka's highlight keeps its ring, drawn inside the row so it
+   never reaches the plate edge or its corner. The rows' inset and concentric corner
+   are the plate's (`[data-slot="select-viewport"]`, `--overlay-option-radius`). */
 @layer components {
     .glass-menu-row[data-state="checked"] {
         font-weight: 500;
     }
-    .glass-menu-row[data-state="checked"]:is(:focus, :hover, [data-highlighted], [data-state="open"]) {
-        background: transparent;
+    .glass-menu-row[data-highlighted] {
+        outline: none;
+    }
+    .glass-menu-row:focus-visible {
+        outline-offset: -2px;
     }
 }
 

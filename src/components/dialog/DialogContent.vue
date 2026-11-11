@@ -179,7 +179,7 @@ const contentStyle = computed<CSSProperties>(() => ({
 // position, layer, the surface tier and the room corner.
 const contentClass = computed(() =>
     cn(
-        "fixed left-1/2 top-1/2 z-modal",
+        "fixed z-modal",
         surfaceClass("floating"),
         props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
         props.class,

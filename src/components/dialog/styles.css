@@ -28,7 +28,11 @@
         /* The centring is a `translate` LONGHAND on its own channel, authored here rather
            than as a utility, so it holds at `motion="off"` when no spring style is written
            at all — and so the entrance's `scale:` can never compose one matrix with it and
-           drift the plate off centre mid-bloom. */
+           drift the plate off centre mid-bloom. The anchor it centres on is authored
+           beside it, not as a utility, so a composing plate (the command palette's
+           fixed top) can re-seat it from the components layer. */
+        inset-inline-start: 50%;
+        inset-block-start: 50%;
         translate: -50% -50%;
     }
 

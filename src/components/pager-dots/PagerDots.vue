@@ -504,14 +504,17 @@ const liveMessage = computed(() => {
     }
 
     /* THE WORM LAYER — the three masses and the ink, once. No filter, ever: the
-       {circle, rect, circle} union at full girth IS a stadium. */
+       {circle, rect, circle} union at full girth IS a stadium. Layout containment
+       only: the worm seats on the bed's pip centres, and a bare rail (`ring=false`)
+       has no pad past its end pips, so paint containment cut the active pip at index
+       0 and N-1 to a half-moon at the rail's box (U/FOLD G1/6). */
     .pager-worm-layer {
         position: absolute;
         inset: 0;
         pointer-events: none;
         opacity: var(--pager-worm-layer-opacity, 1);
         color: var(--pager-dot-active);
-        contain: layout paint;
+        contain: layout;
         isolation: isolate;
     }
 

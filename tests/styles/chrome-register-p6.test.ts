@@ -19,6 +19,15 @@ describe("design pass 6 chrome register", () => {
         const shell = read("src/components/dock/styles/shell.css");
         expect(decl(shell, "--dock-plate-collapsed-border")).toBe("var(--glass-border-dock)");
         expect(decl(shell, "--dock-plate-expanded-border")).toBe("var(--glass-border-dock)");
+        // U/FOLD G1/1: a static (opaque) dock keeps the 18% rim open; it is never
+        // re-pointed to the 5% floating ring.
+        const legibility = read("src/components/dock/styles/adaptive-legibility.css");
+        const statik = legibility.match(
+            /\.glass-dock\[data-backdrop-mode="static"\] \.dock-plate\s*\{([^}]*)\}/,
+        )?.[1];
+        expect(statik).toBeDefined();
+        expect(statik).not.toMatch(/--dock-plate-(?:expanded|collapsed)-border/);
+        expect(statik).toMatch(/backdrop-filter:\s*none;/);
     });
 
     it("P6-dock-5: a highlighted menu row is a foreground lift over the paper", () => {
@@ -28,12 +37,15 @@ describe("design pass 6 chrome register", () => {
         );
     });
 
-    it("P6-dock-9: the checked row takes no fill, only its dot and weight", () => {
+    it("P6-dock-9: the checked row keeps its weight and takes the highlight fill (U/FOLD G1/3)", () => {
         const menu = read("src/components/_shared/menu/menu.css");
-        expect(menu).toMatch(
-            /\.glass-menu-row\[data-state="checked"\]:is\(:focus, :hover, \[data-highlighted\][^)]*\)\s*\{\s*background:\s*transparent;/,
-        );
         expect(menu).toMatch(/\.glass-menu-row\[data-state="checked"\]\s*\{\s*font-weight:\s*500;/);
+        expect(menu).not.toMatch(/\[data-state="checked"\]:is\(/);
+        expect(menu).not.toMatch(/background:\s*transparent/);
+        // The fill is the one indicator of a highlighted row; a keyboard focus without
+        // the highlight keeps its ring, drawn inside the row.
+        expect(menu).toMatch(/\.glass-menu-row\[data-highlighted\]\s*\{\s*outline:\s*none;/);
+        expect(menu).toMatch(/\.glass-menu-row:focus-visible\s*\{\s*outline-offset:\s*-2px;/);
     });
 
     it("P6-dock-6: the chrome band composes to no filter, and the veil reads it", () => {
