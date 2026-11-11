@@ -125,6 +125,9 @@
         padding: var(--overlay-pad-hint);
         font-size: var(--tooltip-text);
         line-height: var(--type-leading-caption);
+        /* A hint is a short phrase, not a paragraph: past 16rem it wraps, in balanced lines. */
+        max-inline-size: min(16rem, 100vw - 2rem);
+        text-wrap: balance;
         max-block-size: min(
             var(--overlay-max-block),
             var(--reka-popper-available-height, var(--overlay-max-block))

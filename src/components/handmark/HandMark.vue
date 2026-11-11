@@ -7,25 +7,40 @@
   preserveAspectRatio, so a nib is the same nib at every host width. A phrase marks
   once; a wrap yields one mark per line rect and never bridges. Pre-measure renders no
   SVG at all: a mark that cannot be measured is absent, never a placeholder.
+
+  PROVISIONAL (atlas U/OW, 2026-11-11 — the third marks proposal, GLASS-MARKS-PROPOSAL-3,
+  realised inside this component and its API until glass's marks loop decides): the
+  underline is a straight square-ended rule on the MEASURED baseline, broken around
+  descenders, exactly the width of each line fragment; the highlight is a flat band. Both
+  hold still: no scroll ink-lag and no hover, press or focus re-ink. `color` is a CSS colour
+  for every shape (the hue-number form is gone); with none the ink is `--hm-ink`, else the
+  page's `--primary`. `weight` and `seed` reach the strike and the ring only.
 -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { FRAME_MS } from "../../composables/motion/core/constants";
-import { useIntersectionPause } from "../../composables/motion/core/useIntersectionPause";
 import {
-    BAND_HEIGHT,
+    BAND_FALL,
+    BAND_RISE,
+    BAND_SHOULDER,
+    RULE_DROP,
+    type FaceMetrics,
     type Frame,
+    type Glyph,
+    type HandColor,
     type HandShape,
     type Point,
-    fillPolygon,
-    handBand,
+    bandMark,
+    faceMetrics,
     handLine,
     handRing,
-    markDuration,
     markSeed,
-    minJerk,
+    measuredBaseline,
     nib,
     ringReserve,
+    ruleGaps,
+    ruleMark,
+    ruleThickness,
     serialize,
     strokeRibbon,
 } from "./stroke";
@@ -33,20 +48,43 @@ import {
 const props = withDefaults(
     defineProps<{
         shape?: HandShape;
-        color?: string;
+        /**
+         * The ink, a CSS colour, for every shape. Omitted, the ink is
+         * `var(--hm-ink, var(--primary))`: set `--hm-ink` on an ancestor to give a route
+         * its own focal ink.
+         */
+        color?: HandColor;
+        /** The strike's and the ring's nib, a multiple of the law. The rule ignores it. */
         weight?: number;
+        /** The strike's and the ring's hand. The rule and the band ignore it. */
         seed?: number;
         draw?: boolean;
+        /**
+         * When the mark draws in. `"in-view"` (the default) holds the mark undrawn until
+         * at least half of it is in the viewport, then draws it once, so a heading below
+         * the fold draws when the reader reaches it; `"mount"` draws as soon as it is
+         * measured.
+         */
+        trigger?: "mount" | "in-view";
+        /** With `trigger="in-view"`: undraw on leaving the viewport and draw again on each entry. */
+        retrigger?: boolean;
     }>(),
-    { shape: "underline", color: "currentColor", weight: 1, draw: true },
+    { shape: "underline", weight: 1, draw: true, trigger: "in-view", retrigger: false },
 );
+
+const emit = defineEmits<{
+    /**
+     * The mark stands complete: once per draw, after its last line's last frame. Under
+     * reduced motion, in print, and with `draw` off, the mark is complete from its first
+     * frame, so it fires at mount.
+     */
+    drawn: [];
+}>();
 
 interface Mark {
     ink: string;
     guide: string;
     stroke: number;
-    delay: number;
-    duration: number;
     /** The mask's own window, in the SAME user units the geometry is emitted in. */
     window: Frame;
     /**
@@ -68,26 +106,29 @@ const root = ref<HTMLElement | null>(null);
 const frames = ref<SVGSVGElement[]>([]);
 const marks = ref<Mark[]>([]);
 const reserve = ref(0);
-const swell = ref(1);
-const lag = ref(0);
-const settling = ref(false);
+/** The line rank's lead, in ms: see THE FRAME-RANK LAW in `measure()`. */
+const lead = ref(0);
 
-/** The highlight takes a HUE; every other gesture takes a colour. */
-const bandHue = computed(() => {
-    const n = Number(props.color);
-    return Number.isFinite(n) ? n : 78;
-});
-const inkFill = computed(() => (props.shape === "highlight" ? "var(--hm-band)" : props.color));
+/**
+ * Where the draw stands. `wait` holds the mark undrawn (an in-view mark not yet seen),
+ * `draw` runs the draw on the `present` spring, `rest` shows it drawn with no motion.
+ * A finished draw comes to `rest`, so a later re-measure (a resize, a text change)
+ * paints the mark whole and never replays it. The style block reads it; reduced motion
+ * and print show every state drawn.
+ */
+const ink = ref<"wait" | "draw" | "rest">(
+    !props.draw ? "rest" : props.trigger === "in-view" ? "wait" : "draw",
+);
+
+/**
+ * One focal ink, one strength. The host carries it as `--hm-c`; the style block paints
+ * the strokes solid in it and the band in its 28% (light) or 34% (dark) mix.
+ */
 const hostStyle = computed(() => ({
-    "--hm-h": `${bandHue.value}`,
+    "--hm-c": props.color ?? "var(--hm-ink, var(--primary))",
     "--hm-reserve": reserve.value ? `${reserve.value}px` : "0px",
+    "--hm-lead": `${lead.value}ms`,
 }));
-
-function polylineLength(p: Point[]): number {
-    let sum = 0;
-    for (let i = 1; i < p.length; i++) sum += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y);
-    return sum;
-}
 
 /** The nearest block ancestor: the scope a mark's identity and its stagger are read in. */
 function blockScope(el: HTMLElement): HTMLElement {
@@ -177,40 +218,117 @@ function maskWindow(points: Point[], stroke: number): Frame {
     return { x, y, width: up(hi(xs) - x), height: up(hi(ys) - y) };
 }
 
+/**
+ * The slot's graphemes at their DOM x, grouped by the line rect they sit in — what the
+ * rule's descender scan draws. Whitespace has no ink and is skipped.
+ */
+function slotGlyphs(el: HTMLElement, rects: Frame[]): Glyph[][] {
+    const out: Glyph[][] = rects.map(() => []);
+    const seg =
+        typeof Intl !== "undefined" && "Segmenter" in Intl
+            ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+            : null;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const text = n.textContent ?? "";
+        if (text.trim().length === 0 || n.parentElement?.closest("svg")) continue;
+        const parts = seg
+            ? Array.from(seg.segment(text), (p) => ({ text: p.segment, at: p.index }))
+            : Array.from(text).reduce<Array<{ text: string; at: number }>>((acc, ch) => {
+                  const last = acc[acc.length - 1];
+                  acc.push({ text: ch, at: last ? last.at + last.text.length : 0 });
+                  return acc;
+              }, []);
+        for (const p of parts) {
+            if (p.text.trim().length === 0) continue;
+            range.setStart(n, p.at);
+            range.setEnd(n, p.at + p.text.length);
+            const r = range.getBoundingClientRect();
+            if (r.width <= 0 && r.height <= 0) continue;
+            const mid = r.top + r.height / 2;
+            const i = rects.findIndex((q) => mid >= q.y && mid <= q.y + q.height);
+            if (i >= 0) out[i].push({ text: p.text, x: r.left });
+        }
+    }
+    range.detach?.();
+    return out;
+}
+
+/** What one measure reads once and every line's geometry shares. */
+interface Setting {
+    fs: number;
+    font: string;
+    face: FaceMetrics | null;
+    dpr: number;
+    /** The frame origin's viewport offset: where device-pixel snapping is reckoned. */
+    origin: { left: number; top: number };
+}
+
+/** A box over the ink, opened one pixel of antialias each side, in the frame's units. */
+function boxWindow(x0: number, y0: number, x1: number, y1: number): Frame {
+    const x = down(x0 - 1);
+    const y = down(y0 - 1);
+    return { x, y, width: up(x1 + 1 - x), height: up(y1 + 1 - y) };
+}
+
 // The frame's `box` is the RECT, not the geometry — `measure()` owns it, so it is not
 // among the things a shape's closed form can answer for.
 function geometryFor(
     rect: Frame,
-    fs: number,
+    at: Setting,
     seed: number,
-): Omit<Mark, "delay" | "duration" | "box"> & { length: number } {
-    if (props.shape === "highlight") {
-        const band = handBand(rect, { fs, seed });
-        const half = band.length / 2;
-        const guide: Point[] = [
-            { x: band[0].x, y: (band[0].y + band[band.length - 1].y) / 2 },
-            { x: band[half - 1].x, y: (band[half - 1].y + band[half].y) / 2 },
-        ];
-        const stroke = BAND_HEIGHT * fs * 1.6;
+    line: { index: number; count: number; glyphs: Glyph[] },
+): Omit<Mark, "box"> {
+    if (props.shape === "underline" || props.shape === "highlight") {
+        const baseline = measuredBaseline(rect, at.face);
+        if (props.shape === "highlight") {
+            const ends = { first: line.index === 0, last: line.index === line.count - 1 };
+            const shoulder = BAND_SHOULDER * at.fs;
+            return {
+                ink: bandMark(rect, baseline, at.fs, ends),
+                guide: "",
+                stroke: 0,
+                window: boxWindow(
+                    rect.x - (ends.first ? shoulder : 0),
+                    baseline - BAND_RISE * at.fs,
+                    rect.x + rect.width + (ends.last ? shoulder : 0),
+                    baseline + BAND_FALL * at.fs,
+                ),
+            };
+        }
+        // The rule: its top edge 0.14em under the measured baseline, snapped to the
+        // device pixel grid so a whole-pixel thickness lands on whole pixel rows.
+        const t = ruleThickness(at.fs, at.dpr);
+        const raw = baseline + RULE_DROP * at.fs;
+        const top = Math.round((at.origin.top + raw) * at.dpr) / at.dpr - at.origin.top;
+        const c = Math.max(1, t / 2);
+        const gaps = ruleGaps(line.glyphs, {
+            font: at.font,
+            frag: rect,
+            baseline,
+            top,
+            t,
+            c,
+            dpr: at.dpr,
+        });
         return {
-            ink: fillPolygon(band),
-            guide: serialize(guide),
-            length: polylineLength(guide),
-            stroke,
-            window: maskWindow(band.concat(guide), stroke),
+            ink: ruleMark(rect, top, t, gaps),
+            guide: "",
+            stroke: 0,
+            window: boxWindow(rect.x, top, rect.x + rect.width, top + t),
         };
     }
-    const w = nib(props.weight * swell.value, fs);
-    const line =
+    const w = nib(props.weight, at.fs);
+    const path =
         props.shape === "circle"
-            ? handRing(rect, { fs, seed })
-            : handLine(rect, { fs, seed, kind: props.shape === "strike" ? "strike" : "underline" });
+            ? handRing(rect, { fs: at.fs, seed })
+            : handLine(rect, { fs: at.fs, seed, kind: "strike" });
     return {
-        ink: strokeRibbon(line, w),
-        guide: serialize(line),
-        length: polylineLength(line),
+        ink: strokeRibbon(path, w),
+        guide: serialize(path),
         stroke: w * 1.6,
-        window: maskWindow(line, w * 1.6),
+        window: maskWindow(path, w * 1.6),
     };
 }
 
@@ -219,37 +337,40 @@ function measure(): void {
     if (!el) return;
     const rects = slotRects(el);
     if (rects.length === 0) return;
-    const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+    const cs = getComputedStyle(el);
+    const fs = parseFloat(cs.fontSize) || 16;
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    const typeset = props.shape === "underline" || props.shape === "highlight";
     const origin = (frames.value[0] ?? el).getBoundingClientRect();
+    const at: Setting = {
+        fs,
+        font,
+        face: typeset ? faceMetrics(font) : null,
+        dpr: window.devicePixelRatio || 1,
+        origin: { left: origin.left, top: origin.top },
+    };
     const { index, line } = place(el, rects[0].y);
     const seed = props.seed ?? markSeed((el.textContent ?? "").trim(), index);
+    const glyphs = props.shape === "underline" ? slotGlyphs(el, rects) : [];
 
     // THE FRAME-RANK LAW: a line's lead over the one above it is four frames of the
     // display's own beat, not a minted millisecond. `FRAME_MS` is the shared token and
     // 4 is this family's rank — the same grammar the timeline reads, so the library
-    // owns one lead/lag idea rather than two coincidentally-similar numbers.
-    let clock = line * 4 * FRAME_MS;
+    // owns one lead/lag idea rather than two coincidentally-similar numbers. Within the
+    // mark, line `i` waits `i` draws of the `present` clock (the style block).
+    lead.value = Math.round(line * 4 * FRAME_MS * 100) / 100;
     const next: Mark[] = [];
-    for (const r of rects) {
+    rects.forEach((r, i) => {
         const frame: Frame = {
             x: r.x - origin.left,
             y: r.y - origin.top,
             width: r.width,
             height: r.height,
         };
-        const g = geometryFor(frame, fs, seed + next.length);
-        const duration = markDuration(g.length);
-        next.push({
-            ink: g.ink,
-            guide: g.guide,
-            stroke: g.stroke,
-            window: g.window,
-            box: { width: up(frame.width), height: up(frame.height) },
-            delay: clock,
-            duration,
-        });
-        clock += duration;
-    }
+        const lineGlyphs = (glyphs[i] ?? []).map((g) => ({ text: g.text, x: g.x - origin.left }));
+        const g = geometryFor(frame, at, seed + i, { index: i, count: rects.length, glyphs: lineGlyphs });
+        next.push({ ...g, box: { width: up(frame.width), height: up(frame.height) } });
+    });
     marks.value = next;
     reserve.value =
         props.shape === "circle"
@@ -258,123 +379,185 @@ function measure(): void {
 }
 
 /**
- * The draw is a mask of the centreline, dashed open and pulled shut on a minimum-jerk
- * clock. A spring would be wrong here: a stroke cannot un-draw past its own end.
+ * THE COMPOSITOR DRAW. Each line's frame sits in a clip window (`.hm-reveal`, the mark's
+ * own window in px) that slides in from behind the stroke's start, while the frame inside
+ * slides back by the same distance. Both are `transform`s on one clock and one curve, so
+ * they cancel at every frame: the ink holds still and the window's edge travels along
+ * the stroke. A transform animation runs on the compositor in both engines, so a long
+ * task on the main thread does not stall it. The window's edge is a straight cut where
+ * the old dash front was a round cap of 0.8 nib over a ribbon of at most 1 nib; the two
+ * fronts differ by under 0.2 nib.
+ *
+ * The ring winds round on itself, and no straight edge follows it. It keeps the
+ * centreline mask, dashed open and pulled shut (`pathLength="1"`, the dash offset 1 → 0).
+ *
+ * The style block owns the clock: the `present` spring's own duration and curve, which
+ * is critically damped, so a stroke never draws past its end and back. `play()` replays it.
  */
-function run(from = 0): void {
-    if (typeof document === "undefined" || !root.value) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-    const press = getComputedStyle(root.value).getPropertyValue("--spring-press").trim();
-    const easing = from > 0 && press ? press : minJerk();
-    for (const el of Array.from(root.value.querySelectorAll<SVGPathElement>(".hm-guide"))) {
-        const total = el.getTotalLength?.() ?? 0;
-        if (!total) continue;
-        const mark = marks.value[Number(el.dataset.i ?? 0)];
-        el.style.strokeDasharray = `${total}`;
-        el.style.strokeDashoffset = "0";
-        if (!props.draw || reduce || typeof el.animate !== "function") continue;
-        el.animate([{ strokeDashoffset: total * (1 - from) }, { strokeDashoffset: 0 }], {
-            duration: from > 0 ? 220 : (mark?.duration ?? 400),
-            delay: from > 0 ? 0 : (mark?.delay ?? 0),
-            easing,
-            fill: "both",
-        });
-    }
+const composited = computed(() => props.shape !== "circle");
+const DRAWS = ["hm-reveal", "hm-draw"];
+
+function drawAnimations(): Animation[] {
+    if (!root.value) return [];
+    return Array.from(
+        root.value.querySelectorAll<Element>(".hm-reveal, .hm-mark, .hm-guide, .hm-ink"),
+    ).flatMap((el) => el.getAnimations?.() ?? []);
+}
+
+/**
+ * Where the draw runs: the style block's own media condition. Anywhere else (reduced
+ * motion, print) the mark stands final from frame 0, and nothing is left to draw.
+ */
+const MOTION = "screen and (prefers-reduced-motion: no-preference)";
+
+function still(): boolean {
+    return !(window.matchMedia?.(MOTION)?.matches ?? true);
+}
+
+function reduced(): boolean {
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+}
+
+/** The lines whose draw has ended in this cycle, and whether `drawn` has fired for it. */
+const ended = new Set<number>();
+let done = false;
+
+function finish(): void {
+    if (done) return;
+    done = true;
+    if (ink.value === "draw") ink.value = "rest";
+    emit("drawn");
+}
+
+/**
+ * A new draw cycle. Under reduced motion or print the mark has stood complete all along,
+ * so there is no new cycle, and `drawn` has already fired.
+ */
+function begin(): void {
+    if (still()) return finish();
+    done = false;
+    ended.clear();
+}
+
+const complete = () => ink.value === "draw" && ended.size >= marks.value.length;
+
+/**
+ * `animationend` runs inside the frame that renders the last line's final state, before
+ * that frame reaches the screen. `drawn` waits one frame more, so it lands after the
+ * last stroke frame and whatever a consumer starts on it paints after the mark is whole.
+ */
+function onDrawEnd(e: AnimationEvent): void {
+    if (ink.value !== "draw" || !DRAWS.some((n) => e.animationName.startsWith(n))) return;
+    const i = Number((e.target as Element).getAttribute("data-i"));
+    if (Number.isFinite(i)) ended.add(i);
+    if (complete()) requestAnimationFrame(() => complete() && finish());
 }
 
 function play(): void {
-    run(0);
+    if (ink.value !== "draw") {
+        ink.value = "draw";
+        return;
+    }
+    begin();
+    for (const a of drawAnimations()) {
+        a.currentTime = 0;
+        a.play();
+    }
 }
-
-/** Re-ink: one replay, every modality. The nib swells 4%; the centreline never moves. */
-function reink(): void {
-    if (swell.value !== 1) return;
-    swell.value = 1.04;
-    measure();
-    run(0.35);
-    window.setTimeout(() => {
-        swell.value = 1;
-        measure();
-    }, 220);
-}
-
-let quiet: number | null = null;
-let lastY = 0;
 
 /**
- * Ink-lag: the mark trails its word by a fraction of a nib, then dries into place.
- *
- * The signal is the WORD'S OWN viewport motion, not any one scroller's offset. A mark
- * lives wherever it is put — the document, an app shell's pane, a dialog, a nested
- * pane inside that — and only its own rect knows which of those moved. Reading
- * `window.scrollY` answers for the document alone, so anywhere else the mark trails by
- * a measured, meaningless zero.
+ * `trigger="in-view"`: the mark waits undrawn until half of it is in the viewport, then
+ * draws once; with `retrigger` it undraws when wholly out and draws on each entry. An
+ * observer's first report is the truth about a mark mounted off-screen, so the state
+ * starts at `wait` and only an entry moves it.
  */
-function onScroll(): void {
-    const el = root.value;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top;
-    const delta = y - lastY;
-    lastY = y;
-    settling.value = false;
-    lag.value = Math.sign(delta) * Math.min(1.5, Math.abs(0.06 * delta));
-    if (quiet !== null) window.clearTimeout(quiet);
-    quiet = window.setTimeout(() => {
-        settling.value = true;
-        lag.value = 0;
-    }, 90);
+let seen: IntersectionObserver | null = null;
+
+function watchEntry(el: HTMLElement): void {
+    if (typeof IntersectionObserver === "undefined") {
+        ink.value = "draw";
+        return;
+    }
+    seen = new IntersectionObserver(
+        ([entry]) => {
+            if (entry.intersectionRatio >= 0.5) {
+                ink.value = "draw";
+                if (!props.retrigger) {
+                    seen?.disconnect();
+                    seen = null;
+                }
+            } else if (props.retrigger && !entry.isIntersecting && !still()) {
+                ink.value = "wait";
+            }
+        },
+        { threshold: [0, 0.5] },
+    );
+    seen.observe(el);
 }
-
-const SCROLL_LISTEN = { capture: true, passive: true } as const;
-
-/**
- * The ink-lag listens only while the mark is in the viewport (U/B7d M1). Every mark read
- * its own rect on every scroll event, so a page of marks laid itself out once per mark
- * per event, and a write between two listeners made each read a forced layout. A mark off
- * screen has no lag to show. Coming back into view, it takes its position afresh, so the
- * first event measures the scroll since it entered, not since it left.
- */
-useIntersectionPause(root, {
-    resume: () => {
-        if (root.value) lastY = root.value.getBoundingClientRect().top;
-        // A scroll event DOES NOT BUBBLE — it is dispatched at the scroller and stops
-        // there — but every scroller in the document lies on the capture path from the
-        // document down. One capture listener therefore hears every pane on the page,
-        // including the document's own, with no ancestor to guess at.
-        document.addEventListener("scroll", onScroll, SCROLL_LISTEN);
-    },
-    pause: () => {
-        document.removeEventListener("scroll", onScroll, { capture: true });
-        if (quiet !== null) window.clearTimeout(quiet);
-        quiet = null;
-        settling.value = true;
-        lag.value = 0;
-    },
-});
 
 let ro: ResizeObserver | null = null;
+let mo: MutationObserver | null = null;
+let motionQuery: MediaQueryList | null = null;
+let pending = 0;
+
+/** One re-measure per frame, however many observers ask for it. */
+function remeasure(): void {
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+        pending = 0;
+        measure();
+    });
+}
+
+/** A record of the mark's own frames changing is not a change to the marked text. */
+function ownMark(n: Node): boolean {
+    return n.nodeType === Node.COMMENT_NODE || (n instanceof Element && n.classList.contains("hm-reveal"));
+}
+function textChanged(records: MutationRecord[]): boolean {
+    return records.some((r) => {
+        const target = r.target instanceof Element ? r.target : r.target.parentElement;
+        if (target?.closest(".hm-reveal")) return false;
+        if (r.type === "characterData") return true;
+        return [...Array.from(r.addedNodes), ...Array.from(r.removedNodes)].some((n) => !ownMark(n));
+    });
+}
+
+/** Turning reduced motion on (or printing) shows every mark complete, so it is drawn. */
+function onMotion(e: MediaQueryListEvent): void {
+    if (!e.matches) finish();
+}
+
+watch(ink, (v) => {
+    if (v === "draw") begin();
+});
 
 onMounted(() => {
     measure();
-    void nextTick(() => {
-        measure();
-        run(0);
-    });
-    void document.fonts?.ready?.then(() => {
-        measure();
-        run(0);
-    });
+    // A mark that will not move is complete now: `draw` off, reduced motion, print.
+    if (ink.value === "rest" || still()) finish();
+    motionQuery = window.matchMedia?.(MOTION) ?? null;
+    motionQuery?.addEventListener?.("change", onMotion);
+    void nextTick(measure);
+    void document.fonts?.ready?.then(measure);
+    if (ink.value === "wait" && root.value) watchEntry(root.value);
+    // A resize or a change to the marked text (a filter rewriting a heading) re-measures.
+    // A finished draw is at `rest`, so the new geometry paints whole and never replays.
     if (typeof ResizeObserver !== "undefined" && root.value) {
         ro = new ResizeObserver(() => measure());
         ro.observe(root.value);
     }
-    lastY = root.value?.getBoundingClientRect().top ?? 0;
+    if (typeof MutationObserver !== "undefined" && root.value) {
+        mo = new MutationObserver((records) => textChanged(records) && remeasure());
+        mo.observe(root.value, { subtree: true, childList: true, characterData: true });
+    }
 });
 
 onBeforeUnmount(() => {
     ro?.disconnect();
-    if (quiet !== null) window.clearTimeout(quiet);
-    document.removeEventListener("scroll", onScroll, { capture: true });
+    mo?.disconnect();
+    if (pending) cancelAnimationFrame(pending);
+    motionQuery?.removeEventListener?.("change", onMotion);
+    seen?.disconnect();
 });
 
 watch(() => [props.shape, props.weight, props.seed], () => measure());
@@ -387,49 +570,69 @@ defineExpose({ play });
         class="hm"
         ref="root"
         :data-shape="shape"
+        :data-ink="ink"
         :style="hostStyle"
-        @pointerenter="reink"
-        @pointerdown="reink"
-        @focusin="reink"
+        @animationend="onDrawEnd"
     >
         <del v-if="shape === 'strike'"><slot /></del>
         <mark v-else-if="shape === 'highlight'"><slot /></mark>
         <slot v-else />
-        <svg
+        <span
             v-for="(m, i) in marks"
             :key="i"
-            ref="frames"
-            class="hm-mark"
-            :class="{ 'hm-mark--settling': settling }"
-            :width="m.box.width"
-            :height="m.box.height"
-            :style="{ transform: `translateY(${-lag}px)` }"
-            aria-hidden="true"
-            focusable="false"
+            class="hm-reveal"
+            :data-i="i"
+            :style="{
+                left: `${m.window.x}px`,
+                top: `${m.window.y}px`,
+                width: `${m.window.width}px`,
+                height: `${m.window.height}px`,
+                '--hm-i': i,
+                // The frame's counter-slide is the window's own slide.
+                '--hm-wipe': `${m.window.width}px`,
+            }"
         >
-            <defs>
-                <mask
-                    :id="`${uid}-${i}`"
-                    maskUnits="userSpaceOnUse"
-                    :x="m.window.x"
-                    :y="m.window.y"
-                    :width="m.window.width"
-                    :height="m.window.height"
-                >
-                    <path
-                        class="hm-guide"
-                        :data-i="i"
-                        :d="m.guide"
-                        fill="none"
-                        stroke="#fff"
-                        :stroke-width="m.stroke"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </mask>
-            </defs>
-            <path class="hm-ink" :d="m.ink" :fill="inkFill" :mask="`url(#${uid}-${i})`" />
-        </svg>
+            <svg
+                ref="frames"
+                class="hm-mark"
+                :width="m.box.width"
+                :height="m.box.height"
+                :style="{
+                    left: `${-m.window.x}px`,
+                    top: `${-m.window.y}px`,
+                }"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <defs v-if="!composited">
+                    <mask
+                        :id="`${uid}-${i}`"
+                        maskUnits="userSpaceOnUse"
+                        :x="m.window.x"
+                        :y="m.window.y"
+                        :width="m.window.width"
+                        :height="m.window.height"
+                    >
+                        <path
+                            class="hm-guide"
+                            :data-i="i"
+                            :d="m.guide"
+                            pathLength="1"
+                            fill="none"
+                            stroke="#fff"
+                            :stroke-width="m.stroke"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </mask>
+                </defs>
+                <path
+                    class="hm-ink"
+                    :d="m.ink"
+                    :mask="composited ? undefined : `url(#${uid}-${i})`"
+                />
+            </svg>
+        </span>
     </span>
 </template>
 
@@ -440,8 +643,6 @@ defineExpose({ play });
         display: inline;
         isolation: isolate;
         padding-inline: var(--hm-reserve, 0px);
-        --hm-h: 78;
-        --hm-band: light-dark(oklch(0.86 0.16 var(--hm-h)), oklch(0.44 0.16 var(--hm-h)));
     }
     .hm del {
         text-decoration: none;
@@ -451,6 +652,10 @@ defineExpose({ play });
         color: inherit;
     }
     /*
+       The window is the mark's own extent in px (`maskWindow`): it clips the ink, and the
+       draw slides it open. The frame inside sits back at the containing block's origin, so
+       the geometry stays in the frame's own units.
+
        The frame is an ORIGIN, not a layer over the word — the geometry inside it is
        absolute, in 1:1 CSS px, and `overflow: visible` lets it out. So the frame's size is
        authored per mark, in those same units, as the LINE RECT the mark was made for.
@@ -464,49 +669,93 @@ defineExpose({ play });
        viewport of zero width renders nothing at all, so perfect geometry behind a perfect
        mask window painted nothing on four of the ten story mounts.
 
-       `left`/`top` stay 0: the frame's POSITION is what `measure()` reads its origin from,
-       and a size that cannot move it keeps that reading a fixed point.
+       The frame's POSITION is what `measure()` reads its origin from. The window and the
+       frame move by equal and opposite amounts during the draw, so that reading holds
+       at every frame.
     */
+    .hm-reveal {
+        position: absolute;
+        overflow: hidden;
+        pointer-events: none;
+    }
     .hm-mark {
         position: absolute;
-        left: 0;
-        top: 0;
         overflow: visible;
         pointer-events: none;
     }
-    .hm[data-shape="highlight"] .hm-mark {
+    .hm[data-shape="highlight"] .hm-reveal {
         z-index: -1;
     }
-    .hm-mark--settling {
-        transition: transform var(--spring-world-duration) var(--spring-world);
-    }
+    /* ONE INK, ONE STRENGTH. The strokes paint the focal ink solid; the band paints it
+       at 28% on light paper and 34% on dark, so the text over it keeps its own colour. */
     .hm-ink {
-        /* The ink settle is an EFFECT (opacity alone), so it rides the effects
-           register — a bezier on the fast clock — never a spring: a fade on a spring
-           curve reads as a wobble or a hesitation (motion canon P1). The mark's
-           spatial settle keeps its own spring on `.hm-mark--settling`. */
-        animation: hm-settle var(--duration-fast) var(--ease-out) both;
+        fill: var(--hm-c);
+    }
+    .hm[data-shape="highlight"] .hm-ink {
+        fill: light-dark(
+            color-mix(in oklab, var(--hm-c) 28%, transparent),
+            color-mix(in oklab, var(--hm-c) 34%, transparent)
+        );
+    }
+    .hm-guide {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+    /* The draw and the undrawn wait exist only on a screen with motion allowed. Under
+       reduced motion and in print, every mark stands at its final state from frame 0,
+       with nothing to undo. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+        /* Each line opens on the same `present` clock, line `i` after the `i` before it,
+           the whole mark after its line rank's lead. The window and the frame share the
+           clock, so their two transforms cancel at every frame. */
+        .hm[data-ink="draw"] :is(.hm-reveal, .hm-mark, .hm-guide) {
+            animation-duration: var(--spring-present-duration);
+            animation-timing-function: var(--spring-present);
+            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
+            animation-fill-mode: both;
+        }
+        .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-reveal {
+            animation-name: hm-reveal;
+        }
+        .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-mark {
+            animation-name: hm-frame;
+        }
+        .hm[data-ink="draw"][data-shape="circle"] .hm-guide {
+            animation-name: hm-draw;
+        }
+        .hm[data-ink="wait"]:not([data-shape="circle"]) .hm-reveal {
+            transform: translateX(-100%);
+        }
+        .hm[data-ink="wait"]:not([data-shape="circle"]) .hm-mark {
+            transform: translateX(var(--hm-wipe));
+        }
+        .hm[data-ink="wait"] .hm-guide {
+            stroke-dashoffset: 1;
+        }
     }
 }
-@keyframes hm-settle {
+@keyframes hm-reveal {
     from {
-        opacity: 0.85;
+        transform: translateX(-100%);
     }
     to {
-        opacity: 1;
+        transform: translateX(0);
     }
 }
-@layer components {
-    @media (prefers-reduced-motion: reduce) {
-        .hm-mark {
-            transform: none !important;
-        }
-        .hm-mark--settling {
-            transition: none;
-        }
-        .hm-ink {
-            animation: none;
-        }
+@keyframes hm-frame {
+    from {
+        transform: translateX(var(--hm-wipe));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes hm-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
     }
 }
 </style>

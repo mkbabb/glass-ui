@@ -7,7 +7,6 @@ export { default as HandMark } from "./HandMark.vue";
 
 export {
     SHAPES,
-    handBand,
     handLine,
     handRing,
     markDuration,
@@ -15,6 +14,7 @@ export {
     serialize,
     strokeRibbon,
     type Frame,
+    type HandColor,
     type HandShape,
     type Point,
 } from "./stroke";

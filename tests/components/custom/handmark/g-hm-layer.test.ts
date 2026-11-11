@@ -19,7 +19,9 @@ import { nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HandMark from "@glass/components/handmark/HandMark.vue";
 import {
-    BAND_HEIGHT,
+    BAND_FALL,
+    BAND_RISE,
+    BAND_SHOULDER,
     CAP_HEIGHT,
     RING_ENVELOPE,
     ringAxes,
@@ -56,7 +58,7 @@ afterEach(restoreMeasure);
 async function renderShape(shape: string, fs: number, lines: Line[]) {
     installMeasure(lines);
     const w = mount(HandMark, {
-        props: { shape, seed: 5 } as Record<string, unknown>,
+        props: { shape, seed: 5, trigger: "mount" } as Record<string, unknown>,
         slots: { default: "Hpqjy" },
         attrs: { style: `font-size: ${fs}px` },
         attachTo: document.body,
@@ -83,8 +85,13 @@ async function renderShape(shape: string, fs: number, lines: Line[]) {
         width: m.attributes("width"),
         height: m.attributes("height"),
     }));
+    // The window the draw slides open, as the DOM carries it on `.hm-reveal`.
+    const windows = w.findAll(".hm-reveal").map((el) => {
+        const st = (el.element as HTMLElement).style;
+        return { x: st.left, y: st.top, width: st.width, height: st.height };
+    });
     w.unmount();
-    return { ink, html, svgAttrs, masks, frames };
+    return { ink, html, svgAttrs, masks, frames, windows };
 }
 
 /**
@@ -120,6 +127,19 @@ function windowOf(m: {
         w: num(m.width, "width"),
         h: num(m.height, "height"),
     };
+}
+
+/**
+ * The RENDERED draw window, in px. A percentage would resolve against the inline host's
+ * containing block, which collapses to `0px` on wrap, and a zero-area window clips the
+ * ink away.
+ */
+function revealOf(m: { x: string; y: string; width: string; height: string }) {
+    const num = (v: string, name: string): number => {
+        expect(v, `window ${name}="${v}" is not a px length`).toMatch(/^-?[\d.]+px$/);
+        return parseFloat(v);
+    };
+    return { x: num(m.x, "left"), y: num(m.y, "top"), w: num(m.width, "width"), h: num(m.height, "height") };
 }
 
 /**
@@ -247,15 +267,15 @@ describe("G-HM-LAYER 2 · CONTAINMENT, geometric — extent is geometry, never i
         const r = await renderShape("highlight", fs, [{ x: 40, y: 60, w: 260, h: lineBox }]);
         const band = bbox(r.ink[0] ?? "");
         expect(band.h, `band ${band.h.toFixed(2)}px vs line box ${lineBox.toFixed(2)}px`).toBeLessThanOrEqual(lineBox);
-        expect(BAND_HEIGHT).toBeLessThanOrEqual(TIGHTEST_LEADING);
+        expect(BAND_RISE + BAND_FALL).toBeLessThanOrEqual(TIGHTEST_LEADING);
     });
 
-    it.each(RUNGS)("the band overruns its word by ≤2% a side at rung %s", async (fs) => {
+    it.each(RUNGS)("the band carries a 0.08em shoulder past its phrase at rung %s, no more", async (fs) => {
         const w = 260;
         const r = await renderShape("highlight", fs, [{ x: 40, y: 60, w, h: fs * 1.2 }]);
         const band = bbox(r.ink[0] ?? "");
-        expect((40 - band.x0) / w).toBeLessThanOrEqual(0.02);
-        expect((band.x1 - (40 + w)) / w).toBeLessThanOrEqual(0.02);
+        expect(40 - band.x0).toBeCloseTo(BAND_SHOULDER * fs, 2);
+        expect(band.x1 - (40 + w)).toBeCloseTo(BAND_SHOULDER * fs, 2);
     });
 
     it("the ring LAW's vertical run is 2b ≤ 1.15em", () => {
@@ -274,15 +294,21 @@ describe("G-HM-LAYER 2 · CONTAINMENT, geometric — extent is geometry, never i
     });
 
     it.each(SHAPE_MEMBERS)(
-        "%s: the RENDERED mask window is real units and contains the ink it gates",
+        "%s: the RENDERED window is real units and contains the ink it gates",
         async (shape) => {
             // This is the reading the doctrine "extent is fixed by geometry alone"
-            // was missing: on a live surface extent is fixed by the MASK WINDOW, and
+            // was missing: on a live surface extent is fixed by the WINDOW, and
             // a window authored in percentages of a collapsible box is not geometry.
+            // Every shape draws through the `.hm-reveal` window; the ring alone also
+            // draws through its centreline mask, over the same window.
             const fs = 30.1;
             const r = await renderShape(shape, fs, [{ x: 40, y: 60, w: 240, h: fs * 1.35 }]);
-            expect(r.masks, `${shape}: one mask per emitted mark`).toHaveLength(r.ink.length);
-            const win = windowOf(r.masks[0]);
+            expect(r.windows, `${shape}: one window per emitted mark`).toHaveLength(r.ink.length);
+            expect(r.masks, `${shape}: a mask only for the ring`).toHaveLength(
+                shape === "circle" ? r.ink.length : 0,
+            );
+            const win = revealOf(r.windows[0]);
+            if (shape === "circle") expect(windowOf(r.masks[0])).toEqual(win);
             expect(win.w, `${shape}: a zero-area window masks the ink away entirely`).toBeGreaterThan(0);
             expect(win.h, `${shape}: a zero-area window masks the ink away entirely`).toBeGreaterThan(0);
             const b = bbox(r.ink[0] ?? "");
@@ -319,18 +345,21 @@ describe("G-HM-LAYER 2 · CONTAINMENT, geometric — extent is geometry, never i
 });
 
 describe("G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are π-BAND", () => {
-    it("the band is one law on two papers — light-dark() over one hue variable", () => {
+    it("one focal ink, one strength: the band is the ink's 28% / 34% mix on the two papers", () => {
         expect(styleBlock()).toMatch(
-            /--hm-band:\s*light-dark\(\s*oklch\(0\.86\s+0\.16\s+var\(--hm-h\)\)\s*,\s*oklch\(0\.44\s+0\.16\s+var\(--hm-h\)\)\s*\)/s,
+            /\[data-shape="highlight"\] \.hm-ink\s*\{[^}]*fill:\s*light-dark\(\s*color-mix\(in oklab, var\(--hm-c\) 28%, transparent\)\s*,\s*color-mix\(in oklab, var\(--hm-c\) 34%, transparent\)\s*\)/s,
         );
+        expect(styleBlock()).toMatch(/\.hm-ink\s*\{[^}]*fill:\s*var\(--hm-c\)/s);
+    });
+
+    it("the hue path is gone; an absent colour is the route's --hm-ink, else --primary", () => {
+        expect(family()).not.toMatch(/--hm-h\b|--hm-band|bandHue/);
+        expect(source(SFC)).toContain('props.color ?? "var(--hm-ink, var(--primary))"');
     });
 
     it("no ink recolour anywhere — the family never names an ink value", () => {
-        // `inherit` is the ONE admissible text-colour declaration, and it is the
-        // opposite of ownership: it hands the glyphs back to the page's own
-        // foreground, which is what makes the amputation class structurally
-        // impossible at any band height. Any NAMED value — a token, a literal, a
-        // function — is the recolour mechanism and convicts.
+        // `inherit` is the ONE admissible text-colour declaration: it hands the glyphs
+        // back to the page's own foreground. Any NAMED value convicts.
         const owned = [...styleBlock().matchAll(/(?:^|[;{]\s*)color:\s*([^;}]+)/g)]
             .map((m) => m[1].trim())
             .filter((v) => v !== "inherit");
@@ -349,79 +378,63 @@ describe("G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are
     });
 });
 
-describe("G-HM-LAYER 4 · TRACKING — the mark hears the scroller that moves its word", () => {
-    it("an ordinary element's scroll reaches the ink-lag listener and the mark settles", async () => {
-        // Scroll events DO NOT BUBBLE. A listener on `window` therefore hears the
-        // document's own scroller and nothing else, so a mark inside any scrolling
-        // pane — a demo shell, an app frame, a dialog — has an ink-lag mechanism that
-        // is inert rather than absent, and an amplitude arm reads 0.00px and calls it
-        // a pass. The event below is dispatched exactly as an engine dispatches one:
-        // on the scroller, `bubbles: false`.
+describe("G-HM-LAYER 4 · STILLNESS — the mark holds still and responds to nothing", () => {
+    it("registers no scroll listener and carries no lag offset", async () => {
         installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
-        const scroller = document.createElement("div");
-        document.body.appendChild(scroller);
+        const doc = vi.spyOn(document, "addEventListener");
+        const win = vi.spyOn(window, "addEventListener");
         const w = mount(HandMark, {
-            props: { shape: "underline", seed: 5 } as Record<string, unknown>,
-            slots: { default: "Hpqjy" },
-            attachTo: scroller,
-        });
-        await nextTick();
-        expect(w.find(".hm-mark").exists(), "no mark to track").toBe(true);
-        expect(w.find(".hm-mark").classes()).not.toContain("hm-mark--settling");
-
-        scroller.dispatchEvent(new Event("scroll"));
-        await new Promise((resolve) => setTimeout(resolve, 160));
-        await nextTick();
-
-        expect(
-            w.find(".hm-mark").classes(),
-            "the scroller's event never reached the mark: a non-bubbling scroll is heard on the document in the CAPTURE phase, not on window",
-        ).toContain("hm-mark--settling");
-
-        w.unmount();
-        scroller.remove();
-    });
-
-    // U/B7d M1 · O-7. Every mark read its own rect on every scroll event, on screen or
-    // not: on sci's /demand phone scroll walk the marks' reads were 28 ms of forced
-    // layout. A mark off screen has no lag to show, so it does not listen.
-    it("a mark outside the viewport reads no layout on scroll, and reads again in view", async () => {
-        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
-        let report: ((isIntersecting: boolean) => void) | null = null;
-        class ManualIntersectionObserver {
-            constructor(private readonly callback: IntersectionObserverCallback) {}
-            observe(target: Element) {
-                report = (isIntersecting) =>
-                    this.callback(
-                        [{ target, isIntersecting, intersectionRatio: isIntersecting ? 1 : 0 } as IntersectionObserverEntry],
-                        this as unknown as IntersectionObserver,
-                    );
-            }
-            unobserve() {}
-            disconnect() {}
-        }
-        vi.stubGlobal("IntersectionObserver", ManualIntersectionObserver);
-        const w = mount(HandMark, {
-            props: { shape: "underline", seed: 5 } as Record<string, unknown>,
+            props: { shape: "underline", trigger: "mount" } as Record<string, unknown>,
             slots: { default: "Hpqjy" },
             attachTo: document.body,
         });
         await nextTick();
-        const el = w.element as HTMLElement;
-        let reads = 0;
-        const own = el.getBoundingClientRect.bind(el);
-        el.getBoundingClientRect = () => (reads++, own());
-
-        report!(false);
-        document.dispatchEvent(new Event("scroll"));
-        expect(reads, "an off-screen mark measured itself on scroll").toBe(0);
-
-        report!(true);
-        reads = 0;
-        document.dispatchEvent(new Event("scroll"));
-        expect(reads, "a mark in view keeps its ink-lag").toBeGreaterThan(0);
-
+        const scrolls = [...doc.mock.calls, ...win.mock.calls].filter(([type]) => type === "scroll");
+        expect(scrolls, "HandMark listens to scroll").toEqual([]);
+        expect(w.find(".hm-mark").attributes("style") ?? "").not.toMatch(/translate/);
+        expect(family()).not.toMatch(/hm-mark--settling|onScroll|useIntersectionPause/);
         w.unmount();
-        vi.unstubAllGlobals();
+        doc.mockRestore();
+        win.mockRestore();
+    });
+
+    it("hover, press and focus change nothing", async () => {
+        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
+        const w = mount(HandMark, {
+            props: { shape: "underline", trigger: "mount" } as Record<string, unknown>,
+            slots: { default: "Hpqjy" },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const before = w.html();
+        for (const type of ["pointerenter", "pointerdown", "focusin"]) {
+            w.element.dispatchEvent(new Event(type, { bubbles: true }));
+        }
+        await nextTick();
+        expect(w.html()).toBe(before);
+        expect(family()).not.toMatch(/\breink\b|\bswell\b/);
+        w.unmount();
+    });
+
+    it("a text change re-measures and rests whole, never replaying the draw", async () => {
+        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
+        const w = mount(HandMark, {
+            props: { shape: "underline", draw: false } as Record<string, unknown>,
+            slots: { default: "Hpqjy" },
+            attachTo: document.body,
+        });
+        await nextTick();
+        expect(w.attributes("data-ink")).toBe("rest");
+        restoreMeasure();
+        installMeasure([{ x: 40, y: 60, w: 300, h: 40 }]);
+        const text = w.element.firstChild as Text;
+        text.data = "Hpqjy and more";
+        await new Promise((r) => requestAnimationFrame(r));
+        await new Promise((r) => requestAnimationFrame(r));
+        await nextTick();
+        const d = w.find("path.hm-ink").attributes("d") ?? "";
+        expect(d).toContain("340");
+        expect(w.attributes("data-ink")).toBe("rest");
+        w.unmount();
     });
 });

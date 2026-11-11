@@ -1,6 +1,5 @@
-// U design pass 1 — the dock cut-cap under reduced motion and when collapsed, and the
-// HandMark ink settle's curve. Read off the shipped source: happy-dom evaluates no
-// media queries and runs no scroll timelines.
+// U design pass 1 — the dock cut-cap under reduced motion and when collapsed. Read off
+// the shipped source: happy-dom evaluates no media queries and runs no scroll timelines.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import postcss from "postcss";
@@ -50,15 +49,6 @@ describe("dock cut-cap (P1-motion-14, P1-dock-17; glass 11.1.0 capsule)", () => 
     });
 });
 
-describe("HandMark ink settle (P1-motion-15)", () => {
-    it("fades on the effects bezier, never on a spring", () => {
-        const sfc = read("src/components/handmark/HandMark.vue");
-        const style = sfc.slice(sfc.indexOf("<style"));
-        const ink = style
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .match(/\.hm-ink\s*\{([^}]*)\}/)?.[1];
-        expect(ink, "no .hm-ink rule").toBeTruthy();
-        expect(ink).toMatch(/animation:\s*hm-settle var\(--duration-fast\) var\(--ease-out\)/);
-        expect(ink).not.toMatch(/--spring-/);
-    });
-});
+// [U/OW glass-type-mark] The HandMark ink-settle arm stood here. The settle fade is gone:
+// a mark holds still at one strength (the third marks proposal), so there is no settle
+// curve to pin. The draw's clock is pinned in tests-visual/handmark-rule.spec.ts.
