@@ -61,12 +61,43 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 }
 ```
 
-The optional `styles/fonts` entry carries the packaged Plus Jakarta Sans and
-Fira Code faces as self-contained WOFF2 data URLs. Consumers that need raw font
-files can address the same built assets through `@mkbabb/glass-ui/fonts/*`.
+The fonts come in two optional entries. `styles/font-files` declares Plus
+Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
+file, so your bundler copies the files and the browser downloads a face only
+when your text uses it. Import it in place of `styles/fonts` when your CSS goes
+through a bundler:
 
-Every packaged face is roman: there is no italic `@font-face` and none is
-intended. Three utilities ask for one anyway — `text-math`, `text-math-body` and
+```css
+@import "@mkbabb/glass-ui/styles/font-files";
+```
+
+To land the brand face in the first frame, preload its Latin file. With Vite:
+
+```ts
+import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2?url";
+```
+
+```html
+<link rel="preload" as="font" type="font/woff2" crossorigin href="<the jakarta URL>" />
+```
+
+`styles/fonts` carries the Plus Jakarta Sans and Fira Code faces inlined as
+WOFF2 data URLs (about 131 KB of CSS). It works however the sheet is emitted,
+including a `?url` import, which does not copy the files a sheet points at. IBM
+Plex Sans is not in it. Raw font files are at `@mkbabb/glass-ui/fonts/*`. If you
+link the package with `file:` in development, add the linked package's `dist`
+to Vite's `server.fs.allow` so the dev server may serve the files.
+
+To set your text in IBM Plex Sans:
+
+```css
+:root {
+    --font-stack-text: "IBM Plex Sans", system-ui, sans-serif;
+}
+```
+
+Plus Jakarta Sans and Fira Code are upright only. IBM Plex Sans ships an
+upright and an italic face. Three utilities ask for an italic anyway — `text-math`, `text-math-body` and
 `fourier-f`, because mathematical italic is notation — so they are
 SYNTHESIS-DEPENDENT: the browser obliques the roman face for them. The library
 declares no `font-synthesis`, so the UA default (`auto`) applies and they paint.

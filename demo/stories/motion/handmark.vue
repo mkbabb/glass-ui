@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The hand voice: four gestures from one pen, over the paper grain.
+// The marks: the rule and the band set with the type, the strike and the ring by hand.
 import { ref } from "vue";
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StorySection from "../../chassis/section/StorySection.vue";
@@ -17,9 +17,9 @@ function replay() {
         <!-- Three rungs of the one type ladder, so the mark can be seen holding its
              proportion rather than asserted to. -->
         <StorySection
-            heading="The hand voice"
+            heading="The marks"
             label="underline"
-            blurb="Lay a hand-drawn line under a word. The word stays real, selectable text, so a screen reader still reads the plain sentence. The line grows with the type it marks."
+            blurb="A straight rule under the phrase that is the subject, exactly as wide as the words, broken where a descender drops through it. The words stay real, selectable text."
         >
             <div
                 class="paper-grain-overlay flex flex-col gap-5 rounded-card border bg-card p-5 font-display text-foreground"
@@ -64,7 +64,7 @@ function replay() {
 
         <StorySection
             label="highlight"
-            blurb="A highlighter swipe behind the words. The band changes with the page — bright on light paper, deep on dark — and never touches the colour of the text it sits under."
+            blurb="A flat band behind one phrase, in the page's focal ink at a light strength. The text over it keeps its own colour."
         >
             <div
                 class="paper-grain-overlay flex flex-col gap-3 rounded-card border bg-card p-5 font-display text-foreground"
@@ -75,16 +75,43 @@ function replay() {
                     here
                 </p>
                 <p class="text-[calc(var(--type-body)*1.618)] leading-[1.2]">
-                    Pick a hue:
-                    <HandMark shape="highlight" color="318">rose</HandMark>,
-                    <HandMark shape="highlight" color="270">violet</HandMark>
+                    Any colour:
+                    <HandMark shape="highlight" color="oklch(0.62 0.17 18)">a route's own ink</HandMark>
+                </p>
+            </div>
+        </StorySection>
+
+        <StorySection
+            label="set in IBM Plex Sans"
+            blurb="The rule reads the face it sits under, so it seats the same distance below the baseline in any font. It is never wider than the words, and a wrapped phrase gets one rule per line."
+        >
+            <div
+                data-story="plex"
+                class="hm-plex paper-grain-overlay flex flex-col gap-5 rounded-card border bg-card p-5 text-foreground"
+            >
+                <p data-size="28" class="text-[28px] leading-[1.15]">
+                    Funding by <HandMark>school year</HandMark> since 2016
+                </p>
+                <p data-size="42" class="text-[42px] leading-[1.1]">
+                    Who holds the <HandMark>total</HandMark>
+                </p>
+                <p data-size="64" class="text-[64px] leading-[1.05]">
+                    The <HandMark>share</HandMark> rose
+                </p>
+                <p data-wrap class="max-w-[9ch] text-[42px] leading-[1.1]">
+                    <HandMark>connected schools</HandMark>
+                </p>
+                <p data-band class="text-[22px] leading-[1.5]">
+                    Most of the money went to
+                    <HandMark shape="highlight">fiber construction</HandMark>
+                    in rural districts.
                 </p>
             </div>
         </StorySection>
 
         <StorySection
             label="the draw"
-            blurb="Each mark draws itself on once, in reading order, so a heading arrives with its line still being sketched. Replay it whenever you like."
+            blurb="Each mark draws in once, left to right, when it scrolls into view, then holds still. Replay it whenever you like."
         >
             <div
                 class="paper-grain-overlay flex flex-col gap-5 rounded-card border bg-card p-5"
@@ -101,3 +128,18 @@ function replay() {
         </StorySection>
     </StoryPage>
 </template>
+
+<style>
+/* The demo's own copy of the packaged Plex face (`styles/font-files` ships it to
+   consumers), so this story can show the rule under a second face. */
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("@glass/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2") format("woff2");
+}
+.hm-plex {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+</style>

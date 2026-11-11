@@ -1,6 +1,8 @@
-// G-HM-MARK — one continuous painted stroke, total, calm, in one unit, at the right
-// scale, drawn on a profile that ends where it says. Eight arms, each with the
-// mutation that bites it.
+// G-HM-MARK — the hand strokes (the strike; the ring shares the pen): one continuous
+// painted stroke, total, calm, in one unit, at the right scale, drawn on a profile that
+// ends where it says. Eight arms, each with the mutation that bites it. The underline
+// left the hand in the third marks proposal (atlas U/OW, provisional): its own arms,
+// the rule's, are G-HM-RULE at the foot of this file.
 //
 // These are ORDINARY vitest arms, not registered gate seats: the roster stays at
 // seats:60 and neither name appears in it. Every arm reads the mark's EMITTED
@@ -15,7 +17,19 @@ import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { afterEach, describe, expect, it } from "vitest";
 import HandMark from "@glass/components/handmark/HandMark.vue";
-import { handLine, minJerk, nib } from "@glass/components/handmark/stroke";
+import {
+    BAND_FALL,
+    BAND_RISE,
+    BAND_SHOULDER,
+    RULE_DROP,
+    bandMark,
+    handLine,
+    measuredBaseline,
+    minJerk,
+    nib,
+    ruleMark,
+    ruleThickness,
+} from "@glass/components/handmark/stroke";
 import { type Line, installMeasure, restoreMeasure } from "./measure-frame";
 
 /** The three on-ladder rungs the story paints (the only route the ratio gate can run). */
@@ -32,8 +46,8 @@ afterEach(restoreMeasure);
 interface Emitted {
     /** every `d` on a painted ink path, in DOM order */
     ink: string[];
-    /** every `d` on a draw-mask guide path (the centreline), in DOM order */
-    guide: string[];
+    /** every centreline, read off its painted ribbon, in DOM order */
+    centre: Array<Array<[number, number]>>;
     html: string;
 }
 
@@ -46,7 +60,7 @@ async function render(
 ): Promise<Emitted> {
     installMeasure(lines);
     const w = mount(HandMark, {
-        props: { shape, seed, weight } as Record<string, unknown>,
+        props: { shape, seed, weight, trigger: "mount" } as Record<string, unknown>,
         slots: { default: "who pays in" },
         attrs: { style: `font-size: ${fs}px` },
         attachTo: document.body,
@@ -57,7 +71,8 @@ async function render(
             .findAll("path")
             .filter((p) => (p.attributes("class") ?? "").includes(token))
             .map((p) => p.attributes("d") ?? "");
-    const out = { ink: pick("hm-ink"), guide: pick("hm-guide"), html: w.html() };
+    const ink = pick("hm-ink");
+    const out = { ink, centre: ink.map(centreline), html: w.html() };
     w.unmount();
     return out;
 }
@@ -67,6 +82,23 @@ function points(d: string): Array<[number, number]> {
     const nums = (d.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g) ?? []).map(Number);
     const out: Array<[number, number]> = [];
     for (let i = 0; i + 1 < nums.length; i += 2) out.push([nums[i], nums[i + 1]]);
+    return out;
+}
+
+/**
+ * The centreline a ribbon was inked over: the outline is the left side forward, then the
+ * right side back, each sample offset by ± the same normal, so sample i's centre is the
+ * midpoint of i and its partner (2n − 1 − i).
+ */
+function centreline(d: string): Array<[number, number]> {
+    const p = points(d);
+    const n = Math.floor(p.length / 2);
+    const out: Array<[number, number]> = [];
+    for (let i = 0; i < n; i++) {
+        const a = p[i];
+        const b = p[p.length - 1 - i];
+        out.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+    }
     return out;
 }
 
@@ -139,7 +171,7 @@ describe("G-HM-MARK 1 · TOTALITY — every runtime SHAPES member mounts with pa
 
 describe("G-HM-MARK 2 · EXTENT — painted median minor axis ≥ 60% of the declared nib", () => {
     it.each(RUNGS)("rung %s holds the body it declares", async (fs) => {
-        const e = await render("underline", fs, LINE(260, fs));
+        const e = await render("strike", fs, LINE(260, fs));
         expect(medianMinorAxis(e.ink[0]) / nib(1, fs)).toBeGreaterThanOrEqual(0.6);
     });
 });
@@ -147,7 +179,7 @@ describe("G-HM-MARK 2 · EXTENT — painted median minor axis ≥ 60% of the dec
 describe("G-HM-MARK 3 · CONTINUITY — one path per line rect, taper only at the tips", () => {
     it("a two-rect wrap emits exactly two ink paths and never bridges them", async () => {
         const fs = 30.1;
-        const e = await render("underline", fs, [
+        const e = await render("strike", fs, [
             { x: 40, y: 60, w: 240, h: fs * 1.35 },
             { x: 0, y: 60 + fs * 1.35, w: 150, h: fs * 1.35 },
         ]);
@@ -172,7 +204,7 @@ describe("G-HM-MARK 3 · CONTINUITY — one path per line rect, taper only at th
 
     it("entry taper ≤5%, exit taper ≤8%, and the body holds ≥85% of the nib between", async () => {
         const fs = 48.7;
-        const e = await render("underline", fs, LINE(420, fs));
+        const e = await render("strike", fs, LINE(420, fs));
         const prof = minorAxisProfile(e.ink[0]);
         const n = prof.length;
         const body = prof.slice(Math.ceil(n * 0.05), Math.floor(n * 0.92));
@@ -187,16 +219,16 @@ describe("G-HM-MARK 4a · CALM, analytic — ≤2 extrema, peak ≤1.5% span", (
     it.each([1, 2, 3, 5, 8, 13])("seed %i draws a calm commit", async (seed) => {
         const fs = 30.1;
         const span = 260;
-        const e = await render("underline", fs, LINE(span, fs), seed);
-        const emitted = points(e.guide[0] ?? "");
+        const e = await render("strike", fs, LINE(span, fs), seed);
+        const emitted = e.centre[0] ?? [];
         expect(emitted.length, `seed ${seed}: no emitted centreline`).toBeGreaterThan(10);
 
-        // The arm is bound to what SHIPS: the analytic centreline and the emitted mask
-        // guide must be the same sample set, so the closed-form reading below cannot
+        // The arm is bound to what SHIPS: the analytic centreline and the centreline the
+        // painted ribbon was inked over must be the same sample set, so the closed-form reading below cannot
         // drift from the geometry the component draws.
         const analytic = handLine(
             { x: 40, y: 60, width: span, height: fs * 1.35 },
-            { fs, seed, kind: "underline" },
+            { fs, seed, kind: "strike" },
         );
         expect(analytic.length).toBe(emitted.length);
 
@@ -210,8 +242,8 @@ describe("G-HM-MARK 4a · CALM, analytic — ≤2 extrema, peak ≤1.5% span", (
 describe("G-HM-MARK 5 · ONE PX MEANING — the nib is the law, not the host width", () => {
     it("a 4× wider host paints the same nib at the same rung (±10%)", async () => {
         const fs = 30.1;
-        const narrow = medianMinorAxis((await render("underline", fs, LINE(160, fs))).ink[0]);
-        const wide = medianMinorAxis((await render("underline", fs, LINE(640, fs))).ink[0]);
+        const narrow = medianMinorAxis((await render("strike", fs, LINE(160, fs))).ink[0]);
+        const wide = medianMinorAxis((await render("strike", fs, LINE(640, fs))).ink[0]);
         const law = nib(1, fs);
         expect(Math.abs(narrow - law) / law).toBeLessThan(0.1);
         expect(Math.abs(wide - law) / law).toBeLessThan(0.1);
@@ -219,8 +251,8 @@ describe("G-HM-MARK 5 · ONE PX MEANING — the nib is the law, not the host wid
 
     it("weight is a dimensionless multiple of the law", async () => {
         const fs = 30.1;
-        const one = medianMinorAxis((await render("underline", fs, LINE(300, fs), 7, 1)).ink[0]);
-        const two = medianMinorAxis((await render("underline", fs, LINE(300, fs), 7, 2)).ink[0]);
+        const one = medianMinorAxis((await render("strike", fs, LINE(300, fs), 7, 1)).ink[0]);
+        const two = medianMinorAxis((await render("strike", fs, LINE(300, fs), 7, 2)).ink[0]);
         expect(two / one).toBeGreaterThan(1.8);
         expect(two / one).toBeLessThan(2.2);
     });
@@ -237,8 +269,8 @@ describe("G-HM-MARK 6 · RATIO — the exponent's one observable", () => {
     });
 
     it("w(48.70)/w(18.608) = 2.06 ±10% — the band excludes exponent 1 and ½", async () => {
-        const lo = medianMinorAxis((await render("underline", 18.608, LINE(200, 18.608))).ink[0]);
-        const hi = medianMinorAxis((await render("underline", 48.7, LINE(200, 48.7))).ink[0]);
+        const lo = medianMinorAxis((await render("strike", 18.608, LINE(200, 18.608))).ink[0]);
+        const hi = medianMinorAxis((await render("strike", 48.7, LINE(200, 48.7))).ink[0]);
         const ratio = hi / lo;
         expect(ratio, `painted ratio ${ratio.toFixed(3)}`).toBeGreaterThanOrEqual(1.85);
         expect(ratio, `painted ratio ${ratio.toFixed(3)}`).toBeLessThanOrEqual(2.26);
@@ -295,8 +327,8 @@ describe("G-HM-MARK 7 · REACH, per-end signed — the release overruns the comm
         const fs = 30.1;
         const span = 260;
         const x = 40;
-        const e = await render("underline", fs, LINE(span, fs), seed);
-        const xs = points(e.guide[0] ?? "").map((q) => q[0]);
+        const e = await render("strike", fs, LINE(span, fs), seed);
+        const xs = (e.centre[0] ?? []).map((q) => q[0]);
         expect(xs.length, `seed ${seed}: no emitted centreline`).toBeGreaterThan(10);
         const lead = (x - Math.min(...xs)) / span;
         const exit = (Math.max(...xs) - (x + span)) / span;
@@ -341,20 +373,119 @@ describe("G-HM-MARK 8 · DRAW PROFILE — the easing the draw SHIPS, evaluated a
     });
 });
 
-describe("G-HM-MARK 9 · SEAT — the underline sits under the glyph feet, never on them", () => {
-    // Pairing u with 1−u cancels the shear and the bow; at u ≈ 7% the sag share is
-    // q·sag ≤ 0.26·1.4% of the span, so the pair mean reads the seat itself. A seat
-    // at 0.1em rode the feet and the comma and read as a strike.
-    it.each([1, 2, 3, 5, 8, 13])("seed %i seats between the feet and the descender", (seed) => {
+/** Every subpath of a rect-path `d`, as its box. */
+function boxes(d: string): Array<{ x0: number; x1: number; y0: number; y1: number }> {
+    return d
+        .split("Z")
+        .map((part) => points(part))
+        .filter((p) => p.length >= 4)
+        .map((p) => ({
+            x0: Math.min(...p.map((q) => q[0])),
+            x1: Math.max(...p.map((q) => q[0])),
+            y0: Math.min(...p.map((q) => q[1])),
+            y1: Math.max(...p.map((q) => q[1])),
+        }));
+}
+
+describe("G-HM-RULE · the underline is a rule set with the type (provisional, proposal 3)", () => {
+    it.each([
+        [28, 1, 2],
+        [30, 1, 2],
+        [42, 1, 3],
+        [64, 1, 5],
+        [12, 1, 2],
+        [30, 2, 2],
+        [42, 2, 3],
+        [30, 3, 7 / 3],
+    ])("at %s px and dpr %s the rule is %s px thick", (fs, dpr, t) => {
+        expect(ruleThickness(fs, dpr)).toBeCloseTo(t, 6);
+    });
+
+    it("the baseline is read off the measured face, never a calibration constant", () => {
+        // A 40px text rect holding a 36px font box (28 up, 8 down) centred in it.
+        const rect = { x: 0, y: 100, width: 200, height: 40 };
+        expect(measuredBaseline(rect, { ascent: 28, descent: 8 })).toBeCloseTo(100 + 2 + 28, 6);
+        expect(measuredBaseline(rect, { ascent: 20, descent: 16 })).toBeCloseTo(100 + 2 + 20, 6);
+    });
+
+    it("square-ended, exactly the fragment's width, top at the seat, t thick", () => {
+        const rect = { x: 40.25, y: 60, width: 475.4, height: 40 };
+        const [b] = boxes(ruleMark(rect, 101.5, 3));
+        expect(b.x0).toBeCloseTo(rect.x, 2);
+        expect(b.x1).toBeCloseTo(rect.x + rect.width, 2);
+        expect(b.y0).toBeCloseTo(101.5, 6);
+        expect(b.y1 - b.y0).toBeCloseTo(3, 6);
+    });
+
+    it("descender gaps cut the rule, and a piece shorter than 2t is dropped", () => {
+        const rect = { x: 0, y: 0, width: 200, height: 40 };
+        const pieces = boxes(ruleMark(rect, 30, 2, [[50, 60], [62, 70], [195, 210]]));
+        // [0,50] [60,62] (dropped: 2 < 4) [70,195]
+        expect(pieces.map((p) => [p.x0, p.x1])).toEqual([
+            [0, 50],
+            [70, 195],
+        ]);
+    });
+
+    it("the mounted underline spans its line rect exactly — zero overrun", async () => {
         const fs = 30.1;
-        const rect = { x: 40, y: 60, width: 260, height: fs * 1.35 };
-        const pts = handLine(rect, { fs, seed, kind: "underline" });
-        const n = pts.length - 1;
-        const i = Math.ceil(n * 0.07);
-        const seat = (pts[i].y + pts[n - i].y) / 2;
-        const baseline = rect.y + (rect.height - 1.2086 * fs) / 2 + fs;
-        const drop = (seat - baseline) / fs;
-        expect(drop, `seed ${seed} drop ${drop.toFixed(3)}em`).toBeGreaterThanOrEqual(0.14);
-        expect(drop, `seed ${seed} drop ${drop.toFixed(3)}em`).toBeLessThanOrEqual(0.21);
+        const e = await render("underline", fs, LINE(260, fs));
+        const all = boxes(e.ink[0]);
+        expect(Math.min(...all.map((b) => b.x0))).toBeCloseTo(40, 2);
+        expect(Math.max(...all.map((b) => b.x1))).toBeCloseTo(300, 2);
+        for (const b of all) expect(b.y1 - b.y0).toBeCloseTo(ruleThickness(fs), 6);
+        // No canvas in the DOM shim: the neutral baseline, the rule 0.14em under it.
+        const base = 60 + fs * 1.35 * 0.8;
+        expect(all[0].y0).toBeCloseTo(Math.round(base + RULE_DROP * fs), 6);
+    });
+
+    it("a wrapped phrase has one rule per fragment, each exactly its width", async () => {
+        const fs = 30.1;
+        const lines = [
+            { x: 120, y: 60, w: 240, h: 40 },
+            { x: 0, y: 104, w: 150, h: 40 },
+        ];
+        const e = await render("underline", fs, lines);
+        expect(e.ink).toHaveLength(2);
+        e.ink.forEach((d, i) => {
+            const [b] = boxes(d);
+            expect(b.x0).toBeCloseTo(lines[i].x, 2);
+            expect(b.x1).toBeCloseTo(lines[i].x + lines[i].w, 2);
+            expect(b.y1 - b.y0).toBeCloseTo(ruleThickness(fs), 6);
+        });
+    });
+
+    it("weight and seed do not reach the rule", async () => {
+        const fs = 30.1;
+        const a = await render("underline", fs, LINE(260, fs), 1, 1);
+        const b = await render("underline", fs, LINE(260, fs), 99, 3);
+        expect(b.ink).toEqual(a.ink);
+    });
+});
+
+describe("G-HM-BAND · the highlight is a flat band (provisional, proposal 3)", () => {
+    it("0.42em tall, bottom 0.12em under the baseline, four straight edges", () => {
+        const fs = 40;
+        const [b] = boxes(bandMark({ x: 10, y: 0, width: 100, height: 50 }, 40, fs, { first: true, last: true }));
+        expect(b.y1 - b.y0).toBeCloseTo((BAND_RISE + BAND_FALL) * fs, 6);
+        expect(b.y1).toBeCloseTo(40 + BAND_FALL * fs, 6);
+        expect(b.x0).toBeCloseTo(10 - BAND_SHOULDER * fs, 6);
+        expect(b.x1).toBeCloseTo(110 + BAND_SHOULDER * fs, 6);
+    });
+
+    it("a wrapped band shoulders only the phrase's two outer ends", async () => {
+        const fs = 30.1;
+        const lines = [
+            { x: 120, y: 60, w: 240, h: 40 },
+            { x: 0, y: 104, w: 150, h: 40 },
+        ];
+        const e = await render("highlight", fs, lines);
+        const [first] = boxes(e.ink[0]);
+        const [last] = boxes(e.ink[1]);
+        const s = BAND_SHOULDER * fs;
+        expect(first.x0).toBeCloseTo(120 - s, 2);
+        expect(first.x1).toBeCloseTo(360, 2);
+        expect(last.x0).toBeCloseTo(0, 2);
+        expect(last.x1).toBeCloseTo(150 + s, 2);
     });
 });

@@ -1,6 +1,13 @@
 /**
  * The hand voice — one pen, five laws, no framework.
  *
+ * PROVISIONAL (atlas U/OW, 2026-11-11 — the third marks proposal, GLASS-MARKS-PROPOSAL-3):
+ * the underline and the highlight are typography, not handwriting. The underline is a
+ * square-ended rule seated on the MEASURED baseline (`faceMetrics`, `ruleThickness`,
+ * `ruleGaps`, `ruleMark`); the highlight is a flat band (`bandMark`). The strike and the
+ * ring keep the hand (`handLine`, `handRing`, `strokeRibbon`). Glass's own marks design
+ * loop decides the final form; this file is atlas's line until it does.
+ *
  * Every function here is pure and framework-free: a caller with a rect and a font
  * size gets the same geometry the component draws, in 1:1 CSS pixels. `strokeRibbon`
  * takes ANY polyline, so a consumer that owns its own path (a chart leader, a route)
@@ -12,6 +19,61 @@ import { hashString, mulberry32 } from "../../composables/glass/procedural/prng"
 /** The four gestures, enumerated at runtime so a member change breaks compile-visibly. */
 export const SHAPES = ["underline", "strike", "circle", "highlight"] as const;
 export type HandShape = (typeof SHAPES)[number];
+
+/**
+ * A mark's ink: a CSS colour, for every shape. The written forms of a colour — a hex, a
+ * function (`var()`, `oklch()`, `color-mix()` …) or a keyword — and nothing else, so the
+ * retired hue-number form (`color="78"`) is a type error rather than an invalid paint.
+ */
+export type HandColor =
+    | `#${string}`
+    | `${
+          | "var"
+          | "rgb"
+          | "rgba"
+          | "hsl"
+          | "hsla"
+          | "hwb"
+          | "lab"
+          | "lch"
+          | "oklab"
+          | "oklch"
+          | "color"
+          | "color-mix"
+          | "light-dark"}(${string})`
+    | "currentColor"
+    | "currentcolor"
+    | "transparent"
+    | CssNamedColor;
+
+/** The CSS named colours (CSS Color 4 §6.1). */
+type CssNamedColor =
+    | "aliceblue" | "antiquewhite" | "aqua" | "aquamarine" | "azure" | "beige" | "bisque"
+    | "black" | "blanchedalmond" | "blue" | "blueviolet" | "brown" | "burlywood"
+    | "cadetblue" | "chartreuse" | "chocolate" | "coral" | "cornflowerblue" | "cornsilk"
+    | "crimson" | "cyan" | "darkblue" | "darkcyan" | "darkgoldenrod" | "darkgray"
+    | "darkgreen" | "darkgrey" | "darkkhaki" | "darkmagenta" | "darkolivegreen"
+    | "darkorange" | "darkorchid" | "darkred" | "darksalmon" | "darkseagreen"
+    | "darkslateblue" | "darkslategray" | "darkslategrey" | "darkturquoise" | "darkviolet"
+    | "deeppink" | "deepskyblue" | "dimgray" | "dimgrey" | "dodgerblue" | "firebrick"
+    | "floralwhite" | "forestgreen" | "fuchsia" | "gainsboro" | "ghostwhite" | "gold"
+    | "goldenrod" | "gray" | "green" | "greenyellow" | "grey" | "honeydew" | "hotpink"
+    | "indianred" | "indigo" | "ivory" | "khaki" | "lavender" | "lavenderblush"
+    | "lawngreen" | "lemonchiffon" | "lightblue" | "lightcoral" | "lightcyan"
+    | "lightgoldenrodyellow" | "lightgray" | "lightgreen" | "lightgrey" | "lightpink"
+    | "lightsalmon" | "lightseagreen" | "lightskyblue" | "lightslategray"
+    | "lightslategrey" | "lightsteelblue" | "lightyellow" | "lime" | "limegreen" | "linen"
+    | "magenta" | "maroon" | "mediumaquamarine" | "mediumblue" | "mediumorchid"
+    | "mediumpurple" | "mediumseagreen" | "mediumslateblue" | "mediumspringgreen"
+    | "mediumturquoise" | "mediumvioletred" | "midnightblue" | "mintcream" | "mistyrose"
+    | "moccasin" | "navajowhite" | "navy" | "oldlace" | "olive" | "olivedrab" | "orange"
+    | "orangered" | "orchid" | "palegoldenrod" | "palegreen" | "paleturquoise"
+    | "palevioletred" | "papayawhip" | "peachpuff" | "peru" | "pink" | "plum"
+    | "powderblue" | "purple" | "rebeccapurple" | "red" | "rosybrown" | "royalblue"
+    | "saddlebrown" | "salmon" | "sandybrown" | "seagreen" | "seashell" | "sienna"
+    | "silver" | "skyblue" | "slateblue" | "slategray" | "slategrey" | "snow"
+    | "springgreen" | "steelblue" | "tan" | "teal" | "thistle" | "tomato" | "turquoise"
+    | "violet" | "wheat" | "white" | "whitesmoke" | "yellow" | "yellowgreen";
 
 export interface Point {
     x: number;
@@ -36,12 +98,6 @@ const DESCENDER = 0.2086;
 /** The em box the half-leading derivation reads: 1em above the baseline, the glyph descent below. */
 const EM_ASCENT = 1;
 
-/** L4 — x-height plus a 0.04em bleed at each end. */
-export const BAND_HEIGHT = X_HEIGHT + 0.08;
-/** L4 — the band's bottom edge, below the baseline. */
-const BAND_DROP = 0.06;
-/** The underline seat, below the baseline: clear of the glyph feet and the comma, not a strike. */
-const UNDERLINE_DROP = 0.18;
 /** The strike seat: the geometric mean of the x-height's midpoint and its top. */
 const STRIKE_SEAT = Math.SQRT1_2 * X_HEIGHT;
 
@@ -122,8 +178,7 @@ export function handLine(rect: Frame, o: LineOpts): Point[] {
     const g = rng(o.seed * 0x2545 + 17);
     const L = rect.width;
     const base = baselineOf(rect, o.fs);
-    const seat =
-        o.kind === "strike" ? base - STRIKE_SEAT * o.fs : base + UNDERLINE_DROP * o.fs;
+    const seat = o.kind === "strike" ? base - STRIKE_SEAT * o.fs : base + 0.1 * o.fs;
 
     const lead = g.span(0.005, 0.02);
     const exit = Math.max(g.span(0.012, 0.035), lead + 0.004);
@@ -195,40 +250,6 @@ export function handRing(rect: Frame, o: { fs: number; seed: number }): Point[] 
     return out;
 }
 
-/**
- * L4 — the band: one chisel per line rect, raked at both ends, sagging like a swipe,
- * overrunning its word by 1–2% a side. Opaque, and it carries no ink colour: the page's
- * own foreground reads on it in both themes.
- */
-export function handBand(rect: Frame, o: { fs: number; seed: number }): Point[] {
-    const g = rng(o.seed * 0x85eb + 7);
-    const base = baselineOf(rect, o.fs);
-    const h = BAND_HEIGHT * o.fs;
-    const bottom = base + BAND_DROP * o.fs;
-    const top = bottom - h;
-
-    const over = g.span(0.01, 0.02) * rect.width;
-    const xL = rect.x - over;
-    const xR = rect.x + rect.width + over;
-    const rakeL = h * Math.tan(rad(g.span(-2, 2)));
-    const rakeR = h * Math.tan(rad(g.span(-2, 2)));
-    const sagB = g.span(-0.025, 0.025) * h;
-    const sagT = g.span(-0.025, 0.025) * h;
-
-    const n = 24;
-    const out: Point[] = [];
-    for (let i = 0; i <= n; i++) {
-        const t = i / n;
-        out.push({ x: xL + t * (xR - xL), y: bottom + sagB * Math.sin(Math.PI * t) });
-    }
-    for (let i = n; i >= 0; i--) {
-        const t = i / n;
-        const x = xL + rakeL + t * (xR + rakeR - (xL + rakeL));
-        out.push({ x, y: top + sagT * Math.sin(Math.PI * t) });
-    }
-    return out;
-}
-
 /** The ribbon's width profile: a short entry taper, a full body, a longer release. */
 function profile(u: number): number {
     const ease = (t: number) => t * t * (3 - 2 * t);
@@ -279,7 +300,7 @@ export function strokeRibbon(points: Point[], w: number): string {
     return `${serialize(left.concat(right.reverse()))} Z`;
 }
 
-/** A closed polygon — the band's own emission, which is a fill and not a stroke. */
+/** A closed polygon — a fill and not a stroke. */
 export function fillPolygon(points: Point[]): string {
     return points.length ? `${serialize(points)} Z` : "";
 }
@@ -287,4 +308,181 @@ export function fillPolygon(points: Point[]): string {
 /** The default seed: the marked text, salted by the mark's position among its siblings. */
 export function markSeed(text: string, instanceIndex: number): number {
     return (hashString(text) ^ (instanceIndex * 0x9e3779b1)) >>> 0;
+}
+
+// ── THE RULE AND THE BAND (provisional, the third proposal) ─────────────────────────
+//
+// The underline and the highlight hold still and respond to nothing, like a rule in a
+// book. Their geometry is read off the TYPE as it is set — the host's own font, measured
+// on a canvas — and never off a calibration face, so the mark sits the same distance
+// under Plex, Jakarta, a serif or a fallback.
+
+/** The rule's top edge, below the measured baseline, in em. */
+export const RULE_DROP = 0.14;
+/** The band's top, above the baseline, and its bottom, below it, in em. */
+export const BAND_RISE = 0.3;
+export const BAND_FALL = 0.12;
+/** The band's shoulder past the phrase's two outer ends, in em. */
+export const BAND_SHOULDER = 0.08;
+
+/** The measured face, in px at the font's own size. */
+export interface FaceMetrics {
+    ascent: number;
+    descent: number;
+}
+
+/** One grapheme of the marked text, at its own DOM position, in frame px. */
+export interface Glyph {
+    text: string;
+    /** The grapheme's left edge, in frame px. */
+    x: number;
+}
+
+let pad: CanvasRenderingContext2D | null | undefined;
+
+/** One shared 2D context, or null where there is no working canvas (SSR, a DOM shim). */
+function canvas(): CanvasRenderingContext2D | null {
+    if (pad !== undefined) return pad;
+    try {
+        const el = typeof document === "undefined" ? null : document.createElement("canvas");
+        const ctx = (el?.getContext("2d", { willReadFrequently: true }) ?? null) as CanvasRenderingContext2D | null;
+        // A DOM shim may hand back a context object with nothing behind it.
+        pad = typeof ctx?.measureText === "function" && typeof ctx.getImageData === "function" ? ctx : null;
+    } catch {
+        pad = null;
+    }
+    return pad;
+}
+
+/**
+ * The font box of a CSS `font` shorthand, read the way the engine lays the line out:
+ * `fontBoundingBoxAscent` / `fontBoundingBoxDescent` of the face the canvas resolves.
+ * Null where there is no canvas or the engine reports no font box.
+ */
+export function faceMetrics(font: string): FaceMetrics | null {
+    const ctx = canvas();
+    if (!ctx) return null;
+    ctx.font = font;
+    const m = ctx.measureText("");
+    const ascent = m.fontBoundingBoxAscent;
+    const descent = m.fontBoundingBoxDescent;
+    if (!Number.isFinite(ascent) || !Number.isFinite(descent) || ascent + descent <= 0) return null;
+    return { ascent, descent };
+}
+
+/**
+ * The alphabetic baseline of a line rect. A text rect IS the font box (ascent plus
+ * descent) centred in its line, so the baseline is the rect's top, plus whatever the rect
+ * holds beyond the box split evenly, plus the ascent. With no measured face the box is
+ * taken as the rect itself, split 4 : 1 — a neutral reading for an environment that
+ * paints nothing.
+ */
+export function measuredBaseline(rect: Frame, face: FaceMetrics | null): number {
+    if (!face) return rect.y + rect.height * 0.8;
+    return rect.y + (rect.height - (face.ascent + face.descent)) / 2 + face.ascent;
+}
+
+/**
+ * The rule's thickness: clamp(2px, 0.08em, 5px), floored to whole device pixels so the
+ * rule is a solid run of pixel rows at every resolution and never a soft half row.
+ */
+export function ruleThickness(fs: number, dpr = 1): number {
+    const t = Math.min(5, Math.max(2, 0.08 * fs));
+    const d = dpr > 0 ? dpr : 1;
+    return Math.max(2, Math.floor(t * d + 1e-6) / d);
+}
+
+/**
+ * The descender gaps under one line fragment, in frame px: [left, right] runs where a
+ * glyph's ink enters the rule's band. The fragment's graphemes are drawn at their DOM x
+ * positions on the canvas, in the host's font, and the band [top − c, top + t + c] is
+ * scanned column by column at device resolution; an inked column is cut and widened by
+ * `c` each side, so the rule stops short of the ink by at least `c`. No canvas means no
+ * gaps — an unbroken rule.
+ */
+export function ruleGaps(
+    glyphs: Glyph[],
+    o: { font: string; frag: Frame; baseline: number; top: number; t: number; c: number; dpr?: number },
+): Array<[number, number]> {
+    const ctx = canvas();
+    if (!ctx || glyphs.length === 0) return [];
+    const dpr = o.dpr && o.dpr > 0 ? o.dpr : 1;
+    const lo = o.top - o.c;
+    const hi = o.top + o.t + o.c;
+    const margin = Math.ceil(o.c + 2);
+    const w = Math.max(1, Math.ceil((o.frag.width + 2 * margin) * dpr));
+    const h = Math.max(1, Math.ceil((hi - lo) * dpr));
+    const el = ctx.canvas;
+    if (el.width < w) el.width = w;
+    if (el.height < h) el.height = h;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, el.width, el.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = o.font;
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#000";
+    const ox = o.frag.x - margin;
+    for (const g of glyphs) ctx.fillText(g.text, g.x - ox, o.baseline - lo);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const gaps: Array<[number, number]> = [];
+    let run = -1;
+    for (let col = 0; col <= w; col++) {
+        let inked = false;
+        if (col < w) {
+            for (let row = 0; row < h && !inked; row++) inked = data[(row * w + col) * 4 + 3] > 24;
+        }
+        if (inked && run < 0) run = col;
+        if (!inked && run >= 0) {
+            gaps.push([ox + run / dpr - o.c, ox + col / dpr + o.c]);
+            run = -1;
+        }
+    }
+    return gaps;
+}
+
+/**
+ * The rule under one line fragment: square-ended rectangles from `rect.x` to
+ * `rect.x + rect.width` exactly, top at `top`, `t` thick, with the gaps cut out and any
+ * piece shorter than 2t dropped. One `M…Z` subpath per piece.
+ */
+export function ruleMark(rect: Frame, top: number, t: number, gaps: Array<[number, number]> = []): string {
+    const x0 = rect.x;
+    const x1 = rect.x + rect.width;
+    const cuts = gaps
+        .map(([a, b]) => [Math.max(x0, a), Math.min(x1, b)] as [number, number])
+        .filter(([a, b]) => b > a)
+        .sort((p, q) => p[0] - q[0]);
+    const pieces: Array<[number, number]> = [];
+    let from = x0;
+    for (const [a, b] of cuts) {
+        if (a > from) pieces.push([from, a]);
+        from = Math.max(from, b);
+    }
+    if (x1 > from) pieces.push([from, x1]);
+    return pieces
+        .filter(([a, b]) => b - a >= 2 * t)
+        .map(([a, b]) => rectPath(a, top, b, top + t))
+        .join(" ");
+}
+
+/**
+ * The band behind one line fragment: a flat rectangle from `baseline − 0.30em` to
+ * `baseline + 0.12em`, carried 0.08em past the phrase at its outer ends only — the first
+ * fragment's left, the last fragment's right — so a wrap never shows a shoulder mid-phrase.
+ */
+export function bandMark(
+    rect: Frame,
+    baseline: number,
+    fs: number,
+    ends: { first: boolean; last: boolean },
+): string {
+    const s = BAND_SHOULDER * fs;
+    const x0 = rect.x - (ends.first ? s : 0);
+    const x1 = rect.x + rect.width + (ends.last ? s : 0);
+    return rectPath(x0, baseline - BAND_RISE * fs, x1, baseline + BAND_FALL * fs);
+}
+
+function rectPath(x0: number, y0: number, x1: number, y1: number): string {
+    const [l, r, t, b] = [round(x0), round(x1), round(y0), round(y1)];
+    return `M${l} ${t} L${r} ${t} L${r} ${b} L${l} ${b} Z`;
 }

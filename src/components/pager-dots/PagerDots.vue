@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
+import type { FunctionalComponent, HTMLAttributes } from "vue";
 import { computed, nextTick, ref, watch } from "vue";
 import { cn } from "../_shared/class-names";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
 import { usePagerWorm } from "./worm";
 
@@ -60,8 +61,10 @@ export interface PagerDotsProps {
      */
     panelIds?: string[];
     /**
-     * Resolve a member's accessible name for the step announcement. With it the
-     * rail announces "Slide 3 of 8: Materials"; without it, "Slide 3 of 8".
+     * Name each member by what its dot opens. With it each dot is called
+     * "Materials, 3 of 8" and shows that name in a glass tooltip on hover and focus,
+     * and the rail announces "Slide 3 of 8: Materials"; without it a dot is
+     * "Go to slide 3" and the rail announces "Slide 3 of 8".
      */
     slideLabel?: (index: number) => string;
     /** Announce the step in an owned polite region. Default true. */
@@ -226,6 +229,18 @@ function press(i: number): void {
     select(i, "nudge");
 }
 
+// A NAMED DOT SAYS WHAT IT OPENS. With `slideLabel` each dot is wrapped in the glass
+// Tooltip and carries the member's name; without it the rail renders exactly what it
+// always did, with no tooltip nodes at all. `Bare` stands in for the two wrappers then.
+const Bare: FunctionalComponent = (_props, { slots }) => slots.default?.();
+Bare.inheritAttrs = false;
+const named = computed(() => typeof props.slideLabel === "function");
+function dotLabel(i: number): string {
+    return named.value
+        ? `${props.slideLabel!(i)}, ${i + 1} of ${count.value}`
+        : `Go to slide ${i + 1}`;
+}
+
 // The hand's state, held where the paint is. The pips live in the bed layer and
 // the pointer is over a button in a different layer, so no CSS selector relates
 // them; two integers do. Before this, rest, hover and press computed
@@ -376,9 +391,10 @@ const liveMessage = computed(() => {
         </div>
 
         <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+        <component :is="named ? TooltipProvider : Bare">
+        <component :is="named ? Tooltip : Bare" v-for="(i, k) in shown" :key="i">
+        <component :is="named ? TooltipTrigger : Bare" as-child>
         <button
-            v-for="(i, k) in shown"
-            :key="i"
             :ref="(el) => setDot(i, el as Element | null)"
             type="button"
             :role="pattern === 'group' ? undefined : 'tab'"
@@ -389,7 +405,7 @@ const liveMessage = computed(() => {
             :aria-current="
                 pattern === 'group' && i === activeIndex ? 'true' : undefined
             "
-            :aria-label="`Go to slide ${i + 1}`"
+            :aria-label="dotLabel(i)"
             :tabindex="rovingTabindex(i)"
             :data-active="i === activeIndex ? '' : undefined"
             :data-edge="
@@ -407,6 +423,10 @@ const liveMessage = computed(() => {
             @pointerup="releasePress"
             @pointercancel="releasePress"
         />
+        </component>
+        <TooltipContent v-if="named" side="top">{{ slideLabel!(i) }}</TooltipContent>
+        </component>
+        </component>
 
         <!-- The step announcement's owned region. -->
         <span
