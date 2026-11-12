@@ -128,11 +128,16 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
         if (second) geometry.pitch = centreOf(second) - geometry.origin;
         if (!geometry.pitch) geometry.pitch = DEFAULT_PITCH_PX;
 
-        // The pip diameter and the cap are the rail's two token-borne numbers, and
-        // they are resolved HERE — once — rather than inside the paint.
+        // The pip diameter is MEASURED, in px, off a worm body's own box. It was
+        // parsed from `--pager-dot-size`, but an unregistered custom property
+        // computes to its token text (`.75rem`), so parseFloat read 0.75 as px and
+        // the neck spanned gap / 0.75 — 301 px on a 28 px pitch (U/OW-R2 RG-F1).
+        // The body is sized by that same token, so its offsetWidth (transform-free)
+        // is the token resolved by the engine, whatever unit it is written in.
+        const bodyPx = bodyAEl.value?.offsetWidth ?? 0;
+        geometry.dot = bodyPx > 0 ? bodyPx : DEFAULT_DOT_PX;
+        // The cap is a unitless token, so its text IS its value.
         const style = getComputedStyle(rootEl.value ?? layer);
-        const dot = parseFloat(style.getPropertyValue("--pager-dot-size"));
-        if (Number.isFinite(dot) && dot > 0) geometry.dot = dot;
         const cap = parseFloat(style.getPropertyValue("--pager-worm-max-stretch"));
         geometry.maxStretch =
             Number.isFinite(cap) && cap > 1 ? cap : DEFAULT_MAX_STRETCH;

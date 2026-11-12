@@ -7,7 +7,7 @@ import base from "./playwright.config";
 
 export default {
     ...base,
-    testMatch: ["dock-growing-rule.spec.ts", "rim-first-frame.spec.ts", "sheet-travel.spec.ts", "segmented-in-dock.spec.ts"],
+    testMatch: ["dock-growing-rule.spec.ts", "rim-first-frame.spec.ts", "sheet-travel.spec.ts", "segmented-in-dock.spec.ts", "ow-r2-glass.spec.ts"],
     projects: [
         { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     ],

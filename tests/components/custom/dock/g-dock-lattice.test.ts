@@ -299,7 +299,11 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
         expect(run).toContain(`scroll-snap-type: ${axis} mandatory`);
         expect(run).toMatch(new RegExp(`${pad}:\\s*calc\\(var\\(--dock-pitch\\) / 2\\)`));
         expect(run).toContain(`touch-action: ${pan}`);
-        expect(run).toContain("overscroll-behavior: contain");
+        // RG-M-01: contain on the scroll axis only; the cross axis chains to the page,
+        // or a vertical wheel over a horizontal plate dock moves the page 0 px.
+        expect(run).toContain(`overscroll-behavior-${axis}: contain`);
+        expect(run).toContain(`overscroll-behavior-${axis === "x" ? "y" : "x"}: auto`);
+        expect(run).not.toMatch(/overscroll-behavior:\s*contain/);
         expect(run).toMatch(/\.dock-run > \*\s*\{[^{}]*scroll-snap-align:\s*start/);
     });
 

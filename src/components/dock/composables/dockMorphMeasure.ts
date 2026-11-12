@@ -247,10 +247,24 @@ export function useDockExpandedSize(
 
         const c = crossOf(a);
         const rootNowBoth = (): DockAxes => ({ main: rootNow, cross: getSize(root, c) });
+        // [U/OW-R2 RG-F2] A COLLAPSE ARM KEEPS THE EXPANDED BOX IT IS LEAVING. The arm
+        // runs after the posture class has flipped to `.collapsed` and before
+        // `[data-morphing]` is set, and a consumer that yields its open-only content on
+        // `.collapsed:not([data-morphing])` (atlas's site dock: the run, the site layer and
+        // the foot go `display: none`) lays the expanded pane out empty in exactly that
+        // window. The re-read gave 44 px for a 583 px vertical dock, so the morph started on a
+        // unit scale, every origin fell back to the centre, and the plate shrank toward
+        // the dock's middle with the crest riding down to y 300. The expanded box is the
+        // one the last capture in the expanded posture published (at rest, or the
+        // expand's own arm on a reversal): every content change while expanded already
+        // re-captures, so it is current.
+        const keepExpanded = arming && !expanded && lastPostureExpanded && lastExpanded;
         const expandedBox =
             resting && expanded
                 ? rootNowBoth()
-                : keepScroll(full, () => restSize(root, full, summary, a, expandedChrome));
+                : keepExpanded
+                  ? { ...lastExpanded! }
+                  : keepScroll(full, () => restSize(root, full, summary, a, expandedChrome));
         if (!expanded) {
             const box = resting
                 ? rootNowBoth()
@@ -583,21 +597,39 @@ export function useDockExpandedSize(
 
         const toLocal = (viewport: number) => (viewport - box.start) / k;
         const fixedPoint = (to: number, from: number) => (unit(s) ? null : (to - from) / (1 - s));
-        const centre = (b: Span) => toLocal(b.start + b.size / 2);
         // The root's origin, root-local; a no-op scale takes any (the centre).
         const origin = fixedPoint(toLocal(at(target, root)!.start), 0) ?? local / 2;
         const percent = (px: number, size: number) => `${(px / size) * 100}%`;
         root.style.setProperty(vars.origin, percent(origin, local));
+
+        // [U/OW-R2 RG-F2] THE POINT A REGION HOLDS is the root's own anchor, read as a
+        // fraction of the root: 0 for a dock pinned at its start, 1 at its end, ½ for a
+        // centred one. A region whose box differs between the two postures (a vertical
+        // dock's crest region carries the site layer when open and the crest alone on the disc)
+        // was held at its CENTRE, so on a start-anchored vertical dock its first open frame put
+        // the 169 px region's centre on the 44 px disc's centre: the crest drew 62 px
+        // above the plate and slid down into place. Holding the anchored edge keeps the
+        // crest end where the disc was from frame 0 and lets the rest of the region come
+        // in under the plate's clip. A centred dock keeps the centre hold, unchanged.
+        const f = Math.min(1, Math.max(0, origin / local));
+        const point = (b: Span) => toLocal(b.start + f * b.size);
 
         for (const region of rigid) {
             const to = at(target, region);
             const now = at(laid, region)!;
             const size = getSize(region, a);
             if (!to || !(size > 0)) continue;
-            // The origin that holds the region's centre at its target box at scale `s`
-            // (the region is rigid, so its centre is its box; a glyph floor that sizes it
-            // differently per posture splits the difference evenly).
-            const held = fixedPoint(centre(to), centre(now));
+            // The origin that holds the region's anchor point at its target box at scale
+            // `s` (the region is rigid, so a translation carries all of it). A region that
+            // painted nothing in that box (a foot the consumer yields on the disc,
+            // `display: none`) has a zero rect at the viewport origin, and holding it
+            // there dragged the dock's foot to the page's top-left corner, outside the
+            // plate, for the first frames of an open (U/OW-R2 RG-F2). It takes the root's
+            // own fixed point instead, like the layers: it lays out where it rests and
+            // the plate's clip uncovers it.
+            const toBox = target.get(region)!;
+            const painted = toBox.width > 0 && toBox.height > 0;
+            const held = painted ? fixedPoint(point(to), point(now)) : null;
             region.style.setProperty(
                 vars.origin,
                 percent((held === null ? origin : origin - held) - toLocal(now.start), size),

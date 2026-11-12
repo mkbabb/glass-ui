@@ -179,7 +179,13 @@
            the page behind the dock. `overscroll-behavior` applies only to scroll
            containers — which is exactly why the vertical port below must stay one. */
         touch-action: pan-x;
-        overscroll-behavior: contain;
+        /* [2026-11-11 · U/OW-R2 RG-M-01] CONTAIN ON THE SCROLL AXIS ONLY. The
+           two-axis `contain` also stopped a VERTICAL wheel at this box: the run
+           cannot scroll on y (`overflow-y: hidden`), and Chromium would not chain the
+           wheel past it either, so the page under 8 of 24 /usf plate docks moved 0 px.
+           The cross axis is not this box's gesture; it goes back to the page. */
+        overscroll-behavior-x: contain;
+        overscroll-behavior-y: auto;
         scrollbar-width: none;
         /* Release the flex/grid `min-content` floor on the port itself; without it the
            run's own children hold it open and `overflow: auto` never engages. */
@@ -290,6 +296,9 @@
         scroll-snap-type: y mandatory;
         scroll-padding-block: calc(var(--dock-pitch) / 2);
         touch-action: pan-y;
+        /* The base rule's axis split, rotated (RG-M-01). */
+        overscroll-behavior-x: auto;
+        overscroll-behavior-y: contain;
         min-block-size: 0;
         /* [2026-08-28 · BK π-CURE · R2] The ring reserve ROTATES with the port. Every
            declaration in this rule is the base rule's twin on the other axis, and the

@@ -779,6 +779,83 @@ scenes["gs-segmented"] = async () => {
     });
 };
 
+// U/OW-R2 (glass repair) — the three rows the 2026-11-11 judge filed against glass.
+//
+// RG-F2: atlas's dashboard rail, reduced to its morph. A vertical dock fixed at the
+// page's top-left (`anchor="start"`), a crest region that carries a site layer when
+// open and the crest alone on the disc, and a foot. The consumer yields the site layer,
+// the run and the foot on `.collapsed:not([data-morphing])` and takes the site layer and
+// foot out of flow during a collapsing morph, as atlas's Dock.css does.
+scenes["rg-rail"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const style = document.createElement("style");
+    style.textContent = `
+        .rg-rail { position: fixed; inset-block-start: 20px; inset-inline-start: 20px; --dock-collapsed-padding: 0px; }
+        .rg-rail .rg-crest { inline-size: 44px; block-size: 44px; border-radius: 50%; background: #c33; display: grid; place-items: center; color: white; font: 600 13px system-ui; }
+        .rg-rail .rg-site { display: grid; gap: 8px; }
+        .rg-rail .dock-layer--full { inline-size: 72px; }
+        .rg-rail.collapsed:not([data-morphing]) .dock-layers,
+        .rg-rail.collapsed:not([data-morphing]) .dock-persistent-end,
+        .rg-rail.collapsed:not([data-morphing]) .rg-site { display: none; }
+        .rg-rail.collapsed[data-morphing] .dock-persistent > .rg-site { position: absolute; inset-block-start: 52px; inset-inline: 0; }
+        .rg-rail.collapsed[data-morphing] .dock-persistent-end { position: absolute; inset-block-end: 8px; inset-inline: 0; margin: 0; }
+    `;
+    document.head.append(style);
+    return defineComponent(() => {
+        const rail = ref<{ expand: () => void; collapse: () => void } | null>(null);
+        w.__expand = () => rail.value?.expand();
+        w.__collapse = () => rail.value?.collapse();
+        return () =>
+            h("div", { style: "min-block-size:100vh;background:var(--background)" }, [
+                h(GlassDock, { ref: rail, orientation: "vertical", anchor: "start", collapse: "closed", expandOn: "press", class: "rg-rail", "data-witness": "rail" }, {
+                    persistent: () => [
+                        h("div", { class: "rg-crest", "data-witness": "crest" }, "TIL"),
+                        h("div", { class: "rg-site", "data-witness": "site" }, [
+                            h(DockControl, { "aria-label": "Dashboards" }, () => "D"),
+                            h(DockControl, { "aria-label": "Search" }, () => "S"),
+                        ]),
+                    ],
+                    default: () => ["I", "II", "III", "IV"].map((n) => h(DockControl, { "aria-label": `Section ${n}` }, () => n)),
+                    "persistent-end": () => [
+                        h("div", { "data-witness": "foot", style: "display:grid;gap:8px" }, [
+                            h(DockControl, { "aria-label": "Filters" }, () => "F"),
+                            h(DockControl, { "aria-label": "Theme" }, () => "T"),
+                        ]),
+                    ],
+                }),
+            ]);
+    });
+};
+
+// RG-M-01: a horizontal plate dock whose run overflows, on a page long enough to scroll.
+scenes["rg-wheel"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    return defineComponent(() => () =>
+        h("div", { style: "min-block-size:400vh;background:var(--background);padding:600px 80px" }, [
+            h("div", { style: "inline-size:240px" }, [
+                h(GlassDock, { collapse: false, "data-witness": "dock" }, () =>
+                    Array.from({ length: 14 }, (_, i) => h(DockControl, { "aria-label": `Control ${i + 1}` }, () => String(i + 1))),
+                ),
+            ]),
+        ]),
+    );
+};
+
+// RG-F1: the deck's pager, as atlas mounts it — the rail's dot token is the rem one.
+scenes["rg-worm"] = async () => {
+    const { PagerDots } = await import("../../src/components/pager-dots");
+    return defineComponent(() => {
+        const active = ref(0);
+        w.__go = (i: number) => (active.value = i);
+        return () =>
+            h("div", { style: "padding:120px" }, [
+                h(PagerDots, { count: 7, active: active.value, ring: false, "data-witness": "pager", "onUpdate:active": (i: number) => (active.value = i) }),
+            ]);
+    });
+};
+
 const make = scenes[scene];
 if (!make) throw new Error(`unknown scene "${scene}"`);
 createApp(await make()).mount("#app");
