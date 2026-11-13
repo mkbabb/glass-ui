@@ -32,6 +32,23 @@ interface PopoverUnionContext {
      * `true` → a `dialog` with `aria-modal`, the page inert behind it.
      */
     modal: ComputedRef<boolean>;
+    /**
+     * THE NOTE ARM (U/ST G-06). `true` when the consumer asked for `trigger="hover"`,
+     * on either root: the content takes the note register (blooms from its anchor on
+     * `present`, leaves in 120 ms) and the keyboard path into the content.
+     */
+    note: ComputedRef<boolean>;
+    /** The content's `data-popover-note` key, so the trigger can find the portalled
+     *  content and hand the keyboard into it. */
+    noteId: string;
+    /**
+     * Void any open that lands within the next open delay (U/ST G-06). Escape on a note
+     * returns focus to its trigger, and a trigger's focus asks the hover root to open;
+     * reka's root also keeps at most one open timer by reference, so a focus earlier in
+     * the same gesture can leave an orphaned one. Escape is the reader's answer: any
+     * open that was already in flight when it was pressed is dropped.
+     */
+    suppressOpen: () => void;
 }
 
 const ctx = createOptionalContext<PopoverUnionContext>("glass-ui:popover-union");

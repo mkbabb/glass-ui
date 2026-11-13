@@ -127,6 +127,26 @@
         --glass-reveal-slide: var(--enter-tooltip-slide);
     }
 
+    /* THE NOTE ARM (U/ST G-06) — a `trigger="hover"` popover, the surface a note on a
+       number, a legend entry or an axis title rides. It keeps the panel ROLE (its pad,
+       corner and measure, overlay-plate.css) and swaps only its MOTION: it enters from
+       the anchor edge on `present` (0.22, ζ 1.0), scale 0.96 to 1 with opacity, no
+       squish, no blur and no slide, and leaves by opacity with scale 0.98 in 120 ms. A
+       note is an annotation under a reader's pointer; the panel row's rebound and 6 px
+       decongest blur are a deploy's, not a note's. Reduced motion is opacity alone
+       (the carve below). */
+    .glass-reveal[data-popover-arm="note"] {
+        --reveal-spring: var(--spring-present);
+        --reveal-clock: var(--spring-present-duration);
+        --reveal-exit-clock: calc(0.12s * var(--motion-tempo, 1));
+        --glass-reveal-enter-scale: 0.96;
+        --glass-reveal-exit-scale: 0.98;
+        --glass-reveal-blur: 0px;
+        --glass-reveal-slide: 0px;
+        --lq-stretch-x: 1;
+        --lq-stretch-y: 1;
+    }
+
     /* OPEN — the settled, bloomed-in state (the spring-clocked scale/fade/blur-settle
        interpolates FROM the closed values). `filter: blur(0)` clarifies the surface;
        the resting `glass-floating` backdrop-filter is untouched. The `translate` leg

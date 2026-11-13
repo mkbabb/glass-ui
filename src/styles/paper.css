@@ -206,6 +206,27 @@
    ═══════════════════════════════════════════════════════════════════════ */
 @layer components {
     .paper-grid {
+        /* THE KNOB RE-RESOLVES HERE (U/ST G-07). The ink and the texture are declared
+           on the token root, where a `var(--paper-grid-opacity)` resolves once and
+           children inherit the resolved colour: a surface that set the knob on itself
+           repainted nothing. Restated on the ruled element, they read the element's own
+           `--paper-grid-opacity` (inherited from the root when it sets none, so the
+           default paint is unchanged). */
+        --paper-grid-line: color-mix(
+            in srgb,
+            var(--foreground) calc(var(--paper-grid-opacity) * 100%),
+            transparent
+        );
+        --paper-grid-line-major: color-mix(
+            in srgb,
+            var(--foreground) calc(var(--paper-grid-opacity) * 160%),
+            transparent
+        );
+        --paper-grid-texture:
+            linear-gradient(to right, var(--paper-grid-line-major) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--paper-grid-line-major) 1px, transparent 1px),
+            linear-gradient(to right, var(--paper-grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--paper-grid-line) 1px, transparent 1px);
         background-image: var(--paper-grid-texture);
         background-repeat: repeat;
         background-size:

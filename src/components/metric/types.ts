@@ -1,7 +1,9 @@
 import type { HTMLAttributes } from "vue";
 
 export type MetricValue = string | number | null | undefined;
-export type MetricSize = "sm" | "md" | "lg" | "xl";
+export type MetricSize = "sm" | "md" | "lg" | "xl" | "2xl";
+/** Where the stacked posture seats value, unit and label on the inline axis. */
+export type MetricAlign = "start" | "center" | "end";
 export type MetricDensity = "default" | "compact";
 
 /**
@@ -39,6 +41,17 @@ export interface MetricProps extends MetricValueProps {
     delta?: MetricValue;
     /** Override the derived polarity (for a string delta, or a reversed metric). */
     polarity?: MetricPolarity;
+    /**
+     * Inline alignment of value, unit, label and context in the `stacked` posture
+     * (`start` default). The other postures keep their own grids.
+     */
+    align?: MetricAlign;
+    /**
+     * Fit the value to its box: the metric becomes an inline-size container and the
+     * value's size is the smaller of its size rung and `100cqi / (characters × 0.62)`,
+     * so the reading never wraps and never leaves the box. Static: no animation.
+     */
+    fit?: boolean;
 }
 
 export interface MetricRowProps {

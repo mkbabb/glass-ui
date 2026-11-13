@@ -856,6 +856,117 @@ scenes["rg-worm"] = async () => {
     });
 };
 
+// ── U/ST glass rows (2026-11-12): the witnesses tests-visual/u-st-glass.spec.ts reads ──
+
+// G-01: the lede Metric, stacked and end-aligned, and a fitted one in a 320 px box.
+scenes["st-metric"] = async () => {
+    const { Metric } = await import("../../src/components/metric");
+    return defineComponent(() => () =>
+        h("div", { style: "padding:24px;display:grid;gap:24px" }, [
+            h("div", { style: "inline-size:600px" }, [
+                h(Metric, { "data-witness": "lede", size: "2xl", posture: "stacked", align: "end", value: "743.6", unit: "Gbps", label: "Bandwidth" }),
+            ]),
+            h("div", { "data-witness": "fit-box", style: "inline-size:320px;outline:1px solid red" }, [
+                h(Metric, { "data-witness": "fit", size: "2xl", posture: "stacked", fit: true, value: "1,234,567" }),
+            ]),
+        ]),
+    );
+};
+
+// G-02/G-03/G-08: three plain-run figure docks (hover, 120 ms intent) with content wider
+// than the dock, on a page that scrolls.
+scenes["st-docks"] = async () => {
+    const { default: GlassDock } = await import("../../src/components/dock/GlassDock.vue");
+    const { default: DockControl } = await import("../../src/components/dock/DockControl.vue");
+    const dock = (i: number) =>
+        h("div", { style: "inline-size:220px;margin-block:40px" }, [
+            h(GlassDock, { run: "plain", hoverIntent: 120, "data-witness": `dock-${i}`, collapsedLabel: `Tools ${i}` }, {
+                default: () => Array.from({ length: 12 }, (_, k) => h(DockControl, { "aria-label": `Control ${k + 1}` }, () => String(k + 1))),
+                collapsed: () => h("span", "⋯"),
+            }),
+        ]);
+    return defineComponent(() => () =>
+        h("div", { style: "min-block-size:300vh;background:var(--background);padding:200px 80px" }, [dock(0), dock(1), dock(2)]),
+    );
+};
+
+// G-04: an ExpandableContainer with an origin box; window hooks open and close it and
+// count settle events.
+scenes["st-expand"] = async () => {
+    const { ExpandableContainer } = await import("../../src/components/expandable-container");
+    return defineComponent(() => {
+        const open = ref(false);
+        const settles: string[] = [];
+        w.__settles = settles;
+        w.__open = () => (open.value = true);
+        w.__close = () => (open.value = false);
+        return () =>
+            h("div", { style: "padding:120px 200px" }, [
+                h("div", { style: "inline-size:320px;block-size:200px", "data-witness": "slot" }, [
+                    h(ExpandableContainer, {
+                        open: open.value,
+                        "onUpdate:open": (v: boolean) => (open.value = v),
+                        onSettle: (s: string) => settles.push(s),
+                        "data-witness": "expand",
+                    }, {
+                        default: () => h("div", { style: "inline-size:100%;block-size:200px;background:#c33" }, "figure"),
+                    }),
+                ]),
+            ]);
+    });
+};
+
+// G-05: a table one to three px wider than its box, and a table taller than its box.
+scenes["st-table"] = async () => {
+    const { Table, TableBody, TableRow, TableCell } = await import("../../src/components/table");
+    const rows = (n: number) => Array.from({ length: n }, (_, i) => h(TableRow, null, () => [h(TableCell, null, () => `Row ${i}`), h(TableCell, null, () => String(i * 7))]));
+    return defineComponent(() => () =>
+        h("div", { style: "padding:24px;display:grid;gap:24px" }, [
+            h("div", { "data-witness": "narrow", style: "inline-size:300px" }, [
+                h(Table, { style: "inline-size:302px;min-inline-size:302px" }, () => h(TableBody, null, () => rows(3))),
+            ]),
+            h("div", { "data-witness": "tall", style: "inline-size:300px;block-size:160px;display:flex;flex-direction:column" }, [
+                h(Table, null, () => h(TableBody, null, () => rows(30))),
+            ]),
+        ]),
+    );
+};
+
+// G-06: a hover popover holding a link, followed by a button.
+scenes["st-note"] = async () => {
+    const { Popover, PopoverTrigger, PopoverContent } = await import("../../src/components/popover");
+    return defineComponent(() => () =>
+        h("div", { style: "padding:160px" }, [
+            h(Popover, { trigger: "hover", openDelay: 100, closeDelay: 150 }, () => [
+                h(PopoverTrigger, { "data-witness": "trigger" }, () => "743.6 Gbps"),
+                h(PopoverContent, { "aria-label": "About this number", "data-witness": "note" }, () => [
+                    "Total bandwidth. ",
+                    h("a", { href: "#rows", "data-witness": "link", onClick: (e: Event) => { e.preventDefault(); w.__linkClicked = true; } }, "Open the rows"),
+                ]),
+            ]),
+            h("button", { "data-witness": "after", style: "margin-inline-start:40px" }, "After"),
+        ]),
+    );
+};
+
+// G-07: each still ground on a plain div.
+scenes["st-grounds"] = async () => {
+    const { auroraFallbackGround, DEFAULT_AURORA_CONFIG } = await import("../../src/components/aurora");
+    const { StillConstellation } = await import("../../src/components/constellation");
+    const ground = auroraFallbackGround(DEFAULT_AURORA_CONFIG, { raster: false, grid: 4 });
+    const pts = Array.from({ length: 302 }, (_, i) => [((i * 37) % 302) / 302, ((i * 91) % 302) / 302] as const);
+    return defineComponent(() => () =>
+        h("div", { style: "padding:24px;display:grid;gap:24px" }, [
+            h("div", { "data-witness": "aurora", style: `inline-size:400px;block-size:200px;background:${ground.background}` }),
+            h("div", { "data-witness": "constellation", style: "inline-size:400px;block-size:200px" }, [
+                h(StillConstellation, { nodes: pts, aspect: 2, maxNodes: 160 }),
+            ]),
+            h("div", { "data-witness": "grid", class: "paper-grid", style: "inline-size:400px;block-size:200px;--paper-grid-opacity:0.3" }),
+            h("div", { "data-witness": "grid-default", class: "paper-grid", style: "inline-size:400px;block-size:200px" }),
+        ]),
+    );
+};
+
 const make = scenes[scene];
 if (!make) throw new Error(`unknown scene "${scene}"`);
 createApp(await make()).mount("#app");

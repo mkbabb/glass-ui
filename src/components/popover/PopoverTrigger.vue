@@ -5,6 +5,8 @@ import {
     PopoverTrigger as RekaPopoverTrigger,
 } from "reka-ui";
 import type { PrimitiveProps } from "../_shared/primitive";
+import { injectHoverCardRootContext } from "reka-ui";
+import { noteControls } from "./noteKeyboard";
 import { usePopoverUnion } from "./popoverContext";
 
 export interface PopoverTriggerProps {
@@ -27,6 +29,20 @@ const forwardedAttrs = computed(() => {
 });
 const union = usePopoverUnion();
 const usesHoverRoot = computed(() => union?.usesHoverRoot.value ?? false);
+
+/* THE NOTE ARM's way in (U/ST G-06, noteKeyboard.ts): Tab on the trigger of an open
+   hover note enters the note's first control instead of passing it by; with the note
+   closed, Tab goes on as usual. */
+const hoverRoot = injectHoverCardRootContext(null);
+function onNoteKeydown(event: KeyboardEvent): void {
+    if (event.key !== "Tab" || event.shiftKey || !usesHoverRoot.value) return;
+    if (!union?.note.value || !hoverRoot?.open.value) return;
+    const content = document.querySelector<HTMLElement>(`[data-popover-note="${union.noteId}"]`);
+    const first = noteControls(content)[0];
+    if (!first) return;
+    event.preventDefault();
+    first.focus();
+}
 </script>
 
 <template>
@@ -36,6 +52,7 @@ const usesHoverRoot = computed(() => union?.usesHoverRoot.value ?? false);
         as="button"
         :as-child="asChild"
         :class="props.class"
+        @keydown="onNoteKeydown"
     >
         <slot />
     </RekaHoverCardTrigger>

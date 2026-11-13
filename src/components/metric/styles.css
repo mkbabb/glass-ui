@@ -23,6 +23,7 @@
 
 @layer components {
     .metric {
+        --metric-value-size: var(--type-prose);
         display: inline-grid;
         grid-template-columns: minmax(0, auto) minmax(0, 1fr);
         min-inline-size: 0;
@@ -67,7 +68,7 @@
         min-inline-size: 3ch;
         overflow-wrap: anywhere;
         font-family: var(--font-mono);
-        font-size: var(--type-prose);
+        font-size: var(--metric-value-size);
         font-weight: 650;
         font-variant-numeric: tabular-nums lining-nums;
         letter-spacing: var(--type-tracking-tight);
@@ -101,17 +102,57 @@
         line-height: 1;
     }
 
-    .metric[data-size="sm"] .metric__value {
-        font-size: var(--type-small);
+    /* THE SIZE RUNG rides one custom property, so the fit below reads the same rung
+       it caps. Every value is a canonical `--type-*` series rung. */
+    .metric[data-size="sm"] {
+        --metric-value-size: var(--type-small);
     }
 
-    .metric[data-size="lg"] .metric__value,
-    .metric[data-posture="cell"] .metric__value {
-        font-size: var(--type-title);
+    .metric[data-size="lg"],
+    .metric[data-posture="cell"] {
+        --metric-value-size: var(--type-title);
     }
 
-    .metric[data-size="xl"] .metric__value {
-        font-size: var(--type-display-3);
+    .metric[data-size="xl"] {
+        --metric-value-size: var(--type-display-3);
+    }
+
+    /* THE LEDE (U/ST G-01): the one large reading a scroll item leads with. */
+    .metric[data-size="2xl"] {
+        --metric-value-size: var(--type-display-4);
+    }
+
+    /* ALIGNMENT, stacked posture only. The grid is one column, so the seat is the
+       column's inline alignment, and the text inside it follows. */
+    .metric[data-align="center"] {
+        justify-items: center;
+        text-align: center;
+    }
+
+    .metric[data-align="end"] {
+        justify-items: end;
+        text-align: end;
+    }
+
+    /* THE FIT. The metric is its own inline-size container, so `cqi` reads the box
+       the reading must stay inside; the value takes the smaller of its rung and the
+       width its characters allow at ~0.62em a tabular glyph, and never wraps. A
+       container is size-contained on the inline axis, so it fills its seat
+       (`inline-size: 100%`) rather than shrink-wrapping a content it cannot see. */
+    .metric[data-fit] {
+        container-type: inline-size;
+        display: grid;
+        inline-size: 100%;
+    }
+
+    .metric[data-fit] .metric__value {
+        min-inline-size: 0;
+        overflow-wrap: normal;
+        white-space: nowrap;
+        font-size: min(
+            var(--metric-value-size),
+            100cqi / (var(--metric-chars, 1) * 0.62)
+        );
     }
 
     .metric[data-empty] .metric__value {

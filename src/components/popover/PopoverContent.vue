@@ -5,8 +5,11 @@ import {
     HoverCardPortal as RekaHoverCardPortal,
     PopoverContent as RekaPopoverContent,
     PopoverPortal as RekaPopoverPortal,
+    injectHoverCardRootContext,
     injectPopoverRootContext,
 } from "reka-ui";
+import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+import { nextStopAfter, noteControls } from "./noteKeyboard";
 import type { DismissableContentEmits } from "../_shared/interaction";
 import {
     overlayContentAttrs,
@@ -119,6 +122,74 @@ const a11yAttrs = computed(() => ({
 const popoverRoot = injectPopoverRootContext(null);
 useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
 
+/* THE NOTE ARM (U/ST G-06). A `trigger="hover"` popover is the surface atlas uses for
+   the note on a number, a legend entry or an axis title. Its content takes the note
+   register (reveal.css `[data-popover-arm="note"]`: blooms from the anchor edge on
+   `present`, scale 0.96 to 1 with opacity, leaves by opacity with scale 0.98 in 120 ms,
+   opacity alone under reduced motion), and on the hover root it keeps a keyboard path
+   (noteKeyboard.ts): focus inside holds it open, Tab past the last control goes on to
+   the page after the trigger, Shift+Tab before the first returns to the trigger, and
+   Escape returns focus to the trigger. */
+const note = computed(() => union?.note.value ?? false);
+const hoverRoot = injectHoverCardRootContext(null);
+const noteAttrs = computed(() =>
+    note.value ? { "data-popover-arm": "note", "data-popover-note": union?.noteId } : {},
+);
+
+function noteContent(event: Event): HTMLElement | null {
+    return (event.currentTarget as HTMLElement | null) ?? null;
+}
+
+function onNoteFocusIn(): void {
+    // Focus inside the note is a reader using it: cancel any close the trigger's blur
+    // scheduled. (`onOpen` clears the close timer; the note is already open.)
+    if (usesHoverRoot.value) hoverRoot?.onOpen();
+}
+
+function onNoteFocusOut(event: FocusEvent): void {
+    if (!usesHoverRoot.value || !hoverRoot) return;
+    const to = event.relatedTarget as Node | null;
+    const content = noteContent(event);
+    if (to && (content?.contains(to) || hoverRoot.triggerElement.value?.contains(to))) return;
+    hoverRoot.onClose();
+}
+
+function onNoteKeydown(event: KeyboardEvent): void {
+    if (!usesHoverRoot.value || !hoverRoot || event.key !== "Tab") return;
+    const content = noteContent(event);
+    const controls = noteControls(content);
+    const trigger = hoverRoot.triggerElement.value as HTMLElement | undefined;
+    if (!trigger || controls.length === 0) return;
+    const i = controls.indexOf(document.activeElement as HTMLElement);
+    if (event.shiftKey && i <= 0) {
+        event.preventDefault();
+        trigger.focus();
+    } else if (!event.shiftKey && i === controls.length - 1) {
+        event.preventDefault();
+        const next = nextStopAfter(trigger, content, FOCUSABLE_SELECTOR);
+        hoverRoot.onDismiss();
+        (next ?? trigger).focus();
+    } else if (i >= 0) {
+        event.preventDefault();
+        controls[i + (event.shiftKey ? -1 : 1)]?.focus();
+    }
+}
+
+function onEscapeKeyDown(event: KeyboardEvent): void {
+    emit("escapeKeyDown", event);
+    if (!note.value || !usesHoverRoot.value || !hoverRoot) return;
+    const trigger = hoverRoot.triggerElement.value as HTMLElement | undefined;
+    const active = document.activeElement;
+    const content = document.querySelector(`[data-popover-note="${union?.noteId}"]`);
+    const inside = !!active && !!content?.contains(active);
+    if (!trigger || !(inside || active === document.body)) return;
+    // The trigger's own focus handler asks the note to open again; the dismiss that
+    // follows at once is the Escape's answer.
+    union?.suppressOpen();
+    trigger.focus();
+    hoverRoot.onDismiss();
+}
+
 const dock = useDockParticipation();
 const contentAttrs = computed(() =>
     overlayContentAttrs({
@@ -139,8 +210,12 @@ const contentAttrs = computed(() =>
                 ...attrs,
                 ...a11yAttrs,
                 ...contentAttrs,
+                ...noteAttrs,
             }"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @focusin="onNoteFocusIn"
+            @focusout="onNoteFocusOut"
+            @keydown="onNoteKeydown"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="emit('interactOutside', $event)"

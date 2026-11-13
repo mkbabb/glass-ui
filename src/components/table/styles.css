@@ -1,0 +1,29 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Table — the scroll wrapper (U/ST G-05, folds DM-21)
+
+   The wrapper is a two-axis `<FadingScroll>`: no native bar on either axis
+   (`scrollbar-width: none` and the WebKit pseudo-element), and the soft edge
+   on whichever axis has content past it is the overflow cue. A horizontal
+   overflow under 4 px is clipped (`[data-clip-x]`, measured in Table.vue),
+   never a scroller. The focus ring is drawn inside the box: the edge mask
+   would erase an outline drawn outside it.
+   ════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+    .table-scroll {
+        scrollbar-width: none;
+    }
+
+    .table-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .table-scroll[data-clip-x] {
+        overflow-x: hidden;
+    }
+
+    .table-scroll:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+}

@@ -18,6 +18,10 @@ import { DOCK_LONG_PRESS_MS, HOVER_INTENT_MS } from "@glass/components/dock/cons
 
 const wrappers: VueWrapper[] = [];
 
+/** A real pointer move inside the dock: the hover intent counts from it (U/ST G-03). */
+const moveIn = (el: Element) =>
+    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
+
 function pointer(type: string, init: { pointerType?: string; x?: number; y?: number } = {}): Event {
     const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
     Object.defineProperties(event, {
@@ -103,6 +107,7 @@ describe("a press on a persistent seat is the seat's", () => {
             const seat = root.querySelector<HTMLElement>('[data-seat="theme"]')!;
             await pastMount();
             root.dispatchEvent(new MouseEvent("mouseenter"));
+            moveIn(root);
             seat.dispatchEvent(pointer("pointerdown"));
             seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
             seat.dispatchEvent(pointer("pointerup"));
@@ -120,6 +125,7 @@ describe("a press on a persistent seat is the seat's", () => {
         seat.dispatchEvent(pointer("pointerdown", { pointerType: "touch" }));
         seat.dispatchEvent(pointer("pointerup", { pointerType: "touch" }));
         root.dispatchEvent(new MouseEvent("mouseenter"));
+            moveIn(root);
         seat.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
         seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
         seat.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
@@ -132,6 +138,7 @@ describe("a press on a persistent seat is the seat's", () => {
     it("a hover-opened dock the pointer leaves after a seat press collapses at once", async () => {
         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
         root.dispatchEvent(new MouseEvent("mouseenter"));
+            moveIn(root);
         await wait(HOVER_INTENT_MS + 20);
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(true);
@@ -145,9 +152,13 @@ describe("a press on a persistent seat is the seat's", () => {
         expect(root.classList.contains("expanded")).toBe(false);
     });
 
-    it("a press on the run keeps the patient dwell", async () => {
+    // [U/ST G-03] ~~keeps the patient dwell (still open 1.5 s after leave)~~: the wait is
+    // now the dwell linger, half the time spent inside clamped to 400..2400 ms. A press
+    // on the run is the dock's own use, so the leave starts that linger, not a cut.
+    it("a press on the run keeps the dwell linger", async () => {
         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
         root.dispatchEvent(new MouseEvent("mouseenter"));
+            moveIn(root);
         await wait(HOVER_INTENT_MS + 20);
         await nextTick();
         const run = root.querySelector<HTMLElement>('[data-seat="run"]')!;
@@ -156,9 +167,12 @@ describe("a press on a persistent seat is the seat's", () => {
         run.click();
         await wait(10);
         root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: document.body }));
-        await wait(1500);
+        await wait(250);
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(true);
+        await wait(400);
+        await nextTick();
+        expect(root.classList.contains("expanded")).toBe(false);
     });
 });
 

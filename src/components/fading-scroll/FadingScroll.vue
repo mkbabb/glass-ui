@@ -21,8 +21,9 @@ import { useFadingScroll } from "./composables/useFadingScroll";
 
 const props = withDefaults(
     defineProps<{
-        /** Scroll axis. `"x"` is the horizontal strip, `"y"` the vertical column. Default `"x"`. */
-        axis?: "x" | "y";
+        /** Scroll axis. `"x"` is the horizontal strip, `"y"` the vertical column, `"both"` a
+            two-axis port (a table), each edge feathering on its own axis. Default `"x"`. */
+        axis?: "x" | "y" | "both";
         /** Feather the start edge once scrolled past the start. Default `true`. */
         fadeStart?: boolean;
         /** Feather the end edge while trailing overflow remains. Default `true`. */
@@ -31,8 +32,11 @@ const props = withDefaults(
         ariaLabel?: string;
         /** Reference visible naming text and expose the scroll port as a region. */
         ariaLabelledby?: string;
+        /** Put the port in the tab order (`tabindex="0"`) so the keyboard can scroll it.
+            Default `true`; a port that only sometimes overflows passes that fact. */
+        focusable?: boolean;
     }>(),
-    { axis: "x", fadeStart: true, fadeEnd: true },
+    { axis: "x", fadeStart: true, fadeEnd: true, focusable: true },
 );
 
 const rootRef = ref<HTMLElement | null>(null);
@@ -57,14 +61,14 @@ watch(
     <div
         ref="rootRef"
         class="fading-scroll"
-        :class="axis === 'y' ? 'fading-scroll--y' : 'fading-scroll--x'"
+        :class="`fading-scroll--${axis}`"
         :data-fade-axis="axis"
         :data-fade-start="fadeStart ? '' : undefined"
         :data-fade-end="fadeEnd ? '' : undefined"
         :role="namedRegion ? 'region' : undefined"
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
-        tabindex="0"
+        :tabindex="focusable ? 0 : undefined"
     >
         <slot />
     </div>

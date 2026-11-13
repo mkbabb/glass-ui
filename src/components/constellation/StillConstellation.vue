@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { stillEdges, type StillPoint } from "./stillField";
+import { sampleEvenly, stillEdges, type StillPoint } from "./stillField";
 
 /* StillConstellation — real positions and the hairlines between near neighbours,
    painted once as one SVG.
@@ -29,11 +29,17 @@ const props = withDefaults(
         degree?: number;
         /** How the field meets its box: whole (`meet`) or filled and cropped (`slice`). */
         fit?: "meet" | "slice";
+        /** The most points drawn. Given more, the field samples them evenly. The paint
+            is one svg and four paths whatever the count; the cap bounds the edge scan
+            and the path length. */
+        maxNodes?: number;
     }>(),
     { link: 0.045, degree: 3, fit: "meet" },
 );
 
-const field = computed(() => stillEdges(props.nodes, props.aspect, props.link, props.degree));
+const field = computed(() =>
+    stillEdges(sampleEvenly(props.nodes, props.maxNodes), props.aspect, props.link, props.degree),
+);
 const ratio = computed(() => `xMidYMid ${props.fit}`);
 </script>
 

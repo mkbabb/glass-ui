@@ -76,7 +76,8 @@ afterEach(() => {
 describe("useDockState — the auto FSM floor", () => {
     it("hover-expand fires after the intent dwell", () => {
         const { handle } = mountState();
-        handle.onMouseEnter();
+        handle.onMouseEnter(new MouseEvent("mouseenter", { screenX: 0, screenY: 0 }));
+        handle.onPointerMove(new MouseEvent("pointermove", { screenX: 4, screenY: 0 }) as PointerEvent);
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         expect(handle.state.value).toBe("hover");
     });

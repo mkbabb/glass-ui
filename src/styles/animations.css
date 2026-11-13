@@ -170,8 +170,16 @@
         opacity: 0;
     }
     to {
-        scale: calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-x, 1.06))
-            calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-y, 0.945));
+        /* The exit lands on its own scale when a register names one (the note arm's
+           0.98, reveal.css); otherwise it recedes to where the enter bloomed from. */
+        scale: calc(
+                var(--glass-reveal-exit-scale, var(--glass-reveal-enter-scale, 0.94)) *
+                    var(--lq-stretch-x, 1.06)
+            )
+            calc(
+                var(--glass-reveal-exit-scale, var(--glass-reveal-enter-scale, 0.94)) *
+                    var(--lq-stretch-y, 0.945)
+            );
         opacity: 0;
         filter: blur(var(--glass-reveal-blur, 4px));
     }

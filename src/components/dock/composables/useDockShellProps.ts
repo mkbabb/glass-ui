@@ -35,6 +35,9 @@ export type DockCollapse = false | "closed" | "open";
 /** What opens a collapsible dock: a hover dwell (default) or a press. */
 export type DockExpandOn = "hover" | "press";
 
+/** How the expanded run lays its seats out: a snap scroller (default) or a plain row. */
+export type DockRun = "scroll" | "plain";
+
 /** The edge the size morph grows from, on the dock's own axis (logical, RTL-aware). */
 export type DockAnchor = "center" | "start" | "end";
 
@@ -100,6 +103,24 @@ export interface DockProps {
      *                         (one per figure), where a pointer sweep must open none.
      */
     expandOn?: DockExpandOn;
+    /**
+     * How the expanded run lays its seats out.
+     *   `"scroll"` (default) — the snap scroller: the run is `overflow: auto` on its
+     *                          axis and a seat past the cap is reached by scrolling.
+     *   `"plain"`            — a plain row: `overflow: clip` on both axes, no snap, no
+     *                          scroll timeline, so no layer of the dock is a scroll
+     *                          container in any posture (the full layer behind a
+     *                          collapsed face included). For a dock that changes form
+     *                          instead of scrolling (a figure dock that folds its
+     *                          overflow into a menu). Content wider than the dock clips.
+     */
+    run?: DockRun;
+    /**
+     * The hover-intent dwell, in ms, before a hover opens a collapsed dock (default
+     * `HOVER_INTENT_MS`). It counts from the first pointer MOVE inside the dock, never
+     * from the enter alone, so a dock that scrolls under a still pointer stays closed.
+     */
+    hoverIntent?: number;
     /**
      * A `data-anchor` hook for your own CSS: `"start"`, `"end"`, or `"center"`
      * (default). A value other than `"center"` is written to the root as

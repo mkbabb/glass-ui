@@ -200,9 +200,20 @@ export interface AuroraGroundMetrics {
 export interface AuroraFallbackGroundOptions {
     /** Field-sample grid resolution per axis (default 8 → an 8×8 = 64-sample ground). */
     grid?: number;
+    /**
+     * Paint the ground from the one-shot 2D-canvas raster (`true`, default: the
+     * higher-faithfulness `url(data:…)` path) or from CSS gradients only (`false`: the
+     * layered radial-gradient stack, no canvas created and no `url()` in the value).
+     * `false` is the per-surface still ground (U/ST G-07): a consumer sets the returned
+     * `background` on any element, without mounting Aurora or creating a canvas.
+     */
+    raster?: boolean;
 }
 
 export interface AuroraFallbackGround {
+    /** The whole CSS `background` value: the image layers over the base fill, ready
+     *  for `style.background` on any element. */
+    background: string;
     /** The CSS `background-image` value — a layered radial-gradient nuclei-glow field. */
     backgroundImage: string;
     /** The CSS `background-color` base fill (the field-mean color — the luminance anchor). */
@@ -287,18 +298,22 @@ export function auroraFallbackGround(
     // export ONCE as a data: URI, and let CSS upscale it (bilinear → preserves the
     // per-quadrant mean luminance). SSR, no-`document` degrades to the layered
     // radial-gradient stack below (zero canvas, the same samples).
-    const rasterDataUri = rasterizeField(samples, grid);
+    const rasterDataUri = options.raster === false ? null : rasterizeField(samples, grid);
     if (rasterDataUri) {
+        const backgroundImage = `url("${rasterDataUri}")`;
+        const backgroundColor = toRgbString(meanColor);
         return {
-            backgroundImage: `url("${rasterDataUri}")`,
-            backgroundColor: toRgbString(meanColor),
+            background: `${backgroundImage} center / 100% 100% no-repeat, ${backgroundColor}`,
+            backgroundImage,
+            backgroundColor,
             metrics: { mean, quadrants },
         };
     }
 
     // ── The SSR layered fallback — a deterministic pure-CSS stack of soft radial
-    //    layers (the nuclei-glow distribution) over the field-mean base. Used only
-    //    when no `document` is available; the raster path is the rendered surface. ─
+    //    layers (the nuclei-glow distribution) over the field-mean base. Used when no
+    //    `document` is available, or when the consumer asks for gradients only
+    //    (`raster: false`, the per-surface still ground). ─
     const cellPct = 100 / grid;
     const radiusPct = cellPct * 1.4;
     const layers = samples.map((s) => {
@@ -308,12 +323,15 @@ export function auroraFallbackGround(
         const [r, g, b] = s.color;
         const center = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0.7)`;
         const edge = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0)`;
-        return `radial-gradient(circle ${radiusPct.toFixed(2)}% at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
+        return `radial-gradient(ellipse ${radiusPct.toFixed(2)}% ${radiusPct.toFixed(2)}% at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
     });
 
+    const backgroundImage = layers.join(", ");
+    const backgroundColor = toRgbString(meanColor);
     return {
-        backgroundImage: layers.join(", "),
-        backgroundColor: toRgbString(meanColor),
+        background: `${backgroundImage}, ${backgroundColor}`,
+        backgroundImage,
+        backgroundColor,
         metrics: { mean, quadrants },
     };
 }

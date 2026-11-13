@@ -38,3 +38,21 @@ direction.
 
 Everything here is noninteractive; at rest it reports its state and runs no idle
 animation. Wrap it in a real named control when the owner needs an action.
+
+## The lede: `size="2xl"`, `align`, `fit`
+
+Three additions for the one large reading a scroll item leads with. None animates;
+Metric stays static and the consumer feeds it the value it wants shown.
+
+```vue
+<Metric size="2xl" posture="stacked" align="end" fit value="743.6" unit="Gbps" label="Bandwidth" />
+```
+
+- **`size="2xl"`** sets the value at `--type-display-4` (86 px at a 1440 px viewport,
+  56 px at 390).
+- **`align`** (`start` default, `center`, `end`) seats value, unit, label and context
+  on the inline axis in the `stacked` posture. Other postures ignore it.
+- **`fit`** makes the metric an inline-size container that fills its seat; the value's
+  size is the smaller of its rung and `100cqi / (characters × 0.62)`, where the
+  characters are the displayed value's own length, so the reading stays on one line
+  and inside the box. Tabular figures throughout.

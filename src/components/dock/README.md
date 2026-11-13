@@ -41,6 +41,8 @@ the existing Reka-backed menu, select, or popover families.
 | `collapsedLabel` | string | `"Expand dock"` |
 | `backdropMode` | `live`, `static` | `live` |
 | `fitContent` | boolean | `false` |
+| `run` | `scroll`, `plain` | `scroll` |
+| `hoverIntent` | ms | `60` |
 | `backgroundCanvas` | canvas, getter, selector, or `null` | `null` |
 
 `collapse: false` never collapses. `expandOn="press"` opens only on a press or
@@ -55,6 +57,16 @@ margins, so to hold it at an edge, put it in a wrapper sized to its content (a
 `display: flex` box at the end of a row, say).
 `collapsedLabel` names the collapsed summary, e.g. "Tools for Fund balance by year". A
 dock whose collapsed face is its persistent seats (below) has no summary to name.
+`run="plain"` lays the expanded run out as a plain row instead of a snap scroller:
+`overflow: clip` on both axes, no snap and no scroll timeline, so no layer of the dock is a
+scroll container in any posture, the full layer behind a collapsed face included. Use it
+for a dock that changes form instead of scrolling (a figure dock that folds what does not
+fit into a menu); content wider than the dock is clipped, with no scrollbar.
+`hoverIntent` is the dwell before a hover opens a collapsed dock. It counts from the first
+pointer move inside the dock, so a dock that scrolls under a still pointer stays closed.
+A dock opened by hover or focus folds after the dwell linger: half the time the pointer
+or focus spent inside since it opened, clamped to 400 to 2,400 ms. Coming back within the
+wait cancels it; a press outside or Escape closes at once, through the same eased morph.
 `backdropMode="static"` avoids backdrop sampling and filtering (a `"live"` dock samples
 the painted backdrop by default).
 

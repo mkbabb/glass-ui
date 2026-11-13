@@ -18,6 +18,8 @@ const props = withDefaults(defineProps<MetricProps>(), {
     loading: false,
     posture: "inline",
     size: "md",
+    align: "start",
+    fit: false,
 });
 
 const reading = computed(() =>
@@ -45,6 +47,13 @@ const deltaReading = computed(() =>
 );
 
 const polarity = computed(() => props.polarity ?? metricPolarity(props.delta));
+
+// THE FIT (U/ST G-01). The value's character count is the one fact CSS cannot read, so
+// it rides a custom property and the size law stays in the sheet:
+// min(rung, 100cqi / (characters × 0.62)).
+const fitStyle = computed(() =>
+    props.fit ? { "--metric-chars": String(Math.max(1, [...reading.value.display].length)) } : undefined,
+);
 </script>
 
 <template>
@@ -54,6 +63,9 @@ const polarity = computed(() => props.polarity ?? metricPolarity(props.delta));
         :data-loading="reading.loading || undefined"
         :data-posture="posture"
         :data-size="size"
+        :data-align="posture === 'stacked' && align !== 'start' ? align : undefined"
+        :data-fit="fit ? '' : undefined"
+        :style="fitStyle"
         :aria-busy="reading.loading || undefined"
     >
         <span v-if="$slots.label || label" class="metric__label">

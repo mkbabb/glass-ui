@@ -307,19 +307,25 @@ export function useDockExpandedSize(
         if (resting && expanded) recordRest(root);
     }
 
+    /* AN UNCHANGED ENDPOINT IS NOT WRITTEN (U/ST G-08, PERF fix 5). A capture runs on
+       every content change in either pane (a section label as the page scrolls), and
+       most of them measure the same box: re-setting the same value was a style write
+       on the dock root per change, with nothing moving. */
+    function put(root: HTMLElement, name: string, value: string): void {
+        if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
+    }
+
     function writeEndpoints(root: HTMLElement, expandedBox: DockAxes): void {
         if (collapsedPx !== null && collapsedPx > 0) {
-            root.style.setProperty("--dock-collapsed-px", `${collapsedPx}px`);
+            put(root, "--dock-collapsed-px", `${collapsedPx}px`);
         }
         if (collapsedCross !== null && collapsedCross > 0) {
-            root.style.setProperty("--dock-collapsed-cross-px", `${collapsedCross}px`);
+            put(root, "--dock-collapsed-cross-px", `${collapsedCross}px`);
         }
-        root.style.setProperty(
-            "--dock-expanded-px",
-            `${Math.max(expandedBox.main, collapsedPx ?? 0)}px`,
-        );
+        put(root, "--dock-expanded-px", `${Math.max(expandedBox.main, collapsedPx ?? 0)}px`);
         if (expandedBox.cross > 0) {
-            root.style.setProperty(
+            put(
+                root,
                 "--dock-expanded-cross-px",
                 `${Math.max(expandedBox.cross, collapsedCross ?? 0)}px`,
             );

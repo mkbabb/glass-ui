@@ -591,6 +591,39 @@
         }
     }
 
+    /* ── THE PLAIN RUN (U/ST G-02, folds DM-18) ─────────────────────────────────
+       `run="plain"` (GlassDock) is for a dock that changes FORM instead of scrolling:
+       a figure dock folds what does not fit into its own menu, so its run is a plain
+       row. Every collapsed plate dock used to carry a hidden overflowing scroller (the
+       full layer behind the face), and a scroller that overflows is a scroller the
+       engine may flash a bar on. Here no layer is a scroll container in any posture:
+       `overflow: clip` on both axes (a clip, unlike `hidden`, makes no scroll box), no
+       snap, no scroll timeline, and the pan goes to the page. The ring reserve
+       still holds: `overflow-clip-margin` lets the focus ring paint past the clip edge,
+       which a scroll port could never do. Placed after both orientation rules, and
+       raised one class, so it wins each of them and the cap rows below. */
+    .glass-dock[data-run="plain"] .dock-run.dock-run,
+    .glass-dock.vertical[data-run="plain"] .dock-run.dock-run {
+        overflow: clip;
+        overflow-clip-margin: var(--dock-ring-reserve);
+        scroll-snap-type: none;
+        scroll-padding: 0;
+        scroll-timeline: none;
+        /* Nothing here pans, so the page keeps the gesture; `manipulation` also drops
+           the double-tap wait on a seat. */
+        touch-action: manipulation;
+        overscroll-behavior: auto;
+    }
+
+    .glass-dock[data-run="plain"] .dock-run.dock-run > * {
+        scroll-snap-align: none;
+    }
+
+    /* No scroll timeline, so no cut cap: the plate keeps its rest corner. */
+    .glass-dock[data-run="plain"].glass-dock:not(.collapsed):not([data-morphing]) {
+        animation: none;
+    }
+
     /* ── THE LIVE REGION ─────────────────────────────────────────────────────────
        Reach announces to this node (useDockRun). Visually hidden by the canonical
        one-pixel clip rather than `display: none` or `visibility: hidden`, both of which

@@ -3,17 +3,20 @@ import type { ComputedRef, Ref } from "vue";
 import { isTeleportedTarget } from "../../_shared/overlay/isTeleportedTarget";
 import type { DockHoldKind } from "./dockContext";
 import {
-    DOCK_COLLAPSE_DELAY_MS,
     DOCK_LONG_PRESS_MS,
     DOCK_LONG_PRESS_SLOP_PX,
     HOVER_INTENT_MS,
+    dockLinger,
 } from "../constants";
 import type { DockExpandOn } from "./useDockShellProps";
 
 export interface UseDockStateOptions {
-    /** Delay before auto-collapse after mouse leaves (ms). Defaults to
-     * `DOCK_COLLAPSE_DELAY_MS`, the one idle window every GlassDock reads. */
-    collapseDelay?: number;
+    /* ~~`collapseDelay` — the fixed wait before auto-collapse~~ — [2026-11-12 · U/ST
+       G-03] STRUCK: the wait is the dwell linger, `dockLinger(dwell)` (constants.ts),
+       measured from how long the pointer or focus spent inside. */
+    /** The hover-intent dwell (ms) before a hover opens a collapsed dock. Counted from
+     *  the first pointer move inside the dock. Defaults to `HOVER_INTENT_MS`. */
+    hoverIntent?: Ref<number> | number;
     /** Root element ref — used for contains() checks */
     rootEl: Ref<HTMLElement | null>;
     /** Disable collapse behavior and keep the dock expanded. */
@@ -66,10 +69,12 @@ export interface UseDockStateReturn {
      * answers a hand, and "a popover is open" is not one.
      */
     graspHeld: ComputedRef<boolean>;
-    /** Mouseenter handler — transitions `collapsed → hover`. */
-    onMouseEnter: () => void;
-    /** Mouseleave handler — schedules `hover → collapsed` after `collapseDelay`. */
+    /** Mouseenter handler — arms the hover intent; the first pointer move inside starts it. */
+    onMouseEnter: (e?: MouseEvent) => void;
+    /** Mouseleave handler — schedules `hover → collapsed` after the dwell linger. */
     onMouseLeave: (e?: MouseEvent) => void;
+    /** Pointermove handler — a real move inside an armed dock starts the hover intent. */
+    onPointerMove: (e: PointerEvent) => void;
     /** Focusin handler — transitions `collapsed → hover` (keyboard parity with mouse). */
     onFocusIn: () => void;
     /** Focusout handler — schedules `hover → collapsed` when focus leaves the dock. */
@@ -110,7 +115,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     // enter dwell is kept as a sweep-past guard. The stationary, state-sized hit frame
     // removes the moving-edge recheck because it never sweeps the cursor.
     const {
-        collapseDelay = DOCK_COLLAPSE_DELAY_MS,
+        hoverIntent = HOVER_INTENT_MS,
         rootEl,
         alwaysExpanded = false,
         expandOn = "hover",
@@ -120,6 +125,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         onStateChange,
     } = options;
 
+    const getHoverIntent = () =>
+        typeof hoverIntent === "number" ? hoverIntent : hoverIntent.value;
     const getAlwaysExpanded = () =>
         typeof alwaysExpanded === "boolean" ? alwaysExpanded : alwaysExpanded.value;
     /* The ONE predicate every environmental posture writer early-returns under: the
@@ -170,10 +177,43 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     let hoverIntentTimer: ReturnType<typeof setTimeout> | null = null;
 
     function clearHoverIntent() {
+        awaitingMove = false;
         if (hoverIntentTimer) {
             clearTimeout(hoverIntentTimer);
             hoverIntentTimer = null;
         }
+    }
+
+    /* THE INTENT NEEDS A MOVE (U/ST G-03). An enter alone does not start the intent: a
+       page of docks scrolling under a still pointer gets a boundary event on each dock
+       that reaches the pointer (and Chromium's synthetic move after the scroll), and none
+       of those is a reader reaching for a dock. The enter ARMS the intent and records
+       where the pointer stood; the first pointer move inside that actually moves it
+       (another screen position, or a nonzero movement) starts the dwell. A touch has no
+       hover and starts nothing here. */
+    let awaitingMove = false;
+    let entryAt: { x: number; y: number } | null = null;
+
+    /* THE DWELL (U/ST G-03). The time the pointer or focus has spent inside the dock
+       since it last folded, banked across re-entries, is what the linger reads. One
+       clock for both: overlapping pointer and focus time is counted once. */
+    const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+    let pointerInside = false;
+    let focusInside = false;
+    let insideSince = 0;
+    let dwellBank = 0;
+
+    function markInside(kind: "pointer" | "focus", inside: boolean) {
+        const was = pointerInside || focusInside;
+        if (kind === "pointer") pointerInside = inside;
+        else focusInside = inside;
+        const is = pointerInside || focusInside;
+        if (!was && is) insideSince = now();
+        else if (was && !is) dwellBank += now() - insideSince;
+    }
+
+    function dwell(): number {
+        return dwellBank + (pointerInside || focusInside ? now() - insideSince : 0);
     }
 
     /* THE PRESS HOLDS THE POSTURE (value.js O-110, ask 2). An environmental expand (a
@@ -416,6 +456,11 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (getAlwaysExpanded()) {
             state.value = "pinned";
         }
+        // A fold ends the dwell: the next opening counts from zero.
+        if (state.value === "collapsed" && prevState !== "collapsed") {
+            dwellBank = 0;
+            insideSince = now();
+        }
         if (onStateChange && prevState !== state.value) {
             onStateChange(state.value, prevState);
         }
@@ -446,9 +491,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (keepOpenCount.value > 0) return;
         clearTimer();
         collapseTimer = setTimeout(() => {
+            collapseTimer = null;
             state.value = "collapsed";
             syncDerived();
-        }, collapseDelay);
+        }, dockLinger(dwell()));
     }
 
     /* `scheduleCollapse`/`collapse` must NOT fire a synthetic
@@ -498,9 +544,34 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     // --- Mouse handlers ---
 
-    function onMouseEnter() {
+    function onMouseEnter(e?: MouseEvent) {
+        markInside("pointer", true);
         if (isQuiet() || pressOnly()) return;
+        // Re-entry cancels the linger: the dock stays as it is, at its size.
         clearTimer();
+        if (state.value === "collapsed") {
+            clearHoverIntent();
+            awaitingMove = true;
+            entryAt = e ? { x: e.screenX, y: e.screenY } : null;
+        }
+        // If pinned, no-op (stays pinned)
+    }
+
+    function onPointerMove(e: PointerEvent) {
+        if (!awaitingMove || e.pointerType === "touch") return;
+        const still =
+            !!entryAt &&
+            e.screenX === entryAt.x &&
+            e.screenY === entryAt.y &&
+            !e.movementX &&
+            !e.movementY;
+        if (still) return;
+        awaitingMove = false;
+        startHoverIntent();
+    }
+
+    function startHoverIntent() {
+        if (isQuiet() || pressOnly()) return;
         if (state.value === "collapsed") {
             // Defer collapsed→hover expansion by the intent
             // dwell. A spurious enter from the morphing edge sweeping back over a
@@ -521,12 +592,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                     state.value = "hover";
                     syncDerived();
                 }
-            }, HOVER_INTENT_MS);
+            }, getHoverIntent());
         }
-        // If pinned, no-op (stays pinned)
     }
 
     function onMouseLeave(e?: MouseEvent) {
+        markInside("pointer", false);
         if (isQuiet() || pressOnly()) return;
         // A leave cancels any pending hover-intent dwell: a
         // sweeping-edge enter immediately chased by a leave never commits the expand.
@@ -557,6 +628,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     // --- Focus handlers ---
 
     function onFocusIn() {
+        if (!focusInside) markInside("focus", true);
         if (isQuiet() || pressOnly()) return;
         clearTimer();
         if (state.value === "collapsed") {
@@ -576,6 +648,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             (!!e.relatedTarget && root.contains(e.relatedTarget as Node)) ||
             // Focus moved to a teleported element (dropdown content, select, popover)
             isTeleportedTarget(e.relatedTarget, dockId);
+        if (!stays && focusInside) markInside("focus", false);
         // A focus that leaves before its press resolves no longer asks for the expand.
         if (!stays && expandOnPressEnd === "focus") expandOnPressEnd = null;
         if (pressOnly()) {
@@ -615,18 +688,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     function release(kind: DockHoldKind = "morph") {
         if (kind === "grasp") graspCount.value = Math.max(0, graspCount.value - 1);
         keepOpenCount.value = Math.max(0, keepOpenCount.value - 1);
-        if (keepOpenCount.value === 0 && state.value === "hover") {
-            // Grace period: don't collapse immediately after a child releases
-            // (e.g., dialog dismissed via Escape). Give the user time to re-engage.
-            clearTimer();
-            collapseTimer = setTimeout(
-                () => {
-                    if (keepOpenCount.value === 0 && state.value === "hover") {
-                        scheduleCollapse();
-                    }
-                },
-                Math.min(collapseDelay, 800),
-            );
+        /* The last hold let go with the pointer already outside (a menu closed by a press
+           elsewhere, a dialog dismissed by Escape): no leave is coming to start the
+           linger, so the release starts it. With the pointer inside, the leave will.
+           ~~a fixed 800 ms grace, then the 3.6 s idle window~~ — [U/ST G-03]. */
+        if (keepOpenCount.value === 0 && state.value === "hover" && !pointerInside) {
+            scheduleCollapse();
         }
     }
 
@@ -719,6 +786,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         graspHeld,
         onMouseEnter,
         onMouseLeave,
+        onPointerMove,
         onFocusIn,
         onFocusOut,
         onClickCollapsed,

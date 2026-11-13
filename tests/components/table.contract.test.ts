@@ -27,7 +27,9 @@ describe("Table foundation contract", () => {
         const table = wrapper.get('table[data-slot="table"]');
 
         expect(container.attributes("id")).toBeUndefined();
-        expect(container.attributes("style")).toBeUndefined();
+        // The consumer's style lands on the table, never the wrapper. (The wrapper may
+        // carry FadingScroll's own edge customs where the engine has no scroll timeline.)
+        expect(container.attributes("style") ?? "").not.toContain("inline-size");
         expect(container.attributes("role")).toBeUndefined();
         expect(container.classes()).not.toContain("consumer-table");
 

@@ -85,3 +85,19 @@ export function stillEdges(
         weights: [1 / 6, 1 / 2, 5 / 6],
     };
 }
+
+/**
+ * At most `max` of `points`, sampled evenly across the list (the first and last kept),
+ * so a node cap thins a dense field without favouring one end of it (U/ST G-07). The
+ * list is returned as it is when it already fits or no cap is given.
+ */
+export function sampleEvenly<T>(points: readonly T[], max?: number): readonly T[] {
+    const n = points.length;
+    if (max === undefined || !Number.isFinite(max) || max >= n) return points;
+    const m = Math.max(0, Math.floor(max));
+    if (m === 0) return [];
+    if (m === 1) return [points[0]!];
+    const out: T[] = [];
+    for (let i = 0; i < m; i++) out.push(points[Math.round((i * (n - 1)) / (m - 1))]!);
+    return out;
+}

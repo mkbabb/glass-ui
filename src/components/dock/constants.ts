@@ -41,7 +41,9 @@ export const DOCK_CONTEXT_LABEL = "glass-ui:dock-context";
 export const DOCK_LAYER_GROUP_LABEL = "glass-ui:dock-layer-group";
 
 /** Intent dwell before a collapsed→hover expand commits. A chasing leave inside
- * this window cancels the expansion. */
+ * this window cancels the expansion. The default for GlassDock's `hoverIntent` prop; it
+ * counts from the first pointer move inside the dock (U/ST G-03), never from the enter
+ * alone. A figure dock passes 120 ms. */
 export const HOVER_INTENT_MS = 60;
 
 /** A touch or pen press held this long on a collapsed dock's persistent seat expands
@@ -52,20 +54,27 @@ export const DOCK_LONG_PRESS_MS = 500;
 export const DOCK_LONG_PRESS_SLOP_PX = 10;
 
 /**
- * The ONE idle window before an unheld, unhovered dock auto-collapses.
+ * THE DWELL LINGER (U/ST G-03, folds DM-19). An unheld, unhovered dock that a hover or a
+ * focus opened folds after `clamp(DOCK_LINGER_RATIO × dwell, DOCK_LINGER_MIN_MS,
+ * DOCK_LINGER_MAX_MS)`, where dwell is the time the pointer or focus spent inside it
+ * since it last opened. A glance past a dock lets it go at once (400 ms); a reader who
+ * worked in it for a while gets a longer grace to come back (up to 2.4 s).
  *
- * [2026-08-12 · BK #47 W1 SURFACE] `collapseDelay` was a per-dock prop; it is struck
- * and this is its single resolution point. The patient-dwell value (2500 → 3600) is a
- * forgiving hover/interaction window.
- *
- * [2026-08-24 · BK #47 W3 LATTICE] ~~`useDockState` and `useDockTouchGate` both default
- * to it, so the two owners of the same timer cannot drift apart.~~ — `useDockTouchGate`
- * is DELETED (a JS touch gate beside a native snap scroller is a second owner of one
- * gesture; `touch-action: pan-x` + mandatory snap supersede it outright). There is now
- * exactly ONE consumer, `useDockState`, so the drift this sentence guarded against is
- * not merely prevented — it has no second party left to occur between.
+ * ~~`DOCK_COLLAPSE_DELAY_MS = 3600`, the one fixed idle window~~ — [2026-11-12 · U/ST
+ * G-03] replaced: a fixed 3.6 s held a dock open the same long time after a sweep as
+ * after a minute's work, which the owner read as a dock that "instantly teleports away"
+ * or never leaves, by turns. A deliberate dismissal (a press outside, Escape) skips the
+ * wait and still closes through the eased morph.
  */
-export const DOCK_COLLAPSE_DELAY_MS = 3600;
+const DOCK_LINGER_RATIO = 0.5;
+const DOCK_LINGER_MIN_MS = 400;
+export const DOCK_LINGER_MAX_MS = 2400;
+
+/** The linger for a dwell of `dwellMs`. */
+export function dockLinger(dwellMs: number): number {
+    const raw = DOCK_LINGER_RATIO * Math.max(0, dwellMs);
+    return Math.min(DOCK_LINGER_MAX_MS, Math.max(DOCK_LINGER_MIN_MS, raw));
+}
 
 /* Morph-settle window for the click-integrity guard
  * (`useDockClickIntegrity`). After the dock flips collapsed→expanded (a tap or a

@@ -80,6 +80,28 @@
             transparent 100%
         );
     }
+    /* BOTH axes (U/ST G-05): the two ramps intersect, so each edge feathers only
+       while its own axis has content past it. The inline edges ride the base pair,
+       the block edges their own pair. */
+    .fading-scroll--both {
+        overflow: auto;
+        mask-image:
+            linear-gradient(
+                to right,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(
+                to bottom,
+                transparent 0,
+                black var(--fade-block-start),
+                black calc(100% - var(--fade-block-end)),
+                transparent 100%
+            );
+        mask-composite: intersect;
+    }
 
     /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
        timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
@@ -132,6 +154,59 @@
                 gl-fade-end-out linear both;
             animation-timeline: scroll(self inline), scroll(self inline);
             animation-range:
+                0 var(--fade-scroll-width),
+                calc(100% - var(--fade-scroll-width)) 100%;
+        }
+        @keyframes gl-fade-block-start-in {
+            from {
+                --fade-block-start: 0px;
+            }
+            to {
+                --fade-block-start: var(--fade-scroll-width);
+            }
+        }
+        @keyframes gl-fade-block-end-out {
+            from {
+                --fade-block-end: var(--fade-scroll-width);
+            }
+            to {
+                --fade-block-end: 0px;
+            }
+        }
+        /* both axes — four arms, inline then block. An axis with nothing to scroll has
+           an inactive timeline and its pair stays at the sharp 0px. */
+        .fading-scroll--both[data-fade-start] {
+            animation:
+                gl-fade-start-in linear both,
+                gl-fade-block-start-in linear both;
+            animation-timeline: scroll(self inline), scroll(self block);
+            animation-range:
+                0 var(--fade-scroll-width),
+                0 var(--fade-scroll-width);
+        }
+        .fading-scroll--both[data-fade-end] {
+            animation:
+                gl-fade-end-out linear both,
+                gl-fade-block-end-out linear both;
+            animation-timeline: scroll(self inline), scroll(self block);
+            animation-range:
+                calc(100% - var(--fade-scroll-width)) 100%,
+                calc(100% - var(--fade-scroll-width)) 100%;
+        }
+        .fading-scroll--both[data-fade-start][data-fade-end] {
+            animation:
+                gl-fade-start-in linear both,
+                gl-fade-end-out linear both,
+                gl-fade-block-start-in linear both,
+                gl-fade-block-end-out linear both;
+            animation-timeline:
+                scroll(self inline),
+                scroll(self inline),
+                scroll(self block),
+                scroll(self block);
+            animation-range:
+                0 var(--fade-scroll-width),
+                calc(100% - var(--fade-scroll-width)) 100%,
                 0 var(--fade-scroll-width),
                 calc(100% - var(--fade-scroll-width)) 100%;
         }

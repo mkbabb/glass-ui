@@ -46,6 +46,18 @@
     inherits: false;
     initial-value: 0px;
 }
+/* The BLOCK pair of a two-axis port (`<FadingScroll axis="both">`, U/ST G-05): the
+   inline edges keep `--fade-start`/`--fade-end`, the block edges read these. */
+@property --fade-block-start {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fade-block-end {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+}
 
 @layer components {
     /* ── Section description ──────────────────────────────

@@ -11,39 +11,56 @@
         flex-direction: column;
         /* The world scrim: background-only, dim without blur. See the template comment
          * on the root — the scrim is the one surface with no rung on the glass ladder,
-         * and a blurred ancestor is fatal to a live stage inside the panel. */
-        background: var(--overlay-scrim);
+         * and a blurred ancestor is fatal to a live stage inside the panel. It paints
+         * on its own layer (`::before`) so it can fade while the panel travels: 200 ms
+         * in, 150 ms out, ease-out, opacity only (U/ST G-04). */
+        background: none;
         backdrop-filter: none;
     }
-}
 
-/* THE BIRTH. The expanded panel grows out of the rect it was promoted from: scale
- * 0.78 → 1 on `--spring-dock`, transform and opacity ONLY, never an animated box.
- *
- * One clause of that register is NOT satisfied here and the deviation is stated
- * rather than papered: "the origin is never hidden". The panel is TELEPORTED — one
- * mount, moved — which is what lets a live GPU stage survive the promotion instead
- * of being torn down and rebuilt behind a second canvas. A subtree that moves cannot
- * also stay, and the alternative (duplicate the stage for the length of the flight)
- * trades a correct pixel for a wasted context. The scrim covers the origin rect on
- * the same frame, so nothing is seen to vanish. */
-@keyframes expandable-container-birth {
-    from {
+    .expandable-container[data-state="expanded"]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--overlay-scrim);
         opacity: 0;
-        scale: 0.78;
+        pointer-events: none;
+        transition: opacity 150ms var(--ease-out);
     }
-    to {
+
+    .expandable-container[data-phase="opening"]::before,
+    .expandable-container[data-phase="open"]::before {
         opacity: 1;
-        scale: 1;
+        transition-duration: 200ms;
+        @starting-style {
+            opacity: 0;
+        }
+    }
+
+    /* A floating panel: the inset rides the root's padding, so the panel's final
+     * rectangle is the viewport less the inset. */
+    .expandable-container[data-state="expanded"][data-inset] {
+        padding: var(--expandable-inset);
+    }
+
+    /* THE TRAVEL rides the panel's `transform` from its top-left corner (the JS
+     * writes translate + scale per frame, ExpandableContainer.vue). It sits over the
+     * scrim. Full bleed pads by the safe-area insets so nothing lands under a notch
+     * or the home indicator. */
+    .expandable-container[data-state="expanded"] > [data-part="panel"] {
+        position: relative;
+        box-sizing: border-box;
+        transform-origin: 0 0;
+    }
+
+    .expandable-container[data-state="expanded"]:not([data-inset]) > [data-part="panel"] {
+        padding:
+            env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+            env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     }
 }
 
 @layer components {
-    .expandable-container[data-state="expanded"] > [data-part="panel"] {
-        animation: expandable-container-birth var(--spring-dock-duration)
-            var(--spring-dock) both;
-    }
-
     .expandable-container__chrome {
         display: contents;
     }
@@ -107,20 +124,7 @@
             transition: none;
         }
 
-        /* The spatial leg drops; the arrival still reads. A 0.12s opacity swap is the
-         * house's reduced rung — not `animation: none`, which would have the room appear
-         * with no event at all. */
-        .expandable-container[data-state="expanded"] > [data-part="panel"] {
-            animation: expandable-container-arrive 0.12s linear both;
-        }
-    }
-}
-
-@keyframes expandable-container-arrive {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
+        /* The travel drops (the JS fades the panel 120 ms each way instead); the
+         * scrim keeps its opacity fade, which is not motion. */
     }
 }

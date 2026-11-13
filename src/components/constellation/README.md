@@ -576,6 +576,10 @@ response, and it is decorative (`aria-hidden`).
   `currentColor`). The consumer dims them to texture.
 - `fit` is `meet` (the whole field in the box) or `slice` (the box filled, centred, and
   cropped).
+- `maxNodes` caps the points drawn: given more, the field samples them evenly
+  (`sampleEvenly`, first and last kept). A per-card ground of a map's own places uses
+  160. The paint stays one svg and four paths; the cap bounds the edge scan.
+- It holds no animation and no filter, so a page of grounds adds no frame work.
 
 It draws places and proximity only. It is not a data-graph renderer: there are no
 labels, no weights from data, no layout and no hover.

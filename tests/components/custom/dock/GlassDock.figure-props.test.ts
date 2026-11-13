@@ -11,7 +11,7 @@ import { h, nextTick } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
 import DockControl from "@glass/components/dock/DockControl.vue";
-import { DOCK_COLLAPSE_DELAY_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
+import { DOCK_LINGER_MAX_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
 
 const wrappers: Array<{ unmount: () => void }> = [];
 
@@ -45,6 +45,8 @@ describe("GlassDock expandOn", () => {
         const w = mountDock();
         expect(isExpanded(w)).toBe(false);
         await w.trigger("mouseenter");
+        // U/ST G-03: the intent counts from the first pointer move inside.
+        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         await nextTick();
         expect(isExpanded(w)).toBe(true);
@@ -53,6 +55,7 @@ describe("GlassDock expandOn", () => {
     it("press: a hover dwell and focus inside do not open it", async () => {
         const w = mountDock({ expandOn: "press" });
         await w.trigger("mouseenter");
+        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
         vi.advanceTimersByTime(HOVER_INTENT_MS + 500);
         await nextTick();
         expect(isExpanded(w)).toBe(false);
@@ -68,7 +71,7 @@ describe("GlassDock expandOn", () => {
         expect(isExpanded(w)).toBe(true);
         expect(w.classes()).toContain("pinned");
         await w.trigger("mouseleave");
-        vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
+        vi.advanceTimersByTime(DOCK_LINGER_MAX_MS * 3);
         await nextTick();
         expect(isExpanded(w)).toBe(true);
     });

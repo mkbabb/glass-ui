@@ -68,8 +68,9 @@ export function normalizeHorizontalScrollLeft(
 }
 
 export interface UseFadingScrollOptions {
-    /** Scroll axis. `"x"` reads scrollLeft/Width; `"y"` reads scrollTop/Height. Default `"x"`. */
-    axis?: MaybeRef<"x" | "y">;
+    /** Scroll axis. `"x"` reads scrollLeft/Width; `"y"` reads scrollTop/Height; `"both"`
+     *  writes the inline pair and the block pair (`--fade-block-*`). Default `"x"`. */
+    axis?: MaybeRef<"x" | "y" | "both">;
     /** Feather the start edge once scrolled past the start. Default `true`. */
     fadeStart?: MaybeRef<boolean>;
     /** Feather the end edge while trailing overflow remains. Default `true`. */
@@ -111,20 +112,29 @@ export function useFadingScroll(
     let rafId = 0;
     let resizeStop: (() => void) | null = null;
 
-    function applyEdges(start: boolean, end: boolean): void {
+    function applyEdges(start: boolean, end: boolean, block = false): void {
         const el = unref(target);
         if (!el) return;
         // The customs read `var(--fade-scroll-width)` for a feathered edge and
         // `0px` for a sharp one — the same two endpoints the native
         // `animation-range` interpolates between.
-        el.style.setProperty("--fade-start", start ? "var(--fade-scroll-width)" : "0px");
-        el.style.setProperty("--fade-end", end ? "var(--fade-scroll-width)" : "0px");
+        const [a, b] = block ? ["--fade-block-start", "--fade-block-end"] : ["--fade-start", "--fade-end"];
+        el.style.setProperty(a, start ? "var(--fade-scroll-width)" : "0px");
+        el.style.setProperty(b, end ? "var(--fade-scroll-width)" : "0px");
     }
 
     function measure(): void {
+        if (unref(axis) === "both") {
+            measureAxis(true);
+            measureAxis(false, true);
+            return;
+        }
+        measureAxis(unref(axis) === "x");
+    }
+
+    function measureAxis(horizontal: boolean, block = false): void {
         const el = unref(target);
         if (!el) return;
-        const horizontal = unref(axis) === "x";
         const max =
             horizontal
                 ? el.scrollWidth - el.clientWidth
@@ -138,7 +148,13 @@ export function useFadingScroll(
             : Math.min(max, Math.max(0, el.scrollTop));
         const atStart = pos <= SNAP_TOLERANCE;
         const atEnd = pos >= max - SNAP_TOLERANCE;
-        applyEdges(unref(fadeStart) && !atStart, unref(fadeEnd) && !atEnd);
+        // An axis with nothing to scroll is sharp at both ends.
+        const scrolls = max > 0;
+        applyEdges(
+            unref(fadeStart) && scrolls && !atStart,
+            unref(fadeEnd) && scrolls && !atEnd,
+            block,
+        );
     }
 
     // rAF-coalesce the scroll handler — a single in-flight frame per burst. This

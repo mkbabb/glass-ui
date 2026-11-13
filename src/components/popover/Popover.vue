@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import {
     HoverCardRoot as RekaHoverCardRoot,
     PopoverRoot as RekaPopoverRoot,
@@ -73,7 +73,13 @@ watch(
 );
 const resolvedOpen = computed(() => props.open ?? localOpen.value);
 
+/* An open that arrives inside the window `suppressOpen` set is one Escape already
+   answered (popoverContext.ts); it is dropped, so the controlled root stays closed. */
+let suppressOpenUntil = 0;
+const clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+
 function updateOpen(next: boolean): void {
+    if (next && clock() < suppressOpenUntil) return;
     if (props.open === undefined) localOpen.value = next;
     emit("update:open", next);
 }
@@ -84,7 +90,15 @@ const isCoarsePointer =
     window.matchMedia("(pointer: coarse)").matches;
 const usesHoverRoot = computed(() => props.trigger === "hover" && !isCoarsePointer);
 
-providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
+providePopoverUnion({
+    usesHoverRoot,
+    modal: computed(() => props.modal),
+    note: computed(() => props.trigger === "hover"),
+    noteId: `note-${useId()}`,
+    suppressOpen: () => {
+        suppressOpenUntil = clock() + props.openDelay + 50;
+    },
+});
 
 /* THE KEEP-OPEN TOKEN IS THE CONTRACT'S, not this component's. What stood here
    was the fourth hand-rolled copy of the same six lines — a local `isHeld`, a

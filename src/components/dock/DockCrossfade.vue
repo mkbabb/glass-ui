@@ -27,6 +27,30 @@ import {
  * DIRECTLY: a no-selection face-swap does NOT route through a selection engine (the
  * roving machine + indicator + selection model are all inert in that mode; don't
  * abstract them over a case that never selects).
+ *
+ * THE FIGURE-DOCK PRESET (11.2.0 input; U/ST G-09, folds DM-20 — no behaviour on this
+ * line). Atlas builds `FigureDock` from GlassDock (`run="plain"`, `hoverIntent` 120),
+ * DockControl, DockTrigger, DockSeparator and this crossfade, and deletes its own state
+ * logic when glass ships the preset. The input, from atlas's GLASS-NOTE.md §"What we
+ * think belongs in glass" item 1:
+ *   - States: REST (one chip per dial showing its current choice, the period chip, a
+ *     separator, Table, Enlarge, More only when something is behind it, with a dot when
+ *     an option is off its default; 52 px tall, 44 px seats, capsule corner), OPEN
+ *     (entered by hover intent or focus; each seat the pointer or focus reaches unfolds
+ *     into its control and stays unfolded until the dock folds; all groups fold
+ *     together after the dwell linger) and PINNED (a press or tap on a chip or More, or
+ *     Enter/Space; left by a press outside, Escape, Done or a second press on More; an
+ *     open popover or select holds it).
+ *   - Fit: measured against the dock's container, never a viewport breakpoint. Rest
+ *     priority More, Enlarge, period, dials in order, Table; a seat that does not fit
+ *     lives in More; an opening group past the container makes rest seats yield in
+ *     reverse priority; a control wider than the container grows the dock DOWN, one
+ *     52 px row per group (a name over a full-width strip).
+ *   - Travel: width and height on one scalar on the dock spring (0.3, 0.88) from the
+ *     anchored corner, continuing from live size and velocity; faces swap here on that
+ *     scalar. The dock is out of flow: it grows over its row, no neighbour re-measures.
+ *   - Rule: nothing already on screen moves under the pointer. Hover opens with a
+ *     120 ms intent and folds by the dwell linger; a press pins.
  */
 
 const props = withDefaults(
