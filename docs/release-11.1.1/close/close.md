@@ -473,11 +473,13 @@ How it ran:
 
 ### Merges and commits
 
-1. `14506233e`, `37fa9ecbb`, `871be44bc`, `118e24778`: master `476d8fefc`, `2186523b7`,
-   `fe281d921` and `62e8f81bd` merged, each under `docs/` only, none touching release.yml's
-   eight docs files. `git diff master -- .github scripts/dist-tag.mjs` is empty.
+1. `14506233e`, `37fa9ecbb`, `871be44bc`, `118e24778`, `efc5d7c82`: master `476d8fefc`,
+   `2186523b7`, `fe281d921`, `62e8f81bd` and `39d135a5a` merged, each under `docs/` only, none
+   touching release.yml's eight docs files. The last came after the reads; it places atlas's
+   phone rows (O-440) in the 11.1.2 scope file and adds nothing to this release's.
+   `git diff master -- .github scripts/dist-tag.mjs` is empty.
 2. `f4a6ccaca`: the CHANGELOG cut date, 2026-11-28.
-3. `db453903c`, `e12ad9f02`, `f60c3c6ea` and this record's commit: the seats' records.
+3. `db453903c`, `e12ad9f02`, `f60c3c6ea`, `820c37400` and this note: the seats' records.
 
 Outside `docs/`, the tip differs from `b9b96cb76`, the tree the second close read, only in the
 CHANGELOG's date line.
