@@ -1,26 +1,56 @@
 diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
-index c513026..086fa75 100644
+index c513026..93d8139 100644
 --- a/src/components/configurator/ConfiguratorLayer.vue
 +++ b/src/components/configurator/ConfiguratorLayer.vue
-@@ -180,8 +180,10 @@ const showActions = computed(
+@@ -19,7 +19,7 @@ import { cn } from "../_shared/class-names";
+  * Recursion-free reveal
+  *
+  * The reveal is the canonical CSS-only animated-reveal pattern
+- * (`grid-template-rows: 0fr ↔ 1fr` with `transition-[grid-template-rows]`)
++ * (`grid-template-rows: 0fr ↔ 1fr`, transitioned by the scoped rule below)
+  * which requires no JS watchers and produces no reactive graph. A
+  * JS-watcher collapsible (a reka-ui `<Collapsible>` + `<CollapsibleContent>`
+  * height transition) is deliberately NOT used: under Lighthouse's strict cold-
+@@ -102,7 +102,7 @@ const showActions = computed(
+          CARD, not a flush-square hairline block. The `border` (all-side) width is
+          ~~Tailwind~~ [2026-09-22 · BK register wave 10-1 — the sheet's
+          `.configurator-layer` rule's own]; the concentric `border-radius` (max(floor, ctx − inset)) + the
+-         `overflow: hidden` clip + the section tint + the CARD border-color come from
++         section tint + the CARD border-color come from
+          the scoped `.configurator-layer` rule in configurator.css, which reads the
+          Law-1 relay off the parent ctx (the <Configurator> root site #1 / the gear
+          Sheet site #3). The section carries a per-section radius, not a flush
+@@ -179,11 +179,19 @@ const showActions = computed(
+         </div>
          <!--
              CSS-only animated reveal: the outer grid morphs its single row
-             from `0fr` to `1fr` with `transition-[grid-template-rows]`; the
+-            from `0fr` to `1fr` with `transition-[grid-template-rows]`; the
 -            inner wrapper sets `overflow: hidden` and `min-h-0` so the inner
 -            body collapses cleanly. No Vue watchers; no DOM-measurement
-+            inner wrapper is `min-h-0` and clips its block axis only
-+            (`overflow-y: clip`), so the body collapses cleanly, and a row
-+            wider than the layer shows past it instead of being cut off at
-+            the layer's edge. No Vue watchers; no DOM-measurement
-             race. Matches the reka-ui `data-state` vocabulary so existing
-             consumer CSS (chevron rotate, etc.) keeps working.
+-            race. Matches the reka-ui `data-state` vocabulary so existing
+-            consumer CSS (chevron rotate, etc.) keeps working.
++            from `0fr` to `1fr` (transitioned by the scoped rule at the foot
++            of this file); the inner wrapper is `min-h-0` and clips its
++            block axis only (`overflow-y: clip`), so the body collapses
++            cleanly. With its inline axis visible the wrapper is no scroll
++            container, so its minimum width would be its content's
++            min-content, and the grid's `auto` column would floor there;
++            `min-w-0` keeps that minimum at 0. The body lays out at the
++            layer's width, so a row that shrinks (a truncated label, a tab
++            strip that pans its tabs) fits the layer, and a row that cannot
++            shrink to it shows past its edge instead of being cut off. No
++            Vue watchers; no DOM-measurement race. Matches the reka-ui
++            `data-state` vocabulary so existing consumer CSS (chevron
++            rotate, etc.) keeps working.
          -->
-@@ -195,7 +197,7 @@ const showActions = computed(
+         <!-- inert pulls the collapsed subtree from tab order + a11y tree—the aria-hidden-focus closure -->
+         <div
+@@ -195,7 +203,7 @@ const showActions = computed(
              class="configurator-layer-region grid motion-reduce:transition-none"
              :style="{ gridTemplateRows: open ? '1fr' : '0fr' }"
          >
 -            <div class="min-h-0 overflow-hidden">
-+            <div class="min-h-0 overflow-y-clip">
++            <div class="min-h-0 min-w-0 overflow-y-clip">
                  <!-- The inter-row divider reads the
                       dark-adaptive --configurator-divider token (off the inline
                       `border-border/30` alpha). The `border-t`/`pt-2` arbitrary
@@ -177,7 +207,7 @@ index dc0fff7..128739e 100644
      }
  
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 24f3859..9a079d2 100644
+index 24f3859..a3c9781 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
 @@ -91,6 +91,9 @@
@@ -190,7 +220,7 @@ index 24f3859..9a079d2 100644
      }
  
      /* THE LIVE-BEHIND LAYER CONTRACT. `<Dialog :modal="false">` is reka's own non-modal arm
-@@ -112,6 +115,19 @@
+@@ -112,6 +115,20 @@
          touch-action: none;
      }
  
@@ -202,7 +232,8 @@ index 24f3859..9a079d2 100644
 +       still reads the header's `none`; a strip that scrolls keeps its sideways pan and
 +       passes no vertical swipe on. In a top or bottom sheet the vertical drag stays
 +       the sheet's; in a side sheet the strip's pan takes the drag's axis, and the
-+       sheet drags from the grip or from the header beside the strip. */
++       sheet drags from the grip or from the header beside the strip. A box in the
++       header that scrolls vertically (a list, a textarea) does not scroll by touch. */
 +    :where([data-slot="sheet-content"][data-detents] [data-slot="dialog-header"] *) {
 +        touch-action: pan-x;
 +    }
@@ -210,7 +241,7 @@ index 24f3859..9a079d2 100644
      :where([data-slot="sheet-content"][data-dragging]) {
          cursor: grabbing;
          user-select: none;
-@@ -122,6 +138,11 @@
+@@ -122,6 +139,11 @@
       * graded sampler with the scrollport. */
      :where([data-slot="sheet-content"] > [data-slot="sheet-content-region"]) {
          display: grid;
@@ -222,7 +253,7 @@ index 24f3859..9a079d2 100644
          align-content: start;
          gap: var(--space-body);
      }
-@@ -535,8 +556,9 @@
+@@ -535,8 +557,9 @@
       * the engine still requests the close. Below the floor the box stops shrinking, so the
       * plate slides by the difference instead: what shows of it is always the rung's share of
       * the viewport, and at 0 it is wholly past the edge when it unmounts, on every route
@@ -388,7 +419,7 @@ index 0000000..06873a0
 +    return overflow;
 +}
 diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
-index 6736361..cea0fcc 100644
+index 6736361..92bfffb 100644
 --- a/src/components/tabs/styles/segmented.css
 +++ b/src/components/tabs/styles/segmented.css
 @@ -71,6 +71,51 @@
@@ -418,15 +449,15 @@ index 6736361..cea0fcc 100644
 +    /* A STRIP WHOSE TABS RUN PAST IT PANS THEM, as the dock run does, and only then
 +       (`data-overflow`, `useStripOverflow`). Every tab keeps its whole label, the strip
 +       keeps its selected tab in view (`useStripOverflow`: there from the first frame,
-+       and gliding there when the choice changes or the strip's width does), and the
-+       indicator measures through the scroll (`useSelectionIndicator`). A strip whose
-+       tabs fit is no scroller: a scroll container ends the `touch-action` its
-+       ancestors set, so a strip that scrolled with nothing to scroll let a vertical
-+       swipe through a `touch-action: none` box and cancelled a detented Sheet's drag
-+       from a tab. A scroller clips at its padding box. The pill's trim holds a focused tab's ring,
-+       and the scroll padding keeps that trim beside a tab scrolled into view; the
-+       underline material has no trim, so its tab draws the ring inside itself
-+       (below). */
++       and gliding there when the choice changes or the strip or one of its tabs
++       resizes), and the indicator measures through the scroll
++       (`useSelectionIndicator`). A strip whose tabs fit is no scroller: a scroll
++       container ends the `touch-action` its ancestors set, so a strip that scrolled
++       with nothing to scroll let a vertical swipe through a `touch-action: none` box
++       and cancelled a detented Sheet's drag from a tab. A scroller clips at its
++       padding box. The pill's trim holds a focused tab's ring, and the scroll padding
++       keeps that trim beside a tab scrolled into view; the underline material has no
++       trim, so its tab draws the ring inside itself (below). */
 +    .segmented-tabs[data-overflow] {
 +        overflow-x: auto;
 +        overscroll-behavior-x: contain;

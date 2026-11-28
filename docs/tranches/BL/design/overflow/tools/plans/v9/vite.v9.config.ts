@@ -1,0 +1,16 @@
+import { resolve } from "node:path";
+import { mergeConfig } from "vite";
+import demo from "./demo/vite.demo-dist.config";
+
+export default mergeConfig(demo, {
+    build: {
+        rollupOptions: {
+            input: {
+                main: resolve(__dirname, "index.html"),
+                sci: resolve(__dirname, "sci.html"),
+                sci4: resolve(__dirname, "sci4.html"),
+                sci9: resolve(__dirname, "sci9.html"),
+            },
+        },
+    },
+});

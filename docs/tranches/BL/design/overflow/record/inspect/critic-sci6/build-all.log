@@ -1,0 +1,21 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1795820978 slope=23.1/s inuse=326334 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+built dist-base
+built dist-v8
+built dist-v9
+built dist-v10
+ 15 files changed, 222 insertions(+), 34 deletions(-)
+dist-base: min-h-0 min-w-0 overflow-hidden min-h-0 overflow-hidden 
+dist-v8: min-h-0 min-w-0 overflow-hidden min-h-0 overflow-y-clip 
+dist-v9: min-h-0 min-w-0 overflow-hidden min-h-0 min-w-0 overflow-y-clip 
+dist-v10: min-h-0 min-w-0 overflow-hidden min-h-0 min-w-0 overflow-y-clip 
+== dist-v9 dist-v10
+assets/ConfiguratorLayer-H.js: 2691 → 2691 bytes
+  - "void 0,!0)],10,O)])],12,E)],10,y))}}),[[`__scopeId`,`data-v-fe623d10`]]);export{k as t};"
+  + "void 0,!0)],10,O)])],12,E)],10,y))}}),[[`__scopeId`,`data-v-c8c3a99b`]]);export{k as t};"
+assets/ConfiguratorLayer-H.css: 6107 → 6107 bytes
+  - "tor-shell{block-size:100%}.configurator-layer-region[data-v-fe623d10]{transition:grid-template-rows var(--spring-dock-duration) var(--spring-dock)}@media (prefers-reduced-motion:reduce){.configurator-layer-region[data-v-fe623d10]{transition:none}}}"
+  + "tor-shell{block-size:100%}.configurator-layer-region[data-v-c8c3a99b]{transition:grid-template-rows var(--spring-dock-duration) var(--spring-dock)}@media (prefers-reduced-motion:reduce){.configurator-layer-region[data-v-c8c3a99b]{transition:none}}}"
+assets/demo-H.css: 316352 → 316120 bytes
+  - "tw-duration,var(--default-transition-duration))}.transition-\\[grid-template-rows\\]{transition-property:grid-template-rows;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-pr"
+  + "tw-duration,var(--default-transition-duration))}.transition-colors{transition-pr"
+3 files differ
