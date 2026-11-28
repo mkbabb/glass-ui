@@ -4,7 +4,8 @@ Run by claude-opus-5-5 on `release/11.1.1` in `.claude/worktrees/release-11.1.1`
 following the 11.1.0 close's method (`docs/release-11.1.0/close.md`). Every orchestrator note in
 this folder was read first (fourteen). Nothing was tagged, pushed or published.
 
-The second close (2026-11-24) is recorded at the end of this file, under "The second close".
+The second close (2026-11-24) is recorded at the end of this file, under "The second close", and
+the third (2026-11-24 to 2026-11-28) after it, under "The third close".
 
 **Verdict: not ready to tag.** The master merge the close begins with brings two failures into
 `scripts/release.sh`'s own gates, and `release.sh` stops at the first (it runs under `set -e`):
@@ -428,3 +429,203 @@ close finishes on a later day, the date moves to that day.
    read it on `ca61ce5b6`, the same bytes outside the CHANGELOG. It found five failures under a
    load of 16 to 140, and each read GREEN again at a lower load.
 3. Then the tag, from the commit that records them.
+
+## The third close (2026-11-24 to 2026-11-28)
+
+Run by claude-opus-5-5 in five seats, the fifth to the ninth, from 2026-11-24 19:09 to
+2026-11-28, after the second close's record. Every orchestrator note in this folder was read
+first (fifteen). Records in `second/`, beside the second close's: `run.log` (each seat's own
+lines), `scripts/` (`queue9.sh`, `queue11.sh`, `group.sh`, `lidwait.sh`, `mkres.py`,
+`jobs/res-co.sh`, `jobs/res-ex.sh`), `suite/` (`queue.txt`, `runs.txt`, every chunk's log and
+report, `resolve/co-*`), `exits/` (the gate's sixteen parts and the re-read), `lists/co-res*`,
+`lists/ex-rowa-cp`, `gates-archive-third/`. Nothing was tagged, pushed or published.
+
+**Verdict: ready to tag.** Every part the second close left owed is read, with the machine awake.
+Coarse-touch is read whole: of its 118 branch-only titles, 110 give master's tip's first error
+and 8 fail the same way on v11.1.0's source. `release.sh`'s exits gate is read in its sixteen
+parts: fifteen pass, and one cell in Chromium 390 failed once under load. Read alone nine times
+it passed eight (below). The release.yml battery and the pixel floors are green on an archive of
+the final tip. No row id is in `src`. The cut date is 2026-11-28.
+
+How it ran:
+
+- **Awake reads only.** The second close's coarse-touch runs were void because the Mac slept
+  with its lid closed. Here every timing read waited for the lid to read open
+  (`AppleClamshellState`) and read `kern.sleeptime` before and after. A step whose sleep time
+  moved would have been kept as `*-asleep-void` and run again; none moved. `co-rel` and
+  `co-part-aa` ran on 11-24 between the lid's wake at 22:08:15 and the next clamshell sleep at
+  22:40:36 (pmset). Every later read began after `kern.sleeptime`'s last change, 2026-11-27
+  17:57:07, and it has not changed since. No power hold or caffeinate was used, and the battery
+  gated nothing.
+- **Grouped guarded calls.** From 2026-11-27 21:19 the reads ran in groups (`queue11.sh`), each
+  group one guarded call whose steps run in order (`group.sh`), so a step does not queue again
+  behind other sessions' runs. WebKit groups ran under `--exclusive webkit`. One heavy run of
+  this seat at a time; the guard warned of the zone on every call and refused nothing.
+- **Seat ends.** The fifth and seventh seats ended (a session end, then the weekly usage limit)
+  while the queue waited for the lid, with nothing started. The sixth ended after `co-rel` and
+  `co-part-aa` had finished. The eighth seat's last group was cut by the weekly limit during the
+  red-tree re-read (`suite/resolve/co-red-a-seatend-cut.log`, 9 of 24 tests read, all failed);
+  the ninth ran it again whole. Nothing had to be voided.
+- **The WebKit lock.** The ninth seat's WebKit group waited for it behind other sessions' WebKit
+  runs: stopped by PID once after 1 minute, to read the Chromium cell first, then 33 minutes
+  (12:31 to 13:04). No wait passed 60 minutes.
+- Ports 5351 to 5356, each run on its own server. 1-minute load 6 to 109 (other sessions).
+
+### Merges and commits
+
+1. `14506233e`, `37fa9ecbb`, `871be44bc`, `118e24778`: master `476d8fefc`, `2186523b7`,
+   `fe281d921` and `62e8f81bd` merged, each under `docs/` only, none touching release.yml's
+   eight docs files. `git diff master -- .github scripts/dist-tag.mjs` is empty.
+2. `f4a6ccaca`: the CHANGELOG cut date, 2026-11-28.
+3. `db453903c`, `e12ad9f02`, `f60c3c6ea` and this record's commit: the seats' records.
+
+Outside `docs/`, the tip differs from `b9b96cb76`, the tree the second close read, only in the
+CHANGELOG's date line.
+
+### The trees
+
+The head tree (`.cache/close-full/head/tree`, a full `git archive` of `b9b96cb76`) was checked
+against the tip before the ninth seat's runs: 0 files differ outside `docs/`. The red tree's
+`src` equals v11.1.0's (0 files differ); elsewhere it differs from the tip only in the CHANGELOG
+heading ("unreleased"; it was built from `b124a311a`). The visual suite reads no CHANGELOG.
+
+### Coarse-touch
+
+The release specs and the twelve chunks on the head tree, each with the machine awake:
+
+| part | read | passed | failed | skipped | branch-only | master's tip's error | run on both trees |
+|---|---|---|---|---|---|---|---|
+| `co-rel` | 11-24 22:08 | 162 | 0 | 17 | 0 | | |
+| `co-part-aa` | 11-24 22:25 | 35 | 18 | 0 | 4 | 4 | 0 |
+| `co-part-ab` | 11-27 18:11 | 50 | 72 | 11 | 12 | 12 | 0 |
+| `co-part-ac` | 11-27 18:30 | 6 | 22 | 0 | 8 | 7 | 1 |
+| `co-part-ad` | 11-27 18:40 | 54 | 36 | 0 | 3 | 3 | 0 |
+| `co-part-ae` | 11-27 18:52 | 28 | 36 | 0 | 14 | 14 | 0 |
+| `co-part-af` | 11-27 19:09 | 12 | 39 | 1 | 11 | 6 | 5 |
+| `co-part-ag` | 11-27 19:25 | 21 | 52 | 0 | 20 | 19 | 1 |
+| `co-part-ah` | 11-27 19:30 | 51 | 42 | 5 | 11 | 11 | 0 |
+| `co-part-ai` | 11-27 19:50 | 64 | 26 | 8 | 11 | 11 | 0 |
+| `co-part-aj` | 11-27 20:17 | 177 | 32 | 7 | 5 | 5 | 0 |
+| `co-part-ak` | 11-27 21:09 | 36 | 36 | 9 | 11 | 11 | 0 |
+| `co-part-al` | 11-27 21:22 | 40 | 22 | 12 | 8 | 7 | 1 |
+| **12 chunks** | | **574** | **433** | **53** | **118** | **110** | **8** |
+
+- **Against 11.1.0's set.** The 11.1.0 close's coarse-touch failing set, less the spec files
+  master deleted, has 418 titles. 315 fail on both; 118 fail here only; 103 fail there only.
+- **110 of the 118** give the first error the same title gave on master's tip at the first
+  close (`sort.sh co`, `co-<chunk>-errs-vs-master.txt`): they arrive with master's demo. Run
+  again at the close, `sort.sh co` over the thirteen reports gives byte-identical outputs.
+- **The other 8** have no reading on master's tip (they were not Chromium branch-only titles),
+  so they ran alone and repeated (`lists/co-res`, `jobs/res-co.sh`), three times each on the head
+  tree, the red tree and the head tree again:
+
+| title | head a | red a | head b | first error, head and red |
+|---|---|---|---|---|
+| `easing-primitive` P1, P2, P4, P5, P11 | 15 failed | 15 failed | 15 failed | the same on both: the rebuilt demo has no `/motion/curve-gallery` (v11.1.0's had), and the page is its 404 card |
+| `blob-mood-live` "a manual setMood drives a VISIBLE … delta" | 3 failed | 3 failed | 3 failed | the same: test timeout |
+| `goo-redress` "bridge holds + hover wakes (dark)" | 3 failed | 3 failed | 3 failed | the same: the bridge assertion |
+| `viz-fourier-ribbon` "paints as a chromatic stroke — dark" | 3 failed | 3 failed | 3 failed | the same: the luminance spread |
+
+  Each fails the same way on v11.1.0's source under the same demo and specs
+  (`errs.py`: 8 same, 0 differ, for head a and head b against red a). None is the branch's.
+- **Of coarse-touch, no title fails on the branch that passes on v11.1.0's source.**
+
+### The WebKit pair's red-tree read
+
+The second close sorted WebKit's two branch-only titles, `aurora-swraster` "fallback ground
+matches the composite reference" (light, dark), by their first error, which equals master's
+tip's. Their A/B (`jobs/res-wk-swr.sh`), read here under the WebKit lock: **6 of 6 failed on the
+red tree and 6 of 6 on the head tree**, each on "served-app sentinel FAILED … the page at
+/substrates/aurora" (`errs.py`: 2 same, 0 differ). They fail on v11.1.0's source under the same
+demo and specs; master's demo retired the aurora surface they look for.
+
+### release.sh's exits gate
+
+The sixteen parts as `gate.sh` splits them, on the head tree, each its own Playwright process on
+its own server (port 5352), run as `group.sh`'s `ex-<project>-<n>` steps: the same command
+`scripts/exits.sh` runs, with the sleep check, in two guarded calls (Chromium; WebKit under
+`--exclusive webkit`). Logs and reports in `exits/`, times in `exits/runs.out`.
+
+| project | A | B | standing | D |
+|---|---|---|---|---|
+| Chromium 390 | 37 + 3 skipped + **1 failed** | 33 + 11 skipped | 41 + 3 skipped | 17 + 1 skipped |
+| Chromium 1440 | 29 + 12 skipped | 43 + 1 skipped | 44 | 18 |
+| WebKit 390 | 25 + 16 skipped | 33 + 11 skipped | 27 + 17 skipped | 16 + 2 skipped |
+| WebKit 1440 | 29 + 12 skipped | 43 + 1 skipped | 44 | 18 |
+
+Each part's total equals critique 14's on `ca61ce5b6`, the same bytes outside the CHANGELOG, and
+the four WebKit cells it saw fail under a load of 28 to 140 pass here (13:08 to 13:23, load 13
+to 43). Of the sixteen parts, fifteen exit 0.
+
+- **Chromium 390, part A: `sheet · a detented Sheet rises into place at its rung's size`**, on
+  "at open plus 120 ms the tap hits the button, twenty in twenty" (12:06 to 12:10, load 29
+  falling to 23; 69 at the end of the next part). At 120 ms it took 26 taps: 6 late and taken
+  again, as the cell intends, and one aimed tap that missed, `pointerdown:01:f1:0px
+  click:00:f1:0px`: its point was on the button and inside its box (distance exactly 0), but the
+  press's target was the rising head, so the click went there too. It is not the miss critique
+  10 found (a press half a pixel outside the box that the cell rounded to 0 px, cured by fix 11
+  in `72e14afe8`). The rise itself held (block size one value, worst frame 0.124 of the
+  travel).
+  - **Read again alone** (`jobs/res-ex.sh`, `--repeat-each=3`, port 5356), three times: **8 of
+    9 pass** (12:25 to 13:55, load 18 to 25), three of three, then two of three, then three of
+    three. The one that failed missed the same
+    way, at open plus 124 ms, `pointerdown:01:f1:0px click:11:f1:0px`; its click reached the button
+    and the sheet closed. Over the nine runs, 1 aimed miss in 769 taps (180 aimed at 120 ms, 48
+    late at 120 ms and taken again); none at 190, 250 or 400 ms. The rise's worst frame took 0.116
+    to 0.194 of the travel (bound 0.2), and its block size never varied.
+  - **What the miss is.** On a tap that hits, the record reads `pointerdown:10:f1:4–10px`: the
+    press's target is the button, while the listener's layout read already puts the point 4 to
+    10 px off it. So the engine hit-tests the press and the listener reads layout on different
+    frames of a rise that moves 20 to 38 px a frame at that point. The two misses are that skew
+    the other way: the listener's layout puts the point on the button's centre, but the press
+    was routed against a frame where the button was elsewhere. The cell decides "late" from the
+    listener's layout (the point's distance from the box), so it counts these presses as on
+    time. Both misses fell at 120 ms, the one delay where presses also land late (3 to 12 of each
+    run's taps there); one failing run had 12 late presses, twice any passing run's.
+  - Across every recorded run of the cell in this folder (`exits/rowa-scan.txt`, critic 14's
+    `rowa_scan.py`: 77 runs, 6,422 taps), the tip's aimed misses since the cell stopped rounding
+    the distance (`72e14afe8`) are these two. The same `pointerdown:01` miss shows on v11.1.0's
+    source in critics 9 and 11 (their red runs), so it is the engine's, not the branch's.
+  - **Sorted as a load flake.** The row's claim holds on 799 of 801 aimed taps across ten runs,
+    and the two misses are a frame skew the cell cannot see. `release.sh` stops at a failing
+    gate part (`set -e`), so on a loaded machine it can stop here; the tagger then runs it
+    again. No witness was restated: the record has no reading of the
+    hit-test frame that a sounder lateness rule would need, so that is left for the next
+    critique.
+
+### The battery and release.sh's pixel floors on the final tip
+
+`archive.sh` on a `git archive` of `f4a6ccaca` inside the worktree (`.cache/close-1111b`,
+deleted after), as release.yml's sparse checkout takes it (`gates-archive-third/`, 13:38 to
+13:42, load 19 to 22): version 11.1.1 and `dist-tag.mjs 11.1.1 11.1.0` → `latest`; `prepare`,
+`typecheck`, `build`, `dist/index.d.ts`; `verify:package` CLEAN, 197 claims, roster 292/292,
+ratchet equal at 3055590 (the pack's unpacked size, so nothing to rebind); `demo:dist:build`;
+`CI=true npx vitest run --maxWorkers=2`, 282 files, 2524 passed, 5 expected fail, 1 skipped;
+`test:browser`, 12 passed; `gate:pixel-floor` GREEN, 3 floors on the live paint path;
+`gate:pixel-floor:planted` GREEN self-test, 2 floors RED on the plant;
+`gate:pixel-floor:planted:flood` GREEN self-test, the blob ceiling RED on the plant. **Every step
+exits 0.** Every entry's gzipped import closure (`sizes.txt`) is byte-identical to the second
+close's archives, so the CHANGELOG's size lines stand (dock 40,533; root 108,751).
+
+### Row ids in `src` comments
+
+`scripts/rowid.sh` at the tip: `git diff v11.1.0 HEAD -- src` adds 1,273 lines, with 9 hits, all
+the code's own vocabulary (the dock's seats, a hidden `probe` element read for computed style,
+`:scope`). No line of `src` carries an id that v11.1.0's does not. Every output is byte-identical
+to `static-third/`, so none is kept again.
+
+### CHANGELOG
+
+The cut date is 2026-11-28 (`f4a6ccaca`), the day the close finished. The 11.1.1 entry names no
+internal id, and no paragraph has more than one em dash.
+
+### The tree
+
+- Clean after this record's commit.
+- `.cache/close-full` (the head and red trees, 14 GB) deleted.
+- No server or browser of this seat is left; ports 5351 to 5356 are free.
+
+### What the release needs before a tag
+
+Nothing more to read. Tag `v11.1.1` from this record's commit with `scripts/release.sh v11.1.1`,
+which runs its own gates again on the machine that tags.

@@ -2,7 +2,8 @@
 # The 11.1.1 third close: several steps in one guarded call, in order, so a step does not wait again
 # in the guard's machine-wide queue behind other sessions' runs. Steps: co-<list> (a coarse-touch
 # chunk, suite.sh), res-<name> (a resolution job, jobs/res-<name>.sh), mkres (sorts the coarse-touch
-# chunks and writes lists/co-res for res-co), ex-<project>-<n> (release.sh's exits gate, part n of
+# chunks and writes lists/co-res for res-co), res-ex-<name>-<step> (an exits-gate cell read again,
+# jobs/res-ex.sh), ex-<project>-<n> (release.sh's exits gate, part n of
 # 0 to 3 as exits.sh splits it, on its own server at 5352).
 # Each step reads kern.sleeptime before and after. A step that spans a sleep keeps its logs as
 # *-<HHMM>-asleep-void.*, waits for the lid to read open, and runs again.
@@ -26,6 +27,7 @@ for st in $@; do
       co-*) files=($L/$st.log $L/$st.json); zsh $S/suite.sh $st 5353 $CFG coarse-touch $LI/${st#co-}; rc=$?;;
       res-co-*) files=($L/resolve/co-${st#res-co-}.{log,json}); zsh $S/jobs/$st.sh; rc=$?;;
       res-wk-swr) files=($L/resolve/wk-swr-{red,head}-a.{log,json}); zsh $S/jobs/$st.sh; rc=$?;;
+      res-ex-*) files=($X/res-${st#res-ex-}.{log,json}); zsh $S/jobs/$st.sh; rc=$?;;
       mkres)
         files=()
         (cd $L && for x in aa ab ac ad ae af ag ah ai aj ak al; do zsh $S/sort.sh co co-$x co-part-$x.json; done
