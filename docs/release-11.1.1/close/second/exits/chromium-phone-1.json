@@ -1,0 +1,2033 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "release-11-1-1.config.ts",
+      "--project=chromium-phone",
+      "--workers=1",
+      "-g",
+      "(reverse|tooltip|expand|leave) · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/exits/chromium-phone-1.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5352",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/",
+      "url": "http://localhost:5352",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reverse · a Select closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2892,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:30.535Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDcyLCJ0dXJuZWRBdCI6MC42NjEsInNoYXJlIjowLjEwMSwiZW5kIjowLCJob2xlIjozMiwiZnJhbWVzIjpbWzAsMC40NzJdLFs4LDAuNTI0XSxbMjQsMC42MTddLFszMCwwLjY1NF0sWzM3LDAuNjYxXSxbNDYsMC42NTldLFs1NCwwLjY1XSxbNjEsMC42MzNdLFs2OCwwLjYxM10sWzc3LDAuNTgyXSxbODQsMC41NV0sWzk2LDAuNDk0XSxbMTA1LDAuNDQ4XSxbMTE0LDAuNF0sWzEyMCwwLjM2N10sWzEyOSwwLjMxOV0sWzEzNywwLjI3NF0sWzE0NCwwLjIzN10sWzE1NCwwLjE5MV0sWzE1OCwwLjE3Ml0sWzE2NiwwLjE0XSxbMTczLDAuMTE1XSxbMTgzLDAuMDg0XSxbMTg4LDAuMDcxXSxbMTk1LDAuMDU0XSxbMjAzLDAuMDM3XSxbMjExLDAuMDI2XSxbMjE5LDAuMDE1XSxbMjI2LDAuMDA5XSxbMjMzLDAuMDA1XSxbMjQxLDAuMDAxXSxbMjQ5LDBdLFsyNTUsMF0sWzI3MCwwXSxbMjc4LDBdLFsyODYsMF0sWzI5MiwwXSxbMzAwLDBdLFszMDcsMF0sWzMxNSwwXSxbMzIzLDBdLFszMzIsMF0sWzM0MCwwXSxbMzQ3LDBdLFszNTQsMF0sWzM2MywwXSxbMzcwLDBdLFszNzcsMF0sWzM4NywwXSxbMzkzLDBdLFs0MDAsMF0sWzQwNywwXSxbNDE1LDBdLFs0MjMsMF0sWzQzMSwwXSxbNDM4LDBdLFs0NDcsMF0sWzQ1NSwwXSxbNDYyLDBdLFs0NzEsMF0sWzQ3NywwXSxbNDk0LDBdLFs1MDQsMF0sWzUxMiwwXSxbNTIwLDBdLFs1MjcsMF0sWzUzNywwXSxbNTQzLDBdLFs1NTMsMF0sWzU2OSwwXSxbNTc3LDBdLFs1ODQsMF0sWzU5MCwwXSxbNTk3LDBdLFs2MDMsMF0sWzYxMSwwXSxbNjE4LDBdLFs2MjgsMF0sWzYzNSwwXSxbNjQ1LDBdLFs2NTIsMF0sWzY2MCwwXSxbNjY2LDBdLFs2NzMsMF0sWzY4MSwwXSxbNjg5LDBdLFs2OTgsMF0sWzcwNiwwXSxbNzE1LDBdLFs3MjIsMF0sWzczMSwwXSxbNzM5LDBdLFs3NDgsMF0sWzc1NiwwXSxbNzYyLDBdLFs3NzAsMF0sWzc3OCwwXSxbNzg0LDBdLFs3OTMsMF0sWzc5OSwwXSxbODA3LDBdLFs4MTUsMF0sWzgyNCwwXSxbODM1LDBdLFs4NDMsMF0sWzg1MywwXSxbODU4LDBdLFs4NjcsMF0sWzg3MywwXSxbODgyLDBdLFs4ODcsMF0sWzg5NSwwXSxbOTAyLDBdLFs5MTEsMF0sWzkxNiwwXSxbOTI0LDBdLFs5MzEsMF0sWzkzOSwwXSxbOTQ4LDBdLFs5NTUsMF0sWzk2NSwwXSxbOTc1LDBdLFs5ODQsMF0sWzk5MSwwXSxbOTk5LDBdLFsxMDA2LDBdLFsxMDE1LDBdLFsxMDIyLDBdLFsxMDI5LDBdLFsxMDM2LDBdLFsxMDQ0LDBdLFsxMDU0LDBdLFsxMDY0LDBdLFsxMDcyLDBdLFsxMDgxLDBdLFsxMDkwLDBdLFsxMDk2LDBdLFsxMTA0LDBdLFsxMTEwLDBdLFsxMTE5LDBdLFsxMTI0LDBdLFsxMTMyLDBdLFsxMTM5LDBdLFsxMTQ5LDBdLFsxMTU2LDBdLFsxMTY1LDBdLFsxMTcxLDBdLFsxMTc3LDBdLFsxMTg2LDBdLFsxMTkxLDBdLFsxMjAxLDBdLFsxMjA2LDBdLFsxMjE1LDBdLFsxMjIxLDBdLFsxMjI4LDBdLFsxMjM3LDBdLFsxMjQ1LDBdLFsxMjUzLDBdLFsxMjY0LDBdLFsxMjczLDBdLFsxMjgwLDBdLFsxMjg5LDBdLFsxMjk4LDBdLFsxMzA3LDBdLFsxMzEzLDBdLFsxMzIyLDBdLFsxMzI4LDBdLFsxMzM2LDBdLFsxMzQ0LDBdLFsxMzUyLDBdLFsxMzYwLDBdLFsxMzY4LDBdLFsxMzc3LDBdLFsxMzg2LDBdLFsxMzkyLDBdLFsxMzk5LDBdLFsxNDA3LDBdLFsxNDE1LDBdLFsxNDIxLDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-de019b1ce5103e042ac9",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Select reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:33.695Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "unread",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNjI2LCJ0dXJuZWRBdCI6MC42MjYsInNoYXJlIjowLjE1MiwiZW5kIjoxLCJob2xlIjo0NCwiZnJhbWVzIjpbWzAsMC42MjZdLFs5LDAuNjgyXSxbMTYsMC43MzhdLFsyNiwwLjgzMV0sWzMzLDAuODkxXSxbNDIsMC45NzRdLFs1MSwxXSxbNjIsMV0sWzcyLDFdLFs4MSwxXSxbODcsMV0sWzk1LDFdLFsxMDEsMV0sWzExMCwxXSxbMTIxLDFdLFsxMjksMV0sWzE0MCwxXSxbMTQ3LDFdLFsxNTgsMV0sWzE2NywxXSxbMTc4LDFdLFsxODMsMV0sWzE5MiwxXSxbMTk5LDFdLFsyMDcsMV0sWzIxNCwxXSxbMjI1LDFdLFsyMzUsMV0sWzI0NCwxXSxbMjU1LDFdLFsyNjQsMV0sWzI3MSwxXSxbMjgwLDFdLFsyODcsMV0sWzI5NywxXSxbMzAzLDFdLFszMTQsMV0sWzMyMiwxXSxbMzI5LDFdLFszMzgsMV0sWzM0NiwxXSxbMzU0LDFdLFszNTksMV0sWzM2NiwxXSxbMzc1LDFdLFszODMsMV0sWzM5MSwxXSxbMzk3LDFdLFs0MDMsMV0sWzQxMSwxXSxbNDE5LDFdLFs0MjYsMV0sWzQzMywxXSxbNDQyLDFdLFs0NDksMV0sWzQ1NiwxXSxbNDYzLDFdLFs0NzEsMV0sWzQ4MiwxXSxbNDkwLDFdLFs0OTgsMV0sWzUwOCwxXSxbNTE2LDFdLFs1MjIsMV0sWzUyOSwxXSxbNTM4LDFdLFs1NDYsMV0sWzU1NSwxXSxbNTY0LDFdLFs1NzIsMV0sWzU4MCwxXSxbNTg5LDFdLFs1OTgsMV0sWzYwNiwxXSxbNjE0LDFdLFs2MjAsMV0sWzYyNywxXSxbNjM1LDFdLFs2NDMsMV0sWzY1MSwxXSxbNjU4LDFdLFs2NjUsMV0sWzY3MiwxXSxbNjgwLDFdLFs2ODcsMV0sWzY5MywxXSxbNzAyLDFdLFs3MTEsMV0sWzcxNywxXSxbNzIzLDFdLFs3MzEsMV0sWzczOSwxXSxbNzU2LDFdLFs3NjIsMV0sWzc3MiwxXSxbNzgwLDFdLFs3ODQsMV0sWzc5MywxXSxbODAwLDFdLFs4MDksMV0sWzgyMiwxXSxbODMzLDFdLFs4NDAsMV0sWzg0NywxXSxbODU0LDFdLFs4NjEsMV0sWzg2OCwxXSxbODc3LDFdLFs4ODEsMV0sWzg5MCwxXSxbODk3LDFdLFs5MDUsMV0sWzkxMiwxXSxbOTIyLDFdLFs5MzAsMV0sWzkzOCwxXSxbOTQ2LDFdLFs5NTIsMV0sWzk2MSwxXSxbOTY4LDFdLFs5NzYsMV0sWzk4NiwxXSxbOTk1LDFdLFsxMDA0LDFdLFsxMDEzLDFdLFsxMDIyLDFdLFsxMDMwLDFdLFsxMDM3LDFdLFsxMDQ1LDFdLFsxMDU1LDFdLFsxMDYzLDFdLFsxMDcxLDFdLFsxMDgwLDFdLFsxMDg5LDFdLFsxMDk0LDFdLFsxMTAzLDFdLFsxMTEwLDFdLFsxMTE3LDFdLFsxMTI2LDFdLFsxMTMzLDFdLFsxMTQyLDFdLFsxMTUxLDFdLFsxMTU3LDFdLFsxMTY1LDFdLFsxMTczLDFdLFsxMTgwLDFdLFsxMTg2LDFdLFsxMTk0LDFdLFsxMjAxLDFdLFsxMjEwLDFdLFsxMjE1LDFdLFsxMjIzLDFdLFsxMjMxLDFdLFsxMjM4LDFdLFsxMjQ3LDFdLFsxMjU3LDFdLFsxMjY2LDFdLFsxMjc2LDFdLFsxMjg0LDFdLFsxMjkwLDFdLFsxMjk4LDFdLFsxMzA2LDFdLFsxMzE0LDFdLFsxMzIxLDFdLFsxMzI5LDFdLFsxMzM4LDFdLFsxMzQ1LDFdLFsxMzU0LDFdLFsxMzYxLDFdLFsxMzY3LDFdLFsxMzc2LDFdLFsxMzg2LDFdLFsxMzk1LDFdLFsxNDAzLDFdLFsxNDEyLDFdXX0="
+                    },
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMDg4LCJ0dXJuZWRBdCI6MC4wODgsInNoYXJlIjowLjEzMiwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC4wODhdLFs4LDAuMTA1XSxbMTYsMC4xMjRdLFsyMywwLjE0NF0sWzMwLDAuMTY3XSxbMzYsMC4xOTJdLFs0NiwwLjIzNV0sWzU0LDAuMjc0XSxbNjIsMC4zMl0sWzY4LDAuMzUyXSxbNzUsMC40MDFdLFs4MiwwLjQ0NV0sWzkxLDAuNTA2XSxbOTcsMC41NTVdLFsxMDQsMC42MTFdLFsxMTIsMC42NzNdLFsxMjEsMC43MzhdLFsxMjksMC44MDJdLFsxMzQsMC44NDFdLFsxNDIsMC45MDZdLFsxNTAsMC45NTldLFsxNTgsMV0sWzE2NCwxXSxbMTcxLDFdLFsxNzgsMV0sWzE4OCwxXSxbMTk0LDFdLFsyMDEsMV0sWzIwOSwxXSxbMjE1LDFdLFsyMjQsMV0sWzIzMSwxXSxbMjM4LDFdLFsyNDYsMV0sWzI1NCwxXSxbMjYxLDFdLFsyNjgsMV0sWzI3NSwxXSxbMjgyLDFdLFsyOTIsMV0sWzI5NywxXSxbMzA0LDFdLFszMTMsMV0sWzMyMSwxXSxbMzI5LDFdLFszMzMsMV0sWzM0MywxXSxbMzUwLDFdLFszNTgsMV0sWzM2NCwxXSxbMzcxLDFdLFszNzgsMV0sWzM4NiwxXSxbMzk2LDFdLFs0MDQsMV0sWzQxMSwxXSxbNDIxLDFdLFs0MjksMV0sWzQzNSwxXSxbNDQyLDFdLFs0NTAsMV0sWzQ1NywxXSxbNDY0LDFdLFs0NzEsMV0sWzQ3OSwxXSxbNDg3LDFdLFs0OTYsMV0sWzUwNCwxXSxbNTExLDFdLFs1MTksMV0sWzUyNywxXSxbNTM2LDFdLFs1NDMsMV0sWzU1MSwxXSxbNTU4LDFdLFs1NjQsMV0sWzU3MiwxXSxbNTc5LDFdLFs1ODgsMV0sWzU5NSwxXSxbNjA0LDFdLFs2MTIsMV0sWzYxOSwxXSxbNjI4LDFdLFs2MzQsMV0sWzY0MywxXSxbNjQ5LDFdLFs2NTcsMV0sWzY2NCwxXSxbNjcyLDFdLFs2NzksMV0sWzY4NiwxXSxbNjk2LDFdLFs3MDEsMV0sWzcwOSwxXSxbNzE2LDFdLFs3MjQsMV0sWzczMCwxXSxbNzM4LDFdLFs3NDYsMV0sWzc1NCwxXSxbNzYyLDFdLFs3NjgsMV0sWzc3NiwxXSxbNzg0LDFdLFs3OTIsMV0sWzc5NywxXSxbODA1LDFdLFs4MTMsMV0sWzgyMSwxXSxbODI4LDFdLFs4MzUsMV0sWzg0MiwxXSxbODUwLDFdLFs4NTcsMV0sWzg2NCwxXSxbODcxLDFdLFs4NzksMV0sWzg4OCwxXSxbODk2LDFdLFs5MDEsMV0sWzkwOSwxXSxbOTE3LDFdLFs5MjQsMV0sWzkzMSwxXSxbOTM4LDFdLFs5NDYsMV0sWzk1NCwxXSxbOTYzLDFdLFs5NzEsMV0sWzk3OCwxXSxbOTg3LDFdLFs5OTYsMV0sWzEwMDMsMV0sWzEwMDksMV0sWzEwMTcsMV0sWzEwMjUsMV0sWzEwMzIsMV0sWzEwNDIsMV0sWzEwNTAsMV0sWzEwNTcsMV0sWzEwNjcsMV0sWzEwNzIsMV0sWzEwNzksMV0sWzEwODgsMV0sWzEwOTYsMV0sWzExMDEsMV0sWzExMDksMV0sWzExMTcsMV0sWzExMjUsMV0sWzExMzMsMV0sWzExMzksMV0sWzExNDcsMV0sWzExNTMsMV0sWzExNjIsMV0sWzExNjgsMV0sWzExNzYsMV0sWzExODMsMV0sWzExOTEsMV0sWzEyMDAsMV0sWzEyMDYsMV0sWzEyMTMsMV0sWzEyMjEsMV0sWzEyMjksMV0sWzEyMzUsMV0sWzEyNDEsMV0sWzEyNTAsMV0sWzEyNTgsMV0sWzEyNjcsMV0sWzEyNzIsMV0sWzEyODAsMV0sWzEyODgsMV0sWzEyOTYsMV0sWzEzMDIsMV0sWzEzMDksMV0sWzEzMTcsMV0sWzEzMjQsMV0sWzEzMzIsMV0sWzEzMzksMV0sWzEzNDcsMV0sWzEzNTUsMV0sWzEzNjMsMV0sWzEzNjgsMV0sWzEzNzYsMV0sWzEzODQsMV0sWzEzOTIsMV0sWzEzOTksMV0sWzE0MDYsMV0sWzE0MTMsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6bb6926a8c27546d4032",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2400,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:40.165Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDIyLCJ0dXJuZWRBdCI6MC40MjIsInNoYXJlIjowLjA0MywiZW5kIjowLCJob2xlIjoxNiwiZnJhbWVzIjpbWzAsMC40MjJdLFs5LDAuNDIyXSxbMTUsMC40MjJdLFsyNCwwLjQyMl0sWzM0LDAuNDA4XSxbNDQsMC4zOTJdLFs1MywwLjM3OF0sWzU5LDAuMzYzXSxbNjgsMC4zNDJdLFs3NSwwLjMyMl0sWzgyLDAuMzAzXSxbOTAsMC4yODJdLFs5NywwLjI2NV0sWzEwNSwwLjI1XSxbMTEyLDAuMjM3XSxbMTE5LDAuMjIyXSxbMTI5LDAuMjAzXSxbMTM2LDAuMTg4XSxbMTQ2LDAuMTddLFsxNTIsMC4xNTddLFsxNjIsMC4xMzhdLFsxNjgsMC4xMjddLFsxNzYsMC4xMTFdLFsxODMsMC4wOTddLFsxODksMC4wODhdLFsxOTYsMC4wNzRdLFsyMDQsMC4wNl0sWzIxMiwwLjA0N10sWzIxOCwwLjAzOF0sWzIyNSwwLjAyN10sWzIzNCwwLjAxNV0sWzI0MiwwLjAwNV0sWzI0OSwwXSxbMjU4LDBdLFsyNjMsMF0sWzI3MiwwXSxbMjc5LDBdLFsyOTAsMF0sWzI5OSwwXSxbMzA2LDBdLFszMTYsMF0sWzMyNCwwXSxbMzMyLDBdLFszMzgsMF0sWzM0NiwwXSxbMzU2LDBdLFszNjYsMF0sWzM3MywwXSxbMzgzLDBdLFszODksMF0sWzQwMCwwXSxbNDA1LDBdLFs0MTMsMF0sWzQxOCwwXSxbNDI3LDBdLFs0MzQsMF0sWzQ0MCwwXSxbNDQ5LDBdLFs0NTgsMF0sWzQ2NCwwXSxbNDcyLDBdLFs0NzksMF0sWzQ4OCwwXSxbNDk4LDBdLFs1MDcsMF0sWzUxNiwwXSxbNTI0LDBdLFs1MjksMF0sWzUzNywwXSxbNTQ2LDBdLFs1NTUsMF0sWzU2NCwwXSxbNTc0LDBdLFs1ODIsMF0sWzU5MCwwXSxbNTk4LDBdLFs2MDgsMF0sWzYxNSwwXSxbNjI0LDBdLFs2MzAsMF0sWzYzNywwXSxbNjQ0LDBdLFs2NTQsMF0sWzY2NSwwXSxbNjczLDBdLFs2ODIsMF0sWzY5MSwwXSxbNjk2LDBdLFs3MDUsMF0sWzcxMSwwXSxbNzIwLDBdLFs3MjksMF0sWzc0MCwwXSxbNzQ5LDBdLFs3NTYsMF0sWzc2MywwXSxbNzcxLDBdLFs3NzgsMF0sWzc4OCwwXSxbNzkzLDBdLFs4MDIsMF0sWzgwNywwXSxbODE3LDBdLFs4MjMsMF0sWzgzMiwwXSxbODQyLDBdLFs4NDgsMF0sWzg1NiwwXSxbODY0LDBdLFs4NzAsMF0sWzg3OSwwXSxbODg3LDBdLFs4OTUsMF0sWzkwMiwwXSxbOTExLDBdLFs5MjQsMF0sWzkzMiwwXSxbOTQyLDBdLFs5NTAsMF0sWzk1NCwwXSxbOTYzLDBdLFs5NzAsMF0sWzk3NywwXSxbOTg2LDBdLFsxMDAzLDBdLFsxMDExLDBdLFsxMDE4LDBdLFsxMDI3LDBdLFsxMDM0LDBdLFsxMDQyLDBdLFsxMDUwLDBdLFsxMDU5LDBdLFsxMDY3LDBdLFsxMDc0LDBdLFsxMDgzLDBdLFsxMDg5LDBdLFsxMDk4LDBdLFsxMTA1LDBdLFsxMTEzLDBdLFsxMTE4LDBdLFsxMTI2LDBdLFsxMTM0LDBdLFsxMTQxLDBdLFsxMTQ5LDBdLFsxMTU4LDBdLFsxMTY1LDBdLFsxMTc0LDBdLFsxMTgyLDBdLFsxMTkwLDBdLFsxMTk3LDBdLFsxMjA0LDBdLFsxMjExLDBdLFsxMjIwLDBdLFsxMjI2LDBdLFsxMjMzLDBdLFsxMjQxLDBdLFsxMjQ5LDBdLFsxMjU3LDBdLFsxMjY0LDBdLFsxMjc0LDBdLFsxMjgzLDBdLFsxMjkzLDBdLFsxMzAzLDBdLFsxMzExLDBdLFsxMzE5LDBdLFsxMzI2LDBdLFsxMzMzLDBdLFsxMzQwLDBdLFsxMzQ5LDBdLFsxMzU3LDBdLFsxMzY0LDBdLFsxMzcxLDBdLFsxMzc3LDBdLFsxMzg3LDBdLFsxMzk4LDBdLFsxNDA1LDBdLFsxNDE2LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-60082895354b6276eb7b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:42.574Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDQ5LCJ0dXJuZWRBdCI6MC40NDksInNoYXJlIjowLjEwNiwiZW5kIjoxLCJob2xlIjoxOCwiZnJhbWVzIjpbWzAsMC40NDldLFs4LDAuNDddLFsxNiwwLjQ5OF0sWzI2LDAuNTRdLFszMSwwLjU2NV0sWzM4LDAuNjA0XSxbNDYsMC42NTFdLFs1MywwLjY5Ml0sWzYyLDAuNzQ2XSxbNzIsMC44MTNdLFs4MywwLjg4NF0sWzkxLDAuOTI5XSxbMTAxLDAuOTc4XSxbMTA2LDAuOTldLFsxMTYsMV0sWzEyMiwxXSxbMTMyLDFdLFsxNDEsMV0sWzE1MCwxXSxbMTU4LDFdLFsxNjgsMV0sWzE3NiwxXSxbMTg0LDFdLFsxOTIsMV0sWzE5OCwxXSxbMjA4LDFdLFsyMTQsMV0sWzIyMiwxXSxbMjI4LDFdLFsyMzcsMV0sWzI0NCwxXSxbMjUxLDFdLFsyNTksMV0sWzI2NSwxXSxbMjc0LDFdLFsyODEsMV0sWzI4OCwxXSxbMjk5LDFdLFszMDgsMV0sWzMxNiwxXSxbMzI1LDFdLFszMzQsMV0sWzM0MSwxXSxbMzUxLDFdLFszNTksMV0sWzM2OSwxXSxbMzc5LDFdLFszODgsMV0sWzM5MywxXSxbNDAzLDFdLFs0MDksMV0sWzQxNywxXSxbNDI2LDFdLFs0MzIsMV0sWzQ0MSwxXSxbNDQ3LDFdLFs0NTYsMV0sWzQ2NCwxXSxbNDcxLDFdLFs0NzksMV0sWzQ4NywxXSxbNDk0LDFdLFs1MDMsMV0sWzUwOSwxXSxbNTE3LDFdLFs1MjYsMV0sWzUzNCwxXSxbNTQzLDFdLFs1NTAsMV0sWzU1OSwxXSxbNTcwLDFdLFs1NzksMV0sWzU4OCwxXSxbNTk2LDFdLFs2MDUsMV0sWzYxMywxXSxbNjIxLDFdLFs2MjcsMV0sWzYzNiwxXSxbNjQzLDFdLFs2NTIsMV0sWzY1OSwxXSxbNjY3LDFdLFs2NzYsMV0sWzY4NCwxXSxbNjkzLDFdLFs2OTgsMV0sWzcwNiwxXSxbNzE0LDFdLFs3MjIsMV0sWzcyNywxXSxbNzM2LDFdLFs3NDMsMV0sWzc1MSwxXSxbNzU5LDFdLFs3NjksMV0sWzc3OSwxXSxbNzg4LDFdLFs3OTMsMV0sWzgwMywxXSxbODEwLDFdLFs4MTgsMV0sWzgyNSwxXSxbODMyLDFdLFs4MzksMV0sWzg0NywxXSxbODU1LDFdLFs4NjYsMV0sWzg3NCwxXSxbODgzLDFdLFs4OTMsMV0sWzkwMSwxXSxbOTA5LDFdLFs5MTcsMV0sWzkyNSwxXSxbOTMxLDFdLFs5NDAsMV0sWzk0NywxXSxbOTU1LDFdLFs5NjAsMV0sWzk3MCwxXSxbOTc2LDFdLFs5ODYsMV0sWzk5MywxXSxbOTk4LDFdLFsxMDA3LDFdLFsxMDE0LDFdLFsxMDIyLDFdLFsxMDMxLDFdLFsxMDQxLDFdLFsxMDUxLDFdLFsxMDU5LDFdLFsxMDY3LDFdLFsxMDc0LDFdLFsxMDg0LDFdLFsxMDkxLDFdLFsxMTAwLDFdLFsxMTA3LDFdLFsxMTE1LDFdLFsxMTIyLDFdLFsxMTMyLDFdLFsxMTQxLDFdLFsxMTQ5LDFdLFsxMTU5LDFdLFsxMTY2LDFdLFsxMTc1LDFdLFsxMTgxLDFdLFsxMTg4LDFdLFsxMTk0LDFdLFsxMjAzLDFdLFsxMjEwLDFdLFsxMjE3LDFdLFsxMjI2LDFdLFsxMjMxLDFdLFsxMjQxLDFdLFsxMjQ3LDFdLFsxMjU1LDFdLFsxMjYyLDFdLFsxMjcxLDFdLFsxMjc5LDFdLFsxMjg4LDFdLFsxMjk3LDFdLFsxMzA3LDFdLFsxMzE2LDFdLFsxMzI2LDFdLFsxMzMzLDFdLFsxMzM5LDFdLFsxMzQ5LDFdLFsxMzU0LDFdLFsxMzYxLDFdLFsxMzcwLDFdLFsxMzc1LDFdLFsxMzg1LDFdLFsxMzkyLDFdLFsxNDAxLDFdLFsxNDA4LDFdLFsxNDE4LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4741e92abe0a79428469",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2355,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:45.982Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNjIsInR1cm5lZEF0IjowLjYyLCJzaGFyZSI6MC4wNzYsImVuZCI6MCwiaG9sZSI6MTUsImZyYW1lcyI6W1swLDAuNjJdLFs4LDAuNTk5XSxbMTMsMC41ODFdLFsyMSwwLjU1M10sWzI5LDAuNTIxXSxbMzcsMC40OV0sWzQ1LDAuNDU3XSxbNTEsMC40MzFdLFs1OCwwLjRdLFs2NSwwLjM2Nl0sWzc0LDAuMzI3XSxbODAsMC4zXSxbODcsMC4yNjldLFs5NiwwLjIyNV0sWzEwMywwLjE5NF0sWzExMSwwLjE2Ml0sWzExOSwwLjEyNl0sWzEyOSwwLjA4Nl0sWzEzNywwLjA1OF0sWzE1MiwwLjAwOV0sWzE2MiwwXSxbMTcwLDBdLFsxNzQsMF0sWzE4MywwXSxbMTkwLDBdLFsxOTcsMF0sWzIwNywwXSxbMjE1LDBdLFsyMjQsMF0sWzIzMSwwXSxbMjQxLDBdLFsyNDgsMF0sWzI1OCwwXSxbMjYyLDBdLFsyNzEsMF0sWzI3NSwwXSxbMjgzLDBdLFsyOTAsMF0sWzI5NywwXSxbMzA3LDBdLFszMTQsMF0sWzMyMiwwXSxbMzMxLDBdLFszMzgsMF0sWzM0OCwwXSxbMzU0LDBdLFszNjEsMF0sWzM2OCwwXSxbMzc3LDBdLFszODIsMF0sWzM4OSwwXSxbMzk4LDBdLFs0MDUsMF0sWzQxNCwwXSxbNDIzLDBdLFs0MzAsMF0sWzQzOCwwXSxbNDQ4LDBdLFs0NTMsMF0sWzQ2MCwwXSxbNDY4LDBdLFs0ODMsMF0sWzQ4OSwwXSxbNDk4LDBdLFs1MDgsMF0sWzUxMSwwXSxbNTIwLDBdLFs1MjcsMF0sWzUzNSwwXSxbNTQyLDBdLFs1NTEsMF0sWzU2MCwwXSxbNTY4LDBdLFs1NzgsMF0sWzU4NSwwXSxbNTkzLDBdLFs2MDUsMF0sWzYxNSwwXSxbNjIxLDBdLFs2MzEsMF0sWzYzNywwXSxbNjQzLDBdLFs2NTIsMF0sWzY1OSwwXSxbNjY2LDBdLFs2NzQsMF0sWzY3OSwwXSxbNjg5LDBdLFs2OTQsMF0sWzcwMiwwXSxbNzEwLDBdLFs3MjIsMF0sWzczMSwwXSxbNzM5LDBdLFs3NDgsMF0sWzc1NCwwXSxbNzYyLDBdLFs3NjksMF0sWzc3NywwXSxbNzg3LDBdLFs3OTcsMF0sWzgwNywwXSxbODE2LDBdLFs4MjEsMF0sWzgzMCwwXSxbODM2LDBdLFs4NDYsMF0sWzg1NiwwXSxbODY1LDBdLFs4NzQsMF0sWzg4MCwwXSxbODg3LDBdLFs4OTUsMF0sWzkwNCwwXSxbOTExLDBdLFs5MTksMF0sWzkyNywwXSxbOTM2LDBdLFs5NDYsMF0sWzk1NywwXSxbOTY2LDBdLFs5NzMsMF0sWzk4MSwwXSxbOTg3LDBdLFs5OTYsMF0sWzEwMDIsMF0sWzEwMTMsMF0sWzEwMTcsMF0sWzEwMjcsMF0sWzEwMzMsMF0sWzEwNDAsMF0sWzEwNDYsMF0sWzEwNTYsMF0sWzEwNjIsMF0sWzEwNzAsMF0sWzEwNzcsMF0sWzEwODYsMF0sWzEwOTMsMF0sWzExMDAsMF0sWzExMDgsMF0sWzExMTIsMF0sWzExMjEsMF0sWzExMjgsMF0sWzExMzgsMF0sWzExNDQsMF0sWzExNTQsMF0sWzExNTksMF0sWzExNjgsMF0sWzExNzQsMF0sWzExODQsMF0sWzExOTUsMF0sWzEyMDIsMF0sWzEyMTEsMF0sWzEyMTksMF0sWzEyMjYsMF0sWzEyMzMsMF0sWzEyNDAsMF0sWzEyNDcsMF0sWzEyNTQsMF0sWzEyNjMsMF0sWzEyNjksMF0sWzEyNzksMF0sWzEyODYsMF0sWzEyOTUsMF0sWzEzMDMsMF0sWzEzMTEsMF0sWzEzMjIsMF0sWzEzMzIsMF0sWzEzMzksMF0sWzEzNDgsMF0sWzEzNTUsMF0sWzEzNjIsMF0sWzEzNjksMF0sWzEzNzgsMF0sWzEzODQsMF0sWzEzOTMsMF0sWzE0MDAsMF0sWzE0MDcsMF0sWzE0MTMsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ffe55c38a5ff0363869c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3387,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:48.343Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzE5LCJ0dXJuZWRBdCI6MC43MTksInNoYXJlIjowLjA5MywiZW5kIjoxLCJob2xlIjoxNSwiZnJhbWVzIjpbWzAsMC43MTldLFsxMCwwLjc4OV0sWzE2LDAuODIzXSxbMjUsMC44NThdLFszNSwwLjg5Ml0sWzQwLDAuOTA1XSxbNDgsMC45MjVdLFs1NCwwLjkzOV0sWzY0LDAuOTU2XSxbNzUsMC45NzFdLFs4MiwwLjk3OV0sWzkzLDAuOTg5XSxbMTAyLDAuOTk0XSxbMTA2LDAuOTk2XSxbMTE1LDAuOTk5XSxbMTIzLDFdLFsxMzIsMV0sWzE0MSwxXSxbMTUwLDFdLFsxNTgsMV0sWzE2OSwxXSxbMTc0LDFdLFsxODMsMV0sWzE4OSwxXSxbMTk1LDFdLFsyMDMsMV0sWzIxMSwxXSxbMjE4LDFdLFsyMjYsMV0sWzIzNCwxXSxbMjQzLDFdLFsyNTMsMV0sWzI2MywxXSxbMjY5LDFdLFsyNzYsMV0sWzI4MywxXSxbMjkyLDFdLFszMDcsMV0sWzMxNCwxXSxbMzIyLDFdLFszMzEsMV0sWzMzNSwxXSxbMzQzLDFdLFszNTAsMV0sWzM1OSwxXSxbMzY3LDFdLFszNzAsMV0sWzM3OSwxXSxbMzg4LDFdLFszOTUsMV0sWzQwMSwxXSxbNDEwLDFdLFs0MTgsMV0sWzQyNSwxXSxbNDM0LDFdLFs0NDAsMV0sWzQ0NywxXSxbNDU1LDFdLFs0NjIsMV0sWzQ2OSwxXSxbNDc2LDFdLFs0ODQsMV0sWzQ5MywxXSxbNTAxLDFdLFs1MDYsMV0sWzUxMywxXSxbNTIwLDFdLFs1MjksMV0sWzUzNCwxXSxbNTQzLDFdLFs1NTAsMV0sWzU1OSwxXSxbNTY3LDFdLFs1NzUsMV0sWzU4MiwxXSxbNTkyLDFdLFs1OTksMV0sWzYwNSwxXSxbNjEyLDFdLFs2MjAsMV0sWzYzMCwxXSxbNjM1LDFdLFs2NDMsMV0sWzY1MCwxXSxbNjU5LDFdLFs2NjYsMV0sWzY3NSwxXSxbNjgyLDFdLFs2OTIsMV0sWzY5OSwxXSxbNzA2LDFdLFs3MTMsMV0sWzcyMCwxXSxbNzI5LDFdLFs3MzgsMV0sWzc0MywxXSxbNzUwLDFdLFs3NTksMV0sWzc2NywxXSxbNzczLDFdLFs3ODAsMV0sWzc4OCwxXSxbNzk2LDFdLFs4MDUsMV0sWzgxMywxXSxbODIxLDFdLFs4MjksMV0sWzgzNCwxXSxbODQyLDFdLFs4NTEsMV0sWzg1OSwxXSxbODY2LDFdLFs4NzQsMV0sWzg4NCwxXSxbODkyLDFdLFs5MDAsMV0sWzkwNSwxXSxbOTEzLDFdLFs5MjEsMV0sWzkyOCwxXSxbOTM0LDFdLFs5NDMsMV0sWzk1MCwxXSxbOTU5LDFdLFs5NjYsMV0sWzk3MywxXSxbOTgwLDFdLFs5ODgsMV0sWzk5NiwxXSxbMTAwMiwxXSxbMTAwOSwxXSxbMTAxNywxXSxbMTAyNSwxXSxbMTAzMywxXSxbMTAzOCwxXSxbMTA0NywxXSxbMTA1NSwxXSxbMTA2MiwxXSxbMTA2OCwxXSxbMTA3NiwxXSxbMTA4NCwxXSxbMTA5MiwxXSxbMTEwMCwxXSxbMTEwNiwxXSxbMTExMywxXSxbMTEyMSwxXSxbMTEyOSwxXSxbMTEzNSwxXSxbMTE0MywxXSxbMTE1MCwxXSxbMTE1OSwxXSxbMTE3NCwxXSxbMTE4MSwxXSxbMTE4OCwxXSxbMTE5OCwxXSxbMTIwMiwxXSxbMTIxMCwxXSxbMTIxOCwxXSxbMTIyNiwxXSxbMTIzNSwxXSxbMTI0NCwxXSxbMTI1MywxXSxbMTI2MCwxXSxbMTI2NywxXSxbMTI3OCwxXSxbMTI4OSwxXSxbMTMwMCwxXSxbMTMwNywxXSxbMTMxNSwxXSxbMTMyMywxXSxbMTMyOSwxXSxbMTMzNywxXSxbMTM0MywxXSxbMTM1MiwxXSxbMTM2MCwxXSxbMTM2NSwxXSxbMTM3NCwxXSxbMTM4MSwxXSxbMTM4OSwxXSxbMTM5NywxXSxbMTQwMywxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4df86fe69d092831c3a1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Toast closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:51.745Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMzE4LCJ0dXJuZWRBdCI6MC4zODksInNoYXJlIjowLjA1NSwiZW5kIjowLCJob2xlIjoxNiwiZnJhbWVzIjpbWzAsMC4zMThdLFs3LDAuMzUyXSxbMTUsMC4zNzNdLFsyMiwwLjM4M10sWzI5LDAuMzg5XSxbMzYsMC4zODhdLFs0MywwLjM4Ml0sWzUyLDAuMzddLFs1OSwwLjM1NV0sWzcxLDAuMzIyXSxbNzgsMC4yOTldLFs4OSwwLjI2NV0sWzk4LDAuMjM1XSxbMTA2LDAuMjEyXSxbMTE0LDAuMjAzXSxbMTIzLDAuMTldLFsxMzEsMC4xNzZdLFsxMzksMC4xNjFdLFsxNDcsMC4xNDNdLFsxNTYsMC4xMTldLFsxNjQsMC4xXSxbMTcyLDAuMDc4XSxbMTgxLDAuMDU0XSxbMTg5LDAuMDM0XSxbMTk3LDAuMDE2XSxbMjA1LDBdLFsyMTMsMF0sWzIyMiwwXSxbMjI4LDBdLFsyMzcsMF0sWzI0NCwwXSxbMjUyLDBdLFsyNjAsMF0sWzI2OCwwXSxbMjc2LDBdLFsyODQsMF0sWzI5MywwXSxbMjk5LDBdLFszMDgsMF0sWzMxNSwwXSxbMzIyLDBdLFszMzEsMF0sWzMzOSwwXSxbMzQ3LDBdLFszNTUsMF0sWzM2NCwwXSxbMzcyLDBdLFszNzksMF0sWzM5MCwwXSxbMzk3LDBdLFs0MDYsMF0sWzQxNCwwXSxbNDIxLDBdLFs0MjksMF0sWzQzOCwwXSxbNDQ3LDBdLFs0NTUsMF0sWzQ2MywwXSxbNDczLDBdLFs0ODEsMF0sWzQ4OSwwXSxbNDk1LDBdLFs1MDMsMF0sWzUxMCwwXSxbNTE4LDBdLFs1MjcsMF0sWzUzMiwwXSxbNTQwLDBdLFs1NDcsMF0sWzU1NywwXSxbNTY2LDBdLFs1NzYsMF0sWzU4NCwwXSxbNTkyLDBdLFs1OTgsMF0sWzYwOCwwXSxbNjE1LDBdLFs2MjMsMF0sWzYyOCwwXSxbNjM4LDBdLFs2NDQsMF0sWzY1MSwwXSxbNjYwLDBdLFs2NjYsMF0sWzY3MywwXSxbNjgxLDBdLFs2ODksMF0sWzY5NywwXSxbNzA0LDBdLFs3MTMsMF0sWzcyMywwXSxbNzI4LDBdLFs3MzYsMF0sWzc0NCwwXSxbNzUxLDBdLFs3NTksMF0sWzc2OCwwXSxbNzc3LDBdLFs3ODQsMF0sWzc5MywwXSxbNzk4LDBdLFs4MDgsMF0sWzgxNSwwXSxbODIxLDBdLFs4MzEsMF0sWzgzOCwwXSxbODQ4LDBdLFs4NTYsMF0sWzg2MSwwXSxbODcwLDBdLFs4NzcsMF0sWzg4NSwwXSxbODkzLDBdLFs5MDEsMF0sWzkwOSwwXSxbOTE4LDBdLFs5MjYsMF0sWzkzNSwwXSxbOTQwLDBdLFs5NTAsMF0sWzk1NSwwXSxbOTYyLDBdLFs5NzAsMF0sWzk3NywwXSxbOTg1LDBdLFs5OTMsMF0sWzEwMDEsMF0sWzEwMTAsMF0sWzEwMTgsMF0sWzEwMjYsMF0sWzEwMzIsMF0sWzEwNDAsMF0sWzEwNDgsMF0sWzEwNTYsMF0sWzEwNjQsMF0sWzEwNzEsMF0sWzEwODEsMF0sWzEwODgsMF0sWzEwOTcsMF0sWzExMDQsMF0sWzExMTQsMF0sWzExMjIsMF0sWzExMzIsMF0sWzExNDEsMF0sWzExNTEsMF0sWzExNTgsMF0sWzExNjcsMF0sWzExNzUsMF0sWzExODQsMF0sWzExOTMsMF0sWzExOTksMF0sWzEyMDcsMF0sWzEyMTUsMF0sWzEyMjIsMF0sWzEyMzAsMF0sWzEyMzksMF0sWzEyNDcsMF0sWzEyNTYsMF0sWzEyNjYsMF0sWzEyNzYsMF0sWzEyODQsMF0sWzEyOTMsMF0sWzEzMDEsMF0sWzEzMTAsMF0sWzEzMTgsMF0sWzEzMjYsMF0sWzEzMzQsMF0sWzEzNDIsMF0sWzEzNTAsMF0sWzEzNTksMF0sWzEzNjUsMF0sWzEzNzUsMF0sWzEzODEsMF0sWzEzODgsMF0sWzEzOTksMF0sWzE0MDksMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2bb04b924abb28f996df",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "it does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1204,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:54.223Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "it does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1204,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-02f999a50a7e0c419f20",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "it does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1216,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 77,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:54.457Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "it does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1216,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2a4b0f5a7efbe64cb861",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a disclosure reopened while it closes finishes its reopen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:54.545Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reopen",
+                      "contentType": "application/json",
+                      "body": "eyJob2xlIjoyMCwiZW5kIjoxLCJzdGF0ZSI6Im9wZW4iLCJmcmFtZXMiOltbMCwxXSxbMjAsMV0sWzI5LDFdLFszMiwxXSxbNDEsMV0sWzQ5LDFdLFs1NywxXSxbNjYsMV0sWzc1LDAuOTc1XSxbODMsMC45MTddLFs5MCwwLjg1XSxbMTAwLDAuNzQ1XSxbMTAzLDAuNzE2XSxbMTEwLDAuNjQyXSxbMTE4LDAuNTY0XSxbMTI1LDAuNDk2XSxbMTI5LDAuNDYyXSxbMTM3LDAuNF0sWzE0NSwwLjM0NF0sWzE1MSwwXSxbMTYxLDAuMDM2XSxbMTY2LDAuMDcxXSxbMTc0LDAuMTM5XSxbMTgzLDAuMjI4XSxbMTkxLDAuMzE0XSxbMjAwLDAuNDA4XSxbMjA5LDAuNDldLFsyMTYsMC41NTRdLFsyMjUsMC42MjNdLFsyMzIsMC42N10sWzIzOSwwLjcxNl0sWzI0NywwLjc2XSxbMjU1LDAuNzk0XSxbMjYyLDAuODI1XSxbMjcwLDAuODUyXSxbMjc3LDAuODczXSxbMjg1LDAuODk0XSxbMjkyLDAuOTExXSxbMjk5LDAuOTIzXSxbMzA2LDAuOTM1XSxbMzE0LDAuOTQ2XSxbMzIxLDAuOTU0XSxbMzMxLDAuOTY0XSxbMzM2LDAuOTY4XSxbMzQyLDAuOTcyXSxbMzUwLDAuOTk1XSxbMzU4LDFdLFszNjgsMV0sWzM3NSwxXSxbMzgzLDFdLFszOTMsMV0sWzQwMSwxXSxbNDA5LDFdLFs0MTgsMV0sWzQyNiwxXSxbNDMyLDFdLFs0MzksMV0sWzQ0NywxXSxbNDU1LDFdLFs0NjQsMV0sWzQ2OSwxXSxbNDc3LDFdLFs0ODUsMV0sWzQ5MiwxXSxbNDk4LDFdLFs1MDUsMV0sWzUxNCwxXSxbNTIyLDFdLFs1MjksMV0sWzUzNiwxXSxbNTQ0LDFdLFs1NTAsMV0sWzU2MCwxXSxbNTY1LDFdLFs1NzIsMV0sWzU4MSwxXSxbNTg4LDFdLFs1OTYsMV0sWzYwMywxXSxbNjA5LDFdLFs2MTgsMV0sWzYyNSwxXSxbNjMxLDFdLFs2MzgsMV0sWzY0NywxXSxbNjU2LDFdLFs2NjMsMV0sWzY2OCwxXSxbNjc3LDFdLFs2ODQsMV0sWzY5MywxXSxbNjk4LDFdLFs3MDYsMV0sWzcxNCwxXSxbNzIxLDFdLFs3MzEsMV0sWzczNSwxXSxbNzQ0LDFdLFs3NTEsMV0sWzc2NSwxXSxbNzc0LDFdLFs3ODMsMV0sWzc5MiwxXSxbODAwLDFdLFs4MDgsMV0sWzgxNiwxXSxbODI1LDFdLFs4NDAsMV0sWzg0NywxXSxbODU3LDFdLFs4NjEsMV0sWzg3MSwxXSxbODc4LDFdLFs4ODYsMV0sWzg5NCwxXSxbOTAzLDFdLFs5MTAsMV0sWzkxNywxXSxbOTI2LDFdLFs5MzQsMV0sWzkzOSwxXSxbOTQ5LDFdLFs5NTUsMV0sWzk2NSwxXSxbOTc0LDFdLFs5ODMsMV0sWzk5MSwxXSxbMTAwMSwxXSxbMTAwOCwxXSxbMTAxNiwxXSxbMTAyNiwxXSxbMTAzNiwxXSxbMTA0NCwxXSxbMTA1NCwxXSxbMTA2MiwxXSxbMTA3NCwxXSxbMTA4MywxXSxbMTA5MiwxXSxbMTEwMSwxXSxbMTEwOSwxXSxbMTExOCwxXSxbMTEyNiwxXSxbMTEzMiwxXSxbMTE0MSwxXSxbMTE0OCwxXSxbMTE1NSwxXSxbMTE2MSwxXSxbMTE3MCwxXSxbMTE3NywxXSxbMTE4NCwxXSxbMTE5MywxXSxbMTE5OSwxXSxbMTIwNiwxXSxbMTIxNCwxXSxbMTIyMywxXSxbMTIzMCwxXSxbMTIzOSwxXSxbMTI0NiwxXSxbMTI1NCwxXSxbMTI2NiwxXSxbMTI3MywxXSxbMTI4NCwxXSxbMTI5MiwxXSxbMTI5OCwxXSxbMTMwNywxXSxbMTMxNCwxXSxbMTMyMiwxXSxbMTMyNywxXSxbMTMzNiwxXSxbMTM0MywxXSxbMTM1MSwxXSxbMTM1OSwxXSxbMTM3MCwxXSxbMTM3OSwxXSxbMTM4NiwxXSxbMTM5NywxXSxbMTQwNSwxXSxbMTQxMywxXSxbMTQyMiwxXSxbMTQzMiwxXSxbMTQ0MSwxXSxbMTQ0OSwxXSxbMTQ1NywxXSxbMTQ2NSwxXSxbMTQ3MywxXSxbMTQ4MSwxXSxbMTQ4OSwxXSxbMTQ5NCwxXSxbMTUwMywxXSxbMTUxMCwxXSxbMTUxOCwxXSxbMTUyNiwxXSxbMTUzMSwxXSxbMTU0MSwxXSxbMTU0NywxXSxbMTU1NCwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9deb9ba47f8dea00f2e2",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1234,
+          "column": 1
+        },
+        {
+          "title": "reverse · a press on a leaving Dialog's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3492,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:10:59.809Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNjc1LCJ0dXJuZWRBdCI6MC42MTQsInNoYXJlIjowLjA3LCJlbmQiOjEsImhvbGUiOjE1LCJmcmFtZXMiOltbMCwwLjY3NV0sWzcsMC42MTRdLFsxNiwwLjY0Nl0sWzI1LDAuNjc3XSxbMzEsMC43MTNdLFszOCwwLjczN10sWzQ3LDAuNzY0XSxbNTQsMC43OTddLFs1OSwwLjgyM10sWzY4LDAuODM5XSxbNzQsMC44NjNdLFs4MywwLjg3OV0sWzkyLDAuODk5XSxbOTcsMC45MTZdLFsxMDQsMC45MjVdLFsxMTMsMC45MzZdLFsxMjAsMC45NDddLFsxMjcsMC45NTVdLFsxMzQsMC45NjFdLFsxNDIsMC45NjddLFsxNDksMC45NzNdLFsxNTgsMC45NzddLFsxNjcsMC45ODFdLFsxNzQsMC45ODVdLFsxODMsMC45ODddLFsxOTksMC45OV0sWzIwNiwwLjk5M10sWzIxNSwwLjk5NF0sWzIxOSwwLjk5NV0sWzIyNywwLjk5Nl0sWzIzNSwwLjk5Nl0sWzI0NCwwLjk5N10sWzI1MSwwLjk5OF0sWzI2MCwwLjk5OF0sWzI2NCwwLjk5OF0sWzI3MiwwLjk5OV0sWzI4MSwwLjk5OV0sWzI4NywwLjk5OV0sWzI5NCwwLjk5OV0sWzMwMywwLjk5OV0sWzMxMSwwLjk5OV0sWzMxOCwxXSxbMzI3LDFdLFszMzIsMV0sWzM0MSwxXSxbMzQ3LDFdLFszNTYsMV0sWzM2NywxXSxbMzc2LDFdLFszODYsMV0sWzM5NCwxXSxbNDAwLDFdLFs0MDksMV0sWzQxNiwxXSxbNDI1LDFdLFs0MzYsMV0sWzQ0NCwxXSxbNDUyLDFdLFs0NTgsMV0sWzQ2OCwxXSxbNDc0LDFdLFs0ODMsMV0sWzQ4OCwxXSxbNDk3LDFdLFs1MDMsMV0sWzUxMSwxXSxbNTE5LDFdLFs1MjUsMV0sWzUzNCwxXSxbNTQxLDFdLFs1NDgsMV0sWzU1OSwxXSxbNTY4LDFdLFs1NzYsMV0sWzU4NCwxXSxbNTk0LDFdLFs2MDAsMV0sWzYwOSwxXSxbNjE1LDFdLFs2MjUsMV0sWzYzNSwxXSxbNjQ0LDFdLFs2NTIsMV0sWzY1OCwxXSxbNjY3LDFdLFs2NzQsMV0sWzY4MiwxXSxbNjg4LDFdLFs2OTUsMV0sWzcwMywxXSxbNzExLDFdLFs3MTksMV0sWzcyNSwxXSxbNzMzLDFdLFs3NDAsMV0sWzc0OSwxXSxbNzU3LDFdLFs3NjQsMV0sWzc3MSwxXSxbNzgwLDFdLFs3ODYsMV0sWzc5NCwxXSxbODAxLDFdLFs4MTEsMV0sWzgxOSwxXSxbODI1LDFdLFs4MzQsMV0sWzg0MCwxXSxbODQ5LDFdLFs4NTcsMV0sWzg2NSwxXSxbODczLDFdLFs4ODIsMV0sWzg4NywxXSxbODk2LDFdLFs5MDMsMV0sWzkxMSwxXSxbOTE5LDFdLFs5MjksMV0sWzkzOCwxXSxbOTQ3LDFdLFs5NTUsMV0sWzk2MiwxXSxbOTcwLDFdLFs5NzgsMV0sWzk4NCwxXSxbOTk0LDFdLFsxMDA1LDFdLFsxMDE0LDFdLFsxMDIzLDFdLFsxMDI4LDFdLFsxMDM4LDFdLFsxMDQ1LDFdLFsxMDUzLDFdLFsxMDU4LDFdLFsxMDY3LDFdLFsxMDc0LDFdLFsxMDgyLDFdLFsxMDkyLDFdLFsxMTAyLDFdLFsxMTA5LDFdLFsxMTE4LDFdLFsxMTI2LDFdLFsxMTM2LDFdLFsxMTQxLDFdLFsxMTQ5LDFdLFsxMTU0LDFdLFsxMTYzLDFdLFsxMTY5LDFdLFsxMTc4LDFdLFsxMTg2LDFdLFsxMTkxLDFdLFsxMjAwLDFdLFsxMjA3LDFdLFsxMjE0LDFdLFsxMjIzLDFdLFsxMjM0LDFdLFsxMjQyLDFdLFsxMjUyLDFdLFsxMjYwLDFdLFsxMjY2LDFdLFsxMjc0LDFdLFsxMjgyLDFdLFsxMjkzLDFdLFsxMzAwLDFdLFsxMzA5LDFdLFsxMzE4LDFdLFsxMzI3LDFdLFsxMzMzLDFdLFsxMzQxLDFdLFsxMzQ5LDFdLFsxMzU0LDFdLFsxMzYzLDFdLFsxMzcwLDFdLFsxMzc3LDFdLFsxMzg2LDFdLFsxMzkxLDFdLFsxNDAwLDFdLFsxNDA3LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ab4d7fe8f60bbbb634d7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Sheet's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3310,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:03.318Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzU2LCJ0dXJuZWRBdCI6MC43MTksInNoYXJlIjowLjA0NCwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC43NTZdLFsxNiwwLjcxOV0sWzI1LDAuNzI3XSxbMzMsMC43MzhdLFs0MiwwLjc0OV0sWzUwLDAuNzY0XSxbNjcsMC43NzldLFs3OCwwLjgxMl0sWzg4LDAuODM1XSxbMTA0LDAuODU0XSxbMTExLDAuODg1XSxbMTIwLDAuODk3XSxbMTI2LDAuOTExXSxbMTM1LDAuOTIxXSxbMTQ5LDAuOTMzXSxbMTU1LDAuOTUxXSxbMTc2LDAuOTU4XSxbMTkxLDAuOTc4XSxbMjA4LDAuOTg5XSxbMjE1LDAuOTk4XSxbMjI1LDFdLFsyNDcsMV0sWzI1NiwxXSxbMjcxLDFdLFsyODEsMV0sWzI5OSwxXSxbMzA2LDFdLFszMjEsMV0sWzMzMCwxXSxbMzUzLDFdLFszNzEsMV0sWzM3NywxXSxbMzg1LDFdLFszOTEsMV0sWzQwMCwxXSxbNDA2LDFdLFs0MTUsMV0sWzQyMCwxXSxbNDI5LDFdLFs0MzYsMV0sWzQ0NiwxXSxbNDYwLDFdLFs0NzYsMV0sWzQ4NywxXSxbNTA0LDFdLFs1MTgsMV0sWzUyNiwxXSxbNTQyLDFdLFs1NTAsMV0sWzU1OCwxXSxbNTY3LDFdLFs1ODAsMV0sWzU4OCwxXSxbNTk2LDFdLFs2MTAsMV0sWzYxNywxXSxbNjI1LDFdLFs2MzIsMV0sWzY0MiwxXSxbNjUwLDFdLFs2NTgsMV0sWzY2NiwxXSxbNjc1LDFdLFs2ODMsMV0sWzY5MSwxXSxbNjk4LDFdLFs3MDgsMV0sWzcxNSwxXSxbNzI1LDFdLFs3MzMsMV0sWzczOSwxXSxbNzQ4LDFdLFs3NTQsMV0sWzc2MiwxXSxbNzcxLDFdLFs3NzksMV0sWzc4NywxXSxbNzk2LDFdLFs4MDIsMV0sWzgxMywxXSxbODIxLDFdLFs4MjksMV0sWzgzNywxXSxbODQ2LDFdLFs4NTQsMV0sWzg2MiwxXSxbODcxLDFdLFs4NzksMV0sWzg4NiwxXSxbODk2LDFdLFs5MDMsMV0sWzkxMiwxXSxbOTE4LDFdLFs5MjcsMV0sWzkzNCwxXSxbOTQzLDFdLFs5NTMsMV0sWzk2MiwxXSxbOTcwLDFdLFs5NzksMV0sWzk4NywxXSxbOTk2LDFdLFsxMDAzLDFdLFsxMDExLDFdLFsxMDE4LDFdLFsxMDI2LDFdLFsxMDM0LDFdLFsxMDM5LDFdLFsxMDQ4LDFdLFsxMDU1LDFdLFsxMDYzLDFdLFsxMDcxLDFdLFsxMDc2LDFdLFsxMDg0LDFdLFsxMDkyLDFdLFsxMTAwLDFdLFsxMTA2LDFdLFsxMTEzLDFdLFsxMTIxLDFdLFsxMTI5LDFdLFsxMTM4LDFdLFsxMTQzLDFdLFsxMTUyLDFdLFsxMTU5LDFdLFsxMTY2LDFdLFsxMTc3LDFdLFsxMTg2LDFdLFsxMTk1LDFdLFsxMjA0LDFdLFsxMjE0LDFdLFsxMjIyLDFdLFsxMjMyLDFdLFsxMjQwLDFdLFsxMjQ2LDFdLFsxMjU1LDFdLFsxMjYzLDFdLFsxMjY5LDFdLFsxMjc5LDFdLFsxMjg3LDFdLFsxMjk2LDFdLFsxMzAyLDFdLFsxMzExLDFdLFsxMzIyLDFdLFsxMzMyLDFdLFsxMzM5LDFdLFsxMzUwLDFdLFsxMzU4LDFdLFsxMzY2LDFdLFsxMzc3LDFdLFsxMzg2LDFdLFsxMzk1LDFdLFsxNDA0LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-24a2ef22387abdcdee63",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Select's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3404,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:06.635Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDc0LCJ0dXJuZWRBdCI6MC40NzQsInNoYXJlIjowLjE0NywiZW5kIjoxLCJob2xlIjoxNSwiZnJhbWVzIjpbWzAsMC40NzRdLFs1LDAuNDk2XSxbMTIsMC41MzldLFsxOSwwLjU4M10sWzI2LDAuNjM5XSxbMzQsMC43MV0sWzQyLDAuNzhdLFs0NywwLjgyNl0sWzU2LDAuODk5XSxbNjMsMC45NTddLFs3MCwxXSxbODAsMV0sWzg2LDFdLFs5NCwxXSxbMTAxLDFdLFsxMDksMV0sWzExNSwxXSxbMTIzLDFdLFsxMzEsMV0sWzEzOSwxXSxbMTQ3LDFdLFsxNTMsMV0sWzE1OSwxXSxbMTY4LDFdLFsxNzYsMV0sWzE4MSwxXSxbMTkwLDFdLFsxOTcsMV0sWzIwNiwxXSxbMjEyLDFdLFsyMjAsMV0sWzIyNywxXSxbMjM1LDFdLFsyNDMsMV0sWzI0OSwxXSxbMjU2LDFdLFsyNjMsMV0sWzI3MywxXSxbMjc5LDFdLFsyODYsMV0sWzI5NCwxXSxbMzAyLDFdLFszMDksMV0sWzMxNSwxXSxbMzIzLDFdLFszMzEsMV0sWzMzOSwxXSxbMzQ3LDFdLFszNTUsMV0sWzM2NCwxXSxbMzcyLDFdLFszODAsMV0sWzM4NSwxXSxbMzk0LDFdLFs0MDIsMV0sWzQxMCwxXSxbNDE1LDFdLFs0MjMsMV0sWzQzMCwxXSxbNDM5LDFdLFs0NDcsMV0sWzQ1MywxXSxbNDYxLDFdLFs0NjgsMV0sWzQ3NywxXSxbNDg1LDFdLFs0OTMsMV0sWzUwMSwxXSxbNTEwLDFdLFs1MTUsMV0sWzUyMiwxXSxbNTMxLDFdLFs1MzksMV0sWzU0NiwxXSxbNTUyLDFdLFs1NjEsMV0sWzU2OCwxXSxbNTc3LDFdLFs1ODUsMV0sWzU5MywxXSxbNjAxLDFdLFs2MDksMV0sWzYxOCwxXSxbNjI2LDFdLFs2MzUsMV0sWzY0MywxXSxbNjQ5LDFdLFs2NTYsMV0sWzY2NCwxXSxbNjcyLDFdLFs2ODEsMV0sWzY4NiwxXSxbNjk0LDFdLFs3MDIsMV0sWzcwOSwxXSxbNzE2LDFdLFs3MjMsMV0sWzczMCwxXSxbNzM5LDFdLFs3NDgsMV0sWzc1MywxXSxbNzYxLDFdLFs3NjksMV0sWzc3NywxXSxbNzg1LDFdLFs3OTMsMV0sWzgwMiwxXSxbODA5LDFdLFs4MTksMV0sWzgyNywxXSxbODM1LDFdLFs4NDMsMV0sWzg0OCwxXSxbODU3LDFdLFs4NjQsMV0sWzg3MywxXSxbODg5LDFdLFs4OTYsMV0sWzkwNSwxXSxbOTEzLDFdLFs5MjEsMV0sWzkzMCwxXSxbOTM4LDFdLFs5NDIsMV0sWzk1MCwxXSxbOTU3LDFdLFs5NjcsMV0sWzk3NSwxXSxbOTg0LDFdLFs5OTIsMV0sWzk5OSwxXSxbMTAwOSwxXSxbMTAxNywxXSxbMTAyOSwxXSxbMTAzNywxXSxbMTA0NiwxXSxbMTA1MywxXSxbMTA2MSwxXSxbMTA2OSwxXSxbMTA3NywxXSxbMTA4NCwxXSxbMTA5MywxXSxbMTEwMCwxXSxbMTEwOSwxXSxbMTExOSwxXSxbMTEyOSwxXSxbMTEzOCwxXSxbMTE0NSwxXSxbMTE1MywxXSxbMTE2MCwxXSxbMTE2OCwxXSxbMTE3NiwxXSxbMTE4NSwxXSxbMTE5MiwxXSxbMTIwMSwxXSxbMTIwOSwxXSxbMTIyMCwxXSxbMTIyOSwxXSxbMTIzOCwxXSxbMTI0NCwxXSxbMTI1MywxXSxbMTI2MCwxXSxbMTI2OCwxXSxbMTI3NywxXSxbMTI4MiwxXSxbMTI5MSwxXSxbMTI5NywxXSxbMTMwNiwxXSxbMTMxMSwxXSxbMTMyMCwxXSxbMTMyNywxXSxbMTMzNCwxXSxbMTM0MywxXSxbMTM0OSwxXSxbMTM1NywxXSxbMTM2NCwxXSxbMTM3MiwxXSxbMTM4MywxXSxbMTM5MiwxXSxbMTQwMSwxXSxbMTQwOSwxXSxbMTQxNSwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a1c927310d44396affdf",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on the page while a sheet leaves reaches the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2508,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:10.046Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-53ab90cc83b97c2761a6",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1294,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint keeps its size as it comes and goes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:12.562Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "size",
+                      "contentType": "application/json",
+                      "body": "eyJlbnRlciI6eyJmcmFtZXMiOjExMiwic2NhbGUiOjAsImJveCI6MCwiZmlsdGVycyI6W10sImZpcnN0IjpbWzIxLDAsIjEiLCJub25lIiw1MCwzMy44XSxbMjksMC4wMjgsIjEiLCJub25lIiw1MCwzMy44XSxbMzcsMC4wNjEsIjEiLCJub25lIiw1MCwzMy44XSxbNDAsMC4wNzYsIjEiLCJub25lIiw1MCwzMy44XSxbNDksMC4xMTIsIjEiLCJub25lIiw1MCwzMy44XSxbNTUsMC4xNDUsIjEiLCJub25lIiw1MCwzMy44XV19LCJleGl0Ijp7ImZyYW1lcyI6MTcsInNjYWxlIjowLCJib3giOjAsImZpbHRlcnMiOltdLCJmaXJzdCI6W1s0LDEsIjEiLCJub25lIiw1MCwzMy44XSxbMTEsMC45NTIsIjEiLCJub25lIiw1MCwzMy44XSxbMTUsMC45MjUsIjEiLCJub25lIiw1MCwzMy44XSxbMjMsMC44NjMsIjEiLCJub25lIiw1MCwzMy44XSxbMzAsMC44MDgsIjEiLCJub25lIiw1MCwzMy44XSxbMzgsMC43NCwiMSIsIm5vbmUiLDUwLDMzLjhdXX0sImZpcnN0T3AiOjAsImJldHdlZW4iOjI1LCJnb25lIjp0cnVlfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-92a676e741c4e7ece043",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1382,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a Tooltip enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1416,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 81,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:14.922Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1416,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-d712c15245ac03aadf27",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1415,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, incoming",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1432,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 75,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:15.012Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1432,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-14f038ab071aeb006722",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1431,
+          "column": 5
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, outgoing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1432,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 71,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:15.095Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1432,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4c8814b3f05fa23e495f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1431,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:15.174Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enter",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MCwiYmV0d2VlbiI6MjIsInNoYXJlIjowLjE0MywiZW5kIjoxLCJmcmFtZXMiOltbLTcsMF0sWzgsMF0sWzE1LDBdLFsyNCwwXSxbMzEsMF0sWzQwLDBdLFs1MywwXSxbNjAsMC4wODFdLFs2OCwwLjE0OV0sWzg0LDAuMjcyXSxbOTMsMC4zMzNdLFsxMDEsMC4zOTJdLFsxMDgsMC40NDFdLFsxMTcsMC40OTRdLFsxMjMsMC41MzVdLFsxMzEsMC41ODddLFsxMzgsMC42MjVdLFsxNDcsMC42NzddLFsxNTMsMC43MDldLFsxNjEsMC43NDddLFsxNzMsMC44XSxbMTgyLDAuODM3XSxbMTkxLDAuODY3XSxbMTk4LDAuODldLFsyMDUsMC45MV0sWzIxNCwwLjkzMV0sWzIyMSwwLjk0NV0sWzIyOCwwLjk1N10sWzIzOCwwLjk3MV0sWzI0NywwLjk4MV0sWzI1NiwwLjk4N10sWzI2NiwxXSxbMjcyLDFdLFsyODEsMV0sWzI4NywxXSxbMjk2LDFdLFszMDUsMV0sWzMxNiwxXSxbMzIzLDFdLFszMzEsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3b5563a1aaa6b3bdaf02",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1525,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:19.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTQsInNoYXJlIjowLjE2OSwiZW5kIjowLCJmcmFtZXMiOltbLTEyLDFdLFs4LDFdLFsxNiwxXSxbMjUsMV0sWzMzLDFdLFs0MSwxXSxbNTAsMC45MzNdLFs1OCwwLjg1M10sWzY2LDAuNzczXSxbNzEsMC43MjddLFs3OSwwLjY0M10sWzg2LDAuNTc2XSxbOTUsMC40ODhdLFsxMDEsMC40MjRdLFsxMTEsMC4zMzhdLFsxMjIsMC4yNDhdLFsxMzIsMC4xNzddLFsxNDEsMC4xMjFdLFsxNDksMC4wNzZdLFsxNTgsMC4wMzVdLFsxNjcsMC4wMDNdLFsxNzcsMF0sWzE4OCwwXSxbMTk2LDBdLFsyMDIsMF0sWzIxMSwwXSxbMjE5LDBdLFsyMjYsMF0sWzIzNCwwXSxbMjM5LDBdLFsyNDgsMF0sWzI1NSwwXSxbMjYyLDBdLFsyNzQsMF0sWzI4MywwXSxbMjkwLDBdLFsyOTksMF0sWzMxMSwwXSxbMzE5LDBdLFszMzAsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-811c9bdef4acba090454",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:24.164Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTUsInNoYXJlIjowLjE2NywiZW5kIjowLCJmcmFtZXMiOltbLTksMV0sWzksMV0sWzE3LDAuOTM2XSxbMjEsMC44OTVdLFsyOSwwLjgxNV0sWzM3LDAuNzQyXSxbNDUsMC42NTNdLFs2MCwwLjUwM10sWzY5LDAuNDE4XSxbNzYsMC4zNl0sWzg0LDAuMjk2XSxbODksMC4yNTddLFs5NywwLjE5NV0sWzEwMiwwLjE2Ml0sWzEwOSwwLjExNl0sWzExNywwLjA3M10sWzEyMiwwLjA1XSxbMTMwLDAuMDE3XSxbMTM3LDBdLFsxNDYsMF0sWzE1NSwwXSxbMTYwLDBdLFsxNjgsMF0sWzE3NiwwXSxbMTg0LDBdLFsxODksMF0sWzE5NywwXSxbMjA1LDBdLFsyMTMsMF0sWzIyMiwwXSxbMjI3LDBdLFsyMzQsMF0sWzI0MywwXSxbMjUwLDBdLFsyNTcsMF0sWzI2MywwXSxbMjcyLDBdLFsyODAsMF0sWzI4NywwXSxbMjk0LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-462a7bf7b113b36c3ef1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4822,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:29.008Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTMsInNoYXJlIjowLjE2OSwiZW5kIjowLCJmcmFtZXMiOltbLTE2LDFdLFs0NSwxXSxbNTIsMC45MzldLFs2MiwwLjg0NF0sWzcwLDAuNzY5XSxbNzQsMC43MjVdLFs4MSwwLjY1Ml0sWzg5LDAuNTddLFs5OCwwLjQ4M10sWzEwNSwwLjQxNl0sWzExNCwwLjM0Ml0sWzEzMiwwLjJdLFsxMzksMC4xNTVdLFsxNTEsMC4wODRdLFsxNjAsMC4wNDFdLFsxNjcsMC4wMTFdLFsxNzMsMF0sWzE4MywwXSxbMTg4LDBdLFsxOTksMF0sWzIwNSwwXSxbMjEwLDBdLFsyMjAsMF0sWzIyNiwwXSxbMjMzLDBdLFsyNDAsMF0sWzI0OCwwXSxbMjU3LDBdLFsyNjUsMF0sWzI3MywwXSxbMjgwLDBdLFsyODgsMF0sWzI5NSwwXSxbMzA0LDBdLFszMDksMF0sWzMxOCwwXSxbMzI0LDBdLFszMzMsMF0sWzMzOCwwXSxbMzQ3LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ea9786e77f835c9595da",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer closed while it enters turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4079,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:33.838Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MC40NjUsImJldHdlZW4iOjEzLCJzaGFyZSI6MC4xMjcsImVuZCI6MCwiZnJhbWVzIjpbWy01LDAuNDY1XSxbNSwwLjUyN10sWzExLDAuNDg5XSxbMTgsMC40MzhdLFsyNiwwLjM4Ml0sWzM2LDAuMzA3XSxbNDEsMC4yNjhdLFs0OCwwLjIxNl0sWzU1LDAuMTcyXSxbNjQsMC4xMThdLFs3MCwwLjA5MV0sWzc3LDAuMDU0XSxbODUsMC4wMjFdLFs5MywwXSxbMTAwLDBdLFsxMDcsMF0sWzExMywwXSxbMTIzLDBdLFsxMjksMF0sWzEzNSwwXSxbMTQ0LDBdLFsxNTAsMF0sWzE2MCwwXSxbMTY3LDBdLFsxNzQsMF0sWzE4MSwwXSxbMTg4LDBdLFsxOTcsMF0sWzIwNiwwXSxbMjE3LDBdLFsyMjQsMF0sWzIzNCwwXSxbMjM5LDBdLFsyNDcsMF0sWzI1NiwwXSxbMjY0LDBdLFsyNjksMF0sWzI3NywwXSxbMjg1LDBdLFsyOTIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c6d20a4d59c9d4a96fcd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1563,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer reopened while it leaves turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:37.928Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6NCwic2hhcmUiOjAuMTQ5LCJlbmQiOjEsImZyYW1lcyI6W1stODksMV0sWzIzLDFdLFszMSwwLjkzMl0sWzMzLDAuOTFdLFs0MiwwLjgyOF0sWzUxLDAuOTM3XSxbNTksMC45ODRdLFs2MSwwLjk5XSxbNzEsMV0sWzgwLDFdLFs4OSwxXSxbOTgsMV0sWzEwMywxXSxbMTEwLDFdLFsxMTksMV0sWzEyNywxXSxbMTM5LDFdLFsxNDgsMV0sWzE1NywxXSxbMTYzLDFdLFsxNzAsMV0sWzE3OSwxXSxbMTg3LDFdLFsxOTEsMV0sWzIwMSwxXSxbMjA3LDFdLFsyMTYsMV0sWzIyMywxXSxbMjMyLDFdLFsyNDMsMV0sWzI1MiwxXSxbMjYxLDFdLFsyNjksMV0sWzI3NywxXSxbMjg3LDFdLFsyOTQsMV0sWzMwMywxXSxbMzA5LDFdLFszMTgsMV0sWzMyNCwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-88442f8a482e04520655",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1580,
+          "column": 1
+        },
+        {
+          "title": "expand · Escape is live from the entrance's first frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1575,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:42.998Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8c561ecccba119b12505",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1596,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:44.582Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoxOTIsImtpbmQiOiJkaWFsb2ciLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MTkwLCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-08fdea3cd709a20d9390",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Dialog closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2727,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:47.531Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-65e5303877643569eea6",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:50.265Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNjgsImtpbmQiOiJzaGVldCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyNjQsImVtaXR0ZWQiOjF9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-af269dbbf02ae3a9b39c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:53.223Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6bee7cb7e7f9dc2f2e9f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:56.060Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNTksImtpbmQiOiJwb3BvdmVyIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjI0OCwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-328f713f635f9b4a5bb0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:11:59.108Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1caa02645cb15e7078df",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:01.958Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMzEsImtpbmQiOiJtZW51IiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjIyMSwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ff51ef502d8770e359f1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:04.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f81b96a610c4a012998c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2991,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:07.641Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMzQsImtpbmQiOiJzZWxlY3QiLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MjE5LCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2f703bf08cfb2fe92d2b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2785,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:10.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9765f5f81c784502d9c1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1657,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 72,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:13.430Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1657,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-56e6780f434cb40c692e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1686,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 69,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:13.508Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1686,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-182339b4da046eccdd7a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:13.593Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyOTMsImtpbmQiOiJ0b2FzdCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyODUsImVtaXR0ZWQiOm51bGx9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6a8f9a6d6c4b7665a206",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a dismissed toast is not reopened",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1687,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 87,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:16.570Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a dismissed toast is not reopened",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1687,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-910d680e329adfdf385b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover inside a shadow root says so to its host",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3580,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:16.665Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyNTMzLjMwMDAwMDAxMTkyMSwia2luZCI6InBvcG92ZXIiLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJob3N0IjpbeyJhdCI6MjUzMy4zMDAwMDAwMTE5MjEsImtpbmQiOiJwb3BvdmVyIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiZW1pdHMiOnsibC1zaGFkb3ciOjF9LCJzZWVuQXQiOjI1MjQuOCwibW91bnRlZCI6ZmFsc2V9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0b83f2e43d7ece818a26",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1759,
+          "column": 1
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1784,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 73,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:20.251Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1784,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-bd8ae2a4e7def88d9c3f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1783,
+          "column": 5
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by pick",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1784,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 77,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:20.331Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1784,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5ca4f9e038937f71ac4a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1783,
+          "column": 5
+        },
+        {
+          "title": "leave · a hover card says once that its leave has finished",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a hover card does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1802,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 73,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:20.414Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a hover card does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1802,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-85f5704a48212ce214cd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1801,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog unmounted mid-exit says so once, at the unmount",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:12:20.494Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMjg2LjI5OTk5OTk5NzAxOTgsImtpbmQiOiJkaWFsb2ciLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJob3N0IjpbXSwiZW1pdHMiOnsiZGlhbG9nIjoxfSwiY3V0IjoyMjg0Ljg5OTk5OTk5MTA1OTN9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-d8957e886c852c843566",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1819,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T17:10:27.066Z",
+    "duration": 116781.75,
+    "expected": 33,
+    "skipped": 11,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

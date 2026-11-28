@@ -8,6 +8,10 @@
 // span a drag maps against is the VIEWPORT — a constant, so the gesture needs no
 // `getBoundingClientRect` on any path at all.
 //
+// The open leg is the one place the size holds still: the box takes the rung it opens to
+// on its first frame (`size`) and the scalar says how much of it is up, so the sheet
+// rises into place by a translate with its head and its actions where they will rest.
+//
 // The scalar is a Vue ref bound through the render, not an inline style written onto a
 // live-resolved element. That is not a preference: the shipped engine wrote onto a root
 // it re-resolved every frame precisely because reka forwards its content through a
@@ -18,10 +22,17 @@
 // are room-sized growth (`bloom`), rung-to-rung travel is coordinated travel (`dock`).
 // A leg change re-seats a fresh spring at the live `(value, velocity)`, so the
 // trajectory stays continuous across the register change.
+//
+// REDUCED MOTION: the spring lands the box on its rung at once, and the sheet fades in
+// and out instead, over the travel row's exit clock held to at most `--duration-fast`,
+// on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+// fades out.
 
-import { onScopeDispose, ref, watch, type Ref } from "vue";
+import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
 import { SpringProgress } from "@mkbabb/keyframes.js";
 import { motionTempo } from "../../../composables/motion/core/motionTempo";
+import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
 import { springPreset } from "../../../composables/motion/spring/springPresets";
 import { nearestRung, resolveRelease } from "./projection";
 import type { SidePlacement } from "../motion";
@@ -46,7 +57,16 @@ export interface UseSheetDetentsOptions {
 export interface UseSheetDetentsReturn {
     /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
     t: Readonly<Ref<number>>;
-    /** Mount hold — true until the dismissing spring reaches 0. */
+    /**
+     * The fraction the box is sized at. While the sheet rises into place on its open leg
+     * it is the rung it rises to, and `t` is how much of that box is up; at any other
+     * time it is `t`.
+     */
+    size: Readonly<Ref<number>>;
+    /** The sheet's opacity while it fades in or out under reduced motion; null otherwise. */
+    opacity: Readonly<Ref<number | null>>;
+    /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
+     *  the fade out under reduced motion. */
     present: Readonly<Ref<boolean>>;
     /** True while a pointer drag is in flight. */
     dragging: Readonly<Ref<boolean>>;
@@ -106,8 +126,44 @@ export function useSheetDetents(
     const { open, side, ladder, detent, requestClose } = options;
 
     const t = ref(0);
+    // The rung the box holds while the sheet rises into place, or null when the box is
+    // the scalar. The rise ends when its leg settles, on a drag or on a rung change; a
+    // close during the rise slides the box back down at that size.
+    const rising = ref<number | null>(null);
+    const size = computed(() => rising.value ?? t.value);
     const present = ref(open.value);
     const dragging = ref(false);
+    const opacity = ref<number | null>(null);
+    // Where the running fade heads, or null when none runs.
+    let fadeTo: 0 | 1 | null = null;
+    let stopFade = () => {};
+
+    /** Under reduced motion, fades the sheet to `to` from the opacity it shows, then calls
+     *  `done`. False where motion is not reduced or no stylesheet resolves the clock. */
+    function fade(to: 0 | 1, done: () => void): boolean {
+        if (!readReducedMotion()) return false;
+        const clock = readExitClock(LEG_PRESET.travel, true);
+        if (!clock || typeof requestAnimationFrame !== "function") return false;
+        stopFade();
+        const from = opacity.value ?? 1 - to;
+        fadeTo = to;
+        opacity.value = from;
+        stopFade = runExitClock(
+            clock,
+            (k) => (opacity.value = from + (to - from) * k),
+            () => {
+                fadeTo = null;
+                done();
+            },
+        );
+        return true;
+    }
+
+    function clearFade() {
+        stopFade();
+        fadeTo = null;
+        opacity.value = null;
+    }
 
     let spring: SpringProgress | null = null;
     let leg: Leg | null = null;
@@ -130,11 +186,16 @@ export function useSheetDetents(
 
     function onFrame(value: number) {
         t.value = value;
+        if (rising.value !== null && spring?.settled) rising.value = null;
         if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
     }
 
-    /** Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). */
-    function settle(fraction: number, nextLeg: Leg) {
+    /**
+     * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
+     * `hold`, the box keeps that rung's size while the scalar settles.
+     */
+    function settle(fraction: number, nextLeg: Leg, hold: number | null = null) {
+        rising.value = hold;
         const live = t.value;
         const velocity = spring?.velocity ?? 0;
         const s =
@@ -146,6 +207,29 @@ export function useSheetDetents(
 
     function snapTo(fraction: number) {
         settle(nearestRung(fraction, ladder()), "rung");
+    }
+
+    /**
+     * The close. Under reduced motion the box stays where it stands and the sheet fades
+     * out, then the scalar goes to 0 and the mount is released; otherwise the scalar
+     * settles to 0 on the travel leg.
+     */
+    function leave() {
+        if (fadeTo === 0) return;
+        const faded = fade(0, () => {
+            spring?.dispose();
+            spring = null;
+            leg = null;
+            rising.value = null;
+            t.value = 0;
+            present.value = false;
+        });
+        if (faded) {
+            spring?.stop();
+            return;
+        }
+        settle(0, "travel", rising.value);
+        if (spring?.settled) present.value = false;
     }
 
     /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
@@ -177,6 +261,7 @@ export function useSheetDetents(
         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
 
         spring?.stop();
+        rising.value = null;
         root = host;
         pointerId = event.pointerId;
         dragging.value = true;
@@ -217,9 +302,13 @@ export function useSheetDetents(
             dampingFraction: row.dampingFraction,
             settleBand: row.settleBand,
         });
+        // The drag wrote the scalar past the spring, so the spring is seated where the
+        // finger left the sheet, moving as the finger moved: the settle, or the close,
+        // runs on from there instead of from the rung the drag started at.
+        seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
         if (target === 0) {
             requestClose();
-            settle(0, "travel");
+            leave();
             return;
         }
         settle(target, "rung");
@@ -247,18 +336,21 @@ export function useSheetDetents(
                     t.value = 0;
                     seatSpring("travel", 0, 0);
                 }
-                settle(seatedRung(), "travel");
+                const rung = seatedRung();
+                settle(rung, "travel", rung);
+                if (!fade(1, () => (opacity.value = null))) clearFade();
                 return;
             }
             if (!present.value) return;
             releaseDrag();
             if (!spring) {
+                clearFade();
                 t.value = 0;
+                rising.value = null;
                 present.value = false;
                 return;
             }
-            settle(0, "travel");
-            if (spring.settled) present.value = false;
+            leave();
         },
         { immediate: true, flush: "sync" },
     );
@@ -274,9 +366,10 @@ export function useSheetDetents(
 
     onScopeDispose(() => {
         releaseDrag();
+        stopFade();
         spring?.dispose();
         spring = null;
     });
 
-    return { t, present, dragging, snapTo, onPointerdown };
+    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
 }

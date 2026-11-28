@@ -15,9 +15,18 @@
 // Releasing the pointer at any velocity hands off cleanly to the
 // spring without a visual jump.
 //
-// PRM bracket: `useSpring`'s `respectReducedMotion` snaps to target instantly,
-// so the entrance is a no-op transform and drag still resolves (the visual
-// is linear-equivalent because there is no integration phase).
+// REDUCED MOTION: the entrance and the exit are a tween of the position on `--exit-curve`
+// over the row's exit clock held to at most `--duration-fast` (200 ms), which the host
+// reads as an opacity fade with no travel. A drag still tracks the pointer, and its
+// release snaps (`useSpring`'s `respectReducedMotion`).
+//
+// THE EXIT is not the spring. A close that is not a drag release rides the floating
+// surfaces' exit: the position tweens from where it is to 1 over the row's exit clock
+// (`--spring-<row>-exit-duration`, 0.6 × its entrance) on `--exit-curve`, both read from
+// the stylesheet at the close, so the Dialog and Sheet leave on the same curve as every
+// popup and sooner than they arrived. A reopen during the exit hands the position back
+// to the spring, which turns from where the surface is. Where the stylesheet resolves no
+// exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
 
 import {
     computed,
@@ -30,6 +39,7 @@ import {
     type Ref,
 } from "vue";
 import { useSpring, type SpringRef } from "./useSpring";
+import { readExitClock, runExitClock } from "./exitClock";
 
 import { springPreset, type SpringPresetName } from "./springPresets";
 
@@ -111,8 +121,15 @@ export interface SpringMountRef {
  *  position settle threshold, under a pixel for any surface shorter than 1,000 px). */
 const EXIT_EDGE = 1e-3;
 
+/** How much longer than its row's exit clock a mounted surface takes to leave. The
+ *  `present` row's exit is the generator's 0.12 s floor, which a centred modal plate
+ *  crosses in too few frames to read; it leaves in 1.5 times that, about 180 ms, still
+ *  well inside its entrance. The other rows leave on their own clock. */
+const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
+
 export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
-    const preset = SPRING_PRESETS[options.preset ?? "panel"];
+    const presetName = options.preset ?? "panel";
+    const preset = SPRING_PRESETS[presetName];
     // Always seat the spring AT the off-screen position (1) and let the
     // mount watch drive the target → 0 transition on the first frame. This
     // makes the entrance read consistently — without this, an already-open
@@ -143,12 +160,43 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
         respectReducedMotion: options.respectReducedMotion !== false,
     });
 
+    // The exit tween's position while it runs; null when the spring owns the position.
+    const exitPosition = ref<number | null>(null);
+    let stopExit = () => {};
+    const reducedMotion = () =>
+        options.respectReducedMotion !== false &&
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /** Tweens the position from where it is to `to` on the exit clock. The exit always
+     *  takes it; the entrance only under reduced motion, where it is the fade. */
+    function tween(to: 0 | 1): boolean {
+        const reduced = reducedMotion();
+        if (to === 0 && !reduced) return false;
+        const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
+        if (!exit || typeof requestAnimationFrame !== "function") return false;
+        stopExit();
+        const from = exitPosition.value ?? spring.value.value;
+        exitPosition.value = from;
+        // The spring heads for the same end underneath, so a reversal retargets it.
+        target.value = to;
+        stopExit = runExitClock(
+            exit,
+            (k) => (exitPosition.value = from + (to - from) * k),
+            () => {
+                spring.reset(to, 0);
+                exitPosition.value = null;
+            },
+        );
+        return true;
+    }
+
     // Arm the entrance on mount: if `open` is already true, drive target to
     // 0 across the next tick (the spring integrates from 1 → 0).
     onMounted(() => {
         if (options.open.value) {
             void nextTick(() => {
-                target.value = 0;
+                if (!tween(0)) target.value = 0;
             });
         }
     });
@@ -161,7 +209,17 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
             if (next === prev) return;
             if (next) present.value = true; // mount before anything else can early-return
             if (isDragging.value) return; // drag owns the target while active
-            target.value = next ? 0 : 1;
+            if (next) {
+                if (tween(0)) return;
+                if (exitPosition.value !== null) {
+                    stopExit();
+                    spring.reset(exitPosition.value, 0);
+                    exitPosition.value = null;
+                }
+                target.value = 0;
+                return;
+            }
+            if (pendingDismiss || !tween(1)) target.value = 1;
         },
         { immediate: false },
     );
@@ -193,7 +251,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     //   • independent of the `pendingDismiss` drag branch (that one still waits the settle).
     // `!open` keeps a re-open-mid-exit mounted.
     const stopPresentWatch = watch(
-        () => spring.value.value >= 1 - EXIT_EDGE && !options.open.value,
+        () => exitPosition.value === null && spring.value.value >= 1 - EXIT_EDGE && !options.open.value,
         (dismissed) => {
             if (dismissed) present.value = false;
         },
@@ -236,13 +294,14 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     }
 
     onScopeDispose(() => {
+        stopExit();
         stopOpenWatch();
         stopSettleWatch();
         stopPresentWatch();
     });
 
     return {
-        position: spring.value,
+        position: computed(() => exitPosition.value ?? spring.value.value),
         present: readonly(present),
         isDragging: computed(() => isDragging.value),
         dragHandlers: {

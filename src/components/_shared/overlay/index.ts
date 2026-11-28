@@ -7,6 +7,12 @@
  * contracts, stated once, beside each other, with their readers.
  */
 export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
+export { useExitPress } from "./exit-press";
+export {
+    useLeaveFinished,
+    type LeaveFinishedDetail,
+    type LeaveKind,
+} from "./leave-finished";
 export { returnFocusQuietly } from "./focus-return";
 export { isTeleportedTarget } from "./isTeleportedTarget";
 export {

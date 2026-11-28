@@ -11,6 +11,7 @@ export interface SelectContentEmits {
     closeAutoFocus: [event: Event];
     escapeKeyDown: [event: KeyboardEvent];
     pointerDownOutside: [event: PointerDownOutsideEvent];
+    leaveFinished: [];
 }
 </script>
 
@@ -24,7 +25,12 @@ import {
 } from "reka-ui";
 import SelectScrollButton from "./SelectScrollButton.vue";
 import { cn } from "../_shared/class-names";
-import { useDockParticipation, useSheetWidth } from "../_shared/overlay";
+import {
+    useDockParticipation,
+    useExitPress,
+    useLeaveFinished,
+    useSheetWidth,
+} from "../_shared/overlay";
 import { injectSelectOpenInput } from "./openInput";
 
 defineOptions({
@@ -55,7 +61,8 @@ const selectRoot = injectSelectRootContext(null);
 /* THE SHEET FORM (U/B7 D-6). Below 30rem (`useSheetWidth`) a listbox anchored to a
  * trigger has no width to grow into and covers what the reader was choosing for, so
  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
- * opening upward, at full width, on the opaque rung; the anchored form keeps glass.
+ * opening upward, at full width, on the firm plate; the anchored form keeps the
+ * floating plate.
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
 const sheet = useSheetWidth(() => selectRoot?.open.value ?? false);
@@ -103,6 +110,24 @@ const rootAttrs = computed(() => ({
    ring back (`openInput.ts`). */
 const openInput = injectSelectOpenInput();
 
+/* The exit takes no press: once closed, the listbox stops blocking the page and a press
+   that began after the close dismisses nothing, so its trigger reopens it mid-exit
+   (`_shared/overlay/exit-press.ts`). */
+const exitPress = useExitPress(
+    () => selectRoot?.open.value ?? false,
+    () => true,
+);
+/* Once the exit has finished, the listbox says so (`_shared/overlay/leave-finished.ts`). */
+const leave = useLeaveFinished({
+    kind: "select",
+    open: () => selectRoot?.open.value ?? false,
+    emit: () => emit("leaveFinished"),
+});
+function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+    exitPress.letThrough(event);
+    emit("pointerDownOutside", event);
+}
+
 const dock = useDockParticipation({
     close: () => {
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
@@ -125,11 +150,16 @@ const dock = useDockParticipation({
       correct (one scroll port, never nested).
     -->
         <RekaSelectContent
-            v-bind="{ ...rootAttrs, ...dock.portalAttrs.value }"
+            v-bind="{
+                ...rootAttrs,
+                ...dock.portalAttrs.value,
+                disableOutsidePointerEvents: exitPress.blockOutside.value,
+                ...leave.attrs,
+            }"
             data-reveal="menu"
             data-slot="select-content"
             :data-form="sheet ? 'sheet' : undefined"
-            :data-surface="sheet ? 'opaque' : undefined"
+            :data-plate="sheet ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
             :class="
                 cn(
@@ -141,7 +171,7 @@ const dock = useDockParticipation({
             "
             @close-auto-focus="emit('closeAutoFocus', $event)"
             @escape-key-down="emit('escapeKeyDown', $event)"
-            @pointer-down-outside="emit('pointerDownOutside', $event)"
+            @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >
             <SelectScrollButton direction="up" />

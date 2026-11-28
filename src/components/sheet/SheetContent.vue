@@ -9,11 +9,17 @@ import {
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
-import { returnFocusQuietly, useModalShortcutBarrier } from "../_shared/overlay";
+import {
+    returnFocusQuietly,
+    useExitPress,
+    useLeaveFinished,
+    useModalShortcutBarrier,
+} from "../_shared/overlay";
 import {
     scrimDetentOpacity,
     scrimOpacity,
@@ -57,7 +63,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
     detent: undefined,
 });
 const emits = defineEmits<
-    DismissableContentEmits & { "update:detent": [value: number | null] }
+    DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
 >();
 
 const delegatedProps = computed(() => {
@@ -128,6 +134,7 @@ useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
 // surface whose gesture gate arms G-SPRING-HONEST.
 const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
 const springMount = useSpringMount({ open: slideOpen, preset: "panel" });
+const reducedMotion = useReducedMotion();
 
 // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
 // prop when the consumer binds `v-model:detent`, and emitted on every settled rung.
@@ -150,11 +157,31 @@ const sheetDetents = useSheetDetents({
     requestClose: () => dialogRoot.onOpenChange(false),
 });
 
+// Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
+// which the plate and its frost sampler both take, so the two leave as one. A detented
+// sheet's engine runs the fade; a sliding sheet's position is the fade's clock, and a
+// drag still moves it. Null when nothing fades.
+const fade = computed<number | null>(() => {
+    if (!live.value) return null;
+    if (detented.value) return sheetDetents.opacity.value;
+    return reducedMotion.value && !springMount.isDragging.value
+        ? 1 - springMount.position.value
+        : null;
+});
+
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
-    // A detented sheet is SIZED by its rung, so it publishes the scalar and translates
-    // nothing at all — the box the frost samples is stationary at every rung.
-    if (detented.value) return { "--detent-t": String(sheetDetents.t.value) };
+    const opacity = fade.value === null ? undefined : String(fade.value);
+    // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
+    // box takes: the stylesheet translates only the part of the box that is not up, which
+    // is the rise into place on the open leg and the floor's slide below its smallest rung.
+    if (detented.value) {
+        return {
+            "--detent-t": String(sheetDetents.t.value),
+            "--_detent-size": String(sheetDetents.size.value),
+            opacity,
+        };
+    }
     // The slide rides the `translate` LONGHAND: an unclamped position drives a
     // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle.
     // `animation/transition: none` make the inline values the sole source. `transform`
@@ -162,12 +189,18 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
     const p = springMount.position.value;
     return {
-        translate: sheetSlideTransform(props.side, p),
+        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0),
+        opacity,
         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
         animation: "none",
         transition: "none",
     };
 });
+
+// The frost sampler takes the plate's fade.
+const haloStyle = computed<CSSProperties | undefined>(() =>
+    fade.value === null ? undefined : { opacity: String(fade.value) },
+);
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
 const held = computed(() =>
@@ -195,7 +228,7 @@ const closingInert = computed(() =>
 const scrimAlpha = computed(() => {
     if (!live.value) return null;
     return detented.value
-        ? scrimDetentOpacity(sheetDetents.t.value)
+        ? scrimDetentOpacity(sheetDetents.t.value) * (sheetDetents.opacity.value ?? 1)
         : scrimOpacity(springMount.position.value);
 });
 const scrimForceMount = computed(() =>
@@ -276,6 +309,29 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
+// Once the exit has finished, the sheet says so (`_shared/overlay/leave-finished.ts`).
+const leave = useLeaveFinished({
+    kind: "sheet",
+    open: () => dialogRoot.open.value,
+    emit: () => emits("leaveFinished"),
+});
+// The forwarded emits carry the leave emit as a listener; on reka's content it would
+// land on the element and answer the DOM event of the same name a second time.
+const forwardedToContent = computed(() => {
+    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<string, unknown>;
+    return rest;
+});
+
+// The exit takes no press: once closed, the layer stops blocking the page and an outside
+// press that began after the close dismisses nothing, so the trigger can reopen the
+// surface mid-exit and the page behind it stays live (`_shared/overlay/exit-press.ts`).
+const exitPress = useExitPress(
+    () => dialogRoot.open.value,
+    () =>
+        (forwarded.value as { disableOutsidePointerEvents?: boolean })
+            .disableOutsidePointerEvents ?? dialogRoot.modal.value,
+);
+
 // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
 // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
 // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
@@ -306,7 +362,13 @@ const contentStyle = computed<CSSProperties>(() => ({
              frost the middle of the page with nothing engaged inside it. -->
         <ModalOverlay :opacity="scrimAlpha" :force-mount="scrimForceMount" />
         <RekaDialogContent
-            v-bind="{ ...forwarded, ...$attrs, inert: closingInert }"
+            v-bind="{
+                ...forwardedToContent,
+                ...$attrs,
+                inert: closingInert,
+                disableOutsidePointerEvents: exitPress.blockOutside.value,
+                ...leave.attrs,
+            }"
             :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
             :force-mount="contentForceMount"
             :class="contentClass"
@@ -314,6 +376,7 @@ const contentStyle = computed<CSSProperties>(() => ({
             :data-surface="props.surface"
             data-slot="sheet-content"
             @close-auto-focus="onCloseAutoFocus"
+            @pointer-down-outside="exitPress.letThrough"
             :data-side="props.side"
             :data-modal="dialogRoot.modal.value ? undefined : 'false'"
             :data-detents="detented ? '' : undefined"
@@ -407,6 +470,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              nothing. The host's flat blur stays off: this is the sole sampler. -->
         <span
             v-if="haloPresent"
+            :style="haloStyle"
             data-slot="glass-graded-halo"
             :data-side="props.side"
             :data-detents="detented ? '' : undefined"

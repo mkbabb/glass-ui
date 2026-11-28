@@ -11,7 +11,10 @@
 
 /* ── THE LIQUID ENTER (the iOS-27 bloom-from-anchor) ──────────────────────────
  *
- * Three coupled channels follow the spatial/effects split:
+ * The overlay register (a Popover's panel, a hover card, a Toast) moves on opacity
+ * and its side's slide alone, in and out: its scale and blur knobs are neutral. The
+ * tooltip register's are neutral too and its slide is 0 by default, so a hint comes and
+ * goes by its fade. The recipe's channels:
  *
  *   (a) SCALE (the bloom — SPATIAL) rides the register's `--enter-*-spring` + its
  *       paired `--enter-*-clock` (the dedicated per-spring clock, NOT the
@@ -48,30 +51,34 @@
            the full settle clock. */
         --reveal-spring: var(--enter-overlay-spring);
         --reveal-clock: var(--enter-overlay-clock);
+        /* The fade's curve on the way in. */
+        --reveal-fade: var(--ease-out);
         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a
            legible band by the generator's clamp), derived from the entering row's own
-           settle, on the no-overshoot ease-out. It owns a token instead of retuning
+           settle, on `--exit-curve`. It owns a token instead of retuning
            shared --duration-fast, and it is a RATIO, so it can never drift out of
            proportion with the entrance it reverses. Each `data-reveal` register binds
            its OWN row's reader below — a recede never outlasts its arrival. */
         --reveal-exit-clock: var(--exit-overlay-duration);
         --reveal-exit-curve: var(--exit-curve);
         /* The materialize channels — the register bundle's scale-from / decongest-blur /
-           edge-slide. The overlay default is scale-from 0.94, blur 6px (the dominant
-           overlay channel), slide 0.5rem. The closed/exit leg +
-           @starting-style read these knobs (with a defensive fallback for a non-supporting
+           edge-slide. The overlay default moves on its slide (0.5rem) alone: its scale
+           and blur knobs are neutral, so it does not shrink, squash or blur on the way
+           in or out. The entrance's @starting-style reads the scale and blur knobs, and
+           the closed state the slide (with a defensive fallback for a non-supporting
            engine). */
-        --glass-reveal-enter-scale: var(--enter-overlay-scale);
-        --glass-reveal-blur: var(--enter-overlay-blur);
+        --glass-reveal-enter-scale: 1;
+        --glass-reveal-blur: 0px;
         --glass-reveal-slide: var(--enter-overlay-slide);
         /* The SQUISH channel — the same volume-preserving born-wide+flat squish the
            universal `.liquid-enter` mount recipe speaks (ONE grammar, no fork). The
-           closed leg rides it on the `scale:` LONGHAND (vol-preserving sx·sy ≈ 1),
+           entrance rides it on the `scale:` LONGHAND (vol-preserving sx·sy ≈ 1),
            settling to `1 1` at open; the bloom-from-small grace is the coupled
            scale-down (--glass-reveal-enter-scale) × this squish, never a separate
-           transform: shorthand (which would clobber a centering transform). */
-        --lq-stretch-x: 1.06;
-        --lq-stretch-y: 0.945;
+           transform: shorthand (which would clobber a centering transform). Every
+           register holds it at `1 1`. */
+        --lq-stretch-x: 1;
+        --lq-stretch-y: 1;
         transform-origin: var(--reka-popper-transform-origin, center);
         /* The coupled transition list — the SPATIAL legs (scale/translate) on the
            register spring's OWN settle clock, the EFFECTS legs (opacity/filter blur-
@@ -83,7 +90,7 @@
             var(--reveal-clock), var(--reveal-clock),
             var(--reveal-clock), var(--reveal-clock);
         transition-timing-function: var(--reveal-spring), var(--reveal-spring),
-            var(--ease-out), var(--ease-out), linear, linear;
+            var(--reveal-fade), var(--ease-out), linear, linear;
         transition-behavior: allow-discrete;
     }
 
@@ -99,8 +106,8 @@
         --reveal-spring: var(--enter-overlay-spring);
         --reveal-clock: var(--enter-overlay-clock);
         --reveal-exit-clock: var(--exit-overlay-duration);
-        --glass-reveal-enter-scale: var(--enter-overlay-scale);
-        --glass-reveal-blur: var(--enter-overlay-blur);
+        --glass-reveal-enter-scale: 1;
+        --glass-reveal-blur: 0px;
         --glass-reveal-slide: var(--enter-overlay-slide);
     }
     /* enter-menu — dropdown/select/combobox/command. A menu does not bloom: it grows
@@ -110,9 +117,9 @@
     .glass-reveal[data-reveal="menu"] {
         --reveal-spring: var(--enter-menu-spring);
         --reveal-clock: var(--enter-menu-clock);
-        /* The exit reader of the row this register ENTERS on — the ratio law below
-           binds each register to its OWN entering row, not to the overlay's. */
-        --reveal-exit-clock: var(--spring-present-exit-duration);
+        /* The exit reader of the row this register ENTERS on: the menu's clip grows on
+           the `bloom` row (the menu rules below), so it recedes on bloom's exit. */
+        --reveal-exit-clock: var(--spring-bloom-exit-duration);
         --glass-reveal-enter-scale: 1;
         --lq-stretch-x: 1;
         --lq-stretch-y: 1;
@@ -127,18 +134,25 @@
            it borrows the anchored-entrance row's exit reader, which is the shortest
            the table ships and stays inside the hint's own arrival. */
         --reveal-exit-clock: var(--spring-present-exit-duration);
-        --glass-reveal-enter-scale: var(--enter-tooltip-scale);
-        --glass-reveal-blur: var(--enter-tooltip-blur);
+        /* A hint is all fade: it keeps its size and its focus both ways, and it comes in
+           on the exit's own even curve, so no frame of its short clock carries more than
+           a tenth of its light, and a hint turned back mid-way retraces at the same pace. */
+        --reveal-fade: var(--exit-curve);
+        --glass-reveal-enter-scale: 1;
+        --lq-stretch-x: 1;
+        --lq-stretch-y: 1;
+        --glass-reveal-blur: 0px;
         --glass-reveal-slide: var(--enter-tooltip-slide);
     }
 
-    /* OPEN — the settled, bloomed-in state (the spring-clocked scale/fade/blur-settle
+    /* OPEN — the settled, bloomed-in state, keyed on every open state reka writes
+       (`open`, and a tooltip's `delayed-open` and `instant-open`; the spring-clocked scale/fade/blur-settle
        interpolates FROM the closed values). `filter: blur(0)` clarifies the surface;
        the resting `glass-floating` backdrop-filter is untouched. The `translate` leg
        is set ONLY by the `data-side` variants below (a side-anchored popover slides
        from its edge) — the BASE never writes `translate`, so a center-anchored Dialog
        keeping its `-translate-x-1/2 -translate-y-1/2` centering is NEVER clobbered. */
-    .glass-reveal[data-state="open"] {
+    .glass-reveal[data-state$="open"] {
         scale: 1 1;
         opacity: 1;
         filter: blur(0);
@@ -150,8 +164,8 @@
            inserted element regardless of data-state timing. Applying the native
            top-layer grammar to the data-state recipe lets the entrance
            interpolate FROM the closed values on the register's own clock (≥6 intermediate
-           frames). The from-state MIRRORS the closed snapshot below exactly — the enter
-           blooms from where the exit recedes to. The transition/timing is inherited
+           frames). The from-state is the bloom; the exit below does not retrace it, it
+           only fades and slides. The transition/timing is inherited
            from the base `.glass-reveal` rule (the register spring on the SPATIAL legs,
            ease-out on the EFFECTS legs); the
            closed rule's fast un-sprung exit clock is NOT reached on enter. Under PRM
@@ -166,53 +180,31 @@
     }
 
     /* CLOSED — both the resting CLOSED snapshot AND the EXIT leg. The exit reads
-       `--ease-out` (a bezier, NO overshoot — a closing surface must never overshoot
-       past gone); NO `--spring-*` token on the
-       exit. The exit is faster + un-sprung — the surface recedes cleanly. */
+       `--exit-curve` (a bezier, NO overshoot — a closing surface must never overshoot
+       past gone); NO `--spring-*` token on the exit. */
     .glass-reveal[data-state="closed"] {
-        /* Born wide+flat AND bloom-from-small: the SQUISH (--lq-stretch-x/-y,
-           vol-preserving) couples with the bloom-from-0.94 on the SAME `scale:`
-           LONGHAND (two factors, ONE longhand — never a second transform: shorthand
-           that would clobber a Dialog's centering translate). The deform stays
-           anisotropic (the long axis swells AS it blooms, the short pinches);
-           it settles to `1 1` at open. These static values are the EXIT end-state
-           (the `glass-reveal-out` keyframe's `to` MIRRORS them) + the non-supporting-
-           engine fallback. */
-        scale: calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-x, 1.06))
-            calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-y, 0.945));
+        /* The exit is opacity and the side's few pixels of slide, nothing else: the
+           surface keeps its size and its focus as it goes. The bloom (scale, squish and
+           blur) belongs to the entrance alone, in the open rule's `@starting-style`. */
+        scale: 1 1;
         opacity: 0;
-        filter: blur(var(--glass-reveal-blur));
-        /* The exit is a keyframe animation, not a transition. A transition-only
-           Dialog or Popover exit paints zero frames because
-           reka-ui `usePresence` gates the portaled-overlay unmount on
-           `getComputedStyle(node).animationName` — it dispatches ANIMATION_OUT + awaits
-           `animationstart`/`animationend` and has NO `transitionend` path, so a
-           transition-only exit is TORN DOWN (~11ms, <1 frame) before it can paint. The
-           Sheet is immune ONLY because its `sheet-animate` (`animate-out`) is a
-           @keyframes animation reka awaits — so the reveal exit rides the SAME kind:
-           `@keyframes glass-reveal-out` (scale 1→squish, opacity 1→0, filter blur(0)→
-           blur — the SAME channels the enter blooms, REVERSED). With `animationName ≠
-           none` AND the enter being a TRANSITION (so the mounted-state animationName is
-           `none` ≠ the closed `glass-reveal-out` → reka's `isAnimating` is true), reka
-           dispatches ANIMATION_OUT and the exit paints its full ≥4-frame recede. The
-           clock is the no-overshoot `--ease-out`. Scale, opacity, and filter keep the
-           exit compositor-only. It rides the named exit register
-           (`--reveal-exit-clock`), which each `data-reveal` variant binds to the exit
-           reader of ITS OWN entering row — so no register's recede can outlast the
-           arrival it reverses — on the no-overshoot `--reveal-exit-curve`
-           (= `--ease-out`). */
-        animation: glass-reveal-out var(--reveal-exit-clock) var(--reveal-exit-curve) both;
-        /* The side-popover `translate` slide-out stays a TRANSITION — a DIFFERENT
-           property, so it coexists with the scale/opacity/filter animation (no cascade
-           fight) and never touches a center Dialog's `-translate-x-1/2 -translate-y-1/2`
-           centering (a Dialog has no `data-side`, so `translate` never changes → no
-           transition runs). scale/opacity/filter are DROPPED from the exit transition
-           list (the animation owns them, so no transition competes with — and per the
-           cascade would override — the keyframe); the ENTER still rides the base rule's
-           full transition-property (unchanged). */
-        transition-property: translate, display, overlay;
-        transition-timing-function: var(--reveal-exit-curve);
+        filter: blur(0);
+        /* The exit is a TRANSITION on every channel, from wherever the surface stands:
+           a close during the entrance turns the entrance around, and a reopen during the
+           exit turns the exit around, each from its current value (the engine retargets
+           a running transition; a keyframe would restart from its first stop). The
+           channels share the named exit register (`--reveal-exit-clock`, which each
+           `data-reveal` variant binds to the exit reader of ITS OWN entering row) on the
+           no-overshoot `--reveal-exit-curve`.
+
+           reka-ui's `usePresence` unmounts a closing node on `animationend` and has no
+           `transitionend` path, so the closed state also runs `glass-reveal-hold`, a
+           keyframe that paints nothing, on the same clock: it keeps the node mounted
+           until the transitions have landed. A reopen removes it, and reka keeps the node. */
+        transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
         transition-duration: var(--reveal-exit-clock);
+        transition-timing-function: var(--reveal-exit-curve);
+        animation: glass-reveal-hold var(--reveal-exit-clock) linear both;
     }
 
     /* The directional slide-in — the compositor `translate` leg keyed off the
@@ -227,25 +219,25 @@
        the anchor edge (reka mounts already `open`, so without the from-state the side
        popover would pop in place). The from-state MIRRORS the matching closed exit-slide
        below (enter blooms from where the exit recedes to). */
-    .glass-reveal[data-side="top"][data-state="open"] {
+    .glass-reveal[data-side="top"][data-state$="open"] {
         translate: 0 0;
         @starting-style {
             translate: 0 var(--glass-reveal-slide);
         }
     }
-    .glass-reveal[data-side="bottom"][data-state="open"] {
+    .glass-reveal[data-side="bottom"][data-state$="open"] {
         translate: 0 0;
         @starting-style {
             translate: 0 calc(-1 * var(--glass-reveal-slide));
         }
     }
-    .glass-reveal[data-side="left"][data-state="open"] {
+    .glass-reveal[data-side="left"][data-state$="open"] {
         translate: 0 0;
         @starting-style {
             translate: var(--glass-reveal-slide) 0;
         }
     }
-    .glass-reveal[data-side="right"][data-state="open"] {
+    .glass-reveal[data-side="right"][data-state$="open"] {
         translate: 0 0;
         @starting-style {
             translate: calc(-1 * var(--glass-reveal-slide)) 0;
@@ -263,31 +255,66 @@
     .glass-reveal[data-state="closed"][data-side="right"] {
         translate: calc(-1 * var(--glass-reveal-slide)) 0;
     }
+    .glass-reveal[data-form="sheet"][data-state="closed"] {
+        translate: 0 100%;
+    }
 
     /* ── THE MENU GROWS FROM ITS TRIGGER ──────────────────────────────────────────
        The plate opens as geometry anchored on its trigger: a clip uncovers the laid-out
        plate from the edge facing the trigger, from a strip the trigger's height to the
-       whole plate, on the `bloom` spring (animations.css `glass-menu-grow`). The rows
-       are at their final size from the first frame and only the plate's far edge
-       travels. There is no blur and no fade in: opacity is 1 from the first frame. On
-       close the clip runs back into the strip and the plate cuts at the last tenth. */
+       whole plate, on the `bloom` spring. The rows are at their final size from the
+       first frame and only the plate's far edge travels. There is no blur and no fade
+       in: opacity is 1 from the first frame. On close the clip runs back into the strip
+       as the plate fades, on the exit clock. Both legs are transitions, so a menu
+       reversed mid-way turns from the edge where it stands. The open clip reaches past
+       the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
     .glass-reveal[data-reveal="menu"] {
         --menu-grow-bleed: 2rem;
+        --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
+        --menu-clip-strip: inset(
+            calc(-1 * var(--menu-grow-bleed))
+                calc(-1 * var(--menu-grow-bleed))
+                calc(100% - var(--reka-popper-anchor-height, 0px))
+                calc(-1 * var(--menu-grow-bleed))
+                round var(--radius-ctx)
+        );
     }
+    /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
+    .glass-reveal[data-reveal="menu"][data-side="top"] {
+        --menu-clip-strip: inset(
+            calc(100% - var(--reka-popper-anchor-height, 0px))
+                calc(-1 * var(--menu-grow-bleed))
+                calc(-1 * var(--menu-grow-bleed))
+                calc(-1 * var(--menu-grow-bleed))
+                round var(--radius-ctx)
+        );
+    }
+    /* Only the clip travels on the way in; the other channels move only when the menu
+       turns back from its exit, and then they retrace the exit on its own clock and
+       curve (the sheet form's slide, the fade). */
     .glass-reveal[data-reveal="menu"][data-state="open"] {
-        animation: glass-menu-grow var(--spring-bloom-duration) var(--spring-bloom);
+        clip-path: var(--menu-clip-open);
+        transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
+        transition-duration: var(--reveal-exit-clock), var(--reveal-exit-clock),
+            var(--reveal-exit-clock), var(--reveal-exit-clock), var(--spring-bloom-duration),
+            var(--reveal-clock), var(--reveal-clock);
+        transition-timing-function: var(--reveal-exit-curve), var(--reveal-exit-curve),
+            var(--reveal-exit-curve), var(--reveal-exit-curve), var(--spring-bloom), linear,
+            linear;
         @starting-style {
             opacity: 1;
+            clip-path: var(--menu-clip-strip);
         }
     }
-    .glass-reveal[data-reveal="menu"][data-state="open"][data-side="top"] {
-        animation-name: glass-menu-grow-up;
-    }
     .glass-reveal[data-reveal="menu"][data-state="closed"] {
-        animation-name: glass-menu-recede;
+        clip-path: var(--menu-clip-strip);
     }
-    .glass-reveal[data-reveal="menu"][data-state="closed"][data-side="top"] {
-        animation-name: glass-menu-recede-up;
+    /* The sheet form leaves the way a sheet does: it slides down past the foot of the
+       screen as it fades, on the exit clock, and keeps its full width, its material and
+       its whole plate to the last frame. The slide is the closed state's `translate`,
+       after the side rules it replaces. */
+    .glass-reveal[data-reveal="menu"][data-form="sheet"][data-state="closed"] {
+        clip-path: var(--menu-clip-open);
     }
 
     /* ── The `data-motion` reduction axis ─────────────────────────────────────────
@@ -330,11 +357,9 @@
         scale: none;
         translate: none;
         filter: blur(0);
-        /* The exit fades ONLY — swap the reka-awaitable fade-only keyframe (a
-           transition-only fade is torn down before it paints; the keyframe keeps the
-           fade PAINTING). Duration/timing/fill inherit from the closed `animation`
-           shorthand — only the name swaps (the PRM-carve precedent). */
-        animation-name: glass-reveal-out-reduced;
+        /* The exit fades ONLY: the hold keyframe keeps the node for reka while the
+           opacity transition runs. */
+        transition-property: opacity, display, overlay;
     }
 }
 
@@ -342,8 +367,14 @@
  * Under `prefers-reduced-motion: reduce` the reveal SNAPS the spatial channels to
  * their endpoints (scale → none, translate → none) and the blur-settle to none —
  * ZERO transform/blur frames. The OPACITY fade SURVIVES (opacity is not a vestibular
- * trigger; the surface fades, never flies, never disappears). The fade rides the
- * short `--duration-fast` clock (the `.glass-top-layer` PRM precedent). */
+ * trigger; the surface fades, never flies, never disappears). The fade rides
+ * `--exit-curve` over at most `--duration-fast` (200 ms) both ways: an exit whose
+ * register clock is shorter keeps it. The side slide does not travel either: a closing
+ * surface keeps its place under the fade. The clocks are
+ * `!important`: the reduced-motion fallback (utilities/a11y-overrides.css) is a later
+ * layer and zeroes every normal clock, so a fade that survives says so. The closed
+ * state restates its hold keyframe's duration for the same reason, or reka would unmount
+ * the surface at once. */
 @layer components {
     @media (prefers-reduced-motion: reduce) {
         .glass-reveal {
@@ -353,30 +384,39 @@
                `glass-floating` backdrop-filter plate blur is UNTOUCHED. */
             filter: blur(0);
             transition-property: opacity, display, overlay;
-            transition-duration: var(--duration-fast);
-            transition-timing-function: var(--ease-out);
+            transition-duration: var(--duration-fast) !important;
+            transition-timing-function: var(--exit-curve) !important;
         }
         .glass-reveal[data-state="closed"] {
             scale: none;
             translate: none;
             filter: blur(0);
-            /* The exit fades ONLY (no transform/blur frames — the vestibular floor). Swap the
-               keyframe for the fade-only reduced variant reka can STILL await (a transition-
-               only fade would be torn down the same way, so the surface would just vanish; the
-               fade-only keyframe keeps the fade PAINTING). The duration/timing/fill inherit
-               from the closed rule's `animation` shorthand — only the name swaps. */
-            animation-name: glass-reveal-out-reduced;
+            /* The exit fades ONLY (no transform/blur frames — the vestibular floor): one
+               opacity transition from where the surface stands, the hold keyframe keeping
+               the node for reka until it lands. */
+            transition-property: opacity, display, overlay;
+            transition-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
+            transition-timing-function: var(--exit-curve) !important;
+            animation-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
+        }
+        .glass-reveal[data-state="closed"][data-side] {
+            translate: none;
         }
         /* The menu keeps no geometry under reduced motion: it fades in and out on the
-           same short clock as every reveal. */
+           same short clock as every reveal, its whole plate uncovered. */
+        .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
+            clip-path: none;
+        }
         .glass-reveal.glass-reveal[data-reveal="menu"][data-state="open"] {
-            animation: none;
+            transition-property: opacity, display, overlay;
+            transition-duration: var(--duration-fast) !important;
+            transition-timing-function: var(--exit-curve) !important;
             @starting-style {
                 opacity: 0;
             }
         }
-        .glass-reveal.glass-reveal[data-reveal="menu"][data-state="closed"] {
-            animation-name: glass-reveal-out-reduced;
+        .glass-reveal[data-form="sheet"][data-state="closed"] {
+            translate: none;
         }
     }
 }
