@@ -10,3 +10,8 @@ RULINGS-9.md, "Asked of the orchestrator", after fold 9's two rounds:
 6. **The names line:** the stricter reading stands, fewer than 80 public names (RU-171).
 
 The tenth pass waits behind 11.1.1's tag and 11.1.2's critics under the SCI-first order. It runs from RULINGS-9's order when a seat frees. The step-10 messages stay drafts until the tag, as RULINGS-9 says.
+
+## Added 2026-11-28 (atlas's phone rows, O-440)
+
+7. **`data-morphing` stays the public landing signal through 12.0.0.** atlas keys its figure docks' lift out of the row on it until it adopts the dock-redesign minor (MB-21). The tenth pass and 12.0.0 keep the attribute on the root while the dock travels and remove it when it lands; a change goes to atlas first.
+8. **RU-136's premise is refuted.** atlas's production films (MB-21; `design/dock-frames/inbound/atlas-2026-11-23/README.md`, A1 and A2) show a released page whose dock pushes its row: the /sci figure 64 px and the /ecf charters dock 84 px for about 550 ms. The tenth pass reads RU-136 and choice 35 again with that fact, and the dock-redesign minor's hard cell (the layout box stays) takes atlas's films as its witness.
