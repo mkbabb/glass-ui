@@ -1,48 +1,58 @@
 diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
 --- a/src/components/deck/composables/useDeckSnap.ts
 +++ b/src/components/deck/composables/useDeckSnap.ts
-@@ -218,31 +218,70 @@
+@@ -191,12 +191,15 @@
+         programmatic -= 1;
+     }
+ 
+-    /** The reader takes the strip back while a press waits: the press goes, and the
+-        strip commits the member it is on now and again where it comes to rest. */
++    /** The reader takes the strip back while a press waits or fades the strip out: the
++        press goes, the strip fades back in from what it shows, and it commits the member
++        it is on now and again where it comes to rest. */
+     function drop(): void {
+         const el = strip.value;
+-        if (!waiting || !el) return;
+-        unwait(el);
++        if (!el) return;
++        if (dip) reveal(el, dip);
++        else if (waiting) unwait(el);
++        else return;
+         commit(restingOn());
+         el.addEventListener("scrollend", () => commit(restingOn()), { once: true });
+     }
+@@ -264,23 +267,69 @@
          for (const member of members()) observer.observe(member);
      }
  
--    function scrollTo(index: number, behavior: ScrollBehavior = "smooth"): void {
--        const el = strip.value;
--        if (!el || !members()[index]) return;
--        heading = index;
--        if (!reduced.value) return seat(el, index, behavior);
--        // Under reduced motion nothing travels: a press seats the strip at once. A strip
--        // still moving (a swipe's settle, a wheel's coast) carries itself back off an
--        // instant seat, so the press holds the strip's reports, lets it rest, and then
--        // seats it on the last member pressed for.
--        if (waiting) return;
--        if (!moving) return seat(el, index, "instant");
--        programmatic += 1;
 +    /* TRIAL ONLY (the dip for the parts minor, not 11.1.2). Under reduced motion a press
-+       fades the strip out over 100 ms on --ease-in, seats it while hidden once it is
-+       still, and fades it in over 100 ms on --ease-apple. The strip's reports are held
-+       from the press. A press back to the member on show during the out leg turns it
-+       round from the opacity on screen; a press during the in leg fades out from there. */
++       holds the strip's reports, lets the strip finish the reader's settle in sight,
++       then fades it out over 100 ms on --ease-in, seats it while hidden, and fades it in
++       over 100 ms on --ease-apple. A press during the out leg moves the seat; a press
++       back to the member on show turns it round from the opacity on screen; a press
++       during the in leg fades out from there; the reader's next gesture drops it. */
 +    const DIP_MS = 100;
 +    let dip: Animation | null = null;
 +    let shown: Animation | null = null;
 +    const ease = (el: HTMLElement, token: string): string =>
 +        getComputedStyle(el).getPropertyValue(token).trim();
 +
-+    function whenStill(el: HTMLElement, then: () => void): void {
-         const go = (): void => {
-             if (waiting !== go) return;
-             waiting = null;
-             clearTimeout(waitIdle);
-             el.removeEventListener("scrollend", go);
--            programmatic -= 1;
--            seat(el, heading, "instant");
-+            then();
-         };
-         waiting = go;
-         el.addEventListener("scrollend", go);
-         waitIdle = setTimeout(go, REST_IDLE_MS);
-     }
- 
++    function dipTo(el: HTMLElement): void {
++        programmatic += 1;
++        const from = Number(getComputedStyle(el).opacity);
++        shown?.cancel();
++        const out = el.animate({ opacity: [from, 0] }, { duration: DIP_MS, easing: ease(el, "--ease-in"), fill: "forwards" });
++        dip = out;
++        out.finished.then(
++            () => {
++                if (dip !== out) return;
++                reveal(el, out);
++                seat(el, heading, "instant");
++            },
++            () => {},
++        );
++    }
++
 +    function reveal(el: HTMLElement, out: Animation): void {
 +        dip = null;
 +        programmatic -= 1;
@@ -51,45 +61,42 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
 +        out.cancel();
 +    }
 +
-+    function scrollTo(index: number, behavior: ScrollBehavior = "smooth"): void {
-+        const el = strip.value;
-+        if (!el || !members()[index]) return;
-+        heading = index;
-+        if (!reduced.value) return seat(el, index, behavior);
-+        if (behavior !== "smooth") return seat(el, index, "instant");
-+        const here = !moving && Math.abs(offset() - offsetOf(index)) < 1;
-+        if (dip) {
-+            if (here && !waiting) reveal(el, dip);
-+            return;
-+        }
-+        if (here) return;
-+        programmatic += 1;
-+        shown?.cancel();
-+        const from = Number(getComputedStyle(el).opacity);
-+        const out = el.animate({ opacity: [from, 0] }, { duration: DIP_MS, easing: ease(el, "--ease-in"), fill: "forwards" });
-+        dip = out;
-+        out.finished.then(
-+            () => {
-+                if (dip !== out) return;
-+                const land = (): void => {
-+                    if (dip !== out) return;
-+                    reveal(el, out);
-+                    seat(el, heading, "instant");
-+                };
-+                if (moving) whenStill(el, land);
-+                else land();
-+            },
-+            () => {},
-+        );
++    /** Send the strip to member `index`: a dip for a reduced press, else a scroll. */
++    function land(el: HTMLElement, index: number, how: ScrollBehavior, behavior: ScrollBehavior): void {
++        if (how === "instant" && behavior === "smooth" && Math.abs(offset() - offsetOf(index)) >= 1) return dipTo(el);
++        seat(el, index, how);
 +    }
 +
-     /** Scroll the strip to member `index`, holding its reports until it rests. */
-     function seat(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
-         const to = offsetOf(index);
-@@ -315,6 +354,8 @@
-         if (waiting) el?.removeEventListener("scrollend", waiting);
+     function scrollTo(index: number, behavior: ScrollBehavior = "smooth"): void {
+         const el = strip.value;
+         if (!el || !members()[index]) return;
+         heading = index;
+         // Under reduced motion nothing travels: a press seats the strip at once.
+         const how: ScrollBehavior = reduced.value ? "instant" : behavior;
++        if (dip) {
++            if (Math.abs(offset() - offsetOf(index)) < 1) reveal(el, dip);
++            return;
++        }
+         // A strip still settling from the reader (a swipe's snap, a wheel's coast) carries
+         // itself back off a scroll sent now, so the press holds the strip's reports, lets
+         // it rest, and then sends it to the last member pressed for. A scroll this arm
+         // sent is not the reader's: a press during it retargets it at once.
+         if (waiting) return;
+-        if ((!moving || programmatic > 0) && !wheeling) return seat(el, index, how);
++        if ((!moving || programmatic > 0) && !wheeling) return land(el, index, how, behavior);
+         programmatic += 1;
+         const go = (): void => {
+             if (waiting !== go || wheeling) return;
+             unwait(el);
+-            seat(el, heading, how);
++            land(el, heading, how, behavior);
+         };
+         waiting = go;
+         el.addEventListener("scrollend", go);
+@@ -364,6 +413,8 @@
          waiting = null;
          clearTimeout(waitIdle);
+         clearTimeout(wheeling);
 +        dip?.cancel();
 +        shown?.cancel();
          observer?.disconnect();

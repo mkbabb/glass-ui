@@ -84,9 +84,36 @@
 //             neighbours' dimming transition set to none inline.
 //   seatend   under reduced motion, the press for member 1, and inside the strip's first
 //             scrollend after it, the press for member 2: the hero and the 16rem strip.
+//   wheelbare the wheel cell's wheel, with no press, under reduced motion, on the bare
+//             strip (the hero's strip and member classes with no Carousel: the
+//             platform's snap alone), so what the strip does after a wheel is the
+//             engine's own.
+// Added by the sixth fold (critique-r3.md, the fifth critic). Each records, beside the
+// above, the largest one-frame step of the strip's offset in a judged window, and a step
+// over `bound` (a fifth of a pitch, and 1.25 times the largest step of a smooth press at
+// rest on the hero in the same run, or --bound w:px,w:px) is a cut and fails the cell:
+//   swipe     judged from the press: under reduced motion only steps back (the seat is
+//             a cut by the ratified row), with motion allowed every step.
+//   regrab    Chromium only (a moving touch): the swipe cell's swipe and its press 60 ms
+//             after the lift, then 200 ms after the lift the reader's next gesture: a
+//             swipe back (20 % to 80 % of the strip in 150 ms; judged from its lift) or a
+//             finger held still on the strip for 600 ms (judged from its touch-down),
+//             under reduced motion and with motion allowed. Holds when the strip rests on
+//             a member with that member active and takes no cut: after the swipe back,
+//             a member before the one pressed for; under the held finger, the member
+//             nearest the strip when the finger came down.
+//   wheelback under reduced motion, the wheel cell's wheel, the press for member 2 at once,
+//             then 100 ms after the press a 60 % wheel back. Judged from the last wheel
+//             event, held as the swipe back is.
+//   wheelvar  the wheel cell with no press, under reduced motion, with the commit's
+//             changes to the members removed one at a time: the dimming (opacity 1 and no
+//             transition inline), `inert`, `aria-hidden`, `data-state` (the active member
+//             read from the dots instead), and all three attributes. Twice each, at 1440.
+//   turnearly the turn cell with the second press 110, 120 and 130 ms after the first.
 // Writes <out>/witness.<label>.<engine>.json and prints one line per cell.
+// --rejudge <file.json> judges a saved film again with the rules above and rewrites it.
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -103,6 +130,8 @@ for (let i = 0; i < a.length; i++) {
     else if (a[i] === "--label") opt.label = a[++i];
     else if (a[i] === "--out") opt.out = resolve(a[++i]);
     else if (a[i] === "--cells") opt.cells = a[++i];
+    else if (a[i] === "--rejudge") opt.rejudge = resolve(a[++i]);
+    else if (a[i] === "--bound") opt.bound = Object.fromEntries(a[++i].split(",").map((x) => x.split(":").map(Number)));
 }
 const CELLS = new Set(opt.cells.split(","));
 const BASE = `http://127.0.0.1:${opt.port}`;
@@ -142,7 +171,8 @@ const WATCH = (stripSel) => {
 // In-page: wait until scrollLeft and the active member hold still for `quiet` ms.
 const SETTLE = async ([stripSel, quiet, max]) => {
     const strip = document.querySelector(stripSel);
-    const act = () => [...strip.children].findIndex((k) => k.getAttribute("data-state") === "active");
+    const dots = () => [...document.querySelectorAll("[data-testid=hero-dock] .pager-dot")].findIndex((d) => d.getAttribute("aria-current") === "true");
+    const act = () => (window.__actFromDots ? dots() : [...strip.children].findIndex((k) => k.getAttribute("data-state") === "active"));
     const t0 = performance.now();
     let last = [strip.scrollLeft, act()];
     let since = t0;
@@ -473,7 +503,9 @@ async function cellInk(browser, v, name, presses, cell, reduce = true) {
         const stepsBack = backSteps(log, film.at, presses);
         const holds = reduce ? seated && seats.length <= presses.length && stepsBack === 0 : end.active === goal && Math.abs(end.sl - to) <= 1;
         const sample = rows.filter((r, i) => i % 2 === 0 && press0 !== null && r[0] >= press0 - 20 && r[0] <= (still ?? press0) + 20).map(([t, x, so, inks]) => [t, Math.round(x), so, inks.filter((y) => y > 0.005).length ? inks : []]);
-        return { cell, page: name, w: v.w, presses, pressAt: film.at, end: { sl: end.sl, active: end.active }, target: to, seats, between, stripMin: dim, outMs: press0 !== null && seatAt !== null ? +(seatAt - press0).toFixed(1) : null, inMs: seatAt !== null && still !== null ? +(still - seatAt).toFixed(1) : null, stillMs: press0 !== null && still !== null ? +(still - press0).toFixed(1) : null, frames: rows.length, step: +step.toFixed(3), step60: +step60.toFixed(3), worst, before: shown(pre), after: shown(rows.at(-1)), scrollends: film.ends, acts: log.map((e) => `${e.t}:${e.active}`).join(" "), stepsBack, seated, holds, sample, errors };
+        let maxStep = 0;
+        for (let i = 1; i < rows.length; i++) if (press0 !== null && rows[i][0] >= press0) maxStep = Math.max(maxStep, Math.abs(rows[i][1] - rows[i - 1][1]));
+        return { cell, page: name, w: v.w, presses, pressAt: film.at, end: { sl: end.sl, active: end.active }, target: to, seats, between, stripMin: dim, outMs: press0 !== null && seatAt !== null ? +(seatAt - press0).toFixed(1) : null, inMs: seatAt !== null && still !== null ? +(still - seatAt).toFixed(1) : null, stillMs: press0 !== null && still !== null ? +(still - press0).toFixed(1) : null, frames: rows.length, step: +step.toFixed(3), step60: +step60.toFixed(3), worst, before: shown(pre), after: shown(rows.at(-1)), scrollends: film.ends, acts: log.map((e) => `${e.t}:${e.active}`).join(" "), stepsBack, seated, holds, maxStep: Math.round(maxStep), sample, errors };
     } finally {
         await context.close().catch(() => {});
     }
@@ -542,8 +574,9 @@ const TRACE = (stripSel) => {
     const strip = document.querySelector(stripSel);
     const t0 = performance.now();
     const now = () => +(performance.now() - t0).toFixed(1);
-    const act = () => [...strip.children].findIndex((k) => k.getAttribute("data-state") === "active");
-    const tr = (window.__tr = { t0, xs: [], acts: [[0, act()]], ends: [], at: [], from: [], lift: null, lastWheel: null });
+    const dots = () => [...document.querySelectorAll("[data-testid=hero-dock] .pager-dot")].findIndex((d) => d.getAttribute("aria-current") === "true");
+    const act = () => (window.__actFromDots ? dots() : [...strip.children].findIndex((k) => k.getAttribute("data-state") === "active"));
+    const tr = (window.__tr = { t0, xs: [], acts: [[0, act()]], ends: [], at: [], from: [], lift: null, lastWheel: null, lifts: [], downs: [] });
     tr.act = act;
     strip.addEventListener("scrollend", () => tr.ends.push(now()));
     strip.addEventListener("wheel", () => (tr.lastWheel = performance.now()), { passive: true });
@@ -555,6 +588,8 @@ const TRACE = (stripSel) => {
         const x = Math.round(strip.scrollLeft);
         const l = tr.xs[tr.xs.length - 1];
         if (!l || l[1] !== x) tr.xs.push([now(), x]);
+        const i = act();
+        if (i !== tr.acts[tr.acts.length - 1][1]) tr.acts.push([now(), i]);
         if (performance.now() - t0 < 5000) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -563,11 +598,29 @@ const TRACE = (stripSel) => {
 // In-page: the control that presses for member k (Next, or the dot).
 const PRESS_EL = `window.__pressEl = (root, k, dot) => dot ? document.querySelectorAll(root + " .pager-dot")[k] : document.querySelector(root + " [data-testid=hero-next]");`;
 
+// The largest one-frame step forward and back in `xs` from time `from` on, each as
+// [px, from ms, to ms, from px, to px]. `xs` holds a row only when the offset changes, so
+// two rows are one frame's change.
+function stepsIn(xs, from) {
+    if (from === null || from === undefined) return null;
+    let fwd = [0];
+    let back = [0];
+    for (let i = 1; i < xs.length; i++) {
+        const [t, x] = xs[i];
+        const [tp, xp] = xs[i - 1];
+        if (t < from) continue;
+        const d = x - xp;
+        if (d > fwd[0]) fwd = [d, tp, t, xp, x];
+        if (-d > back[0]) back = [-d, tp, t, xp, x];
+    }
+    return { fwd, back };
+}
+
 async function traceEnd(page, strip, goal, cellName, extra) {
     // goal is reassigned below for a Next press
     await sleep(400);
     const end = await page.evaluate(SETTLE, [strip, 500, 4000]);
-    const tr = await page.evaluate(() => window.__tr);
+    const tr = await page.evaluate(() => ({ ...window.__tr, lastWheel: window.__tr.lastWheel === null ? null : +(window.__tr.lastWheel - window.__tr.t0).toFixed(1) }));
     const offsets = await page.evaluate((s) => { const k = [...document.querySelector(s).children]; return k.map((m) => m.offsetLeft - k[0].offsetLeft); }, strip);
     const pressAt = tr.at.length ? tr.at[tr.at.length - 1] : null;
     // A Next press is for the member after the one active when it is pressed.
@@ -578,7 +631,14 @@ async function traceEnd(page, strip, goal, cellName, extra) {
     const lands = goal === null ? null : end.active === goal && Math.abs(end.sl - offsets[goal]) <= 1;
     const holds = goal === null ? null : lands && back === 0;
     const verdict = goal === null ? `rests on ${rests}, member ${end.active} active` : holds ? `member ${goal}` : rests === end.active ? `lost (rests on ${rests}, member ${end.active} active)` : `rests on ${rests}, member ${end.active} active`;
-    return { cell: cellName, ...extra, goal, pressAt, lift: tr.lift, lastWheel: tr.lastWheel, end: { sl: Math.round(end.sl), active: end.active }, rests, acts: tr.acts.map(([t, a]) => `${t}:${a}`).join(" "), ends: tr.ends, xs: tr.xs, lands, back, holds, verdict };
+    // The judged window opens at the press, the reader's last lift or touch-down, or the
+    // last wheel event; `expected` is the member nearest the strip when it opens.
+    const opens = { press: pressAt, lift: tr.lifts.at(-1) ?? null, down: tr.downs.at(-1) ?? null, wheel: tr.lastWheel }[extra.judgeFrom] ?? null;
+    let xAt = tr.xs[0]?.[1] ?? 0;
+    for (const [t, x] of tr.xs) if (opens !== null && t <= opens) xAt = x;
+    const expected = opens === null ? null : offsets.reduce((b, o, i) => (Math.abs(o - xAt) < Math.abs(offsets[b] - xAt) ? i : b), 0);
+    const pitch = offsets[1] - offsets[0];
+    return { cell: cellName, ...extra, goal, pressAt, lift: tr.lift, lifts: tr.lifts, downs: tr.downs, lastWheel: tr.lastWheel, opens, expected, pitch, steps: stepsIn(tr.xs, opens), end: { sl: Math.round(end.sl), active: end.active }, rests, acts: tr.acts.map(([t, a]) => `${t}:${a}`).join(" "), ends: tr.ends, xs: tr.xs, lands, back, holds, verdict };
 }
 
 // A touch swipe toward member 1, then the press for member 2 `lag` ms after the lift.
@@ -617,7 +677,7 @@ async function cellSwipe(browser, v, lag, reduce) {
         }
         await touch("touchEnd", to);
         await sleep(lag);
-        return { ...(await traceEnd(page, HERO_STRIP, 2, "swipe", { w: v.w, lag, reduce, press: v.w <= 500 ? "dot" : "next" })), errors };
+        return { ...(await traceEnd(page, HERO_STRIP, 2, "swipe", { w: v.w, lag, reduce, press: v.w <= 500 ? "dot" : "next", judgeFrom: "press", judgeDir: reduce ? "back" : "all" })), errors };
     } finally {
         await context.close().catch(() => {});
     }
@@ -625,39 +685,61 @@ async function cellSwipe(browser, v, lag, reduce) {
 
 // A trackpad-like wheel of 60 % of the strip, then the press for member 2 `lag` ms after
 // the last wheel event, or no press (lag null).
-async function cellWheel(browser, v, lag, nofade = false) {
-    const { context, page, errors } = await open(browser, { ...v, reduce: true }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+// A trackpad-like wheel of 60 % of the strip, forward (dir 1) or back (dir -1). Chromium's
+// bare wheel steps snap back to the start, so there it is the engine's own phased gesture,
+// as in the probe's Chromium wheel cell; WebKit takes bare steps every 16 ms.
+async function wheelGesture(page, context, b, dir) {
+    if (opt.engine === "chromium") {
+        const cdp = await context.newCDPSession(page);
+        await cdp.send("Input.synthesizeScrollGesture", { x: b.x, y: b.y, xDistance: -dir * Math.round(b.w * 0.6), yDistance: 0, speed: 1200, gestureSourceType: "mouse", preventFling: false });
+        return;
+    }
+    const shape = [];
+    for (let k = 1; k <= 8; k++) shape.push(k);
+    let s = 8;
+    for (let k = 0; k < 26; k++) shape.push((s *= 0.86));
+    const sum = shape.reduce((x, y) => x + y, 0);
+    const total = b.w * 0.6;
+    const start = Date.now();
+    let acc = 0;
+    for (let k = 0; k < shape.length; k++) {
+        const step = (shape[k] / sum) * total;
+        acc += step;
+        const dx = Math.round(acc) - Math.round(acc - step);
+        if (dx) await page.mouse.wheel(dir * dx, 0);
+        const wait = start + (k + 1) * 16 - Date.now();
+        if (wait > 0) await sleep(wait);
+    }
+}
+
+// The wheel cell's variants (wheelvar): what of the commit's changes to the members is
+// removed. Attributes are blocked once window.__armed is set, just before the wheel, so
+// the page mounts as it ships.
+const VARIANTS = {
+    as: [],
+    nodim: [],
+    noinert: ["inert"],
+    noaria: ["aria-hidden"],
+    nostate: ["data-state"],
+    none3: ["inert", "aria-hidden", "data-state"],
+};
+const BLOCK = (names) => `(() => { const names = ${JSON.stringify(names)}; if (names.includes("data-state")) window.__actFromDots = true; const item = (e) => e && e.getAttribute && e.getAttribute("data-slot") === "carousel-item"; const stop = (e, n) => window.__armed && names.includes(String(n).toLowerCase()) && item(e); const sa = Element.prototype.setAttribute, ra = Element.prototype.removeAttribute, ta = Element.prototype.toggleAttribute; Element.prototype.setAttribute = function (n, v) { if (stop(this, n)) return; return sa.call(this, n, v); }; Element.prototype.removeAttribute = function (n) { if (stop(this, n)) return; return ra.call(this, n); }; Element.prototype.toggleAttribute = function (n, f) { if (stop(this, n)) return this.hasAttribute(n); return ta.call(this, n, f); }; const d = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "inert"); if (d && d.set) Object.defineProperty(HTMLElement.prototype, "inert", { configurable: true, get: d.get, set(v) { if (stop(this, "inert")) return; d.set.call(this, v); } }); })();`;
+
+async function cellWheel(browser, v, lag, nofade = false, bare = false, variant = null) {
+    const init = [NO_AUTOPLAY, PRESS_EL];
+    if (variant) init.push(BLOCK(VARIANTS[variant]));
+    const { context, page, errors } = await open(browser, { ...v, reduce: true }, `${BASE}/?c=carousel-hero&content=none${bare ? "&bare=1" : ""}`, init);
     try {
         await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
         await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
         await sleep(700);
         if (nofade) await page.evaluate((s) => { for (const m of document.querySelector(s).children) m.style.setProperty("transition", "none", "important"); }, HERO_STRIP);
+        if (variant === "nodim") await page.evaluate((s) => { for (const m of document.querySelector(s).children) { m.style.setProperty("transition", "none", "important"); m.style.setProperty("opacity", "1", "important"); } }, HERO_STRIP);
         const b = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + Math.min(r.height / 2, 300), w: r.width }; }, HERO_STRIP);
         await page.mouse.move(b.x, b.y);
         await page.evaluate(TRACE, HERO_STRIP);
-        if (opt.engine === "chromium") {
-            // Chromium's bare wheel steps snap back to the start; its trackpad-like input
-            // is the engine's own phased gesture, as in the probe's Chromium wheel cell.
-            const cdp = await context.newCDPSession(page);
-            await cdp.send("Input.synthesizeScrollGesture", { x: b.x, y: b.y, xDistance: -Math.round(b.w * 0.6), yDistance: 0, speed: 1200, gestureSourceType: "mouse", preventFling: false });
-        } else {
-            const shape = [];
-            for (let k = 1; k <= 8; k++) shape.push(k);
-            let s = 8;
-            for (let k = 0; k < 26; k++) shape.push((s *= 0.86));
-            const sum = shape.reduce((x, y) => x + y, 0);
-            const total = b.w * 0.6;
-            const start = Date.now();
-            let acc = 0;
-            for (let k = 0; k < shape.length; k++) {
-                const step = (shape[k] / sum) * total;
-                acc += step;
-                const dx = Math.round(acc) - Math.round(acc - step);
-                if (dx) await page.mouse.wheel(dx, 0);
-                const wait = start + (k + 1) * 16 - Date.now();
-                if (wait > 0) await sleep(wait);
-            }
-        }
+        if (variant) await page.evaluate(() => (window.__armed = true));
+        await wheelGesture(page, context, b, 1);
         if (lag !== null) {
             await page.evaluate(([root, lag, dot]) => {
                 const tr = window.__tr;
@@ -671,8 +753,8 @@ async function cellWheel(browser, v, lag, nofade = false) {
             await sleep(lag);
         }
         await sleep(600);
-        const r = await traceEnd(page, HERO_STRIP, lag === null ? null : 2, "wheel", { w: v.w, lag: lag === null ? (nofade ? "none-nofade" : "none") : lag, press: v.w <= 500 ? "dot" : "next" });
-        r.lastWheel = r.lastWheel === null ? null : +(r.lastWheel - (await page.evaluate(() => window.__tr.t0))).toFixed(1);
+        const name = variant ? "wheelvar" : "wheel";
+        const r = await traceEnd(page, HERO_STRIP, lag === null ? null : 2, name, { w: v.w, lag: lag === null ? (variant ?? (bare ? "none-bare" : nofade ? "none-nofade" : "none")) : lag, press: v.w <= 500 ? "dot" : "next", judgeFrom: lag === null ? "wheel" : "press", judgeDir: lag === null ? "all" : "back" });
         return { ...r, errors };
     } finally {
         await context.close().catch(() => {});
@@ -707,7 +789,120 @@ async function cellSeatEnd(browser, v, name) {
     }
 }
 
+// A touch swipe toward member 1, the press for member 2 60 ms after the lift, then 200 ms
+// after the lift the reader's next gesture: a swipe back, or a finger held still on the
+// strip for 600 ms.
+async function cellRegrab(browser, v, mode, reduce) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        const cdp = await context.newCDPSession(page);
+        const b = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, HERO_STRIP);
+        const y = b.y + Math.min(b.h / 2, 300);
+        await page.evaluate(TRACE, HERO_STRIP);
+        await page.evaluate(([root, dot]) => {
+            const el = window.__pressEl(root, 2, dot);
+            const tr = window.__tr;
+            const now = () => +(performance.now() - tr.t0).toFixed(1);
+            window.addEventListener("touchstart", () => tr.downs.push(now()), { capture: true, passive: true });
+            window.addEventListener("touchend", () => {
+                tr.lifts.push(now());
+                if (tr.lifts.length > 1) return;
+                tr.lift = tr.lifts[0];
+                setTimeout(() => {
+                    tr.at.push(now());
+                    tr.from.push(tr.act());
+                    el.click();
+                }, 60);
+            }, { capture: true, passive: true });
+        }, [HERO, v.w <= 500]);
+        const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 }] });
+        const drag = async (from, to) => {
+            await touch("touchStart", from);
+            const t0 = Date.now();
+            for (let k = 1; k <= 9; k++) {
+                await touch("touchMove", from + ((to - from) * k) / 9);
+                const wait = t0 + (k * 150) / 9 - Date.now();
+                if (wait > 0) await sleep(wait);
+            }
+            await touch("touchEnd", to);
+        };
+        await drag(b.x + b.w * 0.8, b.x + b.w * 0.2);
+        await sleep(200);
+        if (mode === "back") await drag(b.x + b.w * 0.2, b.x + b.w * 0.8);
+        else {
+            await touch("touchStart", b.x + b.w * 0.5);
+            await sleep(600);
+            await touch("touchEnd", b.x + b.w * 0.5);
+        }
+        return { ...(await traceEnd(page, HERO_STRIP, null, "regrab", { w: v.w, mode, reduce, press: v.w <= 500 ? "dot" : "next", judgeFrom: mode === "back" ? "lift" : "down", judgeDir: "all" })), errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
+// Under reduced motion: a 60 % wheel, the press for member 2 at once, then 100 ms after the
+// press a 60 % wheel back.
+async function cellWheelBack(browser, v) {
+    const { context, page, errors } = await open(browser, { ...v, reduce: true }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        const b = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + Math.min(r.height / 2, 300), w: r.width }; }, HERO_STRIP);
+        await page.mouse.move(b.x, b.y);
+        await page.evaluate(TRACE, HERO_STRIP);
+        await wheelGesture(page, context, b, 1);
+        await page.evaluate(([root, dot]) => {
+            const tr = window.__tr;
+            tr.at.push(+(performance.now() - tr.t0).toFixed(1));
+            tr.from.push(tr.act());
+            window.__pressEl(root, 2, dot).click();
+        }, [HERO, v.w <= 500]);
+        await sleep(100);
+        await wheelGesture(page, context, b, -1);
+        await sleep(600);
+        return { ...(await traceEnd(page, HERO_STRIP, null, "wheelback", { w: v.w, press: v.w <= 500 ? "dot" : "next", judgeFrom: "wheel", judgeDir: "all" })), errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
+// A cut is a one-frame step over a fifth of a pitch and over 1.25 times the largest step a
+// smooth press at rest takes on the hero in this run (or --bound). Under reduced motion a
+// press's own seat is a cut by the ratified row, so those cells judge only steps back.
+function judge(rows) {
+    const smooth = { ...(opt.bound || {}) };
+    for (const r of rows) if (r.cell === "motion" && r.page === "hero" && r.maxStep > 1) smooth[r.w] = r.maxStep;
+    for (const r of rows) {
+        if (!r.steps) continue;
+        r.smooth = smooth[r.w] ?? null;
+        r.bound = Math.round(Math.max(r.pitch / 5, 1.25 * (r.smooth ?? 0)));
+        const big = r.judgeDir === "back" ? r.steps.back[0] : Math.max(r.steps.fwd[0], r.steps.back[0]);
+        r.cut = big > r.bound;
+        if (r.cell === "regrab" || r.cell === "wheelback") {
+            // After a gesture back the strip rests before the member pressed for; under a
+            // held finger it rests where the finger came down.
+            const where = r.mode === "hold" ? r.rests === r.expected : r.rests >= 0 && r.rests < 2;
+            r.holds = r.end.active === r.rests && where && !r.cut;
+            r.verdict = `rests on ${r.rests}, member ${r.end.active} active${r.mode === "hold" ? `, finger down on ${r.expected}` : ""}${r.cut ? ", cut" : ""}`;
+        } else if (r.holds !== null) {
+            if (r.holds && r.cut) r.verdict += ", cut";
+            r.holds = r.holds && !r.cut;
+        } else if (r.cut) r.verdict += ", cut";
+    }
+}
+
 async function main() {
+    if (opt.rejudge) {
+        const film = JSON.parse(readFileSync(opt.rejudge, "utf8"));
+        if (film.meta.bound) opt.bound = film.meta.bound;
+        judge(film.rows);
+        writeFileSync(opt.rejudge, JSON.stringify(film, null, 1));
+        return;
+    }
     mkdirSync(opt.out, { recursive: true });
     let browser;
     const rows = [];
@@ -736,9 +931,15 @@ async function main() {
                 rows.push(await cellWheel(browser, v, null, true).catch((e) => ({ ...err("wheel", v, e), lag: "none-nofade" })));
                 for (const lag of WHEEL_LAGS) rows.push(await cellWheel(browser, v, lag).catch((e) => ({ ...err("wheel", v, e), lag })));
             }
+            if (CELLS.has("wheelbare")) rows.push(await cellWheel(browser, v, null, false, true).catch((e) => ({ ...err("wheel", v, e), lag: "none-bare" })));
             if (CELLS.has("seatend")) for (const name of ["hero", "strip16"]) rows.push(await cellSeatEnd(browser, v, name).catch((e) => ({ ...err("seatend", v, e), page: name })));
+            if (CELLS.has("regrab") && opt.engine === "chromium") for (const reduce of [true, false]) for (const mode of ["back", "hold"]) rows.push(await cellRegrab(browser, v, mode, reduce).catch((e) => ({ ...err("regrab", v, e), mode, reduce })));
+            if (CELLS.has("wheelback")) rows.push(await cellWheelBack(browser, v).catch((e) => err("wheelback", v, e)));
+            if (CELLS.has("wheelvar") && v.w > 500) for (let k = 0; k < 2; k++) for (const variant of Object.keys(VARIANTS)) rows.push(await cellWheel(browser, v, null, false, false, variant).catch((e) => ({ ...err("wheelvar", v, e), lag: variant })));
+            if (CELLS.has("turnearly")) for (const lag of [110, 120, 130]) rows.push(await cellInk(browser, v, "hero", [[1, 0], [2, lag]], "turnearly").catch((e) => ({ ...err("turnearly", v, e), page: "hero" })));
         }
-        const meta = { engine: opt.engine, browserVersion: browser.version(), label: opt.label, port: opt.port, cells: opt.cells, when: new Date().toISOString() };
+        judge(rows);
+        const meta = { engine: opt.engine, browserVersion: browser.version(), label: opt.label, port: opt.port, cells: opt.cells, bound: opt.bound, when: new Date().toISOString() };
         writeFileSync(join(opt.out, `witness.${opt.label}.${opt.engine}.json`), JSON.stringify({ meta, rows }, null, 1));
         for (const r of rows) console.log(JSON.stringify({ label: opt.label, engine: opt.engine, ...r, log: r.log?.map((e) => `${e.t}:${e.active}`).join(" "), sample: undefined, xs: r.xs ? r.xs.length : undefined }));
     } finally {

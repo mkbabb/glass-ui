@@ -7,7 +7,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
  import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
  import type { DeckCore } from "./useDeck";
  
-@@ -48,6 +48,9 @@
+@@ -49,6 +49,9 @@
      scrollTo(index: number, behavior?: ScrollBehavior): void;
      /** Re-measure the member extent (a resize, a member count change). */
      measure(): void;
@@ -17,31 +17,45 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
  }
  
  interface SnapChangeEvent extends Event {
-@@ -70,6 +73,7 @@
-     let lastTime = 0;
-     let observer: IntersectionObserver | null = null;
-     let resizer: ResizeObserver | null = null;
+@@ -77,8 +80,8 @@
+     const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
+     const REST_IDLE_MS = 150;
+     let idle: ReturnType<typeof setTimeout> | undefined;
+-    /** The strip has scrolled since it last rested. */
+-    let moving = false;
++    /** The strip is moving: it has scrolled, or been sent, since it last rested. */
 +    const moving = ref(false);
-     const reduced = useReducedMotion();
-     /** An engine without `scrollend` (Safari before 26.2) gets one from an idle floor:
-         no scroll event for this long is rest. */
-@@ -157,6 +161,7 @@
+     /** Armed by each wheel event along the axis until the wheel has paused for the idle
+         floor. A wheel has no end of its own, and the engine snaps only once it pauses
+         (WebKit about 115 ms after the last event), so a `scrollend` before then is not
+@@ -169,7 +172,7 @@
  
      /** The strip is at rest: the continuous channel reads its position, still. */
      function rest(): void {
+-        moving = false;
 +        moving.value = false;
          lastTime = 0;
          if (!feedContinuous || extent <= 0) return;
          lastPosition = offset() / extent;
-@@ -164,6 +169,7 @@
+@@ -219,7 +222,7 @@
      }
  
      function onScroll(): void {
+-        moving = true;
 +        moving.value = true;
+         wait();
          if (!scrollEnds) {
              clearTimeout(idle);
-             idle = setTimeout(() => strip.value?.dispatchEvent(new Event("scrollend")), REST_IDLE_MS);
-@@ -263,6 +269,7 @@
+@@ -275,7 +278,7 @@
+         // it rest, and then sends it to the last member pressed for. A scroll this arm
+         // sent is not the reader's: a press during it retargets it at once.
+         if (waiting) return;
+-        if ((!moving || programmatic > 0) && !wheeling) return seat(el, index, how);
++        if ((!moving.value || programmatic > 0) && !wheeling) return seat(el, index, how);
+         programmatic += 1;
+         const go = (): void => {
+             if (waiting !== go || wheeling) return;
+@@ -292,6 +295,7 @@
          const to = offsetOf(index);
          if (Math.abs(offset() - to) < 1) return;
          programmatic += 1;
@@ -49,8 +63,8 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          el.scrollTo(
              deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
          );
-@@ -335,5 +342,5 @@
-         dip?.cancel();
+@@ -371,5 +375,5 @@
+         clearTimeout(idle);
      });
  
 -    return { scrollTo, measure };
