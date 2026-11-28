@@ -344,3 +344,25 @@ atlas's ten page studies at 390 by touch gave 22 rows that are glass's or shared
 ## 2026-11-28: from 11.1.1's publish
 
 - **The menu contract test waits on its condition.** `tests/components/menu/contract.test.ts:124` waits a fixed 30 ms for focus to return to the trigger after a pick. It failed release.yml's first attempt for 11.1.1 (run 46178973288) on a CI runner and passed on the rerun and locally. It waits until focus returns or a bound passes, and the same sweep finds the suite's other fixed waits on focus or presence and does the same. ci.yml also runs on `release/**` pushes, so a release branch's unit suite meets a CI runner before its tag.
+
+## 2026-11-28: atlas's 11.1.1 films and its adoption line (O-441)
+
+atlas filmed 11.1.1 against its production line and audited what adopting it needs (`audit/INBOUND.md` O-441). atlas runs glass from `u/sp-integ-glass` (8b4d8f82b): 75 commits of atlas's own glass lanes on v10.1.2's line, a port of 11.1.0's dock among them, none in 11.1.1 or master. atlas adopts glass's line once it carries the pieces atlas uses, so the first minor after 11.1.2 is atlas's adoption release.
+
+**Into 11.1.2 (fixes).**
+- **The detented sheet moves by transform at its rung's size.** SheetContent binds `--detent-t` and `--_detent-size` from script on every frame (11.1.1's sheet chunk), so one long frame lands as one jump: 127 px in 36 ms on /sci in WebKit, 213 px in the open's first frame on /ecf, 358 and 317 px at 4x CPU. The open and the close slide the whole box at a fixed size by a transform the compositor runs; script drives the box only while a finger holds it. The close no longer shrinks the box (760 to 203 px) before it slides. It joins G-2 in the phone-overlay round.
+- **The side sheet at 1440.** It opens whole from past its edge (today 33 px on screen in its first frame, 13 on atlas's line) and its close leaves nothing at full opacity (today a 21 to 34 px strip cut in one frame, on all four routes, both engines). Cured at the root with G-2; atlas's line did it with a CSS length, `--sheet-travel`, which joins the first minor's API list only if a site still needs to set it after the cure.
+- **`leave-finished` at the exit's last painted frame on every route.** atlas read it 15 to 20 ms before the unmount on Escape, 64 to 214 ms after the exit on taps, and at 828 to 834 ms on the detented drawer, which was off screen by about 396 ms. Witness: the event within one frame of the last painted frame for every surface and route, both engines.
+- **WebKit's outside tap closes a Select.** reka's touch dismiss waits for a click WebKit does not send; the phone-overlay round's one listening layer covers the Select with the modal Popover and menus.
+- **The ResizeObserver loop error.** New in 11.1.1: every FilterPanel cell at 1440 in WebKit logs "ResizeObserver loop completed with undelivered notifications"; atlas's line logs none. Reproduce and cure.
+- **The side sheet without GPU raster.** The 416 by 860 glass side sheet draws at about half atlas's line's frame rate there. Read first: name what paints per frame.
+- **From atlas's line, fix-shaped:** HandMark reads a host's `--hm-ink` (an arm, as the dock plate's host tokens); Collapsible animates only on a change after mount (`data-armed`); ToggleGroupItem takes the coarse-pointer 44 px hit area as a slop that does not change its paint, and its selected chip reads at 4.5 to 1. Each is ported from atlas's commit, reviewed against 11.1.2's tree, with its witness.
+
+**Into the first minor after 11.1.2 (new API, with GL-5 and GL-10).**
+- **StillConstellation and StillPoint** join the constellation module as its still variant (atlas's 9235d026c and its repairs; the carousel autoplay half stays withdrawn by GL-2).
+- **GlassDock's `run` ("plain": no scroll container, no snap) and `hoverIntent`** (atlas's bd82a5425 G-02 and G-03). The dock-redesign minor keeps them or names their successors.
+- **ExpandableContainer's `origin`, `@settle` and `data-phase`** (bd82a5425 G-04), designed with GL-10 so a Dialog and an ExpandableContainer both open from what opened them and return to it on one spring.
+
+**The rest of atlas's line.** The other 68 commits are classified one by one (landed upstream, replaced by 11.x work, to port, or dropped, each with its reason) in `audit/sp-integ/CLASSIFY.md`, and atlas is sent the list.
+
+atlas takes the firm narrow plates (`data-plate="firm"`) and retargets its own plate spec; no opaque rung is added.
