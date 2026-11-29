@@ -1,4 +1,4 @@
-import { inject, provide, ref, type InjectionKey, type Ref } from "vue";
+import { inject, provide, ref, watch, type InjectionKey, type Ref } from "vue";
 import { useDeck, useDeckSnap, type DeckCore } from "../deck";
 import type { CarouselContext, CarouselEmits, CarouselProps } from "./types";
 
@@ -41,6 +41,13 @@ export function useProvideCarousel(
             emits("change", to, from);
         },
     });
+
+    // v-model:active is two-way: a write from outside (a PagerDots bound to the same
+    // model) moves the deck; `go` ignores the deck's own change coming back.
+    watch(active, (to) => deck.go(to));
+    // The deck is made before its members are counted, so it seats 0 whatever `active`
+    // says; it takes `active` when the members first arrive, before the strip is seated.
+    watch(count, () => deck.go(active.value), { once: true, flush: "sync" });
 
     // The inertial travel arm. It commits the settled index from the platform's
     // own snap signal and feeds the continuous channel off the same scroll.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Carousel's stage: five colour slides, centred, with their neighbours peeking in at
 // both edges. The dots follow the scroll and step the strip through the carousel's
-// own `deck`, since a write to `v-model:active` after mount does not reach the strip.
+// own `deck`.
 import { Carousel, CarouselContent, CarouselItem } from "@glass/components/carousel";
 import { PagerDots } from "@glass/components/pager-dots";
 
@@ -58,10 +58,14 @@ const SLIDES = [
 }
 
 /* The strip spans the stage. Each slide is centred, and the strip's inline padding
-   is half of what a slide leaves, so slide i rests at i slide pitches of scroll. */
+   is half of what a slide leaves, so slide i rests at i slide pitches of scroll. The
+   same offset is the strip's scroll-padding: the travel scale's view timeline reads
+   it as its inset, so the slide at rest scales to 1. */
 .carousel-stage-strip {
     --slide: 82cqi;
-    padding-inline: calc((100cqi - var(--slide)) / 2);
+    --inset: calc((100cqi - var(--slide)) / 2);
+    padding-inline: var(--inset);
+    scroll-padding-inline: var(--inset);
 }
 
 @container (inline-size >= 40rem) {
