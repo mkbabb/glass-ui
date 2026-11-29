@@ -4,7 +4,7 @@ Recorded 2026-11-23 by claude-opus-5-5. The owner, in atlas's dark mode: "Many i
 
 Every reading names its engine. **Chromium** is Playwright's Chromium headless shell 149.0.7827.55. **WebKit** is Playwright's WebKit build 26.5 (the version the browser reports). It is not Safari. No Safari reading was taken.
 
-The build is glass `release/11.1.1` at 4f1fa667e, taken by `git archive` into `trees/` (never a worktree) and built with the demo's own config plus one stress page, `/ovf.html`. The cure is `cure.patch`, which applies to `release/11.1.1` with `git apply`. `critique.md` read cure v3; `fold.md` rules on each of its objections, and the patch after the fold was cure v4, kept as `cure-v4.patch`. Round 2 (§6) built value.js's four items into it as cure v5, kept as `cure-v5.patch`. Round 3 (§7) answered a second critique of v5 with cure v6, which takes item 4 back out for the owner. §8 answers a third critique, of v6, and atlas's GL-16 with cure v7 (`cure-v7.patch`), §9 a fourth critique with v8 (`cure-v8.patch`), §10 a fifth with v9 (`cure-v9.patch`), and §11 a sixth with v10: `cure.patch` is cure v10, which applies to `release/11.1.1` (its `src` is unchanged at 871be44bc, 118e24778 and f4a6ccaca).
+The build is glass `release/11.1.1` at 4f1fa667e, taken by `git archive` into `trees/` (never a worktree) and built with the demo's own config plus one stress page, `/ovf.html`. The cure is `cure.patch`, which applies to `release/11.1.1` with `git apply`. `critique.md` read cure v3; `fold.md` rules on each of its objections, and the patch after the fold was cure v4, kept as `cure-v4.patch`. Round 2 (§6) built value.js's four items into it as cure v5, kept as `cure-v5.patch`. Round 3 (§7) answered a second critique of v5 with cure v6, which takes item 4 back out for the owner. §8 answers a third critique, of v6, and atlas's GL-16 with cure v7 (`cure-v7.patch`), §9 a fourth critique with v8 (`cure-v8.patch`), §10 a fifth with v9 (`cure-v9.patch`), §11 a sixth with v10 (`cure-v10.patch`), and §12 the ruling on a seventh with v11 (`cure-v11.patch`), and §13 an eighth critique with v12: `cure.patch` is cure v12, which applies to the tag `v11.1.1` (82d8691c8; its `src` is unchanged since 4f1fa667e, through 871be44bc, 118e24778 and f4a6ccaca).
 
 ## How it was read
 
@@ -657,6 +657,8 @@ Both engines, both widths.
 
 The strip is a row that shrinks only on 11.1.2, under F1's cap. At 11.1.1 it did not shrink: it ran past the layer, and the layer's clip cut it at the edge, so a chosen last tab sat out of sight. On v9 it is the layer's width and pans its own tabs.
 
+**v11** (§12) withdraws R4-3's inline half: a layer that shows what does not fit gives the scroller around it a sideways range, by a row that cannot shrink (the 300 px box) or by paint that moves or grows past a body with no inline padding (R8-B1). Its wrapper clips both axes as a box that does not scroll (`min-h-0 min-w-0 overflow-clip`, computed `clip`/`clip` with `min-width: 0px`). The 300 px box is cut at the layer's edge again, the column 200/200 and a swipe (a wheel in WebKit) pans it 0, while the rows that shrink and the strip read as on v9 and v10, in Chromium and in Playwright's WebKit (§12.1, §12.6).
+
 ### 8.4 A Chip and a Button in the law's rows (R4-4)
 
 Width × lines, and the computed `overflow-wrap`. Chromium 390 touch; 1440 and WebKit read the same lines (widths within 1.5 px).
@@ -910,9 +912,222 @@ Playwright's WebKit, by wheel at both widths, reads the same to 0.2 px: v8 696/2
 
 So the transition is not the cause: with the region's transition off WebKit keeps the old row. WebKit lays the body out at the new width but does not size the region's `1fr` row again when only the column's width changed. Any later change that lays out the body (a padding for one frame) or restyles the row sizes it again. The critic's touch cell read the same at 390 (227.8 px against 299.8). On v8 the body lays out at its min-content in every case (161.8 / 183.3 px), so it neither grows nor shrinks with the column, and nothing is cut.
 
-## 12. The record
+## 12. v11: the seventh critique
+
+A seventh critic read v10 in both engines (`critique-sci.md`, "Critique of v10") and found one blocking item: R4-3's open inline axis shows paint that moves or grows past a body with no inline padding, and in Chromium the scroller around the layer gains a sideways range while it does. The orchestrator ruled that R4-3's inline half is withdrawn, and v11 is that ruling: the wrapper is `min-h-0 min-w-0 overflow-clip`. STUDY.md, "v11: the seventh critique", gives each ruling, the clip margin's and the seven notes'; this section gives the method and the tables.
+
+**Builds.** One tree, `trees/v11`: a `git archive` of the tag `v11.1.1` (82d8691c8) without `docs/`, its own git root, `node_modules` a link to the main checkout's (untracked in the tree's own repository), `dist-*/` and `*.log` in its `.gitignore`. `tools/plans/v11/build-all.sh` builds `dist-base`, `dist-v10` (`cure-v10.patch`) and `dist-v11` (`cure.patch` when it ran, now `cure-v11.patch`), each with six witness pages: v8's `/sci.html`, the fifth critic's `/sci4.html`, v9's `/sci9.html`, the sixth critic's `/crit5.html` and the seventh critic's `/crit6.html`, all unchanged, and v11's `/v11.html` (`tools/plans/v11/V11.vue`). The three builds ran in one guarded light call. `cure-v11.patch` is the tree's `git diff` of `src` and `tests` at v11 (the new `useStripOverflow.ts` added with `git add -N`).
+
+**v10 against v11, built** (`same-dist.mjs`, hashes taken out): three files differ. ConfiguratorLayer's script: the wrapper's class, `min-h-0 min-w-0 overflow-y-clip` → `min-h-0 min-w-0 overflow-clip`. Its CSS: the scoped-style id only (`data-v-c8c3a99b` → `data-v-3f93abe7`). The demo's CSS: `.overflow-y-clip{overflow-y:clip}` out, `.overflow-clip{overflow:clip}` in. No word of the new comments added a utility.
+
+**v11's page** (`V11.vue`), each cell a layer flush with the scroller around it unless named:
+- `v-ring-flush`: a full-width field with glass's `focus-ring`, in a body set to `p-0`, in a 200 px `overflow-y: auto` column;
+- `v-ring-room`: the same in a 232 px column with 16 px of inline padding, so the ring's reach past the layer lies inside the column;
+- `v-chip-flush`: a full-width selected Chip in a `p-0` body, in a 200 px column;
+- `v-rail`: keyframes' Keyframes pane in its desktop rail, from keyframes' origin/master (2a11fb1f): a glass FadingScroll on the y axis as the `.controls-surface` port (a flex column, `flex: 0 1 auto`, `min-block-size: 0`), `section.panel-content.rail-fill.min-w-0` around a layer with the class `rail-fill` and the body `flex grow flex-col space-y-0 p-0`, the well `rail-fill relative`, and `ControlsPaneWrapper.css`'s four `.rail-fill` rules, the wrapper's `display: flex; flex-direction: column` among them (R8-N4), in a 300 × 360 px pane;
+- `v-closed`: a closed layer holding a 300 px box in a 200 px column, a row below it.
+
+**Probes.** `tools/plans/v11/chain.sh` runs three guarded calls one after another: the probes in Chromium, `check-overflow.mjs`, and the probes in Playwright's WebKit under `guarded --exclusive webkit`. `run.sh` previews the base, v10 and v11 on 5711 to 5713 as children of its guarded call, runs the probes one at a time and stops the previews on exit. The probes: `probe-n2c.mjs` and `probe-v11.mjs` (v11's), then the fifth critic's `probe-sci4.mjs`, `probe-v9.mjs`, the sixth critic's `probe-crit5.mjs`, the seventh critic's `probe-crit6.mjs`, `probe-n2.mjs`, `probe-n2b.mjs` and v8's `probe.mjs`, all unchanged. `probe-v11.mjs` reads each build twice, as built and with `.configurator-layer-region > div { overflow-clip-margin: 4px }` added; it reads the ring's ink from a picture of the cell taken by the page's own headless render (the 3 px past the layer against a strip further out, a pixel counting when its RGB sum differs by more than 40), shakes the rail's well with keyframes.js's `shake` keyframes over 1 s and reads the port in every frame, once at rest and once with a sideways gesture begun on the well 150 ms in, and opens the closed layer to try a script's `scrollLeft` and the box's `scrollIntoView` on it. Cells: Chromium at 390×844 with touch, `isMobile` and scale 2, and at 1440×900; Playwright's WebKit at the same sizes with `hasTouch`, read for sizes, computed styles, offsets, frames and wheel pans. Light, a context per cell, pass and build, closed in `finally`. Record: `record/inspect/v11/<probe>.{chromium,webkit}.json` with their logs; `tools/plans/v11/v11.py` and `../v10/b1.py` print them as lines.
+
+### 12.1 The ruling's cells (R8-B1)
+
+Chromium, 390 touch / 1440. A pan is a 150 px touch swipe at 390 and a 150 px wheel at 1440.
+
+| cell | base | v10 | v11 |
+|---|---|---|---|
+| the wrapper | `hidden`/`hidden`, `min-width: auto` | `visible`/`clip`, `0px` | `clip`/`clip`, `0px` |
+| the critic's shake cell (`/crit6.html`): the well shaken ±10 px for 1 s, the 300 px scroller read in every frame | 0 range in every frame (138 / 136); the paint 8.9 / 8.8 px past the layer, cut | 9 px of range in 57 of 132 / 55 of 131 frames | **0 range in every frame (134 / 134)**; the paint 8.8 / 9 px past the layer, cut |
+| keyframes' rail (`v-rail`), shaken | 0 range (133 / 132 frames) | 9 px in 57 / 56 frames | **0 (135 / 133)** |
+| the same, with a sideways gesture on the well 150 ms in | the port pans 0 | the port pans 7 / 8 px during the shake and is back at 0 after | **0** |
+| the selected Chip, full width (212.7 px drawn for 198), `p-0` body: the critic's cell / v11's flush one | 200/200, pans 0 | 206/200, pans 6 | **200/200, pans 0** |
+| the same Chip in the padded body (the critic's) | 200/200 | 200/200 | 200/200 |
+| the five columns' 300 px box (`/sci4.html`) | 200/200, 121 px cut, pans 0 | 321/200, pans 121 | **200/200, 121 px cut, pans 0** |
+| the 491 px `nowrap` line (v8's `/sci.html`) | 200/200, pans 0 | 471/200 / 544/200, pans 211 | **200/200, pans 0** |
+| the critic's focus cell: a button at the end of a 300 px row in 200 px, focused from script and by Tab | the wrapper scrolls 122, the body 121 px left of its layer | the column scrolls 121 | **nothing scrolls**; the body in place, the button cut |
+| v11's opened 300 px box: the wrapper's `scrollLeft` set to 121 by script; the box's `scrollIntoView` | 121; the wrapper scrolls 122, the body −121 | 0; the column scrolls 121 | **0; nothing scrolls** |
+| the critic's sticky row, its 200 px tall scroller at 150 px | −86.2 px (held in the wrapper) | 0 (sticks) | 0 (sticks) |
+| a closed layer holding the 300 px box (v11's, the sixth critic's, v8's) | 0 px tall, `inert`, a point on the box hits the page, 200/200 | the same | the same |
+| the eight-tab strip in a layer (v9's), first tab chosen | the strip 654 / 858 px, cut | 158 px, flagged; a swipe pans the strip 187, a wheel 150, the column 0 | 158 px, flagged; the strip 222 / 150, the column 0 |
+| the same, last tab chosen | `scrollLeft` 0, the tab past the cut | at its end (496 / 700), the tab whole | at its end (496 / 700), the tab whole |
+| the critic's right-to-left column (300 px box, strip, row) | 200/200 | 321/200; a gesture on the box pans the column −121 | 200/200, the strip at its end (−496 / −699); a gesture on a tab pans the strip 220 / 150 and the column 0 |
+
+The wrapper's own size around the opened 300 px box reads 320/198 on every build (`scrollWidth`/`clientWidth`), but `check-overflow.mjs` keeps only the box where an excess starts, and names the layer's body, whose inline axis is visible, as the spill (§12.4).
+
+Playwright's WebKit, 390 / 1440, round 7's run on `trees/v11` (§12.6). Round 6's WebKit run waited on the shared webkit lock from 16:36 to 16:50 and was stopped unread (`run.webkit-stopped.guard.log`). WebKit takes no touch swipe, so a pan here is a 150 px wheel; its Tab does not reach a button, so the focus cell is read from script.
+
+| cell | base | v10 | v11 |
+|---|---|---|---|
+| the wrapper | `hidden`/`hidden`, `min-width: auto` | `visible`/`clip`, `0px` | `clip`/`clip`, `0px` |
+| the critic's shake cell, the 300 px scroller read in every frame | 0 range in every frame; the paint 8.4 to 9 px past the layer, cut | 0 range in every frame; the paint shows | **0 range in every frame**; the paint cut |
+| keyframes' rail (`v-rail`), shaken, and with a wheel on the well 150 ms in | 0 range; the port pans 0 | 0; 0 | **0; 0** |
+| v11's flush Chip (`v-chip-flush`) | 200/200, pans 0 | 206/200, pans 6 | **200/200, pans 0** |
+| the critic's Chip cell, `p-0` body / padded body | 200/200 / 200/200 | 200/200 / 200/200 | 200/200 / 200/200 |
+| the five columns' 300 px box (`/sci4.html`, `/crit5.html`) | 200/200, 121 px cut, pans 0 | 321/200, pans 121 | **200/200, 121 px cut, pans 0** |
+| the 491 px `nowrap` line (v8's `/sci.html`) | 200/200 | 471/200 / 544/200 | **200/200** |
+| the critic's focus cell, focused from script | the wrapper scrolls 122, the body 121 px left of its layer, the button in view | the column scrolls 121 | **nothing scrolls**; none of the button inside the wrapper |
+| v11's opened 300 px box: the wrapper's `scrollLeft` set to 121; the box's `scrollIntoView` | 121; the wrapper scrolls 122, the body −121 | 0; the column scrolls 121 | **0; nothing scrolls** |
+| the critic's min-content box | 42/42 / 46/46 | 126/42 / 142/46 | 42/42 / 46/46 |
+| the critic's sticky row, its 200 px tall scroller at 150 px | −86.2 px | 0 (sticks) | 0 (sticks) |
+| a closed layer holding the 300 px box | 0 px tall, `inert`, a point on the box hits the page, 200/200 | the same | the same |
+| the eight-tab strip in a layer, first tab chosen | 654.5 / 857.8 px, cut; a wheel at 1440 pans nothing | 158 px, flagged; a wheel at 1440 pans the strip 150 and the column 0 | the same |
+| the same, last tab chosen | `scrollLeft` 0, the tab past the cut | at its end (497 / 700), the tab whole | the same |
+| the critic's right-to-left column | 200/200 | 321/200; a wheel on the box pans the column −121 | 200/200, the strip at its end (−497 / −700); a wheel on a tab pans the strip 150 and the column 0 |
+
+So in WebKit too, v11 gives no scroller a sideways range from anything past a layer's edge, and every row that shrinks reads as on the base. WebKit counts the moved part in the range in fewer cells than Chromium: on v10 the shaken well and the critic's Chip cell read no range there, while v11's flush Chip, the same markup in the same 200 px column, reads 206/200 (R9-N1). Why the two Chip cells differ in WebKit was not read.
+
+### 12.2 The clip margin
+
+`probe-v11.mjs`'s second pass: `overflow-clip-margin: 4px` (the ring's 2 px outline at a 2 px offset) on every wrapper. Chromium, 390 touch / 1440, the same at both widths.
+
+| cell | base | v10 | v11 | v11 with the margin |
+|---|---|---|---|---|
+| a focused field in a `p-0` body, the scroller with room: device pixels with ink in the 3 px past the layer, of 408 | 0 | 272 | 0 | 272 |
+| the same field, flush: the scroller | 200/200 | 200/200 | 200/200 | 200/200 |
+| the selected Chip, flush | 200/200, pans 0 | 206/200, pans 6 | 200/200, pans 0 | **203/200, pans 3** |
+| the closed layer holding the 300 px box | 200/200 | 200/200 | 200/200 | **203/200** |
+| the same, opened: the box's `scrollIntoView` | the wrapper scrolls 122 | the column 121 | nothing | **the column 3** |
+| keyframes' rail, shaken | 0 | 9 px in 57 frames | 0 | 0 |
+
+The margin adds nothing on the base (whose wrapper scrolls) and nothing to v10's inline axis (which is visible). On v11 it shows the ring, and it also lets 3 px of whatever lies past the wrapper (4 px past it, less the layer's 1 px border) count in the scroller's range, with the layer open or shut. So it is not taken.
+
+Playwright's WebKit has no `overflow-clip-margin`. In the margin pass the wrapper's margin computes to nothing on every build ("margin (none)" in `probe-v11.webkit.json`), so that pass reads as the pass without it: the ring's ink past the layer 0 of 408 on the base and v11 and 272 on v10, the flush Chip 200/200 on the base and v11, the closed layer 200/200. The ruling rests on Chromium's readings, and in WebKit the margin would not have shown the ring either.
+
+### 12.3 The rest of the record on v11
+
+`same.mjs` on each Chromium record, v10 against v11, then base against v11, numbers within 0.5 px counting as equal and the wrapper's style left out:
+
+| probe | rows per build | v10 against v11 | base against v11 |
+|---|---|---|---|
+| `probe-sci4.mjs` | 22 | 18 the same; the 300 px box (321/200 → 200/200, pans 121 → 0) at both widths, and the box whose width animates, which differs only in where the frames caught the glide (worst frame 96 → 93 % at 390, 100 at 1440) | the layer's four rows that shrink the same; what differs is the strip's (F1) and the dock's (F8, GL-16) |
+| `probe-v9.mjs` | 8 | 7 the same; the swipe on the strip pans it 187 and 222 px (momentum) | the strip's rows (F1); the 120 px column the same |
+| `probe-crit5.mjs` | 24 | 18 the same; the open 300 px box (321/200 → 200/200, its gesture 121 → 0) at both widths, and the narrowing column's frame timings | 22 the same; the narrowing column's frame timings |
+| `probe-crit6.mjs` | 36 | 20 the same; the Chip, the shake, the focus, the min-content box (126/42 → 42/42, 142/46 → 46/46), the right-to-left column and their gestures | 27 the same; the sticky row (−86.2 → 0), the focus rows (the wrapper's 122 px scroll gone), and momentum |
+| v8's `probe.mjs` | 41 | 25 the same; the `nowrap` column (471/200 → 200/200, pans 211 → 0) and page scrolls after vertical swipes (momentum), with the same moves and cancels | the dock rows (F8, GL-16) and the strips |
+| `probe-n2.mjs`, `probe-n2b.mjs` | 22, 8 | all the same | all the same |
+
+Playwright's WebKit, round 7's run, `same.mjs` the same way (the wrapper's style left out):
+
+| probe | rows per build | v10 against v11 | base against v11 |
+|---|---|---|---|
+| `probe-sci4.mjs` | 22 | 18 the same; the 300 px box (321/200 → 200/200) at both widths, and the box whose width animates, in where the frames caught the glide (worst frame 100 → 99 % at 390, 100 at 1440) | the layer's four rows that shrink the same; what differs is the strip's (F1) and the dock's (F8, GL-16) |
+| `probe-v9.mjs` | 8 | all the same | the strip's rows (F1); the 120 px column the same |
+| `probe-crit5.mjs` | 24 | 18 the same; the open 300 px box (321/200 → 200/200, its wheel 121 → 0) at both widths, and the narrowing column's frame timings | 13 the same; the strip's rows (F1) and the narrowing column's frame timings |
+| `probe-crit6.mjs` | 36 | 25 the same; the focus cell (321/200 → 200/200, the column's 121 px scroll gone), the min-content box (126/42 → 42/42, 142/46 → 46/46), the right-to-left column (321/200 → 200/200, and the wheel now reaches its strip, which pans 150 px), and one frame count | 26 the same; the strip's (F1), the sticky row (−86.2 → 0), the focus cell (the wrapper's 122 px scroll gone) and frame counts |
+| v8's `probe.mjs` | 26 (its static rows; WebKit takes no touch swipe) | the same but the `nowrap` column (471/200 → 200/200, 544/200 → 200/200) | the dock rows (F8, GL-16) and the strips (F1, R4-1); the `nowrap` column the same, 200/200 |
+| `probe-n2.mjs`, `probe-n2b.mjs` | 22, 8 | all the same | all the same |
+
+Round 7's WebKit run against the eighth critic's (`record/inspect/critic-sci7/compare-records.py`, numbers within 0.5 px, frame counts left out): `probe-n2c.mjs` 54 of 54 rows the same, `probe-v11.mjs` 154 of 156 (the 2 others are the shaken paint's farthest reach past the layer, 8.3 to 9 px, where the frames caught it), `probe-sci4.mjs` 65 of 66 (the animated box's worst frame, 100 against 99 %), `probe-v9.mjs` 24 of 24, `probe-crit5.mjs` 67 of 72 (the narrowing column's frame timings), `probe-crit6.mjs` 108 of 108, `probe-n2.mjs` 66 of 66, `probe-n2b.mjs` 24 of 24 and `probe-n2focus.mjs` 6 of 6. The critic did not run v8's `probe.mjs` in WebKit.
+
+### 12.4 The check, the unit tests, the typecheck and the library build
+
+`tools/plans/v11/run-check.sh` previews the three builds on 5716 to 5718 and runs `check-overflow.mjs`, Chromium, 390 touch and 1440 light, over the twelve demo routes of v8's check on the base and v11 (`check-{base,v11}.chromium.json`) and over the fifth critic's page on all three (`check-sci4-{base,v10,v11}.chromium.json`). `check-diff.py` pairs two records by route and cell.
+
+- The demo routes: 20 fault readings on 24 page readings on each build, the same boxes. v11 against v10's record: the same 20. Base against v11: only the Timeline's marks list (322/300 → 278/256 at 390, 948/936 → 924/912 at 1440; F4a).
+- The fifth critic's page. The open layer holding the 300 px box reads as a spill of 122 px at the layer's body (`configurator-layer-body`, 320/198) on the base, v10 and v11 at both widths, so a row the layer cuts is still reported to the site that owns it. v10 also names the column as a scroller (321/200, +121); the base and v11 do not. The base also names the strip's layer body (674/198 / 878/198) and the inline strips' boxes (654/267 / 858/267), which F1 ends on v10 and v11, and the dock's idle strip (196/192 / 213/209, F8). All three name the vertical strip in a 100 px box (108/100 / 142/100), as 11.1.1 does (R5-M1).
+
+**The unit tests and the typecheck.** `vue-tsc --noEmit -p tsconfig.src.json` on the tree at v11 is clean (`typecheck.log`). The full vitest set, two workers, on the tree at v11 with the witness pages and the dists moved out (`vitest.log`): 282 files, 266 passed, 12 failed, 4 skipped; 2494 tests, 2436 passed, 39 failed, 5 expected fails, 14 skipped. The 12 files, run alone on the base in the same tree (`vitest-base-fails.log`), fail the same 39 tests: `docs/` (the gate register, the design and consumer prose, the dissolve test's band note, the sparse-checkout list, the overfitting audit, the easing contract's addendum), `dist/` (the public surface, the backdrop prefix pairs, the lightningcss polyfill, the FourierField smoke test's package import) and `dist-demo/` (the boot graph). v10's record failed 40: its archive left out `tests-visual/`, which this one keeps, so the easing contract's spec test passes.
+
+**The library build** (`lib-v11.log`, `lib-v11-emit.txt`): `vite build` on the tree at v11. The configurator chunk carries `min-h-0 min-w-0 overflow-clip`; `dist/styles/components.css` emits `.overflow-clip{overflow:clip}` and `.min-w-0{min-width:0}`, and no longer `.overflow-y-clip`, which nothing else in `src` uses; `dist/styles/index.css` imports that file into `layer(components)` with `@source "../*.js"` for a site's own Tailwind build.
+
+### 12.5 An open layer whose column narrows (R7-N2) on v11
+
+`probe-n2c.mjs` reads the sixth critic's narrowing cell (`/crit5.html`, `m-shrink`: an open layer of the four rows that shrink, its 360 px column narrowed to 200 px), as is and under five candidate styles set before the narrowing: the region's column as `minmax(0, 1fr)` or `100%`, its row as `minmax(0, 1fr)`, the wrapper `align-self: start`, and the same capped by `max-height: 100%`. Each case is then closed and opened by its trigger, so a candidate that breaks the collapse shows it. Chromium, 390 touch / 1440, base, v10 and v11 alike: as is and under every candidate, the row takes the body's new height at once (281.8 / 434.5 px, 0 cut, two frames and 1 s after), and closed and opened the wrapper reads 0 then 281.8 / 434.5; `align-self: start` alone leaves a closed wrapper at its open height (281.8 / 434.5 px), and capped by `max-height: 100%` it collapses to 0. Chromium never shows R7-N2, so these rows only show which candidates keep the collapse.
+
+Playwright's WebKit, where R7-N2 shows, round 7's run (and the eighth critic's, the same in every row of `probe-n2.mjs`, `probe-n2b.mjs` and `probe-n2c.mjs`). The base, v10 and v11 read the same in every case, to 0.1 px; 390 / 1440:
+
+| case | the region's row | the body | cut |
+|---|---|---|---|
+| laid out at 200 px from load | 281.8 / 434.3 | 281.8 / 434.3 | 0 |
+| at 360 px | 209.8 / 239.1 | 209.8 / 239.1 | 0 |
+| narrowed with the transition, 0.3, 1 and 3 s after; narrowed in one step, two frames and 1 s after | **209.8 / 239.1** | 281.8 / 434.3 | **72 / 195.2**, the strip wholly below the clip; the column 267/267 / 296/296, no range |
+| then closed, and opened again | 0, then 281.8 / 434.3 | 281.8 / 434.3 | 0 once opened |
+| widened back to 360 | 209.8 / 239.1 | 209.8 / 239.1 | 0 |
+| `probe-n2c.mjs`: the region's column as `minmax(0, 1fr)` or `100%`, or the wrapper `align-self: start` capped by `max-height: 100%`, set at 360, then narrowed (in one step, and for the first and last with the transition) | 209.8 / 239.1 | 281.8 / 434.3 | 72 / 195.2, two frames and 1 s after |
+| `probe-n2c.mjs`: the wrapper `align-self: start` alone | 209.8 / 239.1 | 281.8 / 434.3 | 0, but a closed layer's wrapper stays 281.8 / 434.3 tall: no cure |
+| `probe-n2c.mjs`: the row as `minmax(0, 1fr)`, set from script two frames before the narrowing | 209.8 / 239.1, then 281.8 / 434.3 1 s after | 281.8 / 434.3 | 72 / 195.2, then 0 |
+| `probe-n2focus.mjs`: narrowed in one step, then 1 s later the strip's chosen tab (wholly under the clip) focused from script | 209.8 / 239.1 before the focus, then 281.8 / 434.3 at once | 281.8 / 434.3 | 72 / 195.2, then 0; the tab whole, and at 1440 the column scrolls 131 px to it |
+| `probe-n2d.mjs`: the row as built (`1fr`), the region's transition off, then narrowed in one step | 209.8 / 239.1 two frames, 1 s and 3 s after | 281.8 / 434.3 | 72 / 195.2 |
+| `probe-n2d.mjs`: the row `auto`, the transition off | 209.8 / 239.1 | 281.8 / 434.3 | 72 / 195.2 |
+| `probe-n2d.mjs`: the row `minmax(0, 1fr)`, set 1 s before the narrowing, with the region's transition off or on | **281.8 / 434.3 two frames after**, and at 1 and 3 s | 281.8 / 434.3 | **0** |
+| `probe-n2d.mjs`: that row shut to `minmax(0, 0fr)` and opened again by script, the wrapper read every frame for 600 ms each way | from 281.8 / 434.3 to 0 in 14 to 15 moving frames, and back in 15 | | |
+
+`probe-n2d.mjs` reads R7-N2's row form with nothing restyled between the narrowing and the readings: each form is set 1 s before the column narrows. `probe-n2c.mjs` set its row from script two frames before the narrowing, so its reading of `minmax(0, 1fr)` could not tell the form from the restyle. In WebKit a row floored at `auto` keeps its old size when only the column's width changes: `1fr` is `minmax(auto, 1fr)`, and the plain `auto` row stays the same. A row floored at 0 is sized again within two frames. The pair `minmax(0, 0fr)` ↔ `minmax(0, 1fr)` glides over the region's transition as `0fr` ↔ `1fr` does: 14 to 15 moving frames in WebKit, against 14 to 15 for the built reveal in the eighth critic's `g-open` cell (§12.6). Chromium (`probe-n2d.chromium.json`): every form takes the new height at once (281.8 / 434.5 px, 0 cut), and the pair glides from 281.8 / 434.5 px to 0 and back in 25 to 29 moving frames. The wrapper is `min-h-0`, so its minimum contribution to the row is 0 either way, and a floor of 0 does not change the row's size where WebKit sizes it; it only has WebKit size it again. That is v12's cure (§13).
+
+### 12.6 Round 7: the eighth critique, and WebKit on v11
+
+STUDY.md, "v11 again: the eighth critique", gives the rulings; this section gives the method and the eighth critic's cells.
+
+**The runs.** For v11 round 7 changed no file under `src` or `tests`, so it read the tree and dists round 6 built: `trees/v11`, whose `git diff` of `src` and `tests` was still v11's patch (`cure-v11.patch`) without its `index` lines, and its `dist-base`, `dist-v10` and `dist-v11`. One call under `guarded --exclusive webkit --timeout 80` ran `run.sh webkit` with the nine probes of round 6's list and the eighth critic's `probe-n2focus.mjs`, one browser at a time (`run.webkit.guard.log`; it waited for the lock, held by another session's WebKit batch, from 17:52 to 18:01). `probe-n2d.mjs` (§12.5) then ran through `run-r7.sh`, which is `run.sh` on ports 5721 to 5723, so it could run beside the queued call: in Chromium as a guarded call of its own, and in WebKit under the lock (`run-n2d.{chromium,webkit}.guard.log`). Cells as §12 says: Chromium at 390×844 with touch, `isMobile` and scale 2, and at 1440×900; WebKit at the same sizes, read for sizes, computed styles, frames, script scrolls and wheel pans. Each run used one browser, with a context per cell and build, both closed in `finally`; the previews were children of each guarded call and stopped on its exit. `trees/v11` was then kept for v12 (§13) and deleted after it (§14).
+
+**The eighth critic's cells** (`record/inspect/critic-sci7/`, `Crit7.vue` and `probe-crit7.mjs`, on its own builds of the base, v10 and v11). Each is an open layer unless named; Chromium at 390 touch / 1440, and WebKit, which reads the same unless named.
+
+| cell | base | v10 | v11 |
+|---|---|---|---|
+| a red band as wide as a `p-0` body, moved 10 px past the layer's edge by a static, a composited or a running transform, in a column with 16 px of room: device pixels with ink 1 to 6 px past the layer; what a point 4 px past the edge hits | 0 of 640; the column | 640 of 640; the band | **0 of 640; the column** |
+| a full-width selected Chip in a `p-0` body, the same room | 0 of 790 / 1090; the column | 661 to 679 of 790 / 956 to 970 of 1090; the Chip | **0; the column** |
+| the band held out by a running animation, flush in a 200 px column: the column; a script's `scrollLeft = 50` read back | 200/200; 0 | 209/200; 9 | **200/200; 0** |
+| a button at the end of a 300 px row in a 200 px column, focused (by Tab in Chromium, from script in WebKit): what scrolls; how much of the button is inside the wrapper; a point on its centre | the wrapper 122; all of it (25.2 / 29.3 px); the button | the column 121; it shows past the wrapper; the button | **nothing; 0; something else**. `:focus-visible` matches on every build |
+| an IntersectionObserver on a box in a closed layer / on a box past an open layer's edge (the layer 200 px wide in a 400 px column) | not intersecting / not intersecting | not / intersecting, ratio 1 | not / **not intersecting** |
+| a closed layer of six rows opened and closed by its trigger, read every frame: moving frames; frames in which a point on the body below the wrapper's edge hits the body | 26 to 29 (WebKit 14 to 15); 0 | 25 to 28 (14 to 15); 0 | 24 to 29 (14 to 15); 0 |
+| a sticky row in a 200 px tall scroller at 150 px: its top; what a point on it hits | −86.2 px; something else | 0; the row | 0; the row |
+
+So a site that starts motion when a part comes into view starts none for a part that v11's layer cuts, and the reveal glides on v11 as on the base.
+
+## 13. v12: the eighth critique
+
+Round 7 read v11 in WebKit (§12) and, reading R7-N2's row form there, found its cure (§12.5). v12 builds it. STUDY.md, "v12: the eighth critique", gives the rulings; this section gives the method and the tables.
+
+**The change.** In `ConfiguratorLayer.vue` the region's binding `gridTemplateRows: open ? '1fr' : '0fr'` becomes `open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)'`, and three comments follow it: the file's header and the scoped rule's comment name the new pair, and the reveal's comment says why the floor is 0. Every other rule is v11's.
+
+**The build.** In `trees/v11` (§12): its `src` and `tests` changed to v12, `cure.patch` written as their `git diff` (`cure-v11.patch` keeps v11), then `tools/plans/v12/build.sh` checked the tree against `cure.patch` and built `dist-v12` with the same config and the six witness pages, in one guarded light call (`record/inspect/v12/build.log`). `dist-v11` against `dist-v12` (`same-dist.mjs`, content hashes taken out): two files differ, ConfiguratorLayer's script (the binding) and its CSS (the scoped-style id only, `data-v-3f93abe7` → `data-v-b7a6f89a`). The demo's CSS is the same, so no word of the new comments added a utility.
+
+**The probes.** `tools/plans/v12/chain.sh` ran eleven probes on the base (5731), v11 (5732) and v12 (5733), R7-N2's first (`probe-n2d.mjs`, `probe-n2c.mjs`, `probe-n2.mjs`, `probe-n2b.mjs`, `probe-n2focus.mjs`), then `probe-v11.mjs`, `probe-sci4.mjs`, `probe-v9.mjs`, `probe-crit5.mjs`, `probe-crit6.mjs` and v8's `probe.mjs`: in Chromium as one guarded call (it waited for a browser slot from 18:30 to 18:40, while the machine's load stood above the guard's ceiling), then in Playwright's WebKit as one call under `guarded --exclusive webkit` (it waited for the lock from 18:56 to 19:03). Cells as §12. `same.mjs` pairs v11 with v12 in each record.
+
+### 13.1 R7-N2 on v12
+
+Playwright's WebKit, 390 / 1440; the region's row, then how far the body runs below the wrapper.
+
+| case | base | v11 | v12 |
+|---|---|---|---|
+| an open layer in a 360 px column narrowed to 200 px with the column's transition, 0.3, 1 and 3 s after (`probe-n2.mjs`) | 209.8 / 239.1; 72 / 195.2 cut | the same | **281.8 / 434.3; 0** |
+| narrowed in one step, two frames and 1 s after (`probe-n2.mjs`, `probe-n2b.mjs`) | 209.8 / 239.1; 72 / 195.2 | the same | **281.8 / 434.3; 0** |
+| the same with the region's transition off, the body nudged for a frame, or the row restyled for a frame (`probe-n2b.mjs`) | cut until the nudge or the restyle | the same | 0 throughout |
+| `probe-n2d.mjs`, the row as built, set 1 s before the narrowing | 209.8 / 239.1; 72 / 195.2 | the same | **281.8 / 434.3; 0** |
+| `probe-n2c.mjs`, round 6's five candidates on top of the build | cut under all but `align-self: start` alone | the same | 0 under all five; a closed layer still shuts to 0 under all but `align-self: start` alone |
+| then closed, and opened again by the trigger | 0, then 281.8 / 434.3 | the same | the same |
+| widened back to 360 | 209.8 / 239.1; 0 | the same | the same |
+| the strip's chosen tab, before any focus (`probe-n2focus.mjs`) | 0 px of it shows | the same | whole (26.3 / 34.6 px) |
+| the pair `minmax(0, 0fr)` ↔ `minmax(0, 1fr)` set by script over the region's transition, the wrapper read every frame (`probe-n2d.mjs`): moving frames each way | 15 | 14 to 15 | 15 |
+
+Chromium reads every case 0 cut on every build, the row 281.8 / 434.5 px at once, and the reveal in 25 to 29 moving frames each way.
+
+### 13.2 The rest of the record on v12
+
+`same.mjs`, v11 against v12 in each record:
+
+| probe | rows per build (Chromium / WebKit) | Chromium | WebKit |
+|---|---|---|---|
+| `probe-v11.mjs` | 52 / 52 | 46 the same; the 6 others are the shake's frame counts | 46 the same; the 6 others are the shake's frame counts |
+| `probe-sci4.mjs` | 22 / 22 | 20 the same; the box whose width animates, in where the frames caught the glide (worst frame 96 → 94 % at 390, 91 → 100 at 1440) | 20 the same; the box whose width animates, in where the frames caught the glide (worst frame 100 → 99 % at 390, 100 at 1440) |
+| `probe-v9.mjs` | 8 / 8 | 7 the same; one swipe's momentum (the strip 189 → 204 px) | all 8 the same |
+| `probe-crit5.mjs` | 24 / 24 | 22 the same; the narrowing column's frame timings | 20 the same; the narrowing column's frame timings, and the column read at 200 px after it narrows (the sixth critic's R7-N2 cell): the wrapper 227.8 → 299.8 px (239.1 → 434.3 at 1440), the column's block 285/285 → 357/357 (296/296 → 491/360), so its last rows are in the flow and the column scrolls to them |
+| `probe-crit6.mjs` | 36 / 36 | 33 the same; two shake frame counts and one gesture's momentum | all 36 the same |
+| v8's `probe.mjs` | 41 / 26 | 27 the same; the 14 others are page scrolls after a vertical swipe (momentum), with the same moves and cancels | all 26 the same |
+
+So v12 changes nothing but R7-N2: every size, computed style, range, pan, hit, collapse and glide reads on v12 as on v11 in both engines.
+
+### 13.3 The check, the unit tests and the typecheck on v12
+
+- `check-overflow.mjs` (`tools/plans/v12/run-check.sh`: the base, v11 and v12 on 5736 to 5738, Chromium, 390 touch and 1440 light; `check-diff.py` pairs the records). The twelve demo routes: 20 fault readings on 24 page readings on the base and on v12; v12 against round 6's v11 record, the same 20; base against v12, only the Timeline's marks list (F4a). The fifth critic's page: v12 reads as v11, 4 fault readings on its 2 page readings, the open layer holding the 300 px box among them as a spill of 122 px at the layer's body; the base reads its 16, as in round 6.
+- `vue-tsc --noEmit -p tsconfig.src.json` on the tree at v12: clean (`typecheck.log`).
+- The full vitest set, two workers, on the tree at v12 with the witness pages and the dists moved aside (`vitest.log`): 282 files, 274 passed and 8 failed; 2524 tests, 2489 passed, 30 failed and 5 expected fails. The 8 files are among the 12 that failed the same tests on the base in round 6 (§12.4), each for `docs/`, which the archive leaves out, or `dist-demo/`, which it does not build. The other 4 of round 6's 12 read `dist/`, which the tree held this time, so the library was built at v12 (`lib-v12.log`: the configurator chunk's binding is `minmax(0, 1fr)` / `minmax(0, 0fr)`, and `dist/styles/components.css` still emits `.overflow-clip` and `.min-w-0`) and those 4 ran again with the three configurator files (`vitest-dist.log`): 7 files and 149 tests passed.
+- `cure.patch` is the tree's `git diff` of `src` and `tests` at v12, checked by `build.sh` before the build.
+
+## 14. The record
 
 - `record/raw/<tag>.<engine>.<cell>.json`: every probe reading (tag `base` is release/11.1.1; `cure`, `cure2`, `cure3`, `cure4`, `cure5` are the cure builds v1 to v5; round 3 ran no sweep); `….fold.json` is the first fold page, `….fold5.json` the fold page with round 2's cells (route `/ovf.html?fold&round=2`).
+- v11 (§12): `record/inspect/v11/<probe>.{chromium,webkit}.json` with their logs, for v11's `probe-v11.mjs` and `probe-n2c.mjs`, the fifth critic's `probe-sci4.mjs`, `probe-v9.mjs`, the sixth critic's `probe-crit5.mjs`, the seventh critic's `probe-crit6.mjs`, `probe-n2.mjs`, `probe-n2b.mjs` and v8's `probe.mjs`, each on the base, v10 and v11, with the WebKit files from round 7's run (§12.6), which also read the eighth critic's `probe-n2focus.mjs` there (`probe-n2focus.webkit.json`); `probe-n2d.{chromium,webkit}.json` (round 7's `probe-n2d.mjs`, §12.5); `chain.log`, `run.chromium.guard.log`, `run.webkit.guard.log` (round 7's WebKit run), `run.webkit-stopped.guard.log` (round 6's, stopped while it waited for the lock), `run-n2d.{chromium,webkit}.guard.log` and `run-check.guard.log`; `check-{base,v11}.chromium.json` and `check-sci4-{base,v10,v11}.chromium.json` with their logs; `typecheck.log`; `vitest.log` (the full set at v11) and `vitest-base-fails.log` (its 12 failing files on the base); `lib-v11.log` and `lib-v11-emit.txt`. The scripts are in `tools/plans/v11/`: `V11.vue`, `main.ts`, `v11.html` and `vite.v11.config.ts` (v11's page), `build-all.sh`, `run.sh`, `run-check.sh`, `chain.sh` (the three browser runs, each its own guarded call), `probe-v11.mjs`, `probe-n2c.mjs`, `probe-n2d.mjs`, `run-r7.sh` (`run.sh` on ports 5721 to 5723), `check-diff.py` and `v11.py` (prints v11's cells from a record directory). The tree was `trees/v11`, kept after round 6 for the WebKit run, then used for v12 (§13), and deleted after v12's readings (logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`); `cure-v10.patch` keeps v10. The eighth critic's record is `record/inspect/critic-sci7/`: its page and probes, each probe's `.{chromium,webkit}.json` on its own builds, and `compare-records.py`, which pairs two runs of one probe.
+- v12 (§13): `record/inspect/v12/<probe>.{chromium,webkit}.json` with their logs, for the eleven probes of `tools/plans/v12/chain.sh`, each on the base, v11 and v12; `build.log` (`dist-v12` built, and `dist-v11` against `dist-v12`); `chain.log`, `run.{chromium,webkit}.guard.log` and `run-check.guard.log`; `check-{base,v12}.chromium.json` and `check-sci4-{base,v11,v12}.chromium.json` with their logs; `typecheck.log`; `vitest.log` (the full set at v12). The scripts are in `tools/plans/v12/`: `build.sh`, `run.sh` (the base, v11 and v12 on 5731 to 5733), `run-check.sh` (5736 to 5738) and `chain.sh`. `cure-v11.patch` keeps v11.
 - v10 (§11): `record/inspect/v10/<probe>.{chromium,webkit}.json` with their logs, for `probe-n2.mjs` and `probe-n2b.mjs` (R7-N2), the fifth critic's `probe-sci4.mjs`, `probe-v9.mjs`, the sixth critic's `probe-crit5.mjs`, and v8's `probe.mjs` and `probe-v8.mjs`, each on the base, v8 and v10; `run.{chromium,webkit}.guard.log` and `run-n2b.{chromium,webkit}.guard.log`; `check-{base,v10}.chromium.json` with `check-{base,v10}.log` and `run-check.guard.log`; `typecheck.log`; `vitest.log` (the full set at v10) and `vitest-base-fails.log` (its 12 failing files on the base). The scripts are in `tools/plans/v10/`: `build-all.sh` (the four builds and the comparison of v9's and v10's), `same-dist.mjs`, `run.sh`, `run-check.sh`, `probe-n2.mjs`, `probe-n2b.mjs`, `b1.py` (prints B1's cells and R7-N2's rows from a record directory), `merge.py` (joins two records' builds for `same.mjs`) and `check-diff.py` (pairs two check records). The tree was `trees/v10`, deleted after the readings; `cure-v9.patch` keeps v9.
 - v9 (§10): `record/inspect/v9/probe-sci4.chromium.json` (the critic's probe, unchanged, on the base, v8 and v9), `probe-v9.chromium.json` (`tools/plans/v9/probe-v9.mjs`: the strip in a layer, the closed layer, the 120 px column), `probe.chromium.json` and `probe-v8.chromium.json` (v8's two probes, unchanged), each with its log; `typecheck.log`, `vitest-light.log` and `vitest-refused.log`. The pages, the probe and the scripts are in `tools/plans/v9/` (`build.sh` builds a tree with `/sci.html`, `/sci4.html` and `/sci9.html`; `run.sh` previews the three builds and runs the probes named; `same.mjs` lists what differs between two builds' rows; `run-check.sh` runs the check on v9, not run). The tree was `trees/v9`, deleted after the readings; `cure-v8.patch` keeps v8. No WebKit file: the disk guard refused that run (§10).
 - v8 (§9): `record/inspect/v8/touch.{chromium,webkit}.json` (the critic's `probe.mjs`, unchanged, on the base, v7 and v8), `record/inspect/v8/m2.{chromium,webkit}.json` (`probe-v8.mjs`: the vertical strip and the selected tab), and `record/inspect/v8/check-{base,v8}.chromium.json` with their logs (`run-check.sh`: `check-overflow.mjs` on the critic's twelve demo routes). The page, the probes and the scripts are in `tools/plans/v8/` (`build.sh` builds a tree with `/sci.html`; `run.sh` previews the three builds and runs a probe; `run-check.sh` runs the check). The tree was `trees/v8`, deleted after the readings; `cure-v7.patch` keeps v7.
@@ -926,5 +1141,5 @@ So the transition is not the cause: with the region's transition off WebKit keep
 
 A note for sibling studies that build a tree under a gitignored directory: Tailwind's scanner honours the enclosing repository's `.gitignore`, so a tree under `trees/` (ignored by `*`) built with no library utilities at all until it was made its own git root (`build-tree.sh` checks this). The first sweep here ran on that unfaithful build and was discarded.
 
-`trees/` at the end of v10 holds the run logs, the critics' trees (`critic-r2`, `critic-sci`, `critic-sci-b`), `explore` and `scratch`; the trees of v8, v9 and v10 (`trees/v8`, `trees/v9`, `trees/v10`) are deleted. The rest is left for the owner or a later session to remove (`rm -rf` of `docs/tranches/BL/design/overflow/trees/`). The pictures in `record/shots/` are untracked, as the repository ignores `*.png`. To read v8 again, make the tree as §9 says (a `git archive` of `release/11.1.1` without `docs/` and `tests-visual/`, its own git root, `node_modules` linked to the main checkout's), build `dist-base` with `tools/plans/v8/build.sh`, then `git apply cure-v7.patch` and build `dist-v7`, then reset `src` and `tests`, `git apply cure.patch` and build `dist-v8`. `run.sh` and `run-check.sh` find the tree at `trees/v8`, and the probes load Playwright from the main checkout. To read v9 again, make the tree the same way at `trees/v9`, build `dist-base` with `tools/plans/v9/build.sh`, then `git apply cure-v8.patch` and build `dist-v8`, then reset `src` and `tests` (and remove the untracked `useStripOverflow.ts`), `git apply cure.patch` and build `dist-v9`; take the witness pages out of `demo/` before vitest. To read v10 again, make the tree the same way at `trees/v10`, with `dist-*/` and `*.log` in its `.gitignore`, and run `tools/plans/v10/build-all.sh trees/v10`, which builds all four dists from the patches; then `run.sh` and `run-check.sh`. The rounds before v8 rebuild as `build-tree.sh`'s header says (`npm ci --ignore-scripts` in the tree; `dist-cure4` to `dist-cure6` from `cure-v4.patch` to `cure-v6.patch`), and their tools load Playwright from `trees/v11.1.1`.
+`trees/` at the end of round 7 holds the run logs, the critics' trees (`critic-r2`, `critic-sci`, `critic-sci-b`, `critic-sci-f`), `explore` and `scratch`; the trees of v8 to v11 (`trees/v8`, `trees/v9`, `trees/v10`, and `trees/v11` after round 7's WebKit run) are deleted. The rest is left for the owner or a later session to remove (`rm -rf` of `docs/tranches/BL/design/overflow/trees/`). The pictures in `record/shots/` are untracked, as the repository ignores `*.png`. To read v8 again, make the tree as §9 says (a `git archive` of `release/11.1.1` without `docs/` and `tests-visual/`, its own git root, `node_modules` linked to the main checkout's), build `dist-base` with `tools/plans/v8/build.sh`, then `git apply cure-v7.patch` and build `dist-v7`, then reset `src` and `tests`, `git apply cure-v8.patch` and build `dist-v8`. `run.sh` and `run-check.sh` find the tree at `trees/v8`, and the probes load Playwright from the main checkout. To read v9 again, make the tree the same way at `trees/v9`, build `dist-base` with `tools/plans/v9/build.sh`, then `git apply cure-v8.patch` and build `dist-v8`, then reset `src` and `tests` (and remove the untracked `useStripOverflow.ts`), `git apply cure-v9.patch` and build `dist-v9`; take the witness pages out of `demo/` before vitest. To read v10 again, make the tree the same way at `trees/v10`, with `dist-*/` and `*.log` in its `.gitignore`, and run `tools/plans/v10/build-all.sh trees/v10`, which builds all four dists from the patches (`dist-v10` from `cure-v10.patch`); then `run.sh` and `run-check.sh`. The seventh critic's `record/inspect/critic-sci6/build-all.sh` builds its `dist-v10` from `cure.patch`, which was v10 when it ran; to run it again, give it `cure-v10.patch`. To read v11 again, make the tree the same way at `trees/v11` from the tag `v11.1.1` (it need not leave out `tests-visual/`), and run `tools/plans/v11/build-all.sh trees/v11` (it builds `dist-v11` from `cure-v11.patch` and leaves the tree at v11), then `tools/plans/v11/chain.sh`. To read v12 again, then reset the tree's `src` and `tests` (and remove the untracked `useStripOverflow.ts`), `git apply cure.patch`, `git add -N` that file, and run `tools/plans/v12/build.sh trees/v11`, then `tools/plans/v12/chain.sh` and `tools/plans/v12/run-check.sh`. The rounds before v8 rebuild as `build-tree.sh`'s header says (`npm ci --ignore-scripts` in the tree; `dist-cure4` to `dist-cure6` from `cure-v4.patch` to `cure-v6.patch`), and their tools load Playwright from `trees/v11.1.1`.
 

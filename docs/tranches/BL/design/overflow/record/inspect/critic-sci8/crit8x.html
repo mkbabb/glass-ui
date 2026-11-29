@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>row floors</title>
+<style>
+/* The ninth critic's static page: one-row grids with no glass in them, each in a 360 px box
+   that the probe narrows to 200 px in one step, to see which row and item forms Playwright's
+   WebKit sizes again when only the width changes. */
+body { margin: 0; padding: 16px; font: 16px/1.4 system-ui, sans-serif; }
+.box { inline-size: 360px; margin-block-end: 24px; }
+.g { display: grid; }
+.clip { min-block-size: 0; overflow: clip; }
+.hide { min-block-size: 0; overflow: hidden; }
+.min0 { min-block-size: 0; }
+.sheet { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+</style>
+</head>
+<body>
+<div class="box" data-x="x-1fr-clip"><div class="g" style="grid-template-rows: 1fr"><div class="clip"><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-1fr-hidden"><div class="g" style="grid-template-rows: 1fr"><div class="hide"><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-1fr-min0"><div class="g" style="grid-template-rows: 1fr"><div class="min0"><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-1fr-plain"><div class="g" style="grid-template-rows: 1fr"><div><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-auto-clip"><div class="g" style="grid-template-rows: auto"><div class="clip"><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-auto-plain"><div class="g" style="grid-template-rows: auto"><div><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-implicit-plain"><div class="g"><div><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-min0-1fr-clip"><div class="g" style="grid-template-rows: minmax(0, 1fr)"><div class="clip"><p>A sentence long enough to wrap across several lines in a narrow box, so the item grows taller when the box narrows and shorter when it widens again.</p></div></div></div>
+<div class="box" data-x="x-sheet-header"><div class="sheet"><div><p>A heading long enough to wrap across several lines in a narrow sheet, so the header row grows when the sheet narrows.</p></div><div class="min0">body</div></div></div>
+</body>
+</html>

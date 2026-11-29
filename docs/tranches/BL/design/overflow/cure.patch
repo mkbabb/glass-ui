@@ -1,26 +1,29 @@
 diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
-index c513026..93d8139 100644
+index c513026..4f08d61 100644
 --- a/src/components/configurator/ConfiguratorLayer.vue
 +++ b/src/components/configurator/ConfiguratorLayer.vue
-@@ -19,7 +19,7 @@ import { cn } from "../_shared/class-names";
+@@ -19,7 +19,8 @@ import { cn } from "../_shared/class-names";
   * Recursion-free reveal
   *
   * The reveal is the canonical CSS-only animated-reveal pattern
 - * (`grid-template-rows: 0fr ↔ 1fr` with `transition-[grid-template-rows]`)
-+ * (`grid-template-rows: 0fr ↔ 1fr`, transitioned by the scoped rule below)
++ * (`grid-template-rows: minmax(0, 0fr) ↔ minmax(0, 1fr)`, transitioned by the
++ * scoped rule below)
   * which requires no JS watchers and produces no reactive graph. A
   * JS-watcher collapsible (a reka-ui `<Collapsible>` + `<CollapsibleContent>`
   * height transition) is deliberately NOT used: under Lighthouse's strict cold-
-@@ -102,7 +102,7 @@ const showActions = computed(
+@@ -102,8 +103,8 @@ const showActions = computed(
           CARD, not a flush-square hairline block. The `border` (all-side) width is
           ~~Tailwind~~ [2026-09-22 · BK register wave 10-1 — the sheet's
           `.configurator-layer` rule's own]; the concentric `border-radius` (max(floor, ctx − inset)) + the
 -         `overflow: hidden` clip + the section tint + the CARD border-color come from
+-         the scoped `.configurator-layer` rule in configurator.css, which reads the
 +         section tint + the CARD border-color come from
-          the scoped `.configurator-layer` rule in configurator.css, which reads the
++         the `.configurator-layer` rule in configurator.css, which reads the
           Law-1 relay off the parent ctx (the <Configurator> root site #1 / the gear
           Sheet site #3). The section carries a per-section radius, not a flush
-@@ -179,11 +179,19 @@ const showActions = computed(
+          "no-radius / border-b" block (clean break). The dark-adaptive
+@@ -179,11 +180,28 @@ const showActions = computed(
          </div>
          <!--
              CSS-only animated reveal: the outer grid morphs its single row
@@ -29,31 +32,54 @@ index c513026..93d8139 100644
 -            body collapses cleanly. No Vue watchers; no DOM-measurement
 -            race. Matches the reka-ui `data-state` vocabulary so existing
 -            consumer CSS (chevron rotate, etc.) keeps working.
-+            from `0fr` to `1fr` (transitioned by the scoped rule at the foot
-+            of this file); the inner wrapper is `min-h-0` and clips its
-+            block axis only (`overflow-y: clip`), so the body collapses
-+            cleanly. With its inline axis visible the wrapper is no scroll
-+            container, so its minimum width would be its content's
-+            min-content, and the grid's `auto` column would floor there;
-+            `min-w-0` keeps that minimum at 0. The body lays out at the
-+            layer's width, so a row that shrinks (a truncated label, a tab
-+            strip that pans its tabs) fits the layer, and a row that cannot
-+            shrink to it shows past its edge instead of being cut off. No
++            from `minmax(0, 0fr)` to `minmax(0, 1fr)` (transitioned by the
++            scoped rule at the foot of this file); the inner wrapper is
++            `min-h-0` and clips, so the body collapses cleanly. The row's
++            floor is 0 rather than `auto`: WebKit keeps an `auto`-floored
++            `1fr` row at its old height when only the layer's width changes,
++            so a layer whose column narrows while open would cut off its
++            last rows, and a floor of 0 has the row sized again. With the
++            wrapper at `min-h-0` the two floors size the row alike. It clips
++            both axes: a layer that showed
++            what does not fit would give the scroller around it a sideways
++            range, so a row wider than the layer, or a part that moves or
++            grows past a body with no inline padding, is cut at the layer's
++            edge, at rest and in motion. `overflow: clip` makes no scroll
++            container, so neither a script nor focus can scroll the body
++            sideways inside the layer. Not being a scroll container, the
++            wrapper would floor at its content's min-content, and the grid's
++            `auto` column with it; `min-w-0` keeps its minimum width at 0,
++            so the body lays out at the layer's width and a row that shrinks
++            (a truncated label, a tab strip that pans its tabs) fits it. No
 +            Vue watchers; no DOM-measurement race. Matches the reka-ui
 +            `data-state` vocabulary so existing consumer CSS (chevron
 +            rotate, etc.) keeps working.
          -->
          <!-- inert pulls the collapsed subtree from tab order + a11y tree—the aria-hidden-focus closure -->
          <div
-@@ -195,7 +203,7 @@ const showActions = computed(
+@@ -193,9 +211,9 @@ const showActions = computed(
+             :inert="!open || undefined"
+             :data-state="stateAttr"
              class="configurator-layer-region grid motion-reduce:transition-none"
-             :style="{ gridTemplateRows: open ? '1fr' : '0fr' }"
+-            :style="{ gridTemplateRows: open ? '1fr' : '0fr' }"
++            :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
          >
 -            <div class="min-h-0 overflow-hidden">
-+            <div class="min-h-0 min-w-0 overflow-y-clip">
++            <div class="min-h-0 min-w-0 overflow-clip">
                  <!-- The inter-row divider reads the
                       dark-adaptive --configurator-divider token (off the inline
                       `border-border/30` alpha). The `border-t`/`pt-2` arbitrary
+@@ -223,8 +241,8 @@ const showActions = computed(
+ 
+ <style scoped>
+ /*
+- * Section-reveal MOTION. The
+- * `grid-template-rows: 0fr ↔ 1fr` reveal machinery is the
++ * Section-reveal MOTION. The `grid-template-rows`
++ * `minmax(0, 0fr) ↔ minmax(0, 1fr)` reveal machinery is the
+  * recursion-free CSS-only pattern. Its timing is the travel register —
+  * `--spring-dock` on its OWN `--spring-dock-duration` clock (the clock fence: a
+  * disclosure is coordinated extent under pointer intent, and a spring replayed over
 diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
 index 25d12dd..61cd910 100644
 --- a/src/components/dialog/styles.css

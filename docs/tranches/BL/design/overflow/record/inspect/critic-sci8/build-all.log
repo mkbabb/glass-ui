@@ -1,0 +1,16 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1795820978 slope=23.1/s inuse=326334 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+built dist-base
+built dist-v11
+built dist-v12
+tree diff = cure.patch
+dist-base: min-h-0 min-w-0 overflow-hidden min-h-0 overflow-hidden gridTemplateRows:k.value?`1fr`:`0fr` 
+dist-v11: min-h-0 min-w-0 overflow-clip min-h-0 min-w-0 overflow-hidden gridTemplateRows:k.value?`1fr`:`0fr` 
+dist-v12: min-h-0 min-w-0 overflow-clip min-h-0 min-w-0 overflow-hidden gridTemplateRows:k.value?`minmax(0, 1fr)`:`minmax(0, 0fr)` 
+== dist-v11 dist-v12
+assets/ConfiguratorLayer-H.css: 6107 → 6107 bytes
+  - "tor-shell{block-size:100%}.configurator-layer-region[data-v-3f93abe7]{transition:grid-template-rows var(--spring-dock-duration) var(--spring-dock)}@media (prefers-reduced-motion:reduce){.configurator-layer-region[data-v-3f93abe7]{transition:none}}}"
+  + "tor-shell{block-size:100%}.configurator-layer-region[data-v-b7a6f89a]{transition:grid-template-rows var(--spring-dock-duration) var(--spring-dock)}@media (prefers-reduced-motion:reduce){.configurator-layer-region[data-v-b7a6f89a]{transition:none}}}"
+assets/ConfiguratorLayer-H.js: 2689 → 2711 bytes
+  - "-reduce:transition-none`,style:l({gridTemplateRows:k.value?`1fr`:`0fr`})},[s(`div`,D,[s(`div`,{\"data-dividers\":d.dividers||void 0,class:o(i(g)(`configurator-layer-body py-2 space-y-2`,d.dividers&&`[&>*+*]:border-t [&>*+*]:pt-2`,d.bodyClass))},[m(n.$slots,`default`,{},void 0,!0)],10,O)])],12,E)],10,y))}}),[[`__scopeId`,`data-v-3f93abe7`]]);export{k as t};"
+  + "-reduce:transition-none`,style:l({gridTemplateRows:k.value?`minmax(0, 1fr)`:`minmax(0, 0fr)`})},[s(`div`,D,[s(`div`,{\"data-dividers\":d.dividers||void 0,class:o(i(g)(`configurator-layer-body py-2 space-y-2`,d.dividers&&`[&>*+*]:border-t [&>*+*]:pt-2`,d.bodyClass))},[m(n.$slots,`default`,{},void 0,!0)],10,O)])],12,E)],10,y))}}),[[`__scopeId`,`data-v-b7a6f89a`]]);export{k as t};"
+2 files differ

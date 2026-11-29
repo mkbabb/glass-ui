@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build-all.sh <tree>: in <tree> (a git archive of release/11.1.1 without docs/ and
 # tests-visual/, its own git root, node_modules linked to the main checkout), builds
-# dist-base, dist-v8 (cure-v8.patch), dist-v9 (cure-v9.patch) and dist-v10 (cure.patch),
+# dist-base, dist-v8 (cure-v8.patch), dist-v9 (cure-v9.patch) and dist-v10 (cure-v10.patch),
 # each with four witness pages, all unchanged from earlier rounds: /sci.html (v8's page),
 # /sci4.html (the fifth critic's), /sci9.html (v9's) and /crit5.html (the sixth critic's).
 # The tree's .gitignore carries dist-*/, so Tailwind does not scan one build into the next.
@@ -27,6 +27,6 @@ build() { node node_modules/vite/bin/vite.js build --config vite.v10.config.ts -
 reset; build dist-base
 git apply "$OVF/cure-v8.patch"; build dist-v8
 reset; git apply "$OVF/cure-v9.patch"; build dist-v9
-reset; git apply "$OVF/cure.patch"; git add -N src/components/tabs/composables/useStripOverflow.ts; build dist-v10
+reset; git apply "$OVF/cure-v10.patch"; git add -N src/components/tabs/composables/useStripOverflow.ts; build dist-v10
 for d in dist-base dist-v8 dist-v9 dist-v10; do printf '%s: ' "$d"; grep -rhoE 'min-h-0( min-w-0)? overflow-(y-clip|hidden)' "$d/assets" | sort -u | tr '\n' ' '; echo; done
 for p in "dist-v8 dist-v9" "dist-v9 dist-v10"; do echo "== $p"; node "$HERE/same-dist.mjs" $p; done
