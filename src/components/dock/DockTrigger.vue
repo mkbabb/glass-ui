@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent, type HTMLAttributes } from "vue";
 import {
+    injectSelectRootContext,
     SelectTrigger,
     SelectIcon,
     PopoverTrigger,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { vSpecular } from "../../composables/glass";
 import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
 import { DOCK_SEAT_ATTR } from "./constants";
@@ -50,6 +51,9 @@ const props = withDefaults(
 );
 
 const seat = { [DOCK_SEAT_ATTR]: "" };
+
+/* The select arm's chevron shows the face of the list's state. */
+const selectRoot = injectSelectRootContext(null);
 
 /**
  * The trigger's `<button>`, under each reka trigger's `as-child`. reka's own guards keep
@@ -100,7 +104,10 @@ const triggerClass = computed(() =>
             <slot />
             <SelectIcon as-child>
                 <slot name="icon">
-                    <ChevronDown class="dock-select-trigger__chevron" aria-hidden="true" />
+                    <DisclosureChevron
+                        class="dock-select-trigger__chevron"
+                        :open="selectRoot?.open.value ?? false"
+                    />
                 </slot>
             </SelectIcon>
         </SeatHost>

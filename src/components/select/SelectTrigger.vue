@@ -10,11 +10,12 @@ export interface SelectTriggerProps {
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import {
+    injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
     SelectTrigger as RekaSelectTrigger,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { injectSelectOpenInput } from "./openInput";
 
@@ -29,6 +30,7 @@ const props = defineProps<SelectTriggerProps>();
 
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
+const selectRoot = injectSelectRootContext(null);
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;
@@ -71,8 +73,10 @@ const forwardedAttrs = computed(() => {
                the `rotate` longhand on the spring's own settle clock
                `--spring-present-duration` + the weighty `--ease-cartoon-punch`
                arrival, PRM re-aliased to non-overshoot. One register, so the
-               Accordion and Configurator carets settle on the SAME clock and curve. -->
-            <ChevronDown
+               Accordion and Configurator carets settle on the SAME clock and curve.
+               Under reduced motion it turns no more: its two faces cross-fade. -->
+            <DisclosureChevron
+                :open="selectRoot?.open.value ?? false"
                 class="transition-disclosure in-data-[state=open]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
             />
         </RekaSelectIcon>

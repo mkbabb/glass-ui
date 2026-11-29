@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import "./styles.css";
 import { computed, useId, useSlots, type HTMLAttributes } from "vue";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 
 /**
  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
@@ -164,10 +164,11 @@ const showActions = computed(
                  `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
                  A scoped `transition: transform …` would transition the WRONG property
                  (Tailwind's `rotate-180` writes `rotate`, not `transform`, so it would SNAP);
-                 the chevron shares the register the Accordion + Select carets use. -->
-            <ChevronDown
+                 the chevron shares the register the Accordion + Select carets use.
+                 Under reduced motion it turns no more: its two faces cross-fade. -->
+            <DisclosureChevron
+                :open="!!open"
                 class="configurator-layer-chevron h-4 w-4 shrink-0 text-muted-foreground group-data-[state=open]:rotate-180 transition-disclosure"
-                aria-hidden="true"
             />
         </button>
         <div
@@ -210,7 +211,7 @@ const showActions = computed(
             :aria-hidden="!open"
             :inert="!open || undefined"
             :data-state="stateAttr"
-            class="configurator-layer-region grid motion-reduce:transition-none"
+            class="configurator-layer-region grid"
             :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
         >
             <div class="min-h-0 min-w-0 overflow-clip">
@@ -251,6 +252,13 @@ const showActions = computed(
  * sluggish linear ramp. The
  * chevron rotation is owned by the shared `transition-disclosure` register
  * (`btn.css`); no scoped chevron transition survives here.
+ *
+ * Under reduced motion the row does not travel and the body does not cut. Opening,
+ * the row takes its new height at once and the body fades in at it; closing, the body
+ * fades where it stands and the row gives up its height when the fade has run. The
+ * fade's clock is `!important` because the reduced-motion layer zeroes every normal
+ * clock; the row's change is a zero-length transition held by a delay, which that
+ * layer leaves alone.
  */
 @layer components {
     .configurator-layer-region {
@@ -258,7 +266,17 @@ const showActions = computed(
     }
     @media (prefers-reduced-motion: reduce) {
         .configurator-layer-region {
-            transition: none;
+            transition: grid-template-rows 0s linear;
+        }
+        .configurator-layer-region[data-state="closed"] {
+            transition-delay: var(--duration-control);
+        }
+        .configurator-layer-region > * {
+            transition: opacity var(--duration-control) var(--ease-standard);
+            transition-duration: var(--duration-control) !important;
+        }
+        .configurator-layer-region[data-state="closed"] > * {
+            opacity: 0;
         }
     }
 }
