@@ -82,6 +82,51 @@ describe("SheetContent detents — anatomy", () => {
         wrapper.unmount();
     });
 
+    it("never starts a sheet drag on a slider inside it", async () => {
+        // The detent recognizer took pointer capture from a Slider in the sheet, so a
+        // press on its track or thumb dragged the sheet and the handle could not move.
+        const { Slider } = await import("@glass/components/slider");
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogTitle, Slider },
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
+                        <DialogTitle>Filters</DialogTitle>
+                        <Slider :model-value="[20, 80]" aria-label="Enrollment" />
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        try {
+            await nextTick();
+            await nextTick();
+            const sheet = sheetEl();
+            let captured = 0;
+            sheet.setPointerCapture = () => {
+                captured += 1;
+            };
+            const press = (target: Element) =>
+                target.dispatchEvent(
+                    new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 7 }),
+                );
+            const thumb = sheet.querySelector('[role="slider"][aria-label]:not([data-slot])')!;
+            const track = sheet.querySelector(".slider-track")!;
+            expect(thumb).toBeTruthy();
+            expect(track).toBeTruthy();
+            press(thumb);
+            press(track);
+            await nextTick();
+            expect(captured).toBe(0);
+            expect(sheet.hasAttribute("data-dragging")).toBe(false);
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
     it("publishes the rung scalar the stylesheet sizes from", async () => {
         const wrapper = await mountSheet(':detents="[0.25, 1]" :detent="0.25"');
         // The scalar is bound through the render, so it is on the element the moment the
