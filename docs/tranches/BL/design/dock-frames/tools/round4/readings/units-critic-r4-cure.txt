@@ -1,0 +1,10 @@
+stale [8,16.67,8,8,8,8]
+drop [16.67,16.67,16.67,16.67,16.67,16.67]
+exit stale [8,24.67,32.67,40.67] [16.67,8,8]
+exit first after a 100 ms close task, stale 16.67
+     × stale: after a motion at 80 ms frames, a fast page's lone long second frame covers 80 ms 36ms
+     × drop: on a 60 Hz page, one 33 ms frame among the three before a lone 100 ms frame lets it cover 33 ms 7ms
+     × exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame 13ms
+     × exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 1 passed (5)

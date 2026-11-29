@@ -13,6 +13,7 @@ cp "$HERE/../../mounts/fourier-dock.vue" "$TREE/slim/mounts/fourier-dock.vue"
 cp "$HERE/group-dock.vue" "$TREE/slim/mounts/group-dock.vue"
 cp "$HERE/tip-dock.vue" "$TREE/slim/mounts/tip-dock.vue"
 cp "$HERE"/../../second/mounts/*.vue "$TREE/slim/mounts/"
+cp "$HERE"/../../round3/mounts/*.vue "$TREE/slim/mounts/"
 cd "$TREE"
 node node_modules/vite/bin/vite.js build --config slim/vite.slim.config.ts --logLevel warn
 echo "built: $TREE/slim-dist"

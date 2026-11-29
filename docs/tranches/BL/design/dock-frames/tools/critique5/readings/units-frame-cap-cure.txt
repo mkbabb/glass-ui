@@ -1,0 +1,40 @@
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:82:26
+     80|         const steps = covered(times);
+     81|         console.log("drop", JSON.stringify(steps));
+     82|         expect(steps[4]).toBeGreaterThan(30);
+       |                          ^
+     83|     });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame
+AssertionError: expected 16.67 to be greater than 70
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:93:36
+     91|         const steps = eased.slice(1).map((k, i) => +((k - eased[i]!) *…
+     92|         console.log("exit stale", JSON.stringify(eased.map((k) => +(k …
+     93|         expect(Math.max(...steps)).toBeGreaterThan(70);
+       |                                    ^
+     94|     });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame
+AssertionError: expected 16.666666666666668 to be greater than 70
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:103:33
+    101|         frameAt(3100);
+    102|         console.log("exit first after a 100 ms close task, stale", +(e…
+    103|         expect(eased[0]! * 180).toBeGreaterThan(70);
+       |                                 ^
+    104|     });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 16 passed (20)
+   Start at  05:37:33
+   Duration  1.08s (transform 326ms, setup 230ms, import 229ms, tests 143ms, environment 1.00s)
+

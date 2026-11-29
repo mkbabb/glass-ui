@@ -1,0 +1,20 @@
+== c6-base
+dock first frame: value 0.04966643001205018 springAt(80) 0.5368442337325998 springAt(F) 0.04966464578351726
+exit steps (ms of the run) [ 16.67, 8 ]
+ ✓ tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > dock: a motion set out 100 ms after it, whose first frame comes 88 ms later, covers a 60 Hz frame 27ms
+ ✓ tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > exit: an exit set out 100 ms after it, with a lone 88 ms second frame, covers a 60 Hz frame there 3ms
+ ✓ tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > past the quarter second, the same exit covers a 60 Hz frame 1ms
+      Tests  3 passed (3)
+== c6-cure
+dock first frame: value 0.5368442337325998 springAt(80) 0.5368442337325998 springAt(F) 0.04966464578351726
+exit steps (ms of the run) [ 80, 8 ]
+ × tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > dock: a motion set out 100 ms after it, whose first frame comes 88 ms later, covers a 60 Hz frame 38ms
+ × tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > exit: an exit set out 100 ms after it, with a lone 88 ms second frame, covers a 60 Hz frame there 3ms
+ ✓ tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > past the quarter second, the same exit covers a 60 Hz frame 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     69|         console.log("dock first frame: value", values[0], "springAt(80…
+     70|         expect(values[0], "v11.1.1 takes 16.667 ms").toBeCloseTo(sprin…
+     86|         const steps = eased.slice(1).map((k, i) => (k - eased[i]!) * c…
+     87|         console.log("exit steps (ms of the run)", steps.map((s) => +s.…
+     88|         expect(Math.max(...steps)).toBeLessThanOrEqual(F + 1e-6);
+      Tests  2 failed | 1 passed (3)

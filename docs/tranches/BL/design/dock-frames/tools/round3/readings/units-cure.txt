@@ -1,0 +1,25 @@
+== v11.1.1 (trees/c4-base): vitest run --maxWorkers=2, happy-dom
+   812 suites, 2494 tests: 2439 pass, 41 fail, 14 skip, 0 todo
+   FAIL tests/components/easing.contract.test.ts (1)
+   FAIL tests/docs/consumer-prose.test.ts (2)
+   FAIL tests/gates/boot-graph.test.ts (3)
+   FAIL tests/gates/ci-sparse-checkout.test.ts (1)
+   FAIL tests/gates/comment-ratio.test.ts (2)
+   FAIL tests/gates/gate-register.test.ts (22)
+   FAIL tests/gates/no-orphan-lightningcss-polyfill.test.ts (1)
+   FAIL tests/public-surface.spec.ts (7)
+   FAIL tests/styles/backdrop-prefix-normalization.test.ts (1)
+   FAIL tests/styles/dissolve.test.ts (1)
+== this patch (trees/c4-cure): vitest run --maxWorkers=2, happy-dom
+   817 suites, 2509 tests: 2456 pass, 39 fail, 14 skip, 0 todo
+   FAIL tests/components/easing.contract.test.ts (1)
+   FAIL tests/docs/consumer-prose.test.ts (2)
+   FAIL tests/gates/boot-graph.test.ts (3)
+   FAIL tests/gates/ci-sparse-checkout.test.ts (1)
+   FAIL tests/gates/gate-register.test.ts (22)
+   FAIL tests/gates/no-orphan-lightningcss-polyfill.test.ts (1)
+   FAIL tests/public-surface.spec.ts (7)
+   FAIL tests/styles/backdrop-prefix-normalization.test.ts (1)
+   FAIL tests/styles/dissolve.test.ts (1)
+== failing on this patch and not on v11.1.1: none
+== failing on v11.1.1 and not on this patch: [('tests/gates/comment-ratio.test.ts', 'G-COMMENT-RATIO — source is not a tranche document (BK #17) REPO-WIDE ≤20% AND zero tranche/wave/round names — OWED AT BATCH CLOSE'), ('tests/gates/comment-ratio.test.ts', 'G-COMMENT-RATIO — source is not a tranche document (BK #17) the census is internally consistent — comment + code = non-blank')]

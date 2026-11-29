@@ -1,0 +1,47 @@
+cure alone
+  cure: git apply --check clean; patch -p1 clean
+cure then colour-mix
+  cure: git apply --check clean; patch -p1 clean
+  colour-mix: git apply --check clean; patch -p1 clean
+colour-mix then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then phone-scroll
+  cure: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1: #2 succeeded at 150 (offset -1 lines).;#3 succeeded at 202 (offset 12 lines).;#1 succeeded at 57 (offset 1 line).;#2 succeeded at 88 (offset 9 lines).;
+phone-scroll then cure
+  phone-scroll: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+cure then scrim
+  cure: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+scrim then cure
+  scrim: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then overflow
+  cure: git apply --check clean; patch -p1 clean
+  overflow: git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:436;error: src/components/dock/styles/run.css: patch does not apply;); patch -p1: #1 succeeded at 89 (offset 12 lines).;#1 succeeded at 370 (offset 2 lines).;#2 succeeded at 424 (offset 2 lines).;#3 succeeded at 437 with fuzz 1 (offset 2 lines).;#4 succeeded at 509 (offset 13 lines).;
+overflow then cure
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:439;error: src/components/dock/styles/run.css: patch does not apply;); patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 440 with fuzz 1 (offset -1 lines).;#3 succeeded at 611 (offset 14 lines).;
+colour-mix, scrim, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:439;error: src/components/dock/styles/run.css: patch does not apply;); patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 440 with fuzz 1 (offset -1 lines).;#3 succeeded at 611 (offset 14 lines).;
+colour-mix, phone-scroll, scrim, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 236 (offset 8 lines).;
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+colour-mix, phone-scroll, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check FAILS (error: patch failed: src/components/sheet/styles.css:122;error: src/components/sheet/styles.css: patch does not apply;); patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 116 (offset 1 line).;#3 succeeded at 145 with fuzz 1 (offset 6 lines).;1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+  cure: git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:439;error: src/components/dock/styles/run.css: patch does not apply;); patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 440 with fuzz 1 (offset -1 lines).;#3 succeeded at 611 (offset 14 lines).;
+phone-scroll then overflow (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check FAILS (error: patch failed: src/components/sheet/styles.css:122;error: src/components/sheet/styles.css: patch does not apply;); patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 116 (offset 1 line).;#3 succeeded at 145 with fuzz 1 (offset 6 lines).;1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+phone-scroll then scrim (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 236 (offset 8 lines).;

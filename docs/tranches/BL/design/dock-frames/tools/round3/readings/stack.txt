@@ -1,0 +1,46 @@
+cure alone
+  cure: clean
+cure then colour-mix
+  cure: clean
+  colour-mix: clean
+colour-mix then cure
+  colour-mix: clean
+  cure: clean
+cure then phone-scroll
+  cure: clean
+  phone-scroll: clean
+phone-scroll then cure
+  phone-scroll: clean
+  cure: clean
+cure then scrim
+  cure: clean
+  scrim: clean
+scrim then cure
+  scrim: clean
+  cure: clean
+cure then overflow
+  cure: clean
+  overflow: clean
+overflow then cure
+  overflow: clean
+  cure: clean
+colour-mix, scrim, overflow, then cure
+  colour-mix: clean
+  scrim: clean
+  overflow: clean
+  cure: clean
+colour-mix, phone-scroll, scrim, then cure
+  colour-mix: clean
+  phone-scroll: clean
+  scrim: git apply --check FAILS: error: patch failed: docs/tranches/BL/design/dock-frames/trees/c4-x/src/components/sheet/motion.ts:50;error: docs/tranches/BL/design/dock-frames/trees/c4-x/src/components/sheet/motion.ts: patch does not apply;
+colour-mix, phone-scroll, overflow, then cure
+  colour-mix: clean
+  phone-scroll: clean
+  overflow: applies with: 1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+  cure: clean
+phone-scroll then overflow (no cure)
+  phone-scroll: clean
+  overflow: applies with: 1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+phone-scroll then scrim (no cure)
+  phone-scroll: clean
+  scrim: git apply --check FAILS: error: patch failed: docs/tranches/BL/design/dock-frames/trees/c4-x/src/components/sheet/motion.ts:50;error: docs/tranches/BL/design/dock-frames/trees/c4-x/src/components/sheet/motion.ts: patch does not apply;

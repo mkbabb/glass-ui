@@ -1,0 +1,16 @@
+     × covers one 60 Hz frame of the spring in a lone 100 ms frame 34ms
+     × caps the first frame too, and paints the start for a frame begun before it set out 4ms
+     × keeps the wall clock on steady 120 Hz frames 1ms
+     × runs at 30 Hz on a page that paints at 30 Hz, and a lone long frame there still waits 1ms
+     × keeps the wall clock on a page whose frames alternate 17 and 25 ms 1ms
+     × lets no dropped frame before a lone long frame raise what it covers 1ms
+     × drops the page's intervals after a quarter second with none noted 1ms
+     × runs a second reversal before any frame from the last frame painted 1ms
+     × runs a reversal's clock from the last frame the live spring painted 1ms
+     × moves in the frame a reversal is asked for from inside a frame callback 2ms
+     × ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read 2ms
+     × covers the time since the call in its first frame, rather than standing still 1ms
+     × hands it nothing from a slow stretch that has ended 1ms
+     × reads an 80 ms page's pace again over its first frames after a rest 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  14 failed | 1 passed (15)

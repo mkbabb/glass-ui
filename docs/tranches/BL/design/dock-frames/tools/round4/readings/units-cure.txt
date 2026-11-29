@@ -1,0 +1,17 @@
+== this patch (trees/r4-cure): vitest run --maxWorkers=2, happy-dom
+   817 suites, 2514 tests: 2461 pass, 39 fail, 14 skip, 0 todo
+   FAIL tests/components/easing.contract.test.ts (1)
+   FAIL tests/components/fourier-field/FourierField.smoke.test.ts (does not load: Failed to resolve import "@mkbabb/glass-ui/fourier-math" from "tests/components/fourier-field/FourierField.smoke.test.ts)
+   FAIL tests/design/drive-tokens.test.ts (does not load: ENOENT: no such file or directory, open /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/trees/r4)
+   FAIL tests/docs/consumer-paths-exist.test.ts (does not load: ENOENT: no such file or directory, open /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/trees/r4)
+   FAIL tests/docs/consumer-prose.test.ts (2)
+   FAIL tests/gates/boot-graph.test.ts (3)
+   FAIL tests/gates/ci-sparse-checkout.test.ts (1)
+   FAIL tests/gates/gate-register.test.ts (22)
+   FAIL tests/gates/no-orphan-lightningcss-polyfill.test.ts (1)
+   FAIL tests/public-surface.spec.ts (7)
+   FAIL tests/styles/backdrop-prefix-normalization.test.ts (1)
+   FAIL tests/styles/dissolve.test.ts (1)
+== against round 3's reading (tools/round3/readings/units-cure.txt): the nine files that failed on round 3's patch fail here with the same counts (39 tests); round 3 read the same nine on v11.1.1, with comment-ratio (2) besides, from a tree with no git index. comment-ratio passes here (the tree has a git index). The five tests more than round 3's 2509 are the frame-cap file's new cases.
+== the three files that do not load read what an archive does not hold (docs/, and the package's own built entry); on v11.1.1 (trees/r4-base) the same three fail to load in the same way (guarded --light, the three files only).
+== failing on this patch and not on v11.1.1: none

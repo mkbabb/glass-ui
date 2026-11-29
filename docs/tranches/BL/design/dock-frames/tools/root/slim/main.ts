@@ -22,6 +22,8 @@ const PAGES: Record<string, () => Promise<unknown>> = {
     "r2-aurora": () => import("./mounts/r2-aurora.vue"),
     "r2-shadow": () => import("./mounts/r2-shadow.vue"),
     "r2-spring": () => import("./mounts/r2-spring.vue"),
+    "r3-exit": () => import("./mounts/r3-exit.vue"),
+    "r3-squeeze": () => import("./mounts/r3-squeeze.vue"),
 };
 const params = new URLSearchParams(window.location.search);
 const name = params.get("c") ?? "dock";

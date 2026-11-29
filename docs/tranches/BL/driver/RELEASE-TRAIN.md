@@ -1227,3 +1227,5 @@ Binding on every lane below. Where a brief in section 5 and this section differ,
 - **L9 and L10:** each lane reads section 2.2 and L9 for its own files before its first build. Specular's touched-sheet witness (row 202) goes to B4.
 
 **The order seats are given, as each frees:** B3 (ports; its early five gate the freeze), B13 (the atlas minor's round 5), B15 (the asks), B14 (M1 ports), B25 (the slider), B4 (surfaces), B5 (the dock), B7 (the Blob), then the 11.2.1 lanes and the tenth pass's reading.
+
+**Amended 2026-11-29 07:00, the frame clock (rows 40, M-5, Q-6, B13).** The cap is stateless: each frame advances by its real interval, capped at one 30 Hz frame, from one shared function (dock-frames round 5, `bl-dock-frames-r5.js`). The estimate in round 3's and round 4's `framePace.ts` is cut. B13 and every later lane take the function as dock-frames lands it.

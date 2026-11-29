@@ -1,0 +1,14 @@
+== c5-base
+fresh [16.67,88,8,8]
+exit stale [0,16.67,24.67,32.67] [16.67,8,8]
+exit first after a 100 ms close task, stale 0
+     × fresh page: a lone 80 ms second frame covers one 60 Hz frame 28ms
+     × exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame 2ms
+     × exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 88 to be less than or equal to 16.71666666666667
+AssertionError: expected 16.67 to be greater than 70
+AssertionError: expected 0 to be greater than 70
+      Tests  3 failed | 2 passed (5)
+== c5-cure
+      Tests  5 passed (5)

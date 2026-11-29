@@ -1,5 +1,5 @@
 diff --git a/scripts/regen-spring-tokens.mjs b/scripts/regen-spring-tokens.mjs
-index 8120981..cfd4cb6 100644
+index 8120981..883bc71 100644
 --- a/scripts/regen-spring-tokens.mjs
 +++ b/scripts/regen-spring-tokens.mjs
 @@ -22,6 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
@@ -77,23 +77,55 @@ index 8120981..cfd4cb6 100644
      const readerLines = PRESETS.map(
          (preset) =>
              `    --spring-${preset.name}-duration: calc(var(--spring-${preset.name}-settle) * var(--motion-tempo));`,
-@@ -149,10 +162,14 @@ export function generateDurationBlock() {
+@@ -149,10 +162,20 @@ export function generateDurationBlock() {
  // scales the whole clock OUTSIDE the clamp, exactly as the `-duration` reader does,
  // so the 0.6 entry:exit ratio survives every tempo. The exit CURVE is never a spring
  // (an exit must not overshoot past gone) — that stays the bezier its register names.
++// The ratio is of the row's band settle, the time the job is seen to take; the bezier
++// exit has no spring tail to wait for. It is written over `-settle` (the curve's 0.1 %
++// horizon), with the factor 0.6 × band ÷ horizon, so a page that re-declares a row's
++// `-settle` (a reduced-motion arm that sets it to 0s) still shortens that row's exit.
 +// [2026-11-28 · 11.1.2] ~~`var(--spring-<name>-settle) * 0.6`~~ — `-settle` became the
-+// curve's 0.1 % horizon, which would have lengthened every exit by up to twice. The
-+// ratio is of the row's band settle, the time the job is seen to take, written as its
-+// seconds: the bezier exit has no spring tail to wait for.
++// curve's 0.1 % horizon, which would have lengthened every exit by up to twice.
++export function exitFactor(preset) {
++    const factor = (0.6 * springBandSettleSeconds(preset)) / springSettleDurationSeconds(preset);
++    return Number(factor.toFixed(4));
++}
  export function generateExitDurationBlock() {
      return PRESETS.map(
          (preset) =>
 -            `    --spring-${preset.name}-exit-duration: calc(clamp(0.12s, var(--spring-${preset.name}-settle) * 0.6, 0.25s) * var(--motion-tempo));`,
-+            `    --spring-${preset.name}-exit-duration: calc(clamp(0.12s, ${springBandSettleSeconds(preset)}s * 0.6, 0.25s) * var(--motion-tempo));`,
++            `    --spring-${preset.name}-exit-duration: calc(clamp(0.12s, var(--spring-${preset.name}-settle) * ${exitFactor(preset)}, 0.25s) * var(--motion-tempo));`,
      ).join("\n");
  }
  
-@@ -302,7 +319,7 @@ export function main() {
+@@ -170,8 +193,14 @@ export function generateExitDurationBlock() {
+ // no-overshoot bezier; the EFFECTS legs keep their own `--ease-standard` (P1 split).
+ export const INTERACTIVE_SPATIAL_SPRING = "press";
+ 
++// Its clock goes with it: `.motion-calm` and the PRM carve swap the curve for a bezier, and
++// swap the clock for the press row's length before its curve ran to its 0.1 % horizon, so
++// the bezier is not stretched over the spring's tail.
+ export function generateInteractiveSpatialBlock() {
+-    return `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});`;
++    return (
++        `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});\n` +
++        `    --transition-liquid-spatial-duration: var(--spring-${INTERACTIVE_SPATIAL_SPRING}-duration);`
++    );
+ }
+ 
+ // The §-number was dropped from the CSS header when scheme-motion.css's easing block
+@@ -229,7 +258,8 @@ export const MIRROR_LINES_RE = /^( {9}[a-z][a-z-]*: +\([^)\n]*\)[^\n]*\n)+/m;
+ // register (the interactive-spatial default is a spring alias — the gate asserts it is
+ // never a bare `--ease-*` bezier).
+ export const INTERACTIVE_SPATIAL_LINE_RE = new RegExp(
+-    `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?`,
++    `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?` +
++        `(?:    --transition-liquid-spatial-duration: var\\(--spring-(?:${NAME_ALTERNATION})-duration\\);\\n?)?`,
+     "m",
+ );
+ 
+@@ -302,7 +332,7 @@ export function main() {
      );
      for (const preset of PRESETS) {
          console.log(
@@ -125,6 +157,37 @@ index da143f3..24b7d6c 100644
          --field-control-ease: var(--spring-press);
  
          display: block;
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index bbadc7e..c37f69f 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -33,7 +33,7 @@
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             translate var(--spring-dock-duration) var(--spring-dock),
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         translate: 0 0;
+     }
+ 
+@@ -51,7 +51,7 @@
+             border-color var(--engage-control-engage-attack) var(--ease-standard),
+             box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+             translate var(--spring-dock-duration) var(--spring-dock),
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
+     /* ONE INDICATOR after a pointer open. The listbox focuses its checked row by
+@@ -82,7 +82,7 @@
+                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                 translate var(--spring-dock-duration) var(--spring-dock),
+-                scale var(--spring-press-duration) var(--transition-liquid-spatial);
++                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
+     }
+ 
 diff --git a/src/components/_shared/overlay/isTeleportedTarget.ts b/src/components/_shared/overlay/isTeleportedTarget.ts
 index 931136d..da343fe 100644
 --- a/src/components/_shared/overlay/isTeleportedTarget.ts
@@ -287,8 +350,56 @@ index c2025b7..65ea8f3 100644
      });
  
      return {
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 5cf56be..0c9ee12 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -102,7 +102,7 @@
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             opacity var(--engage-control-engage-release) var(--ease-standard),
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
+     .button > svg {
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 22b1c54..93af44b 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -144,7 +144,7 @@
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+             /* the SPATIAL leg rides the press spring, never the light clock */
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
+     /* The ring is an `outline`: a `box-shadow` ring loses to
+@@ -179,7 +179,7 @@
+                 --card-fill var(--engage-control-engage-attack) var(--ease-standard),
+                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+-                scale var(--spring-press-duration) var(--transition-liquid-spatial);
++                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
+ 
+         /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 25d12dd..c22f764 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -249,7 +249,7 @@
+         :where([data-slot="dialog-content"][data-rebuff]) {
+             outline: 2px solid transparent;
+             outline-offset: 0;
+-            animation: glass-dialog-rebuff-flash var(--spring-press-duration) linear;
++            animation: glass-dialog-rebuff-flash calc(var(--duration-control) * var(--motion-tempo)) linear;
+         }
+ 
+         /* The close button's plate keeps its size, where a scale would land at once, so its
 diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
-index 858f484..74c772f 100644
+index 858f484..03aeac7 100644
 --- a/src/components/dock/GlassDock.vue
 +++ b/src/components/dock/GlassDock.vue
 @@ -18,7 +18,17 @@
@@ -318,7 +429,7 @@ index 858f484..74c772f 100644
  import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
  import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
  import { DockFace, provideDockContext } from "./composables/dockContext";
-@@ -106,6 +117,114 @@ const fullEl = useTemplateRef<HTMLElement>("fullEl");
+@@ -106,6 +117,157 @@ const fullEl = useTemplateRef<HTMLElement>("fullEl");
  const summaryEl = useTemplateRef<HTMLElement>("summaryEl");
  const statusEl = useTemplateRef<HTMLElement>("statusEl");
  
@@ -335,16 +446,21 @@ index 858f484..74c772f 100644
 +   `.dock-persistent > *` part restyled the dock's whole subtree each time.
 +
 +   WHAT ARRIVES ON THE FOLDED FACE FADES IN. While the summary is the face on show, at
-+   rest or entering, a node added to it or a text changed in it fades in from clear over
-+   the folded face's clock, and what stayed is left as it was. Each fade runs on the
-+   arriving element alone, from 0 to the opacity the element would have without it, so it
-+   multiplies into the pane's own opacity and a morph that starts during it fades over it.
-+   An arrival that brings its own entrance (it lands below full strength, as a
-+   `<Transition>`'s enter-from does, or runs an animation of its own) is left to it.
-+   A text that is the pane's own child has no element of its own: it fades with the pane
-+   when nothing else in the pane stayed (an empty seat filled), and otherwise changes in
-+   place. The changes the posture's own patch makes are the entering face's, read at the
-+   arm with the summary's emptiness. */
++   rest or entering, an element that arrives in it fades in from clear over the folded
++   face's clock, and what stayed is left as it was. An element arrives when it is added
++   where nothing left (a dot beside a glyph), or when it held nothing and is filled (an
++   empty seat). What takes the place of what left changes in place, as it did before:
++   a text rewritten, a text that replaces the one an element showed, and an element
++   swapped for another (a keyed value, an icon whose glyph changed) show at once at full
++   strength, and a node moved within the face is not new. So a live value (a count, a
++   timer), written as a text or as an element, never fades. Each fade runs on the
++   arriving element alone, from 0 to the opacity it has without the fade (a glyph that
++   rests at 0.8 fades to 0.8), so it multiplies into the pane's own opacity and a morph
++   that starts during it fades over it. An element whose own entrance is under way is
++   left to it: an animation of its own (a host's enter, or this fade from an earlier
++   change), or an opacity transition of its own from clear (a `<Transition>`'s
++   enter-from). The changes the posture's own patch makes are the entering face's, read
++   at the arm with the summary's emptiness. */
 +function summaryIsEmpty(el: HTMLElement): boolean {
 +    return ![...el.childNodes].some(holdsContent);
 +}
@@ -363,32 +479,66 @@ index 858f484..74c772f 100644
 +function holdsContent(node: Node): boolean {
 +    return node.nodeType === Node.ELEMENT_NODE || (node.nodeType === Node.TEXT_NODE && (node as Text).data.length > 0);
 +}
-+/** The elements to fade for one batch of changes in the summary: the outermost element
-+ *  of each arrival, or the pane alone when everything in it arrived. */
++/** The elements to fade for one batch of changes in the summary: of the elements that
++ *  arrived whole, the outermost. */
 +function arrivals(records: MutationRecord[], pane: HTMLElement): Element[] {
-+    const arrived = new Set<Node>();
-+    const found = new Set<Element>();
++    const added = new Set<Node>();
++    const removed = new Set<Node>();
++    // Elements that lost content in the batch: they held something before it.
++    const held = new Set<Node>();
 +    for (const record of records) {
-+        const nodes = record.type === "characterData" ? [record.target] : [...record.addedNodes];
-+        for (const node of nodes) {
-+            if (!holdsContent(node) || !node.isConnected || !pane.contains(node)) continue;
-+            const el = node instanceof Element ? node : node.parentElement;
-+            if (!el) continue;
-+            arrived.add(node);
-+            found.add(el);
++        if (record.type !== "childList") continue;
++        for (const node of record.addedNodes) if (holdsContent(node)) added.add(node);
++        for (const node of record.removedNodes) {
++            if (!holdsContent(node)) continue;
++            removed.add(node);
++            held.add(record.target);
 +        }
 +    }
-+    if (found.has(pane)) {
-+        const stayed = [...pane.childNodes].some((node) => holdsContent(node) && !arrived.has(node));
-+        if (!stayed) return [pane];
-+        found.delete(pane);
++    // New in the batch: added, and not a node that was there and moved.
++    const isNew = (node: Node): boolean => added.has(node) && !removed.has(node);
++    // Held nothing before the batch, and holds only what the batch brought.
++    const filled = (el: Element): boolean => {
++        if (held.has(el)) return false;
++        const content = [...el.childNodes].filter(holdsContent);
++        return content.length > 0 && content.every(isNew);
++    };
++    const found = new Set<Element>();
++    for (const node of added) {
++        const parent = node.parentElement;
++        if (!isNew(node) || !parent || !node.isConnected || !pane.contains(node)) {
++            continue;
++        }
++        // An element arrives only where its parent lost nothing (else it took the place
++        // of what left), a text only with the element it fills.
++        let el: Element;
++        if (node instanceof Element) {
++            if (held.has(parent)) continue;
++            el = node;
++        } else {
++            if (!filled(parent)) continue;
++            el = parent;
++        }
++        while (el !== pane && el.parentElement && filled(el.parentElement)) el = el.parentElement;
++        found.add(el);
 +    }
 +    return [...found].filter((el) => {
-+        for (let up = el.parentElement; up && up !== pane; up = up.parentElement) {
++        for (let up = el.parentElement; up && pane.contains(up); up = up.parentElement) {
 +            if (found.has(up)) return false;
 +        }
 +        return true;
 +    });
++}
++/** An opacity transition of the element's own, from clear: an entrance about to run,
++ *  as a `<Transition>`'s enter-from is. An element that rests below full strength and
++ *  keeps a transition for its hover is not clear, and it fades in. */
++function entersByTransition(style: CSSStyleDeclaration): boolean {
++    if (Number.parseFloat(style.opacity) > 0) return false;
++    const properties = style.transitionProperty.split(",").map((name) => name.trim());
++    const durations = style.transitionDuration.split(",").map((value) => cssSeconds(value, 0));
++    return properties.some(
++        (name, i) => (name === "opacity" || name === "all") && durations[i % durations.length] > 0,
++    );
 +}
 +function fadeIn(els: Element[]): void {
 +    const summary = summaryEl.value;
@@ -398,17 +548,21 @@ index 858f484..74c772f 100644
 +        getComputedStyle(summary).getPropertyValue(reduced ? "--dock-fade-reduced" : "--duration-fast"),
 +        reduced ? 0.14 : 0.2,
 +    );
-+    for (const el of els) {
-+        if (typeof el.animate !== "function") continue;
-+        // An arrival that brings its own entrance carries on as it is: one that lands below
-+        // full strength (a `<Transition>`'s enter-from) or runs an animation of its own (a
-+        // host's enter, or this fade from an earlier change). The pane's opacity is the
-+        // morph's while one runs, so only its animations count.
-+        if (el !== summary && Number.parseFloat(getComputedStyle(el).opacity) < 1) continue;
-+        if (el.getAnimations?.().some((run) => run.playState !== "finished")) continue;
++    const fade = (el: Element): void => {
++        if (typeof el.animate !== "function") return;
++        const style = getComputedStyle(el);
++        // A box-less wrapper paints nothing of its own: its children carry the fade.
++        if (style.display === "contents") {
++            for (const child of el.children) fade(child);
++            return;
++        }
++        if (el.getAnimations?.().some((run) => run.playState !== "finished")) return;
++        // The pane's opacity is the morph's while one runs, so only its animations count.
++        if (el !== summary && entersByTransition(style)) return;
 +        // One keyframe at 0: the end is the element's own opacity, read live.
 +        el.animate([{ opacity: 0, offset: 0 }], { duration: seconds * 1000, easing: "ease-out" });
-+    }
++    };
++    for (const el of els) fade(el);
 +}
 +/** Read the summary at the arm, before `measure`: the posture's own patch may have
 + *  changed what it holds, and its changes are the entering face's, not arrivals. */
@@ -433,7 +587,7 @@ index 858f484..74c772f 100644
  /* THE RUN. The full face IS the run — the box whose children are the seats, the box
     the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
     roving tabindex and the announcement all read the SAME seat list, so they live in
-@@ -242,7 +361,13 @@ const {
+@@ -242,7 +404,13 @@ const {
      onMorphActiveChange: (active) => {
          isTransitioning.value = active;
      },
@@ -448,7 +602,7 @@ index 858f484..74c772f 100644
  });
  
  /* THE PERSISTENT FACE. With no `#collapsed` slot authored and a seat in `#persistent`
-@@ -431,6 +556,7 @@ defineExpose({
+@@ -431,6 +599,7 @@ defineExpose({
          :data-backdrop-mode="props.backdropMode"
          :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
          :data-held="graspHeld || undefined"
@@ -456,7 +610,7 @@ index 858f484..74c772f 100644
          @mouseenter="onMouseEnter"
          @mouseleave="onMouseLeave($event)"
          @focusin="onFocusIn"
-@@ -557,6 +683,7 @@ defineExpose({
+@@ -557,6 +726,7 @@ defineExpose({
                      'is-press-keepalive': pressKeepaliveLayer === 'full',
                  }]"
                  :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'full') || undefined"
@@ -464,7 +618,7 @@ index 858f484..74c772f 100644
                  tabindex="-1"
                  @keydown="onFullKeydown"
              >
-@@ -580,7 +707,7 @@ defineExpose({
+@@ -580,7 +750,7 @@ defineExpose({
                  @keydown="onSummaryKeydown"
                  @click="onClickCollapsed"
              >
@@ -723,10 +877,16 @@ index f3f1e26..d480d8d 100644
  
      // A vertical dock and a horizontal one take different arrow pairs and different
 diff --git a/src/components/dock/composables/useDockSpring.ts b/src/components/dock/composables/useDockSpring.ts
-index 5f0b447..6bee9c9 100644
+index 5f0b447..22eb173 100644
 --- a/src/components/dock/composables/useDockSpring.ts
 +++ b/src/components/dock/composables/useDockSpring.ts
-@@ -9,15 +9,39 @@ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+@@ -1,4 +1,5 @@
+ import { SpringProgress } from "@mkbabb/keyframes.js";
++import { frameStep } from "../../../composables/motion/core/framePace";
+ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+ 
+ /**
+@@ -9,15 +10,42 @@ import { motionTempo } from "../../../composables/motion/core/motionTempo";
   * supplies the `(response, ζ)` pair and per-frame writer; construction, velocity-
   * continuous re-base, and teardown live here — the sole `new SpringProgress` site.
   *
@@ -741,23 +901,26 @@ index 5f0b447..6bee9c9 100644
   * blur/sliver). `DOCK_SPRING` stays byte-fenced in `../constants`; the caller
   * passes its `.response`/`.dampingFraction` through.
 + *
-+ * THE CLOCK ADVANCES AT MOST ONE 60 HZ FRAME PER FRAME. The spring is ticked here, on
-+ * each animation frame, by the time since the frame before it, capped at 1000 / 60 ms,
-+ * as the exit clock is (`motion/spring/exitClock.ts`). A long frame (the morph's arm
-+ * restyles the dock in the task before its first frame, and a loaded page stretches
-+ * that task) then slows the motion by what it overran, rather than covering that
-+ * stretch of the spring in one step. On steady frames the clock is the wall clock. A
-+ * reversal's new episode carries the live one's state as of its last frame, and its
-+ * clock runs on from that frame, so the plate does not stand still at the turn.
++ * THE CLOCK RUNS AT THE PAGE'S OWN FRAME. The spring is ticked here, on each animation
++ * frame, by the time since the frame before it, capped at the page's own frame: the
++ * second longest of the last six frame intervals, held to twice the shortest of them, and
++ * never less than a 60 Hz frame (`motion/core/framePace.ts`, which the exit clock reads
++ * too). A lone long frame (the morph's arm restyles the dock in the
++ * task before its first frame, and a loaded page stretches that task) then delays the
++ * motion by what it overran, rather than covering that stretch of the spring in one step,
++ * and a page that paints steadily at 30 or 45 Hz runs the motion at its own speed once two
++ * of its frames are seen. A reversal's new episode carries the live one's state as of the
++ * moment that state holds (its last frame, or its set-out if it has painted none), and its
++ * clock runs on from that moment. The handle keeps one frame request: a reversal made
++ * before the live episode's frame has run (from a page's own frame callback) hands that
++ * request to the new episode, so the plate moves in that frame rather than standing still
++ * for it.
 + * [2026-11-28 · 11.1.2] The spring ran on keyframes.js's own loop (`.play(onFrame)`),
 + * whose step is the whole time since the last frame (16.7 ms for the first). Under a
 + * 4x CPU throttle the second frame of a morph came 24 to 92 ms after the first, and in
 + * that one frame the leaving face went from 0.91 to 0 on 4 of 6 closes (Chromium).
   */
  
-+/** The longest stretch of spring time one frame may cover, in ms. */
-+const FRAME_MS = 1000 / 60;
-+
 +/** `prefers-reduced-motion: reduce`, the query `respectReducedMotion` reads. */
 +function prefersReducedMotion(): boolean {
 +    return (
@@ -770,33 +933,63 @@ index 5f0b447..6bee9c9 100644
  export interface DockSpringConfig {
      /**
       * iOS `response` — pass `DOCK_SPRING.response` (the byte-fenced dock clock,
-@@ -74,10 +98,15 @@ export interface DockSpring {
+@@ -74,16 +102,39 @@ export interface DockSpring {
  export function useDockSpring(config: DockSpringConfig): DockSpring {
      // The single live morph driver for this handle. `null` when parked.
      let spring: SpringProgress | null = null;
++    // The handle's one frame request, and the live episode's step it runs.
 +    let frame = 0;
-+    // The time of the live episode's last tick: the moment its value and velocity hold.
-+    let lastTick = 0;
++    let step: ((now: number) => void) | null = null;
++    // The live episode's clock: the moment its value and velocity hold, and whether that
++    // moment is a frame's (then the time from it to the next frame is the page's interval).
++    let last = 0;
++    let sinceFrame = false;
  
      const isLive = (): boolean => spring !== null && !spring.settled;
  
-     function dispose(): void {
-+        if (frame) cancelAnimationFrame(frame);
+-    function dispose(): void {
++    const onAnimationFrame = (now: number): void => {
 +        frame = 0;
++        step?.(now);
++    };
++    const requestFrame = (): void => {
++        if (!frame) frame = requestAnimationFrame(onAnimationFrame);
++    };
++
++    /** End the live episode, keeping the frame request for the episode that replaces it. */
++    function stop(): void {
++        step = null;
          if (spring) {
              spring.dispose();
              spring = null;
-@@ -91,6 +120,9 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
+         }
+     }
+ 
++    function dispose(): void {
++        if (frame) cancelAnimationFrame(frame);
++        frame = 0;
++        stop();
++    }
++
+     function playTo(from: number, to: number, options: DockSpringPlayOptions): void {
+         // The interruptible re-base — a re-toggle mid-flight seeds the fresh
+         // spring with the prior spring's live velocity so the trajectory stays
+@@ -91,7 +142,13 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
          const inheritedVelocity = isLive()
              ? spring!.velocity * (options.inheritVelocityScale ?? 1)
              : 0;
-+        // A re-based episode carries the state of the live one's last tick, so its clock
-+        // runs from that tick; a fresh one sets out now.
-+        const setOut = isLive() && lastTick > 0 ? lastTick : performance.now();
-         dispose();
+-        dispose();
++        // A re-based episode carries the live one's state, so its clock runs on from the
++        // moment that state holds; a fresh one sets out now.
++        if (!isLive()) {
++            last = performance.now();
++            sinceFrame = false;
++        }
++        stop();
          const active = new SpringProgress({
              // co-scale the DOCK response by the global `--motion-tempo`
-@@ -105,15 +137,41 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
+             // axis so the JS morph shares one clock with the CSS `--spring-dock-
+@@ -105,15 +162,39 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
          spring = active;
          active.reset(from, inheritedVelocity);
          active.target = to;
@@ -833,17 +1026,15 @@ index 5f0b447..6bee9c9 100644
 +
 +        // The first frame covers the time since the spring set out; a frame whose time
 +        // precedes that (one begun while the arming task still ran) paints the start.
-+        let last = setOut;
-+        lastTick = 0;
-+        const step = (now: number) => {
-+            frame = 0;
++        step = (now: number) => {
 +            if (spring !== active) return;
-+            active.tickDt(Math.min(Math.max(now - last, 0), FRAME_MS));
-+            last = Math.max(now, last);
-+            lastTick = last;
-+            if (emit()) frame = requestAnimationFrame(step);
++            const at = Math.max(now, last);
++            active.tickDt(frameStep(at, last, sinceFrame));
++            sinceFrame = now >= last;
++            last = at;
++            if (emit()) requestFrame();
 +        };
-+        frame = requestAnimationFrame(step);
++        requestFrame();
      }
  
      function retarget(to: number): void {
@@ -937,6 +1128,35 @@ index 60f6979..33587ed 100644
      }
  
      /* PRM — the opacity crossfade snaps (the spring's `respectReducedMotion` jumps
+diff --git a/src/components/dock/styles/cta-seat.css b/src/components/dock/styles/cta-seat.css
+index 1b2e5e2..89de359 100644
+--- a/src/components/dock/styles/cta-seat.css
++++ b/src/components/dock/styles/cta-seat.css
+@@ -58,11 +58,11 @@
+         opacity: var(--cta-seat-ghost-opacity, 0.35);
+ 
+         /* The FLIP reveal register — a PLAIN opacity transition on --ease-out
+-           (no-overshoot). Its default duration tracks the anchored-entrance row's own
+-           settle so the reveal reads as the same family as the morph that lands the
+-           CTA. */
++           (no-overshoot). Its default duration is the anchored-entrance row's seen settle,
++           `--duration-fast` scaled by `--motion-tempo`, so the reveal reads as the same
++           family as the morph that lands the CTA. */
+         transition: opacity
+-            var(--cta-seat-reveal-duration, var(--spring-present-duration))
++            var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))
+             var(--ease-out);
+     }
+ 
+@@ -72,7 +72,7 @@
+     [data-cta-pending] > * {
+         opacity: var(--cta-seat-ghost-opacity, 0.35);
+         transition: opacity
+-            var(--cta-seat-reveal-duration, var(--spring-present-duration))
++            var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))
+             var(--ease-out);
+     }
+ 
 diff --git a/src/components/dock/styles/density.css b/src/components/dock/styles/density.css
 index 9c00f8e..e1e26fc 100644
 --- a/src/components/dock/styles/density.css
@@ -1404,7 +1624,7 @@ index 0d41a11..dd8adde 100644
      }
      /* Floor the collapsed glyph at the 16px-min the switcher glyph
 diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
-index 37e587a..c7fb5cc 100644
+index 37e587a..deeddd2 100644
 --- a/src/components/dock/styles/run.css
 +++ b/src/components/dock/styles/run.css
 @@ -193,6 +193,8 @@
@@ -1416,8 +1636,8 @@ index 37e587a..c7fb5cc 100644
          margin-block: max(
              0px,
              var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)
-@@ -439,6 +441,19 @@
-         margin-inline-start: calc(-1 * var(--dock-run-gap));
+@@ -404,6 +406,19 @@
+         --dock-run-yield: 1;
      }
  
 +    /* A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT, on a horizontal dock. Its yielded
@@ -1433,9 +1653,9 @@ index 37e587a..c7fb5cc 100644
 +        overflow: visible;
 +    }
 +
-     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
-        a seat that grows is a seat that is no longer an integer number of pitches, and
-        the lattice dies quietly the moment one does. `start` alignment is what the
+     /* THE VERTICAL RESERVE YIELDS AS PADDING (above: a rotated spacer box follows the
+        port a morph moves). The run's border box is fixed by its margins, not its
+        padding, so shrinking the padding leaves the port where it is. Under
 @@ -582,7 +597,11 @@
         z-index −1 seats it in the dock's stacking context after the glass plate (which
         comes first in the tree) and under every seat's content. The seat it marks paints
@@ -1549,8 +1769,61 @@ index 1ddfa80..77ccad6 100644
          /* The big-dock card-shell radius (default --radius-dock-card =
             --radius-3xl). ~~`--dock-tile-min` is the grid tile minimum (auto-fill
             track floor)~~ — [2026-08-12 · BK #47 W1 SURFACE] struck with the `layout`
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 3bbd0cd..2e7b23e 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -14,7 +14,7 @@
+          * and a blurred ancestor is fatal to a live stage inside the panel. */
+         background-color: var(--overlay-scrim);
+         backdrop-filter: none;
+-        transition: background-color var(--spring-dock-duration) var(--ease-out);
++        transition: background-color calc(0.21s * var(--motion-tempo)) var(--ease-out);
+         @starting-style {
+             background-color: transparent;
+         }
+@@ -55,7 +55,7 @@
+         scale: 1;
+         transition:
+             scale var(--spring-dock-duration) var(--spring-dock),
+-            opacity var(--spring-dock-duration) var(--ease-out);
++            opacity calc(0.21s * var(--motion-tempo)) var(--ease-out);
+         @starting-style {
+             opacity: 0;
+             scale: 0.78;
+diff --git a/src/components/handmark/HandMark.vue b/src/components/handmark/HandMark.vue
+index 0d2ea67..5106367 100644
+--- a/src/components/handmark/HandMark.vue
++++ b/src/components/handmark/HandMark.vue
+@@ -247,7 +247,7 @@ function measure(): void {
+     // display's own beat, not a minted millisecond. `FRAME_MS` is the shared token and
+     // 4 is this family's rank — the same grammar the timeline reads, so the library
+     // owns one lead/lag idea rather than two coincidentally-similar numbers. Within the
+-    // mark, line `i` waits `i` draws of the `present` clock (the style block).
++    // mark, line `i` waits `i` times the `present` spring's seen settle (the style block).
+     lead.value = Math.round(line * 4 * FRAME_MS * 100) / 100;
+     const next: Mark[] = [];
+     for (const r of rects) {
+@@ -669,13 +669,14 @@ defineExpose({ play });
+        reduced motion and in print, every mark stands at its final state from frame 0,
+        with nothing to undo. */
+     @media screen and (prefers-reduced-motion: no-preference) {
+-        /* Each line opens on the same `present` clock, line `i` after the `i` before it,
+-           the whole mark after its line rank's lead. The window and the frame share the
++        /* Each line opens on the same `present` spring, line `i` `--duration-fast` (the
++           spring's seen settle, scaled by `--motion-tempo`) after the `i` before it, the
++           whole mark after its line rank's lead. The window and the frame share the
+            clock, so their two transforms cancel at every frame. */
+         .hm[data-ink="draw"] :is(.hm-reveal, .hm-mark, .hm-guide) {
+             animation-duration: var(--spring-present-duration);
+             animation-timing-function: var(--spring-present);
+-            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
++            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--duration-fast) * var(--motion-tempo));
+             animation-fill-mode: both;
+         }
+         .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-reveal {
 diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
-index 399aa41..ea4c2b8 100644
+index 399aa41..269e823 100644
 --- a/src/components/popover/PopoverContent.vue
 +++ b/src/components/popover/PopoverContent.vue
 @@ -91,8 +91,7 @@ const placementProps = computed(() => ({
@@ -1563,12 +1836,10 @@ index 399aa41..ea4c2b8 100644
      avoidCollisions: true,
      collisionPadding: 16,
  }));
-@@ -156,9 +155,22 @@ const a11yAttrs = computed(() => ({
- const popoverRoot = injectPopoverRootContext(null);
- useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
+@@ -167,6 +166,18 @@ const leave = useLeaveFinished({
+     emit: () => emit("leaveFinished"),
+ });
  
-+const hoverRoot = injectHoverCardRootContext(null);
-+
 +/* THE CONTENT PLACES AGAINST ITS OWN TRIGGER. reka's trigger registers itself as the
 +   anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
 +   a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
@@ -1581,12 +1852,38 @@ index 399aa41..ea4c2b8 100644
 +    return popoverRoot.triggerElement.value ?? undefined;
 +});
 +
- /* Once the exit has finished, the panel says so (`_shared/overlay/leave-finished.ts`);
-    on the hover arm it is a hover card. */
--const hoverRoot = injectHoverCardRootContext(null);
- const leave = useLeaveFinished({
-     kind: () => (usesHoverRoot.value ? "hover-card" : "popover"),
-     open: () =>
+ const dock = useDockParticipation();
+ const contentAttrs = computed(() =>
+     overlayContentAttrs({
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index b9d95f7..4f7bc9b 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -309,13 +309,13 @@
+    release window on the element the register releases on, and an unlayered rule
+    outranks the register's own `transition: --glass-veil-rung`. A shorthand that
+    omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
+-   fading. The clock is READ from the register, never re-typed.
++   fading. The clock is the register's (grasp.css): 0.21 s on `--ease-standard`.
+    `background` is deliberately NOT in this list: the fill's background is a function
+    of that same rung, so transitioning both would chase one change down two clocks. */
+ .glass-slider:not(:active):not([data-held]) .slider-range {
+     transition:
+         transform var(--duration-normal) var(--ease-cartoon-punch),
+-        --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
++        --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
+         box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
+@@ -521,7 +521,7 @@
+     transform-origin: 50% 100%;
+     transition:
+         scale var(--spring-present-duration) var(--spring-present),
+-        opacity var(--spring-present-duration) var(--ease-standard);
++        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
+     opacity: 0;
+     overflow: hidden;
+     border-radius: var(--radius-pill);
 diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
 index d078e9f..59ab18e 100644
 --- a/src/components/tooltip/TooltipContent.vue
@@ -1667,11 +1964,87 @@ index 756e97f..3b6256d 100644
              proxy.deactivate();
          }
      }
+diff --git a/src/composables/motion/core/framePace.ts b/src/composables/motion/core/framePace.ts
+new file mode 100644
+index 0000000..7a1670f
+--- /dev/null
++++ b/src/composables/motion/core/framePace.ts
+@@ -0,0 +1,70 @@
++// THE PAGE'S OWN FRAME, for the clocks glass ticks itself (the dock's springs, the exit
++// clock).
++//
++// A clock that advances by the whole time between two frames covers a long frame in one
++// step, so its motion skips that stretch. One capped at a 60 Hz frame runs slower than the
++// wall clock for the whole motion on a page that paints steadily at 30 or 45 Hz. Here each
++// frame advances a clock by at most the page's own frame: the second longest of the last
++// six frame intervals, held to twice the shortest of them, and never less than a 60 Hz
++// frame. One long or dropped frame among them is not the page's frame, so a lone long
++// frame is held to the page's frame and delays the motion by what it overran. A page that
++// paints steadily slower keeps the wall clock, and so does one whose frames alternate
++// between two lengths, as a 45 Hz page's do on a 60 or 120 Hz screen (17 and 25 ms, or 17
++// and 33).
++// The intervals are the page's, not one motion's: every clock that reads them sees the same
++// frames, so a motion that starts while another runs, or just after one, starts at the
++// page's rate. They are noted only while these clocks run, so a quarter second with no
++// frame noted leaves them saying nothing of the page as it paints now (a slow stretch may
++// have ended), and they are dropped. Until two intervals are noted again, a frame advances
++// a clock by at most a 60 Hz frame, so a page that still paints slowly waits two frames for
++// its own pace.
++
++import { FRAME_MS } from "./constants";
++
++/** How long the noted intervals stay the page's with no frame noted, in ms. */
++const STALE_MS = 250;
++/** How many of the page's last intervals are read. */
++const WINDOW = 6;
++
++// The page's last intervals, oldest first, since they were last dropped.
++const recent: number[] = [];
++let notedAt = Number.NaN;
++let capAt = Number.NaN;
++let cap = FRAME_MS;
++
++/** The most the frame at `now` may advance a clock by, in ms, read from the intervals
++ *  before that frame. Several clocks tick in one frame; they read one cap. */
++function frameCap(now: number): number {
++    if (now !== capAt) {
++        capAt = now;
++        if (!(now - notedAt <= STALE_MS)) recent.length = 0;
++        const longest = [...recent].sort((a, b) => b - a);
++        cap =
++            longest.length < 2
++                ? FRAME_MS
++                : Math.max(FRAME_MS, Math.min(longest[1]!, 2 * longest.at(-1)!));
++    }
++    return cap;
++}
++
++/** Notes `interval`, the time between the frame at `now` and the one before it. Several
++ *  clocks tick in one frame; the frame is noted once, after its cap is read. A gap longer
++ *  than the intervals are kept across is not a frame of the page's. */
++function noteFrame(now: number, interval: number): void {
++    if (now === notedAt || !(interval > 0)) return;
++    frameCap(now);
++    notedAt = now;
++    if (interval > STALE_MS) return;
++    recent.push(interval);
++    if (recent.length > WINDOW) recent.shift();
++}
++
++/** How far the frame at `now` advances a clock whose last time is `last`: the time between
++ *  them, capped. `sinceFrame` says `last` was the clock's previous frame (not the moment it
++ *  set out), so that time is a frame interval of the page, and it is noted. */
++export function frameStep(now: number, last: number, sinceFrame: boolean): number {
++    const elapsed = Math.max(0, now - last);
++    const most = frameCap(now);
++    if (sinceFrame) noteFrame(now, elapsed);
++    return Math.min(elapsed, most);
++}
 diff --git a/src/composables/motion/reveal/entranceRegister.ts b/src/composables/motion/reveal/entranceRegister.ts
-index b12d7ea..29ff973 100644
+index b12d7ea..f0eea7d 100644
 --- a/src/composables/motion/reveal/entranceRegister.ts
 +++ b/src/composables/motion/reveal/entranceRegister.ts
-@@ -28,14 +28,14 @@ export type VizEntrance = keyof typeof VIZ_ENTRANCE;
+@@ -28,11 +28,12 @@ export type VizEntrance = keyof typeof VIZ_ENTRANCE;
  export const STAGGER_DEFAULT_MS = 80;
  
  /**
@@ -1680,30 +2053,53 @@ index b12d7ea..29ff973 100644
 - * as the `--spring-<row>-settle` tokens are. This module ships on the engine-free
 - * `/motion-core` surface, so it solves the response itself; a test holds it to the
 - * engine's settle for every row.
-+ * The clock of a row, in ms, from the closed-form step response of the row's
-+ * (response, ζ) pair (ωₙ = 2π / response): the time it takes to come within 0.1 %,
-+ * stretched by 49/48 and rounded up to 10 ms, as the `--spring-<row>-settle` tokens
-+ * are. This module ships on the engine-free `/motion-core` surface, so it solves the
-+ * response itself; a test holds it to the engine's clock for every row.
++ * The seen settle of a row, in ms, from the closed-form step response of the row's
++ * (response, ζ) pair (ωₙ = 2π / response) over the row's own band, rounded to 10 ms:
++ * the time the job is seen to take. A cascade's cap is a delay, so it reads this and
++ * not the `--spring-<row>-settle` token, which is the curve's horizon (the spring
++ * within 0.1 %). This module ships on the engine-free `/motion-core` surface, so it
++ * solves the response itself; a test holds it to the engine's band settle.
   */
  function settleMs(name: SpringPresetName): number {
--    const { response, dampingFraction: z, settleBand } = springPreset(name);
-+    const { response, dampingFraction: z } = springPreset(name);
-     const w = (2 * Math.PI) / response;
-     const step = (t: number): number => {
-         if (z < 1) {
-@@ -49,9 +49,9 @@ function settleMs(name: SpringPresetName): number {
-     };
-     let last = 0;
-     for (let t = 0.0005; t < 5; t += 0.0005) {
--        if (Math.abs(1 - step(t)) >= settleBand) last = t;
-+        if (Math.abs(1 - step(t)) >= 0.001) last = t;
-     }
--    return Math.round(last * 100) * 10;
-+    return Math.ceil(((last * 49) / 48) * 100 - 1e-9) * 10;
- }
+     const { response, dampingFraction: z, settleBand } = springPreset(name);
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index 8597cbe..2b86aac 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -4,6 +4,7 @@
+ // the entrance's fade as well as the exit. The spring mount kernel and the sheet's detent
+ // engine both run on it.
  
- let panelSettleMs: number | null = null;
++import { frameStep } from "../core/framePace";
+ import type { SpringPresetName } from "./springPresets";
+ 
+ export interface ExitClock {
+@@ -65,11 +66,22 @@ export function runExitClock(
+     done: () => void,
+ ): () => void {
+     let id = 0;
+-    let last: number | null = null;
++    // Each frame advances the run by at most the page's own frame (`motion/core/framePace.ts`),
++    // which is a 60 Hz frame unless the page paints steadily slower. The first frame covers
++    // the time since the call, held to that, so on a page whose pace the clocks know a run
++    // ends within its length and one frame of the call; after a rest, the page's pace is
++    // read again from the run's own frames.
++    // [2026-11-28 · 11.1.2] ~~`Math.min(now - last, 1000 / 60)`, from a first frame of 0~~:
++    // on a page painting every 80 ms a Dialog's 0.18 s exit left the page about 870 ms
++    // after its close.
++    let last = performance.now();
++    let sinceFrame = false;
+     let elapsed = 0;
+     const step = (now: number) => {
+-        if (last !== null) elapsed += Math.min(now - last, 1000 / 60);
+-        last = now;
++        const at = Math.max(now, last);
++        elapsed += frameStep(at, last, sinceFrame);
++        sinceFrame = now >= last;
++        last = at;
+         const k = Math.min(1, elapsed / clock.ms);
+         frame(clock.ease(k));
+         if (k < 1) {
 diff --git a/src/composables/motion/spring/springPresets.ts b/src/composables/motion/spring/springPresets.ts
 index 4752d97..0841a68 100644
 --- a/src/composables/motion/spring/springPresets.ts
@@ -1823,8 +2219,217 @@ index 8dde8cf..ec4d2e2 100644
  }
  
  /** Project one spring through the exact horizon and density used by CSS tokens. */
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index 3ddecf8..c8a63e4 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -27,6 +27,11 @@
+ // popup and sooner than they arrived. A reopen during the exit hands the position back
+ // to the spring, which turns from where the surface is. Where the stylesheet resolves no
+ // exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
++//
++// THE EXIT RUNS AT THE PAGE'S OWN FRAME: the exit clock advances each frame by at most the
++// page's frame (`motion/core/framePace.ts`). The entrance's spring runs on keyframes.js's
++// own loop, which that cap does not reach, so the entrance neither reads the page's frame
++// nor notes its own frames into it.
+ 
+ import {
+     computed,
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index c019187..632e3a3 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -308,9 +308,11 @@
+                (scroll-tokens.css). There is no independent celebration clock:
+                the native dialog/popover enter matches the reka Dialog enter. The blur
+                decongest keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
+-               register spring (SPATIAL). Hover-triggered Popover inherits the folded recipe. */
++               register spring (SPATIAL); being a bezier, it runs 0.45 s (the `panel` row's seen
++               settle, scaled by `--motion-tempo`), not the spring curve's horizon.
++               Hover-triggered Popover inherits the folded recipe. */
+             transition-duration: var(--enter-overlay-clock),
+-                var(--enter-overlay-clock), var(--enter-overlay-clock),
++                var(--enter-overlay-clock), calc(var(--duration-slow) * var(--motion-tempo)),
+                 var(--enter-overlay-clock), var(--enter-overlay-clock);
+             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
+                 var(--ease-out), linear, linear;
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index a942251..4a9f75a 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -354,7 +354,7 @@
+         scale: 0.6;
+         opacity: 0;
+         transition:
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial),
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial),
+             opacity var(--duration-fast) var(--ease-standard);
+     }
+ 
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 4a8a14a..4a2d761 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -186,10 +186,10 @@
+        √(1 + 1.625²)/1.625 = 1.174× the grasp radius and decaying monotonically to the
+        rung — under the 1.25× bound at every rung, by the arithmetic above.
+ 
+-       The clock is the EFFECTS register's own: `--ease-standard` over the dock
+-       spring's settle. (The prototype measured 177.9ms; that is recorded as what it
+-       used, not as a requirement — a raw literal here would mint a clock beside the
+-       register table.) The ink lerps across the same envelope and lands on
++       The clock is the EFFECTS register's own: `--ease-standard` over 0.21 s, the dock
++       spring's seen settle, scaled by `--motion-tempo`. A bezier does not read a
++       spring's clock: that clock is the spring curve's horizon, which runs until the
++       spring is within 0.1 %, and a fade on it would last twice as long. The ink lerps across the same envelope and lands on
+        `--glass-veil-rest` — the SAME value the plate resolves once the carriers
+        unmount, so the unmount is value-identical and there is no step at the end. */
+     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+@@ -199,11 +199,11 @@
+     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+         > .glass-grasp-carrier[data-grasp="grasp"] {
+         opacity: 0;
+-        transition: opacity var(--spring-dock-duration) var(--ease-standard);
++        transition: opacity calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+     }
+     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         --glass-veil-rung: var(--glass-veil-rest);
+-        transition: --glass-veil-rung var(--spring-dock-duration) var(--ease-standard);
++        transition: --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+     }
+ 
+     /* NO `prefers-reduced-motion` arm, and the omission is the ruling. The release is
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index d6069be..5cca8ed 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -51,10 +51,12 @@
+            1 1. A consumer driving useLiquidFlex writes --lq-stretch-x/-y live. */
+         --lq-stretch-x: 1.06;
+         --lq-stretch-y: 0.945;
+-        /* The register's OWN clock — the 1/φ overlap stagger keys off THIS so the
+-           "launch beat N+1 as beat N hits 62%" holds on the CEL register's clock too
+-           rather than being hardcoded to any one duration token. */
+-        --lq-enter-duration: var(--spring-present-duration);
++        /* The register's beat: the `present` spring's seen settle, scaled by
++           `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
++           that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
++           N hits 62%" holds on each of them. The base spring reads its own clock (below),
++           which is the curve's horizon and runs until the spring is within 0.1 %. */
++        --lq-enter-duration: calc(var(--duration-fast) * var(--motion-tempo));
+     }
+ 
+     /* ── Base register (the graceful floor, on the anchored-entrance spring) ──
+@@ -63,11 +65,11 @@
+        longhand (the rise) — NO `transform:` shorthand. */
+     @media (prefers-reduced-motion: no-preference) {
+         .liquid-enter {
+-            animation: gl-liquid-enter var(--lq-enter-duration) var(--spring-present)
++            animation: gl-liquid-enter var(--spring-present-duration) var(--spring-present)
+                 both;
+-            /* The 1/φ overlap — the per-beat delay is the spring settle × 1/φ ≈ 0.618,
+-               so beat N+1 launches as beat N reaches ~62% (Disney follow-through /
+-               overlap; the golden proportion). Keyed off THIS register's own clock. */
++            /* The 1/φ overlap — the per-beat delay is the beat × 1/φ ≈ 0.618, so beat
++               N+1 launches as beat N reaches ~62% (Disney follow-through / overlap; the
++               golden proportion). Keyed off THIS register's beat. */
+             animation-delay: calc(
+                 var(
+                     --lq-enter-step,
+@@ -80,6 +82,7 @@
+         /* Display type arrives with gravity and no bounce because a heading must not
+            overshoot. The fade and decongest channels still ride the recipe. */
+         .liquid-enter.is-display {
++            animation-duration: var(--lq-enter-duration);
+             animation-timing-function: var(--ease-out);
+         }
+ 
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index b539c15..b081f90 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -51,8 +51,12 @@
+            the full settle clock. */
+         --reveal-spring: var(--enter-overlay-spring);
+         --reveal-clock: var(--enter-overlay-clock);
+-        /* The fade's curve on the way in. */
++        /* The fade's curve on the way in, and its clock: the register row's seen settle
++           (the overlay's `panel` row, 0.45 s, scaled by `--motion-tempo`). The fade and
++           the blur are beziers, so they do not read the spring's clock, which is that
++           spring curve's horizon and runs until it is within 0.1 %. */
+         --reveal-fade: var(--ease-out);
++        --reveal-fade-clock: calc(var(--duration-slow) * var(--motion-tempo));
+         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a
+            legible band by the generator's clamp), derived from the entering row's own
+            settle, on `--exit-curve`. It owns a token instead of retuning
+@@ -87,7 +91,7 @@
+            clobber the resting glass-floating plate blur). */
+         transition-property: scale, translate, opacity, filter, display, overlay;
+         transition-duration: var(--reveal-clock), var(--reveal-clock),
+-            var(--reveal-clock), var(--reveal-clock),
++            var(--reveal-fade-clock), var(--reveal-fade-clock),
+             var(--reveal-clock), var(--reveal-clock);
+         transition-timing-function: var(--reveal-spring), var(--reveal-spring),
+             var(--reveal-fade), var(--ease-out), linear, linear;
+@@ -117,6 +121,7 @@
+     .glass-reveal[data-reveal="menu"] {
+         --reveal-spring: var(--enter-menu-spring);
+         --reveal-clock: var(--enter-menu-clock);
++        --reveal-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
+         /* The exit reader of the row this register ENTERS on: the menu's clip grows on
+            the `bloom` row (the menu rules below), so it recedes on bloom's exit. */
+         --reveal-exit-clock: var(--spring-bloom-exit-duration);
+@@ -130,6 +135,7 @@
+     .glass-reveal[data-reveal="tooltip"] {
+         --reveal-spring: var(--enter-tooltip-spring);
+         --reveal-clock: var(--enter-tooltip-clock);
++        --reveal-fade-clock: var(--enter-tooltip-clock);
+         /* The hint enters on a BEZIER, so it owns no row of its own to derive from;
+            it borrows the anchored-entrance row's exit reader, which is the shortest
+            the table ships and stays inside the hint's own arrival. */
+diff --git a/src/styles/glass/viz-enter.css b/src/styles/glass/viz-enter.css
+index 04747c8..7097f40 100644
+--- a/src/styles/glass/viz-enter.css
++++ b/src/styles/glass/viz-enter.css
+@@ -30,7 +30,7 @@
+     .viz-mark,
+     .viz-bar,
+     .viz-ripple {
+-        --viz-stagger: min(var(--motion-stagger-default), var(--spring-panel-duration) / var(--viz-n, 1));
++        --viz-stagger: min(var(--motion-stagger-default), var(--duration-slow) * var(--motion-tempo) / var(--viz-n, 1));
+     }
+ 
+     @media (prefers-reduced-motion: no-preference) {
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index f784870..9298877 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -105,6 +105,11 @@
+     --route-world-spring: var(--spring-world);
+     --route-world-clock: var(--spring-world-duration);
+     --route-world-exit-clock: var(--spring-world-exit-duration);
++    /* The root pair's ALPHA is linear, so it is not its row's spring and does not read that
++       spring's clock: it keeps the length the clock had before each clock ran to its
++       curve's 0.1 % horizon, the cut 0.20 s and the world 0.57 s. */
++    --route-route-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
++    --route-world-fade-clock: calc(0.57s * var(--motion-tempo));
+ 
+     /* ── The route grammar's measured constants ──
+        Four figures, from EXEMPLARS-CODEX I4/I4b. Each is carried at exactly TWO sites in
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index fdb97d9..0197a12 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -270,6 +270,7 @@
+        their `--ease-standard` bezier either way (the motion-canon P1 split). */
+     .motion-calm {
+         --transition-liquid-spatial: var(--ease-standard);
++        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
+     }
+ }
+ 
 diff --git a/src/styles/tokens/scheme-spring.css b/src/styles/tokens/scheme-spring.css
-index 1f65518..fb980b1 100644
+index 1f65518..0872d00 100644
 --- a/src/styles/tokens/scheme-spring.css
 +++ b/src/styles/tokens/scheme-spring.css
 @@ -20,32 +20,41 @@
@@ -1909,7 +2514,7 @@ index 1f65518..fb980b1 100644
         emitted under the INTERNAL token `--spring-<name>-settle`; the PUBLIC name
         `--spring-<name>-duration` is a generated READER that co-scales it by the ONE
         global `--motion-tempo` axis (property-regs.css, initial 1.0 identity):
-@@ -79,11 +88,16 @@
+@@ -79,11 +88,17 @@
         rest). The JS spring engines read the SAME `--motion-tempo` (motionTempo.ts)
         and scale `response *= tempo`, so CSS_t90 == JS_t90 at any tempo.
  
@@ -1926,12 +2531,13 @@ index 1f65518..fb980b1 100644
 +       derive from, never a hand value. [2026-11-28 · 11.1.2] ~~"over its OWN
 +       `settleBand`"~~: over the band settle a curve ended up to 2.7 % short of 1 and
 +       stepped there. The band settle stays the time the job is seen to take; each
-+       `-exit-duration` is its ratio, written as its seconds. The numeric settle
++       `-exit-duration` is its ratio (0.6 × band ÷ horizon over `-settle`, so a page that
++       re-declares `-settle` still shortens its exits). The numeric settle
 +       supersedes the analytic underdamped-envelope approximation, which
         under-estimates near-critical ζ: the pure exponential misses the polynomial tail,
         and sampling a curve over the short analytic span leaves its penultimate stop
         visibly short of 1 — an endpoint snap.
-@@ -99,24 +113,24 @@
+@@ -99,24 +114,24 @@
         UNDER each register to its own settle without changing which spring fits which
         job: a `transition` pairs `--spring-<name>` with `--spring-<name>-duration`, and
         its EXIT pairs the same curve with `--spring-<name>-exit-duration`. */
@@ -1959,15 +2565,140 @@ index 1f65518..fb980b1 100644
 -    --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.6, 0.25s) * var(--motion-tempo));
 -    --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.6, 0.25s) * var(--motion-tempo));
 -    --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-press-exit-duration: calc(clamp(0.12s, 0.12s * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-present-exit-duration: calc(clamp(0.12s, 0.2s * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-dock-exit-duration: calc(clamp(0.12s, 0.21s * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-panel-exit-duration: calc(clamp(0.12s, 0.45s * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-bloom-exit-duration: calc(clamp(0.12s, 0.37s * 0.6, 0.25s) * var(--motion-tempo));
-+    --spring-world-exit-duration: calc(clamp(0.12s, 0.57s * 0.6, 0.25s) * var(--motion-tempo));
++    --spring-press-exit-duration: calc(clamp(0.12s, var(--spring-press-settle) * 0.2571, 0.25s) * var(--motion-tempo));
++    --spring-present-exit-duration: calc(clamp(0.12s, var(--spring-present-settle) * 0.3636, 0.25s) * var(--motion-tempo));
++    --spring-dock-exit-duration: calc(clamp(0.12s, var(--spring-dock-settle) * 0.293, 0.25s) * var(--motion-tempo));
++    --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.403, 0.25s) * var(--motion-tempo));
++    --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.3828, 0.25s) * var(--motion-tempo));
++    --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.475, 0.25s) * var(--motion-tempo));
  
      /* ── Interactive-spatial transition default ─────────────────────────────────
         Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
+@@ -138,8 +153,10 @@
+        (the spatial/effects split: a colour cross-fade on a spring reads
+        as a wobble); this token is SPATIAL-only. `.motion-calm` (scheme-motion.css) is
+        the EXPLICIT opt-out (→ var(--ease-standard)); the PRM carve re-aliases it the
+-       same way (no overshoot under reduce — the vestibular floor). */
++       same way (no overshoot under reduce — the vestibular floor). Each swaps the clock
++       with the curve: the bezier runs the press row's 0.12 s, not the spring's horizon. */
+     --transition-liquid-spatial: var(--spring-press);
++    --transition-liquid-spatial-duration: var(--spring-press-duration);
+ 
+     /* --pager-worm-max-stretch: the dot-worm velocity-swell cap,
+        read LITERALLY by the two-edge worm's `useLiquidFlex` squish (usePagerWorm.ts). The
+@@ -192,5 +209,6 @@
+ @media (prefers-reduced-motion: reduce) {
+     :root {
+         --transition-liquid-spatial: var(--ease-standard);
++        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
+     }
+ }
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index 6d13705..7932ee7 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -211,7 +211,7 @@
+                spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
+                weight is now the vocabulary, not a per-site --motion-weight opt-in;
+                was the bare `--ease-standard` bezier). `.motion-calm` opts back out. */
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+     /* G7 HOVER GUARD — "hover does not exist on a coarse pointer, or it is a bug on
+        mobile, which is first-class". On touch `:hover` latches on tap and STAYS
+@@ -235,7 +235,7 @@
+                 color var(--engage-control-engage-attack) var(--ease-standard),
+                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+-                scale var(--spring-press-duration) var(--transition-liquid-spatial);
++                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
+     }
+     /* The same inversion, for the same reason: `.interactive-item` declares its own
+@@ -326,7 +326,7 @@
+                `--spring-press`) on that row's OWN clock — the clock fence: a spring
+                replayed over a foreign span is the curve compressed. `.motion-calm`
+                opts the press out of overshoot in lockstep with the atoms above. */
+-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
++            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         transform-origin: center center;
+     }
+     .tap-squish:not([data-press-armed]):active {
+diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
+index 8d866b6..2d6275e 100644
+--- a/src/styles/utilities/btn.css
++++ b/src/styles/utilities/btn.css
+@@ -75,16 +75,16 @@
+    by substitution, never a per-caret re-declaration. Three constraints hold it:
+    the animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*`
+    writes `rotate`, which a `transition: transform` never covers — a caret timed on
+-   `transform` flips with zero frames); the clock MUST be the arrival row's OWN
+-   settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
+-   generic `--duration-*`); and the arrival is the weighty `--ease-cartoon-punch`
++   `transform` flips with zero frames); the clock is `--duration-fast` scaled by
++   `--motion-tempo`, the arrival row's seen settle (a bezier does not read a spring's
++   clock, which is that spring curve's horizon); and the arrival is the weighty `--ease-cartoon-punch`
+    (the liquid-weight "morph more on move" register — a small quick control that
+    still carries inertia). PRM:
+    `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
+    under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
+    flips its state with zero overshoot frames — the vestibular floor. */
+ @utility transition-disclosure {
+-    transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
++    transition: rotate calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-cartoon-punch);
+ }
+ 
+ /* ── The sheet slide-out animation grammar ──
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index f0e625d..5df043c 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -95,14 +95,16 @@
+        no window in front of it for a world to sit behind. */
+     html:active-view-transition-type(route)::view-transition-old(root),
+     html:active-view-transition-type(route)::view-transition-new(root) {
+-        animation-duration: var(--route-route-clock);
++        animation-duration: var(--route-route-fade-clock);
+     }
+ 
+-    /* ── The world, wherever a window travels. Its alpha rides the world clock in every
+-       class that has one, which is what puts the world's finish after the foreground's. */
++    /* ── The world, wherever a window travels. Its alpha keeps the world row's length (the
++       fade clock, `motion-registers.css`), which the foreground's settle comes inside; its
++       recede rides the world clock itself, so the world's motion finishes after the
++       foreground's. */
+     html:active-view-transition-type(zoom)::view-transition-old(root),
+     html:active-view-transition-type(zoom)::view-transition-new(root) {
+-        animation-duration: var(--route-world-clock);
++        animation-duration: var(--route-world-fade-clock);
+     }
+     html:active-view-transition-type(collapse)::view-transition-old(root),
+     html:active-view-transition-type(collapse)::view-transition-new(root) {
+@@ -116,7 +118,7 @@
+        the alpha channel stays free for the conserved fade. */
+     html:active-view-transition-type(zoom)::view-transition-old(root) {
+         animation-name: gl-vt-route-out, gl-route-recede;
+-        animation-duration: var(--route-world-clock), var(--route-world-clock);
++        animation-duration: var(--route-world-fade-clock), var(--route-world-clock);
+         animation-timing-function: linear, var(--route-world-spring);
+         animation-fill-mode: both, both;
+     }
+@@ -267,13 +269,13 @@
+        the same selector the `.gl-list-item` group uses two rules below. */
+     html:active-view-transition-type(zoom)::view-transition-old(gl-route-window):only-child {
+         animation-name: gl-vt-route-out;
+-        animation-duration: var(--route-world-clock);
++        animation-duration: var(--route-world-fade-clock);
+         animation-timing-function: linear;
+         animation-fill-mode: both;
+     }
+     html:active-view-transition-type(zoom)::view-transition-new(gl-route-window):only-child {
+         animation-name: gl-vt-route-in;
+-        animation-duration: var(--route-world-clock);
++        animation-duration: var(--route-world-fade-clock);
+         animation-timing-function: linear;
+         animation-fill-mode: both;
+     }
 diff --git a/tests-visual/release-11-0-2.spec.ts b/tests-visual/release-11-0-2.spec.ts
 index 3ecdca9..c654890 100644
 --- a/tests-visual/release-11-0-2.spec.ts
@@ -1992,6 +2723,32 @@ index 3ecdca9..c654890 100644
              const f: F = { morphing: dock.hasAttribute("data-morphing"), t: raw.startsWith("calc(1 - ") ? 1 - n : n, window: ramp, items: [] };
              for (const el of items) {
                  let o = getComputedStyle(el).visibility === "hidden" ? 0 : 1;
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index be64bfe..6ae4a60 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -289,7 +289,7 @@ describe("Button §5 STATE — three states that differ", () => {
+         expect(prm[0]).toMatch(/--glass-veil-rung:/);
+         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
+         expect(base![1]).toMatch(/transition:[\s\S]*background-color/);
+-        expect(base![1]).toMatch(/scale var\(--spring-press-duration\)/);
++        expect(base![1]).toMatch(/scale var\(--transition-liquid-spatial-duration\)/);
+     });
+ });
+ 
+diff --git a/tests/components/control-bit/binary-triad.test.ts b/tests/components/control-bit/binary-triad.test.ts
+index 903b1e5..6847684 100644
+--- a/tests/components/control-bit/binary-triad.test.ts
++++ b/tests/components/control-bit/binary-triad.test.ts
+@@ -237,7 +237,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+         expect(register).toContain("var(--fill-selected)");
+         // the spring vocabulary, not a bezier — liquid weight on the entrance
+         expect(register).toContain(
+-            "scale var(--spring-press-duration) var(--transition-liquid-spatial)",
++            "scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+         );
+ 
+         for (const path of SHELL_SFCS) expect(markup(path)).not.toContain("v-if=\"state\"");
 diff --git a/tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts b/tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts
 index fdd236a..bd720ae 100644
 --- a/tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts
@@ -2343,24 +3100,34 @@ index 6e51593..d4f4708 100644
      it("reads the expanded endpoint with the expanded posture's chrome while collapsed", () => {
 diff --git a/tests/components/custom/dock/useDockSpring.frame-cap.test.ts b/tests/components/custom/dock/useDockSpring.frame-cap.test.ts
 new file mode 100644
-index 0000000..6ee3b20
+index 0000000..2fe5514
 --- /dev/null
 +++ b/tests/components/custom/dock/useDockSpring.frame-cap.test.ts
-@@ -0,0 +1,115 @@
-+// The dock's spring covers at most one 60 Hz frame of its motion per animation frame,
-+// so a long frame slows a morph rather than skipping a stretch of it, and a reversal's
-+// clock runs on from the last frame the reversed spring painted. On keyframes.js's
-+// own loop a frame covered the whole time since the last one: under a 4x CPU throttle
-+// the second frame of a close came 24 to 92 ms after the first, and the leaving face
-+// went from 0.91 to 0 in that one frame.
+@@ -0,0 +1,330 @@
++// The dock's spring and the exit clock advance each frame by at most the page's own frame:
++// the second longest of the last six frame intervals, held to twice the shortest of them,
++// and never less than a 60 Hz frame, with a 60 Hz frame until two intervals are seen. The
++// intervals are dropped after a quarter second with none noted. So a lone long frame slows
++// a motion rather than skipping a stretch of it, a dropped frame before it does not raise
++// what it may cover, a slow stretch that has ended hands nothing on, a page that paints
++// steadily at 30 Hz, or alternates 17 and 25 ms frames, runs the motion at its own speed,
++// and a reversal's clock runs on from the last frame the reversed spring painted, in the
++// frame it was asked for.
++// On keyframes.js's own loop a frame covered the whole time since the last one: under a
++// 4x CPU throttle the second frame of a close came 24 to 92 ms after the first, and the
++// leaving face went from 0.91 to 0 in that one frame. Capped at a 60 Hz frame, a dock
++// motion on a page painting at 30 Hz took twice its time.
 +
 +import { SpringProgress } from "@mkbabb/keyframes.js";
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +
 +import { DOCK_SPRING } from "@glass/components/dock/constants";
-+import { useDockSpring } from "@glass/components/dock/composables/useDockSpring";
++import type { useDockSpring as UseDockSpring } from "@glass/components/dock/composables/useDockSpring";
++import type { runExitClock as RunExitClock } from "@glass/composables/motion/spring/exitClock";
 +
 +let queue: FrameRequestCallback[] = [];
++let useDockSpring: typeof UseDockSpring;
++let runExitClock: typeof RunExitClock;
 +
 +/** Run every pending animation-frame callback with the frame's timestamp. */
 +function frameAt(now: number): void {
@@ -2369,23 +3136,35 @@ index 0000000..6ee3b20
 +    for (const callback of due) callback(now);
 +}
 +
-+/** The dock spring's position `ms` after it set out from 0 toward 1. */
-+function springAt(ms: number): number {
++/** The dock spring's position `ms` after it set out from `from` toward 1. */
++function springAt(ms: number, from = 0, velocity = 0): number {
 +    const reference = new SpringProgress({
 +        response: DOCK_SPRING.response,
 +        dampingFraction: DOCK_SPRING.dampingFraction,
 +    });
++    reference.reset(from, velocity);
 +    reference.target = 1;
 +    const value = reference.tickToTime(ms / 1000);
 +    reference.dispose();
 +    return value;
 +}
 +
-+beforeEach(() => {
++const now = (ms: number) => vi.spyOn(performance, "now").mockReturnValue(ms);
++
++beforeEach(async () => {
 +    queue = [];
-+    vi.spyOn(performance, "now").mockReturnValue(1000);
-+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => queue.push(callback));
-+    vi.stubGlobal("cancelAnimationFrame", () => {});
++    now(1000);
++    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
++        queue.push(callback);
++        return queue.length;
++    });
++    vi.stubGlobal("cancelAnimationFrame", () => {
++        queue = [];
++    });
++    // The page's frame intervals are module state: each case starts on a fresh page.
++    vi.resetModules();
++    ({ useDockSpring } = await import("@glass/components/dock/composables/useDockSpring"));
++    ({ runExitClock } = await import("@glass/composables/motion/spring/exitClock"));
 +});
 +
 +afterEach(() => {
@@ -2393,8 +3172,8 @@ index 0000000..6ee3b20
 +    vi.restoreAllMocks();
 +});
 +
-+describe("useDockSpring — the frame-capped clock", () => {
-+    it("covers one 60 Hz frame of the spring in a 100 ms frame", () => {
++describe("useDockSpring — the clock runs at the page's own frame", () => {
++    it("covers one 60 Hz frame of the spring in a lone 100 ms frame", () => {
 +        const spring = useDockSpring(DOCK_SPRING);
 +        const values: number[] = [];
 +        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
@@ -2414,14 +3193,126 @@ index 0000000..6ee3b20
 +
 +        frameAt(996);
 +        expect(values[0], "a frame begun before the spring set out").toBe(0);
++        spring.dispose();
 +
 +        const late = useDockSpring(DOCK_SPRING);
 +        const lateValues: number[] = [];
 +        late.playTo(0, 1, { onFrame: (value) => lateValues.push(value) });
 +        frameAt(1090);
 +        expect(lateValues[0], "a first frame 90 ms late").toBeCloseTo(springAt(1000 / 60), 6);
-+        spring.dispose();
 +        late.dispose();
++    });
++
++    it("keeps the wall clock on steady 120 Hz frames", () => {
++        const spring = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++
++        for (let i = 1; i <= 12; i++) frameAt(1000 + i * (1000 / 120));
++
++        expect(values.at(-1)).toBeCloseTo(springAt(100), 6);
++        spring.dispose();
++    });
++
++    it("runs at 30 Hz on a page that paints at 30 Hz, and a lone long frame there still waits", () => {
++        const interval = 1000 / 30;
++        // A fresh page: the first three frames are capped at a 60 Hz frame, until two 30 Hz
++        // intervals are seen.
++        const first = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        first.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        for (let i = 1; i <= 6; i++) frameAt(1000 + i * interval);
++        const covered = 3 * (1000 / 60) + 3 * interval;
++        expect(values.at(-1), "falls behind by 50 ms, then keeps the wall clock").toBeCloseTo(springAt(covered), 6);
++        first.dispose();
++
++        // The page's intervals are kept from one motion to the next: a motion that sets out
++        // 5 ms after the last runs at 30 Hz from its first frame.
++        now(1000 + 6 * interval + 5);
++        const later = useDockSpring(DOCK_SPRING);
++        const laterValues: number[] = [];
++        later.playTo(0, 1, { onFrame: (value) => laterValues.push(value) });
++        for (let i = 7; i <= 15; i++) frameAt(1000 + i * interval);
++        expect(laterValues.at(-1), "the wall clock").toBeCloseTo(springAt(9 * interval - 5), 6);
++
++        // A lone 100 ms frame on that page covers one 30 Hz frame.
++        frameAt(1000 + 15 * interval + 100);
++        expect(laterValues.at(-1)).toBeCloseTo(springAt(10 * interval - 5), 6);
++        later.dispose();
++    });
++
++    it("keeps the wall clock on a page whose frames alternate 17 and 25 ms", () => {
++        // A 45 Hz page on a 120 Hz screen: two and three refreshes in turn.
++        const intervals = [50 / 3, 25];
++        const warm = useDockSpring(DOCK_SPRING);
++        warm.playTo(0, 1, { onFrame: () => {} });
++        let t = 1000;
++        for (let i = 0; i < 4; i++) frameAt((t += intervals[i % 2]!));
++        warm.dispose();
++
++        now(t);
++        const spring = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        const start = t;
++        for (let i = 0; i < 12; i++) frameAt((t += intervals[i % 2]!));
++
++        expect(values.at(-1)).toBeCloseTo(springAt(t - start), 6);
++        // A lone 100 ms frame there covers the page's longer frame.
++        frameAt((t += 100));
++        expect(values.at(-1)).toBeCloseTo(springAt(t - 100 - start + 25), 6);
++        spring.dispose();
++    });
++
++    it("lets no dropped frame before a lone long frame raise what it covers", () => {
++        // A 60 Hz page that drops one frame, then holds a frame 100 ms.
++        const f = 1000 / 60;
++        const spring = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        let t = 1000;
++        for (const dt of [f, f, 2 * f, f, 100]) frameAt((t += dt));
++        expect(values.at(-1), "a 60 Hz frame, not the dropped frame's 33 ms").toBeCloseTo(springAt(5 * f), 6);
++        spring.dispose();
++    });
++
++    it("drops the page's intervals after a quarter second with none noted", () => {
++        // A motion on a page painting every 80 ms, then 1.6 s of rest.
++        const slow = useDockSpring(DOCK_SPRING);
++        slow.playTo(0, 1, { onFrame: () => {} });
++        for (const t of [1080, 1160, 1240, 1320, 1400]) frameAt(t);
++        slow.dispose();
++
++        // The next motion, on a 120 Hz page whose second frame is 88 ms long.
++        now(3000);
++        const spring = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        frameAt(3008);
++        frameAt(3096);
++        expect(values.at(-1), "a 60 Hz frame, not the slow stretch's 80 ms").toBeCloseTo(springAt(8 + 1000 / 60), 6);
++        spring.dispose();
++    });
++
++    it("runs a second reversal before any frame from the last frame painted", () => {
++        const spring = useDockSpring(DOCK_SPRING);
++        const values: number[] = [];
++        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        frameAt(1008);
++        frameAt(1016);
++        const at = values.at(-1)!;
++        const velocity = spring.velocity;
++
++        // Reversed at 1020, and back again at 1022, before the reversed episode's frame.
++        now(1020);
++        spring.playTo(1 - at, 1, { inheritVelocityScale: -1, onFrame: () => {} });
++        now(1022);
++        const back: number[] = [];
++        spring.playTo(at, 1, { inheritVelocityScale: -1, onFrame: (value) => back.push(value) });
++        frameAt(1024);
++
++        expect(back[0], "the first motion's own 24 ms, not 2 ms after the second call").toBeCloseTo(springAt(8, at, velocity), 6);
++        spring.dispose();
 +    });
 +
 +    it("runs a reversal's clock from the last frame the live spring painted", () => {
@@ -2434,32 +3325,113 @@ index 0000000..6ee3b20
 +        const velocity = spring.velocity;
 +
 +        // The reversal arms 6 ms after that frame; the next frame comes 8 ms after it.
-+        vi.spyOn(performance, "now").mockReturnValue(1022);
++        now(1022);
 +        const reversed: number[] = [];
 +        spring.playTo(1 - at, 1, { inheritVelocityScale: -1, onFrame: (value) => reversed.push(value) });
 +        frameAt(1024);
 +
-+        const reference = new SpringProgress({
-+            response: DOCK_SPRING.response,
-+            dampingFraction: DOCK_SPRING.dampingFraction,
-+        });
-+        reference.reset(1 - at, -velocity);
-+        reference.target = 1;
-+        const expected = reference.tickToTime(0.008);
-+        reference.dispose();
-+        expect(reversed[0], "8 ms of the new episode, not 2 and not a still frame").toBeCloseTo(expected, 6);
++        expect(reversed[0], "8 ms of the new episode, not 2 and not a still frame").toBeCloseTo(springAt(8, 1 - at, -velocity), 6);
 +        spring.dispose();
 +    });
 +
-+    it("keeps the wall clock on steady frames", () => {
++    it("moves in the frame a reversal is asked for from inside a frame callback", () => {
 +        const spring = useDockSpring(DOCK_SPRING);
 +        const values: number[] = [];
 +        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++        frameAt(1008);
++        frameAt(1016);
++        const at = values.at(-1)!;
++        const velocity = spring.velocity;
 +
-+        for (let i = 1; i <= 12; i++) frameAt(1000 + i * (1000 / 120));
++        // A page's own frame callback, queued before the spring's, reverses the dock.
++        const reversed: number[] = [];
++        queue.unshift(() => {
++            now(1024);
++            spring.playTo(1 - at, 1, { inheritVelocityScale: -1, onFrame: (value) => reversed.push(value) });
++        });
++        frameAt(1024);
 +
-+        expect(values.at(-1)).toBeCloseTo(springAt(100), 6);
++        expect(reversed.length, "the spring writes in that same frame").toBe(1);
++        expect(reversed[0]).toBeCloseTo(springAt(8, 1 - at, -velocity), 6);
 +        spring.dispose();
++    });
++});
++
++describe("runExitClock — the same cap", () => {
++    const clock = { ms: 180, ease: (k: number) => k };
++
++    it("ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read", () => {
++        // The page's intervals, as a spring that ran before the exit noted them.
++        const warm = useDockSpring(DOCK_SPRING);
++        warm.playTo(0, 1, { onFrame: () => {} });
++        for (let i = 1; i <= 4; i++) frameAt(1000 + i * 80);
++        warm.dispose();
++
++        const closeAt = 1000 + 4 * 80 + 30;
++        now(closeAt);
++        let doneAt: number | null = null;
++        let frame = 1000 + 5 * 80;
++        runExitClock(clock, () => {}, () => (doneAt = frame));
++        for (; frame <= closeAt + 600 && doneAt === null; frame += 80) frameAt(frame);
++
++        expect(doneAt, "the exit ended").not.toBeNull();
++        expect(doneAt! - closeAt).toBeGreaterThanOrEqual(clock.ms);
++        expect(doneAt! - closeAt).toBeLessThan(clock.ms + 80);
++    });
++
++    it("delays a run across a lone long frame rather than skipping it", () => {
++        const eased: number[] = [];
++        runExitClock(clock, (k) => eased.push(k), () => {});
++        frameAt(1008);
++        frameAt(1016);
++        frameAt(1116);
++        frameAt(1124);
++
++        const steps = eased.slice(1).map((k, i) => k - eased[i]!);
++        expect(Math.max(...steps), "no frame covers more than a 60 Hz frame of the run").toBeLessThanOrEqual(1000 / 60 / clock.ms + 1e-9);
++    });
++
++    it("covers the time since the call in its first frame, rather than standing still", () => {
++        const eased: number[] = [];
++        runExitClock(clock, (k) => eased.push(k), () => {});
++        frameAt(1008);
++        expect(eased[0]).toBeCloseTo(8 / clock.ms, 9);
++    });
++
++    it("hands it nothing from a slow stretch that has ended", () => {
++        const slow = useDockSpring(DOCK_SPRING);
++        slow.playTo(0, 1, { onFrame: () => {} });
++        for (const t of [1080, 1160, 1240, 1320, 1400]) frameAt(t);
++        slow.dispose();
++
++        // 1.6 s later, on a 120 Hz page: an exit whose second frame is 88 ms long.
++        now(3000);
++        const eased: number[] = [];
++        const stop = runExitClock(clock, (k) => eased.push(k), () => {});
++        frameAt(3008);
++        frameAt(3096);
++        frameAt(3104);
++        stop();
++        const steps = eased.slice(1).map((k, i) => k - eased[i]!);
++        expect(Math.max(...steps), "no frame covers more than a 60 Hz frame of the run").toBeLessThanOrEqual(1000 / 60 / clock.ms + 1e-9);
++
++        // And an exit whose close task ran 100 ms covers a 60 Hz frame in its first frame.
++        now(4000);
++        const late: number[] = [];
++        runExitClock(clock, (k) => late.push(k), () => {});
++        frameAt(4100);
++        expect(late[0]).toBeCloseTo(1000 / 60 / clock.ms, 9);
++    });
++
++    it("reads an 80 ms page's pace again over its first frames after a rest", () => {
++        // A close on a page painting every 80 ms, no clock having run for a while: two
++        // intervals are seen before a frame covers 80 ms.
++        let doneAt: number | null = null;
++        let frame = 1040;
++        runExitClock(clock, () => {}, () => (doneAt = frame));
++        for (; frame <= 1000 + 800 && doneAt === null; frame += 80) frameAt(frame);
++        expect(doneAt, "the exit ended").not.toBeNull();
++        expect(doneAt! - 1000).toBeLessThan(clock.ms + 3 * 80);
 +    });
 +});
 diff --git a/tests/components/dock/collapsed-rim-fills-pill.test.ts b/tests/components/dock/collapsed-rim-fills-pill.test.ts
@@ -2489,6 +3461,83 @@ index 1d58026..fa7897c 100644
  
          // Hover is fenced behind a real pointer; the PRM arm exists AND the live
          // arm above it does, so the reduce arm cannot pass on a dead tree.
+diff --git a/tests/components/sheet/sheet-gesture.test.ts b/tests/components/sheet/sheet-gesture.test.ts
+index e658031..13838e7 100644
+--- a/tests/components/sheet/sheet-gesture.test.ts
++++ b/tests/components/sheet/sheet-gesture.test.ts
+@@ -28,6 +28,7 @@ import { readFileSync, existsSync } from "node:fs";
+ import { join } from "node:path";
+ import { describe, expect, it } from "vitest";
+ import * as SheetSurface from "@glass/components/sheet";
++import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
+ import { springPreset } from "@glass/composables/motion/spring/springPresets";
+ 
+ type ProjectionRow = {
+@@ -122,18 +123,15 @@ describe("gate:G-SHEET-GESTURE — the release integrates the energy it was give
+         const { settleHorizon, throwDistance, springOmega } = projection();
+         expect(springOmega(0.5)).toBeCloseTo((2 * Math.PI) / 0.5, 12);
+ 
+-        // The analytic ENVELOPE horizon against the EMITTED token — the generator's own
+-        // numeric solve of the same row, reached by a different route. They are checked
+-        // for AGREEMENT, not asserted identical: the emitted solve also requires the
+-        // velocity inside the band, so the two separate where a row is critically damped.
+-        // The engine rides `dock` and `bloom`, and it is those two that must agree.
+-        const css = source("src/styles/tokens/scheme-spring.css");
++        // The analytic ENVELOPE horizon against the generator's own numeric solve of the
++        // same row over its band (the settle the token header mirrors), reached by a
++        // different route. They are checked for AGREEMENT, not asserted identical: the
++        // numeric solve also requires the velocity inside the band, so the two separate
++        // where a row is critically damped. The engine rides `dock` and `bloom`, and it
++        // is those two that must agree. (The `-settle` token is the curve's 0.1 %
++        // horizon, not the band.)
+         for (const name of ["dock", "bloom"] as const) {
+-            const emitted = new RegExp(`--spring-${name}-settle:\\s*([\\d.]+)s`).exec(
+-                css,
+-            );
+-            expect(emitted, `--spring-${name}-settle must be emitted`).not.toBeNull();
+-            const published = Number.parseFloat(emitted![1]!);
++            const published = springBandSettleSeconds(springPreset(name));
+             const analytic = settleHorizon(springPreset(name));
+             expect(Math.abs(analytic - published) / published).toBeLessThan(0.1);
+         }
+diff --git a/tests/composables/motion/entrance-register.test.ts b/tests/composables/motion/entrance-register.test.ts
+index 9940e67..f1d2edd 100644
+--- a/tests/composables/motion/entrance-register.test.ts
++++ b/tests/composables/motion/entrance-register.test.ts
+@@ -7,7 +7,7 @@ import {
+     STAGGER_DEFAULT_MS,
+     VIZ_ENTRANCE,
+ } from "@glass/composables/motion/reveal/entranceRegister";
+-import { springSettleDurationSeconds } from "@glass/composables/motion/spring/springProjection";
++import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
+ import { springPreset } from "@glass/composables/motion/spring/springPresets";
+ 
+ const css = readFileSync(
+@@ -32,20 +32,20 @@ describe("the data-viz entrance register", () => {
+         }
+     });
+ 
+-    it("spaces a cascade at the canonical stagger, capped inside one panel duration", () => {
+-        const panelMs = springSettleDurationSeconds(springPreset("panel")) * 1000;
++    it("spaces a cascade at the canonical stagger, capped inside the panel row's seen settle", () => {
++        const panelMs = springBandSettleSeconds(springPreset("panel")) * 1000;
+         expect(cascadeStaggerMs(1)).toBe(STAGGER_DEFAULT_MS);
+         expect(cascadeStaggerMs(3)).toBe(STAGGER_DEFAULT_MS);
+         for (const n of [6, 12, 40]) {
+             expect(cascadeStaggerMs(n) * n).toBeLessThanOrEqual(panelMs + 1e-9);
+         }
+-        // The engine-free solve agrees with the engine's settle for the panel row.
++        // The engine-free solve agrees with the engine's band settle for the panel row.
+         expect(cascadeStaggerMs(1000) * 1000).toBeCloseTo(panelMs, 6);
+     });
+ 
+     it("keeps the CSS stagger on the same cap", () => {
+         expect(css).toMatch(
+-            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--spring-panel-duration\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
++            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--duration-slow\)\s*\*\s*var\(--motion-tempo\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
+         );
+     });
+ });
 diff --git a/tests/composables/motion/springProjection.test.ts b/tests/composables/motion/springProjection.test.ts
 index 95d0c31..73c5fef 100644
 --- a/tests/composables/motion/springProjection.test.ts
@@ -2513,37 +3562,44 @@ index 95d0c31..73c5fef 100644
 +        }
 +    });
  });
-diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
-index 90afd0f..216d206 100644
---- a/tests/styles/dissolve.test.ts
-+++ b/tests/styles/dissolve.test.ts
-@@ -154,16 +154,15 @@ const keyframeStops = (name: string): Array<{ at: number; decls: Map<string, str
- /**
-  * The travel the recipe actually spends, in ms, DERIVED — never a remembered figure.
-  * `--vap-clock` reads `--exit-overlay-duration`, which reads `--spring-panel-exit-duration`,
-- * which is `clamp(lo, settle * factor, hi) * tempo` over the `panel` row's own settle.
-+ * which is `clamp(lo, settle * factor, hi) * tempo` over the `panel` row's band settle.
-  */
- const shippedTravelMs = (): number => {
--    const settle = SPRING_CSS.match(/--spring-panel-settle:\s*([\d.]+)s/);
-     const exit = SPRING_CSS.match(
--        /--spring-panel-exit-duration:\s*calc\(clamp\(([\d.]+)s,\s*var\(--spring-panel-settle\)\s*\*\s*([\d.]+),\s*([\d.]+)s\)/,
-+        /--spring-panel-exit-duration:\s*calc\(clamp\(([\d.]+)s,\s*([\d.]+)s\s*\*\s*([\d.]+),\s*([\d.]+)s\)/,
-     );
--    if (!settle || !exit) throw new Error("the panel row's exit clock is not derivable");
--    const [, lo, factor, hi] = exit;
--    const raw = Number.parseFloat(settle[1]) * Number.parseFloat(factor);
-+    if (!exit) throw new Error("the panel row's exit clock is not derivable");
-+    const [, lo, settle, factor, hi] = exit;
-+    const raw = Number.parseFloat(settle) * Number.parseFloat(factor);
-     const clamped = Math.min(Math.max(raw, Number.parseFloat(lo)), Number.parseFloat(hi));
-     return clamped * 1000;
- };
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index 7f001ff..0f23b5a 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -739,11 +739,13 @@ describe("grasp register — the material answers the hand", () => {
+         expect(graspRule![1]).toContain("transition");
+     });
+ 
+-    it("rides the register table's clock — no minted literal", () => {
+-        // The prototype measured 177.9ms; a raw literal here would mint a clock beside
+-        // the register table instead of reading it.
+-        expect(grasp).toContain("var(--spring-dock-duration)");
++    it("fades on the dock row's seen settle, a bezier off the spring's clock", () => {
++        // A bezier does not read a spring's clock: `--spring-dock-duration` is the dock
++        // curve's horizon (the spring within 0.1 %), twice the time the job is seen to
++        // take. The fade keeps the 0.21 s it ran before that horizon, tempo-scaled.
++        expect(graspCss).toContain("calc(0.21s * var(--motion-tempo))");
+         expect(grasp).toContain("var(--ease-standard)");
++        expect(graspCss).not.toContain("var(--spring-dock-duration)");
+         expect(graspCss).not.toMatch(/transition:[^;]*\d+ms/);
+     });
+ 
+@@ -1076,8 +1078,8 @@ describe("grasp register — the material answers the hand", () => {
+         expect(rule![1], "the scoped shorthand drops the register's ink channel").toContain(
+             "--glass-veil-rung",
+         );
+-        expect(rule![1], "the exception re-types a clock instead of reading one").toContain(
+-            "var(--spring-dock-duration)",
++        expect(rule![1], "the exception's ink rides the register's own clock").toContain(
++            "calc(0.21s * var(--motion-tempo))",
+         );
+         expect(rule![1]).toContain("var(--ease-standard)");
+         expect(rule![1], "a literal duration would mint a second clock").not.toMatch(/\d+ms/);
 diff --git a/tests/styles/route-motion.test.ts b/tests/styles/route-motion.test.ts
-index 7c9e395..45cdffd 100644
+index 7c9e395..ad654bf 100644
 --- a/tests/styles/route-motion.test.ts
 +++ b/tests/styles/route-motion.test.ts
-@@ -142,13 +142,15 @@ function settleSeconds(token: string): number {
+@@ -142,13 +142,16 @@ function settleSeconds(token: string): number {
      // as dead code.
      const literal = raw.match(/^\s*(-?[\d.]+)s\s*$/);
      if (literal) return Number(literal[1]);
@@ -2554,19 +3610,20 @@ index 7c9e395..45cdffd 100644
 -    return token.endsWith("-exit-duration")
 -        ? Math.min(0.25, Math.max(0.12, base * 0.6))
 -        : base;
-+    // An `-exit-duration` reader is a clamp over the row's band settle, written as its
-+    // seconds; a `-duration` reader is a calc over its own `-settle`. Resolve each
-+    // through the arithmetic the generator emits rather than restating a figure.
-+    const exit = raw.match(/clamp\(([\d.]+)s,\s*([\d.]+)s\s*\*\s*([\d.]+),\s*([\d.]+)s\)/);
++    // A `-duration` / `-exit-duration` reader is a calc over its own `-settle` (an exit a
++    // clamp over it, with its row's factor); resolve it through the same arithmetic the
++    // generator emits rather than restating a figure.
++    const base = settleSeconds(token.replace(/-(?:exit-)?duration$/, "-settle"));
++    const exit = raw.match(/clamp\(([\d.]+)s,\s*var\(--spring-[a-z]+-settle\)\s*\*\s*([\d.]+),\s*([\d.]+)s\)/);
 +    if (exit) {
-+        const [lo, settle, factor, hi] = exit.slice(1).map(Number);
-+        return Math.min(hi!, Math.max(lo!, settle! * factor!));
++        const [lo, factor, hi] = exit.slice(1).map(Number);
++        return Math.min(hi!, Math.max(lo!, base * factor!));
 +    }
-+    return settleSeconds(token.replace(/-duration$/, "-settle"));
++    return base;
  }
  
  const foregroundEnd = (row: RouteNavRow): number =>
-@@ -471,14 +473,15 @@ describe("the route grammar — the world outlives the foreground", () => {
+@@ -471,14 +474,15 @@ describe("the route grammar — the world outlives the foreground", () => {
          // EXEMPLARS-CODEX I4 measures 1.7-2x on Apple's clocks. Ours are table-fixed by
          // BK #26 and no row may own a second job, so the multiple is whatever the two
          // named rows produce — recorded here, never tuned to fit. `collapse` lands inside

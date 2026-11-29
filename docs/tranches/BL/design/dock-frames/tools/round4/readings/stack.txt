@@ -1,0 +1,104 @@
+stack check, 2026-11-29 04:53, on trees/r4-base (v11.1.1: src, tests, tests-visual, scripts), with the lanes' patches as they stand then (phone-scroll's cure.patch of 11-29 04:29; colour-mix's of 11-24 22:18; scrim.patch of 11-23 22:37; overflow's of 11-28 18:29); git held to each copy by GIT_CEILING_DIRECTORIES
+
+cure alone
+  cure: git apply --check clean; patch -p1 clean
+cure then colour-mix
+  cure: git apply --check clean; patch -p1 clean
+  colour-mix: git apply --check clean; patch -p1 clean
+colour-mix then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then phone-scroll
+  cure: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1: #2 succeeded at 150 (offset -1 lines).;#3 succeeded at 202 (offset 12 lines).;#1 succeeded at 57 (offset 1 line).;#2 succeeded at 90 (offset 11 lines).;
+phone-scroll then cure
+  phone-scroll: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+cure then scrim
+  cure: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+scrim then cure
+  scrim: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then overflow
+  cure: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 89 (offset 12 lines).;#1 succeeded at 370 (offset 2 lines).;#2 succeeded at 435 (offset 13 lines).;#3 succeeded at 437 (offset 2 lines).;#4 succeeded at 509 (offset 13 lines).;
+overflow then cure
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+colour-mix, scrim, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+colour-mix, phone-scroll, scrim, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 76 (offset 26 lines).;#2 succeeded at 90 (offset 26 lines).;#2 succeeded at 81 (offset 8 lines).;#1 succeeded at 255 (offset 27 lines).;
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+colour-mix, phone-scroll, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 97 (offset 6 lines).;#2 succeeded at 117 (offset 2 lines).;#3 succeeded at 145 (offset 6 lines).;#4 succeeded at 586 (offset 29 lines).;
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+phone-scroll then overflow (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 97 (offset 6 lines).;#2 succeeded at 117 (offset 2 lines).;#3 succeeded at 145 (offset 6 lines).;#4 succeeded at 586 (offset 29 lines).;
+phone-scroll then scrim (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 76 (offset 26 lines).;#2 succeeded at 90 (offset 26 lines).;#2 succeeded at 81 (offset 8 lines).;#1 succeeded at 255 (offset 27 lines).;
+
+negative control (a copy of the patch with one run.css context line changed, on a fresh copy of trees/r4-base, git held to the copy):
+  git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:404); the patch itself on the same copy: clean
+
+== the first run, 03:25, with phone-scroll's cure.patch as it stood before 04:29 ==
+cure alone
+  cure: git apply --check clean; patch -p1 clean
+cure then colour-mix
+  cure: git apply --check clean; patch -p1 clean
+  colour-mix: git apply --check clean; patch -p1 clean
+colour-mix then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then phone-scroll
+  cure: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1: #2 succeeded at 150 (offset -1 lines).;#3 succeeded at 202 (offset 12 lines).;#1 succeeded at 57 (offset 1 line).;#2 succeeded at 90 (offset 11 lines).;
+phone-scroll then cure
+  phone-scroll: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+cure then scrim
+  cure: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+scrim then cure
+  scrim: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1 clean
+cure then overflow
+  cure: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 89 (offset 12 lines).;#1 succeeded at 370 (offset 2 lines).;#2 succeeded at 435 (offset 13 lines).;#3 succeeded at 437 (offset 2 lines).;#4 succeeded at 509 (offset 13 lines).;
+overflow then cure
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+colour-mix, scrim, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  scrim: git apply --check clean; patch -p1 clean
+  overflow: git apply --check clean; patch -p1 clean
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+colour-mix, phone-scroll, scrim, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 236 (offset 8 lines).;
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 69 (offset 3 lines).;
+colour-mix, phone-scroll, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check FAILS (error: patch failed: src/components/sheet/styles.css:122;error: src/components/sheet/styles.css: patch does not apply;); patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 116 (offset 1 line).;#3 succeeded at 145 with fuzz 1 (offset 6 lines).;1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;
+phone-scroll then overflow (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  overflow: git apply --check FAILS (error: patch failed: src/components/sheet/styles.css:122;error: src/components/sheet/styles.css: patch does not apply;); patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 116 (offset 1 line).;#3 succeeded at 145 with fuzz 1 (offset 6 lines).;1 out of 4 hunks failed--saving rejects to 'src/components/sheet/styles.css.rej';
+phone-scroll then scrim (no cure)
+  phone-scroll: git apply --check clean; patch -p1 clean
+  scrim: git apply --check FAILS (error: patch failed: src/components/sheet/motion.ts:50;error: src/components/sheet/motion.ts: patch does not apply;); patch -p1: #1 succeeded at 236 (offset 8 lines).;
+
+negative control (a copy of the patch with one run.css context line changed, on a fresh copy of trees/r4-base, git held to the copy):
+  git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:404)

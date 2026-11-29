@@ -657,7 +657,7 @@ The capped clock's column is the step across that frame when the first frame has
 - **The first frame** covers the time since the spring set out, capped the same way. A frame begun before the spring set out (one begun while the arming task still ran) paints the start.
 - **A reversal.** A re-based episode carries the live one's value and velocity as of its last frame, so its clock runs on from that frame. Starting it from the arm's own time left one painted frame where the plate stood still at the turn (read before this was changed).
 - **Unchanged.** Under reduced motion the spring lands in the call, and so does one with nowhere to go, as `play` did. `retarget` re-seats the live spring as before. `data-morphing` is set and cleared where it was.
-- **Reach.** Every dock spring is made by this factory: the morph, the run's glide, the run mark and `DockCrossfade`'s face swap. On steady frames the clock is the wall clock (the unit case); the first frame now paints the start, so a morph lands about a frame later than round 1's (the re-read witness below). Glass's springs outside the dock (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene) still run on keyframes.js's loop; they are not this item's.
+- **Reach.** Every dock spring is made by this factory: the morph, the run's glide, the run mark and `DockCrossfade`'s face swap. On steady frames ~~the clock is the wall clock (the unit case)~~ at 60 Hz and faster the clock is the wall clock (the unit case is 120 Hz); below 60 Hz it ran slower for the whole motion, which round 3 cures (*R1. The clock runs at the page's own frame*); the first frame now paints the start, so a morph lands about a frame later than round 1's (the re-read witness below). Glass's springs outside the dock (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene) still run on keyframes.js's loop; they are not this item's.
 - **The bound, computed.** The clock never runs ahead of the wall clock, so between two frames 17.5 ms apart the spring covers at most 17.5 ms of its curve: at most 0.27 for the leaving face, 0.23 for the entering face and 0.15 of the plate's travel.
 
 **Witness.** `tools/round2/probe.mjs`, cells `cpu` and `long`, on the fourier repro at 1440 light, a freshly loaded page per tree. Per morph it reads the largest change in one painted frame of the strongest and the weakest run seat and of the seal ("face"), the plate's largest one-frame share of its travel, and the two faces together (the smaller of the seal and the strongest seat). The bound is the one the cure cites: no face step over 0.4 in a frame, and no plate step over a fifth of its travel in the first three frames.
@@ -891,6 +891,918 @@ The rest reads as round 1's did, in both engines: no pop; the two faces together
 - **The owner's open rulings** (M1, M2): not changed here.
 - **Deleting the round-2 trees.** Refused by this session's permission check; not retried (*Files*).
 
+## Second challenge, round 3 (2026-11-29)
+
+Built by a workflow seat (claude-opus-5-5) against the round-2 critic (`critique.md`, "Second challenge, round 2": R1, R2, N1, N2 and minors 1 to 7), the owner's rulings on round 1's M1 and M2, and two items the release train adds: the dock's end seat in a squeezed run, and the exit clocks. What rounds 1 and 2 built and read still holds except where this section says otherwise.
+
+**Trees.** Plain directories under `trees/`, each `git archive v11.1.1 -- . ':(exclude)docs'` with `node_modules` a symlink to the main checkout:
+
+- `c4-base`: v11.1.1 as published.
+- `c4-cure`: v11.1.1 with this patch. `cure-11.1.2.patch` is its `git diff` against v11.1.1 (a git index in the tree, the base committed from the archive).
+- `c4-ovf`: v11.1.1 with overflow's `cure.patch`. `c4-stack`: `c4-ovf` with this patch. `c4-ps`: v11.1.1 with phone-scroll's `cure.patch` and this patch.
+- `c4-r2`: round 2's patch, a worktree of `c4-cure`'s index, read by the unit file only.
+
+Chromium is Playwright 1.61.1's headless shell with `--use-angle=metal --enable-gpu-rasterization`; it paints at 120 Hz. WebKit is Playwright's build 2311, under `guarded --exclusive webkit`, which is not Safari. The machine's load average was 18 to 37 through the runs. No reading depends on backdrop blur.
+
+### R1. The clock runs at the page's own frame
+
+**Root** (the critic's). Round 2 held each frame of the dock's spring to one 60 Hz frame. On a page that paints slower than 60 Hz every frame is held, so the spring runs slower than the wall clock for the whole motion: at 30 Hz the plate landed in 564 to 582 ms, where v11.1.1 lands in 275 to 311 (the critic's cell). `exitClock.ts` held its frames the same way (minor 5).
+
+**The cap the critic proposed, built and read.** With each frame held to the longer of a 60 Hz frame and the shortest of the last three intervals, and the intervals kept across motions, the plate still landed in 375 ms on a page whose frame callback is busy for 20 ms, where v11.1.1 landed in 267 to 292 in the same run (`readings/probe-chromium.json`; the Chromium table's middle column, which is from that run). That page's frames come 17 and 25 ms apart in turn, about 45 Hz: Chromium paints at 120 Hz, so each frame lasts two refreshes or three. Among any three such intervals the shortest is 17 ms, so every 25 ms frame was held to 17 ms and the motion ran at about 80 % of the wall clock, motion after motion; keeping the intervals across motions did not help, since the loss was not the seed. A 45 Hz page on a 60 Hz screen alternates 17 and 33 ms frames in the same way.
+
+**Cure** (`src/composables/motion/core/framePace.ts`, new). One module holds the page's last three frame intervals, and every clock glass ticks itself reads one cap from them: a frame advances a clock by at most the longest of the three intervals before that frame, held to twice the shortest of them, and never less than a 60 Hz frame. (Round 4 reads the second longest of the last six, and drops them after a quarter second with none noted: *Second challenge, round 4*, B1.)
+
+- A lone long frame is longer than each of the three before it, so it is held to the page's frame, and the motion is delayed by what it overran.
+- A page whose frames alternate between two lengths has the longer among any three, and a steady page's longer interval is at most twice its shorter (two refreshes against one, three against two), so the page keeps the wall clock.
+- Twice the shortest bounds a frame that follows an uneven run: under the 4x throttle, where intervals run 9 to 42 ms, no frame advances a clock by more than twice the shortest of the three before it.
+- A frame's cap is read once, from the intervals before it, and its interval is noted once, whichever clock ticks first in it.
+- The intervals are the page's, kept from one motion to the next (round 4: only while one was noted in the last quarter second, B1). A fresh page seeds them at 60 Hz, so the first motion on a page that paints at 30 Hz covers two of its frames at 17 ms (33 ms behind), and every motion after runs at 30 Hz from its first frame.
+- The dock's springs (`useDockSpring.ts`) and the exit clock (`exitClock.ts`) step by it. The spring mount (`useSpringMount.ts`) runs its entrance on keyframes.js's loop, so it notes that spring's frames by the frame's own time (`document.timeline.currentTime`), and an exit that follows starts at the page's rate. (Round 4: the entrance no longer notes them, since it does not read the cap; the round-3 critic's minor 6.)
+
+**Witness.** The critic's `steady` cell at five rates (`tools/round3/probe.mjs`): the fourier repro at 1440, a frame callback busy for 10, 14, 20 or 31 ms, then no load; 3 opens by hover and 3 closes by Escape at each; the time from the first flagged frame until the plate is within 0.5 px of its end. The frames column is this patch's frame intervals, to the nearest refresh.
+
+**Chromium**
+
+| frame callback busy for | frames (this patch's morphs) | v11.1.1: the plate lands (ms) | the shortest of the last three (ms) | this patch (ms) |
+| --- | --- | --- | --- | --- |
+| 10 ms | 8 ms (52 %), 17 ms (47 %) | 257 to 277 | 283 to 292 | 282 to 300 |
+| 14 ms | 17 ms (80 %), 8 ms (12 %) | 267 to 276 | – | 292 to 316 |
+| 20 ms | 25 ms (62 %), 17 ms (36 %) | 275 to 283 | 375 to 376 | 302 to 333 |
+| 31 ms | 33 ms (80 %), 25 ms (12 %) | 283 to 308 | 324 to 334 | 325 to 341 |
+| nothing | median 8.1 to 8.4 ms | 257 to 258 | 275 to 276 | 274 to 275 |
+
+**WebKit** (with no load its frames come 17 ms apart, so the 10 ms cell is a steady 60 Hz there)
+
+| frame callback busy for | frames (this patch's morphs) | v11.1.1: the plate lands (ms) | this patch (ms) |
+| --- | --- | --- | --- |
+| 10 ms | 17 ms (94 %) | 261 to 269 | 281 to 312 |
+| 14 ms | 17 ms (77 %), 25 ms (20 %) | 264 to 279 | 287 to 301 |
+| 20 ms | 25 ms (96 %) | 272 to 292 | 303 to 316 |
+| 31 ms | 33 ms (89 %) | 280 to 310 | 307 to 320 |
+| nothing | median 16.0 to 17.0 ms | 260 to 277 | 287 to 298 |
+
+**Read.** At every rate, in both engines, this patch lands the plate 17 to 50 ms after v11.1.1. The 17 ms is the first frame: since round 2 a motion's first frame, begun before the motion was armed, paints its start, where v11.1.1 covers a fixed 16.7 ms of the spring in it (item 1's fixed first step). The end then falls on the page's next frame, up to one of its frames later. Past that the motion keeps the page's pace: at 120 Hz it lands 17 ms after v11.1.1 (274 to 275 ms against 257 to 258, Chromium), at 30 Hz 17 to 42 ms after (325 to 341 against 283 to 308), and at about 45 Hz, the rate the shortest-of-three cap lost 100 ms on, 302 to 333 ms against 275 to 283. In WebKit, whose frames come 17 ms apart with no load, it lands 281 to 320 ms against 260 to 310.
+
+The load cells keep their bound (round 2's probe, `cpu` and `long`, rerun on v11.1.1 and this patch; `readings/round2-tables-*.md`):
+
+**`cpu`, Chromium under a 4x CPU throttle**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.28 to 0.45 (1 of 6 over 0.4) | 0.06 to 0.18 | 0.11 to 0.18 | 0.69 to 0.7 | 16 to 25 | 557 to 567 |
+| v11.1.1 | close | 0.45 to 0.78 (6 of 6 over 0.4) | 0.18 to 0.31 | 0.18 to 0.31 | 0.64 to 0.7 | 25 to 41 | 557 to 574 |
+| this patch | open | 0.13 to 0.21 (0 of 6 over 0.4) | 0 to 0.01 | 0.07 to 0.12 | 0.04 to 0.09 | 9 to 27 | 290 to 310 |
+| this patch | close | 0.14 to 0.23 (0 of 6 over 0.4) | 0 to 0.01 | 0.07 to 0.13 | 0.04 to 0.09 | 18 to 41 | 308 to 334 |
+
+**`long`, an 80 ms task inside the arming task, Chromium**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.56 to 0.57 | 0.56 to 0.57 | 0.38 to 0.39 | 75 | 567 to 568 |
+| v11.1.1 | close | 0.88 (3 of 3 over 0.4) | 0.62 | 0.62 | 0.33 | 83 to 84 | 558 to 567 |
+| this patch | open | 0.14 (0 of 3 over 0.4) | 0.05 to 0.06 | 0.07 | 0.08 to 0.09 | 76 to 83 | 341 to 351 |
+| this patch | close | 0.14 to 0.15 (0 of 3 over 0.4) | 0.05 | 0.07 to 0.08 | 0.07 to 0.09 | 83 to 84 | 349 to 351 |
+
+**`long`, an 80 ms task in the morph's second frame, Chromium**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.05 | 0.57 | 0.33 | 75 to 76 | 557 to 559 |
+| v11.1.1 | close | 0.73 to 0.75 (3 of 3 over 0.4) | 0.05 to 0.06 | 0.6 to 0.61 | 0.28 to 0.29 | 82 to 84 | 557 to 567 |
+| this patch | open | 0.16 to 0.17 (0 of 3 over 0.4) | 0.01 to 0.02 | 0.09 | 0.06 to 0.09 | 74 to 82 | 340 to 350 |
+| this patch | close | 0.13 to 0.22 (0 of 3 over 0.4) | 0 | 0.07 to 0.12 | 0.06 to 0.08 | 75 to 84 | 349 to 358 |
+
+**`cpu`, WebKit as the machine was** (Playwright's WebKit has no CPU throttle)
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.33 to 0.39 (0 of 6 over 0.4) | 0.08 to 0.12 | 0.13 to 0.16 | 0.64 to 0.71 | 17 to 23 | 583 to 585 |
+| v11.1.1 | close | 0.26 to 0.33 (0 of 6 over 0.4) | 0.08 to 0.1 | 0.13 to 0.16 | 0.62 to 0.7 | 19 to 42 | 583 to 602 |
+| this patch | open | 0.24 to 0.26 (0 of 6 over 0.4) | 0.04 to 0.05 | 0.13 to 0.14 | 0 to 0.03 | 17 to 21 | 301 to 318 |
+| this patch | close | 0.23 to 0.25 (0 of 6 over 0.4) | 0.03 to 0.05 | 0.13 to 0.14 | 0 to 0.07 | 29 to 40 | 320 to 339 |
+
+**`long`, an 80 ms task inside the arming task, WebKit**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.33 to 0.34 (0 of 3 over 0.4) | 0.08 to 0.1 | 0.14 | 0.68 to 0.71 | 100 to 106 | 666 to 672 |
+| v11.1.1 | close | 0.25 to 0.32 (0 of 3 over 0.4) | 0.08 to 0.1 | 0.13 to 0.15 | 0.68 to 0.7 | 103 to 121 | 672 to 686 |
+| this patch | open | 0.23 to 0.25 (0 of 3 over 0.4) | 0.07 to 0.1 | 0.13 to 0.14 | 0 to 0.02 | 101 to 103 | 383 to 384 |
+| this patch | close | 0.23 to 0.26 (0 of 3 over 0.4) | 0.07 to 0.1 | 0.13 to 0.14 | 0 to 0.01 | 104 to 121 | 388 to 406 |
+
+**`long`, an 80 ms task in the morph's second frame, WebKit**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.99 to 1 (3 of 3 over 0.4) | 0.08 to 0.12 | 0.62 to 0.64 | 0.32 to 0.41 | 89 to 92 | 583 to 584 |
+| v11.1.1 | close | 0.63 to 0.68 (3 of 3 over 0.4) | 0.08 to 0.11 | 0.63 to 0.64 | 0.32 to 0.39 | 88 to 93 | 586 to 618 |
+| this patch | open | 0.25 to 0.3 (0 of 3 over 0.4) | 0.03 to 0.07 | 0.14 to 0.16 | 0.04 to 0.09 | 90 to 92 | 382 to 387 |
+| this patch | close | 0.22 to 0.26 (0 of 3 over 0.4) | 0.04 | 0.13 to 0.14 | 0 to 0.04 | 88 to 90 | 401 to 422 |
+
+No face steps more than 0.4 in a frame on this patch in either engine (0.13 to 0.23 in Chromium, 0.22 to 0.30 in WebKit), and the plate's first three frames move at most 0.1 of its travel. The cap a long frame meets is the page's frame, so in WebKit, whose headless frames come 17 ms apart, a long frame covers a 17 ms frame of the spring rather than Chromium's 8 ms one; the step is that of the page's own frame.
+
+`useDockSpring.frame-cap.test.ts` (10 cases) holds the clock to: one 60 Hz frame for a lone 100 ms frame on a fast page; the time since set-out in a first frame; the wall clock at 120 Hz, at 30 Hz once three intervals are seen, and on a page alternating 17 and 25 ms frames; one 30 Hz frame for a lone 100 ms frame on a 30 Hz page, and the longest of the three before it on the alternating page; a reversal's clock from the last painted frame, and in the frame it is asked for from inside a frame callback; and, for the exit clock, the end within its length and one frame on an 80 ms page, no frame over one 60 Hz frame of the run across a lone long frame, and the time since the call in its first frame. On v11.1.1 9 of 10 fail (the exit clock's cap across a lone long frame is v11.1.1's own); on round 2's patch 5 of 10 fail (30 Hz, the alternating page, the reversal from inside a frame, and both exit cases that are new); on this patch 10 of 10 pass (`readings/units-frame-cap.txt`).
+
+### The exit clocks
+
+**Root.** `runExitClock` (`src/composables/motion/spring/exitClock.ts:70-71`) advanced each frame by `Math.min(now - last, 1000 / 60)` and its first frame by 0. On a page painting every 80 ms each frame covered 16.7 ms of the exit, so a Dialog's 180 ms exit (the present row's 120 ms, stretched 1.5 times for a mount) took eleven frames after the first and left the page 865 to 868 ms after its close, and a side Sheet's 250 ms exit 1265 to 1269 ms (Chromium). The reduced-motion fade runs on the same clock, so it was as slow.
+
+**Cure.** The exit clock steps by the shared pace, and its first frame covers the time since the call, held to the cap, so a run ends within its length and one frame of the call. A lone long frame still delays it by what it overran.
+
+**Witness** (`tools/round3/probe.mjs`, cells `exit`, `exitreduced` and `exitlong`, on `tools/round3/mounts/r3-exit.vue`: a Dialog and a side Sheet with no detents, each opened, left 1.6 s and closed from a task, three times). `exit` holds every frame busy for 78 ms, so frames come about 83 ms apart; `exitreduced` is the same under reduced motion; `exitlong` has no load and holds the exit's second frame for 80 ms. Gone is the first frame painted with no `role="dialog"` in the page, read by a mutation observer against the frame whose callbacks removed it.
+
+**Chromium**
+
+| tree | cell | surface | its clock (ms) | the close to `role="dialog"` gone (ms) | past its clock (ms) | frames (ms) | largest opacity step |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 80 ms frames | Dialog | 180 | 865 to 868 | 685 to 688 | 82.3 to 83.3 | 0.10 |
+| v11.1.1 | 80 ms frames | Sheet (right, no detents) | 250 | 1265 to 1269 | 1015 to 1019 | 82.6 to 83.3 | 0.00 |
+| v11.1.1 | 80 ms frames, reduced motion | Dialog | 180 | 868 to 870 | 688 to 690 | 83.3 | 0.10 |
+| v11.1.1 | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 1024 to 1028 | 824 to 828 | 81.8 to 83.2 | 0.10 |
+| v11.1.1 | one 80 ms frame | Dialog | 180 | 234 to 238 | 54 to 58 | 8.3 to 8.4 | 0.09 |
+| v11.1.1 | one 80 ms frame | Sheet (right, no detents) | 250 | 303 to 313 | 53 to 63 | 8.3 to 8.4 | 0.00 |
+| this patch | 80 ms frames | Dialog | 180 | 234 to 236 | 54 to 56 | 83.2 to 83.3 | 0.46 to 0.50 |
+| this patch | 80 ms frames | Sheet (right, no detents) | 250 | 312 to 313 | 62 to 63 | 81.9 to 82.6 | 0.00 |
+| this patch | 80 ms frames, reduced motion | Dialog | 180 | 233 to 237 | 53 to 57 | 81.6 to 83.3 | 0.46 to 0.50 |
+| this patch | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 234 to 238 | 34 to 38 | 83.2 to 84.1 | 0.42 to 0.47 |
+| this patch | one 80 ms frame | Dialog | 180 | 246 to 250 | 66 to 70 | 8.3 to 8.5 | 0.08 |
+| this patch | one 80 ms frame | Sheet (right, no detents) | 250 | 313 to 315 | 63 to 65 | 8.3 to 8.4 | 0.00 |
+| phone-scroll's patch and this one | 80 ms frames | Dialog | 180 | 313 to 317 | 133 to 137 | 75.2 to 83.5 | 0.45 to 0.50 |
+| phone-scroll's patch and this one | 80 ms frames | Sheet (right, no detents) | 250 | 389 to 393 | 139 to 143 | 81.4 to 82.7 | 0.00 |
+| phone-scroll's patch and this one | 80 ms frames, reduced motion | Dialog | 180 | 310 to 317 | 130 to 137 | 82.0 to 83.5 | 0.45 to 0.50 |
+| phone-scroll's patch and this one | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 313 to 320 | 113 to 120 | 81.6 to 82.9 | 0.42 to 0.46 |
+| phone-scroll's patch and this one | one 80 ms frame | Dialog | 180 | 248 to 256 | 68 to 76 | 8.3 | 0.07 to 0.08 |
+| phone-scroll's patch and this one | one 80 ms frame | Sheet (right, no detents) | 250 | 318 to 325 | 68 to 75 | 8.1 to 8.4 | 0.00 |
+
+**WebKit**
+
+| tree | cell | surface | its clock (ms) | the close to `role="dialog"` gone (ms) | past its clock (ms) | frames (ms) | largest opacity step |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 80 ms frames | Dialog | 180 | 874 to 878 | 694 to 698 | 79.0 to 80.0 | 0.10 |
+| v11.1.1 | 80 ms frames | Sheet (right, no detents) | 250 | 1287 to 1288 | 1037 to 1038 | 80.0 | 0.00 |
+| v11.1.1 | 80 ms frames, reduced motion | Dialog | 180 | 877 to 881 | 697 to 701 | 79.0 to 80.0 | 0.10 |
+| v11.1.1 | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 1044 to 1050 | 844 to 850 | 80.0 to 81.0 | 0.10 |
+| v11.1.1 | one 80 ms frame | Dialog | 180 | 259 to 270 | 79 to 90 | 17.0 | 0.10 |
+| v11.1.1 | one 80 ms frame | Sheet (right, no detents) | 250 | 331 to 333 | 81 to 83 | 17.0 | 0.00 |
+| this patch | 80 ms frames | Dialog | 180 | 240 to 241 | 60 to 61 | 80.0 | 0.47 |
+| this patch | 80 ms frames | Sheet (right, no detents) | 250 | 323 to 325 | 73 to 75 | 80.0 to 81.0 | 0.00 |
+| this patch | 80 ms frames, reduced motion | Dialog | 180 | 242 to 245 | 62 to 65 | 80.0 to 81.0 | 0.47 |
+| this patch | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 244 to 247 | 44 to 47 | 81.0 to 82.0 | 0.44 |
+| this patch | one 80 ms frame | Dialog | 180 | 258 to 261 | 78 to 81 | 17.0 | 0.12 to 0.13 |
+| this patch | one 80 ms frame | Sheet (right, no detents) | 250 | 319 to 324 | 69 to 74 | 16.0 to 17.0 | 0.00 |
+| phone-scroll's patch and this one | 80 ms frames | Dialog | 180 | 320 to 323 | 140 to 143 | 79.0 to 80.0 | 0.47 |
+| phone-scroll's patch and this one | 80 ms frames | Sheet (right, no detents) | 250 | 404 to 408 | 154 to 158 | 80.0 to 81.0 | 0.00 |
+| phone-scroll's patch and this one | 80 ms frames, reduced motion | Dialog | 180 | 326 to 329 | 146 to 149 | 80.0 to 81.0 | 0.47 |
+| phone-scroll's patch and this one | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 326 to 327 | 126 to 127 | 80.0 to 81.0 | 0.44 |
+| phone-scroll's patch and this one | one 80 ms frame | Dialog | 180 | 267 to 275 | 87 to 95 | 16.0 to 17.0 | 0.11 to 0.12 |
+| phone-scroll's patch and this one | one 80 ms frame | Sheet (right, no detents) | 250 | 338 to 341 | 88 to 91 | 17.0 | 0.00 |
+
+**Read.** (Round 4 drops the page's intervals after a quarter second with none noted, so this cell, whose close comes 1.6 s after the open, now starts from 60 Hz frames: B1 has what it reads.) On a page painting every 83 ms the Dialog and the Sheet now leave within their clock and one frame of the close, under reduced motion too, where v11.1.1 took 4.8 and 5.1 times their clock; `role="dialog"` leaves with them. Each frame then moves the fade by about 0.46, which is the page's own rate: an 83 ms frame is 0.46 of a 180 ms fade. A lone 80 ms frame delays an exit by what it overran on both trees. With phone-scroll's patch beside this one an exit ends one frame later: that patch runs `done` on the frame after the last, so the last frame is painted before the surface leaves.
+
+### R2. The folded face fades an element only when everything in it arrived
+
+**Root** (the critic's). Round 2 faded, for each added node or changed text, its nearest element. A text that changed in an element that also held content that stayed faded that content from 0, and a text Vue rewrites (an element's only text is set as `textContent`, which removes the text node and adds another) faded its element from 0 at every change.
+
+**Cure** (`GlassDock.vue`, `arrivals()`). The observer's records name what was added and what lost content. An added element arrives (round 4: only where its parent lost nothing in the batch, B3). An element that was there arrives only when everything in it is new: each of its children that holds content was added in the batch, and it lost none. An added text has no element of its own, so it arrives only with a parent filled that way, and an arrival whose parent is filled that way arrives with it; the outermost arrival fades. So a text that changes in place changes in place, as on v11.1.1, and a live value never fades, while a seat that was empty and is filled fades in once, over about 190 ms. Minor 1 is cured with it: the fade's one keyframe ends at the element's own opacity, so an arrival that rests at 0.8 fades in to 0.8 instead of appearing at once, and a `<Transition>`'s enter is told apart by its own running opacity transition, not by its opacity.
+
+**Witness.** The critic's `ticker`, `badge` and `rest` cells on the fold page, folded at rest, the effective opacity per frame; and round 2's `insert` cells, rerun.
+
+**Chromium**
+
+| tree | a word rewritten every 100 ms | every 1000 ms | a count beside a glyph: the glyph | a glyph that rests at 0.8, added |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 0.8 |
+| this patch | stays at 1 | stays at 1 | stays at 1 | first frame 0, lowest 0, largest rise 0.056, largest fall 0 |
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| this patch | stays at 1 | first frame 0.064, full after 191.5 ms, largest rise 0.071 | stays at 1 | stays at 1 | first frame 0.07, full after 191.9 ms, largest rise 0.067 |
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.081 | stays at 1 / stays at 1 | first frame 0, full after 208.3 ms, largest rise 0.069 / stays at 1 |
+| this patch | first frame 0.063, largest rise 0.07, largest fall 0.139 | stays at 1 / stays at 1 | first frame 0, full after 209.9 ms, largest rise 0.071 / stays at 1 |
+
+**WebKit**
+
+| tree | a word rewritten every 100 ms | every 1000 ms | a count beside a glyph: the glyph | a glyph that rests at 0.8, added |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 0.8 |
+| this patch | stays at 1 | stays at 1 | stays at 1 | first frame 0.066, lowest 0.066, largest rise 0.098, largest fall 0 |
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| this patch | stays at 1 | first frame 0.13, full after 200 ms, largest rise 0.128 | stays at 1 | stays at 1 | first frame 0.137, full after 200 ms, largest rise 0.121 |
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.147 | stays at 1 / stays at 1 | first frame 0, full after 233 ms, largest rise 0.122 / stays at 1 |
+| this patch | first frame 0.137, largest rise 0.128, largest fall 0.247 | stays at 1 / stays at 1 | first frame 0, full after 217 ms, largest rise 0.153 / stays at 1 |
+
+The critic read the ticker and the badge on round 2's patch in Chromium: the glyph beside the count at 0.08 in the frame after the change, and the word rewritten every 100 ms falling from 1 to 0 in one frame six times. On this patch both stay at 1 in both engines, as on v11.1.1.
+
+### N1. A reversal fired from inside a frame callback
+
+**Root** (the critic's). `playTo` cancelled the live spring's pending frame and requested another. A reversal made in a page's own frame callback that ran before the spring's in that frame left the spring nothing to write in it: the plate stood still for a frame and lurched.
+
+**Cure** (`useDockSpring.ts`). The handle keeps one frame request across episodes: ending an episode keeps the request, and the re-based episode takes it, so the plate moves in the frame the reversal was asked for in.
+
+**Witness** (the critic's `inframe` cell: an open reversed by Escape inside the frame the scalar passes 0.35):
+
+**Chromium**
+
+| tree | the plate's width step in each frame from the reversal's (px) | frames (ms) |
+| --- | --- | --- |
+| v11.1.1 | 39.15, 0, 55.71, 6.43, -2.91, -9.98 | 8.0 to 9.9 |
+| this patch | 46.84, 35.45, 19.3, 5.74, -3.93, -11.1 | 6.9 to 10.1 |
+
+**WebKit**
+
+| tree | the plate's width step in each frame from the reversal's (px) | frames (ms) |
+| --- | --- | --- |
+| v11.1.1 | 89.03, 0, 52.46, 4.17, -11.29, -35.68 | 9.0 to 28.0 |
+| this patch | 95.06, 40.86, 18.11, -6.74, -20.83, -38.05 | 7.0 to 31.0 |
+
+On v11.1.1 the frame of the reversal writes nothing (the 0), in both engines; on this patch the plate moves in it and slows into the turn.
+
+Hard cell 9 now names both ways a reversal arrives: from a task, as a key or a press does, and from a page's own frame callback.
+
+### The owner's rulings
+
+**M1: item 9 stands.** The dock's words and its theme glyph change on the frame the page's ink changes. No site note says they cross-fade; each says they change on the frame the page changes theme.
+
+**M2: spring curves keep their 0.1 % horizons, and what is not the spring keeps its length.** Every line in glass's own code that read a spring's clock for something other than that spring (a bezier, a linear fade, a delay) runs on a fixed length, the one it read before item 6, times `--motion-tempo`: a duration token where one fits (`--duration-control` 0.12 s, `--duration-fast` 0.20 s, `--duration-slow` 0.45 s), a literal where none does. No spring token is added.
+
+| line | reads | before item 6 | after item 6 | now |
+| --- | --- | --- | --- | --- |
+| `styles/glass/grasp.css:202`, `:206` | the grasp's fade and veil, a bezier on the dock clock | 0.21 s | 0.43 s | 0.21 s |
+| `slider/styles.css:318` | the veil, a bezier on the dock clock | 0.21 s | 0.43 s | 0.21 s |
+| `slider/styles.css:524` | a fade on the present clock | 0.20 s | 0.33 s | `--duration-fast` |
+| `styles/utilities/btn.css:87` | the disclosure chevron, the punch curve on the present clock | 0.20 s | 0.33 s | `--duration-fast` |
+| `dialog/styles.css:252` | the rebuff flash, linear on the press clock | 0.12 s | 0.28 s | `--duration-control` |
+| `expandable-container/styles.css:17`, `:58` | a colour and a fade on the dock clock | 0.21 s | 0.43 s | 0.21 s |
+| `dock/styles/cta-seat.css:65`, `:75` | the reveal's fallback, the present clock | 0.20 s | 0.33 s | `--duration-fast` |
+| `styles/glass/reveal.css` (`--reveal-fade-clock`, new) | the fade and blur legs on the register's clock, overlay and menu (the tooltip's register clock is `--duration-fast` and stays) | 0.45 and 0.20 s | 0.67 and 0.33 s | `--duration-slow` and `--duration-fast` |
+| `styles/animations.css:315` | the top layer's filter leg, an ease-out on the overlay clock | 0.45 s | 0.67 s | `--duration-slow` |
+| `styles/glass/liquid-enter.css:59`, `:85` | the display arm (an ease-out) and the 1/φ overlap, a delay, on the present clock | 0.20 s | 0.33 s | `--duration-fast`; the spring itself reads its own clock |
+| `styles/glass/viz-enter.css:33` | the cascade's cap, a delay on the panel clock | 0.45 s | 0.67 s | `--duration-slow` |
+| `handmark/HandMark.vue:679` | the per-line delay on the present clock | 0.20 s | 0.33 s | `--duration-fast` |
+| `composables/motion/reveal/entranceRegister.ts` | the cascade's cap, a delay | the band settle | the horizon | the band settle again |
+| `styles/view-transition.css:98` | the route cut's alpha, linear on the present clock | 0.20 s | 0.33 s | `--route-route-fade-clock`, `--duration-fast` |
+| `styles/view-transition.css:107`, `:121`, `:272`, `:278` | the world's alpha, linear on the world clock | 0.57 s | 0.72 s | `--route-world-fade-clock`, 0.57 s |
+| nine `scale` legs (`styles/glass/control-bit.css:357`, `styles/utilities/base.css:214`, `:238`, `:329`, `button/styles.css:105`, `card/styles.css:147`, `:182`, `_shared/menu/menu.css:36`, `:54`, `:85`) | the press curve on the press clock, which `.motion-calm` and reduced motion swap for a bezier | 0.12 s | 0.28 s under the bezier | `--transition-liquid-spatial-duration`: the press clock with the spring, `--duration-control` with the bezier |
+
+- **The exits** are written over their row's `-settle` again, each with its row's factor, 0.6 × the band settle ÷ the horizon (press 0.2571, present 0.3636, dock 0.293, panel 0.403, bloom 0.3828, world 0.475; `scripts/regen-spring-tokens.mjs`), so they keep v11.1.1's seconds, and a page that zeroes `-settle` under reduced motion still gets 0.12 s. Round 2 wrote them in seconds, which took Home Assistant's reduced-motion exits from 0.12 s to 0.12 to 0.25 s (minor 4); its dot's leave (`frontend/src/tiles/css/tabs.css:133-135`) keeps 0.12 s.
+- **Under reduced motion nothing the moved lines play changes.** glass's `@layer reduced-motion` (`styles/utilities/a11y-overrides.css:20-30`) zeroes every layered transition, the moved lines among them, and only its `!important` carves keep a fade: an overlay's and a menu's fade are the reveal carve's 0.20 s, and a press under `.motion-calm` is 0, on v11.1.1 and on this patch, with or without every `-settle` zeroed (the round-3 critic's `prm` and `prmoff` cells, rerun in round 4). Home Assistant's cards import that layer through glass's `accessibility.css` (`frontend/src/core/sheet.css:49`), so its reduced-motion arm sees the same. (Corrected in round 4. This bullet said the moved lines now played under that arm at 0.20 to 0.45 s, and Home Assistant's note advised `--motion-tempo: 0`, which would turn every exit into a cut; the note's paragraph is cut.)
+- **Two companion clocks, neither a spring token.** `--transition-liquid-spatial-duration` is generated beside `--transition-liquid-spatial` (the press clock), and set to `--duration-control` where `.motion-calm` and reduced motion swap the curve for a bezier. The route grammar's root-pair alpha reads `--route-route-fade-clock` and `--route-world-fade-clock` (`styles/tokens/motion-registers.css`); the window's unpartnered halves ride the same clock as the root pair, so alpha is still conserved, and the world's recede still rides the world clock and finishes after the foreground.
+- **Kept.** `deck/styles/turn.css:99`, the visibility delay that is the turn spring's own end; `sortable-list/styles.css:226`, a spring curve on an exit clock, as on v11.1.1. Outside this ruling: `turn.css:174`, the flat-push arm, plays the world curve on the panel clock, as on v11.1.1.
+- **Tests that pinned a clock** move with it: `glass-subtlety.test.ts` (the grasp's and the slider's clocks), `route-motion.test.ts` (it reads the exit factors), `entrance-register.test.ts` and `sheet-gesture.test.ts` (the band settle; `sheet-gesture` failed on round 1's and round 2's patches and passes on v11.1.1 and this one), `binary-triad.test.ts` and `Button.test.ts` (the spatial clock). `dissolve.test.ts` is v11.1.1's again.
+- **The sites.** `SITES.md` tells each site the same for its own lines, named in each note: value.js's FLIP (`demo/shell/flipRegions.ts:47`) and its cascade delay, daraksha's Folio delay (`src/scripture/Folio.vue:444`), atlas's swap (`platform/chrome/dock/Dock.css:314`), the spec that expects 210 ms (`Dock.ow-chrome.browser.spec.ts:5`, `:126`) and atlas's other fades and delays, Home Assistant's shake (`frontend/src/features/glass-hold/GlassHold.ts:13`), fourier's aside fade and keyframes' drill fades. Each note says a spring curve on its own clock needs nothing.
+
+### Overflow: the end seat's ring in a squeezed run
+
+**Root.** v11.1.1's horizontal run is a scroll port at every width, and the ring room at its ends (item 3) leaves it 4 px wider than its port at its natural width. Squeezed 1 to 4 px narrower it has a range of 5 to 8 px, and a key's reach to its end seat scrolls the whole row that far to show the ring. With overflow's patch alone the natural width has no range, but a squeeze of 1 to 4 px still leaves a scroller with that range, and the reach moves the row 1 to 4 px.
+
+**Cure** (round 1's item 3, unchanged here). A horizontal run whose seats fit its port is not a scroll port (`run.css`, `data-run-fits`). Its reserves yield down to the ring's reach, so a run squeezed by up to that room still fits; it neither clips nor scrolls, and the end seat's ring paints into the dock's padding. A run whose seats do not fit stays a scroller, and a key's reach glides it to the seat.
+
+**Witness** (`tools/round3/probe.mjs`, cell `squeeze`, on `tools/round3/mounts/r3-squeeze.vue`: three-seat docks in hosts narrowed 0, 1, 2, 3, 4 and 8 px below the width each asks, the end seat focused by keyboard). The ring cut is how much of the end seat's ring (its outline's width and offset) lies past an ancestor that clips. (Round 4: the range column below prints 0 for a run whose overflow is visible. Such a run's seats still pass its port by up to the squeeze, 1 to 4 px, which it paints into the dock's padding and does not scroll; round 4's table gives both. The "overflow's patch and this one" rows were read on a tree `patch` made with fuzz, B2.)
+
+**Chromium**
+
+| tree | narrower by | fits | run's overflow | sideways range at rest (px) | the end seat focused by key: run moved (px) | its ring cut (px) |
+| --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | yes | auto | 4 | -4 | 0 |
+| v11.1.1 | 1 | yes | auto | 5 | -5 | 0 |
+| v11.1.1 | 2 | yes | auto | 6 | -6 | 0 |
+| v11.1.1 | 3 | yes | auto | 7 | -7 | 0 |
+| v11.1.1 | 4 | yes | auto | 8 | -8 | 0 |
+| v11.1.1 | 8 | no | auto | 12 | -12 | 0 |
+| overflow's patch | 0 | yes | auto | 0 | 0 | 0 |
+| overflow's patch | 1 | yes | auto | 1 | -1 | 0 |
+| overflow's patch | 2 | yes | auto | 2 | -2 | 0 |
+| overflow's patch | 3 | yes | auto | 3 | -3 | 0 |
+| overflow's patch | 4 | yes | auto | 4 | -4 | 0 |
+| overflow's patch | 8 | yes | auto | 8 | -8 | 0 |
+| this patch | 0 | yes | visible | 0 | 0 | 0 |
+| this patch | 1 | yes | visible | 0 | 0 | 0 |
+| this patch | 2 | yes | visible | 0 | 0 | 0 |
+| this patch | 3 | yes | visible | 0 | 0 | 0 |
+| this patch | 4 | yes | visible | 0 | 0 | 0 |
+| this patch | 8 | no | auto | 12 | -12 | 0 |
+| overflow's patch and this one | 0 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 1 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 2 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 3 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 4 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 8 | yes | visible | 0 | 0 | 0 |
+
+**WebKit**
+
+| tree | narrower by | fits | run's overflow | sideways range at rest (px) | the end seat focused by key: run moved (px) | its ring cut (px) |
+| --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | yes | auto | 4 | -4 | 0 |
+| v11.1.1 | 1 | yes | auto | 5 | -5 | 0 |
+| v11.1.1 | 2 | yes | auto | 6 | -6 | 0 |
+| v11.1.1 | 3 | yes | auto | 7 | -7 | 0 |
+| v11.1.1 | 4 | yes | auto | 8 | -8 | 0 |
+| v11.1.1 | 8 | no | auto | 12 | -12 | 0 |
+| overflow's patch | 0 | yes | auto | 0 | 0 | 0 |
+| overflow's patch | 1 | yes | auto | 0 | 0 | 0.78 |
+| overflow's patch | 2 | yes | auto | 0 | 0 | 1.78 |
+| overflow's patch | 3 | yes | auto | 0 | 0 | 2.78 |
+| overflow's patch | 4 | yes | auto | 0 | 0 | 3.78 |
+| overflow's patch | 8 | yes | auto | 8 | 0 | 0 |
+| this patch | 0 | yes | visible | 0 | 0 | 0 |
+| this patch | 1 | yes | visible | 0 | 0 | 0 |
+| this patch | 2 | yes | visible | 0 | 0 | 0 |
+| this patch | 3 | yes | visible | 0 | 0 | 0 |
+| this patch | 4 | yes | visible | 0 | 0 | 0 |
+| this patch | 8 | no | auto | 12 | -12 | 0 |
+| overflow's patch and this one | 0 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 1 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 2 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 3 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 4 | yes | visible | 0 | 0 | 0 |
+| overflow's patch and this one | 8 | yes | visible | 0 | 0 | 0 |
+
+**Read.** On this patch, alone or with overflow's, a run 1 to 4 px narrower than it asks keeps its seats where they rest when the end seat is focused, has no sideways range, and shows the whole ring, in both engines. v11.1.1 shows the whole ring by scrolling the row 4 to 8 px, in both engines. Overflow's patch alone scrolls it 1 to 4 px in Chromium; in WebKit it leaves the row where it is and its clip cuts 0.78 to 3.78 px of the ring. At 8 px this patch alone no longer fits, and the reach glides the row 12 px to the seat with the ring whole; with overflow's patch the run still fits at 8 px.
+
+### The critic's other items
+
+| item | this round |
+| --- | --- |
+| N2, the two open rulings | Ruled by the owner and built (above). |
+| minor 1, an arrival resting below 1 | Cured with R2: the fade ends at the element's own opacity (the `rest` cell). |
+| minor 2, the unit file | A 30 Hz case and a case for a page alternating 17 and 25 ms frames are added; round 2's patch fails both. The 120 Hz case still fails on v11.1.1 only through its first frame, which it is kept for. |
+| minor 3, the seven site notes | Each note's round-2 block is corrected in place (R1's sentence and the folded face's rule), and a round-3 block is added. |
+| minor 4, Home Assistant's reduced-motion exits | Cured in glass: the exits are written over `-settle` again (M2). |
+| minor 5, `exitClock.ts` | Cured: it steps by the shared pace (above). |
+| minor 6, round 1's minors | Stand as round 2 left them. |
+| minor 7, the trees on disk | Round 2's trees (`r2-base`, `r1-cure`, `r2-cure`) and the critic's (`c3-base`, `c3-cure`, `c3-fix`) were no longer on disk when this round began; `DELETED.tsv` has no line for them. This round's own five were refused removal by this session's permission check and are still on disk (*Files*). |
+
+### Checks
+
+- `vue-tsc --noEmit -p tsconfig.src.json` on the cure: clean.
+- The whole unit suite (vitest, happy-dom, `--maxWorkers=2`, one guarded run per tree; `readings/units-cure.txt`): on this patch 2509 tests, 2456 pass, 39 fail and 14 skip; on v11.1.1 2494 tests, 2439 pass, 41 fail and 14 skip. No test fails on this patch that passes on v11.1.1. The 39 fail on both trees and read what an archive does not hold: `docs/` (`consumer-prose`, `dissolve`'s reduced-motion case, `easing.contract`'s consumer addendum), `dist/` (`backdrop-prefix-normalization`, `public-surface`) and the git history and CI files (`tests/gates`: boot-graph, gate-register, ci-sparse-checkout, the lightningcss polyfill). `comment-ratio` fails on v11.1.1's tree only, which has no git index for its census to read. Two tests failed on this patch's first run and were cured before the second: `overfit-structure`'s export reach (`framePace.ts` exported its cap, which nothing outside it reads; it is module-private now) and `Button.test.ts`'s reduced-motion case, which pinned the scale leg's clock and now reads `--transition-liquid-spatial-duration`.
+- `useDockSpring.frame-cap.test.ts`: 10 of 10 pass on this patch; 9 of 10 fail on v11.1.1 and 5 of 10 on round 2's patch (`readings/units-frame-cap.txt`).
+- The generator, `scripts/regen-spring-tokens.mjs`, rewrites `scheme-spring.css` byte for byte on the cure, the spatial curve's clock included.
+- (Round 4: this check passed without reading. It ran `git apply --check` inside glass's work tree, where `git apply` reads a `diff --git` patch's paths from the repository's root and skips them all; with git held to the copy, this patch and overflow's did not apply together, B2.) The stack (`tools/round3/stack.sh`, `readings/stack.txt`), on a fresh v11.1.1 archive (`src`, `tests`, `tests-visual`, `scripts`) with the lanes' patches as they stand (colour-mix's `cure.patch`, phone-scroll's `cure.patch` of 19:16 and its `scrim.patch`, overflow's `cure.patch`): this patch applies with `git apply --check` clean and `patch -p1` with no fuzz and no offset alone, before and after each of the four, after colour-mix, scrim and overflow together, and after colour-mix, phone-scroll and overflow, whose `sheet/styles.css` hunk fails against phone-scroll's. Two pairs of lanes do not apply to each other without this patch: phone-scroll's `cure.patch` and `scrim.patch` (`sheet/motion.ts:50`), and phone-scroll's and overflow's (`sheet/styles.css`, one hunk of four). This patch touches neither file.
+- To sit beside phone-scroll's patch, this patch leaves `runExitClock`'s doc comment to it (phone-scroll's rewrites it) and states the pace in the function's body, and its `ownTrigger` block in `PopoverContent.vue` sits below `useLeaveFinished`, clear of phone-scroll's hunk. When both land, that doc comment's "It advances by at most one 60 Hz frame per frame" should read "by at most the page's own frame".
+- The register lint (`driver/register-lint.pattern`) over this section, `SITES.md`, `STUDY.md`, `tools/round3/` and the patch's added lines: no hits. The patch's added comments carry no ids.
+
+### Not run
+
+- **Real Safari, headed browsers, a device at 30 Hz** (an iPhone in Low Power Mode). Not allowed here; the slower rates were made by a busy frame callback, in both engines.
+- **A CPU throttle in WebKit.** Playwright's WebKit has none; the `long` cell stands in for it.
+- **The route grammar and the calm press in a browser.** Their new clocks are read by `route-motion.test.ts`, `spring-authority.test.ts` and `binary-triad.test.ts`; no view transition and no `.motion-calm` press was filmed.
+- **glass's springs outside the dock and the exit clock** (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene) still run on keyframes.js's loop, uncapped; none was read under load.
+- **The arm's own cost.** The long frame is still there; hard cell 7, for 11.2.0.
+- **The fold spec and the first round's witness.** Not rerun; round 2's runs of them stand. This round changes the clock's cap, the folded face's arrivals and the reversal's frame request, which this round's cells read.
+- **Deleting this round's trees.** Refused by this session's permission check; not retried (*Files*).
+- **atlas's spec at 430 ms.** Read from its source (it reads the clock from the page), not run.
+- **Live sites with the patch.** Read-only; the sites were read from source: fourier (8fa4188), value.js (ad3a4df63), keyframes.js (9ede803f) and daraksha (c2d0bb8) at `origin/master`; atlas at its live line, `.u-build/lv-atlas` (da0528f), since its `origin/master` (e46ec71) pins glass `^6.0.0`; gaggle's `origin/master` (648b2b0) has no page dock and its report dock reads none of the clocks; Home Assistant at hassio-config `hassos/master` (062c6f134).
+
+## Second challenge, round 4 (2026-11-29)
+
+Built by a workflow seat (claude-opus-5-5) against the round-3 critic (`critique.md`, "Second challenge, round 3": B1 to B4, M1 and minors 1 to 7). What rounds 1 to 3 built and read still holds except where this section says otherwise; where it changes an earlier section's claim, that section carries a pointer here.
+
+**Trees.** Plain directories under `trees/`, each `git archive v11.1.1 -- . ':(exclude)docs'` with `node_modules` a symlink to the main checkout:
+
+- `r4-base`: v11.1.1 as published.
+- `r4-cure`: v11.1.1 with this patch. `cure-11.1.2.patch` is its `git diff` against v11.1.1 (a git index in the tree, the base committed from the archive, git held to the tree by `GIT_CEILING_DIRECTORIES`).
+- `r4-ovf`: v11.1.1 with overflow's `cure.patch`; `r4-stack`: `r4-ovf` with this patch, both applied with `git apply`.
+- `r4-r3`: v11.1.1 with round 3's patch (`tools/round3/cure-r3.patch`), read by the unit file only, then removed.
+
+Round 3's five trees (`c4-base`, `c4-cure`, `c4-ovf`, `c4-stack`, `c4-ps`) were removed at the start of this round and logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` (the critic's minor 7).
+
+Chromium is Playwright 1.61.1's headless shell with `--use-angle=metal --enable-gpu-rasterization`; it paints at 120 Hz. WebKit is Playwright's build 2311 under `guarded --exclusive webkit`, which is not Safari. The machine's load average was 30 to 38 through the browser runs. No reading depends on backdrop blur.
+
+### B1. A slow stretch hands nothing to the next motion
+
+**Root** (the critic's). Round 3 kept the page's last three frame intervals in one module with no age. They are noted only while one of glass's own clocks runs, so after a motion on a page painting every 80 ms they stayed at 80 ms through any rest, and the next motion's first long frame (the arm's, or one in its first frames) covered up to 80 ms, as on v11.1.1. In the critic's cells a dock face then changed by 0.91 to 1 in one frame, a Dialog's fade by 0.40 to 0.45 and a side Sheet by 109 to 118 px, where v11.1.1 moves the last two 0.07 to 0.11 and 19 to 29 px. `useSpringMount`'s entrance noted its frames into the estimate without reading the cap (minor 6), so a Dialog opened during a slow stretch set the next exit's cap.
+
+**Cure** (`src/composables/motion/core/framePace.ts`).
+
+- The intervals are dropped when a quarter second passes with none noted. An interval longer than that is a gap, not a frame of the page's, and is not noted.
+- A frame advances a clock by at most the second longest of the last six intervals, held to twice the shortest of them, and never less than a 60 Hz frame; until two intervals are noted, a 60 Hz frame. One long or dropped interval is then never the page's frame, wherever it falls (M1): on a 60 Hz page a dropped frame before a lone long frame leaves its cap at 16.7 ms, where round 3's longest of three raised it to 33. A page whose frames alternate between two lengths has three of each among six, so its longer frame is the second longest and the page keeps the wall clock, as on round 3.
+- `useSpringMount`'s entrance, which runs on keyframes.js's loop and reads no cap, no longer notes its frames. Only the clocks that read the cap feed it: the dock's springs and the exit clock (minor 6). `frameStep` is the module's one export.
+
+**What it costs.** After a rest a clock's first three frames are held to 60 Hz ones while the page's pace is read again: the first, which covers the time since the clock set out; the second, with no interval noted; the third, with one. One interval cannot be told from a lone long frame. B1's own cells are that case: an exit whose second frame is held 80 ms on a fast page reads, up to that frame, exactly as a page painting every 80 ms does. So a page that still paints slowly after a rest moves more slowly in its first frames:
+
+- The dock at 30 Hz lands 57 to 100 ms after v11.1.1's time (Chromium 374 to 383 ms against 283 to 317; WebKit 357 to 382 against 292 to 300). Round 3 read 325 to 341 and 307 to 320 ms in the same cell, from an estimate the cell's earlier motions had set. At 45 to 120 Hz it lands 15 to 72 ms after (round 3: 17 to 50).
+- On a page painting every 80 to 83 ms, a Dialog closed 1.6 s after it opened leaves 391 to 401 ms after its close and a side Sheet 471 to 478 ms in Chromium, and 324 to 326 and 404 to 410 ms in WebKit. v11.1.1 reads 869 to 876 and 1268 to 1273 ms in Chromium and 883 to 895 and 1304 to 1309 in WebKit; round 3 read 233 to 237 and 312 to 313 in Chromium. That is the exit's length and up to three and a half of the page's frames (the first three frames cover at most 50 ms of it), not the brief's one.
+
+The brief's one-frame bound holds for an exit that starts within a quarter second of another clock's frame. The unit case "ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read" reads it. The brief's lane closes its Dialog 1.6 s after opening it, with no clock running between.
+
+The brief asks for both the age and that bound on that lane. With no frame noted for 1.6 s, having both needs a frame source while glass is at rest: a frame request every frame for as long as a page might paint slowly, which keeps an idle page waking at its frame rate. It is not built.
+
+Trusting one interval (the third frame takes the second's interval) would end those exits one frame sooner and land the 30 Hz dock about 17 ms sooner. It also lets a long interval followed by a long frame at a motion's start cover the first's length: engine-free, two 42 ms frames on a 120 Hz page give a face step of 0.60 against 0.22 (`tools/round4/sim.mjs`, `readings/sim.json`). It is left out, for M1's reason. The owner may weigh it.
+
+**Witness.** The critic's cells (`tools/critique4/probe.mjs`), round 3's (`tools/round3/probe.mjs`: `steady` at five rates, `inframe`, `ticker`, `badge`, `rest`, the exits, and `squeeze` on four trees), round 2's (`tools/round2/probe.mjs`: `cpu`, `long`, `reverse`, `insert`) and this round's (`tools/round4/probe.mjs`: `hoverfade`, `moved`, `swapglyph`), rerun on `r4-base` and `r4-cure` in both engines, one guarded batch per engine (`tools/round4/batch.sh`; `readings/*-chromium.json`, `readings/*-webkit.json`). `tools/round4/tables.py <engine>` prints every table (`readings/tables-chromium.md`, `readings/tables-webkit.md`); the sections below give the ones each item rests on.
+
+`stale`: an 80 ms task at a motion's start (in the arming task, the first frame or the second), on a fresh page and then twice after one open and one close at 80 ms frames and 1.2 s of rest. `stalexit`: an exit's second frame held 80 ms, on a fresh page and after the surface opened at 80 ms frames and 1 s of rest. `mid`: an 80 ms task in the morph's fourth frame; `middrop`: the same, with 20 ms more in the second frame (M1).
+
+**Chromium**
+
+`stale`
+
+| tree | the task in | fresh page: largest face step, open / close | fresh page: plate's largest share, open / close | after a slow stretch: largest face step, opens / closes | after a slow stretch: plate's largest share, opens / closes |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | the arming task | 1 / 0.88 | 0.62 / 0.62 | 1, 1 / 0.88, 0.88 | 0.57, 0.57 / 0.62, 0.61 |
+| v11.1.1 | the first frame | 1 / 0.88 | 0.57 / 0.62 | 1, 1 / 0.88, 0.88 | 0.57, 0.57 / 0.62, 0.67 |
+| v11.1.1 | the second frame | 1 / 0.75 | 0.56 / 0.66 | 1, 1 / 0.75, 0.72 | 0.57, 0.57 / 0.61, 0.65 |
+| this patch | the arming task | 0.13 / 0.14 | 0.07 / 0.08 | 0.2, 0.2 / 0.13, 0.13 | 0.11, 0.11 / 0.07, 0.07 |
+| this patch | the first frame | 0.15 / 0.2 | 0.08 / 0.11 | 0.2, 0.2 / 0.15, 0.14 | 0.11, 0.11 / 0.08, 0.07 |
+| this patch | the second frame | 0.16 / 0.2 | 0.09 / 0.11 | 0.23, 0.14 / 0.13, 0.13 | 0.12, 0.08 / 0.07, 0.07 |
+
+| tree | the slow stretch's frames (ms) |
+| --- | --- |
+| v11.1.1 | 74 to 92 |
+| this patch | 73 to 85 |
+
+`stalexit`
+
+| tree | surface | fresh page: largest step in one frame | after a slow stretch: largest step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | Dialog (opacity) | 0.071, 0.071 | 0.071, 0.071 |
+| v11.1.1 | Sheet (right, no detents) | 19, 22.1 px | 19, 19 px |
+| this patch | Dialog (opacity) | 0.071, 0.071 | 0.071, 0.071 |
+| this patch | Sheet (right, no detents) | 19, 19 px | 19, 19 px |
+
+`mid` (Chromium's frames held near 60 Hz in this cell and the next)
+
+| tree | largest face step, opens | closes | plate's largest share, opens / closes |
+| --- | --- | --- | --- |
+| v11.1.1 | 0.45 | 0.42 to 0.45 | 0.42 to 0.43 / 0.42 to 0.45 |
+| this patch | 0.25 | 0.25 to 0.26 | 0.14 / 0.14 |
+
+`middrop`
+
+| tree | largest face step, opens | closes | plate's largest share, opens / closes |
+| --- | --- | --- | --- |
+| v11.1.1 | 0.65 to 0.84 | 0.45 to 0.6 | 0.34 to 0.39 / 0.33 to 0.35 |
+| this patch | 0.25 | 0.25 to 0.26 | 0.14 / 0.14 |
+
+**WebKit**
+
+`stale`
+
+| tree | the task in | fresh page: largest face step, open / close | fresh page: plate's largest share, open / close | after a slow stretch: largest face step, opens / closes | after a slow stretch: plate's largest share, opens / closes |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | the arming task | 0.41 / 0.24 | 0.16 / 0.12 | 0.37, 0.37 / 0.25, 0.29 | 0.15, 0.15 / 0.14, 0.12 |
+| v11.1.1 | the first frame | 1 / 0.88 | 0.66 / 0.67 | 1, 1 / 0.88, 0.88 | 0.63, 0.64 / 0.7, 0.69 |
+| v11.1.1 | the second frame | 1 / 0.65 | 0.62 / 0.64 | 0.97, 1 / 0.65, 0.68 | 0.6, 0.6 / 0.65, 0.63 |
+| this patch | the arming task | 0.2 / 0.21 | 0.11 / 0.11 | 0.24, 0.25 / 0.23, 0.25 | 0.13, 0.14 / 0.13, 0.14 |
+| this patch | the first frame | 0.23 / 0.24 | 0.13 / 0.13 | 0.24, 0.25 / 0.24, 0.26 | 0.13, 0.14 / 0.13, 0.14 |
+| this patch | the second frame | 0.25 / 0.24 | 0.14 / 0.13 | 0.26, 0.24 / 0.25, 0.23 | 0.14, 0.13 / 0.14, 0.12 |
+
+| tree | the slow stretch's frames (ms) |
+| --- | --- |
+| v11.1.1 | 82 to 96 |
+| this patch | 82 to 94 |
+
+`stalexit`
+
+| tree | surface | fresh page: largest step in one frame | after a slow stretch: largest step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | Dialog (opacity) | 0.105, 0.106 | 0.105, 0.104 |
+| v11.1.1 | Sheet (right, no detents) | 29.1, 29.2 px | 29.2, 29.3 px |
+| this patch | Dialog (opacity) | 0.112, 0.108 | 0.113, 0.115 |
+| this patch | Sheet (right, no detents) | 30, 29.9 px | 29.7, 31.4 px |
+
+`mid`
+
+| tree | largest face step, opens | closes | plate's largest share, opens / closes |
+| --- | --- | --- | --- |
+| v11.1.1 | 0.44 to 0.49 | 0.47 to 0.49 | 0.44 to 0.48 / 0.47 to 0.49 |
+| this patch | 0.25 | 0.25 | 0.14 / 0.14 |
+
+`middrop`
+
+| tree | largest face step, opens | closes | plate's largest share, opens / closes |
+| --- | --- | --- | --- |
+| v11.1.1 | 0.68 to 0.74 | 0.57 to 0.61 | 0.35 to 0.38 / 0.37 to 0.4 |
+| this patch | 0.25 to 0.27 | 0.25 | 0.14 to 0.15 / 0.14 |
+
+**Read.** After a slow stretch that has ended, this patch's largest face step in a frame is 0.13 to 0.23 in Chromium and 0.23 to 0.26 in WebKit, as on a fresh page (0.13 to 0.20 and 0.20 to 0.25). v11.1.1 reads 0.72 to 1 in Chromium and, with the task in the first or second frame, 0.65 to 1 in WebKit; round 3's patch read 0.91 to 1 (the critic's reading). An exit whose second frame is held 80 ms moves in that frame as v11.1.1 does, after a slow stretch or not: the Dialog's fade 0.071 and the Sheet 19 px in Chromium, and 0.108 to 0.115 and 29.7 to 31.4 px in WebKit, where v11.1.1 reads 0.104 to 0.106 and 29.1 to 29.3 px and round 3's patch moved them 0.40 to 0.45 and 109 to 118 px. WebKit's steps are within 9 % of v11.1.1's: the cap there is the page's own frame, where v11.1.1's is a fixed 60 Hz one. With a dropped frame before the long one (`middrop`) the face steps 0.25 to 0.26 in Chromium and 0.25 to 0.27 in WebKit, as with the long frame alone (`mid`, 0.25 to 0.26 and 0.25), where v11.1.1 reads 0.45 to 0.84 and 0.57 to 0.74 (M1).
+
+**The rates and the exits after a rest** (round 3's `steady` cell, 3 opens and 3 closes per rate, each after a rest, the time until the plate is within 0.5 px of its end; and its exit cells, each surface opened, left 1.6 s and closed from a task, three times):
+
+**Chromium**
+
+`steady`
+
+| frame callback busy for | median frame (this patch, ms) | v11.1.1: the plate lands (ms) | this patch (ms) | this patch: `data-morphing` lasts (ms) |
+| --- | --- | --- | --- | --- |
+| 10 ms | 15.3 to 16.6 | 258 to 268 | 283 to 308 | 290 to 308 |
+| 14 ms | 16.7 to 16.8 | 266 to 275 | 292 to 317 | 308 to 317 |
+| 20 ms | 24.9 to 25 | 275 to 292 | 325 to 334 | 325 to 334 |
+| 31 ms | 33.3 to 33.4 | 283 to 317 | 374 to 383 | 374 to 383 |
+| nothing | 8.3 | 258 | 273 to 285 | 284 to 293 |
+
+`exit`, `exitreduced`, `exitlong`
+
+| tree | cell | surface | its clock (ms) | the close to `role="dialog"` gone (ms) | past its clock (ms) | frames (ms) | largest opacity step |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 80 ms frames | Dialog | 180 | 869 to 876 | 689 to 696 | 82.2 to 83.3 | 0.1 |
+| v11.1.1 | 80 ms frames | Sheet (right, no detents) | 250 | 1268 to 1273 | 1018 to 1023 | 83.2 to 83.3 | 0 |
+| v11.1.1 | 80 ms frames, reduced motion | Dialog | 180 | 868 to 871 | 688 to 691 | 83.3 | 0.1 |
+| v11.1.1 | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 1033 to 1038 | 833 to 838 | 83.3 | 0.1 |
+| v11.1.1 | one 80 ms frame | Dialog | 180 | 234 to 241 | 54 to 61 | 8.3 | 0.08 to 0.09 |
+| v11.1.1 | one 80 ms frame | Sheet (right, no detents) | 250 | 302 to 309 | 52 to 59 | 8.3 | 0 |
+| this patch | 80 ms frames | Dialog | 180 | 391 to 401 | 211 to 221 | 83.2 to 83.3 | 0.47 |
+| this patch | 80 ms frames | Sheet (right, no detents) | 250 | 471 to 478 | 221 to 228 | 81.5 to 83.3 | 0 |
+| this patch | 80 ms frames, reduced motion | Dialog | 180 | 390 to 398 | 210 to 218 | 83 to 83.4 | 0.47 |
+| this patch | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 396 to 472 | 196 to 272 | 82.3 to 83.3 | 0.41 to 0.42 |
+| this patch | one 80 ms frame | Dialog | 180 | 244 to 245 | 64 to 65 | 8.3 | 0.08 |
+| this patch | one 80 ms frame | Sheet (right, no detents) | 250 | 310 to 312 | 60 to 62 | 8.3 | 0 |
+
+**WebKit**
+
+`steady`
+
+| frame callback busy for | median frame (this patch, ms) | v11.1.1: the plate lands (ms) | this patch (ms) | this patch: `data-morphing` lasts (ms) |
+| --- | --- | --- | --- | --- |
+| 10 ms | 16 to 20 | 261 to 274 | 297 to 317 | 297 to 334 |
+| 14 ms | 19 to 21 | 263 to 279 | 299 to 335 | 299 to 335 |
+| 20 ms | 24 to 26 | 271 to 292 | 311 to 343 | 315 to 348 |
+| 31 ms | 36 to 37 | 292 to 300 | 357 to 382 | 357 to 382 |
+| nothing | 17 | 266 to 275 | 290 to 292 | 292 to 307 |
+
+`exit`, `exitreduced`, `exitlong`
+
+| tree | cell | surface | its clock (ms) | the close to `role="dialog"` gone (ms) | past its clock (ms) | frames (ms) | largest opacity step |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 80 ms frames | Dialog | 180 | 883 to 895 | 703 to 715 | 80 to 81 | 0.1 |
+| v11.1.1 | 80 ms frames | Sheet (right, no detents) | 250 | 1304 to 1309 | 1054 to 1059 | 81 | 0 |
+| v11.1.1 | 80 ms frames, reduced motion | Dialog | 180 | 890 to 892 | 710 to 712 | 80 to 81 | 0.1 |
+| v11.1.1 | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 1063 to 1070 | 863 to 870 | 81 to 82 | 0.1 |
+| v11.1.1 | one 80 ms frame | Dialog | 180 | 270 to 272 | 90 to 92 | 16 to 17 | 0.1 to 0.11 |
+| v11.1.1 | one 80 ms frame | Sheet (right, no detents) | 250 | 335 to 340 | 85 to 90 | 16 to 17 | 0 |
+| this patch | 80 ms frames | Dialog | 180 | 324 to 326 | 144 to 146 | 80 to 81 | 0.49 |
+| this patch | 80 ms frames | Sheet (right, no detents) | 250 | 404 to 410 | 154 to 160 | 80 to 81 | 0 |
+| this patch | 80 ms frames, reduced motion | Dialog | 180 | 327 to 338 | 147 to 158 | 80 to 83 | 0.49 to 0.5 |
+| this patch | 80 ms frames, reduced motion | Sheet (right, no detents) | 200 | 341 to 415 | 141 to 215 | 81 to 84 | 0.45 |
+| this patch | one 80 ms frame | Dialog | 180 | 256 to 266 | 76 to 86 | 16 to 17 | 0.1 to 0.11 |
+| this patch | one 80 ms frame | Sheet (right, no detents) | 250 | 323 to 347 | 73 to 97 | 17 | 0 |
+
+**Read.** At 30 Hz the plate lands 57 to 100 ms after v11.1.1's time, the cost set out above; at the faster rates 15 to 59 ms after in Chromium and 15 to 72 in WebKit. `data-morphing` lasts until the plate lands or up to a frame after, and stays the landing signal. On v11.1.1 each exit on the 80 ms page runs far past its clock, in both engines (the brief's red): the Dialog by 689 to 696 ms in Chromium and 703 to 715 in WebKit, the Sheet by 1018 to 1023 and 1054 to 1059. On this patch the Dialog leaves 211 to 221 ms past its clock in Chromium and 144 to 146 in WebKit, and the Sheet 221 to 228 and 154 to 160; under reduced motion the Dialog 210 to 218 and 147 to 158 and the Sheet 196 to 272 and 141 to 215: up to three and a half of the page's frames, not the brief's one, as B1's cost says. Each frame on that page moves the Dialog's fade 0.47 to 0.50, the step of an 80 ms frame of a 180 ms exit, where v11.1.1 moves it 0.1 per frame. A lone 80 ms frame delays an exit by 60 to 65 ms in Chromium and 73 to 97 in WebKit, as on v11.1.1 (52 to 61 and 85 to 92).
+
+**The load cells** (round 2's probe; `cpu` is Chromium's 4x CPU throttle, and WebKit as the machine was):
+
+**Chromium**
+
+`cpu`
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.34 to 0.88 (5 of 6 over 0.4) | 0.11 to 0.46 | 0.14 to 0.46 | 0.49 to 0.71 | 17 to 59 | 558 to 585 |
+| v11.1.1 | close | 0.78 to 0.88 (6 of 6 over 0.4) | 0.31 to 0.57 | 0.31 to 0.57 | 0.38 to 0.64 | 41 to 75 | 575 to 590 |
+| this patch | open | 0.14 to 0.25 (0 of 6 over 0.4) | 0 to 0.01 | 0.08 to 0.14 | 0 to 0.08 | 16 to 41 | 307 to 333 |
+| this patch | close | 0.14 to 0.25 (0 of 6 over 0.4) | 0 | 0.08 to 0.14 | 0 to 0.09 | 24 to 51 | 309 to 359 |
+
+`long`, an 80 ms task inside the arming task
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.56 to 0.62 | 0.56 to 0.62 | 0.33 to 0.39 | 74 to 84 | 558 |
+| v11.1.1 | close | 0.88 (3 of 3 over 0.4) | 0.61 to 0.62 | 0.61 to 0.62 | 0.33 to 0.34 | 82 to 83 | 558 to 567 |
+| this patch | open | 0.13 to 0.14 (0 of 3 over 0.4) | 0.05 to 0.06 | 0.07 | 0.06 to 0.09 | 75 to 84 | 340 to 350 |
+| this patch | close | 0.13 (0 of 3 over 0.4) | 0.05 | 0.07 | 0.08 to 0.09 | 75 to 83 | 342 to 350 |
+
+`long`, an 80 ms task in the morph's second frame
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.05 | 0.57 | 0.33 | 75 | 558 |
+| v11.1.1 | close | 0.75 to 0.76 (3 of 3 over 0.4) | 0.05 | 0.57 to 0.61 | 0.29 to 0.33 | 75 to 84 | 558 to 559 |
+| this patch | open | 0.13 to 0.23 (0 of 3 over 0.4) | 0 to 0.01 | 0.07 to 0.13 | 0.04 to 0.07 | 74 to 83 | 350 to 358 |
+| this patch | close | 0.14 to 0.17 (0 of 3 over 0.4) | 0 to 0.02 | 0.08 to 0.1 | 0.06 to 0.08 | 83 | 350 to 359 |
+
+**WebKit**
+
+`cpu`
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.3 to 0.82 (1 of 6 over 0.4) | 0.09 to 0.33 | 0.12 to 0.33 | 0.62 to 0.7 | 18 to 43 | 583 to 599 |
+| v11.1.1 | close | 0.29 to 0.37 (0 of 6 over 0.4) | 0.11 to 0.15 | 0.12 to 0.15 | 0.66 to 0.71 | 33 to 49 | 608 to 626 |
+| this patch | open | 0.24 to 0.26 (0 of 6 over 0.4) | 0.03 to 0.06 | 0.13 to 0.14 | 0 to 0.07 | 19 to 27 | 316 to 322 |
+| this patch | close | 0.23 to 0.25 (0 of 6 over 0.4) | 0.05 to 0.06 | 0.13 to 0.14 | 0.01 to 0.07 | 33 to 48 | 330 to 348 |
+
+`long`, an 80 ms task inside the arming task
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.29 to 0.35 (0 of 3 over 0.4) | 0.1 to 0.13 | 0.12 to 0.15 | 0.64 to 0.7 | 93 to 103 | 663 to 667 |
+| v11.1.1 | close | 0.29 to 0.33 (0 of 3 over 0.4) | 0.11 to 0.13 | 0.12 to 0.14 | 0.64 to 0.71 | 113 to 136 | 691 to 706 |
+| this patch | open | 0.2 to 0.25 (0 of 3 over 0.4) | 0.11 | 0.12 to 0.14 | 0 to 0.07 | 96 to 125 | 382 to 399 |
+| this patch | close | 0.22 to 0.24 (0 of 3 over 0.4) | 0.11 | 0.12 to 0.13 | 0.05 to 0.07 | 112 to 128 | 409 to 411 |
+
+`long`, an 80 ms task in the morph's second frame
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.97 to 1 (3 of 3 over 0.4) | 0.11 to 0.12 | 0.63 to 0.65 | 0.39 to 0.43 | 93 to 95 | 582 to 584 |
+| v11.1.1 | close | 0.63 to 0.64 (3 of 3 over 0.4) | 0.12 to 0.15 | 0.63 to 0.64 | 0.43 to 0.49 | 94 to 96 | 608 to 630 |
+| this patch | open | 0.21 to 0.24 (0 of 3 over 0.4) | 0.03 to 0.06 | 0.12 to 0.13 | 0 to 0.04 | 93 to 95 | 402 to 407 |
+| this patch | close | 0.23 (0 of 3 over 0.4) | 0.06 | 0.13 | 0.03 to 0.08 | 94 to 95 | 412 to 431 |
+
+No face steps more than 0.25 in a frame on this patch in Chromium (`cpu` 0.14 to 0.25, `long` 0.13 to 0.23) or 0.26 in WebKit (0.23 to 0.26 and 0.20 to 0.25); round 3 read at most 0.23 and 0.30, and v11.1.1 reads up to 1 in both. The plate's first three frames move at most 0.11 of its travel. The morphs end within 25 ms of round 3's.
+
+### B2. The patch applies beside overflow's
+
+**Root** (the critic's). This patch's fitting-run rule was anchored on the `::after` box's `margin-inline-start`, the line overflow's `cure.patch` rewrites, so `git apply` refused the pair in either order and `patch` took it with fuzz 1. Round 3's stack check had passed it: it ran `git apply --check` inside glass's work tree, where git reads a `diff --git` patch's paths from the repository's root, finds none of them, and reports success.
+
+**Cure** (`run.css`). The rule moves, unchanged, to follow the yield it rests on (`.glass-dock[data-run-fits] { --dock-run-yield: 1 }`), so its hunk's context now ends nine lines above the nearest of overflow's hunks (v11.1.1's `run.css:419`). Its selector and its place in the cascade are the same: no rule between its old place and its new one sets the run's overflow.
+
+**The stack** (`tools/round4/stack.sh`, the critic's check on `trees/r4-base`, with git held to each scratch copy by `GIT_CEILING_DIRECTORIES` and `patch -p1 --verbose`; `readings/stack.txt`), on the lanes' patches as they stand (colour-mix's `cure.patch`, phone-scroll's `cure.patch` of 11-29 04:29 and its `scrim.patch`, overflow's `cure.patch`):
+
+| order | `git apply --check` | `patch -p1 --verbose` |
+| --- | --- | --- |
+| this patch alone | clean | clean |
+| before or after colour-mix's, before or after scrim's | clean, each | clean, each |
+| before or after phone-scroll's | clean, each | offsets of −1 to 12 lines, no fuzz |
+| before overflow's | clean, both | overflow's takes offsets of 2 to 13 lines, no fuzz |
+| after overflow's | clean, both | offsets of −3 to 10 lines, no fuzz |
+| after colour-mix's, scrim's and overflow's | clean, all four | offsets only |
+| after colour-mix's, phone-scroll's and overflow's | clean, all four | offsets only |
+| after colour-mix's, phone-scroll's and scrim's | clean for this patch | offsets only for this patch |
+
+The one failure in the stack is the lanes' own, without this patch: `scrim.patch` after phone-scroll's `cure.patch` fails `git apply --check` at `sheet/motion.ts:50` (`patch` takes it with offsets). The first run of the check, before phone-scroll's patch was revised at 04:29, also failed phone-scroll's patch against overflow's (`sheet/styles.css:122`, one hunk of four); the revised one applies beside it (`readings/stack.txt` holds both runs). A negative control, this patch with one `run.css` context line changed, fails `git apply --check` at `run.css:404` on the same copy, so the check reads.
+
+**The squeeze on the stacked tree** (`trees/r4-stack`, overflow's patch and this one, each applied with `git apply`), beside v11.1.1, overflow's patch alone and this patch alone (round 3's `squeeze` cell: three-seat docks narrowed below the width each asks, the end seat focused by key). The fifth column is the scroll a run has; the sixth is how far its seats pass its port, which a run whose overflow is visible paints into the dock's padding (the critic's minor 2).
+
+**Chromium**
+
+| tree | narrower by | fits | run's overflow | the run scrolls by (px) | seats past its port (px) | the end seat focused by key: run moved (px) | its ring cut (px) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | yes | auto | 4 | 4 | -4 | 0 |
+| v11.1.1 | 1 | yes | auto | 5 | 5 | -5 | 0 |
+| v11.1.1 | 2 | yes | auto | 6 | 6 | -6 | 0 |
+| v11.1.1 | 3 | yes | auto | 7 | 7 | -7 | 0 |
+| v11.1.1 | 4 | yes | auto | 8 | 8 | -8 | 0 |
+| v11.1.1 | 8 | no | auto | 12 | 12 | -12 | 0 |
+| overflow's patch | 0 | yes | auto | 0 | 0 | 0 | 0 |
+| overflow's patch | 1 | yes | auto | 1 | 1 | -1 | 0 |
+| overflow's patch | 2 | yes | auto | 2 | 2 | -2 | 0 |
+| overflow's patch | 3 | yes | auto | 3 | 3 | -3 | 0 |
+| overflow's patch | 4 | yes | auto | 4 | 4 | -4 | 0 |
+| overflow's patch | 8 | yes | auto | 8 | 8 | -8 | 0 |
+| this patch | 0 | yes | visible | 0 | 0 | 0 | 0 |
+| this patch | 1 | yes | visible | 0 | 1 | 0 | 0 |
+| this patch | 2 | yes | visible | 0 | 2 | 0 | 0 |
+| this patch | 3 | yes | visible | 0 | 3 | 0 | 0 |
+| this patch | 4 | yes | visible | 0 | 4 | 0 | 0 |
+| this patch | 8 | no | auto | 12 | 12 | -12 | 0 |
+| overflow's patch and this one | 0 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 1 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 2 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 3 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 4 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 8 | yes | visible | 0 | 4 | 0 | 0 |
+
+**WebKit**
+
+| tree | narrower by | fits | run's overflow | the run scrolls by (px) | seats past its port (px) | the end seat focused by key: run moved (px) | its ring cut (px) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | yes | auto | 4 | 4 | -4 | 0 |
+| v11.1.1 | 1 | yes | auto | 5 | 5 | -5 | 0 |
+| v11.1.1 | 2 | yes | auto | 6 | 6 | -6 | 0 |
+| v11.1.1 | 3 | yes | auto | 7 | 7 | -7 | 0 |
+| v11.1.1 | 4 | yes | auto | 8 | 8 | -8 | 0 |
+| v11.1.1 | 8 | no | auto | 12 | 12 | -12 | 0 |
+| overflow's patch | 0 | yes | auto | 0 | 0 | 0 | 0 |
+| overflow's patch | 1 | yes | auto | 0 | 0 | 0 | 0.78 |
+| overflow's patch | 2 | yes | auto | 0 | 0 | 0 | 1.78 |
+| overflow's patch | 3 | yes | auto | 0 | 0 | 0 | 2.78 |
+| overflow's patch | 4 | yes | auto | 0 | 0 | 0 | 3.78 |
+| overflow's patch | 8 | yes | auto | 8 | 8 | -8 | 0 |
+| this patch | 0 | yes | visible | 0 | 0 | 0 | 0 |
+| this patch | 1 | yes | visible | 0 | 1 | 0 | 0 |
+| this patch | 2 | yes | visible | 0 | 2 | 0 | 0 |
+| this patch | 3 | yes | visible | 0 | 3 | 0 | 0 |
+| this patch | 4 | yes | visible | 0 | 4 | 0 | 0 |
+| this patch | 8 | no | auto | 12 | 12 | -12 | 0 |
+| overflow's patch and this one | 0 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 1 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 2 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 3 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 4 | yes | visible | 0 | 0 | 0 | 0 |
+| overflow's patch and this one | 8 | yes | visible | 0 | 4 | 0 | 0 |
+
+**Read.** On the stacked tree a run squeezed 1 to 4 px keeps its seats where they rest when the end seat is focused, has no scroll, and shows the whole ring, in both engines; its seats pass its port by 0 px at 1 to 4 px, and by 4 px at 8 px, where the stacked run still fits. This patch alone reads as in round 3, its seats passing the port by the squeeze. v11.1.1 shows the whole ring by scrolling the row 4 to 8 px in both engines; overflow's patch alone scrolls it 1 to 4 px in Chromium, and in WebKit leaves it and cuts 0.78 to 3.78 px of the ring.
+
+When both patches land, overflow's touch-action note ("a horizontal run in a host a few pixels narrower than it asks scrolls by up to twice the ring's reach") should read that such a run does not scroll: this patch makes it no scroll port.
+
+### B3. A swapped element changes in place
+
+**Root** (the critic's). `arrivals()` took every added element for an arrival. Vue swaps an element for a keyed value, a `<component :is>` and an icon whose glyph changed: the old one leaves and the new one is added in the same batch, so the new one faded from 0 while the old was already gone. A value written that way dipped to 0 at each change, and Home Assistant's folded glyph (`tabIcon(path)`, `frontend/src/tiles/dock_parts.ts:68-81`, `:95-96`) would dip through 0 on each page change while folded.
+
+**Cure** (`GlassDock.vue`, `arrivals()`). An added element arrives only where its parent lost nothing in the batch: a dot added beside a glyph, or a seat filled from empty, still fades in once, and an element that takes the place of one that left (a swap) changes in place, at full strength, as a rewritten text does and as on v11.1.1. A node that was removed and added back in the batch (a reorder, an `insertBefore`) moved and is not new (minor 3). An element that rests below full strength and keeps an opacity transition of its own (a hover fade) now fades in to its rest; only one that is clear and has an opacity transition is taken for a `<Transition>`'s enter-from and left to it (minor 4). A cross-fade between two swapped glyphs would be a new behaviour, and it is the owner's to ask for; this patch leaves the swap as 11.1.1 has it.
+
+The struck note that described round 2's fade (the nearest element of every change) is gone from the source: that behaviour never shipped, and the fade itself is new in 11.1.2.
+
+**Witness.** The critic's `keyed` cell (a word replaced by a new element every 100 ms for 1.5 s); this round's `hoverfade` (a glyph that rests at 0.8 and keeps an opacity transition of its own, added), `moved` (a word moved before another by `insertBefore`) and `swapglyph` (a glyph's svg swapped for another every 400 ms, three times); round 3's `ticker`, `badge` and `rest`; and round 2's `insert`. Each is on the fold page, folded at rest, read per frame.
+
+**Chromium**
+
+`keyed`
+
+| tree | lowest | frames under 0.5 | dips under 0.5 | largest fall in one frame |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | 1 | 0 of 202 | 0 | 0 |
+| this patch | 1 | 0 of 203 | 0 | 0 |
+
+`ticker`, `badge`, `rest`
+
+| tree | a word rewritten every 100 ms | every 1000 ms | a count beside a glyph: the glyph | a glyph that rests at 0.8, added |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 0.8 |
+| this patch | stays at 1 | stays at 1 | stays at 1 | first frame 0, lowest 0, largest rise 0.058, largest fall 0 |
+
+`hoverfade`, `moved`, `swapglyph`
+
+| tree | `hoverfade`: a glyph at 0.8 with its own opacity transition | `moved`: the moved word / the other | `swapglyph`: the glyph on show | its frames under 0.5 |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 0.8 | stays at 1 / stays at 1 | stays at 1 | 0 of 179 |
+| this patch | first frame 0, lowest 0, largest rise 0.055, largest fall 0 | stays at 1 / stays at 1 | stays at 1 | 0 of 178 |
+
+`insert`, at rest: what the folded summary paints after a change (opacity)
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| this patch | stays at 1 | first frame 0.083, full after 184.8 ms, largest rise 0.069 | stays at 1 | stays at 1 | first frame 0.066, full after 192.2 ms, largest rise 0.073 |
+
+`insert`, the rest
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.076 | stays at 1 / stays at 1 | first frame 0, full after 208.4 ms, largest rise 0.071 / stays at 1 |
+| this patch | first frame 0.074, largest rise 0.073, largest fall 0.151 | stays at 1 / stays at 1 | first frame 0, full after 208.4 ms, largest rise 0.075 / stays at 1 |
+
+**WebKit**
+
+`keyed`
+
+| tree | lowest | frames under 0.5 | dips under 0.5 | largest fall in one frame |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | 1 | 0 of 101 | 0 | 0 |
+| this patch | 1 | 0 of 101 | 0 | 0 |
+
+`ticker`, `badge`, `rest`
+
+| tree | a word rewritten every 100 ms | every 1000 ms | a count beside a glyph: the glyph | a glyph that rests at 0.8, added |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 0.8 |
+| this patch | stays at 1 | stays at 1 | stays at 1 | first frame 0.104, lowest 0.104, largest rise 0.099, largest fall 0 |
+
+`hoverfade`, `moved`, `swapglyph`
+
+| tree | `hoverfade`: a glyph at 0.8 with its own opacity transition | `moved`: the moved word / the other | `swapglyph`: the glyph on show | its frames under 0.5 |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 0.8 | stays at 1 / stays at 1 | stays at 1 | 0 of 89 |
+| this patch | first frame 0.141, lowest 0.141, largest rise 0.095, largest fall 0 | stays at 1 / stays at 1 | stays at 1 | 0 of 89 |
+
+`insert`, at rest: what the folded summary paints after a change (opacity)
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| this patch | stays at 1 | first frame 0.153, full after 200 ms, largest rise 0.134 | stays at 1 | stays at 1 | first frame 0.153, full after 200 ms, largest rise 0.127 |
+
+`insert`, the rest
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.14 | stays at 1 / stays at 1 | first frame 0, full after 216 ms, largest rise 0.145 / stays at 1 |
+| this patch | first frame 0.145, largest rise 0.135, largest fall 0.24 | stays at 1 / stays at 1 | first frame 0, full after 233 ms, largest rise 0.137 / stays at 1 |
+
+**Read.** A word replaced by a new element every 100 ms (`keyed`) stays at 1 on this patch in both engines, as on v11.1.1; round 3's patch took it to 0 at each change (the critic's reading). A moved word and its neighbour stay at 1 (`moved`), and a swapped glyph stays at 1 through three swaps (`swapglyph`). A glyph that rests at 0.8 with an opacity transition of its own fades in to its rest, in steps of at most 0.055 in Chromium and 0.095 in WebKit; by its code, round 3's patch showed it at once (minor 4; not run on that patch). A rewritten word and a glyph beside a changing count stay at 1 (`ticker`, `badge`); a node added beside the text and a seat filled from empty fade in over 185 to 200 ms; a node with its own entrance keeps it. A node added 60 ms before an open fades in and then leaves with the face, in steps of at most 0.15 in Chromium and 0.24 in WebKit, the face's own.
+
+### N1 and the reversals still hold
+
+The handle's one frame request (round 3's N1) and the reversal from the last painted frame, rerun (round 3's `inframe`, round 2's `reverse`):
+
+**Chromium**
+
+`inframe`
+
+| tree | the plate's width step in each frame from the reversal's (px) | frames (ms) |
+| --- | --- | --- |
+| v11.1.1 | 45.37, 0, 56.04, 6.7, -2.93, -9.92 | 8.2 to 16.6 |
+| this patch | 46.52, 36.42, 19.93, 6.88, -2.71, -9.96 | 8.2 to 8.5 |
+
+`reverse`
+
+| tree | reversal | the plate's width step in each frame after it (px) | largest face step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | an open, by Escape at 0.35 | 46.27, 50.54, 2.62, -7.69, -14.74 | 0.48 |
+| v11.1.1 | a close, by a press on the seal at 0.35 | -47.38, -50.54, -3.31, 6.78, 13.7 | 0.476 |
+| this patch | an open, by Escape at 0.35 | 42.95, 34.22, 16.44, 2.98, -6.79 | 0.153 |
+| this patch | a close, by a press on the seal at 0.35 | -44.82, -32.74, -15.14, -1.73, 8.21 | 0.126 |
+
+**WebKit**
+
+`inframe`
+
+| tree | the plate's width step in each frame from the reversal's (px) | frames (ms) |
+| --- | --- | --- |
+| v11.1.1 | 77.34, 0, 51.24, -5.95, -37.75, -44 | 12 to 46 |
+| this patch | 93.21, 46.75, 14.71, -9.92, -17.59, -41.83 | 10 to 46 |
+
+`reverse`
+
+| tree | reversal | the plate's width step in each frame after it (px) | largest face step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | an open, by Escape at 0.35 | 70.22, 47.97, -3.1, -21.16, -25.17 | 0.439 |
+| v11.1.1 | a close, by a press on the seal at 0.35 | -94.84, -36.88, 7.8, 31.49, 47.91 | 0.436 |
+| this patch | an open, by Escape at 0.35 | 69.64, 38.4, -6.77, -22.31, -41.35 | 0.247 |
+| this patch | a close, by a press on the seal at 0.35 | -77.61, -35.3, 5.84, 35.65, 56.1 | 0.244 |
+
+On v11.1.1 the reversal's frame writes nothing (the 0), in both engines; on this patch the plate moves in it and slows into the turn, as round 3 read. A reversal from a task steps a face at most 0.153 in Chromium and 0.247 in WebKit (v11.1.1: 0.48 and 0.44).
+
+### B4. The site notes
+
+- **atlas** (`SITES.md`). The note's "At the bump, change" list adds the eleven script lines the critic found, each with the length it wants: the period play's step and its cap (`charts/scene/PeriodControl.vue:88`, `:97`, `:140`) 0.37 s; the hover intent (`charts/frame/PlateDial.vue:70`) 0.12 s; the swap's timer and the bar's return window (`platform/chrome/dock/Dock.vue:361`, `:500`) 0.21 s; the fades as the feed lands (`editorial/DashboardHero.vue:228-230`, `editorial/CrownFigure.vue:118-121`) 0.20 s; the card body's fade (`interaction/HoverCard.vue:693-694`) 0.12 s; the popover's opacity (`motion/Presence.vue:41-45`) 0.20 s, with its scale (`:47`) a spring on its own clock. The landing wait (`Dock.vue:384`) bounds a wait on the plate's own spring by three of its clocks, so it reads that spring's clock for that spring, and the note says it needs nothing. Each length is times `--motion-tempo`; 0.12 and 0.20 s are `--duration-control` and `--duration-fast`, and 0.21 and 0.37 s have no glass token. Read at atlas's live line (`.u-build/lv-atlas`, da0528f).
+- **Home Assistant** (`SITES.md`). The reduced-motion paragraph is cut. glass's `@layer reduced-motion`, which Home Assistant imports through `accessibility.css` (`frontend/src/core/sheet.css:49`), zeroes the moved lines under reduced motion on both trees, with or without its `-settle` arm, so nothing it plays changes, and its advice (`--motion-tempo: 0`) would have turned every exit into a cut. ROOT's M2 bullet is corrected in place (round 3, *The owner's rulings*), with the lengths read: under reduced motion an overlay's and a menu's fade are the reveal carve's 0.20 s and a calm press is 0, on both trees. The note also gains B3's line: a page change while the dock is folded swaps its glyph at full strength, as on 11.1.1.
+
+The critic's `prm` and `prmoff` cells (each clock as computed, as glass ships and with every `-settle` zeroed) and `rm` (reduced motion, 3 opens and 3 closes), on which the corrected bullet rests:
+
+**Chromium**
+
+`prm`, `prmoff`
+
+| tree | motion | as glass ships: overlay fade / menu fade / calm press / chevron | every `-settle` zeroed |
+| --- | --- | --- | --- |
+| v11.1.1 | no reduced motion | 0.45s / 0.222s / 0.12s / 0s | 0s / 0.12s / 0s / 0s |
+| v11.1.1 | reduced motion | 0.2s / 0.2s / 0s / 0s | 0.2s / 0.2s / 0s / 0s |
+| this patch | no reduced motion | 0.45s / 0.222024s / 0.12s / 0.2s | 0.45s / 0.12s / 0.12s / 0.2s |
+| this patch | reduced motion | 0.2s / 0.2s / 0s / 0s | 0.2s / 0.2s / 0s / 0s |
+
+`rm`
+
+| tree | frames with `data-morphing` | plate frames moving | full face: fade (ms), largest step | folded face: fade (ms), largest step |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | 1 | 200 to 201, 0.05 to 0.06 | 200 to 201, 0.05 to 0.06 |
+| this patch | 0 | 1 | 140 to 142, 0.07 to 0.08 | 140 to 142, 0.07 to 0.08 |
+
+**WebKit**
+
+`prm`, `prmoff`
+
+| tree | motion | as glass ships: overlay fade / menu fade / calm press / chevron | every `-settle` zeroed |
+| --- | --- | --- | --- |
+| v11.1.1 | no reduced motion | 0.45s / 0.222s / 0.12s / 0s | 0s / 0.12s / 0s / 0s |
+| v11.1.1 | reduced motion | 0.2s / 0.2s / 0s / 0s | 0.2s / 0.2s / 0s / 0s |
+| this patch | no reduced motion | 0.45s / 0.222024s / 0.12s / 0.2s | 0.45s / 0.12s / 0.12s / 0.2s |
+| this patch | reduced motion | 0.2s / 0.2s / 0s / 0s | 0.2s / 0.2s / 0s / 0s |
+
+`rm`
+
+| tree | frames with `data-morphing` | plate frames moving | full face: fade (ms), largest step | folded face: fade (ms), largest step |
+| --- | --- | --- | --- | --- |
+| v11.1.1 | 0 | 1 | 202 to 269, 0.1 to 0.34 | 202 to 269, 0.1 to 0.34 |
+| this patch | 0 | 1 | 141 to 234, 0.14 to 0.2 | 141 to 234, 0.14 to 0.2 |
+
+Under reduced motion the lengths are the same on both trees and in both engines, with or without every `-settle` zeroed: an overlay's and a menu's fade 0.2 s, the calm press 0. Without reduced motion, a page that zeroes every `-settle` keeps the overlay's 0.45 s fade and the calm press's 0.12 s on this patch, where v11.1.1 computes 0 for both, since they are fixed lengths now (M2). Under reduced motion the dock does not morph (no frame carries `data-morphing`) and its faces fade over 140 to 142 ms in Chromium and 141 to 234 in WebKit (v11.1.1: 200 to 201 and 202 to 269).
+
+### The critic's other items
+
+| item | this round |
+| --- | --- |
+| M1, one dropped frame doubles the cap | Cured with B1: the second longest of six, and a 60 Hz frame until two intervals are seen (`middrop`, and the unit case "lets no dropped frame before a lone long frame raise what it covers"). |
+| minor 1, the exit paragraph names a menu | Every note's third-round exit paragraph now names glass's own exits, a Dialog's and a Sheet's; a menu leaves by a CSS transition on the wall clock. |
+| minor 2, the squeeze's range column | The table above gives the scroll a run has and how far its seats pass its port; round 3's squeeze section carries a note. |
+| minor 3, a moved node counts as an arrival | Cured with B3 (`moved`). |
+| minor 4, an arrival at rest below 1 with its own opacity transition | Cured: only a clear element with an opacity transition is taken for a `<Transition>`'s enter (`hoverfade`). |
+| minor 5, a second reversal before the first one's first frame | Cured: the handle holds the live episode's clock (the moment its state holds, and whether that is a frame's), so a re-base of an episode that has painted nothing runs on from the frame its predecessor last painted (the unit case "runs a second reversal before any frame from the last frame painted"; round 3's patch fails it, covering 2 ms where 8 are due). |
+| minor 6, the entrance feeds the estimate unread | Cured with B1: it no longer notes its frames. Capping the entrance itself means a clock of glass's own for `useSpring`, whose loop is keyframes.js's; it is outside this patch, as round 3's *Not run* says of glass's other springs. |
+| minor 7, the trees on disk | Round 3's five trees removed and logged; this round's are removed below (*Files*). |
+| R1, R2 and N1 (round 3's) | Hold. The page's own frame at every rate (`steady`, above); only what arrived fades, and what stayed is left alone (`ticker`, `badge`, `rest`, `insert`, B3); the reversal moves in the frame it is asked for in (`inframe`, N1 above). |
+
+### Checks
+
+- `vue-tsc --noEmit -p tsconfig.src.json` on `r4-cure`: clean.
+- The whole unit suite (vitest, happy-dom, `--maxWorkers=2`, one guarded run; `readings/units-cure.txt`): on this patch 2514 tests, 2461 pass, 39 fail and 14 skip. The 39 are the nine files that fail on round 3's patch and on v11.1.1, with the same counts, and read what an archive does not hold (`docs/`, `dist/`, the git history and CI files; round 3's *Checks*). Three files do not load on this patch or on v11.1.1 (`r4-base`, the three run alone): two read `docs/` and one imports the package's own built entry. No test fails on this patch that passes on v11.1.1. The five tests more than round 3's 2509 are the frame-cap file's new cases.
+- `useDockSpring.frame-cap.test.ts`, 15 cases: 15 pass on this patch; 14 fail on v11.1.1 (the one pass is the exit clock's lone-long-frame case, v11.1.1's own cap); 5 fail on round 3's patch (the 30 Hz case's new first three frames, the dropped frame, the stale dock, the second reversal, the stale exit) (`readings/units-frame-cap-*.txt`). The critic's own cases (`tools/critique4/frame-pace.critic.test.ts`), which assert round 3's values, read 16.67 ms in each on this patch: a stale long second frame, a dropped frame before a lone long one, a stale exit's long frame, a stale exit's first frame after a 100 ms close task (`readings/units-critic-r4-cure.txt`).
+- The generator, `scripts/regen-spring-tokens.mjs`: this round changes neither it nor `scheme-spring.css`.
+- The stack (B2), with its negative control.
+- The register lint (`driver/register-lint.pattern`) over this section, `SITES.md`, `STUDY.md`, `tools/round4/` and the patch's added lines: no hits. The patch's added comments carry no ids.
+
+### Not run
+
+- **Real Safari, headed browsers, a device at 30 Hz** (an iPhone in Low Power Mode). Not allowed here; the slower rates were made by a busy frame callback, in both engines.
+- **A CPU throttle in WebKit.** Playwright's WebKit has none; the `long` and `stale` cells stand in for it.
+- **An exit that starts within a quarter second of another clock's frame, in a browser.** Read by the unit case only; the browser's exit cells close 1.6 s after the open, with no clock running between.
+- **Minors 3 and 4 on round 3's patch in a browser.** `moved` and `hoverfade` were read on v11.1.1 and this patch; round 3's patch was read by the unit file only.
+- **The fold spec and the first round's witness.** Not rerun; round 2's runs of them stand. This round changes the cap's rule and its age, which arrivals the folded face fades and the spring handle's clock, which this round's cells read.
+- **glass's springs outside the dock and the exit clock** (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene), as round 3 says; the entrance among them now reads no cap and feeds none (minor 6).
+- **Live sites with the patch.** Read-only; the sites were read from source, as round 3 lists, with atlas's eleven script lines at its live line (`.u-build/lv-atlas`, da0528f) and Home Assistant's glyph swap at hassio-config `hassos/master` (0185da0d7, whose `dock_parts.ts`, `core/sheet.css` and `tiles/css/tabs.css` are as at round 3's 062c6f134).
+
 ## Files
 
 - `ROOT.md`: this file. `fold.md`: the fold of `critique.md`.
@@ -921,3 +1833,20 @@ The rest reads as round 1's did, in both engines: no pop; the two faces together
 From the second challenge on, step 1 is `git archive v11.1.1 -- . ':(exclude)docs'` with nothing applied and `node_modules` a symlink to the main checkout, and step 2 applies this patch to a copy. Its probe runs as `guarded -- node tools/second/probe.mjs chromium <out> base,cure` and `guarded --exclusive webkit -- node tools/second/probe.mjs webkit <out> base,cure`.
 
 From round 2 on, the trees are `r2-base` (the archive), `r1-cure` (the archive with `tools/round2/round1.patch`, round 1's patch as it left it) and `r2-cure` (this patch), each built by `tools/root/slim/build.sh trees/<tree>`. The probe runs as `guarded -- node tools/round2/probe.mjs chromium <out> r2-base,r1-cure,r2-cure` and `guarded --exclusive webkit -- node tools/round2/probe.mjs webkit <out> r2-base,r1-cure,r2-cure`; `tools/round2/run-all.sh` runs the witness, the second probe and the fold spec after it.
+
+- `tools/round3/probe.mjs`: this round's probe (the critic's `steady`, `ticker`, `badge`, `rest` and `inframe` cells, with `steady` at five rates, and this round's `exit`, `exitreduced`, `exitlong` and `squeeze`; one browser per run, a context per cell, everything closed in `finally`). Its pages are `tools/round3/mounts/r3-exit.vue` and `r3-squeeze.vue`, built with the rest by `tools/root/slim/build.sh` (whose page map now names them). `tools/round3/summary.py` prints a run; `tools/round3/tables.py <engine>` gives this section's tables and `tools/round3/round2-tables.sh <engine>` round 2's.
+- `tools/round3/batch.sh <engine> [base]` ran each engine's browser runs as one guarded call; `tools/round3/build-all.sh` built the trees; `tools/round3/stack.sh <patch>` is the stack check.
+- `tools/round3/readings/`: `probe-chromium.json` (Chromium's first run: v11.1.1, and this patch with the shortest-of-three cap), `probe-chromium-cure.json` (this patch), `probe-chromium-steady.json` (the steady cell at five rates on both trees), `probe-webkit-cure.json` (both trees), `squeeze-*.json` (overflow's patch alone and with this one), `exit-ps-*.json` (phone-scroll's patch with this one), `round2-probe-*.json` (round 2's probe on both trees; Chromium's first run's cure cell is the shortest-of-three build), the tables (`tables-*.md`, `round2-tables-*.md`), `units-frame-cap.txt`, `units-cure.txt`, `stack.txt`, and each step's log (`log-*.txt`).
+- `tools/round3/cure-r3.patch`: this round's patch as built, the same bytes as `cure-11.1.2.patch`.
+- `trees/c4-base`, `c4-cure`, `c4-ovf`, `c4-stack` and `c4-ps` (18, 29, 18, 18 and 18 MB): their readings are taken, but this session's permission check refused their removal, so they are still on disk for the owner or a later seat to delete; each holds only a `node_modules` link into the main checkout. (Round 4: removed and logged.) `trees/c4-r2` (16 MB, a worktree) was removed with `git worktree remove`, and the stack check's scratch tree `trees/c4-x` by each pass; both are logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+
+From round 3 on, the trees are `c4-base` (the archive), `c4-cure` (this patch), `c4-ovf` (overflow's `cure.patch`), `c4-stack` (`c4-ovf` with this patch) and `c4-ps` (phone-scroll's `cure.patch` with this patch), each built by `tools/round3/build-all.sh <tree>...`. The probe runs as `guarded -- node tools/round3/probe.mjs chromium <out> c4-base,c4-cure` and `guarded --exclusive webkit -- node tools/round3/probe.mjs webkit <out> c4-base,c4-cure`, or `tools/round3/batch.sh <engine> base` for every run of an engine.
+
+- `tools/round4/sim.mjs`: an engine-free model of the cap on a frame sequence (round 3's longest of three, this round's second longest of six, and the same trusting one interval), read in B1 (`readings/sim.json`).
+- `tools/round4/probe.mjs`: this round's cells (`hoverfade`, `moved`, `swapglyph`, on the fold page; one browser per run, a context per cell, everything closed in `finally`).
+- `tools/round4/batch.sh <engine>`: each engine's browser runs as one guarded call (the critic's cells, round 3's, the squeeze on four trees, round 2's, this round's). `tools/round4/stack.sh`: the critic's stack check, on `trees/r4-base`. `tools/round4/tables.py <engine>`: this section's tables.
+- `tools/round4/readings/`: each engine's runs (`critic-*.json`, `round3-*.json`, `squeeze-*.json`, `round2-*.json`, `round4-*.json`), the tables (`tables-chromium.md`, `tables-webkit.md`), `sim.json`, `stack.txt` (with its negative control), `units-cure.txt` (the whole suite), `units-frame-cap-r4-cure.txt`, `-r4-base.txt` and `-r4-r3.txt` (the frame-cap file on this patch, v11.1.1 and round 3's patch), `units-critic-r4-cure.txt` (the critic's cases on this patch), and each step's log (`log-*.txt`).
+- `tools/round4/cure-r4.patch`: this round's patch as built, the same bytes as `cure-11.1.2.patch`.
+- `trees/r4-base`, `r4-cure`, `r4-ovf` and `r4-stack` (18, 28, 18 and 18 MB) were removed after their readings, and `r4-r3` (16 MB) after the unit file's; the stack check's scratch copy `trees/r4-x` (14 MB) by each pass. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `trees/` is empty.
+
+From round 4 on, the trees are `r4-base` (the archive), `r4-cure` (this patch), `r4-ovf` (overflow's `cure.patch`) and `r4-stack` (`r4-ovf` with this patch, each applied with `git apply`), each built by `tools/round3/build-all.sh <tree>...`. Every browser run of an engine runs as `guarded --timeout 75 -- bash tools/round4/batch.sh chromium` or `guarded --exclusive webkit --timeout 85 -- bash tools/round4/batch.sh webkit`.
