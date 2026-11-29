@@ -1,0 +1,470 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1795820978 slope=23.1/s inuse=326334 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/specular/trees/cure
+
+ ❯ tests/styles/dissolve.test.ts (22 tests | 1 failed) 134ms
+     × owns the root's OWN reduced-motion exit — the material release and the fade survive 4ms
+ ❯ tests/styles/layout-canon.test.ts (24 tests | 1 failed) 149ms
+     × kill #15: no raw `vh` envelope survives in the demo 13ms
+ ❯ tests/gates/gate-register.test.ts (22 tests | 22 failed) 20ms
+     × every seat and every rostered row resolves to an executable 6ms
+     × states both figures — the 60 doc seats and the measured code register 1ms
+     × holds the roster drift set as a pinned record, not an allowlist 0ms
+     × BITE — a mutated roster byte REDs the sha pin 1ms
+     × BITE — a stale `counts` object REDs the recomputation 0ms
+     × BITE — severing a rostered `it(` title REDs as an undeclared drift 1ms
+     × BITE — a rostered title that survives only in a COMMENT does not count as bound 0ms
+     × BITE — an `it.skip(`'d registration is ABSENT, not bound 0ms
+     × BITE — a registration commented out with `// it(` is ABSENT, not bound 3ms
+     × BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT 0ms
+     × BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound 0ms
+     × BITE — `#`-commenting release.sh's pixel-floor commands REDs both floor rows 2ms
+     × BITE — dropping only the flood leg from release.sh REDs the blob row alone 1ms
+     × BITE — gutting release.sh's pixel-floor commands REDs the FOLDED anchor 1ms
+     × BITE — dropping `tests/` from tsconfig.test.json REDs all EIGHT folded type rows 1ms
+     × BITE — a `#`-commented command inside a `run: |` block scalar REDs the anchor 2ms
+     × BITE — an EMBEDDING seat rename (`XX-…-RETIRED`) REDs instead of binding 0ms
+     × BITE — a seat name surviving only in a COMMENT does not count as bound 0ms
+     × BITE — a §B.5 family movement REDs Figure A against its authority 0ms
+     × BITE — a seat claiming a binding its file does not carry REDs 0ms
+     × BITE — a seat register that is not exactly 60 rows REDs the budget 0ms
+     × BITE — a missing external enrollment anchor REDs 0ms
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 110ms
+     × the eager graph stays under the modulepreload and byte ceilings 4ms
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts (4 tests | 1 failed) 12ms
+     × ships every backdrop-filter as an adjacent -webkit-/standard pair 4ms
+ ❯ tests/gates/ci-sparse-checkout.test.ts (4 tests | 1 failed) 10ms
+     × every listed docs file is on disk 5ms
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts (1 test | 1 failed) 7ms
+     × declares every --lightningcss-light / --lightningcss-dark it references 6ms
+(node:58784) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 0 modulepreloads + 1 entry = 1 files / 5144 B: expected 0 to be greater than 0
+ ❯ tests/gates/boot-graph.test.ts:567:46
+    565|         // graph — red it here rather than green it below.
+    566|         expect(graph.entryScripts, report).toBe(1);
+    567|         expect(graph.modulepreloads, report).toBeGreaterThan(0);
+       |                                              ^
+    568|
+    569|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  tests/gates/ci-sparse-checkout.test.ts > the sparse checkout and the CI trigger name the same docs files > every listed docs file is on disk
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "docs/audits/overfitting-audit.md",
++   "docs/design/affordance-map.md",
++   "docs/design/tunable-anim.md",
++   "docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json",
++   "docs/tranches/BJ/addenda/2026-07-24-refinement/TERMINAL-ROSTER.md",
++   "docs/tranches/BJ/coordination/glass-outbound-2026-08-08-easing-consumer-addenda.md",
++   "docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md",
++   "docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json",
++ ]
+
+ ❯ tests/gates/ci-sparse-checkout.test.ts:56:82
+     54|
+     55|     it("every listed docs file is on disk", () => {
+     56|         expect(sparse!.filter((file) => !existsSync(join(process.cwd()…
+       |                                                                                  ^
+     57|     });
+     58| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > every seat and every rostered row resolves to an executable
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:112:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > states both figures — the 60 doc seats and the measured code register
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:117:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > holds the roster drift set as a pinned record, not an allowlist
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:182:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a mutated roster byte REDs the sha pin
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:226:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a stale `counts` object REDs the recomputation
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:232:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — severing a rostered `it(` title REDs as an undeclared drift
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:244:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a rostered title that survives only in a COMMENT does not count as bound
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:263:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — an `it.skip(`'d registration is ABSENT, not bound
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ plainVictim tests/gates/gate-register.test.ts:61:38
+ ❯ tests/gates/gate-register.test.ts:287:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a registration commented out with `// it(` is ABSENT, not bound
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ plainVictim tests/gates/gate-register.test.ts:61:38
+ ❯ tests/gates/gate-register.test.ts:305:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:84:38
+ ❯ tests/gates/gate-register.test.ts:321:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:84:38
+ ❯ tests/gates/gate-register.test.ts:344:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — `#`-commenting release.sh's pixel-floor commands REDs both floor rows
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:369:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — dropping only the flood leg from release.sh REDs the blob row alone
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:388:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — gutting release.sh's pixel-floor commands REDs the FOLDED anchor
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:415:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — dropping `tests/` from tsconfig.test.json REDs all EIGHT folded type rows
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:445:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `#`-commented command inside a `run: |` block scalar REDs the anchor
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:474:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — an EMBEDDING seat rename (`XX-…-RETIRED`) REDs instead of binding
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:491:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat name surviving only in a COMMENT does not count as bound
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ Object.read tests/gates/gate-register.test.ts:40:67
+ ❯ verifyGateRegister scripts/gate-register.mjs:525:27
+ ❯ tests/gates/gate-register.test.ts:512:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a §B.5 family movement REDs Figure A against its authority
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-24-refinement/TERMINAL-ROSTER.md'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:525:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat claiming a binding its file does not carry REDs
+Error: ENOENT: no such file or directory, open 'docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:537:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat register that is not exactly 60 rows REDs the budget
+Error: ENOENT: no such file or directory, open 'docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:552:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a missing external enrollment anchor REDs
+Error: ENOENT: no such file or directory, open 'docs/tranches/BJ/addenda/2026-07-21-convergent-hardening/GATE-SEMANTIC-ROSTER-C20.json'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ tests/gates/gate-register.test.ts:563:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  tests/gates/no-orphan-lightningcss-polyfill.test.ts > the shipped CSS has no orphan lightningcss polyfill variable > declares every --lightningcss-light / --lightningcss-dark it references
+AssertionError: build dist first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts:20:54
+     18| describe("the shipped CSS has no orphan lightningcss polyfill variable…
+     19|     it("declares every --lightningcss-light / --lightningcss-dark it r…
+     20|         expect(existsSync(DIST), "build dist first").toBe(true);
+       |                                                      ^
+     21|         const sheets = css(DIST).map((f) => ({ f: f.slice(DIST.length …
+     22|         expect(sheets.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/specular/trees/cure/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯
+
+ FAIL  tests/styles/layout-canon.test.ts > BK #59 kills — the routed residue, now held > kill #15: no raw `vh` envelope survives in the demo
+AssertionError: expected [ 'demo/__spec/Page.vue' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "demo/__spec/Page.vue",
++ ]
+
+ ❯ tests/styles/layout-canon.test.ts:362:27
+    360|     it("kill #15: no raw `vh` envelope survives in the demo", () => {
+    361|         const offenders = DEMO_FILES.filter((f) => /\d+vh\b/.test(stri…
+    362|         expect(offenders).toEqual([]);
+       |                           ^
+    363|     });
+    364| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯
+
+
+ Test Files  7 failed | 89 passed | 4 skipped (100)
+      Tests  28 failed | 1018 passed | 4 expected fail | 14 skipped (1064)
+   Start at  20:40:55
+   Duration  42.22s (transform 2.34s, setup 4.03s, import 17.20s, tests 30.53s, environment 18.08s)
+
+exit=1

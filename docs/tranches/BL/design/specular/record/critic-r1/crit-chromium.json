@@ -1,0 +1,998 @@
+{
+ "engine": "chromium",
+ "urls": {
+  "base": "http://127.0.0.1:55832",
+  "cure": "http://127.0.0.1:55833"
+ },
+ "grounds": {
+  "dark-busy": {
+   "base": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "tileOn": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform",
+      "duration": "0.12s"
+     }
+    },
+    "selHover": {
+     "rest": 56.74,
+     "hover": 50.24,
+     "delta": -6.51
+    },
+    "destructive": {
+     "rest": 58,
+     "hover": 58.67,
+     "delta": 0.66
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.12",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.926146 0.00162765 0.00610709 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0.12"
+    },
+    "deselect": {
+     "from": 0.12,
+     "to": 1.00287e-9,
+     "frames": 35,
+     "largestShare": 0.082,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.119795,
+      0.119302,
+      0.117916,
+      0.116056,
+      0.113407,
+      0.109756,
+      0.105011,
+      0.0998591,
+      0.0916459,
+      0.0837492
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.119998,
+     "frames": 35,
+     "largestShare": 0.08,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0,
+      0.000203861,
+      0.000872432,
+      0.00205993,
+      0.00352091,
+      0.0065816,
+      0.0102286,
+      0.0150344,
+      0.0209922,
+      0.0284211,
+      0.036219
+     ]
+    },
+    "touch": {
+     "before": "0.12",
+     "after": "0.12",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "cure": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color, --control-surface-fill",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "tileOn": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, --liquid-fill-strength, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform, box-shadow",
+      "duration": "0.12s, 0.2s"
+     }
+    },
+    "selHover": {
+     "rest": 56.74,
+     "hover": 49.93,
+     "delta": -6.82
+    },
+    "destructive": {
+     "rest": 58,
+     "hover": 69.73,
+     "delta": 11.72
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.12",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.926146 0.00162765 0.00610709 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0"
+    },
+    "deselect": {
+     "from": 0.12,
+     "to": 0,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "\"\"",
+      "none"
+     ],
+     "opacities": [
+      0.12,
+      0.12,
+      0.12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.12,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "none",
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ]
+    },
+    "touch": {
+     "before": "0.12",
+     "after": "0",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "restDiff": {
+    "changed": 0,
+    "bbox": null,
+    "perW": {}
+   }
+  },
+  "dark-plain": {
+   "base": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "tileOn": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform",
+      "duration": "0.12s"
+     }
+    },
+    "selHover": {
+     "rest": 35.05,
+     "hover": 27.96,
+     "delta": -7.09
+    },
+    "destructive": {
+     "rest": 40.73,
+     "hover": 41.48,
+     "delta": 0.75
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.12",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.926146 0.00162765 0.00610709 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0.12"
+    },
+    "deselect": {
+     "from": 0.12,
+     "to": 0,
+     "frames": 35,
+     "largestShare": 0.075,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.119791,
+      0.119128,
+      0.117904,
+      0.116038,
+      0.113382,
+      0.109722,
+      0.105032,
+      0.0989287,
+      0.0915808,
+      0.0830403
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.12,
+     "frames": 35,
+     "largestShare": 0.081,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0,
+      0.000205223,
+      0.000864376,
+      0.00208301,
+      0.00394298,
+      0.00659167,
+      0.00989618,
+      0.0149871,
+      0.021014,
+      0.028447,
+      0.0368841
+     ]
+    },
+    "touch": {
+     "before": "0.12",
+     "after": "0.12",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "cure": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color, --control-surface-fill",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "tileOn": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, --liquid-fill-strength, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform, box-shadow",
+      "duration": "0.12s, 0.2s"
+     }
+    },
+    "selHover": {
+     "rest": 35.05,
+     "hover": 27.61,
+     "delta": -7.44
+    },
+    "destructive": {
+     "rest": 40.73,
+     "hover": 53.82,
+     "delta": 13.09
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.12",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.926146 0.00162765 0.00610709 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0"
+    },
+    "deselect": {
+     "from": 0.12,
+     "to": 0,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "\"\"",
+      "none"
+     ],
+     "opacities": [
+      0.12,
+      0.12,
+      0.12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.12,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "none",
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ]
+    },
+    "touch": {
+     "before": "0.12",
+     "after": "0",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "restDiff": {
+    "changed": 0,
+    "bbox": null,
+    "perW": {}
+   }
+  },
+  "light-busy": {
+   "base": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "tileOn": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform",
+      "duration": "0.12s"
+     }
+    },
+    "selHover": {
+     "rest": 94.64,
+     "hover": 96.72,
+     "delta": 2.08
+    },
+    "destructive": {
+     "rest": 94.73,
+     "hover": 95.39,
+     "delta": 0.66
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.16",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0.16"
+    },
+    "deselect": {
+     "from": 0.16,
+     "to": 1.92069e-8,
+     "frames": 35,
+     "largestShare": 0.081,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.159647,
+      0.15868,
+      0.156974,
+      0.154341,
+      0.150654,
+      0.145668,
+      0.139056,
+      0.130786,
+      0.120786,
+      0.109259
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.16,
+     "frames": 35,
+     "largestShare": 0.079,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0,
+      0.000270408,
+      0.00116015,
+      0.00276569,
+      0.00524013,
+      0.00876504,
+      0.0125871,
+      0.0199415,
+      0.0280746,
+      0.037868,
+      0.0492526
+     ]
+    },
+    "touch": {
+     "before": "0.16",
+     "after": "0.16",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "cure": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color, --control-surface-fill",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "tileOn": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, --liquid-fill-strength, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform, box-shadow",
+      "duration": "0.12s, 0.2s"
+     }
+    },
+    "selHover": {
+     "rest": 94.64,
+     "hover": 96.44,
+     "delta": 1.8
+    },
+    "destructive": {
+     "rest": 94.73,
+     "hover": 88.54,
+     "delta": -6.19
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.16",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0"
+    },
+    "deselect": {
+     "from": 0.16,
+     "to": 0,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "\"\"",
+      "none"
+     ],
+     "opacities": [
+      0.16,
+      0.16,
+      0.16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.16,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "none",
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16
+     ]
+    },
+    "touch": {
+     "before": "0.16",
+     "after": "0",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "restDiff": {
+    "changed": 0,
+    "bbox": null,
+    "perW": {}
+   }
+  },
+  "light-plain": {
+   "base": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "tileOn": {
+      "property": "--specular-intensity",
+      "duration": "0.2s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform",
+      "duration": "0.12s"
+     }
+    },
+    "selHover": {
+     "rest": 204.14,
+     "hover": 208.37,
+     "delta": 4.23
+    },
+    "destructive": {
+     "rest": 182.25,
+     "hover": 182.48,
+     "delta": 0.24
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.16",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0.16"
+    },
+    "deselect": {
+     "from": 0.16,
+     "to": 2.26237e-7,
+     "frames": 35,
+     "largestShare": 0.075,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.159781,
+      0.158841,
+      0.157236,
+      0.155008,
+      0.151188,
+      0.147098,
+      0.140744,
+      0.133413,
+      0.122138,
+      0.110755
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.16,
+     "frames": 35,
+     "largestShare": 0.078,
+     "contents": [
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0,
+      0.000340454,
+      0.00132585,
+      0.00306145,
+      0.00571129,
+      0.00941716,
+      0.014427,
+      0.0205353,
+      0.0293663,
+      0.039394,
+      0.0509381
+     ]
+    },
+    "touch": {
+     "before": "0.16",
+     "after": "0.16",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "cure": {
+    "transitions": {
+     "select": {
+      "property": "background-color, color, box-shadow, border-color, --control-surface-fill",
+      "duration": "0.12s"
+     },
+     "tile": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "tileOn": {
+      "property": "--control-surface-fill, background-color",
+      "duration": "0.12s, 0.12s"
+     },
+     "primary": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "icon": {
+      "property": "background-color, border-color, box-shadow, color, opacity, scale",
+      "duration": "0.18s, 0.18s, 0.18s, 0.18s, 0.18s, 0.12s"
+     },
+     "seat": {
+      "property": "background-color, color, scale, opacity, box-shadow, inline-size, block-size",
+      "duration": "0.2s, 0.2s, 0.12s, 0.2s, 0.2s, 0.21s, 0.21s"
+     },
+     "chip": {
+      "property": "scale, background-color, border-color, color",
+      "duration": "0.3s, 0.2s, 0.2s, 0.2s"
+     },
+     "sliderRange": {
+      "property": "transform, --glass-veil-rung, --liquid-fill-strength, box-shadow",
+      "duration": "0.3s, 0.21s, 0.2s, 0.2s"
+     },
+     "thumb": {
+      "property": "transform, box-shadow",
+      "duration": "0.12s, 0.2s"
+     }
+    },
+    "selHover": {
+     "rest": 204.14,
+     "hover": 208.33,
+     "delta": 4.19
+    },
+    "destructive": {
+     "rest": 182.25,
+     "hover": 163.41,
+     "delta": -18.84
+    },
+    "vertical": {
+     "content": "\"\"",
+     "width": "3px",
+     "height": "25.625px",
+     "opacity": "0.16",
+     "mask": "radial-gradient(22% 22%, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 60%, rgba(0, 0,",
+     "bg": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+     "image": "none",
+     "blend": "plus-lighter",
+     "left": "-5px",
+     "hoveredOpacity": "0"
+    },
+    "deselect": {
+     "from": 0.16,
+     "to": 0,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "\"\"",
+      "none"
+     ],
+     "opacities": [
+      0.16,
+      0.16,
+      0.16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "select": {
+     "from": 0,
+     "to": 0.16,
+     "frames": 1,
+     "largestShare": 1,
+     "contents": [
+      "none",
+      "\"\""
+     ],
+     "opacities": [
+      0,
+      0,
+      0,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16,
+      0.16
+     ]
+    },
+    "touch": {
+     "before": "0.16",
+     "after": "0",
+     "content": "\"\"",
+     "hoverMatches": true,
+     "hoverMedia": false
+    }
+   },
+   "restDiff": {
+    "changed": 0,
+    "bbox": null,
+    "perW": {}
+   }
+  }
+ },
+ "version": "149.0.7827.55"
+}

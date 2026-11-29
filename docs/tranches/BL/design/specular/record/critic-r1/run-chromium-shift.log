@@ -1,0 +1,29 @@
+base http://127.0.0.1:49979 cure http://127.0.0.1:49980
+shift-gate http://127.0.0.1:49979/?sp=1&m=dark&g=plain [chromium fine] exercised=34 shifts=5 transforms=15
+  SHIFT press span.slider-thumb.glass-specular-track[role=slider] "Hue" -> target:box -2/0/0/0
+  SHIFT press span.glass-slider[data-slot=slider] "Level" -> inside:box 22/0/0/0 | inside:box 0/0/22/0
+  SHIFT press span.glass-slider[data-slot=slider] "Hue" -> inside:box 45/0/0/0 | inside:box 0/0/50/0
+  SHIFT press span.slider-range.glass-liquid-fill -> other:box -55/0/0/0 | target:box 0/0/-55/0
+  SHIFT press span.slider-range -> other:box -58/0/0/0 | target:box 0/0/-65/0
+shift base dark exit 1
+shift-gate http://127.0.0.1:49980/?sp=1&m=dark&g=plain [chromium fine] exercised=34 shifts=5 transforms=15
+  SHIFT press span.slider-thumb[role=slider] "Hue" -> target:box -2/0/0/0
+  SHIFT press span.glass-slider[data-slot=slider] "Level" -> inside:box 22/0/0/0 | inside:box 0/0/22/0
+  SHIFT press span.glass-slider[data-slot=slider] "Hue" -> inside:box 45/0/0/0 | inside:box 0/0/50/0
+  SHIFT press span.slider-range.glass-liquid-fill -> other:box -55/0/0/0 | target:box 0/0/-55/0
+  SHIFT press span.slider-range -> other:box -58/0/0/0 | target:box 0/0/-65/0
+shift cure dark exit 1
+shift-gate http://127.0.0.1:49979/?sp=1&m=light&g=plain [chromium fine] exercised=34 shifts=5 transforms=15
+  SHIFT press span.slider-thumb.glass-specular-track[role=slider] "Hue" -> target:box -2/0/0/0
+  SHIFT press span.glass-slider[data-slot=slider] "Level" -> inside:box 22/0/0/0 | inside:box 0/0/22/0
+  SHIFT press span.glass-slider[data-slot=slider] "Hue" -> inside:box 45/0/0/0 | inside:box 0/0/50/0
+  SHIFT press span.slider-range.glass-liquid-fill -> other:box -55/0/0/0 | target:box 0/0/-55/0
+  SHIFT press span.slider-range -> other:box -58/0/0/0 | target:box 0/0/-65/0
+shift base light exit 1
+shift-gate http://127.0.0.1:49980/?sp=1&m=light&g=plain [chromium fine] exercised=34 shifts=5 transforms=15
+  SHIFT press span.slider-thumb[role=slider] "Hue" -> target:box -2/0/0/0
+  SHIFT press span.glass-slider[data-slot=slider] "Level" -> inside:box 22/0/0/0 | inside:box 0/0/22/0
+  SHIFT press span.glass-slider[data-slot=slider] "Hue" -> inside:box 45/0/0/0 | inside:box 0/0/50/0
+  SHIFT press span.slider-range.glass-liquid-fill -> other:box -55/0/0/0 | target:box 0/0/-55/0
+  SHIFT press span.slider-range -> other:box -58/0/0/0 | target:box 0/0/-65/0
+shift cure light exit 1

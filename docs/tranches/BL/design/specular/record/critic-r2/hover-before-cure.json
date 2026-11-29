@@ -1,0 +1,111 @@
+{
+ "hover": [
+  {
+   "selector": ".glass-specular-track:hover:before",
+   "media": "@layer components",
+   "body": "--specular-intensity: var(--glass-specular-intensity-hover,.1)"
+  },
+  {
+   "selector": ".glass-specular-track:active:before",
+   "media": "@layer components",
+   "body": "--specular-intensity: var(--glass-specular-intensity-active,.16)"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):hover:before",
+   "media": "@media (hover:hover) / @layer components",
+   "body": "opacity: 0"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):active:before",
+   "media": "@layer components",
+   "body": "opacity: 0"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):hover:before",
+   "media": "@media (hover:hover) / @layer components",
+   "body": "background: var(--foreground)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):hover:before",
+   "media": "@supports (color:color-mix(in lab, red, red)) / @media (hover:hover) / @layer components",
+   "body": "background: color-mix(in oklab, var(--foreground) 5%, transparent)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):hover:before",
+   "media": "@media (hover:hover) / @layer components",
+   "body": "scale: var(--scale-hover)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):active:before",
+   "media": "@layer components",
+   "body": "background: var(--foreground)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):active:before",
+   "media": "@supports (color:color-mix(in lab, red, red)) / @layer components",
+   "body": "background: color-mix(in oklab, var(--foreground) 12%, transparent)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):active:before",
+   "media": "@layer components",
+   "body": "scale: var(--scale-press)"
+  },
+  {
+   "selector": ":where([data-slot=dialog-close]):is(:hover,:active):before",
+   "media": "@media (prefers-reduced-motion:reduce) / @layer components",
+   "body": "scale: 1"
+  }
+ ],
+ "host": [
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):before",
+   "media": "@layer components",
+   "body": "content: \"\"; border-radius: inherit; pointer-events: none; z-index: 1; --glass-specular-core: #f2ede3; position: absolute; inset: 0"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):before",
+   "media": "@supports (color:color-mix(in lab, red, red)) / @layer components",
+   "body": "--glass-specular-core: color-mix(in oklab, #f2ede3, var(--glass-accent) var(--glass-accent-strength))"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):before",
+   "media": "@layer components",
+   "body": "--glass-specular-disc: oklch(from var(--glass-specular-core) l c h / .5); mix-blend-mode: plus-lighter; background: radial-gradient(ellipse var(--glass-specular-size,36%) var(--glass-specular-size,36%) at 50% 50%, var(--glass-specular-disc) 0%, transparent 70%, transparent 100%); -webkit-mask-image:"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):is(.is-active,.active,[data-active],[data-state=checked],[data-state=on],[aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current=page]):before",
+   "media": "@layer components",
+   "body": "opacity: var(--glass-specular-intensity-active,.16)"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):hover:before",
+   "media": "@media (hover:hover) / @layer components",
+   "body": "opacity: 0"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):active:before",
+   "media": "@layer components",
+   "body": "opacity: 0"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):not(.glass-specular-track):is(:disabled,[data-disabled],[aria-disabled=true]):before",
+   "media": "@layer components",
+   "body": "opacity: 0; transition: none"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):before",
+   "media": "@media (prefers-reduced-transparency:reduce) / @layer components",
+   "body": "display: none"
+  },
+  {
+   "selector": ".glass-dock.vertical .dock-icon-button:is(.is-active,[aria-current=page],[aria-pressed=true]):before",
+   "media": "@layer components",
+   "body": "content: \"\"; inset-block: var(--dock-vertical-accent-inset,18%); width: var(--dock-vertical-accent-width,3px); border-radius: var(--radius-pill); background: var(--dock-selected-accent); pointer-events: none; position: absolute; inset-inline-start: calc(-1 * var(--dock-vertical-accent-width,3px) - v"
+  },
+  {
+   "selector": ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger):before",
+   "media": "@layer components / @media (forced-colors:active)",
+   "body": "display: none"
+  }
+ ]
+}

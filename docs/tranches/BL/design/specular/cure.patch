@@ -1,0 +1,1400 @@
+diff --git a/src/components/alert/index.ts b/src/components/alert/index.ts
+index e085e29..9134969 100644
+--- a/src/components/alert/index.ts
++++ b/src/components/alert/index.ts
+@@ -29,12 +29,6 @@ export { default as AlertTitle } from "./AlertTitle.vue";
+        so a surface outside the ladder never received `--on-glass-muted` and its
+        description ink kept the page-calibrated value on a translucent plate.
+ 
+-   `--glass-specular-intensity-hover: 0` is the one added declaration and it is a
+-   subtraction in disguise: joining the rung would otherwise hand a `role="alert"`
+-   surface a pointer-reactive gleam. An alert is announced, not operated; a hover
+-   affordance on it is a false promise. Rest specular is already 0 (`property-regs-
+-   specular.css`), so this closes the hover half and nothing else.
+-
+    `.liquid-enter` is the breath. Alert measured 0 hover / 0 transition / 0 spring in 77
+    LOC — a genuinely inert component under the breath-of-life edict — and the honest
+    channel for a surface nobody points at is its ARRIVAL, not a gleam it cannot earn.
+@@ -53,7 +47,7 @@ export { default as AlertTitle } from "./AlertTitle.vue";
+    (which is what `currentcolor` already resolved to, so neutral paint is unchanged) and
+    takes `--tone` on the four toned arms, where it is the whole colour event. */
+ const BASE =
+-    "glass-quiet liquid-enter [--glass-specular-intensity-hover:0] w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-(--ui-glyph) [&>svg]:translate-y-0.5";
++    "glass-quiet liquid-enter w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-(--ui-glyph) [&>svg]:translate-y-0.5";
+ 
+ /* THE TONE ARMS — neutral glass + status ink. The status-tinted PLATE is not built:
+    colour arrives as the full-chroma glyph and the tone-keyed ink, over the same neutral
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index c6a6d85..d64ab74 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -1,15 +1,11 @@
+ <script setup lang="ts">
+ // BK #80 W-BUTTON — the command. KEEP + RE-SEAT (CWT-3 §LANE button §1).
+ //
+-// ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner)
+-// and `.glass-specular-track` (the ONE `::before` gleam seat). It never composed a
+-// ladder rung and a capsule at once again: two plate classes on one element is two
+-// materials arguing, and the loser's border/shadow/backdrop die on the cascade with
+-// nobody able to read which one paints. The gleam seat is `.glass-specular-track`
+-// rather than a ladder rung because material.css transitions the track's `::before`
+-// UNQUALIFIED while every ladder rung's is `:hover`/`:active`-scoped — a scoped
+-// transition ceases to exist the instant the pointer leaves, so a rung-seated gleam
+-// fades in over 240ms and snaps out in 0.
++// ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner),
++// whose rim is its light; no gleam follows the pointer. It never composes a ladder
++// rung and a capsule at once: two plate classes on one element is two materials
++// arguing, and the loser's border/shadow/backdrop die on the cascade with nobody able
++// to read which one paints.
+ //
+ // THREE STATES THAT DIFFER. `loading` and `disabled` are not the same fact and no
+ // longer paint the same: a loading command is FOCUSABLE, reports `aria-busy`, shows
+@@ -32,7 +28,6 @@ import type { Size, Tone } from "../_shared/axes";
+ import { cn } from "../_shared/class-names";
+ import type { PrimitiveProps } from "../_shared/primitive";
+ import DotRing from "../_shared/feedback/DotRing.vue";
+-import { vSpecular } from "../../composables/glass";
+ import { asElement } from "../../composables/motion/core/asElement";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useBarShape } from "../_shared/shape/useBarShape";
+@@ -119,7 +114,7 @@ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
+ const hostClass = computed(() =>
+     cn(
+         "button tap-squish focus-ring",
+-        glassMaterial.value && "glass-capsule glass-specular-track",
++        glassMaterial.value && "glass-capsule",
+         props.emphasis === "primary" && "glass-deep",
+         interactiveGlass.value && "glass-capsule-hover",
+         props.class,
+@@ -163,7 +158,6 @@ function guardDisabledActivation(event: MouseEvent): void {
+ <template>
+     <Primitive
+         :ref="captureHost"
+-        v-specular="interactiveGlass"
+         :as="as"
+         :as-child="asChild"
+         data-slot="button"
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 5cf56be..f981976 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -87,15 +87,13 @@
+         scale: 1;
+         --scale-press: var(--scale-press-sm);
+         /* THE MERGED LIST, AUTHORED RATHER THAN ACCIDENTAL. `transition` is a
+-           shorthand: `.tap-squish` (utilities) and `.glass-capsule-hover` (glass) tie
+-           at (0,1,0) and the later import replaces the whole list, so on HEAD the
+-           button's authored surface legs were simply gone and hover moved `scale` and
+-           nothing else. `.button` is imported after both, so it declares the coherent
+-           set ONCE and wins deliberately, mirroring `.tap-squish`'s legs so a
+-           library-wide re-point of either clock flows through here unchanged. Deleting
+-           the `scale` leg from the loser (the other candidate cure) resurrects nothing
+-           — it leaves `scale` with no transition on every `.tap-squish` consumer in
+-           the library. */
++           shorthand, and `.tap-squish` (utilities) declares one at (0,1,0) too, so the
++           later import replaces the whole list. `.button` is imported after it, so it
++           declares the coherent set ONCE and wins deliberately, mirroring `.tap-squish`'s
++           legs so a library-wide re-point of either clock flows through here unchanged.
++           Deleting the `scale` leg from the loser (the other candidate cure) resurrects
++           nothing — it leaves `scale` with no transition on every `.tap-squish` consumer
++           in the library. */
+         transition:
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -105,6 +103,12 @@
+             scale var(--spring-press-duration) var(--transition-liquid-spatial);
+     }
+ 
++    /* A glass Button is a positioned box, so a part placed absolutely inside it
++       anchors to it and a `z-index` on it applies outside flex and grid. */
++    .button.glass-capsule {
++        position: relative;
++    }
++
+     .button > svg {
+         flex: none;
+         pointer-events: none;
+@@ -193,6 +197,42 @@
+        and stays latched, painting a command as permanently pointed-at. The coarse
+        answer is the press rung below, which every arm carries. */
+     @media (hover: hover) {
++        /* The glass plate answers hover the way a dock seat does: its fill steps by the
++           dock seat's own hover tint (the seat goes from no fill to the resting plate,
++           `--glass-veil-resting` of veil ink), added to the plate's rung, so the earned
++           darken, the warm floor and a tone tint all ride along. The capsule's warm
++           floor takes 16% of the fill, which leaves the veil's share of the tint short
++           of the seat's, so the rung steps a tenth over it; the full share would
++           overshoot the seat over a bright page. It tweens on the button's
++           `background-color` leg; nothing follows the pointer. */
++        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
++                :disabled,
++                [aria-disabled="true"],
++                [data-loading]
++            ) {
++            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--glass-veil-resting) * 1.1);
++        }
++
++        /* In dark a deeper veil reads as a hole, so the plate lifts toward the
++           foreground instead, by the 8% the dock seat's dark hover uses
++           (tokens/dark-arm.css). One mix on the capsule's rest fill
++           (`--glass-capsule-rest`, glass/glass-capsule.css), on the tweened
++           background-color. Neither endpoint is spelled as a `color-mix()`, and only the
++           fill holds one, which WebKit applies. */
++        .dark
++            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
++                :disabled,
++                [aria-disabled="true"],
++                [data-loading]
++            ) {
++            --glass-veil-rung: var(--glass-veil-rest);
++            background-color: color-mix(
++                in oklab,
++                var(--glass-capsule-rest),
++                var(--foreground) 8%
++            );
++        }
++
+         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
+             --button-ink: var(--button-tone);
+             background: color-mix(
+@@ -292,18 +332,4 @@
+     .button[data-loading] {
+         cursor: progress;
+     }
+-
+-    /* The press-coupled gleam, re-keyed onto the `::before` seat this host actually
+-       carries. It rides the ONE `--glass-btn-press-t` spring drive, so the catch-light
+-       tracks the squish frame-for-frame instead of snapping between two CSS states. */
+-    .button.glass-specular-track:active::before {
+-        --specular-intensity: calc(
+-            var(--glass-specular-intensity-hover) +
+-                (
+-                    var(--glass-specular-intensity-active) -
+-                        var(--glass-specular-intensity-hover)
+-                ) *
+-                var(--glass-btn-press-t)
+-        );
+-    }
+ }
+diff --git a/src/components/dock/DockControl.vue b/src/components/dock/DockControl.vue
+index e9c2de6..e89a693 100644
+--- a/src/components/dock/DockControl.vue
++++ b/src/components/dock/DockControl.vue
+@@ -8,7 +8,6 @@ import {
+ } from "vue";
+ import { Primitive } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+-import { vSpecular } from "../../composables/glass";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { DOCK_SEAT_ATTR } from "./constants";
+ 
+@@ -17,10 +16,9 @@ import { DOCK_SEAT_ATTR } from "./constants";
+  * a `shape` discriminant:
+  *
+  *   • `shape="icon"` (default) — fixed-square icon control with glass hover,
+- *     interruptible spring press,
+- *     pointer-anchored specular gleam, the selectable `active` glass-capsule seat.
++ *     interruptible spring press, the selectable `active` glass-capsule seat.
+  *   • `shape="tab"` — auto-sized text-tab control with
+- *     the de-red'd glass hover register + the pointer-following gleam.
++ *     the de-red'd glass hover register.
+  *
+  * ONE FACE, the folded safe-inset. Both shapes read the shared `.glass-capsule`
+  * face (glass/glass-capsule.css): the painted plate insets via the dock-scoped
+@@ -86,13 +84,13 @@ const isTab = computed(() => props.shape === "tab");
+ 
+ // The icon shape composes the full glass-capsule register (hover-lift + press +
+ // the selected `.glass-capsule` seat); the tab shape reads its own de-red'd glass
+-// hover register (`.dock-tab-button`, dock-controls/tab-button.css). Both carry
+-// `glass-specular-track` for the moving `::before` catch-light the directive feeds.
++// hover register (`.dock-tab-button`, dock-controls/tab-button.css). No light follows
++// the pointer on either.
+ const classes = computed(() =>
+     isTab.value
+-        ? cn("dock-tab-button glass-specular-track", props.class)
++        ? cn("dock-tab-button", props.class)
+         : cn(
+-              "dock-icon-button glass-specular-track glass-capsule-hover",
++              "dock-icon-button glass-capsule-hover",
+               { "glass-capsule": props.active },
+               { "dock-icon-button--compact": props.compact },
+               props.class,
+@@ -129,10 +127,10 @@ const hostAttrs = computed(() =>
+ // its private spring driver reaches kf `SpringProgress`, so a rapid re-press
+ // re-seats the LIVE (position, velocity) — the iOS velocity-continuous contract.
+ // It rides the `press` SPRING_PRESETS row (its default) on the squishy register (its
+-// default) and writes `--dock-press-t` the dock-controls CSS reads to couple
+-// darken/specular to the spring physics. The CSS `:active` register stays the no-JS
+-// floor; `useLiquidPress` is compositor-only, and under reduced motion writes no
+-// scale. The tab shape reads its own CSS press register.
++// default) and writes `--dock-press-t` the dock-controls CSS reads to couple the
++// darken to the spring physics. The CSS `:active` register stays the no-JS floor;
++// `useLiquidPress` is compositor-only, and under reduced motion writes no scale. The
++// tab shape reads its own CSS press register.
+ const press = useLiquidPress({
+     disabled: () => props.disabled || isTab.value,
+     pressVar: "--dock-press-t",
+@@ -150,8 +148,6 @@ function blockDisabledActivation(event: MouseEvent): void {
+     event.stopImmediatePropagation();
+ }
+ 
+-// the dock control auto-arms the pointer-following gleam via the
+-// tier-root `v-specular` directive (ONE position-write source, zero call-site wiring).
+ // The icon shape wires the interruptible spring-press; the tab shape reads its own CSS
+ // press/hover register. The template is SINGLE-ROOT (no leading comment node) so attr
+ // fall-through + VTU `.attributes()` behave exactly as the retired DockIconButton did.
+@@ -159,7 +155,6 @@ function blockDisabledActivation(event: MouseEvent): void {
+ 
+ <template>
+     <Primitive
+-        v-specular
+         :as="as"
+         :as-child="asChild"
+         v-bind="{ ...hostAttrs, ...stateAttrs }"
+diff --git a/src/components/dock/DockTrigger.vue b/src/components/dock/DockTrigger.vue
+index b452521..b00d5cf 100644
+--- a/src/components/dock/DockTrigger.vue
++++ b/src/components/dock/DockTrigger.vue
+@@ -7,7 +7,6 @@ import {
+ } from "reka-ui";
+ import { ChevronDown } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
+-import { vSpecular } from "../../composables/glass";
+ import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
+ import { DOCK_SEAT_ATTR } from "./constants";
+ 
+@@ -91,7 +90,6 @@ const triggerClass = computed(() =>
+ <template>
+     <SelectTrigger
+         v-if="props.for === 'select'"
+-        v-specular
+         v-bind="{ ...$attrs, ...seat }"
+         as-child
+         :class="triggerClass"
+@@ -108,7 +106,6 @@ const triggerClass = computed(() =>
+ 
+     <DropdownMenuTrigger
+         v-else-if="props.for === 'dropdown'"
+-        v-specular
+         v-bind="{ ...$attrs, ...seat }"
+         as-child
+         action="pointerdown"
+@@ -119,7 +116,6 @@ const triggerClass = computed(() =>
+ 
+     <PopoverTrigger
+         v-else
+-        v-specular
+         v-bind="{ ...$attrs, ...seat }"
+         as-child
+         :class="triggerClass"
+diff --git a/src/components/dock/styles/controls.css b/src/components/dock/styles/controls.css
+index 9530c68..f04273d 100644
+--- a/src/components/dock/styles/controls.css
++++ b/src/components/dock/styles/controls.css
+@@ -69,33 +69,16 @@
+        rules live in `src/components/tabs/styles/drag.css`. That is the switcher's drag,
+        not dock-item drag, and it is out of this strike's scope and out of the fence. */
+ 
+-    /* Momentum-gated dock-control press spring. The `:active` squish
+-       toward `--scale-press-dock` settles on a NO-OVERSHOOT spring (Apple,
+-       "Designing Fluid Interfaces": default 100% damping — no bounce — for a tap;
+-       reserve bounce for surfaces driven by gesture MOMENTUM). The dock controls
+-       are tap surfaces (no momentum).
+-
+-       The per-surface re-point of `--dock-press-spring` is DELETED here: the ROOT
+-       token (`tokens.css`) IS the doctrine register, so the re-point was a dead
+-       byte-identical redeclaration — the exact per-surface fork the doctrine claims
+-       to have killed. The dock controls inherit the press register straight from the
+-       ROOT token; this `:where()` group keeps ONLY the small-tile specular sizing
+-       below. */
++    /* The dock controls are ~40px tiles, a fraction of a card's plate, so the global
++       36% specular radius would fill the tile. The still state light a selected or
++       expanded control carries (glass/material.css) reads the tighter
++       `--dock-control-specular-size` (22%, tokens/sizing.css) instead. */
+     :where(
+         .dock-icon-button,
+         .dock-tab-button,
+         .dock-select-trigger,
+         .dock-dropdown-trigger
+     ) {
+-        /* The small-tile specular sizing. The dock controls are
+-           ~40px tiles, a fraction of a card's plate, so the global 36% specular
+-           radius blooms a tile-filling disc (the finding). The family re-points
+-           `--glass-specular-size` to the tighter `--dock-control-specular-size` (22%,
+-           tokens.css), so the SHARED material-group `::before` catch-light recipe
+-           (glass.css) paints a restrained EDGE-catch on the small tile WITHOUT
+-           forking the recipe — the gleam wakes on hover/active (the cohort's 0.1/0.16
+-           rungs), sized for the tile. The rest intensity stays 0 (the default-off
+-           discipline) so the resting tile carries NO bloom. */
+         --glass-specular-size: var(--dock-control-specular-size, 22%);
+     }
+ }
+diff --git a/src/components/dock/styles/controls/icon-button.css b/src/components/dock/styles/controls/icon-button.css
+index 3061cab..e3fe565 100644
+--- a/src/components/dock/styles/controls/icon-button.css
++++ b/src/components/dock/styles/controls/icon-button.css
+@@ -12,11 +12,10 @@
+ 
+ @layer components {
+     /* The dock press drive typed registration.
+-       `useLiquidPress` (DockIconButton) writes it 0→1 on the press spring; the coupled
+-       darken/specular legs read it via `calc()` (typed <number> so the calc interpolates),
+-       and an unwired / SSR / no-JS dock control reads the static rest 0 (the no-JS floor —
+-       the `:active` register carries the press without it). Inherits so the material
+-       `::before` catch-light (a descendant pseudo) reads the host's press scalar. */
++       `useLiquidPress` (DockControl) writes it 0→1 on the press spring; the coupled
++       darken leg reads it via `calc()` (typed <number> so the calc interpolates), and an
++       unwired / SSR / no-JS dock control reads the static rest 0 (the no-JS floor — the
++       `:active` register carries the press without it). */
+     @property --dock-press-t {
+         syntax: "<number>";
+         inherits: true;
+@@ -82,40 +81,19 @@
+             block-size var(--spring-dock-duration) var(--spring-dock);
+ 
+         /* The dock control press couples to
+-           the ONE interruptible press spring. DockIconButton composes `useLiquidPress`
++           the ONE interruptible press spring. DockControl composes `useLiquidPress`
+            (springPreset('press'), squish on) writing the `--dock-press-t` 0..1 drive; the
+-           CSS reads it on TWO coupled feedback legs so a tap reads as a spring-settling iOS
+-           press (the paint-judge dock-hover-press repair), while the binary `:active`
+-           register below stays the no-JS / PRM floor:
+-
+-           • the SPECULAR leg — the dock press drive aliases onto the shared
+-             `--glass-btn-press-t` the material `::before` catch-light reads (glass/
+-             material.css `--specular-intensity: max(rest, active·--glass-btn-press-t)`),
+-             so on RELEASE the gleam SETTLES with the spring's alive rebound instead of
+-             snapping to rest (the material comment's "a dock control writes it" intent, now
+-             wired). At rest `--dock-press-t` is 0 → `--glass-btn-press-t` 0 → byte-identical
+-             (no second specular recipe — the DRY reuse of the built material gleam).
+-           • the DARKEN leg — a sub-perceptual `filter: brightness()` deepen on the SAME
+-             drive so the plate reads as pressing IN (not just shrinking), settling on the
+-             spring; `filter` is compositor-safe (`proof:no-layout-animation` greens it),
+-             and `brightness(1)` at rest is a no-op. */
+-        --glass-btn-press-t: var(--dock-press-t, 0);
++           CSS reads it on the DARKEN leg — a sub-perceptual `filter: brightness()` deepen
++           so the plate reads as pressing IN (not just shrinking), settling on the
++           spring; `filter` is compositor-safe (`proof:no-layout-animation` greens it),
++           and `brightness(1)` at rest is a no-op. The binary `:active` register below
++           stays the no-JS / PRM floor. */
+         filter: brightness(calc(1 - var(--dock-press-t, 0) * 0.04));
+ 
+         /* Glass icon-hover. The icon-button hover reads as a glass
+            surface, not a flat `--muted` plate: a translucent card-tinted fill is
+-           the hover affordance. A consumer retunes the fill via `--dock-icon-hover-bg`.
+-
+-           The dock control's SECOND specular (the struck highlight
+-           hover box-shadow) is RETIRED. The dock-icon-button is a
+-           member of the unified material selector group (glass/material.css), so the moving
+-           `::before` catch-light is now its SOLE specular owner — one light per
+-           surface (the §0 "excise or fail" discipline). Stacking the
+-           inset box-shadow on the most-hovered, floating
+-           surface was the worst-offending double-light blowout; the card-tinted
+-           hover fill carries the affordance without a second catch-light, and
+-           dropping it also removes the `:not(:focus-visible)` specular-vs-ring
+-           juggle. */
++           the hover affordance, with the ink firming on the same clock. No light follows
++           the pointer. A consumer retunes the fill via `--dock-icon-hover-bg`. */
+         /* The hover reads the FAMILY token `--dock-control-hover-bg`
+            (the per-control `--dock-icon-hover-bg` still wins if a consumer set it),
+            so the whole dock-control family shares ONE glass-translucent hover fill.
+@@ -124,7 +102,7 @@
+            an ungated fill stayed painted after a tap. The tab, trigger, switcher and
+            DarkModeToggle hovers take the same gate. */
+         /* NO HOVER SCALE (U/B8r I-2; atlas register MO-09; the owner's order of
+-           2026-10-19, "less flashy"). A hover answers with the fill and the gleam, never
++           2026-10-19, "less flashy"). A hover answers with the fill and the ink, never
+            with size: the 1.1 lift deformed the atlas figure dock's Table view toggle
+            under the pointer in every engine. The press keeps its spring. */
+         /* `background-color`, never the `background` shorthand: the shorthand resets
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 1549c04..da231e8 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -41,8 +41,9 @@ const forwardedAttrs = computed(() => {
+        `.glass-control-edge` (the keyed two-stop warm rim,
+        glass/control-edge.css — it fixes the `box-shadow: none` cream-on-cream melt, so
+        the trigger reads as a lifted glass plate with a defined warm edge over the
+-       field) + `.glass-capsule-hover` (the shipped specular-lift hover/press step,
+-       glass-capsule.css — the "ready to open" lift a flat cream pill lacks).
++       field) + `.glass-capsule-hover` (names a hover-answering capsule; the hover is
++       the control surface's fill step, control-surfaces.css, the "ready to open" lift
++       a flat cream pill lacks).
+        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
+        are `cursor-default`, the thing you click to open them is not. -->
+     <RekaSelectTrigger
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index dfb150e..41bab34 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -484,9 +484,6 @@ onMounted(() => {
+             </span>
+         </SliderTrack>
+         <!--
+-            The thumb's specular anchor is FROZEN at 50%/50% and that is correct, not a
+-            bug: the house has one light source, and pointer-tracking a 12px box is
+-            noise. Do not add `v-specular` here.
+             `aria-valuetext` is the ONE humane readout — reka mints none, so a screen
+             reader otherwise hears the raw number for a slider whose scale is a curve, a
+             colour, or a duration. It is authored per thumb because each thumb carries
+@@ -501,7 +498,7 @@ onMounted(() => {
+             :aria-errormessage="($attrs['aria-errormessage'] as string) ?? undefined"
+             :aria-invalid="props.invalid || undefined"
+             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
+-            class="slider-thumb glass-specular-track"
++            class="slider-thumb"
+         />
+     </SliderRoot>
+ </template>
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index b9d95f7..088b6eb 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -252,7 +252,10 @@
+     border: none;
+     background: var(--slider-thumb-bg, var(--foreground));
+     box-shadow: var(--shadow-sm);
+-    transition: transform var(--spring-press-duration) var(--spring-press);
++    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
++    transition:
++        transform var(--spring-press-duration) var(--spring-press),
++        box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
+ /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
+@@ -262,8 +265,8 @@
+ }
+ 
+ /* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
+-   tint strength walks 88% → 100% on the material channel, which `liquid-fill.css`
+-   already transitions. It declares no `box-shadow`, so the register's rim and
++   tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
++   fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
+    under-shadow persist by construction rather than by remembering to re-inline a leg.
+    STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
+    here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
+@@ -316,6 +319,7 @@
+     transition:
+         transform var(--duration-normal) var(--ease-cartoon-punch),
+         --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
++        --liquid-fill-strength var(--duration-fast) var(--ease-standard),
+         box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
+diff --git a/src/components/tabs/styles/drag.css b/src/components/tabs/styles/drag.css
+index d34232b..f85cdf9 100644
+--- a/src/components/tabs/styles/drag.css
++++ b/src/components/tabs/styles/drag.css
+@@ -29,23 +29,12 @@
+         /* Promote to its own compositor layer for the 1:1 follow (the translate write
+            is compositor-only; the hint keeps the plate off the main-thread paint). */
+         will-change: transform;
+-        /* NO catch-light rides this class, and the citation that said one did is gone with
+-           the group it cited. BK #80 DELETED `glass/glass-capsule.css`'s
+-           `.glass-capsule-hover:hover, .glass-drag-lift { --glass-specular }` step: the
+-           host-level `--specular-intensity` write was doubly dead (registered
+-           `inherits: false` at tokens/property-regs.css, AND glass/material.css declares
+-           that property ON the `::before`), and its live replacement
+-           `--glass-specular-intensity-hover` is declared on `.glass-capsule-hover:hover`
+-           alone. `.glass-drag-lift` sits in no specular group now.
+-           Nor does the state cohort rescue it. material.css's active rung keys on the
+-           ATTRIBUTE `[data-dragging]` — which this class never sets (the library's sole
+-           `data-dragging` writer is `sheet/SheetContent.vue`) — AND on a host class from
+-           its `::before` list; the SegmentedTabs indicator carries `.glass-capsule`, which
+-           is not in that list, so the host has no `::before` to light at all. A grabbed
+-           lozenge therefore reads by cursor + geometry, deliberately. Giving it a gleam
+-           means putting `.glass-capsule` into material.css's cohorts, which is the glass
+-           register wave's row, not this file's. This block carries only the
+-           grabbing-distinct bits (the grab cursor + the `will-change` hint). */
++        /* NO catch-light rides this class. No light follows the pointer on any glass
++           surface (glass/material.css), and the still state light there lights a rung
++           or a dock control that holds a state; the SegmentedTabs indicator carries
++           `.glass-capsule`, which is neither, so a grabbed lozenge reads by cursor and
++           geometry, deliberately. This block carries only the grabbing-distinct bits
++           (the grab cursor + the `will-change` hint). */
+     }
+ 
+     /* ════════════════════════════════════════════════════════════════════════
+diff --git a/src/components/toggle-group/ToggleGroupItem.vue b/src/components/toggle-group/ToggleGroupItem.vue
+index 98ebbea..035608d 100644
+--- a/src/components/toggle-group/ToggleGroupItem.vue
++++ b/src/components/toggle-group/ToggleGroupItem.vue
+@@ -7,8 +7,8 @@ import { useOptionalToggleGroupContext, type ToggleItemEntry } from "./context";
+ 
+ /* A BOUNDED PILL, and nothing else. The item owns its own silhouette and composes
+  * the control chassis for its material — `.control-surface` (fill + border + blur),
+- * `.glass-control-edge` (the keyed two-stop warm rim), `.glass-capsule-hover` (the
+- * specular catch-light), `.focus-ring`. It does not scale on press. It declares
++ * `.glass-control-edge` (the keyed two-stop warm rim), `.glass-capsule-hover` (names a
++ * hover-answering capsule), `.focus-ring`. It does not scale on press. It declares
+  * ZERO of those values itself: the register owns them, and the item that used to
+  * re-declare six of them drifted from the register the moment the register moved
+  * (its copied hover rule was missing the `[data-disabled]` guard the real one has).
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 3b5d8c2..01dc629 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -44,8 +44,8 @@
+     }
+ 
+     /* THE ITEM DECLARES GEOMETRY AND TYPE ONLY. Fill, border and blur are
+-       `.control-surface`'s; the resting rim is `.glass-control-edge`'s; the hover
+-       specular is `.glass-capsule-hover`'s; nothing scales on press; the focus ring is
++       `.control-surface`'s; the resting rim is `.glass-control-edge`'s; the hover is
++       the control surface's fill step; nothing scales on press; the focus ring is
+        `.focus-ring`'s `outline`. This file authors ZERO border values and ZERO
+        backdrop-filter, by construction — that is what G-TOGGLE-REGISTER asserts. */
+     .toggle-group__item {
+diff --git a/src/composables/glass/vSpecular.ts b/src/composables/glass/vSpecular.ts
+index daa177f..dd643e7 100644
+--- a/src/composables/glass/vSpecular.ts
++++ b/src/composables/glass/vSpecular.ts
+@@ -3,32 +3,29 @@
+ // This directive is the GLEAM-TRACK primitive of the affordance vocabulary
+ // (`docs/precepts/affordance-map.md` — the closed five-primitive
+ // set: hover-lift · gleam-track · press-squish · drag-morph · focus-ring). It feeds the
+-// host `--mouse-x/y` write; the material-group `::before` recipe maps it onto the typed
+-// `--specular-x/y` channel and reads the `--glass-specular-intensity-{rest,hover,active}`
++// host `--mouse-x/y` write; the armed class's `::before` recipe (glass/material.css) maps
++// it onto the typed `--specular-x/y` channel and reads the `--glass-specular-intensity-{rest,hover,active}`
+ // rungs — so the gleam WAKES on hover (intensity rest 0 → hover) and ILLUMINATES under
+ // the touch-point on press (→ active), the iOS-27 touch-illumination coupled to the
+ // PRESS-SQUISH leg. The position-tracked write rides `--ease-standard` (motion-canon §6
+ // "Position-tracked → --ease-standard"). One delivery, no second engine (the proportion
+ // fence — `proof:affordance-map` reds a forked gleam writer).
+ //
+-// The interactive-glass tier's pointer-following gleam is a PROPERTY OF THE TIER,
+-// not a per-consumer opt-in. This dependency-free `ObjectDirective` (the `vReveal`
+-// playbook) attaches the rAF-coalesced `pointermove` position write to its host on
+-// `mounted` and tears it down on `unmounted` — so an ordinary glass Button
+-// / `<DockControl>` control follows the pointer with ZERO
+-// `useSpecularTracking` call site, no `:style`/`@pointermove` pair.
++// The pointer-following gleam is an OPT-IN: no library control, card or pane carries
++// it. A site arms a large surface that is not a control by name, with this directive
++// and `.glass-specular-track` on the same node. This dependency-free `ObjectDirective`
++// (the `vReveal` playbook) attaches the rAF-coalesced `pointermove` position write to
++// its host on `mounted` and tears it down on `unmounted`, with no
++// `useSpecularTracking` call site and no `:style`/`@pointermove` pair.
+ //
+ // SINGLE-SOURCE: the directive does NOT re-implement the rAF/PRM/coordinate write —
+ // it WRAPS `createSpecularWriter`, the SAME core `useSpecularTracking` composes for
+ // the Vue `:style`-ref case (Card's prop-gated `specular` opt-in). The composable is
+ // the `:style`-ref delivery; this directive is the zero-wiring tier-root delivery —
+-// ONE position-write source, TWO deliveries. A consumer with a NET-NEW interactive
+-// glass surface auto-arms it with `v-specular` (the ≥2-consumer generality bar met by
+-// the in-library Button + dock consumers at birth).
++// ONE position-write source, TWO deliveries.
+ //
+-// The write lands on the directive HOST — the element that owns the material
+-// `::before` gleam. Apply `v-specular` on the same node the material group /
+-// `glass-specular-track` / `.dock-*` `::before` paints on (the
++// The write lands on the directive HOST — the element that owns the `::before` gleam.
++// Apply `v-specular` on the same node that carries `glass-specular-track` (the
+ // host-geometry rule: the `--mouse-x/y` host write must be the gleam-painting box,
+ // not an unrelated ancestor).
+ //
+diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
+index a1f868a..251d1ee 100644
+--- a/src/styles/glass-specular-track.css
++++ b/src/styles/glass-specular-track.css
+@@ -1,43 +1,20 @@
+ /* Pointer-anchored moving specular — the iOS-26 Liquid Glass illuminate-from-
+  * within behaviour.
+  *
+- * The moving-specular `::before` body (the masked radial catch-light,
+- * the rest/hover/active intensity steps, the var() fallback) was FOLDED into the
+- * single material selector group in glass.css, where the five ladder rungs +
+- * `.glass-card` + the `.dock-icon-button` control + `.glass-specular-track`
+- * compose it from ONE source. There is NO duplicate `::before` body here.
+- *
+- * `.glass-specular-track` is now a thin ALIAS — it is listed in the
+- * material selector GROUP in glass.css, so a `.glass-specular-track`
+- * element gets the unified material (the `::before` catch-light, the rim, the
+- * interaction-light) with zero duplicate paint. This keeps the historical
+- * opt-in call sites (Card.vue, any consumer that still reaches for the class)
+- * painting the catch-light without a legacy shim — the alias is a live
+- * composition onto the unified mixin, not a dead orphan.
++ * The `::before` body lives in glass/material.css, on `.glass-specular-track`:
++ * no rung, card or control carries the moving light. A site arms it by name, with
++ * `v-specular` and the class together, on a large surface that is not a control.
+  *
+  * This file carries ONLY the reduced-motion + reduced-transparency a11y
+- * brackets, pointed at the material selector group (the canonical specular
+- * owner) so the guards cover every band surface, not just the opt-in class.
++ * brackets for that class, and the reduced-transparency drop of the still state
++ * light beside it.
+  */
+ 
+ /* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
+    The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
+-   paints static at rest position — no pointer-tracking, no transition. The pin
+-   covers the unified material selector group AND the `.glass-specular-track`
+-   alias so EVERY band surface (not just the opt-in class) freezes the position
+-   while keeping the centred catch-light + the warm-cream tint. */
++   paints static at rest position — no pointer-tracking, no transition. */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+-        .glass-wash::before,
+-        .glass-quiet::before,
+-        .glass-resting::before,
+-        .glass-floating::before,
+-        .glass-overlay::before,
+-        .glass-card::before,
+-        .dock-icon-button::before,
+-        .dock-tab-button::before,
+-        .dock-select-trigger::before,
+-        .dock-dropdown-trigger::before,
+         .glass-specular-track::before {
+             --specular-x: 50%;
+             --specular-y: 50%;
+@@ -48,20 +25,21 @@
+     /* ── Reduced-transparency: drop the specular ───────────────────────────────
+        When the user requests reduced transparency the surface goes opaque (the
+        glass.css bracket maps the blurs to `none`); a travelling catch-light on a
+-       flat opaque surface is decoration without substrate, so it drops too — across
+-       the whole material group. */
++       flat opaque surface is decoration without substrate, so it drops too, with the
++       state light a rung or dock control carries (glass/material.css). */
+     @media (prefers-reduced-transparency: reduce) {
+-        .glass-wash::before,
+-        .glass-quiet::before,
+-        .glass-resting::before,
+-        .glass-floating::before,
+-        .glass-overlay::before,
+-        .glass-card::before,
+-        .dock-icon-button::before,
+-        .dock-tab-button::before,
+-        .dock-select-trigger::before,
+-        .dock-dropdown-trigger::before,
+-        .glass-specular-track::before {
++        .glass-specular-track::before,
++        :is(
++                .glass-wash,
++                .glass-quiet,
++                .glass-resting,
++                .glass-floating,
++                .glass-overlay,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger
++            )::before {
+             display: none;
+         }
+     }
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 96edb5d..fc069b4 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -98,17 +98,21 @@
+             background: Canvas;
+         }
+ 
+-        /* The decorative specular catch-light (`::before`) paints nothing meaningful
+-           once chroma collapses — yield it entirely (the same decorative-chrome cede
+-           the `--glass-level: 0` opaque escape performs on the body). It is NOT part
+-           of the structure the skin restores. (The `::after` arms went with the grain
+-           register — K1; there is no rung `::after` left to yield.) */
+-        .glass-wash::before,
+-        .glass-quiet::before,
+-        .glass-resting::before,
+-        .glass-floating::before,
+-        .glass-overlay::before,
+-        .glass-card::before {
++        /* The decorative catch-light (`::before`: the opt-in `.glass-specular-track`,
++           and the state light on a rung or dock control) paints nothing meaningful
++           once chroma collapses — yield it entirely. */
++        .glass-specular-track::before,
++        :is(
++                .glass-wash,
++                .glass-quiet,
++                .glass-resting,
++                .glass-floating,
++                .glass-overlay,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger
++            )::before {
+             display: none;
+         }
+     }
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 2b78210..7a28db6 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -7,6 +7,14 @@
+    AFTER surfaces.css and BEFORE surface-axis.css — same `@layer components`, same
+    source order, so the carve is byte-isomorphic.
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
++/* The control surface's fill, registered so a change to it interpolates. It does not
++   inherit: each control resolves its own. */
++@property --control-surface-fill {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
++
+ @layer components {
+     /* ── Pill input ───────────────────────────────── */
+     .input-pill {
+@@ -76,14 +84,28 @@
+        lighter `glass-wash` gray before; this is the no-gray control-family seam).
+        It carries the bg/border/blur ONLY (each control owns its own height/radius/
+        padding/font), so a non-pill control composes `.control-surface` + its own
+-       geometry. The hover lift brightens the fill one step toward the resting rung. */
++       geometry. The hover lift brightens the fill one step toward the resting rung.
++       The fill is `--control-surface-fill`, a registered colour, and the hover moves
++       only it: it paints as the background colour here and as the plate layer of the
++       defined skin (glass/defined.css, which keeps this background colour
++       transparent), and either way the step tweens. A `background` shorthand on hover
++       would swap the skin's gradient image for a flat colour in one frame. The fill
++       is a colour on the page's thread, so it rides the control family's release
++       clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
++       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). The Select
++       trigger's `transition-control` lists the fill on the same clock. */
+     .control-surface {
+-        background: var(--control-surface-bg);
++        --control-surface-fill: var(--control-surface-bg);
++        background-color: var(--control-surface-fill);
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
++        transition:
++            --control-surface-fill var(--engage-control-engage-release)
++                var(--ease-standard),
++            background-color var(--engage-control-engage-release) var(--ease-standard);
+     }
+     .control-surface:hover:not(:disabled, [data-disabled]) {
+-        background: var(--control-surface-bg-hover);
++        --control-surface-fill: var(--control-surface-bg-hover);
+     }
+ 
+     /* Keyboard-focus ring only. Was bare `:focus` (showed the
+diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
+index 7ae44c1..23efc0e 100644
+--- a/src/styles/glass/defined.css
++++ b/src/styles/glass/defined.css
+@@ -76,9 +76,12 @@
+     }
+ 
+     /* Per-family plate mapping — form controls read the shared
+-       --control-surface-bg REST register. */
+-    .input-pill,
+-    .control-surface {
++       --control-surface-bg REST register; a control surface reads its registered fill,
++       which its hover moves (glass/control-surfaces.css). */
++    .input-pill {
+         --glass-defined-plate: var(--control-surface-bg);
+     }
++    .control-surface {
++        --glass-defined-plate: var(--control-surface-fill);
++    }
+ }
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 077233b..eb424cb 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -18,14 +18,15 @@
+    THREE states:
+      · REST  = .glass-capsule           — the warm-glass lifted plate.
+      · TRACK = .glass-capsule-track     — the recessed warm channel.
+-     · HOVER = .glass-capsule-hover     — the specular catch-light, no spatial leg.
++     · HOVER = .glass-capsule-hover     — names a hover-answering capsule; in a dock
++                                          it joins the content-box clip below.
+ 
+    Every channel is compositor-only + Safari-native by construction (the §7 floor):
+    no `backdrop-filter: url()`, no SVG goo, no WebGL. The recess is a STATIC inset
+    shadow built off a PLAIN per-mode token pair (NEVER a `light-dark()` fragment —
+    an inset-shadow leg inside light-dark() computes the WHOLE box-shadow to `none`,
+-   the binding MEMORY lesson). The hover is a `--glass-specular` step only, factored
+-   once on `.glass-capsule-hover` below.
++   the binding MEMORY lesson). No light follows the pointer: each composer answers
++   hover with its own fill.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+ @layer components {
+@@ -45,8 +46,10 @@
+ 
+            The fill is INDIRECTED through `--glass-capsule-fill` so a consumer can
+            re-point the rung (quiet/loud/selected — the buttons' triplet, the dock
+-           selected pill) WITHOUT forking the register. */
+-        background: var(
++           selected pill) WITHOUT forking the register. The resolved fill is named once,
++           `--glass-capsule-rest`, so a rule that derives from it (the glass Button's
++           dark hover) reads it instead of spelling it again inside a `color-mix()`. */
++        --glass-capsule-rest: var(
+             --glass-capsule-fill,
+             color-mix(
+                 in oklab,
+@@ -54,6 +57,7 @@
+                 var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+             )
+         );
++        background: var(--glass-capsule-rest);
+         backdrop-filter: var(--glass-blur-floating);
+         /* The lifted-plate composite: the directional rim (bright top catch-light +
+            warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
+@@ -85,37 +89,6 @@
+             inset 0 1px 2px var(--tab-track-recess-ink);
+     }
+ 
+-    /* ── .glass-capsule-hover — the SHARED specular hover ──
+-       One channel: the specular catch-light brightens on hover, on the fast bezier
+-       clock (an effects cross-fade, not spatial motion). Nothing scales on hover or
+-       press (U/B7, the owner's order of 2026-10-19: "less flashy"); the press is
+-       acknowledged by the control's own state change. */
+-    .glass-capsule-hover {
+-        transition: --specular-intensity var(--duration-fast) var(--ease-standard);
+-    }
+-    /* THE CAPSULE'S HOVER GLEAM RUNG, and the one seat from which it can be reached.
+-       `--specular-intensity` is registered `inherits: false` (`tokens/property-regs.css`
+-       — the registration's own comment says why: "a hovered parent must not push its
+-       specular onto a child"), and `material.css` declares that property ON the
+-       `::before` in every state rule it owns. A host-level `--specular-intensity: 0.14`
+-       here therefore reached nothing, a priori, under a comment asserting it drove "the
+-       REAL gleam-opacity channel" — it is struck, both arms, rather than left as a
+-       literal that reads live and paints nothing.
+-
+-       What replaces it reaches by the only path there is: `--glass-specular-intensity-
+-       hover` is UNREGISTERED, so it inherits into the pseudo, and material.css's hover
+-       rule reads it. The rung is the capsule's own — a lit warm-glass lozenge reads a
+-       notch brighter at the grazing edge than the global whisper — so it is declared
+-       once here, for every capsule composer, rather than re-declared by each of them.
+-       The dark arm rides softer; both live at `tokens/property-regs-specular.css`. */
+-    /* Hover paint needs a pointer that hovers: on touch, `:hover` sticks to the last
+-       tapped element, so an ungated gleam would stay lit after the tap. */
+-    @media (hover: hover) {
+-        .glass-capsule-hover:hover {
+-            --glass-specular-intensity-hover: var(--glass-specular-capsule-hover);
+-        }
+-    }
+-
+     /* ── The folded dock-control safe-inset (the face token) ──
+        The `--dock-control-safe-inset` 10% band-aid the user rejected FOLDS into the
+        FACE: the painted plate insets (`background-clip: content-box` over the inset
+diff --git a/src/styles/glass/liquid-fill.css b/src/styles/glass/liquid-fill.css
+index fa2a610..0f83c8c 100644
+--- a/src/styles/glass/liquid-fill.css
++++ b/src/styles/glass/liquid-fill.css
+@@ -37,6 +37,15 @@
+    hole).
+    ════════════════════════════════════════════════════════════════════════ */
+ 
++/* The strength is registered so a change to it (the Slider's hover densify) can tween;
++   an unregistered custom property swaps in one frame. It inherits, so a consumer's
++   override on an ancestor still reaches the fill. */
++@property --liquid-fill-strength {
++    syntax: "<percentage>";
++    inherits: true;
++    initial-value: 88%;
++}
++
+ @layer components {
+     .glass-liquid-fill {
+         border-radius: var(--radius-pill);
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index ad88120..025c818 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -15,21 +15,12 @@
+          (c) the pointer interaction-light hooks (the `--specular-*`
+              `@property` channel mapped from the consumer's --mouse-x/--mouse-y
+              write).
+-       The five ladder rungs + `.glass-card` + the `.dock-icon-button` CONTROL
+-       compose the material selector group, so a Switch thumb, a glass Button, a Dialog,
+-       and a Sheet all read as the SAME material without per-component wiring.
+-
+-       The `.glass-dock` SHELL is OUT of this group BY DESIGN — it hand-rolls a
+-       parallel surface (its own `--glass-*-dock` family + a local rim) the dock arm
+-       owns. The COHESION CONSEQUENCE is DELIBERATE: the dock shell carries NO shared
+-       edge-gleam / moving-specular `::before` (retired the
+-       `instrument-strip` engraved-bezel `::before` — the dock shell now has none).
+-       The dock's catch-light lives on
+-       its CONTROLS (`.dock-icon-button` et al., listed below + in the opt-in
+-       transition block), which ARE in the material group — NOT on the shell plate.
+-       Adding a shell gleam would re-introduce glass-on-glass over the controls, so
+-       the shell-without-gleam is a NAMED EXEMPTION, gated as `dock-shell-exempt` in
+-       proof:glass-cohesion (the only exemption beside the legibility allowlist).
++       The five ladder rungs + `.glass-card` + the dock controls compose the
++       `position` group below. No light follows the pointer on any of them: a surface
++       is lit by its rim. The rungs and dock controls keep a still, centred `::before`
++       that lights only while they hold a state (the state light, below). The moving
++       light is the opt-in `.glass-specular-track`'s alone, which a site arms by name
++       with `v-specular` on a large surface that is not a control.
+ 
+        The selector GROUP is the single source. Adding a surface to the band
+        material is one comma-entry here, not a new opt-in class string. */
+@@ -125,28 +116,83 @@
+        dark, where the rim is the silhouette device. To compose the rim's COLOR (an
+        accent tint), re-point the leg's own ink; do not rebuild the layer here. */
+ 
+-    /* (a)+(c) The moving-specular `::before` catch-light — the iOS-26
+-       illuminate-from-within behaviour. A masked radial-gradient glow rides the
+-       surface at the pointer position (--mouse-x/--mouse-y → the typed
+-       --specular-* channel). Folded VERBATIM from glass-specular-track.css so
+-       there is exactly ONE specular source. */
+-    .glass-wash::before,
+-    .glass-quiet::before,
+-    .glass-resting::before,
+-    .glass-floating::before,
+-    .glass-overlay::before,
+-    .glass-card::before,
++    /* (a)+(c) The `::before` catch-light. Two hosts carry it. The opt-in
++       `.glass-specular-track`: a masked radial-gradient glow rides the surface at
++       the pointer position (--mouse-x/--mouse-y → the typed --specular-* channel).
++       And every rung and dock control: the same disc, still and centred, the state
++       light (below). No rung, card or control carries the moving light. The box, the
++       ink and the blend are shared here.
++
++       The box is on every rung and dock control at all times, at opacity 0 with no
++       state. A state then fades the light in and its loss fades it out, on the
++       transition below: a `::before` made only while a state holds would be created
++       and destroyed with the state, and a box that has just been created has no
++       opacity to tween from. */
+     .glass-specular-track::before,
+-    .dock-icon-button::before,
+-    .dock-tab-button::before,
+-    .dock-select-trigger::before,
+-    .dock-dropdown-trigger::before {
++    :is(
++            .glass-wash,
++            .glass-quiet,
++            .glass-resting,
++            .glass-floating,
++            .glass-overlay,
++            .dock-icon-button,
++            .dock-tab-button,
++            .dock-select-trigger,
++            .dock-dropdown-trigger
++        )::before {
+         content: "";
+         position: absolute;
+         inset: 0;
+         border-radius: inherit;
+         pointer-events: none;
+         z-index: 1;
++        /* The core is WARM-CREAM (L < 100% so the warm hue survives; an
++           `hsl(40 30% 100%)` would blow out to white), as a SINGLE-LEVEL oklab mix
++           toward the consumer data hue, because a color-mix endpoint that is itself a
++           color-mix drops the whole declaration in Safari.
++
++           LAYER ALPHA IS ACCENT-INVARIANT. The mix core is OPAQUE; the disc's 0.50 stop
++           alpha is re-authored onto it in a FLAT sibling token by relative colour
++           syntax (`oklch(from …)` — the house idiom, tokens/dark-arm.css), which
++           touches alpha only and never nests a color-mix inside a color-mix. Riding
++           the alpha on the cream ENDPOINT instead couples it to the accent: under
++           premultiplied interpolation the layer alpha becomes `0.5(1 − P) + P`, so any
++           data-hue surface would paint a heavier gleam. At the resting
++           `--glass-accent-strength: 0%` the core is `hsl(40 35% 92%)` and the stop
++           resolves exactly `/0.50`. */
++        --glass-specular-core: color-mix(
++            in oklab,
++            hsl(40 35% 92%),
++            var(--glass-accent) var(--glass-accent-strength)
++        );
++        --glass-specular-disc: oklch(from var(--glass-specular-core) l c h / 0.5);
++        /* `plus-lighter` (additive but HDR-clamped, Safari 16.4+), NOT
++           `screen` (a non-linear lightener that lifts the whole tile
++           toward white — the muddy-card defect). A non-supporting engine degrades to
++           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
++           blowout), the no-workaround floor; NOT a `screen` fallback. */
++        mix-blend-mode: plus-lighter;
++        /* The state light's paint: the disc centred and still, dark until a state
++           lights it. The armed class re-points all four below. */
++        background: radial-gradient(
++            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
++                50% 50%,
++            var(--glass-specular-disc) 0%,
++            transparent 70%,
++            transparent 100%
++        );
++        mask-image: radial-gradient(
++            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
++                50% 50%,
++            black 0%,
++            black 60%,
++            transparent 100%
++        );
++        opacity: 0;
++        transition: opacity var(--duration-fast, 0.2s) var(--ease-standard, ease-out);
++    }
++
++    .glass-specular-track::before {
+         /* Map the consumer's pointer write onto the typed properties, ON THE
+            PSEUDO. The `--mouse-x/--mouse-y` write lands on the HOST (inline
+            style) as UNREGISTERED props that inherit down to this `::before`;
+@@ -161,18 +207,14 @@
+            longer defeated by a floor. Hover/active lift it through the same
+            cohort (the interaction-light state machine below).
+ 
+-           The press-COUPLED magnitude (absorbs 13.5, soft-
+-           gated by F5.1). The specular reads the ONE `--glass-btn-press-t` spring
+-           drive (Button.vue / a dock control writes it off `useLiquidPress`), so on
+-           RELEASE — after the binary CSS `:active` lets go — the gleam SETTLES with
+-           the spring's alive overshoot (the press-swell returns) instead of snapping
+-           to rest. Soft-gated: `--glass-btn-press-t` defaults 0 (property-regs.css),
+-           so an unwired surface reads `max(rest, 0.16*0) = rest` byte-identical — no
+-           hard F5.1 dependency. The `<number> * <number>` calc is engine-safe (NOT a
+-           registered var nested in an hsl() alpha — the Chromium-computes-to-0 class
+-           the `opacity` path deliberately avoids). The button's OWN active LERP
+-           (the Button-owned active rule) still wins while pressed; this
+-           carries the general release-settle beneath it. */
++           The press-COUPLED magnitude. The specular reads the ONE
++           `--glass-btn-press-t` spring drive, which an armed surface's own press
++           spring may write (`useLiquidPress`), so on RELEASE — after the binary CSS
++           `:active` lets go — the gleam SETTLES with the spring instead of snapping to
++           rest. `--glass-btn-press-t` defaults 0 (property-regs.css), so an unwritten
++           surface reads `max(rest, 0.16*0) = rest`. The `<number> * <number>` calc is
++           engine-safe (NOT a registered var nested in an hsl() alpha — the
++           Chromium-computes-to-0 class the `opacity` path deliberately avoids). */
+         --specular-intensity: max(
+             var(--glass-specular-intensity-rest, 0),
+             calc(
+@@ -186,35 +228,9 @@
+            each gradient-box axis, an `ellipse` because `circle <percentage>` is invalid
+            and dropped the whole layer) whose falloff reaches `/0` well INSIDE the plate
+            (70%) — a tracked catch-light reading the surface near the lit edge, NEVER a
+-           whole-surface wash. The core is genuinely WARM-CREAM (L < 100% so the warm hue
+-           survives; an `hsl(40 30% 100%)` would blow out to white). The
+-           `--specular-intensity` multiplier drives the layer `opacity`, NOT a per-stop
+-           alpha (a registered-`@property` var() nested in an hsl() alpha computes to 0 in
+-           Chromium — the cross-engine-safe path).
+-
+-           TWO layers, ONE ink: the static top-seated rim glint (conic, masked to the rim
+-           band below) + the live pointer-position disc (`--specular-x/y`, radial). The
+-           ink is a SINGLE-LEVEL oklab mix — warm cream toward the consumer data hue —
+-           because a color-mix endpoint that is itself a color-mix drops the whole
+-           declaration in Safari.
+-
+-           LAYER ALPHA IS ACCENT-INVARIANT. The mix core is OPAQUE; the two stop alphas
+-           (0.55 rim glint / 0.50 pointer disc) are re-authored onto it in two FLAT
+-           sibling tokens by relative colour syntax (`oklch(from …)` — the house idiom,
+-           tokens/dark-arm.css), which touches alpha only and never nests a color-mix
+-           inside a color-mix. Riding the alpha on the cream ENDPOINT instead couples it
+-           to the accent: under premultiplied interpolation the layer alpha becomes
+-           `0.55(1 − P) + P` — 0.7525 at metal.css's shipped 45%, 0.676 at the card's
+-           28% — so any data-hue surface would silently paint a heavier, lifted gleam,
+-           and the disc's rest alpha would drift 0.50 → 0.55. At the resting
+-           `--glass-accent-strength: 0%` the core is `hsl(40 35% 92%)` and the two stops
+-           resolve exactly `/0.55` and `/0.50` — the shipped warm-cream floor. */
+-        --glass-specular-core: color-mix(
+-            in oklab,
+-            hsl(40 35% 92%),
+-            var(--glass-accent) var(--glass-accent-strength)
+-        );
+-        --glass-specular-disc: oklch(from var(--glass-specular-core) l c h / 0.5);
++           whole-surface wash. The `--specular-intensity` multiplier drives the layer
++           `opacity`, NOT a per-stop alpha (a registered-`@property` var() nested in an
++           hsl() alpha computes to 0 in Chromium — the cross-engine-safe path). */
+         /* ONE layer: the pointer-tracked disc. The static conic rim glint, the cream
+            hairline box-shadow and the 0.07 rest floor are STRUCK — three white legs on
+            a pseudo whose whole job is the moving catch-light, and the plate already
+@@ -229,7 +245,7 @@
+             transparent 70%,
+             transparent 100%
+         );
+-        /* Rest intensity is 0: an unwired plate paints NOTHING here. */
++        /* Rest intensity is 0: an armed surface paints nothing here until hovered. */
+         opacity: var(--specular-intensity, 0);
+         /* The disc's own-radius clip — the sole mask now the conic band is gone. */
+         mask-image: radial-gradient(
+@@ -239,12 +255,6 @@
+             black 60%,
+             transparent 100%
+         );
+-        /* `plus-lighter` (additive but HDR-clamped, Safari 16.4+), NOT
+-           `screen` (a non-linear lightener that lifts the whole tile
+-           toward white — the muddy-card defect). A non-supporting engine degrades to
+-           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
+-           blowout), the no-workaround floor; NOT a `screen` fallback. */
+-        mix-blend-mode: plus-lighter;
+         /* The moving-specular TRANSITION is NOT declared here. An idle/unwired
+            `::before` is STATIC (no interpolation track), so a bare glass rung / an
+            un-armed Card / a glass Button at rest attaches ZERO animation tracks (the
+@@ -252,35 +262,8 @@
+            ONLY the WIRED + interactive surfaces — the opt-in scoped block below. */
+     }
+ 
+-    /* The moving-specular transition is OPT-IN (the Card wire-or-omit
+-       pattern, generalized). It attaches ONLY to a WIRED surface
+-       (`.glass-specular-track` — Card emits it conditionally, the dock controls + the
+-       Slider thumb compose it) OR to any glass surface under `:hover`/`:active` (the
+-       pointer is present, so the interpolation is legitimately live). An idle/unwired
+-       `.glass-floating` / `.glass-wash` / bare-rung `::before` carries NO transition
+-       and thus NO keyframes.js track. The §6 register is PRESERVED (still
+-       `--ease-standard` on the position-tracked + surface-opacity legs — H-motion §6
+-       "position-tracked → --ease-standard"; only the SELECTOR scope changes). The dock
+-       controls keep the always-on transition (they are interactive controls; their rest
+-       intensity is 0 so they paint nothing at rest, but a control legitimately carries
+-       the transition). */
+-    .glass-specular-track::before,
+-    .glass-wash:hover::before,
+-    .glass-wash:active::before,
+-    .glass-quiet:hover::before,
+-    .glass-quiet:active::before,
+-    .glass-resting:hover::before,
+-    .glass-resting:active::before,
+-    .glass-floating:hover::before,
+-    .glass-floating:active::before,
+-    .glass-overlay:hover::before,
+-    .glass-overlay:active::before,
+-    .glass-card:hover::before,
+-    .glass-card:active::before,
+-    .dock-icon-button::before,
+-    .dock-tab-button::before,
+-    .dock-select-trigger::before,
+-    .dock-dropdown-trigger::before {
++    /* The moving-specular transition rides the armed surface only. */
++    .glass-specular-track::before {
+         /* Smooth the position + intensity between pointer samples (the typed
+            @property regs make the percentage stops interpolable). */
+         transition:
+@@ -288,17 +271,7 @@
+             --specular-y var(--duration-fast, 150ms) var(--ease-standard, ease-out),
+             opacity var(--duration-normal, 240ms) var(--ease-standard, ease-out);
+     }
+-    .dark .glass-wash::before,
+-    .dark .glass-quiet::before,
+-    .dark .glass-resting::before,
+-    .dark .glass-floating::before,
+-    .dark .glass-overlay::before,
+-    .dark .glass-card::before,
+-    .dark .glass-specular-track::before,
+-    .dark .dock-icon-button::before,
+-    .dark .dock-tab-button::before,
+-    .dark .dock-select-trigger::before,
+-    .dark .dock-dropdown-trigger::before {
++    .dark .glass-specular-track::before {
+         /* Softer over the deep canvas — `plus-lighter` still lifts on dark, so the
+            `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
+            intensity `.dark` arm); the rest rung is already 0 so the dark arm only
+@@ -316,55 +289,57 @@
+         );
+     }
+ 
+-    /* (c) Interaction-light lockstep — hover/active lift the intensity in the
+-       SAME rungs the scale-press squish keys off, so material-light fires in
+-       lockstep with the press across every glass surface. Settles back on leave
++    /* (c) Hover/active lift the armed surface's intensity. Settles back on leave
+        via the opacity transition above. */
+-    .glass-wash:hover::before,
+-    .glass-quiet:hover::before,
+-    .glass-resting:hover::before,
+-    .glass-floating:hover::before,
+-    .glass-overlay:hover::before,
+-    .glass-card:hover::before,
+-    .glass-specular-track:hover::before,
+-    .dock-icon-button:hover::before,
+-    .dock-tab-button:hover::before,
+-    .dock-select-trigger:hover::before,
+-    .dock-dropdown-trigger:hover::before {
++    .glass-specular-track:hover::before {
+         --specular-intensity: var(--glass-specular-intensity-hover, 0.1);
+     }
+-    .glass-wash:active::before,
+-    .glass-quiet:active::before,
+-    .glass-resting:active::before,
+-    .glass-floating:active::before,
+-    .glass-overlay:active::before,
+-    .glass-card:active::before,
+-    .glass-specular-track:active::before,
+-    .dock-icon-button:active::before,
+-    .dock-tab-button:active::before,
+-    .dock-select-trigger:active::before,
+-    .dock-dropdown-trigger:active::before {
++    .glass-specular-track:active::before {
+         --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+     }
+ 
+-    /* Selected and dragged controls hold the same interaction lens used during
+-       press. Semantics choose the state attribute; the material owns its paint. */
++    /* A selected or dragged armed surface holds the press intensity. */
++    .glass-specular-track:is(
++            .is-active,
++            .active,
++            [data-active],
++            [data-dragging],
++            [data-state="checked"],
++            [data-state="on"],
++            [aria-pressed="true"],
++            [aria-selected="true"],
++            [aria-expanded="true"],
++            [aria-current="page"]
++        )::before {
++        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
++    }
++
++    /* A disabled armed surface cannot wake the light. */
++    .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
++        --specular-intensity: var(--glass-specular-intensity-rest, 0);
++        transition: none;
++    }
++
++    /* The state light. A selected, checked, on, pressed, expanded or current rung or
++       dock control lights the shared disc above, centred and still, at
++       `--glass-specular-intensity-active`. It reads no pointer position. Under hover
++       and press it fades to nothing on the same clock, so the pointer never brightens
++       a surface, and it returns on leave. It stays until selection is shown by fill
++       steps alone. */
+     :is(
+             .glass-wash,
+             .glass-quiet,
+             .glass-resting,
+             .glass-floating,
+             .glass-overlay,
+-            .glass-specular-track,
+             .dock-icon-button,
+             .dock-tab-button,
+             .dock-select-trigger,
+             .dock-dropdown-trigger
+-        ):is(
++        ):not(.glass-specular-track):is(
+             .is-active,
+             .active,
+             [data-active],
+-            [data-dragging],
+             [data-state="checked"],
+             [data-state="on"],
+             [aria-pressed="true"],
+@@ -372,28 +347,51 @@
+             [aria-expanded="true"],
+             [aria-current="page"]
+         )::before {
+-        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
++        opacity: var(--glass-specular-intensity-active, 0.16);
++    }
++    /* Hover needs a pointer that hovers: on touch, `:hover` sticks to the last tapped
++       element, so an unfenced arm would hold the seat just tapped dark. The press
++       arm is outside the fence, as the Button's is. */
++    @media (hover: hover) {
++        :is(
++                .glass-wash,
++                .glass-quiet,
++                .glass-resting,
++                .glass-floating,
++                .glass-overlay,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger
++            ):not(.glass-specular-track):hover::before {
++            opacity: 0;
++        }
+     }
+-
+-    /* Disabled glass keeps its neutral separating hairline but cannot wake the
+-       interaction lens through hover, press, or retained state. Content ink is
+-       untouched; each control continues to own its disabled legibility. */
+     :is(
+             .glass-wash,
+             .glass-quiet,
+             .glass-resting,
+             .glass-floating,
+             .glass-overlay,
+-            .glass-specular-track,
+             .dock-icon-button,
+             .dock-tab-button,
+             .dock-select-trigger,
+             .dock-dropdown-trigger
+-        ):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+-        --specular-intensity: var(--glass-specular-intensity-rest, 0);
++        ):not(.glass-specular-track):active::before {
++        opacity: 0;
++    }
++    :is(
++            .glass-wash,
++            .glass-quiet,
++            .glass-resting,
++            .glass-floating,
++            .glass-overlay,
++            .dock-icon-button,
++            .dock-tab-button,
++            .dock-select-trigger,
++            .dock-dropdown-trigger
++        ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
++        opacity: 0;
+         transition: none;
+     }
+-
+-    /* The press read is carried by the press squish + gleam lift on the ONE
+-       `--glass-btn-press-t` drive (material gleam, above). */
+ }
+diff --git a/src/styles/tokens/property-regs-specular.css b/src/styles/tokens/property-regs-specular.css
+index e4808ce..affda55 100644
+--- a/src/styles/tokens/property-regs-specular.css
++++ b/src/styles/tokens/property-regs-specular.css
+@@ -24,13 +24,6 @@
+     --glass-specular-intensity-rest: 0;
+     --glass-specular-intensity-hover: 0.1;
+     --glass-specular-intensity-active: 0.16;
+-    /* The CAPSULE-SCOPED hover gleam bump. A lit warm-glass lozenge reads a notch
+-       brighter at the grazing edge than the global hover whisper (0.10). The rung is
+-       the CAPSULE's, not one component's: `.glass-capsule-hover` re-points its own
+-       `--glass-specular-intensity-hover` to this knob (glass/glass-capsule.css), so
+-       every capsule composer lifts together and the global cohort above is UNTOUCHED.
+-       A consumer retints the capsule gleam from this ONE override. */
+-    --glass-specular-capsule-hover: 0.14;
+ }
+ 
+ /* Over the deep canvas `plus-lighter` still lifts, so the dark arm runs a touch
+@@ -38,9 +31,6 @@
+ .dark {
+     --glass-specular-intensity-hover: 0.08;
+     --glass-specular-intensity-active: 0.12;
+-    /* The capsule bump rides a touch softer in dark too (the dark hover is 0.08;
+-       a capsule reads ~0.11, still a notch above the global whisper). */
+-    --glass-specular-capsule-hover: 0.11;
+ }
+ 
+ /* The press DRIVE scalar. ONE typed 0..1 custom
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index 6be8f91..88e61d3 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -221,8 +221,7 @@
+     --dock-control-active-bg: var(--glass-plate-floating);
+ 
+     /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
+-       blooms a tile-filling disc on it. 22% wakes as a restrained edge-catch instead;
+-       the global card/panel size is untouched. */
++       would fill it. The state light on a selected tile reads 22% instead. */
+     --dock-control-specular-size: 22%;
+ 
+     /* The layer switcher is a HAIRLINE register, not a fused tinted gutter: the
+diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
+index 8d866b6..39b67b7 100644
+--- a/src/styles/utilities/btn.css
++++ b/src/styles/utilities/btn.css
+@@ -62,10 +62,16 @@
+        defect the envelope table exists to forbid.
+    So: a control's surface may be re-clocked toward EITHER channel, never across
+    them. Both figures live in their own registers — the beat in scheme-motion.css,
+-   the envelope pair in engageEnvelopes.ts — and neither is restated here. */
++   the envelope pair in engageEnvelopes.ts — and neither is restated here.
++
++   The control surface's fill (`--control-surface-fill`, glass/control-surfaces.css)
++   is re-clocked onto the RELEASE channel: its hover is a colour on the page's thread,
++   which keeps five frames at 30 fps only at 167 ms or more (motion canon, P0a). */
+ @utility transition-control {
+-    transition-property: background-color, color, box-shadow, border-color;
+-    transition-duration: var(--duration-control);
++    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill;
++    transition-duration:
++        var(--duration-control), var(--duration-control), var(--duration-control),
++        var(--duration-control), var(--engage-control-engage-release);
+     transition-timing-function: var(--ease-standard);
+ }
+ 
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index be64bfe..58e9aef 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -158,7 +158,7 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+                 slots: { default: "Save" },
+             }).classes();
+             expect(classes).toContain("glass-capsule");
+-            expect(classes).toContain("glass-specular-track");
++            expect(classes).not.toContain("glass-specular-track");
+             for (const rung of [
+                 "glass-wash",
+                 "glass-quiet",
