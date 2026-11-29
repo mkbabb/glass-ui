@@ -55,3 +55,38 @@ html[data-classic-bar]::-webkit-scrollbar {
 html[data-classic-bar]::-webkit-scrollbar-thumb {
     background: #888;
 }
+/* GL-18's strips with no run of their own. */
+.pane {
+    width: 320px;
+    height: 120px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+}
+.pane-pad {
+    height: 100px;
+}
+.fold {
+    height: calc(100vh - 110px);
+}
+.narrow {
+    width: 320px;
+}
+/* A page whose root holds its overflow and whose body scrolls. */
+html[data-body-scroll] {
+    overflow: hidden;
+    height: 100%;
+}
+html[data-body-scroll] body {
+    overflow: auto;
+    height: 100%;
+}
+/* atlas's root (design/foundations/base.css): both clip sideways. */
+html[data-clip-page],
+html[data-clip-page] body {
+    overflow-x: clip;
+}
+/* The common form: both hide sideways, so both compute `overflow-y: auto`. */
+html[data-xhidden-page],
+html[data-xhidden-page] body {
+    overflow-x: hidden;
+}

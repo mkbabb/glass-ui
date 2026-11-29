@@ -459,7 +459,208 @@ const CELLS = {
             await context.close();
         }
     },
+    // GL-18, strips with no run of their own, and one with a run inside a pane.
+    "wrap-pane": (b) => strip(b, "wrap-pane", { key: "ArrowRight", presses: 29, pick: "o3" }),
+    "wrap-page": (b) => strip(b, "wrap-page", { key: "ArrowRight", presses: 29, pick: "o1" }),
+    vstrip: (b) => strip(b, "vstrip", { key: "ArrowDown", presses: 23 }),
+    "hrun-pane": (b) => strip(b, "hrun-pane", { key: "ArrowRight", presses: 7 }),
+    "vstrip-pop": (b) => strip(b, "vstrip-pop", { key: "ArrowDown", presses: 11 }),
+    "shadow-pane": (b) => strip(b, "shadow-pane", { key: "ArrowRight", presses: 29, shadow: true }),
+    // The wrap-page group on three page layouts: the body scrolls, atlas's root, and a
+    // root and body that hide sideways.
+    "body-scroll": (b) => strip(b, "body-scroll", { key: "ArrowRight", presses: 29, pick: "o1" }),
+    "clip-page": (b) => strip(b, "clip-page", { key: "ArrowRight", presses: 29 }),
+    "xhidden-page": (b) => strip(b, "xhidden-page", { key: "ArrowRight", presses: 29 }),
+    // GL-8 on a phone: a hover popover takes the click arm under a coarse pointer.
+    "pop-touch": (b) => popTouch(b),
+    // GL-12, the reads round 2's critic took in Chromium alone.
+    stack3: (b) => stack3(b),
+    "sheet-sheet": (b) => stack(b, "sheet-sheet", { phone: true }),
+    "sheet-dialog": (b) => stack(b, "sheet-dialog"),
+    "pop-expand": (b) => popExpand(b),
+    // GL-12 with the top opened from the keyboard: the trigger holds focus before the open.
+    "stack-dialog-keys": (b) => stack(b, "stack-dialog", { keys: true }),
+    "stack-sheet-keys": (b) => stack(b, "stack-sheet", { keys: true }),
+    "stack-expand-keys": (b) => stack(b, "stack-expand", { keys: true }),
 };
+
+// One strip, keys only: focus on its first item with the page and every scroller at rest,
+// then `presses` presses of `key`, read after every press. Each read says how much of the
+// focused item shows through the viewport, the pane and the run together.
+async function strip(browser, cell, { key, presses, pick = null, shadow = false }) {
+    const readFn = ({ label, shadow }) => {
+        const scope = shadow ? $t("host").shadowRoot : document;
+        const items = [...scope.querySelector('[data-t="strip"]').querySelectorAll("button")].filter((b) =>
+            ["aria-checked", "aria-pressed", "aria-selected"].some((a) => b.hasAttribute(a)),
+        );
+        const focused = scope.activeElement;
+        const pane = $t("pane");
+        const run = $t("run");
+        const root = document.documentElement;
+        const body = root.hasAttribute("data-body-scroll") ? document.body : null;
+        let port = { left: 0, top: 0, right: root.clientWidth, bottom: root.clientHeight };
+        const portOf = (el) => {
+            const r = el.getBoundingClientRect();
+            const left = r.left + el.clientLeft;
+            const top = r.top + el.clientTop;
+            return { left, top, right: left + el.clientWidth, bottom: top + el.clientHeight };
+        };
+        for (const el of [body, pane, run]) {
+            if (!el) continue;
+            const p = portOf(el);
+            port = { left: Math.max(port.left, p.left), top: Math.max(port.top, p.top), right: Math.min(port.right, p.right), bottom: Math.min(port.bottom, p.bottom) };
+        }
+        const item = items.includes(focused) ? focused : null;
+        const r = item?.getBoundingClientRect();
+        let seen = "none";
+        if (r) {
+            const w = Math.min(r.right, port.right) - Math.max(r.left, port.left);
+            const h = Math.min(r.bottom, port.bottom) - Math.max(r.top, port.top);
+            seen = w <= 0 || h <= 0 ? "hidden" : r.left >= port.left - 1 && r.right <= port.right + 1 && r.top >= port.top - 1 && r.bottom <= port.bottom + 1 ? "full" : "partial";
+        }
+        const chosen = items.find((b) => ["aria-checked", "aria-pressed", "aria-selected"].some((a) => b.getAttribute(a) === "true"));
+        const runPort = run ? portOf(run) : null;
+        return {
+            label,
+            page: Math.round(scrollY),
+            pageX: Math.round(scrollX),
+            body: body ? Math.round(body.scrollTop) : null,
+            pane: pane ? Math.round(pane.scrollTop) : null,
+            paneX: pane ? Math.round(pane.scrollLeft) : null,
+            run: run ? Math.round(run.scrollLeft) : null,
+            index: item ? items.indexOf(item) : -1,
+            focused: item ? item.textContent.trim() : desc(focused),
+            chosen: chosen?.textContent.trim() ?? null,
+            seen,
+            inRun: runPort && r ? r.left >= runPort.left - 1 && r.right <= runPort.right + 1 : null,
+        };
+    };
+    const out = {};
+    if (pick) {
+        // A pointer picks an item already in view: nothing may move. In WebKit a pointer
+        // resting on a glass control aborts Playwright's WebKit on 11.1.1 (the colour-mix
+        // crash, its own lane: here it took the whole browser down), so there the pick is
+        // the element's own click, as in `selgroup`.
+        const { context, page, errors } = await open(browser, DESKTOP, cell);
+        try {
+            const before = await page.evaluate(readFn, { label: "before", shadow });
+            const at = await page.evaluate((v) => {
+                const b = [...$t("strip").querySelectorAll("button")].find((x) => x.textContent.trim() === v);
+                const r = b.getBoundingClientRect();
+                return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            }, pick);
+            if (ENGINE_NAME === "webkit")
+                await page.evaluate((v) => [...$t("strip").querySelectorAll("button")].find((x) => x.textContent.trim() === v).click(), pick);
+            else await page.mouse.click(at.x, at.y);
+            await sleep(500);
+            const after = await page.evaluate(readFn, { label: "after", shadow });
+            out.pick = { item: pick, before, after, errors };
+        } finally {
+            await context.close();
+        }
+    }
+    const { context, page, errors } = await open(browser, DESKTOP, cell);
+    try {
+        await page.evaluate((shadow) => {
+            const scope = shadow ? $t("host").shadowRoot : document;
+            scope.querySelector('[data-t="strip"] button').focus({ preventScroll: true });
+        }, shadow);
+        const reads = [await page.evaluate(readFn, { label: "start", shadow })];
+        for (let i = 0; i < presses; i++) {
+            await page.keyboard.press(key);
+            await sleep(150);
+            reads.push(await page.evaluate(readFn, { label: "press", shadow }));
+        }
+        await sleep(450);
+        reads.push(await page.evaluate(readFn, { label: "settled", shadow }));
+        out.keys = { key, reads, errors };
+    } finally {
+        await context.close();
+    }
+    return out;
+}
+
+// Three Dialogs, each opened from the one below, then three Escapes.
+async function stack3(browser) {
+    const { context, page, errors } = await open(browser, DESKTOP, "stack3");
+    try {
+        for (const t of ["l1", "l2", "l3"]) {
+            await page.click(`[data-t="${t}-trigger"]`);
+            await sleep(1000);
+        }
+        const opened = await page.evaluate(() => ({
+            plates: ["l1", "l2", "l3"].map((t) => zOf(bodyChild($t(t)))),
+            scrims: [...document.querySelectorAll("body > *")].filter((el) => (el.className || "").toString().includes("bg-overlay-scrim")).map((el) => zOf(el)),
+            root: document.documentElement.style.overflow || getComputedStyle(document.documentElement).overflowY,
+        }));
+        const peels = [];
+        for (const [t, below, opener] of [
+            ["l3", "l2", "l3-trigger"],
+            ["l2", "l1", "l2-trigger"],
+            ["l1", null, "l1-trigger"],
+        ]) {
+            await page.keyboard.press("Escape");
+            await sleep(120);
+            const where = ({ below, opener }) => ({
+                focus: desc(document.activeElement),
+                onOpener: document.activeElement === $t(opener),
+                inBelow: below ? !!$t(below)?.contains(document.activeElement) : document.activeElement !== document.body,
+            });
+            const during = await page.evaluate(where, { below, opener });
+            await page.waitForFunction((t) => !document.querySelector(`[data-t="${t}"]`), t, { timeout: 8000 }).catch(() => {});
+            await sleep(300);
+            const after = await page.evaluate(
+                ({ below, opener }) => ({
+                    open: ["l1", "l2", "l3"].filter((x) => {
+                        const el = $t(x);
+                        return !!el && shown(el) && el.getAttribute("data-state") === "open";
+                    }),
+                    belowZ: below ? zOf(bodyChild($t(below))) : null,
+                    root: document.documentElement.style.overflow || getComputedStyle(document.documentElement).overflowY,
+                    focus: desc(document.activeElement),
+                    onOpener: document.activeElement === $t(opener),
+                    inBelow: below ? !!$t(below)?.contains(document.activeElement) : document.activeElement !== document.body,
+                }),
+                { below, opener },
+            );
+            peels.push({ layer: t, during, after });
+        }
+        return { opened, peels, errors };
+    } finally {
+        await context.close();
+    }
+}
+
+// A popover opened from the enlarged figure, then two Escapes.
+async function popExpand(browser) {
+    const { context, page, errors } = await open(browser, DESKTOP, "pop-expand");
+    try {
+        await page.click('[data-mode="expand"]');
+        await sleep(1000);
+        await page.click('[data-t="pop-trigger"]');
+        await sleep(700);
+        const read = () =>
+            page.evaluate(() => {
+                const pop = $('[data-slot="popover-content"]');
+                return {
+                    popover: !!pop && shown(pop),
+                    figure: $t("lower")?.getAttribute("data-state"),
+                    focus: desc(document.activeElement),
+                    onTrigger: document.activeElement === $t("pop-trigger"),
+                };
+            });
+        const opened = await read();
+        await page.keyboard.press("Escape");
+        await sleep(1200);
+        const first = await read();
+        await page.keyboard.press("Escape");
+        await sleep(1200);
+        const second = await read();
+        return { opened, first, second, errors };
+    } finally {
+        await context.close();
+    }
+}
 
 async function selgroupKeys(browser, activation) {
     const { context, page, errors } = await open(browser, DESKTOP, "selgroup", activation === "manual" ? "&act=manual" : "");
@@ -500,6 +701,57 @@ async function selgroupKeys(browser, activation) {
     }
 }
 
+// atlas's term card at 390 with touch: tap the trigger open, tap it closed, tap it open
+// again and tap outside. Each read gives the trigger's `aria-controls`, whether its id
+// resolves, whether the panel is up, and how often the consumer's own click ran.
+async function popTouch(browser) {
+    const { context, page, errors } = await open(browser, PHONE, "pop-touch");
+    try {
+        const read = () =>
+            page.evaluate(() => {
+                const t = $t("trigger");
+                const id = t.getAttribute("aria-controls");
+                return {
+                    coarse: matchMedia("(pointer: coarse)").matches,
+                    has: t.hasAttribute("aria-controls"),
+                    value: id,
+                    target: id ? !!document.getElementById(id) : null,
+                    open: shown($('[data-slot="popover-content"]')),
+                    type: t.getAttribute("type"),
+                    nested: t.querySelector("button") !== null || t.parentElement.closest("button") !== null,
+                    taps: Number(t.dataset.taps),
+                    focus: document.activeElement === t ? "trigger" : desc(document.activeElement),
+                };
+            });
+        // A finger lands at the trigger's point, whatever stands over it there.
+        const at = await page.evaluate(() => {
+            const r = $t("trigger").getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        });
+        const tapTrigger = async () => {
+            const hit = await page.evaluate(({ x, y }) => desc(document.elementFromPoint(x, y)), at);
+            await page.touchscreen.tap(at.x, at.y);
+            return hit;
+        };
+        const closed = await read();
+        const hits = [await tapTrigger()];
+        await sleep(600);
+        const opened = await read();
+        hits.push(await tapTrigger());
+        await sleep(1200);
+        const closedAgain = await read();
+        hits.push(await tapTrigger());
+        await sleep(600);
+        const reopened = await read();
+        await page.touchscreen.tap(195, 780);
+        await sleep(1200);
+        const outside = await read();
+        return { closed, opened, closedAgain, reopened, outside, hits, errors };
+    } finally {
+        await context.close();
+    }
+}
+
 async function popoverCell(browser, cell) {
     const { context, page, errors } = await open(browser, DESKTOP, cell);
     try {
@@ -516,6 +768,15 @@ async function popoverCell(browser, cell) {
                     haspopup: t.getAttribute("aria-haspopup"),
                     nested: t.querySelector("button") !== null,
                     content: !!$('[data-slot="popover-content"]'),
+                    // Where the panel stands against its trigger: the gap under it and
+                    // the offset of its centre.
+                    place: (() => {
+                        const panel = $('[data-slot="popover-content"]');
+                        if (!panel) return null;
+                        const p = panel.getBoundingClientRect();
+                        const r = t.getBoundingClientRect();
+                        return { gap: Math.round(p.top - r.bottom), dx: Math.round(p.left + p.width / 2 - (r.left + r.width / 2)) };
+                    })(),
                 };
             });
         const closed = await read();
@@ -564,14 +825,18 @@ async function printModal(browser, cell, selector) {
     }
 }
 
-async function stack(browser, cell) {
-    const { context, page, errors } = await open(browser, DESKTOP, cell);
+async function stack(browser, cell, { phone = false, keys = false } = {}) {
+    const { context, page, errors } = await open(browser, phone ? PHONE : DESKTOP, cell);
+    const press = (sel) => (phone ? page.tap(sel) : page.click(sel));
     try {
-        if (cell === "stack-expand") await page.click('[data-mode="expand"]');
-        else await page.click('[data-t="lower-trigger"]');
+        if (cell === "stack-expand") await press('[data-mode="expand"]');
+        else await press('[data-t="lower-trigger"]');
         await sleep(1000);
         const lowerOnly = await page.evaluate(() => ({ root: document.documentElement.style.overflow || getComputedStyle(document.documentElement).overflowY }));
-        await page.click('[data-t="top-trigger"]');
+        if (keys) {
+            await page.evaluate(() => $t("top-trigger").focus());
+            await page.keyboard.press("Enter");
+        } else await press('[data-t="top-trigger"]');
         await sleep(1000);
         const both = await page.evaluate(() => {
             const lower = $t("lower");
@@ -596,6 +861,17 @@ async function stack(browser, cell) {
                 })(),
                 root: document.documentElement.style.overflow || getComputedStyle(document.documentElement).overflowY,
                 focus: top.contains(document.activeElement) ? "in top" : desc(document.activeElement),
+                halos: [...document.querySelectorAll('[data-slot="glass-graded-halo"]')].map((el) => ({ z: getComputedStyle(el).zIndex, under: zOf(bodyChild(el)) })),
+            };
+        });
+        // Every focus call from the Escape on, to say where focus goes during the exit.
+        await page.evaluate(() => {
+            window.__flog = [];
+            const own = HTMLElement.prototype.focus;
+            const t0 = performance.now();
+            HTMLElement.prototype.focus = function (opts) {
+                window.__flog.push(`${Math.round(performance.now() - t0)} ms ${desc(this)}${opts?.preventScroll ? " (preventScroll)" : ""}`);
+                return own.call(this, opts);
             };
         });
         await page.keyboard.press("Escape");
@@ -621,6 +897,7 @@ async function stack(browser, cell) {
                 root: document.documentElement.style.overflow || getComputedStyle(document.documentElement).overflowY,
                 focusInLower: !!lower && lower.contains(document.activeElement),
                 focus: desc(document.activeElement),
+                focusCalls: window.__flog,
             };
         }, cell);
         return { lowerOnly, both, duringExit, afterEsc, errors };
@@ -678,11 +955,14 @@ const result = { engine: ENGINE_NAME, dist: DIST, cells: {} };
 let browser;
 try {
     // Chromium shows its classic scrollbars, so the gutter reading has a bar to keep.
-    browser = await ENGINE.launch(ENGINE_NAME === "chromium" ? { headless: true, ignoreDefaultArgs: ["--hide-scrollbars"] } : { headless: true });
+    const launch = () => ENGINE.launch(ENGINE_NAME === "chromium" ? { headless: true, ignoreDefaultArgs: ["--hide-scrollbars"] } : { headless: true });
+    browser = await launch();
     result.version = browser.version();
     for (const [name, run] of Object.entries(CELLS)) {
         if (PICK && !PICK.has(name)) continue;
         try {
+            // A cell that brought the browser down does not take the cells after it.
+            if (!browser.isConnected()) browser = await launch();
             result.cells[name] = await run(browser);
         } catch (e) {
             result.cells[name] = { failed: String(e).slice(0, 400) };

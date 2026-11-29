@@ -344,3 +344,381 @@ I have deleted `trees/r2c-base`, `r2c-cure`, `r2c-comb`, `r2c-h` and `r2c-out`, 
 - `trees/crit-base`, `crit-cure`, `critic` and `out`, from 2026-11-24;
 - `trees/sci3-*` and `sci3-build.sh`, from 2026-11-27, 21:19 to 21:53: a critic's probe of this
   item that wrote two Chromium readings and stopped.
+
+---
+
+# Critique (sci seat), round 3, 2026-11-28
+
+Model: claude-opus-5-5. Read in full: round 3's `ROOT.md`, `NOTE-atlas.md`, `cure.patch` and `record/`
+(the verdict tables, the six JSON readings, the run logs, `unit-tests.txt`), `tools/witness.mjs`,
+`tools/judge.mjs`, `tools/harness/`, the two critiques above, and the O-429 section and round-3
+line of `driver/glass-11.1.1-scope.md`.
+
+**Verdict: holds after fixes.** One blocking item: the reveal never takes `body` as the scroller, so on
+a page that scrolls on `body` the arrow keys move focus, and choose items, out of view. That is round
+2's B1 failure in a layout round 3 did not read. Five notes. One of them corrects the note to atlas:
+GL-8 does reach atlas's popovers, on a phone.
+
+## How it was read
+
+- `release/11.1.1` is at `82d8691c8`. Its `src`, `tests` and `package.json` equal `48ab5d94e`. I made
+  three plain trees from `git archive` (without `docs/`), with `node_modules` a symlink: 11.1.1, 11.1.1
+  with round 2's patch (the `cure.patch` at `HEAD`, which still holds `revealInRun`), and 11.1.1 with
+  this `cure.patch`. The patch applies with `patch -p1`, with no offset or fuzz, and with
+  `git apply --cached --check` against a temporary index of `release/11.1.1`: 17 files, +370 −38.
+  `vue-tsc --noEmit -p tsconfig.src.json` passes on the cured tree.
+- I built the builder's page against each tree, and a page of my own cells against 11.1.1 and the
+  cure. I read them with the builder's `witness.mjs` and with my own probe. Every build and run went
+  through the guard, the WebKit runs under `--exclusive webkit`, with one browser per run and a new
+  context per cell, each closed in `finally`. No run was refused. My last WebKit run (the touch cell
+  in N1 and the combined tree in N4) waited 33 minutes for the WebKit lock behind other seats' runs,
+  with three older waiters ahead of it. I stopped it before it started, so those two reads are
+  Chromium only.
+
+## The builder's witness, read again
+
+- **Chromium 149.0.7827.55:** all 31 cells reproduce `record/verdicts-chromium.md`, reading for
+  reading, and the three-tree table reproduces `record/verdicts-r2-chromium.md` line for line.
+- **Playwright WebKit 26.5:** all 31 cells reproduce `record/verdicts-webkit.md` and
+  `record/verdicts-r2-webkit.md` the same way. No cell brought the browser down (the WebKit pick arms
+  are the element's own click, as the record says).
+- So B1's witness holds as stated. `wrap-pane`, `wrap-page`, `vstrip` and `shadow-pane` are GREEN on
+  11.1.1, RED on round 2 and GREEN on round 3 in both engines. `selgroup` and `hrun-pane` are RED on
+  11.1.1 and GREEN on rounds 2 and 3. `pop-expand` is RED, RED and GREEN in both engines. The WebKit
+  focus reads that answer round 2's N2 (the lower plate after a pointer open, the top's trigger after
+  a keyboard open) are the ones I read.
+- **The unit suite** (`vitest run --maxWorkers=2`), on 11.1.1 and on the cure: 2494 tests on each,
+  2439 passed, 41 failed and 14 skipped on each. The same tests fail on both, the same three files
+  fail to load, and no test exists on one tree only. That is `record/unit-tests.txt`. The two changed
+  tests pass on the cure.
+
+## Blocking
+
+**B1. GL-18: on a page that scrolls on `body`, the arrow keys move focus, and choose items, out of
+view.** Cell `body-scroll`: the `wrap-page` group (30 items, 320 px wide, its first line just above
+the fold) on a page whose root holds its overflow and whose body scrolls (`html { overflow: hidden;
+height: 100% }`, `body { overflow: auto; height: 100% }`). Keys only, ArrowRight 29 times from `o0`,
+read after every press:
+
+| | 11.1.1 | Round 3 |
+|---|---|---|
+| Chromium | the body follows (0, 22, then 446); all 29 focused items in full view | the body stays at 0; `o12` to `o29` (18 items) focused and chosen wholly out of view, and 6 in part |
+| WebKit | the body follows a line at a time (22, 66, 110, 154, 198); all 29 in full view | the same as Chromium: 18 wholly out of view, 6 in part |
+
+The cause is the walk in `revealInScroller` (`tabs/composables/useTabRovingFocus.ts:25` on the cured
+tree), which stops at `doc.body` without testing it. When the root's overflow is visible, the body's
+overflow passes to the viewport, and skipping the body is right. When the root's overflow is not
+visible, as here, the body keeps its own overflow and is the page's scroller. The helper then takes
+`doc.scrollingElement` (the root), reads its overflow as `hidden` (a held page), and moves nothing.
+
+ROOT's GL-18 says "The container is the item's nearest ancestor that scrolls on either axis … When
+no ancestor scrolls, the container is the page's scrolling element", and the ruling defines the
+container the same way. Here the body is an ancestor that scrolls on the block axis, with overflow
+`auto` and a scroll height larger than its client height. The note tells atlas the control "brings
+it into view in the nearest scroller that holds it … or else the pane or the page the control sits
+in".
+
+No consumer I read uses this layout. atlas sets `overflow-x: clip` on `html` and `body`
+(`design/foundations/base.css`, at the live line), and value.js's and keyframes's embed roots,
+fourier's root and daraksha's root set no body scroller. I did not read Home Assistant's frontend.
+glass is published, though, and this is the harm B1 named, kept in a layout the ruling covers, where
+11.1.1 kept every item in view.
+
+Cure: in the walk, test the body as any other element when the root's computed overflow is not
+`visible` on both axes, and skip it otherwise. For atlas (`overflow-x: clip`) the body is then
+tested and passed over, since `clip` does not make it a scroller. Under glass's root lock the body is
+not taller than its content, so it is passed over as well. Witness: `body-scroll`, GREEN on 11.1.1,
+RED on round 3 and GREEN on the next round in both engines, with round 3's cells unchanged.
+
+## Notes (not blocking)
+
+**N1. The note to atlas is wrong about its popovers on a phone.** `popover/Popover.vue:85` turns the
+hover root off under `(pointer: coarse)`. So atlas's three `trigger="hover"` popovers (`Term.vue:103`,
+`FigureNote.vue:55`, `EasterEgg.vue:100`, each an `as-child` trigger over its own element) take the
+click arm on a phone, and that is the arm GL-8 changes. The note says "None of your current popovers
+changes with this: the hover ones never wrote `aria-controls`", and both earlier critics said the
+same. I read a cell shaped like atlas's term at 390 with touch (a controlled `:open`, an `as-child`
+button with its own click handler), in Chromium (`(pointer: coarse)` matches there):
+
+- On 11.1.1 the trigger carries `aria-controls=""` before the first tap, and after a close it names
+  the gone panel (it resolves to nothing).
+- On the cure it carries none before the tap and the panel's id while open (it resolves), and none
+  after a second tap or a tap outside.
+- In both trees a tap opens and a second tap closes. atlas's own click runs once per tap, the button
+  is `type="button"` and not nested, and focus stays on it.
+
+The change works on atlas's cards. The note should say it reaches them on a phone, as GL-8's own fix,
+and could ask atlas to tap one term card open and closed.
+
+**N2. Where the ruling leaves focus off the screen.** Each of these reads the same in both engines,
+and each follows the ruling, not a fault in the build:
+
+- `selgroup` itself. The strip's run sits below the page's fold, and only 18 px of it shows in the
+  outer scroller, which runs past the viewport. On the cure all eight focused items (Option 1 to
+  Option 8) are wholly hidden from the reader. On 11.1.1 all eight were in full view (page 470 in
+  Chromium, 87 in WebKit). The scope's round-3 line says "so keyboard focus never leaves the screen",
+  and the ruling keeps `selgroup` green. The witness's own cell is where they part. The note's "even
+  when the strip sits partly out of view in a scroller around it" holds, but the strip can be wholly
+  out of view, and then so is the item.
+- `xover-page`: the `wrap-page` group inside a box that scrolls only sideways (`overflow-x: auto`,
+  content 1 px wider), below the page's fold. The box is the nearest scroller, it cannot move on the
+  block axis, and nothing past it moves: 18 items are wholly hidden. On 11.1.1 the page followed.
+- `hidden-box`: the group in a 60 px box with `overflow: hidden`. The browser's reveal scrolled that
+  box on 11.1.1. The ruling's "auto, scroll or overlay" leaves it out, so 18 items are wholly hidden.
+
+None of atlas's strips stands in such a layout. Its SegmentedTabs have no run of their own, and its
+ToggleGroups wrap in the drawer's body or in the page. This is for the owner to know.
+
+**N3. "A pointer choice never scrolls."** The scope's round-3 line says so. The `selgroup` pick arm
+reads run 0 → 444 on the cure, since a pick on an item that is partly hidden scrolls its run. ROOT
+and the note say it correctly ("an item already in view moves nothing"). The scope's line should say
+"a pointer choice on an item in view".
+
+**N4. Phone-scroll's patches moved during this read.** Its `cure.patch` was rewritten at 15:08 (36,862
+bytes, from 19,899) and now carries `scrim.patch`'s hunks. Before then the three old patches applied
+over this cure with `patch -p1` and no message (with `git apply`, offsets only), and the tree
+typechecked. At 15:21 the current `cure.patch` and `detents.patch` apply over it (offsets only, no
+fuzz), while `scrim.patch` no longer applies on top, since the current `cure.patch` already holds it.
+That tree typechecks. I built the builder's page against it, and in Chromium all 31 cells read as
+they do on the cure alone. That is the first browser read of the combined 11.1.2 tree. WebKit did not
+read it (above). ROOT's "three patches" is now two.
+
+**N5. Two lines of the note's GL-18 paragraph.**
+
+- It names "the data aside" as a toggle group in a scrolling body. `DataAside.vue` is not mounted
+  anywhere in atlas's live line. Only its own file and `editorial/index.ts` name it. Mounted in the
+  article, it would scroll the page by the least distance, so "leave the page alone" would not hold
+  there.
+- The filter drawer's body fades its last 2.5rem while more lies below (`FilterPanel.vue:656-658`).
+  A minimap item revealed at the foot stops at the body's edge, inside the fade (read in `fade-pane`:
+  gap 0 at the edge, both engines, as WebKit's own reveal did on 11.1.1). The reveal honours
+  `scroll-padding`, so `scroll-padding-block-end: 2.5rem` on `.cp-drawer__body` would stop it above
+  the fade. The note could offer atlas that line. glass's own FadingScroll is in the same case: it
+  ramps a `--fade-scroll-width` (1rem) mask at an edge it can scroll past and sets no
+  `scroll-padding`, so a revealed tile in keyframes's catalogue (a ToggleGroup in a FadingScroll)
+  stops under the ramp, as it did on 11.1.1. A `scroll-padding` of the same width on FadingScroll
+  would clear it, now that the reveal reads it. That would be its own row.
+
+## What held, beyond the witness (both engines)
+
+- **The least distance.** ROOT says round 3's steps equal WebKit's own reveal on 11.1.1, cell for
+  cell. They do, in `wrap-pane`, `wrap-page`, `vstrip` and `shadow-pane`, in both engines.
+- **Smooth scrolling.** With `.smooth-scroll` on the root (`smooth-page`) or on the pane
+  (`smooth-pane`), the steps equal the instant steps (22, 66, 110, 154, 198 and 10, 54, 98, 142), so the
+  focus move's reveal and the select's reveal in the same keypress do not add up. The motion follows
+  the scroller's own `scroll-behavior`, as ROOT says.
+- **Right to left** (`rtl-run`, ArrowLeft 8 times in a `dir="rtl"` run): the run follows (−6, −94 … −531)
+  and the page stays at 0.
+- **Home and End** in the `wrap-pane` group: End takes the pane to its foot (142), Home back to 0.
+- **A popover whose content scrolls** (`pop-scroll`, a vertical strip of 24 rows, the content at
+  `max-height: 200px; overflow-y: auto`): the content follows a row at a time and the page stays at 0.
+  On 11.1.1 Chromium jumped by up to 116 px a step.
+- **An app shell** (`app-main`, a box at the viewport's height that scrolls): the box follows by the
+  least distance and the page stays at 0.
+- **Laws.** The reveal is instant unless the scroller opts into smooth scrolling. That is the ruling's
+  "keep the motion on glass's scroll behaviour", and 11.1.1's own focus reveal is instant too. No
+  masking fallback was added. No change adds inline overflow. The added `src` lines carry no ids, and
+  `NOTE-atlas.md` and `ROOT.md` pass the register lint.
+
+## Consumers (read only)
+
+- **atlas.** Its `origin/master` (`e46ec71`, 2026-07-16) is older than the live line, and the live line
+  (`.u-build/lv-atlas` at `da0528f`, 2026-11-24) is on no remote branch, so I read it from that commit
+  with `git show`.
+  - The minimap (`SelectionSetPane.vue:220`) wraps in the drawer's body (`FilterPanel.vue:663-673`,
+    `overflow-y: auto`), which the helper takes as the scroller.
+  - On a phone the root's `scroll-padding-block-end` (`design/tokens/space.css:225`) is honoured for
+    strips in the page.
+  - The grains group (`SourceDataBrowser.vue:418`) is in the data view's toolbar. On a desktop the
+    plate is fixed with `overflow: hidden` (`DataDialog.vue:197`), so nothing moves, and nothing has
+    to.
+  - The three SegmentedTabs (`VizOptionsBand.vue:73`, `YearScrubber.vue:213`, `PlateDial.vue:205`)
+    have no run of their own.
+  - The popovers are as in N1.
+- **Home Assistant:** not read; `shadow-pane` stands in for its cards.
+- **value.js, keyframes, fourier** use ToggleGroup or SegmentedTabs; none scrolls its page on
+  `body`. **daraksha** uses neither. **gaggle** uses neither.
+
+## Not read
+
+- WebKit for the touch cell (N1) and for the combined tree (N4): the lock wait above.
+- Home Assistant's frontend, real paper, Firefox, a device's safe area.
+- The library build (`vite build`) and the `dist/` gates; the builder's record has them.
+- A VoiceOver activation of the WebKit focus rests (N2 of round 2).
+
+## Trees
+
+I deleted my trees (`trees/r3k-base`, `r3k-r2`, `r3k-cure`, `r3k-comb`, `r3k-h`, `r3k-out`) and my
+scripts (`r3k-build.sh`, `r3k-probe.mjs`, `r3k-touch.mjs`, `r3k-sum.py`, `r3k-r2.patch`,
+`r3k-ps-cure-1508.patch`), each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Other seats' trees
+stay in place: `trees/crit-base`, `crit-cure`, `critic` and `out` (2026-11-24), and `trees/sci3-*`,
+`sci3-build.sh`, `sci3-pdf.mjs` and `sci3-probe.mjs` (2026-11-27).
+
+---
+
+# Critique (sci seat), round 4, 2026-11-28
+
+Model: claude-opus-5-5. Read in full: round 4's `ROOT.md`, `NOTE-atlas.md`, `cure.patch` and `record/`
+(the verdict tables, the JSON readings, the run logs, `unit-tests.txt`), `tools/witness.mjs`,
+`tools/judge.mjs`, `tools/harness/`, the three critiques above, the O-429 row in `audit/INBOUND.md`, and
+the GL-18 lines of `driver/glass-11.1.1-scope.md`.
+
+**Verdict: clean.** No blocking item. Round 4's body test cures round 3's B1 in both engines, and it also
+cures a common layout that round 3 missed (`html, body { height: 100%; overflow-x: hidden }`). Three
+notes. The first two correct lines in ROOT; neither changes the patch.
+
+## How it was read
+
+- `release/11.1.1` is at `82d8691c8`. Its `src`, `tests`, `package.json` and `package-lock.json` equal
+  `48ab5d94e`. I made four plain trees from `git archive`, with `node_modules` a symlink: 11.1.1; 11.1.1
+  with `cure.patch`; the cure with its body test taken out (the walk stops at `body` untested, as round 3's
+  did), which stands in for round 3, since round 3's patch is not kept; and the combined tree (`cure.patch`,
+  then phone-scroll's `cure.patch` and `detents.patch`). My archive left out every folder named `docs`,
+  so `tests/docs/` (two files) is missing from all four trees.
+- `cure.patch` applies with `patch -p1` with no offset or fuzz, and with `git apply --cached --check`
+  against a temporary index of `release/11.1.1`: 17 files, +372 −38. `vue-tsc --noEmit -p
+  tsconfig.src.json` passes on the cured tree and on the combined tree. The added `src` lines carry no ids.
+- Phone-scroll's patches are as the builder read them (`cure.patch` 38,572 bytes at 16:14). Each of the
+  three applies alone over the cure with no message. `cure.patch` and then `detents.patch` apply together
+  with no message, and `scrim.patch` then reads as already applied.
+- I built the builder's page, with six cells of my own added, against each tree, and read it with a copy
+  of the builder's `witness.mjs` that adds my cells and reads the body's scroll whenever the body is its own
+  scroll container. Every build and run went through the guard, the WebKit runs under `--exclusive
+  webkit`, with one browser per run and a new context per cell, each closed in `finally`. No run was
+  refused.
+
+## The builder's witness, read again
+
+- **Chromium 149.0.7827.55:** all 35 cells reproduce `record/verdicts-chromium.md`, reading for reading.
+  The one change in the text is mine: `xhidden-page` now also reads "body max 0". With the body-test-free
+  tree in the middle, the three-tree table reproduces `record/verdicts-r3-chromium.md` line for line:
+  `body-scroll` is RED there (18 items wholly hidden, `o12` to `o29`), and every other GL-18 cell reads as
+  on round 4. The combined tree reproduces `record/verdicts-comb-chromium.md`, `pop-touch` RED included.
+- **Playwright WebKit 26.5:** the same for all 35 cells, for the three-tree table and for the combined
+  tree, with one reading changed: on 11.1.1, `stack-expand` read focus on `body` during the top's exit,
+  where the record has it in the figure. ROOT says that reading is not steady on 11.1.1, and the cell is
+  RED on other grounds. On the cure focus is in the lower surface in both reads. The WebKit focus rests
+  under GL-12 (the lower surface's container after a pointer open, the top's trigger after a keyboard
+  open) are the ones I read.
+- Both engines read 25 cells RED on 11.1.1 and GREEN on the cure, and 10 GREEN on both, as ROOT says.
+- **The unit suite** (`vitest run --maxWorkers=2`, JSON report) on 11.1.1 and on the cure: 2488 tests
+  on each, 2435 passed, 39 failed and 14 skipped, with two files that do not load. The same tests fail on
+  both, the same files fail to load, and no test exists on one tree only. The record's 2494, 2439, 41
+  and three files hold `tests/docs/` as well (six tests: four pass, the two consumer-prose tests fail,
+  and `consumer-paths-exist.test.ts` does not load), which my trees lack. The ten files that exercise the
+  strips, the dock's layer group and the two changed tests pass on both trees, 96 of 96 on each.
+
+## My cells (GL-18, both engines)
+
+The `wrap-page` group (30 items, 320 px wide, its first line just above the fold), keys only, ArrowRight
+29 times from `o0`, read after every press, on layouts round 4 changes:
+
+| Cell | Layout | 11.1.1 | No body test | Round 4 |
+|---|---|---|---|---|
+| `k-hb100` | `html, body { height: 100%; overflow-x: hidden }`: the body is the page's scroller | GREEN: the body follows (Chromium 22, then 446; WebKit 22 to 198) | RED: the body stays at 0; `o12` to `o29` wholly hidden | GREEN: the body follows a line at a time to 198; all 29 in full view |
+| `k-ysxh` | `html { overflow-y: scroll }`, `body { overflow-x: hidden; position: relative }`, and a box that hangs 60 px below the body's end | GREEN: the page follows | GREEN: the page follows a line at a time to 198 | RED: nothing moves; `o12` to `o29` wholly hidden, 6 in part |
+| `k-ysxh-nodeco` | the same without the hanging box | GREEN | GREEN | GREEN: the page follows to 198 |
+| `k-ys` | `html { overflow-y: scroll }` | GREEN | GREEN | GREEN |
+| `k-body-smooth` | `body-scroll` with `scroll-behavior: smooth` on the body | GREEN (WebKit steps 22, 423, 431) | RED | GREEN: the steps equal the instant ones (22 to 198), so the focus move's reveal and the select's do not add up on the body |
+| `k-body-pane` | `body-scroll` with the `wrap-pane` pane in view at its top | GREEN | GREEN | GREEN: only the pane moves (to 142); the body stays at 0 |
+
+Each verdict is the same in both engines. The pointer arms (`o1` in `k-hb100` and `k-ys`, `o3` in
+`k-body-pane`) move nothing on any tree. The combined tree reads as round 4 in every one of these cells.
+
+## Notes (not blocking)
+
+**N1. A body that hides sideways and has any scroll range stops the reveal.** ROOT's GL-18 says: "A root
+and body that hide sideways make the body a scroll container (its `overflow-y` computes `auto`), but one
+as tall as its content, so the walk passes it as well; so does glass's root lock, under which the body is
+not taller than its content." Being as tall as its content does not keep a body from scrolling. A
+positioned box that hangs past the body's end, such as an absolutely placed ornament, gives the body scroll
+range. When the root's overflow is not `visible`, round 4 then takes the body as the nearest scroller. The
+body's scrollport is as tall as the page, so every item is already inside it and nothing past it moves
+(`k-ysxh` above, read with `overflow-y: scroll` on the root; the walk is the same for any root whose
+overflow is not `visible`, `xhidden-page`'s included). 11.1.1 and round 3's walk scrolled the page there.
+Fractional heights do not cause it: in a plain page whose root and body hide sideways, or whose root
+scrolls and whose body hides sideways, the body read no range in any of 72 layouts with fractional content
+and padding, at scales 1 and 2, in Chromium and in WebKit.
+
+This follows the ruling's letter. The body is an ancestor whose overflow is `auto` and whose scroll height
+is larger than its client height, so it is the nearest scroll container, and nothing past it moves. It is
+round 3's N2 class: the nearest scroller holds the item while the item stays off the screen. No consumer I
+read has this layout. atlas's root and body clip, so its body never becomes a scroll container, even under
+glass's root lock. daraksha clips its body, and its root shows its overflow, so the walk ends at the body
+as on round 3. keyframes's demo hides both, so its body is not taken (`hidden` is not one of the ruling's
+values) and the page does not move, as on round 3. value.js, fourier and gaggle set no overflow on either.
+Under glass's root lock nothing should move in the page anyway.
+
+ROOT's sentence should name its condition: the walk passes the body when the body has no scroll range.
+If the owner wants this case to scroll the page, one narrow form is to take the body only when its
+scrollport is no taller or wider than the root's. That keeps `body-scroll` and `k-hb100`, where the body is
+the page's scroller, and passes `k-ysxh`'s body, which is as tall as the page. It is an exception to the
+ruling for the body alone, so it is the orchestrator's call.
+
+**N2. ROOT's reason the combined tree's lost click is harmless to atlas is wrong; the outcome holds for
+another reason** (read in code, not in a browser). ROOT §5 says "the term card's trigger has no click of its
+own in its card branch" and leaves the figure note unread. Both have one. The card branch's trigger binds
+`triggerProps` (`Term.vue:118` at the live line), whose `onClick` runs `press`
+(`useNoteTrigger.ts:81`, `:55`), and `press` pins the card or unpins and closes it. The figure note's
+slotted trigger binds the same props (`ChartLegend.vue:339`, `:393`, `:454`). On the combined tree, the tap
+that closes an open card lands on phone-scroll's layer, so `press` does not run. The card still closes the
+way it did. atlas's dismiss arbiter listens to `pointerdown` in the capture phase on the document
+(`dismiss-arbiter.ts:99`), and its claim for an open, pinned card dismisses on a press outside
+(`useNoteTrigger.ts:103-116`, `outsidePointer: pinned`). A tap opens a card pinned on a phone. The layer is
+a sibling of the plate in the portal, outside both the card and the trigger, so the arbiter closes the card
+after its gesture window and unpins it, the state `press` would have left, unless another claim guards the
+press. If reka's own close arrives first, the card's `onOpen` refuses it while the card is pinned
+(`useNoteTrigger.ts:51`), and the arbiter's close follows. The note's fifth ask is the right check. ROOT's
+paragraph should give this reason in place of "no behaviour rides that click".
+
+**N3. The note's tap outside was read in Chromium only.** The note says "a second tap or a tap outside
+closes it and drops the name." In WebKit a tap outside left the card open on 11.1.1 and on the cure,
+which ROOT puts down to Playwright's WebKit touch. On a phone atlas's own arbiter closes a pinned card on
+any press outside (N2), so atlas will not see the difference, but the sentence claims more than WebKit
+read. Two words ("in Chromium") would cover it.
+
+## What held, beyond the witness
+
+- **The walk's other stops are round 3's.** Where the root's overflow is `visible`, the loop's end and the
+  page's overflow source are the same as round 3's (the body, and the body's computed overflow), and
+  `k-ys`, `clip-page`, `xhidden-page` and `k-ysxh-nodeco` read the page following by the least distance.
+- **The focus move's callers.** Only the roving machine's keydown paths call `focusOption`; a Tab into the
+  strip is the browser's own focus move, as ROOT says.
+- **Laws.** The reveal is a `scrollBy` with no `behavior`, so it follows the scroller's own
+  `scroll-behavior`, the body's included (`k-body-smooth`). No masking fallback is added. No change adds
+  inline overflow, and no GL-18 cell read a sideways move of the page or of a pane on any tree, in either
+  engine. The cure sits at the walk's stop, where round 3's B1 began.
+- **Records and lint.** `NOTE-atlas.md` and `ROOT.md` pass the register lint. The note is signed in
+  Mike's voice and names no internal ids.
+
+## Consumers (read only)
+
+- **atlas** (`.u-build/lv-atlas` at `da0528f`, glass 10.1.2; its `origin/master`, `bbcbd503` of
+  2026-09-23, is older than the live line): `html, body { overflow-x: clip }`
+  (`design/foundations/base.css:37`). The root's overflow is not `visible`, so round 4 tests the body, and
+  `clip` keeps it from being a scroll container. The walk reaches the page, as on round 3, and under
+  glass's root lock (inline `overflow: hidden` on the root) the body is still passed. The popovers are as
+  in N2.
+- **daraksha** (`c2d0bb8`): `body { overflow-x: clip }` (`src/styles.css:298`) under a root that shows its
+  overflow. The walk ends at the body, as on round 3.
+- **keyframes** (`2a11fb1f`): the demo's `html, body { overflow: hidden }` at `100dvh`
+  (`demo/styles/style.css:311`). The body is tested and passed, and the page does not move. Its catalogue
+  scrolls inside its own FadingScroll, as round 3's critic read.
+- **value.js** (`561137225`), **fourier** (`89337ad`), **gaggle** (`648b2b0`): no overflow on the root or
+  the body outside bench sheets.
+- **Home Assistant:** not read in a browser; `shadow-pane` stands in for its cards.
+
+## Not read
+
+- Round 3's own patch, which is not kept. The body-test-free tree stands in for it in the GL-18 cells.
+- `tests/docs/`, which my archive left out (see above).
+- A VoiceOver activation, real paper, a device's safe area, Firefox, and Home Assistant's frontend.
+- The library build and the `dist/` gates; the builder's record has them.
+
+## Trees
+
+I deleted my trees and scripts (`trees/c4-base`, `c4-cure`, `c4-nob`, `c4-comb`, `c4-h`, `c4-out`,
+`c4-build.sh`, `c4-witness.mjs`, `c4-sum.mjs`, `c4-units.py`, `c4-frac.mjs`), each logged in
+`~/.dev-logs/disk-reclaim/DELETED.tsv`. Other seats' trees stay in place: `trees/crit-base`, `crit-cure`,
+`critic` and `out` (2026-11-24), and `trees/sci3-*`, `sci3-build.sh`, `sci3-pdf.mjs` and `sci3-probe.mjs`
+(2026-11-27).

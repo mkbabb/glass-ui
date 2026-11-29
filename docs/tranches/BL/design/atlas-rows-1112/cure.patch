@@ -249,7 +249,7 @@ index 25d12ddac..99606cc32 100644
             than as a utility, so it holds at `motion="off"` when no spring style is written
             at all — and so the entrance's `scale:` can never compose one matrix with it and
 diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
-index 6daced478..4cc9c4cc4 100644
+index 6daced478..cdb702e66 100644
 --- a/src/components/expandable-container/ExpandableContainer.vue
 +++ b/src/components/expandable-container/ExpandableContainer.vue
 @@ -15,6 +15,7 @@
@@ -268,29 +268,38 @@ index 6daced478..4cc9c4cc4 100644
  
  defineOptions({ inheritAttrs: false });
  
-@@ -189,6 +191,21 @@ function onScopeMountAutoFocus(event: Event) {
+@@ -189,6 +191,30 @@ function onScopeMountAutoFocus(event: Event) {
   */
  const placed = ref(open.value);
  let leave = 0;
 +/* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
 +   opened from inside it stands above it, and its Escape yields to any surface above it:
-+   a modal layer that covers it, or a surface the key was pressed in that it does not
-+   contain (a Dialog, a popover, a menu opened from it). */
++   a modal layer that covers it, an open layer that opened after it (a popover, a menu or
++   a list opened from it, which takes the key even while focus stays on its trigger in
++   the figure), or a surface the key was pressed in that it does not contain. The figure
++   is placed at the end of `body`, so a layer that follows it there opened after it. */
 +const layer = useModalLayer(() => placed.value);
 +
 +function onEscape(event: KeyboardEvent) {
++    const container = getContainer();
 +    const target = event.target;
 +    const elsewhere =
-+        target instanceof Node &&
-+        target !== document.body &&
-+        !getContainer()?.contains(target);
-+    if (layer.covered.value || elsewhere) return;
++        target instanceof Node && target !== document.body && !container?.contains(target);
++    const layerAbove =
++        !!container &&
++        [...document.querySelectorAll("[data-dismissable-layer]")].some(
++            (el) =>
++                el.getAttribute("data-state") !== "closed" &&
++                !container.contains(el) &&
++                !!(container.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
++        );
++    if (layer.covered.value || elsewhere || layerAbove) return;
 +    collapse();
 +}
  
  function overlayTransitions(): Animation[] {
      const root = getContainer();
-@@ -225,7 +242,7 @@ watch(
+@@ -225,7 +251,7 @@ watch(
                  typeof document !== "undefined" ? document.activeElement : null;
              if (!getContainer()?.contains(active))
                  restoreTarget = active instanceof HTMLElement ? active : null;
@@ -497,56 +506,104 @@ index 24f38599b..2448f265d 100644
      :where([data-slot="sheet-content"][data-detents][data-side="top"]) {
          translate: 0 calc(-1 * var(--_sheet-below-floor));
 diff --git a/src/components/tabs/composables/useTabRovingFocus.ts b/src/components/tabs/composables/useTabRovingFocus.ts
-index 3dae4ced2..e00176568 100644
+index 3dae4ced2..ec15d3a1d 100644
 --- a/src/components/tabs/composables/useTabRovingFocus.ts
 +++ b/src/components/tabs/composables/useTabRovingFocus.ts
-@@ -2,6 +2,38 @@ import { computed, ref, watch } from "vue";
+@@ -2,6 +2,86 @@ import { computed, ref, watch } from "vue";
  import type { ComputedRef, Ref } from "vue";
  import type { SelectionValue } from "../../_shared/selection";
  
++const SCROLLS = new Set(["auto", "scroll", "overlay"]);
++
 +/**
-+ * Scroll the strip's own run, and nothing else, so `item` is in view along the strip's
-+ * axis. The run is the item's nearest ancestor that scrolls on that axis; the page's own
-+ * scroller is never it, and no scroller outside the run moves. `scrollIntoView` would
-+ * scroll every scrolling ancestor on both axes, the page included. The run's
-+ * `scroll-padding` is kept, as `scrollIntoView` keeps it.
++ * Scroll `item` into view in its nearest scroll container, and nothing past it. That is
++ * the nearest ancestor that scrolls on either axis (its overflow there is `auto`,
++ * `scroll` or `overlay`, and its content is larger than its box), or the page's scroller
++ * when none does. A strip with a run of its own scrolls that run; a strip that wraps, or
++ * runs on in a pane or the page, scrolls the pane or the page. The walk crosses shadow
++ * roots, and it ends at a fixed surface, since no scroller past one moves it. Each axis
++ * the container scrolls on moves by the least distance that shows the whole item inside
++ * the container's `scroll-padding`, and only if part of the item is hidden, so an item
++ * already in view moves nothing. `scrollIntoView` would scroll every scroller around the
++ * item, the page included.
 + */
-+export function revealInRun(item: HTMLElement, vertical: boolean): void {
-+    const page = item.ownerDocument.scrollingElement;
++export function revealInScroller(item: HTMLElement): void {
++    const doc = item.ownerDocument;
++    const page = doc.scrollingElement ?? doc.documentElement;
++    // The body's overflow passes to the page when the root's is visible on both axes, so
++    // the body is then the page and the walk ends there. Otherwise the body keeps its own
++    // overflow and is tested as any element: a page may scroll on the body.
++    const root = getComputedStyle(doc.documentElement);
++    const bodyIsPage = root.overflowX === "visible" && root.overflowY === "visible";
++    let box: Element = page;
 +    for (
-+        let run = item.parentElement;
-+        run && run !== page && run !== item.ownerDocument.body;
-+        run = run.parentElement
++        let el = layoutParent(item);
++        el && el !== page && !(el === doc.body && bodyIsPage);
++        el = layoutParent(el)
 +    ) {
-+        const style = getComputedStyle(run);
-+        const overflow = vertical ? style.overflowY : style.overflowX;
-+        if (overflow !== "auto" && overflow !== "scroll") continue;
-+        const port = run.getBoundingClientRect();
-+        const box = item.getBoundingClientRect();
-+        const pad = (value: string) => parseFloat(value) || 0;
-+        const start = vertical
-+            ? box.top - (port.top + run.clientTop) - pad(style.scrollPaddingTop)
-+            : box.left - (port.left + run.clientLeft) - pad(style.scrollPaddingLeft);
-+        const end = vertical
-+            ? box.bottom - (port.top + run.clientTop + run.clientHeight) + pad(style.scrollPaddingBottom)
-+            : box.right - (port.left + run.clientLeft + run.clientWidth) + pad(style.scrollPaddingRight);
-+        const delta = start < 0 ? start : end > 0 ? Math.min(end, start) : 0;
-+        if (delta !== 0) run.scrollBy(vertical ? { top: delta } : { left: delta });
-+        return;
++        const { overflowX, overflowY, position } = getComputedStyle(el);
++        if (
++            (SCROLLS.has(overflowX) && el.scrollWidth > el.clientWidth) ||
++            (SCROLLS.has(overflowY) && el.scrollHeight > el.clientHeight)
++        ) {
++            box = el;
++            break;
++        }
++        if (position === "fixed") return;
 +    }
++    const style = getComputedStyle(box);
++    // The page takes its overflow from the root, or from the body when the root's is
++    // visible; a held axis (glass's scroll lock, a site's `overflow-x: hidden`) stays.
++    const view = box !== page ? style : bodyIsPage ? getComputedStyle(doc.body) : root;
++    const moves = (overflow: string) =>
++        box === page ? overflow !== "hidden" && overflow !== "clip" : SCROLLS.has(overflow);
++    const frame = box === page ? null : box.getBoundingClientRect();
++    const x0 = frame ? frame.left + box.clientLeft : 0;
++    const y0 = frame ? frame.top + box.clientTop : 0;
++    const w = box.clientWidth;
++    const h = box.clientHeight;
++    const pad = (value: string, size: number) =>
++        value.endsWith("%") ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
++    const rect = item.getBoundingClientRect();
++    const left = moves(view.overflowX)
++        ? nearest(
++              rect.left - x0 - pad(style.scrollPaddingLeft, w),
++              rect.right - x0 - w + pad(style.scrollPaddingRight, w),
++          )
++        : 0;
++    const top = moves(view.overflowY)
++        ? nearest(
++              rect.top - y0 - pad(style.scrollPaddingTop, h),
++              rect.bottom - y0 - h + pad(style.scrollPaddingBottom, h),
++          )
++        : 0;
++    if (left !== 0 || top !== 0) box.scrollBy({ left, top });
++}
++
++/** The box an element is laid out in: its slot, its parent, or its shadow root's host. */
++function layoutParent(el: Element): Element | null {
++    return el.assignedSlot ?? el.parentElement ?? (el.getRootNode() as ShadowRoot).host ?? null;
++}
++
++/** The least move along one axis that shows a box standing `start` past the port's
++ *  start edge (below 0 when hidden there) and `end` past its end edge (above 0 when
++ *  hidden there): none when the box is in view, or when it covers the whole port. */
++function nearest(start: number, end: number): number {
++    if (start < 0 === end > 0) return 0;
++    return start < 0 ? Math.max(start, end) : Math.min(start, end);
 +}
 +
  /**
   * The minimal roving option shape reads only `value` + `disabled`, decoupling it
   * from `SegmentedTabOption` so the shared
-@@ -118,11 +150,19 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
+@@ -118,11 +198,19 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
          return idx === tabstopIndex.value ? 0 : -1;
      }
  
 +    // The browser's own reveal of a focused element scrolls every scroller around it,
 +    // the page included, so the focus move scrolls nothing and the item is revealed in
-+    // its own run. Manual activation moves focus without a select, so the reveal
-+    // belongs here as well as to the select.
++    // its nearest scroll container. Manual activation moves focus without a select, so
++    // the reveal belongs here as well as to the select.
      function focusOption(idx: number) {
          const option = stripOptions.value[idx];
          if (!option || option.disabled) return;
@@ -555,20 +612,20 @@ index 3dae4ced2..e00176568 100644
 +        const button = buttonRefs.value[idx];
 +        if (button) {
 +            button.focus({ preventScroll: true });
-+            revealInRun(button, isVertical.value);
++            revealInScroller(button);
 +        }
          if (activation.value === "automatic") select(option.value, idx);
      }
  
 diff --git a/src/composables/motion/morph/useSelectionGroup.ts b/src/composables/motion/morph/useSelectionGroup.ts
-index a974e53d7..1b2626279 100644
+index a974e53d7..79640130d 100644
 --- a/src/composables/motion/morph/useSelectionGroup.ts
 +++ b/src/composables/motion/morph/useSelectionGroup.ts
 @@ -11,6 +11,7 @@ import type { SelectionValue } from "../../../components/_shared/selection";
  // `useTabRovingFocus` imports `vue` only (engine-FREE + vueuse-FREE), so pulling it
  // into the `/motion-core`-eligible engine keeps the keyframes/vueuse fence.
  import {
-+    revealInRun,
++    revealInScroller,
      useTabRovingFocus,
      type TabActivation,
  } from "../../../components/tabs/composables/useTabRovingFocus";
@@ -579,9 +636,9 @@ index a974e53d7..1b2626279 100644
 - *   • the RECENTER CALL — `el.scrollIntoView({inline:'nearest', block:'nearest'})`
 - *     on every select, so a selection past the fold pulls itself into view.
 + *   • the RECENTER CALL — on every select, and on every focus move of the roving
-+ *     machine, the strip's own run scrolls the item into view (`revealInRun`), so a
-+ *     selection past the fold pulls itself into view and no outer scroller or the
-+ *     page moves.
++ *     machine, the item's nearest scroll container scrolls it into view
++ *     (`revealInScroller`): the strip's own run when it has one, or else the pane or
++ *     the page it sits in. No scroller past that container moves.
   *
   * ROLE-PER-MODE rides the engine (the WAI-ARIA contract):
   *   • `radiogroup` — a single-select CHOOSER: `role="radio"` + `aria-checked`;
@@ -590,11 +647,11 @@ index a974e53d7..1b2626279 100644
      /**
       * Commit a selection at `idx` — writes the model (toggle in `multiple`),
 -     * and recenters the item via `scrollIntoView`.
-+     * and recenters the item in its own run.
++     * and recenters the item in its nearest scroll container.
       */
      select: (value: V, idx: number) => void;
      /** The roving tabindex for option `idx` (`0` for the tabstop, `-1` else). */
-@@ -195,12 +198,9 @@ export function useSelectionGroup<O extends SelectionOption>(
+@@ -195,12 +198,10 @@ export function useSelectionGroup<O extends SelectionOption>(
              model.value = value;
          }
  
@@ -604,9 +661,10 @@ index a974e53d7..1b2626279 100644
 -            inline: "nearest",
 -            block: "nearest",
 -        });
-+        // The recenter: a select past the fold pulls itself into view in its own run.
++        // The recenter: a select past the fold pulls itself into view in its nearest
++        // scroll container.
 +        const item = buttonRefs.value[idx];
-+        if (item) revealInRun(item, isVertical.value);
++        if (item) revealInScroller(item);
      }
  
      // ── The roving machine (composed VERBATIM) ──

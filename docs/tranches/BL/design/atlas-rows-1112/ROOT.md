@@ -5,21 +5,33 @@ atlas's rows of 2026-11-23 (INBOUND O-429) and its second note of 2026-11-24, as
 GL-13, GL-14, GL-17, GL-18, GL-5 (e) and the DataTable sort buttons. GL-16 joins the
 overflow cure and is not here.
 
-Read on `release/11.1.1`, now at `871be44bc`. Its `src` and `tests` are unchanged since
-`48ab5d94e` (`tools/BASE-SHA.txt`), where this seat began before the reboot of 2026-11-24.
+Read on `release/11.1.1` at `f4a6ccaca` (11.1.1's changelog cut, the base of 11.1.2). The
+branch has since moved to `82d8691c8` with docs only. Its `src`, `tests`, `package.json`
+and `package-lock.json` are unchanged since `48ab5d94e` (`tools/BASE-SHA.txt`), where this
+seat began.
 
-This is round 2. The critic of round 1 (`critique-sci.md`) found one blocking item, GL-18 by
-keyboard, and five notes; §2 says how each was met. Round 2 changed the roving machine's focus
-move (`tabs/composables/useTabRovingFocus.ts`) and six passages of the note, and added the
-keys arms to the `selgroup` witness. The sort button's height token was tried and put back
-(§2, N4), so that hunk is round 1's.
+This is round 4. Round 3's critic (`critique-sci.md`, its third section) found one
+blocking item, B1: the reveal's walk ended at `body` without testing it, so on a page whose
+root holds its overflow and whose body scrolls, the arrow keys moved focus, and chose
+items, out of view. Round 4 tests the body as any element unless its overflow passes to the
+page (GL-18 below). Of the critic's five notes, two changed the note to atlas: GL-8 reaches
+atlas's cards on a phone (GL-8 below), and the toggle-group paragraph drops the data aside,
+which atlas does not mount, and offers a `scroll-padding` for the drawer's fade. §2 says how
+each item was met. §3 keeps round 3's account of round 2's critic, and §4 round 2's account
+of round 1's.
 
-**`cure.patch`** is one patch: 17 files, +314 −38 (15 in `src`, two unit tests). It applies
-with `patch -p1` to a `git archive` of `release/11.1.1` with no offset and no fuzz, and that
-tree equals the cured tree the witness read, file for file. Phone-scroll's three patches
-(`audit/phone-scroll/cure.patch`, `scrim.patch`, `detents.patch`) apply over it with no
-message, and the cured tree typechecks (`vue-tsc --noEmit -p tsconfig.src.json`), alone and
-with those three patches. Nothing is committed anywhere.
+**`cure.patch`** is one patch: 17 files, +372 −38 (15 in `src`, two unit tests). It applies
+to `release/11.1.1` (at `82d8691c8`) with `git apply --cached --check` against a temporary
+index of that tree, and with `patch -p1` to a `git archive` of it with no offset and no
+fuzz; that tree equals the cured tree the witness read, file for file. The cured tree
+typechecks (`vue-tsc --noEmit -p tsconfig.src.json`). Nothing is committed anywhere.
+
+Phone-scroll's patches (`audit/phone-scroll/`), as read at 16:32: its `cure.patch` was
+rewritten at 16:14 (38,572 bytes) and now carries `scrim.patch`'s three files, so the build
+takes two of its patches, `cure.patch` and `detents.patch`. Each of the three applies alone
+over this cure with no message. `cure.patch` and then `detents.patch` apply over it together
+with no message; `scrim.patch` no longer applies on top of them, since that `cure.patch`
+already holds it. The combined tree typechecks, and the witness read it (§5).
 
 | File | Row |
 |---|---|
@@ -32,6 +44,11 @@ with those three patches. Nothing is committed anywhere.
 | `src/components/select/SelectContent.vue` | GL-17 |
 | `src/composables/motion/morph/useSelectionGroup.ts`, `src/components/tabs/composables/useTabRovingFocus.ts` | GL-18 |
 | `src/components/data-table/styles.css` | the sort buttons |
+
+Round 4 changed one of these files from round 3: `useTabRovingFocus.ts`, where the reveal's
+walk now tests the body. Round 3 changed three from round 2: `useTabRovingFocus.ts` (the
+reveal) with its caller in `useSelectionGroup.ts`, and `ExpandableContainer.vue` (the
+Escape).
 
 GL-14 and GL-5 (e) held on 11.1.1 and change nothing. Of GL-11, the gutter and the scroll
 position held. Of GL-12, the drawer's paint order, Escape and lock held; its focus did
@@ -68,6 +85,16 @@ an earlier layer or in a style attribute.
 **Witness.** `print`, `print-dialog`, `print-sheet`: 1280×800, every surface open, read on
 screen and again under `page.emulateMedia({ media: "print" })`.
 
+**On paper.** Round 2's critic read the cure as PDFs (Chromium `page.pdf`, Letter,
+background graphics off); this seat did not read paper again, and Playwright's WebKit has
+no PDF output. On 11.1.1 the dock, the popover, the tooltip and the toast print with their
+shadows; on the cure none of them print, the card prints as its rim and the buttons as
+their labels, and a Sheet prints as a flat column with its text. A three-page article with
+a modal Dialog open prints the Dialog alone on every page on 11.1.1, and none of the
+article. On the cure it prints the article, and the Dialog at its fixed place on all three
+pages, where it covers four lines of each. The note tells atlas, and offers to print an
+open plate once, in flow.
+
 ### GL-7, the toggle's name
 
 **Cause.** `dark-mode-toggle/DarkModeToggle.vue:29-30` sets a name that names the action
@@ -95,6 +122,25 @@ not mounted. The hover arm (reka's HoverCardTrigger) is unchanged.
 
 **Witness.** `popover` (glass's button) and `popover-child` (`as-child` over a glass
 Button): the attribute closed, open and closed again, and whether its id resolves.
+
+**On a phone.** glass's Popover turns the hover root off under `(pointer: coarse)`
+(`popover/Popover.vue:81-85`), so a `trigger="hover"` popover takes the click arm there,
+and this cure reaches it. atlas's term, figure-note and easter-egg cards are such popovers
+(`Term.vue`, `FigureNote.vue`, `EasterEgg.vue` at the live line), each an `as-child` trigger
+over its own button. The records of rounds 1 to 3 and the note said GL-8 reached none of
+atlas's triggers; round 3's critic read otherwise (its N1). `pop-touch` (390 × 844, touch)
+builds atlas's term card, a controlled `open` and an `as-child` button with its own click
+handler, and taps the trigger open, closed, open again, then taps outside.
+In Chromium, where `(pointer: coarse)` matches, 11.1.1's trigger carries
+`aria-controls=""` before the first tap and names the gone panel after each close; the
+cure's carries none before the tap, the panel's id while it is open (the id resolves), and
+none after a second tap or a tap outside. On both trees a tap opens the card and a second
+tap closes it, the button is `type="button"` and not nested, it holds focus while the card
+is open, and its own click runs once per tap. WebKit reads the same verdicts, with two
+differences on both trees: a tap does not focus the button, so focus stays on `body`, as
+after a pointer press there; and a tap outside leaves the card open, since reka's outside
+dismissal does not take Playwright WebKit's touch tap on the bare page, so the attribute
+still names the mounted card. Neither was read in Safari.
 
 ### GL-11, the Dialog body
 
@@ -141,11 +187,14 @@ shown (the launch drops `--hide-scrollbars`); in WebKit the page styles the root
 3. **Focus.** The close's focus handoff (`dialog/DialogContent.vue:132-150`,
    `sheet/SheetContent.vue:289-306`) runs at `flush: "sync"`, while reka's focus trap still
    holds the closing plate: the trap pulls the focus back in, the plate goes inert, and
-   focus falls to `body`. It rests there through the top's exit in every cell but one
-   (WebKit's enlarged figure), in both engines. Where it goes after the exit is not
-   steady: in the reads below reka's close autofocus puts it back in the lower surface,
-   but an earlier Chromium read on 11.1.1 (17:36, since overwritten by the current
-   witness) left it on `body` in the Dialog and Sheet cells.
+   focus falls to `body`. It rests there through the top's exit in every Dialog and Sheet
+   cell of this round's reads, in both engines, and in the enlarged figure's cells in
+   Chromium. In WebKit this round read the figure's cells (`stack-expand` and its keys arm)
+   with focus in the figure during the exit, as round 1 did and round 3 did not; on 11.1.1
+   that figure collapses along with the Dialog. Where focus goes after the exit is not
+   steady: in the reads below reka's close autofocus puts it back in the lower surface, but
+   an earlier Chromium read on 11.1.1 (17:36, since overwritten by the current witness)
+   left it on `body` in the Dialog and Sheet cells.
 
 The drawer (a `:modal="false"` Sheet) stands below the dock (`sheet/styles.css:103`), so
 the top Dialog's scrim already covered it; it takes no lock, and Escape already closed only
@@ -162,11 +211,17 @@ the top. Its focus rested on `body` through the exit, as above.
   layer leaves when its scrim has gone, so the layer below takes its rung back only once
   nothing dims it. A covered Sheet's frost sampler stands with its scrim.
 - `ModalOverlay` takes the layer's place as a prop. It is internal (not exported).
-- ExpandableContainer's Escape yields when a later layer covers it, or when the key was
-  pressed in a surface it does not contain. A popover or menu opened from the enlarged
-  figure now takes Escape alone too. So does any element outside the figure that holds
-  focus while it is enlarged (a dock seat beside it, say): Escape there no longer
-  collapses the figure. Not read.
+- ExpandableContainer's Escape yields to any surface above the figure: a modal layer that
+  covers it; an open reka layer (`[data-dismissable-layer]`: a popover, a menu, a Select
+  list, a hover card, a tooltip) that follows the figure in `body`, which, since the
+  enlarged figure is placed at the end of `body`, is a layer opened after it; or a surface
+  the key was pressed in that the figure does not contain. Round 2 yielded only to the
+  first and the last, so a popover opened from the figure with a pointer, whose focus stays
+  on its trigger inside the figure, closed together with the figure on one Escape (§3,
+  `pop-expand`). A layer leaving with `data-state="closed"` does not count, so an Escape
+  during its exit collapses the figure. An element outside the figure that holds focus
+  while it is enlarged (a dock seat beside it, say) also keeps Escape from collapsing it.
+  Not read.
 - The focus handoff runs at `flush: "post"`, after the render that lifts the trap, and
   also takes focus from `body`. The unit test's comment says so.
 
@@ -175,7 +230,45 @@ the lower surface), `stack-expand` (inside an enlarged ExpandableContainer) and
 `stack-sibling` (atlas's pairing: the two Dialogs side by side, the top one first). Each
 reads the paint order of the plates and of the top scrim over the lower plate, the root
 lock, and focus 120 ms into the top's exit and after it has gone. Focus has to be in the
-lower surface at both reads.
+lower surface at both reads. Each also logs every focus call from the Escape on.
+
+Round 3 adds, in both engines, the reads round 2's critic took in Chromium alone:
+`stack3` (three Dialogs, each opened from the one below: the rungs of the plates and the
+scrims, then three Escapes, each of which must close one layer, with the lock held until
+the last and focus in the layer below during and after each exit), `sheet-sheet` (at 390
+with touch: atlas's data view, a bottom Sheet at detent `[1]`, opened from a bottom
+Sheet), `sheet-dialog` (the same Sheet opened from a Dialog at 1280), `pop-expand` (a
+popover opened with a pointer from the enlarged figure, then two Escapes: the first must
+close the popover alone, the second the figure), and the keys arms `stack-dialog-keys`,
+`stack-sheet-keys` and `stack-expand-keys`, which open the top from the keyboard, so its
+trigger holds focus before the open.
+
+**Where focus rests in WebKit.** A pointer press in WebKit does not focus the button it
+presses, as in Safari. reka records whatever holds focus when a Dialog opens as that
+Dialog's trigger (`reka-ui/dist/Dialog/DialogContentImpl.js:57`), and both glass's handoff
+and reka's close autofocus return focus to that element (the focus-call log shows both
+calls). So after a pointer opens the top, focus rests on the lower surface's own container,
+where the lower surface's focus trap put it when it opened
+(`div[t=lower][slot=dialog-content]`, and the same for the Sheets, the drawer and the
+enlarged figure), both during the exit and after it. In Chromium the press focuses the
+button, and focus rests on `top-trigger`. When the keyboard opens the top (the `-keys`
+arms), the button holds focus before the open, and focus returns to it in both engines,
+during the exit and after it. 11.1.1 ends in the same places, after resting on `body`
+through the exit. In `stack3`, WebKit rests on each lower plate in turn and, after the last
+Escape, on the first opener, since nothing held focus when the first Dialog opened. So in
+Safari a reader who opened the top with a pointer lands on the lower plate, and the next Tab
+starts from the plate's first control. glass leaves the element reka records as it is, and
+the row's words, focus returns inside the lower surface, hold in both engines. A VoiceOver
+activation was not read.
+
+**The covered rungs.** A covered plate stands at `--z-overlay` + 1, + 3 and so on (51, 53),
+so it now stands under any layer whose rung lies between glass's scrim and modal rungs.
+glass's tooltip (120) and popover (130) are there, and atlas declares two rungs there
+(`src/design/tokens/elevation.css` at the live line: `--z-preview: 55`, `--z-hovercard:
+60`, which atlas lifts to `--z-modal` + 1 while a figure is enlarged). One of these that is
+up when a Dialog opens over another stands above the lower plate from that frame on; on
+11.1.1 it stood under it. Round 2's critic found no atlas path that keeps one up while a
+Dialog opens over another. Not read here.
 
 ### GL-13, the full-height Sheet
 
@@ -242,33 +335,106 @@ pointer jumps onto the row and then to a far corner, never crossing the trigger.
   `focus()` and no `preventScroll` (`tabs/composables/useTabRovingFocus.ts:124`), and the
   browser's reveal of a focused element scrolls every ancestor. With Option 0 focused and
   the page and the outer scroller at rest, the first ArrowRight moved the page 470 px and
-  the outer scroller 20 px in Chromium, under automatic and manual activation alike. In
-  WebKit on 11.1.1 the manual press moved the page 470 px too, and the automatic one 87 px:
-  there `scrollIntoView` had already revealed the item by the nearest distance, so WebKit's
-  reveal of the focused element found nothing left to do. Round 1 cured only the select,
-  so WebKit's reveal ran alone on the automatic press and moved the page 470 px, further
-  than 11.1.1 (the critic's B1).
+  the outer scroller 20 px in Chromium, under automatic and manual activation alike.
 
-**Cure.** One helper, `revealInRun`, scrolls only the item's nearest ancestor that scrolls
-along the strip's axis, never the page's scroller or `body`, by the least distance that
-brings the item into view, and keeps that run's `scroll-padding`. It lives in the roving
-machine's module, which still imports `vue` only, and the selection group imports it. The
-select calls it in place of `scrollIntoView`. The focus move calls
-`focus({ preventScroll: true })` and then reveals the item in its run, so manual
-activation, which moves focus without a select, reveals it too; under automatic activation
-the select's reveal then finds nothing to do.
+The same reveal is what keeps a strip with no run of its own in view on 11.1.1: a wrapped
+ToggleGroup's next line, or a vertical strip's next row, lies past the pane's or the page's
+fold, and the browser scrolls the pane or the page to it.
 
-A strip that sits outside the page's view when an arrow key is pressed (the page scrolled
-away after focus entered the strip) stays there: focus moves and the run follows, and the
-page does not. That is the brief's rule. Tab into the strip is the browser's own focus
-move, untouched by the patch, so it still brings the strip into view (not read).
+**Cure.** One helper, `revealInScroller`, in the roving machine's module, which still
+imports `vue` only; the selection group imports it. The focus move calls
+`focus({ preventScroll: true })` and then the helper, so manual activation, which moves
+focus without a select, reveals too; the select calls the helper in place of
+`scrollIntoView`. The helper reveals the item in its nearest scroll container, and nothing
+past it:
 
-**Witness.** `selgroup`, three arms. The pick: a click on Option 7, reading the page, the
-outer scroller and the run before and after. The keys, under automatic and under manual
-activation: Option 0 focused with `preventScroll`, the page and the outer scroller at 0,
-then ArrowRight seven times (and Enter under manual), read after every press. Green needs
-the page and the outer scroller still at every read, and Option 7 focused, chosen and in
-view within its run.
+- The container is the item's nearest ancestor that scrolls on either axis: its overflow
+  on that axis is `auto`, `scroll` or `overlay`, and its scroll size there is larger than
+  its client size. The walk goes through slots and out of shadow roots. The body is tested
+  as any element unless its overflow passes to the page, which it does when the root's
+  overflow is `visible` on both axes. When no ancestor scrolls, the container is the
+  page's scrolling element. A fixed ancestor that does not scroll ends the walk with
+  nothing to move, since no scroller past it moves it (a popover, or a Dialog plate whose
+  body does not scroll).
+- On each axis the container scrolls on, the item moves by the least distance that shows
+  all of it inside the container's scrollport less its `scroll-padding`, and only when part
+  of it is hidden. An item already in view moves nothing, so a pointer pick on an item in
+  view scrolls nothing. The page moves on an axis unless its overflow holds that axis (the
+  root's, or the body's when the root's is visible): glass's scroll lock, or a site's
+  `overflow-x: hidden`.
+- The move is `scrollBy` with no `behavior`, as in round 2, so it follows the container's
+  own `scroll-behavior` (glass's `.smooth-scroll` opt-in).
+
+So a strip with a run of its own scrolls that run alone, whatever stands around it. A
+wrapped ToggleGroup in a pane scrolls the pane, as 11.1.1 did, and leaves the page. A strip
+with no scroller around it scrolls the page by the least distance. A strip in its own run
+that sits half below a pane's fold scrolls its run and not the pane, so the focused item
+stays as far out of the pane's view as the strip was before the key (`hrun-pane`).
+
+The page's own layouts take the same rule. A page whose root holds its overflow and whose
+body scrolls (`html { overflow: hidden }`, `body { overflow: auto; height: 100% }`) scrolls
+the body. A root and body that clip sideways, as atlas's do (`overflow-x: clip`), leave the
+body a box that does not scroll, so the walk passes it and the page scrolls. A root and
+body that hide sideways make the body a scroll container (its `overflow-y` computes
+`auto`), but one as tall as its content, so the walk passes it as well; so does glass's
+root lock, under which the body is not taller than its content.
+
+**Where the ruling leaves focus out of view.** Round 3's critic read three layouts, in both
+engines, where the ruling keeps focus off the screen (its N2): `selgroup` itself, whose
+strip's run sits below the page's fold, so every focused item is hidden from the reader
+while the page stays still (on 11.1.1 the page followed); the `wrap-page` group in a box
+below the fold that scrolls only sideways (the box is the nearest scroller and cannot move
+on the block axis); and the group in a 60 px box with `overflow: hidden`, which the
+browser's reveal scrolled on 11.1.1 and the ruling's `auto`, `scroll` or `overlay` leaves
+out. Each follows the ruling. None of atlas's strips stands in such a layout. Not changed;
+for the owner to know.
+
+Round 2's `revealInRun` read only the strip's axis, and took the first ancestor whose
+overflow on that axis was `auto` or `scroll`, whether it could scroll or not. A pane with
+`overflow-y: auto` computes `overflow-x: auto`, so a wrapped group's pane was taken as its
+run and scrolled sideways by nothing; a strip with no scroller around it revealed nothing.
+It also walked `parentElement`, which stops at a shadow root. Round 3's walk ended at the
+body without testing it and took the root as the page; where the root holds its overflow and
+the body scrolls, it read the root's `hidden` as a held page and moved nothing (§2).
+
+Tab into the strip is the browser's own focus move, untouched by the patch, so it still
+brings the strip into view (not read).
+
+**Witness.** Keys only, focus on the first item with the page and every scroller at rest,
+read after every press: how much of the focused item shows through the viewport, the pane
+and the run together (all of it, part, or none), which item is focused and which chosen,
+and every scroll position.
+
+- `selgroup`: round 2's cell, its pick and its two keys arms.
+- `wrap-pane`: a single-select ToggleGroup of 30 items with atlas's `flex flex-wrap
+  gap-1`, in a 320 × 120 px pane with `overflow-y: auto`, standing in view at the top of a
+  tall page; ArrowRight 29 times. A pointer arm clicks `o3`, already in view (in WebKit,
+  the element's own click: a real pointer on a glass control aborts Playwright's WebKit on
+  11.1.1, §5).
+- `wrap-page`: the same group in the page, 320 px wide, its first line just above the fold;
+  ArrowRight 29 times, and a pointer arm on `o1`.
+- `vstrip`: a vertical SegmentedTabs of 24 rows in the page, its first row just above the
+  fold; ArrowDown 23 times.
+- `hrun-pane`: round 2's strip in its own 260 px run, half below the fold of the same pane;
+  ArrowRight 7 times.
+- `vstrip-pop`: atlas's plate dial, a vertical toggle-semantics strip of 12 rows in an open
+  Popover; ArrowDown 11 times.
+- `shadow-pane`: the `wrap-pane` group mounted inside a shadow root (the page's sheets
+  cloned in), whose host stands in the pane, as Home Assistant's cards render glass.
+- `body-scroll`: the `wrap-page` group on a page whose root holds its overflow and whose
+  body scrolls (round 3's critic's cell); ArrowRight 29 times, and a pointer arm on `o1`.
+  The read adds the body's scroll and its scrollport.
+- `clip-page`: the `wrap-page` group on atlas's root, `overflow-x: clip` on `html` and
+  `body`; ArrowRight 29 times.
+- `xhidden-page`: the `wrap-page` group with `overflow-x: hidden` on `html` and `body`;
+  ArrowRight 29 times.
+
+`wrap-pane`, `wrap-page`, `vstrip`, `vstrip-pop`, `shadow-pane`, `body-scroll`, `clip-page`
+and `xhidden-page` are green when every press moves focus to the next item and chooses it,
+and no focused item is wholly hidden;
+`wrap-pane`, `vstrip-pop` and `shadow-pane` also need the page still, and the pointer arms
+need nothing to move. `hrun-pane` is green, as `selgroup` is, when the page and the pane
+stay still and every focused item is in full view along its run.
 
 ### GL-5 (e) and the sort buttons
 
@@ -291,7 +457,136 @@ shared coarse floor, `[data-control-target] { min-block-size: var(--touch-target
 **Witness.** `table`: a sortable three-column DataTable at 1280, at 320 and at 390 with
 touch; the ring read at 1280 after keyboard focus (Tab in Chromium, Option-Tab in WebKit).
 
-## 2. Round 2: the critic's items
+## 2. Round 4: the third critic's items
+
+**B1, GL-18 on a page that scrolls on the body. Cured.** The critic's cell, `body-scroll`, is
+the `wrap-page` group on a page whose root holds its overflow and whose body scrolls. Round
+3's walk ended at `doc.body` without testing it, so it took `doc.scrollingElement`, the
+root, as the container, read the root's `overflow: hidden` as a held page, and moved
+nothing. The cause is the walk's stop, not the container rule: CSS passes the body's
+overflow to the viewport only when the root's is `visible` on both axes, and otherwise the
+body keeps its own and can be the page's scroller.
+
+Round 4 reads the root's computed overflow once. When it is `visible` on both axes, the
+walk ends at the body as before, and the page takes the body's overflow. Otherwise the walk
+tests the body as any element, and the page, when no ancestor scrolls, takes the root's
+overflow. In `body-scroll` the body's overflow is `auto` and its scroll height is larger
+than its client height, so it is the container. Keys only, ArrowRight 29 times from `o0`,
+read after every press:
+
+| Cell | 11.1.1 | Round 3 | Round 4 |
+|---|---|---|---|
+| `body-scroll` | GREEN: the body follows (Chromium 0, 22, then 446; WebKit 22 to 198 a line at a time); all 29 focused items in full view; the page stays at 0 | RED: the body stays at 0; `o12` to `o29` (18 items) focused and chosen wholly out of view, 6 more in part | GREEN: the body follows a line at a time (22, 66, 110, 154, 198); all 29 in full view; the page stays at 0 |
+| `clip-page` (atlas's root) | GREEN: the page follows (Chromium 0, 22, then 446; WebKit a line at a time to 198) | GREEN: the page follows a line at a time to 198 | GREEN, as round 3 |
+| `xhidden-page` | GREEN: the page follows (Chromium 0, 22, then 446; WebKit a line at a time to 198) | GREEN: the page follows a line at a time to 198 | GREEN, as round 3 |
+
+Each verdict is the same in both engines. A pointer pick on `o1`, already in view, moves
+neither the body nor the page on any of the three trees. Every other GL-18 cell (`selgroup`,
+`wrap-pane`, `wrap-page`, `vstrip`, `vstrip-pop`, `shadow-pane`, `hrun-pane`) reads on round 4
+as on round 3, press by press, in both engines: where the root's overflow is `visible`,
+round 4's walk is round 3's.
+
+**N1, GL-8 on a phone. The note changed.** Under `(pointer: coarse)` a hover popover takes
+the click arm, so GL-8 reaches atlas's term, figure-note and easter-egg cards on a phone.
+GL-8 above says so, and the note now says it and asks atlas to tap one card open and closed.
+`pop-touch` reads the critic's cell in both engines, RED on 11.1.1 and GREEN on the cure.
+The note no longer says the cure leaves atlas's popovers as they were.
+
+**N2, where the ruling leaves focus out of view. Recorded** under GL-18 above. Not changed.
+
+**N3, the scope's "a pointer choice never scrolls".** This seat writes only in its own
+folder, so the line in `driver/glass-11.1.1-scope.md` is for the orchestrator: it should say
+"a pointer choice on an item in view", as ROOT and the note do. The `selgroup` pick, on an
+item partly hidden in its run, scrolls the run 0 → 444.
+
+**N4, phone-scroll's patches. Read again**, above the table of files: its `cure.patch` now
+carries `scrim.patch`, so the build takes two patches, and both apply over this cure. The
+combined tree typechecks, and the witness read every cell on it in both engines: 34 of 35
+read as on this cure alone, and `pop-touch` reads RED there (§5, the combined tree).
+
+**N5, two lines of the note. The note changed.** `DataAside.vue` is not mounted in atlas's
+live line (only its own file and `editorial/index.ts` name it), so the toggle-group paragraph
+no longer names it. The filter drawer's body fades its last 2.5rem while more lies below
+(`FilterPanel.vue:656-658` at the live line). The reveal honours `scroll-padding`, so the
+note offers atlas `scroll-padding-block-end: 2.5rem` on `.cp-drawer__body`. glass's own
+FadingScroll is in the same case: it ramps a `--fade-scroll-width` (1rem) mask at an edge
+it can scroll past and sets no `scroll-padding`, so a revealed tile stops under the ramp, as
+it did on 11.1.1. A `scroll-padding` of the same width on FadingScroll would clear it. That
+is its own row; not built here.
+
+## 3. Round 3: the second critic's items
+
+**B1, GL-18 for a strip with no run of its own. Cured on the ruling.** The critic read, keys
+only, in Chromium, three cells green on 11.1.1 and red on round 2, where focus moved to
+items, and chose items, wholly out of view. The cause was round 2's `revealInRun`, and round
+3's helper and its witness are under GL-18 above. In both engines (round 3's reads,
+`record/verdicts-r2-chromium.md` and `verdicts-r2-webkit.md`):
+
+| Cell | 11.1.1 | Round 2 | Round 3 |
+|---|---|---|---|
+| `wrap-pane` | GREEN: the pane follows to 142 and the page stays at 0; all 29 focused items in full view | RED: the pane stays at 0; `o17` to `o29` focused and chosen wholly out of view | GREEN: the pane follows to 142 and the page stays at 0; all 29 in full view |
+| `wrap-page` | GREEN: the page follows (Chromium to 446, WebKit to 198); all 29 in full view | RED: the page stays at 0; `o12` to `o29` wholly out of view | GREEN: the page follows a line at a time to 198; all 29 in full view |
+| `vstrip` | GREEN: the page follows (Chromium to 869, WebKit to 758); all 23 rows in full view | RED: the page stays at 0; Rows 2 to 23 wholly out of view | GREEN: the page follows a row at a time to 758; all 23 in full view |
+| `shadow-pane` | GREEN, as `wrap-pane` | RED, as `wrap-pane` | GREEN, as `wrap-pane` |
+| `selgroup` | RED: the page (87 or 470) and the outer scroller (20) move | GREEN | GREEN |
+| `hrun-pane` | RED: the pane moves 20 px | GREEN: only the run moves | GREEN: only the run moves |
+| `vstrip-pop` | GREEN: nothing moves; every row in full view | GREEN | GREEN |
+
+Each verdict is the same in both engines.
+
+A pointer pick on an item already in view (`o3` in `wrap-pane`, `o1` in `wrap-page`) moves
+nothing on any of the three trees.
+
+Round 3 moves by the least distance, a line or a row at a time (`wrap-page`: 22, 66, 110,
+154, 198), and its steps in both engines equal those of WebKit's own focus reveal on 11.1.1,
+cell for cell (`wrap-pane`, `wrap-page`, `vstrip`). Chromium's reveal on 11.1.1 centres an
+item that is wholly out of view, so its page jumps (`wrap-page`: 0, 22, then 446 at once).
+
+`hrun-pane` is the cell the ruling added: a strip in its own horizontal run, half below the
+fold of a pane that scrolls vertically and stands in view. On round 3 only the run moves (0
+to 444 over seven presses). The pane and the page stay at 0, so every focused item shows in
+part through the pane, as the strip did before the first press, and in full along its run.
+On 11.1.1 the browser's reveal moved the pane 20 px and the run to 530, which brought every
+item into full view; by the brief's rule that is red. Round 2 reads as round 3. WebKit reads
+the same, but on 11.1.1 its run stops at 444, where Chromium's centres to 530.
+
+**The figure's Escape under a popover. Cured in round 3.** `pop-expand` opens a popover from
+the enlarged figure with a pointer, then presses Escape twice. On 11.1.1 and on round 2 the
+first Escape closed the popover and collapsed the figure together: a popover opened by a
+pointer leaves focus on its trigger inside the figure, so the figure's shortcut found
+nothing to yield to. On round 3 the first Escape closes the popover alone, with focus back
+on its trigger, and the second collapses the figure. WebKit reads the same on all three
+trees. There a pointer press does not focus the trigger, so focus rests on the figure itself
+when the popover opens, and goes to the popover's trigger when the popover closes. The
+critic read the popover closing alone on round 2's cure. That holds while focus is in the
+popover; with focus on the trigger, the figure's Escape did not yield. The cure is under
+GL-12 above.
+
+**N1, an open Dialog on paper. The note changed.** The note now says an open Dialog prints
+at its fixed place on every page and covers the article's lines under it, and offers to
+print an open plate once, in flow. GL-6 above carries the critic's paper read. Not built;
+the note offers it.
+
+**N2, where focus rests in WebKit after the top's exit. Read.** Read in every stack cell,
+with a focus-call log and new keys arms; GL-12 above says where focus rests and why. After a
+pointer open it rests on the lower surface's container, and after a keyboard open on the
+top's trigger. Not changed.
+
+**N3, the covered rungs. Recorded** under GL-12 above.
+
+The critic's other Chromium-only reads, now in both engines (§5): `stack3` reads plates at
+51, 53 and 140 over scrims at 50, 52 and 54 on the cure (11.1.1: every plate at 140 and
+every scrim at 50); each Escape closes one layer, the lock holds until the last, and focus
+rests on each layer's opener during and after its exit (11.1.1: on `body` during each exit).
+`sheet-sheet` and `sheet-dialog` read the top Sheet's plate and scrim over the lower
+surface, with a covered lower Sheet's plate at 51 and its frost sampler at 50 (11.1.1: 140
+and 139, both over the top scrim at 50); Escape closes only the top, the lock holds, and
+focus rests on the top's trigger during and after the exit (11.1.1: on `body` during it).
+WebKit reads the same, except for where focus rests (N2). GL-8's panel stands 4 px below its
+trigger and centred on it on both trees, for glass's own trigger and for the `as-child`
+Button (the `popover` and `popover-child` cells, both engines).
+
+## 4. Round 2: the first critic's items
 
 **B1, GL-18 by keyboard. Cured.** The critic read, with the keys, page 0 → 470 and outer
 0 → 20 in Chromium on 11.1.1 and on round 1's cure, and in WebKit page 0 → 87 on 11.1.1 and
@@ -300,7 +595,8 @@ touch; the ring read at 1280 after keyboard focus (Tab in Chromium, Option-Tab i
 and manual, read red on 11.1.1 in both engines (page 470 and outer 20 in Chromium under
 both activations; in WebKit page 87 under automatic and 470 under manual, outer 20 under
 both) and green on the cure in both engines: the page and the outer scroller at 0 after
-every press, and Option 7 focused, chosen and fully in view in its run (§3).
+every press, and Option 7 focused, chosen and fully in view in its run. Round 3 replaced
+that cure's reveal (§3).
 
 The five notes:
 
@@ -332,24 +628,43 @@ The five notes:
 
 From the critic's consumer reads: GL-8 reaches none of atlas's current triggers (its hover
 popovers never wrote `aria-controls`; its dock and legend popovers anchor through reka's
-`PopoverAnchor`), and the note now says so. In Home Assistant, `revealInRun` walks
-`parentElement`, which stops at a shadow root: a ToggleGroup's run inside a card's shadow
-root still scrolls, and a scroller outside that shadow root no longer does, which is the
-brief's rule. Not read in Home Assistant.
+`PopoverAnchor`), and the note now says so. Round 2's `revealInRun` walked
+`parentElement`, which stops at a shadow root; round 3's helper walks out of shadow roots
+(§3, `shadow-pane`).
 
-## 3. Readings
+## 5. Readings
 
 Playwright Chromium 149.0.7827.55 (headless shell) and Playwright WebKit 26.5, one browser
 per run and a new context per cell, every context and the browser closed in `finally`.
 Desktop cells 1280×800 at scale 1; phone cells 390×844 at scale 3 with `isMobile` and
 `hasTouch`. The witness page (`tools/harness`) is built against each tree's own `src` with
 the library's CSS targets (`tools/build.sh`) and served by the witness itself
-(`tools/witness.mjs`). Every run went through the guard, the WebKit runs under
-`--exclusive webkit`. `tools/judge.mjs` judges each cell by its row and wrote the two
-tables below (`record/verdicts-*.md`); the readings are `record/{red,green}-{chromium,webkit}.json`.
+(`tools/witness.mjs`). The four trees are plain `git archive`s of `release/11.1.1` at
+`82d8691c8` without its top `docs/`: 11.1.1 itself, 11.1.1 with round 3's patch, 11.1.1
+with this `cure.patch`, and the combined tree (this `cure.patch`, then phone-scroll's
+`cure.patch` and `detents.patch` as they stood at 16:32). Every run went through the guard,
+the WebKit run under `--exclusive webkit`. No run was refused.
 
-Of 18 cells, 16 are RED on 11.1.1 and GREEN on the cure in each engine; `dlg-pos` and
-`button` are GREEN on both, as the rows above say.
+- Chromium, `record/run-chromium.log`: every cell but `pop-touch` on 11.1.1 and on the
+  cure, and round 3's tree for the GL-18 cells. `record/run-chromium-2.log`: every cell on
+  the combined tree. `record/run-chromium-3.log`: `pop-touch` on 11.1.1, the cure and the
+  combined tree, read after the page gained the cell and its taps became finger taps at the
+  trigger's point; those readings replace the cell in the three JSON files (each says so
+  under `merged`). The cell is the page's only change between the runs.
+- WebKit, `record/run-webkit.log`: every cell on 11.1.1, on the cure and on the combined
+  tree, and round 3's tree for the GL-18 cells.
+
+`tools/judge.mjs` judges each cell by its row and wrote the tables below
+(`record/verdicts-*.md`); the readings are
+`record/{red,r3,green,comb}-{chromium,webkit}.json`. Round 3's reads of round 2's tree are
+`record/r2-*.json` and `record/verdicts-r2-*.md`, judged against round 3's cure, which
+reads as round 4's in every cell but `body-scroll`.
+
+Of 35 cells, in Chromium 25 are RED on 11.1.1 and GREEN on the cure, and 10 are GREEN on
+both: `dlg-pos` and `button`, as the rows above say, and `wrap-pane`, `wrap-page`,
+`vstrip`, `vstrip-pop`, `shadow-pane`, `body-scroll`, `clip-page` and `xhidden-page`, the
+cells where 11.1.1 kept the focused item in view (or, for `vstrip-pop`, nothing had to move
+on any tree). WebKit reads the same 25 and 10.
 
 ### Chromium 149.0.7827.55
 
@@ -359,32 +674,37 @@ Of 18 cells, 16 are RED on 11.1.1 and GREEN on the cure in each engine; `dlg-pos
 | print-dialog | RED | plate shown true, alpha 0.18; scrim alpha 0.5; frost 2, shadow 1 | GREEN | plate shown true, alpha 1; scrim alpha 0; frost 0, shadow 0 |
 | print-sheet | RED | plate shown true, alpha 0.18; scrim alpha 0.5; frost 2, shadow 1 | GREEN | plate shown true, alpha 1; scrim alpha 0; frost 0, shadow 0 |
 | toggle | RED | "Switch to dark mode" pressed false, then "Switch to light mode" pressed true | GREEN | "Dark mode" pressed false, then "Dark mode" pressed true |
-| popover | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone) | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none |
-| popover-child | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone) | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none |
+| popover | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone); panel 4 px below, centre 0 px off | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none; panel 4 px below, centre 0 px off |
+| popover-child | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone); panel 4 px below, centre 0 px off | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none; panel 4 px below, centre 0 px off |
+| pop-touch | RED | coarse true; closed ""; tap open true "reka-popover-content-v-2" (mounted); tap closed true "reka-popover-content-v-2" (gone); tap outside closed true "reka-popover-content-v-2" (gone); own click ran 3 times for 3 taps; focus trigger; the taps landed on button[t=trigger] | GREEN | coarse true; closed none; tap open true "reka-popover-content-v-2" (mounted); tap closed true none; tap outside closed true none; own click ran 3 times for 3 taps; focus trigger; the taps landed on button[t=trigger] |
 | dlg-scroll | RED | page moved 1200 px (modal={false}) and 0 px (modal); overscroll auto; page bar 15 px, content shift 0 px | GREEN | page moved 0 px (modal={false}) and 0 px (modal); overscroll contain; page bar 15 px, content shift 0 px |
 | dlg-pos | GREEN | scrollY 1000 before; 1000, 1000, 1000, 1000 (open, Escape, close button, scrim) | GREEN | scrollY 1000 before; 1000, 1000, 1000, 1000 (open, Escape, close button, scrim) |
-| stack-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-drawer | RED | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower, in the lower during the exit |
-| stack-expand | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-sibling | RED | top plate over lower false, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
+| stack-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-drawer | RED | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-expand | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-sibling | RED | top plate over lower false, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
 | button | GREEN | sm 36 px fine, 44 px coarse | GREEN | sm 36 px fine, 44 px coarse |
 | select | RED | keys: 0 focus moves without preventScroll; pointer: 1 focus move without preventScroll; touch: 1 focus move without preventScroll | GREEN | keys: 0 focus moves without preventScroll; pointer: 0 focus moves without preventScroll; touch: 0 focus moves without preventScroll |
 | selgroup | RED | pick: page 0→87, outer 0→20, run 0→444; keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 |
 | table | RED | header 16/14/14 px; sort 22.4/19.6/19.6 px (fine/narrow/coarse); ring offset 2, width 2 | GREEN | header 16/14/14 px; sort 36/36/44 px (fine/narrow/coarse); ring offset -2, width 2 |
+| wrap-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 |
+| wrap-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 |
+| vstrip | GREEN | 23 of 23 focused items fully in view, none hidden; page max 869; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true |
+| vstrip-pop | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true |
+| shadow-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true |
+| body-scroll | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 446; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 |
+| clip-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| xhidden-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| hrun-pane | RED | page max 0, pane max 20, run 0→530; focus in its run at every press true; through the pane: 7 full, 0 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 |
+| stack3 | RED | plates 140/140/140, scrims 50/50/50; each Escape closes one true; lock held to the last true; focus below during and after each exit false (after: opener, opener, opener) | GREEN | plates 51/53/140, scrims 50/52/54; each Escape closes one true; lock held to the last true; focus below during and after each exit true (after: opener, opener, opener) |
+| sheet-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| sheet-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| pop-expand | RED | first Escape: popover closed, figure collapsed, focus button; second: figure collapsed | GREEN | first Escape: popover closed, figure expanded, focus on its trigger; second: figure collapsed |
+| stack-dialog-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-sheet-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-expand-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
 | sheet-full | RED | inset 47 px; sheet top 0 px, bottom 844 of 844; rule reads the inset: false | GREEN | inset 47 px; sheet top 47 px, bottom 844 of 844; rule reads the inset: true |
-
-The cured read is round 2's (2026-11-27), of the final patch, every cell. The 11.1.1 read
-is round 1's (2026-11-24) for every cell but `selgroup`, which was read again on 2026-11-27
-with the keys arms, on a fresh archive of `release/11.1.1` whose `src` and `tests` equal
-round 1's tree. Its pick arm reads as round 1's did. Every cell but `selgroup` reads on the
-cure as it did in round 1.
-
-On 11.1.1 the keys arms leave the run at 530 where the pick leaves it at 444: the browser's
-focus reveal centres the item in the run, where the nearest reveal stops at its edge. Under
-manual activation on 11.1.1, Options 2, 4 and 6 were not fully in view in the run after
-their press, and the run did not move for them; on the cure every focused item is fully in
-view in its run after its press.
 
 ### Playwright WebKit 26.5
 
@@ -394,96 +714,160 @@ view in its run after its press.
 | print-dialog | RED | plate shown true, alpha 0.18; scrim alpha 0.5; frost 2, shadow 1 | GREEN | plate shown true, alpha 1; scrim alpha 0; frost 0, shadow 0 |
 | print-sheet | RED | plate shown true, alpha 0.18; scrim alpha 0.5; frost 2, shadow 1 | GREEN | plate shown true, alpha 1; scrim alpha 0; frost 0, shadow 0 |
 | toggle | RED | "Switch to dark mode" pressed false, then "Switch to light mode" pressed true | GREEN | "Dark mode" pressed false, then "Dark mode" pressed true |
-| popover | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone) | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none |
-| popover-child | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone) | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none |
+| popover | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone); panel 4 px below, centre 0 px off | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none; panel 4 px below, centre 0 px off |
+| popover-child | RED | closed ""; open "reka-popover-content-v-2" (mounted); closed again "reka-popover-content-v-2" (gone); panel 4 px below, centre 0 px off | GREEN | closed none; open "reka-popover-content-v-2" (mounted); closed again none; panel 4 px below, centre 0 px off |
+| pop-touch | RED | coarse true; closed ""; tap open true "reka-popover-content-v-2" (mounted); tap closed true "reka-popover-content-v-2" (gone); tap outside closed false "reka-popover-content-v-2" (mounted); own click ran 3 times for 3 taps; focus body; the taps landed on button[t=trigger] | GREEN | coarse true; closed none; tap open true "reka-popover-content-v-2" (mounted); tap closed true none; tap outside closed false "reka-popover-content-v-2" (mounted); own click ran 3 times for 3 taps; focus body; the taps landed on button[t=trigger] |
 | dlg-scroll | RED | page moved 1200 px (modal={false}) and 0 px (modal); overscroll auto; page bar 15 px, content shift 0 px | GREEN | page moved 0 px (modal={false}) and 0 px (modal); overscroll contain; page bar 15 px, content shift 0 px |
 | dlg-pos | GREEN | scrollY 1000 before; 1000, 1000, 1000, 1000 (open, Escape, close button, scrim) | GREEN | scrollY 1000 before; 1000, 1000, 1000, 1000 (open, Escape, close button, scrim) |
-| stack-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-drawer | RED | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower, in the lower during the exit |
-| stack-expand | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower, in the lower during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
-| stack-sibling | RED | top plate over lower false, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower, in the lower during the exit |
+| stack-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), in the lower during the exit |
+| stack-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=sheet-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=sheet-content]), in the lower during the exit |
+| stack-drawer | RED | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower (div[t=lower][slot=sheet-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock visible→visible; focus in the lower (div[t=lower][slot=sheet-content]), in the lower during the exit |
+| stack-expand | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower (div[t=lower]), in the lower during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower]), in the lower during the exit |
+| stack-sibling | RED | top plate over lower false, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), in the lower during the exit |
 | button | GREEN | sm 36 px fine, 44 px coarse | GREEN | sm 36 px fine, 44 px coarse |
 | select | RED | keys: 0 focus moves without preventScroll; pointer: 1 focus move without preventScroll | GREEN | keys: 0 focus moves without preventScroll; pointer: 0 focus moves without preventScroll |
 | selgroup | RED | pick: page 0→87, outer 0→20, run 0→444; keys: page max 87, outer max 20, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 |
 | table | RED | header 16/14/14 px; sort 22.4/19.6/19.6 px (fine/narrow/coarse); ring offset 2, width 2 | GREEN | header 16/14/14 px; sort 36/36/44 px (fine/narrow/coarse); ring offset -2, width 2 |
+| wrap-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 |
+| wrap-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 |
+| vstrip | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true |
+| vstrip-pop | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true |
+| shadow-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true |
+| body-scroll | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 |
+| clip-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| xhidden-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| hrun-pane | RED | page max 0, pane max 20, run 0→444; focus in its run at every press true; through the pane: 7 full, 0 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 |
+| stack3 | RED | plates 140/140/140, scrims 50/50/50; each Escape closes one true; lock held to the last true; focus below during and after each exit false (after: div[t=l2][slot=dialog-content].fixed.left-1/2.top-1/2, div[t=l1][slot=dialog-content].fixed.left-1/2.top-1/2, opener) | GREEN | plates 51/53/140, scrims 50/52/54; each Escape closes one true; lock held to the last true; focus below during and after each exit true (after: div[t=l2][slot=dialog-content].fixed.left-1/2.top-1/2, div[t=l1][slot=dialog-content].fixed.left-1/2.top-1/2, opener) |
+| sheet-sheet | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=sheet-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=sheet-content]), in the lower during the exit |
+| sheet-dialog | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (div[t=lower][slot=dialog-content]), in the lower during the exit |
+| pop-expand | RED | first Escape: popover closed, figure collapsed, focus button; second: figure collapsed | GREEN | first Escape: popover closed, figure expanded, focus on its trigger; second: figure collapsed |
+| stack-dialog-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-sheet-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), body during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
+| stack-expand-keys | RED | top plate over lower true, top scrim over lower false; after Escape top closed, lower closed, lock hidden→visible; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit | GREEN | top plate over lower true, top scrim over lower true; after Escape top closed, lower open, lock hidden→hidden; focus in the lower (button[t=top-trigger][slot=button]), in the lower during the exit |
 | sheet-full | RED | inset 0 px; sheet top 0 px, bottom 844 of 844; rule reads the inset: false | GREEN | inset 0 px; sheet top 0 px, bottom 844 of 844; rule reads the inset: true |
 
-As in Chromium, the cured read is round 2's, every cell in one run, and the 11.1.1 read is
-round 1's for every cell but `selgroup`, read again on 2026-11-27. Every cell but
-`selgroup` reads on the cure as it did in round 1, and no cell failed or timed out (round
-1's cured run had to read `dlg-scroll` again alone).
+### GL-18 on three trees, Chromium
 
-On 11.1.1 the automatic keys arm moves the page 87 px, as far as the pick: the select's
-`scrollIntoView` reveals the item before WebKit reveals the focused element. The manual arm
-has no select, so WebKit's own reveal moves the page 470 px. Both read 0 on the cure.
+| Cell | 11.1.1 | Reading | Round 3 | Reading | Round 4 | Reading |
+|---|---|---|---|---|---|---|
+| selgroup | RED | pick: page 0→87, outer 0→20, run 0→444; keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 |
+| wrap-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 |
+| wrap-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 |
+| vstrip | GREEN | 23 of 23 focused items fully in view, none hidden; page max 869; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true |
+| vstrip-pop | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true |
+| shadow-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true |
+| body-scroll | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 446; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | RED | 5 of 29 focused items fully in view, 18 hidden (o12 to o29); page max 0, body max 0; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 |
+| clip-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| xhidden-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 446; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| hrun-pane | RED | page max 0, pane max 20, run 0→530; focus in its run at every press true; through the pane: 7 full, 0 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 |
 
-The `select` keys arm picks Section B in some reads and Section C in others, on both trees
-(two of four repeated Chromium reads on 11.1.1 picked B). The arm is the control for the
-focus count, which reads 0 in every read.
+### GL-18 on three trees, WebKit
+
+| Cell | 11.1.1 | Reading | Round 3 | Reading | Round 4 | Reading |
+|---|---|---|---|---|---|---|
+| selgroup | RED | pick: page 0→87, outer 0→20, run 0→444; keys: page max 87, outer max 20, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 470, outer max 20, run 0→530, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 | GREEN | pick: page 0→0, outer 0→0, run 0→444; keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7; manual keys: page max 0, outer max 0, run 0→444, focus Option 7 in view in its run, chosen Option 7 |
+| wrap-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true; pick o3 in view: page 0→0, pane 0→0 |
+| wrap-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true; pick o1 in view: page 0→0 |
+| vstrip | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true | GREEN | 23 of 23 focused items fully in view, none hidden; page max 758; chosen follows focus true |
+| vstrip-pop | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true | GREEN | 11 of 11 focused items fully in view, none hidden; page max 0; chosen follows focus true |
+| shadow-pane | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, pane max 142; chosen follows focus true |
+| body-scroll | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | RED | 5 of 29 focused items fully in view, 18 hidden (o12 to o29); page max 0, body max 0; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 | GREEN | 29 of 29 focused items fully in view, none hidden; page max 0, body max 198; chosen follows focus true; pick o1 in view: page 0→0, body 0→0 |
+| clip-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| xhidden-page | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true | GREEN | 29 of 29 focused items fully in view, none hidden; page max 198; chosen follows focus true |
+| hrun-pane | RED | page max 0, pane max 20, run 0→444; focus in its run at every press true; through the pane: 7 full, 0 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 | GREEN | page max 0, pane max 0, run 0→444; focus in its run at every press true; through the pane: 0 full, 7 partial, 0 hidden; chosen Option 7 |
+
+- **The WebKit pick arms** are the element's own click, as since round 3: a real pointer
+  resting on a glass control aborts Playwright's WebKit on 11.1.1 (the colour-mix crash, its
+  own lane). The witness relaunches a browser that a cell brought down.
+- **`select`.** Its keys arm picks Section B in some reads and Section C in others, on both
+  trees. The arm is the control for the focus count, which reads 0 in every read.
+
+### The combined tree
+
+This cure, then phone-scroll's `cure.patch` and `detents.patch` as they stood at 16:32
+(`record/verdicts-comb-*.md`, 11.1.1 against the combined tree). In both engines 34 of the
+35 cells read as on this cure alone, verdict and reading. The other is `pop-touch`, RED on
+the combined tree in both engines:
+
+- The tap that closes an open card lands on phone-scroll's outside layer
+  (`[data-slot=overlay-outside]`), which a click popover opened on touch lays under its
+  plate, over the trigger as well. The card closes and drops its `aria-controls`, as on this
+  cure, but the trigger's own click does not run for that tap: 2 runs for 3 taps.
+- In WebKit the layer also closes the card on a tap outside, which reka alone did not.
+
+GL-8's attribute holds on the combined tree. The lost click is phone-scroll's design ("the
+tap that closes the surface lands on the layer and presses nothing under it",
+`_shared/overlay/outside.ts` in its patch) reaching a trigger that stands outside the
+panel. In atlas no behaviour rides that click: the term card's trigger has no click of its
+own in its card branch, and the easter-egg marker's click pins only with Shift held. A
+figure note's trigger is atlas's own slotted element; not read. For the orchestrator and
+phone-scroll's lane; nothing in this patch changes it.
 
 ### The library, the types and the unit tests
 
-- **Library build.** `vite build` on round 2's cured tree passes (the sparse archive needs
-  `package-lock.json`, which the build hashes). `dist/styles/index.css` declares
-  `@layer theme,base,components,utilities,reduced-motion,print`, and `dist/styles/print.css`
-  carries the print rules (553 B). The Sheet's inset cap, the Dialog's `contain` and the
-  sort button's rules ship in their sheets, and `revealInRun` ships once, in the selection
-  group's chunk, beside the focus move's `preventScroll`.
-- **Types.** `vue-tsc --noEmit -p tsconfig.src.json` passes on round 2's cured tree, and on
-  that tree with phone-scroll's three patches as well.
-- **Unit and gate tests**, `vitest run --maxWorkers=2` over `tests/components/dialog`,
-  `sheet`, `select`, the Select, Popover, ExpandableContainer, DarkModeToggle and Table
-  contracts, `tests/components/ui/data-table`, `tests/composables/motion`, `tests/gates`,
-  `tests/styles`, `public-surface.spec.ts` and `lifecycle-cleanup.spec.ts`, on both trees.
-  No test fails on the cure that passes on 11.1.1. Every test that fails on either tree
-  reads a file a sparse archive does not hold (`docs/`, `README.md`, a built demo) or a
-  `dist/` that only the cured tree had built; `gate-register.test.ts`, which ran only in
-  the cured tree's batch, fails the same 22 tests on 11.1.1 when run alone, on a missing
-  `docs/` file. That comparison is round 1's.
-- **Round 2's unit run**, over the areas the roving machine reaches
-  (`tests/components/custom/tabs`, `ui/toggle-group`, `custom/dock`,
-  `tests/composables/motion`, `overfit-structure`, the DataTable and Table tests): 356
-  passed and one expected fail on the cure. The three files that read `scripts/` were run
-  again on both trees with `scripts/` added and read the same on each, one failure on both
-  on an export that predates the patch (`record/unit-tests.txt`). Round 2 changes nothing
-  else that round 1's comparison covered.
+- **Types.** `vue-tsc --noEmit -p tsconfig.src.json` passes on the cured tree, and on the
+  combined tree.
+- **Unit and gate tests**, the full suite (`vitest run --maxWorkers=2`), on 11.1.1 and on
+  the cure: 2494 tests on each, 2439 passed, 41 failed and 14 skipped on each. The same 41
+  tests fail on both, and the same three files fail to load on both, name for name as in
+  round 3. No test fails on the cure that passes on 11.1.1, and no test is new or missing.
+  Each failure reads something a `git archive` without `docs/` lacks: a `docs/` file (the
+  gate register's 22, the consumer-prose, consumer-paths, drive-tokens, dissolve, easing and
+  sparse-checkout tests), a built `dist/` or `dist-demo/` (public-surface's seven,
+  boot-graph's three, the lightningcss and backdrop-prefix gates), the git index (the
+  comment-ratio census reads 0 lines), or the package's own built export
+  (`FourierField.smoke.test.ts`, which imports `@mkbabb/glass-ui/fourier-math`)
+  (`record/unit-tests.txt`).
+- **Library build.** `vite build` passes on the cure. `dist/styles/index.css` declares
+  `@layer theme,base,components,utilities,reduced-motion,print` and `dist/styles/print.css`
+  carries the print rules (553 B); the reveal, with the body test, ships in the selection
+  group's chunk. With that `dist/` built, the files that read it (`public-surface.spec.ts`,
+  the lightningcss and backdrop-prefix gates, `sfc-sheets.test.ts` and
+  `FourierField.smoke.test.ts`) pass, 139 of 139. Round 3 read 11.1.1 the same way.
 
-## 4. What was not run
+## 6. What was not run
 
-- **Real print.** The witness emulates print media and reads computed styles. Nothing was
-  paginated or sent to a printer or a PDF. Chromium repeats a `position: fixed` box on each
-  printed page, so a Dialog that prints flat where it stands may repeat on a long page;
-  not read.
+- **Paper in WebKit.** Playwright's WebKit has no PDF output; the paper read is the
+  critic's, in Chromium (GL-6).
 - **Menus and Select lists under print.** The rule hides them; no cell opens one.
 - **Safe areas on a device.** WebKit has no inset override, so GL-13 in WebKit reads the
   rule and the height kept, not the inset. No iPhone was used.
-- **More of GL-12.** A Sheet over a Dialog, three layers and a popover opened from a covered
-  layer were not read. Escape pressed during the top layer's exit was read by the critic
-  (N3), not by this seat.
+- **More of GL-12.** A popover opened from a covered Dialog, a Sheet over a Sheet on the
+  side placement, and the critic's N3 (Escape pressed during the top's exit) were not read
+  here.
 - **GL-17 where the page would move.** The witness reads the focus call and its
   `preventScroll`; its page did not move on 11.1.1 either. The touch arm runs in Chromium
   only.
-- **GL-8's hover arm.** Unchanged and not read.
-- **More of GL-18.** The witness reads a horizontal strip in a horizontal run. A vertical
-  strip, a right-to-left one, Home and End, a ToggleGroup, the dock's run, and a run inside
-  a shadow root (Home Assistant's cards) were not read.
-- **The combined 11.1.2 tree.** With phone-scroll's patches it applies and typechecks; no
-  browser read it.
-- **Firefox**, the full unit suite, and the comment-ratio gate (its census needs the git
-  index, so it reads 0 lines in an archive on both trees).
+- **GL-8's hover arm.** Unchanged and not read with a mouse; `pop-touch` reads it on a
+  phone, where it takes the click arm.
+- **More of GL-18.** Round 3's critic read a right-to-left run, Home and End, smooth
+  scrolling on the root and on a pane, a pane with a fade at its foot, a popover whose
+  content scrolls and an app shell, on round 3's cure (`critique-sci.md`, its third
+  section); this seat did not read them again, and round 4's walk is round 3's wherever the
+  root's overflow is `visible`. The dock's run and a strip inside a fixed surface that runs
+  past the viewport were not read. Home Assistant itself was not read; the `shadow-pane`
+  cell stands in for its cards.
+- **Firefox.**
 - **The cured tree and the patch.** The witness read the tree `cure.patch` makes, file for
   file; nothing changed after the readings.
 
-## 5. Files
+## 7. Files
 
 - `cure.patch`: the patch against `release/11.1.1`.
 - `NOTE-atlas.md`: the note for atlas.
-- `critique-sci.md`: the critic's read of round 1.
-- `tools/`: the witness page (`harness/`), `build.sh`, `witness.mjs`, `judge.mjs`,
+- `critique-sci.md`: the critics' reads of rounds 1 to 3.
+- `tools/`: the witness page (`harness/`), `build.sh`, `witness.mjs`, `judge.mjs`
+  (with a third reading, it judges the cells that reading holds on all three trees; a
+  fourth argument names the middle and cure columns),
   `table-into-root.py` (puts a verdict table into this file), and `dbg.mjs`,
   `dbg-print.mjs`, `dbg-stack.mjs` (the debug reads round 1 used to find the print and
   focus causes) and `dbg-sort.mjs` (round 2's read of the sort button's height under
   touch).
 - `record/`: the readings, the verdict tables, the run logs and the unit test comparison
-  (`unit-tests.txt`).
+  (`unit-tests.txt`). `verdicts-{chromium,webkit}.md` judge 11.1.1 against the cure,
+  `verdicts-r3-*.md` add round 3's tree for the GL-18 cells, `verdicts-comb-*.md` judge
+  11.1.1 against the combined tree, and `verdicts-r2-*.md` are round 3's reads of round 2's
+  tree.
+- `trees/`: this seat's trees (`r4-base`, `r4-r3`, `r4-cure`, `r4-comb` and two check
+  trees) are deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Other seats'
+  trees stay.
