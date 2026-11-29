@@ -12,20 +12,25 @@ index e573928..1342e8d 100644
    exists to provide. The `dt` is clamped (~50 ms) so a tab-throttle / offscreen-park-resume gap
    cannot teleport the mark.
 diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
-index bce4ce5..43f3045 100644
+index bce4ce5..80f213a 100644
 --- a/src/components/data-table/DataTable.vue
 +++ b/src/components/data-table/DataTable.vue
-@@ -3,16 +3,18 @@ import {
+@@ -1,18 +1,23 @@
+ <script setup lang="ts" generic="T extends Record<string, any>">
+ import {
      computed,
++    h,
      mergeProps,
      nextTick,
 +    onBeforeUnmount,
      onBeforeUpdate,
++    onMounted,
      onUpdated,
      ref,
 +    useId,
      useSlots,
      watch,
++    type FunctionalComponent,
  } from "vue";
  import { useResizeObserver } from "../../composables/dom";
  import {
@@ -35,7 +40,7 @@ index bce4ce5..43f3045 100644
      TableCell,
      TableHead,
      TableHeader,
-@@ -26,6 +28,7 @@ import {
+@@ -26,6 +31,7 @@ import {
      type RowEntry,
  } from "./composables/useDataTableRowIdentity";
  import { useDataTableResponsive } from "./composables/useDataTableResponsive";
@@ -43,7 +48,7 @@ index bce4ce5..43f3045 100644
  import { cn } from "../_shared/class-names";
  import { FOCUSABLE_SELECTOR } from "../_shared/focus";
  
-@@ -36,6 +39,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
+@@ -36,6 +42,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
      selectable: false,
      responsive: false,
      cardBreakpoint: 640,
@@ -51,7 +56,7 @@ index bce4ce5..43f3045 100644
  });
  
  const emit = defineEmits<{
-@@ -43,21 +47,18 @@ const emit = defineEmits<{
+@@ -43,21 +50,18 @@ const emit = defineEmits<{
      "update:selectedRowId": [id: PropertyKey];
      "update:tabbableRowId": [id: PropertyKey];
      select: [row: T];
@@ -76,22 +81,75 @@ index bce4ce5..43f3045 100644
  const renderedState = computed(() => {
      if (props.status === "error") return "error";
      if (props.status === "loading" && props.rows.length === 0) return "loading";
-@@ -103,6 +104,48 @@ watch(
+@@ -88,21 +92,92 @@ const { isCard, cardAt, headerColumn, bodyColumns } = useDataTableResponsive<T>(
+     containerWidth: rootWidth,
+ });
+ 
++/** The root's content-box width, as the observer reports it (`clientWidth` is
++ *  untransformed and excludes border and scrollbar). */
++function contentWidth(el: HTMLElement): number {
++    const cs = getComputedStyle(el);
++    return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
++}
++
+ watch(
+     isCard,
+     (card) => {
+         const el = rootRef.value;
+         if (!el) return;
+-        // The content-box width, as the observer reports it (`clientWidth` is
+-        // untransformed and excludes border and scrollbar).
+-        const cs = getComputedStyle(el);
+-        const width =
+-            el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
++        const width = contentWidth(el);
+         heldWidth = cardAt(width) === card ? Number.NaN : width;
+     },
      { flush: "post" },
  );
  
++// The projection is taken from the root's width as it mounts, before its first paint;
++// the observer, which reports from the next frame, then follows the root's changes.
++onMounted(() => {
++    if (props.responsive && rootRef.value) rootWidth.value = contentWidth(rootRef.value);
++});
++
++// THE VIEWPORT. Each projection scrolls its rows in one element, which fills the
++// root's block size; a host reads it through `viewportRef` (a virtualizer, a scroll
++// restorer). The sticky header and first column hold against it.
++const viewportEl = ref<HTMLElement | null>(null);
++
 +// The fit runs on the table only: the cards stack every column.
 +const rulerRef = ref<HTMLElement | null>(null);
-+const { shown: shownColumns, folded: foldedColumns } = useDataTableFit<T>({
++const {
++    shown: shownColumns,
++    folded: foldedColumns,
++    foldStyle,
++    foldContent,
++} = useDataTableFit<T>({
 +    enabled: () => props.fit && !isCard.value,
 +    columns: () => props.columns,
 +    ruler: rulerRef,
++    viewport: viewportEl,
 +});
++
++/** A moving column's content, clipped at the cell's edge and kept at its own width, so it
++ *  never rewraps or holds the column open; any other cell's content, as it is. */
++const FoldClip: FunctionalComponent<{ size?: string }> = ({ size }, { slots }) => {
++    const content = slots.default?.() ?? [];
++    if (size === undefined) return content.length === 1 ? content[0] : content;
++    return h("div", { class: "data-table-fold" }, [
++        h("div", { class: "data-table-fold-content", style: { inlineSize: size } }, content),
++    ]);
++};
 +const tableColumns = computed(() => (isCard.value ? props.columns : shownColumns.value));
 +watch(
 +    () => foldedColumns.value.map((col) => col.key).join("\u0000"),
 +    () => emit("fold", foldedColumns.value),
 +);
++
++/** The cards hold rows: the card viewport then carries the table's role. */
++const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
 +
 +const logicalColumnCount = computed(
 +    () => props.ariaColCount ?? tableColumns.value.length + (hasRowActions.value ? 1 : 0),
@@ -100,10 +158,6 @@ index bce4ce5..43f3045 100644
 +    () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
 +);
 +
-+// THE VIEWPORT. Each projection scrolls its rows in one element, which fills the
-+// root's block size; a host reads it through `viewportRef` (a virtualizer, a scroll
-+// restorer). The sticky header and first column hold against it.
-+const viewportEl = ref<HTMLElement | null>(null);
 +watch(viewportEl, (el) => props.viewportRef?.(el), { flush: "post", immediate: true });
 +onBeforeUnmount(() => props.viewportRef?.(null));
 +
@@ -125,7 +179,7 @@ index bce4ce5..43f3045 100644
  // Stable identity validation stays separate from rendering and interaction.
  const { rowEntries } = useDataTableRowIdentity<T>({
      rows: () => props.rows,
-@@ -146,6 +189,15 @@ function getCellValue(row: T, col: DataTableColumn<T>): string {
+@@ -146,6 +221,15 @@ function getCellValue(row: T, col: DataTableColumn<T>): string {
      return raw == null ? "—" : String(raw);
  }
  
@@ -141,7 +195,7 @@ index bce4ce5..43f3045 100644
  function toggleSort(col: DataTableColumn<T>) {
      if (!col.sortable) return;
      const current = props.sort;
-@@ -237,29 +289,22 @@ const tabbableKey = computed<PropertyKey | null>(() => {
+@@ -237,29 +321,22 @@ const tabbableKey = computed<PropertyKey | null>(() => {
      return selected?.key ?? rowEntries.value[0]?.key ?? null;
  });
  
@@ -174,7 +228,7 @@ index bce4ce5..43f3045 100644
      const focusable = props.selectable || props.tabbableRowId !== undefined;
      const roving = focusable
          ? {
-@@ -269,7 +314,7 @@ function rowBindings(
+@@ -269,7 +346,7 @@ function rowBindings(
                onKeydown: (event: KeyboardEvent) => onRowKeydown(event, entry),
            }
          : {};
@@ -183,7 +237,7 @@ index bce4ce5..43f3045 100644
  }
  </script>
  
-@@ -279,11 +324,11 @@ function rowBindings(
+@@ -279,11 +356,22 @@ function rowBindings(
          ref="rootRef"
          :class="cn('data-table', props.class)"
          :data-state="renderedState"
@@ -191,41 +245,55 @@ index bce4ce5..43f3045 100644
          :aria-busy="status === 'loading' || undefined"
      >
          <!-- ── Card projection (responsive, narrow container) ────────── -->
-         <template v-if="isCard">
+-        <template v-if="isCard">
 -            <!-- Loading skeleton -->
++        <!-- One viewport in every state, as the table's container is, so a host that reads
++             it (a virtualizer that waits for its scroller) has it before any row exists. -->
++        <div
++            v-if="isCard"
++            ref="viewportEl"
++            class="data-table-cards data-table-viewport"
++            :role="cardRows ? (tableRole ?? 'table') : undefined"
++            :aria-label="cardRows ? ariaLabel : undefined"
++            :aria-labelledby="cardRows && !ariaLabel && hasCaption ? captionId : undefined"
++            :aria-colcount="cardRows ? logicalColumnCount : undefined"
++            :aria-rowcount="cardRows ? logicalRowCount : undefined"
++        >
              <div
                  v-if="status === 'error'"
                  class="data-table-state glass-quiet"
-@@ -292,6 +337,7 @@ function rowBindings(
+@@ -292,10 +380,8 @@ function rowBindings(
                  <slot name="error">Unable to load data</slot>
              </div>
  
+-            <div
+-                v-else-if="status === 'loading' && rows.length === 0"
+-                class="data-table-cards"
+-            >
 +            <!-- Loading skeleton -->
-             <div
-                 v-else-if="status === 'loading' && rows.length === 0"
-                 class="data-table-cards"
-@@ -306,22 +352,51 @@ function rowBindings(
++            <template v-else-if="status === 'loading' && rows.length === 0">
+                 <div
+                     v-for="i in skeletonRows"
+                     :key="'skel-card-' + i"
+@@ -304,24 +390,44 @@ function rowBindings(
+                     <Skeleton class="data-table-card-skeleton-title" />
+                     <Skeleton class="h-3 w-3/4" />
                  </div>
-             </div>
+-            </div>
++            </template>
  
 -            <!-- Data cards -->
+-            <div
+-                v-else-if="rows.length > 0"
+-                class="data-table-cards"
+-                :role="selectable ? 'listbox' : undefined"
+-                :aria-label="selectable ? (ariaLabel ?? 'Rows') : undefined"
+-            >
 +            <!-- Data cards. They keep the table's semantics: the same role, a header row
 +                 for assistive technology, one row per card and one cell per field. A
 +                 field's visible label is hidden from that tree, where its column header
 +                 already names it. -->
-             <div
-                 v-else-if="rows.length > 0"
--                class="data-table-cards"
--                :role="selectable ? 'listbox' : undefined"
--                :aria-label="selectable ? (ariaLabel ?? 'Rows') : undefined"
-+                ref="viewportEl"
-+                class="data-table-cards data-table-viewport"
-+                :role="tableRole ?? 'table'"
-+                :aria-label="ariaLabel"
-+                :aria-labelledby="!ariaLabel && hasCaption ? captionId : undefined"
-+                :aria-colcount="logicalColumnCount"
-+                :aria-rowcount="logicalRowCount"
-             >
++            <template v-else-if="rows.length > 0">
                  <div
 -                    v-for="(entry, index) in rowEntries"
 -                    :key="entry.key"
@@ -267,7 +335,7 @@ index bce4ce5..43f3045 100644
                              <component
                                  v-if="headerColumn?.component"
                                  :is="headerColumn.component"
-@@ -332,35 +407,45 @@ function rowBindings(
+@@ -332,155 +438,205 @@ function rowBindings(
                                  {{ getCellValue(entry.row, headerColumn) }}
                              </template>
                          </div>
@@ -329,17 +397,17 @@ index bce4ce5..43f3045 100644
 -                        </template>
 -                    </dl>
                  </div>
-+                <slot name="sentinel" />
-             </div>
+-            </div>
++            </template>
  
              <!-- Empty state -->
-@@ -368,119 +453,157 @@ function rowBindings(
+             <div v-else class="data-table-state glass-quiet">
                  <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
                  <slot v-else name="empty">No rows yet</slot>
              </div>
-+            <!-- With no card list, the sentinel follows the state card. -->
-+            <slot v-if="status === 'error' || rows.length === 0" name="sentinel" />
-         </template>
+-        </template>
++            <slot name="sentinel" />
++        </div>
  
          <!-- ── Tabular layout (default + wide container) ─────────────── -->
 -        <Table
@@ -417,7 +485,7 @@ index bce4ce5..43f3045 100644
 +                            v-for="col in tableColumns"
                              :key="col.key"
 +                            :class="col.headerClass"
-+                            :style="cellWidth(col)"
++                            :style="foldStyle(col, 'head') ?? cellWidth(col)"
                              :data-align="col.align ?? 'left'"
 +                            :aria-sort="ariaSort(col)"
                          >
@@ -426,17 +494,19 @@ index bce4ce5..43f3045 100644
 -                        <TableCell v-if="hasRowActions" class="data-table-actions-cell">
 -                            <Skeleton class="data-table-action-skeleton" />
 -                        </TableCell>
-+                            <button
-+                                v-if="col.sortable"
-+                                type="button"
-+                                class="data-table-sort focus-ring"
-+                                :data-align="col.align ?? 'left'"
-+                                @click="toggleSort(col)"
-+                            >
-+                                <span>{{ col.label }}</span>
-+                                <span aria-hidden="true">{{ sortIndicator(col) }}</span>
-+                            </button>
-+                            <template v-else>{{ col.label }}</template>
++                            <FoldClip :size="foldContent(col, 'head')">
++                                <button
++                                    v-if="col.sortable"
++                                    type="button"
++                                    class="data-table-sort focus-ring"
++                                    :data-align="col.align ?? 'left'"
++                                    @click="toggleSort(col)"
++                                >
++                                    <span>{{ col.label }}</span>
++                                    <span aria-hidden="true">{{ sortIndicator(col) }}</span>
++                                </button>
++                                <template v-else>{{ col.label }}</template>
++                            </FoldClip>
 +                        </TableHead>
 +                        <!-- Trailing actions column header (auto when row-actions slot is provided) -->
 +                        <TableHead v-if="hasRowActions" class="data-table-actions-cell" />
@@ -525,18 +595,20 @@ index bce4ce5..43f3045 100644
 +                                        ? cn('table-cell align-middle data-table-row-header', col.class)
 +                                        : col.class
 +                                "
-+                                :style="cellWidth(col)"
++                                :style="foldStyle(col, 'body') ?? cellWidth(col)"
 +                                :data-align="col.align ?? 'left'"
 +                            >
-+                                <component
-+                                    v-if="col.component"
-+                                    :is="col.component"
-+                                    :value="getNestedValue(entry.row, col.key)"
-+                                    :row="entry.row"
-+                                />
-+                                <template v-else>{{
-+                                    getCellValue(entry.row, col)
-+                                }}</template>
++                                <FoldClip :size="foldContent(col, 'body')">
++                                    <component
++                                        v-if="col.component"
++                                        :is="col.component"
++                                        :value="getNestedValue(entry.row, col.key)"
++                                        :row="entry.row"
++                                    />
++                                    <template v-else>{{
++                                        getCellValue(entry.row, col)
++                                    }}</template>
++                                </FoldClip>
 +                            </component>
 +                            <TableCell
 +                                v-if="hasRowActions"
@@ -591,21 +663,30 @@ index bce4ce5..43f3045 100644
  
 diff --git a/src/components/data-table/composables/useDataTableFit.ts b/src/components/data-table/composables/useDataTableFit.ts
 new file mode 100644
-index 0000000..049639c
+index 0000000..66a1faa
 --- /dev/null
 +++ b/src/components/data-table/composables/useDataTableFit.ts
-@@ -0,0 +1,113 @@
-+// Which leading columns fit the table's viewport, measured off a hidden ruler.
+@@ -0,0 +1,550 @@
++// Which leading columns fit the table's viewport, measured off a hidden ruler, and the
++// motion that folds a column away and brings it back.
++import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
 +import {
 +    computed,
++    nextTick,
 +    onScopeDispose,
 +    shallowRef,
 +    toValue,
 +    watch,
 +    type ComputedRef,
++    type CSSProperties,
 +    type MaybeRefOrGetter,
 +    type Ref,
 +} from "vue";
++import { FRAME_MS } from "../../../composables/motion/core/constants";
++import { motionTempo } from "../../../composables/motion/core/motionTempo";
++import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
++import { readReducedClock, type ExitClock } from "../../../composables/motion/spring/exitClock";
++import { springPreset } from "../../../composables/motion/spring/springPresets";
 +import type { DataTableColumn } from "../types";
 +
 +export interface UseDataTableFitOptions<T> {
@@ -619,24 +700,101 @@ index 0000000..049639c
 +     * `data-actions` carries the row-actions column.
 +     */
 +    ruler: Readonly<Ref<HTMLElement | null>>;
++    /** The viewport: a fold's frame is written on it, and its cells are read from it. */
++    viewport: Readonly<Ref<HTMLElement | null>>;
 +}
 +
++/** Which row a cell sits in: the header's or a body row. */
++export type DataTableFoldPart = "head" | "body";
++
 +export interface UseDataTableFitReturn<T> {
-+    /** The leading columns that fit, the first always among them. */
++    /** The columns the table renders: the leading ones that fit, and any column on its way out or in. */
 +    shown: ComputedRef<DataTableColumn<T>[]>;
-+    /** The columns after them. */
++    /** The columns that do not fit, in order, reported as their fold starts. */
 +    folded: ComputedRef<DataTableColumn<T>[]>;
++    /** The cell style of a column folding or returning; undefined for a column at rest. */
++    foldStyle: (col: DataTableColumn<T>, part: DataTableFoldPart) => CSSProperties | undefined;
++    /** The inline size a moving column's content keeps, so it never rewraps; undefined at rest. */
++    foldContent: (col: DataTableColumn<T>, part: DataTableFoldPart) => string | undefined;
++}
++
++/** A cell's inline padding and borders, and the inline size its content keeps. */
++interface Inset {
++    start: number;
++    end: number;
++    borderStart: number;
++    borderEnd: number;
++    content: number;
++}
++
++/** A column on its way out (`to` 0) or in (`to` 1), or one easing to a new declared width. */
++interface Fold {
++    slot: number;
++    to: 0 | 1;
++    /** Its share of its width and its opacity, 0 to 1; for a width, the share of the way. */
++    k: number;
++    spring: SpringProgress | null;
++    clock: (ExitClock & { from: number; elapsed: number }) | null;
++    insets: Record<DataTableFoldPart, Inset | null> | null;
++    /** The width a column folds from when its declared width changed as it began to. */
++    basis?: number;
++    /** The width a column eases from to its new declared width. */
++    from?: number;
 +}
 +
 +const inlineSize = (entry: ResizeObserverEntry, box: "border" | "content"): number =>
 +    (box === "border" ? entry.borderBoxSize : entry.contentBoxSize)?.[0]?.inlineSize ??
 +    entry.contentRect.width;
 +
++const INSET_PROPERTIES = [
++    "padding-inline-start",
++    "padding-inline-end",
++    "border-inline-start-width",
++    "border-inline-end-width",
++] as const;
++
++/** A cell's own inset, read with the fold's inline insets set aside. */
++function readInset(cell: Element | undefined, width: number): Inset | null {
++    if (!(cell instanceof HTMLElement)) return null;
++    const rendered = cell.getBoundingClientRect().width;
++    const written = cell.style.cssText;
++    for (const property of INSET_PROPERTIES) cell.style.removeProperty(property);
++    const cs = getComputedStyle(cell);
++    const px = (value: string) => parseFloat(value) || 0;
++    const inset = {
++        start: px(cs.paddingInlineStart),
++        end: px(cs.paddingInlineEnd),
++        borderStart: px(cs.borderInlineStartWidth),
++        borderEnd: px(cs.borderInlineEndWidth),
++    };
++    cell.style.cssText = written;
++    const sides = inset.start + inset.end + inset.borderStart + inset.borderEnd;
++    return { ...inset, content: Math.max(rendered, width) - sides };
++}
++
 +/**
 + * The ruler measures every column whether or not the table shows it, so hiding a column
 + * never changes the measure that hid it. The observer takes sizes from its entries only,
 + * and the fold resizes nothing it observes: the ruler is out of flow and as wide as the
 + * viewport, whose inline size the fold leaves alone.
++ *
++ * THE FOLD. A column that stops fitting does not leave in one frame: its width goes to 0
++ * and its cells fade on the `dock` spring while the columns before it take the freed
++ * width in the same motion, and a column that fits again opens the same way. Its width
++ * is at most the room the columns before it leave, so the table never overflows the
++ * viewport on the way. Only the change of count moves on the spring; a viewport that
++ * resizes moves every width with it, frame for frame. Under reduced motion the same
++ * change eases over `--duration-control`, the width with the fade, so nothing cuts.
++ * Each frame's widths and opacities are custom properties on the viewport, one set per
++ * moving column, so a frame writes one element and renders nothing.
++ *
++ * A shown column whose declared `width` changes eases to the new width on the same clock,
++ * and a column that folds as it changes folds from the width it had, so a host that
++ * re-declares its widths moves the table as a fold does. The column holds its width from
++ * the flush that re-declares it, before that render paints; the ruler's report then gives
++ * only the width it eases to and the count, whenever the browser delivers it.
++ *
++ * While a column moves the viewport carries `data-folding`.
 + */
 +export function useDataTableFit<T>(
 +    options: UseDataTableFitOptions<T>,
@@ -645,22 +803,56 @@ index 0000000..049639c
 +    const actions = shallowRef(0);
 +    const widths = shallowRef<ReadonlyMap<string, number>>(new Map());
 +    let observer: ResizeObserver | null = null;
++    // Each column's declared width at its last measure, and, while a measure is applied,
++    // the width each shown column had before its declared width changed.
++    const declaredAt = new Map<string, string | undefined>();
++    let declaredFrom: ReadonlyMap<string, number> = new Map();
 +
 +    function onResize(entries: ResizeObserverEntry[]): void {
++        const columns = toValue(options.columns);
++        const before = widths.value;
++        const rendered = new Set(shown.value.map((col) => col.key));
++        const changed = new Map<string, number>();
++        const reported = new Set<string>();
 +        let next: Map<string, number> | null = null;
 +        for (const entry of entries) {
 +            const el = entry.target as HTMLElement;
 +            const key = el.dataset.column;
 +            if (key !== undefined) {
-+                next ??= new Map(widths.value);
-+                next.set(key, inlineSize(entry, "border"));
++                next ??= new Map(before);
++                const width = inlineSize(entry, "border");
++                const declared = columns.find((col) => col.key === key)?.width;
++                const old = before.get(key);
++                if (
++                    count.value !== null &&
++                    old !== undefined &&
++                    rendered.has(key) &&
++                    declaredAt.get(key) !== declared &&
++                    Math.abs(width - old) > 0.5
++                ) {
++                    changed.set(key, old);
++                }
++                declaredAt.set(key, declared);
++                next.set(key, width);
++                reported.add(key);
 +            } else if (el.dataset.actions !== undefined) {
 +                actions.value = inlineSize(entry, "border");
 +            } else {
 +                room.value = inlineSize(entry, "content");
 +            }
 +        }
++        declaredFrom = changed;
 +        if (next) widths.value = next;
++        if (changed.size) ease(changed);
++        declaredFrom = new Map();
++        // A column held at its re-declaration that the report does not move lets go.
++        let freed = false;
++        for (const [key, fold] of Array.from(moving)) {
++            if (!isHeld(fold) || !reported.has(key) || changed.has(key)) continue;
++            release(key);
++            freed = true;
++        }
++        if (freed) publish();
 +    }
 +
 +    function disconnect(): void {
@@ -685,17 +877,16 @@ index 0000000..049639c
 +        },
 +        { flush: "post", immediate: true },
 +    );
-+    onScopeDispose(disconnect);
 +
-+    const count = computed(() => {
++    /** How many leading columns fit, or null while the fit is off or a column unmeasured. */
++    const fits = computed<number | null>(() => {
 +        const columns = toValue(options.columns);
-+        if (!toValue(options.enabled) || room.value <= 0) return columns.length;
++        if (!toValue(options.enabled) || room.value <= 0) return null;
 +        let used = actions.value;
 +        let n = 0;
 +        for (const col of columns) {
 +            const width = widths.value.get(col.key);
-+            // A column not yet measured: show everything until the ruler has reported.
-+            if (width === undefined) return columns.length;
++            if (width === undefined) return null;
 +            if (n > 0 && used + width > room.value + 0.5) break;
 +            used += width;
 +            n += 1;
@@ -703,9 +894,327 @@ index 0000000..049639c
 +        return Math.max(Math.min(1, columns.length), n);
 +    });
 +
++    // The count the table shows. Null until the ruler first reports, when every column
++    // shows; it then takes the fit at once, since a first measure folds nothing that was
++    // seen. It holds through a frame in which a new column is still unmeasured.
++    const count = shallowRef<number | null>(null);
++    const moving = new Map<string, Fold>();
++    const folds = shallowRef<ReadonlyMap<string, Fold>>(new Map());
++    const frames = new RAFPlayback();
++    let lastFrame = 0;
++
++    const varOf = (slot: number) => `--data-table-fold-${slot}`;
++    const publish = () => {
++        folds.value = new Map(moving);
++        toValue(options.viewport)?.toggleAttribute("data-folding", moving.size > 0);
++    };
++    /** A column held at its width since its declared width changed, its ease not yet begun. */
++    const isHeld = (fold: Fold) => fold.from !== undefined && !fold.spring && !fold.clock;
++
++    function freeSlot(): number {
++        const taken = new Set(Array.from(moving.values(), (fold) => fold.slot));
++        let slot = 0;
++        while (taken.has(slot)) slot += 1;
++        return slot;
++    }
++
++    /** Writes each moving column's width, inset scale and opacity onto the viewport. */
++    function paint(): void {
++        const el = toValue(options.viewport);
++        if (!el) return;
++        const columns = toValue(options.columns);
++        const n = count.value ?? columns.length;
++        let used = actions.value;
++        columns.forEach((col, index) => {
++            const width = widths.value.get(col.key) ?? 0;
++            const fold = moving.get(col.key);
++            if (!fold) {
++                if (index < n) used += width;
++                return;
++            }
++            const k = Math.min(1, Math.max(0, fold.k));
++            if (fold.from !== undefined) {
++                const size = fold.from + (width - fold.from) * k;
++                used += size;
++                el.style.setProperty(varOf(fold.slot), `${size}px`);
++                return;
++            }
++            const basis = fold.basis ?? width;
++            const size = Math.max(0, Math.min(basis * k, room.value - used));
++            used += size;
++            el.style.setProperty(varOf(fold.slot), `${size}px`);
++            el.style.setProperty(`${varOf(fold.slot)}-r`, String(basis > 0 ? size / basis : 0));
++            el.style.setProperty(`${varOf(fold.slot)}-o`, String(k));
++        });
++    }
++
++    function release(key: string): void {
++        const fold = moving.get(key);
++        if (!fold) return;
++        moving.delete(key);
++        const el = toValue(options.viewport);
++        for (const suffix of ["", "-r", "-o"]) el?.style.removeProperty(`${varOf(fold.slot)}${suffix}`);
++    }
++
++    function stop(): void {
++        frames.stop();
++        for (const key of Array.from(moving.keys())) release(key);
++        publish();
++    }
++
++    function drive(): void {
++        paint();
++        if (frames.running || moving.size === 0) return;
++        lastFrame = 0;
++        frames.loop((now) => {
++            const dt = lastFrame ? Math.min(now - lastFrame, FRAME_MS) : FRAME_MS;
++            lastFrame = now;
++            const settled: string[] = [];
++            for (const [key, fold] of moving) {
++                if (fold.spring) {
++                    fold.k = fold.spring.tickDt(dt);
++                    if (fold.spring.settled) settled.push(key);
++                } else if (fold.clock) {
++                    const clock = fold.clock;
++                    clock.elapsed += dt;
++                    const p = Math.min(1, clock.elapsed / clock.ms);
++                    fold.k = clock.from + (fold.to - clock.from) * clock.ease(p);
++                    if (p >= 1) settled.push(key);
++                }
++            }
++            paint();
++            if (settled.length) {
++                for (const key of settled) release(key);
++                publish();
++            }
++            return moving.size > 0;
++        });
++    }
++
++    /** The cells of the column the table renders at `index`: its header and its first body row's. */
++    function cellsAt(index: number): Record<DataTableFoldPart, Element | undefined> {
++        const el = toValue(options.viewport);
++        return {
++            head: el?.querySelector(":scope > table > thead > tr")?.children[index],
++            body: el?.querySelector(":scope > table > tbody > tr")?.children[index],
++        };
++    }
++
++    function readInsets(col: DataTableColumn<T>, index: number, width: number): Fold["insets"] {
++        const cells = cellsAt(index);
++        return { head: readInset(cells.head, width), body: readInset(cells.body, width) };
++    }
++
++    function dockSpring(initial: number): SpringProgress {
++        const row = springPreset("dock");
++        return new SpringProgress({
++            response: row.response * motionTempo(),
++            dampingFraction: row.dampingFraction,
++            initial,
++            initialVelocity: 0,
++            settleThreshold: 1e-3,
++            velocitySettleThreshold: 1e-3,
++            respectReducedMotion: false,
++        });
++    }
++
++    /** Moves the columns between two counts, out past `to` when it falls and in when it
++     *  rises; `rendered` is what the table renders as the count changes. */
++    function move(from: number, to: number, rendered: DataTableColumn<T>[]): void {
++        const columns = toValue(options.columns);
++        const reduced = readReducedMotion();
++        const clock = reduced ? readReducedClock() : null;
++        if (reduced && !clock) return;
++        const lo = Math.min(from, to);
++        const hi = Math.min(Math.max(from, to), columns.length);
++        const target: 0 | 1 = to > from ? 1 : 0;
++        for (let index = lo; index < hi; index++) {
++            const col = columns[index];
++            let fold = moving.get(col.key);
++            if (fold?.from !== undefined) {
++                // A column easing to a new width that now folds: it folds from where it stands.
++                const to = declaredFrom.get(col.key) ?? widths.value.get(col.key) ?? 0;
++                const present = fold.from + (to - fold.from) * fold.k;
++                release(col.key);
++                fold = undefined;
++                declaredFrom = new Map(declaredFrom).set(col.key, present);
++            }
++            if (!fold) {
++                const at = rendered.indexOf(col);
++                if (target === 0 && at < 0) continue;
++                // A column whose declared width changed as it began to fold folds from the
++                // width it had.
++                const basis = target === 0 ? declaredFrom.get(col.key) : undefined;
++                fold = {
++                    slot: freeSlot(),
++                    to: target,
++                    k: 1 - target,
++                    spring: null,
++                    clock: null,
++                    // A column on its way out is read where it stands; one coming in is
++                    // read once its cells render.
++                    insets:
++                        target === 0
++                            ? readInsets(col, at, basis ?? widths.value.get(col.key) ?? 0)
++                            : null,
++                    basis,
++                };
++                moving.set(col.key, fold);
++            }
++            fold.to = target;
++            if (clock) {
++                fold.spring = null;
++                fold.clock = { ...clock, from: fold.k, elapsed: 0 };
++            } else {
++                fold.clock = null;
++                fold.spring ??= dockSpring(fold.k);
++                fold.spring.target = target;
++            }
++        }
++        publish();
++        drive();
++        if (target === 1) void nextTick(readArrivals);
++    }
++
++    /** Reads the insets of columns that came in, once their cells are in the table. */
++    function readArrivals(): void {
++        let read = false;
++        shown.value.forEach((col, index) => {
++            const fold = moving.get(col.key);
++            if (!fold || fold.insets || fold.from !== undefined) return;
++            fold.insets = readInsets(col, index, widths.value.get(col.key) ?? 0);
++            read = true;
++        });
++        if (read) publish();
++    }
++
++    /** Eases each shown column whose declared width changed from the width it had, on
++     *  the fold's clock; a column that folds or returns with the change moves as a fold. */
++    function ease(changed: ReadonlyMap<string, number>): void {
++        const reduced = readReducedMotion();
++        const clock = reduced ? readReducedClock() : null;
++        if (reduced && !clock) return;
++        for (const [key, old] of changed) {
++            const current = moving.get(key);
++            if (current && current.from === undefined) continue;
++            // From where it stands: a column already easing continues from its present width.
++            const from = current?.from !== undefined ? current.from + (old - current.from) * current.k : old;
++            const motion: Fold = current ?? { slot: freeSlot(), to: 1, k: 0, spring: null, clock: null, insets: null };
++            motion.from = from;
++            motion.k = 0;
++            motion.to = 1;
++            if (clock) {
++                motion.spring = null;
++                motion.clock = { ...clock, from: 0, elapsed: 0 };
++            } else {
++                motion.clock = null;
++                motion.spring = dockSpring(0);
++                motion.spring.target = 1;
++            }
++            moving.set(key, motion);
++        }
++        publish();
++        drive();
++    }
++
++    watch(
++        fits,
++        (next) => {
++            if (!toValue(options.enabled)) {
++                count.value = null;
++                stop();
++                return;
++            }
++            if (next === null) return;
++            const previous = count.value;
++            const rendered = shown.value;
++            count.value = next;
++            if (previous !== null && previous !== next) move(previous, next, rendered);
++        },
++        { flush: "sync" },
++    );
++
++    // A shown column whose declared width changes holds the width it has, in the flush that
++    // re-declares it, so the render that applies the new width paints the old one. The
++    // ruler's report then starts the ease from there, or lets the column go.
++    watch(
++        () => toValue(options.columns).map((col) => `${col.key}\u0000${col.width ?? ""}`).join("\u0001"),
++        () => {
++            if (count.value === null || !toValue(options.enabled)) return;
++            const rendered = new Set(shown.value.map((col) => col.key));
++            let held = false;
++            for (const col of toValue(options.columns)) {
++                const old = widths.value.get(col.key);
++                if (old === undefined || !rendered.has(col.key) || declaredAt.get(col.key) === col.width) continue;
++                const current = moving.get(col.key);
++                if (current && current.from === undefined) continue;
++                const from = current?.from !== undefined ? current.from + (old - current.from) * current.k : old;
++                moving.set(col.key, { slot: current?.slot ?? freeSlot(), to: 1, k: 0, spring: null, clock: null, insets: null, from });
++                held = true;
++            }
++            if (!held) return;
++            publish();
++            paint();
++        },
++        { flush: "pre" },
++    );
++
++    // A column that leaves the set stops moving with it.
++    watch(
++        () => toValue(options.columns).map((col) => col.key),
++        (keys) => {
++            const present = new Set(keys);
++            const gone = Array.from(moving.keys()).filter((key) => !present.has(key));
++            if (gone.length === 0) return;
++            for (const key of gone) release(key);
++            publish();
++        },
++    );
++
++    onScopeDispose(() => {
++        disconnect();
++        frames.stop();
++    });
++
++    const shown = computed(() => {
++        const columns = toValue(options.columns);
++        const n = count.value ?? columns.length;
++        return columns.filter((col, index) => index < n || folds.value.has(col.key));
++    });
++
++    function foldStyle(col: DataTableColumn<T>, part: DataTableFoldPart): CSSProperties | undefined {
++        const fold = folds.value.get(col.key);
++        if (!fold) return undefined;
++        const v = varOf(fold.slot);
++        if (fold.from !== undefined) return { inlineSize: `var(${v})`, minInlineSize: "0px", maxInlineSize: `var(${v})` };
++        const inset = fold.insets?.[part];
++        const scaled = (px: number | undefined) => (px ? `calc(${px}px * var(${v}-r))` : "0px");
++        return {
++            inlineSize: `var(${v})`,
++            minInlineSize: "0px",
++            maxInlineSize: `var(${v})`,
++            paddingInlineStart: scaled(inset?.start),
++            paddingInlineEnd: scaled(inset?.end),
++            borderInlineStartWidth: scaled(inset?.borderStart),
++            borderInlineEndWidth: scaled(inset?.borderEnd),
++            opacity: `var(${v}-o)`,
++        };
++    }
++
++    function foldContent(col: DataTableColumn<T>, part: DataTableFoldPart): string | undefined {
++        const fold = folds.value.get(col.key);
++        if (!fold || fold.from !== undefined) return undefined;
++        return `${fold.insets?.[part]?.content ?? fold.basis ?? widths.value.get(col.key) ?? 0}px`;
++    }
++
 +    return {
-+        shown: computed(() => toValue(options.columns).slice(0, count.value)),
-+        folded: computed(() => toValue(options.columns).slice(count.value)),
++        shown,
++        folded: computed(() => {
++            const columns = toValue(options.columns);
++            return count.value === null ? [] : columns.slice(count.value);
++        }),
++        foldStyle,
++        foldContent,
 +    };
 +}
 diff --git a/src/components/data-table/index.ts b/src/components/data-table/index.ts
@@ -719,20 +1228,23 @@ index 9e9a8ed..fcde416 100644
 +    DataTableViewportRef,
  } from "./types";
 diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
-index 496612f..0c8f873 100644
+index 496612f..3766508 100644
 --- a/src/components/data-table/styles.css
 +++ b/src/components/data-table/styles.css
-@@ -1,10 +1,121 @@
+@@ -1,10 +1,124 @@
  @layer components {
 +    /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
 +       short) and hands it to one viewport, the element that scrolls the rows: the table
 +       container in the table, the card list in the cards. A host that gives no block
-+       size gets a table as tall as its rows, as before. */
++       size gets a table as tall as its rows, as before. Its least inline size is 0, so a
++       grid or flex track never widens to the table: the viewport scrolls it instead, and
++       the root's width at mount is its host's, which picks the projection. */
 +    .data-table {
 +        display: flex;
 +        flex-direction: column;
 +        max-block-size: 100%;
 +        min-block-size: 0;
++        min-inline-size: 0;
 +    }
 +
 +    .data-table-viewport {
@@ -844,7 +1356,7 @@ index 496612f..0c8f873 100644
      .data-table-card,
      .data-table-state {
          border: 1px solid var(--border);
-@@ -34,11 +145,21 @@
+@@ -34,11 +148,21 @@
          height: 1rem;
      }
  
@@ -871,7 +1383,7 @@ index 496612f..0c8f873 100644
      }
  
      .data-table-card-title,
-@@ -52,12 +173,21 @@
+@@ -52,12 +176,21 @@
      }
  
      .data-table-card-fields {
@@ -893,7 +1405,7 @@ index 496612f..0c8f873 100644
      .data-table-card-label,
      .data-table-header-row {
          color: var(--muted-foreground);
-@@ -69,6 +199,23 @@
+@@ -69,6 +202,45 @@
          flex: none;
      }
  
@@ -914,11 +1426,33 @@ index 496612f..0c8f873 100644
 +        flex: none;
 +    }
 +
++    /* A column folding or returning: its cells' content keeps its own width and is clipped
++       at the cell's edge, held to the side it aligns to. The clip adds nothing to the
++       column's least width, so the column can close to nothing. */
++    .data-table-fold {
++        display: flex;
++        inline-size: 0;
++        min-inline-size: 100%;
++        overflow: hidden;
++    }
++
++    [data-align="right"] > .data-table-fold {
++        justify-content: flex-end;
++    }
++
++    [data-align="center"] > .data-table-fold {
++        justify-content: center;
++    }
++
++    .data-table-fold-content {
++        flex: none;
++    }
++
      .data-table-sort {
          display: inline-flex;
          width: 100%;
 diff --git a/src/components/data-table/types.ts b/src/components/data-table/types.ts
-index 375b4df..b7e79e6 100644
+index 375b4df..6eb8f89 100644
 --- a/src/components/data-table/types.ts
 +++ b/src/components/data-table/types.ts
 @@ -17,6 +17,16 @@ export interface DataTableColumn<T = any> {
@@ -948,7 +1482,7 @@ index 375b4df..b7e79e6 100644
  /** One-based absolute row index, including the header row at index 1. */
  export type DataTableRowIndex<T> = (row: T, mountedIndex: number) => number;
  
-@@ -80,14 +93,24 @@ export interface DataTableProps<T = any> {
+@@ -80,14 +93,29 @@ export interface DataTableProps<T = any> {
      selectable?: boolean;
      /** Stable identity of the selected row when selection is enabled. */
      selectedRowId?: PropertyKey | null;
@@ -970,6 +1504,11 @@ index 375b4df..b7e79e6 100644
 +     * folds the rest. `fold` reports the folded columns. The first column always shows.
 +     * It counts each column at its `width` (a column with none at its header), so the
 +     * table stays inside the viewport while every cell stays within its column's width.
++     * A column that folds closes and fades on a spring while the others take its width,
++     * one that returns opens the same way, and a shown column whose `width` changes eases
++     * to it; under reduced motion each eases briefly.
++     * `fold` fires as the folded keys change, with the columns as they were then: a host
++     * that re-declares its columns under the same keys maps the keys to its current ones.
 +     */
 +    fit?: boolean;
      class?: HTMLAttributes["class"];
@@ -1029,7 +1568,7 @@ index fd986a8..c3ecab2 100644
  const forwarded = useForwardPropsEmits(rootProps, emits);
  </script>
 diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index a432afc..80b7bf4 100644
+index a432afc..62f0d33 100644
 --- a/src/components/dialog/DialogContent.vue
 +++ b/src/components/dialog/DialogContent.vue
 @@ -1,5 +1,13 @@
@@ -1120,7 +1659,7 @@ index a432afc..80b7bf4 100644
  //
  // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
  // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
-@@ -101,10 +146,31 @@ const reducedMotion = useReducedMotion();
+@@ -101,10 +146,34 @@ const reducedMotion = useReducedMotion();
  const springStyle = computed<CSSProperties | undefined>(() => {
      if (!live.value) return undefined;
      const p = springMount.position.value; // 0 = mounted, 1 = dismissed
@@ -1139,12 +1678,15 @@ index a432afc..80b7bf4 100644
 +        const y = (a.y + a.height / 2 - (b.y + b.height / 2)) * p;
 +        const sx = 1 - p + (a.width / b.width) * p;
 +        const sy = 1 - p + (a.height / b.height) * p;
++        // While the plate moves it is its own layer, scaled as drawn rather than drawn
++        // again at each frame's scale; at rest it lets the layer go.
 +        return {
 +            transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`,
 +            transformOrigin: "50% 50%",
 +            scale: "1",
 +            opacity: String(1 - p),
 +            transition: "none",
++            willChange: p === 0 ? undefined : "transform",
 +        };
 +    }
      return {
@@ -1154,7 +1696,7 @@ index a432afc..80b7bf4 100644
          opacity: String(1 - p),
          transition: "none",
      };
-@@ -138,6 +204,7 @@ const resolveContentEl = (): HTMLElement | null =>
+@@ -138,6 +207,7 @@ const resolveContentEl = (): HTMLElement | null =>
      (contentAnchorEl.value?.closest(
          '[data-slot="dialog-content"]',
      ) as HTMLElement | null) ?? null;
@@ -1162,7 +1704,7 @@ index a432afc..80b7bf4 100644
  watch(
      () => dialogRoot.open.value,
      (open) => {
-@@ -150,6 +217,51 @@ watch(
+@@ -150,6 +220,51 @@ watch(
  );
  const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
  
@@ -1238,8 +1780,91 @@ index 0000000..13a9582
 +
 +/** The root hands its `origin` to the content, which runs the motion. */
 +export const DIALOG_ORIGIN: InjectionKey<() => DialogOrigin | undefined> = Symbol("dialog-origin");
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index a517a60..6cb7361 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -27,9 +27,15 @@
+ // and out instead, over the travel row's exit clock held to at most `--duration-fast`,
+ // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+ // fades out.
++//
++// THE FRAME CLOCK. The engine steps its spring once per animation frame, by the time since
++// the last frame but by at most one 60 Hz frame (`FRAME_MS`), as `useSpring` and the exit
++// clock do. A long frame (a body that mounts, a table that renders) then slows the rise
++// instead of skipping a stretch of it.
+ 
+ import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
+-import { SpringProgress } from "@mkbabb/keyframes.js";
++import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
++import { FRAME_MS } from "../../../composables/motion/core/constants";
+ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+ import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
+@@ -190,6 +196,26 @@ export function useSheetDetents(
+         if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
+     }
+ 
++    // The one loop the spring advances on; the engine's own `play` loop is never armed. It
++    // reads the live spring each frame, so a leg that re-seats it runs on without a restart.
++    const frames = new RAFPlayback();
++    let lastFrame = 0;
++    function run(s: SpringProgress) {
++        if (s.settled) {
++            onFrame(s.value);
++            return;
++        }
++        if (frames.running) return;
++        lastFrame = 0;
++        frames.loop((now) => {
++            const live = spring;
++            if (!live) return false;
++            onFrame(live.tickDt(lastFrame ? Math.min(now - lastFrame, FRAME_MS) : FRAME_MS));
++            lastFrame = now;
++            return !live.settled;
++        });
++    }
++
+     /**
+      * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
+      * `hold`, the box keeps that rung's size while the scalar settles.
+@@ -201,7 +227,7 @@ export function useSheetDetents(
+         const s =
+             spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
+         s.target = fraction;
+-        s.play(onFrame);
++        run(s);
+         if (fraction > 0) detent.value = fraction;
+     }
+ 
+@@ -225,7 +251,7 @@ export function useSheetDetents(
+             present.value = false;
+         });
+         if (faded) {
+-            spring?.stop();
++            frames.stop();
+             return;
+         }
+         settle(0, "travel", rising.value);
+@@ -260,7 +286,7 @@ export function useSheetDetents(
+         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
+ 
+-        spring?.stop();
++        frames.stop();
+         rising.value = null;
+         root = host;
+         pointerId = event.pointerId;
+@@ -367,6 +393,7 @@ export function useSheetDetents(
+     onScopeDispose(() => {
+         releaseDrag();
+         stopFade();
++        frames.stop();
+         spring?.dispose();
+         spring = null;
+     });
 diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
-index 8597cbe..abe1ef0 100644
+index 8597cbe..780cf66 100644
 --- a/src/composables/motion/spring/exitClock.ts
 +++ b/src/composables/motion/spring/exitClock.ts
 @@ -4,6 +4,7 @@
@@ -1250,7 +1875,30 @@ index 8597cbe..abe1ef0 100644
  import type { SpringPresetName } from "./springPresets";
  
  export interface ExitClock {
-@@ -68,7 +69,7 @@ export function runExitClock(
+@@ -55,6 +56,22 @@ export function readExitClock(
+     return ms > 0 && ease ? { ms, ease } : null;
+ }
+ 
++/** The clock a change of size rides under reduced motion: `--duration-control` on
++ *  `--ease-standard`. A box that grows or shrinks then eases there instead of cutting,
++ *  while its fade keeps a short clock. Null where no stylesheet resolves them. */
++export function readReducedClock(): ExitClock | null {
++    if (typeof document === "undefined" || !document.body) return null;
++    const probe = document.createElement("div");
++    probe.style.cssText =
++        "position:absolute;visibility:hidden;transition-duration:var(--duration-control);transition-timing-function:var(--ease-standard)";
++    document.body.appendChild(probe);
++    const cs = getComputedStyle(probe);
++    const ms = msOf(cs.transitionDuration.trim());
++    const ease = bezierOf(cs.transitionTimingFunction);
++    probe.remove();
++    return ms > 0 && ease ? { ms, ease } : null;
++}
++
+ /** Runs the clock, calling `frame` with its eased progress on every animation frame and
+  *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
+  *  frame (a pick that navigates, a list that re-renders) slows the run rather than
+@@ -68,7 +85,7 @@ export function runExitClock(
      let last: number | null = null;
      let elapsed = 0;
      const step = (now: number) => {
@@ -1577,6 +2225,156 @@ index 6a3982b..497b1bd 100644
      });
  
      it("never forwards it into the DOM", async () => {
+diff --git a/tests/components/dialog/dialog-held-close.test.ts b/tests/components/dialog/dialog-held-close.test.ts
+new file mode 100644
+index 0000000..1645b2c
+--- /dev/null
++++ b/tests/components/dialog/dialog-held-close.test.ts
+@@ -0,0 +1,144 @@
++// A host that keeps its content mounted until the leave has finished: the content sits
++// under `v-if` on a held value, and `open` follows a live one that the close clears in
++// the same flush (a route's query, read back on its pop). The plate then plays its exit
++// and says so through `leave-finished`, on every way a reader closes it, and the host
++// lets go there. Without the hold the content would unmount in the close's own tick.
++
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { computed, defineComponent, h, nextTick, shallowRef, type Component } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import {
++    Dialog,
++    DialogContent,
++    DialogDescription,
++    DialogTitle,
++} from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++type Close = "escape" | "outside" | "button" | "pop";
++
++function host(Content: Component, contentProps: Record<string, unknown> = {}, hold = true) {
++    const live = shallowRef<string | null>(null);
++    const held = shallowRef<string | null>(null);
++    const left = vi.fn();
++    const Host = defineComponent({
++        setup() {
++            const open = computed(() => live.value != null);
++            return () =>
++                h(
++                    Dialog,
++                    {
++                        open: open.value,
++                        "onUpdate:open": (next: boolean) => {
++                            if (!next) live.value = null;
++                        },
++                    },
++                    () =>
++                        (hold ? held.value : live.value)
++                            ? [
++                                  h(
++                                      Content,
++                                      {
++                                          ...contentProps,
++                                          class: "held-plate",
++                                          onLeaveFinished: () => {
++                                              left();
++                                              if (!live.value) held.value = null;
++                                          },
++                                      },
++                                      () => [
++                                          h(DialogTitle, () => `Rows of ${held.value}`),
++                                          h(DialogDescription, { class: "sr-only" }, () => "Rows."),
++                                      ],
++                                  ),
++                              ]
++                            : [],
++                );
++        },
++    });
++    const wrapper: VueWrapper = mount(Host, {
++        attachTo: document.body,
++        global: { stubs: { teleport: false } },
++    });
++    return {
++        wrapper,
++        left,
++        held,
++        async open() {
++            live.value = "fig-1";
++            held.value = live.value;
++            await nextTick();
++            await nextTick();
++        },
++        async close(how: Close) {
++            const plate = document.querySelector(".held-plate") as HTMLElement;
++            if (how === "escape")
++                document.dispatchEvent(
++                    new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
++                );
++            else if (how === "outside")
++                document.body.dispatchEvent(
++                    new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
++                );
++            else if (how === "button")
++                (plate.querySelector('[data-slot="dialog-close"]') as HTMLElement).click();
++            else live.value = null;
++            await nextTick();
++        },
++    };
++}
++
++const plate = () => document.querySelector(".held-plate") as HTMLElement | null;
++let current: VueWrapper | null = null;
++
++afterEach(() => {
++    try {
++        current?.unmount();
++    } catch {
++        /* a portal torn down mid-exit */
++    }
++    current = null;
++});
++
++describe("a host that renders from the live value", () => {
++    it("loses the plate in the close's own tick, so no exit plays", async () => {
++        const t = host(DialogContent as Component, {}, false);
++        current = t.wrapper;
++        await t.open();
++        expect(plate()).not.toBeNull();
++        await t.close("pop");
++        expect(plate()).toBeNull();
++    });
++});
++
++describe.each([
++    ["DialogContent", DialogContent, {}],
++    ["SheetContent at detents [1]", SheetContent, { side: "bottom", detents: [1] }],
++] as const)("%s held until leave-finished", (_name, Content, contentProps) => {
++    it.each(["escape", "outside", "button", "pop"] as const)(
++        "plays its exit and announces its end once, closed by %s",
++        async (how) => {
++            const t = host(Content as Component, contentProps);
++            current = t.wrapper;
++            await t.open();
++            expect(plate()).not.toBeNull();
++            // reka arms its outside press a task after the open.
++            await new Promise((resolve) => setTimeout(resolve, 0));
++
++            await t.close(how);
++            // The close's own tick: the plate is still in the page, closing, and inert.
++            const closing = plate();
++            expect(closing).not.toBeNull();
++            expect(closing!.hasAttribute("inert")).toBe(true);
++            expect(t.left).not.toHaveBeenCalled();
++
++            // Its exit runs, it announces the end once, and the host lets it go.
++            await vi.waitFor(() => expect(t.left).toHaveBeenCalledTimes(1), { timeout: 3000 });
++            await nextTick();
++            expect(t.held.value).toBeNull();
++            expect(plate()).toBeNull();
++            expect(t.left).toHaveBeenCalledTimes(1);
++        },
++    );
++});
 diff --git a/tests/components/dialog/dialog-spring.test.ts b/tests/components/dialog/dialog-spring.test.ts
 index 43ef110..c47c586 100644
 --- a/tests/components/dialog/dialog-spring.test.ts
@@ -1667,8 +2465,74 @@ index 43ef110..c47c586 100644
      it("writes no spring style at all when motion is off", async () => {
          const wrapper = mountDialog({ motion: "off" });
          await nextTick();
+diff --git a/tests/components/sheet/sheet-detent-clock.test.ts b/tests/components/sheet/sheet-detent-clock.test.ts
+new file mode 100644
+index 0000000..c1d0047
+--- /dev/null
++++ b/tests/components/sheet/sheet-detent-clock.test.ts
+@@ -0,0 +1,60 @@
++// The detent engine's frame clock: a long frame slows the rise instead of skipping a
++// stretch of it, as `useSpring` and the exit clock do.
++import { effectScope, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++afterEach(() => {
++    vi.unstubAllGlobals();
++});
++
++describe("the detent engine's frame clock", () => {
++    it("advances the rise by at most one 60 Hz frame across a long frame", () => {
++        // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued
++        // since the last one at that timestamp.
++        let queue: FrameRequestCallback[] = [];
++        const request = (cb: FrameRequestCallback): number => queue.push(cb);
++        vi.stubGlobal("requestAnimationFrame", request);
++        vi.stubGlobal("cancelAnimationFrame", () => undefined);
++        Object.defineProperty(window, "requestAnimationFrame", {
++            configurable: true,
++            writable: true,
++            value: request,
++        });
++        const frame = (at: number) => {
++            const run = queue;
++            queue = [];
++            for (const cb of run) cb(at);
++        };
++        const after = (gaps: number[]) => {
++            const scope = effectScope();
++            const t = scope.run(() => {
++                const open = ref(false);
++                const engine = useSheetDetents({
++                    open,
++                    side: () => "bottom",
++                    ladder: () => [1],
++                    detent: ref<number | null>(null),
++                    requestClose: () => undefined,
++                });
++                open.value = true;
++                return engine.t;
++            })!;
++            let at = 1000;
++            frame(at);
++            for (const gap of gaps) frame((at += gap));
++            const value = t.value;
++            scope.stop();
++            queue = [];
++            return value;
++        };
++        const frameMs = 1000 / 60;
++        // A 200 ms frame (a table that mounts as the sheet rises) moves the sheet as far as
++        // one steady frame does, not twelve.
++        const steady = after([frameMs, frameMs]);
++        const long = after([frameMs, 200]);
++        expect(steady).toBeGreaterThan(0);
++        expect(steady).toBeLessThan(1);
++        expect(long).toBeCloseTo(steady, 9);
++    });
++});
 diff --git a/tests/components/ui/data-table/DataTable.test.ts b/tests/components/ui/data-table/DataTable.test.ts
-index 82ed676..ba57807 100644
+index 82ed676..f943df6 100644
 --- a/tests/components/ui/data-table/DataTable.test.ts
 +++ b/tests/components/ui/data-table/DataTable.test.ts
 @@ -1,5 +1,5 @@
@@ -1766,7 +2630,7 @@ index 82ed676..ba57807 100644
          ]);
          expect(cards.map((card) => card.attributes("data-absolute-index"))).toEqual([
              "42",
-@@ -414,6 +455,216 @@ describe("DataTable interaction semantics", () => {
+@@ -414,6 +455,419 @@ describe("DataTable interaction semantics", () => {
      });
  });
  
@@ -1835,7 +2699,7 @@ index 82ed676..ba57807 100644
 +        expect(viewportRef).toHaveBeenLastCalledWith(null);
 +    });
 +
-+    it("keeps the sentinel in the cards' loading, empty and error states", async () => {
++    it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
 +        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
 +        for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
 +            const wrapper = mount(DataTable as Component, {
@@ -1844,9 +2708,56 @@ index 82ed676..ba57807 100644
 +                slots: { sentinel: '<div data-sentinel></div>' },
 +            });
 +            await vi.waitFor(() => expect(wrapper.find(".data-table-card, .data-table-state").exists()).toBe(true));
-+            expect(wrapper.find("[data-sentinel]").exists()).toBe(true);
++            const sentinel = wrapper.get("[data-sentinel]").element;
++            expect(sentinel.parentElement?.matches(".data-table-cards.data-table-viewport")).toBe(true);
 +            wrapper.unmount();
 +        }
++    });
++
++    it("gives the cards a viewport in every state, so a host can read it before any row exists", async () => {
++        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        const viewportRef = vi.fn();
++        const wrapper = mount(DataTable as Component, {
++            attachTo: document.body,
++            props: { columns, rows: [], responsive: true, viewportRef },
++        });
++        await vi.waitFor(() => expect(wrapper.find(".data-table-state").exists()).toBe(true));
++        const viewport = wrapper.get(".data-table-cards.data-table-viewport").element;
++        expect(viewportRef).toHaveBeenLastCalledWith(viewport);
++        expect(viewport.contains(wrapper.get(".data-table-state").element)).toBe(true);
++        expect(viewport.getAttribute("role")).toBeNull();
++
++        // The rows arrive in the same viewport, which then carries the table's role.
++        await wrapper.setProps({ rows: [{ _id: "1", name: "Ada" }] });
++        expect(wrapper.get(".data-table-cards").element).toBe(viewport);
++        expect(viewport.getAttribute("role")).toBe("table");
++        expect(wrapper.findAll('.data-table-card[role="row"]')).toHaveLength(1);
++        wrapper.unmount();
++    });
++
++    it("takes its projection from the root's width as it mounts, before any report", async () => {
++        class SilentResizeObserver {
++            observe() {}
++            unobserve() {}
++            disconnect() {}
++        }
++        vi.stubGlobal("ResizeObserver", SilentResizeObserver);
++        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
++            this: HTMLElement,
++        ) {
++            return this.classList.contains("data-table") ? 320 : 0;
++        });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { responsive: true });
++        await nextTick();
++        expect(wrapper.find(".data-table-cards").exists()).toBe(true);
++        expect(wrapper.find("table").exists()).toBe(false);
++        wrapper.unmount();
++
++        // Without `responsive` the root is not read, and the table stands.
++        const table = mountTable([{ _id: "1", name: "Ada" }]);
++        await nextTick();
++        expect(table.find("table").exists()).toBe(true);
++        table.unmount();
 +    });
 +
 +    it("puts the sentinel inside the viewport, after the rows", () => {
@@ -1944,19 +2855,24 @@ index 82ed676..ba57807 100644
 +
 +        deliver();
 +        await nextTick();
++        // The first measure folds at once: nothing it folds was ever seen.
 +        expect(wrapper.findAll("thead th").map((th) => th.text())).toEqual(["A", "B", "C"]);
++        expect(wrapper.find(".data-table-fold").exists()).toBe(false);
 +        expect(
 +            (wrapper.emitted("fold")?.at(-1)?.[0] as DataTableColumn[]).map((col) => col.key),
 +        ).toEqual(["d"]);
 +
-+        // A narrower viewport keeps the first column however little room there is.
++        // A narrower viewport keeps the first column however little room there is. The
++        // report is made as the fold starts; the folding columns leave once they close.
 +        room.value = 150;
 +        deliver();
 +        await nextTick();
-+        expect(wrapper.findAll("thead th").map((th) => th.text())).toEqual(["A"]);
 +        expect(
 +            (wrapper.emitted("fold")?.at(-1)?.[0] as DataTableColumn[]).map((col) => col.key),
 +        ).toEqual(["b", "c", "d"]);
++        await vi.waitFor(() =>
++            expect(wrapper.findAll("thead th").map((th) => th.text())).toEqual(["A"]),
++        );
 +
 +        // The ruler still measures the folded columns, so a wider viewport brings them back.
 +        expect(wrapper.findAll(".data-table-ruler [data-column]")).toHaveLength(4);
@@ -1965,6 +2881,157 @@ index 82ed676..ba57807 100644
 +        await nextTick();
 +        expect(wrapper.findAll("thead th")).toHaveLength(4);
 +        expect(wrapper.emitted("fold")?.at(-1)?.[0]).toEqual([]);
++        await vi.waitFor(() => expect(wrapper.find(".data-table-fold").exists()).toBe(false));
++        wrapper.unmount();
++    });
++
++    it("closes a folding column on a spring, and opens a returning one the same way", async () => {
++        const room = { value: 640 };
++        const deliver = fitObserver(room, { a: 200, b: 200, c: 200, d: 200 });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const width = () => viewport.style.getPropertyValue("--data-table-fold-0");
++        // Each sample: the moving column's width and opacity, one per frame, while it moves.
++        const sample = async (frames: number) => {
++            const out: { px: number; o: number }[] = [];
++            for (let i = 0; i < frames && width() !== ""; i++) {
++                out.push({
++                    px: parseFloat(width()),
++                    o: parseFloat(viewport.style.getPropertyValue("--data-table-fold-0-o")),
++                });
++                await new Promise((resolve) => setTimeout(resolve, 0));
++            }
++            return out;
++        };
++
++        // 590 px holds two columns: C folds, from the 190 px the first two leave it.
++        room.value = 590;
++        deliver();
++        await nextTick();
++        const head = wrapper.findAll("thead th")[2];
++        expect(head.text()).toBe("C");
++        expect(head.attributes("style")).toContain("var(--data-table-fold-0)");
++        expect(head.find(".data-table-fold .data-table-fold-content").exists()).toBe(true);
++        const out = await sample(400);
++        expect(out.length).toBeGreaterThan(5);
++        expect(out[0].px).toBeLessThanOrEqual(190);
++        for (let i = 1; i < out.length; i++) {
++            expect(out[i].px).toBeLessThanOrEqual(out[i - 1].px + 1e-9);
++            expect(out[i].o).toBeLessThanOrEqual(out[i - 1].o + 1e-9);
++        }
++        expect(out.at(-1)!.px).toBeLessThan(1);
++        await vi.waitFor(() => expect(wrapper.findAll("thead th")).toHaveLength(2));
++
++        // 640 px holds three again: C opens from nothing to its 200 px.
++        room.value = 640;
++        deliver();
++        await nextTick();
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        const back = await sample(400);
++        expect(back[0].px).toBe(0);
++        for (let i = 1; i < back.length; i++) expect(back[i].px).toBeGreaterThanOrEqual(back[i - 1].px - 1e-9);
++        expect(back.at(-1)!.px).toBeGreaterThan(199);
++        await vi.waitFor(() => expect(wrapper.find(".data-table-fold").exists()).toBe(false));
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        expect(viewport.style.getPropertyValue("--data-table-fold-0")).toBe("");
++        wrapper.unmount();
++    });
++
++    it("eases columns to a new declared width, and folds a column from the width it had", async () => {
++        const room = { value: 640 };
++        const widths = { a: 200, b: 200, c: 200, d: 200 };
++        const deliver = fitObserver(room, widths);
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const slotOf = (index: number) =>
++            /var\(--data-table-fold-(\d+)\)/.exec(wrapper.findAll("thead th")[index].attributes("style") ?? "")?.[1];
++
++        // Every column re-declared at 220 px: two fit. A and B ease from 200 to 220; C folds
++        // from its 200 px, never from the 220 it was given.
++        Object.assign(widths, { a: 220, b: 220, c: 220, d: 220 });
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "220px" })) });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const b = slotOf(1);
++        const c = slotOf(2);
++        expect(b).toBeDefined();
++        expect(c).toBeDefined();
++        expect(wrapper.findAll("thead th")[1].find(".data-table-fold").exists()).toBe(false);
++        const px = (slot: string | undefined) => parseFloat(viewport.style.getPropertyValue(`--data-table-fold-${slot}`));
++        const out: { b: number; c: number }[] = [];
++        for (let i = 0; i < 400 && viewport.style.getPropertyValue(`--data-table-fold-${b}`) !== ""; i++) {
++            out.push({ b: px(b), c: px(c) });
++            await new Promise((resolve) => setTimeout(resolve, 0));
++        }
++        expect(out.length).toBeGreaterThan(5);
++        expect(out[0].b).toBeLessThan(205);
++        expect(out[0].c).toBeLessThanOrEqual(200);
++        for (let i = 1; i < out.length; i++) {
++            expect(out[i].b).toBeGreaterThanOrEqual(out[i - 1].b - 1e-9);
++            if (!Number.isNaN(out[i].c)) expect(out[i].c).toBeLessThanOrEqual(out[i - 1].c + 1e-9);
++        }
++        expect(out.at(-1)!.b).toBeGreaterThan(219);
++        await vi.waitFor(() => expect(wrapper.findAll("thead th")).toHaveLength(2));
++        await vi.waitFor(() => expect(wrapper.find('thead th[style*="--data-table-fold"]').exists()).toBe(false));
++        wrapper.unmount();
++    });
++
++    it("holds a re-declared column at the width it had until the ruler reports", async () => {
++        const room = { value: 640 };
++        const widths = { a: 200, b: 200, c: 200, d: 200 };
++        const deliver = fitObserver(room, widths);
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const held = () =>
++            wrapper.findAll("thead th").map((th) => {
++                const slot = /var\(--data-table-fold-(\d+)\)/.exec(th.attributes("style") ?? "")?.[1];
++                return slot === undefined ? null : viewport.style.getPropertyValue(`--data-table-fold-${slot}`);
++            });
++
++        // The render that applies 210 px paints every shown column at its 200 px, however
++        // late the ruler's report comes.
++        Object.assign(widths, { a: 210, b: 210, c: 210, d: 210 });
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "210px" })) });
++        expect(held()).toEqual(["200px", "200px", "200px"]);
++        expect(viewport.hasAttribute("data-folding")).toBe(true);
++        await new Promise((resolve) => setTimeout(resolve, 0));
++        expect(held()).toEqual(["200px", "200px", "200px"]);
++
++        // The report starts the ease from there, to the 210 px it measures.
++        deliver();
++        await nextTick();
++        await vi.waitFor(() => expect(held()).toEqual([null, null, null]));
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        expect(viewport.hasAttribute("data-folding")).toBe(false);
++
++        // A declaration the ruler measures at the same width holds until the report, then
++        // lets go without moving.
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "calc(200px + 10px)" })) });
++        expect(held()).toEqual(["210px", "210px", "210px"]);
++        deliver();
++        await nextTick();
++        expect(held()).toEqual([null, null, null]);
++        expect(viewport.hasAttribute("data-folding")).toBe(false);
 +        wrapper.unmount();
 +    });
 +

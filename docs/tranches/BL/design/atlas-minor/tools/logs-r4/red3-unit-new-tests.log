@@ -1,0 +1,112 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1795820978 slope=23.1/s inuse=326334 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r4-red3
+
+ ❯ tests/components/sheet/sheet-detent-clock.test.ts (1 test | 1 failed) 10ms
+     × advances the rise by at most one 60 Hz frame across a long frame 9ms
+ ❯ tests/components/ui/data-table/DataTable.test.ts (35 tests | 4 failed) 3500ms
+     × keeps the sentinel inside the cards' viewport in the loading, empty and error states 63ms
+     × gives the cards a viewport in every state, so a host can read it before any row exists 57ms
+     × takes its projection from the root's width as it mounts, before any report 4ms
+     × holds a re-declared column at the width it had until the ruler reports 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-detent-clock.test.ts > the detent engine's frame clock > advances the rise by at most one 60 Hz frame across a long frame
+AssertionError: expected 0.9087555448358333 to be close to 0.17947006214973937, received difference is 0.7292854826860939, but expected 5e-10
+ ❯ tests/components/sheet/sheet-detent-clock.test.ts:58:22
+     56|         expect(steady).toBeGreaterThan(0);
+     57|         expect(steady).toBeLessThan(1);
+     58|         expect(long).toBeCloseTo(steady, 9);
+       |                      ^
+     59|     });
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable viewport, caption, row headers and widths > keeps the sentinel inside the cards' viewport in the loading, empty and error states
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/data-table/DataTable.test.ts:533:94
+    531|             await vi.waitFor(() => expect(wrapper.find(".data-table-ca…
+    532|             const sentinel = wrapper.get("[data-sentinel]").element;
+    533|             expect(sentinel.parentElement?.matches(".data-table-cards.…
+       |                                                                                              ^
+    534|             wrapper.unmount();
+    535|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable viewport, caption, row headers and widths > gives the cards a viewport in every state, so a host can read it before any row exists
+Error: Unable to get .data-table-cards.data-table-viewport within: <div data-slot="data-table" class="data-table" data-state="empty">
+  <!-- ── Card projection (responsive, narrow container) ────────── -->
+  <!-- Empty state -->
+  <div class="data-table-state glass-quiet">No rows yet</div><!-- With no card list, the sentinel follows the state card. -->
+</div>
+ ❯ VueWrapper.get ../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7182:15
+ ❯ tests/components/ui/data-table/DataTable.test.ts:546:34
+    544|         });
+    545|         await vi.waitFor(() => expect(wrapper.find(".data-table-state"…
+    546|         const viewport = wrapper.get(".data-table-cards.data-table-vie…
+       |                                  ^
+    547|         expect(viewportRef).toHaveBeenLastCalledWith(viewport);
+    548|         expect(viewport.contains(wrapper.get(".data-table-state").elem…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable viewport, caption, row headers and widths > takes its projection from the root's width as it mounts, before any report
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/data-table/DataTable.test.ts:573:60
+    571|         const wrapper = mountTable([{ _id: "1", name: "Ada" }], { resp…
+    572|         await nextTick();
+    573|         expect(wrapper.find(".data-table-cards").exists()).toBe(true);
+       |                                                            ^
+    574|         expect(wrapper.find("table").exists()).toBe(false);
+    575|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable fit > holds a re-declared column at the width it had until the ruler reports
+AssertionError: expected [ null, null, null ] to deeply equal [ '200px', '200px', '200px' ]
+
+- Expected
++ Received
+
+  [
+-   "200px",
+-   "200px",
+-   "200px",
++   null,
++   null,
++   null,
+  ]
+
+ ❯ tests/components/ui/data-table/DataTable.test.ts:836:24
+    834|         Object.assign(widths, { a: 210, b: 210, c: 210, d: 210 });
+    835|         await wrapper.setProps({ columns: fitColumns.map((col) => ({ .…
+    836|         expect(held()).toEqual(["200px", "200px", "200px"]);
+       |                        ^
+    837|         expect(viewport.hasAttribute("data-folding")).toBe(true);
+    838|         await new Promise((resolve) => setTimeout(resolve, 0));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 31 passed (36)
+   Start at  17:58:10
+   Duration  4.51s (transform 801ms, setup 128ms, import 851ms, tests 3.51s, environment 528ms)
+
