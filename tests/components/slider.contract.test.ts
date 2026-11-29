@@ -50,17 +50,55 @@ describe("Slider", () => {
         ).toEqual([
             {
                 invalid: "true",
-                labelledBy: "range-label",
+                labelledBy: expect.stringMatching(/^range-label \S+-0$/),
                 describedBy: "range-error",
                 errorMessage: "range-error",
             },
             {
                 invalid: "true",
-                labelledBy: "range-label",
+                labelledBy: expect.stringMatching(/^range-label \S+-1$/),
                 describedBy: "range-error",
                 errorMessage: "range-error",
             },
         ]);
+    });
+
+    // Two range sliders in one drawer read "Minimum" twice. Each end now names its
+    // group and its end, and `valueText` speaks the value.
+    it("names each end of a range after its group, by reference or by string", () => {
+        const byRef = mount(Slider, {
+            props: { modelValue: [2022, 2025], "aria-labelledby": "fy-label" },
+            attachTo: document.body,
+        });
+        const thumbs = byRef.findAll('[role="slider"]');
+        const ends = thumbs.map((t) => {
+            const [group, end] = t.attributes("aria-labelledby")!.split(" ");
+            expect(group).toBe("fy-label");
+            return document.getElementById(end!)?.textContent;
+        });
+        expect(ends).toEqual(["from", "to"]);
+        expect(thumbs.every((t) => t.attributes("aria-label") === undefined)).toBe(true);
+        byRef.unmount();
+
+        const byString = mount(Slider, {
+            props: {
+                modelValue: [2022, 2025],
+                "aria-label": "Funding years",
+                valueText: (v: number) => `FY${v}`,
+            },
+        });
+        expect(
+            byString.findAll('[role="slider"]').map((t) => [
+                t.attributes("aria-label"),
+                t.attributes("aria-valuetext"),
+            ]),
+        ).toEqual([
+            ["Funding years, from", "FY2022"],
+            ["Funding years, to", "FY2025"],
+        ]);
+
+        const single = mount(Slider, { props: { modelValue: [40], "aria-label": "Opacity" } });
+        expect(single.get('[role="slider"]').attributes("aria-label")).toBe("Opacity");
     });
 
     it("preserves vertical, disabled, and reduced-motion state", () => {
