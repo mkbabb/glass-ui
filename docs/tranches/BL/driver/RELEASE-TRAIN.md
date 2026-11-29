@@ -1235,3 +1235,5 @@ Binding on every lane below. Where a brief in section 5 and this section differ,
 - A floating or wide menu plate in dark over a light or white page reads its row names at 1.31 to 1.63:1, the same on v11.1.1. B4 (surfaces) reads it first and places it, a fault under the 4.5:1 floor.
 - The highlighted row's shortcut in light over colour's light page (3.15) goes to B4 with it.
 - `sheet-animate`'s new comment names a 150 ms clock that no reading backs. The 11.1.2 close corrects the comment or reads the clock.
+
+**Amended 2026-11-29 14:10, the phone lane (rows of O-441 and G-2).** The detented sheet's compositor slide leaves 11.1.2. Rounds 5 and 6 each found a new detent-engine edge under it. 11.1.2 takes the phone cure without it; `slide.patch` rides 11.2.0 with round 6's late-host and growth cells as its witness, and atlas and Home Assistant are told. The dock-frames and phone conflict is ruled: `done` runs on the frame after the last painted frame, and dock-frames widens its two frame-cap test bounds by one frame at landing.
