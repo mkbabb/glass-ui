@@ -1,0 +1,8 @@
+ref master+tests-of:r54 @ 714c276
+tests/components/custom/dock/GlassDock.run-mark-pager.test.ts: exit 1; Tests 3 failed | 1 passed (4)
+     FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > never draws the run's mark on the pager's current dot
+    AssertionError: expected <span class="dock-run-mark" …(1)></span> to be null
+     FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > holds the rail at its pips when a parent flexes it
+    AssertionError: expected '\n        \n        --pager-rail-gap:…' to match /flex:\s*none/
+     FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > clips only the dock's own icon control to its content box
+    AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]

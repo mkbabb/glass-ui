@@ -1,0 +1,187 @@
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index bb4c604..daebd5a 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -77,10 +77,13 @@ function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
+     return false;
+ }
+ 
+-/** The run's destination: the first rendered `aria-current` element on its coordinates. */
++/** The run's destination: the first rendered `aria-current` element on its coordinates.
++ * A `<PagerDots>` current dot is a position inside the pager, never the run's
++ * destination, so the plate never glides onto it. */
+ function destinationOf(run: HTMLElement): HTMLElement | null {
+     for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
+         if (el.getClientRects().length === 0) continue;
++        if (el.closest('[data-slot="pager-dots"]')) continue;
+         return insideOwnScroller(el, run) ? null : el;
+     }
+     return null;
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 9a8605b..2518e16 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -451,6 +451,11 @@ const liveMessage = computed(() => {
+ 
+         gap: var(--pager-rail-gap);
+         position: relative;
++        /* The rail is never narrower than its pips: a parent that sizes or flexes it
++           (a dock seat, a flex row) would otherwise shrink the hit cells under a bed
++           that keeps its own, and cut the end dots in half. */
++        flex: none;
++        min-inline-size: max-content;
+     }
+ 
+     /* THE BED LAYER — N crisp pips, NEVER filtered. */
+@@ -559,6 +564,7 @@ const liveMessage = computed(() => {
+     .pager-dot {
+         position: relative;
+         z-index: 1;
++        flex: 0 0 var(--pager-hit-cell);
+         /* target ≡ cell, so the inset is identically zero and does not exist */
+         width: var(--pager-hit-cell);
+         height: var(--pager-hit-cell);
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 077233b..56adea0 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -132,9 +132,12 @@
+        home of the safe-inset routing (the standalone `padding`/`background-clip`
+        sites in the dock-control recipe files collapsed onto it — proof:dock-controls
+        C3). Two legs, ONE token home:
+-       • the SHARED fill-inset — the painted plate clips to the content box so the
+-         fill insets within the control's own padding / the safe-inset. Applies to
+-         the whole dock capsule family (icon active plate + hover register).
++       • the fill-inset — the painted plate clips to the content box so the fill
++         insets within the safe-inset. It is the dock's OWN icon control's leg only
++         (the one dock control that composes the capsule classes). Read off the capsule
++         classes, it reached every capsule a consumer set in a dock — a ToggleGroupItem
++         (`glass-capsule-hover`) or a glass Button — and their selected fill shrank to a
++         rectangle the width of the label inside the pill.
+        • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
+          read. A fixed-square icon control needs `padding` to define a content box
+          SMALLER than the cell (the plate insets within the square); a text control
+@@ -145,7 +148,6 @@
+        face with the `background` shorthand (`active`, the `--dock-active-*` cohort in
+        controls/icon-button.css), which would reset the clip to `border-box`: an icon
+        control's plate is one inset box at rest, hovered, pressed and selected. */
+-    .glass-dock :is(.glass-capsule, .glass-capsule-hover),
+     .glass-dock .dock-icon-button.glass-capsule-hover {
+         background-clip: content-box;
+     }
+diff --git a/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
+new file mode 100644
+index 0000000..c3c67fa
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
+@@ -0,0 +1,110 @@
++// A PagerDots in a dock is never the run's destination.
++//
++// The run's mark glides one selected plate onto the first `aria-current` element on the
++// run's coordinates. A PagerDots in the `group` register marks its current dot with
++// `aria-current="true"`, which is a position inside the pager, not a destination of the
++// dock, so the plate must not glide onto it. And the pager rail is never flexed below its
++// pips, nor does the dock's content-box fill clip reach a consumer's capsule.
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import PagerDots from "@glass/components/pager-dots/PagerDots.vue";
++
++const frame = (): Promise<void> => new Promise((r) => requestAnimationFrame(() => r()));
++
++async function settle(): Promise<void> {
++    await nextTick();
++    await nextTick();
++    await frame();
++    await nextTick();
++}
++
++function dockWithPager(currentTab: number | null) {
++    return mount(GlassDock, {
++        props: { collapse: "open" as const },
++        slots: {
++            default: () => [
++                ...["A", "B"].map((label, i) =>
++                    h(
++                        DockControl,
++                        { shape: "tab", "aria-current": currentTab === i ? "page" : undefined },
++                        () => label,
++                    ),
++                ),
++                h(PagerDots, { count: 4 }),
++            ],
++        },
++        attachTo: document.body,
++    });
++}
++
++const markOf = (run: Element): Element | null => run.querySelector(":scope > .dock-run-mark");
++
++const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
++
++describe("PagerDots in a dock", () => {
++    // happy-dom computes no `overflow` from the stylesheet (it reads ""), which the run
++    // mark would take for a scroller around the dot. A browser reads `visible` for the
++    // pager root, so the dot sits on the run's coordinates there; resolve it the same way.
++    beforeEach(() => {
++        const real = window.getComputedStyle.bind(window);
++        vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
++            const cs = real(el, pseudo);
++            return new Proxy(cs, {
++                get(target, prop) {
++                    const value = Reflect.get(target, prop, target);
++                    if ((prop === "overflowX" || prop === "overflowY") && value === "")
++                        return "visible";
++                    return typeof value === "function" ? value.bind(target) : value;
++                },
++            });
++        });
++    });
++    afterEach(() => {
++        vi.restoreAllMocks();
++    });
++
++    it("never draws the run's mark on the pager's current dot", async () => {
++        const wrapper = dockWithPager(null);
++        await settle();
++        expect(document.querySelector('[data-slot="pager-dots"] [aria-current="true"]')).not.toBeNull();
++        const run = wrapper.find(".dock-run").element as HTMLElement;
++        expect(markOf(run)).toBeNull();
++        wrapper.unmount();
++    });
++
++    it("still draws the mark on a real destination beside the pager", async () => {
++        const wrapper = dockWithPager(1);
++        await settle();
++        const run = wrapper.find(".dock-run").element as HTMLElement;
++        expect(markOf(run)).not.toBeNull();
++        wrapper.unmount();
++    });
++
++    it("holds the rail at its pips when a parent flexes it", () => {
++        const sfc = strip(
++            readFileSync(resolve(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8"),
++        );
++        const rail = sfc.match(/\n\s*\.pager-dots\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(rail).toMatch(/flex:\s*none/);
++        expect(rail).toMatch(/min-inline-size:\s*max-content/);
++        const dot = sfc.match(/\n\s*\.pager-dot\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(dot).toMatch(/flex:\s*0 0 var\(--pager-hit-cell\)/);
++    });
++
++    it("clips only the dock's own icon control to its content box", () => {
++        const css = strip(
++            readFileSync(resolve(process.cwd(), "src/styles/glass/glass-capsule.css"), "utf8"),
++        );
++        const clips = [...css.matchAll(/([^{}]+)\{[^{}]*background-clip:\s*content-box/g)].map(
++            (m) => m[1]!.trim().replace(/\s+/g, " "),
++        );
++        expect(clips).toEqual([".glass-dock .dock-icon-button.glass-capsule-hover"]);
++    });
++});

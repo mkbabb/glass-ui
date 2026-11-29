@@ -1,0 +1,72 @@
+diff --git a/src/styles/paper.css b/src/styles/paper.css
+index d4f443f..4ed226f 100644
+--- a/src/styles/paper.css
++++ b/src/styles/paper.css
+@@ -206,6 +206,27 @@
+    ═══════════════════════════════════════════════════════════════════════ */
+ @layer components {
+     .paper-grid {
++        /* The knob re-resolves here. The ink and the texture are declared on the token
++           root, where `var(--paper-grid-opacity)` resolves once and children inherit the
++           resolved colour, so a surface that set the knob on itself repainted nothing.
++           Restated on the ruled element, they read its own `--paper-grid-opacity`
++           (inherited from the root when it sets none, so the default paint is the
++           same). */
++        --paper-grid-line: color-mix(
++            in srgb,
++            var(--foreground) calc(var(--paper-grid-opacity) * 100%),
++            transparent
++        );
++        --paper-grid-line-major: color-mix(
++            in srgb,
++            var(--foreground) calc(var(--paper-grid-opacity) * 160%),
++            transparent
++        );
++        --paper-grid-texture:
++            linear-gradient(to right, var(--paper-grid-line-major) 1px, transparent 1px),
++            linear-gradient(to bottom, var(--paper-grid-line-major) 1px, transparent 1px),
++            linear-gradient(to right, var(--paper-grid-line) 1px, transparent 1px),
++            linear-gradient(to bottom, var(--paper-grid-line) 1px, transparent 1px);
+         background-image: var(--paper-grid-texture);
+         background-repeat: repeat;
+         background-size:
+diff --git a/tests/styles/paper-grid-knob.test.ts b/tests/styles/paper-grid-knob.test.ts
+new file mode 100644
+index 0000000..1130948
+--- /dev/null
++++ b/tests/styles/paper-grid-knob.test.ts
+@@ -0,0 +1,34 @@
++// The paper grid's knob works on the element that sets it.
++//
++// `--paper-grid-line`, `--paper-grid-line-major` and `--paper-grid-texture` are declared
++// on the token root, so `var(--paper-grid-opacity)` resolved there once and a ruled
++// surface that set the knob on itself repainted nothing. The ruled element restates
++// all three, so they read its own knob. happy-dom resolves no custom properties, so
++// this reads the shipped rules: the restated values match the root's, word for word.
++import { readFileSync } from "node:fs";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++
++const decls = (file: string, selector: string) => {
++    const out: Record<string, string> = {};
++    postcss.parse(readFileSync(file, "utf8")).walkRules((rule) => {
++        if (rule.selector.trim() !== selector) return;
++        rule.walkDecls(/^--paper-grid-(line|line-major|texture)$/, (d) => {
++            out[d.prop] = d.value.replace(/\s+/g, " ");
++        });
++    });
++    return out;
++};
++
++describe("paper grid knob", () => {
++    it("restates the ink and the texture on the ruled element, as the root states them", () => {
++        const root = decls("src/styles/tokens/scale-paper.css", ":root");
++        const ruled = decls("src/styles/paper.css", ".paper-grid");
++        expect(Object.keys(ruled).sort()).toEqual([
++            "--paper-grid-line",
++            "--paper-grid-line-major",
++            "--paper-grid-texture",
++        ]);
++        for (const [prop, value] of Object.entries(ruled)) expect(value).toBe(root[prop]);
++    });
++});

@@ -1,0 +1,6 @@
+ref master+tests-of:r46 @ 7168ec7
+tests/components/slider.contract.test.ts: exit 1; Tests 2 failed | 6 passed (8)
+     FAIL  tests/components/slider.contract.test.ts > Slider > links label, invalid state, and description to every semantic thumb
+    AssertionError: expected [ { invalid: 'true', …(3) }, …(1) ] to deeply equal [ { invalid: 'true', …(3) }, …(1) ]
+     FAIL  tests/components/slider.contract.test.ts > Slider > names each end of a range after its group, by reference or by string
+    AssertionError: expected [ undefined, undefined ] to deeply equal [ 'from', 'to' ]

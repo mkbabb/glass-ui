@@ -1,0 +1,96 @@
+diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
+index 68ce6be..5bb605f 100644
+--- a/src/components/command/CommandInput.vue
++++ b/src/components/command/CommandInput.vue
+@@ -41,11 +41,14 @@ onBeforeUnmount(() => {
+ </script>
+ 
+ <template>
++    <!-- The input rides the shared coarse-pointer 44px floor (`data-control-target`,
++       utilities/responsive.css), as SelectTrigger does. -->
+     <div class="command__input-wrapper" data-slot="command-input-wrapper">
+         <Search class="command__input-icon" aria-hidden="true" />
+         <RekaComboboxInput
+             v-bind="forwardedAttrs"
+             data-slot="command-input"
++            data-control-target
+             :model-value="props.modelValue"
+             :auto-focus="props.autoFocus"
+             :disabled="props.disabled"
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 2f390e7..32fb561 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -48,8 +48,13 @@ const forwardedAttrs = computed(() => {
+        a flat cream pill lacks).
+        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
+        are `cursor-default`, the thing you click to open them is not. -->
++    <!-- `data-control-target` is the shared coarse-pointer 44px floor
++       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
++       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
++       target on a phone. -->
+     <RekaSelectTrigger
+         data-slot="select-trigger"
++        data-control-target
+         v-bind="forwardedAttrs"
+         :disabled="props.disabled"
+         @pointerdown="openInput?.mark('pointer')"
+diff --git a/tests/components/select/coarse-touch-floor.test.ts b/tests/components/select/coarse-touch-floor.test.ts
+new file mode 100644
+index 0000000..bb53b6e
+--- /dev/null
++++ b/tests/components/select/coarse-touch-floor.test.ts
+@@ -0,0 +1,53 @@
++// SelectTrigger and CommandInput opt into the shared coarse-pointer 44px floor.
++//
++// `[data-control-target]` (styles/utilities/responsive.css) gives a face a
++// `min-block-size` and `min-inline-size` of `--touch-target` under `(pointer: coarse)`.
++// Button, SegmentedTabs and Slider already carry it. Without it a Select trigger or a
++// command field whose height a consumer sets lower (a compact `h-8` trigger, a dense
++// `--dropdown-input-height`) paints under the touch target on a phone.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { defineComponent } from "vue";
++
++import { Command, CommandInput, CommandList } from "@glass/components/command";
++import Select from "@glass/components/select/Select.vue";
++import SelectTrigger from "@glass/components/select/SelectTrigger.vue";
++import SelectValue from "@glass/components/select/SelectValue.vue";
++
++const mounted: Array<ReturnType<typeof mount>> = [];
++afterEach(() => {
++    while (mounted.length) mounted.pop()?.unmount();
++});
++
++describe("coarse-pointer touch floor on Select and Command fields", () => {
++    it("stamps the Select trigger with data-control-target", () => {
++        const Host = defineComponent({
++            components: { Select, SelectTrigger, SelectValue },
++            template: `
++                <Select>
++                    <SelectTrigger class="h-8"><SelectValue placeholder="Pick" /></SelectTrigger>
++                </Select>
++            `,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        const trigger = wrapper.get('[data-slot="select-trigger"]');
++        expect(trigger.attributes()).toHaveProperty("data-control-target");
++    });
++
++    it("stamps the command field with data-control-target", () => {
++        const Host = defineComponent({
++            components: { Command, CommandInput, CommandList },
++            template: `
++                <Command>
++                    <CommandInput placeholder="Search" />
++                    <CommandList />
++                </Command>
++            `,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        const input = wrapper.get('[data-slot="command-input"]');
++        expect(input.attributes()).toHaveProperty("data-control-target");
++    });
++});

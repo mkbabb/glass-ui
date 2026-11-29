@@ -1,0 +1,6 @@
+ref s45t+tests-of:s52t @ 8c7f5ef
+tests/styles/no-overshoot-past-panel.test.ts: exit 1; Tests 2 failed (2)
+     FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the press spring, which never passes its rest
+    AssertionError: expected '\n    transition: rotate calc(var(--d…' to match /var\(--spring-press\)\s*;\s*$/
+     FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+    AssertionError: expected 'linear(\n        0,\n        -0.012,\…' to be 'var(--spring-panel)' // Object.is equality

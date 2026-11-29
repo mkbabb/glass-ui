@@ -1,0 +1,51 @@
+diff --git a/src/components/aurora/composables/auroraFallbackGround.ts b/src/components/aurora/composables/auroraFallbackGround.ts
+index 35a53cc..7a91ff6 100644
+--- a/src/components/aurora/composables/auroraFallbackGround.ts
++++ b/src/components/aurora/composables/auroraFallbackGround.ts
+@@ -308,7 +308,9 @@ export function auroraFallbackGround(
+         const [r, g, b] = s.color;
+         const center = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0.7)`;
+         const edge = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0)`;
+-        return `radial-gradient(circle ${radiusPct.toFixed(2)}% at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
++        // A circle's radius is a length only; a percentage radius takes the ellipse form.
++        const radius = `${radiusPct.toFixed(2)}%`;
++        return `radial-gradient(ellipse ${radius} ${radius} at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
+     });
+ 
+     return {
+diff --git a/tests/components/custom/aurora/fallback-gradient-radii.test.ts b/tests/components/custom/aurora/fallback-gradient-radii.test.ts
+new file mode 100644
+index 0000000..bd35ee2
+--- /dev/null
++++ b/tests/components/custom/aurora/fallback-gradient-radii.test.ts
+@@ -0,0 +1,30 @@
++// The gradient ground parses.
++//
++// With no canvas to raster into (no `document`, or one that cannot make a canvas),
++// auroraFallbackGround returns a stack of radial gradients. It wrote them as
++// `circle 17.50% at …`, but a circle's radius is a length only, so every layer was
++// invalid and the whole `background-image` was dropped: the ground painted nothing.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { DEFAULT_AURORA_CONFIG } from "@glass/components/aurora";
++import { auroraFallbackGround } from "@glass/components/aurora/composables/auroraFallbackGround";
++
++afterEach(() => {
++    vi.restoreAllMocks();
++});
++
++describe("auroraFallbackGround without a canvas", () => {
++    it("writes every layer with radii a radial gradient accepts", () => {
++        const make = document.createElement.bind(document);
++        vi.spyOn(document, "createElement").mockImplementation(((tag: string) => {
++            if (tag === "canvas") throw new Error("no canvas");
++            return make(tag);
++        }) as typeof document.createElement);
++        const ground = auroraFallbackGround(DEFAULT_AURORA_CONFIG);
++        const layers = ground.backgroundImage.split(/,\s*(?=radial-gradient\()/);
++        expect(layers.length).toBeGreaterThan(1);
++        for (const layer of layers) {
++            expect(layer).not.toMatch(/radial-gradient\(circle\s+[\d.]+%/);
++            expect(layer).toMatch(/^radial-gradient\(ellipse [\d.]+% [\d.]+% at [\d.]+% [\d.]+%, /);
++        }
++    });
++});

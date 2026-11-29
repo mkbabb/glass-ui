@@ -1,0 +1,75 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index a517a60..e581a6b 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -76,8 +76,12 @@ export interface UseSheetDetentsReturn {
+     onPointerdown(event: PointerEvent): void;
+ }
+ 
+-/** Controls own their gestures; a drag never starts on one. */
+-const INTERACTIVE = "button, a[href], input, select, textarea, [contenteditable=true]";
++/** Controls own their gestures; a drag never starts on one. A slider is a control
++ *  with a drag of its own (its root and track are `touch-action: none`, reka captures
++ *  the pointer on them), so a press anywhere on it belongs to the slider: without these
++ *  the sheet took pointer capture from it and a handle could not be dragged. */
++const INTERACTIVE =
++    'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"]';
+ /** The two surfaces that drag unconditionally: the grip, and the header above it. */
+ const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
+ 
+diff --git a/tests/components/sheet/sheet-detents.test.ts b/tests/components/sheet/sheet-detents.test.ts
+index c640dcd..4b5d81e 100644
+--- a/tests/components/sheet/sheet-detents.test.ts
++++ b/tests/components/sheet/sheet-detents.test.ts
+@@ -82,6 +82,51 @@ describe("SheetContent detents — anatomy", () => {
+         wrapper.unmount();
+     });
+ 
++    it("never starts a sheet drag on a slider inside it", async () => {
++        // The detent recognizer took pointer capture from a Slider in the sheet, so a
++        // press on its track or thumb dragged the sheet and the handle could not move.
++        const { Slider } = await import("@glass/components/slider");
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogTitle, Slider },
++            template: `
++                <Dialog :open="true">
++                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
++                        <DialogTitle>Filters</DialogTitle>
++                        <Slider :model-value="[20, 80]" aria-label="Enrollment" />
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        try {
++            await nextTick();
++            await nextTick();
++            const sheet = sheetEl();
++            let captured = 0;
++            sheet.setPointerCapture = () => {
++                captured += 1;
++            };
++            const press = (target: Element) =>
++                target.dispatchEvent(
++                    new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 7 }),
++                );
++            const thumb = sheet.querySelector('[role="slider"][aria-label]:not([data-slot])')!;
++            const track = sheet.querySelector(".slider-track")!;
++            expect(thumb).toBeTruthy();
++            expect(track).toBeTruthy();
++            press(thumb);
++            press(track);
++            await nextTick();
++            expect(captured).toBe(0);
++            expect(sheet.hasAttribute("data-dragging")).toBe(false);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
+     it("publishes the rung scalar the stylesheet sizes from", async () => {
+         const wrapper = await mountSheet(':detents="[0.25, 1]" :detent="0.25"');
+         // The scalar is bound through the render, so it is on the element the moment the

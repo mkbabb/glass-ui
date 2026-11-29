@@ -1,0 +1,6 @@
+ref master+tests-of:r51 @ 714c276
+tests/styles/dock-cap-scroll-timeline-gate.test.ts: exit 1; Tests 2 failed (2)
+     FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > declares every cap and clip arm inside @supports (animation-timeline)
+    AssertionError: .glass-dock :where(.dock-layers) > .dock-run.is-active is not gated: expected false to be true // Object.is equality
+     FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > gives the run its still rest corner where there is no scroll timeline
+    AssertionError: expected +0 to be 8 // Object.is equality

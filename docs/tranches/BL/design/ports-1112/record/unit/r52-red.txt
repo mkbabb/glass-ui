@@ -1,0 +1,9 @@
+ref 9a72f9e+tests-of:s52 @ 9a72f9e
+tests/styles/no-overshoot-past-panel.test.ts: exit 1; Tests 2 failed (2)
+     FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the press spring, which never passes its rest
+    AssertionError: expected '\n    transition: rotate calc(var(--d…' to match /var\(--spring-press\)\s*;\s*$/
+     FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+    AssertionError: expected 'linear(\n        0,\n        -0.012,\…' to be 'var(--spring-panel)' // Object.is equality
+tests/components/ui/toggle-group/ToggleGroup.test.ts: exit 1; Tests 1 failed | 10 passed (11)
+     FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip carries fill and rim in one rule for both themes
+    AssertionError: expected '\n        background-color: color-mix…' to contain 'background-color: color-mix(in oklab,…'

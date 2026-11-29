@@ -1,0 +1,6 @@
+ref master+tests-of:r48 @ 714c276
+tests/components/collapsible.contract.test.ts: exit 1; Tests 2 failed | 7 passed (9)
+     FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+    AssertionError: expected false to be true // Object.is equality
+     FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+    AssertionError: expected [] to have a length of 1 but got +0

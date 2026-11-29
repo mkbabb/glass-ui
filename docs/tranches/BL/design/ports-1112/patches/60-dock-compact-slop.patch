@@ -1,0 +1,67 @@
+diff --git a/src/components/dock/styles/controls/touch-floor.css b/src/components/dock/styles/controls/touch-floor.css
+index 6ea443a..87b937d 100644
+--- a/src/components/dock/styles/controls/touch-floor.css
++++ b/src/components/dock/styles/controls/touch-floor.css
+@@ -37,11 +37,18 @@
+            idiom — `--dock-control-floor`/`--dock-touch-target` names survive per Q4). The
+            slop is a transparent child of the button, so a tap anywhere within it fires the
+            button; `max(100%, …)` is SELF-LIMITING — a trigger already ≥ floor gets a slop
+-           exactly its own size (no-op), so the rule never shrinks nor over-grows a target. */
+-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger) {
++           exactly its own size (no-op), so the rule never shrinks nor over-grows a target.
++           The COMPACT icon button takes the same slop: it opts out of the box floor above
++           to keep its compact paint, which left a dock's compact doors at 29 to 34px. */
++        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger, .dock-icon-button--compact) {
+             position: relative;
+         }
+-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger)::after {
++        :is(
++                .dock-trigger,
++                .dock-select-trigger,
++                .dock-dropdown-trigger,
++                .dock-icon-button--compact
++            )::after {
+             content: "";
+             position: absolute;
+             inset-block-start: 50%;
+diff --git a/tests/styles/dock-compact-slop.test.ts b/tests/styles/dock-compact-slop.test.ts
+new file mode 100644
+index 0000000..4dfc040
+--- /dev/null
++++ b/tests/styles/dock-compact-slop.test.ts
+@@ -0,0 +1,35 @@
++// The compact dock icon button meets the coarse-pointer target with a hit-slop.
++//
++// It opts out of the box floor to keep its compact paint, and so took a 29 to 34px
++// target on a phone. It now takes the dock triggers' transparent centred slop, which
++// grows the pointer target and paints nothing. happy-dom runs no media queries, so this
++// reads the shipped rule.
++import { readFileSync } from "node:fs";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++
++const sheet = postcss.parse(
++    readFileSync("src/components/dock/styles/controls/touch-floor.css", "utf8"),
++);
++
++describe("compact dock icon button on a coarse pointer", () => {
++    it("is in the slop's selector list, positioned, with the slop's own size", () => {
++        const coarse: postcss.Rule[] = [];
++        sheet.walkAtRules("media", (m) => {
++            if (/pointer:\s*coarse/.test(m.params)) m.walkRules((r) => void coarse.push(r));
++        });
++        const flat = (r: postcss.Rule) => r.selector.replace(/\s+/g, " ");
++        const slop = coarse.find((r) => flat(r).endsWith("::after") && flat(r).includes(".dock-icon-button--compact"));
++        expect(slop).toBeTruthy();
++        expect(slop!.toString()).toMatch(/inline-size:\s*max\(100%,\s*var\(--dock-touch-target/);
++        expect(slop!.toString()).toMatch(/block-size:\s*max\(100%,\s*var\(--dock-touch-target/);
++        expect(slop!.toString()).not.toMatch(/background|border|box-shadow/);
++        const host = coarse.find(
++            (r) =>
++                flat(r).startsWith(":is(") &&
++                !flat(r).endsWith("::after") &&
++                flat(r).includes(".dock-icon-button--compact"),
++        );
++        expect(host?.toString()).toMatch(/position:\s*relative/);
++    });
++});

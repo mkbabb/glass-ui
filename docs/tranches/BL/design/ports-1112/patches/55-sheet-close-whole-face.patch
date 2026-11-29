@@ -1,0 +1,55 @@
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 76e9594..46dd210 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -279,6 +279,15 @@
+         padding-inline-end: calc(var(--touch-target) + var(--space-atom));
+     }
+ 
++    /* THE ✕ ON ITS OWN RUNG. On a sheet with no grip the ✕ shares the header's row, and
++     * a positioned child of the region (a `position: relative` header, a sticky title)
++     * paints over it later in tree order, so part of its face did not take the press.
++     * One rung above the region: the whole 44px face is the button's. */
++    :where([data-slot="sheet-content"]:not(:has(> [data-slot="sheet-detent-handle"])))
++        > :where([data-slot="dialog-close"]) {
++        z-index: 2;
++    }
++
+     /* ── THE GRIP ──────────────────────────────────────────────────────────────────────
+      *
+      * The mark IS the ladder: its inline-size lerps across the rung range, so where the
+diff --git a/tests/components/sheet/sheet-close-rung.test.ts b/tests/components/sheet/sheet-close-rung.test.ts
+new file mode 100644
+index 0000000..2d05224
+--- /dev/null
++++ b/tests/components/sheet/sheet-close-rung.test.ts
+@@ -0,0 +1,29 @@
++// The sheet's ✕ takes the press over its whole face.
++//
++// On a sheet with no grip the ✕ shares the header's row. It is absolutely positioned
++// first in tree order, so a positioned child of the region painted over it and part of
++// its 44px face did not take the press. happy-dom computes no stacking, so this reads
++// the shipped rule.
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++
++const sheet = postcss.parse(
++    readFileSync(join(process.cwd(), "src/components/sheet/styles.css"), "utf8"),
++);
++
++describe("sheet close button", () => {
++    it("sits one rung above the region on a sheet with no grip", () => {
++        const hits: string[] = [];
++        sheet.walkRules((rule) => {
++            const sel = rule.selector.replace(/\s+/g, " ");
++            if (!sel.includes('[data-slot="dialog-close"]')) return;
++            if (!sel.includes(':not(:has(> [data-slot="sheet-detent-handle"]))')) return;
++            rule.walkDecls("z-index", (d) => {
++                hits.push(d.value);
++            });
++        });
++        expect(hits).toEqual(["2"]);
++    });
++});

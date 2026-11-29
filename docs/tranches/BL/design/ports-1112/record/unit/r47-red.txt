@@ -1,0 +1,11 @@
+ref master+tests-of:r47 @ 714c276
+tests/composables/motion/useSelectionIndicator.first-placement.test.ts: exit 1; Tests 2 failed | 1 passed (3)
+     FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > writes the first measured placement under `transition: none`, then drops it
+    AssertionError: expected [ '', '' ] to include 'none'
+     FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > keeps a zero-box strip hidden and unplaced, so its first real measure lands
+    AssertionError: expected '1' to be '0' // Object.is equality
+tests/composables/motion/useSelectionIndicator.layout-measure.test.ts: exit 1; Tests 2 failed | 1 passed (3)
+     FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — layout-space measure > writes layout pixels while an ancestor transform scales the strip
+    AssertionError: expected '50px' to be '100px' // Object.is equality
+     FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — an off-screen strip lands > places without a glide while out of view, and on arrival
+    TypeError: Cannot read properties of undefined (reading 'trigger')

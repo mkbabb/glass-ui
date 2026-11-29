@@ -1,0 +1,434 @@
+diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
+index dfed263..06bb6df 100644
+--- a/src/composables/motion/morph/useSelectionIndicator.ts
++++ b/src/composables/motion/morph/useSelectionIndicator.ts
+@@ -27,8 +27,9 @@ import type { SelectionValue } from "../../../components/_shared/selection";
+  * It owns the JS-measured single-select slider style (the slider geometry, the
+  * offset measure, the model/options re-measure watchers, the RO lifecycle). The
+  * indicator glides by CSS on the inline `translate`/`width`/`height` this writes, at
+- * its own size: nothing here deforms it. The velocity `--stretch` law it once wrote
+- * (the `plate` and `mark` deforms, the `--tab-indicator-max-stretch` cap) is gone
++ * its own size: nothing here deforms it. The first placement, and any placement
++ * while the strip is out of view, lands without a glide. The velocity `--stretch` law
++ * it once wrote (the `plate` and `mark` deforms, the `--tab-indicator-max-stretch` cap) is gone
+  * with its last consumer.
+  *
+  * The writer emits the selected item's full physical border box from the
+@@ -150,23 +151,70 @@ export function useSelectionIndicator<O extends SelectionOption>(
+         const btn = buttonRefs.value[idx];
+         const containerRect = container.getBoundingClientRect();
+         const btnRect = btn.getBoundingClientRect();
++        // An unlaid-out strip (a closed drawer, `display: none`, a tab not yet in the
++        // tree) measures a zero box. Painting it would hand the next real measure a
++        // zero endpoint to glide from, so the indicator stays hidden and UNPLACED.
++        if (btnRect.width === 0 || btnRect.height === 0) {
++            placed = false;
++            singleSliderStyle.value = { ...singleSliderStyle.value, opacity: "0" };
++            return;
++        }
++        // LAYOUT PIXELS, NOT PAINTED ONES. The inline `width` and `translate` this
++        // writes are layout lengths, but a client rect is the box AFTER every ancestor
++        // transform. A strip measured while a reveal's
++        // entrance scale or a sheet's slide was still running wrote a pill that many
++        // percent too small, and nothing re-measured once the transform settled, since
++        // a transform is not a resize. Dividing by the container's own painted/layout
++        // ratio returns layout pixels and keeps the fractional precision the rects
++        // carry. `offsetWidth` rounds, so a difference under 1px is rounding, not a
++        // transform.
++        const kx = paintedScale(containerRect.width, container.offsetWidth);
++        const ky = paintedScale(containerRect.height, container.offsetHeight);
+         const x =
+-            btnRect.left -
+-            containerRect.left -
++            (btnRect.left - containerRect.left) / kx -
+             container.clientLeft +
+             container.scrollLeft;
+         const y =
+-            btnRect.top - containerRect.top - container.clientTop + container.scrollTop;
+-        singleSliderStyle.value = {
++            (btnRect.top - containerRect.top) / ky -
++            container.clientTop +
++            container.scrollTop;
++        const w = btnRect.width / kx;
++        const h = btnRect.height / ky;
++        const next: Record<string, string> = {
+             left: "0px",
+             top: "0px",
+-            width: `${btnRect.width}px`,
+-            height: `${btnRect.height}px`,
++            width: `${w}px`,
++            height: `${h}px`,
+             translate: `${x}px ${y}px`,
+             opacity: "1",
+         };
++        const el = indicatorRef.value;
++        if (!placed || !inView) {
++            // THE FIRST PLACEMENT LANDS. It used to glide from the `0px` seed, so every
++            // strip in a drawer grew its pill as the drawer opened. One frame of
++            // `transition: none`, then the consumer's own glide returns for every later
++            // selection.
++            // AN OFF-SCREEN STRIP LANDS TOO: a group the reader cannot see re-measures
++            // as the page lays out around it, and a glide there meant a reader could
++            // scroll onto a pill mid-flight. It stays unplaced while out of view, so its
++            // arrival measure lands as well.
++            placed = inView;
++            singleSliderStyle.value = { ...next, transition: "none" };
++            nextTick(() => {
++                if (el) void el.offsetWidth; // commit the un-transitioned frame
++                if (singleSliderStyle.value.transition === "none")
++                    singleSliderStyle.value = next;
++            });
++        } else {
++            singleSliderStyle.value = next;
++        }
+     }
+ 
++    let placed = false;
++    // Whether the strip intersects the viewport; `true` until an observer says
++    // otherwise, so an engine without IntersectionObserver keeps the plain glide.
++    let inView = true;
++
+     function updateSliders() {
+         updateSingleSlider();
+     }
+@@ -193,14 +241,28 @@ export function useSelectionIndicator<O extends SelectionOption>(
+     // no anchor gate — the Safari-identical guarantee).
+ 
+     let resizeObserver: ResizeObserver | null = null;
++    let intersectionObserver: IntersectionObserver | null = null;
++
++    function onIntersect(entries: IntersectionObserverEntry[]): void {
++        const entry = entries[entries.length - 1];
++        if (!entry) return;
++        inView = entry.isIntersecting;
++        if (!inView) placed = false;
++        else updateSliders();
++    }
+ 
+     watch(
+         containerRef,
+         (container) => {
+             resizeObserver?.disconnect();
++            intersectionObserver?.disconnect();
+             if (container) {
+                 resizeObserver = new ResizeObserver(updateSliders);
+                 resizeObserver.observe(container);
++                if (typeof IntersectionObserver === "function") {
++                    intersectionObserver = new IntersectionObserver(onIntersect);
++                    intersectionObserver.observe(container);
++                }
+                 nextTick(updateSliders);
+             } else updateSliders();
+         },
+@@ -213,7 +275,13 @@ export function useSelectionIndicator<O extends SelectionOption>(
+ 
+     onUnmounted(() => {
+         resizeObserver?.disconnect();
++        intersectionObserver?.disconnect();
+     });
+ 
+     return { singleSliderStyle };
+ }
++
++/** The painted/layout ratio on one axis; 1 unless an ancestor transform scales it. */
++function paintedScale(painted: number, layout: number): number {
++    return layout > 0 && Math.abs(painted - layout) >= 1 ? painted / layout : 1;
++}
+diff --git a/tests/composables/motion/useSelectionIndicator.first-placement.test.ts b/tests/composables/motion/useSelectionIndicator.first-placement.test.ts
+new file mode 100644
+index 0000000..e97b55d
+--- /dev/null
++++ b/tests/composables/motion/useSelectionIndicator.first-placement.test.ts
+@@ -0,0 +1,133 @@
++/* The indicator's first placement lands without a glide (it used to grow from the
++ * `0px` seed, so every strip in an opening drawer grew its pill), a zero box leaves it
++ * hidden and unplaced, and every later selection keeps the consumer's own glide. */
++import { describe, expect, it } from "vitest";
++import { computed, defineComponent, h, nextTick, ref, watch } from "vue";
++import { mount } from "@vue/test-utils";
++import { useSelectionIndicator } from "@glass/composables/motion/morph/useSelectionIndicator";
++
++const OPTIONS = [{ value: "one" }, { value: "two" }];
++
++const rect = (left: number, width: number): DOMRect =>
++    ({
++        x: left,
++        y: 0,
++        left,
++        right: left + width,
++        top: 0,
++        bottom: 30,
++        width,
++        height: 30,
++        toJSON: () => ({}),
++    }) as DOMRect;
++
++const settle = async () => {
++    for (let i = 0; i < 4; i += 1) await nextTick();
++};
++
++function harness(widths: number[]) {
++    const model = ref("one");
++    const writes: string[] = [];
++    let indicator: HTMLElement | null = null;
++    const Harness = defineComponent({
++        setup(_, { expose }) {
++            const containerRef = ref<HTMLElement | null>(null);
++            const indicatorRef = ref<HTMLElement | null>(null);
++            const buttonRefs = ref<HTMLElement[]>([]);
++            const api = useSelectionIndicator({
++                containerRef,
++                indicatorRef,
++                buttonRefs,
++                options: computed(() => OPTIONS),
++                model,
++                vertical: computed(() => false),
++            });
++            expose({ style: api.singleSliderStyle });
++            // Record EVERY write the writer makes, synchronously.
++            watch(api.singleSliderStyle, (v) => writes.push(v.transition ?? ""), {
++                flush: "sync",
++            });
++            return () =>
++                h(
++                    "div",
++                    {
++                        ref: (el) => {
++                            const node = el as HTMLElement | null;
++                            containerRef.value = node;
++                            if (node) node.getBoundingClientRect = () => rect(0, 400);
++                        },
++                    },
++                    [
++                        h("div", {
++                            style: api.singleSliderStyle.value,
++                            ref: (el) => {
++                                indicator = el as HTMLElement | null;
++                                indicatorRef.value = indicator;
++                            },
++                        }),
++                        ...OPTIONS.map((o, i) =>
++                            h("button", {
++                                key: o.value,
++                                ref: (el) => {
++                                    const node = el as HTMLElement | null;
++                                    if (!node) return;
++                                    buttonRefs.value[i] = node;
++                                    node.getBoundingClientRect = () =>
++                                        rect(i * 200, widths[i]);
++                                },
++                            }),
++                        ),
++                    ],
++                );
++        },
++    });
++    return { Harness, model, writes, getIndicator: () => indicator };
++}
++
++describe("useSelectionIndicator — the first placement lands", () => {
++    it("writes the first measured placement under `transition: none`, then drops it", async () => {
++        const { Harness, writes } = harness([80, 120]);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        const vm = wrapper.vm as unknown as { style: Record<string, string> };
++        await settle();
++        expect(writes).toContain("none");
++        expect(vm.style.transition).toBeUndefined();
++        expect(vm.style.width).toBe("80px");
++        expect(vm.style.opacity).toBe("1");
++        wrapper.unmount();
++    });
++
++    it("glides every later selection: no `transition: none` after the first placement", async () => {
++        const { Harness, model, writes } = harness([80, 120]);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        const vm = wrapper.vm as unknown as { style: Record<string, string> };
++        await settle();
++        writes.length = 0;
++        model.value = "two";
++        await settle();
++        expect(writes).not.toContain("none");
++        expect(vm.style.width).toBe("120px");
++        expect(vm.style.translate).toBe("200px 0px");
++        wrapper.unmount();
++    });
++
++    it("keeps a zero-box strip hidden and unplaced, so its first real measure lands", async () => {
++        const widths = [0, 0];
++        const { Harness, model, writes } = harness(widths);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        const vm = wrapper.vm as unknown as { style: Record<string, string> };
++        await settle();
++        expect(vm.style.opacity).toBe("0");
++        // The strip lays out; the next measure (here a selection) is still the first
++        // placement, so it lands instead of gliding from a zero box.
++        writes.length = 0;
++        widths[0] = 80;
++        widths[1] = 120;
++        model.value = "two";
++        await settle();
++        expect(writes).toContain("none");
++        expect(vm.style.width).toBe("120px");
++        expect(vm.style.opacity).toBe("1");
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/composables/motion/useSelectionIndicator.layout-measure.test.ts b/tests/composables/motion/useSelectionIndicator.layout-measure.test.ts
+new file mode 100644
+index 0000000..ae8fbd7
+--- /dev/null
++++ b/tests/composables/motion/useSelectionIndicator.layout-measure.test.ts
+@@ -0,0 +1,153 @@
++/* The indicator measures in LAYOUT pixels,
++ * so an ancestor transform running at measure time cannot mis-size the pill, and a strip
++ * that is out of view places without a glide, so a reader never scrolls onto a pill in
++ * flight. */
++import { describe, expect, it } from "vitest";
++import { computed, defineComponent, h, nextTick, ref, watch } from "vue";
++import { mount } from "@vue/test-utils";
++import { useSelectionIndicator } from "@glass/composables/motion/morph/useSelectionIndicator";
++
++const OPTIONS = [{ value: "one" }, { value: "two" }];
++
++const rect = (left: number, width: number, height = 30): DOMRect =>
++    ({
++        x: left,
++        y: 0,
++        left,
++        right: left + width,
++        top: 0,
++        bottom: height,
++        width,
++        height,
++        toJSON: () => ({}),
++    }) as DOMRect;
++
++const settle = async () => {
++    for (let i = 0; i < 4; i += 1) await nextTick();
++};
++
++interface IOShim {
++    instances: { trigger(target: Element, isIntersecting?: boolean): void }[];
++}
++
++/** A strip whose layout box is 400×30 and whose painted box is `k` times that. */
++function harness(k: number) {
++    const model = ref("one");
++    const writes: string[] = [];
++    let container: HTMLElement | null = null;
++    const Harness = defineComponent({
++        setup(_, { expose }) {
++            const containerRef = ref<HTMLElement | null>(null);
++            const indicatorRef = ref<HTMLElement | null>(null);
++            const buttonRefs = ref<HTMLElement[]>([]);
++            const api = useSelectionIndicator({
++                containerRef,
++                indicatorRef,
++                buttonRefs,
++                options: computed(() => OPTIONS),
++                model,
++                vertical: computed(() => false),
++            });
++            expose({ style: api.singleSliderStyle });
++            watch(api.singleSliderStyle, (v) => writes.push(v.transition ?? "glide"), {
++                flush: "sync",
++            });
++            return () =>
++                h(
++                    "div",
++                    {
++                        ref: (el) => {
++                            const node = el as HTMLElement | null;
++                            containerRef.value = node;
++                            container = node;
++                            if (!node) return;
++                            node.getBoundingClientRect = () => rect(0, 400 * k, 30 * k);
++                            Object.defineProperty(node, "offsetWidth", { configurable: true, value: 400 });
++                            Object.defineProperty(node, "offsetHeight", { configurable: true, value: 30 });
++                        },
++                    },
++                    [
++                        h("div", {
++                            style: api.singleSliderStyle.value,
++                            ref: (el) => (indicatorRef.value = el as HTMLElement | null),
++                        }),
++                        ...OPTIONS.map((o, i) =>
++                            h("button", {
++                                key: o.value,
++                                ref: (el) => {
++                                    const node = el as HTMLElement | null;
++                                    if (!node) return;
++                                    buttonRefs.value[i] = node;
++                                    // Layout: tab i at x = 200·i, 100 wide, 30 tall.
++                                    node.getBoundingClientRect = () =>
++                                        rect(200 * i * k, 100 * k, 30 * k);
++                                },
++                            }),
++                        ),
++                    ],
++                );
++        },
++    });
++    return { Harness, model, writes, getContainer: () => container };
++}
++
++describe("useSelectionIndicator — layout-space measure", () => {
++    it("writes layout pixels while an ancestor transform scales the strip", async () => {
++        // A reveal's entrance scale (0.5 here) is mid-flight at measure time.
++        const { Harness, model } = harness(0.5);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        await settle();
++        const vm = wrapper.vm as unknown as { style: Record<string, string> };
++        expect(vm.style.width).toBe("100px");
++        expect(vm.style.height).toBe("30px");
++        model.value = "two";
++        await settle();
++        expect(vm.style.width).toBe("100px");
++        expect(vm.style.translate).toBe("200px 0px");
++        wrapper.unmount();
++    });
++
++    it("reads the rects unchanged when nothing is transformed", async () => {
++        const { Harness } = harness(1);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        await settle();
++        const vm = wrapper.vm as unknown as { style: Record<string, string> };
++        expect(vm.style.width).toBe("100px");
++        expect(vm.style.translate).toBe("0px 0px");
++        wrapper.unmount();
++    });
++});
++
++describe("useSelectionIndicator — an off-screen strip lands", () => {
++    it("places without a glide while out of view, and on arrival", async () => {
++        const { Harness, model, writes, getContainer } = harness(1);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        await settle();
++        const io = (globalThis.IntersectionObserver as unknown as IOShim).instances.at(-1)!;
++        const container = getContainer()!;
++
++        // In view: a selection glides (no `transition: none` write).
++        writes.length = 0;
++        model.value = "two";
++        await settle();
++        expect(writes).not.toContain("none");
++
++        // Out of view: the same change lands.
++        io.trigger(container, false);
++        writes.length = 0;
++        model.value = "one";
++        await settle();
++        expect(writes[0]).toBe("none");
++
++        // Scrolled back in: the arrival measure lands too, then the glide returns.
++        writes.length = 0;
++        io.trigger(container, true);
++        await settle();
++        expect(writes[0]).toBe("none");
++        writes.length = 0;
++        model.value = "two";
++        await settle();
++        expect(writes).not.toContain("none");
++        wrapper.unmount();
++    });
++});

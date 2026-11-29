@@ -1,0 +1,6 @@
+ref master+tests-of:r50 @ 7168ec7
+tests/components/command/inline-finder.test.ts: exit 1; Tests 2 failed (2)
+     FAIL  tests/components/command/inline-finder.test.ts > inline Command finder > keeps the consumer's cleared search term after a pick
+    AssertionError: expected '2ndgear' to be '' // Object.is equality
+     FAIL  tests/components/command/inline-finder.test.ts > inline Command finder > still writes the term back when the host asks for it
+    AssertionError: expected true to be false // Object.is equality

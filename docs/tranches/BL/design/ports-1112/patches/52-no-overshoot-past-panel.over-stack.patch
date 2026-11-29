@@ -1,0 +1,218 @@
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index 31290cc..ac84568 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -161,7 +161,7 @@ const showActions = computed(
+             </div>
+             <!-- The chevron rides the shared
+                  `transition-disclosure` register (btn.css): the `rotate` longhand on
+-                 `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
++                 the register's own beat, on the press spring's curve.
+                  A scoped `transition: transform …` would transition the WRONG property
+                  (Tailwind's `rotate-180` writes `rotate`, not `transform`, so it would SNAP);
+                  the chevron shares the register the Accordion + Select carets use.
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 32fb561..3a13073 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -76,9 +76,8 @@ const forwardedAttrs = computed(() => {
+         <slot />
+         <RekaSelectIcon as-child>
+             <!-- The chevron rides the ONE `transition-disclosure` register (btn.css):
+-               the `rotate` longhand on the spring's own settle clock
+-               `--spring-present-duration` + the weighty `--ease-cartoon-punch`
+-               arrival, PRM re-aliased to non-overshoot. One register, so the
++               the `rotate` longhand on the register's own beat, on the press spring's
++               curve, so it never swings past its rest. One register, so the
+                Accordion and Configurator carets settle on the SAME clock and curve.
+                Under reduced motion it turns no more: its two faces cross-fade.
+                The turn keys on the chevron's own `data-turned`, which this trigger's
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 226f4e9..193eee0 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -103,9 +103,11 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
+-       0.12 and 0.16 are the ONLY two fill literals in this sheet, both with a MARKED
+-       SEAM (as the gap above), and the 0.12 is licensed only because the ink
+-       co-carries: fill alone cannot make the distinction against a 1.53 L* noise floor.
++       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
++       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
++       second look in dark, so the on-state also recolours the register's border to
++       55% ink: a state recolour of the rim the register draws, never a border of its
++       own. One rule, both themes.
+ 
+        A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
+        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
+@@ -120,12 +122,13 @@
+        carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
+        this lane's to patch locally with a literal. */
+     .toggle-group__item[data-state="on"] {
+-        background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
++        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
++        border-color: color-mix(in oklab, var(--foreground) 55%, transparent);
+         color: var(--foreground);
+     }
+ 
+     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
+-        background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
++        background-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+     }
+ 
+     .toggle-group__item:disabled {
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index 5cca8ed..8e02d36 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -109,10 +109,9 @@
+ 
+     /* ── CEL register (`.is-cel`, the audacious cartoon-technicolor upgrade) ──
+        The cel-slam punch cannot come from
+-       ease-overshoot across the narrow `scale: 0.94→1` span (a 0.06 span × a 1.22
+-       ease-peak yields only ~1.3% absolute punch). The punch MUST live in EXPLICIT
+-       keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the shipped loud
+-       `linear()`) adds the anticipation dip + extra overshoot ON TOP. Same
++       ease-overshoot across the narrow `scale: 0.94→1` span. The punch MUST live in
++       EXPLICIT keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the panel
++       spring) times the arc between them. Same
+        `scale:`/`translate:` LONGHAND discipline — NO `transform:` shorthand.
+ 
+        The arc: ANTICIPATION (sink + squish DOWN) → PUNCH (lift + stretch UP) →
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 0197a12..55be31e 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -139,46 +139,17 @@
+     --motion-weight: 0.618;
+ 
+     /* ═══════════════════════════════════════════════
+-       §2.X — the third pole, a RAW shaped linear()
++       §2.X — the loud register, capped at panel
+ 
+-       A single damped spring is monotone-from-one-side — it CANNOT dip below origin
+-       then overshoot past it. iOS-27's loudest moments want ANTICIPATION (pull back
+-       before launch) AND EXAGGERATION (punch past the spring fence). So it ships as
+-       a hand-shaped linear() raw token: dip ~−4% BELOW origin (anticipation — a
+-       thing no damped spring can do), cross 1.0, punch to ~1.22 (deliberately past
+-       the ≤12% spring overshoot fence — which is WHY it is a register, not a
+-       spring), settle. Exactly ONE sign change before the peak + a monotone settle
+-       after (the shape-sanity fence).
+-
+-       NOT generated by regen-spring-tokens.mjs (which emits only (response,ζ)
+-       springs from springPresets.ts), NOT a SPRING_PRESETS row. It is a raw
+-       --ease-* property: a shaped linear() with a negative leg rather than a damped
+-       spring or bezier. Zero engine
+-       extension, zero TS change. Drives TRANSFORM/opacity ONLY (compositor-safe,
+-       both engines — Baseline 17.2+, plain linear(), no -webkit prefix). The surface
+-       composing it carries `--motion-weight: 1` in the SAME recipe (the loud-register
+-       coupling — so the punch is never accidentally muted to ~+13.6% by inheriting
+-       the rest 0.618). PRM zeroes the weight → the amplitude collapses (the springs
+-       keep their own respectReducedMotion endpoint-snap). */
+-    --ease-cartoon-punch: linear(
+-        0,
+-        -0.012,
+-        -0.038 12%,
+-        -0.018 18%,
+-        0.18 34%,
+-        0.62 46%,
+-        0.98 56%,
+-        1.14 64%,
+-        1.22 70%,
+-        1.16 78%,
+-        1.06 86%,
+-        1.012 92%,
+-        1
+-    );
++       `--ease-cartoon-punch` names the loud arrival (chips, slider thumbs, the
++       atom, the viz bloom) but rides the panel spring: nothing in glass overshoots
++       past panel (~4%). The former hand-shaped
++       linear() (a dip below zero and a 1.22 peak) is cut. */
++    --ease-cartoon-punch: var(--spring-panel);
+ 
+     /* §2.Y — the procedural-viz entrance-bloom clock (the ONE
+        consumer-retune knob for the one-shot `@keyframes substrate-reveal-bloom` in
+-       viz-reveal.css; rides `--ease-cartoon-punch` for the ~+13% brightness overshoot). */
++       viz-reveal.css; rides `--ease-cartoon-punch`, capped at panel). */
+     --substrate-reveal-duration: 1100ms;
+ 
+     /* ═══════════════════════════════════════════════
+diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
+index 1655979..1352f2f 100644
+--- a/src/styles/utilities/btn.css
++++ b/src/styles/utilities/btn.css
+@@ -83,14 +83,12 @@
+    writes `rotate`, which a `transition: transform` never covers — a caret timed on
+    `transform` flips with zero frames); the clock is `--duration-fast` scaled by
+    `--motion-tempo`, the arrival row's seen settle (a bezier does not read a spring's
+-   clock, which is that spring curve's horizon); and the arrival is the weighty `--ease-cartoon-punch`
+-   (the liquid-weight "morph more on move" register — a small quick control that
+-   still carries inertia). PRM:
+-   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
+-   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
+-   flips its state with zero overshoot frames — the vestibular floor. */
++   clock, which is that spring curve's horizon); and the arrival is the press spring's
++   curve, which settles without overshoot, so a caret turns with weight and never
++   swings past its rest. Under reduced motion the caret does not turn at all: its two
++   faces cross-fade (utilities/a11y-overrides.css). */
+ @utility transition-disclosure {
+-    transition: rotate calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-cartoon-punch);
++    transition: rotate calc(var(--duration-fast) * var(--motion-tempo)) var(--spring-press);
+ }
+ 
+ /* ── The sheet slide-out animation grammar ──
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index fd2fb8b..f654309 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -301,6 +301,17 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
+      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
+      * `background`/`border-radius` → RED. */
++    // The selected chip reads at a glance in both themes: a 20% ink fill and a 55%
++    // ink rim at the item's one weight; the unselected chip is untouched.
++    it("the selected chip carries fill and rim in one rule for both themes", () => {
++        const css = withoutForcedColors(code(LANE_SHEET));
++        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
++        expect(on).toContain("border-color: color-mix(in oklab, var(--foreground) 55%, transparent)");
++        expect(on).not.toContain("font-weight");
++        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
++    });
++
+     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
+         const css = withoutForcedColors(code(LANE_SHEET));
+         expect(css).toContain("flex-wrap: wrap");
+diff --git a/tests/styles/no-overshoot-past-panel.test.ts b/tests/styles/no-overshoot-past-panel.test.ts
+new file mode 100644
+index 0000000..b9e0520
+--- /dev/null
++++ b/tests/styles/no-overshoot-past-panel.test.ts
+@@ -0,0 +1,26 @@
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++// Nothing overshoots past the panel spring. The loud register that chips, slider
++// thumbs and the atom ride is the panel spring itself, not a raw curve with a dip below
++// zero and a 1.22 peak, and the disclosure caret turns on the press spring, which does
++// not overshoot at all.
++const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
++const motion = strip(readFileSync("src/styles/tokens/scheme-motion.css", "utf8"));
++const btn = strip(readFileSync("src/styles/utilities/btn.css", "utf8"));
++
++describe("no overshoot past panel", () => {
++    it("the disclosure caret turns on the press spring, which never passes its rest", () => {
++        const body = btn.match(/@utility transition-disclosure\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(body).toMatch(/^\s*transition:\s*rotate\s/);
++        expect(body).toMatch(/var\(--spring-press\)\s*;\s*$/);
++    });
++
++    it("--ease-cartoon-punch aliases the panel spring at :root", () => {
++        const decls = [...motion.matchAll(/--ease-cartoon-punch:\s*([^;]+);/g)].map((m) => m[1].trim());
++        expect(decls[0]).toBe("var(--spring-panel)");
++        // the only other declaration is the reduced-motion floor
++        expect(decls.slice(1)).toEqual(["var(--ease-standard)"]);
++        expect(motion).not.toMatch(/--ease-cartoon-punch:\s*linear\(/);
++    });
++});
