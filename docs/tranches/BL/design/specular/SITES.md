@@ -44,7 +44,7 @@ The witness pages mount atlas's and Home Assistant's card configurations as glas
 
 - **Line read:** `hassos/master` (`06d4dc40c`, glass 11.1.0). Since `0185da0d7`, which round 2 read, it changed only `frontend/src/generated/contract.*`. Its `origin/master` (`a820751bb`, 2026-07-05) predates its glass adoption.
 - **The plate** (`frontend/src/tiles/plate_card.ts:17`) is a glass `Card` at its default `resting` tier with `backdropMode: "static"`. On 11.1.1 the hovered plate's top half brightens 1.05% to 1.17% in dark and up to 0.37% in light, and its centre changes in about 34,500 pixels: the "light band". On the cure, 0 pixels change, in both engines.
-- **Its chips are not lit.** The capsule, tile and car chips (`frontend/src/tiles/chip.ts:34`, `capsule.ts:71`, `tile.ts:188`, `:208`, `car.ts:138`) carry `aria-pressed` and `.glass-capsule`, but they are glass chips, not glass Buttons. The state light names `.button.glass-capsule`, so a chip stays unlit on the cure as it is on 11.1.1. It mounts glass Buttons in its automatic cards, and none of them holds `aria-pressed` or sits under a reka trigger.
+- **Its chips are not lit.** The capsule, tile and car chips (`frontend/src/tiles/chip.ts:34`, `capsule.ts:71`, `tile.ts:188`, `:208`, `car.ts:138`) carry `aria-pressed` and `.glass-capsule`, but they are glass chips, not glass Buttons. The state light names `.button.glass-capsule`, so a chip stays unlit on the cure as it is on 11.1.1. Its cards and tiles mount glass Buttons (`h(Button, …)`, 29 calls), and none of them sets `aria-pressed` or `aria-expanded` or sits under a reka trigger.
 - **`--glass-specular-intensity-rest: 0`** on `:host` (`frontend/src/styles/tokens.css:58`) pins glass's own default; with the cure it does nothing more than before, and it can go. Its two component tests that read the intensity tokens (`tests/frontend/cards/glass-space/r10_fix1.component.ts:100`, `tests/frontend/component/core/blur_block.component.ts:150`) read values the cure keeps.
 - **`--glass-specular-intensity-active`** stays, and lights the selected dock seat at rest, as its round 14 asked. On its phones, a tapped seat now keeps that light.
 - **The phone sheet** (`frontend/src/tiles/sheet.ts`) rides glass's detents; where its plate is a glass rung, it holds no light while dragged.
@@ -91,3 +91,4 @@ The witness pages mount atlas's and Home Assistant's card configurations as glas
 
 - **Line read:** `origin/master` `648b2b0`, 2026-05-03. It carries no glass.
 - **Its glass work** is on `site-redesign`, which was not read, so nothing here changes for gaggle's `origin/master`.
+
