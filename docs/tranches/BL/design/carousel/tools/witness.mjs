@@ -133,6 +133,34 @@
 //   --widths 1440,390 runs only those widths.
 // The bound for a cell judged from a press scales with the press's travel in pitches (a
 // smooth scroll over a longer way takes larger frames), never below one pitch's bound.
+// Added by the ninth fold (critique-r3.md, the eighth critic), on the 16rem strip shaped like
+// fourier's featured row (projection none, 16rem members, a 1rem gutter, several whole):
+//   s16wheel  under reduced motion, a wheel of 0.15 of the strip (half a card at 1440), then
+//             no press, or Next 0, 100, 200 or 300 ms after its last event. Next is the
+//             page's Next button, clicked in the page even where the layout hides it, so it
+//             counts from the member committed, as fourier's pager does. With no press it
+//             holds when the strip rests on a member with that member active and the active
+//             member never steps back. With Next it holds when the strip lands on the member
+//             after the one committed, that member is within one of the member nearest the
+//             strip at the press, and the active member never steps back.
+//   s16wheelM the same with motion allowed.
+//   s16cont, s16contshort  WebKit: the cont and contshort cells on the 16rem strip.
+// The cont cells now hold when the strip rests on a member with that member active and takes
+// no cut after the last wheel event. wheelM also runs with no press, and wheelvar runs at
+// both widths in both modes.
+// Added by the tenth fold (critique-r3.md, the ninth critic), on the 16rem strip:
+//   hole      a forward wheel of 170 px (WebKit's bare steps, Chromium's own gesture), and in
+//             Chromium at a phone width a touch swipe of 170 px as well, no press, then Next
+//             1.6 s after it, both modes. Run it where the strip shows between about 120 and
+//             141 px of a last card (viewports 400, 408 and 1182 give strips of 400, 408 and
+//             946 px), with 390 and 1440 as controls. It holds when the strip rests on a
+//             member with that member active and taking a click (no `inert`), and Next then
+//             lands on the member after it with no cut.
+//   --nosnapchange  removes `onscrollsnapchange` before the page loads, so the Carousel
+//             listens for no `scrollsnapchange`, as in Safari and Firefox.
+//   --widths  takes any viewport width (844 tall at a phone width, 900 tall otherwise).
+// Every traced row now keeps the strip's end and offset read with the members' offsets
+// (`geo`), so `rests` comes from one reading.
 // Writes <out>/witness.<label>.<engine>.json and prints one line per cell.
 // --rejudge <file.json> judges a saved film again with the rules above and rewrites it.
 import { createRequire } from "node:module";
@@ -157,12 +185,16 @@ for (let i = 0; i < a.length; i++) {
     else if (a[i] === "--repeat") opt.repeat = +a[++i];
     else if (a[i] === "--widths") opt.widths = a[++i].split(",").map(Number);
     else if (a[i] === "--bound") opt.bound = Object.fromEntries(a[++i].split(",").map((x) => x.split(":").map(Number)));
+    else if (a[i] === "--nosnapchange") opt.nosnapchange = true;
 }
 const CELLS = new Set(opt.cells.split(","));
 const BASE = `http://127.0.0.1:${opt.port}`;
 // An engine without `scrollend`: the handler properties go, and the engine's own event
 // is stopped before any listener sees it. A page's synthetic one still passes.
 const NO_SCROLLEND = `(() => { for (const o of [window, Window.prototype, Document.prototype, HTMLElement.prototype, Element.prototype, SVGElement.prototype]) { try { delete o.onscrollend; } catch {} } window.addEventListener("scrollend", (e) => { if (e.isTrusted) e.stopImmediatePropagation(); }, true); })();`;
+// An engine without `scrollsnapchange` (Safari, Firefox): the handler properties go, so
+// `"onscrollsnapchange" in el` is false.
+const NO_SNAPCHANGE = `(() => { for (const o of [window, Window.prototype, Document.prototype, HTMLElement.prototype, Element.prototype, SVGElement.prototype]) { try { delete o.onscrollsnapchange; delete o.onscrollsnapchanging; } catch {} } })();`;
 const NO_AUTOPLAY = `(() => { const si = window.setInterval; window.setInterval = function (f, ms, ...r) { if (ms === 4200) return 0; return si.call(this, f, ms, ...r); }; })();`;
 const LAGS = [760, 800, 840, 860, 880, 890, 900];
 const SWIPE_LAGS = [0, 40, 60, 80, 120, 160, 200, 300];
@@ -216,7 +248,7 @@ const SETTLE = async ([stripSel, quiet, max]) => {
 
 async function open(browser, v, url, init) {
     const context = await browser.newContext(ctxOptions(v));
-    for (const s of [].concat(init || [])) await context.addInitScript(s);
+    for (const s of [].concat(init || [], opt.nosnapchange ? [NO_SNAPCHANGE] : [])) await context.addInitScript(s);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
@@ -430,6 +462,8 @@ const FILM = (stripSel) => {
 // The ink cells' pages: the hero (atlas's shape, full-width members), glass's own Carousel
 // page (centred slides, neighbours peeking at both edges) and a strip shaped like
 // fourier's featured row (projection none, 16rem members, a 1rem gutter).
+// The 16rem strip's query, for the s16 cells.
+const S16 = "&projection=none&member=16rem&gutter=1rem";
 const INK_PAGES = {
     hero: { url: "/?c=carousel-hero&content=none", root: HERO },
     stage: { url: "/?c=carousel", root: "[data-testid=carousel-0]" },
@@ -646,13 +680,16 @@ async function traceEnd(page, strip, goal, cellName, extra) {
     await sleep(400);
     const end = await page.evaluate(SETTLE, [strip, 500, 4000]);
     const tr = await page.evaluate(() => ({ ...window.__tr, lastWheel: window.__tr.lastWheel === null ? null : +(window.__tr.lastWheel - window.__tr.t0).toFixed(1) }));
-    const offsets = await page.evaluate((s) => { const k = [...document.querySelector(s).children]; return k.map((m) => m.offsetLeft - k[0].offsetLeft); }, strip);
+    // Each member's offset, clamped to the strip's end, so a strip at its end rests on the
+    // first member the end clamps (the 16rem strip shows several), read with the offset.
+    const geo = await page.evaluate((s) => { const el = document.querySelector(s); const k = [...el.children]; const max = el.scrollWidth - el.clientWidth; return { sl: el.scrollLeft, max, offsets: k.map((m) => Math.min(m.offsetLeft - k[0].offsetLeft, max)) }; }, strip);
+    const offsets = geo.offsets;
     const pressAt = tr.at.length ? tr.at[tr.at.length - 1] : null;
     // A Next press is for the member after the one active when it is pressed.
     if (extra.press === "next" && tr.from.length) goal = tr.from[tr.from.length - 1] + 1;
     const after = pressAt === null ? [] : tr.acts.filter(([t]) => t >= pressAt);
     const back = after.filter(([, a]) => a !== goal).length;
-    const rests = offsets.findIndex((o) => Math.abs(o - end.sl) <= 1);
+    const rests = offsets.findIndex((o) => Math.abs(o - geo.sl) <= 1);
     const lands = goal === null ? null : end.active === goal && Math.abs(end.sl - offsets[goal]) <= 1;
     const holds = goal === null ? null : lands && back === 0;
     const verdict = goal === null ? `rests on ${rests}, member ${end.active} active` : holds ? `member ${goal}` : rests === end.active ? `lost (rests on ${rests}, member ${end.active} active)` : `rests on ${rests}, member ${end.active} active`;
@@ -665,7 +702,12 @@ async function traceEnd(page, strip, goal, cellName, extra) {
     const pitch = offsets[1] - offsets[0];
     let xPress = null;
     for (const [t, x] of tr.xs) if (pressAt !== null && t <= pressAt) xPress = x;
-    return { cell: cellName, ...extra, goal, target: goal === null ? null : offsets[goal], xPress, pressAt, lift: tr.lift, lifts: tr.lifts, downs: tr.downs, lastWheel: tr.lastWheel, opens, expected, pitch, steps: stepsIn(tr.xs, opens), end: { sl: Math.round(end.sl), active: end.active }, rests, acts: tr.acts.map(([t, a]) => `${t}:${a}`).join(" "), ends: tr.ends, xs: tr.xs, lands, back, holds, verdict };
+    // The member nearest the strip at the press, and how often the active member went to a
+    // lower member (a step back on a forward wheel).
+    const near = xPress === null ? null : offsets.reduce((b, o, i) => (Math.abs(o - xPress) < Math.abs(offsets[b] - xPress) ? i : b), 0);
+    let actBack = 0;
+    for (let i = 1; i < tr.acts.length; i++) if (tr.acts[i][1] < tr.acts[i - 1][1]) actBack++;
+    return { cell: cellName, ...extra, goal, target: goal === null ? null : offsets[goal], geo: { sl: geo.sl, max: geo.max }, xPress, near, pressAt, lift: tr.lift, lifts: tr.lifts, downs: tr.downs, lastWheel: tr.lastWheel, opens, expected, pitch, steps: stepsIn(tr.xs, opens), end: { sl: Math.round(end.sl), active: end.active }, rests, acts: tr.acts.map(([t, a]) => `${t}:${a}`).join(" "), actBack, ends: tr.ends, xs: tr.xs, lands, back, holds, verdict };
 }
 
 // A touch swipe toward member 1, then the press for member 2 `lag` ms after the lift.
@@ -715,10 +757,10 @@ async function cellSwipe(browser, v, lag, reduce) {
 // A trackpad-like wheel of 60 % of the strip, forward (dir 1) or back (dir -1). Chromium's
 // bare wheel steps snap back to the start, so there it is the engine's own phased gesture,
 // as in the probe's Chromium wheel cell; WebKit takes bare steps every 16 ms.
-async function wheelGesture(page, context, b, dir) {
+async function wheelGesture(page, context, b, dir, frac = 0.6) {
     if (opt.engine === "chromium") {
         const cdp = await context.newCDPSession(page);
-        await cdp.send("Input.synthesizeScrollGesture", { x: b.x, y: b.y, xDistance: -dir * Math.round(b.w * 0.6), yDistance: 0, speed: 1200, gestureSourceType: "mouse", preventFling: false });
+        await cdp.send("Input.synthesizeScrollGesture", { x: b.x, y: b.y, xDistance: -dir * Math.round(b.w * frac), yDistance: 0, speed: 1200, gestureSourceType: "mouse", preventFling: false });
         return;
     }
     const shape = [];
@@ -726,7 +768,7 @@ async function wheelGesture(page, context, b, dir) {
     let s = 8;
     for (let k = 0; k < 26; k++) shape.push((s *= 0.86));
     const sum = shape.reduce((x, y) => x + y, 0);
-    const total = b.w * 0.6;
+    const total = b.w * frac;
     const start = Date.now();
     let acc = 0;
     for (let k = 0; k < shape.length; k++) {
@@ -752,10 +794,10 @@ const VARIANTS = {
 };
 const BLOCK = (names) => `(() => { const names = ${JSON.stringify(names)}; if (names.includes("data-state")) window.__actFromDots = true; const item = (e) => e && e.getAttribute && e.getAttribute("data-slot") === "carousel-item"; const stop = (e, n) => window.__armed && names.includes(String(n).toLowerCase()) && item(e); const sa = Element.prototype.setAttribute, ra = Element.prototype.removeAttribute, ta = Element.prototype.toggleAttribute; Element.prototype.setAttribute = function (n, v) { if (stop(this, n)) return; return sa.call(this, n, v); }; Element.prototype.removeAttribute = function (n) { if (stop(this, n)) return; return ra.call(this, n); }; Element.prototype.toggleAttribute = function (n, f) { if (stop(this, n)) return this.hasAttribute(n); return ta.call(this, n, f); }; const d = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "inert"); if (d && d.set) Object.defineProperty(HTMLElement.prototype, "inert", { configurable: true, get: d.get, set(v) { if (stop(this, "inert")) return; d.set.call(this, v); } }); })();`;
 
-async function cellWheel(browser, v, lag, nofade = false, bare = false, variant = null, reduce = true, cellName = null) {
+async function cellWheel(browser, v, lag, nofade = false, bare = false, variant = null, reduce = true, cellName = null, s16 = false) {
     const init = [NO_AUTOPLAY, PRESS_EL];
     if (variant) init.push(BLOCK(VARIANTS[variant]));
-    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none${bare ? "&bare=1" : ""}`, init);
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none${bare ? "&bare=1" : ""}${s16 ? S16 : ""}`, init);
     try {
         await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
         await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
@@ -766,7 +808,10 @@ async function cellWheel(browser, v, lag, nofade = false, bare = false, variant 
         await page.mouse.move(b.x, b.y);
         await page.evaluate(TRACE, HERO_STRIP);
         if (variant) await page.evaluate(() => (window.__armed = true));
-        await wheelGesture(page, context, b, 1);
+        await wheelGesture(page, context, b, 1, s16 ? 0.15 : 0.6);
+        // On the 16rem strip the press is always Next (s16 cells), counted from the member
+        // committed when it comes.
+        const dot = v.w <= 500 && !s16;
         if (lag !== null) {
             await page.evaluate(([root, lag, dot]) => {
                 const tr = window.__tr;
@@ -776,12 +821,12 @@ async function cellWheel(browser, v, lag, nofade = false, bare = false, variant 
                     tr.from.push(tr.act());
                     el.click();
                 }, Math.max(0, tr.lastWheel + lag - performance.now()));
-            }, [HERO, lag, v.w <= 500]);
+            }, [HERO, lag, dot]);
             await sleep(lag);
         }
         await sleep(600);
         const name = cellName ?? (variant ? "wheelvar" : "wheel");
-        const r = await traceEnd(page, HERO_STRIP, lag === null ? null : 2, name, { w: v.w, lag: lag === null ? (variant ?? (bare ? "none-bare" : nofade ? "none-nofade" : "none")) : lag, reduce, press: v.w <= 500 ? "dot" : "next", judgeFrom: lag === null ? "wheel" : "press", judgeDir: lag === null || !reduce ? "all" : "back" });
+        const r = await traceEnd(page, HERO_STRIP, lag === null ? null : 2, name, { w: v.w, lag: lag === null ? (variant ?? (bare ? "none-bare" : nofade ? "none-nofade" : "none")) : lag, reduce, press: dot ? "dot" : "next", judgeFrom: lag === null ? "wheel" : "press", judgeDir: lag === null || !reduce ? "all" : "back" });
         return { ...r, errors };
     } finally {
         await context.close().catch(() => {});
@@ -912,8 +957,8 @@ async function cellWheelBack(browser, v, reduce = true, nodim = false) {
 
 // WebKit: one continuous wheel of 2.6 strip widths in 16 ms steps, the dot for the member
 // after the active one pressed a third of the way through.
-async function cellCont(browser, v, reduce, widths = 2.6, name = "cont") {
-    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+async function cellCont(browser, v, reduce, widths = 2.6, name = "cont", s16 = false) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none${s16 ? S16 : ""}`, [NO_AUTOPLAY, PRESS_EL]);
     try {
         await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
         await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
@@ -934,6 +979,54 @@ async function cellCont(browser, v, reduce, widths = 2.6, name = "cont") {
         const r = await traceEnd(page, HERO_STRIP, null, name, { w: v.w, reduce, steps: n, stepPx: step, press: "dot", judgeFrom: "wheel", judgeDir: "back" });
         r.pressFor = r.acts && r.pressAt !== null ? (await page.evaluate(() => window.__tr.from.at(-1))) + 1 : null;
         return { ...r, errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
+// In-page: where the strip rests, its active member, and the members that take a click.
+const HOLE_STATE = (s) => {
+    const el = document.querySelector(s);
+    const k = [...el.children];
+    const max = el.scrollWidth - el.clientWidth;
+    const offsets = k.map((m) => Math.min(m.offsetLeft - k[0].offsetLeft, max));
+    const sl = el.scrollLeft;
+    return { sl: Math.round(sl), width: el.clientWidth, max, rests: offsets.findIndex((o) => Math.abs(o - sl) <= 1), active: k.findIndex((m) => m.getAttribute("data-state") === "active"), clickable: k.flatMap((m, i) => (m.inert ? [] : [i])), snapchange: "onscrollsnapchange" in el };
+};
+
+// The 16rem strip: a forward wheel (or touch swipe) of 170 px, no press, then Next 1.6 s
+// later, judged against the member the strip rests on.
+async function cellHole(browser, v, reduce, touch) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none${S16}`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        const r0 = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, HERO_STRIP);
+        const b = { x: r0.x + r0.w / 2, y: r0.y + Math.min(r0.h / 2, 300), w: r0.w };
+        await page.evaluate(TRACE, HERO_STRIP);
+        if (touch) {
+            const cdp = await context.newCDPSession(page);
+            await page.evaluate(() => window.addEventListener("touchend", () => window.__tr.lifts.push(+(performance.now() - window.__tr.t0).toFixed(1)), { capture: true, passive: true }));
+            const at = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y: b.y, id: 1, radiusX: 4, radiusY: 4, force: 1 }] });
+            const from = r0.x + r0.w * 0.8;
+            await at("touchStart", from);
+            const t0 = Date.now();
+            for (let k = 1; k <= 9; k++) {
+                await at("touchMove", from - (170 * k) / 9);
+                const wait = t0 + (k * 150) / 9 - Date.now();
+                if (wait > 0) await sleep(wait);
+            }
+            await at("touchEnd", from - 170);
+        } else {
+            await page.mouse.move(b.x, b.y);
+            await wheelGesture(page, context, b, 1, 170 / b.w);
+        }
+        await sleep(1600);
+        const atRest = await page.evaluate(HOLE_STATE, HERO_STRIP);
+        await page.evaluate((root) => { const tr = window.__tr; tr.at.push(+(performance.now() - tr.t0).toFixed(1)); tr.from.push(tr.act()); window.__pressEl(root, 0, false).click(); }, HERO);
+        const r = await traceEnd(page, HERO_STRIP, atRest.rests >= 0 ? atRest.rests + 1 : null, "hole", { w: v.w, reduce, gesture: touch ? "touch" : "wheel", press: "hole", judgeFrom: touch ? "lift" : "wheel", judgeDir: reduce ? "back" : "all" });
+        return { ...r, atRest, errors };
     } finally {
         await context.close().catch(() => {});
     }
@@ -962,7 +1055,20 @@ function judge(rows) {
         }
         const big = r.judgeDir === "back" ? Math.max(r.steps.back[0], r.jump) : Math.max(r.steps.fwd[0], r.steps.back[0]);
         r.cut = big > r.bound;
-        if (r.cell === "regrab" || r.cell === "wheelback") {
+        if (r.cell.startsWith("s16wheel")) {
+            // Fourier's row: the strip rests where it is with that member active, and a Next
+            // lands one on from the member committed, which must be the member the strip is at.
+            r.holds = r.goal === null ? r.end.active === r.rests && r.actBack === 0 && !r.cut : r.lands && r.back === 0 && Math.abs(r.goal - r.near) <= 1 && !r.cut;
+            r.verdict = r.goal === null ? `rests on ${r.rests}, member ${r.end.active} active${r.actBack ? `, ${r.actBack} steps back` : ""}${r.cut ? ", cut" : ""}` : `${r.lands ? `member ${r.goal}` : `rests on ${r.rests}, member ${r.end.active} active`}, the strip at ${r.near} at the press${r.cut ? ", cut" : ""}`;
+        } else if (r.cell === "hole") {
+            // The strip rests on a member that is active and takes a click, and Next goes on.
+            const a = r.atRest;
+            r.holds = a.rests >= 0 && a.active === a.rests && a.clickable.includes(a.rests) && r.lands && r.back === 0 && !r.cut;
+            r.verdict = `rests on ${a.rests}, member ${a.active} active, ${a.clickable.join("+") || "none"} takes a click; Next: ${r.lands ? `member ${r.goal}` : `rests on ${r.rests}, member ${r.end.active} active`}${r.cut ? ", cut" : ""}`;
+        } else if (r.cell.includes("cont")) {
+            r.holds = r.end.active === r.rests && !r.cut;
+            r.verdict = `rests on ${r.rests}, member ${r.end.active} active${r.cut ? ", cut" : ""}`;
+        } else if (r.cell === "regrab" || r.cell === "wheelback") {
             // After a gesture back the strip rests before the member pressed for; under a
             // held finger it rests where the finger came down.
             const where = r.mode === "hold" ? r.rests === r.expected : r.rests >= 0 && r.rests < 2;
@@ -989,7 +1095,8 @@ async function main() {
     try {
         browser = await pw[opt.engine].launch({ headless: true, args: opt.engine === "chromium" ? ["--use-angle=metal", "--enable-gpu-rasterization"] : [] });
         const err = (cell, v, e) => ({ cell, w: v.w, error: String(e.message || e).slice(0, 300) });
-        for (let rep = 0; rep < (opt.repeat || 1); rep++) for (const v of WIDTHS.filter((x) => !opt.widths || opt.widths.includes(x.w))) {
+        const widths = opt.widths ? opt.widths.map((w) => WIDTHS.find((x) => x.w === w) ?? { w, h: w <= 500 ? 844 : 900 }) : WIDTHS;
+        for (let rep = 0; rep < (opt.repeat || 1); rep++) for (const v of widths) {
             const first = rows.length;
             if (CELLS.has("race")) for (const lag of LAGS) rows.push(await cellRace(browser, v, lag).catch((e) => ({ ...err("race", v, e), lag })));
             if (CELLS.has("model")) rows.push(await cellModel(browser, v).catch((e) => err("model", v, e)));
@@ -1012,7 +1119,10 @@ async function main() {
                 rows.push(await cellWheel(browser, v, null, true).catch((e) => ({ ...err("wheel", v, e), lag: "none-nofade" })));
                 for (const lag of WHEEL_LAGS) rows.push(await cellWheel(browser, v, lag).catch((e) => ({ ...err("wheel", v, e), lag })));
             }
-            if (CELLS.has("wheelM")) for (const lag of WHEEL_LAGS) rows.push(await cellWheel(browser, v, lag, false, false, null, false, "wheelM").catch((e) => ({ ...err("wheelM", v, e), lag })));
+            if (CELLS.has("wheelM")) for (const lag of [null, ...WHEEL_LAGS]) rows.push(await cellWheel(browser, v, lag, false, false, null, false, "wheelM").catch((e) => ({ ...err("wheelM", v, e), lag })));
+            for (const [cell, reduce] of [["s16wheel", true], ["s16wheelM", false]]) if (CELLS.has(cell)) for (const lag of [null, ...WHEEL_LAGS]) rows.push(await cellWheel(browser, v, lag, false, false, null, reduce, cell, true).catch((e) => ({ ...err(cell, v, e), lag })));
+            if (CELLS.has("s16cont") && opt.engine === "webkit") for (const reduce of [true, false]) rows.push(await cellCont(browser, v, reduce, 2.6, "s16cont", true).catch((e) => ({ ...err("s16cont", v, e), reduce })));
+            if (CELLS.has("s16contshort") && opt.engine === "webkit") for (const reduce of [true, false]) rows.push(await cellCont(browser, v, reduce, 2, "s16contshort", true).catch((e) => ({ ...err("s16contshort", v, e), reduce })));
             if (CELLS.has("wheelpv")) for (const lag of [0, 100]) rows.push(await cellWheel(browser, v, lag, false, false, "nodim", true, "wheelpv").catch((e) => ({ ...err("wheelpv", v, e), lag })));
             if (CELLS.has("vtouch") && opt.engine === "chromium") for (const reduce of [true, false]) rows.push(await cellRegrab(browser, v, "vert", reduce).catch((e) => ({ ...err("vtouch", v, e), reduce })));
             if (CELLS.has("cont") && opt.engine === "webkit") for (const reduce of [true, false]) rows.push(await cellCont(browser, v, reduce).catch((e) => ({ ...err("cont", v, e), reduce })));
@@ -1022,12 +1132,13 @@ async function main() {
             if (CELLS.has("regrab") && opt.engine === "chromium") for (const reduce of [true, false]) for (const mode of ["back", "hold"]) rows.push(await cellRegrab(browser, v, mode, reduce).catch((e) => ({ ...err("regrab", v, e), mode, reduce })));
             if (CELLS.has("wheelback")) for (const reduce of [true, false]) rows.push(await cellWheelBack(browser, v, reduce).catch((e) => ({ ...err("wheelback", v, e), reduce })));
             if (CELLS.has("wheelbackpv")) for (const reduce of [true, false]) rows.push(await cellWheelBack(browser, v, reduce, true).catch((e) => ({ ...err("wheelbackpv", v, e), reduce })));
-            if (CELLS.has("wheelvar") && v.w > 500) for (let k = 0; k < 2; k++) for (const variant of Object.keys(VARIANTS)) rows.push(await cellWheel(browser, v, null, false, false, variant).catch((e) => ({ ...err("wheelvar", v, e), lag: variant })));
+            if (CELLS.has("wheelvar")) for (const reduce of [true, false]) for (let k = 0; k < (reduce && v.w > 500 ? 2 : 1); k++) for (const variant of Object.keys(VARIANTS)) rows.push(await cellWheel(browser, v, null, false, false, variant, reduce).catch((e) => ({ ...err("wheelvar", v, e), lag: variant, reduce })));
+            if (CELLS.has("hole")) for (const reduce of [true, false]) for (const touch of opt.engine === "chromium" && v.w <= 500 ? [false, true] : [false]) rows.push(await cellHole(browser, v, reduce, touch).catch((e) => ({ ...err("hole", v, e), reduce, gesture: touch ? "touch" : "wheel" })));
             if (CELLS.has("turnearly")) for (const lag of [110, 120, 130]) rows.push(await cellInk(browser, v, "hero", [[1, 0], [2, lag]], "turnearly").catch((e) => ({ ...err("turnearly", v, e), page: "hero" })));
             for (let k = first; k < rows.length; k++) rows[k].rep = rep;
         }
         judge(rows);
-        const meta = { engine: opt.engine, browserVersion: browser.version(), label: opt.label, port: opt.port, cells: opt.cells, bound: opt.bound, when: new Date().toISOString() };
+        const meta = { engine: opt.engine, browserVersion: browser.version(), label: opt.label, port: opt.port, cells: opt.cells, bound: opt.bound, nosnapchange: !!opt.nosnapchange, when: new Date().toISOString() };
         writeFileSync(join(opt.out, `witness.${opt.label}.${opt.engine}.json`), JSON.stringify({ meta, rows }, null, 1));
         for (const r of rows) console.log(JSON.stringify({ label: opt.label, engine: opt.engine, ...r, log: r.log?.map((e) => `${e.t}:${e.active}`).join(" "), sample: undefined, xs: r.xs ? r.xs.length : undefined }));
     } finally {

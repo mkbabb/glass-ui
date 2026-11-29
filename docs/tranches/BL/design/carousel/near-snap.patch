@@ -7,7 +7,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
  import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
  import type { DeckCore } from "./useDeck";
  
-@@ -49,6 +49,9 @@
+@@ -53,6 +53,9 @@
      scrollTo(index: number, behavior?: ScrollBehavior): void;
      /** Re-measure the member extent (a resize, a member count change). */
      measure(): void;
@@ -17,7 +17,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
  }
  
  interface SnapChangeEvent extends Event {
-@@ -77,8 +80,8 @@
+@@ -81,8 +84,8 @@
      const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
      const REST_IDLE_MS = 150;
      let idle: ReturnType<typeof setTimeout> | undefined;
@@ -28,16 +28,16 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
      /** The finger on the strip as it came down, and whether the reader's last touch first
          moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
      let start: Touch | undefined;
-@@ -173,7 +176,7 @@
-     /** The strip is at rest: a waiting press goes, and the continuous channel reads its
-         position, still. */
+@@ -180,7 +183,7 @@
+         on, and the continuous channel reads its position, still. A `scrollend` while a
+         wheel is armed is the wheel's, so the wheel's pause commits instead. */
      function rest(): void {
 -        moving = false;
 +        moving.value = false;
          lastTime = 0;
          settle();
-         if (!feedContinuous || extent <= 0) return;
-@@ -185,7 +188,7 @@
+         if (!wheeling) commit(restingOn());
+@@ -193,7 +196,7 @@
          Dropped, it goes, and the strip commits where it is now and again where it rests. */
      function settle(drop = false): void {
          const el = strip.value;
@@ -46,16 +46,23 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          waiting = false;
          if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
          commit(restingOn());
-@@ -233,7 +236,7 @@
+@@ -234,13 +237,13 @@
+         clearTimeout(wheeling);
+         wheeling = setTimeout(() => {
+             wheeling = undefined;
+-            if (!moving) rest();
++            if (!moving.value) rest();
+         }, REST_IDLE_MS);
+         if (anew) settle(true);
      }
  
      function onScroll(): void {
 -        moving = true;
 +        moving.value = true;
-         clearTimeout(idle);
-         const end = scrollEnds ? rest : () => strip.value?.dispatchEvent(new Event("scrollend"));
-         idle = setTimeout(end, REST_IDLE_MS);
-@@ -286,7 +289,8 @@
+         // Under reduced motion a waiting press drops once the reader's gesture carries the
+         // strip past the member pressed for, so the press never takes the strip back.
+         if (waiting && reduced.value && (offset() - offsetOf(heading)) * side > 1) settle(true);
+@@ -290,7 +293,8 @@
          // never stops a settle), with motion allowed after a touch (its settle resumes when a
          // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
          // arm sent is retargeted at once. Under reduced motion a press seats at once.
@@ -65,7 +72,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          else seat(el, index, reduced.value ? "instant" : behavior);
      }
  
-@@ -295,6 +299,7 @@
+@@ -299,6 +303,7 @@
          const to = offsetOf(index);
          if (Math.abs(offset() - to) < 1) return;
          programmatic += 1;
@@ -73,7 +80,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          el.scrollTo(
              deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
          );
-@@ -314,7 +319,7 @@
+@@ -315,14 +320,14 @@
          const release = (event?: Event): void => {
              if (released || (event && wheeling)) return;
              if (event && Math.abs(offset() - to) > 1) {
@@ -82,16 +89,15 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
                  return;
              }
              released = true;
-@@ -322,7 +327,7 @@
+             clearTimeout(floor);
              el.removeEventListener("scrollend", release);
              programmatic -= 1;
-             if (programmatic > 0) return;
--            if (moving) el.addEventListener("scrollend", reconcile, { once: true });
-+            if (moving.value) el.addEventListener("scrollend", reconcile, { once: true });
-             else reconcile();
+-            if (programmatic === 0 && !moving) commit(restingOn());
++            if (programmatic === 0 && !moving.value) commit(restingOn());
          };
          const floor = setTimeout(release, 900);
-@@ -379,5 +384,5 @@
+         el.addEventListener("scrollend", release);
+@@ -378,5 +383,5 @@
          clearTimeout(idle);
      });
  
