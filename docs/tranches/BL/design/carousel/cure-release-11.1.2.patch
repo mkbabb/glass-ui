@@ -1,0 +1,1357 @@
+diff --git a/demo/stories/navigation/carousel.stage.vue b/demo/stories/navigation/carousel.stage.vue
+index fa808a469..9061175fa 100644
+--- a/demo/stories/navigation/carousel.stage.vue
++++ b/demo/stories/navigation/carousel.stage.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ // Carousel's stage: five colour slides, centred, with their neighbours peeking in at
+ // both edges. The dots follow the scroll and step the strip through the carousel's
+-// own `deck`, since a write to `v-model:active` after mount does not reach the strip.
++// own `deck`.
+ import { Carousel, CarouselContent, CarouselItem } from "@glass/components/carousel";
+ import { PagerDots } from "@glass/components/pager-dots";
+ 
+@@ -58,10 +58,14 @@ const SLIDES = [
+ }
+ 
+ /* The strip spans the stage. Each slide is centred, and the strip's inline padding
+-   is half of what a slide leaves, so slide i rests at i slide pitches of scroll. */
++   is half of what a slide leaves, so slide i rests at i slide pitches of scroll. The
++   same offset is the strip's scroll-padding: the travel scale's view timeline reads
++   it as its inset, so the slide at rest scales to 1. */
+ .carousel-stage-strip {
+     --slide: 82cqi;
+-    padding-inline: calc((100cqi - var(--slide)) / 2);
++    --inset: calc((100cqi - var(--slide)) / 2);
++    padding-inline: var(--inset);
++    scroll-padding-inline: var(--inset);
+ }
+ 
+ @container (inline-size >= 40rem) {
+diff --git a/src/components/carousel/CarouselContent.vue b/src/components/carousel/CarouselContent.vue
+index 701ba2d98..b8e5d0d5d 100644
+--- a/src/components/carousel/CarouselContent.vue
++++ b/src/components/carousel/CarouselContent.vue
+@@ -1,10 +1,8 @@
+ <script setup lang="ts">
+ import "./styles.css";
+-import { onBeforeUnmount, onMounted, watch } from "vue";
++import { onBeforeUnmount, onMounted } from "vue";
+ import { cn } from "../_shared/class-names";
+-import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import { useCarousel } from "./useCarousel";
+-import { memberDistance, memberLag, memberScale } from "./projection";
+ import type { WithClassAsProps } from "./types";
+ 
+ /* CarouselContent — the strip, on the platform's own scroll-snap.
+@@ -17,23 +15,22 @@ import type { WithClassAsProps } from "./types";
+    track it could transform; nothing transforms a track any more, so the strip
+    scrolls and lays out the members itself and the wrapper is gone.
+ 
+-   THE PROJECTION IS WRITTEN ON TWO CLOCKS (LAW 1). The SCALE is written here, per
+-   scroll frame, off the continuous position the travel arm feeds — the inertial
+-   clock. The OPACITY is a CSS transition on `[data-state]` in the stylesheet — a
+-   fired clock, on a governed spring. They cannot be collapsed into one `t` by a
+-   later edit, because they are not in the same language.
++   THE PROJECTION RUNS ON TWO CLOCKS (LAW 1), both in the stylesheet. The SCALE is a
++   function of the scroll position, so the platform draws it from a view timeline;
++   nothing here writes per scroll frame (a scale written per frame made WebKit snap a
++   trackpad scroll back). The OPACITY is a CSS transition on `[data-state]`, a fired
++   clock on a governed spring.
+ 
+-   THE INTERIOR LAG (LAW 3) is written on the member's CONTENT node, off the travel
+-   velocity, on the same bounded velocity-lag law the pager worm's trail edge runs.
+-   A parent transform is not a content lag; it is the housing moving twice.
++   NO INTERIOR LAG. The content rides its member. A lag written from the scroll's
++   velocity swung its whole ceiling in one frame and stepped the content backwards
++   against its member through every settle.
+ 
+    THE PARTICIPATION FLAG (I4b / #29). In `"window"` projection only the ACTIVE
+    member projects and the neighbours do not move. */
+ 
+ const props = defineProps<WithClassAsProps>();
+ 
+-const { deck, viewport, setCount, orientation, projection } = useCarousel();
+-const prefersReducedMotion = useReducedMotion();
++const { viewport, setCount, orientation, projection } = useCarousel();
+ 
+ let observer: MutationObserver | null = null;
+ 
+@@ -46,43 +43,11 @@ function syncCount(): void {
+     setCount(members().length);
+ }
+ 
+-/** Write the travel-clock channel. Compositor properties only. */
+-function project(): void {
+-    const nodes = members();
+-    if (projection === "none" || prefersReducedMotion.value) {
+-        for (const node of nodes) {
+-            node.style.removeProperty("--member-scale");
+-            node.style.removeProperty("--member-lag");
+-        }
+-        return;
+-    }
+-    const position = deck.position.value;
+-    const lag = memberLag(deck.velocity.value);
+-    const active = deck.index.value;
+-    nodes.forEach((node, i) => {
+-        // I4b — in a window expansion the neighbours do not move.
+-        const participates = projection === "travel" || i === active;
+-        const d = participates ? memberDistance(i, position) : 1;
+-        node.style.setProperty("--member-scale", memberScale(d).toFixed(4));
+-        node.style.setProperty("--member-lag", participates ? lag.toFixed(4) : "0");
+-    });
+-}
+-
+-watch(
+-    [() => deck.position.value, () => deck.velocity.value, prefersReducedMotion],
+-    project,
+-);
+-watch(() => deck.total.value, project);
+-
+ onMounted(() => {
+     syncCount();
+-    project();
+     const el = viewport.value;
+     if (el && typeof MutationObserver !== "undefined") {
+-        observer = new MutationObserver(() => {
+-            syncCount();
+-            project();
+-        });
++        observer = new MutationObserver(syncCount);
+         observer.observe(el, { childList: true });
+     }
+ });
+diff --git a/src/components/carousel/CarouselItem.vue b/src/components/carousel/CarouselItem.vue
+index c124774da..bc5c06944 100644
+--- a/src/components/carousel/CarouselItem.vue
++++ b/src/components/carousel/CarouselItem.vue
+@@ -16,8 +16,8 @@ import type { WithClassAsProps } from "./types";
+ 
+    So: off-snap members are `inert` AND `aria-hidden`; a member linked to a panel
+    declares `role="tabpanel"` with the id the rail's dot points at; and each member
+-   carries its own name. The content node exists to carry the interior lag (LAW 3),
+-   and it is one div. */
++   carries its own name. The content node carries the travel scale off the snap
++   area, and it is one div. */
+ 
+ const props = defineProps<
+     {
+@@ -57,7 +57,7 @@ provideSlideContext({
+         :tabindex="panel && active ? 0 : undefined"
+         :class="cn('carousel-item', props.class)"
+     >
+-        <!-- The content node — the interior lag lives HERE, never on the housing. -->
++        <!-- The content node — the travel scale lives HERE, never on the snap area. -->
+         <div class="carousel-item-content">
+             <slot :index="index" :active="active" />
+         </div>
+diff --git a/src/components/carousel/index.ts b/src/components/carousel/index.ts
+index 28175be7a..458dd8e3c 100644
+--- a/src/components/carousel/index.ts
++++ b/src/components/carousel/index.ts
+@@ -7,7 +7,8 @@ export { useCarousel, useProvideCarousel } from "./useCarousel";
+ 
+ // The member projection's three laws, pure and testable: the distance function
+ // (lifted intact — it was the one piece of the old engine shaped like a law), the
+-// travel-clock scale, and the bounded velocity lag the interior content rides.
++// travel-clock scale, and the bounded velocity lag. The Carousel itself draws its
++// scale in CSS and writes no lag; these are for a consumer that projects its own.
+ export {
+     memberDistance,
+     memberScale,
+diff --git a/src/components/carousel/projection.ts b/src/components/carousel/projection.ts
+index 0955cd3a3..cf545cc3b 100644
+--- a/src/components/carousel/projection.ts
++++ b/src/components/carousel/projection.ts
+@@ -8,14 +8,16 @@
+ // member off the identical `t` in the identical statement, which is one channel
+ // wearing two properties: the fade cannot lead, the scale cannot lag, and the
+ // arrival has no interior. The split is now structural rather than a matter of
+-// discipline: SCALE rides the INERTIAL travel clock (written per scroll frame off
+-// the continuous position), OPACITY rides a FIRED clock (a CSS transition keyed on
+-// `[data-state]`, on a governed spring). Two clocks that cannot be collapsed by
+-// accident, because they are not even in the same language.
++// discipline: SCALE rides the INERTIAL travel clock (the Carousel's stylesheet draws
++// it from the scroll position on a view timeline), OPACITY rides a FIRED clock (a CSS
++// transition keyed on `[data-state]`, on a governed spring). Two clocks that cannot be
++// collapsed by accident, because they are not even in the same language.
+ //
+-// LAW 3 — CONTENT-LAG IS A SPRING, NEVER A PARENT TRANSFORM. The interior lag is
+-// written on the member's CONTENT node off the travel VELOCITY, using the same
+-// velocity-lag law the pager worm's trail edge runs. One law, two consumers.
++// LAW 3 — CONTENT-LAG IS A SPRING, NEVER A PARENT TRANSFORM. `memberLag` is the
++// bounded velocity lag the pager worm's trail edge runs, for a member's CONTENT node.
++// The Carousel no longer writes it: a lag reads the scroll's velocity, which CSS
++// cannot, and a lag written per scroll frame stepped the content backwards against
++// its member through every settle. It stays for a consumer that projects its own.
+ //
+ // I4b / #29 — THE PARTICIPATION FLAG. "The neighbours do not move." An expansion
+ // is a WINDOW, not a track translation: in `"window"` projection only the active
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 34e6f8635..912d6d811 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -5,9 +5,9 @@
+    to retune it had to find both. `--carousel-gutter` is the axis's one value, and
+    `gap` is the mechanism, so the two halves cannot disagree.
+ 
+-   THE OPACITY CHANNEL LIVES HERE, and that is the LAW 1 split made structural:
+-   the scale is written per scroll frame by the strip (the inertial travel clock)
+-   and the fade is this transition on `[data-state]` (a fired clock, the `dock`
++   BOTH PROJECTION CHANNELS LIVE HERE, and that is the LAW 1 split made structural:
++   the scale is drawn by the platform from the scroll position (the inertial travel
++   clock) and the fade is a transition on `[data-state]` (a fired clock, the `dock`
+    preset). A later edit cannot accidentally collapse them onto one `t`. */
+ 
+ @layer components {
+@@ -39,9 +39,6 @@
+         scroll-snap-align: start;
+         /* a fast flick advances ONE member; the platform enforces it */
+         scroll-snap-stop: always;
+-        /* the travel clock's channel — written per scroll frame by the strip */
+-        scale: var(--member-scale, 1);
+-        transform-origin: center;
+         /* the FIRED clock's channel — a different property, a different language */
+         opacity: 1;
+         transition: opacity var(--spring-dock-duration) var(--spring-dock);
+@@ -50,23 +47,61 @@
+     .carousel-strip[data-projection="travel"] .carousel-item[data-state="next"] {
+         opacity: 0.7;
+     }
++    /* The active member rests just under 1: WebKit snaps a strip that is between snap
++       points when a member's opacity crosses 1. The resting member then pays what the
++       dimmed neighbours pay: a stacking context, a backdrop root in Chromium, and one
++       compositing group around any child on its own layer (a video, a canvas). */
++    .carousel-strip[data-projection="travel"] .carousel-item[data-state="active"] {
++        opacity: 0.999;
++    }
+ 
+-    /* LAW 3 — the interior lag is the CONTENT's, never the housing's. */
+-    .carousel-item-content {
+-        translate: calc(var(--member-lag, 0) * 100%) 0;
++    /* The travel clock's channel. The scale is a function of the scroll position, so
++       the platform draws it from the member's view timeline and nothing writes it per
++       frame: 1 where the member rests on its snap point, 0.965 (1 - MEMBER_SCALE_DROP)
++       one member either side. The range peaks where the member's start edge meets the
++       strip's start edge, inset by the strip's `scroll-padding`. So a strip that
++       offsets its members from its start (a padding, a centred snap) must state that
++       offset as its `scroll-padding` too, or the member at rest stays below 1. The
++       timeline is named on the member, so it reads the strip even when the member
++       clips with `overflow: hidden` and so becomes a scroll container itself. The
++       scale rides the CONTENT, never the member: the member is the snap area, and the
++       platform measures a snap area on its transformed box. */
++    @keyframes carousel-member-travel {
++        0%,
++        100% {
++            scale: 0.965;
++        }
++        50% {
++            scale: 1;
++        }
+     }
+-    .carousel-strip[data-orientation="vertical"] .carousel-item-content {
+-        translate: 0 calc(var(--member-lag, 0) * 100%);
++    @supports (animation-timeline: view()) {
++        @media (prefers-reduced-motion: no-preference) {
++            .carousel-item {
++                view-timeline: --carousel-member inline;
++            }
++            .carousel-strip[data-orientation="vertical"] > .carousel-item {
++                view-timeline-axis: block;
++            }
++            .carousel-strip[data-projection="travel"] .carousel-item-content,
++            .carousel-strip[data-projection="window"] .carousel-item[data-state="active"] .carousel-item-content {
++                animation: carousel-member-travel linear both;
++                animation-timeline: --carousel-member;
++                animation-range: exit -100% exit 100%;
++            }
++            /* In a window expansion the neighbours do not move. */
++            .carousel-strip[data-projection="window"] .carousel-item:not([data-state="active"]) .carousel-item-content {
++                scale: 0.965;
++            }
++        }
+     }
+ 
++    /* Under reduced motion nothing travels or scales: a press seats the strip at once.
++       The neighbours still dim, on a short fade carved past the universal reduced-motion
++       layer, as glass's other kept fades are: reduced motion keeps a fade. */
+     @media (prefers-reduced-motion: reduce) {
+         .carousel-item {
+-            scale: 1;
+-            opacity: 1;
+-            transition: none;
+-        }
+-        .carousel-item-content {
+-            translate: none;
++            transition: opacity 0.15s var(--ease-out) !important;
+         }
+         .carousel-strip {
+             scroll-behavior: auto;
+diff --git a/src/components/carousel/useCarousel.ts b/src/components/carousel/useCarousel.ts
+index 9db6c2803..44e59050f 100644
+--- a/src/components/carousel/useCarousel.ts
++++ b/src/components/carousel/useCarousel.ts
+@@ -1,4 +1,4 @@
+-import { inject, provide, ref, type InjectionKey, type Ref } from "vue";
++import { inject, provide, ref, watch, type InjectionKey, type Ref } from "vue";
+ import { useDeck, useDeckSnap, type DeckCore } from "../deck";
+ import type { CarouselContext, CarouselEmits, CarouselProps } from "./types";
+ 
+@@ -42,6 +42,13 @@ export function useProvideCarousel(
+         },
+     });
+ 
++    // v-model:active is two-way: a write from outside (a PagerDots bound to the same
++    // model) moves the deck; `go` ignores the deck's own change coming back.
++    watch(active, (to) => deck.go(to));
++    // The deck is made before its members are counted, so it seats 0 whatever `active`
++    // says; it takes `active` when the members first arrive, before the strip is seated.
++    watch(count, () => deck.go(active.value), { once: true, flush: "sync" });
++
+     // The inertial travel arm. It commits the settled index from the platform's
+     // own snap signal and feeds the continuous channel off the same scroll.
+     useDeckSnap({ strip: viewport, deck });
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index 45a5390d3..f1eee8763 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -1,4 +1,5 @@
+ import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
++import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import type { DeckCore } from "./useDeck";
+ 
+ /* useDeckSnap — the substrate's INERTIAL TRAVEL arm, on the platform's own snap.
+@@ -10,19 +11,28 @@ import type { DeckCore } from "./useDeck";
+    vocabulary LAW 11 forbids; it is not imported here, and the strip does the
+    scrolling.
+ 
+-   THE SETTLED INDEX comes from `scrollsnapchange` where the engine fires it, and
+-   from ONE IntersectionObserver where it does not. There is no scroll-position
+-   arithmetic in the commit path: an index is committed because the platform said a
+-   snap target changed, or because a member is observed to hold the viewport.
++   THE SETTLED INDEX comes from the platform's reports: `scrollsnapchange` commits
++   its snap target where the engine fires it, and in every engine an
++   IntersectionObserver says when a member crosses 55 % of its own box in view. The
++   observer is the trigger, not the reader: on a strip that shows several members
++   whole, the member with the most of its box in view is often one at the far edge,
++   so the commit is the member whose snap position the strip is nearest, read from
++   the members' own offsets. The same reading commits each time the strip rests,
++   since a strip that shows part of a card can make its last crossing while it is
++   still nearer the member it is leaving, and after this arm's own scroll, whose
++   reports were held back.
+ 
+    THE CONTINUOUS CHANNEL is fed from the same scroll the platform is already
+-   dispatching — a fractional member position plus its derivative — so the
+-   member-projection arm has a real timeline instead of a stepped one. The feed is
+-   the deck core's OPTIONAL channel: a deck driven by transforms rather than scroll
++   dispatching — a fractional member position plus its derivative, zeroed at rest —
++   for a consumer that reads the deck's position. The Carousel's own travel scale
++   does not read it: the platform draws that from a view timeline. The feed is the
++   deck core's OPTIONAL channel: a deck driven by transforms rather than scroll
+    simply never mounts this arm.
+ 
+-   Scroll-position reads are `scrollLeft`/`scrollTop` and a cached member extent —
+-   never a per-frame `getBoundingClientRect` over the members. */
++   THE STRIP CAN CHANGE SIZE (a rotation, a resized window). A snap position is read
++   from the member's own offset when it is needed, never from a cached pitch; a
++   ResizeObserver re-measures the pitch the continuous channel divides by. Nothing
++   here reads a `getBoundingClientRect` per frame. */
+ 
+ export interface UseDeckSnapOptions {
+     /** The scroll container (the strip). Its element children are the members. */
+@@ -37,7 +47,9 @@ export interface UseDeckSnapOptions {
+ }
+ 
+ export interface UseDeckSnap {
+-    /** Scroll a member into view. `smooth` rides the platform's own inertia. */
++    /** Scroll a member into view. `smooth` rides the platform's own inertia; under
++        reduced motion every press seats the strip at once. A press made while the
++        reader's gesture still settles waits for the strip to rest. */
+     scrollTo(index: number, behavior?: ScrollBehavior): void;
+     /** Re-measure the member extent (a resize, a member count change). */
+     measure(): void;
+@@ -52,13 +64,40 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     const { strip, deck } = options;
+     const feedContinuous = options.continuous !== false;
+ 
+-    /** The member extent along the axis, in px — measured, never per frame. */
++    /** The member pitch along the axis, in px, for the continuous channel only. */
+     let extent = 0;
+-    /** Suppress the commit path while a programmatic scroll is settling. */
++    /** Hold the commit path while a programmatic scroll is settling. */
+     let programmatic = 0;
++    /** The member the strip is heading to: the last one it reported, or the last one
++        this arm sent it to. */
++    let heading = -1;
+     let lastPosition = 0;
+     let lastTime = 0;
+     let observer: IntersectionObserver | null = null;
++    let resizer: ResizeObserver | null = null;
++    const reduced = useReducedMotion();
++    /** No scroll event for this long is rest. An engine without `scrollend` (Safari
++        before 26.2) gets the event from it. */
++    const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
++    const REST_IDLE_MS = 150;
++    let idle: ReturnType<typeof setTimeout> | undefined;
++    /** The strip has scrolled since it last rested. */
++    let moving = false;
++    /** The finger on the strip as it came down, and whether the reader's last touch first
++        moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
++    let start: Touch | undefined;
++    let along: boolean | null | undefined;
++    const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
++    /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
++        A wheel has no end of its own and the engine snaps once it pauses (WebKit about
++        115 ms after the last event), so a `scrollend` before then is the wheel's, not rest. */
++    let wheeling: ReturnType<typeof setTimeout> | undefined;
++    let wheelSign = 0;
++    /** A press waits for the strip to rest, holding the strip's reports. */
++    let waiting = false;
++    /** The side the member pressed for lay on when it was pressed, read from the member
++        the strip was nearest: 1 ahead, -1 behind, 0 that member. */
++    let side = 0;
+ 
+     const members = (): HTMLElement[] => {
+         const el = strip.value;
+@@ -75,7 +114,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+             return;
+         }
+         // The PITCH, not the member's own box: a gutter between members makes the
+-        // two different, and every snap position is a multiple of the pitch.
++        // two different.
+         const vertical = deck.axis.value === "vertical";
+         const second = kids[1];
+         if (second) {
+@@ -95,12 +134,123 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         return deck.axis.value === "vertical" ? el.scrollTop : el.scrollLeft;
+     }
+ 
++    /** The offset that seats member `index` at the strip's start, from the members'
++        live offsets, clamped to the strip's end. */
++    function offsetOf(index: number): number {
++        const el = strip.value;
++        const kids = members();
++        const first = kids[0];
++        const kid = kids[index];
++        if (!el || !first || !kid) return 0;
++        const vertical = deck.axis.value === "vertical";
++        const to = vertical ? kid.offsetTop - first.offsetTop : kid.offsetLeft - first.offsetLeft;
++        const max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
++        return Math.min(to, max);
++    }
++
++    /** The member whose snap position the strip rests on; where the strip's end
++        clamps several to one offset, the first of them. */
++    function restingOn(): number {
++        const at = offset();
++        const n = members().length;
++        let best = 0;
++        let gap = Infinity;
++        for (let i = 0; i < n; i++) {
++            const d = Math.abs(offsetOf(i) - at);
++            if (d < gap - 0.5) {
++                best = i;
++                gap = d;
++            }
++        }
++        return best;
++    }
++
++    /** The strip reports the member it is settling on. It is already going there, so
++        the commit never scrolls it again. */
+     function commit(index: number): void {
+-        if (programmatic > 0) return;
++        if (programmatic > 0 || waiting) return;
++        // A strip that shows several members reports the ones beside the member it rests
++        // on (the observer catches up a frame after an instant seat). While the strip
++        // rests on the member it is heading to, such a report changes nothing.
++        if (heading >= 0 && index !== heading && Math.abs(offset() - offsetOf(heading)) < 1) return;
++        heading = index;
+         deck.go(index);
+     }
+ 
++    /** The strip is at rest: a waiting press goes, the strip commits the member it rests
++        on, and the continuous channel reads its position, still. While a wheel is armed or
++        a finger is down, the wheel's pause commits instead, and so does the lift: at once on
++        a still strip, else at the rest that follows. */
++    function rest(): void {
++        moving = false;
++        lastTime = 0;
++        settle();
++        if (!wheeling && !start) commit(restingOn());
++        if (!feedContinuous || extent <= 0) return;
++        lastPosition = offset() / extent;
++        deck.feed(lastPosition, 0);
++    }
++
++    /** A waiting press seats once the strip rests, no wheel coasts and no finger is down.
++        Dropped, it goes, and the strip commits where it is now and again where it rests. */
++    function settle(drop = false): void {
++        const el = strip.value;
++        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
++        waiting = false;
++        if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
++        commit(restingOn());
++    }
++
++    // The reader's next gesture decides a waiting press. A finger on the strip holds it, and
++    // its first move decides: along the axis the press drops, across it (a page pan begun on
++    // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
++    function onTouch(event: TouchEvent): void {
++        const t = event.touches[0];
++        if (!t) {
++            if (!start) return;
++            start = undefined;
++            settle(along === null);
++            if (!moving) commit(restingOn());
++        } else if (!start) {
++            start = t;
++            along = null;
++        } else if (along === null) {
++            const dx = Math.abs(t.clientX - start.clientX);
++            const dy = Math.abs(t.clientY - start.clientY);
++            if (dx < 10 && dy < 10) return;
++            along = deck.axis.value === "vertical" ? dy > dx : dx > dy;
++            if (along) settle(true);
++        }
++    }
++
++    function onWheel(event: WheelEvent): void {
++        const vertical = deck.axis.value === "vertical";
++        const [delta, across] = vertical ? [event.deltaY, event.deltaX] : [event.deltaX, event.deltaY];
++        // A wheel across the strip's axis (a page scroll passing over it) does nothing.
++        if (Math.abs(delta) <= Math.abs(across)) return;
++        const sign = Math.sign(delta);
++        // The coast of the gesture a waiting press was made in keeps it waiting. A wheel
++        // that starts anew (after a pause, or turning back) is the reader's next gesture.
++        const anew = !wheeling || sign !== wheelSign;
++        wheelSign = sign;
++        along = undefined;
++        clearTimeout(wheeling);
++        wheeling = setTimeout(() => {
++            wheeling = undefined;
++            if (!moving) rest();
++        }, REST_IDLE_MS);
++        if (anew) settle(true);
++    }
++
+     function onScroll(): void {
++        moving = true;
++        // Under reduced motion a waiting press drops once the reader's gesture carries the
++        // strip past the member pressed for (for the member it was nearest, once another is
++        // nearer), so the press never takes the strip back.
++        if (waiting && reduced.value && (side ? (offset() - offsetOf(heading)) * side > 1 : restingOn() !== heading)) settle(true);
++        clearTimeout(idle);
++        const end = scrollEnds ? rest : () => strip.value?.dispatchEvent(new Event("scrollend"));
++        idle = setTimeout(end, REST_IDLE_MS);
+         if (!feedContinuous || extent <= 0) return;
+         const now = performance.now();
+         const position = offset() / extent;
+@@ -126,14 +276,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         observer?.disconnect();
+         observer = new IntersectionObserver(
+             (entries) => {
+-                let best: IntersectionObserverEntry | null = null;
+-                for (const entry of entries) {
+-                    if (!best || entry.intersectionRatio > best.intersectionRatio)
+-                        best = entry;
+-                }
+-                if (!best || best.intersectionRatio < 0.55) return;
+-                const i = members().indexOf(best.target as HTMLElement);
+-                if (i >= 0) commit(i);
++                if (entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
+             },
+             { root: el, threshold: [0.55, 0.75, 1] },
+         );
+@@ -142,31 +285,59 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+ 
+     function scrollTo(index: number, behavior: ScrollBehavior = "smooth"): void {
+         const el = strip.value;
+-        if (!el || extent <= 0) return;
+-        const to = index * extent;
++        if (!el || !members()[index]) return;
++        heading = index;
++        side = Math.sign(index - restingOn());
++        if (waiting) return;
++        // A strip settling from the reader carries itself back off a scroll sent into it, so
++        // the press waits for rest: under reduced motion after any gesture (an instant seat
++        // never stops a settle), with motion allowed after a touch (its settle resumes when a
++        // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
++        // arm sent is retargeted at once. Under reduced motion a press seats at once.
++        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
++        else seat(el, index, reduced.value ? "instant" : behavior);
++    }
++
++    /** Scroll the strip to member `index`, holding its reports until it rests. */
++    function seat(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
++        const to = offsetOf(index);
+         if (Math.abs(offset() - to) < 1) return;
+         programmatic += 1;
+         el.scrollTo(
+-            deck.axis.value === "vertical"
+-                ? { top: to, behavior }
+-                : { left: to, behavior },
++            deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
+         );
+-        // Release the suppression once the platform has settled the scroll. The
+-        // `scrollend` event is the honest signal; the timeout is its floor for an
+-        // engine that never fires one (a zero-distance programmatic scroll).
+-        const release = () => {
+-            programmatic = Math.max(0, programmatic - 1);
++        // Release the hold once, on the platform's `scrollend` or on the floor for an
++        // engine that never fires one, whichever comes first. A second release would drop
++        // a later scroll's hold. A `scrollend` while a wheel coasts is the wheel's, and one
++        // that finds the strip short of where it was sent is another scroll's (a wheel's,
++        // just after its pause) unless the strip is still 150 ms later.
++        let released = false;
++        // Released at rest, the strip commits the member it rests on, which is the one it
++        // was sent to unless a reader's swipe or the page's own scroll took it elsewhere:
++        // the reports it made during the hold were held back. Released while it moves, it
++        // commits at its next rest.
++        const release = (event?: Event): void => {
++            if (released || (event && wheeling)) return;
++            if (event && Math.abs(offset() - to) > 1) {
++                setTimeout(() => moving || release(), REST_IDLE_MS);
++                return;
++            }
++            released = true;
++            clearTimeout(floor);
+             el.removeEventListener("scrollend", release);
++            programmatic -= 1;
++            if (programmatic === 0 && !moving) commit(restingOn());
+         };
+-        el.addEventListener("scrollend", release, { once: true });
+-        setTimeout(release, 900);
++        const floor = setTimeout(release, 900);
++        el.addEventListener("scrollend", release);
+     }
+ 
+-    // The index authority drives the strip; the strip commits the index back. The
+-    // guard above is what keeps that from being a loop.
++    // The index drives the strip and the strip commits the index. The strip moves only
++    // when the index is not where it is already heading, so a commit it made itself
++    // never scrolls it again.
+     watch(
+         () => deck.index.value,
+-        (i) => scrollTo(i),
++        (i) => i !== heading && scrollTo(i),
+     );
+     watch(() => deck.total.value, () => {
+         measure();
+@@ -177,14 +348,22 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const el = strip.value;
+         if (!el) return;
+         measure();
+-        // `scrollsnapchange` is the platform's own settled-snap signal; the
+-        // observer is the ONE fallback for an engine that has not shipped it.
++        // `scrollsnapchange` is the platform's settled-snap signal. Chromium fires it
++        // only at rest, so the observer (installed by the member count's watcher, in
++        // every engine) is what commits while the strip still moves.
+         if ("onscrollsnapchange" in el) {
+             el.addEventListener("scrollsnapchange", onSnapChange);
+         } else {
+             observe();
+         }
+         el.addEventListener("scroll", onScroll, { passive: true });
++        el.addEventListener("wheel", onWheel, { passive: true });
++        for (const type of TOUCH) el.addEventListener(type, onTouch, { passive: true });
++        el.addEventListener("scrollend", rest);
++        if (typeof ResizeObserver !== "undefined") {
++            resizer = new ResizeObserver(() => measure());
++            resizer.observe(el);
++        }
+         scrollTo(deck.index.value, "instant");
+     });
+ 
+@@ -192,8 +371,15 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const el = strip.value;
+         el?.removeEventListener("scrollsnapchange", onSnapChange);
+         el?.removeEventListener("scroll", onScroll);
++        el?.removeEventListener("wheel", onWheel);
++        for (const type of TOUCH) el?.removeEventListener(type, onTouch);
++        el?.removeEventListener("scrollend", rest);
++        clearTimeout(wheeling);
+         observer?.disconnect();
+         observer = null;
++        resizer?.disconnect();
++        resizer = null;
++        clearTimeout(idle);
+     });
+ 
+     return { scrollTo, measure };
+diff --git a/tests/components/deck/snap-travel.test.ts b/tests/components/deck/snap-travel.test.ts
+new file mode 100644
+index 000000000..ae5aa4923
+--- /dev/null
++++ b/tests/components/deck/snap-travel.test.ts
+@@ -0,0 +1,669 @@
++import { mount } from "@vue/test-utils";
++import { defineComponent, nextTick, ref } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { useDeck, useDeckSnap } from "@glass/components/deck";
++import { Carousel, CarouselContent, CarouselItem } from "@glass/components/carousel";
++
++/* The snap arm on the platform's own scroll-snap: the strip's own report never
++   scrolls it again, a press holds the strip's reports once and reconciles where the
++   strip rests, a press made while the reader's gesture settles waits for rest unless
++   the reader takes the strip back or carries it past the member pressed for, the
++   channel rests at velocity 0, and the Carousel's `v-model:active` moves the strip,
++   from its first value on. happy-dom has no layout,
++   so each member gets a pitch, the strip a scroll position, and the strip's reports
++   come from a stand-in IntersectionObserver. */
++
++const PITCH = 400;
++
++let calls: ScrollToOptions[] = [];
++let report: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
++
++/** A finger on the strip at (x, y), or lifted. */
++function touchAt(el: HTMLElement, type: "touchstart" | "touchmove" | "touchend", x = 0, y = 0): void {
++    const touches = type === "touchend" ? [] : [{ clientX: x, clientY: y } as Touch];
++    el.dispatchEvent(new TouchEvent(type, { touches }));
++}
++
++/** The strip reports member `i` as holding the viewport. */
++function reportMember(strip: HTMLElement, i: number): void {
++    report?.([{ target: strip.children[i]!, intersectionRatio: 1 }]);
++}
++
++function setReduced(on: boolean): void {
++    window.matchMedia = vi.fn().mockImplementation((q: string) => ({
++        matches: on && q.includes("reduce"),
++        media: q,
++        addEventListener: () => {},
++        removeEventListener: () => {},
++        addListener: () => {},
++        removeListener: () => {},
++        onchange: null,
++        dispatchEvent: () => false,
++    })) as unknown as typeof window.matchMedia;
++}
++
++function harness(n = 4) {
++    const deck = useDeck(n);
++    const strip = ref<HTMLElement | null>(null);
++    const Host = defineComponent({
++        setup() {
++            useDeckSnap({ strip, deck });
++            return { strip };
++        },
++        template: `<div ref="strip">${"<div />".repeat(n)}</div>`,
++    });
++    const wrapper = mount(Host, { attachTo: document.body });
++    return { deck, el: wrapper.element as HTMLElement };
++}
++
++beforeEach(() => {
++    vi.useFakeTimers();
++    calls = [];
++    report = null;
++    setReduced(false);
++    (window as unknown as { onscrollend: null }).onscrollend = null;
++    vi.stubGlobal(
++        "IntersectionObserver",
++        class {
++            constructor(cb: (entries: Partial<IntersectionObserverEntry>[]) => void) {
++                report = cb;
++            }
++            observe() {}
++            disconnect() {}
++        },
++    );
++    Object.defineProperty(HTMLElement.prototype, "offsetLeft", {
++        configurable: true,
++        get(this: HTMLElement) {
++            const parent = this.parentElement;
++            return parent ? Array.from(parent.children).indexOf(this) * PITCH : 0;
++        },
++    });
++    Object.defineProperty(HTMLElement.prototype, "clientWidth", {
++        configurable: true,
++        get: () => PITCH,
++    });
++    Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
++        configurable: true,
++        get(this: HTMLElement) {
++            return this.children.length * PITCH;
++        },
++    });
++    const offsets = new WeakMap<Element, number>();
++    Object.defineProperty(HTMLElement.prototype, "scrollLeft", {
++        configurable: true,
++        get(this: HTMLElement) {
++            return offsets.get(this) ?? 0;
++        },
++        set(this: HTMLElement, v: number) {
++            offsets.set(this, v);
++        },
++    });
++    HTMLElement.prototype.scrollTo = function (this: HTMLElement, o?: ScrollToOptions | number) {
++        const opts = o as ScrollToOptions;
++        calls.push(opts);
++        if (typeof opts.left === "number") this.scrollLeft = opts.left;
++        this.dispatchEvent(new Event("scroll"));
++    } as typeof HTMLElement.prototype.scrollTo;
++});
++afterEach(() => {
++    vi.useRealTimers();
++    vi.unstubAllGlobals();
++    document.body.innerHTML = "";
++});
++
++describe("useDeckSnap — the strip and the index", () => {
++    it("commits a member the strip reports and never scrolls the strip to it again", async () => {
++        const { deck, el } = harness();
++        calls = [];
++        el.scrollLeft = 300;
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        expect(calls).toHaveLength(0);
++    });
++
++    it("ignores a report of a member beside the one the strip rests on", async () => {
++        const { deck, el } = harness();
++        deck.go(1);
++        await nextTick();
++        el.dispatchEvent(new Event("scrollend"));
++        reportMember(el, 2);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("scrolls a press to the member's own offset", async () => {
++        const { deck } = harness();
++        deck.go(2);
++        await nextTick();
++        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "smooth" });
++    });
++
++    it("releases a press's hold once, so an earlier press cannot drop a later one's", async () => {
++        const { deck, el } = harness();
++        deck.go(1);
++        await nextTick();
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(500);
++        deck.go(0);
++        await nextTick();
++        // The first press's 900 ms floor has passed; the second press still holds the
++        // strip's reports, so the member it is leaving cannot commit back.
++        vi.advanceTimersByTime(450);
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++    });
++
++    it("commits where the strip rests when the page took it elsewhere during a press", async () => {
++        const { deck, el } = harness();
++        deck.go(1);
++        await nextTick();
++        el.scrollLeft = 0;
++        reportMember(el, 0);
++        expect(deck.index.value).toBe(1);
++        // Short of where it was sent, the strip is at rest only if it is still 150 ms later.
++        el.dispatchEvent(new Event("scrollend"));
++        expect(deck.index.value).toBe(1);
++        vi.advanceTimersByTime(150);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++    });
++
++    it("under reduced motion seats a press at once", async () => {
++        setReduced(true);
++        const { deck } = harness();
++        calls = [];
++        deck.go(2);
++        await nextTick();
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++    });
++
++    it("under reduced motion holds a press made while the strip moves, and seats it at rest", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        expect(calls).toHaveLength(0);
++        // The strip's own settle reports the member it is going to; the press holds it.
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        // A second press while the strip still moves changes where it seats.
++        deck.go(3);
++        await nextTick();
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toEqual([{ left: 3 * PITCH, behavior: "instant" }]);
++        expect(deck.index.value).toBe(3);
++    });
++
++    it("under reduced motion seats a waiting press once the strip has not scrolled for 150 ms", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        vi.advanceTimersByTime(140);
++        expect(calls).toHaveLength(0);
++        vi.advanceTimersByTime(20);
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++    });
++    it("under reduced motion takes no scrollend as rest until the wheel has paused", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        vi.advanceTimersByTime(20);
++        deck.go(2);
++        await nextTick();
++        // The engine ends the wheel's scroll, but its snap is still to come.
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toHaveLength(0);
++        // The snap starts before the wheel has paused, and the press seats at its end.
++        vi.advanceTimersByTime(100);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        vi.advanceTimersByTime(40);
++        expect(calls).toHaveLength(0);
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++        expect(deck.index.value).toBe(2);
++    });
++
++    it("under reduced motion seats a waiting press when the wheel pauses on a strip at rest", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        deck.go(2);
++        await nextTick();
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(140);
++        expect(calls).toHaveLength(0);
++        vi.advanceTimersByTime(20);
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++    });
++    it("holds a waiting press under a finger, and drops it when the finger moves along the strip", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        // Nothing seats under a finger, even once the strip rests.
++        touchAt(el, "touchstart", 200, 100);
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(300);
++        expect(calls).toHaveLength(0);
++        // A move within a tap's slop decides nothing; one along the strip drops the press,
++        // and the strip commits the member it is on.
++        touchAt(el, "touchmove", 205, 104);
++        expect(deck.index.value).toBe(2);
++        touchAt(el, "touchmove", 260, 104);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        // The reader swipes back to member 0, and nothing seats the strip afterwards.
++        touchAt(el, "touchend");
++        el.scrollLeft = 0;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        await nextTick();
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(0);
++    });
++
++    it("keeps a waiting press under a finger that moves across the strip, and drops it on a lift with no move", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        // A page scroll begun on the strip: the press waits on, and seats once the strip rests.
++        touchAt(el, "touchstart", 200, 300);
++        touchAt(el, "touchmove", 202, 250);
++        touchAt(el, "touchend");
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++        expect(deck.index.value).toBe(2);
++        el.dispatchEvent(new Event("scrollend"));
++        // The next press waits for the strip, and a tap on it drops the press.
++        el.scrollLeft = 700;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(3);
++        await nextTick();
++        touchAt(el, "touchstart", 200, 300);
++        touchAt(el, "touchend");
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        expect(calls).toHaveLength(1);
++    });
++
++    it("keeps a waiting press through its wheel's coast, and drops it on a wheel turning back", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        // A page scroll passing over the strip, even with a sideways sliver, is not along
++        // its axis.
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 1, deltaY: 60 }));
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 8 }));
++        vi.advanceTimersByTime(100);
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(2);
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: -30 }));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        el.scrollLeft = 100;
++        el.dispatchEvent(new Event("scroll"));
++        vi.advanceTimersByTime(1000);
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(0);
++    });
++
++    it("drops a waiting press on a wheel the same way that starts after a pause", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        // The wheel pauses while the engine's snap still moves the strip; then a new wheel.
++        for (const x of [340, 380, 390]) {
++            vi.advanceTimersByTime(80);
++            el.scrollLeft = x;
++            el.dispatchEvent(new Event("scroll"));
++        }
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        expect(calls).toHaveLength(0);
++    });
++
++    it("with motion allowed sends a press made just after a wheel at once, and holds it past the wheel's scrollend", async () => {
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "smooth" }]);
++        // The wheel's own scroll ends while the press's still travels.
++        el.scrollLeft = 450;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        // Just after the wheel's pause another `scrollend` finds the strip short of the
++        // member pressed for, and the press's scroll still runs: the hold stays.
++        vi.advanceTimersByTime(160);
++        el.scrollLeft = 600;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        el.scrollLeft = 700;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        vi.advanceTimersByTime(100);
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        expect(deck.index.value).toBe(2);
++        expect(calls).toHaveLength(1);
++    });
++
++    it("commits where the strip rests when a press's hold ends on its floor while the strip moves", async () => {
++        const { deck, el } = harness();
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        deck.go(2);
++        await nextTick();
++        // The press's own scrollend comes while the wheel is armed, so it is set aside.
++        el.dispatchEvent(new Event("scrollend"));
++        // A swipe carries the strip on, and its report of member 3 comes during the hold.
++        vi.advanceTimersByTime(800);
++        el.scrollLeft = 1100;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 3);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        // The floor ends the hold while the strip still moves; the strip rests after it.
++        vi.advanceTimersByTime(100);
++        el.scrollLeft = 1200;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(3);
++        expect(calls).toHaveLength(1);
++    });
++
++    it("under reduced motion drops a waiting press once the reader's wheel carries the strip past it", async () => {
++        setReduced(true);
++        const { deck, el } = harness(6);
++        calls = [];
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(1);
++        await nextTick();
++        // The same stroke carries on past member 1: the press drops, the strip commits where
++        // it is, and nothing seats it afterwards.
++        for (const x of [380, 420, 700, 1000, 1150]) {
++            vi.advanceTimersByTime(16);
++            el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++            el.scrollLeft = x;
++            el.dispatchEvent(new Event("scroll"));
++        }
++        el.scrollLeft = 1200;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        await nextTick();
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(3);
++    });
++
++    /** A wheel stroke with the strip at `at`, a press for member `k` there, the stroke on
++        through `xs` (a wheel event a frame), then rest. */
++    async function stroke(el: HTMLElement, deck: ReturnType<typeof useDeck>, k: number, at: number, xs: number[]) {
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = at;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(k);
++        await nextTick();
++        for (const x of xs) {
++            vi.advanceTimersByTime(16);
++            el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++            el.scrollLeft = x;
++            el.dispatchEvent(new Event("scroll"));
++        }
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(1000);
++        await nextTick();
++    }
++
++    it("under reduced motion drops a press for the member the strip is nearest once another is nearer", async () => {
++        setReduced(true);
++        // The strip is a step past member 1 when the press for it is read.
++        const { deck, el } = harness(6);
++        calls = [];
++        await stroke(el, deck, 1, 404, [440, 600, 900, 1150, 1200]);
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(3);
++    });
++
++    it("under reduced motion drops it at the strip's end too, where the last pitch is short", async () => {
++        setReduced(true);
++        // Member 5 rests 120 px past member 4, at the strip's end.
++        const { deck, el } = harness(6);
++        Object.defineProperty(el, "scrollWidth", { configurable: true, get: () => 6 * PITCH - 280 });
++        calls = [];
++        await stroke(el, deck, 4, 1604, [1640, 1680, 1720]);
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(5);
++    });
++
++    it("under reduced motion holds a press for a member behind the stroke, and seats it at rest", async () => {
++        setReduced(true);
++        const { deck, el } = harness(6);
++        calls = [];
++        await stroke(el, deck, 1, 804, [900, 1150, 1200]);
++        expect(calls).toEqual([{ left: PITCH, behavior: "instant" }]);
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits the member the strip is at when the observer reports one at the far edge", async () => {
++        const { deck, el } = harness(6);
++        el.scrollLeft = 300;
++        report?.([{ target: el.children[4]!, intersectionRatio: 0.8 }]);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits the member the strip rests on when its last report came before the midpoint", async () => {
++        const { deck, el } = harness(6);
++        // A strip that shows part of a card makes its last crossing at 150 px, still nearer
++        // member 0, and the engine's snap takes it on to member 1 with no report.
++        el.scrollLeft = 150;
++        el.dispatchEvent(new Event("scroll"));
++        report?.([{ target: el.children[2]!, intersectionRatio: 1 }]);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        // A wheel's own scrollend is not rest; its pause on a strip that is still is.
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 40 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++        vi.advanceTimersByTime(150);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++    });
++
++    it("commits nothing under a finger held still past the midpoint, and commits at the lift's settle", async () => {
++        const { deck, el } = harness();
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 90, 100);
++        el.scrollLeft = 210;
++        el.dispatchEvent(new Event("scroll"));
++        vi.advanceTimersByTime(200);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        // The lift lets the engine's snap take the strip on to member 1.
++        touchAt(el, "touchend");
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits where the strip rests at a lift with no move, after a settle that ended under the finger", async () => {
++        const { deck, el } = harness(6);
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 150, 100);
++        el.scrollLeft = 150;
++        el.dispatchEvent(new Event("scroll"));
++        report?.([{ target: el.children[2]!, intersectionRatio: 1 }]);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        touchAt(el, "touchend");
++        el.scrollLeft = 250;
++        el.dispatchEvent(new Event("scroll"));
++        touchAt(el, "touchstart", 200, 100);
++        vi.advanceTimersByTime(16);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        el.dispatchEvent(new Event("scrollend"));
++        vi.advanceTimersByTime(400);
++        await nextTick();
++        touchAt(el, "touchend");
++        vi.advanceTimersByTime(1000);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("with motion allowed holds a press made while the reader's swipe settles, then scrolls", async () => {
++        const { deck, el } = harness();
++        calls = [];
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 100, 100);
++        touchAt(el, "touchend");
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        deck.go(2);
++        await nextTick();
++        expect(calls).toHaveLength(0);
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scrollend"));
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "smooth" }]);
++        // A press during the strip's own travel retargets it at once.
++        deck.go(3);
++        await nextTick();
++        expect(calls.at(-1)).toEqual({ left: 3 * PITCH, behavior: "smooth" });
++    });
++});
++
++describe("useDeckSnap — the strip at rest", () => {
++    it("feeds a zero velocity at the strip's scrollend", () => {
++        const { deck, el } = harness();
++        vi.advanceTimersByTime(1000);
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        vi.advanceTimersByTime(16);
++        el.scrollLeft = 380;
++        el.dispatchEvent(new Event("scroll"));
++        expect(deck.velocity.value).not.toBe(0);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scrollend"));
++        expect(deck.velocity.value).toBe(0);
++        expect(deck.position.value).toBe(1);
++    });
++
++    it("stands an idle floor in for scrollend where the engine has none", () => {
++        delete (window as unknown as { onscrollend?: null }).onscrollend;
++        const { deck, el } = harness();
++        vi.advanceTimersByTime(1000);
++        el.scrollLeft = 300;
++        el.dispatchEvent(new Event("scroll"));
++        vi.advanceTimersByTime(16);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        expect(deck.velocity.value).not.toBe(0);
++        vi.advanceTimersByTime(160);
++        expect(deck.velocity.value).toBe(0);
++    });
++});
++
++describe("Carousel — v-model:active", () => {
++    function carousel(start: number) {
++        const active = ref(start);
++        const Host = defineComponent({
++            components: { Carousel, CarouselContent, CarouselItem },
++            setup: () => ({ active }),
++            template: `
++                <Carousel v-model:active="active" aria-label="Slides">
++                    <CarouselContent>
++                        <CarouselItem v-for="i in 4" :key="i" :index="i - 1">{{ i }}</CarouselItem>
++                    </CarouselContent>
++                </Carousel>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        const state = () => wrapper.findAll('[data-slot="carousel-item"]').map((m) => m.attributes("data-state"));
++        return { active, state };
++    }
++
++    it("moves the strip when the model is written from outside", async () => {
++        const { active, state } = carousel(0);
++        await nextTick();
++        active.value = 2;
++        await nextTick();
++        await nextTick();
++        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "smooth" });
++        expect(state()[2]).toBe("active");
++    });
++
++    it("seats a non-zero first value at once", async () => {
++        const { active, state } = carousel(2);
++        await nextTick();
++        await nextTick();
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++        expect(state()[2]).toBe("active");
++        expect(active.value).toBe(2);
++    });
++});
