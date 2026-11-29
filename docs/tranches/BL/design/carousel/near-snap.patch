@@ -11,8 +11,8 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
      scrollTo(index: number, behavior?: ScrollBehavior): void;
      /** Re-measure the member extent (a resize, a member count change). */
      measure(): void;
-+    /** The strip is moving: from its first scroll event, or a scroll call, to its
-+        `scrollend`. */
++    /** The strip is moving: from its first scroll event, or a scroll call, until it
++        rests (its `scrollend`, or 150 ms with no scroll event). */
 +    moving: Readonly<Ref<boolean>>;
  }
  
@@ -25,37 +25,47 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
 -    let moving = false;
 +    /** The strip is moving: it has scrolled, or been sent, since it last rested. */
 +    const moving = ref(false);
-     /** Armed by each wheel event along the axis until the wheel has paused for the idle
-         floor. A wheel has no end of its own, and the engine snaps only once it pauses
-         (WebKit about 115 ms after the last event), so a `scrollend` before then is not
-@@ -169,7 +172,7 @@
- 
-     /** The strip is at rest: the continuous channel reads its position, still. */
+     /** The finger on the strip as it came down, and whether the reader's last touch first
+         moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
+     let start: Touch | undefined;
+@@ -173,7 +176,7 @@
+     /** The strip is at rest: a waiting press goes, and the continuous channel reads its
+         position, still. */
      function rest(): void {
 -        moving = false;
 +        moving.value = false;
          lastTime = 0;
+         settle();
          if (!feedContinuous || extent <= 0) return;
-         lastPosition = offset() / extent;
-@@ -219,7 +222,7 @@
+@@ -185,7 +188,7 @@
+         Dropped, it goes, and the strip commits where it is now and again where it rests. */
+     function settle(drop = false): void {
+         const el = strip.value;
+-        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
++        if (!waiting || !el || (!drop && (moving.value || wheeling || start))) return;
+         waiting = false;
+         if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
+         commit(restingOn());
+@@ -233,7 +236,7 @@
      }
  
      function onScroll(): void {
 -        moving = true;
 +        moving.value = true;
-         wait();
-         if (!scrollEnds) {
-             clearTimeout(idle);
-@@ -275,7 +278,7 @@
-         // it rest, and then sends it to the last member pressed for. A scroll this arm
-         // sent is not the reader's: a press during it retargets it at once.
-         if (waiting) return;
--        if ((!moving || programmatic > 0) && !wheeling) return seat(el, index, how);
-+        if ((!moving.value || programmatic > 0) && !wheeling) return seat(el, index, how);
-         programmatic += 1;
-         const go = (): void => {
-             if (waiting !== go || wheeling) return;
-@@ -292,6 +295,7 @@
+         clearTimeout(idle);
+         const end = scrollEnds ? rest : () => strip.value?.dispatchEvent(new Event("scrollend"));
+         idle = setTimeout(end, REST_IDLE_MS);
+@@ -286,7 +289,8 @@
+         // never stops a settle), with motion allowed after a touch (its settle resumes when a
+         // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
+         // arm sent is retargeted at once. Under reduced motion a press seats at once.
+-        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
++        const settling = moving.value && (reduced.value || along !== undefined);
++        if (programmatic === 0 && (settling || (reduced.value && wheeling))) waiting = true;
+         else seat(el, index, reduced.value ? "instant" : behavior);
+     }
+ 
+@@ -295,6 +299,7 @@
          const to = offsetOf(index);
          if (Math.abs(offset() - to) < 1) return;
          programmatic += 1;
@@ -63,7 +73,25 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          el.scrollTo(
              deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
          );
-@@ -371,5 +375,5 @@
+@@ -314,7 +319,7 @@
+         const release = (event?: Event): void => {
+             if (released || (event && wheeling)) return;
+             if (event && Math.abs(offset() - to) > 1) {
+-                setTimeout(() => moving || release(), REST_IDLE_MS);
++                setTimeout(() => moving.value || release(), REST_IDLE_MS);
+                 return;
+             }
+             released = true;
+@@ -322,7 +327,7 @@
+             el.removeEventListener("scrollend", release);
+             programmatic -= 1;
+             if (programmatic > 0) return;
+-            if (moving) el.addEventListener("scrollend", reconcile, { once: true });
++            if (moving.value) el.addEventListener("scrollend", reconcile, { once: true });
+             else reconcile();
+         };
+         const floor = setTimeout(release, 900);
+@@ -379,5 +384,5 @@
          clearTimeout(idle);
      });
  
@@ -83,7 +111,7 @@ diff --git a/src/components/carousel/types.ts b/src/components/carousel/types.ts
      deck: DeckCore;
      /** The scroll container the travel arm drives. */
      viewport: { value: HTMLElement | null };
-+    /** The strip is moving (a gesture, a fling, a turn), until its `scrollend`. */
++    /** The strip is moving (a gesture, a fling, a turn), until it rests. */
 +    moving: Readonly<Ref<boolean>>;
      /** Report the live member count (the content half owns the DOM). */
      setCount: (n: number) => void;

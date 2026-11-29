@@ -362,3 +362,254 @@ The cure: drop on a touch that takes the strip, not on every touch. While a pres
 
 - `critique-r3.md`: this section.
 - This seat's trees (`trees/c8-base`, `c8-green`, `c8-f5`, `c8-trial`, `c8-trial2`), their build and serve logs and PID files are deleted, and its six servers are stopped. The probe, the trials' diffs and the films lived in the session scratchpad.
+
+## Round 7, the seventh critic (2026-11-28): holds after fixes, two items blocking
+
+Seat: claude-opus-5-5, asserted from its own system identity. It read `critique.md`, rounds 3 to 6 above, `ROOT.md`, `STUDY.md`, `SITES.md`, `cure.patch`, `near-snap.patch` and `tools/witness.mjs` in full, the sixth fold's `cure.patch` as committed at e6c0bd7f6, the seventh fold's films (`witness/witness.c9-*.json`) and the consumers' Carousels, read-only. v11.1.1 is the tag (82d8691c8, published 2026-11-28). No source was changed and nothing was staged.
+
+What this seat ran:
+
+- `git archive v11.1.1`, `docs/` left out, into `trees/c10-base`, `c10-f6` and `c10-green`, each made its own git root with `node_modules` linked to the main checkout. `cure.patch` applies there with `git apply --check` and with `patch -p1`, and `near-snap.patch` applies after it. `c10-f6` is the tag with the sixth fold's `cure.patch`; its `useDeckSnap.ts` equals the fix seat's `c9-f6`, and `c10-green`'s `src` equals the fix seat's `c9-g2` (GREEN).
+- vitest, two workers: 26 of 26 on GREEN (snap-travel's 20 and the Carousel and deck contract files). GREEN's snap-travel fails 19 of 20 on 11.1.1 and 4 of 20 on the sixth fold (minor 1). vue-tsc on `tsconfig.src.json` is clean on GREEN.
+- Builds with `tools/build-tree.sh`. CarouselItem js + css + slideContext js, gzip -9: 3459 B on 11.1.1, 3896 B on the sixth fold, 1174 + 606 + 2237 = 4017 B on GREEN. The library diff is +288 −106 in seven files against the sixth fold's +283 −105, the stage +7 −3, the test +491, as §3 says.
+- Three probes in the unit test's own harness (happy-dom, fake timers, the test file's stand-ins; scratchpad, not kept): a press under a finger that has held a still strip for 200 ms; a touch whose first 13 px run more up than sideways and which then drags the strip; and, with motion allowed, a press whose own `scrollend` lands inside the wheel's 150 ms window, followed by a swipe.
+- Chromium is Playwright's headless shell with the GPU lane flags. One browser per run, a context per cell, every run under `guarded`, servers on 5601 to 5603. On GREEN: the fold's `motion`, `wheelM`, `vtouch`, `regrab` and `wheelback`, and two cells of this seat's, `diag` (the regrab cell's swipe and press, then 200 ms after the lift a touch that first moves 8 px sideways and 11 px up and then carries on 60 % of the strip sideways, a swipe back begun at a slant) and `wheelsame` (a 60 % wheel, the press at once, and 250 or 450 ms after the press a second 60 % wheel the same way), both modes, both widths. On the sixth fold and 11.1.1: `vtouch` and `diag`. The films are `witness/witness.c10-{green-a,f6-v,base-v}.chromium.json`.
+- WebKit: one run of GREEN's wheel cells, three repeats of the 390 `wheelM` press at 0 ms, a shorter continuous wheel and a trial (below) was queued under `guarded --exclusive webkit` at 20:33. Other sessions' runs held the lock throughout, with about eight waiting, and the kernel zone rose from 15.45M to 15.80M by 20:50 (about 20,000 a minute; the guard refuses at 16M), so the run was stopped unrun at 20:50 (`witness/run-c10-green-webkit-stopped.log`). This seat has no WebKit film.
+- The fix seat's films, read again: every one-frame step of every row, not only each cell's judged window, with each WebKit jump timed against the last change of the active member.
+
+### Verdict
+
+The fold carries out the ruling. In `useDeckSnap.ts` a press during a settle follows the three rules and nothing else: `scrollTo` waits only on rule 1's touch settle or rule 2's moving strip or armed wheel, `settle` seats once the strip rests with no wheel armed and no finger down, and `onTouch` and `onWheel` are rule 3. The sixth fold's closure, timer and listener per press and its pointer handler are gone. The patch is larger than the sixth fold's, as §3 says, and no branch the rules make redundant is left: each of the three readers, the idle rest in every engine and the release's wait is needed by a unit test or a film, so the brief's "smaller" is unmet for the reason §3 gives.
+
+The films bear the fold out where it says they do. In Chromium, on this seat's builds: `vtouch` holds 4 of 4 on GREEN, where the sixth fold loses 4 of 4 at the touch-down (the active member 2, then 1, 385 to 397 ms) and 11.1.1 lands only reduced at 1440; `wheelM` lands 8 of 8 with no step over 77 px; `regrab` holds 8 of 8; the wheel back holds under reduced motion and rests on member 2 with motion allowed, as §2.9's table says. The slanted touch holds too, in both modes at both widths (the strip rests on member 0 with member 0 active), as on the sixth fold, where 11.1.1 cuts 853 and 829 px back at 1440. In WebKit, the fix seat's films match §2.9's table: `wheelM` on GREEN lands 8 of 8 with no cut, where the sixth fold cuts 477 and 478 px forward at 1440 and 192 px back at 390. Round 6's B-1 and B-2 are cured.
+
+Two items block. The remedy the record offers the owner for the WebKit cuts left (question 5's B, no dimming) rests on a cause no film isolates, and the timing in the fix seat's own films points at a change the cure itself made (B-1). And the continuous-wheel cell cuts a slide back under the rules as ruled, which the fix seat may not change; it is the orchestrator's to rule (B-2).
+
+### Blocking
+
+**B-1. Every one-frame jump left in WebKit comes when a member's opacity leaves 1 or comes back to it, and the cure is what made that change a member's stacking context.**
+
+Claim: §2.9, M-1 ("So question 5's B, no dimming under reduced motion, is still needed for a reduced press after a trackpad gesture to arrive in one frame in WebKit", and "Rule 2 cannot hold this back without holding the press's own commit, and with it the dots"); §2.9's wheel-back paragraph ("it is the dimming's snap of §2.2 and §2.8, met where the reader's wheel back crosses a commit"); question 5 ("So B is also the cure for that press").
+
+Evidence: each one-frame jump of 150 px or more (and one of 130 px at 390, over that width's bound) in the fix seat's WebKit films that is not a press's own seat, timed against the last change of the active member before it.
+
+| film, cell | the jump | rows (ms) | the last change of the active member | after it |
+|---|---|---|---|---|
+| GREEN, `wheel`, 1440, reduced, all six rows | 586 → 1036 | 422 to 450 | member 1, at 429 to 442 | 6 to 10 ms |
+| GREEN, `wheel`, 390, reduced, the presses at 0 and 100 ms (M-1) | 234 → 422 | 538 → 556, 541 → 635 | member 2, the press, at 554 and 635 | 0 to 2 ms |
+| GREEN, `wheelback`, 1440, reduced | 805 → 1036 | 800 → 815 | member 1, the drop, at 663 | 152 ms |
+| GREEN, `wheelback`, 1440, motion allowed | 675 → 1036 | 766 → 780 | member 1, the press, at 555 | 225 ms |
+| GREEN, `wheelback`, 390, reduced | 234 → 422 | 543 → 559 | member 2, the press, at 555 | 4 ms |
+| GREEN, `wheelback`, 390, motion allowed | 552 → 422 (130 px) | 757 → 772 | member 2, the press, at 551 | 221 ms |
+| GREEN, `cont`, 1440, reduced | 1232 → 1036, 1260 → 1036 | 478 → 497, 642 → 671 | member 1 at 353, member 2 at 507 | 144 and 164 ms |
+| GREEN, `cont`, 390, reduced | 614 → 422 | 615 → 629 | member 2 at 460 | 169 ms |
+| sixth fold, `wheelM`, 1440, motion allowed, 0 and 100 ms (round 6, B-1) | 558 and 559 → 1036 | 532 → 550, 561 → 652 | member 1, the press, at 549 and 652 | 0 and 1 ms |
+| sixth fold, `wheelM`, 390, motion allowed, 0 and 100 ms (round 6, B-1) | 192 → 0 | 538 → 555, 541 → 639 | member 2, the press, at 551 and 629 | 4 and 10 ms |
+| sixth fold, `cont`, 1440, motion allowed | 1288 → 1036, 2352 → 2072 | 590 → 605, 1137 → 1152 | member 1 at 386, member 2 at 935 | 219 and 217 ms |
+
+The dimming fades over 0.15 s under reduced motion and 0.21 s with motion allowed (`--spring-dock-settle`). So every jump comes within 10 ms of a commit, when the member being dimmed leaves opacity 1, or within 20 ms of the fade's end, when the member being brightened reaches 1. 11.1.1 dims the same members at the same commits (§1.1: its reduced rule never applied), and its WebKit film (`witness.c9-v1111.webkit.json`) has no such jump: every one-frame step there of 150 px or more is a frame of a press's own smooth scroll.
+
+What differs is the member's stacking context. v11.1.1's `.carousel-item` carries `scale: var(--member-scale, 1)`, and `scale: 1` under reduced motion, so every member always is one. The cure moves the scale to the content node and keeps it there (§1.1, "No stacking context under `projection="none"` or reduced motion"), so a member is a stacking context only while its opacity is below 1. Each commit now gives the dimmed member one at once and takes the brightened member's away only when its fade ends: the two moments in the table. §2.8's `wheelvar` fits: with `inert` or `aria-hidden` held the jump stays, with the opacity held at 1 it goes, and with the fade off (`none-nofade`) both changes come at the commit and so does the jump. §2.2's `travel-opc` fits too: the dimming moved onto the content node kept the forward snap, and there the content node changes the same way inside the snap area.
+
+In the wheel-back cells with motion allowed no commit comes near the jump: at 1440 the active member changes at 555 ms and next at 1492, at 390 at 551 and next at 1459, and each jump comes at the end of the press's own fade. So "met where the reader's wheel back crosses a commit" does not describe them. Its control is not like for like either: in `wheelbackpv` with motion allowed the wheel's own commit came at 429 ms, so the press went for member 2 and the strip was travelling toward 2072, and the claim that "with the dimming held at 1 neither mode snaps" is read for reduced motion only.
+
+This is inferred from the timing and the two stylesheets; no trial isolates it, since this seat's WebKit run did not start. So the record tells the owner that losing the dimming is needed while a one-rule cure that keeps it is untried, and the cause the films point at is a change the cure made.
+
+The cure, at the root: give every member back the stacking context v11.1.1's members always had, `isolation: isolate` on `.carousel-item` (no layer, no paint change). If WebKit still re-snaps at a fade's start or end, add `will-change: opacity`, which also keeps a layer per member through the fade (about 19 MB of texture for a 1440 by 810 px member at 2x, so name the cost). Film `wheel`, `wheelM`, `wheelback`, `cont` and `wheelvar` in WebKit at both widths in both modes, and the ink, swipe, regrab and stage cells in Chromium. If the jumps go, the reduced press after a trackpad gesture arrives in one frame with the dimming kept, the wheel back keeps the hand in both modes, the reader's own 60 % wheel at 1440 no longer jumps (round 5, M-1), question 5 goes back to being about the look alone, and the release note's stacking-context line changes with it. If they stay, say so from the film. Until then, the sentences above say what the films show, that the jumps come when a member's opacity starts or stops changing, and not that B is needed.
+
+**B-2. The continuous-wheel cell cuts a slide back under the rules as ruled.**
+
+Claim: §2.9, M-2 ("The return under reduced motion is the rule as ruled"), STUDY ("is put back on that slide in one frame when the stroke stops") and the note to atlas, set beside the brief's bar: "no step back over 54 px in any cell, and no cut".
+
+Evidence (`cont`, the fix seat's GREEN film, WebKit, reduced motion): at 1440 the reader's one stroke carries the strip to member 3 (3108 px), and the press for member 2, made a third of the way through it, then seats 3108 → 2072 in one frame at 2334 → 2481 ms, 0.85 s after the stroke's last event at 1483 ms. At 390, 1266 → 844 at 2054 → 2203 ms, 0.70 s after its last event. With motion allowed the strip rests where the reader leaves it (member 4) at both widths.
+
+Rule 3 keeps the press through a wheel that carries on the same way, and rule 2 seats it in one frame once the strip rests, so the cut is what the ruling decides, and the fix seat may not add a fourth rule. The bar and the rules cannot both hold in this cell. The orchestrator rules one of two: the fourth rule §11 names (a waiting press drops once the strip passes the member pressed for in the reader's direction, a few lines in `onScroll`), or the bar excepts this cell and the outward notes keep saying what it does, as they now do.
+
+### Major
+
+**M-1. STUDY says the press after a trackpad gesture, with motion allowed, "lands every time" in WebKit, from one film that the fold says cannot tell GREEN from the build that lost it.** STUDY: "In WebKit, with motion allowed, it travels with no jump at both widths and lands every time", then "A build one change earlier lost the press made at once at 390 to WebKit's own snap ... that is a race in WebKit's timing, so one film of each does not tell the two builds apart." §11 says the same of the two WebKit films. The two builds differ only in the release, and the release does not decide where the strip rests: if WebKit's snap takes the strip to member 1 over the press's smooth scroll, GREEN's release waits 150 ms, finds it still and commits member 1, the dots 2 then 1, as the first build's did. So GREEN can lose that press too, by the fold's own reasoning. Say "landed in each cell of one film; the build before it lost the press made at once at 390 to WebKit's snap, and the two differ there only in WebKit's timing", or film repeats (this seat's three were in the stopped run). B-1's trial may end the race as well, since the snap that wins it starts at the press's commit.
+
+**M-2. A hold that falls to the 900 ms floor while the strip moves makes no reconcile.** With motion allowed, rule 1 sends a press made just after a wheel at once, and its hold ignores every `scrollend` while the wheel is armed. If the press's own scroll ends inside that window, its hold lasts to the 900 ms floor, and if the strip is moving then, `release` returns before the reconcile and nothing reconciles later. In the unit harness on GREEN: a wheel, the press for member 2 at once, its `scrollend` inside the wheel's window, then a swipe that the strip reports as member 3 during the hold and that comes to rest after the floor: the strip rests on member 3 (1200 px) with member 2 active, and nothing corrects it, the disagreement cause 6 exists to cure. §2.9 says the floor's release "now reconciles as well, when the strip is still"; when it is moving, it does not. The fix seat's `cont` film with motion allowed sits on the edge of it: at 390 the observer committed member 3 at 1354 ms, 4 ms after the floor (the press at 450). A shorter continuous wheel, whose last member is crossed inside the hold, should show it in WebKit (this seat's `contshort` was in the stopped run). The cure: a floor release that finds the strip moving reconciles at the strip's next rest, as the drop does with one `scrollend` listener.
+
+### Minor
+
+1. **The sixth fold fails 4 of GREEN's 20 tests, not 3** (§2.9). The fourth is "commits where the strip rests when the page took it elsewhere during a press", whose 150 ms wait is new in GREEN.
+2. **§11's held finger.** "A finger that came down before the press already holds it: the press waits under the finger." That holds only within 150 ms of the strip's last scroll event. After that the idle rest clears `moving`, and the press seats at once under the finger: in the unit harness, a finger held 200 ms on a still strip, then the press, sends `instant` under reduced motion and `smooth` with motion allowed, with the finger still down. 11.1.1 does the same, so it is no regression; the bullet should say what the code does.
+3. **Two of §11's bullets are stale.** "A `scrollend` lost in a hidden document mid-scroll: not covered by the idle floor (it arms only where the engine has no `scrollend`)": the idle rest now runs in every engine (§2.9). "The wheel and pointer listeners are passive": the pointer handler is gone; the touch listeners are passive.
+4. **The WebKit wheel-back row reads "4 of 4"** while each GREEN film in it holds a jump before its judged window, which opens at the last wheel event: 231 and 361 px forward at 1440, and at 390 188 px forward under reduced motion and 130 px back with motion allowed (B-1's table). The prose below the table names them; the table cell should too, or the cell should open its window at the press, as `wheelM` does, with the forward-step test that already spares the seat.
+5. **"The only step over 54 px in any GREEN cell"** (§2.9, Chromium) is true of the judged windows. The reader's own swipe back runs 87 to 100 px a frame at 1440 before the window opens (the regrab cells, both builds).
+6. **"About a third of a slide"** (STUDY, the note to atlas) fits the wheel back with motion allowed (361 of 1036 px). Under reduced motion the jump is 231 px, about a fifth.
+7. **A slanted touch in an engine that delivers every move.** Rule 3 decides on the first move past 10 px, by its larger delta. In the unit harness, a touch that first moves 8 px sideways and 11 px up and then drags the strip from 300 to 0 px is read as a page pan, the press waits on through the reader's drag and then seats `instant` on member 2. In Chromium the film holds, since the engine does not deliver the first small moves and the first move the page sees is the sideways one. Whether Safari delivers them is unread. A drop on a scroll of the strip while a finger whose first move read across is still down would make the reading independent of the engine's slop.
+
+### Notes left open
+
+- `wheelsame`, Chromium, GREEN: a second wheel the same way 250 or 450 ms after a press made just after a wheel. Under reduced motion it drops or follows the press and the strip rests where the second wheel leaves it, member 3, at both widths. With motion allowed the press has already gone (rule 1) and the second wheel leaves no mark at 1440 (both gaps) and at 390 after 250 ms, the strip resting on member 2; at 390 after 450 ms it follows the second wheel to member 3. No cut, no step back over 53 px. It is §1.1's last bullet for a fresh wheel.
+- Rule 1's touch flag outlives the touch: after any touch on the strip, until the next wheel, a press made while the strip moves from a keyboard or a scrollbar drag waits for rest too. It costs only a later start.
+
+### What stands
+
+- **The patches, tests, typecheck, bytes and line counts**, as above. ROOT, STUDY, SITES and this section pass register-lint. No comment the patch adds to `src` carries an id; "LAW 1" and "LAW 3" are 11.1.1's own words.
+- **The three rules in the code**, as the verdict says, and the unit test's twenty cases for them.
+- **Round 6's B-1 and B-2**: cured, in the fix seat's WebKit films and this seat's Chromium films.
+- **Round 6's M-1 and M-2**: answered as the brief asked, M-1 said and filmed (`wheelpv`) and M-2 placed under rule 3. B-1 and B-2 above are about what each concludes.
+- **The fix seat's tables**: re-read against its films, they match, apart from minors 1, 4 and 5.
+- **Consumers** (read-only). sci-report's origin/master (bbcbd503, 2026-09-23) has no Carousel; HeroStage is read at 83e3ab52, as rounds 3 to 6 read it: `projection="travel"`, full-width slides, `--carousel-gutter: 2rem`, `deck.next()` and `deck.prev()` from the dock, slides that are links, and a caption with `transition: none` under reduced motion. The dimming applies only under `projection="travel"`, so atlas meets B-1's jumps in Safari's engine. Fourier's `GalleryFeaturedCarousel` on origin/master (89337ad, glass 11.1.0) uses `projection="none"` with 16rem cards and a `CarouselPager` in its header, so its members never dim and B-1 does not reach it; a tap on a card while a press waits drops the press (rule 3) and opens the card. Neither handles a wheel or a touch of its own. value.js, keyframes, gaggle, daraksha and Home Assistant were not read again this round.
+
+### Files
+
+- `critique-r3.md`: this section.
+- `witness/witness.c10-{green-a,f6-v,base-v}.chromium.json` and `witness/run-c10-*.log`: this seat's Chromium films and logs, and the stopped WebKit run's log (gitignored).
+- This seat's trees (`trees/c10-base`, `c10-f6`, `c10-green`), their build, serve and typecheck logs and PID files are deleted, each tree logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`, and its three servers are stopped. The probe (the witness tool with `diag`, `wheelsame`, a shorter `cont` and the `will-change` trial) and the unit probes lived in the session scratchpad. The fix seat's `trees/c9-*` are still on disk; this seat leaves them, since they are not its own.
+
+## Round 8, the eighth critic (2026-11-29): holds after fixes, three items blocking
+
+Seat: claude-opus-5-5, asserted from its own system identity. It read `critique.md`, rounds 3 to 7 above, `ROOT.md`, `STUDY.md`, `SITES.md` and `cure.patch` in full, the eighth and seventh folds' films (`witness/witness.c11-*.json`, `witness.c9-*.json`), the release train's carousel lines (`driver/RELEASE-TRAIN.md`, D2 and B2) and the consumers' Carousels, read-only. No source was changed and nothing was staged.
+
+What this seat ran:
+
+- `git archive v11.1.1` (82d8691c8), `docs/` left out, into `trees/c12-base`, `c12-f6`, `c12-g7` and `c12-green`, each made its own git root with `node_modules` linked to the main checkout. `cure.patch` applies with `git apply --check` (repository discovery stopped at `trees/`) and with `patch -p1`, and `near-snap.patch` applies after it. `c12-f6` is the tag with the sixth fold's `cure.patch` as committed at e6c0bd7f6. `c12-g7` is GREEN with the floor's reconcile taken back out (`if (programmatic > 0 || moving) return;` ahead of the reconcile, the release as §2.9 and round 7 describe the seventh fold's): it fails the eighth fold's new unit test and passes the other 20, as §2.10 says of the seventh fold.
+- vitest, two workers: 27 of 27 on GREEN (snap-travel's 21 and the Carousel and deck contract files). vue-tsc on `tsconfig.src.json` is clean on GREEN.
+- Builds with `tools/build-tree.sh`. CarouselItem js + css + slideContext js, gzip -9: 1175 + 606 + 2253 = 4034 B on GREEN. The library diff is +292 −106 in seven files against the sixth fold's +283 −105, the stage +7 −3, the test +516, as §3 says.
+- Chromium is Playwright's headless shell with the GPU lane flags; WebKit is Playwright's WebKit 26.5 under the exclusive lock, not Safari. One browser per run, a context per cell, every run under `guarded`, servers on 5631 to 5635.
+- The witness on 11.1.1, the sixth fold and GREEN. Chromium: `model`, `reduce`, `retarget`, `turn`, `motion`, `start`, `seatend`, `wheel`, `wheelM`, `wheelback`, `swipe`, `regrab` and `vtouch` on all three (`witness/witness.c12-{base,f6,green}.chromium.json`). WebKit: the same less the touch cells, plus `cont` and `contshort`, on GREEN; `motion`, `seatend`, `wheel`, `wheelM`, `wheelback` and `cont` on 11.1.1 and the sixth fold (`witness/witness.c12-{green,base,f6}.webkit.json`).
+- This seat's probe: the witness tool with three options (in the session scratchpad, not kept; its films are in `witness/`). `--s16` runs the wheel and continuous-wheel cells on the 16rem strip, fourier's row shape, instead of the hero; `--frac` sets the wheel's length as a share of the strip; `--css` adds a stylesheet to the page. With them: `wheelN` (a wheel and no press, both modes), `wheel` and `wheelM` on the 16rem strip with a wheel of 0.15 of the strip (about 150 px at 1440, 50 px at 390), on 11.1.1, the seventh fold and GREEN in WebKit and on 11.1.1 and GREEN in Chromium; `cont` and `contshort` on the 16rem strip at 390 on the seventh fold and GREEN in WebKit; and two trials in both engines, B-2's (a stylesheet, `witness.c12-op999*.json`) and B-3's (a tree, `trees/c12-io`, `witness.c12-io.*.json` and `witness.c12-s16-io.*.json`).
+- Two probes in the unit test's own harness (M-1), deleted with the tree.
+- The fix seat's films, read again with every one-frame step of every traced row.
+
+### Verdict
+
+The eighth fold does what it says. Its one change to the code, the floor's reconcile, is in, and the unit test for it bites: it fails on the seventh fold as rebuilt here and holds on GREEN. A film now bites it too. On fourier's row shape at 390 in WebKit with motion allowed, the seventh fold leaves the strip on member 5 with member 3 active after `cont`, and on member 4 with member 2 active after `contshort`. GREEN rests on 5 with 5 active and on 4 with 4 active. §2.10 says this case is not filmed.
+
+Round 7's B-1 is answered from the films. This seat re-read the isolate and will-change films against §2.10's table, row by row, and they match. Neither trial moves a jump. In WebKit, round 6's cut after a trackpad gesture is gone: the sixth fold cuts 478 px forward at 1440 and 192 px back at 390 in this seat's film, and GREEN lands 8 of 8 with no cut. The wheel back, `seatend`, the ink, model and start cells and every Chromium cell read as §2.9 and §2.10 say, to within a run's spread (below).
+
+Three items block.
+
+- B-1. The continuous wheel's cut back under reduced motion is still in GREEN. This is round 7's B-2. It is the orchestrator's (D2), and this seat filmed it on fourier's row shape as well.
+- B-2. The WebKit jumps the record lays to the dimming have a cure that keeps the dimming. With the active member resting at opacity 0.999, so that no member's opacity ever reaches 1, every one of those jumps is gone in this seat's film. The record says no such cure is known, puts question 5 to the owner on that basis, and the release train's round 9 would take `isolation: isolate` instead, which §2.10 showed does nothing.
+- B-3. On a strip that shows several members whole, fourier's row, the strip's own reports commit the wrong member. After a reader's small wheel in WebKit, the strip rests on member 1 with member 4 active, and Next then goes four cards on. In Chromium the active member runs 0, 3, 4 and then 1 through the same wheel, and a press in the first 100 ms goes four cards on. The patch's comment on the observer says it commits "the member that holds 55 % of the strip". It commits the member with the highest share of its own box in view, and on this shape that is the card at the far edge. A one-line trial cures it in both engines and leaves the hero's films as they were.
+
+### Blocking
+
+**B-1. The continuous wheel under reduced motion still cuts a slide back (round 7's B-2, the orchestrator's D2).**
+
+Claim: §2.10 ("B-2, the orchestrator's to rule"), STUDY, the release note and the note to atlas, which say what the rules do. The bar is "no step back over 54 px in any cell, and no cut".
+
+Evidence (WebKit, `cont`, reduced motion):
+
+| | 11.1.1 | sixth fold | GREEN |
+|---|---|---|---|
+| hero, 1440 | rests on member 3, where the stroke leaves it; no step over 78 px | 3108 → 2072 px in one frame, about 0.83 s after the stroke's last event | 3108 → 2072 px in one frame at 2557 ms, 1.0 s after the stroke's last event (1557 ms) |
+| hero, 390 | rests on member 3; no step over 36 px | 1266 → 844 px | 1266 → 844 px, 0.83 s after the last event |
+| 16rem strip, 390 (this seat's probe) | not run | not run | rests on member 3 by a one-card cut back (272 px) after the stroke; the seventh fold the same |
+
+So the cut is on fourier's shape too. The release train's D2 default, a waiting press dropped once the strip passes the member pressed for in the reader's direction, is what round 9 builds. This seat has nothing to add to the ruling, apart from this: that rule's test in the witness should include the 16rem strip, where one stroke passes several cards.
+
+**B-2. The dimming's WebKit jumps go when no member's opacity reaches 1, and the dimming stays.**
+
+Claim: §2.10 ("So the stacking context is not the cause ... No cure that keeps the dimming is known"), cause 9, §1.1, question 5 ("no other is known. So in these films B is what lets that press arrive in one frame"), STUDY ("No change that keeps the dimming has done that in the films") and the note to atlas. The release train (B2) has round 9 take "B-1's `isolation: isolate` on `.carousel-item` if round 8 has not taken it".
+
+Evidence. Round 7 timed every jump at the moment a member's opacity leaves 1 or comes back to it. §2.10 then ruled out the stacking context and the compositing layer. What is left in that reading is the crossing of 1 itself. The trial holds the active member at 0.999 and leaves everything else as it is: `.carousel-strip[data-projection="travel"] .carousel-item[data-state="active"] { opacity: 0.999 }`, added to GREEN's page as an unlayered sheet. The neighbours still dim to 0.7 on the same transition, and the ink cells read the member pressed for climbing 0.78, 0.975, 0.999. Every one-frame step over the cell's bound that is not a reduced press's own seat, WebKit 26.5:
+
+| cell | GREEN, the fix seat's two films and this seat's | the trial (this seat, one film) |
+|---|---|---|
+| `wheel`, no press, reduced, 1440 | 586 → 1036 at the commit, then a slide on to member 2, in all three | none; rests on member 1, where the wheel leaves it |
+| the reduced press 0 to 300 ms after a wheel, 1440 | the commit's 586 → 1036, then WebKit's slide to member 2, in all three | none; each press seats once, 1036 → 2072, 616 to 915 ms after it |
+| the same, 390, presses at 0 and 100 ms | 234 → 422 at the press's commit, in 5 of 6 rows | none; each seats once, 422 → 844 |
+| `wheelback`, reduced, 1440 | 796 or 805 → 1036 in two films of three | none |
+| `wheelback`, motion allowed, 1440 | 698 to 765 → 1036 in all three | none |
+| `wheelback`, reduced, 390 | 234 → 422 in all three | none |
+| `cont`, motion allowed | 1253 → 1582 → 1833 and two more (first film, slow); 3304 → 3108 (retake); none over the bound (this seat) | none; rests on member 4 at both widths |
+| `cont`, reduced | 588 → 1036 at the first commit, 590 → 422 inside the stroke, and the cut back (B-1) | the cut back (B-1) only |
+
+The 108 and 127 px frames left in the 390 wheel back with motion allowed are the press's own smooth scroll over two pitches before the wheel back starts. The fix seat's `wheelbackpv` film, with the dimming held at 1, has the same frames.
+
+In Chromium the trial changes nothing: every cell on the hero, the stage and the 16rem strip reads as GREEN's to within a run's spread, and the stage's dimmed neighbours read as GREEN's (`witness.c12-op999.chromium.json`). A second WebKit film (`witness.c12-op999b.webkit.json`, with `wheelM`, `contshort` and `seatend` added) reads as the first: no one-frame step over the bound in any `wheel`, `wheelM` or `wheelback` row at either width, 16 of 16 presses after a wheel holding, 8 of 8 `seatend`, and in `cont` only the cut back (B-1). The 101 px frame in its 390 `cont` with motion allowed is one frame of the press's own smooth scroll (389, 478, 579, 655 px), where GREEN's film at that moment takes 252 → 422 in one frame.
+
+So the root the films point at is WebKit's handling of a snap area whose opacity crosses 1 while the strip is between snap points. With the trial, the reader's own 60 % wheel at 1440 under reduced motion settles where the hand leaves it (round 5's M-1). A reduced press after a trackpad gesture seats once at both widths, which is what the ratified row asks of it. The wheel back keeps the hand in both modes. Question 5 goes back to being about the look alone, and the outward sentences that say "nothing slides" under reduced motion become true in Playwright's WebKit. It is one declaration. It costs this: under `projection="travel"` every member, the active one at rest included, is then a stacking context, and in Chromium a backdrop root. So a `backdrop-filter` inside the active slide samples only the slide, not the page behind the strip. The dimmed neighbours already are both today. Neither consumer's slides hold such a surface as far as read (round 4's note). Whether 0.999 reads as 1 on screen is a question for the owner's eye. The cure for round 9: take this declaration, or say from a film why not, and do not take `isolation: isolate`, which §2.10's films show moves nothing (M-2 below). Film it with `wheel`, `wheelM`, `wheelback`, `wheelpv`, `cont` and `contshort` in WebKit at both widths, both modes, with repeats, and the ink cells in both engines.
+
+**B-3. On fourier's row shape the strip's own reports commit a member three cards from the one it rests on.**
+
+Claim: the patch's comment in `useDeckSnap.ts` ("an IntersectionObserver commits the member that holds 55 % of the strip, in every engine"), cause 11, and STUDY and SITES, which give the dots and the slides as agreeing after the cure. The witness reads the 16rem strip only for presses made at rest (`reduce`, `motion`, `seatend`), never for a reader's gesture.
+
+The mechanism, read from the code (11.1.1's and GREEN's are the same here): the observer's root is the strip, so `intersectionRatio` is the share of the member's own box in view, not the share of the strip it holds. Each callback carries only the members that crossed 0.55, 0.75 or 1 since the last one, and it commits the one with the highest ratio. On a full-width strip that is the member coming in. On a strip that shows several members whole it is the card coming wholly into view at the far edge. On the 16rem strip at 1440 that card is member 3 as soon as the strip moves at all, since member 3 rests 73 % in view and crosses 0.75 on the first pixel, and then member 4.
+
+Evidence (this seat's probe; a wheel of 0.15 of the strip, about 150 px at 1440, half a card):
+
+| 16rem strip, 1440 | 11.1.1 | seventh fold and GREEN | the trial |
+|---|---|---|---|
+| WebKit, the wheel alone, both modes | the commit echo follows each report: the strip runs to its end (1156 px) with member 6 or 7 active | rests on member 1 (272 px) with **member 4 active** (0, then 3 at about 50 ms, then 4 at about 780 ms) | rests on member 1 with member 1 active; one commit, at rest |
+| WebKit, then Next 0 to 200 ms after the wheel | runs to the end | goes to **member 4 (1088 px)**; at 300 ms to member 5, the strip's end. Under reduced motion that is one 938 px seat | member 1, where the wheel was taking the strip; at 300 ms member 2 |
+| Chromium, the wheel alone | runs to its end, member 6 active | the active member goes 0, 3, 4 during the wheel, and 1 at rest (`scrollsnapchange`) | 0, then 1; rests on member 1 |
+| Chromium, then Next 0 or 100 ms after the wheel | runs to the end | goes to **member 4 (1088 px)** | goes to member 1, where the wheel was taking the strip |
+| Chromium, Next 200 or 300 ms after | runs to the end | member 2 | member 2 |
+
+At 390 one card is whole, so the strip commits the member it rests on. Even there the active member steps 1, 0, 1 in the first 100 px of a wheel, in both engines and on every build (the `cont` probe's acts, the `wheel` probe's 0, 1, 0).
+
+On fourier's page this is the featured row: `projection="none"`, 16rem cards, a `CarouselPager` in the header. The counter reads "5 / 8" after a half-card scroll, and Next jumps four cards. Every card but the active one is `inert` (`CarouselItem.vue`), so the card a reader can click is not the one they see first. 11.1.1 hides this behind the echo, which drags the strip to the wrong member and so keeps the two together. The cure removes the echo, so the disagreement now shows. That is the same way cause 11 came out of the instant seat. In WebKit it lasts at rest.
+
+The cure, at the root: the observer is a fine trigger and a poor reader of which member. The trial (`trees/c12-io`) keeps the observer and its 0.55 gate and commits the member the strip is at, `commit(restingOn())`, in place of the entry with the highest ratio (−1 line). On a full-width strip a member 55 % in view is the nearest one, so the hero's commits do not move. All 27 unit tests pass on it. On the hero and the stage it changes nothing in either engine: every cell reads as GREEN's to within a run's spread (`witness.c12-io.{chromium,webkit}.json`). The one difference is B-2's: at 390 in WebKit the reduced press 0 and 100 ms after a wheel takes the 234 → 422 jump in both rows, where GREEN's film here took it in one; the fix seat's films have it in one and in two. On the 16rem strip at 390 the 1, 0, 1 flicker is gone in both engines. The patch's comment then says what the code does. Film `wheelN`, `wheel` and `wheelM` on the 16rem strip at both widths in both engines, holding when the strip rests on the member it is at with that member active and the active member never steps back. The witness's Next cells judge a press against the member committed when it comes, so they read GREEN's four-card Next as holding; the new cells have to judge against the member the strip is at. Fourier meets this on 11.1.2 in Safari's engine at rest, and in Chromium during a gesture.
+
+### Major
+
+**M-1. Three readings of "the strip rests" in one file, and the two new ones take a wheel's early `scrollend` for rest.** Rule 2, as cause 12 words it: "A `scrollend` while a wheel is armed is the wheel's, not rest". `settle()` reads rest that way (no `moving`, no `wheeling`, no finger), and `release` sets aside a `scrollend` while a wheel is armed. The drop (`settle(true)`) and the eighth fold's floor reconcile instead commit at the strip's next `scrollend`, whatever made it. In the unit harness:
+
+- U1, with motion allowed: a wheel, the press for member 2, its `scrollend` inside the wheel's window. The reader keeps wheeling past the floor, to 1300 px. The wheel's own `scrollend` comes there, and then the engine's snap carries the strip to 1600 px (member 4) with no report. GREEN commits member 3 at the wheel's `scrollend` and rests on 4 with 3 active.
+- U2, under reduced motion: the press waits, and a wheel back drops it at 300 px. The wheel's `scrollend` comes at 260 px, and the snap then carries the strip to 0 with no report. GREEN rests on 0 with 1 active.
+
+In the browsers filmed, the observer's next crossing has corrected both so far. On the hero it reports the member coming to rest, and after B-3's trial it would report the member at the offset. So this is a reading, not a film. It is also where the patch can get smaller, as the ruling asked. One `atRest(fn)`, run from where `settle()` runs and on the same test, would serve the wait, the drop's two commits, the floor's reconcile and the release's 150 ms retry.
+
+**M-2. Round 9 should not take `isolation: isolate`.** The release train's B2 builds "B-1's `isolation: isolate` on `.carousel-item` if round 8 has not taken it". §2.10 filmed it and it moves no jump. This seat read the isolate (`witness.c11-iso.webkit.json`) and will-change (`witness.c11-wc.webkit.json`) films row by row against GREEN's, and each jump of §2.10's table is there in each, within a frame of the same moment. A declaration with no job breaks the parsimony law. B-2 is the declaration round 9 should take in its place.
+
+### Minor
+
+1. **The note to value.js and daraksha** says "in 11.1.2, a press under reduced motion puts the new slide in place at once, with nothing sliding". In Playwright's WebKit, after a trackpad gesture, it arrives by WebKit's slide at 1440, and at 390 after a half-slide jump. The note to atlas and STUDY qualify this; this note does not. STUDY's bullet "Under reduced motion a press never slides (9)" and the release note's "nothing slides" sit next to their own exception. B-2's cure would make all three true as written.
+2. **The patch's header comment** also says "One commit reads the scroll position". The eighth fold has three: the release's reconcile and the drop's two.
+3. **Spread between films.** In this seat's WebKit film, GREEN's reduced wheel back at 1440 takes no jump, where the fix seat's two films take 796 or 805 → 1036. The 390 press at 100 ms seats once, where the retake jumped. 11.1.1's motion-allowed wheel back at 1440 ends its press's smooth scroll with a 393 px frame (650 → 1043 at 677 → 692 ms), where §2.9 and §2.10 read none in that cell. The tables read each WebKit cell from one or two films, so a row such as "11.1.1 shows none in this cell" is a reading of one film.
+4. **The stop before the travel** reads 24 to 34 ms at 1440 and 17 to 34 ms at 390 in this seat's film, against "21 to 32 ms" in §1.1, STUDY and the note to atlas. That is within a run's spread, so "about 20 to 35 ms" would cover both.
+
+### Notes left open
+
+- The `inert` on every member but the active one (`CarouselItem.vue`, 11.1.1 and GREEN) makes all of fourier's featured cards but one unclickable, on any strip that shows several. That predates this study. It is fourier's and the accessibility wave's, and worth a line to fourier when 11.1.2's note goes out.
+- B-2's trial was filmed twice in WebKit and once in Chromium. Safari is unread, and so is the owner's eye on 0.999.
+- With B-3's trial, a Next pressed while a reader's wheel carries the 16rem strip past half a card counts from the member committed, so it lands on the card the strip was going to anyway. On the hero the 55 % commit makes such a press count from the member coming in. Which one the reader means is a question for round 9's fourth rule, not a cut or a step back.
+
+### What stands
+
+- **The patches, tests, typecheck, bytes and line counts**, as above. ROOT, STUDY, SITES and this section pass register-lint, and no comment the patch adds to `src` carries an id.
+- **The three rules in the code** and the twenty-one unit tests, as round 7 read them, with the floor's reconcile added.
+- **The witness bites and holds where §2.9 and §2.10 say**, in this seat's own films:
+
+| Chromium | 11.1.1 | sixth fold | GREEN |
+|---|---|---|---|
+| swipe, then Next, reduced, 1440 | 4 of 8; four cuts of up to 1038 px back | 8 of 8 | 8 of 8, no step back; 394 to 684 ms |
+| the same, motion allowed | 0 of 8; one 1037 px cut back | 8 of 8 | 8 of 8; 910 to 1217 ms |
+| swipe, then the dot, 390, both modes | 0 of 16 | 16 of 16 | 16 of 16; largest step 50 px with motion allowed |
+| wheel, then the press, reduced | 2 of 4 (1440), 0 of 4 (390) | 4 and 4 | 4 and 4; seats 4 to 148 ms after the press |
+| `wheelM` | 0 of 8 | 8 of 8 | 8 of 8; largest step 87 px (1440), 53 px (390) |
+| `vtouch` | lands reduced at 1440 only | 0 of 4 | 4 of 4 |
+| `regrab` | 3 of 8; cuts of 901 and 1036 px | 8 of 8 | 8 of 8; steps back of 33 px (1440) and 16 to 20 px (390), the reader's own |
+| `wheelback`, reduced | holds | holds | holds; member 1 at 1440 (largest step back 59 px, the reader's wheel), member 0 at 390 |
+| `wheelback`, motion allowed | 0 of 2 | 2 of 2 | 0 of 2: lands on member 2, as §2.9 says |
+| `seatend` | 3 of 8 | 8 of 8 | 8 of 8 |
+| ink, model, start | | | 18 of 18 |
+
+| WebKit 26.5 | 11.1.1 | sixth fold | GREEN |
+|---|---|---|---|
+| `wheelM`, 1440 | 3 of 4 | 2 of 4: cuts of 478 and 477 px forward | 4 of 4, no cut |
+| `wheelM`, 390 | 0 of 4 | 2 of 4: a 192 px cut back | 4 of 4, no cut |
+| wheel, the press, reduced, 1440 | 4 of 4 (it slides) | 4 of 4 by WebKit's slide | 4 of 4 by WebKit's slide; 767 to 966 ms (B-2) |
+| the same, 390 | 0 of 4 | 2 of 4 | 3 of 4: the press at 0 ms jumps 234 → 422 (B-2) |
+| `cont`, reduced | rests where the stroke leaves it | cut back | cut back (B-1) |
+| `cont`, motion allowed | rests on member 1 | rests on member 2 | member 3 (1440), member 4 (390) |
+| `seatend` | 3 of 8 | 8 of 8 | 8 of 8 |
+| ink, model, start | | | 18 of 18 |
+
+- **Round 7's minors** and its M-1 and M-2 are taken as §2.10 says. M-2's cure is now filmed (the verdict).
+- **Consumers** (read-only). sci-report's origin/master (bbcbd503, 2026-09-23) still has no Carousel. HeroStage's newest form, on atlas's `u/` branches (7b19b42e), is the shape rounds 3 to 7 read: `projection="travel"`, full-width slides, `--carousel-gutter: 2rem`, `deck.next()` and `deck.prev()` from the dock, slides that are links, and a caption with `transition: none` under reduced motion. So atlas meets B-1 and B-2, and not B-3. Fourier's `GalleryFeaturedCarousel` on origin/master (8fa4188, glass 11.1.0) is the 16rem row of B-3, with `projection="none"`, so it never dims and B-2 does not reach it. It meets B-1 on a long stroke and B-3 on any scroll.
+
+### Files
+
+- `critique-r3.md`: this section.
+- `witness/witness.c12-{base,f6,green}.{chromium,webkit}.json` and `witness/run-c12-*.log`: this seat's witness films (gitignored) and their run logs (untracked, as the other seats' are).
+- `witness/witness.c12-s16-{base,g7,green,io}.*.json` and `witness/witness.c12-s16c-{g7,green}.webkit.json`: the 16rem strip (B-1, B-3). `witness/witness.c12-op999.{chromium,webkit}.json`, `witness/witness.c12-op999b.webkit.json`: B-2's trial. `witness/witness.c12-io.{chromium,webkit}.json`: B-3's trial on the hero. All gitignored.
+- This seat's trees (`trees/c12-base`, `c12-f6`, `c12-g7`, `c12-green`, `c12-io`) and their build and serve logs are deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`, and the servers are stopped. The probe lived in the session scratchpad and is not kept.
