@@ -25,6 +25,11 @@
         inline-size: min(100% - 2 * var(--space-section), 32rem);
         padding-inline: var(--space-family);
         padding-block: var(--space-family);
+        /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+           not move the page behind it. Under a modal dialog the root lock holds the page
+           as well; a `modal={false}` dialog can leave the page live, and then this is the
+           only hold. */
+        overscroll-behavior: contain;
         /* The centring is a `translate` LONGHAND on its own channel, authored here rather
            than as a utility, so it holds at `motion="off"` when no spring style is written
            at all — and so the entrance's `scale:` can never compose one matrix with it and

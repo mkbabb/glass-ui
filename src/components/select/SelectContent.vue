@@ -16,7 +16,7 @@ export interface SelectContentEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectContent as RekaSelectContent,
@@ -123,6 +123,25 @@ const leave = useLeaveFinished({
     open: () => selectRoot?.open.value ?? false,
     emit: () => emit("leaveFinished"),
 });
+/* THE CLOSE MOVES FOCUS QUIETLY. reka moves focus to the list itself when a pointer leaves
+   the row that holds it, with no `preventScroll`, and a pointer leaves that row as the list
+   leaves under it, so the move could scroll the page. The leaving list is inert, so neither
+   it nor a row can take focus while it leaves, and in the next frame focus goes back to the
+   trigger with `preventScroll` if it is still in the list. The frame lets the key that
+   picked the row finish first: a trigger focused under that key would take its click. */
+const closing = computed(() => (selectRoot ? !selectRoot.open.value : false));
+watch(
+    () => selectRoot?.open.value ?? false,
+    (open, was) => {
+        if (open || !was || typeof requestAnimationFrame === "undefined") return;
+        requestAnimationFrame(() => {
+            if (selectRoot?.open.value) return;
+            if (document.activeElement?.closest('[data-slot="select-content"]'))
+                selectRoot?.triggerElement.value?.focus({ preventScroll: true });
+        });
+    },
+);
+
 function onPointerDownOutside(event: PointerDownOutsideEvent): void {
     exitPress.letThrough(event);
     emit("pointerDownOutside", event);
@@ -155,6 +174,7 @@ const dock = useDockParticipation({
                 ...dock.portalAttrs.value,
                 disableOutsidePointerEvents: exitPress.blockOutside.value,
                 ...leave.attrs,
+                inert: closing ? '' : undefined,
             }"
             data-reveal="menu"
             data-slot="select-content"

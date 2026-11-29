@@ -69,9 +69,13 @@
         flex: none;
     }
 
+    /* The sort button is the header's target: the control height on a fine pointer and
+       the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
+       focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
     .data-table-sort {
         display: inline-flex;
         width: 100%;
+        min-block-size: max(2.25rem, var(--control-floor));
         align-items: center;
         gap: 0.25rem;
         justify-content: flex-start;
@@ -83,6 +87,10 @@
         font: inherit;
         text-align: left;
         cursor: pointer;
+    }
+
+    .data-table .data-table-sort:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
     }
 
     /* `text-align` here serves the td/dd/button family; a `th.table-head` reads the same `data-align` off its own class list. */

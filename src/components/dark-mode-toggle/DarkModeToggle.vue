@@ -26,7 +26,9 @@ const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
 const forwardedAttrs = computed(() => {
     const { class: _class, type: _type, ...rest } = attrs;
     return {
-        "aria-label": isDark.value ? "Switch to light mode" : "Switch to dark mode",
+        // One pattern: a fixed name and the pressed state. A name that names the
+        // action and a pressed state together read as "Switch to light mode, pressed".
+        "aria-label": "Dark mode",
         "aria-pressed": isDark.value,
         ...rest,
     };

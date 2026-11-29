@@ -569,8 +569,12 @@
                 clamp(0, var(--detent-t), 1) * 100dvh
         );
     }
+    /* A bottom sheet at its full rung stops under the top safe-area inset (a phone's status
+       bar or notch, on a page with `viewport-fit=cover`), so its grip and head stay clear
+       of it. Elsewhere the inset is 0 and the full rung is the viewport's height. */
     :where([data-slot="sheet-content"][data-detents][data-side="bottom"]) {
         translate: 0 var(--_sheet-below-floor);
+        max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
     }
     :where([data-slot="sheet-content"][data-detents][data-side="top"]) {
         translate: 0 calc(-1 * var(--_sheet-below-floor));

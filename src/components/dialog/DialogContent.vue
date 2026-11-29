@@ -15,6 +15,7 @@ import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
 import { scrimOpacity } from "../sheet/motion";
+import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import {
     returnFocusQuietly,
     useExitPress,
@@ -128,11 +129,20 @@ const scrimAlpha = computed(() =>
 const scrimForceMount = computed(() =>
     live.value ? springMount.present.value || dialogRoot.open.value : undefined,
 );
+// A modal plate takes its place in the modal order for as long as its scrim is present,
+// so a dialog opened from another one stands above it wherever either was declared.
+const layer = useModalLayer(
+    () =>
+        dialogRoot.modal.value &&
+        (dialogRoot.open.value || (live.value && springMount.present.value)),
+);
 
 // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
-// logical close, stranding focus on `<body>` for the exit window. Pull it back to the
-// trigger at the LOGICAL close if it would otherwise strand inside the animating-out
-// content (the inert-bounces-to-body → sync-watch-pulls-to-trigger order).
+// logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger
+// at the LOGICAL close. The handoff runs after the render that closes the plate: until
+// then reka's focus trap still holds the plate and pulls a focus moved out of it straight
+// back in. By then focus is still in the plate, or on `<body>` if the inert plate has
+// already dropped it.
 const contentAnchorEl = ref<HTMLElement | null>(null);
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
@@ -143,10 +153,10 @@ watch(
     (open) => {
         if (!live.value || open !== false) return;
         const active = document.activeElement;
-        if (active && resolveContentEl()?.contains(active))
+        if (!active || active === document.body || resolveContentEl()?.contains(active))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
-    { flush: "sync" },
+    { flush: "post" },
 );
 const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
 
@@ -206,6 +216,7 @@ const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
+    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
 
 // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
@@ -226,7 +237,12 @@ const contentClass = computed(() =>
         <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
              focus veil's own fixed core, which is the only geometry that mask is true
              for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
-        <ModalOverlay veil :opacity="scrimAlpha" :force-mount="scrimForceMount" />
+        <ModalOverlay
+            veil
+            :opacity="scrimAlpha"
+            :force-mount="scrimForceMount"
+            :layer="layer.index.value"
+        />
         <RekaDialogContent
             v-bind="{
                 ...forwardedToContent,

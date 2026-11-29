@@ -28,6 +28,7 @@ import {
     type SidePlacement,
 } from "./motion";
 import { useSheetDetents } from "./detents/use";
+import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
 export interface SheetContentProps {
@@ -197,9 +198,15 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     };
 });
 
-// The frost sampler takes the plate's fade.
+// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
+// stands with the sheet's own scrim, under the plate.
 const haloStyle = computed<CSSProperties | undefined>(() =>
-    fade.value === null ? undefined : { opacity: String(fade.value) },
+    fade.value === null && !layer.covered.value
+        ? undefined
+        : {
+              ...(fade.value === null ? {} : { opacity: String(fade.value) }),
+              ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
+          },
 );
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
@@ -233,6 +240,11 @@ const scrimAlpha = computed(() => {
 });
 const scrimForceMount = computed(() =>
     live.value ? held.value || dialogRoot.open.value : undefined,
+);
+// A modal sheet takes its place in the modal order for as long as its scrim is present,
+// so a surface opened from it stands above it, and it above one it was opened from.
+const layer = useModalLayer(
+    () => dialogRoot.modal.value && (dialogRoot.open.value || (live.value && held.value)),
 );
 
 // ── the grip: the ladder made visible, and the only thing that carries it ──────────
@@ -287,9 +299,10 @@ function onGripKeydown(event: KeyboardEvent) {
 }
 
 // Focus handoff — a closing sheet keeps a mounted-but-inert Presence beyond reka's
-// logical close, stranding focus on `<body>` for the exit window. Move focus to the
-// trigger at the LOGICAL close if it would otherwise strand inside the animating-out
-// content (the inert-bounces-to-body → sync-watch-pulls-to-trigger order).
+// logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger
+// at the LOGICAL close, after the render that closes the sheet: until then reka's focus
+// trap still holds it and pulls a focus moved out straight back in. By then focus is
+// still in the sheet, or on `<body>` if the inert sheet has already dropped it.
 const contentAnchorEl = ref<HTMLElement | null>(null);
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
@@ -300,10 +313,10 @@ watch(
     (open) => {
         if (!live.value || open !== false) return;
         const active = document.activeElement;
-        if (active && resolveContentEl()?.contains(active))
+        if (!active || active === document.body || resolveContentEl()?.contains(active))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
-    { flush: "sync" },
+    { flush: "post" },
 );
 const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
 
@@ -352,6 +365,7 @@ const contentStyle = computed<CSSProperties>(() => ({
     "--radius-inset": "var(--space-family)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
+    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
 </script>
 
@@ -360,7 +374,11 @@ const contentStyle = computed<CSSProperties>(() => ({
         <!-- The scrim is DIM ONLY here — no `veil`. The focus veil's core is fixed at
              the viewport centre, and a sheet is anchored at an edge: the pool would
              frost the middle of the page with nothing engaged inside it. -->
-        <ModalOverlay :opacity="scrimAlpha" :force-mount="scrimForceMount" />
+        <ModalOverlay
+            :opacity="scrimAlpha"
+            :force-mount="scrimForceMount"
+            :layer="layer.index.value"
+        />
         <RekaDialogContent
             v-bind="{
                 ...forwardedToContent,

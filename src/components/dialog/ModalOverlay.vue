@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { type HTMLAttributes } from "vue";
+import { computed, type HTMLAttributes } from "vue";
 import { Presence, injectDialogRootContext } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { scrimZ } from "../_shared/overlay/modal-layers";
 import ModalScrim from "./ModalScrim.vue";
 
 /**
@@ -52,12 +53,27 @@ interface ModalOverlayProps {
      * nothing and gets the dim alone.
      */
     veil?: boolean;
+    /**
+     * The surface's place in the modal order (`useModalLayer`). Above the first open
+     * layer the scrim rises with it, so it dims every plate that opened before it.
+     */
+    layer?: number;
 }
 
 const props = withDefaults(defineProps<ModalOverlayProps>(), {
     opacity: null,
     veil: false,
+    layer: 0,
 });
+
+const scrimStyle = computed(() =>
+    props.opacity == null && props.layer === 0
+        ? undefined
+        : {
+              ...(props.opacity == null ? {} : { opacity: props.opacity }),
+              ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
+          },
+);
 
 /* reka's `DialogOverlay` mounting, kept: a modal root only, present while open (or
    force-mounted through the spring exit), shown while present. The element is
@@ -82,7 +98,7 @@ const root = injectDialogRootContext();
                     props.class,
                 )
             "
-            :style="props.opacity == null ? undefined : { opacity: props.opacity }"
+            :style="scrimStyle"
         >
             <span v-if="props.veil" class="glass-focus-veil" data-engaged aria-hidden="true" />
             <slot />

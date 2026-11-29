@@ -15,6 +15,7 @@
                 :role="open ? 'dialog' : undefined"
                 :aria-label="open ? expandLabel : undefined"
                 :aria-modal="open || undefined"
+                :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
                 v-bind="$attrs"
             >
                 <div class="expandable-container__chrome" :hidden="placed">
@@ -74,6 +75,7 @@ import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
+import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 
 defineOptions({ inheritAttrs: false });
 
@@ -189,6 +191,30 @@ function onScopeMountAutoFocus(event: Event) {
  */
 const placed = ref(open.value);
 let leave = 0;
+/* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
+   opened from inside it stands above it, and its Escape yields to any surface above it:
+   a modal layer that covers it, an open layer that opened after it (a popover, a menu or
+   a list opened from it, which takes the key even while focus stays on its trigger in
+   the figure), or a surface the key was pressed in that it does not contain. The figure
+   is placed at the end of `body`, so a layer that follows it there opened after it. */
+const layer = useModalLayer(() => placed.value);
+
+function onEscape(event: KeyboardEvent) {
+    const container = getContainer();
+    const target = event.target;
+    const elsewhere =
+        target instanceof Node && target !== document.body && !container?.contains(target);
+    const layerAbove =
+        !!container &&
+        [...document.querySelectorAll("[data-dismissable-layer]")].some(
+            (el) =>
+                el.getAttribute("data-state") !== "closed" &&
+                !container.contains(el) &&
+                !!(container.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+        );
+    if (layer.covered.value || elsewhere || layerAbove) return;
+    collapse();
+}
 
 function overlayTransitions(): Animation[] {
     const root = getContainer();
@@ -225,7 +251,7 @@ watch(
                 typeof document !== "undefined" ? document.activeElement : null;
             if (!getContainer()?.contains(active))
                 restoreTarget = active instanceof HTMLElement ? active : null;
-            unregEsc = registerShortcut("Escape", collapse, {
+            unregEsc = registerShortcut("Escape", onEscape, {
                 label: "Exit fullscreen",
                 group: "UI",
                 allowInInput: true,
