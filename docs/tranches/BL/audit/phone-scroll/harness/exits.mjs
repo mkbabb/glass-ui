@@ -17,6 +17,13 @@
 // before it unmounts, with any frame where it appears from under 0.02 to 0.1 or more, or
 // the reverse.
 //
+// Round 5 of the cure adds the inset cells: the harness's right `drawer` with atlas's
+// rule from 768 px (FilterPanel.vue on u/lv-atlas and u/n30-atlas, verbatim but for the
+// selector, unlayered): a card 26rem wide set in from the top and the inline end by
+// --space-family, auto height, rounded. At 1440x900 and at 844x390, each by mouse and by
+// touch. Each cell also reads the open's first painted frame (px of the plate on screen
+// and its seen share).
+//
 // One browser per run, a new context per cell, closed in finally.
 // Under the guard: guarded [--exclusive webkit] --timeout 40 -- node exits.mjs ...
 import { chromium, webkit, devices } from "playwright";
@@ -28,6 +35,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: UA };
 const DESK = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
+const DEVICES = {
+    phone: PHONE,
+    desk: DESK,
+    "desk-touch": { ...DESK, hasTouch: true },
+    land: { viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, isMobile: engine === "chromium", hasTouch: true, userAgent: UA },
+    "land-mouse": { viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 },
+};
+const TOUCH = new Set(["phone", "desk-touch", "land"]);
+
+// atlas's drawer from 768 px, verbatim but for the selector.
+const INSET = `@media (min-width: 768px) {
+  [data-slot="sheet-content"][data-side="right"] {
+    --sheet-travel: calc(100% + var(--space-family));
+    inset-block-start: var(--space-family);
+    inset-block-end: auto;
+    inset-inline-end: var(--space-family);
+    inline-size: 26rem;
+    max-inline-size: calc(100dvw - 2 * var(--space-family));
+    block-size: auto;
+    max-block-size: calc(100dvh - 2 * var(--space-family));
+    border-radius: var(--radius-3xl);
+    display: flex;
+    flex-direction: column;
+  }
+}`;
 
 // [id, device, query, route, scrim point]
 const CELLS = [
@@ -48,6 +80,11 @@ const CELLS = [
     ["det-free", "phone", "s=xdet&side=bottom&modal=0&tall=1&n=4", ["escape", "close", "press", "trigger"], null],
     ["pdrawer-bar", "phone", "s=pdrawer&free=1&bar=1&n=40", ["trigger"], null],
     ["right-det-free", "desk", "s=xdet&side=right&modal=0&n=4", ["escape", "close", "trigger"], null],
+    // Round 5: atlas's inset drawer at 1440 and at 844x390, by mouse and by touch.
+    ["inset-desk", "desk", "s=drawer&n=10", ["escape", "close", "trigger"], null, INSET],
+    ["inset-desk-touch", "desk-touch", "s=drawer&n=10", ["escape", "close", "trigger"], null, INSET],
+    ["inset-land", "land", "s=drawer&n=10", ["escape", "close", "trigger"], null, INSET],
+    ["inset-land-mouse", "land-mouse", "s=drawer&n=10", ["escape", "close", "trigger"], null, INSET],
 ];
 const wanted = only ? new Set(only.split(",")) : null;
 
@@ -95,7 +132,7 @@ async function centre(page, q) {
 }
 
 async function press(page, device, p) {
-    if (device === "phone") await page.touchscreen.tap(p[0], p[1]);
+    if (TOUCH.has(device)) await page.touchscreen.tap(p[0], p[1]);
     else await page.mouse.click(p[0], p[1]);
 }
 
@@ -125,6 +162,8 @@ function analyse(frames) {
     if (!rest) return { error: "never opened" };
     out.rest = { op: rest.op, area: Math.round(rest.area), box: rest.box };
     const seen = (f) => (f.op === undefined ? 0 : (f.op * f.area) / rest.area);
+    const first = before.find((f) => f.op !== undefined);
+    if (first) out.openFirst = { onScreen: [Math.round(first.w), Math.round(first.h)], seen: Math.round(seen(first) * 10000) / 10000, box: first.box };
     // The unmount: the first frame after the close with no plate, after which none returns.
     let unmount = -1;
     for (let i = 0; i < after.length; i++) {
@@ -176,8 +215,8 @@ function analyse(frames) {
     return out;
 }
 
-async function runCell(browser, id, device, query, route, scrimAt) {
-    const ctx = await browser.newContext(device === "phone" ? PHONE : DESK);
+async function runCell(browser, id, device, query, route, scrimAt, inject) {
+    const ctx = await browser.newContext(DEVICES[device]);
     const page = await ctx.newPage();
     const res = { id: `${id}:${route}`, device, query, route };
     const errors = [];
@@ -185,6 +224,7 @@ async function runCell(browser, id, device, query, route, scrimAt) {
     try {
         await page.goto(`http://127.0.0.1:${port}/?ps=1&${query}`, { waitUntil: "load" });
         await page.waitForFunction(() => window.__psReady === true, null, { timeout: 20000 });
+        if (inject) await page.addStyleTag({ content: inject });
         await page.evaluate(() => {
             const st = document.querySelector('[data-testid="stage"]');
             window.scrollTo(0, st.getBoundingClientRect().top + window.scrollY - 150);
@@ -219,14 +259,14 @@ async function runCell(browser, id, device, query, route, scrimAt) {
 const browser = engine === "webkit" ? await webkit.launch({ headless: true }) : await chromium.launch({ headless: true });
 const results = [{ meta: { engine, browser: browser.version(), date: new Date().toISOString() } }];
 try {
-    for (const [id, device, query, routes, scrimAt] of CELLS) {
+    for (const [id, device, query, routes, scrimAt, inject] of CELLS) {
         for (const route of routes) {
             if (wanted && !wanted.has(id) && !wanted.has(`${id}:${route}`)) continue;
-            const r = await runCell(browser, id, device, query, route, scrimAt);
+            const r = await runCell(browser, id, device, query, route, scrimAt, inject);
             results.push(r);
             const lf = r.lastFrame;
             console.log(
-                `${engine} ${r.id} closed=${r.closed} ${lf ? `last seen=${lf.seen} op=${lf.op} px=${lf.onScreen} at=${lf.at}` : ""} frames=${r.exitFrames} drop=${r.maxDrop}` +
+                `${engine} ${r.id} closed=${r.closed} ${r.openFirst ? `first px=${r.openFirst.onScreen} ` : ""}${lf ? `last seen=${lf.seen} op=${lf.op} px=${lf.onScreen} at=${lf.at}` : ""} frames=${r.exitFrames} drop=${r.maxDrop}` +
                     (r.scrim ? ` scrim first=${r.scrim.first} last=${r.scrim.lastBeforeGone} cuts=${JSON.stringify(r.scrim.cuts)}` : "") +
                     (r.skipped ? ` SKIPPED ${r.skipped}` : "") +
                     (r.error ? ` ERROR ${r.error.slice(0, 160)}` : ""),

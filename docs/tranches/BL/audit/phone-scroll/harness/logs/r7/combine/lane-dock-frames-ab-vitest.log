@@ -1,0 +1,41 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/lane-dock-frames-ab
+
+(node:97625) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts (15 tests | 2 failed) 35ms
+     × ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read 4ms
+     × reads an 80 ms page's pace again over its first frames after a rest 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same cap > ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read
+AssertionError: expected 290 to be less than 260
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:273:35
+    271|         expect(doneAt, "the exit ended").not.toBeNull();
+    272|         expect(doneAt! - closeAt).toBeGreaterThanOrEqual(clock.ms);
+    273|         expect(doneAt! - closeAt).toBeLessThan(clock.ms + 80);
+       |                                   ^
+    274|     });
+    275|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same cap > reads an 80 ms page's pace again over its first frames after a rest
+AssertionError: expected 440 to be less than 420
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:328:32
+    326|         for (; frame <= 1000 + 800 && doneAt === null; frame += 80) fr…
+    327|         expect(doneAt, "the exit ended").not.toBeNull();
+    328|         expect(doneAt! - 1000).toBeLessThan(clock.ms + 3 * 80);
+       |                                ^
+    329|     });
+    330| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 77 passed (78)
+      Tests  2 failed | 549 passed | 1 expected fail | 1 skipped (553)
+   Start at  04:40:12
+   Duration  42.55s (transform 3.19s, setup 4.05s, import 18.59s, tests 28.19s, environment 19.33s)
+

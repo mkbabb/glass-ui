@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/b6-cure
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (8 tests | 1 failed) 314ms
+     × settles back to its rung where the host keeps the sheet open 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > settles back to its rung where the host keeps the sheet open
+AssertionError: expected [ { el: <div>…(1)</div>, …(7) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:349:26
+    347|         expect(asks).toHaveBeenCalledTimes(1);
+    348|         // No close runs, and the sheet stays mounted on its way back …
+    349|         expect(closes()).toHaveLength(0);
+       |                          ^
+    350|         expect(api.present.value).toBe(true);
+    351|         await new Promise((r) => setTimeout(r, 1200));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  10:58:36
+   Duration  1.90s (transform 498ms, setup 61ms, import 1.00s, tests 314ms, environment 367ms)
+

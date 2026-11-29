@@ -1,0 +1,84 @@
+start chromium 10:40:33
+build b6-cure rc=0 10:41:44
+build b6-plain rc=0 10:41:46
+build b6-r5 rc=0 10:41:48
+build b6-1112 rc=0 10:41:50
+witness-r8 held chromium plain rc=0 18s 10:42:10
+witness-r8 held chromium r5 rc=0 17s 10:42:27
+witness-r8 held chromium cure rc=0 18s 10:42:45
+witness-r8 held chromium c1112 rc=0 17s 10:43:02
+witness-r8 turn-gpu chromium plain rc=0 25s 10:43:29
+chain-r8.sh stopped by the seat at 10:43:44 during its Chromium run (which goes on to its end), to add a cell and rebuild before the WebKit run (chain2-r8.sh)
+[guarded] KILLED: caller died
+start rehold 10:44:00
+chain2-r8.sh stopped by the seat at 10:44:34 (its rehold run waiting for a slot, nothing run): the guard had ended the Chromium lanes at 10:43:45 when their caller (chain-r8.sh) stopped, after held on all four trees and turn on plain and part of r5; every Chromium lane reads again in chain3-r8.sh
+chain-r8.sh started again 10:44:41: the Chromium lanes (pages rebuilt first), the WebKit lanes, the unit suites
+start chromium 10:44:41
+(the line above: the lanes read again by chain-r8.sh itself, started again; there is no chain3-r8.sh)
+build b6-cure rc=0 10:53:30
+build b6-plain rc=0 10:53:33
+build b6-r5 rc=0 10:53:35
+build b6-1112 rc=0 10:53:37
+witness-r8 held chromium plain rc=0 21s 10:54:01
+witness-r8 held chromium r5 rc=0 21s 10:54:22
+witness-r8 held chromium cure rc=0 21s 10:54:43
+witness-r8 held chromium c1112 rc=0 21s 10:55:04
+witness-r8 turn-gpu chromium plain rc=0 23s 10:55:30
+witness-r8 turn-gpu chromium r5 rc=0 24s 10:55:54
+witness-r8 turn-gpu chromium cure rc=0 24s 10:56:18
+witness-r8 turn-gpu chromium c1112 rc=0 25s 10:56:43
+witness-r8 reaim-gpu chromium plain rc=0 15s 10:57:00
+witness-r8 reaim-gpu chromium r5 rc=0 16s 10:57:16
+witness-r8 reaim-gpu chromium cure rc=0 15s 10:57:31
+witness-r8 reaim-gpu chromium c1112 rc=0 16s 10:57:47
+witness-r8 halo-gpu chromium plain rc=0 7s 10:57:56
+witness-r8 halo-gpu chromium r5 rc=0 7s 10:58:03
+witness-r8 halo-gpu chromium cure rc=0 7s 10:58:10
+exits all chromium cure rc=0 187s 11:01:19
+witness-r7 frames-gpu chromium cure rc=0 38s 11:01:59
+witness-r7 stall-gpu chromium cure rc=0 25s 11:02:26
+exits all chromium c1112 rc=0 186s 11:05:35
+witness-r7 frames-gpu chromium c1112 rc=0 38s 11:06:15
+lanes-r8 chromium done 11:06:15
+end chromium rc=0 11:06:20
+start webkit 11:06:20
+[guarded] waiting for the 'webkit' lock
+chain-r8.sh and its WebKit run stopped by the seat at 11:06:40 while the run waited for the WebKit lock (nothing run): the Chromium re-aim reads first, then the WebKit lanes and the unit suites (chain-b-r8.sh)
+start reaim chromium 11:06:50
+witness-r8 reaim-gpu chromium plain rc=0 17s 11:09:04
+witness-r8 reaim-gpu chromium r5 rc=0 17s 11:09:21
+witness-r8 reaim-gpu chromium cure rc=0 17s 11:09:38
+witness-r8 reaim-gpu chromium c1112 rc=0 17s 11:09:55
+end reaim chromium rc=0 11:09:59
+start webkit 11:09:59
+[guarded] waiting for the 'webkit' lock
+witness-r8 held webkit plain rc=0 18s 11:30:58
+witness-r8 held webkit r5 rc=0 19s 11:31:17
+witness-r8 held webkit cure rc=0 18s 11:31:35
+witness-r8 held webkit c1112 rc=0 18s 11:31:53
+witness-r8 turn webkit plain rc=0 25s 11:32:20
+witness-r8 turn webkit r5 rc=0 25s 11:32:45
+witness-r8 turn webkit cure rc=0 25s 11:33:10
+witness-r8 turn webkit c1112 rc=0 25s 11:33:35
+witness-r8 reaim webkit plain rc=0 18s 11:33:55
+witness-r8 reaim webkit r5 rc=0 18s 11:34:13
+witness-r8 reaim webkit cure rc=0 18s 11:34:31
+witness-r8 reaim webkit c1112 rc=0 18s 11:34:50
+witness-r8 halo webkit plain rc=0 8s 11:35:00
+witness-r8 halo webkit r5 rc=0 7s 11:35:07
+witness-r8 halo webkit cure rc=0 7s 11:35:14
+exits all webkit cure rc=0 195s 11:38:31
+witness-r7 frames webkit cure rc=0 40s 11:39:13
+exits all webkit c1112 rc=0 196s 11:42:31
+witness-r7 frames webkit c1112 rc=0 41s 11:43:15
+lanes-r8 webkit done 11:43:15
+end webkit rc=0 11:43:20
+start vitest b6-cure 11:43:20
+end vitest b6-cure rc=1 11:44:58
+start vitest b6-1112 11:44:58
+end vitest b6-1112 rc=1 11:46:44
+chain-b-r8 done 11:46:44
+start reaim chromium again (cure, c1112: where the stand falls) 11:47:31
+witness-r8 reaim-gpu chromium cure rc=0 18s 11:47:51
+witness-r8 reaim-gpu chromium c1112 rc=0 17s 11:48:08
+end reaim chromium again rc=0 11:48:14

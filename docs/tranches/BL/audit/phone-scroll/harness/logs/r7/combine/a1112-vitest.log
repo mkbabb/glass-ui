@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/a1112
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts (9 tests | 1 failed) 72ms
+     × confines the library binding to ONE file 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-dismiss.test.ts > G-DLG-DISMISS · no consumer-side guards > confines the library binding to ONE file
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "src/components/dialog/DialogContent.vue",
++   "src/components/dialog/DialogContent.vue.orig",
+  ]
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts:92:25
+     90|             DISMISS_INTENTS.test(readFileSync(f, "utf8")),
+     91|         );
+     92|         expect(binders).toEqual(["src/components/dialog/DialogContent.…
+       |                         ^
+     93|     });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 45 passed (46)
+      Tests  1 failed | 278 passed (279)
+   Start at  04:39:45
+   Duration  26.38s (transform 2.73s, setup 2.53s, import 10.41s, tests 19.65s, environment 11.22s)
+

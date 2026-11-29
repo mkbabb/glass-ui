@@ -940,3 +940,685 @@ My trees are deleted, each with a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`
 `k4-plain` and `k4-cure` once read, the two patch-order copies (`k4-ab`, `k4-ba`), and this
 seat's first attempt's `c4-plain`, `c4-cure`, `c4-ab` and `c4-ba`. The build's `r6-*` and
 `p4-*` trees are still under `trees/`.
+
+## Round 5 of the cure: the critic (2026-11-29)
+
+Critic: claude-opus-5-5. I did not write the cure. I read ROOT.md's fifth-round section in
+full and its fourth round's where this round changes it; this file's earlier rounds;
+`cure.patch` (24 files) and `cure-round4.patch`; NOTE-atlas.md; the scope's O-440 section
+(MB-07's line as amended) and its O-441 section; and the harness, `exits.mjs` and
+`witness-r7.mjs` above all. I read the consumers read-only:
+
+- atlas on `u/lv-atlas` (`da0528f`, the live line) and `u/n30-atlas` (`fe02e0b`), since
+  sci-report's `origin/master` stands at 2026-09-23. FilterPanel.vue and EntityDetail.vue
+  are unchanged on `u/n30-atlas` since the record's `41ef60d`.
+- keyframes.js, value.js, fourier-analysis, daraksha and gaggle at `origin/master`.
+- Home Assistant on `hassio-config` `master` (`46672b8e9`). Its `origin/master`
+  (`a820751bb`, 2026-07-05) has no `tiles/sheet.ts`.
+
+I changed no source and staged nothing.
+
+### Verdict: holds after fixes
+
+The three cures hold on my trees, in Chromium and in WebKit (WebKit's lock read from the
+record's run), and the first two hold in Chromium on `release/11.1.2` with the patch applied:
+
+- atlas's inset drawer starts and leaves wholly past its edge on every route, at 1440 and
+  at 844x390, by mouse and by touch.
+- The detented sheet slides whole at its size. In Chromium on the GPU lane it keeps
+  sliding through a held thread, and it shows none of itself on its first frame or its last.
+- The lock pads the right side in a right-to-left page, and a centred block stays where it
+  was.
+
+Each of these bites on `release/11.1.1`. The patch applies as the record says, and the unit
+suite fails the plain tree's 40 tests and no others.
+
+Two items block, both in the new slide:
+
+1. A fling that the host refuses slides the sheet out of sight and leaves it there while
+   the dialog stays open.
+   - keyframes.js's landscape rail, flung from its rest, is gone, with no grip to bring it
+     back. On 11.1.1 it keeps a 42 px strip with its grip in reach.
+   - Home Assistant's phone sheet, pulled shut while an act is in flight, leaves the page
+     clear while an unseen scrim takes every tap.
+2. A leg that replaces a running one stands still before it moves: two frames in Chromium,
+   one in WebKit. This happens on Escape during the open and on the trigger during the
+   close.
+
+### What I ran
+
+Three trees under `trees/`, with `node_modules` linked from the main checkout:
+
+- `k5-plain`: a `git archive` of `release/11.1.1` at `82d8691c8`, less `docs/`,
+  `tests/docs/` and `tests-visual/`.
+- `k5-cure`: it with `cure.patch` (sha256 `092baa49…c538`).
+- `k5-1112`: `release/11.1.2` at `5269259a0`, the same way, with `cure.patch`.
+
+`build-k5.sh` builds the record's page into each. Beside it goes a page of mine
+(`critic-r5/`, `?k5=1`) with three host shapes the record's page lacks (item 1 and below).
+Every run went through the guard. The WebKit runs used `--exclusive webkit` and waited
+about 80 minutes for the lock. The guard refused no run. It ended the WebKit chain at its
+60-minute limit (09:46, exit 124), during `witness-r7 frames` on the cure after two of its
+four cells. I did not run it again; what it left unread is under Not run. The engines were
+Playwright's Chromium headless shell 149.0.7827.55 and its WebKit 26.5, one browser per run
+and a new context per cell. Where a lane says GPU, Chromium ran on ANGLE Metal, and every
+run recorded that renderer. My own lanes ran Chromium on its software renderer.
+
+My reads are these, with data in `harness/data/k5/` and logs in `harness/logs/k5/`:
+
+- `critic-r5.mjs`, with the lanes `zoom`, `halo`, `reverse`, `grab`, `rail`, `held`,
+  `reaim` and `turn`;
+- `combine-k5.sh`;
+- the chains `batch-k5.sh`, `chain-k5.sh`, `chain-k5c.sh` and `chain-k5w.sh`;
+- `summarize-k5.py`, which prints the tables.
+
+| What | Result |
+|---|---|
+| `patch -p1 -F0` of `cure.patch` on the 11.1.1 archive | clean, no offset |
+| the same on the 11.1.2 archive | clean; `patch` left `.orig` backups in DialogContent.vue, SelectContent.vue, SheetContent.vue and sheet/styles.css, the four files 11.1.2 changed |
+| beside the lanes' patches, unchanged since the record copied them (repin-ink `80f404b2…`, dock-frames `bcb0cd31…`, repin-leave `976db3cb…`), on 11.1.1 and on 11.1.2, each order (`combine-k5.sh`) | as the record says: repin-ink's and dock-frames' apply either way and give the same tree; repin-leave's fails 7 hunks (Popover.vue 1, PopoverContent.vue 2, SheetContent.vue 3, `detents/use.ts` 1) |
+| repin-ink's patch alone on 11.1.2 | one hunk of five fails, in `ConfiguratorLayer.vue` (note 6) |
+| the patch against round 4's | four files new, seven changed and PopoverContent.vue the same, as the record says |
+| `vue-tsc --noEmit -p tsconfig.src.json` on `k5-cure` | clean |
+| full vitest, two workers | `k5-cure`: 2451 passed, 40 failed. `k5-1112`: 2453 passed, 40 failed. The 40 are the record's plain tree's (`logs/r7/vitest-plain.fails`), test for test. |
+| added `src` lines | no internal ids; the record's round-5 section and NOTE-atlas.md pass the register lint |
+
+The record's own lanes, read again on my trees:
+
+| lane | engine | 11.1.1 | cure on 11.1.1 | cure on 11.1.2 |
+|---|---|---|---|---|
+| `exits.mjs` inset cells (4 cells, 3 routes each): first frame; last frame seen at most | chromium | 20 px; 5.25 to 7.27 % | 0 px; 0.00 % | 0 px; 0.00 % |
+| | webkit | 20 px; 6.96 to 8.17 % | 0 px; 0.00 % | not run |
+| `exits.mjs` right-det-free (3 routes) | chromium | 42 px; 4.17 % | 0 px; 0.00 % | 0 px; 0.00 % |
+| | webkit | 42 px; 4.17 % | 0 px; 0.00 % | not run |
+| `exits.mjs` det-tall (4 routes): last frame; scrim | chromium | 0.00 %; cuts | 0.00 %; no cut | 0.00 %; no cut |
+| | webkit | 0.00 %; cuts, and the scrim route did not close | 0.00 %; no cut | not run |
+| `witness-r7 frames` (4 cells, 3 runs): box on the close; first and last frame | chromium GPU | shrinks (1008 to 42, 760 and 591 to 171); side sheets 42 px and 4.17 % | holds its size; 0 px, 0 % | holds its size; 0 px, 0 % |
+| | webkit | shrinks (1008 to 42, 760 and 591 to 171); side sheets 42 px and 4.17 % | the two side cells hold 1008; 0 px, 0 %. The guard ended the run before the two bottom cells; the record's run (`data/r7/`) holds all four | not run |
+| `witness-r7 stall` (4 cells, open and close): edges in the 200 ms hold; largest move | chromium GPU | 1 or 2; 347 to 636 px in one frame | one per frame (17 to 19); at most 104 px | not run |
+| `witness-r7 rtl` (ltr and rtl, sheet and dialog): centre while open; padding | chromium | 640; none | 632.5; right 15 px in either direction | not run |
+| | webkit | not run; the record's run reads 640, none | not run; the record's run reads 632.5, right 15 px | not run |
+
+### The blocking items, each judged twice
+
+#### 1. A refused close parks the sheet out of sight while it stays open
+
+**First judgement.** On a release that resolves to 0, the engine asks the host to close
+and slides the sheet out at once, whatever the host answers (`detents/use.ts`,
+`onPointerup`: `requestClose(); leave(velocity)`). When the slide lands with the dialog still
+open, `land` parks the box past its edge under the close's finished animation (`parked`).
+The record states the park: "A close that lands while the host keeps the dialog open
+(keyframes.js's landscape rail) leaves the box past its edge until the next leg." It does
+not state what follows. A host at its resting rung writes no new rung, so no next leg comes.
+
+Two hosts reach it:
+
+- **keyframes.js** (`ControlsPaneWrapper.vue` on `origin/master`, `9ede803f`). On a short
+  landscape phone the controls sheet is a non-modal right sheet held open
+  (`:open="sheetMounted"`, line 209; `sheetMounted`, 685-687). Its ladder is 0.36, 0.46
+  and 0.6 (675-682), and its rung follows the store (`activeSnap`, 816-834). A close the
+  sheet asks for sets the store false, and the rung reads the peek again. Its comment
+  expects that "the landscape rail parks at its PEEK as before" (829). At the peek the rung
+  does not change, so glass gets no write.
+- **Home Assistant** (`frontend/src/tiles/sheet.ts` on `master`). Its phone sheet is modal
+  and detented. "While `held` (an act in flight) no way out is open ... a phone sheet pulled
+  shut while held closes once the act has landed" (lines 38-41; the handler at 472-476).
+
+`critic-r5.mjs rail` and `held` mount those two shapes (`critic-r5/Critic.vue`: the rail at
+844x390, the held sheet at 390x844 with a button on the page). Each lane drags the sheet's
+header toward its edge with a mouse, lets go, and reads 1.5 s later:
+
+| cell | engine | 11.1.1 | cure on 11.1.1 | cure on 11.1.2 |
+|---|---|---|---|---|
+| rail: the box, and px on screen | chromium | 802 to 844, **42 px**; the grip at 823 to 855 | 888 to 930, **0 px**; the close's finished slide holds `translateX(43.8px)` | not run |
+| | webkit | 802 to 844, **42 px**; a drag on the grip brings it back to 0.6 (338 to 844) | 888 to 930, **0 px**; `translateX(43.7px)` held; nothing on screen to drag | not run |
+| held: px on screen; the scrim's opacity; what a click on the page's button lands on | chromium | 0 px; **0.28**; the scrim, and the button does not act | 0 px; **0**; the scrim, and the button does not act | 0 px; 0; the scrim |
+| | webkit | 0 px; **0.28**; the scrim, and the button does not act | 0 px; **0**; the scrim, and the button does not act | not run |
+
+The sheet asked its host to close once in every cell, and the host kept it open. 11.1.2
+does not change `detents/use.ts`, and its held cell, read in Chromium, reads as the cure on
+11.1.1.
+
+On 11.1.1 the rail folds to its 42 px floor at the edge, and its grip stays in reach, so a
+drag brings it back. On the cure nothing of it is on screen while the dialog is open. The
+store is unchanged, so the only way back is a pick in keyframes.js's dock menu that opens
+the panel. The rail then grows from nothing by script (`takeOver`, then `settle`), the path
+O-441 removes from the open.
+
+On Home Assistant's shape both trees hide the sheet and keep the page blocked. 11.1.1 keeps
+its 0.28 dim. The cure fades the dim to 0 with the slide, so the page looks live while every
+tap lands on the scrim.
+
+**Second judgement.** Is this keyframes.js's to fix, by writing a rung when it keeps the
+sheet open? It could. But the decision goes wrong in the engine: it carries out a close the
+host has not made, and this round's slide makes the result invisible.
+
+Is the fling one a reader makes? `resolveRelease` puts a rung at 0 under every ladder, so a
+release whose projected rest is nearer 0 than the first rung closes. From the rail's 304 px
+that is a drag of about 150 px toward the edge.
+
+Is 11.1.1's strip itself a fault, G-2's stub? It is G-2's stub for a sheet that unmounts.
+Here the sheet stays open, and the strip is the reader's handle on it. Confirmed.
+
+The fix is at the root: the engine closes only when the host does. On a release to 0 it
+asks, and keeps the finger's speed for the close the host's answer starts (`flung`, as it
+does now). If the dialog is still open once the host's answer has rendered, the engine
+settles back to the seated rung. Home Assistant's sheet then stays until its act lands, as
+its header says, and keyframes.js's rail returns to its peek. Then:
+
+- add the two cells (a held non-modal side sheet and a held modal bottom sheet) to the
+  witnesses, both engines;
+- add a gate step: hold the phone sideways on the keyframes.js controls rail, fling it
+  toward the right edge, and it comes back to where it rested.
+
+#### 2. A leg that replaces a running one stands still before it moves
+
+**First judgement.** Every leg holds its first sample until the next frame (`travel.ts`,
+`playTravel`: `pause()`, then `play()` in a `requestAnimationFrame`), and a played animation
+starts its clock on the frame after that. The record gives the reason for an open from past
+the edge: in WebKit the clock started before the box was first painted. The same hold runs
+when a leg replaces one that is running, where the box is already painted and moving:
+
+- a turn: Escape during the open, or the trigger during the close;
+- a re-aim: a rung written during the open.
+
+`critic-r5.mjs reverse` reads the non-modal right detented sheet at 1440 by mouse, its px
+on screen on each frame:
+
+| route | engine | 11.1.1: frames around the turn (px) | cure: the same |
+|---|---|---|---|
+| Escape 160 ms into the open | chromium | 425, 515, 636, 632, 479, 381 | 478, 601, 739, **739, 739**, 662, 553 |
+| | webkit | 597, 675, 736, 788, 804, 776, 721 | 584, 656, 723, **723**, 748, 743, 697 |
+| the trigger 160 ms into the close | chromium | 733, 583, 275, 253, 386, 459 | 779, 680, **680, 680**, 585, 615, 772 |
+| | webkit | 309, 258, 206, 174, 162, 150, 140, 167 | 312, 258, 235, 229, **229**, 210, 224, 273 |
+
+In Chromium, 11.1.1 turns the box on the next frame. The cure moves it 138 px in the frame
+before the Escape, then stands two frames before it turns. On the trigger the cure stands two
+frames, goes on out 95 px, and then turns. In WebKit, 11.1.1 carries the box's speed through
+the turn. The cure stands one frame, then steps on the way it was going (25 px after the
+Escape, 19 px after the trigger) before it turns. The unit test "turns a reopen during the
+close from where the box stands" checks the first keyframe, not when the slide starts.
+
+The re-aim (`critic-r5.mjs reaim`: atlas's entity sheet, whose host lowers its rung three
+frames after the open) stands two frames at 3 px from the edge in Chromium, against 11.1.1's
+one. In WebKit both trees stand one frame there. It is hardly seen at 3 px. But a host that
+fits its rung later in the open, as Home Assistant's `fit` does on each change to the body's
+size, would meet the same stand mid-screen.
+
+**Second judgement.** Are they visible? Two frames at 60 Hz are 33 ms of a box stopped in
+flight between steps of 100 px and more. In WebKit the one frame is followed by a step the
+old way after the reader has turned the sheet. The owner's law asks every motion to carry
+its weight through a turn.
+
+Is it Chromium's software lane, where my `reverse` lane ran? No. WebKit stands too, and the
+hold is in the code: one frame for the held first sample and one for the pending play. It
+does not depend on raster.
+
+Is the held sample needed for a turn? Its reason is a box's first paint, and a turned box
+has been painted. Confirmed.
+
+The fix: hold the first sample only for a leg that starts wholly past its edge. A leg that
+replaces a running one plays at once. Then add the turn and the re-aim to the frames lane,
+in both engines.
+
+### Checked and holding
+
+- **Item 1, the inset drawer.** The `exits.mjs` rows above. My `turn` lane opens the drawer
+  at 390x844, where atlas's rule does not apply and the sheet is flush, then turns the
+  viewport to 844x390, where the rule sets it in, and closes it by Escape. On 11.1.1's last
+  frame it shows 20 px, 4.83 %, in Chromium and 32 px, 7.76 %, in WebKit. The cure shows
+  0 px in both, and 0 px on 11.1.2 in Chromium. Limit 17's turned phone is read here, and the
+  gap read at the close is what holds it.
+- **Item 2, the slide.** The frames and stall rows above.
+  - The frost sampler: my `halo` lane reads the sampler's leading edge against the plate's on
+    every frame of both legs, the right detented sheet at 1440 and the tall bottom one at
+    390. In Chromium the largest gap is 0 px on the cure, on 11.1.1 and on 11.1.2, so the pin
+    and its keyframes keep the sampler on the plate. WebKit's tall bottom sheet reads 3.5 px
+    on the cure against 0.1 on 11.1.1 (note 8).
+  - A press on the plate mid-open (`grab`, a mouse on the header 150 ms after the open)
+    stops the box where it stands, 0 px from the frame before, and holds it under the
+    pointer, in Chromium and in WebKit. 11.1.1 jumps 13 px and 23 px there. That is the press
+    half of limit 16, read in a browser.
+  - A pinch zoom: my `zoom` lane pinches to 2.48x about the foot, so the visual viewport
+    shows the lower half (offset 503). Chromium's `innerHeight` stays 844, and both
+    detented sheets leave wholly on both trees, 0 px in the visual viewport on the last
+    frame (note 1 for iOS).
+- **Item 3, the lock.** The rtl rows above. On the cure the right side is padded 15 px in
+  either direction, and the centred block stays at 632.5, where 11.1.1 moves it to 640.
+- **On 11.1.2.** With 11.1.2's modal layer order, its frost sampler's z-index and its focus
+  hand-off, the portal still renders the scrim, the plate and the sampler as siblings in that
+  order. The detented scrim does not cut, and the sampler follows the plate. So the slide
+  finds its parts there.
+- **keyframes.js's fade.** Its upright sheet arrives and leaves by its own Web Animation on
+  the plate's opacity. Glass's slide animates `transform` and cancels only its own
+  animation, so the two compose. keyframes.js sets no `transform` on its detented plate,
+  and neither do atlas and Home Assistant on theirs (Home Assistant's one `translate` is on
+  its centred dialog). value.js and daraksha mount no detented sheet (limit 15).
+- **The notes the brief named.**
+  - The rail held for the page's life: read on the site.
+  - The atlas lane's GL-11 gutter line: withdrawn in the record.
+  - The atlas lines for each DD-3 claim:
+    - `.cp-drawer__body` at 663-669 on `da0528f` and 672-678 on `41ef60d`;
+    - `overflow: visible` at 610 on `41ef60d`, from `943293d`, and at 610 on `u/s24-atlas`
+      (now `0adfdff`).
+- **MB-07.** The scope's line is amended as ruled, and the note names the two ways to a
+  dimmed strip.
+
+### Notes (not blocking)
+
+1. **The travel reads `innerWidth` and `innerHeight`** (`travel.ts`, `travelOf`;
+   `motion.ts`, `sheetEdgeGap`), while the box is laid out against the layout viewport.
+   Chromium reports the layout viewport there under a pinch zoom (read above). WebKit on
+   iOS has long reported the visible width as `innerWidth` under a pinch zoom. If it does
+   the same for `innerHeight`, a detented sheet closed on a zoomed page stops short of the
+   edge by the part that is out of view. Unread. `documentElement.clientWidth` and
+   `clientHeight` stay put under zoom, and reading them settles the question.
+2. **The path is cut at three seconds** (`MAX_STEPS`). Above a site `--motion-tempo` of
+   about 7.2, the `bloom` row first reaches its end later than that, and the last sample
+   then jumps to the end. No consumer I read sets a tempo above 1.
+3. **The ruling's "script driving the box only while a finger holds it"** is met for the
+   open and the close, the two legs the ruling names. These still resize the box from
+   script on every frame (`settle`):
+   - a release onto another rung;
+   - the grip's keys;
+   - a host's rung written after the open has landed;
+   - the way back from a parked sheet (item 1).
+
+   The record says so ("Script moves the box only under a finger and on a rung change").
+4. **A leg that cannot find its plate lands at once, and says nothing** (`slide`, `start`:
+   no parts after one more frame). No case here reached it. A warning in development would
+   make it loud.
+5. **atlas's entity sheet leaves at once, on both trees.** It mounts its SheetContent under
+   `v-if="item"`, and its close clears the selection (`EntityDetail.vue:313-323` on
+   `u/lv-atlas`), so the sheet unmounts in the frame it closes. The note's "at most 1 % of it
+   is still showing" is glass's side of that frame. atlas should hear that this sheet goes in
+   one frame until it keeps the item through `leave-finished`.
+6. **repin-ink's patch fails one hunk on 11.1.2 on its own** (`ConfiguratorLayer.vue`, a
+   file the overflow commit changed). It shares no file with this patch, but the record's
+   repin-ink row reads it on 11.1.1 only.
+7. **The note's "In my readings of 11.1.2"** rests, in the record, on 11.1.1 with the patch.
+   My reads of 11.1.2 with the patch agree, so the sentence stands. The record should name
+   the tree each table was read on.
+8. **WebKit's frost sampler leaves the plate by 3.5 px on the tall bottom sheet** (`halo`:
+   3.5 px on the open and 3.4 px on the close; 11.1.1 reads 0.1 px). My lane kept only the
+   largest gap, so I cannot say whether it is a lag in motion or an offset at rest. The
+   record gives the sampler the plate's keyframes, which predicts 0 px, as Chromium reads.
+   The right sheet at 1440 was not read in WebKit on the cure: its trigger click timed out
+   after 30 s (note 9). The frames lane should log the gap on each frame in WebKit before the
+   gate.
+9. **The cure's WebKit runs were slower in four lanes**, each run straight after 11.1.1's:
+   - `halo`: 4.5 min against 12 s;
+   - `reaim`: 15 min against 10 s;
+   - `exits.mjs`: 17.5 min against 6.3 min;
+   - `witness-r7 frames`: two cells in 13 min when the guard ended it, against four cells in
+     8.7 min.
+
+   `rail`, `held`, `reverse`, `grab` and `turn` took the same time on both trees. The frames
+   lane on the cure has one gap over 40 ms in six runs, so the page did not look starved.
+   Other runs held the machine's load at 27 to 35. I did not find the cause. A run of
+   `reaim` alone in WebKit on a quiet machine, with each step's time logged, would show
+   whether the slide costs the page's main thread.
+
+### Not run
+
+- No iPhone, no Safari, no iPad, no touch laptop, no Android and no Firefox.
+- No finger swipe in WebKit. The `rail`, `held` and `grab` lanes drag with a mouse in both
+  engines, on the pointer path the engine takes for a finger.
+- In WebKit: the `rtl` lane, the frames lane's two bottom cells on the cure, every lane on
+  11.1.2, and `zoom`. The guard ended the chain at its limit (above). The record's own WebKit
+  runs of `rtl` and of the four frames cells hold, and I read their data (`data/r7/`).
+- `rail` on 11.1.2, in either engine.
+- The stall lane on 11.1.2, and in WebKit, which has no screencast; the record's video lane.
+- The record's `probe.mjs`, `modal.mjs`, `nested.mjs` and `cuts.mjs` batteries. This round
+  changes nothing they read outside the sheet's slide and the lock's side.
+- No consumer page on the cure. keyframes.js's rail, Home Assistant's held sheet and
+  atlas's entity sheet are read through cells shaped like them.
+
+### My trees
+
+I deleted `trees/k5-comb` (167M) once the application check was read, and `trees/k5-plain`,
+`trees/k5-cure` and `trees/k5-1112` (15M each) once their readings were taken. Each has a
+line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `trees/k5-apply.log` stays with the record.
+
+## Round 6 of the cure: the critic (2026-11-29)
+
+Critic: claude-opus-5-5. I did not write the cure. The brief this seat was handed is the
+fifth round's (the fourth round's critic's three items and the orchestrator's two rulings),
+while the record has moved on to its sixth round, which keeps the fifth round's cures and
+answers the fifth round's critic. So I read the sixth round's patch against both: what the
+fifth round's brief asked, and the fifth round's critic's two items.
+
+I read ROOT.md's sixth-round section in full and its fifth round's; this file's earlier
+rounds; `cure.patch` (sha256 `468189f6…1a70`, 24 files) against `cure-round5.patch` (three
+files differ, `sheet/detents/use.ts`, `sheet/detents/travel.ts` and
+`tests/components/sheet/sheet-travel.test.ts`, as the record says); NOTE-atlas.md; the
+scope's O-440 section (MB-07's line as amended) and its O-441 section; and the harness
+(`witness-r8.mjs`, `hosts-r8/`, `exits.mjs`, `witness-r7.mjs`, `summarize-r8.py`). I read
+the consumers read-only:
+
+- atlas on its live line `u/lv-atlas` (`da0528f`) and its newest lane `u/n30-atlas`
+  (`fe02e0b`). No `origin/master` of atlas's holds these files: `~/Programming/atlas`, whose
+  worktree the live line is, stands at `e46ec71` (2026-07-16), and sci-report at `bbcbd503`
+  (2026-09-23).
+- keyframes.js at `origin/master` (`9ede803f`; it pins glass 11.1.0).
+- Home Assistant on `hassio-config` `master` (`a6981b17b`); its `origin/master`
+  (`a820751bb`, 2026-07-05) has no `tiles/sheet.ts`.
+- value.js (`ad3a4df63`), fourier-analysis (`8fa4188`), daraksha (`c2d0bb8`) and gaggle
+  (`648b2b0`) at `origin/master`. None mounts a detented sheet.
+
+I changed no source and staged nothing.
+
+### Verdict: holds after fixes
+
+What the fifth round's brief asked holds on my trees in both engines, and so do the two
+cures this round adds:
+
+- atlas's inset drawer starts and leaves wholly past its edge: on `exits.mjs`, every cell
+  and route shows 0 px on the open's first frame and 0.00 % on the last, on the cure and on
+  11.1.2 with it, in Chromium and WebKit;
+- the detented sheet slides whole at its size and shows none of itself on its first frame or
+  its last (the frames lane, Chromium on the GPU lane);
+- a sheet whose host refuses a release toward the edge comes back to its rung (keyframes.js's
+  rail and Home Assistant's held sheet, the record's `held` lane read again, cell for cell);
+- a turn mid-slide moves on the next frame with no stand (the record's `turn` lane, read
+  again).
+
+The patch applies alone to `release/11.1.1` and to `release/11.1.2` at `952126cf2`, and beside
+the other lanes' current patches as the record says.
+
+Two items block, both in the sixth round's release toward the edge and in what follows it:
+
+1. The engine reads the host's answer one render after it asks. A host that closes a
+   moment later is read as one that refuses, so its sheet turns back up against the finger
+   and then leaves. keyframes.js's upright sheet does that on every flick (the record
+   measured it and left it to the orchestrator). atlas's data viewer and glossary on a phone
+   close by going Back, which lands later still on a slow phone.
+2. A close that starts while the box grows toward a higher rung stands still for one to
+   five frames before it falls, where 11.1.1 carries the growth into the close.
+
+### What I ran
+
+Three plain trees under `trees/`, each with `node_modules` linked from the main checkout:
+
+- `k6-plain`: a `git archive` of `release/11.1.1` at `82d8691c8`, less `docs/`,
+  `tests/docs/` and `tests-visual/`;
+- `k6-cure`: the same with `cure.patch`;
+- `k6-1112`: `release/11.1.2` at `952126cf2`, the same way, with `cure.patch`.
+
+`build-k6.sh` builds into each the record's page (`?ps=1`), the build's hosts page (`?r8=1`)
+and a page of mine (`critic-r6/`, `?k6=1`) with two host shapes the record's pages lack.
+Every run went through the guard. The WebKit run used `--exclusive webkit` and waited about
+50 minutes for the lock; I added the `settle` lane to the end of its chain while it waited
+(bash reads a script as it runs it), and ran that lane in Chromium after it. No run was
+refused or stopped. The engines were Playwright's Chromium headless shell 149.0.7827.55 and
+its WebKit 26.5, one browser per run and a new context per cell. Where a lane says GPU,
+Chromium ran on ANGLE Metal, and every cell recorded `ANGLE (Apple, ANGLE Metal Renderer:
+Apple M5 Max, Unspecified Version)`. The other Chromium lanes ran on its software renderer.
+
+My reads are these, with data in `harness/data/k6/` and logs in `harness/logs/k6/`:
+
+- `critic-r6.mjs`, lanes `hist`, `histcpu`, `fling`, `settle` and `idle`;
+- the record's `witness-r8.mjs` (`held`, `turn`), `exits.mjs` and `witness-r7.mjs frames`;
+- `batch-k6.sh`, `chain-k6.sh` and `combine-k6.sh` to run them;
+- `summarize-k6.py` for my lanes' tables. The record's `summarize-r8.py`, pointed at
+  `data/k6/`, gave the exits and frames tables.
+
+| What | Result |
+|---|---|
+| `patch -p1 -F0` of `cure.patch` on the 11.1.1 archive | clean, no offset |
+| the same on the 11.1.2 archive (`git apply --check -v`) | clean; 15 hunks at an offset: DialogContent.vue 2 (1 line), SelectContent.vue 1 (19), SheetContent.vue 7 (1 to 13), `sheet/styles.css` 5 (3 to 27) |
+| beside each lane's current patch, on 11.1.1 and 11.1.2, each order (`combine-k6.sh`, `logs/k6/combine.log`) | dock-frames' applies either way and gives the same tree; repin-leave's fails seven hunks in five files in each order (DialogContent.vue 1, Popover.vue 1, PopoverContent.vue 2, SheetContent.vue 2, `detents/use.ts` 1), the hunks the record names; repin-ink's applies to 11.1.1 either way |
+| `vue-tsc --noEmit -p tsconfig.src.json` | clean on `k6-cure` and `k6-1112` |
+| `sheet-travel`, `root-scroll-lock` and `sheet-motion` unit files on `k6-cure` | 29 of 29 pass |
+| full vitest, two workers | `k6-cure`: 2454 passed, 40 failed of 2512; `k6-1112`: 2456 passed, 40 failed of 2514. The 40 are the record's plain tree's (`logs/r7/vitest-plain.fails`) and the fifth round's critic's 11.1.2 list (`logs/k5/vitest-1112.fails`), test for test |
+| the record's mutation logs (`logs/r8/mutant-use.log`, `mutant-travel.log`) | each new test fails on the fifth round's file, as the record says |
+| register lint, ROOT.md's sixth-round section and NOTE-atlas.md | clean |
+
+The lanes' patches I applied are the ones on disk at 12:01, copied with their sha256 into
+`logs/k6/`: dock-frames' `cure-11.1.2.patch` (`3536bc14…7f26`, 10:49), repin-leave's
+`cure.patch` (`10e4eaf9…3fc2`, 12:00) and `cure-release-11.1.2.patch` (`a63c69ce…c710`,
+11:50), and repin-ink's (`80f404b2…ba77`). The record names the copies it took at 10:20
+(`3d738bf8…`, `9c318fa1…`, `47fb857e…`). Dock-frames' and repin-leave's have changed
+since, and the results are the same with the current ones. With dock-frames' patch beside
+this one, `exitClock.ts` holds both dock-frames' "one 30 Hz frame" (its lines 9 and 13) and
+this patch's "at most one 60 Hz frame per frame" (line 71), as the record says it would.
+
+The record's own lanes, read again on my trees:
+
+| lane | engine | 11.1.1 | cure on 11.1.1 | cure on 11.1.2 |
+|---|---|---|---|---|
+| `exits.mjs` (18 cells): open's first frame; last frame seen at most; scrim | chromium | the record's `data/r7/` (not run again) | 0 px; 0.00 %; no cut, every cell and route | the same |
+| | webkit | the record's `data/r7/` | 0 px; 0.00 %; no cut | the same |
+| `witness-r7 frames` (4 cells, 3 runs) | chromium GPU | side sheets 42 px first and last (4.17 %); the box shrinks on the close (1008 to 42, 760 and 591 to 171) | holds its size; 0 px first and last | not run |
+| `witness-r8 held`: px 1.5 s after (rest) | chromium | rail-peek 42 (304), held 0 (422) | rail 304, held 422, its scrim 0.5 | the same |
+| | webkit | rail-peek 42, held 0 | rail 304, held 422 | the same |
+| `witness-r8 held`, kf-upright: frames rising with a tenth shown; gone after | chromium | 0; 549 ms | 19; 624 ms | 21; 629 ms |
+| | webkit | 0; 559 ms | 10; 640 ms | 10; 635 ms |
+| `witness-r8 turn` (3 cells, 3 runs): frames standing after the turn | chromium GPU | 0 | 0 | 0 |
+| | webkit | 0 | 0 | 0 |
+
+### The blocking items, each judged twice
+
+#### 1. A host that closes a moment after its render sees its sheet turn back up first
+
+**First judgement.** On a release that resolves to 0 the engine asks the host to close,
+waits one `nextTick`, and if the dialog is still open seats the rung spring at the finger's
+speed and settles to the seated rung (`detents/use.ts`, `onPointerup`, lines 427-443 of the
+cured file). A close that lands after that tick finds the box on its way back up. `leave()`
+then slides it out at the size it has grown to, starting with the spring's upward speed
+(`rate = flung ?? spring?.velocity`, with `flung` already cleared), so the box climbs before
+it falls.
+
+Two consumers close after their render:
+
+- **keyframes.js's upright phone sheet** (`ControlsPaneWrapper.vue` on `origin/master`,
+  212-219, 685-687, 720-812). Asked to close, it keeps the dialog open while it fades the
+  plate for 180 ms, then closes a frame later. The record's `kf-upright` cell reads it, and
+  I read it again: 19 to 21 frames rising with more than a tenth of the plate shown in
+  Chromium, 10 in WebKit, on the cure and on 11.1.2 with it; none on 11.1.1. That is every
+  flick of the controls sheet on an upright phone.
+- **atlas's data viewer and glossary on a phone** (`DataDialog.vue:134-162` and
+  `GlossaryDialog.vue:108-135` on `u/lv-atlas`, the same on `u/n30-atlas`). Each is a modal
+  bottom sheet with detents `[1]` whose open state follows the URL. Its close goes Back
+  (`useViewParams.ts`, `popParam`: `window.history.back()` when the reader opened it), so
+  `open` turns false at the `popstate`, a later task.
+
+`critic-r6.mjs hist` mounts atlas's shape (`critic-r6/Critic.vue`, `c=hist`): the sheet
+pushes a history entry, and its close goes Back. The same host answering by a timer gives
+the delay by hand. The header is dragged 420 px down in six 16 ms steps at 390x844 and let
+go; every frame is read. "Climb" is how far the plate rises above its lowest point after the
+release before it goes:
+
+| cell | engine | tree | host's delay ms (runs) | frames rising (runs) | climb px (runs) |
+|---|---|---|---|---|---|
+| Back, a finger | chromium | plain | 1, 0.9 | 0, 0 | 0, 0 |
+| Back, a finger | chromium | cure | 1.2, 5.4 | 0, 1 | 0, 4 |
+| a 30 ms answer, a finger | chromium | plain | 31.4, 31.3 | 0, 0 | 0, 0 |
+| a 30 ms answer, a finger | chromium | cure | 31.3, 32.2 | 3, 3 | 56, 59 |
+| a 50 ms answer, a mouse | chromium | plain | 50.8, 51.2 | 0, 0 | 0, 0 |
+| a 50 ms answer, a mouse | chromium | cure | 51.2, 50.6 | 6, 6 | 127, 123 |
+| a 50 ms answer, a mouse | chromium | c1112 | 52.5, 50.8 | 4, 6 | 143, 122 |
+| Back, a mouse | webkit | plain | 9, 5 | 0, 0 | 0, 0 |
+| Back, a mouse | webkit | cure | 4, 4 | 0, 0 | 0, 0 |
+| a 30 ms answer, a mouse | webkit | cure | 34, 30 | 2, 1 | 58, 29 |
+| a 50 ms answer, a mouse | webkit | plain | 53, 54 | 0, 0 | 0, 0 |
+| a 50 ms answer, a mouse | webkit | cure | 53, 51 | 3, 2 | 129, 74 |
+| a 50 ms answer, a mouse | webkit | c1112 | 51, 50 | 2, 2 | 88, 58 |
+
+The full table, with answers at 0 and 16 ms, on the next frame, and the non-modal arm, is
+`summarize-k6.py hist`. A 16 ms answer climbs 0 to 22 px on the cure and on 11.1.2 with
+it; an answer on the next frame does not climb.
+
+On this desktop, Back lands within 1 to 9 ms, which is mostly inside the window the engine
+waits through. On a phone it lands later. `histcpu` runs atlas's Back-routed cell with
+Chromium's CPU slowed four times (atlas's films' rate), eight runs by a finger and eight by a
+mouse:
+
+| tree | input | Back's delay ms (8 runs) | climb px (8 runs) |
+|---|---|---|---|
+| plain | finger | 35.9, 3.7, 4.3, 3.7, 29.1, 56.6, 13.6, 2.6 | 0, 0, 0, 0, 0, 0, 0, 0 |
+| plain | mouse | 15.6, 26, 17, 35.1, 36.7, 21.4, 22.6, 31.2 | 0, 0, 0, 0, 0, 0, 0, 0 |
+| cure | finger | 3.9, 37.2, 57.2, 5.4, 5.5, 5.3, 79.5, 5 | 0, 56, 158, 0, 0, 0, 211, 0 |
+| cure | mouse | 50.6, 56.3, 26.3, 24.5, 37.1, 11.3, 10.2, 25.2 | 95, 122, 1, 0, 91, 0, 0, 3 |
+
+In six of sixteen runs the plate the reader flicked down climbs 56 to 211 px first. In the
+worst, a finger lets go at 424 px moving down, and the frames read `424 424 429 487 508 567
+602 635 629 592 510 431`, then out. On 11.1.1, with the same delays, it goes straight down
+every time (`424 424 424 424 395 355 341 298 …` for a 56.6 ms Back).
+
+**Second judgement.** Is this the record's limit 19, already stated? In part. Limit 19 says
+"a host that answers later than its own render (an await before it closes) has its sheet
+settle back first and leave from its rung when it closes". It names no consumer, and the box
+does not reach its rung: it turns partway, against the finger, and leaves from there.
+keyframes.js's case is in the record, routed to the orchestrator, with keyframes.js's change
+as the cure. atlas's case is not, and atlas cannot answer inside the render: Back is
+asynchronous in every engine, and every site that closes an overlay through its history
+(atlas's two sheets, a router's back) has the same shape.
+
+Is 11.1.1 better here? Yes. It reads no rise at any delay in either engine, since its
+release ran the scalar on toward the edge whatever the host said.
+
+Is the cell faithful? The history push and the Back are atlas's own (`popParam`), and the
+timer cells only set the delay. atlas's two sheets also unmount their content in the render
+that closes them (`v-if="entry"` and `v-if="open"`). So on a phone today they vanish at the
+`popstate` from wherever they stand, on 11.1.1 and on the cure alike, and on the cure after
+they have started back up. The note names the entity sheet alone as one that goes in a
+frame. Confirmed.
+
+The fix: the engine must stop reading a refusal from the host's state after one render.
+There are two ways at the root, and the orchestrator chooses.
+
+- The release toward the edge leaves at the finger's speed, as the fifth round's did. If
+  the dialog is still open when the slide lands, the sheet comes back from its edge to its
+  seated rung instead of parking. A host that closes while the slide runs (Back, a timer,
+  keyframes.js's fade) gives one motion out. A host that never closes gives a sheet that goes
+  and comes back.
+- Or a declared refusal: SheetContent takes the `dismiss` rung DialogContent has. A `locked`
+  sheet resists a pull past its first rung and asks nothing, as UIKit's
+  `isModalInPresentation` does. Home Assistant passes `locked` while an act is in flight, as
+  it already does on its centred dialog, and keyframes.js's rail locks its peek. Every other
+  release toward the edge leaves. This adds a prop to SheetContent in a patch release.
+
+Either way, add to the held lane a Back-routed host and a host that answers at 30 and 50 ms,
+in both engines and at 4x CPU in Chromium, red on this patch and green on the cure. Restate
+limit 19. Tell atlas that its viewer and glossary go in one frame for the reason its entity
+sheet does, with the same ask.
+
+#### 2. A close that starts while the box grows toward a higher rung stands still first
+
+**First judgement.** When no slide runs, `leave()` slides the box out at the size it has
+(`at = t.value`) from `q = 1`, at the rung spring's speed. If the box is growing, that speed
+points toward open. The sampled path is held inside [0, 1] ("the box never rises past its
+rest"), so every sample the spring spends above 1 is held at 1, and the box stands at its
+size until the spring turns. 11.1.1's scalar close carries the growth on and then turns.
+
+`critic-r6.mjs settle` uses the hosts page's entity-sheet cell with no write of its own: a
+non-modal bottom sheet at `[0.5, 1]` resting at 0.5. The grip's ArrowUp, or a flick up on
+the header, sends it toward 1, and Escape follows. Frames standing before the first fall,
+two runs per cell:
+
+| cell | engine | plain | cure | c1112 | the cure's frames around the Escape (run 1) |
+|---|---|---|---|---|---|
+| ArrowUp, Escape 60 ms later | chromium, a finger | 0, 0 | **2, 2** | **1, 2** | 484 511 559 612 \| 638 638 638 580 514 |
+| ArrowUp, Escape 120 ms later | chromium | 0, 0 | 0, 0 | 0, 0 | |
+| a flick up, Escape 40 or 100 ms later | chromium | 0, 0 | 0, 0 | 0, 0 | |
+| ArrowUp, Escape 60 ms later | webkit, a mouse | 0, 0 | **1, 1** | **1, 1** | 422 443 485 533 \| 578 578 568 526 |
+| ArrowUp, Escape 120 ms later | webkit | 1, 0 | 0, 0 | 0, 0 | |
+| a flick up, Escape 40 or 100 ms later | webkit | 0, 0 | 0, 0 | 0, 0 | |
+
+Item 1's late answers meet the same hold, and longer, since the box is then rising fast. In
+`hist`, Chromium's frames read `424 409 431 453 479 479 479 479 479 479 476 458 …` for a
+30 ms answer (five frames held), and WebKit's read `424 400 428 471 529 529 529 506 …` for a
+50 ms one (two). 11.1.1 holds none in either lane.
+
+**Second judgement.** Is it the apex of a turn, which the record's stall rule does not
+count? A turn has one frame at its top at most, and 11.1.1 shows exactly that: no hold in
+Chromium, and one equal frame in one WebKit run. The cure holds two frames in Chromium in
+every run of that cell, and up to five in item 1's case. This is the class the fifth round's
+critic's item 2 found and this round cures for a slide replaced by a slide. A rung change
+replaced by a close is left. It is narrower than item 1: it needs a close within about
+100 ms of a rung change upward (a flick up and a tap on the strip, the grip's key and
+Escape, or item 1's late answers). Confirmed.
+
+The fix: a close from a box that the rung spring is growing carries the growth. Seat the
+slide at the size the spring's path reaches at its turn, and start the path below rest at
+`t / apex`, so the rest of the growth plays as the slide's rise, on the compositor, and the
+turn follows. The box shows the same part of itself on the frame the slide starts. Then add
+this cell to the turn lane, in both engines.
+
+### Checked and holding
+
+- **A close from rest on a page that has stood still** (`idle`, three runs per tree). At the
+  Escape the timeline reads 5 to 19 ms behind the page's clock in Chromium and 3 to 5 ms in
+  WebKit, so it is the last frame's time, not a stale one. The close's animation starts
+  there with its current time 0. Its first painted frame shows 0 to 23 px of travel in
+  Chromium and 4 to 5 px in WebKit, as on 11.1.1. So setting the start time to the
+  timeline's time starts no close part-way through its path.
+- **The refused close, in both engines** (`held`, above): the rail returns to its peek with
+  its grip in reach, and Home Assistant's held sheet to its rung with its scrim at 0.5,
+  taking the page's click, as the record says. keyframes.js's `kf-upright-now` cell (a host
+  that closes at once) leaves in 68 to 101 ms with no rise.
+- **G-2 and the inset drawer** (`exits.mjs`): on the cure and on 11.1.2 with it, in both
+  engines, every cell and route shows 0 px on the open's first frame, 0.00 % on the last
+  frame and no scrim cut. Chromium's software lane still shows the side detented sheets
+  falling 0.35 to 0.43 of the plate between two frames; the frames lane on the GPU lane shows
+  none over 0.10.
+- **What atlas's other sheets do on a release toward the edge.** The filter drawer
+  (`FilterPanel.vue:112-117`, its sync watch at 93-110) and the entity sheet
+  (`EntityDetail.vue:313-323`) close inside the request, so the sixth round's rule leaves
+  them as the fifth round's did. Home Assistant's sheet closes inside the request unless
+  `held` (`tiles/sheet.ts:472-476`). Its write-back of the rung is the rung it holds, which
+  `watch(detentModel)` does not emit, so its "moved" flag stays as it was.
+
+### Notes (not blocking)
+
+1. **A hard fling on a refused sheet leaves the screen for a moment.** In `fling` (the rail
+   flung 300 px in two steps, the held sheet 380 px), the rung spring carries the box past
+   0: `--detent-t` reaches -0.017 to -0.083, and the box shows 0 px for 2 to 5 frames in
+   both engines before it comes back. 11.1.1 kept the rail at its 42 px floor. iOS never
+   takes a refused sheet off screen. Item 1's first fix makes this moot. With the second,
+   hold the return at 0.
+2. **The record's offsets on 11.1.2.** SheetContent.vue's hunks move 1 to 13 lines (the
+   record says 1 to 7), and `sheet/styles.css`'s 3 to 27 (it says 3 to 20).
+3. **The lanes' patch hashes** in "Applying it" are the 10:20 copies. Both dock-frames' and
+   repin-leave's patches have changed since (above), and the record's results hold with the
+   current ones. Name the copies read.
+4. **NOTE-atlas.md's release paragraph** ("if you keep it open, it settles back to its height
+   from where the finger let go") is right for a refusing host. Once item 1 is ruled, it
+   should say what a Back-routed close gives. Its list of sheets that go in one frame wants
+   the viewer and the glossary (item 1).
+5. **The hosts page's `kf-upright` setter** never writes keyframes.js's fact back to true,
+   where keyframes.js's own does (`emit("setControlsPanelOpen", !closes)`). The settle-back
+   writes the rung the model already holds, which emits nothing, so the cell's reading
+   stands. A refused release that settled to another rung than the model's would reopen
+   keyframes.js's controls, and the cell could not show it.
+
+### Not run
+
+- No iPhone, no Safari, no iPad, no touch laptop, no Android and no Firefox. Back's delay on
+  a phone is read only through Chromium's 4x CPU.
+- No finger in WebKit; `hist`, `settle` and `fling` used a mouse there.
+- `exits.mjs` on 11.1.1 (the record's `data/r7/` holds it; its plain tree's `src` and `tests`
+  are this one's), the frames lane in WebKit and on 11.1.2, and the stall, halo and re-aim
+  lanes.
+- The record's `probe.mjs`, `modal.mjs`, `nested.mjs` and `cuts.mjs` batteries. This round
+  changes nothing they read.
+- Any tree with repin-leave's patch beside this one: seven hunks fail in each order.
+- No consumer page on the cure. atlas's viewer, keyframes.js's sheets and Home Assistant's
+  held sheet were read through cells shaped like them.
+
+### My trees
+
+None is deleted. Claude Code's permission check refused each removal I asked for (`rm -rf`
+of `trees/k6-comb`, of its `dfcheck` folder, and of `trees/k6-plain`), and I did not try
+another way. They should be deleted, each with a line in
+`~/.dev-logs/disk-reclaim/DELETED.tsv`:
+
+- `trees/k6-comb`, 7.1 GB. Its `dfcheck/` (6.8 GB) is a whole archive of `release/11.1.1`
+  with its `docs/`, made by mistake while I found why dock-frames' patch would not apply to an
+  archive of `src` and `tests` alone (it also patches `scripts/` and `tests-visual/`). Its
+  `r2/` (165 MB) holds the twenty application-check archives, read into
+  `logs/k6/combine.log`, and the rest is the first pass's `src`-and-`tests` archives.
+- `trees/k6-plain`, `trees/k6-cure` and `trees/k6-1112`, 15 MB each, every reading taken.
+
+`trees/k6-apply.log` stays with the record.

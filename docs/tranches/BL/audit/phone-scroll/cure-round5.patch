@@ -1,0 +1,2075 @@
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -15,6 +15,7 @@
+ } from "./leave-finished";
+ export { returnFocusQuietly } from "./focus-return";
+ export { isTeleportedTarget } from "./isTeleportedTarget";
++export { answerTap, outsideAttrs, useOverlayOutside } from "./outside";
+ export {
+     useDockParticipation,
+     useHoldToken,
+--- a/src/components/_shared/overlay/outside.ts
++++ b/src/components/_shared/overlay/outside.ts
+@@ -0,0 +1,126 @@
++import { computed, shallowRef, watch, type ComputedRef, type ShallowRef } from "vue";
++import type { DockPortalAttrs } from "./participation";
++import { useRootScrollLock } from "./root-scroll-lock";
++import { useSheetWidth } from "./sheet-width";
++
++/**
++ * THE TOUCH OUTSIDE. On touch a gesture begun on an open glass surface never moves the
++ * page behind it, at any width: a phone held upright or sideways, and a tablet.
++ *
++ * The input decides, not the width. A surface that opens while the primary pointer is
++ * coarse, or that a touch opened, takes the touch outside until it closes; a surface a
++ * mouse opened on a fine pointer leaves the page as it was, however narrow the window.
++ * The input is read once, as the surface opens.
++ *
++ * A modal Dialog or Sheet has its touch outside already: its scrim holds the page
++ * through the root lock and takes the tap. Every other surface takes the root lock
++ * here while it is open on touch, unless it is modal, since reka's modal menu and
++ * popover hold the page themselves. `overscroll-behavior: contain` on the plate cannot
++ * hold the page: WebKit applies it only to a box whose content overflows
++ * (webkit.org/b/243452), so a list that fits, and any part of a plate outside its list,
++ * hands a swipe to the page. WebKit has no hold scoped to the plate in CSS, so the lock
++ * holds a swipe begun beside the surface as well. iOS turns the page's pan back on while
++ * the keyboard is up, so a swipe then can still move the page.
++ *
++ * A Select, a menu and a click Popover, modal or not, also lay a clear layer under the
++ * plate (`outsideAttrs`), as an iPhone's menu and popover take the touch beside them:
++ * the tap that closes the surface lands on the layer and presses nothing under it. A
++ * modal menu or popover turns `body`'s pointer events off, and in WebKit a tap on a
++ * spot with no pointer events sends no click; the layer answers it. The layer stands at
++ * `--z-popover`, as the plate does, and a modal Dialog or Sheet stands above that rung:
++ * beside a menu or a popover opened in one, the tap lands on the modal plate and
++ * presses what is under it there. A `modal={false}` Sheet or Dialog lays no layer: the
++ * page beside it stays live to a tap, as beside an iPhone's nonmodal sheet, so a site can
++ * keep the sheet open while the reader works the page. A sheet whose tap beside should
++ * only close it is a modal one, whose scrim takes that tap.
++ *
++ * The hold ends at the logical close, so the page is live while the surface leaves. The
++ * hover arm of a Popover is a hint a fine pointer opened and has no root here: it holds
++ * nothing.
++ */
++const COARSE_QUERY = "(pointer: coarse)";
++
++let lastPointerType = "";
++let noting = false;
++
++function notePointer(event: PointerEvent): void {
++    lastPointerType = event.pointerType;
++}
++
++/** One passive listener for the document, laid by the first surface set up. */
++function notePointers(): void {
++    if (noting || typeof document === "undefined") return;
++    document.addEventListener("pointerdown", notePointer, { capture: true, passive: true });
++    noting = true;
++}
++
++/** Whether the reader is on touch: the primary pointer is coarse, or the last press
++ *  was a touch. */
++function onTouch(): boolean {
++    if (lastPointerType === "touch") return true;
++    return (
++        typeof window !== "undefined" &&
++        typeof window.matchMedia === "function" &&
++        window.matchMedia(COARSE_QUERY).matches
++    );
++}
++
++export function useOverlayOutside(
++    open: () => boolean,
++    modal: () => boolean = () => false,
++): {
++    sheet: Readonly<ShallowRef<boolean>>;
++    layer: ComputedRef<boolean>;
++    held: ComputedRef<boolean>;
++} {
++    notePointers();
++    const sheet = useSheetWidth(open);
++    const touch = shallowRef(false);
++    watch(
++        open,
++        (isOpen) => {
++            if (isOpen) touch.value = onTouch();
++        },
++        { immediate: true, flush: "sync" },
++    );
++    const layer = computed(() => open() && touch.value);
++    const held = computed(() => layer.value && !modal());
++    useRootScrollLock(() => held.value);
++    return { sheet, layer, held };
++}
++
++/**
++ * The outside listens for click. On a touch, reka's outside press waits for the click
++ * that ends the tap (`DismissableLayer`), and WebKit sends that click only to an element
++ * that answers one. Apple's Safari Web Content Guide, Handling Events: "If the user taps
++ * a nonclickable element, no events are generated." With this listener the tap's click
++ * reaches the document, and reka closes the surface on it.
++ */
++export function answerTap(): void {}
++
++/**
++ * The clear layer, stacked at `zIndex` and authored before its plate in the same portal.
++ * Its box is inline, so it covers the viewport whatever stylesheet the page loads.
++ *
++ * It carries reka's layer marker, `data-dismissable-layer`. reka counts a press as
++ * inside a surface when the pressed element sits in that surface's layer or in a layer
++ * that comes after it in the document. The surface this layer belongs to comes after it,
++ * so a press on the layer is outside and closes it. A surface it was opened from comes
++ * before it, so the same press is inside that one, which stays open.
++ *
++ * A surface a dock opened passes its portal stamp (`useDockParticipation`): a pointer
++ * that moves onto the layer, or a tap on it, has not left the dock.
++ */
++export function outsideAttrs(
++    zIndex: string,
++    portal: DockPortalAttrs = {},
++): Record<string, unknown> {
++    return {
++        ...portal,
++        "data-slot": "overlay-outside",
++        "data-dismissable-layer": "",
++        "aria-hidden": "true",
++        style: { position: "fixed", inset: "0", zIndex, pointerEvents: "auto" },
++        onClick: answerTap,
++    };
++}
+--- a/src/components/_shared/overlay/root-scroll-lock.ts
++++ b/src/components/_shared/overlay/root-scroll-lock.ts
+@@ -9,19 +9,39 @@
+  * stays the page's one scroller with its scroll position kept, and the root's
+  * `scrollbar-gutter: stable` keeps the layout from shifting when the bar hides.
+  *
++ * The gutter does not always hold. Where the system draws overlay bars and the page
++ * styles its root's bar with `::-webkit-scrollbar`, the bar takes room, but Chromium and
++ * WebKit keep only the system bar's width (none) as the gutter once the root is hidden:
++ * the root widens by the bar and centred content moves by half of it. So the lock measures
++ * the root's box as it takes hold and pads the side whose edge moved by as much as it
++ * moved, and nothing in the page's flow moves (a fixed box set against that side still
++ * moves by the bar). The side is read, not derived from the writing direction: Chromium
++ * and WebKit keep the root's bar on the right in a right-to-left page too, where the
++ * inline end is the left. Where the gutter holds no edge moves and nothing is padded.
++ *
+  * Every glass surface that holds the page still (a modal scrim, ExpandableContainer)
+  * takes this one counted lock, so surfaces that close out of order can never restore
+  * each other's stale value (U-F04): the first acquire saves the root's inline value and
+- * the last release puts it back. */
++ * the last release puts it back. A non-modal overlay open on touch takes it too,
++ * through `useOverlayOutside`. */
+ let depth = 0;
+ let rootOverflowBefore: string | null = null;
++let rootPaddingBefore: { left: string; right: string } | null = null;
+ 
+ export function acquireRootScrollLock(): boolean {
+     if (typeof document === "undefined") return false;
+     const root = document.documentElement;
+     if (depth === 0) {
+         rootOverflowBefore = root.style.overflow;
++        rootPaddingBefore = { left: root.style.paddingLeft, right: root.style.paddingRight };
++        const before = root.getBoundingClientRect();
+         root.style.overflow = "hidden";
++        const after = root.getBoundingClientRect();
++        const padded = getComputedStyle(root);
++        const gainedRight = after.right - before.right;
++        const gainedLeft = before.left - after.left;
++        if (gainedRight > 0.5) root.style.paddingRight = `calc(${padded.paddingRight} + ${gainedRight}px)`;
++        if (gainedLeft > 0.5) root.style.paddingLeft = `calc(${padded.paddingLeft} + ${gainedLeft}px)`;
+     }
+     depth += 1;
+     return true;
+@@ -31,8 +51,12 @@
+     if (typeof document === "undefined" || depth === 0) return;
+     depth -= 1;
+     if (depth === 0) {
+-        document.documentElement.style.overflow = rootOverflowBefore ?? "";
++        const root = document.documentElement;
++        root.style.overflow = rootOverflowBefore ?? "";
++        root.style.paddingLeft = rootPaddingBefore?.left ?? "";
++        root.style.paddingRight = rootPaddingBefore?.right ?? "";
+         rootOverflowBefore = null;
++        rootPaddingBefore = null;
+     }
+ }
+ 
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -20,6 +20,7 @@
+     useExitPress,
+     useLeaveFinished,
+     useModalShortcutBarrier,
++    useOverlayOutside,
+ } from "../_shared/overlay";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ 
+@@ -81,6 +82,13 @@
+ // page behind inert; a `modal={false}` dialog leaves the page operable and its
+ // keyboard with it. Raised here, in setup, ahead of anything the slot registers.
+ useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
++// A modal plate holds the page through its scrim. On touch a `modal={false}` one holds
++// the page's scroll too, and the page beside it stays live to a tap
++// (`useOverlayOutside`).
++useOverlayOutside(
++    () => dialogRoot.open.value,
++    () => dialogRoot.modal.value,
++);
+ 
+ // ONE mount spring, ONE curve. MOTION-CANON gives the MODAL a single row, so the curve
+ // is named here once and the consumer chooses nothing — and the knob that used to offer
+--- a/src/components/dialog/ModalScrim.vue
++++ b/src/components/dialog/ModalScrim.vue
+@@ -1,10 +1,10 @@
+ <script setup lang="ts">
+ import { injectDialogRootContext } from "reka-ui";
+-import { useRootScrollLock } from "../_shared/overlay";
++import { answerTap, useRootScrollLock } from "../_shared/overlay";
+ 
+ /**
+  * The scrim element under `ModalOverlay`'s presence. It is reka's `DialogOverlayImpl`
+- * less one line: reka's overlay takes `useBodyScrollLock`, which writes
++ * without its body lock: reka's overlay takes `useBodyScrollLock`, which writes
+  * `overflow: hidden` (and a padding compensation) onto `body`. Under a consumer root
+  * whose overflow is not `visible`, that turns `body` into the page's scroller while a
+  * modal is open, so sticky elements drop out of place and the page can jump when it
+@@ -13,6 +13,13 @@
+  * long as reka's lock held it: while the scrim is present. It takes presses only while
+  * the dialog is open: through the exit a press reaches the page, or the trigger that
+  * reopens the dialog.
++ *
++ * A tap on it closes the dialog in WebKit too. reka closes on the click that ends a
++ * touch (a mouse or a pen closes it on its `pointerdown`). reka's overlay prevents every
++ * `pointerdown`, and Playwright WebKit sends no click for a tap whose `pointerdown` was
++ * prevented. This scrim prevents its `mousedown` instead, which keeps focus where it was
++ * (a field in the dialog keeps it) and leaves the tap's click, and it listens for that
++ * click (`answerTap`).
+  */
+ const props = defineProps<{ present: boolean }>();
+ 
+@@ -22,9 +29,11 @@
+ 
+ <template>
+     <div
++        data-slot="modal-scrim"
+         :data-state="root.open.value ? 'open' : 'closed'"
+         :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
+-        @pointerdown.left.self.prevent
++        @mousedown.left.self.prevent
++        @click="answerTap"
+     >
+         <slot />
+     </div>
+--- a/src/components/menu/ContextMenu.vue
++++ b/src/components/menu/ContextMenu.vue
+@@ -4,8 +4,10 @@
+ export interface ContextMenuProps {
+     /** Logical reading direction for roving focus and submenu keys. */
+     dir?: Direction;
+-    /** Whether opening the menu makes outside content inert (and locks page scroll).
+-     *  Default `false`. */
++    /** Whether opening the menu makes outside content inert (and locks page scroll
++     *  through reka's lock). Default `false`: with a mouse the page stays operable and
++     *  scrolls; on touch the open menu holds the page still. Either way, on touch a tap
++     *  beside the menu closes it without pressing the page. */
+     modal?: boolean;
+ }
+ 
+--- a/src/components/menu/DropdownMenu.vue
++++ b/src/components/menu/DropdownMenu.vue
+@@ -4,8 +4,10 @@
+ export interface DropdownMenuProps {
+     /** Logical reading direction for roving focus and submenu keys. */
+     dir?: Direction;
+-    /** Whether opening the menu makes outside content inert (and locks page scroll).
+-     *  Default `false`. */
++    /** Whether opening the menu makes outside content inert (and locks page scroll
++     *  through reka's lock). Default `false`: with a mouse the page stays operable and
++     *  scrolls; on touch the open menu holds the page still. Either way, on touch a tap
++     *  beside the menu closes it without pressing the page. */
+     modal?: boolean;
+     /** Controlled open state. */
+     open?: boolean;
+@@ -31,7 +33,8 @@
+        writes `overflow: hidden` onto `body`; under a root whose overflow is not
+        `visible` that makes `body` the scroll container, every sticky ancestor drops
+        to its in-flow position and the menu follows its trigger off screen. An action
+-       menu needs neither the lock nor the inert page. Pass `modal` for a menu that
++       menu needs neither that lock nor the inert page; on touch it holds the page
++       through the root lock instead (`useOverlayOutside`). Pass `modal` for a menu that
+        must make the page inert. */
+     modal: false,
+     open: undefined,
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -5,11 +5,12 @@
+     PointerDownOutsideEvent,
+ } from "../_shared/interaction";
+ import {
++    outsideAttrs,
+     overlayContentAttrs,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+-    useSheetWidth,
++    useOverlayOutside,
+     type FloatingPlacementProps,
+ } from "../_shared/overlay";
+ import { useMenuFamily } from "./context";
+@@ -65,7 +66,7 @@
+ );
+ /* The root overhead publishes `open` and `modal`; the family reads its own reka root
+    context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
+-   leaves the page operable and keeps its accelerators. */
++   leaves the page's keyboard live and keeps its accelerators. */
+ const menuRoot = family.injectRoot();
+ useModalShortcutBarrier(
+     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
+@@ -82,8 +83,13 @@
+    page it sits over, as the Select's sheet form does, so it wears the firm plate. The
+    register decides from two facts it already holds (the dock stamp and the viewport);
+    the content carries no material prop (BK #66). An anchored menu outside a dock, or
+-   any menu above 30rem, keeps the floating plate. */
+-const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
++   any menu above 30rem, keeps the floating plate. On touch, at any width, every open
++   menu, a context menu included, takes the touch beside it and holds the page
++   (`useOverlayOutside`); a modal menu holds it through reka's own lock. */
++const { sheet: sheetWidth, layer: outsideLayer } = useOverlayOutside(
++    () => menuRoot?.open.value ?? false,
++    () => menuRoot?.modal.value ?? false,
++);
+ const firm = computed(
+     () => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value,
+ );
+@@ -109,6 +115,7 @@
+ 
+ <template>
+     <component :is="PortalComp">
++        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+         <component
+             :is="ContentComp"
+             v-bind="{
+--- a/src/components/popover/Popover.vue
++++ b/src/components/popover/Popover.vue
+@@ -27,11 +27,13 @@
+      * THE A11Y AXIS — one fact, and the consequences that actually derive from
+      * it.
+      *
+-     * `false` (default): non-modal. Focus is never trapped and the page behind
+-     * stays operable. `true`: reka's modal discipline — focus trapped, outside
+-     * pointers disabled, the page behind inert — and the content stamps
+-     * `aria-modal` exactly then, because that is the one attribute this axis can
+-     * enforce.
++     * `false` (default): non-modal. Focus is never trapped and, with a mouse, the
++     * page behind stays operable. On touch an open click popover holds the page still
++     * (`useOverlayOutside`). `true`: reka's modal discipline — focus trapped, outside
++     * pointers disabled, the page behind inert — and the content stamps `aria-modal`
++     * exactly then, because that is the one attribute this axis can enforce. Either
++     * way, on touch a tap beside the popover closes it without pressing the page, as
++     * beside an iPhone's popover.
+      *
+      * THE ROLE IS NOT ON THIS AXIS. The click arm keeps reka's `role="dialog"`
+      * whether or not it is modal (`PopoverContent` writes it in its own
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -10,10 +10,12 @@
+ } from "reka-ui";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ import {
++    outsideAttrs,
+     overlayContentAttrs,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
++    useOverlayOutside,
+     type FloatingPlacementProps,
+ } from "../_shared/overlay";
+ import { usePopoverUnion } from "./popoverContext";
+@@ -149,12 +151,20 @@
+ }));
+ 
+ /* The keyboard follows the SAME axis, and only it. A non-modal popover leaves the
+-   page operable, so the page keeps its accelerators; a modal one has the page inert
++   page's keyboard live, so the page keeps its accelerators; a modal one has the page inert
+    behind it and the accelerators go with it. The root context is injected with a
+    `null` fallback because the hover arm is under a HoverCardRoot instead — and a
+    hover preview is never modal, so the barrier is dead on that arm by construction. */
+ const popoverRoot = injectPopoverRootContext(null);
+ useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
++/* On touch an open click popover takes the touch beside it and holds the page
++   (`useOverlayOutside`); a modal one holds it through reka's own lock. The hover arm is
++   a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
++   card's, never a popover's. */
++const { layer: outsideLayer } = useOverlayOutside(
++    () => !usesHoverRoot.value && (popoverRoot?.open.value ?? false),
++    () => isModal.value,
++);
+ 
+ /* Once the exit has finished, the panel says so (`_shared/overlay/leave-finished.ts`);
+    on the hover arm it is a hover card. */
+@@ -180,6 +190,7 @@
+ 
+ <template>
+     <component :is="PortalComp">
++        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+         <component
+             :is="ContentComp"
+             v-bind="{
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -26,10 +26,11 @@
+ import SelectScrollButton from "./SelectScrollButton.vue";
+ import { cn } from "../_shared/class-names";
+ import {
++    outsideAttrs,
+     useDockParticipation,
+     useExitPress,
+     useLeaveFinished,
+-    useSheetWidth,
++    useOverlayOutside,
+ } from "../_shared/overlay";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+@@ -62,20 +63,23 @@
+  * trigger has no width to grow into and covers what the reader was choosing for, so
+  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
+  * opening upward, at full width, on the firm plate; the anchored form keeps the
+- * floating plate.
++ * floating plate. On touch, at any width, its outside takes the touch and the page
++ * behind it holds still (`useOverlayOutside`).
+  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
+  * re-anchors it through floating-ui's own update. */
+-const sheet = useSheetWidth(() => selectRoot?.open.value ?? false);
++const { sheet, layer: outsideLayer } = useOverlayOutside(
++    () => selectRoot?.open.value ?? false,
++);
+ const viewportFoot = {
+     getBoundingClientRect: () =>
+         new DOMRect(0, window.innerHeight, document.documentElement.clientWidth, 0),
+ };
+ 
+-/* Body scroll stays free (U/B7 D-2). reka's lock writes `overflow: hidden` onto
+- * `body`; under a root whose overflow is not `visible` that turns `body` into the
+- * scroll container and drops every sticky ancestor, and the listbox with it, to
+- * its in-flow position. The viewport inside the plate holds its own scroll and
+- * contains overscroll, so the page behind it does not move. */
++/* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
++ * whose overflow is not `visible` that turns `body` into the scroll container and drops
++ * every sticky ancestor, and the listbox with it, to its in-flow position. On touch the
++ * root lock holds the page instead (`useOverlayOutside`); a list a mouse opened leaves
++ * the page free. */
+ const rootAttrs = computed(() => ({
+     ...attrs,
+     position: "popper" as const,
+@@ -137,6 +141,7 @@
+ 
+ <template>
+     <RekaSelectPortal>
++        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+         <!--
+       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
+       listbox looks and how tall it may grow — the collision bound, the overlay
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -19,10 +19,12 @@
+     useExitPress,
+     useLeaveFinished,
+     useModalShortcutBarrier,
++    useOverlayOutside,
+ } from "../_shared/overlay";
+ import {
+     scrimDetentOpacity,
+     scrimOpacity,
++    sheetEdgeGap,
+     sheetEntryShear,
+     sheetSlideTransform,
+     type SidePlacement,
+@@ -125,6 +127,13 @@
+ // does: while reka is enforcing modality, the app's accelerators are barriered off
+ // and only what this sheet registers after this line answers a keystroke.
+ useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
++// A modal sheet holds the page through its scrim. On touch a `modal={false}` sheet
++// holds the page's scroll too, and the page beside it stays live to a tap
++// (`useOverlayOutside`).
++useOverlayOutside(
++    () => dialogRoot.open.value,
++    () => dialogRoot.modal.value,
++);
+ 
+ // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
+ // panel spring is seated only on the SLIDING arm: a detented sheet is driven end to end
+@@ -147,6 +156,12 @@
+ );
+ watch(detentModel, (value) => emits("update:detent", value));
+ 
++// A detented sheet's open and close slide the plate, its frost sampler and its scrim by
++// the compositor (`detents/travel.ts`); with motion off nothing slides, and a sheet
++// without detents slides by its own spring (`springStyle`). The scrim and the sampler
++// are the plate's siblings in the portal, before and after it.
++const sibling = (el: Element | null, slot: string): HTMLElement | null =>
++    el instanceof HTMLElement && el.dataset.slot === slot ? el : null;
+ const sheetDetents = useSheetDetents({
+     open: dialogRoot.open,
+     side: () => props.side,
+@@ -155,6 +170,16 @@
+     ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
+     detent: detentModel,
+     requestClose: () => dialogRoot.onOpenChange(false),
++    parts: () => {
++        const plate = live.value && detented.value ? resolveContentEl() : null;
++        if (!plate) return null;
++        return {
++            plate,
++            halo: sibling(plate.nextElementSibling, "glass-graded-halo"),
++            scrim: sibling(plate.previousElementSibling, "modal-scrim"),
++        };
++    },
++    scrim: (t) => scrimDetentOpacity(t, ladder.value),
+ });
+ 
+ // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
+@@ -173,8 +198,8 @@
+     if (!live.value) return undefined;
+     const opacity = fade.value === null ? undefined : String(fade.value);
+     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
+-    // box takes: the stylesheet translates only the part of the box that is not up, which
+-    // is the rise into place on the open leg and the floor's slide below its smallest rung.
++    // box takes: the stylesheet translates only the part of the box below the floor of its
++    // smallest rung. Its open and close are the engine's slide, a transform over these.
+     if (detented.value) {
+         return {
+             "--detent-t": String(sheetDetents.t.value),
+@@ -183,13 +208,15 @@
+         };
+     }
+     // The slide rides the `translate` LONGHAND: an unclamped position drives a
+-    // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle.
++    // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle. The offset is
++    // the box and its gap to the edge it leaves by (`edgeGap`), so a sheet a site sets in
++    // from its edge is wholly past it at 1.
+     // `animation/transition: none` make the inline values the sole source. `transform`
+     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
+     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
+     const p = springMount.position.value;
+     return {
+-        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0),
++        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0, edgeGap.value),
+         opacity,
+         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
+         animation: "none",
+@@ -228,7 +255,8 @@
+ const scrimAlpha = computed(() => {
+     if (!live.value) return null;
+     return detented.value
+-        ? scrimDetentOpacity(sheetDetents.t.value) * (sheetDetents.opacity.value ?? 1)
++        ? scrimDetentOpacity(sheetDetents.t.value, ladder.value) *
++              (sheetDetents.opacity.value ?? 1)
+         : scrimOpacity(springMount.position.value);
+ });
+ const scrimForceMount = computed(() =>
+@@ -330,6 +358,21 @@
+     () =>
+         (forwarded.value as { disableOutsidePointerEvents?: boolean })
+             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
++);
++
++// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
++// drawer, a card inset by its family space); sliding it by its own size would stop it
++// that gap short, still on screen. The gap is read as each slide starts, once the open
++// or the close has rendered, before the frame is painted.
++const edgeGap = ref(0);
++watch(
++    () => dialogRoot.open.value,
++    () => {
++        if (detented.value || !live.value) return;
++        const el = resolveContentEl();
++        if (el) edgeGap.value = sheetEdgeGap(el, props.side);
++    },
++    { flush: "post", immediate: true },
+ );
+ 
+ // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
+--- a/src/components/sheet/detents/travel.ts
++++ b/src/components/sheet/detents/travel.ts
+@@ -0,0 +1,226 @@
++// The detented sheet's open and close, played by the compositor.
++//
++// The whole box slides past its edge and back at the size it holds, by a transform run
++// with `Element.animate`, and the scrim fades on the same clock. The spring's path is
++// sampled once, as the leg starts, into keyframes, so a long frame on the page's thread
++// neither stops the slide nor lands it as one jump. Script drives the box only while a
++// finger holds it, and on a rung change, where the box takes a new size (`use.ts`).
++//
++// The travel is the distance from the box's inner edge to the viewport edge it leaves
++// by, read as the leg starts: the box's own size and any gap a site sets between the box
++// and that edge, so a sheet set in from its edge leaves wholly and no site names a
++// length of its own.
++//
++// The frost sampler beside the plate (`glass-graded-halo`) takes the plate's box by
++// anchor positioning, which follows the plate's transform only where the page's thread
++// lays the page out. For the leg it is pinned to the box it rests in and given the same
++// keyframes, so the two move as one; it is anchored again when the leg lands.
++
++import { SpringProgress } from "@mkbabb/keyframes.js";
++import type { SidePlacement } from "../motion";
++
++/** The elements a leg moves: the plate, and its frost sampler and scrim where it has them. */
++export interface TravelParts {
++    plate: HTMLElement;
++    halo: HTMLElement | null;
++    scrim: HTMLElement | null;
++}
++
++export interface TravelLeg {
++    side: SidePlacement;
++    /** Progress where the leg starts: 0 wholly past the edge, 1 at rest. */
++    from: number;
++    to: 0 | 1;
++    /** Progress per second where the leg starts. */
++    velocity: number;
++    response: number;
++    dampingFraction: number;
++    /** The scrim's opacity at a progress. */
++    scrim: (q: number) => number;
++}
++
++export interface Travel {
++    readonly to: 0 | 1;
++    /** Where the slide stands now, and its progress per second. */
++    now(): { q: number; velocity: number };
++    /** Stops the slide where it stands and lifts its animations off the parts. */
++    stop(): void;
++}
++
++/** One sample of the path every 120th of a second, up to three seconds. */
++const STEP_MS = 1000 / 120;
++const MAX_STEPS = 360;
++
++/** The spring's path from `from` to `to`, held inside [0, 1]: the box never rises past
++ *  its rest or sinks past the edge. The path ends where the spring first reaches its end,
++ *  and its last sample is the end exactly: past that the held path would stand still
++ *  while the spring rings round the end (with the `bloom` row, 417 ms in and 358 ms more
++ *  to settle), the box still mounted and wholly past the edge on a close. */
++function samplePath(leg: TravelLeg): { q: number[]; v: number[] } {
++    const spring = new SpringProgress({
++        response: leg.response,
++        dampingFraction: leg.dampingFraction,
++        initial: leg.from,
++        initialVelocity: leg.velocity,
++        respectReducedMotion: false,
++    });
++    spring.target = leg.to;
++    const clamp = (x: number) => Math.min(1, Math.max(0, x));
++    const reached = (x: number) => (leg.to === 1 ? x >= 1 : x <= 0);
++    const q = [clamp(leg.from)];
++    const v = [leg.velocity];
++    for (let i = 0; i < MAX_STEPS && !spring.settled; i += 1) {
++        const x = spring.tickDt(STEP_MS);
++        if (reached(x)) break;
++        q.push(clamp(x));
++        v.push(spring.velocity);
++    }
++    spring.dispose();
++    q.push(leg.to);
++    v.push(0);
++    return { q, v };
++}
++
++/** The distance from the box's inner edge to the viewport edge it leaves by. */
++function travelOf(plate: HTMLElement, side: SidePlacement): number {
++    const r = plate.getBoundingClientRect();
++    const px =
++        side === "bottom"
++            ? window.innerHeight - r.top
++            : side === "top"
++              ? r.bottom
++              : side === "right"
++                ? window.innerWidth - r.left
++                : r.right;
++    return Math.max(0, px);
++}
++
++function offsetAt(side: SidePlacement, px: number): string {
++    switch (side) {
++        case "bottom":
++            return `translateY(${px}px)`;
++        case "top":
++            return `translateY(${-px}px)`;
++        case "right":
++            return `translateX(${px}px)`;
++        case "left":
++            return `translateX(${-px}px)`;
++    }
++}
++
++const PINNED = ["top", "left", "width", "height", "right", "bottom"] as const;
++
++/** Pins the frost sampler to the box it stands in now; returns its release. */
++function pin(halo: HTMLElement): () => void {
++    const r = halo.getBoundingClientRect();
++    const at: Record<(typeof PINNED)[number], string> = {
++        top: `${r.top}px`,
++        left: `${r.left}px`,
++        width: `${r.width}px`,
++        height: `${r.height}px`,
++        right: "auto",
++        bottom: "auto",
++    };
++    for (const name of PINNED) halo.style.setProperty(name, at[name]);
++    return () => {
++        for (const name of PINNED) halo.style.removeProperty(name);
++    };
++}
++
++/** Whether this document can hand a slide to the compositor. */
++export function canTravel(parts: TravelParts | null): parts is TravelParts {
++    return !!parts && typeof parts.plate.animate === "function";
++}
++
++/**
++ * Plays one leg on `parts` and calls `done` once it has landed: an open on the frame it
++ * reaches rest, with its animations lifted (the box's own style is the rest); a close
++ * on the frame after the one that shows it wholly past the edge, which it keeps showing
++ * until the box goes.
++ */
++export function playTravel(parts: TravelParts, leg: TravelLeg, done: () => void): Travel {
++    const path = samplePath(leg);
++    const last = path.q.length - 1;
++    const length = travelOf(parts.plate, leg.side);
++    const offset = (q: number) => offsetAt(leg.side, (1 - q) * length);
++    const slide = path.q.map((q, i) => ({ offset: i / last, transform: offset(q) }));
++    const dim = path.q.map((q, i) => ({ offset: i / last, opacity: String(leg.scrim(q)) }));
++    const timing: KeyframeAnimationOptions = {
++        duration: last * STEP_MS,
++        easing: "linear",
++        fill: leg.to === 0 ? "both" : "backwards",
++    };
++    const unpin = parts.halo ? pin(parts.halo) : () => {};
++    const plate = parts.plate.animate(slide, timing);
++    const others = [
++        parts.halo?.animate(slide, timing),
++        parts.scrim?.animate(dim, timing),
++    ].filter((a): a is Animation => !!a);
++    let stopped = false;
++    let frame = 0;
++    // The leg holds its first sample until the next frame and runs from there. In WebKit an
++    // animation's clock can start a frame or more before the box is first painted, so a
++    // slide played at once opened with part of its path gone.
++    let kick = 0;
++    if (typeof requestAnimationFrame === "function") {
++        plate.pause();
++        for (const a of others) a.pause();
++        kick = requestAnimationFrame(() => {
++            kick = 0;
++            if (stopped) return;
++            plate.play();
++            for (const a of others) a.play();
++        });
++    }
++
++    const lift = () => {
++        if (kick) cancelAnimationFrame(kick);
++        kick = 0;
++        plate.cancel();
++        for (const a of others) a.cancel();
++        unpin();
++    };
++    const now = () => {
++        const ms = Number(plate.currentTime ?? 0);
++        const at = Math.min(last, Math.max(0, ms / STEP_MS));
++        const i = Math.min(last - 1, Math.floor(at));
++        const k = at - i;
++        return {
++            q: path.q[i]! + (path.q[i + 1]! - path.q[i]!) * k,
++            velocity: path.v[i]! + (path.v[i + 1]! - path.v[i]!) * k,
++        };
++    };
++
++    plate.finished.then(
++        () => {
++            if (stopped) return;
++            if (leg.to === 1) {
++                stopped = true;
++                lift();
++                done();
++                return;
++            }
++            frame = requestAnimationFrame(() => {
++                frame = 0;
++                if (stopped) return;
++                stopped = true;
++                done();
++            });
++        },
++        () => {},
++    );
++
++    return {
++        to: leg.to,
++        now,
++        stop() {
++            if (stopped) {
++                if (leg.to === 0) lift();
++                return;
++            }
++            stopped = true;
++            if (frame) cancelAnimationFrame(frame);
++            lift();
++        },
++    };
++}
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -8,9 +8,11 @@
+ // span a drag maps against is the VIEWPORT — a constant, so the gesture needs no
+ // `getBoundingClientRect` on any path at all.
+ //
+-// The open leg is the one place the size holds still: the box takes the rung it opens to
+-// on its first frame (`size`) and the scalar says how much of it is up, so the sheet
+-// rises into place by a translate with its head and its actions where they will rest.
++// THE OPEN AND THE CLOSE ARE A SLIDE, not a resize. The box takes the size it will rest
++// at (`size`) and slides in from past its edge, or out past it at the size it stands at,
++// by a transform the compositor runs (`travel.ts`), with its head and its actions where
++// they rest; the scrim fades on the same clock. Script moves the box only while a finger
++// holds it, and on a rung change, where the box takes a new size.
+ //
+ // The scalar is a Vue ref bound through the render, not an inline style written onto a
+ // live-resolved element. That is not a preference: the shipped engine wrote onto a root
+@@ -20,21 +22,22 @@
+ //
+ // REGISTERS, read from the canon at construction and never as a literal: open and close
+ // are room-sized growth (`bloom`), rung-to-rung travel is coordinated travel (`dock`).
+-// A leg change re-seats a fresh spring at the live `(value, velocity)`, so the
+-// trajectory stays continuous across the register change.
++// A leg change starts from the live `(value, velocity)`, so the trajectory stays
++// continuous across the register change, a slide's included.
+ //
+-// REDUCED MOTION: the spring lands the box on its rung at once, and the sheet fades in
+-// and out instead, over the travel row's exit clock held to at most `--duration-fast`,
++// REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
++// instead, over the travel row's exit clock held to at most `--duration-fast`,
+ // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+ // fades out.
+ 
+-import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
++import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
+ import { SpringProgress } from "@mkbabb/keyframes.js";
+ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+ import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
+ import { springPreset } from "../../../composables/motion/spring/springPresets";
+ import { nearestRung, resolveRelease } from "./projection";
++import { canTravel, playTravel, type Travel, type TravelParts } from "./travel";
+ import type { SidePlacement } from "../motion";
+ 
+ /** The two legs, each naming the canon row it rides. */
+@@ -52,21 +55,24 @@
+     detent: Ref<number | null>;
+     /** Ask the host to close (routes through the consumer's `v-model:open`). */
+     requestClose: () => void;
++    /** The elements the open and the close slide, or null where nothing slides (motion
++     *  off). Without them a leg lands at once. */
++    parts?: () => TravelParts | null;
++    /** The scrim's opacity at a scalar, for the slide's fade. */
++    scrim?: (t: number) => number;
+ }
+ 
+ export interface UseSheetDetentsReturn {
+-    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
++    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. While the
++     *  sheet slides in or out it is the size the box rests at, and the slide is the
++     *  transform's. */
+     t: Readonly<Ref<number>>;
+-    /**
+-     * The fraction the box is sized at. While the sheet rises into place on its open leg
+-     * it is the rung it rises to, and `t` is how much of that box is up; at any other
+-     * time it is `t`.
+-     */
++    /** The fraction the box is sized at: the size it holds while it slides, else `t`. */
+     size: Readonly<Ref<number>>;
+     /** The sheet's opacity while it fades in or out under reduced motion; null otherwise. */
+     opacity: Readonly<Ref<number | null>>;
+-    /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
+-     *  the fade out under reduced motion. */
++    /** Mount hold — true until the close has run: the slide out past the edge, or the
++     *  fade out under reduced motion. */
+     present: Readonly<Ref<boolean>>;
+     /** True while a pointer drag is in flight. */
+     dragging: Readonly<Ref<boolean>>;
+@@ -126,11 +132,9 @@
+     const { open, side, ladder, detent, requestClose } = options;
+ 
+     const t = ref(0);
+-    // The rung the box holds while the sheet rises into place, or null when the box is
+-    // the scalar. The rise ends when its leg settles, on a drag or on a rung change; a
+-    // close during the rise slides the box back down at that size.
+-    const rising = ref<number | null>(null);
+-    const size = computed(() => rising.value ?? t.value);
++    // The size the box holds while it slides, or null when the box is the scalar.
++    const held = ref<number | null>(null);
++    const size = computed(() => held.value ?? t.value);
+     const present = ref(open.value);
+     const dragging = ref(false);
+     const opacity = ref<number | null>(null);
+@@ -186,20 +190,127 @@
+ 
+     function onFrame(value: number) {
+         t.value = value;
+-        if (rising.value !== null && spring?.settled) rising.value = null;
+-        if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
+     }
+ 
++    // ── the slide ─────────────────────────────────────────────────────────────
++    // The running slide, or the open waiting for its box to be in the document.
++    let travel: Travel | null = null;
++    let pending: { from: number; velocity: number } | null = null;
++    // A close that landed while the host kept the dialog open: the box waits past its
++    // edge, still under its slide, until the next leg or the close.
++    let parked = false;
++    // The finger's speed when a fling ends in a close, for the close the host's answer
++    // starts.
++    let flung: number | null = null;
++
++    /** Where a slide stands, as the scalar and its rate per second, or null when none
++     *  runs. */
++    function sliding(): { value: number; velocity: number } | null {
++        const at = held.value ?? 0;
++        if (travel) {
++            const { q, velocity } = travel.now();
++            return { value: q * at, velocity: velocity * at };
++        }
++        if (pending) return { value: pending.from * at, velocity: pending.velocity * at };
++        return null;
++    }
++
++    function stopSlide() {
++        pending = null;
++        parked = false;
++        travel?.stop();
++        travel = null;
++    }
++
++    /** Ends any slide where it stands and hands the box back to the scalar; returns the
++     *  scalar's rate per second, or null when no slide ran. */
++    function takeOver(): number | null {
++        const now = sliding();
++        stopSlide();
++        if (!now) return null;
++        held.value = null;
++        t.value = now.value;
++        return now.velocity;
++    }
++
+     /**
+-     * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
+-     * `hold`, the box keeps that rung's size while the scalar settles.
++     * Slides the box, at the size `at` it rests at, from `from` (0 past the edge, 1 at
++     * rest) to `to`, leaving at `velocity` (progress per second). An open waits for the
++     * render that puts the box in the document, which comes before the frame is painted.
+      */
+-    function settle(fraction: number, nextLeg: Leg, hold: number | null = null) {
+-        rising.value = hold;
+-        const live = t.value;
+-        const velocity = spring?.velocity ?? 0;
++    function slide(to: 0 | 1, from: number, velocity: number, at: number) {
++        stopSlide();
++        spring?.stop();
++        held.value = at;
++        t.value = at;
++        const row = springPreset(LEG_PRESET.travel);
++        const leg = {
++            side: side(),
++            from,
++            to,
++            velocity,
++            response: row.response * tempo,
++            dampingFraction: row.dampingFraction,
++            scrim: (q: number) => (options.scrim ? options.scrim(q * at) : 0),
++        };
++        const mine = { from, velocity };
++        const start = (again: boolean) => {
++            const parts = options.parts?.() ?? null;
++            if (!canTravel(parts)) {
++                // The box can come in on the next frame; it is not painted before then.
++                if (again && typeof requestAnimationFrame === "function") {
++                    requestAnimationFrame(() => pending === mine && start(false));
++                    return;
++                }
++                pending = null;
++                land(to, at);
++                return;
++            }
++            pending = null;
++            travel = playTravel(parts, leg, () => land(to, at));
++        };
++        if (to === 0) {
++            start(false);
++            return;
++        }
++        pending = mine;
++        void nextTick(() => pending === mine && start(true));
++    }
++
++    /** A slide has landed: an open rests at its size, and goes on to the model's rung if
++     *  it came back at another; a close lets the box go, or parks it past the edge while
++     *  the host keeps the dialog open. */
++    function land(to: 0 | 1, at: number) {
++        if (to === 1) {
++            travel = null;
++            held.value = null;
++            t.value = at;
++            const rung = seatedRung();
++            if (Math.abs(rung - at) > 1e-3) settle(rung, "rung");
++            return;
++        }
++        held.value = null;
++        t.value = 0;
++        if (open.value) {
++            parked = true;
++            return;
++        }
++        travel = null;
++        present.value = false;
++    }
++
++    /**
++     * Settle toward `fraction` on the rung leg, from the live (value, velocity): a slide
++     * that is running hands its own over.
++     */
++    function settle(fraction: number, nextLeg: Leg) {
++        const handed = takeOver();
++        const live = t.value;
++        const velocity = handed ?? spring?.velocity ?? 0;
+         const s =
+-            spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
++            spring && leg === nextLeg && handed === null
++                ? spring
++                : seatSpring(nextLeg, live, velocity);
+         s.target = fraction;
+         s.play(onFrame);
+         if (fraction > 0) detent.value = fraction;
+@@ -209,27 +320,43 @@
+         settle(nearestRung(fraction, ladder()), "rung");
+     }
+ 
++    /** Whether the sheet is on its way out already. */
++    function closing(): boolean {
++        return fadeTo === 0 || (travel !== null && travel.to === 0);
++    }
++
+     /**
+      * The close. Under reduced motion the box stays where it stands and the sheet fades
+-     * out, then the scalar goes to 0 and the mount is released; otherwise the scalar
+-     * settles to 0 on the travel leg.
++     * out, then the scalar goes to 0 and the mount is released; otherwise the box slides
++     * out past its edge at the size it stands at, from where it is, at `velocity` (the
++     * scalar's rate per second; a fling's, or a running leg's).
+      */
+-    function leave() {
+-        if (fadeTo === 0) return;
++    function leave(velocity: number | null = null) {
++        if (closing()) return;
+         const faded = fade(0, () => {
++            stopSlide();
+             spring?.dispose();
+             spring = null;
+             leg = null;
+-            rising.value = null;
++            held.value = null;
+             t.value = 0;
+             present.value = false;
+         });
+         if (faded) {
++            takeOver();
+             spring?.stop();
+             return;
+         }
+-        settle(0, "travel", rising.value);
+-        if (spring?.settled) present.value = false;
++        const now = sliding();
++        const at = now ? (held.value ?? 0) : t.value;
++        const rate = now ? now.velocity : (velocity ?? flung ?? spring?.velocity ?? 0);
++        spring?.stop();
++        if (at <= 1e-4) {
++            stopSlide();
++            land(0, 0);
++            return;
++        }
++        slide(0, now ? now.value / at : 1, rate / at, at);
+     }
+ 
+     /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
+@@ -260,8 +387,8 @@
+         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
+ 
++        takeOver();
+         spring?.stop();
+-        rising.value = null;
+         root = host;
+         pointerId = event.pointerId;
+         dragging.value = true;
+@@ -302,15 +429,17 @@
+             dampingFraction: row.dampingFraction,
+             settleBand: row.settleBand,
+         });
+-        // The drag wrote the scalar past the spring, so the spring is seated where the
+-        // finger left the sheet, moving as the finger moved: the settle, or the close,
+-        // runs on from there instead of from the rung the drag started at.
+-        seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
++        // The drag wrote the scalar past the spring, so the leg starts where the finger
++        // left the sheet, moving as the finger moved: the settle, or the slide out, runs
++        // on from there instead of from the rung the drag started at.
+         if (target === 0) {
++            flung = velocity;
+             requestClose();
+-            leave();
++            leave(velocity);
++            flung = null;
+             return;
+         }
++        seatSpring("rung", t.value, velocity);
+         settle(target, "rung");
+     }
+ 
+@@ -332,21 +461,29 @@
+             if (isOpen) {
+                 present.value = true;
+                 tempo = motionTempo();
+-                if (!spring) {
+-                    t.value = 0;
+-                    seatSpring("travel", 0, 0);
+-                }
+                 const rung = seatedRung();
+-                settle(rung, "travel", rung);
+-                if (!fade(1, () => (opacity.value = null))) clearFade();
++                if (rung > 0) detent.value = rung;
++                // A reopen during the close turns from where the box is, at its size.
++                const now = sliding();
++                const at = now ? (held.value ?? rung) : rung;
++                if (fade(1, () => (opacity.value = null)) || at <= 0) {
++                    stopSlide();
++                    spring?.stop();
++                    held.value = null;
++                    t.value = rung;
++                    return;
++                }
++                clearFade();
++                slide(1, now ? now.value / at : 0, now ? now.velocity / at : 0, at);
+                 return;
+             }
+             if (!present.value) return;
+             releaseDrag();
+-            if (!spring) {
++            if (parked || (t.value === 0 && !travel && !pending && fadeTo === null)) {
++                stopSlide();
+                 clearFade();
+                 t.value = 0;
+-                rising.value = null;
++                held.value = null;
+                 present.value = false;
+                 return;
+             }
+@@ -361,11 +498,20 @@
+         if (!open.value || dragging.value) return;
+         if (typeof raw !== "number" || !Number.isFinite(raw)) return;
+         const rung = nearestRung(raw, ladder());
+-        if (!spring || Math.abs(spring.target - rung) > 1e-3) settle(rung, "rung");
++        const opening = (travel !== null && travel.to === 1) || pending !== null;
++        const heading = travel?.to === 0 ? 0 : opening ? (held.value ?? 0) : spring?.target;
++        if (heading !== undefined && Math.abs(heading - rung) <= 1e-3) return;
++        // A rung written while the sheet slides in (a host that fits its rung to the body
++        // as the body lays out) aims the slide at that rung's size from where the box
++        // stands: the box takes the new size past the edge and the part on screen holds.
++        const now = opening && rung > 0 ? sliding() : null;
++        if (now) slide(1, Math.min(1, now.value / rung), now.velocity / rung, rung);
++        else settle(rung, "rung");
+     });
+ 
+     onScopeDispose(() => {
+         releaseDrag();
++        stopSlide();
+         stopFade();
+         spring?.dispose();
+         spring = null;
+--- a/src/components/sheet/motion.ts
++++ b/src/components/sheet/motion.ts
+@@ -9,25 +9,51 @@
+ 
+ /**
+  * The side sheet's slide as a CSS `translate` LONGHAND value ("<lp> <lp>").
+- * `p`: 0 = mounted at rest, 1 = one own-dimension offscreen along the anchored
+- * axis. This is a `translate` longhand, NOT a `transform` function —
+- * `translateX()`/`translateY()` are invalid as a `translate` value and paint
++ * `p`: 0 = mounted at rest, 1 = wholly past the anchored edge: one own-dimension and
++ * `gap`, the px between the box at rest and that edge (`sheetEdgeGap`), so a sheet set
++ * in from its edge leaves wholly. This is a `translate` longhand, NOT a `transform`
++ * function — `translateX()`/`translateY()` are invalid as a `translate` value and paint
+  * nothing (R1). `p` is left unclamped so the spring's overshoot IS the settle.
+  */
+-export function sheetSlideTransform(placement: SidePlacement, p: number): string {
++export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0): string {
++    const off = gap > 0 ? `calc(${p} * (100% + ${gap}px))` : `${p * 100}%`;
++    const back = gap > 0 ? `calc(${-p} * (100% + ${gap}px))` : `${-p * 100}%`;
+     switch (placement) {
+         case "right":
+-            return `${p * 100}% 0`; // p=1 → "100% 0"   off the right edge
++            return `${off} 0`; // p=1 → "100% 0"   off the right edge
+         case "left":
+-            return `${-p * 100}% 0`; // p=1 → "-100% 0"  off the left edge
++            return `${back} 0`; // p=1 → "-100% 0"  off the left edge
+         case "bottom":
+-            return `0 ${p * 100}%`; // p=1 → "0 100%"   off the bottom edge
++            return `0 ${off}`; // p=1 → "0 100%"   off the bottom edge
+         case "top":
+-            return `0 ${-p * 100}%`; // p=1 → "0 -100%"  off the top edge
++            return `0 ${back}`; // p=1 → "0 -100%"  off the top edge
+     }
+ }
+ 
+ /**
++ * The px between a sliding sheet's box at rest and the viewport edge it leaves by: 0 for
++ * a sheet flush with its edge, a site's inset for one set in from it. Read off the
++ * laid-out box with its slide and shear lifted for the read.
++ */
++export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
++    const { translate, transform } = el.style;
++    el.style.translate = "none";
++    el.style.transform = "none";
++    const r = el.getBoundingClientRect();
++    el.style.translate = translate;
++    el.style.transform = transform;
++    const px =
++        placement === "right"
++            ? window.innerWidth - r.right
++            : placement === "left"
++              ? r.left
++              : placement === "bottom"
++                ? window.innerHeight - r.bottom
++                : r.top;
++    return Math.max(0, Math.round(px * 100) / 100);
++}
++
++/**
+  * The side sheet's entry shear as a CSS `transform` value, on the SAME scalar as the
+  * slide: `p` = 1 off the edge, 0 at rest. The angle is `--sheet-enter-skew` × `p`, so
+  * the first entry frame carries the whole angle and the settled sheet carries none.
+@@ -50,8 +76,8 @@
+     return Math.min(1, Math.max(0, 1 - p));
+ }
+ 
+-/** The dismissed floor and the committed span of the detent scrim law. */
+-const SCRIM_DETENT_FLOOR = 0.28;
++/** The base and the committed span of the detent scrim law at its rungs. */
++const SCRIM_DETENT_BASE = 0.28;
+ const SCRIM_DETENT_SPAN = 0.44;
+ 
+ /**
+@@ -64,7 +90,15 @@
+  * stylesheet with one consumer and an `@import` lane of its own. Here it is a pure
+  * function beside the slide law it is the sibling of, and it is CONDITIONAL: a sheet
+  * with no ladder keeps `scrimOpacity`, so nothing pays for a rung it does not have.
++ *
++ * Dismissed is 0. The law holds at and above the ladder's lowest rung above 0; below
++ * it the scrim scales down with `t` to 0, so it fades in as the sheet rises from 0 and
++ * out as the sheet travels back to 0, on the sheet's own scalar, and is never mounted or
++ * unmounted at 0.28.
+  */
+-export function scrimDetentOpacity(t: number): number {
+-    return SCRIM_DETENT_FLOOR + SCRIM_DETENT_SPAN * Math.min(1, Math.max(0, t));
++export function scrimDetentOpacity(t: number, ladder: readonly number[]): number {
++    const k = Math.min(1, Math.max(0, t));
++    const law = SCRIM_DETENT_BASE + SCRIM_DETENT_SPAN * k;
++    const lowest = Math.min(1, ...ladder.filter((rung) => rung > 0));
++    return law * Math.min(1, k / lowest);
+ }
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -59,10 +59,12 @@
+  * rung by construction, makes `0` a legal rung (so a dismiss has somewhere to land), and
+  * leaves the frost sampling a stationary box.
+  *
+- * The honest cost is that `block-size` animates on layout rather than on the compositor.
+- * It is paid for with `contain: layout paint` on an out-of-flow element — the containment
+- * that keeps the work inside the sheet's own subtree — and the fps budget is the
+- * falsifier, not a fallback: there is no second geometry waiting behind this one.
++ * The size changes on layout, not on the compositor, and it changes only where the box
++ * must take a new size: under a finger and on a rung change. That work is kept inside the
++ * sheet's own subtree by `contain: layout paint` on an out-of-flow element. The open and
++ * the close do not resize: the box takes the size it rests at and slides whole past its
++ * edge by a transform the compositor runs (`detents/travel.ts`), so a long frame on the
++ * page's thread neither stops it nor lands it as one jump.
+  *
+  * NO MASKING FALLBACK: the registered initial is `0`, the DISMISSED state. An unwritten
+  * scalar collapses the sheet to nothing and the dead writer is visible in one glance; a
+@@ -84,6 +86,10 @@
+  * the chrome whole is the sheet's own floor (below), not this track. */
+ @layer components {
+     :where([data-slot="sheet-content"][data-detents]) {
++        /* How far a focus ring reaches past its control: its width and the recipe's 2px
++           offset (`.focus-ring`). The region and its body clip their inline overflow, so
++           each stands this far out and pads itself by as much (below). */
++        --_sheet-ring-reach: calc(var(--focus-ring-width) + 2px);
+         /* The hairline the plate's inner edge and the region's two seams all draw. Named once
+            because the FLOOR below has to count it, and a floor with a bare `2px` in it is a
+            magic number that stops being true the moment the seam moves. */
+@@ -98,7 +104,9 @@
+      * and the one thing the library owes it is a band: a sheet sharing the page's
+      * interactive layer must never cover persistent dock chrome. There is no second mode
+      * enum for this, and the previous family's `mode="live-behind"` (which bundled
+-     * `modal:false` with a stage and a ladder default) is not replaced by another name. */
++     * `modal:false` with a stage and a ladder default) is not replaced by another name.
++     * On touch the page's scroll holds still while such a sheet is open, and its pointer
++     * events stay the page's (`useOverlayOutside`). */
+     :where([data-slot="sheet-content"][data-modal="false"]) {
+         z-index: calc(var(--z-dock) - 1);
+     }
+@@ -130,6 +138,10 @@
+         min-block-size: 0;
+         max-block-size: calc(100dvh - 2 * var(--space-family));
+         overflow-y: auto;
++        /* A wheel or a swipe that reaches the end of the scrolled region stops there and
++           leaves the page, which no lock holds under a `modal={false}` sheet a mouse
++           opened. */
++        overscroll-behavior: contain;
+     }
+ 
+     :where(
+@@ -186,16 +198,39 @@
+         align-content: end;
+         min-block-size: 0;
+         gap: var(--space-body);
++        /* The region stands the ring's reach into the plate's padding and pads itself by
++           as much: every row keeps its place, and the body's own reach (below) stays inside
++           the region's padding box, so nothing overflows the region. */
++        padding-inline: var(--_sheet-ring-reach);
++        margin-inline: calc(-1 * var(--_sheet-ring-reach));
+     }
+ 
++    /* With `scroll` the region is a scroller too, and the same block-axis law holds for it. */
+     :where(
++        [data-slot="sheet-content"][data-detents][data-scroll] > [data-slot="sheet-content-region"]
++    ) {
++        overflow-x: hidden;
++    }
++
++    /* The body scrolls on the block axis only. Beside `overflow-y: auto` an unset
++     * `overflow-x` computes to `auto`, so a body a few pixels wider than the region
++     * scrolled sideways; `hidden` clips it and gives the reader nothing to scroll. The
++     * clip would cut a focus ring at the body's inline edge, so the body stands the ring's
++     * reach into the region's padding and pads itself by as much: the content keeps its
++     * place and the ring stays inside the clip. A body that sets its own inline padding
++     * keeps this margin, so it sets `margin-inline` beside it to keep its content where
++     * its padding puts it. */
++    :where(
+         [data-slot="sheet-content"][data-detents]
+             > [data-slot="sheet-content-region"]
+             > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])
+     ) {
+         min-block-size: 0;
++        overflow-x: hidden;
+         overflow-y: auto;
+         overscroll-behavior: contain;
++        padding-inline: var(--_sheet-ring-reach);
++        margin-inline: calc(-1 * var(--_sheet-ring-reach));
+     }
+ 
+     /* THE SEAM. A pinned row over a scrolling one needs its bound drawn, or the content
+@@ -540,9 +575,10 @@
+      *
+      * On the way in the box takes the rung it opens to on its first frame
+      * (`--_detent-size`, written beside the scalar) and the same slide carries it in from
+-     * past the edge: what shows is still the scalar's share of the viewport, and the head
+-     * and its actions rise with the plate to where they rest. Unwritten, the size is the
+-     * scalar. */
++     * past the edge, and on the way out back past it at the size it stands at: a transform
++     * the compositor runs (`detents/travel.ts`), with the scalar held at that size, so the
++     * head and the actions travel with the plate and the box never shrinks as it leaves.
++     * Unwritten, the size is the scalar. */
+     :where(
+         [data-slot="sheet-content"][data-detents][data-side="bottom"],
+         [data-slot="sheet-content"][data-detents][data-side="top"]
+@@ -580,10 +616,21 @@
+         [data-slot="sheet-content"][data-detents][data-side="left"],
+         [data-slot="sheet-content"][data-detents][data-side="right"]
+     ) {
+-        width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
++        width: calc(clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvw);
+         max-width: 100dvw;
+         height: 100%;
++        /* The padding and the inner edge are a width the box cannot narrow past, so near 0
++         * the box stays that wide and the plate slides past its edge by the difference:
++         * what shows is the rung's share of the viewport, and at 0 none of it is on screen
++         * when it unmounts. `100%` in `translate` is the box's own width. */
++        --_sheet-past-edge: max(0px, 100% - clamp(0, var(--detent-t), 1) * 100dvw);
+     }
++    :where([data-slot="sheet-content"][data-detents][data-side="right"]) {
++        translate: var(--_sheet-past-edge) 0;
++    }
++    :where([data-slot="sheet-content"][data-detents][data-side="left"]) {
++        translate: calc(-1 * var(--_sheet-past-edge)) 0;
++    }
+ 
+     /* The sheet plate's own proportion — the space rungs, so the mobile transposition
+      * (tokens/sizing.css §1.1) steps every one of them down for free — and the ROOM corner
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -56,9 +56,12 @@
+ }
+ 
+ /** Runs the clock, calling `frame` with its eased progress on every animation frame and
+- *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
+- *  frame (a pick that navigates, a list that re-renders) slows the run rather than
+- *  skipping a stretch of it; on steady frames it keeps the clock. Returns its stop. */
++ *  `done` on the frame after the last. It advances by at most one 60 Hz frame per frame,
++ *  so a long frame (a pick that navigates, a list that re-renders) slows the run rather
++ *  than skipping a stretch of it; on steady frames it keeps the clock. The last frame is
++ *  painted before `done` runs: a surface that leaves shows its end, wholly off the
++ *  screen or wholly faded, before it is removed, never the frame before its end.
++ *  Returns its stop. */
+ export function runExitClock(
+     clock: ExitClock,
+     frame: (eased: number) => void,
+@@ -76,8 +79,10 @@
+             id = requestAnimationFrame(step);
+             return;
+         }
+-        id = 0;
+-        done();
++        id = requestAnimationFrame(() => {
++            id = 0;
++            done();
++        });
+     };
+     id = requestAnimationFrame(step);
+     return () => {
+--- a/tests/components/_shared/overlay-outside.test.ts
++++ b/tests/components/_shared/overlay-outside.test.ts
+@@ -0,0 +1,114 @@
++/**
++ * The touch outside (`_shared/overlay/outside.ts`): the input a surface opens under
++ * decides whether it holds the page and lays its outside layer, never the width.
++ */
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++
++import { useOverlayOutside } from "@glass/components/_shared/overlay";
++
++function stubPointer(coarse: boolean): void {
++    vi.spyOn(window, "matchMedia").mockImplementation(
++        (query: string) =>
++            ({
++                matches: query === "(pointer: coarse)" ? coarse : false,
++                media: query,
++                addEventListener: () => {},
++                removeEventListener: () => {},
++            }) as unknown as MediaQueryList,
++    );
++}
++
++function lastPress(pointerType: string): void {
++    document.dispatchEvent(new PointerEvent("pointerdown", { pointerType, bubbles: true }));
++}
++
++function surface(modal = false) {
++    const open = ref(false);
++    let state!: ReturnType<typeof useOverlayOutside>;
++    const wrapper = mount(
++        defineComponent({
++            setup() {
++                state = useOverlayOutside(
++                    () => open.value,
++                    () => modal,
++                );
++                return () => h("div");
++            },
++        }),
++    );
++    return { open, state: () => state, wrapper };
++}
++
++describe("useOverlayOutside (the input decides)", () => {
++    beforeEach(() => {
++        document.documentElement.style.overflow = "";
++    });
++    afterEach(() => {
++        vi.restoreAllMocks();
++    });
++
++    it("holds nothing when a mouse opened it on a fine pointer, at any width", async () => {
++        stubPointer(false);
++        const { open, state } = surface();
++        lastPress("mouse");
++        open.value = true;
++        await nextTick();
++        expect(state().layer.value).toBe(false);
++        expect(state().held.value).toBe(false);
++        expect(document.documentElement.style.overflow).toBe("");
++    });
++
++    it("holds the page and lays the layer when a touch opened it, and lets go on close", async () => {
++        stubPointer(false);
++        const { open, state } = surface();
++        lastPress("touch");
++        open.value = true;
++        await nextTick();
++        expect(state().layer.value).toBe(true);
++        expect(document.documentElement.style.overflow).toBe("hidden");
++        open.value = false;
++        await nextTick();
++        expect(state().layer.value).toBe(false);
++        expect(document.documentElement.style.overflow).toBe("");
++    });
++
++    it("holds the page on a coarse primary pointer whatever pressed last", async () => {
++        stubPointer(true);
++        const { open, state } = surface();
++        lastPress("mouse");
++        open.value = true;
++        await nextTick();
++        expect(state().held.value).toBe(true);
++        expect(document.documentElement.style.overflow).toBe("hidden");
++        open.value = false;
++        await nextTick();
++    });
++
++    it("lays the layer for a modal surface and leaves its hold to reka", async () => {
++        stubPointer(false);
++        const { open, state } = surface(true);
++        lastPress("touch");
++        open.value = true;
++        await nextTick();
++        expect(state().layer.value).toBe(true);
++        expect(state().held.value).toBe(false);
++        expect(document.documentElement.style.overflow).toBe("");
++        open.value = false;
++        await nextTick();
++    });
++
++    it("reads the input once, as the surface opens", async () => {
++        stubPointer(false);
++        const { open, state } = surface();
++        lastPress("mouse");
++        open.value = true;
++        await nextTick();
++        lastPress("touch");
++        await nextTick();
++        expect(state().held.value).toBe(false);
++        open.value = false;
++        await nextTick();
++    });
++});
+--- a/tests/components/_shared/root-scroll-lock.test.ts
++++ b/tests/components/_shared/root-scroll-lock.test.ts
+@@ -0,0 +1,91 @@
++/**
++ * The root lock keeps the page's width (`_shared/overlay/root-scroll-lock.ts`): where the
++ * root's box widens as it is hidden (a page-styled bar whose gutter the engine gives up),
++ * the lock pads the side whose edge moved by as much as it moved, and puts it back on
++ * release. The side is the physical one the bar left, whatever the writing direction.
++ */
++import { afterEach, describe, expect, it } from "vitest";
++
++import {
++    acquireRootScrollLock,
++    releaseRootScrollLock,
++} from "@glass/components/_shared/overlay/root-scroll-lock";
++
++const root = document.documentElement;
++
++/** The root's laid-out box: `lost` narrower on `side` until the root is hidden, as a
++ *  bar there takes that much room and the engine gives up its gutter once it is. */
++function stubBar(lost: number, side: "left" | "right" = "right"): void {
++    root.getBoundingClientRect = () => {
++        const kept = root.style.overflow === "hidden" ? 0 : lost;
++        const left = side === "left" ? kept : 0;
++        const right = side === "right" ? 1280 - kept : 1280;
++        return { left, right, width: right - left } as DOMRect;
++    };
++}
++
++const flat = (value: string) => value.replace(/\s+/g, "");
++
++describe("the root lock and the page's width", () => {
++    afterEach(() => {
++        delete (root as { getBoundingClientRect?: unknown }).getBoundingClientRect;
++        root.removeAttribute("dir");
++        root.style.overflow = "";
++        root.style.paddingLeft = "";
++        root.style.paddingRight = "";
++    });
++
++    it("pads the right side by the width the root gains there, and lets it go", () => {
++        stubBar(15);
++        acquireRootScrollLock();
++        expect(root.style.overflow).toBe("hidden");
++        expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\)/);
++        expect(root.style.paddingLeft).toBe("");
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("");
++        expect(root.style.paddingRight).toBe("");
++    });
++
++    it("pads the right side in a right-to-left page whose bar stays on the right", () => {
++        root.setAttribute("dir", "rtl");
++        stubBar(15, "right");
++        acquireRootScrollLock();
++        expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\)/);
++        expect(root.style.paddingLeft).toBe("");
++        releaseRootScrollLock();
++        expect(root.style.paddingRight).toBe("");
++    });
++
++    it("pads the left side where the bar sat on the left", () => {
++        root.setAttribute("dir", "rtl");
++        stubBar(15, "left");
++        acquireRootScrollLock();
++        expect(flat(root.style.paddingLeft)).toMatch(/calc\(.*\+15px\)/);
++        expect(root.style.paddingRight).toBe("");
++        releaseRootScrollLock();
++        expect(root.style.paddingLeft).toBe("");
++    });
++
++    it("pads nothing where the gutter holds", () => {
++        stubBar(0);
++        acquireRootScrollLock();
++        expect(root.style.overflow).toBe("hidden");
++        expect(root.style.paddingLeft).toBe("");
++        expect(root.style.paddingRight).toBe("");
++        releaseRootScrollLock();
++    });
++
++    it("measures once for nested holds and restores the page's own value last", () => {
++        stubBar(15);
++        root.style.paddingRight = "3px";
++        acquireRootScrollLock();
++        const held = root.style.paddingRight;
++        acquireRootScrollLock();
++        expect(root.style.paddingRight).toBe(held);
++        releaseRootScrollLock();
++        expect(root.style.paddingRight).toBe(held);
++        releaseRootScrollLock();
++        expect(root.style.paddingRight).toBe("3px");
++        expect(root.style.overflow).toBe("");
++    });
++});
+--- a/tests/components/sheet/sheet-motion.test.ts
++++ b/tests/components/sheet/sheet-motion.test.ts
+@@ -20,7 +20,12 @@
+ import { defineComponent, h, nextTick } from "vue";
+ import { describe, expect, it, vi } from "vitest";
+ 
+-import { sheetEntryShear, sheetSlideTransform, scrimOpacity } from "@glass/components/sheet/motion";
++import {
++    scrimDetentOpacity,
++    sheetEntryShear,
++    sheetSlideTransform,
++    scrimOpacity,
++} from "@glass/components/sheet/motion";
+ import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
+ import { SheetContent } from "@glass/components/sheet";
+ import {
+@@ -58,6 +63,14 @@
+         // p can transiently go < 0 (entrance overshoot) — the helper must not clamp.
+         expect(sheetSlideTransform("right", -0.015)).toBe("-1.5% 0");
+     });
++
++    it("travels the box and its gap to the edge, so a sheet set in from it leaves wholly", () => {
++        expect(sheetSlideTransform("right", 1, 20)).toBe("calc(1 * (100% + 20px)) 0");
++        expect(sheetSlideTransform("left", 1, 20)).toBe("calc(-1 * (100% + 20px)) 0");
++        expect(sheetSlideTransform("bottom", 0.5, 12)).toBe("0 calc(0.5 * (100% + 12px))");
++        expect(sheetSlideTransform("top", 0.5, 12)).toBe("0 calc(-0.5 * (100% + 12px))");
++        expect(sheetSlideTransform("right", 1, 0)).toBe("100% 0");
++    });
+ });
+ 
+ describe("scrimOpacity (position → clamped opacity)", () => {
+@@ -73,6 +86,28 @@
+     });
+ });
+ 
++describe("scrimDetentOpacity (rung scalar → opacity)", () => {
++    const ladder = [0.4, 0.7, 1];
++
++    it("is 0 at dismissal, so the scrim fades in and out on the sheet's travel", () => {
++        expect(scrimDetentOpacity(0, ladder)).toBe(0);
++        expect(scrimDetentOpacity(-0.02, ladder)).toBe(0);
++        expect(scrimDetentOpacity(0.2, ladder)).toBeCloseTo((0.28 + 0.44 * 0.2) / 2, 12);
++        expect(scrimDetentOpacity(0.01, [1])).toBeLessThan(0.01);
++    });
++
++    it("keeps the law at and above the lowest rung", () => {
++        for (const t of ladder) expect(scrimDetentOpacity(t, ladder)).toBeCloseTo(0.28 + 0.44 * t, 12);
++        expect(scrimDetentOpacity(1.03, ladder)).toBeCloseTo(0.72, 12);
++    });
++
++    it("ramps to the lowest rung above 0 when the ladder holds a rung at 0", () => {
++        expect(scrimDetentOpacity(0, [0, 0.5, 1])).toBe(0);
++        expect(scrimDetentOpacity(0.25, [0, 0.5, 1])).toBeCloseTo((0.28 + 0.44 * 0.25) / 2, 12);
++        expect(scrimDetentOpacity(0.5, [0, 0.5, 1])).toBeCloseTo(0.28 + 0.44 * 0.5, 12);
++    });
++});
++
+ function mountSheet(opts: { side?: "top" | "right" | "bottom" | "left"; motion?: "full" | "reduced" | "off" } = {}) {
+     const Host = defineComponent({
+         setup() {
+--- a/tests/components/sheet/sheet-reach.test.ts
++++ b/tests/components/sheet/sheet-reach.test.ts
+@@ -85,16 +85,21 @@
+         // of the rung its floor will not shrink to, the rung's box less the scalar while it
+         // rises into place, and nothing at a resting rung at or above the floor. As the
+         // scalar runs to 0 on a close the plate leaves past the edge instead of unmounting
+-        // half painted.
++        // half painted. A side plate slides by the width its padding and inner edge will not
++        // narrow past, so at 0 none of it is left at its edge either.
+         const css = read("src/components/sheet/styles.css");
+         const detentRules = rules(css, /\[data-detents\]/).join("\n");
+         expect(detentRules).not.toMatch(/\btransform\s*:/);
+         const translates = detentRules.match(/\btranslate\s*:[^;]*;/g) ?? [];
+-        expect(translates.length).toBe(2);
+-        for (const t of translates) expect(t).toContain("var(--_sheet-below-floor)");
++        expect(translates.length).toBe(4);
++        expect(translates.filter((t) => t.includes("var(--_sheet-below-floor)"))).toHaveLength(2);
++        expect(translates.filter((t) => t.includes("var(--_sheet-past-edge)"))).toHaveLength(2);
+         expect(detentRules).toMatch(
+             /--_sheet-below-floor:\s*max\(\s*0px,\s*max\(var\(--_sheet-floor\), var\(--_sheet-size\)\)\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvh\s*\)/,
+         );
++        expect(detentRules).toMatch(
++            /--_sheet-past-edge:\s*max\(\s*0px,\s*100%\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvw\s*\)/,
++        );
+     });
+ 
+     it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
+--- a/tests/components/sheet/sheet-travel.test.ts
++++ b/tests/components/sheet/sheet-travel.test.ts
+@@ -0,0 +1,249 @@
++// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
++// the box holds the size it rests at and slides whole from past its edge and back, by an
++// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
++// close no longer shrinks the box before it slides, it goes on the frame after the one
++// that shows it wholly past the edge, and a reopen during the close turns from where the
++// box stands.
++//
++// happy-dom has no Web Animations, so `animate` is recorded here: every call keeps its
++// keyframes and timing, and a test finishes it or moves its clock.
++
++import { mount } from "@vue/test-utils";
++import { defineComponent, nextTick, ref } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { Dialog, DialogTitle } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++type Played = {
++    el: Element;
++    frames: Keyframe[];
++    timing: KeyframeAnimationOptions;
++    finish: () => void;
++    cancelled: boolean;
++    currentTime: number;
++};
++
++let played: Played[] = [];
++const VIEW_H = 800;
++const REST_TOP = 380; // the box at rest: its top 380 px down, so its travel is 420 px
++
++beforeEach(() => {
++    played = [];
++    (HTMLElement.prototype as unknown as { animate: unknown }).animate = function (
++        this: Element,
++        frames: Keyframe[],
++        timing: KeyframeAnimationOptions,
++    ) {
++        let resolve!: () => void;
++        const finished = new Promise<void>((r) => (resolve = r));
++        const rec: Played = {
++            el: this,
++            frames,
++            timing,
++            finish: () => {
++                rec.currentTime = Number(timing.duration);
++                resolve();
++            },
++            cancelled: false,
++            currentTime: 0,
++        };
++        played.push(rec);
++        return {
++            finished,
++            get currentTime() {
++                return rec.currentTime;
++            },
++            cancel: () => (rec.cancelled = true),
++            pause: () => {},
++            play: () => {},
++        } as unknown as Animation;
++    };
++    vi.spyOn(window, "innerHeight", "get").mockReturnValue(VIEW_H);
++});
++
++afterEach(() => {
++    delete (HTMLElement.prototype as unknown as { animate?: unknown }).animate;
++    vi.restoreAllMocks();
++});
++
++const plate = () => document.querySelector<HTMLElement>("[data-sheet-test]");
++const slides = () => played.filter((p) => p.el === plate() && "transform" in p.frames[0]!);
++const scrims = () => played.filter((p) => "opacity" in p.frames[0]!);
++const px = (frame: Keyframe) => Number(/translateY\((-?[\d.]+)px\)/.exec(String(frame.transform))![1]);
++const flush = async () => {
++    await nextTick();
++    await nextTick();
++    await new Promise((r) => setTimeout(r, 0));
++};
++
++async function mountSheet() {
++    const open = ref(false);
++    const Harness = defineComponent({
++        components: { Dialog, SheetContent, DialogTitle },
++        setup: () => ({ open }),
++        template: `
++            <Dialog v-model:open="open">
++                <SheetContent side="bottom" :detents="[0.5, 1]" :detent="1" data-sheet-test>
++                    <DialogTitle>Slide</DialogTitle>
++                </SheetContent>
++            </Dialog>
++        `,
++    });
++    const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    const rest = () => {
++        const el = plate();
++        if (el)
++            el.getBoundingClientRect = () =>
++                ({ top: REST_TOP, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - REST_TOP }) as DOMRect;
++    };
++    return { open, wrapper, rest };
++}
++
++describe("the detented sheet slides whole on the compositor", () => {
++    it("opens from wholly past its edge to rest at the size it rests at", async () => {
++        const { open, wrapper, rest } = await mountSheet();
++        open.value = true;
++        await nextTick();
++        rest();
++        await flush();
++        const [slide] = slides();
++        expect(slide).toBeDefined();
++        expect(px(slide!.frames[0]!)).toBe(VIEW_H - REST_TOP);
++        expect(px(slide!.frames[slide!.frames.length - 1]!)).toBe(0);
++        // It ends where the spring first reaches rest, not after it rings there.
++        expect(px(slide!.frames[slide!.frames.length - 2]!)).toBeGreaterThan(0);
++        expect(slide!.timing.fill).toBe("backwards");
++        // The box takes its resting size on its first frame and keeps it through the slide.
++        expect(plate()!.style.getPropertyValue("--_detent-size")).toBe("1");
++        expect(plate()!.style.getPropertyValue("--detent-t")).toBe("1");
++        // The scrim fades in on the same clock, from nothing.
++        const [dim] = scrims();
++        expect(Number(dim!.frames[0]!.opacity)).toBe(0);
++        expect(dim!.timing.duration).toBe(slide!.timing.duration);
++        slide!.finish();
++        await flush();
++        expect(slide!.cancelled).toBe(true);
++        expect(plate()!.style.getPropertyValue("--detent-t")).toBe("1");
++        wrapper.unmount();
++    });
++
++    it("closes at the size it stands at, wholly past the edge on its last frame, then goes", async () => {
++        const { open, wrapper, rest } = await mountSheet();
++        open.value = true;
++        await nextTick();
++        rest();
++        await flush();
++        slides()[0]!.finish();
++        await flush();
++        open.value = false;
++        await flush();
++        const close = slides()[1]!;
++        expect(px(close.frames[0]!)).toBe(0);
++        expect(px(close.frames[close.frames.length - 1]!)).toBe(VIEW_H - REST_TOP);
++        // The box goes once it is past the edge, not after the spring rings there.
++        expect(px(close.frames[close.frames.length - 2]!)).toBeLessThan(VIEW_H - REST_TOP);
++        expect(close.timing.fill).toBe("both");
++        // The close does not shrink the box before it slides.
++        expect(plate()!.style.getPropertyValue("--_detent-size")).toBe("1");
++        const last = scrims().at(-1)!;
++        expect(Number(last.frames[last.frames.length - 1]!.opacity)).toBe(0);
++        close.finish();
++        await nextTick();
++        // The end is painted first: the box is still there on the frame that shows it gone.
++        expect(plate()).not.toBeNull();
++        await new Promise((r) => setTimeout(r, 40));
++        await flush();
++        expect(plate()).toBeNull();
++        wrapper.unmount();
++    });
++
++    it("aims an open at a rung written while it slides in, from where the box stands", async () => {
++        const open = ref(false);
++        const detent = ref<number | null>(0.5);
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogTitle },
++            setup: () => ({ open, detent }),
++            template: `
++                <Dialog v-model:open="open">
++                    <SheetContent side="bottom" :detents="[0.5, 1]" v-model:detent="detent" data-sheet-test>
++                        <DialogTitle>Fit</DialogTitle>
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        open.value = true;
++        await nextTick();
++        // The box rests at the foot, as tall as the size it holds.
++        const el = plate()!;
++        el.getBoundingClientRect = () => {
++            const size = Number(el.style.getPropertyValue("--_detent-size") || 0);
++            const top = VIEW_H * (1 - size);
++            return { top, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - top } as DOMRect;
++        };
++        await flush();
++        const first = slides()[0]!;
++        expect(px(first.frames[0]!)).toBe(VIEW_H * 0.5);
++        const step = Math.floor((first.frames.length - 1) / 3);
++        first.currentTime = step * (1000 / 120);
++        const shown = VIEW_H * 0.5 - px(first.frames[step]!);
++        detent.value = 1;
++        await flush();
++        const aimed = slides()[1]!;
++        expect(first.cancelled).toBe(true);
++        expect(el.style.getPropertyValue("--_detent-size")).toBe("1");
++        // The part on screen holds; the box took its new size past the edge.
++        expect(Math.abs(VIEW_H - px(aimed.frames[0]!) - shown)).toBeLessThan(0.5);
++        expect(px(aimed.frames[aimed.frames.length - 1]!)).toBe(0);
++        aimed.finish();
++        await flush();
++        wrapper.unmount();
++    });
++
++    it("leaves a sheet without detents to its own slide", async () => {
++        const open = ref(false);
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogTitle },
++            setup: () => ({ open }),
++            template: `
++                <Dialog v-model:open="open">
++                    <SheetContent side="right" data-sheet-test><DialogTitle>Plain</DialogTitle></SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        open.value = true;
++        await flush();
++        open.value = false;
++        await flush();
++        expect(played).toHaveLength(0);
++        wrapper.unmount();
++    });
++
++    it("turns a reopen during the close from where the box stands", async () => {
++        const { open, wrapper, rest } = await mountSheet();
++        open.value = true;
++        await nextTick();
++        rest();
++        await flush();
++        slides()[0]!.finish();
++        await flush();
++        open.value = false;
++        await flush();
++        const close = slides()[1]!;
++        // A quarter of the way out, on a sample of the path.
++        const step = Math.floor((close.frames.length - 1) / 4);
++        close.currentTime = step * (1000 / 120);
++        const standing = px(close.frames[step]!);
++        open.value = true;
++        await flush();
++        const back = slides()[2]!;
++        expect(close.cancelled).toBe(true);
++        expect(standing).toBeGreaterThan(0);
++        expect(Math.abs(px(back.frames[0]!) - standing)).toBeLessThan(0.5);
++        expect(px(back.frames[back.frames.length - 1]!)).toBe(0);
++        back.finish();
++        await flush();
++        wrapper.unmount();
++    });
++});
+--- a/tests/composables/motion/exit-clock.test.ts
++++ b/tests/composables/motion/exit-clock.test.ts
+@@ -0,0 +1,67 @@
++/**
++ * The exit clock paints its end before it is done (`spring/exitClock.ts`): a surface
++ * that leaves on it shows its last position, wholly off the screen or wholly faded, for
++ * one frame before whatever `done` removes goes.
++ */
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import { runExitClock } from "@glass/composables/motion/spring/exitClock";
++
++describe("runExitClock", () => {
++    afterEach(() => {
++        vi.unstubAllGlobals();
++    });
++
++    it("calls done on the frame after the one that reached the end", () => {
++        const queue: FrameRequestCallback[] = [];
++        let now = 0;
++        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => queue.push(cb));
++        vi.stubGlobal("cancelAnimationFrame", () => {});
++        const seen: number[] = [];
++        const log: string[] = [];
++        runExitClock(
++            { ms: 50, ease: (k) => k },
++            (k) => {
++                seen.push(k);
++                log.push(`frame ${k.toFixed(2)}`);
++            },
++            () => log.push("done"),
++        );
++        while (queue.length) {
++            const cb = queue.shift()!;
++            cb(now);
++            now += 1000 / 60;
++        }
++        expect(seen[seen.length - 1]).toBe(1);
++        // The end is a frame of its own; done follows it, never shares it.
++        expect(log.slice(-2)).toEqual(["frame 1.00", "done"]);
++        expect(log.filter((l) => l === "done")).toHaveLength(1);
++    });
++
++    it("never calls done once stopped on its last frame", () => {
++        const queue = new Map<number, FrameRequestCallback>();
++        let next = 0;
++        let now = 0;
++        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
++            queue.set(++next, cb);
++            return next;
++        });
++        vi.stubGlobal("cancelAnimationFrame", (id: number) => queue.delete(id));
++        let ended = false;
++        let done = 0;
++        const stop = runExitClock(
++            { ms: 20, ease: (k) => k },
++            (k) => (ended = k === 1),
++            () => (done += 1),
++        );
++        while (queue.size) {
++            const [id, cb] = queue.entries().next().value!;
++            queue.delete(id);
++            cb(now);
++            now += 1000 / 60;
++            if (ended) stop();
++        }
++        expect(ended).toBe(true);
++        expect(done).toBe(0);
++    });
++});
+--- a/tests/setup.ts
++++ b/tests/setup.ts
+@@ -141,6 +141,7 @@
+ HTMLElement.prototype.scrollIntoView = vi.fn();
+ HTMLElement.prototype.animate = vi.fn(() => ({
+     cancel: vi.fn(),
++    pause: vi.fn(),
+     play: vi.fn(),
+     finished: Promise.resolve(),
+ })) as unknown as typeof HTMLElement.prototype.animate;

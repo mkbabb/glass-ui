@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/b6-cure
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (8 tests | 1 failed) 1518ms
+     × starts a leg from a box on screen at once, and holds only one from past the edge 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the detented sheet slides whole on the compositor > starts a leg from a box on screen at once, and holds only one from past the edge
+AssertionError: expected [ [ true, null ], [ true, null ] ] to deeply equal [ [ false, 1234 ], [ false, 1234 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     false,
+-     1234,
++     true,
++     null,
+    ],
+    [
+-     false,
+-     1234,
++     true,
++     null,
+    ],
+  ]
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:278:78
+    276|             for (const [from, to] of [[0.4, 0], [0.4, 1], [1, 0]] as c…
+    277|                 playTravel(parts, { ...leg, from, to }, () => {}).stop…
+    278|                 expect(played.slice(-2).map((p) => [p.paused, p.startT…
+       |                                                                              ^
+    279|                     [false, 1234],
+    280|                     [false, 1234],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  10:58:43
+   Duration  2.83s (transform 595ms, setup 67ms, import 876ms, tests 1.52s, environment 217ms)
+
