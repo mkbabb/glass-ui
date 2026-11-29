@@ -1,0 +1,38 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/r3-plain
+
+(node:72032) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dialog/dialog-dismiss.test.ts (9 tests | 1 failed) 93ms
+     × binds no dismiss intent anywhere in demo/ 82ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-dismiss.test.ts > G-DLG-DISMISS · no consumer-side guards > binds no dismiss intent anywhere in demo/
+AssertionError: expected [ 'demo/__phone/Page.vue' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "demo/__phone/Page.vue",
++ ]
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts:85:27
+     83|             DISMISS_INTENTS.test(readFileSync(f, "utf8")),
+     84|         );
+     85|         expect(offenders).toEqual([]);
+       |                           ^
+     86|     });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 48 passed (49)
+      Tests  1 failed | 325 passed | 1 skipped (327)
+   Start at  16:11:54
+   Duration  26.67s (transform 3.20s, setup 2.07s, import 13.25s, tests 20.58s, environment 9.90s)
+
+vitest rc=1

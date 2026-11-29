@@ -1,0 +1,16 @@
+restart 14:30:37: trees made git roots so Tailwind scans them
+noted at 15:08:03: the first chromium batch was killed by the guard (caller died: the chain was stopped to hold WebKit for the side-sheet fix); nested and cuts on the cure not read in it
+chromium-b rc=0 15:14:40
+fine-webkit plain probe hung 18 min at 0% CPU in its first cell (WebKit 2311, desktop context); stopped by PID at 15:48:13
+fine-webkit cure probe hung the same way (3 min at 0% CPU in its first cell); stopped by PID at 16:05:09
+webkit rc=0 16:11:40
+vitest plain rc=0 16:12:26
+vitest cure rc=0 16:12:58
+vitest combined rc=0 16:13:31
+chain-r5b end 16:13:31
+tail chromium rc=0 16:27:13
+tail webkit: stopped while it waited 16:55:41 for the machine-wide WebKit lock (held by other sessions since 16:27), to run the unit suites again; the gutter and fine-lane reads in WebKit queued again after them
+vitest cure (with the side arm's test) rc=0 16:56:17
+vitest combined (with the side arm's test) rc=0 16:56:57
+tail webkit rc=0 17:07:18
+vitest combined (rows patch b66d6735, 16:32) rc=0 17:10:56

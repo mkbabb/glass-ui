@@ -9,6 +9,7 @@ declare global {
         __psReady?: boolean;
         __psError?: string;
         __psPressed?: number;
+        __psViz?: number;
     }
 }
 

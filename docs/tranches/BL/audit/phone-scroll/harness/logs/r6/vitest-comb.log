@@ -1,0 +1,38 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/r6-comb
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts (9 tests | 1 failed) 52ms
+     × confines the library binding to ONE file 5ms
+(node:65353) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-dismiss.test.ts > G-DLG-DISMISS · no consumer-side guards > confines the library binding to ONE file
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "src/components/dialog/DialogContent.vue",
++   "src/components/dialog/DialogContent.vue.orig",
+  ]
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts:92:25
+     90|             DISMISS_INTENTS.test(readFileSync(f, "utf8")),
+     91|         );
+     92|         expect(binders).toEqual(["src/components/dialog/DialogContent.…
+       |                         ^
+     93|     });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 51 passed (52)
+      Tests  1 failed | 338 passed | 1 skipped (340)
+   Start at  20:43:12
+   Duration  23.44s (transform 1.57s, setup 1.95s, import 9.00s, tests 19.97s, environment 8.61s)
+
+vitest rc=1

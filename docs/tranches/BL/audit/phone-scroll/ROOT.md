@@ -3,10 +3,1364 @@
 O-419 (the owner, 2026-11-23: "the dropdowns scroll the entire screen when using them" and
 "the filter drawer scrolls the entire screen, too, on mobile"), O-348 (2), O-347 (1). Read on
 `release/11.1.1` at `108fd6051` (the tip on 2026-11-23 11:20; both trees below are that
-commit's `src`). This record is the first row of 11.1.2: the build takes `cure.patch`, and
-`scrim.patch` unless 11.1.1 takes it first.
+commit's `src`). This record is the first row of 11.1.2: the build takes `cure.patch` alone,
+which carries `scrim.patch`'s law (the cure's fourth round, next, and the third round under
+it). The sections after it are the earlier rounds, kept as they stood, with a line where a
+later round withdrew a claim.
+
+## The cure's fourth round (2026-11-28)
+
+The third round's critic (VERIFY.md, "Round 3 of the cure: the critic") found the cure of
+the owner's report holding, and four items blocking in the rows folded in beside it: G-4's
+reach made a sideways scroll under `scroll` and moved a body that pads itself; the record
+told atlas its `overflow: visible` override was redundant; the scope's MB-07 and MB-11 went
+unanswered; and GL-11's gutter was read failing and left uncured. This round answers the
+four and the critic's notes. Read on `release/11.1.1` at `82d8691c8`, whose `src` and
+`tests` are unchanged since `f4a6ccaca`, where the third round read.
+
+`cure.patch` is one patch (sha256 `062aad68…1caa`): 20 files (15 in `src`, 5 tests). It
+applies with `patch -p1` to a `git archive` of `release/11.1.1` with no offset and no fuzz,
+and the tree it makes is the cured tree the witnesses read, file for file. With the atlas
+lane's patch (`design/atlas-rows-1112/cure.patch`, sha256 `b66d6735…357f`, unchanged since
+16:32) it applies in either order with no offset and no fuzz, and both orders give the same
+tree; `vue-tsc --noEmit -p tsconfig.src.json` is clean on the cured tree and on that
+combined tree, and the unit suites pass on the combined tree (the witnesses, below). The
+third round's patch is kept beside it as `cure-round3.patch`; `scrim.patch` stays in this
+folder unchanged and is carried inside `cure.patch`; `detents.patch` stays out of 11.1.2
+(atlas's (d) is still open) and still applies over the cure. Nothing is committed.
+
+One item needs the orchestrator: the scope's line for MB-07 asks for a tap beside a
+non-modal sheet that presses nothing, which would take the tap atlas's entity sheet stays
+open for. This round keeps the strip live and proposes the line's amendment (item 3).
+
+### The iPhone gate (it replaces the third round's)
+
+On the 11.1.2 candidate in Safari on the owner's iPhone; the build names the candidate's
+URL. Note the iOS version first (Settings > General > About). Hold the phone upright for
+steps 1 to 13 and 15; step 14 repeats four of them with the phone held sideways. Steps 1
+and 5 gate the ship: if either acts, the build cures it in the same change.
+
+1. Scroll the page a little, open a Select with four options, and swipe up and down on
+   the options. The page stays still, the Select stays open, and nothing is picked.
+2. Open a Select with a long list and swipe on the list. The list scrolls and the page
+   does not.
+3. Open a Select, a menu and a popover in turn, and tap the page beside each. Each
+   closes, and nothing under the finger is pressed. Then do the same with a menu and a
+   popover that make the page behind them inert, and with a menu opened by a long press.
+4. Open the filter drawer shaped like the reading site's: it rises from the foot of the
+   screen to nine tenths of its height and has its own scrolling list of filters. Swipe
+   on its list, on its header, and on the strip of page above it. The page does not
+   move, and the drawer stays open. Then tap the button in the strip above it. The strip
+   is not dimmed while the drawer is open; the tap closes the drawer, and the button
+   acts.
+5. In the drawer, start a swipe on a Select's field. The Select does not open.
+6. In the same drawer, scroll its list down a little, then swipe up on it, and do it
+   again with the list at its top. Note whether the list follows the finger each time,
+   or whether the first swipe moves nothing.
+7. Tap the dim area behind a dialog, a sheet and the command palette. Each closes. In a
+   dialog with a text field, type in the field, then tap the dim area of a dialog that
+   refuses to close: the caret stays in the field and the keyboard stays up.
+8. Open and close, one at a time, a Select, a menu, a popover, a dialog, a sheet from the
+   foot, the drawer and a sheet that rests at several heights. Watch each as it opens and
+   as it closes, closing it once by its own button or a row, once by a tap beside it or on
+   the dim area, and once by the button that opened it where that button is still in
+   reach. Each one grows, slides or fades in and out; none appears or vanishes at once,
+   none jumps or narrows as it closes, and no strip of it is left on screen in the moment
+   before it goes. The dim behind the sheet that rests at several heights fades in and
+   out with it.
+9. In a sheet or a dialog with a text field, tap the field so the keyboard comes up, then
+   swipe on the sheet, on its list and on the page beside it. Note whether the page
+   behind moves. It may: iOS lets the page scroll while the keyboard is up, and that is a
+   known limit of this fix.
+10. In a dialog with a menu, open the menu and tap a button on the dialog beside it. Note
+    whether the button acts.
+11. At every open and close, watch the address bar and the page. Neither jumps.
+12. Scroll until the toolbar shrinks, then repeat steps 1 and 4.
+13. Open a surface and start a swipe at once, without lifting the finger between the tap
+    and the swipe. Note whether the page moves.
+14. Hold the phone sideways and repeat steps 1, 3, 4 and 8. At this width the reading
+    site's filter drawer is a rounded panel about 26rem wide, set in from the screen's top
+    and right edges by a small margin, as tall as its content up to the screen's height
+    less two margins: open the drawer shaped like it and swipe on its list, its foot and
+    the page beside it, and the page does not move. Close it by each way it closes; no
+    strip of it is left at the edge before it goes.
+15. Open a sheet that rests at several heights and holds a row a little wider than the
+    sheet, and swipe sideways on that row and on the rest of the sheet's body. Nothing
+    moves sideways, and the body still scrolls up and down.
+
+### The four items
+
+**1. G-4's reach crossed the region's edge.** Cause: the third round gave the detented
+body `padding-inline: 4px` and `margin-inline: -4px` so a focus ring at its edge would stay
+inside its clip, but the region had no inline padding of its own, so the body's box ran
+4 px past the region on each side. Under `scroll` the region is itself a scroller
+(`overflow-y: auto`, so `overflow-x` computes to `auto`), and those 4 px became a sideways
+range. Cure: the region takes the same reach from the plate's padding, as the body does
+from the region's: `padding-inline` of the reach and `margin-inline` of minus the reach
+on the detented region, so its rows keep their place and the body's box ends at the
+region's padding edge, inside it; and under `scroll` the detented region takes
+`overflow-x: hidden`, so it scrolls on the block axis only, as its body does. The reach is
+one private custom property on the detented plate, the ring's width and the `.focus-ring`
+recipe's 2 px offset (`calc(var(--focus-ring-width) + 2px)`, 4 px).
+
+| arm | engine | tree | region overflow-x, scrollWidth/clientWidth, script reaches | body overflow-x, scrollWidth/clientWidth, script reaches | edge x (header x) | swipe: region, body | wheel: region, body | ring whole |
+|---|---|---|---|---|---|---|---|---|
+| no scroll | chromium | plain | visible, 364/364, 0 | auto, 374/364, 10 | 13 (13) | 0, 10 | 0, 10 | False (-1 against 13) |
+| no scroll, body padded 16 | chromium | plain | visible, 364/364, 0 | auto, 374/364, 10 | 29 (13) | 0, 10 | 0, 10 | True (15 against 13) |
+| scroll | chromium | plain | auto, 364/364, 0 | auto, 374/364, 10 | 13 (13) | 0, 10 | 0, 10 | False (-1 against 13) |
+| scroll, body padded 16 | chromium | plain | auto, 364/364, 0 | auto, 374/364, 10 | 29 (13) | 0, 10 | 0, 10 | True (15 against 13) |
+| no scroll | chromium | cure | visible, 372/372, 0 | hidden, 382/372, 10 | 13 (13) | 0, 0 | 0, 0 | True (9 against 9) |
+| no scroll, body padded 16 | chromium | cure | visible, 372/372, 0 | hidden, 382/372, 10 | 25 (13) | 0, 0 | 0, 0 | True (21 against 9) |
+| scroll | chromium | cure | hidden, 372/372, 0 | hidden, 382/372, 10 | 13 (13) | 0, 0 | 0, 0 | True (9 against 9) |
+| scroll, body padded 16 | chromium | cure | hidden, 372/372, 0 | hidden, 382/372, 10 | 25 (13) | 0, 0 | 0, 0 | True (21 against 9) |
+| no scroll | webkit | plain | visible, 364/364, 0 | auto, 374/364, 10 | 13 (13) | not driven | 0, 10 | False (9 against 13) |
+| no scroll, body padded 16 | webkit | plain | visible, 364/364, 0 | auto, 364/364, 0 | 29 (13) | not driven | 0, 0 | True (25 against 13) |
+| scroll | webkit | plain | auto, 364/364, 0 | auto, 374/364, 10 | 13 (13) | not driven | 0, 10 | False (9 against 13) |
+| scroll, body padded 16 | webkit | plain | auto, 364/364, 0 | auto, 364/364, 0 | 29 (13) | not driven | 0, 0 | True (25 against 13) |
+| no scroll | webkit | cure | visible, 372/372, 0 | hidden, 382/372, 10 | 13 (13) | not driven | 0, 0 | True (9 against 9) |
+| no scroll, body padded 16 | webkit | cure | visible, 372/372, 0 | hidden, 372/372, 0 | 25 (13) | not driven | 0, 0 | True (21 against 9) |
+| scroll | webkit | cure | hidden, 372/372, 0 | hidden, 382/372, 10 | 13 (13) | not driven | 0, 0 | True (9 against 9) |
+| scroll, body padded 16 | webkit | cure | hidden, 372/372, 0 | hidden, 372/372, 0 | 25 (13) | not driven | 0, 0 | True (21 against 9) |
+
+`witness-r6.mjs` `g4`: a detented bottom Sheet at 390x844 by touch whose body holds a block
+10 px wider than the body and a button at its inline-start edge, with and without `scroll`,
+and with and without 16 px of the site's own inline padding on the body (an unlayered rule,
+as keyframes.js pads its sheet's first row). "Script reaches" is the `scrollLeft` a script
+gets by setting it to 20; "edge x" is the button's left edge against the header's; the
+swipe is a 200 px sideways CDP touch drag (not driven in WebKit, which has no touch move)
+and the wheel five sideways turns of 40 in a touch context without the mobile flag; "ring
+whole" reads the left edge of the button's focus ring, focused from the keyboard, against
+the left edge of the body's clip, and the focus move scrolled nothing sideways on the cure. On
+the third round's patch the critic read the `scroll` region at 368/364 with a `scrollLeft`
+of 4 (`data/c3/g4scroll-chromium-cure.json`); on this cure the region is 372/372 with none,
+in both engines and every arm. No swipe or wheel moves the region or the body sideways on
+the cure, the ring is whole in every arm, and an unpadded body's edge stays at the header's
+x 13.
+
+A body that sets its own inline padding is the cost, and it cannot be avoided. The ring
+needs the body's clip 4 px outside its content, so the body's box must stand 4 px outside
+where its content sits; a body's own padding is measured from its box, and glass cannot
+tell a body that pads itself from one that does not. A rule that leaves an unpadded body
+in place (padding and a negative margin) moves a body that pads itself 4 px out, because
+its own padding replaces glass's and the margin stays; a rule that leaves a padded body in
+place (padding, no margin) moves every unpadded body's content 4 px in from its header and
+footer. This round keeps the unpadded body in place: glass's own sheets and atlas's two
+detented sheets (its filter drawer and its entity sheet), whose region children do not pad
+themselves inline. The padded arm above shows the cost: its content sits at x 25 on the cure
+against 29 on 11.1.1. keyframes.js is the one consumer read here whose region child pads
+itself: its upright-phone controls sheet is `:detents` with `scroll` (`ControlsPaneWrapper.vue:251-256` on `origin/master`), and its
+first row, `.sheet-head-row`, pads itself from an unlayered rule
+(`ControlsPaneWrapper.css:381-387`), so on the cure that row's Reset and channel Select
+stand 4 px further out than its pane's cards, which sit in a `display: contents` slot and
+are not the rule's target. Its remedy is `margin-inline: 0` beside its own padding; the
+rule's comment in `sheet/styles.css` says so. Home Assistant's phone sheet body sets its
+own unlayered `margin-inline`, padding and `overflow` (`tiles/css/sheet.css:73-83` on
+`master`), so it is unchanged; its region is not a scroller (no `scroll`), so the body's
+reach past the region's padding paints whole inside the plate.
+
+What stays as it was: a body 10 px wider than its region gives no sideways scroll to a
+finger or a wheel, but a script that sets its `scrollLeft` still reaches 10, and a focus
+move into the wider part can scroll it into view. `overflow: hidden` keeps a scroll
+container; only `clip` would remove the range, and `clip` beside `overflow-y: auto`
+computes to `hidden`.
+
+**2. atlas's override stays.** The third round said atlas's `overflow: visible` on its
+drawer's region child "becomes redundant"; it does not, and that line is withdrawn where it
+stands. atlas's drawer body reaches 12 px into the sheet's inline-end padding to run its
+scroll bar there (`FilterPanel.vue:663-673` at the live line), and glass's reach is the
+ring's 4 px:
+
+| override | engine | tree | child overflow-x | child scrollWidth/clientWidth | script reaches | body past the clip | head x, first row x |
+|---|---|---|---|---|---|---|---|
+| without | chromium | plain | auto | 376/364 | 12 | 12 | 13, 13 |
+| with | chromium | plain | visible | 376/364 | 0 | None | 13, 13 |
+| without | chromium | cure | hidden | 380/372 | 8 | 8 | 13, 13 |
+| with | chromium | cure | visible | 380/372 | 0 | None | 13, 13 |
+| without | webkit | plain | auto | 376/364 | 12 | 12 | 13, 13 |
+| with | webkit | plain | visible | 376/364 | 0 | None | 13, 13 |
+| without | webkit | cure | hidden | 380/372 | 8 | 8 | 13, 13 |
+| with | webkit | cure | visible | 380/372 | 0 | None | 13, 13 |
+
+Without the override the cure clips 8 of atlas's 12 px and leaves an 8 px range a script
+or a focus move can scroll; with it nothing is clipped, there is no range, and the drawer's
+head and rows stand where they do on 11.1.1 (x 13). Glass cannot take atlas's 12 px as its
+reach: that is the plate's whole padding, and a body that pads itself would then move 12 px
+out instead of 4. So atlas keeps the override; the note says so, and its third ask is now
+to keep it and check the rows at 390.
+
+**3. MB-07 and MB-11: the strip above a non-modal sheet.** The scope's line (2026-11-28,
+O-440): "The strip above a sheet: the round reads whether a non-modal detented sheet's strip
+dims with the detented scrim law and says so; the tap there closes the sheet and presses
+nothing either way."
+
+The read (`witness-r6.mjs` `strip`: atlas's phone drawer at 0.9, 390x844 by touch, with
+reka's own outside press and with atlas's `@interact-outside.prevent`):
+
+| outside press | engine | tree | scrims | at the strip | strip pixels the same | root | tap on the press target: pressed, drawer open |
+|---|---|---|---|---|---|---|---|
+| reka | chromium | plain | 0 | div.ps-block | True | visible | 1, False |
+| prevented | chromium | plain | 0 | div.ps-block | True | visible | 1, True |
+| reka | chromium | cure | 0 | div.ps-block | True | hidden | 1, False |
+| prevented | chromium | cure | 0 | div.ps-block | True | hidden | 1, True |
+| reka | webkit | plain | 0 | div.ps-block | True | visible | 1, False |
+| prevented | webkit | plain | 0 | div.ps-block | True | visible | 1, True |
+| reka | webkit | cure | 0 | div.ps-block | True | hidden | 1, False |
+| prevented | webkit | cure | 0 | div.ps-block | True | hidden | 1, True |
+
+The strip does not dim, on either tree, in either engine. A non-modal root renders no
+scrim (`dialog/ModalOverlay.vue:70`, `v-if="root.modal.value"`), the point at (150, 40) is
+the page's own block, and a screenshot of a band of the strip is the same, byte for byte,
+before the open and while open. A tap on the button in the strip presses it in every arm;
+with reka's own outside press the drawer closes on that tap, and with atlas's prevent it
+stays open (on atlas, atlas's arbiter closes it).
+
+The second half is not built, and this record asks the orchestrator to amend the line. A
+tap beside a sheet can press nothing only if glass lays its clear layer under the sheet,
+and a layer under a non-modal sheet takes every press beside it, the presses a site keeps
+the sheet open for included. atlas's own entity sheet is such a site: it is non-modal, and
+its outside press keeps it open when the press lands on a figure (`EntityDetail.vue:326-335`
+at the live line), so a tap on the next mark adds that mark while the sheet stays.
+`witness-r6.mjs` `chord` builds it:
+
+| engine | tree | after the open | a tap on the figure: open, runs | the same with a clear layer under the sheet: open, runs |
+|---|---|---|---|---|
+| chromium | plain | open True, root visible | True, 1 | False, 0 |
+| chromium | cure | open True, root hidden | True, 1 | False, 0 |
+| webkit | plain | open True, root visible | True, 1 | True, 0 |
+| webkit | cure | open True, root hidden | True, 1 | True, 0 |
+
+On both trees, in both engines, the tap on the figure runs and the sheet stays. With a clear
+layer put under the sheet by the script, as glass lays one under a Select, the same tap
+lands on the layer and the figure's tap does not run: in Chromium the sheet closes, and in
+WebKit it stays open with nothing run. keyframes.js's controls sheet rests on the same
+contract: it is non-modal so that "the page-behind stage stays visible +
+interactive" (`ControlsPaneWrapper.vue:194-203`). The live-behind contract in
+`sheet/styles.css` promises a `modal={false}` sheet the page's pointer events, and a layer
+would break it on every touch screen. Apple's nonmodal sheet is the same: "Without a
+dimming view, the undimmed area around the sheet responds to user interaction, allowing for
+a nonmodal experience." (UIKit, `UISheetPresentationController.largestUndimmedDetentIdentifier`),
+and "When a nonmodal sheet is onscreen, people use its functionality to affect the parent
+view without dismissing the sheet." (HIG, Sheets; both read again on developer.apple.com
+on 2026-11-28). The sheet that should dim its strip and spend the tap beside it on the close
+is the modal sheet: its scrim dims the strip with the detented
+scrim law and takes the tap, closing the sheet and pressing nothing (ModalScrim, as the
+third round reads it). So the rule stands as the third round wrote it, and the record
+proposes this line for the scope in place of the one above:
+
+> The strip above a sheet: a non-modal sheet's strip does not dim and stays live, so a tap
+> there reaches the page, and closes the sheet unless the site keeps it open; a sheet whose
+> strip should dim and spend the tap on the close opens modal, whose scrim does both with
+> the detented scrim law. atlas is told why (its entity sheet's next-mark tap needs the live
+> strip) and how (its drawer can open modal on a phone, or its arbiter can spend the click
+> that follows the press it closes on).
+
+The note to atlas says this. The rest of MB-07 is this cure: a gesture on a sheet, drawer,
+dialog or list, or beside one, does not move the page on touch (the third round, unchanged
+here), and "a Dialog or Sheet locks the page with its gutter kept" is item 4. MB-11's
+Select, menu and popover are the third round's layer, unchanged; its trays, notes and cards
+are atlas's.
+
+**4. GL-11's gutter.** `witness-r6.mjs` `gutter` and `gutter-legacy`: 1280x800 with a
+mouse, the page parked at 1000, a modal Sheet with `scroll` and a modal Dialog with
+`scroll`, read before the open, while open and after a close by Escape. The root's box
+(its laid-out width), its `clientWidth`, the centre of a block centred in the page, the
+right edge of a fixed box set against the inline end (the page's press target), and the
+root's `padding-inline-end`. Two kinds of bar: the overlay bars this Mac draws by default,
+and classic bars, by starting the browser through `harness/bin/legacy-bars.sh`, which
+passes Cocoa's `-AppleShowScrollBars Always` to the browser process (a Mac set to always
+show its bars; Windows and Linux draw classic bars by default). Nothing is written to the
+system's settings.
+
+| bars | root bar | surface | engine | tree | before: root box/clientWidth, centre, fixed right, root padding | open | after Escape |
+|---|---|---|---|---|---|---|---|
+| overlay | native | sheet | chromium | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | native | dialog | chromium | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | styled | sheet | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | styled | dialog | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | native | sheet | chromium | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | native | dialog | chromium | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | styled | sheet | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | styled | dialog | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | native | sheet | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | native | dialog | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | styled | sheet | webkit | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | styled | dialog | webkit | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | native | sheet | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | native | dialog | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| overlay | styled | sheet | webkit | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+| overlay | styled | dialog | webkit | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | sheet | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | dialog | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | thin | sheet | chromium | plain | 1269/1269 c 634.5 f 1261 pad 0px | 1269/1280 c 634.5 f 1261 pad 0px | 1269/1269 c 634.5 f 1261 pad 0px |
+| classic | thin | dialog | chromium | plain | 1269/1269 c 634.5 f 1261 pad 0px | 1269/1280 c 634.5 f 1261 pad 0px | 1269/1269 c 634.5 f 1261 pad 0px |
+| classic | styled | sheet | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | styled | dialog | chromium | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | sheet | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | dialog | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | thin | sheet | chromium | cure | 1269/1269 c 634.5 f 1261 pad 0px | 1269/1280 c 634.5 f 1261 pad 0px | 1269/1269 c 634.5 f 1261 pad 0px |
+| classic | thin | dialog | chromium | cure | 1269/1269 c 634.5 f 1261 pad 0px | 1269/1280 c 634.5 f 1261 pad 0px | 1269/1269 c 634.5 f 1261 pad 0px |
+| classic | styled | sheet | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | styled | dialog | chromium | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1265/1280 c 632.5 f 1257 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | sheet | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | native | dialog | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | thin | sheet | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | thin | dialog | webkit | plain | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | styled | sheet | webkit | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | styled | dialog | webkit | plain | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | native | sheet | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | native | dialog | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | thin | sheet | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | thin | dialog | webkit | cure | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px | 1280/1280 c 640 f 1272 pad 0px |
+| classic | styled | sheet | webkit | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+| classic | styled | dialog | webkit | cure | 1265/1265 c 632.5 f 1257 pad 0px | 1280/1280 c 632.5 f 1272 pad 15px | 1265/1265 c 632.5 f 1257 pad 0px |
+
+Cause: with classic bars, read in Chromium, the gutter holds on 11.1.1 for the engine's own
+bar (15 px), `scrollbar-width: thin` (11 px) and a bar the page styles with
+`::-webkit-scrollbar`: the centred block and the fixed box stay where they were. WebKit did
+not take the classic launch: under it, as under the default one, its own bar and `thin`
+take no room and its styled bar behaves as an overlay one, so WebKit's classic case is not
+read (below, "Not run"). With overlay bars, in both engines, the engine's own bar and `thin`
+take no room, so there is nothing to keep; a bar the page styles takes 15 px, and once the
+root is hidden the engine keeps only the system bar's width (none) as its gutter, so the
+root's box widens by 15 px and the centred block moves 7.5 px. Cure: the lock measures the root's box as it takes hold and pads the root's inline end by the width
+the box gained (`root-scroll-lock.ts`), and puts the page's own value back on the last
+release. Where the gutter holds the box gains nothing and nothing is padded. A first try
+measured `clientWidth`, which Chromium reports without the kept gutter (1265, then 1280
+while the centred block stays at 632.5 with classic bars), so it padded where nothing had
+moved and pushed the centred block to 625 (`data/r6/try/`); the root's box is the measure
+that tracks the layout. A fixed box set against the inline end still moves by the bar in the
+overlay-and-styled case (limit 8). No consumer read here styles its root's bar: value.js,
+keyframes.js, fourier-analysis, daraksha and gaggle on `origin/master`, atlas's live line
+and Home Assistant's `master` have no `::-webkit-scrollbar`, `scrollbar-width` or
+`scrollbar-color` on the root. The atlas lane's reading ("the content does not move (x 36
+before and while open)") read a block anchored at the left, which cannot show the shift,
+and its launch is this record's overlay case with a styled bar in both engines: it keeps
+Chromium's bars shown (it drops `--hide-scrollbars`, as `witness-r6.mjs` does, and this Mac
+draws overlay bars), and its dialog cells style the root's bar to 15 px in both engines. So
+it read the case that moves, with a marker that could not show it. A block centred in the
+page shows it (above).
+
+GL-11's Sheet half, read again with the styled bar (`gutter` lane, `gl11-wheel` and
+`gl11-close`, a bottom Sheet with `scroll` and a 40-row body, the page at 1004): eight wheel
+turns of 300 over a `modal={false}` sheet's region scroll the page from 1004 to 1904 on
+11.1.1, in both engines, and leave it at 1004 on the cure (the region's
+`overscroll-behavior` reads `contain`); under the modal sheet the page holds on both trees.
+After a close by Escape, by the close button and, on the modal sheet, by the scrim, the
+page stands at 1004 on both trees. While the modal sheet is open the centred block stands at 640 on
+11.1.1 and at 632.5 on the cure, in both engines.
+
+### The critic's notes
+
+1. **atlas's other two non-modal sheets.** The note now names the entity sheet and the
+   dictionary sheet: on touch they hold the page while open, the entity sheet's reveal
+   scroll survives the hold (a script still scrolls the page, as the critic read), and the
+   next-mark tap still reaches the page (item 3).
+2. **Ask 2.** It now names any glass surface opened from the drawer and the layer by its
+   slot, `[data-slot="overlay-outside"]`, since atlas's arbiter stands aside only for a
+   listbox or a menu and a popover's panel is `role="dialog"`. With no layer under a
+   non-modal sheet, every element in that slot belongs to a Select, a menu or a popover,
+   so treating it as inside the drawer keeps one tap per surface.
+3. **The layer's box** is now inline (`position: fixed; inset: 0` in its `style`, with its
+   `zIndex` and `pointerEvents`), so it covers the viewport whatever stylesheet the page
+   loads; the `fixed inset-0` classes are gone from it.
+4. **G-2's trigger route on the detented sheets.** `exits.mjs` adds three cells where the
+   trigger is in reach: a non-modal bottom detented sheet with the 760 px body at its 0.7
+   rung (`det-free`: Escape, its close, the page's press target, its trigger), atlas's
+   phone drawer with its trigger in a bar over its foot (`pdrawer-bar`, the trigger), and a
+   non-modal right detented sheet at 1440 (`right-det-free`: Escape, its close, its
+   trigger). Read on both trees (below).
+5. **Gate step 14** now reads atlas's sideways drawer as atlas draws it
+   (`FilterPanel.vue:560-574`): rounded, about 26rem wide, set in from the top and right
+   edges, as tall as its content up to the screen less two margins.
+6. **The single-tap switch on a tablet** is stated as limit 4.
+7. **A modal menu or popover opened inside a held non-modal sheet** is stated as limit 6.
+8. **The touch-laptop path** (a touch on a fine primary pointer) is still read only by the
+   unit test; every browser context here matches `(pointer: coarse)` when it has touch.
+
+The critic also found that the record put the cure's one Chromium "appears 0.353" on the
+side detented sheet down to a dropped frame, where that cell's gap was 10 ms. The critic is
+right, and that cause is withdrawn: the step came on a frame 10 ms after the last. This round
+read the side detented sheets' opens again on the cure, ten in Chromium (five in
+`exits.mjs`, the routes of `right-det` and `left-det`, and five in the critic's `detopen`
+lane) and five in WebKit (`exits.mjs`); none shows the step (the witnesses, below). With
+the critic's five Chromium opens, that is one open in twenty in Chromium. Its cause is not
+known (limit 11).
+
+And the atlas lane's combined tree reads one effect of the layer this record had not named
+(its `pop-touch` cell, RED on the combined tree only): on touch, the tap that closes an open
+popover by its own trigger lands on the layer, which covers the trigger too, so the popover
+closes but the trigger's own click does not run for that tap (2 runs for 3 taps). That is
+the layer's rule (the tap that closes the surface presses nothing, the trigger included).
+UIKit's popover documents the same default: "When a popover is active, interactions with
+other views are normally disabled until the popover is dismissed."
+(`UIPopoverPresentationController.passthroughViews`, read again on 2026-11-28.) It is now
+stated in the rule below, in limit 12 and in the note; in atlas, the term card's trigger
+hangs nothing on that click and the easter-egg marker pins only with Shift held (the atlas
+lane's reading), and the figure note's trigger is not read.
+
+### The rule (the third round's, with the trigger stated)
+
+On touch, that is when the primary pointer is coarse or a touch opened the surface, at any
+width:
+
+- a swipe begun on an open glass surface or beside it does not move the page, except while
+  the keyboard is up or the page is zoomed on iOS (the limits, below);
+- a tap beside an open Select, DropdownMenu, ContextMenu or click Popover, modal or not,
+  its own trigger included, closes it and presses nothing under it, with one exception:
+  beside a menu or a popover opened in a modal Dialog or Sheet, the tap that closes it
+  lands on the modal plate and presses what is under it there;
+- a tap beside an open `modal={false}` Sheet or Dialog reaches the page, as beside an
+  iPhone's nonmodal sheet, and closes the surface unless the site keeps it open; its strip
+  is not dimmed. A sheet that should dim the page and spend the tap beside it on the close
+  is a modal one.
+
+With a mouse on a fine pointer nothing changes from 11.1.1 at any width. The scrim's press
+change, the scrim law, the exit clock's last frame, the detented region's and body's
+block-only scroll, the `scroll` region's `contain` and the lock's width apply to every input
+and width.
+
+### The changes (from the third round's patch)
+
+`cure.patch`, 20 files (15 in `src`, 5 tests); against the third round's patch
+(`cure-round3.patch`, kept beside it) it changes three files and adds one:
+
+- `sheet/styles.css`: the detented plate names the ring's reach
+  (`--_sheet-ring-reach`); the detented region takes it as padding and gives it back as
+  margin; the detented region under `scroll` takes `overflow-x: hidden`; the detented body's
+  padding and margin read the same property, and its comment states what a body that pads
+  itself does.
+- `_shared/overlay/root-scroll-lock.ts`: the first acquire measures the root's box before
+  and after it hides the root and pads the root's inline end by the width gained; the last
+  release puts back the page's own `padding-inline-end` with its `overflow`.
+- `_shared/overlay/outside.ts`: the layer's box inline; the comment on the non-modal sheet
+  says why it lays no layer.
+- `tests/components/_shared/root-scroll-lock.test.ts` (new): the lock pads by the width the
+  root's box gains and lets it go, pads nothing where the gutter holds, and measures once
+  for nested holds.
+
+Every other file is the third round's, byte for byte.
+
+### The witnesses
+
+The same engines as the third round: Playwright's headless Chromium shell (149.0.7827.55)
+and its WebKit (26.5, build 2311, not Safari), from `harness/`, one browser per run and a
+new context per cell. `r6-plain` is `release/11.1.1` at `82d8691c8` as it is; `r6-cure` is
+it with `cure.patch`. The data are in `harness/data/r6/`, the logs in `harness/logs/r6/`,
+and `summarize-r6.py` prints every table here and in the items above from them. The four
+items' lanes (`witness-r6.mjs`) ran on both trees in both engines. Every lane the third
+round read ran again on the cured tree; in their tables the plain columns are the third
+round's tip (`data/r5/`), since `r6-plain`'s `src` and `tests` are `r3-plain`'s, file for
+file, and the page's earlier cells are unchanged. The new `exits.mjs` cells ran on both
+trees.
+
+**The page under each surface.** `probe.mjs`, as the third round reads it: Chromium by
+touch, and WebKit by the wheel, at 390x844 and 844x390. Each cell lists the swipes that
+moved the page, or "held", then "list scrolls" when a finger up on the surface's list
+scrolled it, and in brackets the root's overflow while open and whether the layer was laid.
+
+Chromium, touch:
+
+| Cell | plain 390x844 | plain 844x390 | cure 390x844 | cure 844x390 |
+|---|---|---|---|---|
+| page:0 | **pagev -300, page^ +343** (visible, 0) | **pagev -90, page^ +311** (visible, 0) | **pagev -276, page^ +308** (visible, 0) | **pagev -84, page^ +305** (visible, 0) |
+| ob-control:0 | held (visible, 0) | held (visible, 0) | held (visible, 0) | held (visible, 0) |
+| select:4 | **besidev -331, beside^ +72** (visible, 0) | **besidev -269, beside^ +72**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| select:40 | **besidev -305, beside^ +70**, list scrolls (visible, 0) | **besidev -329, beside^ +69**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| nselect:4 | **besidev -318, beside^ +67** (visible, 0) | **besidev -305, beside^ +64**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dock-select:4 | **besidev -323, beside^ +69** (visible, 0) | **besidev -332, beside^ +71** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| dock-select:40 | **besidev -314, beside^ +67**, list scrolls (visible, 0) | **besidev -322, beside^ +64**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| command:4 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| command:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| sheet:3 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| sheet:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| drawer:3 | **platev -33, plate^ +205, listv -327, list^ +305, besidev -318, beside^ +76** (visible, 0) | **platev -48, plate^ +299, listv -318, list^ +343, besidev -328, beside^ +72** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| drawer:40 | **platev -28, plate^ +315, listv -310, besidev -308, beside^ +71**, list scrolls (visible, 0) | **platev -48, plate^ +318, listv -330, besidev -321, beside^ +70**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| pdrawer:3 | **besidev -341, beside^ +74** (visible, 0) | **besidev -316** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| pdrawer:40 | **besidev -294, beside^ +69**, list scrolls (visible, 0) | **besidev -313**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| detents:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls, **closed by besidev**, then on the bare page beside^ +73 (hidden, 0) |
+| dialog:2 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| dialog:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| popover:2 | **besidev -268, beside^ +71** (visible, 0) | **besidev -280, beside^ +71** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| popover:30 | **besidev -294**, list scrolls (visible, 0) | **besidev -289, beside^ +73**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:4 | **besidev -280, beside^ +70** (visible, 0) | **besidev -296, beside^ +71**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:40 | **besidev -321**, list scrolls (visible, 0) | **besidev -294, beside^ +67**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+
+WebKit, wheel:
+
+| Cell | plain 390x844 | plain 844x390 | cure 390x844 | cure 844x390 |
+|---|---|---|---|---|
+| page:0 | **pagev -220, page^ +220** (visible, 0) | **pagev -80, page^ +220** (visible, 0) | **pagev -220, page^ +220** (visible, 0) | **pagev -80, page^ +220** (visible, 0) |
+| ob-control:0 | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) |
+| select:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| select:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| nselect:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dock-select:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -195, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| dock-select:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| command:4 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| command:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| sheet:3 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| sheet:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| drawer:3 | **platev -40, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **platev -50, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| drawer:40 | **platev -40, plate^ +220, listv -220, besidev -220, beside^ +65**, list scrolls (visible, 0) | **platev -50, plate^ +220, listv -220, besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| pdrawer:3 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -180, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| pdrawer:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| detents:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| dialog:2 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| dialog:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| popover:2 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -140, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| popover:30 | **besidev -88**, list scrolls (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:4 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:40 | **besidev -88**, list scrolls (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+
+Chromium, a fine pointer at 390:
+
+| Cell | plain 390x844 | cure 390x844 |
+|---|---|---|
+| select:4 | **besidev -220, beside^ +68** (visible, 0) | **besidev -220, beside^ +68** (visible, 0) |
+| dock-select:4 | **besidev -220, beside^ +68** (visible, 0) | **besidev -220, beside^ +68** (visible, 0) |
+| drawer:3 | **platev -41, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +68** (visible, 0) | **platev -41, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +68** (visible, 0) |
+| pdrawer:3 | **besidev -220, beside^ +68** (visible, 0) | **besidev -220, beside^ +68** (visible, 0) |
+| popover:2 | **besidev -220, beside^ +68** (visible, 0) | **besidev -220, beside^ +68** (visible, 0) |
+| dropdown:4 | **besidev -220, beside^ +68** (visible, 0) | **besidev -220, beside^ +68** (visible, 0) |
+
+On the cure every surface holds the page at both sizes in both engines, every long list
+still scrolls itself, and the Select, the menu and the popover lay the layer: cell for cell
+the third round's cure, but one. In Chromium at 844x390 the modal detented sheet, raised to
+its top rung by the swipe up on its list, closed on the probe's next swipe down (which at
+the top rung lands on its plate), and the probe's last swipe then moved the bare page. The
+third round's two trees settled on the lowest rung there instead. Read again three times on
+each tree (`recheck-r6.sh`), the sheet closed on that swipe in three of three on the plain
+tree and two of three on the cure, so it is that drag's speed in this lane, on 11.1.1 as on
+the cure, and not a change of this round. WebKit by taps (`probe.mjs webkit-touch`, state
+only), at both sizes: on the cure each non-modal surface sets the root to `hidden` and the
+Select, menu and popover lay the layer, as in the third round.
+
+**A modal Popover, DropdownMenu and ContextMenu, closed by a tap beside them.** `modal.mjs`
+on the cure, both engines, both sizes: the tap beside lands on the layer and closes each, a
+tap on the press target closes it and presses nothing, and `body` keeps reka's `hidden`
+while it is open. The table is the third round's, cell for cell.
+
+**A fine pointer at 390.** Chromium (`probe.mjs fine-chromium`, the table above): the cure
+reads as the tip, cell for cell: no hold, no layer, the primary pointer fine, and the wheel
+beside each surface moves the page as on 11.1.1. WebKit (`critic-r3.mjs fine`, the critic's
+bounded lane): the popover, the menu and the drawer open with no layer and the root
+`visible`, and the wheel beside moves the page by 220, as on both trees in the critic's
+reading; the Select's click does not return within 10 s, as on both trees there.
+
+**G-2's trigger route, and every exit's frames.** `exits.mjs`, as the third round reads it
+(the share of the plate seen on the frame before it unmounts, the plate's size on screen on
+that frame, and the painted exit frames), with the three new cells (the critic's note 4):
+
+Chromium:
+
+| Cell:route | plain: seen on the last frame (px on screen), exit frames | cure: the same | scrim plain: first / last / cuts | scrim cure |
+|---|---|---|---|---|
+| det-free:escape | 0.00 % (390x0), 96 | 0.00 % (390x0), 98 | none | none |
+| det-free:close | 0.00 % (390x0), 96 | 0.00 % (390x0), 99 | none | none |
+| det-free:press | 0.00 % (390x0), 95 | 0.00 % (390x0), 99 | none | none |
+| det-free:trigger | 0.00 % (390x0), 99 | 0.00 % (390x0), 99 | none | none |
+| pdrawer-bar:trigger | 0.00 % (390x0), 101 | 0.00 % (390x0), 102 | none | none |
+| right-det-free:escape | **4.17 %** (42x900), 75 | 0.00 % (0x900), 79 | none | none |
+| right-det-free:close | **4.17 %** (42x900), 75 | 0.00 % (0x900), 72 | none | none |
+| right-det-free:trigger | **4.17 %** (42x900), 67 | 0.00 % (0x900), 58 | none | none |
+
+WebKit:
+
+| Cell:route | plain: seen on the last frame (px on screen), exit frames | cure: the same | scrim plain: first / last / cuts | scrim cure |
+|---|---|---|---|---|
+| det-free:escape | 0.00 % (390x0), 47 | 0.00 % (390x0), 48 | none | none |
+| det-free:close | 0.00 % (390x0), 47 | 0.00 % (390x0), 47 | none | none |
+| det-free:press | 0.00 % (390x0), 48 | 0.00 % (390x0), 51 | none | none |
+| det-free:trigger | 0.00 % (390x0), 48 | 0.00 % (390x0), 47 | none | none |
+| pdrawer-bar:trigger | 0.00 % (390x0), 49 | 0.00 % (390x0), 47 | none | none |
+| right-det-free:escape | **4.17 %** (42x900), 48 | 0.00 % (0x900), 48 | none | none |
+| right-det-free:close | **4.17 %** (42x900), 48 | 0.00 % (0x900), 48 | none | none |
+| right-det-free:trigger | **4.17 %** (42x900), 46 | 0.00 % (0x900), 52 | none | none |
+
+On the cure nothing of any Sheet shows on the frame before it unmounts, on all 44 routes in
+Chromium and the 42 WebKit drives (its two drag routes need a finger move), the new
+cells' trigger routes included. On the tip the two new bottom cells show nothing there
+either, and the side detented sheet shows 4.17 % on every route in both engines. The rest
+of the table is the third round's on the tip and reads 0.00 % on the cure throughout. Every
+exit keeps more than two painted frames (the fewest on the cure: 27 in Chromium, 19 in
+WebKit), and the detented scrim shows no cut on the cure in either engine, on the open or
+the close. The largest fall in what is seen between two painted frames stays within a fifth
+everywhere in WebKit; in Chromium it does too except on the side detented sheets, which
+drop 13 to 16 frames per exit in this software lane and fall 0.24 to 0.46 between two
+painted frames (0.2 to 0.55 in the third round).
+
+**The side detented sheet's open, again.** The critic's `detopen` lane (`critic-r3.mjs`):
+the right detented sheet at 1440 with a mouse, opened five times on the cure, every
+animation frame read for the plate's width on screen and the scrim's opacity. At rest the
+plate is 1008 px wide and the scrim reads 0.588.
+
+| Open | first frame: plate on screen, scrim | largest one-frame scrim step (from, frame) | largest one-frame plate step, share of its width (frame) | frames read, gaps over 40 ms |
+|---|---|---|---|---|
+| 1 | 27 px, 0.014 | 0.088 (from 0.376, 22 ms) | 0.101 (22 ms) | 63, 13 |
+| 2 | 27 px, 0.014 | 0.110 (from 0.362, 9 ms) | 0.142 (9 ms) | 68, 10 |
+| 3 | 27 px, 0.014 | 0.093 (from 0.285, 15 ms) | 0.111 (40 ms) | 50, 11 |
+| 4 | 27 px, 0.014 | 0.171 (from 0.236, 15 ms) | 0.178 (15 ms) | 56, 10 |
+| 5 | 27 px, 0.014 | 0.105 (from 0.384, 43 ms) | 0.175 (43 ms) | 45, 13 |
+
+The scrim starts at 0.014 with the plate 27 px on screen and rises with the plate: on four
+of the five opens its largest step falls on the frame where the plate moves furthest, and
+no step starts from under 0.02. The five side detented opens in each engine's `exits.mjs`
+(the table above) show no cut either.
+
+**The cells VERIFY confirmed fixed.** `nested.mjs` on the cure, both engines, read as the
+third round's table, cell for cell: a menu or a popover in a modal Dialog, a menu in a
+`modal={false}` Sheet, a menu in a popover, a popover in a popover, a Select in a modal and
+a non-modal Dialog, a chip row in a detented body (Chromium; a 240 px swipe left scrolls it
+225 to 388 px and the rung holds), a mouse press lifted outside the sheet, and ModalScrim's
+focus. The tip's columns are the third round's.
+
+**Painted frames.** `cuts.mjs` on the cure, 390x844 by touch, every surface and route (48
+cells per engine): no cut and no jump in either engine, on the open or the close. The
+fewest frames a closing plate showed: 14 in Chromium, 13 in WebKit. Not closed, by the
+harness's design, as in the third round: a tap on a plain block beside the two
+atlas-shaped drawers, and the phone one's tap on the press target; and in WebKit only, the
+same tap beside the free phone drawer.
+
+**Unit tests and the typecheck.** `vitest-r6.sh` (the third round's set and
+`root-scroll-lock.test.ts`; two workers). The tip (`r6-plain`): 325 passed, 1 skipped,
+1 failed. The cure (`r6-cure`): 338 passed, 1 skipped, 1 failed. The combined tree
+(`r6-comb`): 339 passed, 1 skipped, none failed. The one failure on the tip and on the cure
+is the harness's page, as in the third round: `dialog-dismiss.test.ts` scans `demo/` and
+finds the page's `@interact-outside.prevent`. The combined tree's first run failed the same
+file's other test, which asks that one file in `src/components/dialog` binds the dismiss
+intents, on four `.orig` backups that `patch` had left beside the files both patches touch
+(`DialogContent.vue.orig` among them); with those removed it passes
+(`logs/r6/vitest-comb-2.log`). `vue-tsc --noEmit -p tsconfig.src.json` is clean on the
+cured tree and on the combined tree.
+
+### The limits (the third round's, updated)
+
+1. **The keyboard up, or the page zoomed, on iOS.** WebKit turns the page's pan back on
+   (the third round's item 3), so a swipe can move the page under a held surface. Not
+   cured; gate step 9 reads it.
+2. **Older iOS and Safari's own open cases.** On iOS 16.4 to 26.3 the root's `hidden` does
+   not stop a swipe once the toolbar has collapsed (b/240859); b/317941 and b/299084 are
+   still open. Unchanged.
+3. **A swipe that becomes a pick or an open on iOS**, now on any touch screen at any
+   width. Gate steps 1 and 5.
+4. **A tablet.** On an iPad, or any touch screen whose primary pointer is coarse, the page
+   beside an open `modal={false}` drawer no longer scrolls by touch while it is open; a tap
+   there still reaches the page. The layer under a Select, a menu or a popover takes the
+   first tap at every width on touch, so on a tablet a tap on another trigger closes the
+   open surface and opens nothing, which sets aside the HIG's "When possible, let people
+   close one popover and open another with a single click or tap" there; UIKit's popover
+   takes the same default (`passthroughViews`, quoted under the critic's notes).
+5. **A touch laptop.** The input is read once, at the open (unit-tested only).
+6. **A modal menu or popover** holds the page through reka's body lock, with the sticky
+   fault that lock has under a root whose overflow is not `visible`; opened inside a held
+   `modal={false}` sheet it meets that lock under the root glass has set to `hidden`, a
+   nesting that took no root lock on 11.1.1. No consumer read here nests one.
+7. **One document listener**, laid by the first overlay set up, for the page's life.
+8. **The lock's width and fixed boxes.** Where the page styles its root's bar and the
+   system draws overlay bars, the lock now keeps the page's flow in place, but a fixed box
+   set against the inline end still moves by the bar's width while the lock holds
+   (1257 to 1272 here, in both engines). With classic bars nothing moves, on 11.1.1 as on
+   the cure (read in Chromium).
+9. **A body that pads itself** in a detented sheet sits 4 px further out than on 11.1.1
+   unless it sets `margin-inline: 0` beside its padding (item 1; keyframes.js's first row).
+10. **A body wider than its region** keeps a hidden range a script or a focus move can
+    scroll (item 1).
+11. **Dropped frames on a wide side sheet, and one step of its dim.** In headless
+    Chromium's software lane the side detented sheets at 1440 drop 13 to 16 frames per
+    exit on the cure (10 to 17 in the third round, on both trees). Once, in the third
+    round's five opens on the cure, the detented scrim stepped from under 0.02 to 0.35 on
+    one frame, 10 ms after the last; in the fifteen Chromium opens read since (the
+    critic's five and this round's ten) the largest step is 0.171 of its 0.588 rest. The
+    cause of that one step is not known. Gate step 8 watches the dim on the device; not
+    read on the GPU lane.
+12. **The trigger's own click on touch.** The closing tap on an open Select's, menu's or
+    popover's own trigger lands on the layer: the surface closes, and the trigger's click
+    handler does not run for that tap.
+
+### Not run in this round
+
+- **The iPhone gate.** No iPhone and no Safari were used. Every engine reading here is
+  Playwright's headless WebKit 26.5 (build 2311) or Chromium 149, not a shipping browser.
+- **A finger swipe in WebKit.** Playwright WebKit has no touch move, so WebKit's swipe
+  readings are wheel turns, and the strip's and the G-4 cells' swipes there are not driven.
+  iOS's own pan under a held surface, the keyboard-up limit, the toolbar-collapse limit and
+  a swipe begun before the open settles are read only on the gate.
+- **An iPad, a touch laptop (its path is the unit test's), Firefox, Android Chrome.**
+- **Classic bars in WebKit.** Playwright's WebKit did not take `-AppleShowScrollBars Always`
+  (its own bar and `thin` take no room under that launch), so the gutter with classic bars
+  is read in Chromium only; WebKit's styled bar is read, and the cure holds it.
+- **The Select by a fine pointer in WebKit.** WebKit's fine lane is the critic's bounded one
+  (the popover, a menu and the drawer); a mouse never reaches the Select's trigger in that
+  engine's lane.
+- **The GPU lane.** The dropped frames on the side detented sheets are the software lane's.
+- **The release battery** (the release script's gates and pixel floors) on the cured tree.
+- **atlas (d)**, and no consumer page was run on the cure: atlas's entity sheet, its drawer
+  and keyframes.js's controls sheet are read here through the harness's cells shaped like
+  them, not on the sites.
+
+### Running it again
+
+Three plain directories under `trees/`, each a `git archive` of `release/11.1.1` at
+`82d8691c8` less `docs/`, `tests/docs/` and `tests-visual/`, with `node_modules` linked
+from the main checkout: `r6-plain` as it is, `r6-cure` with `cure.patch`, and `r6-comb`
+with `cure.patch` and then the atlas lane's `cure.patch` (unit tests and the typecheck
+only). `build-tree.sh` builds the page into the first two; its wrapper now also takes
+`?rootbar=styled|thin`, which styles the root's bar before the page grows tall (WebKit does
+not redraw a bar styled after it is drawn). `chain-r6.sh` runs, one after another under the
+guard, the cured tree's build, `batch-r6-chromium.sh`, `batch-r6-webkit.sh` (under
+`--exclusive webkit`) and `vitest-r6.sh` on the three trees, then the combined tree's
+typecheck; the batches start both `vite preview` servers on 5481 and 5482
+(`serve-pair-r6.sh`) and stop them by PID on exit. `make-patch-r6.sh <plain> <cure> <out>`
+cuts the patch, and `summarize-r6.py` prints the tables, the fifth pass's lanes through
+`summarize-r5.py` with the plain tree's files from `data/r5/`. New this pass:
+`witness-r6.mjs` (its `sheet`, `gutter` and `gutter-legacy` lanes), `bin/legacy-bars.sh`
+(the classic-bar launch), `dbg-bar.mjs` (what bar each engine draws, by style), three cells
+in `exits.mjs`, and in the page `scroll=1` on `g4`, `bar=1` on `pdrawer` and the `chord`
+cell. The first Chromium try (`try-r6.sh`) is in `data/r6/try/` and `logs/r6/try/`: its
+plain `g4` cells failed on a helper the page could not see (fixed, and read again in the
+battery), and its cured gutter lanes ran the lock's first measure (above).
+`recheck-r6.sh` reads the detented sheet's cell at 844x390 three times on each tree (above),
+and `vitest-comb-2.log` is the combined tree's second unit run.
+
+**The stops and the refusals.** The first try was stopped by this seat after its cured
+sheet lane, since the lock's measure changed after it; a queued WebKit read of the classic
+launch (`dbg-bar.mjs`) was stopped by this seat while it waited for the WebKit lock and
+folded into the battery's `gutter-legacy` lane (both in `logs/r6/`). The WebKit battery
+waited 40 minutes for the machine's WebKit lock, held by another session's run. The guard
+refused no run and stopped none. The three trees and the three trees of the patch's last
+application check (`trees/p4-a`, `trees/p4-ab`, `trees/p4-ba`; 15, 15 and 12 MB, and 9.2 MB
+each) are not deleted: this
+session's permission settings refused their removal, so they stand for the owner or the
+next seat to remove and log in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The combined tree's
+four `.orig` backups were removed (above).
+
+## The cure's third round (2026-11-28)
+
+The second round's last verifiers left six items blocking (VERIFY.md, last section). This
+round, the cure's third (the record's fifth pass of readings, after rounds 1 to 4 below),
+answers all six and folds in five rows that the 11.1.2 scope places with it: the detented
+scrim law (`scrim.patch`), G-2 (what a Sheet shows on the frame before it unmounts), G-4
+(the detented body scrolls sideways), GL-11's Sheet half and GL-13 (built in the atlas
+lane, not here). Read on `release/11.1.1` at `f4a6ccaca`, whose `src` and `tests` are
+unchanged since `ca61ce5b6`, where the fourth round read; the branch has since moved to
+`82d8691c8` by documentation only (`git diff f4a6ccaca 82d8691c8 -- src tests demo` is
+empty). 11.1.1 shipped without `scrim.patch`.
+
+`cure.patch` is now one patch: 19 files (15 in `src`, 4 tests), and it carries the scrim
+law, so `scrim.patch` is not applied beside it. It applies with `patch -p1` to a `git
+archive` of `release/11.1.1` with no offset and no fuzz, and the tree it makes is the cured
+tree the witnesses read, file for file. With the atlas lane's patch
+(`design/atlas-rows-1112/cure.patch`, as it stood at 16:32 on 2026-11-28, sha256
+`b66d6735…57f`, and before that at 14:12, `9d1cd427…3a4`) it applies in either order, with
+no offset and no fuzz, and both orders give the same tree; `vue-tsc --noEmit -p
+tsconfig.src.json` is clean on the cured tree and on that combined tree, and the unit suites
+pass on the combined tree. `cure-round2.patch` and the fourth round's `cure.patch` are
+superseded by it (the latter is in git history at this path); `scrim.patch` stays in this
+folder unchanged; `detents.patch` stays out of 11.1.2 (item 4) and still applies over the
+cure. Nothing is committed.
+
+### The iPhone gate (third round; replaced by the cure's fourth round, above)
+
+On the 11.1.2 candidate in Safari on the owner's iPhone; the build names the candidate's
+URL. Note the iOS version first (Settings > General > About). Hold the phone upright for
+steps 1 to 13; step 14 repeats four of them with the phone held sideways. Steps 1 and 5
+gate the ship: if either acts, the build cures it in the same change.
+
+1. Scroll the page a little, open a Select with four options, and swipe up and down on
+   the options. The page stays still, the Select stays open, and nothing is picked.
+2. Open a Select with a long list and swipe on the list. The list scrolls and the page
+   does not.
+3. Open a Select, a menu and a popover in turn, and tap the page beside each. Each
+   closes, and nothing under the finger is pressed. Then do the same with a menu and a
+   popover that make the page behind them inert, and with a menu opened by a long press.
+4. Open the filter drawer shaped like the reading site's: it rises from the foot of the
+   screen to nine tenths of its height and has its own scrolling list of filters. Swipe
+   on its list, on its header, and on the strip of page above it. The page does not
+   move, and the drawer stays open.
+5. In the drawer, start a swipe on a Select's field. The Select does not open.
+6. In the same drawer, scroll its list down a little, then swipe up on it, and do it
+   again with the list at its top. Note whether the list follows the finger each time,
+   or whether the first swipe moves nothing.
+7. Tap the dim area behind a dialog, a sheet and the command palette. Each closes. In a
+   dialog with a text field, type in the field, then tap the dim area of a dialog that
+   refuses to close: the caret stays in the field and the keyboard stays up.
+8. Open and close, one at a time, a Select, a menu, a popover, a dialog, a sheet from the
+   foot, the drawer and a sheet that rests at several heights. Watch each as it opens and
+   as it closes, closing it once by its own button or a row, once by a tap beside it or on
+   the dim area, and once by the button that opened it where that button is still in
+   reach. Each one grows, slides or fades in and out; none appears or vanishes at once,
+   none jumps or narrows as it closes, and no strip of it is left on screen in the moment
+   before it goes. The dim behind the sheet that rests at several heights fades in and
+   out with it.
+9. In a sheet or a dialog with a text field, tap the field so the keyboard comes up, then
+   swipe on the sheet, on its list and on the page beside it. Note whether the page
+   behind moves. It may: iOS lets the page scroll while the keyboard is up, and that is a
+   known limit of this fix.
+10. In a dialog with a menu, open the menu and tap a button on the dialog beside it. Note
+    whether the button acts.
+11. At every open and close, watch the address bar and the page. Neither jumps.
+12. Scroll until the toolbar shrinks, then repeat steps 1 and 4.
+13. Open a surface and start a swipe at once, without lifting the finger between the tap
+    and the swipe. Note whether the page moves.
+14. Hold the phone sideways and repeat steps 1, 3, 4 and 8. At this width the reading
+    site's filter drawer is a panel from the right edge, the height of the screen: open
+    the drawer shaped like it and swipe on its list, its foot and the page beside it, and
+    the page does not move. Close it by each way it closes; no strip of it is left at
+    the edge before it goes.
+
+### The six items
+
+**1. The input, not the width.** Cause: the second round keyed the hold and the outside
+layer to `useSheetWidth` (under 30rem), the width at which a Select takes its sheet form.
+A phone held sideways is 667 to 932 px wide, so it got neither, and atlas mounts its right
+filter drawer from 768 px, the shape it shows on a phone held sideways. Cure:
+`useOverlayOutside(open, modal)` reads the input once, as the surface opens: the primary
+pointer is coarse (`matchMedia("(pointer: coarse)")`, the test `Popover.vue` already uses
+to choose its arm), or the last press on the document was a touch (one passive
+`pointerdown` listener in the capture phase, laid by the first overlay set up). It returns
+`layer` (open on touch) and `held` (`layer` and not modal), and takes the root lock while
+`held`. A surface a mouse opened on a fine pointer holds nothing and lays nothing, at any
+width, as on 11.1.1. The sheet form still follows the width; only the hold and the layer
+moved.
+
+**2. One listening layer, modal or not.** Cause: the second round laid the layer only for a
+non-modal surface (`held`). A modal Popover, DropdownMenu or ContextMenu takes reka's
+`disableOutsidePointerEvents`, which sets `body` to `pointer-events: none`, so a tap beside
+it lands on `html`, and Playwright WebKit sends `html` no click (the B2 table). Cure: the
+Select, the menus and the click Popover lay the layer whenever `layer` is true, modal or
+not. A modal menu or popover still holds the page through reka's own body lock, so the
+root lock is taken only when the surface is not modal.
+
+**3. The keyboard-up limit.** WebKit's iOS source turns the page's pan back on while a
+docked input view shows: in `WKWebViewIOS.mm`, `_updateScrollViewForTransaction:` sets
+`scrollingEnabled` to `hasScrollableOrZoomedMainFrame() || hasDockedInputView || isZoomed
+|| scrollingNeededToRevealUI`, and gives the page's pan its touch types whenever that is
+true (WebKit `main` at `717884ab0`, as cited under "What the engines do"). So with the
+keyboard up, or the page zoomed, a swipe can move the page under a held surface, whatever
+the root's `overflow`. This round states it as a limit (below, in `outside.ts`'s comment and
+in the note to atlas). The record's claim that the CSS hold holds on Safari 26.4 and later
+is corrected where it stands ("The owner's question" and round 1's "What it rests on in
+Safari"): it holds there except while the keyboard is up or the page is zoomed. Step 9 of
+the iPhone gate reads it on the device. Not cured: a `touchmove` cancel while a docked
+input view shows would hold it, at the cost the owner's question names.
+
+**4. atlas (d) stays open.** The fourth round answered it on a cause atlas's own trace
+refutes: in `bodyAfterWheelUp` the list sits at 150 px and a 273 px finger-up leaves it
+there, while on the tip `onPointerdown` returns for a list that is not at its leading edge,
+so the detents engine never took that press. `onPointerdown` and `scrollIsAtLeadingEdge` are
+unchanged from 10.1.2. So (d)'s cause on atlas is not known, `detents.patch` stays out of
+11.1.2, and the note asks atlas for the trace that would root it. Gate step 6 reads it on
+the iPhone, on atlas's drawer shape.
+
+**5. Apple's text.** The fourth round wrote "Avoid displaying a popover that emerges from
+another." Apple's HIG, Popovers, reads (fetched again 2026-11-28 from
+`developer.apple.com/tutorials/data/design/human-interface-guidelines/popovers.json`):
+"Never show a cascade or hierarchy of popovers, in which one emerges from another. If you
+need to show a new popover, close the open one first." What glass does in the pop-pop cell
+(a Popover opened from inside an open Popover): it shows the cascade. The inner popover
+opens over the outer one, which stays open; on touch one tap beside them lands on the
+inner's layer and closes the inner only, and a second tap closes the outer
+(`nested-*.json`, below). Glass does not close the open popover first and does not refuse
+the nesting; Apple says never, glass allows it and leaves the composition to the site. No
+consumer read here nests a popover in a popover (atlas's pairs are a menu or a Select in a
+popover). Closing the outer on the inner's open would unmount the inner's trigger, so it
+is not a change for a patch release.
+
+**6. The iPhone gate.** Rewritten (above): steps for the open and close motion on the
+device (step 8) and a swipe with the keyboard up (step 9); the drawer steps (4 to 6) read
+atlas's drawer shape, a non-modal bottom sheet at 0.9 and 1 with a `90dvh` cap and its own
+scrolling list; step 14 is the phone held sideways; no step names a patch, an item or a bug
+number.
+
+### The rows folded in
+
+**The detented scrim law** (`scrim.patch`, unchanged, now inside `cure.patch`): the
+detented Sheet's scrim is 0 at dismissal and rises with the rung scalar to the old law
+(0.28 + 0.44 t) at the ladder's lowest rung above 0. On the tip it appears at 0.28 within
+one frame and vanishes from 0.28 in one frame, in both engines. On the cure it rises from 0
+and falls to 0 on every open and close read, in both engines, with one step across a
+dropped frame (the witnesses, below).
+
+**G-2, the frame before the unmount.** Two causes. First, a Dialog and a Sheet without
+detents leave on the exit clock (`spring/exitClock.ts`, `runExitClock`), which called `done`
+in the same animation frame as its last `frame(1)`. `done` drops the spring mount's
+`present`, and Vue renders the unmount before that frame paints, so the last frame on screen
+was the one before the end, about a fifteenth of the exit short of it: on the tip a sheet at
+390 left up to 9 px on screen on that frame (2.37 % of the plate at rest, a top sheet closed
+by Escape) and a side sheet at 1440 up to 13 px (3.38 %, the drawer closed by its trigger)
+in Chromium, and in WebKit up to 14 px at 390 (3.53 %, a top sheet closed by its button) and
+18 px at 1440 (4.73 %, a non-modal side sheet closed by its button). Cure: `runExitClock`
+calls `done` on the animation frame after the one that reached the end, so the end is
+painted (the plate wholly past its edge, or wholly faded under reduced motion) before it is
+removed. A stop on that frame cancels `done`, as before. The exit clock also runs the
+detented Sheet's fade under reduced motion, which gets the same frame. A unit test reads the
+order (`exit-clock.test.ts`). Second, a side Sheet with detents narrows with its rung
+(`width` is the rung's share of the viewport), but its padding and its inner edge are a
+width the box cannot go below, so at 0 it still stood 42 px wide at full opacity at its edge
+when it unmounted: 4.17 % of a 1008 px plate at 1440, on every route, on the tip. Cure:
+below that width the plate slides past its edge by the difference (`--_sheet-past-edge`,
+`max(0px, 100% - t * 100dvw)` as its `translate`, where `100%` is the box's own width), so
+what shows is the rung's share, as the bottom and top arms already do below their floor, and
+at 0 nothing shows. The bottom detented Sheet already left at 0 % on the tip (its floor
+slides it past the edge), the tall-body case included.
+
+**G-4, the detented body.** Cause: `overflow-y: auto` on the body leaves `overflow-x`
+computing to `auto`. Cure: the same rule takes `overflow-x: hidden`, and the ring's reach
+(twice `--focus-ring-width`, its width and its 2 px offset) as inline padding given back
+as a negative inline margin, so the content keeps its place and a focus ring at the body's
+inline edge stays inside the clip. The rule is `:where()`, so a consumer's own padding on
+that element wins and keeps the margin: its content then sits 4 px further out than now.
+atlas's DD-3 override (`overflow: visible`) becomes redundant. (Withdrawn by the fourth
+round: atlas's drawer body reaches 12 px into the sheet's padding, past glass's 4 px, so
+atlas keeps the override; and the body's margin crossed the region's edge under `scroll`.)
+
+**GL-11, the Sheet half.** Cause: the Sheet's `scroll` region is `overflow-y: auto` with no
+`overscroll-behavior`, so under a `modal={false}` sheet opened by a mouse (no lock), wheel
+turns that reach its end scroll the page: 1000 to 1900 over eight turns of 300 px on the
+tip, in Chromium. Cure: `overscroll-behavior: contain` on that region (the detented body has
+it already); the page stays at 1000. The page's position stays at 1000 while open and after
+a close by Escape, by the close button and (modal) by the scrim, on both trees. The gutter:
+the root keeps `scrollbar-gutter: stable`, but in Chromium with the root's bar drawn by
+`::-webkit-scrollbar` (15 px), the lock's `overflow: hidden` gives the gutter up: the root's
+`clientWidth` goes from 1265 to 1280 and a block centred in the page moves 7.5 px right, on
+both trees. A block anchored at the left does not move (x 16), which is all that the atlas
+lane's reading (x 36) could see. In WebKit the styled bar did not take (the root's
+`clientWidth` is 1280 before and while open, and the centred block stays at x 640), so the
+gutter is not read there. This patch does not touch the lock. Whether a native classic bar
+(Windows, Linux, a Mac set to always show them) keeps the gutter is not read here: headless
+Chromium on this Mac draws overlay bars unless the page styles them. (The fourth round reads
+both kinds of bar in both engines and cures the lock.)
+
+**GL-13** is built by the atlas lane (`design/atlas-rows-1112/cure.patch`,
+`sheet/styles.css`: `max-block-size: calc(100dvh - env(safe-area-inset-top, 0px))` on the
+bottom detented Sheet), with GL-11's Dialog half. This patch builds neither.
+
+### The rule (third round; replaced by the cure's fourth round, above)
+
+On touch, that is when the primary pointer is coarse or a touch opened the surface, at any
+width:
+
+- a swipe begun on an open glass surface or beside it does not move the page, except while
+  the keyboard is up or the page is zoomed on iOS (the limits, below);
+- a tap beside an open Select, DropdownMenu, ContextMenu or click Popover, modal or not,
+  closes it and presses nothing under it, with one exception: beside a menu or a popover
+  opened in a modal Dialog or Sheet, the tap that closes it lands on the modal plate and
+  presses what is under it there (the fourth round's item 3, unchanged);
+- a tap beside an open `modal={false}` Sheet or Dialog reaches the page, as beside an
+  iPhone's nonmodal sheet.
+
+With a mouse on a fine pointer nothing changes from 11.1.1 at any width: no hold, no
+layer, and one click on another trigger closes the open surface and opens the other, the
+single-click switch the HIG asks for "when possible". On touch the layer takes the first
+tap, as UIKit's popover takes the touch beside it by default (`passthroughViews`), and a
+second tap opens the next surface. The scrim's press change, the scrim law, the exit
+clock's last frame, the detented body's block-only scroll and the Sheet region's `contain`
+apply to every input and width.
+
+### The changes
+
+`cure.patch` (19 files):
+
+- `_shared/overlay/outside.ts`: `useOverlayOutside(open, modal)` reads the input as the
+  surface opens and returns `sheet` (the width, for the sheet form), `layer` and `held`;
+  it takes the root lock while `held`. One passive capture `pointerdown` listener on the
+  document notes the last pointer type. `outsideAttrs` and `answerTap` as in the second
+  round. Exported from `_shared/overlay/index.ts` (internal; not a package export).
+- `SelectContent.vue`, `DropdownMenuContent.vue` (and so ContextMenu),
+  `PopoverContent.vue` (press arm only): the layer on `layer`, modal or not.
+  `DialogContent.vue`, `SheetContent.vue`: the call, no layer.
+- `ModalScrim.vue`: as the fourth round (its `mousedown` prevented, its click answered).
+- `composables/motion/spring/exitClock.ts`: `done` on the frame after the end (G-2).
+- `sheet/motion.ts`, the one call in `SheetContent.vue`: the scrim law (`scrim.patch`).
+- `sheet/styles.css`: `contain` on the `scroll` region (GL-11); the detented body's
+  `overflow-x: hidden` and the ring's reach (G-4); the side detented arm's slide past its
+  edge below its padding (G-2); the live-behind comment.
+- Prop docs (`modal` on `DropdownMenu.vue`, `ContextMenu.vue`, `Popover.vue`) and the
+  comments in `root-scroll-lock.ts`, `SelectContent.vue`, `DropdownMenuContent.vue`,
+  `DropdownMenu.vue`, `DialogContent.vue` and `SheetContent.vue` say "on touch" where they
+  said "below 30rem".
+- Tests: `tests/components/_shared/overlay-outside.test.ts` (new: the input decides, a
+  modal surface lays the layer and leaves its hold to reka, the input is read once at the
+  open), `tests/composables/motion/exit-clock.test.ts` (new: `done` follows the end's own
+  frame; a stop on that frame cancels it), `tests/components/sheet/sheet-motion.test.ts`
+  (the scrim law's three tests), `tests/components/sheet/sheet-reach.test.ts` (the
+  detented arms' `translate`s are now four: the bottom and top arms by the floor, the side
+  arms by the padding).
+
+### The witnesses
+
+Playwright's headless Chromium shell (149.0.7827.55) and its WebKit (26.5, build 2311, not
+Safari), from `harness/`, one browser per run and a new context per cell. `r3-plain` is
+`release/11.1.1` as it is; `r3-cure` is it with `cure.patch`. The data are in
+`harness/data/r5/`, the logs in `harness/logs/r5/`, and `summarize-r5.py` prints every
+table below from them. The lanes:
+
+- **Chromium, touch** (`probe.mjs chromium`): an iPhone-sized context with touch and the
+  mobile flag. The surface opens by a tap; each swipe is a CDP touch drag, which Chromium's
+  compositor pans as it would a finger.
+- **WebKit, wheel** (`probe.mjs webkit-wheel`): a context with touch and without the mobile
+  flag, since Playwright's mobile WebKit takes no wheel. The surface opens by a tap; each
+  swipe is a wheel turn over the same point. A wheel is not a finger: this reads where
+  WebKit's own scrolling tree lands a scroll under the surface, not iOS's pan.
+- **WebKit, tap** (`probe.mjs webkit-touch`): the mobile WebKit context, opened and closed
+  by taps; it reads state only (the root's overflow, the layer, the primary pointer),
+  since Playwright WebKit cannot drive a touch scroll.
+- **Fine pointer** (`probe.mjs fine-chromium`, `fine-webkit`): a desktop context at 390x844
+  with a mouse and no touch, opened and closed by a click, swiped by the wheel.
+
+Per surface the probe reads the page's scroll before the open, after the open, after each
+swipe (on the plate where the surface has a part outside its list, on its list, and on the
+page beside it, the finger down and then up), and after the close; and the list's own
+scroll. In the tables a cell lists, in bold, the swipes that moved the page, by where and
+which way the finger went (`plate^` is a finger up on the plate, `listv` a finger down on
+the list, `beside` the page beside the surface, from its top-left corner), or "held" when
+none did; then "list scrolls" when a finger up on the surface's list scrolled it; and in
+brackets the root's overflow while open and whether the outside layer was laid (1) or not
+(0).
+
+**The page under each surface, by touch: Chromium.** CDP touch, the page parked with the
+stage 300 px from the top (130 px with the phone held sideways), so it can move both ways.
+No open and no close moved the page in any cell of any lane, on either tree.
+
+| Cell (surface:rows) | tip, 390x844 | tip, 844x390 | cure, 390x844 | cure, 844x390 |
+|---|---|---|---|---|
+| page:0 | **pagev -300, page^ +343** (visible, 0) | **pagev -90, page^ +311** (visible, 0) | **pagev -297, page^ +331** (visible, 0) | **pagev -92, page^ +320** (visible, 0) |
+| ob-control:0 | held (visible, 0) | held (visible, 0) | held (visible, 0) | held (visible, 0) |
+| select:4 | **besidev -331, beside^ +72** (visible, 0) | **besidev -269, beside^ +72**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| select:40 | **besidev -305, beside^ +70**, list scrolls (visible, 0) | **besidev -329, beside^ +69**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| nselect:4 | **besidev -318, beside^ +67** (visible, 0) | **besidev -305, beside^ +64**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dock-select:4 | **besidev -323, beside^ +69** (visible, 0) | **besidev -332, beside^ +71** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| dock-select:40 | **besidev -314, beside^ +67**, list scrolls (visible, 0) | **besidev -322, beside^ +64**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| command:4 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| command:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| sheet:3 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| sheet:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| drawer:3 | **platev -33, plate^ +205, listv -327, list^ +305, besidev -318, beside^ +76** (visible, 0) | **platev -48, plate^ +299, listv -318, list^ +343, besidev -328, beside^ +72** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| drawer:40 | **platev -28, plate^ +315, listv -310, besidev -308, beside^ +71**, list scrolls (visible, 0) | **platev -48, plate^ +318, listv -330, besidev -321, beside^ +70**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| pdrawer:3 | **besidev -341, beside^ +74** (visible, 0) | **besidev -316** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| pdrawer:40 | **besidev -294, beside^ +69**, list scrolls (visible, 0) | **besidev -313**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| detents:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| dialog:2 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| dialog:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| popover:2 | **besidev -268, beside^ +71** (visible, 0) | **besidev -280, beside^ +71** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| popover:30 | **besidev -294**, list scrolls (visible, 0) | **besidev -289, beside^ +73**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:4 | **besidev -280, beside^ +70** (visible, 0) | **besidev -296, beside^ +71**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:40 | **besidev -321**, list scrolls (visible, 0) | **besidev -294, beside^ +67**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+
+`page` is the control (no surface: the page scrolls); `ob-control` is a box with its own
+`overscroll-behavior: contain` and no glass. On the tip every non-modal surface lets a
+swipe beside it move the page (−268 to −341 px at 390, −269 to −332 at 844), and the
+non-modal side drawer (atlas's wide-screen shape, from the right) lets a swipe on its plate
+and its list move it too; the modal surfaces hold (the root lock, as on 11.1.1). On the
+cure every cell holds at both sizes: the root is `hidden` while each non-modal surface is
+open, the Select, the menu and the popover lay the layer, and every long list still
+scrolls itself. The cure's `dropdown:40` at 844x390 was cut short by the first batch's
+stop and read again alone (held, layer 1, closed).
+
+**The same in WebKit, by the wheel.** The surface opens by a tap; each swipe is five wheel
+turns over the same point.
+
+| Cell (surface:rows) | tip, 390x844 | tip, 844x390 | cure, 390x844 | cure, 844x390 |
+|---|---|---|---|---|
+| page:0 | **pagev -220, page^ +220** (visible, 0) | **pagev -80, page^ +220** (visible, 0) | **pagev -220, page^ +220** (visible, 0) | **pagev -80, page^ +220** (visible, 0) |
+| ob-control:0 | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) | **listv -155, list^ +220** (visible, 0) |
+| select:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| select:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| nselect:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dock-select:4 | **listv -130, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -195, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| dock-select:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| command:4 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| command:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| sheet:3 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| sheet:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| drawer:3 | **platev -40, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **platev -50, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| drawer:40 | **platev -40, plate^ +220, listv -220, besidev -220, beside^ +65**, list scrolls (visible, 0) | **platev -50, plate^ +220, listv -220, besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| pdrawer:3 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -180, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 0) | held (hidden, 0) |
+| pdrawer:40 | **besidev -220, beside^ +65**, list scrolls (visible, 0) | **besidev -220, beside^ +65**, list scrolls (visible, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| detents:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| dialog:2 | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) | held (hidden, 0) |
+| dialog:40 | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) | held, list scrolls (hidden, 0) |
+| popover:2 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **listv -140, list^ +220, besidev -220, beside^ +65** (visible, 0) | held (hidden, 1) | held (hidden, 1) |
+| popover:30 | **besidev -88**, list scrolls (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:4 | **listv -220, list^ +220, besidev -220, beside^ +65** (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held (hidden, 1) | held, list scrolls (hidden, 1) |
+| dropdown:40 | **besidev -88**, list scrolls (visible, 0) | **besidev -44**, list scrolls (visible, 0) | held, list scrolls (hidden, 1) | held, list scrolls (hidden, 1) |
+
+Here the tip shows Safari's rule as well (webkit.org/b/243452): on a list short enough to
+fit, `contain` does nothing, so a wheel on the list of a 4-row Select, menu or popover
+scrolls the page (−130 to −220). On the cure every cell holds at both sizes. In both
+WebKit contexts (the wheel lane, which has touch and no mobile flag, and the mobile tap
+lane) and in Chromium's, `(pointer: coarse)` matched, so the hold and the layer were keyed
+there by the primary pointer as well as by the tap.
+
+**WebKit, by taps (state only).** At 390x844 and 844x390, on the cure, each non-modal
+surface opened by a tap sets the root to `hidden` and the Select, menu and popover lay the
+layer (1), and each closes by its probe's tap; on the tip the root stays `visible`, no
+layer is laid, and the popover (2 and 30 rows) is left open by the tap beside it, which
+WebKit sends no click for.
+
+**A modal Popover, DropdownMenu and ContextMenu, closed by a tap beside them.** `modal.mjs`:
+each opens by a tap (the ContextMenu by a long press), then one tap at (30, 30); it is
+opened again and one tap lands on the press target at the top right, whose clicks are
+counted. Each cell: what the tap beside landed on, then whether the surface closed; then
+whether the tap on the press target closed it, and the press count.
+
+| Surface | Size | Chromium, tip | Chromium, cure | WebKit, tip | WebKit, cure |
+|---|---|---|---|---|---|
+| Popover, modal | 390x844 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+| DropdownMenu, modal | 390x844 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+| ContextMenu, modal | 390x844 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+| Popover, modal | 844x390 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+| DropdownMenu, modal | 844x390 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+| ContextMenu, modal | 844x390 | html: closes; closes, 0 | layer: closes; closes, 0 | html: **stays open**; **stays open**, 0 | layer: closes; closes, 0 |
+
+In Chromium the tip already closes all three, because Chromium sends `html` a click when
+`body` is inert. In WebKit the tip leaves all three open whatever is tapped (item 2). On
+the cure the tap lands on the layer, closes the surface and presses nothing, in both
+engines and at both sizes, and `body` keeps reka's `hidden` while the surface is open.
+
+**A fine pointer at 390.** Chromium, a desktop context at 390x844 with a mouse and no
+touch: opened by a click, swiped by the wheel. The cure reads the same as the tip, cell
+for cell: no hold, no layer, the primary pointer fine, and the page scrolls by the wheel
+beside each surface as it does on 11.1.1.
+
+| Cell | tip, 390x844 | cure, 390x844 |
+|---|---|---|
+| select:4 | besidev -220, beside^ +68 (visible, 0) | besidev -220, beside^ +68 (visible, 0) |
+| dock-select:4 | besidev -220, beside^ +68 (visible, 0) | besidev -220, beside^ +68 (visible, 0) |
+| drawer:3 | platev -41, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +68 (visible, 0) | platev -41, plate^ +220, listv -220, list^ +220, besidev -220, beside^ +68 (visible, 0) |
+| pdrawer:3 | besidev -220, beside^ +68 (visible, 0) | besidev -220, beside^ +68 (visible, 0) |
+| popover:2 | besidev -220, beside^ +68 (visible, 0) | besidev -220, beside^ +68 (visible, 0) |
+| dropdown:4 | besidev -220, beside^ +68 (visible, 0) | besidev -220, beside^ +68 (visible, 0) |
+
+The same lane in WebKit stopped in its first cell on both trees: the probe got no answer
+from the page for 18 minutes (tip) and 3 minutes (cure) at 0 % CPU, and was stopped by its
+PID; nothing was read. A step-by-step read of the same context (`dbg-fine-webkit.mjs`:
+the load, a mouse click, a state read, a wheel) returned each step within 150 ms on both
+trees, but its click fell below the viewport (it did not park the page), so it never
+opened the Select; where the probe stops is not known.
+
+**G-2 and the scrim: what each Sheet shows on the frame before it unmounts.** `exits.mjs`:
+at 390x844 by touch and at 1440x900 with a mouse, each Sheet opened, left to rest, and
+closed by each route its shape has. Every animation frame is read for the plate's opacity
+times its area on screen as a share of its area at rest ("seen") and the scrim's opacity.
+A cell gives the seen share on the last painted frame, the plate's size on screen on that
+frame, and the number of painted exit frames; the scrim columns give its first value on
+the open and its last value before it goes, and any frame where it appears from under 0.02
+to 0.1 or more, or vanishes from 0.1 or more to under 0.02 (C is Chromium, W is WebKit).
+`det-tall` is a detented sheet (0.4, 0.7, 1) with a 760 px block in its body; `pdrawer` is
+atlas's phone drawer shape (the free arm); `right-det` and `left-det` are side sheets with
+detents (0.4, 0.7, 1); the cure's figures are read after the side arm's slide went in.
+
+| Sheet, device: route | Chromium, tip | Chromium, cure | WebKit, tip | WebKit, cure | scrim, tip (C / W) | scrim, cure (C / W) |
+|---|---|---|---|---|---|---|
+| bottom-modal, 390: escape | **1.47 % (390x6), 33** | 0.00 % (390x0), 35 | **3.22 % (390x12), 19** | 0.00 % (390x0), 20 | 0 / 0.01 · 0 / 0.03 | 0 / 0 · 0 / 0 |
+| bottom-modal, 390: close | **1.47 % (390x6), 36** | 0.00 % (390x0), 37 | 0.50 % (390x2), 19 | 0.00 % (390x0), 21 | 0 / 0.01 · 0 / 0.005 | 0 / 0 · 0 / 0 |
+| bottom-modal, 390: scrim | **1.04 % (390x4), 35** | 0.00 % (390x0), 37 | **did not close** | 0.00 % (390x0), 19 | 0 / 0.01 · 0 / – | 0 / 0 · 0 / 0 |
+| top-modal, 390: escape | **2.37 % (390x9), 32** | 0.00 % (390x0), 35 | 0.87 % (390x3), 19 | 0.00 % (390x0), 20 | 0 / 0.02 · 0 / 0.009 | 0 / 0 · 0 / 0 |
+| top-modal, 390: close | 0.87 % (390x3), 34 | 0.00 % (390x0), 35 | **3.53 % (390x14), 18** | 0.00 % (390x0), 19 | 0 / 0.009 · 0 / 0.04 | 0 / 0 · 0 / 0 |
+| top-modal, 390: scrim | 0.16 % (390x1), 36 | 0.00 % (390x0), 34 | **did not close** | 0.00 % (390x0), 20 | 0 / 0.002 · 0 / – | 0 / 0 · 0 / 0 |
+| bottom-free, 390: escape | 0.73 % (390x3), 34 | 0.00 % (390x0), 36 | **3.02 % (390x12), 18** | 0.00 % (390x0), 20 | – · – | – · – |
+| bottom-free, 390: close | **1.21 % (390x5), 36** | 0.00 % (390x0), 35 | **1.82 % (390x7), 19** | 0.00 % (390x0), 19 | – · – | – · – |
+| bottom-free, 390: press | **1.90 % (390x7), 35** | 0.00 % (390x0), 33 | 0.05 % (390x0), 19 | 0.00 % (390x0), 20 | – · – | – · – |
+| bottom-free, 390: trigger | **1.21 % (390x5), 36** | 0.00 % (390x0), 35 | 0.78 % (390x3), 19 | 0.00 % (390x0), 20 | – · – | – · – |
+| det-tall, 390: escape | 0.00 % (390x0), 93 | 0.00 % (390x0), 95 | 0.00 % (390x0), 49 | 0.00 % (390x0), 49 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+| det-tall, 390: close | 0.00 % (390x0), 90 | 0.00 % (390x0), 94 | 0.00 % (390x0), 49 | 0.00 % (390x0), 50 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+| det-tall, 390: scrim | 0.00 % (390x0), 93 | 0.00 % (390x0), 96 | **did not close** | 0.00 % (390x0), 50 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / – / **appears 0.28** | 0 / 0 · 0 / 0 |
+| det-tall, 390: drag | 0.00 % (390x0), 92 | 0.00 % (390x0), 93 | not read (no finger move) | not read (no finger move) | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · – | 0 / 0 · – |
+| pdrawer, 390: escape | 0.00 % (390x0), 100 | 0.00 % (390x0), 97 | 0.00 % (390x0), 52 | 0.00 % (390x0), 52 | – · – | – · – |
+| pdrawer, 390: close | 0.00 % (390x0), 102 | 0.00 % (390x0), 100 | 0.00 % (390x0), 52 | 0.00 % (390x0), 53 | – · – | – · – |
+| pdrawer, 390: press | 0.00 % (390x0), 99 | 0.00 % (390x0), 103 | 0.00 % (390x0), 51 | 0.00 % (390x0), 52 | – · – | – · – |
+| pdrawer, 390: drag | 0.00 % (390x0), 99 | 0.00 % (390x0), 102 | not read (no finger move) | not read (no finger move) | – · – | – · – |
+| right-modal, 1440: escape | 0.81 % (3x900), 25 | 0.00 % (0x900), 24 | **3.57 % (14x900), 18** | 0.00 % (0x900), 20 | 0 / 0.008 · 0 / 0.04 | 0 / 0 · 0 / 0 |
+| right-modal, 1440: close | **2.05 % (8x900), 22** | 0.00 % (0x900), 27 | **1.48 % (6x900), 19** | 0.00 % (0x900), 20 | 0 / 0.02 · 0 / 0.01 | 0 / 0 · 0 / 0 |
+| right-modal, 1440: scrim | 0.94 % (4x900), 25 | 0.00 % (0x900), 24 | **3.99 % (15x900), 18** | 0.00 % (0x900), 19 | 0 / 0.009 · 0 / 0.04 | 0 / 0 · 0 / 0 |
+| left-modal, 1440: escape | 0.89 % (3x900), 23 | 0.00 % (0x900), 23 | 0.82 % (3x900), 19 | 0.00 % (0x900), 21 | 0 / 0.009 · 0 / 0.008 | 0 / 0 · 0 / 0 |
+| left-modal, 1440: close | **2.12 % (8x900), 20** | 0.00 % (0x900), 27 | **3.67 % (14x900), 19** | 0.00 % (0x900), 20 | 0 / 0.02 · 0 / 0.04 | 0 / 0 · 0 / 0 |
+| left-modal, 1440: scrim | 0.16 % (1x900), 26 | 0.00 % (0x900), 26 | **1.67 % (6x900), 18** | 0.00 % (0x900), 20 | 0 / 0.002 · 0 / 0.02 | 0 / 0 · 0 / 0 |
+| right-free, 1440: escape | **1.07 % (4x900), 23** | 0.00 % (0x900), 29 | **3.78 % (15x900), 18** | 0.00 % (0x900), 20 | – · – | – · – |
+| right-free, 1440: close | 0.21 % (1x900), 26 | 0.00 % (0x900), 29 | **4.73 % (18x900), 19** | 0.00 % (0x900), 20 | – · – | – · – |
+| right-free, 1440: press | 0.53 % (2x900), 29 | 0.00 % (0x900), 28 | **3.88 % (15x900), 18** | 0.00 % (0x900), 21 | – · – | – · – |
+| right-free, 1440: trigger | 0.06 % (0x900), 26 | 0.00 % (0x900), 29 | 0.09 % (0x900), 19 | 0.00 % (0x900), 20 | – · – | – · – |
+| drawer, 1440: escape | **1.42 % (5x900), 23** | 0.00 % (0x900), 30 | 0.63 % (2x900), 19 | 0.00 % (0x900), 20 | – · – | – · – |
+| drawer, 1440: close | 0.66 % (3x900), 24 | 0.00 % (0x900), 28 | 1.00 % (4x900), 19 | 0.00 % (0x900), 19 | – · – | – · – |
+| drawer, 1440: trigger | **3.38 % (13x900), 23** | 0.00 % (0x900), 25 | **2.55 % (10x900), 19** | 0.00 % (0x900), 20 | – · – | – · – |
+| right-det, 1440: escape | **4.17 % (42x900), 68** | 0.00 % (0x900), 67 | **4.17 % (42x900), 51** | 0.00 % (0x900), 50 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 / **appears 0.353** · 0 / 0 |
+| right-det, 1440: close | **4.17 % (42x900), 77** | 0.00 % (0x900), 51 | **4.17 % (42x900), 51** | 0.00 % (0x900), 50 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+| right-det, 1440: scrim | **4.17 % (42x900), 61** | 0.00 % (0x900), 76 | **4.17 % (42x900), 51** | 0.00 % (0x900), 51 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+| left-det, 1440: escape | **4.17 % (42x900), 64** | 0.00 % (0x900), 74 | **4.17 % (42x900), 50** | 0.00 % (0x900), 51 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+| left-det, 1440: close | **4.17 % (42x900), 72** | 0.00 % (0x900), 73 | **4.17 % (42x900), 48** | 0.00 % (0x900), 52 | 0.28 / 0.28 / **appears 0.28, vanishes 0.28** · 0.28 / 0.28 / **appears 0.28, vanishes 0.28** | 0 / 0 · 0 / 0 |
+
+On the cure nothing of any Sheet shows on the frame before it unmounts, in either engine, on
+every side and route read, the trigger included. On the tip more than 1 % does on 17 of 36
+routes in Chromium and 18 of 34 in WebKit, up to 4.17 % and 4.73 %. The tip's WebKit phone
+scrim route does not close the sheet at all (ModalScrim's press, unchanged from the fourth
+round, cures it). Every exit keeps more than two painted frames (the fewest: 20 on the tip
+and 23 on the cure in Chromium, 18 and 19 in WebKit). The largest fall in what is seen
+between two frames stays within a fifth everywhere in WebKit; in Chromium it does too except
+on the side detented sheets, which drop 10 to 17 frames per exit in this software lane on
+both trees and fall 0.2 to 0.55 across a dropped frame. Across one such frame the cure's
+detented scrim steps from under 0.02 to 0.35 on one open of five (`right-det`, Escape),
+where the tip's appears at 0.28 in one frame on every open. The GPU lane was not run.
+
+**G-4 and GL-11.** `witness-r5.mjs`. G-4: a detented bottom Sheet at 390x844 whose body
+holds a block 10 px wider than the body and a button at its inline-start edge. GL-11: a
+bottom Sheet with `scroll` at 1280x800 with a mouse, the page parked at 1000.
+
+| Reading | Chromium, tip | Chromium, cure | WebKit, tip | WebKit, cure |
+|---|---|---|---|---|
+| G-4: the body's `overflow-x` | auto | hidden | auto | hidden |
+| its `scrollWidth` / `clientWidth` | 374 / 364 | 382 / 372 | 374 / 364 | 382 / 372 |
+| `scrollLeft` after a 200 px sideways touch swipe | **10** | 0 | not driven | not driven |
+| `scrollLeft` after a 200 px sideways wheel | **10** | 0 | **10** | 0 |
+| the focus ring's inline-start edge against the clip (Tab) | **−1 against 13**, cut (read after the swipe) | 9 against 9, whole | **9 against 13**, cut | 9 against 9, whole |
+| GL-11, `modal={false}`: the page after eight wheel turns of 300 over the body | **1000 → 1900** | 1000 | **1000 → 1900** | 1000 |
+| the region's `overscroll-behavior` | auto | contain | auto | contain |
+| modal: the page after the same turns | 1000 | 1000 | 1000 | 1000 |
+| the page after a close by Escape, by the close button, by the scrim (modal) | 1000 each | 1000 each | 1000 each | 1000 each |
+| the root's `clientWidth`, before and while a modal sheet is open | 1265, 1280 | 1265, 1280 | 1280, 1280 | 1280, 1280 |
+
+A block centred in the page (`dbg-gutter.mjs`) moves from x 632.5 to 640 while the modal
+sheet is open in Chromium, on both trees; a block anchored at the left stays at x 16. In
+WebKit the styled bar did not take (the root's `clientWidth` is 1280 before and while open,
+and the centred block stays at x 640), so the gutter is not read there.
+
+**The cells VERIFY confirmed fixed, and the pop-pop cell.** `nested.mjs`, both trees, at
+390x844 by touch unless named. A tap "beside" lands on the page's press target at the top
+right; its clicks are counted.
+
+| Cell | tip, both engines | cure, both engines |
+|---|---|---|
+| A DropdownMenu in a modal Dialog | a tap on the Dialog's plate beside the menu closes the menu only; a tap beside both closes both in Chromium and nothing in WebKit, and presses nothing | the plate tap as on the tip; a tap beside both closes the menu on its layer, the Dialog stays; the next tap closes the Dialog on its scrim; nothing pressed |
+| A Popover in a modal Dialog | as the menu | as the menu |
+| A DropdownMenu in a `modal={false}` Sheet | the plate tap closes the menu only; a tap beside both closes both and **presses** the target | the plate tap as on the tip; a tap beside closes the menu only, nothing pressed; the next closes the Sheet and presses the target (a tap beside a non-modal Sheet reaches the page) |
+| A DropdownMenu in a Popover | one tap beside closes both and **presses** the target | one tap beside closes the Popover on its layer, nothing pressed (the menu was closed by its trigger: at this geometry its plate covers the Popover's lines, so the plate tap is not read on either tree) |
+| pop-pop: a Popover in a Popover | the plate tap closes the inner only; one tap beside closes both and **presses** the target | the plate tap closes the inner only; a tap beside closes the inner only, nothing pressed; a second closes the outer, nothing pressed |
+| A 6-row Select in a modal Dialog and in a `modal={false}` Dialog | a tap on the last option picks it, the Dialog stays | the same; the Select lays its layer while open |
+| A chip row in a detented body (Chromium) | a 240 px swipe left scrolls the row 310 to 367 px with 0 or ±8 px of drift, at 0.7 and at the top rung and in the phone drawer; the rung holds | the same, 319 to 380 px |
+| A mouse press lifted outside the sheet (Chromium, 390 and 1280) | the drag raises it to the top rung, it is left unarmed (a hover with no button moves nothing, nor does 1.2 s), and a press dragged down 150 px settles back to 0.7 | the same |
+| ModalScrim's focus: a Dialog with a focused field | locked: a tap on the scrim keeps the focus in the field and plays the rebuff in Chromium, does nothing in WebKit; free: it closes the Dialog in Chromium, does nothing in WebKit; a mouse click does both in both | locked: the focus stays in the field and the rebuff plays, by tap and by mouse, both engines; free: the Dialog closes and the focus returns to its trigger, both engines |
+
+**Painted frames.** `cuts.mjs` on the cure, 390x844 by touch, every surface and route (48
+cells per engine): no cut and no jump, in either engine, on the open or the close. The
+fewest frames a closing plate showed: 17 in Chromium, 13 in WebKit. Not closed, by the
+harness's design: a tap on a plain block beside the two atlas-shaped drawers, which take
+atlas's `@interact-outside.prevent` (and the phone one's tap on the press target, which
+reaches the page: one press); and in WebKit only, the same tap beside the free phone
+drawer, which WebKit sends no click for, as on the tip in the second and third rounds'
+data.
+
+**Unit tests.** `vitest-r5.sh` (the overlay, Sheet, Dialog, menu, Command and Select
+suites, the motion composables, the dock's overlay tests and the two new files; two
+workers). The tip (`r3-plain`): 325 passed, 1 skipped, 1 failed. The cure (`r3-cure`):
+335 passed, 1 skipped, 1 failed. The combined tree: 336 passed, 1 skipped, none failed.
+The one failure on the tip and on the cure is the harness, not glass:
+`dialog-dismiss.test.ts` scans `demo/` for dismiss guards and finds the harness page
+(`demo/__phone/Page.vue`, which mounts atlas's `@interact-outside.prevent`); the combined
+tree has no harness page and passes it. The cure's first run also failed
+`sheet-reach.test.ts`, which counted the detented arms' `translate`s as two; the patch
+updates it for the side arms (four), and the second run passes it.
+`vue-tsc --noEmit -p tsconfig.src.json` is clean on the cured and the combined trees.
+
+### The limits
+
+1. **The keyboard up, or the page zoomed, on iOS.** WebKit turns the page's pan back on
+   (item 3), so a swipe can move the page under a held surface. Not cured.
+2. **Older iOS and Safari's own open cases.** On iOS 16.4 to 26.3 the root's `hidden` does
+   not stop a swipe once the toolbar has collapsed (b/240859); b/317941 (a swipe begun
+   within about 100 to 200 ms of the open, the finger never lifted) and b/299084 (iOS 26's
+   root `hidden` regressions) are still open. Unchanged from the second round.
+3. **A swipe that becomes a pick or an open on iOS** (the fourth round's item 2): with the
+   page's pan off, a swipe begun on an option or a Select's trigger in a box that fits ends
+   in `pointerup` on it. Now that the hold follows touch at any width, this reaches a phone
+   held sideways and a tablet too. Gate steps 1 and 5.
+4. **A tablet.** On an iPad, or any touch screen whose primary pointer is coarse, the page
+   beside an open `modal={false}` drawer no longer scrolls by touch while it is open; a tap
+   there still reaches the page. On 11.1.1 it scrolled. This is the second round's
+   phone rule, now at every width on touch.
+5. **A touch laptop.** The input is read once, at the open. A menu opened by a mouse and
+   then touched beside holds nothing; one opened by a touch and then scrolled by the
+   trackpad holds the page until it closes.
+6. **A modal menu or popover** holds the page through reka's body lock, with the sticky
+   fault that lock has under a root whose overflow is not `visible`; unchanged and opt-in.
+7. **One document listener.** The first overlay set up lays a passive `pointerdown`
+   listener on the document that stays for the page's life.
+8. **The gutter.** In Chromium with the root's bar styled, the lock gives the gutter up and
+   centred content moves 7.5 px while a modal surface is open, on 11.1.1 and on the cure
+   alike (GL-11, above). Not cured here; the lock is unchanged. (Cured in the fourth
+   round.)
+9. **Dropped frames on a wide side sheet.** In headless Chromium's software lane the side
+   detented sheets at 1440 drop 10 to 17 frames per exit on both trees, and a dropped
+   frame can step the detented scrim by more than 0.1 (once in five opens on the cure).
+   Not read on the GPU lane.
+
+### Not run in this round
+
+- **The iPhone gate.** No iPhone and no Safari were used. Every engine reading here is
+  Playwright's headless WebKit 26.5 (build 2311) or Chromium 149, not a shipping browser.
+- **A finger swipe in WebKit.** Playwright WebKit has no touch move, so WebKit's swipe
+  readings are wheel turns. iOS's own pan under a held surface, the keyboard-up limit,
+  the toolbar-collapse limit and a swipe begun before the open settles are read only on
+  the gate.
+- **An iPad, a touch laptop, Firefox, Android Chrome.**
+- **The fine-pointer lane in WebKit** (stopped in its first cell on both trees, above).
+- **The GPU lane.** The dropped frames on the side detented sheets are the software lane's.
+- **The gutter with a native classic scrollbar**, in either engine; in WebKit the styled
+  bar did not take.
+- **Chromium's old overscroll rule** (`chromium-oldrule`) was not run again; WebKit's wheel
+  lane shows that rule's case on the tip.
+- **The release battery** (the release script's gates and pixel floors) on the cured tree.
+- **atlas (d)**, and no consumer page was run on the cure.
+
+### Running it again
+
+Three plain directories under `trees/` (a `git archive` of `release/11.1.1` at `f4a6ccaca`
+less `docs/`, `tests/docs/` and `tests-visual/`, `node_modules` linked from the main
+checkout): `r3-plain` as it is, `r3-cure` with `cure.patch`, and `r3-combined` (the
+archive's `src` and `tests` with the atlas lane's `cure.patch`, then this one; unit tests
+and the typecheck only). `build-tree.sh` builds the page into the first two; its wrapper now
+states the library's layer order before anything loads (below). `batch-r5-chromium.sh` and
+`batch-r5-webkit.sh` (under `guarded --exclusive webkit`) start both `vite preview` servers
+inside the batch on 5471 and 5472 (`serve-pair-r5.sh`, which stops if either port is taken)
+and stop them by PID on exit; `chain-r5.sh` runs the two batches and `vitest-r5.sh` one
+after another (`chain-r5b.sh` is the second chain this round ran, with
+`batch-r5-chromium-b.sh`, and `tail-r5.sh` the leftover reads); `make-patch-r5.sh <plain>
+<cure> <out>` cuts the patch; `summarize-r5.py` prints the tables. New this round:
+`exits.mjs` (G-2 and the scrim), `modal.mjs` (the modal menus and popover), `witness-r5.mjs`
+(G-4 and GL-11); `probe.mjs` takes a viewport and two fine-pointer lanes, and reads the
+primary pointer and the layer. The debug reads: `dbg-g4.mjs` and `dbg-layers.mjs` (the layer
+fault), `dbg-dialog.mjs` (the utilities fault), `dbg-gutter.mjs` (the gutter, either engine)
+and `dbg-fine-webkit.mjs` (where the fine WebKit lane stops).
+
+**The stops.** The first Chromium batch was stopped by the guard ("caller died") when its
+caller, `chain-r5.sh`, was stopped so that WebKit would read the side arm's change; its
+nested and cuts cells on the cure were read in the second pass, and its one cut-short touch
+cell alone. The fine-pointer WebKit probe was stopped by its PID on both trees (above). No
+run was refused.
+
+**Two harness faults, one old and one new.** First, a component's own stylesheet chunk
+(`CommandList-*.css`, one `@layer components` block) loads ahead of `demo.css` on the
+phone page, so `components` was named before `base`, and Tailwind's reset (`* { padding: 0;
+margin: 0 }`, in `base`) beat every glass component rule that sets padding or margin: in
+this round's first build the cure's detented body read 0 px of inline padding where its
+rule gives it 4.
+The page loads the same way as in the earlier rounds, so they most likely had it too; their
+trees are deleted, so that is not confirmed. The scroll readings do not turn on padding.
+`build-tree.sh` now writes `@layer properties, theme, base, components, utilities,
+reduced-motion;` into the page's head first, `demo.css`'s own order. Second, new this
+round: `trees/.gitignore` (`*`, to keep the trees out of the repository's status) made
+Tailwind's scanner skip every file in the trees, so no utility class written in a
+component or on the page was generated: the Dialog plate's `left-1/2 top-1/2` (it sat at
+x −175), the outside layer's `inset-0`. The earlier rounds' trees sat under `.claude/`,
+which the repository ignores as a directory, and their data place the Command palette at
+x 20, as glass draws it, so they had the utilities. `build-tree.sh` now makes each tree its
+own git root (`git init`, no commit), which ends the parent's ignore file at the tree, and
+the Chromium batch read on the faulty build was discarded before any of its readings were
+recorded. The three trees were deleted once read (logged in
+`~/.dev-logs/disk-reclaim/DELETED.tsv`).
 
 ## Second round
+
+The cure's third round (above) replaces this round's patch, its rule and its iPhone gate.
 
 The second round replaced round 1's patch (`cure-round1.patch`) and answered VERIFY.md's B1
 to B4 and the parts of atlas's O-423 placed here. A third round answered the second round's
@@ -167,7 +1521,7 @@ one-shot click listener armed (reka's, unchanged); `PopoverContent` with `portal
 (no checked consumer; unread); keyframes.js's always-open peek sheet (its `html` and `body`
 already hold); 30rem and up on an iPad (unchanged, nothing holds there).
 
-### The iPhone gate
+### The iPhone gate (fourth round; replaced by the cure's third round, above)
 
 On the 11.1.2 candidate in Safari on the owner's iPhone. The candidate's URL is the build's
 to name: the harness page here is served only locally. Note the iOS version first
@@ -312,7 +1666,7 @@ atlas as mounted is now a condition for atlas's upgrade (atlas (d), below). The 
 cells were re-read in WebKit, but not at a lower load (Witnesses, below). `audit/INBOUND.md`
 now holds one O-423 row (line 413); this round did not edit it.
 
-### The rule
+### The rule (second round; replaced by the cure's third round, above)
 
 Below 30rem (`useSheetWidth`):
 
@@ -353,7 +1707,10 @@ What Apple documents, read on developer.apple.com on 2026-11-23:
   wide views; for compact views, use all available screen space by presenting information
   in a full-screen modal view like a sheet instead." (read 2026-11-24, as the next two.)
 - HIG, Popovers: "When possible, let people close one popover and open another with a
-  single click or tap." and "Avoid displaying a popover that emerges from another."
+  single click or tap." The second sentence quoted here, "Avoid displaying a popover that
+  emerges from another.", is not Apple's; the page reads "Never show a cascade or
+  hierarchy of popovers, in which one emerges from another. If you need to show a new
+  popover, close the open one first." (corrected in the third round of the cure, item 5)
 
 Beside Apple's nonmodal sheet the page also scrolls. Glass holds that scroll below 30rem,
 because in WebKit the root's hold is the only CSS hold for a swipe begun on the sheet.
@@ -951,7 +2308,8 @@ atlas saw it in its Chromium on 2026-11-15 and our Chromium 149 does not by touc
 and `ModalScrim` takes the root lock (`ModalScrim.vue:20`). The page holds in both engines. Its
 list (`.command__list`, `src/components/command/styles.css:79-90`) has no `overscroll-behavior`
 of its own, which does not matter while the root is held. On iOS the hold rests on Safari
-honouring the root's `hidden`: 26.4 on, not before once the toolbar has collapsed.
+honouring the root's `hidden`: 26.4 on, not before once the toolbar has collapsed, and not
+while the keyboard is up or the page is zoomed (the third round of the cure, item 3).
 
 ### A bottom Sheet with a list (modal)
 
@@ -1049,7 +2407,9 @@ atlas's live-behind filter drawer on a phone (at 30rem and up it stays live, as 
 it). The hold ends at the logical close, so a press or swipe on the page during a surface's
 exit reaches the page, as 11.1.1 made it for presses.
 
-What it rests on in Safari: iOS 26.4 or later (the Safari switch above). On iOS 16.4 to 26.3,
+What it rests on in Safari: iOS 26.4 or later (the Safari switch above), except while the
+keyboard is up or the page is zoomed, when iOS turns the page's pan back on whatever the
+root's `overflow` (corrected in the third round of the cure, item 3). On iOS 16.4 to 26.3,
 glass's floor (`vite.targets.ts`), the root's `hidden` does not stop a swipe once the toolbar
 has collapsed (b/240859), so this cure, like today's modal lock, does not hold there; reka's
 `touchmove` half is the only thing that would. That is a support-floor question for the
@@ -1209,8 +2569,10 @@ On iOS 16.4 to 26.3 (glass's stated floor), Safari lets a swipe scroll a page wh
 open). Today's modal lock and this cure both rest
 on the root's `hidden`, so neither holds there; reka's lock held it with a `touchmove` cancel
 on the document, which glass removed when it moved the lock to the root. Default: the hold
-stays CSS alone and holds on Safari 26.4 and later (and every Chromium); the older Safaris
-keep today's behaviour. The alternative is a `touchmove` cancel, attached only while the root
+stays CSS alone and holds on Safari 26.4 and later (and every Chromium), except while the
+keyboard is up or the page is zoomed, when WebKit turns the page's pan back on (the third
+round of the cure, item 3, corrects this sentence, which said it held without that
+exception); the older Safaris keep today's behaviour. The alternative is a `touchmove` cancel, attached only while the root
 lock is held and only on a user agent that needs it. (The patches are not CSS alone: the
 detented Sheet's hand-off in `detents.patch` adds a non-passive `touchmove` listener on the
 sheet, and in `cure.patch` the outside layer and the scrim listen for click and the scrim

@@ -1,6 +1,11 @@
 // probe.mjs — the page's scroll position under each glass phone surface, by touch at 390x844.
 //
-//   node probe.mjs <lane> <port> <out.json> [cell,cell,...]
+//   node probe.mjs <lane> <port> <out.json> [cell,cell,...|all] [WxH]
+//
+// The fifth round adds the viewport (390x844 by default; 844x390 is a phone held
+// sideways), two fine-pointer lanes (fine-chromium, fine-webkit: a desktop context with no
+// touch, opened and closed by a mouse click, swiped by the wheel), and to every state
+// read whether the primary pointer is coarse and whether an outside layer is laid.
 //
 // Lanes (one browser per run, a new context per cell, everything closed in finally):
 //   chromium          Playwright Chromium (headless shell), isMobile + hasTouch, iPhone UA.
@@ -26,7 +31,9 @@
 import { chromium, webkit, devices } from "playwright";
 import { writeFileSync } from "node:fs";
 
-const [lane, port, out, cellArg] = process.argv.slice(2);
+const [lane, port, out, cellArg, sizeArg] = process.argv.slice(2);
+const [VW, VH] = (sizeArg ?? "390x844").split("x").map(Number);
+const FINE = lane.startsWith("fine-");
 if (!lane || !port || !out) {
     console.error("usage: node probe.mjs <lane> <port> <out.json> [cells]");
     process.exit(2);
@@ -57,7 +64,7 @@ const CELLS = [
     ["dropdown", 4],
     ["dropdown", 40],
 ];
-const wanted = cellArg ? new Set(cellArg.split(",")) : null;
+const wanted = cellArg && cellArg !== "all" ? new Set(cellArg.split(",")) : null;
 const cells = CELLS.filter(([s, n]) => !wanted || wanted.has(`${s}:${n}`) || wanted.has(s));
 
 // Per surface: the plate, the list (the box that should scroll), a point on the plate that
@@ -145,18 +152,26 @@ async function launch() {
                 "--disable-blink-features=OverscrollBehaviorRespectedOnAllScrollContainers",
             ],
         });
-    if (lane === "webkit-touch" || lane === "webkit-wheel") return webkit.launch({ headless: true });
+    if (lane === "webkit-touch" || lane === "webkit-wheel" || lane === "fine-webkit") return webkit.launch({ headless: true });
+    if (lane === "fine-chromium") return chromium.launch({ headless: true });
     throw new Error(`unknown lane ${lane}`);
 }
 
 function contextOptions() {
+    if (FINE) return { viewport: { width: VW, height: VH }, deviceScaleFactor: 1 };
     return {
-        viewport: { width: 390, height: 844 },
+        viewport: { width: VW, height: VH },
         deviceScaleFactor: 3,
         isMobile: lane !== "webkit-wheel",
         hasTouch: true,
         userAgent: IPHONE_UA,
     };
+}
+
+// A tap on a phone lane, a mouse click on a fine one.
+async function press(page, x, y) {
+    if (FINE) await page.mouse.click(x, y);
+    else await page.touchscreen.tap(x, y);
 }
 
 // The page's state, read in the page.
@@ -194,6 +209,8 @@ function stateFn(sel) {
         bodyOverflow: cs(document.body).overflowY,
         bodyInline: document.body.style.overflow || "",
         bodyPointer: document.body.style.pointerEvents || "",
+        coarse: window.matchMedia("(pointer: coarse)").matches,
+        layer: document.querySelectorAll('[data-slot="overlay-outside"]').length,
         plate: box(sel.plate),
         list: box(sel.list),
     };
@@ -218,7 +235,7 @@ async function centerOf(page, q, pick = "center") {
 // One swipe from [x, y] by dy (finger travel; negative = finger up).
 async function swipe(page, cdp, [x, y], dy, sel) {
     const steps = 14;
-    const y1 = Math.max(8, Math.min(836, y + dy));
+    const y1 = Math.max(8, Math.min(VH - 8, y + dy));
     const travel = y1 - y;
     const read = () => page.evaluate(stateFn, sel);
     const pre = await read();
@@ -240,7 +257,7 @@ async function swipe(page, cdp, [x, y], dy, sel) {
         // WebKit refuses a script-made Touch ("Illegal constructor"), so no swipe is driven
         // in this lane: it reads the page and the lock through open and close only.
         return { from: [x, y], dy: travel, pre, mid: null, post: pre, skipped: "no touch-move input in Playwright WebKit" };
-    } else if (lane === "webkit-wheel") {
+    } else if (lane === "webkit-wheel" || FINE) {
         await page.mouse.move(x, y);
         // Finger up (travel < 0) scrolls content down: a positive wheel delta.
         for (let i = 0; i < 5; i++) {
@@ -264,10 +281,12 @@ async function runCell(browser, s, n) {
     try {
         await page.goto(`http://127.0.0.1:${port}/?ps=1&s=${s}&n=${n}`, { waitUntil: "load" });
         await page.waitForFunction(() => window.__psReady === true, null, { timeout: 20000 });
-        // Park the page so the stage sits 300px from the top: the page can move both ways.
+        // Park the page so the stage sits 300px from the top (a third of the height when
+        // the phone is held sideways): the page can move both ways.
         await page.evaluate(() => {
             const st = document.querySelector('[data-testid="stage"]');
-            window.scrollTo(0, st.getBoundingClientRect().top + window.scrollY - 300);
+            const at = Math.min(300, Math.round(window.innerHeight / 3));
+            window.scrollTo(0, st.getBoundingClientRect().top + window.scrollY - at);
         });
         await sleep(400);
         res.before = await page.evaluate(stateFn, sel);
@@ -276,7 +295,7 @@ async function runCell(browser, s, n) {
         if (s !== "page" && s !== "ob-control") {
             const t = await centerOf(page, '[data-testid="trigger"]');
             res.triggerAt = t;
-            await page.touchscreen.tap(t[0], t[1]);
+            await press(page, t[0], t[1]);
             await sleep(1100);
         }
         res.afterOpen = await page.evaluate(stateFn, sel);
@@ -323,7 +342,7 @@ async function runCell(browser, s, n) {
             if (sel.close.point) p = sel.close.point;
             res.closeAt = p;
             if (p) {
-                await page.touchscreen.tap(p[0], p[1]);
+                await press(page, p[0], p[1]);
                 await sleep(1200);
             }
         }
@@ -340,13 +359,13 @@ async function runCell(browser, s, n) {
 const browser = await launch();
 const results = [];
 try {
-    results.push({ meta: { lane, browser: browser.version(), ua: IPHONE_UA, date: new Date().toISOString() } });
+    results.push({ meta: { lane, viewport: [VW, VH], browser: browser.version(), ua: FINE ? null : IPHONE_UA, date: new Date().toISOString() } });
     for (const [s, n] of cells) {
         const r = await runCell(browser, s, n);
         results.push(r);
         const sw = (r.swipes || []).map((w) => `${w.where}${w.dy > 0 ? "v" : "^"}:${w.post.scrollY - w.pre.scrollY}`).join(" ");
         console.log(
-            `${lane} ${s}:${n} before=${r.before?.scrollY} open=${r.afterOpen?.scrollY} root=${r.afterOpen?.rootOverflow} ${sw} close=${r.afterClose?.scrollY}${r.error ? " ERROR " + r.error.slice(0, 160) : ""}`,
+            `${lane} ${VW}x${VH} ${s}:${n} coarse=${r.afterOpen?.coarse} layer=${r.afterOpen?.layer} before=${r.before?.scrollY} open=${r.afterOpen?.scrollY} root=${r.afterOpen?.rootOverflow} ${sw} close=${r.afterClose?.scrollY} closed-state=${r.afterClose?.plate?.present === false ? "gone" : r.afterClose?.plate?.state}${r.error ? " ERROR " + r.error.slice(0, 160) : ""}`,
         );
     }
 } finally {

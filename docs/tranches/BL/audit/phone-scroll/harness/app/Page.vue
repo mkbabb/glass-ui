@@ -4,7 +4,13 @@
 // The third round adds the nested cells (dlg-menu, dlg-pop, fsheet-menu, pop-menu,
 // pop-pop), the chip-row cells (det-chips, pdrawer-chips) and the Select inside a Dialog
 // (dlg-sel, ndlg-sel); the fourth adds dlg-field (a modal Dialog with a text field);
-// harness/nested.mjs reads them.
+// harness/nested.mjs reads them. The fifth (round 3 of the cure) adds xsheet and xdet
+// (any side, modal or not, a tall body), g4 (a detented body with a wide block and a
+// button at its inline edge), gl11 (a scrolling Sheet, modal or not) and the modal
+// menus and popover (mpop, mdropdown, mcontext). The sixth (round 4 of the cure) adds
+// `scroll=1` to g4 (the region scrolls as well), `bar=1` to pdrawer (its trigger in a bar
+// over its foot, as atlas seats it) and chord (atlas's entity sheet: a press on a figure
+// keeps it open, so a tap on the next mark adds it).
 import { ref, watch } from "vue";
 import { Button } from "@glass/components/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
@@ -23,6 +29,7 @@ import { SheetContent } from "@glass/components/sheet";
 import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
 import {
+    ContextMenu,
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
@@ -37,6 +44,15 @@ const rows = Array.from({ length: n }, (_, i) => i + 1);
 const free = params.get("free") === "1";
 // `dismiss=locked|free`: the dlg-field cell's Dialog.
 const dismiss = params.get("dismiss") === "locked" ? "locked" : "free";
+// The round-3 cells: `side`, `modal=0` for a non-modal root, `tall=1` for a 760 px body.
+const side = (params.get("side") ?? "bottom") as "top" | "right" | "bottom" | "left";
+const modalRoot = params.get("modal") !== "0";
+const tall = params.get("tall") === "1";
+const xRung = ref<number | null>(0.7);
+const g4Rung = ref<number | null>(0.7);
+const g4Scroll = params.get("scroll") === "1";
+const bar = params.get("bar") === "1";
+const chordRung = ref<number | null>(0.5);
 
 const value = ref<string>();
 const value2 = ref<string>();
@@ -55,6 +71,16 @@ function press(): void {
 }
 function outsidePrevent(event: Event): void {
     if (!free) event.preventDefault();
+}
+// The chord cell: a tap on the figure counts, and an outside press on it keeps the sheet.
+window.__psViz = 0;
+function vizTap(): void {
+    window.__psViz = (window.__psViz ?? 0) + 1;
+}
+function keepOnFigure(event: Event): void {
+    const detail = (event as CustomEvent<{ originalEvent?: Event }>).detail;
+    const target = detail?.originalEvent?.target ?? event.target;
+    if (target instanceof Element && target.closest("[data-viz-plate]")) event.preventDefault();
 }
 </script>
 
@@ -95,7 +121,12 @@ function outsidePrevent(event: Event): void {
                      header as its drag handle, its own scrolling body. `sel=1` puts a
                      Select at the top of the body (atlas /ecf). -->
                 <Dialog v-model:open="open" :modal="false">
-                    <DialogTrigger as-child>
+                    <div v-if="bar" class="ps-bar">
+                        <DialogTrigger as-child>
+                            <Button data-testid="trigger">Filters</Button>
+                        </DialogTrigger>
+                    </div>
+                    <DialogTrigger v-else as-child>
                         <Button data-testid="trigger">Filters</Button>
                     </DialogTrigger>
                     <SheetContent
@@ -405,6 +436,139 @@ function outsidePrevent(event: Event): void {
                     </DialogContent>
                 </Dialog>
             </template>
+            <template v-else-if="s === 'xsheet'">
+                <Dialog v-model:open="open" :modal="modalRoot">
+                    <DialogTrigger as-child>
+                        <Button data-testid="trigger">Open</Button>
+                    </DialogTrigger>
+                    <SheetContent :side="side" :scroll="n > 8" aria-label="Sheet">
+                        <DialogHeader>
+                            <DialogTitle>Sheet</DialogTitle>
+                            <DialogDescription>A sheet on the {{ side }} edge.</DialogDescription>
+                        </DialogHeader>
+                        <div class="ps-rows">
+                            <div v-for="i in rows" :key="i" class="ps-row">Row {{ i }}</div>
+                        </div>
+                    </SheetContent>
+                </Dialog>
+            </template>
+
+            <template v-else-if="s === 'xdet'">
+                <Dialog v-model:open="open" :modal="modalRoot">
+                    <DialogTrigger as-child>
+                        <Button data-testid="trigger">Open</Button>
+                    </DialogTrigger>
+                    <SheetContent :side="side" :detents="[0.4, 0.7, 1]" v-model:detent="xRung" aria-label="Sheet">
+                        <DialogHeader>
+                            <DialogTitle>Sheet</DialogTitle>
+                            <DialogDescription>A detented sheet on the {{ side }} edge.</DialogDescription>
+                        </DialogHeader>
+                        <div class="ps-rows">
+                            <div v-if="tall" class="ps-tall" data-testid="tall">A 760 px body</div>
+                            <div v-for="i in rows" :key="i" class="ps-row">Row {{ i }}</div>
+                        </div>
+                        <DialogFooter><Button>Done</Button></DialogFooter>
+                    </SheetContent>
+                </Dialog>
+            </template>
+
+            <template v-else-if="s === 'g4'">
+                <Dialog v-model:open="open">
+                    <DialogTrigger as-child>
+                        <Button data-testid="trigger">Open</Button>
+                    </DialogTrigger>
+                    <SheetContent side="bottom" :detents="[0.7, 1]" v-model:detent="g4Rung" :scroll="g4Scroll" aria-label="Sheet">
+                        <DialogHeader>
+                            <DialogTitle>Sheet</DialogTitle>
+                            <DialogDescription>A body with a wide block.</DialogDescription>
+                        </DialogHeader>
+                        <div class="ps-g4-body" data-testid="body">
+                            <button type="button" class="ps-g4-edge focus-ring" data-testid="edge">Edge</button>
+                            <div class="ps-g4-wide" data-testid="wide">Ten pixels wider than the body</div>
+                            <div v-for="i in rows" :key="i" class="ps-row">Row {{ i }}</div>
+                        </div>
+                        <DialogFooter><Button>Done</Button></DialogFooter>
+                    </SheetContent>
+                </Dialog>
+            </template>
+
+            <template v-else-if="s === 'chord'">
+                <!-- atlas's entity sheet (EntityDetail.vue:401-414 and :326-335 at the live
+                     line): a non-modal bottom sheet with detents whose outside press keeps
+                     it open when it lands on a figure. -->
+                <button type="button" class="ps-viz" data-viz-plate data-testid="viz" @click="vizTap">Mark</button>
+                <Dialog v-model:open="open" :modal="false">
+                    <DialogTrigger as-child>
+                        <Button data-testid="trigger">Details</Button>
+                    </DialogTrigger>
+                    <SheetContent
+                        side="bottom"
+                        :detents="[0.5, 1]"
+                        v-model:detent="chordRung"
+                        aria-label="Details"
+                        @pointer-down-outside="keepOnFigure"
+                        @focus-outside="keepOnFigure"
+                    >
+                        <DialogHeader>
+                            <DialogTitle>Details</DialogTitle>
+                            <DialogDescription>The mark's figures.</DialogDescription>
+                        </DialogHeader>
+                        <div class="ps-rows">
+                            <div v-for="i in rows" :key="i" class="ps-row">Row {{ i }}</div>
+                        </div>
+                    </SheetContent>
+                </Dialog>
+            </template>
+            <template v-else-if="s === 'gl11'">
+                <Dialog v-model:open="open" :modal="modalRoot">
+                    <DialogTrigger as-child>
+                        <Button data-testid="trigger">Open</Button>
+                    </DialogTrigger>
+                    <SheetContent side="bottom" scroll aria-label="Sheet">
+                        <DialogHeader>
+                            <DialogTitle>Sheet</DialogTitle>
+                            <DialogDescription>A sheet whose body scrolls.</DialogDescription>
+                        </DialogHeader>
+                        <div class="ps-rows">
+                            <div v-for="i in rows" :key="i" class="ps-row">Row {{ i }}</div>
+                        </div>
+                    </SheetContent>
+                </Dialog>
+            </template>
+
+            <template v-else-if="s === 'mpop'">
+                <Popover modal>
+                    <PopoverTrigger as-child>
+                        <Button data-testid="trigger">Info</Button>
+                    </PopoverTrigger>
+                    <PopoverContent aria-label="Info">
+                        <p v-for="i in rows" :key="i" class="ps-para">Note {{ i }}: a line of detail.</p>
+                    </PopoverContent>
+                </Popover>
+            </template>
+
+            <template v-else-if="s === 'mdropdown'">
+                <DropdownMenu modal>
+                    <DropdownMenuTrigger as-child>
+                        <Button data-testid="trigger">Actions</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem v-for="i in rows" :key="i">Action {{ i }}</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </template>
+
+            <template v-else-if="s === 'mcontext'">
+                <ContextMenu modal>
+                    <DropdownMenuTrigger as-child>
+                        <div class="ps-context" data-testid="trigger">Press and hold</div>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem v-for="i in rows" :key="i">Action {{ i }}</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </ContextMenu>
+            </template>
+
             <template v-else-if="s === 'ob-control'">
                 <!-- The engine control: a fixed box that is a scroll container with no
                      scrollable overflow and `overscroll-behavior: contain`. -->
@@ -544,6 +708,47 @@ function outsidePrevent(event: Event): void {
     gap: 8px;
     overflow-x: auto;
     padding-block: 8px;
+}
+.ps-tall {
+    block-size: 760px;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+    padding: 12px;
+}
+.ps-g4-edge {
+    display: block;
+    margin-block: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.ps-g4-wide {
+    inline-size: calc(100% + 10px);
+    margin-block: 8px;
+    padding: 12px;
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.ps-context {
+    inline-size: 200px;
+    block-size: 80px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.ps-bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 12px;
+    display: flex;
+    justify-content: center;
+    z-index: var(--z-dock);
+}
+.ps-viz {
+    inline-size: 120px;
+    block-size: 44px;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 .ps-chip {
     flex: none;
