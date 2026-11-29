@@ -1,0 +1,613 @@
+diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
+index e573928..1342e8d 100644
+--- a/src/components/constellation/README.md
++++ b/src/components/constellation/README.md
+@@ -246,7 +246,7 @@ Three properties make the warp read as a real spring chasing a real node:
+   critically-damped integrator (`x += v·dt; v += (−2ζω·v − ω²·(x−target))·dt`, with `ω = 2π/response`,
+   `ζ = dampingFraction` — the keyframes.js `(response, dampingFraction)` PARAM model reused, but NOT
+   its rAF) advanced **inside the substrate's single rAF** (`warpStep` is called from `stepField`).
+-  `useSpring` wraps `SpringProgress.play()`, which spawns its OWN rAF bound to a reactive ref — a
++  `useSpring` steps a `SpringProgress` on its OWN rAF, bound to a reactive ref — a
+   SECOND rAF would DEFEAT the offscreen/tab-hidden/PRM freeze the whole `useCanvas2D` substrate
+   exists to provide. The `dt` is clamped (~50 ms) so a tab-throttle / offscreen-park-resume gap
+   cannot teleport the mark.
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index b4feee0..fe63bb2 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -27,12 +27,21 @@
+ // and out instead, over the travel row's exit clock held to at most `--duration-fast`,
+ // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+ // fades out.
++//
++// THE FRAME CLOCK. The engine steps its spring once per animation frame, by the time since
++// the last frame held to one 30 Hz frame (`frameStep`), as `useSpring` and the exit clock
++// do. A long frame (a body that mounts, a table that renders) then covers at most 33 ms of
++// the rise and delays the rest, instead of skipping a stretch of it.
+ 
+ import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
+-import { SpringProgress } from "@mkbabb/keyframes.js";
++import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
+ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+ import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+-import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
++import {
++    frameStep,
++    readExitClock,
++    runExitClock,
++} from "../../../composables/motion/spring/exitClock";
+ import { springPreset } from "../../../composables/motion/spring/springPresets";
+ import { nearestRung, resolveRelease } from "./projection";
+ import type { SidePlacement } from "../motion";
+@@ -196,6 +205,26 @@ export function useSheetDetents(
+         if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
+     }
+ 
++    // The one loop the spring advances on; the engine's own `play` loop is never armed. It
++    // reads the live spring each frame, so a leg that re-seats it runs on without a restart.
++    const frames = new RAFPlayback();
++    let last = 0;
++    function run(s: SpringProgress) {
++        if (s.settled) {
++            onFrame(s.value);
++            return;
++        }
++        if (frames.running) return;
++        last = performance.now();
++        frames.loop((now) => {
++            const live = spring;
++            if (!live) return false;
++            onFrame(live.tickDt(frameStep(now, last)));
++            last = Math.max(now, last);
++            return !live.settled;
++        });
++    }
++
+     /**
+      * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
+      * `hold`, the box keeps that rung's size while the scalar settles.
+@@ -207,7 +236,7 @@ export function useSheetDetents(
+         const s =
+             spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
+         s.target = fraction;
+-        s.play(onFrame);
++        run(s);
+         if (fraction > 0) detent.value = fraction;
+     }
+ 
+@@ -231,7 +260,7 @@ export function useSheetDetents(
+             present.value = false;
+         });
+         if (faded) {
+-            spring?.stop();
++            frames.stop();
+             return;
+         }
+         settle(0, "travel", rising.value);
+@@ -266,7 +295,7 @@ export function useSheetDetents(
+         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
+ 
+-        spring?.stop();
++        frames.stop();
+         rising.value = null;
+         root = host;
+         pointerId = event.pointerId;
+@@ -373,6 +402,7 @@ export function useSheetDetents(
+     onScopeDispose(() => {
+         releaseDrag();
+         stopFade();
++        frames.stop();
+         spring?.dispose();
+         spring = null;
+     });
+diff --git a/src/composables/motion/spring/useSpring.ts b/src/composables/motion/spring/useSpring.ts
+index 6048ad1..e533c6c 100644
+--- a/src/composables/motion/spring/useSpring.ts
++++ b/src/composables/motion/spring/useSpring.ts
+@@ -5,14 +5,18 @@
+ // overshoot, `useSpring` integrates a second-order damped harmonic
+ // oscillator — overshoot, oscillation, parametric `(response, ζ)`.
+ //
+-// The engine owns the rAF loop (`SpringProgress.play(onFrame)`); this
+-// composable wires Vue reactivity, target-source tracking, the
++// The engine solves the spring analytically; this composable steps it once per
++// animation frame, and wires Vue reactivity, target-source tracking, the
+ // prefers-reduced-motion fast-path, and lifecycle cleanup on scope dispose.
+ //
+-// Lands of the AL SLIM plan. Consumes (SpringProgress publisher
+-// in `@mkbabb/keyframes.js`).
++// THE FRAME CLOCK. Each frame advances the spring by the time since the last one, held to
++// one 30 Hz frame (`frameStep`, the step the exit clock and the dock's springs take), and
++// the first frame by the time since the spring set out. A page painting at 30 Hz or faster
++// runs the spring on the wall clock; a long frame (a body that mounts, a table that
++// renders) covers at most 33 ms of it and delays the rest by what it overran, rather than
++// covering that stretch in one step.
+ 
+-import { SpringProgress } from "@mkbabb/keyframes.js";
++import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
+ import {
+     getCurrentScope,
+     onScopeDispose,
+@@ -25,6 +29,7 @@ import {
+     type Ref,
+ } from "vue";
+ import { motionTempo } from "../core/motionTempo";
++import { frameStep } from "./exitClock";
+ 
+ export interface UseSpringOptions {
+     /**
+@@ -80,9 +85,10 @@ export interface SpringRef {
+ /**
+  * Track a live numeric target with iOS-style spring physics.
+  *
+- * Wraps `SpringProgress.play(onFrame)` from `@mkbabb/keyframes.js`. The
+- * engine owns rAF + analytic ODE integration; this composable wires the
+- * reactive surface, target-source tracking, and PRM fast-path.
++ * Steps a `SpringProgress` from `@mkbabb/keyframes.js` once per animation
++ * frame, by at most one 30 Hz frame. The engine owns the analytic ODE
++ * solution; this composable owns the frame clock and wires the reactive
++ * surface, target-source tracking, and PRM fast-path.
+  *
+  * @example
+  * ```ts
+@@ -127,10 +133,10 @@ export function useSpring(
+     );
+ 
+     // `subscribe` is the unified mirror — fires on every state change
+-    // including the rAF tick (via `play`), the prefers-reduced-motion
+-    // fast-path snap inside `target` setter, and `snap`/`reset`. Using it
+-    // as the single sync point means the Vue refs stay accurate across
+-    // all engine paths, not just the rAF loop.
++    // including the frame tick, the prefers-reduced-motion fast-path snap
++    // inside `target` setter, and `snap`/`reset`. Using it as the single sync
++    // point means the Vue refs stay accurate across all engine paths, not
++    // just the frame loop.
+     const unsubscribe = spring.value.subscribe((v, vel) => {
+         value.value = v;
+         velocity.value = vel;
+@@ -138,20 +144,26 @@ export function useSpring(
+         options.onValue?.(v, vel);
+     });
+ 
+-    // `play(noopCallback)` arms the engine's rAF lifecycle (auto-start on
+-    // target re-seat, auto-stop on settle). The callback itself is a no-op
+-    // — we read state through `subscribe` above so the Vue refs stay in
+-    // sync across every engine path (rAF tick, PRM snap, target re-seat,
+-    // snap/reset). The `_onFrame` slot is non-undefined which is the
+-    // engine's auto-resume gate (see SpringProgress.reseatTarget).
+-    const noop = (): void => {};
+-    spring.value.play(noop);
++    // The frame loop: it starts when a target re-seat leaves the spring moving and stops
++    // when it settles. The engine's own `play` loop is never armed, so this is the one
++    // clock the spring advances on.
++    const frames = new RAFPlayback();
++    let last = 0;
++    function drive(): void {
++        if (frames.running || spring.value.settled) return;
++        last = performance.now();
++        frames.loop((now) => {
++            spring.value.tickDt(frameStep(now, last));
++            last = Math.max(now, last);
++            return !spring.value.settled;
++        });
++    }
+ 
+     const stopTargetWatch = watch(
+         () => toValue(target),
+         (nextTarget) => {
+-            if (nextTarget == null) return;
+-            spring.value.target = nextTarget;
++            if (nextTarget != null) spring.value.target = nextTarget;
++            drive();
+         },
+         { immediate: true },
+     );
+@@ -165,6 +177,7 @@ export function useSpring(
+     function dispose(): void {
+         stopTargetWatch();
+         unsubscribe();
++        frames.stop();
+         spring.value.dispose();
+     }
+ 
+@@ -177,10 +190,12 @@ export function useSpring(
+         velocity: readonly(velocity),
+         isSettled: readonly(isSettled),
+         snap: () => {
++            frames.stop();
+             spring.value.snap();
+             syncRefs();
+         },
+         reset: (resetValue, resetVelocity) => {
++            frames.stop();
+             spring.value.reset(resetValue ?? 0, resetVelocity ?? 0);
+             syncRefs();
+         },
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index a99fdc5..b086f83 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -31,16 +31,20 @@
+ // THE EXIT CLOCK IS CAPPED AT ONE 30 HZ FRAME: it advances each frame by the frame's
+ // interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
+ // reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
+-// entrance's spring runs on keyframes.js's own loop, which that cap does not reach.
++// entrance's spring steps on the same cap (`useSpring`).
+ 
+ import {
+     computed,
++    effectScope,
+     nextTick,
+     onMounted,
+     onScopeDispose,
+     readonly,
+     ref,
++    shallowRef,
++    toValue,
+     watch,
++    type MaybeRefOrGetter,
+     type Ref,
+ } from "vue";
+ import { useSpring, type SpringRef } from "./useSpring";
+@@ -74,8 +78,8 @@ export interface UseSpringMountOptions {
+      * `.value` is read-only here, so the Readonly satisfies the contract.
+      */
+     open: Readonly<Ref<boolean>>;
+-    /** Preset name (default `smooth`). */
+-    preset?: SpringPreset;
++    /** The row the entrance rides, or a getter read at each open (default `panel`). */
++    preset?: MaybeRefOrGetter<SpringPreset>;
+     /** Honor `prefers-reduced-motion`. Default true. */
+     respectReducedMotion?: boolean;
+     /**
+@@ -133,8 +137,8 @@ const EXIT_EDGE = 1e-3;
+ const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
+ 
+ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+-    const presetName = options.preset ?? "panel";
+-    const preset = SPRING_PRESETS[presetName];
++    const presetOf = (): SpringPreset => toValue(options.preset) ?? "panel";
++    let presetName = presetOf();
+     // Always seat the spring AT the off-screen position (1) and let the
+     // mount watch drive the target → 0 transition on the first frame. This
+     // makes the entrance read consistently — without this, an already-open
+@@ -156,14 +160,34 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     // re-fire a no-op. The flag is the cleanest single-source signal.
+     let pendingDismiss = false;
+ 
+-    const spring = useSpring(target, {
+-        response: preset.response,
+-        dampingFraction: preset.dampingFraction,
+-        initial: 1, // start off-screen / scaled-small
+-        settleThreshold: EXIT_EDGE,
+-        velocitySettleThreshold: 1e-3,
+-        respectReducedMotion: options.respectReducedMotion !== false,
+-    });
++    // The spring lives in its own scope, so a row change at an open builds the next one
++    // from where the surface stands and disposes the last.
++    function build(name: SpringPreset, initial: number, initialVelocity: number): SpringRef {
++        const row = SPRING_PRESETS[name];
++        return useSpring(target, {
++            response: row.response,
++            dampingFraction: row.dampingFraction,
++            initial,
++            initialVelocity,
++            settleThreshold: EXIT_EDGE,
++            velocitySettleThreshold: 1e-3,
++            respectReducedMotion: options.respectReducedMotion !== false,
++        });
++    }
++    let springScope = effectScope(true);
++    // Start off-screen / scaled-small.
++    const springRef = shallowRef<SpringRef>(springScope.run(() => build(presetName, 1, 0))!);
++    /** Rides `name` from here on, continuous in position and velocity. */
++    function ride(name: SpringPreset): void {
++        if (name === presetName) return;
++        const { value, velocity } = springRef.value;
++        const scope = effectScope(true);
++        const next = scope.run(() => build(name, value.value, velocity.value))!;
++        springScope.stop();
++        springScope = scope;
++        springRef.value = next;
++        presetName = name;
++    }
+ 
+     // The exit tween's position while it runs; null when the spring owns the position.
+     const exitPosition = ref<number | null>(null);
+@@ -181,7 +205,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
+         if (!exit || typeof requestAnimationFrame !== "function") return false;
+         stopExit();
+-        const from = exitPosition.value ?? spring.value.value;
++        const from = exitPosition.value ?? springRef.value.value.value;
+         exitPosition.value = from;
+         // The spring heads for the same end underneath, so a reversal retargets it.
+         target.value = to;
+@@ -189,7 +213,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+             exit,
+             (k) => (exitPosition.value = from + (to - from) * k),
+             () => {
+-                spring.reset(to, 0);
++                springRef.value.reset(to, 0);
+                 exitPosition.value = null;
+             },
+         );
+@@ -201,6 +225,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     onMounted(() => {
+         if (options.open.value) {
+             void nextTick(() => {
++                ride(presetOf());
+                 if (!tween(0)) target.value = 0;
+             });
+         }
+@@ -215,10 +240,11 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+             if (next) present.value = true; // mount before anything else can early-return
+             if (isDragging.value) return; // drag owns the target while active
+             if (next) {
++                ride(presetOf());
+                 if (tween(0)) return;
+                 if (exitPosition.value !== null) {
+                     stopExit();
+-                    spring.reset(exitPosition.value, 0);
++                    springRef.value.reset(exitPosition.value, 0);
+                     exitPosition.value = null;
+                 }
+                 target.value = 0;
+@@ -231,7 +257,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+ 
+     // On-settle dismiss hook: consumes the one-shot `pendingDismiss` flag.
+     const stopSettleWatch = watch(
+-        () => spring.isSettled.value,
++        () => springRef.value.isSettled.value,
+         (settled) => {
+             if (settled && pendingDismiss && target.value >= 1) {
+                 pendingDismiss = false;
+@@ -248,7 +274,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     // sheet kept its scrim mounted and the body scroll-locked, and the page ate the reader's
+     // next scroll or tap (U/B7b M1, repair round 1). At the edge the surface is under a pixel
+     // from fully off and its scrim alpha is ~0, so nothing visible is cut short.
+-    //   • gated on the spring POSITION (`spring.value.value`), not the local `target`
++    //   • gated on the spring POSITION (`springRef.value.value.value`), not the local `target`
+     //     ref: `target` flips synchronously on close while the position is still 0, so
+     //     the guard only holds once the exit has actually arrived.
+     //   • watched as a CONDITION, not an edge: under PRM the snap lands the position at 1
+@@ -256,7 +282,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     //   • independent of the `pendingDismiss` drag branch (that one still waits the settle).
+     // `!open` keeps a re-open-mid-exit mounted.
+     const stopPresentWatch = watch(
+-        () => exitPosition.value === null && spring.value.value >= 1 - EXIT_EDGE && !options.open.value,
++        () => exitPosition.value === null && springRef.value.value.value >= 1 - EXIT_EDGE && !options.open.value,
+         (dismissed) => {
+             if (dismissed) present.value = false;
+         },
+@@ -299,6 +325,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     }
+ 
+     onScopeDispose(() => {
++        springScope.stop();
+         stopExit();
+         stopOpenWatch();
+         stopSettleWatch();
+@@ -306,7 +333,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     });
+ 
+     return {
+-        position: computed(() => exitPosition.value ?? spring.value.value),
++        position: computed(() => exitPosition.value ?? springRef.value.value.value),
+         present: readonly(present),
+         isDragging: computed(() => isDragging.value),
+         dragHandlers: {
+diff --git a/tests/components/sheet/sheet-detent-clock.test.ts b/tests/components/sheet/sheet-detent-clock.test.ts
+new file mode 100644
+index 0000000..3cb275f
+--- /dev/null
++++ b/tests/components/sheet/sheet-detent-clock.test.ts
+@@ -0,0 +1,66 @@
++// The detent engine's frame clock: each frame advances the rise by its interval held to one
++// 30 Hz frame, as `useSpring` and the exit clock do, so a long frame covers at most 33 ms of
++// it instead of skipping a stretch.
++import { effectScope, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++afterEach(() => {
++    vi.unstubAllGlobals();
++    vi.restoreAllMocks();
++});
++
++describe("the detent engine's frame clock", () => {
++    it("covers at most one 30 Hz frame across a long frame, and keeps the clock at 30 Hz", () => {
++        // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued
++        // since the last one at that timestamp; the rise sets out at 1000 ms.
++        let queue: FrameRequestCallback[] = [];
++        const request = (cb: FrameRequestCallback): number => queue.push(cb);
++        vi.stubGlobal("requestAnimationFrame", request);
++        vi.stubGlobal("cancelAnimationFrame", () => undefined);
++        Object.defineProperty(window, "requestAnimationFrame", {
++            configurable: true,
++            writable: true,
++            value: request,
++        });
++        vi.spyOn(performance, "now").mockReturnValue(1000);
++        const frame = (at: number) => {
++            const run = queue;
++            queue = [];
++            for (const cb of run) cb(at);
++        };
++        const after = (gaps: number[]) => {
++            const scope = effectScope();
++            const t = scope.run(() => {
++                const open = ref(false);
++                const engine = useSheetDetents({
++                    open,
++                    side: () => "bottom",
++                    ladder: () => [1],
++                    detent: ref<number | null>(null),
++                    requestClose: () => undefined,
++                });
++                open.value = true;
++                return engine.t;
++            })!;
++            let at = 1000;
++            frame(at);
++            for (const gap of gaps) frame((at += gap));
++            const value = t.value;
++            scope.stop();
++            queue = [];
++            return value;
++        };
++        const hz30 = 1000 / 30;
++        // A 200 ms frame (a table that mounts as the sheet rises) moves the sheet as far as
++        // one 30 Hz frame does, not six.
++        const steady = after([hz30, hz30]);
++        const long = after([hz30, 200]);
++        expect(steady).toBeGreaterThan(0);
++        expect(steady).toBeLessThan(1);
++        expect(long).toBeCloseTo(steady, 9);
++        // At 30 Hz the rise keeps its clock: six 33 ms frames land where one 200 ms span of
++        // 60 Hz frames does.
++        expect(after(Array(6).fill(hz30))).toBeCloseTo(after(Array(12).fill(1000 / 60)), 9);
++    });
++});
+diff --git a/tests/composables/useSpring.test.ts b/tests/composables/useSpring.test.ts
+index 57c48bf..4a1e3e3 100644
+--- a/tests/composables/useSpring.test.ts
++++ b/tests/composables/useSpring.test.ts
+@@ -1,5 +1,6 @@
+ import { effectScope, nextTick, ref } from "vue";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { SpringProgress } from "@mkbabb/keyframes.js";
+ import { useSpring } from "@glass/composables/motion";
+ 
+ describe("useSpring", () => {
+@@ -192,6 +193,67 @@ describe("useSpring", () => {
+         spring.dispose();
+     });
+ 
++    describe("the frame clock", () => {
++        // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued
++        // since the last one at that timestamp, and the spring sets out at 1000 ms.
++        let queue: FrameRequestCallback[] = [];
++        const frame = (at: number) => {
++            const run = queue;
++            queue = [];
++            for (const cb of run) cb(at);
++        };
++        beforeEach(() => {
++            queue = [];
++            const request = (cb: FrameRequestCallback): number => queue.push(cb);
++            vi.stubGlobal("requestAnimationFrame", request);
++            Object.defineProperty(window, "requestAnimationFrame", {
++                configurable: true,
++                writable: true,
++                value: request,
++            });
++            vi.spyOn(performance, "now").mockReturnValue(1000);
++        });
++        const options = { response: 0.4, dampingFraction: 0.8, respectReducedMotion: false };
++        /** The spring's value after frames `gaps` apart, the first at the set-out. */
++        const after = async (gaps: number[]) => {
++            const target = ref(0);
++            const spring = useSpring(target, options);
++            target.value = 100;
++            await nextTick();
++            let at = 1000;
++            frame(at);
++            for (const gap of gaps) frame((at += gap));
++            const value = spring.value.value;
++            spring.dispose();
++            queue = [];
++            return value;
++        };
++        /** The spring's own value `ms` after it set out. */
++        const analytic = (ms: number) => {
++            const s = new SpringProgress({ ...options, initial: 0, initialVelocity: 0 });
++            s.target = 100;
++            const value = s.tickDt(ms);
++            s.dispose();
++            return value;
++        };
++        const hz30 = 1000 / 30;
++
++        it("keeps the wall clock on a page painting at 30 or 45 Hz", async () => {
++            expect(await after(Array(9).fill(hz30))).toBeCloseTo(analytic(300), 9);
++            expect(await after(Array(9).fill(1000 / 45))).toBeCloseTo(analytic(200), 9);
++        });
++
++        it("covers at most one 30 Hz frame across a long frame", async () => {
++            // A 200 ms frame (a body that mounts, a table that renders) moves the spring as far
++            // as one 30 Hz frame does, and the rest of the motion follows it.
++            const steady = await after([hz30, hz30]);
++            const long = await after([hz30, 200]);
++            expect(steady).toBeGreaterThan(0);
++            expect(long).toBeCloseTo(steady, 9);
++            expect(long).toBeLessThan(analytic(233));
++        });
++    });
++
+     it("ignores null/undefined targets", async () => {
+         const target = ref<number | null>(null);
+         const spring = useSpring(target, { initial: 5 });
+diff --git a/tests/composables/useSpringMount.test.ts b/tests/composables/useSpringMount.test.ts
+index b8864f4..6301fbf 100644
+--- a/tests/composables/useSpringMount.test.ts
++++ b/tests/composables/useSpringMount.test.ts
+@@ -11,6 +11,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
+ import { mount as vueMount } from "@vue/test-utils";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { useSpringMount, type SpringMountRef } from "@glass/composables/motion";
++import * as useSpringModule from "@glass/composables/motion/spring/useSpring";
++import { springPreset } from "@glass/composables/motion/spring/springPresets";
+ 
+ function mountHost(opts: {
+     initialOpen?: boolean;
+@@ -379,3 +381,48 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
+         wrapper.unmount();
+     });
+ });
++
++describe("useSpringMount — the row is read at each open", () => {
++    afterEach(() => {
++        vi.restoreAllMocks();
++    });
++
++    it("rides the row its preset getter names at the open, from where the surface stands", async () => {
++        const spy = vi.spyOn(useSpringModule, "useSpring");
++        const row = ref<"present" | "panel">("present");
++        const open = ref(false);
++        const Host = defineComponent({
++            setup() {
++                useSpringMount({ open, preset: () => row.value });
++                return () => h("div");
++            },
++        });
++        const wrapper = vueMount(Host, { attachTo: document.body });
++        const present = springPreset("present");
++        expect(spy).toHaveBeenCalledTimes(1);
++        expect(spy.mock.calls[0][1]).toMatchObject({
++            response: present.response,
++            dampingFraction: present.dampingFraction,
++            initial: 1,
++        });
++
++        row.value = "panel";
++        open.value = true;
++        await nextTick();
++        const panel = springPreset("panel");
++        expect(spy).toHaveBeenCalledTimes(2);
++        expect(spy.mock.calls[1][1]).toMatchObject({
++            response: panel.response,
++            dampingFraction: panel.dampingFraction,
++            initial: 1,
++        });
++
++        // The same row at the next open builds nothing.
++        open.value = false;
++        await nextTick();
++        open.value = true;
++        await nextTick();
++        expect(spy).toHaveBeenCalledTimes(2);
++        wrapper.unmount();
++    });
++});

@@ -25,31 +25,31 @@ index e085e29..9134969 100644
  /* THE TONE ARMS — neutral glass + status ink. The status-tinted PLATE is not built:
     colour arrives as the full-chroma glyph and the tone-keyed ink, over the same neutral
 diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
-index c6a6d85..d64ab74 100644
+index c6a6d85..a0d5aeb 100644
 --- a/src/components/button/Button.vue
 +++ b/src/components/button/Button.vue
-@@ -1,15 +1,11 @@
+@@ -1,15 +1,12 @@
  <script setup lang="ts">
  // BK #80 W-BUTTON — the command. KEEP + RE-SEAT (CWT-3 §LANE button §1).
  //
 -// ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner)
 -// and `.glass-specular-track` (the ONE `::before` gleam seat). It never composed a
 -// ladder rung and a capsule at once again: two plate classes on one element is two
--// materials arguing, and the loser's border/shadow/backdrop die on the cascade with
++// ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner),
++// whose rim is its light; no gleam follows the pointer. A pressed or expanded glass
++// Button keeps the still, centred state light (glass/material.css). It never composes
++// a ladder rung and a capsule at once: two plate classes on one element is two
+ // materials arguing, and the loser's border/shadow/backdrop die on the cascade with
 -// nobody able to read which one paints. The gleam seat is `.glass-specular-track`
 -// rather than a ladder rung because material.css transitions the track's `::before`
 -// UNQUALIFIED while every ladder rung's is `:hover`/`:active`-scoped — a scoped
 -// transition ceases to exist the instant the pointer leaves, so a rung-seated gleam
 -// fades in over 240ms and snaps out in 0.
-+// ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner),
-+// whose rim is its light; no gleam follows the pointer. It never composes a ladder
-+// rung and a capsule at once: two plate classes on one element is two materials
-+// arguing, and the loser's border/shadow/backdrop die on the cascade with nobody able
-+// to read which one paints.
++// nobody able to read which one paints.
  //
  // THREE STATES THAT DIFFER. `loading` and `disabled` are not the same fact and no
  // longer paint the same: a loading command is FOCUSABLE, reports `aria-busy`, shows
-@@ -32,7 +28,6 @@ import type { Size, Tone } from "../_shared/axes";
+@@ -32,7 +29,6 @@ import type { Size, Tone } from "../_shared/axes";
  import { cn } from "../_shared/class-names";
  import type { PrimitiveProps } from "../_shared/primitive";
  import DotRing from "../_shared/feedback/DotRing.vue";
@@ -57,7 +57,7 @@ index c6a6d85..d64ab74 100644
  import { asElement } from "../../composables/motion/core/asElement";
  import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
  import { useBarShape } from "../_shared/shape/useBarShape";
-@@ -119,7 +114,7 @@ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
+@@ -119,7 +115,7 @@ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
  const hostClass = computed(() =>
      cn(
          "button tap-squish focus-ring",
@@ -66,7 +66,7 @@ index c6a6d85..d64ab74 100644
          props.emphasis === "primary" && "glass-deep",
          interactiveGlass.value && "glass-capsule-hover",
          props.class,
-@@ -163,7 +158,6 @@ function guardDisabledActivation(event: MouseEvent): void {
+@@ -163,7 +159,6 @@ function guardDisabledActivation(event: MouseEvent): void {
  <template>
      <Primitive
          :ref="captureHost"
@@ -75,7 +75,7 @@ index c6a6d85..d64ab74 100644
          :as-child="asChild"
          data-slot="button"
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 5cf56be..f981976 100644
+index 5cf56be..7a697e6 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -87,15 +87,13 @@
@@ -114,7 +114,7 @@ index 5cf56be..f981976 100644
      .button > svg {
          flex: none;
          pointer-events: none;
-@@ -193,6 +197,42 @@
+@@ -193,6 +197,44 @@
         and stays latched, painting a command as permanently pointed-at. The coarse
         answer is the press rung below, which every arm carries. */
      @media (hover: hover) {
@@ -125,13 +125,15 @@ index 5cf56be..f981976 100644
 +           floor takes 16% of the fill, which leaves the veil's share of the tint short
 +           of the seat's, so the rung steps a tenth over it; the full share would
 +           overshoot the seat over a bright page. It tweens on the button's
-+           `background-color` leg; nothing follows the pointer. */
++           `background-color` leg; nothing follows the pointer. The step is named,
++           `--button-hover-veil`, so the press below steps on from it. */
 +        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
 +                :disabled,
 +                [aria-disabled="true"],
 +                [data-loading]
 +            ) {
-+            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--glass-veil-resting) * 1.1);
++            --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
++            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
 +        }
 +
 +        /* In dark a deeper veil reads as a hole, so the plate lifts toward the
@@ -157,7 +159,57 @@ index 5cf56be..f981976 100644
          .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
              --button-ink: var(--button-tone);
              background: color-mix(
-@@ -292,18 +332,4 @@
+@@ -208,9 +250,9 @@
+     }
+ 
+     /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
+-       the gleam LERP at the foot of this file, the quiet arm steps its fill from the
+-       transient rung to the persistent one, the text arm gains the transient fill under
+-       its accent. One drive, three carriers. */
++       the squish (and under reduced motion the fill step below), the quiet arm steps its
++       fill from the transient rung to the persistent one, the text arm gains the
++       transient fill under its accent. One drive, three carriers. */
+     .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
+         background: color-mix(
+             in oklab,
+@@ -228,14 +270,33 @@
+     }
+ 
+     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
+-       scale there), so the glass arms show it as a fill step: the plate takes one rung
+-       more of its veil ink while pressed. */
++       scale there), so the glass arms show it as a fill step past the hover, the way a
++       dock seat's press climbs past its hover. In light the plate takes one rung more of
++       its veil ink than it shows hovered (no hover on a coarse pointer, so one rung over
++       rest there). In dark it lifts further toward the foreground, by the 11% the seat's
++       dark press uses (tokens/dark-arm.css); the dark arm comes after the dark hover arm,
++       at the same weight, so it wins while both match. */
+     @media (prefers-reduced-motion: reduce) {
+         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
+                 :disabled,
+                 [aria-disabled="true"]
+             ) {
+-            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--glass-veil-step));
++            --glass-veil-rung: calc(
++                var(--glass-veil-rest) + var(--button-hover-veil, 0) + var(--glass-veil-step)
++            );
++        }
++
++        .dark
++            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
++                :disabled,
++                [aria-disabled="true"]
++            ) {
++            --glass-veil-rung: var(--glass-veil-rest);
++            background-color: color-mix(
++                in oklab,
++                var(--glass-capsule-rest),
++                var(--foreground) 11%
++            );
+         }
+     }
+ 
+@@ -292,18 +353,4 @@
      .button[data-loading] {
          cursor: progress;
      }
@@ -482,7 +534,7 @@ index b9d95f7..088b6eb 100644
  }
  
 diff --git a/src/components/tabs/styles/drag.css b/src/components/tabs/styles/drag.css
-index d34232b..f85cdf9 100644
+index d34232b..38b4829 100644
 --- a/src/components/tabs/styles/drag.css
 +++ b/src/components/tabs/styles/drag.css
 @@ -29,23 +29,12 @@
@@ -507,11 +559,11 @@ index d34232b..f85cdf9 100644
 -           register wave's row, not this file's. This block carries only the
 -           grabbing-distinct bits (the grab cursor + the `will-change` hint). */
 +        /* NO catch-light rides this class. No light follows the pointer on any glass
-+           surface (glass/material.css), and the still state light there lights a rung
-+           or a dock control that holds a state; the SegmentedTabs indicator carries
-+           `.glass-capsule`, which is neither, so a grabbed lozenge reads by cursor and
-+           geometry, deliberately. This block carries only the grabbing-distinct bits
-+           (the grab cursor + the `will-change` hint). */
++           surface (glass/material.css), and the still state light there lights a rung,
++           a dock control or a glass Button that holds a state; the SegmentedTabs
++           indicator carries `.glass-capsule` alone, which is none of these, so a grabbed
++           lozenge reads by cursor and geometry, deliberately. This block carries only
++           the grabbing-distinct bits (the grab cursor + the `will-change` hint). */
      }
  
      /* ════════════════════════════════════════════════════════════════════════
@@ -594,7 +646,7 @@ index daa177f..dd643e7 100644
  // not an unrelated ancestor).
  //
 diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
-index a1f868a..251d1ee 100644
+index a1f868a..b4a012b 100644
 --- a/src/styles/glass-specular-track.css
 +++ b/src/styles/glass-specular-track.css
 @@ -1,43 +1,20 @@
@@ -647,14 +699,14 @@ index a1f868a..251d1ee 100644
          .glass-specular-track::before {
              --specular-x: 50%;
              --specular-y: 50%;
-@@ -48,20 +25,21 @@
+@@ -48,20 +25,22 @@
      /* ── Reduced-transparency: drop the specular ───────────────────────────────
         When the user requests reduced transparency the surface goes opaque (the
         glass.css bracket maps the blurs to `none`); a travelling catch-light on a
 -       flat opaque surface is decoration without substrate, so it drops too — across
 -       the whole material group. */
 +       flat opaque surface is decoration without substrate, so it drops too, with the
-+       state light a rung or dock control carries (glass/material.css). */
++       state light a rung, dock control or glass Button carries (glass/material.css). */
      @media (prefers-reduced-transparency: reduce) {
 -        .glass-wash::before,
 -        .glass-quiet::before,
@@ -677,16 +729,17 @@ index a1f868a..251d1ee 100644
 +                .dock-icon-button,
 +                .dock-tab-button,
 +                .dock-select-trigger,
-+                .dock-dropdown-trigger
++                .dock-dropdown-trigger,
++                :where(.button.glass-capsule)
 +            )::before {
              display: none;
          }
      }
 diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
-index 96edb5d..fc069b4 100644
+index 96edb5d..b730b33 100644
 --- a/src/styles/glass/a11y-fallback.css
 +++ b/src/styles/glass/a11y-fallback.css
-@@ -98,17 +98,21 @@
+@@ -98,17 +98,22 @@
              background: Canvas;
          }
  
@@ -702,8 +755,8 @@ index 96edb5d..fc069b4 100644
 -        .glass-overlay::before,
 -        .glass-card::before {
 +        /* The decorative catch-light (`::before`: the opt-in `.glass-specular-track`,
-+           and the state light on a rung or dock control) paints nothing meaningful
-+           once chroma collapses — yield it entirely. */
++           and the state light on a rung, dock control or glass Button) paints nothing
++           meaningful once chroma collapses — yield it entirely. */
 +        .glass-specular-track::before,
 +        :is(
 +                .glass-wash,
@@ -714,7 +767,8 @@ index 96edb5d..fc069b4 100644
 +                .dock-icon-button,
 +                .dock-tab-button,
 +                .dock-select-trigger,
-+                .dock-dropdown-trigger
++                .dock-dropdown-trigger,
++                :where(.button.glass-capsule)
 +            )::before {
              display: none;
          }
@@ -893,10 +947,10 @@ index fa2a610..0f83c8c 100644
      .glass-liquid-fill {
          border-radius: var(--radius-pill);
 diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
-index ad88120..025c818 100644
+index ad88120..cdacda7 100644
 --- a/src/styles/glass/material.css
 +++ b/src/styles/glass/material.css
-@@ -15,21 +15,12 @@
+@@ -15,21 +15,13 @@
           (c) the pointer interaction-light hooks (the `--specular-*`
               `@property` channel mapped from the consumer's --mouse-x/--mouse-y
               write).
@@ -917,14 +971,15 @@ index ad88120..025c818 100644
 -       proof:glass-cohesion (the only exemption beside the legibility allowlist).
 +       The five ladder rungs + `.glass-card` + the dock controls compose the
 +       `position` group below. No light follows the pointer on any of them: a surface
-+       is lit by its rim. The rungs and dock controls keep a still, centred `::before`
-+       that lights only while they hold a state (the state light, below). The moving
-+       light is the opt-in `.glass-specular-track`'s alone, which a site arms by name
-+       with `v-specular` on a large surface that is not a control.
++       is lit by its rim. The rungs, the dock controls and the glass Button keep a
++       still, centred `::before` that lights only while they hold a state (the state
++       light, below). The moving light is the opt-in `.glass-specular-track`'s alone,
++       which a site arms by name with `v-specular` on a large surface that is not a
++       control.
  
         The selector GROUP is the single source. Adding a surface to the band
         material is one comma-entry here, not a new opt-in class string. */
-@@ -125,28 +116,83 @@
+@@ -125,28 +117,88 @@
         dark, where the rim is the silhouette device. To compose the rim's COLOR (an
         accent tint), re-point the leg's own ink; do not rebuild the layer here. */
  
@@ -942,15 +997,19 @@ index ad88120..025c818 100644
 +    /* (a)+(c) The `::before` catch-light. Two hosts carry it. The opt-in
 +       `.glass-specular-track`: a masked radial-gradient glow rides the surface at
 +       the pointer position (--mouse-x/--mouse-y → the typed --specular-* channel).
-+       And every rung and dock control: the same disc, still and centred, the state
-+       light (below). No rung, card or control carries the moving light. The box, the
-+       ink and the blend are shared here.
++       And every rung, dock control and glass Button: the same disc, still and
++       centred, the state light (below). No rung, card or control carries the moving
++       light. The box, the ink and the blend are shared here.
 +
-+       The box is on every rung and dock control at all times, at opacity 0 with no
-+       state. A state then fades the light in and its loss fades it out, on the
-+       transition below: a `::before` made only while a state holds would be created
-+       and destroyed with the state, and a box that has just been created has no
-+       opacity to tween from. */
++       The box is on each of them at all times, at opacity 0 with no state. A state
++       then fades the light in and its loss fades it out, on the transition below: a
++       `::before` made only while a state holds would be created and destroyed with the
++       state, and a box that has just been created has no opacity to tween from.
++
++       The glass Button joins as `.button.glass-capsule`, not as `.glass-capsule`,
++       which a chip and the segmented tabs' indicator carry too. It sits inside
++       `:where()` so it weighs one class like every other member here, and the armed
++       class's rules below still win on an armed surface. */
      .glass-specular-track::before,
 -    .dock-icon-button::before,
 -    .dock-tab-button::before,
@@ -965,7 +1024,8 @@ index ad88120..025c818 100644
 +            .dock-icon-button,
 +            .dock-tab-button,
 +            .dock-select-trigger,
-+            .dock-dropdown-trigger
++            .dock-dropdown-trigger,
++            :where(.button.glass-capsule)
 +        )::before {
          content: "";
          position: absolute;
@@ -1023,7 +1083,7 @@ index ad88120..025c818 100644
          /* Map the consumer's pointer write onto the typed properties, ON THE
             PSEUDO. The `--mouse-x/--mouse-y` write lands on the HOST (inline
             style) as UNREGISTERED props that inherit down to this `::before`;
-@@ -161,18 +207,14 @@
+@@ -161,18 +213,14 @@
             longer defeated by a floor. Hover/active lift it through the same
             cohort (the interaction-light state machine below).
  
@@ -1050,7 +1110,7 @@ index ad88120..025c818 100644
          --specular-intensity: max(
              var(--glass-specular-intensity-rest, 0),
              calc(
-@@ -186,35 +228,9 @@
+@@ -186,35 +234,9 @@
             each gradient-box axis, an `ellipse` because `circle <percentage>` is invalid
             and dropped the whole layer) whose falloff reaches `/0` well INSIDE the plate
             (70%) — a tracked catch-light reading the surface near the lit edge, NEVER a
@@ -1089,7 +1149,7 @@ index ad88120..025c818 100644
          /* ONE layer: the pointer-tracked disc. The static conic rim glint, the cream
             hairline box-shadow and the 0.07 rest floor are STRUCK — three white legs on
             a pseudo whose whole job is the moving catch-light, and the plate already
-@@ -229,7 +245,7 @@
+@@ -229,7 +251,7 @@
              transparent 70%,
              transparent 100%
          );
@@ -1098,7 +1158,7 @@ index ad88120..025c818 100644
          opacity: var(--specular-intensity, 0);
          /* The disc's own-radius clip — the sole mask now the conic band is gone. */
          mask-image: radial-gradient(
-@@ -239,12 +255,6 @@
+@@ -239,48 +261,13 @@
              black 60%,
              transparent 100%
          );
@@ -1108,11 +1168,14 @@ index ad88120..025c818 100644
 -           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
 -           blowout), the no-workaround floor; NOT a `screen` fallback. */
 -        mix-blend-mode: plus-lighter;
-         /* The moving-specular TRANSITION is NOT declared here. An idle/unwired
-            `::before` is STATIC (no interpolation track), so a bare glass rung / an
-            un-armed Card / a glass Button at rest attaches ZERO animation tracks (the
-@@ -252,35 +262,8 @@
-            ONLY the WIRED + interactive surfaces — the opt-in scoped block below. */
+-        /* The moving-specular TRANSITION is NOT declared here. An idle/unwired
+-           `::before` is STATIC (no interpolation track), so a bare glass rung / an
+-           un-armed Card / a glass Button at rest attaches ZERO animation tracks (the
+-           keyframes.js runtime counts 0 idle tracks, not 19). The transition rides
+-           ONLY the WIRED + interactive surfaces — the opt-in scoped block below. */
++        /* The position legs of the transition ride the armed class alone (the block
++           below); a host that only carries the state light tweens its opacity and
++           nothing else. */
      }
  
 -    /* The moving-specular transition is OPT-IN (the Card wire-or-omit
@@ -1149,7 +1212,7 @@ index ad88120..025c818 100644
          /* Smooth the position + intensity between pointer samples (the typed
             @property regs make the percentage stops interpolable). */
          transition:
-@@ -288,17 +271,7 @@
+@@ -288,17 +275,7 @@
              --specular-y var(--duration-fast, 150ms) var(--ease-standard, ease-out),
              opacity var(--duration-normal, 240ms) var(--ease-standard, ease-out);
      }
@@ -1168,7 +1231,7 @@ index ad88120..025c818 100644
          /* Softer over the deep canvas — `plus-lighter` still lifts on dark, so the
             `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
             intensity `.dark` arm); the rest rung is already 0 so the dark arm only
-@@ -316,55 +289,57 @@
+@@ -316,55 +293,58 @@
          );
      }
  
@@ -1203,11 +1266,9 @@ index ad88120..025c818 100644
 -    .dock-select-trigger:active::before,
 -    .dock-dropdown-trigger:active::before {
 +    .glass-specular-track:active::before {
-         --specular-intensity: var(--glass-specular-intensity-active, 0.16);
-     }
- 
--    /* Selected and dragged controls hold the same interaction lens used during
--       press. Semantics choose the state attribute; the material owns its paint. */
++        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
++    }
++
 +    /* A selected or dragged armed surface holds the press intensity. */
 +    .glass-specular-track:is(
 +            .is-active,
@@ -1221,17 +1282,19 @@ index ad88120..025c818 100644
 +            [aria-expanded="true"],
 +            [aria-current="page"]
 +        )::before {
-+        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
-+    }
-+
+         --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+     }
+ 
+-    /* Selected and dragged controls hold the same interaction lens used during
+-       press. Semantics choose the state attribute; the material owns its paint. */
 +    /* A disabled armed surface cannot wake the light. */
 +    .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
 +        --specular-intensity: var(--glass-specular-intensity-rest, 0);
 +        transition: none;
 +    }
 +
-+    /* The state light. A selected, checked, on, pressed, expanded or current rung or
-+       dock control lights the shared disc above, centred and still, at
++    /* The state light. A selected, checked, on, pressed, expanded or current rung,
++       dock control or glass Button lights the shared disc above, centred and still, at
 +       `--glass-specular-intensity-active`. It reads no pointer position. Under hover
 +       and press it fades to nothing on the same clock, so the pointer never brightens
 +       a surface, and it returns on leave. It stays until selection is shown by fill
@@ -1246,8 +1309,10 @@ index ad88120..025c818 100644
              .dock-icon-button,
              .dock-tab-button,
              .dock-select-trigger,
-             .dock-dropdown-trigger
+-            .dock-dropdown-trigger
 -        ):is(
++            .dock-dropdown-trigger,
++            :where(.button.glass-capsule)
 +        ):not(.glass-specular-track):is(
              .is-active,
              .active,
@@ -1256,7 +1321,7 @@ index ad88120..025c818 100644
              [data-state="checked"],
              [data-state="on"],
              [aria-pressed="true"],
-@@ -372,28 +347,51 @@
+@@ -372,28 +352,54 @@
              [aria-expanded="true"],
              [aria-current="page"]
          )::before {
@@ -1276,7 +1341,8 @@ index ad88120..025c818 100644
 +                .dock-icon-button,
 +                .dock-tab-button,
 +                .dock-select-trigger,
-+                .dock-dropdown-trigger
++                .dock-dropdown-trigger,
++                :where(.button.glass-capsule)
 +            ):not(.glass-specular-track):hover::before {
 +            opacity: 0;
 +        }
@@ -1295,9 +1361,11 @@ index ad88120..025c818 100644
              .dock-icon-button,
              .dock-tab-button,
              .dock-select-trigger,
-             .dock-dropdown-trigger
+-            .dock-dropdown-trigger
 -        ):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
 -        --specular-intensity: var(--glass-specular-intensity-rest, 0);
++            .dock-dropdown-trigger,
++            :where(.button.glass-capsule)
 +        ):not(.glass-specular-track):active::before {
 +        opacity: 0;
 +    }
@@ -1310,7 +1378,8 @@ index ad88120..025c818 100644
 +            .dock-icon-button,
 +            .dock-tab-button,
 +            .dock-select-trigger,
-+            .dock-dropdown-trigger
++            .dock-dropdown-trigger,
++            :where(.button.glass-capsule)
 +        ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
 +        opacity: 0;
          transition: none;

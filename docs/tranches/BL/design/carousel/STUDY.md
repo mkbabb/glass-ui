@@ -23,7 +23,7 @@ The content counts too. A live SVG figure on each of 8 slides ran the whole page
 
 ## The cure, in glass 11.1.2
 
-One patch to the Carousel (`cure.patch`, on 11.1.1: seven library files, +306 −114 lines, 553 bytes larger compressed; one line on glass's own Carousel page; and a unit test):
+One patch to the Carousel (`cure.patch`, on 11.1.1: seven library files, +308 −114 lines, 564 bytes larger compressed; one line on glass's own Carousel page; and a unit test):
 
 - The strip remembers where it is heading, so its own report never scrolls it again (1). A press still scrolls.
 - The neighbours' shrink is drawn by the browser from the scroll position, on the picture inside the slide, with nothing written per frame (2). Firefox, and Safari before 26 (iOS 18 and earlier), have no scroll-driven animations, so they show no shrink. A strip that centres its slides with padding states that offset as its scroll-padding too, as glass's own Carousel page now does; without it the slide at rest stays about 1 % small.
@@ -54,7 +54,7 @@ Atlas reaches the cure by moving its glass line onto 11.1.2 (ROOT §7). The owne
 
 On the cure, a page that runs a slide's figure only while that slide is shown and the strip is still is already smooth: in Chromium, with a live figure on every slide, 0 backward steps and no frame over 25 ms in any swipe, flick or carry, at both widths. Mounting only the shown slide and its neighbours instead of all eight changed nothing measurable.
 
-So 11.3.0 adds one signal, `moving`, on the Carousel and on each slide: true from the strip's first scroll or a press, false when it stops. A figure runs while its slide is `active` and not `moving`. It adds 32 bytes. It is more dependable than reading "still" from the strip's position, which is wrong wherever the strip rests between two slide widths, as at the end of a strip whose last slides share a resting place. Which slides mount a figure, pausing off screen and in a hidden tab, and decoding pictures ahead stay with each page.
+So 11.3.0 adds one signal, `moving`, on the Carousel and on each slide: true from the strip's first scroll or a press, false when it stops. A figure runs while its slide is `active` and not `moving`. It adds 25 bytes. It is more dependable than reading "still" from the strip's position, which is wrong wherever the strip rests between two slide widths, as at the end of a strip whose last slides share a resting place. Which slides mount a figure, pausing off screen and in a hidden tab, and decoding pictures ahead stay with each page.
 
 ## What daraksha's slides and portraits teach
 

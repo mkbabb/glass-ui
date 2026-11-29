@@ -28,16 +28,16 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
      /** The finger on the strip as it came down, and whether the reader's last touch first
          moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
      let start: Touch | undefined;
-@@ -180,7 +183,7 @@
-         on, and the continuous channel reads its position, still. A `scrollend` while a
-         wheel is armed is the wheel's, so the wheel's pause commits instead. */
+@@ -181,7 +184,7 @@
+         on, and the continuous channel reads its position, still. While a wheel is armed or
+         a finger is down, the wheel's pause or the lift's settle commits instead. */
      function rest(): void {
 -        moving = false;
 +        moving.value = false;
          lastTime = 0;
          settle();
-         if (!wheeling) commit(restingOn());
-@@ -193,7 +196,7 @@
+         if (!wheeling && !start) commit(restingOn());
+@@ -194,7 +197,7 @@
          Dropped, it goes, and the strip commits where it is now and again where it rests. */
      function settle(drop = false): void {
          const el = strip.value;
@@ -46,7 +46,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          waiting = false;
          if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
          commit(restingOn());
-@@ -234,13 +237,13 @@
+@@ -235,13 +238,13 @@
          clearTimeout(wheeling);
          wheeling = setTimeout(() => {
              wheeling = undefined;
@@ -60,9 +60,9 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
 -        moving = true;
 +        moving.value = true;
          // Under reduced motion a waiting press drops once the reader's gesture carries the
-         // strip past the member pressed for, so the press never takes the strip back.
-         if (waiting && reduced.value && (offset() - offsetOf(heading)) * side > 1) settle(true);
-@@ -290,7 +293,8 @@
+         // strip past the member pressed for (for the member it was nearest, once another is
+         // nearer), so the press never takes the strip back.
+@@ -292,7 +295,8 @@
          // never stops a settle), with motion allowed after a touch (its settle resumes when a
          // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
          // arm sent is retargeted at once. Under reduced motion a press seats at once.
@@ -72,7 +72,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          else seat(el, index, reduced.value ? "instant" : behavior);
      }
  
-@@ -299,6 +303,7 @@
+@@ -301,6 +305,7 @@
          const to = offsetOf(index);
          if (Math.abs(offset() - to) < 1) return;
          programmatic += 1;
@@ -80,7 +80,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          el.scrollTo(
              deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
          );
-@@ -315,14 +320,14 @@
+@@ -317,14 +322,14 @@
          const release = (event?: Event): void => {
              if (released || (event && wheeling)) return;
              if (event && Math.abs(offset() - to) > 1) {
@@ -97,7 +97,7 @@ diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/dec
          };
          const floor = setTimeout(release, 900);
          el.addEventListener("scrollend", release);
-@@ -378,5 +383,5 @@
+@@ -380,5 +385,5 @@
          clearTimeout(idle);
      });
  

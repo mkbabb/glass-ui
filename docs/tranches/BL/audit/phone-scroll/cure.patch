@@ -247,11 +247,8 @@
   */
  const props = defineProps<{ present: boolean }>();
  
-@@ -22,9 +29,11 @@
- 
- <template>
+@@ -24,7 +31,8 @@
      <div
-+        data-slot="modal-scrim"
          :data-state="root.open.value ? 'open' : 'closed'"
          :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
 -        @pointerdown.left.self.prevent
@@ -478,7 +475,8 @@
 +    useOverlayOutside,
  } from "../_shared/overlay";
  import {
-     scrimDetentOpacity,
+-    scrimDetentOpacity,
++    scrimDetentRamp,
      scrimOpacity,
 +    sheetEdgeGap,
      sheetEntryShear,
@@ -498,48 +496,43 @@
  
  // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
  // panel spring is seated only on the SLIDING arm: a detented sheet is driven end to end
-@@ -147,6 +156,12 @@
- );
- watch(detentModel, (value) => emits("update:detent", value));
- 
-+// A detented sheet's open and close slide the plate, its frost sampler and its scrim by
-+// the compositor (`detents/travel.ts`); with motion off nothing slides, and a sheet
-+// without detents slides by its own spring (`springStyle`). The scrim and the sampler
-+// are the plate's siblings in the portal, before and after it.
-+const sibling = (el: Element | null, slot: string): HTMLElement | null =>
-+    el instanceof HTMLElement && el.dataset.slot === slot ? el : null;
- const sheetDetents = useSheetDetents({
-     open: dialogRoot.open,
-     side: () => props.side,
-@@ -155,6 +170,16 @@
-     ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
-     detent: detentModel,
+@@ -157,6 +166,35 @@
      requestClose: () => dialogRoot.onOpenChange(false),
-+    parts: () => {
-+        const plate = live.value && detented.value ? resolveContentEl() : null;
-+        if (!plate) return null;
-+        return {
-+            plate,
-+            halo: sibling(plate.nextElementSibling, "glass-graded-halo"),
-+            scrim: sibling(plate.previousElementSibling, "modal-scrim"),
-+        };
-+    },
-+    scrim: (t) => scrimDetentOpacity(t, ladder.value),
  });
  
++// THE WAY IN AND THE WAY OUT. Below the floor named here a detented sheet's scrim fades
++// to 0 and a side plate slides past its edge (`data-past-edge`), so neither is cut in as
++// the sheet mounts nor cut out as it unmounts. On the way in the floor is the lowest
++// rung, until the sheet first reaches it. On the way out it is the lower of that rung and
++// where the box stood when the close began, so the scrim fades on from what it shows.
++// Between the two it is 0: a sheet that has been up and is brought down while it stays
++// open (a drag, a release its host keeps open) keeps the law's dim and its side plate's
++// floor on screen, the reader's handle on it. -1 stands for the lowest rung.
++const lowestRung = computed(() => Math.min(1, ...ladder.value.filter((rung) => rung > 0)));
++const edgeFloorAt = ref(-1);
++const edgeFloor = computed(() => (edgeFloorAt.value < 0 ? lowestRung.value : edgeFloorAt.value));
++watch(
++    () => dialogRoot.open.value,
++    (isOpen) => {
++        const t = Math.max(0, sheetDetents.t.value);
++        if (isOpen) {
++            if (t <= 1e-4) edgeFloorAt.value = -1;
++        } else if (edgeFloorAt.value === 0) edgeFloorAt.value = Math.min(lowestRung.value, t);
++    },
++    { flush: "sync" },
++);
++watch(
++    () => sheetDetents.t.value,
++    (t) => {
++        if (dialogRoot.open.value && edgeFloorAt.value !== 0 && t >= lowestRung.value - 1e-3)
++            edgeFloorAt.value = 0;
++    },
++);
++
  // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
-@@ -173,8 +198,8 @@
-     if (!live.value) return undefined;
-     const opacity = fade.value === null ? undefined : String(fade.value);
-     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
--    // box takes: the stylesheet translates only the part of the box that is not up, which
--    // is the rise into place on the open leg and the floor's slide below its smallest rung.
-+    // box takes: the stylesheet translates only the part of the box below the floor of its
-+    // smallest rung. Its open and close are the engine's slide, a transform over these.
-     if (detented.value) {
-         return {
-             "--detent-t": String(sheetDetents.t.value),
-@@ -183,13 +208,15 @@
+ // which the plate and its frost sampler both take, so the two leave as one. A detented
+ // sheet's engine runs the fade; a sliding sheet's position is the fade's clock, and a
+@@ -183,13 +221,15 @@
          };
      }
      // The slide rides the `translate` LONGHAND: an unclamped position drives a
@@ -557,22 +550,20 @@
          opacity,
          transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
          animation: "none",
-@@ -228,7 +255,8 @@
+@@ -228,7 +268,8 @@
  const scrimAlpha = computed(() => {
      if (!live.value) return null;
      return detented.value
 -        ? scrimDetentOpacity(sheetDetents.t.value) * (sheetDetents.opacity.value ?? 1)
-+        ? scrimDetentOpacity(sheetDetents.t.value, ladder.value) *
++        ? scrimDetentRamp(sheetDetents.t.value, edgeFloor.value) *
 +              (sheetDetents.opacity.value ?? 1)
          : scrimOpacity(springMount.position.value);
  });
  const scrimForceMount = computed(() =>
-@@ -330,6 +358,21 @@
-     () =>
-         (forwarded.value as { disableOutsidePointerEvents?: boolean })
+@@ -332,6 +373,21 @@
              .disableOutsidePointerEvents ?? dialogRoot.modal.value,
-+);
-+
+ );
+ 
 +// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
 +// drawer, a card inset by its family space); sliding it by its own size would stop it
 +// that gap short, still on screen. The gap is read as each slide starts, once the open
@@ -586,622 +577,19 @@
 +        if (el) edgeGap.value = sheetEdgeGap(el, props.side);
 +    },
 +    { flush: "post", immediate: true },
- );
- 
++);
++
  // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
---- a/src/components/sheet/detents/travel.ts
-+++ b/src/components/sheet/detents/travel.ts
-@@ -0,0 +1,234 @@
-+// The detented sheet's open and close, played by the compositor.
-+//
-+// The whole box slides past its edge and back at the size it holds, by a transform run
-+// with `Element.animate`, and the scrim fades on the same clock. The spring's path is
-+// sampled once, as the leg starts, into keyframes, so a long frame on the page's thread
-+// neither stops the slide nor lands it as one jump. Script drives the box only while a
-+// finger holds it, and on a rung change, where the box takes a new size (`use.ts`).
-+//
-+// The travel is the distance from the box's inner edge to the viewport edge it leaves
-+// by, read as the leg starts: the box's own size and any gap a site sets between the box
-+// and that edge, so a sheet set in from its edge leaves wholly and no site names a
-+// length of its own.
-+//
-+// The frost sampler beside the plate (`glass-graded-halo`) takes the plate's box by
-+// anchor positioning, which follows the plate's transform only where the page's thread
-+// lays the page out. For the leg it is pinned to the box it rests in and given the same
-+// keyframes, so the two move as one; it is anchored again when the leg lands.
-+
-+import { SpringProgress } from "@mkbabb/keyframes.js";
-+import type { SidePlacement } from "../motion";
-+
-+/** The elements a leg moves: the plate, and its frost sampler and scrim where it has them. */
-+export interface TravelParts {
-+    plate: HTMLElement;
-+    halo: HTMLElement | null;
-+    scrim: HTMLElement | null;
-+}
-+
-+export interface TravelLeg {
-+    side: SidePlacement;
-+    /** Progress where the leg starts: 0 wholly past the edge, 1 at rest. */
-+    from: number;
-+    to: 0 | 1;
-+    /** Progress per second where the leg starts. */
-+    velocity: number;
-+    response: number;
-+    dampingFraction: number;
-+    /** The scrim's opacity at a progress. */
-+    scrim: (q: number) => number;
-+}
-+
-+export interface Travel {
-+    readonly to: 0 | 1;
-+    /** Where the slide stands now, and its progress per second. */
-+    now(): { q: number; velocity: number };
-+    /** Stops the slide where it stands and lifts its animations off the parts. */
-+    stop(): void;
-+}
-+
-+/** One sample of the path every 120th of a second, up to three seconds. */
-+const STEP_MS = 1000 / 120;
-+const MAX_STEPS = 360;
-+
-+/** The spring's path from `from` to `to`, held inside [0, 1]: the box never rises past
-+ *  its rest or sinks past the edge. The path ends where the spring first reaches its end,
-+ *  and its last sample is the end exactly: past that the held path would stand still
-+ *  while the spring rings round the end (with the `bloom` row, 417 ms in and 358 ms more
-+ *  to settle), the box still mounted and wholly past the edge on a close. */
-+function samplePath(leg: TravelLeg): { q: number[]; v: number[] } {
-+    const spring = new SpringProgress({
-+        response: leg.response,
-+        dampingFraction: leg.dampingFraction,
-+        initial: leg.from,
-+        initialVelocity: leg.velocity,
-+        respectReducedMotion: false,
-+    });
-+    spring.target = leg.to;
-+    const clamp = (x: number) => Math.min(1, Math.max(0, x));
-+    const reached = (x: number) => (leg.to === 1 ? x >= 1 : x <= 0);
-+    const q = [clamp(leg.from)];
-+    const v = [leg.velocity];
-+    for (let i = 0; i < MAX_STEPS && !spring.settled; i += 1) {
-+        const x = spring.tickDt(STEP_MS);
-+        if (reached(x)) break;
-+        q.push(clamp(x));
-+        v.push(spring.velocity);
-+    }
-+    spring.dispose();
-+    q.push(leg.to);
-+    v.push(0);
-+    return { q, v };
-+}
-+
-+/** The distance from the box's inner edge to the viewport edge it leaves by. */
-+function travelOf(plate: HTMLElement, side: SidePlacement): number {
-+    const r = plate.getBoundingClientRect();
-+    const px =
-+        side === "bottom"
-+            ? window.innerHeight - r.top
-+            : side === "top"
-+              ? r.bottom
-+              : side === "right"
-+                ? window.innerWidth - r.left
-+                : r.right;
-+    return Math.max(0, px);
-+}
-+
-+function offsetAt(side: SidePlacement, px: number): string {
-+    switch (side) {
-+        case "bottom":
-+            return `translateY(${px}px)`;
-+        case "top":
-+            return `translateY(${-px}px)`;
-+        case "right":
-+            return `translateX(${px}px)`;
-+        case "left":
-+            return `translateX(${-px}px)`;
-+    }
-+}
-+
-+const PINNED = ["top", "left", "width", "height", "right", "bottom"] as const;
-+
-+/** Pins the frost sampler to the box it stands in now; returns its release. */
-+function pin(halo: HTMLElement): () => void {
-+    const r = halo.getBoundingClientRect();
-+    const at: Record<(typeof PINNED)[number], string> = {
-+        top: `${r.top}px`,
-+        left: `${r.left}px`,
-+        width: `${r.width}px`,
-+        height: `${r.height}px`,
-+        right: "auto",
-+        bottom: "auto",
-+    };
-+    for (const name of PINNED) halo.style.setProperty(name, at[name]);
-+    return () => {
-+        for (const name of PINNED) halo.style.removeProperty(name);
-+    };
-+}
-+
-+/** Whether this document can hand a slide to the compositor. */
-+export function canTravel(parts: TravelParts | null): parts is TravelParts {
-+    return !!parts && typeof parts.plate.animate === "function";
-+}
-+
-+/**
-+ * Plays one leg on `parts` and calls `done` once it has landed: an open on the frame it
-+ * reaches rest, with its animations lifted (the box's own style is the rest); a close
-+ * on the frame after the one that shows it wholly past the edge, which it keeps showing
-+ * until the box goes.
-+ */
-+export function playTravel(parts: TravelParts, leg: TravelLeg, done: () => void): Travel {
-+    const path = samplePath(leg);
-+    const last = path.q.length - 1;
-+    const length = travelOf(parts.plate, leg.side);
-+    const offset = (q: number) => offsetAt(leg.side, (1 - q) * length);
-+    const slide = path.q.map((q, i) => ({ offset: i / last, transform: offset(q) }));
-+    const dim = path.q.map((q, i) => ({ offset: i / last, opacity: String(leg.scrim(q)) }));
-+    const timing: KeyframeAnimationOptions = {
-+        duration: last * STEP_MS,
-+        easing: "linear",
-+        fill: leg.to === 0 ? "both" : "backwards",
-+    };
-+    const unpin = parts.halo ? pin(parts.halo) : () => {};
-+    const plate = parts.plate.animate(slide, timing);
-+    const others = [
-+        parts.halo?.animate(slide, timing),
-+        parts.scrim?.animate(dim, timing),
-+    ].filter((a): a is Animation => !!a);
-+    let stopped = false;
-+    let frame = 0;
-+    // A leg that starts wholly past its edge holds its first sample until the next frame
-+    // and runs from there: in WebKit an animation's clock can start a frame or more before
-+    // the box is first painted, so a slide played at once opened with part of its path
-+    // gone. A leg that starts from a box on screen (a close, a turn, a re-aim) has been
-+    // painted, so its clock starts now and the next frame shows it on its way.
-+    let kick = 0;
-+    if (leg.from > 0) {
-+        const now = document.timeline?.currentTime;
-+        if (typeof now === "number") {
-+            plate.startTime = now;
-+            for (const a of others) a.startTime = now;
-+        }
-+    } else if (typeof requestAnimationFrame === "function") {
-+        plate.pause();
-+        for (const a of others) a.pause();
-+        kick = requestAnimationFrame(() => {
-+            kick = 0;
-+            if (stopped) return;
-+            plate.play();
-+            for (const a of others) a.play();
-+        });
-+    }
-+
-+    const lift = () => {
-+        if (kick) cancelAnimationFrame(kick);
-+        kick = 0;
-+        plate.cancel();
-+        for (const a of others) a.cancel();
-+        unpin();
-+    };
-+    const now = () => {
-+        const ms = Number(plate.currentTime ?? 0);
-+        const at = Math.min(last, Math.max(0, ms / STEP_MS));
-+        const i = Math.min(last - 1, Math.floor(at));
-+        const k = at - i;
-+        return {
-+            q: path.q[i]! + (path.q[i + 1]! - path.q[i]!) * k,
-+            velocity: path.v[i]! + (path.v[i + 1]! - path.v[i]!) * k,
-+        };
-+    };
-+
-+    plate.finished.then(
-+        () => {
-+            if (stopped) return;
-+            if (leg.to === 1) {
-+                stopped = true;
-+                lift();
-+                done();
-+                return;
-+            }
-+            frame = requestAnimationFrame(() => {
-+                frame = 0;
-+                if (stopped) return;
-+                stopped = true;
-+                done();
-+            });
-+        },
-+        () => {},
-+    );
-+
-+    return {
-+        to: leg.to,
-+        now,
-+        stop() {
-+            if (stopped) {
-+                if (leg.to === 0) lift();
-+                return;
-+            }
-+            stopped = true;
-+            if (frame) cancelAnimationFrame(frame);
-+            lift();
-+        },
-+    };
-+}
---- a/src/components/sheet/detents/use.ts
-+++ b/src/components/sheet/detents/use.ts
-@@ -8,9 +8,11 @@
- // span a drag maps against is the VIEWPORT — a constant, so the gesture needs no
- // `getBoundingClientRect` on any path at all.
- //
--// The open leg is the one place the size holds still: the box takes the rung it opens to
--// on its first frame (`size`) and the scalar says how much of it is up, so the sheet
--// rises into place by a translate with its head and its actions where they will rest.
-+// THE OPEN AND THE CLOSE ARE A SLIDE, not a resize. The box takes the size it will rest
-+// at (`size`) and slides in from past its edge, or out past it at the size it stands at,
-+// by a transform the compositor runs (`travel.ts`), with its head and its actions where
-+// they rest; the scrim fades on the same clock. Script moves the box only while a finger
-+// holds it, and on a rung change, where the box takes a new size.
- //
- // The scalar is a Vue ref bound through the render, not an inline style written onto a
- // live-resolved element. That is not a preference: the shipped engine wrote onto a root
-@@ -20,21 +22,22 @@
- //
- // REGISTERS, read from the canon at construction and never as a literal: open and close
- // are room-sized growth (`bloom`), rung-to-rung travel is coordinated travel (`dock`).
--// A leg change re-seats a fresh spring at the live `(value, velocity)`, so the
--// trajectory stays continuous across the register change.
-+// A leg change starts from the live `(value, velocity)`, so the trajectory stays
-+// continuous across the register change, a slide's included.
- //
--// REDUCED MOTION: the spring lands the box on its rung at once, and the sheet fades in
--// and out instead, over the travel row's exit clock held to at most `--duration-fast`,
-+// REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
-+// instead, over the travel row's exit clock held to at most `--duration-fast`,
- // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
- // fades out.
- 
--import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
-+import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
- import { SpringProgress } from "@mkbabb/keyframes.js";
- import { motionTempo } from "../../../composables/motion/core/motionTempo";
- import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
- import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
- import { springPreset } from "../../../composables/motion/spring/springPresets";
- import { nearestRung, resolveRelease } from "./projection";
-+import { canTravel, playTravel, type Travel, type TravelParts } from "./travel";
- import type { SidePlacement } from "../motion";
- 
- /** The two legs, each naming the canon row it rides. */
-@@ -52,21 +55,24 @@
-     detent: Ref<number | null>;
-     /** Ask the host to close (routes through the consumer's `v-model:open`). */
-     requestClose: () => void;
-+    /** The elements the open and the close slide, or null where nothing slides (motion
-+     *  off). Without them a leg lands at once. */
-+    parts?: () => TravelParts | null;
-+    /** The scrim's opacity at a scalar, for the slide's fade. */
-+    scrim?: (t: number) => number;
- }
- 
- export interface UseSheetDetentsReturn {
--    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
-+    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. While the
-+     *  sheet slides in or out it is the size the box rests at, and the slide is the
-+     *  transform's. */
-     t: Readonly<Ref<number>>;
--    /**
--     * The fraction the box is sized at. While the sheet rises into place on its open leg
--     * it is the rung it rises to, and `t` is how much of that box is up; at any other
--     * time it is `t`.
--     */
-+    /** The fraction the box is sized at: the size it holds while it slides, else `t`. */
-     size: Readonly<Ref<number>>;
-     /** The sheet's opacity while it fades in or out under reduced motion; null otherwise. */
-     opacity: Readonly<Ref<number | null>>;
--    /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
--     *  the fade out under reduced motion. */
-+    /** Mount hold — true until the close has run: the slide out past the edge, or the
-+     *  fade out under reduced motion. */
-     present: Readonly<Ref<boolean>>;
-     /** True while a pointer drag is in flight. */
-     dragging: Readonly<Ref<boolean>>;
-@@ -126,11 +132,9 @@
-     const { open, side, ladder, detent, requestClose } = options;
- 
-     const t = ref(0);
--    // The rung the box holds while the sheet rises into place, or null when the box is
--    // the scalar. The rise ends when its leg settles, on a drag or on a rung change; a
--    // close during the rise slides the box back down at that size.
--    const rising = ref<number | null>(null);
--    const size = computed(() => rising.value ?? t.value);
-+    // The size the box holds while it slides, or null when the box is the scalar.
-+    const held = ref<number | null>(null);
-+    const size = computed(() => held.value ?? t.value);
-     const present = ref(open.value);
-     const dragging = ref(false);
-     const opacity = ref<number | null>(null);
-@@ -186,20 +190,119 @@
- 
-     function onFrame(value: number) {
-         t.value = value;
--        if (rising.value !== null && spring?.settled) rising.value = null;
--        if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
-     }
- 
-+    // ── the slide ─────────────────────────────────────────────────────────────
-+    // The running slide, or the open waiting for its box to be in the document.
-+    let travel: Travel | null = null;
-+    let pending: { from: number; velocity: number } | null = null;
-+    // The finger's speed when a release asks the host to close, for the close the host's
-+    // answer starts.
-+    let flung: number | null = null;
-+    let disposed = false;
-+
-+    /** Where a slide stands, as the scalar and its rate per second, or null when none
-+     *  runs. */
-+    function sliding(): { value: number; velocity: number } | null {
-+        const at = held.value ?? 0;
-+        if (travel) {
-+            const { q, velocity } = travel.now();
-+            return { value: q * at, velocity: velocity * at };
-+        }
-+        if (pending) return { value: pending.from * at, velocity: pending.velocity * at };
-+        return null;
-+    }
-+
-+    function stopSlide() {
-+        pending = null;
-+        travel?.stop();
-+        travel = null;
-+    }
-+
-+    /** Ends any slide where it stands and hands the box back to the scalar; returns the
-+     *  scalar's rate per second, or null when no slide ran. */
-+    function takeOver(): number | null {
-+        const now = sliding();
-+        stopSlide();
-+        if (!now) return null;
-+        held.value = null;
-+        t.value = now.value;
-+        return now.velocity;
-+    }
-+
-     /**
--     * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
--     * `hold`, the box keeps that rung's size while the scalar settles.
-+     * Slides the box, at the size `at` it rests at, from `from` (0 past the edge, 1 at
-+     * rest) to `to`, leaving at `velocity` (progress per second). An open waits for the
-+     * render that puts the box in the document, which comes before the frame is painted.
-      */
--    function settle(fraction: number, nextLeg: Leg, hold: number | null = null) {
--        rising.value = hold;
--        const live = t.value;
--        const velocity = spring?.velocity ?? 0;
-+    function slide(to: 0 | 1, from: number, velocity: number, at: number) {
-+        stopSlide();
-+        spring?.stop();
-+        held.value = at;
-+        t.value = at;
-+        const row = springPreset(LEG_PRESET.travel);
-+        const leg = {
-+            side: side(),
-+            from,
-+            to,
-+            velocity,
-+            response: row.response * tempo,
-+            dampingFraction: row.dampingFraction,
-+            scrim: (q: number) => (options.scrim ? options.scrim(q * at) : 0),
-+        };
-+        const mine = { from, velocity };
-+        const start = (again: boolean) => {
-+            const parts = options.parts?.() ?? null;
-+            if (!canTravel(parts)) {
-+                // The box can come in on the next frame; it is not painted before then.
-+                if (again && typeof requestAnimationFrame === "function") {
-+                    requestAnimationFrame(() => pending === mine && start(false));
-+                    return;
-+                }
-+                pending = null;
-+                land(to, at);
-+                return;
-+            }
-+            pending = null;
-+            travel = playTravel(parts, leg, () => land(to, at));
-+        };
-+        if (to === 0) {
-+            start(false);
-+            return;
-+        }
-+        pending = mine;
-+        void nextTick(() => pending === mine && start(true));
-+    }
-+
-+    /** A slide has landed: an open rests at its size, and goes on to the model's rung if
-+     *  it came back at another; a close lets the box go. */
-+    function land(to: 0 | 1, at: number) {
-+        if (to === 1) {
-+            travel = null;
-+            held.value = null;
-+            t.value = at;
-+            const rung = seatedRung();
-+            if (Math.abs(rung - at) > 1e-3) settle(rung, "rung");
-+            return;
-+        }
-+        travel = null;
-+        held.value = null;
-+        t.value = 0;
-+        present.value = false;
-+    }
-+
-+    /**
-+     * Settle toward `fraction` on the rung leg, from the live (value, velocity): a slide
-+     * that is running hands its own over.
-+     */
-+    function settle(fraction: number, nextLeg: Leg) {
-+        const handed = takeOver();
-+        const live = t.value;
-+        const velocity = handed ?? spring?.velocity ?? 0;
-         const s =
--            spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
-+            spring && leg === nextLeg && handed === null
-+                ? spring
-+                : seatSpring(nextLeg, live, velocity);
-         s.target = fraction;
-         s.play(onFrame);
-         if (fraction > 0) detent.value = fraction;
-@@ -209,27 +312,43 @@
-         settle(nearestRung(fraction, ladder()), "rung");
-     }
- 
-+    /** Whether the sheet is on its way out already. */
-+    function closing(): boolean {
-+        return fadeTo === 0 || (travel !== null && travel.to === 0);
-+    }
-+
-     /**
-      * The close. Under reduced motion the box stays where it stands and the sheet fades
--     * out, then the scalar goes to 0 and the mount is released; otherwise the scalar
--     * settles to 0 on the travel leg.
-+     * out, then the scalar goes to 0 and the mount is released; otherwise the box slides
-+     * out past its edge at the size it stands at, from where it is, at the scalar's rate
-+     * per second: a running leg's, else the fling's that asked for the close.
-      */
-     function leave() {
--        if (fadeTo === 0) return;
-+        if (closing()) return;
-         const faded = fade(0, () => {
-+            stopSlide();
-             spring?.dispose();
-             spring = null;
-             leg = null;
--            rising.value = null;
-+            held.value = null;
-             t.value = 0;
-             present.value = false;
-         });
-         if (faded) {
-+            takeOver();
-             spring?.stop();
-             return;
-         }
--        settle(0, "travel", rising.value);
--        if (spring?.settled) present.value = false;
-+        const now = sliding();
-+        const at = now ? (held.value ?? 0) : t.value;
-+        const rate = now ? now.velocity : (flung ?? spring?.velocity ?? 0);
-+        spring?.stop();
-+        if (at <= 1e-4) {
-+            stopSlide();
-+            land(0, 0);
-+            return;
-+        }
-+        slide(0, now ? now.value / at : 1, rate / at, at);
-     }
- 
-     /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
-@@ -260,8 +379,8 @@
-         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
-         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
- 
-+        takeOver();
-         spring?.stop();
--        rising.value = null;
-         root = host;
-         pointerId = event.pointerId;
-         dragging.value = true;
-@@ -302,15 +421,27 @@
-             dampingFraction: row.dampingFraction,
-             settleBand: row.settleBand,
-         });
--        // The drag wrote the scalar past the spring, so the spring is seated where the
--        // finger left the sheet, moving as the finger moved: the settle, or the close,
--        // runs on from there instead of from the rung the drag started at.
--        seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
-+        // The drag wrote the scalar past the spring, so the leg starts where the finger
-+        // left the sheet, moving as the finger moved: the settle, or the slide out, runs
-+        // on from there instead of from the rung the drag started at.
-         if (target === 0) {
-+            // A release toward the edge asks the host to close, and the sheet closes only
-+            // when the host does: the close its answer starts leaves at the finger's speed.
-+            // A host that keeps the sheet open (a rail it holds open, a sheet it holds
-+            // while an act is in flight) has it settle back to its rung from where the
-+            // finger left it.
-+            const fling = velocity;
-+            flung = fling;
-             requestClose();
--            leave();
-+            void nextTick(() => {
-+                flung = null;
-+                if (disposed || !open.value || dragging.value) return;
-+                seatSpring("rung", t.value, fling);
-+                settle(seatedRung(), "rung");
-+            });
-             return;
-         }
-+        seatSpring("rung", t.value, velocity);
-         settle(target, "rung");
-     }
- 
-@@ -332,21 +463,29 @@
-             if (isOpen) {
-                 present.value = true;
-                 tempo = motionTempo();
--                if (!spring) {
--                    t.value = 0;
--                    seatSpring("travel", 0, 0);
--                }
-                 const rung = seatedRung();
--                settle(rung, "travel", rung);
--                if (!fade(1, () => (opacity.value = null))) clearFade();
-+                if (rung > 0) detent.value = rung;
-+                // A reopen during the close turns from where the box is, at its size.
-+                const now = sliding();
-+                const at = now ? (held.value ?? rung) : rung;
-+                if (fade(1, () => (opacity.value = null)) || at <= 0) {
-+                    stopSlide();
-+                    spring?.stop();
-+                    held.value = null;
-+                    t.value = rung;
-+                    return;
-+                }
-+                clearFade();
-+                slide(1, now ? now.value / at : 0, now ? now.velocity / at : 0, at);
-                 return;
-             }
-             if (!present.value) return;
-             releaseDrag();
--            if (!spring) {
-+            if (t.value === 0 && !travel && !pending && fadeTo === null) {
-+                stopSlide();
-                 clearFade();
-                 t.value = 0;
--                rising.value = null;
-+                held.value = null;
-                 present.value = false;
-                 return;
-             }
-@@ -361,11 +500,21 @@
-         if (!open.value || dragging.value) return;
-         if (typeof raw !== "number" || !Number.isFinite(raw)) return;
-         const rung = nearestRung(raw, ladder());
--        if (!spring || Math.abs(spring.target - rung) > 1e-3) settle(rung, "rung");
-+        const opening = (travel !== null && travel.to === 1) || pending !== null;
-+        const heading = travel?.to === 0 ? 0 : opening ? (held.value ?? 0) : spring?.target;
-+        if (heading !== undefined && Math.abs(heading - rung) <= 1e-3) return;
-+        // A rung written while the sheet slides in (a host that fits its rung to the body
-+        // as the body lays out) aims the slide at that rung's size from where the box
-+        // stands: the box takes the new size past the edge and the part on screen holds.
-+        const now = opening && rung > 0 ? sliding() : null;
-+        if (now) slide(1, Math.min(1, now.value / rung), now.velocity / rung, rung);
-+        else settle(rung, "rung");
-     });
- 
-     onScopeDispose(() => {
-+        disposed = true;
-         releaseDrag();
-+        stopSlide();
-         stopFade();
-         spring?.dispose();
-         spring = null;
+ // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
+ // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
+@@ -380,6 +436,7 @@
+             :data-side="props.side"
+             :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+             :data-detents="detented ? '' : undefined"
++            :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
+             :data-dragging="sheetDetents.dragging.value ? '' : undefined"
+             :data-scroll="props.scroll ? '' : undefined"
+             :data-motion="motionAxis.dataMotion.value"
 --- a/src/components/sheet/motion.ts
 +++ b/src/components/sheet/motion.ts
 @@ -9,25 +9,51 @@
@@ -1264,55 +652,25 @@
   * The side sheet's entry shear as a CSS `transform` value, on the SAME scalar as the
   * slide: `p` = 1 off the edge, 0 at rest. The angle is `--sheet-enter-skew` × `p`, so
   * the first entry frame carries the whole angle and the settled sheet carries none.
-@@ -50,8 +76,8 @@
-     return Math.min(1, Math.max(0, 1 - p));
+@@ -68,3 +94,15 @@
+ export function scrimDetentOpacity(t: number): number {
+     return SCRIM_DETENT_FLOOR + SCRIM_DETENT_SPAN * Math.min(1, Math.max(0, t));
  }
- 
--/** The dismissed floor and the committed span of the detent scrim law. */
--const SCRIM_DETENT_FLOOR = 0.28;
-+/** The base and the committed span of the detent scrim law at its rungs. */
-+const SCRIM_DETENT_BASE = 0.28;
- const SCRIM_DETENT_SPAN = 0.44;
- 
- /**
-@@ -64,7 +90,15 @@
-  * stylesheet with one consumer and an `@import` lane of its own. Here it is a pure
-  * function beside the slide law it is the sibling of, and it is CONDITIONAL: a sheet
-  * with no ladder keeps `scrimOpacity`, so nothing pays for a rung it does not have.
-+ *
-+ * Dismissed is 0. The law holds at and above the ladder's lowest rung above 0; below
-+ * it the scrim scales down with `t` to 0, so it fades in as the sheet rises from 0 and
-+ * out as the sheet travels back to 0, on the sheet's own scalar, and is never mounted or
-+ * unmounted at 0.28.
-  */
--export function scrimDetentOpacity(t: number): number {
--    return SCRIM_DETENT_FLOOR + SCRIM_DETENT_SPAN * Math.min(1, Math.max(0, t));
-+export function scrimDetentOpacity(t: number, ladder: readonly number[]): number {
-+    const k = Math.min(1, Math.max(0, t));
-+    const law = SCRIM_DETENT_BASE + SCRIM_DETENT_SPAN * k;
-+    const lowest = Math.min(1, ...ladder.filter((rung) => rung > 0));
-+    return law * Math.min(1, k / lowest);
- }
++
++/**
++ * The detent law on the way in and the way out: below `floor` the scrim scales with `t`
++ * down to 0, so it fades in as the sheet rises from its edge and out as it leaves, and
++ * is never mounted or unmounted at the law's floor. At and above `floor`, and wherever
++ * `floor` is 0, it is the law.
++ */
++export function scrimDetentRamp(t: number, floor: number): number {
++    const law = scrimDetentOpacity(t);
++    if (floor <= 0) return law;
++    return law * Math.min(1, Math.max(0, t) / floor);
++}
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
-@@ -59,10 +59,12 @@
-  * rung by construction, makes `0` a legal rung (so a dismiss has somewhere to land), and
-  * leaves the frost sampling a stationary box.
-  *
-- * The honest cost is that `block-size` animates on layout rather than on the compositor.
-- * It is paid for with `contain: layout paint` on an out-of-flow element — the containment
-- * that keeps the work inside the sheet's own subtree — and the fps budget is the
-- * falsifier, not a fallback: there is no second geometry waiting behind this one.
-+ * The size changes on layout, not on the compositor, and it changes only where the box
-+ * must take a new size: under a finger and on a rung change. That work is kept inside the
-+ * sheet's own subtree by `contain: layout paint` on an out-of-flow element. The open and
-+ * the close do not resize: the box takes the size it rests at and slides whole past its
-+ * edge by a transform the compositor runs (`detents/travel.ts`), so a long frame on the
-+ * page's thread neither stops it nor lands it as one jump.
-  *
-  * NO MASKING FALLBACK: the registered initial is `0`, the DISMISSED state. An unwritten
-  * scalar collapses the sheet to nothing and the dead writer is visible in one glance; a
-@@ -84,6 +86,10 @@
+@@ -84,6 +84,10 @@
   * the chrome whole is the sheet's own floor (below), not this track. */
  @layer components {
      :where([data-slot="sheet-content"][data-detents]) {
@@ -1323,7 +681,7 @@
          /* The hairline the plate's inner edge and the region's two seams all draw. Named once
             because the FLOOR below has to count it, and a floor with a bare `2px` in it is a
             magic number that stops being true the moment the seam moves. */
-@@ -98,7 +104,9 @@
+@@ -98,7 +102,9 @@
       * and the one thing the library owes it is a band: a sheet sharing the page's
       * interactive layer must never cover persistent dock chrome. There is no second mode
       * enum for this, and the previous family's `mode="live-behind"` (which bundled
@@ -1334,7 +692,7 @@
      :where([data-slot="sheet-content"][data-modal="false"]) {
          z-index: calc(var(--z-dock) - 1);
      }
-@@ -130,6 +138,10 @@
+@@ -130,6 +136,10 @@
          min-block-size: 0;
          max-block-size: calc(100dvh - 2 * var(--space-family));
          overflow-y: auto;
@@ -1345,7 +703,7 @@
      }
  
      :where(
-@@ -186,16 +198,39 @@
+@@ -186,16 +196,39 @@
          align-content: end;
          min-block-size: 0;
          gap: var(--space-body);
@@ -1354,15 +712,15 @@
 +           the region's padding box, so nothing overflows the region. */
 +        padding-inline: var(--_sheet-ring-reach);
 +        margin-inline: calc(-1 * var(--_sheet-ring-reach));
-     }
- 
++    }
++
 +    /* With `scroll` the region is a scroller too, and the same block-axis law holds for it. */
-     :where(
++    :where(
 +        [data-slot="sheet-content"][data-detents][data-scroll] > [data-slot="sheet-content-region"]
 +    ) {
 +        overflow-x: hidden;
-+    }
-+
+     }
+ 
 +    /* The body scrolls on the block axis only. Beside `overflow-y: auto` an unset
 +     * `overflow-x` computes to `auto`, so a body a few pixels wider than the region
 +     * scrolled sideways; `hidden` clips it and gives the reader nothing to scroll. The
@@ -1371,7 +729,7 @@
 +     * place and the ring stays inside the clip. A body that sets its own inline padding
 +     * keeps this margin, so it sets `margin-inline` beside it to keep its content where
 +     * its padding puts it. */
-+    :where(
+     :where(
          [data-slot="sheet-content"][data-detents]
              > [data-slot="sheet-content-region"]
              > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])
@@ -1385,38 +743,22 @@
      }
  
      /* THE SEAM. A pinned row over a scrolling one needs its bound drawn, or the content
-@@ -540,9 +575,10 @@
-      *
-      * On the way in the box takes the rung it opens to on its first frame
-      * (`--_detent-size`, written beside the scalar) and the same slide carries it in from
--     * past the edge: what shows is still the scalar's share of the viewport, and the head
--     * and its actions rise with the plate to where they rest. Unwritten, the size is the
--     * scalar. */
-+     * past the edge, and on the way out back past it at the size it stands at: a transform
-+     * the compositor runs (`detents/travel.ts`), with the scalar held at that size, so the
-+     * head and the actions travel with the plate and the box never shrinks as it leaves.
-+     * Unwritten, the size is the scalar. */
-     :where(
-         [data-slot="sheet-content"][data-detents][data-side="bottom"],
-         [data-slot="sheet-content"][data-detents][data-side="top"]
-@@ -580,10 +616,21 @@
-         [data-slot="sheet-content"][data-detents][data-side="left"],
-         [data-slot="sheet-content"][data-detents][data-side="right"]
-     ) {
--        width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
-+        width: calc(clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvw);
+@@ -583,7 +616,20 @@
+         width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
          max-width: 100dvw;
          height: 100%;
-+        /* The padding and the inner edge are a width the box cannot narrow past, so near 0
-+         * the box stays that wide and the plate slides past its edge by the difference:
-+         * what shows is the rung's share of the viewport, and at 0 none of it is on screen
-+         * when it unmounts. `100%` in `translate` is the box's own width. */
++        /* The padding and the inner edge are a width the box cannot narrow past. On the way
++         * in and the way out (`data-past-edge`, written by the sheet) the box stays that
++         * wide near 0 and the plate slides past its edge by the difference: what shows is
++         * the scalar's share of the viewport, and at 0 none of it is on screen as it
++         * mounts or unmounts. A sheet brought down while it stays open keeps that width on
++         * screen as its handle. `100%` in `translate` is the box's own width. */
 +        --_sheet-past-edge: max(0px, 100% - clamp(0, var(--detent-t), 1) * 100dvw);
      }
-+    :where([data-slot="sheet-content"][data-detents][data-side="right"]) {
++    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="right"]) {
 +        translate: var(--_sheet-past-edge) 0;
 +    }
-+    :where([data-slot="sheet-content"][data-detents][data-side="left"]) {
++    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="left"]) {
 +        translate: calc(-1 * var(--_sheet-past-edge)) 0;
 +    }
  
@@ -1424,23 +766,18 @@
       * (tokens/sizing.css §1.1) steps every one of them down for free — and the ROOM corner
 --- a/src/composables/motion/spring/exitClock.ts
 +++ b/src/composables/motion/spring/exitClock.ts
-@@ -56,9 +56,12 @@
- }
- 
+@@ -58,7 +58,9 @@
  /** Runs the clock, calling `frame` with its eased progress on every animation frame and
-- *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
-- *  frame (a pick that navigates, a list that re-renders) slows the run rather than
+  *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
+  *  frame (a pick that navigates, a list that re-renders) slows the run rather than
 - *  skipping a stretch of it; on steady frames it keeps the clock. Returns its stop. */
-+ *  `done` on the frame after the last. It advances by at most one 60 Hz frame per frame,
-+ *  so a long frame (a pick that navigates, a list that re-renders) slows the run rather
-+ *  than skipping a stretch of it; on steady frames it keeps the clock. The last frame is
-+ *  painted before `done` runs: a surface that leaves shows its end, wholly off the
-+ *  screen or wholly faded, before it is removed, never the frame before its end.
-+ *  Returns its stop. */
++ *  skipping a stretch of it; on steady frames it keeps the clock. `done` runs on the
++ *  frame after the last, once the last is painted: a surface that leaves shows its end,
++ *  wholly off the screen or wholly faded, before it is removed. Returns its stop. */
  export function runExitClock(
      clock: ExitClock,
      frame: (eased: number) => void,
-@@ -76,8 +79,10 @@
+@@ -76,8 +78,10 @@
              id = requestAnimationFrame(step);
              return;
          }
@@ -1666,21 +1003,30 @@
 +});
 --- a/tests/components/sheet/sheet-motion.test.ts
 +++ b/tests/components/sheet/sheet-motion.test.ts
-@@ -20,7 +20,12 @@
- import { defineComponent, h, nextTick } from "vue";
- import { describe, expect, it, vi } from "vitest";
+@@ -17,12 +17,18 @@
+ // The scrim-sync + keyframe-deletion clauses are the substance and they stay.
+ 
+ import { mount } from "@vue/test-utils";
+-import { defineComponent, h, nextTick } from "vue";
+-import { describe, expect, it, vi } from "vitest";
++import { computed, defineComponent, h, nextTick, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
  
 -import { sheetEntryShear, sheetSlideTransform, scrimOpacity } from "@glass/components/sheet/motion";
 +import {
-+    scrimDetentOpacity,
++    scrimDetentRamp,
 +    sheetEntryShear,
 +    sheetSlideTransform,
 +    scrimOpacity,
 +} from "@glass/components/sheet/motion";
  import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
- import { SheetContent } from "@glass/components/sheet";
+-import { SheetContent } from "@glass/components/sheet";
++import * as detentsModule from "@glass/components/sheet/detents/use";
++import { SheetContent, scrimDetentOpacity } from "@glass/components/sheet";
  import {
-@@ -58,6 +63,14 @@
+     Dialog,
+     DialogDescription,
+@@ -58,6 +64,14 @@
          // p can transiently go < 0 (entrance overshoot) — the helper must not clamp.
          expect(sheetSlideTransform("right", -0.015)).toBe("-1.5% 0");
      });
@@ -1695,29 +1041,140 @@
  });
  
  describe("scrimOpacity (position → clamped opacity)", () => {
-@@ -73,6 +86,28 @@
+@@ -73,6 +87,139 @@
      });
  });
  
 +describe("scrimDetentOpacity (rung scalar → opacity)", () => {
-+    const ladder = [0.4, 0.7, 1];
++    it("is the public law as it ships: one argument, 0.28 at 0", () => {
++        expect(scrimDetentOpacity(0)).toBe(0.28);
++        expect(scrimDetentOpacity(-0.02)).toBe(0.28);
++        expect(scrimDetentOpacity(0.5)).toBeCloseTo(0.28 + 0.44 * 0.5, 12);
++        expect(scrimDetentOpacity(1.03)).toBeCloseTo(0.72, 12);
++    });
++});
 +
-+    it("is 0 at dismissal, so the scrim fades in and out on the sheet's travel", () => {
-+        expect(scrimDetentOpacity(0, ladder)).toBe(0);
-+        expect(scrimDetentOpacity(-0.02, ladder)).toBe(0);
-+        expect(scrimDetentOpacity(0.2, ladder)).toBeCloseTo((0.28 + 0.44 * 0.2) / 2, 12);
-+        expect(scrimDetentOpacity(0.01, [1])).toBeLessThan(0.01);
++describe("scrimDetentRamp (the law on the way in and out)", () => {
++    it("scales the law to 0 below its floor", () => {
++        expect(scrimDetentRamp(0, 0.4)).toBe(0);
++        expect(scrimDetentRamp(-0.02, 0.4)).toBe(0);
++        expect(scrimDetentRamp(0.2, 0.4)).toBeCloseTo((0.28 + 0.44 * 0.2) / 2, 12);
++        expect(scrimDetentRamp(0.01, 1)).toBeLessThan(0.01);
 +    });
 +
-+    it("keeps the law at and above the lowest rung", () => {
-+        for (const t of ladder) expect(scrimDetentOpacity(t, ladder)).toBeCloseTo(0.28 + 0.44 * t, 12);
-+        expect(scrimDetentOpacity(1.03, ladder)).toBeCloseTo(0.72, 12);
++    it("is the law at and above its floor, and wherever the floor is 0", () => {
++        for (const t of [0.4, 0.7, 1]) expect(scrimDetentRamp(t, 0.4)).toBeCloseTo(0.28 + 0.44 * t, 12);
++        expect(scrimDetentRamp(0, 0)).toBe(0.28);
++        expect(scrimDetentRamp(0.1, 0)).toBeCloseTo(0.28 + 0.44 * 0.1, 12);
++    });
++});
++
++// The floor the sheet hands the ramp, and the side plate's slide past its edge with it,
++// read through the sheet with its engine stood in by refs a test moves.
++describe("a detented sheet's way in and way out", () => {
++    const LAW = (t: number) => 0.28 + 0.44 * t;
++    let done = () => {};
++    afterEach(() => {
++        done();
++        done = () => {};
 +    });
 +
-+    it("ramps to the lowest rung above 0 when the ladder holds a rung at 0", () => {
-+        expect(scrimDetentOpacity(0, [0, 0.5, 1])).toBe(0);
-+        expect(scrimDetentOpacity(0.25, [0, 0.5, 1])).toBeCloseTo((0.28 + 0.44 * 0.25) / 2, 12);
-+        expect(scrimDetentOpacity(0.5, [0, 0.5, 1])).toBeCloseTo(0.28 + 0.44 * 0.5, 12);
++    async function mountDetented() {
++        const t = ref(0);
++        const stand = {
++            t,
++            size: computed(() => t.value),
++            opacity: ref<number | null>(null),
++            present: ref(true),
++            dragging: ref(false),
++            snapTo: () => {},
++            onPointerdown: () => {},
++        };
++        const spy = vi.spyOn(detentsModule, "useSheetDetents").mockReturnValue(stand);
++        const open = ref(false);
++        const Host = defineComponent({
++            setup() {
++                return () =>
++                    h(Dialog, { open: open.value }, () => [
++                        h(
++                            SheetContent,
++                            { class: "test-sheet", side: "right", detents: [0.4, 1] },
++                            () => [
++                                h(DialogTitle, { class: "sr-only" }, () => "Sheet"),
++                                h(DialogDescription, { class: "sr-only" }, () => "Edge fixture."),
++                            ],
++                        ),
++                    ]);
++            },
++        });
++        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        const at = async (next: number) => {
++            t.value = next;
++            await nextTick();
++            await nextTick();
++        };
++        const dim = () => Number(scrim()!.style.opacity);
++        const past = () => content()!.hasAttribute("data-past-edge");
++        done = () => {
++            wrapper.unmount();
++            spy.mockRestore();
++        };
++        return { open, at, dim, past };
++    }
++
++    it("fades in from 0 and slides past the edge on the way in, until the lowest rung", async () => {
++        const { open, at, dim, past } = await mountDetented();
++        open.value = true;
++        await at(0);
++        expect(past()).toBe(true);
++        expect(dim()).toBe(0);
++        await at(0.2);
++        expect(dim()).toBeCloseTo(LAW(0.2) / 2, 6);
++        await at(0.4);
++        expect(past()).toBe(false);
++        expect(dim()).toBeCloseTo(LAW(0.4), 6);
++    });
++
++    it("keeps the law and the side floor when it is brought to 0 while it stays open", async () => {
++        const { open, at, dim, past } = await mountDetented();
++        open.value = true;
++        await at(0);
++        await at(1);
++        await at(0.2);
++        expect(past()).toBe(false);
++        expect(dim()).toBeCloseTo(LAW(0.2), 6);
++        await at(0);
++        expect(past()).toBe(false);
++        expect(dim()).toBeCloseTo(0.28, 6);
++    });
++
++    it("fades out from what it shows when a close starts below the lowest rung", async () => {
++        const { open, at, dim, past } = await mountDetented();
++        open.value = true;
++        await at(0);
++        await at(1);
++        await at(0.2);
++        open.value = false;
++        await at(0.2);
++        expect(past()).toBe(true);
++        expect(dim()).toBeCloseTo(LAW(0.2), 6);
++        await at(0.1);
++        expect(dim()).toBeCloseTo(LAW(0.1) / 2, 6);
++        await at(0);
++        expect(dim()).toBe(0);
++    });
++
++    it("fades out from the lowest rung on a close from rest", async () => {
++        const { open, at, dim, past } = await mountDetented();
++        open.value = true;
++        await at(0);
++        await at(1);
++        open.value = false;
++        await at(0.6);
++        expect(past()).toBe(true);
++        expect(dim()).toBeCloseTo(LAW(0.6), 6);
++        await at(0.2);
++        expect(dim()).toBeCloseTo(LAW(0.2) / 2, 6);
 +    });
 +});
 +
@@ -1726,13 +1183,14 @@
          setup() {
 --- a/tests/components/sheet/sheet-reach.test.ts
 +++ b/tests/components/sheet/sheet-reach.test.ts
-@@ -85,16 +85,21 @@
+@@ -85,16 +85,26 @@
          // of the rung its floor will not shrink to, the rung's box less the scalar while it
          // rises into place, and nothing at a resting rung at or above the floor. As the
          // scalar runs to 0 on a close the plate leaves past the edge instead of unmounting
 -        // half painted.
 +        // half painted. A side plate slides by the width its padding and inner edge will not
-+        // narrow past, so at 0 none of it is left at its edge either.
++        // narrow past, so at 0 none of it is left at its edge either, on the way in and the
++        // way out only: brought down while it stays open, it keeps that width on screen.
          const css = read("src/components/sheet/styles.css");
          const detentRules = rules(css, /\[data-detents\]/).join("\n");
          expect(detentRules).not.toMatch(/\btransform\s*:/);
@@ -1748,389 +1206,13 @@
 +        expect(detentRules).toMatch(
 +            /--_sheet-past-edge:\s*max\(\s*0px,\s*100%\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvw\s*\)/,
 +        );
++        const gated = rules(css, /\[data-detents\]\[data-past-edge\]/).filter((body) =>
++            body.includes("var(--_sheet-past-edge)"),
++        );
++        expect(gated).toHaveLength(2);
      });
  
      it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
---- a/tests/components/sheet/sheet-travel.test.ts
-+++ b/tests/components/sheet/sheet-travel.test.ts
-@@ -0,0 +1,377 @@
-+// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
-+// the box holds the size it rests at and slides whole from past its edge and back, by an
-+// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
-+// close no longer shrinks the box before it slides, it goes on the frame after the one
-+// that shows it wholly past the edge, and a reopen during the close turns from where the
-+// box stands, on the next frame. A release toward the edge asks the host to close, and the
-+// sheet closes only when the host does.
-+//
-+// happy-dom has no Web Animations, so `animate` is recorded here: every call keeps its
-+// keyframes and timing, and a test finishes it or moves its clock.
-+
-+import { mount } from "@vue/test-utils";
-+import { defineComponent, effectScope, nextTick, ref } from "vue";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import { Dialog, DialogTitle } from "@glass/components/dialog";
-+import { SheetContent } from "@glass/components/sheet";
-+import { useSheetDetents } from "@glass/components/sheet/detents/use";
-+import { playTravel } from "@glass/components/sheet/detents/travel";
-+
-+type Played = {
-+    el: Element;
-+    frames: Keyframe[];
-+    timing: KeyframeAnimationOptions;
-+    finish: () => void;
-+    cancelled: boolean;
-+    currentTime: number;
-+    paused: boolean;
-+    startTime: number | null;
-+};
-+
-+let played: Played[] = [];
-+const VIEW_H = 800;
-+const REST_TOP = 380; // the box at rest: its top 380 px down, so its travel is 420 px
-+
-+beforeEach(() => {
-+    played = [];
-+    (HTMLElement.prototype as unknown as { animate: unknown }).animate = function (
-+        this: Element,
-+        frames: Keyframe[],
-+        timing: KeyframeAnimationOptions,
-+    ) {
-+        let resolve!: () => void;
-+        const finished = new Promise<void>((r) => (resolve = r));
-+        const rec: Played = {
-+            el: this,
-+            frames,
-+            timing,
-+            finish: () => {
-+                rec.currentTime = Number(timing.duration);
-+                resolve();
-+            },
-+            cancelled: false,
-+            currentTime: 0,
-+            paused: false,
-+            startTime: null,
-+        };
-+        played.push(rec);
-+        return {
-+            finished,
-+            get currentTime() {
-+                return rec.currentTime;
-+            },
-+            set startTime(at: number) {
-+                rec.startTime = at;
-+            },
-+            cancel: () => (rec.cancelled = true),
-+            pause: () => (rec.paused = true),
-+            play: () => (rec.paused = false),
-+        } as unknown as Animation;
-+    };
-+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(VIEW_H);
-+});
-+
-+afterEach(() => {
-+    delete (HTMLElement.prototype as unknown as { animate?: unknown }).animate;
-+    vi.restoreAllMocks();
-+});
-+
-+const plate = () => document.querySelector<HTMLElement>("[data-sheet-test]");
-+const slides = () => played.filter((p) => p.el === plate() && "transform" in p.frames[0]!);
-+const scrims = () => played.filter((p) => "opacity" in p.frames[0]!);
-+const px = (frame: Keyframe) => Number(/translateY\((-?[\d.]+)px\)/.exec(String(frame.transform))![1]);
-+const flush = async () => {
-+    await nextTick();
-+    await nextTick();
-+    await new Promise((r) => setTimeout(r, 0));
-+};
-+
-+async function mountSheet() {
-+    const open = ref(false);
-+    const Harness = defineComponent({
-+        components: { Dialog, SheetContent, DialogTitle },
-+        setup: () => ({ open }),
-+        template: `
-+            <Dialog v-model:open="open">
-+                <SheetContent side="bottom" :detents="[0.5, 1]" :detent="1" data-sheet-test>
-+                    <DialogTitle>Slide</DialogTitle>
-+                </SheetContent>
-+            </Dialog>
-+        `,
-+    });
-+    const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
-+    const rest = () => {
-+        const el = plate();
-+        if (el)
-+            el.getBoundingClientRect = () =>
-+                ({ top: REST_TOP, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - REST_TOP }) as DOMRect;
-+    };
-+    return { open, wrapper, rest };
-+}
-+
-+describe("the detented sheet slides whole on the compositor", () => {
-+    it("opens from wholly past its edge to rest at the size it rests at", async () => {
-+        const { open, wrapper, rest } = await mountSheet();
-+        open.value = true;
-+        await nextTick();
-+        rest();
-+        await flush();
-+        const [slide] = slides();
-+        expect(slide).toBeDefined();
-+        expect(px(slide!.frames[0]!)).toBe(VIEW_H - REST_TOP);
-+        expect(px(slide!.frames[slide!.frames.length - 1]!)).toBe(0);
-+        // It ends where the spring first reaches rest, not after it rings there.
-+        expect(px(slide!.frames[slide!.frames.length - 2]!)).toBeGreaterThan(0);
-+        expect(slide!.timing.fill).toBe("backwards");
-+        // The box takes its resting size on its first frame and keeps it through the slide.
-+        expect(plate()!.style.getPropertyValue("--_detent-size")).toBe("1");
-+        expect(plate()!.style.getPropertyValue("--detent-t")).toBe("1");
-+        // The scrim fades in on the same clock, from nothing.
-+        const [dim] = scrims();
-+        expect(Number(dim!.frames[0]!.opacity)).toBe(0);
-+        expect(dim!.timing.duration).toBe(slide!.timing.duration);
-+        slide!.finish();
-+        await flush();
-+        expect(slide!.cancelled).toBe(true);
-+        expect(plate()!.style.getPropertyValue("--detent-t")).toBe("1");
-+        wrapper.unmount();
-+    });
-+
-+    it("closes at the size it stands at, wholly past the edge on its last frame, then goes", async () => {
-+        const { open, wrapper, rest } = await mountSheet();
-+        open.value = true;
-+        await nextTick();
-+        rest();
-+        await flush();
-+        slides()[0]!.finish();
-+        await flush();
-+        open.value = false;
-+        await flush();
-+        const close = slides()[1]!;
-+        expect(px(close.frames[0]!)).toBe(0);
-+        expect(px(close.frames[close.frames.length - 1]!)).toBe(VIEW_H - REST_TOP);
-+        // The box goes once it is past the edge, not after the spring rings there.
-+        expect(px(close.frames[close.frames.length - 2]!)).toBeLessThan(VIEW_H - REST_TOP);
-+        expect(close.timing.fill).toBe("both");
-+        // The close does not shrink the box before it slides.
-+        expect(plate()!.style.getPropertyValue("--_detent-size")).toBe("1");
-+        const last = scrims().at(-1)!;
-+        expect(Number(last.frames[last.frames.length - 1]!.opacity)).toBe(0);
-+        close.finish();
-+        await nextTick();
-+        // The end is painted first: the box is still there on the frame that shows it gone.
-+        expect(plate()).not.toBeNull();
-+        await new Promise((r) => setTimeout(r, 40));
-+        await flush();
-+        expect(plate()).toBeNull();
-+        wrapper.unmount();
-+    });
-+
-+    it("aims an open at a rung written while it slides in, from where the box stands", async () => {
-+        const open = ref(false);
-+        const detent = ref<number | null>(0.5);
-+        const Harness = defineComponent({
-+            components: { Dialog, SheetContent, DialogTitle },
-+            setup: () => ({ open, detent }),
-+            template: `
-+                <Dialog v-model:open="open">
-+                    <SheetContent side="bottom" :detents="[0.5, 1]" v-model:detent="detent" data-sheet-test>
-+                        <DialogTitle>Fit</DialogTitle>
-+                    </SheetContent>
-+                </Dialog>
-+            `,
-+        });
-+        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
-+        open.value = true;
-+        await nextTick();
-+        // The box rests at the foot, as tall as the size it holds.
-+        const el = plate()!;
-+        el.getBoundingClientRect = () => {
-+            const size = Number(el.style.getPropertyValue("--_detent-size") || 0);
-+            const top = VIEW_H * (1 - size);
-+            return { top, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - top } as DOMRect;
-+        };
-+        await flush();
-+        const first = slides()[0]!;
-+        expect(px(first.frames[0]!)).toBe(VIEW_H * 0.5);
-+        const step = Math.floor((first.frames.length - 1) / 3);
-+        first.currentTime = step * (1000 / 120);
-+        const shown = VIEW_H * 0.5 - px(first.frames[step]!);
-+        detent.value = 1;
-+        await flush();
-+        const aimed = slides()[1]!;
-+        expect(first.cancelled).toBe(true);
-+        expect(el.style.getPropertyValue("--_detent-size")).toBe("1");
-+        // The part on screen holds; the box took its new size past the edge.
-+        expect(Math.abs(VIEW_H - px(aimed.frames[0]!) - shown)).toBeLessThan(0.5);
-+        expect(px(aimed.frames[aimed.frames.length - 1]!)).toBe(0);
-+        aimed.finish();
-+        await flush();
-+        wrapper.unmount();
-+    });
-+
-+    it("leaves a sheet without detents to its own slide", async () => {
-+        const open = ref(false);
-+        const Harness = defineComponent({
-+            components: { Dialog, SheetContent, DialogTitle },
-+            setup: () => ({ open }),
-+            template: `
-+                <Dialog v-model:open="open">
-+                    <SheetContent side="right" data-sheet-test><DialogTitle>Plain</DialogTitle></SheetContent>
-+                </Dialog>
-+            `,
-+        });
-+        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
-+        open.value = true;
-+        await flush();
-+        open.value = false;
-+        await flush();
-+        expect(played).toHaveLength(0);
-+        wrapper.unmount();
-+    });
-+
-+    it("turns a reopen during the close from where the box stands", async () => {
-+        const { open, wrapper, rest } = await mountSheet();
-+        open.value = true;
-+        await nextTick();
-+        rest();
-+        await flush();
-+        slides()[0]!.finish();
-+        await flush();
-+        open.value = false;
-+        await flush();
-+        const close = slides()[1]!;
-+        // A quarter of the way out, on a sample of the path.
-+        const step = Math.floor((close.frames.length - 1) / 4);
-+        close.currentTime = step * (1000 / 120);
-+        const standing = px(close.frames[step]!);
-+        open.value = true;
-+        await flush();
-+        const back = slides()[2]!;
-+        expect(close.cancelled).toBe(true);
-+        expect(standing).toBeGreaterThan(0);
-+        expect(Math.abs(px(back.frames[0]!) - standing)).toBeLessThan(0.5);
-+        expect(px(back.frames[back.frames.length - 1]!)).toBe(0);
-+        back.finish();
-+        await flush();
-+        wrapper.unmount();
-+    });
-+
-+    it("starts a leg from a box on screen at once, and holds only one from past the edge", () => {
-+        Object.defineProperty(document, "timeline", { configurable: true, value: { currentTime: 1234 } });
-+        try {
-+            const box = document.createElement("div");
-+            box.getBoundingClientRect = () =>
-+                ({ top: REST_TOP, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - REST_TOP }) as DOMRect;
-+            const halo = document.createElement("div");
-+            const leg = { side: "bottom" as const, velocity: 0, response: 0.42, dampingFraction: 0.9, scrim: () => 0 };
-+            const parts = { plate: box, halo, scrim: null };
-+            // An open from wholly past the edge: its first sample waits for the next frame.
-+            playTravel(parts, { ...leg, from: 0, to: 1 }, () => {}).stop();
-+            expect(played.slice(-2).map((p) => [p.paused, p.startTime])).toEqual([
-+                [true, null],
-+                [true, null],
-+            ]);
-+            // A turn, a re-aim and a close start from a painted box: their clocks start now.
-+            for (const [from, to] of [[0.4, 0], [0.4, 1], [1, 0]] as const) {
-+                playTravel(parts, { ...leg, from, to }, () => {}).stop();
-+                expect(played.slice(-2).map((p) => [p.paused, p.startTime])).toEqual([
-+                    [false, 1234],
-+                    [false, 1234],
-+                ]);
-+            }
-+        } finally {
-+            delete (document as unknown as { timeline?: unknown }).timeline;
-+        }
-+    });
-+});
-+
-+describe("a release toward the edge closes only when the host does", () => {
-+    /** The engine on a plate at the foot, rung 0.5 of an 800 px view, dragged by its
-+     *  header from rest to the edge and let go. */
-+    function dragged(answer: (open: { value: boolean }) => void) {
-+        const open = ref(true);
-+        const detent = ref<number | null>(0.5);
-+        const box = document.createElement("div");
-+        const head = document.createElement("div");
-+        head.dataset.slot = "dialog-header";
-+        box.append(head);
-+        document.body.append(box);
-+        box.getBoundingClientRect = () =>
-+            ({ top: VIEW_H / 2, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H / 2 }) as DOMRect;
-+        const asks = vi.fn(() => answer(open));
-+        const scope = effectScope();
-+        const api = scope.run(() =>
-+            useSheetDetents({
-+                open,
-+                side: () => "bottom",
-+                ladder: () => [0.5, 1],
-+                detent,
-+                requestClose: asks,
-+                parts: () => ({ plate: box, halo: null, scrim: null }),
-+            }),
-+        )!;
-+        box.addEventListener("pointerdown", (e) => api.onPointerdown(e as PointerEvent));
-+        const at = (type: string, y: number, on: Element) =>
-+            on.dispatchEvent(new PointerEvent(type, { pointerId: 1, button: 0, clientY: y, bubbles: true }));
-+        const beat = () => new Promise((r) => setTimeout(r, 16));
-+        return {
-+            api,
-+            asks,
-+            // The open lands, then the header is dragged from 10 px below its top to 2 px
-+            // above the foot.
-+            release: async () => {
-+                played.at(-1)!.finish();
-+                await flush();
-+                at("pointerdown", VIEW_H / 2 + 10, head);
-+                await beat();
-+                at("pointermove", VIEW_H / 2 + 200, box);
-+                await beat();
-+                at("pointermove", VIEW_H - 2, box);
-+                at("pointerup", VIEW_H - 2, box);
-+            },
-+            done: () => {
-+                scope.stop();
-+                box.remove();
-+            },
-+        };
-+    }
-+    const closes = () => played.filter((p) => p.timing.fill === "both");
-+
-+    it("settles back to its rung where the host keeps the sheet open", async () => {
-+        const { api, asks, release, done } = dragged(() => {});
-+        await flush();
-+        expect(api.present.value).toBe(true);
-+        await release();
-+        await flush();
-+        expect(asks).toHaveBeenCalledTimes(1);
-+        // No close runs, and the sheet stays mounted on its way back to its rung.
-+        expect(closes()).toHaveLength(0);
-+        expect(api.present.value).toBe(true);
-+        await new Promise((r) => setTimeout(r, 1200));
-+        expect(api.t.value).toBeCloseTo(0.5, 2);
-+        expect(api.present.value).toBe(true);
-+        done();
-+    });
-+
-+    it("leaves from where the finger let go when the host closes in its answer", async () => {
-+        const { api, asks, release, done } = dragged((open) => (open.value = false));
-+        await flush();
-+        await release();
-+        await flush();
-+        expect(asks).toHaveBeenCalledTimes(1);
-+        const [close] = closes();
-+        expect(close).toBeDefined();
-+        // The close slides the box at the size the finger left it (pressed 10 px below its
-+        // top and let go 2 px above the foot: 12 px of 800), from where it stands, moving
-+        // toward the edge as the finger was.
-+        expect(api.size.value).toBeCloseTo(12 / VIEW_H, 4);
-+        expect(px(close!.frames[0]!)).toBe(0);
-+        expect(px(close!.frames[1]!)).toBeGreaterThan(0);
-+        close!.finish();
-+        await new Promise((r) => setTimeout(r, 40));
-+        await flush();
-+        expect(api.present.value).toBe(false);
-+        done();
-+    });
-+});
 --- a/tests/composables/motion/exit-clock.test.ts
 +++ b/tests/composables/motion/exit-clock.test.ts
 @@ -0,0 +1,67 @@
@@ -2201,13 +1283,3 @@
 +        expect(done).toBe(0);
 +    });
 +});
---- a/tests/setup.ts
-+++ b/tests/setup.ts
-@@ -141,6 +141,7 @@
- HTMLElement.prototype.scrollIntoView = vi.fn();
- HTMLElement.prototype.animate = vi.fn(() => ({
-     cancel: vi.fn(),
-+    pause: vi.fn(),
-     play: vi.fn(),
-     finished: Promise.resolve(),
- })) as unknown as typeof HTMLElement.prototype.animate;

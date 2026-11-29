@@ -385,6 +385,21 @@ index 22b1c54..93af44b 100644
          }
  
          /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 6e1401c..628c070 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -171,7 +171,9 @@
+             --turn-lift: 0deg;
+             --turn-perspective: none;
+             --turn-travel: 88cqi;
+-            --turn-dur: var(--spring-panel-duration);
++            /* The world curve on a shorter clock than its own: 0.45 s, the `panel` row's
++               seen settle, scaled by `--motion-tempo`, not the panel curve's horizon. */
++            --turn-dur: calc(var(--duration-slow) * var(--motion-tempo));
+             --turn-fade: var(--duration-fast);
+             --turn-dip-scale: 1;
+             --turn-gutter-width: 9cqi;
 diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
 index 25d12dd..c22f764 100644
 --- a/src/components/dialog/styles.css
@@ -399,7 +414,7 @@ index 25d12dd..c22f764 100644
  
          /* The close button's plate keeps its size, where a scale would land at once, so its
 diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
-index 858f484..03aeac7 100644
+index 858f484..9de406e 100644
 --- a/src/components/dock/GlassDock.vue
 +++ b/src/components/dock/GlassDock.vue
 @@ -18,7 +18,17 @@
@@ -429,7 +444,7 @@ index 858f484..03aeac7 100644
  import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
  import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
  import { DockFace, provideDockContext } from "./composables/dockContext";
-@@ -106,6 +117,157 @@ const fullEl = useTemplateRef<HTMLElement>("fullEl");
+@@ -106,6 +117,163 @@ const fullEl = useTemplateRef<HTMLElement>("fullEl");
  const summaryEl = useTemplateRef<HTMLElement>("summaryEl");
  const statusEl = useTemplateRef<HTMLElement>("statusEl");
  
@@ -540,6 +555,12 @@ index 858f484..03aeac7 100644
 +        (name, i) => (name === "opacity" || name === "all") && durations[i % durations.length] > 0,
 +    );
 +}
++/** An animation of the element's own that will end: its entrance, left to run. An endless
++ *  one (a status dot's pulse) is no entrance, so the element still fades in. */
++function entersByAnimation(run: Animation): boolean {
++    const end = run.effect?.getComputedTiming().endTime;
++    return run.playState !== "finished" && typeof end === "number" && Number.isFinite(end);
++}
 +function fadeIn(els: Element[]): void {
 +    const summary = summaryEl.value;
 +    if (!summary || els.length === 0) return;
@@ -556,7 +577,7 @@ index 858f484..03aeac7 100644
 +            for (const child of el.children) fade(child);
 +            return;
 +        }
-+        if (el.getAnimations?.().some((run) => run.playState !== "finished")) return;
++        if (el.getAnimations?.().some(entersByAnimation)) return;
 +        // The pane's opacity is the morph's while one runs, so only its animations count.
 +        if (el !== summary && entersByTransition(style)) return;
 +        // One keyframe at 0: the end is the element's own opacity, read live.
@@ -587,7 +608,7 @@ index 858f484..03aeac7 100644
  /* THE RUN. The full face IS the run — the box whose children are the seats, the box
     the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
     roving tabindex and the announcement all read the SAME seat list, so they live in
-@@ -242,7 +404,13 @@ const {
+@@ -242,7 +410,13 @@ const {
      onMorphActiveChange: (active) => {
          isTransitioning.value = active;
      },
@@ -602,7 +623,7 @@ index 858f484..03aeac7 100644
  });
  
  /* THE PERSISTENT FACE. With no `#collapsed` slot authored and a seat in `#persistent`
-@@ -431,6 +599,7 @@ defineExpose({
+@@ -431,6 +605,7 @@ defineExpose({
          :data-backdrop-mode="props.backdropMode"
          :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
          :data-held="graspHeld || undefined"
@@ -610,7 +631,7 @@ index 858f484..03aeac7 100644
          @mouseenter="onMouseEnter"
          @mouseleave="onMouseLeave($event)"
          @focusin="onFocusIn"
-@@ -557,6 +726,7 @@ defineExpose({
+@@ -557,6 +732,7 @@ defineExpose({
                      'is-press-keepalive': pressKeepaliveLayer === 'full',
                  }]"
                  :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'full') || undefined"
@@ -618,7 +639,7 @@ index 858f484..03aeac7 100644
                  tabindex="-1"
                  @keydown="onFullKeydown"
              >
-@@ -580,7 +750,7 @@ defineExpose({
+@@ -580,7 +756,7 @@ defineExpose({
                  @keydown="onSummaryKeydown"
                  @click="onClickCollapsed"
              >
@@ -877,16 +898,17 @@ index f3f1e26..d480d8d 100644
  
      // A vertical dock and a horizontal one take different arrow pairs and different
 diff --git a/src/components/dock/composables/useDockSpring.ts b/src/components/dock/composables/useDockSpring.ts
-index 5f0b447..22eb173 100644
+index 5f0b447..5aa75ee 100644
 --- a/src/components/dock/composables/useDockSpring.ts
 +++ b/src/components/dock/composables/useDockSpring.ts
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  import { SpringProgress } from "@mkbabb/keyframes.js";
-+import { frameStep } from "../../../composables/motion/core/framePace";
  import { motionTempo } from "../../../composables/motion/core/motionTempo";
++import { frameStep } from "../../../composables/motion/spring/exitClock";
  
  /**
-@@ -9,15 +10,42 @@ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+  * the ONE `SpringProgress` owner for the dock band.
+@@ -9,15 +10,40 @@ import { motionTempo } from "../../../composables/motion/core/motionTempo";
   * supplies the `(response, ζ)` pair and per-frame writer; construction, velocity-
   * continuous re-base, and teardown live here — the sole `new SpringProgress` site.
   *
@@ -901,15 +923,13 @@ index 5f0b447..22eb173 100644
   * blur/sliver). `DOCK_SPRING` stays byte-fenced in `../constants`; the caller
   * passes its `.response`/`.dampingFraction` through.
 + *
-+ * THE CLOCK RUNS AT THE PAGE'S OWN FRAME. The spring is ticked here, on each animation
-+ * frame, by the time since the frame before it, capped at the page's own frame: the
-+ * second longest of the last six frame intervals, held to twice the shortest of them, and
-+ * never less than a 60 Hz frame (`motion/core/framePace.ts`, which the exit clock reads
-+ * too). A lone long frame (the morph's arm restyles the dock in the
-+ * task before its first frame, and a loaded page stretches that task) then delays the
-+ * motion by what it overran, rather than covering that stretch of the spring in one step,
-+ * and a page that paints steadily at 30 or 45 Hz runs the motion at its own speed once two
-+ * of its frames are seen. A reversal's new episode carries the live one's state as of the
++ * THE CLOCK IS CAPPED AT ONE 30 HZ FRAME. The spring is ticked here, on each animation
++ * frame, by the time since the frame before it, held to one 30 Hz frame (`frameStep`,
++ * which the exit clock steps by too). A page painting at 30 Hz or faster runs the motion
++ * on the wall clock. A lone long frame (the morph's arm restyles the dock in the task
++ * before its first frame, and a loaded page stretches that task) covers at most 33 ms of
++ * the spring and delays the rest by what it overran, rather than covering that stretch in
++ * one step. A reversal's new episode carries the live one's state as of the
 + * moment that state holds (its last frame, or its set-out if it has painted none), and its
 + * clock runs on from that moment. The handle keeps one frame request: a reversal made
 + * before the live episode's frame has run (from a page's own frame callback) hands that
@@ -933,17 +953,15 @@ index 5f0b447..22eb173 100644
  export interface DockSpringConfig {
      /**
       * iOS `response` — pass `DOCK_SPRING.response` (the byte-fenced dock clock,
-@@ -74,16 +102,39 @@ export interface DockSpring {
+@@ -74,16 +100,37 @@ export interface DockSpring {
  export function useDockSpring(config: DockSpringConfig): DockSpring {
      // The single live morph driver for this handle. `null` when parked.
      let spring: SpringProgress | null = null;
 +    // The handle's one frame request, and the live episode's step it runs.
 +    let frame = 0;
 +    let step: ((now: number) => void) | null = null;
-+    // The live episode's clock: the moment its value and velocity hold, and whether that
-+    // moment is a frame's (then the time from it to the next frame is the page's interval).
++    // The live episode's clock: the moment its value and velocity hold.
 +    let last = 0;
-+    let sinceFrame = false;
  
      const isLive = (): boolean => spring !== null && !spring.settled;
  
@@ -974,22 +992,19 @@ index 5f0b447..22eb173 100644
      function playTo(from: number, to: number, options: DockSpringPlayOptions): void {
          // The interruptible re-base — a re-toggle mid-flight seeds the fresh
          // spring with the prior spring's live velocity so the trajectory stays
-@@ -91,7 +142,13 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
+@@ -91,7 +138,10 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
          const inheritedVelocity = isLive()
              ? spring!.velocity * (options.inheritVelocityScale ?? 1)
              : 0;
 -        dispose();
 +        // A re-based episode carries the live one's state, so its clock runs on from the
 +        // moment that state holds; a fresh one sets out now.
-+        if (!isLive()) {
-+            last = performance.now();
-+            sinceFrame = false;
-+        }
++        if (!isLive()) last = performance.now();
 +        stop();
          const active = new SpringProgress({
              // co-scale the DOCK response by the global `--motion-tempo`
              // axis so the JS morph shares one clock with the CSS `--spring-dock-
-@@ -105,15 +162,39 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
+@@ -105,15 +155,37 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
          spring = active;
          active.reset(from, inheritedVelocity);
          active.target = to;
@@ -1028,10 +1043,8 @@ index 5f0b447..22eb173 100644
 +        // precedes that (one begun while the arming task still ran) paints the start.
 +        step = (now: number) => {
 +            if (spring !== active) return;
-+            const at = Math.max(now, last);
-+            active.tickDt(frameStep(at, last, sinceFrame));
-+            sinceFrame = now >= last;
-+            last = at;
++            active.tickDt(frameStep(now, last));
++            last = Math.max(now, last);
 +            if (emit()) requestFrame();
 +        };
 +        requestFrame();
@@ -1080,7 +1093,7 @@ index dd171aa..0ae57f8 100644
          collapse();
      }
 diff --git a/src/components/dock/styles/crossfade.css b/src/components/dock/styles/crossfade.css
-index 60f6979..33587ed 100644
+index 60f6979..fc98958 100644
 --- a/src/components/dock/styles/crossfade.css
 +++ b/src/components/dock/styles/crossfade.css
 @@ -10,7 +10,7 @@
@@ -1088,7 +1101,7 @@ index 60f6979..33587ed 100644
   * so writing it per-FACE is local to that face — each face reads its OWN `--dock-t` for
   * its opacity, and the plate's own `--dock-t` (the collapse clip) never collides. The
 - * G12 content clip rides the SEPARATE inheriting `--dock-morph-t` collapse scalar.
-+ * G12 content clip rides the dock's directional `--dock-expand-t`.
++ * content clip rides the dock's directional `--dock-expand-t`.
   */
  @layer components {
      /* The crossfade slot: a relative grid whose cells (faces) stack at 1/1. The
@@ -1964,82 +1977,6 @@ index 756e97f..3b6256d 100644
              proxy.deactivate();
          }
      }
-diff --git a/src/composables/motion/core/framePace.ts b/src/composables/motion/core/framePace.ts
-new file mode 100644
-index 0000000..7a1670f
---- /dev/null
-+++ b/src/composables/motion/core/framePace.ts
-@@ -0,0 +1,70 @@
-+// THE PAGE'S OWN FRAME, for the clocks glass ticks itself (the dock's springs, the exit
-+// clock).
-+//
-+// A clock that advances by the whole time between two frames covers a long frame in one
-+// step, so its motion skips that stretch. One capped at a 60 Hz frame runs slower than the
-+// wall clock for the whole motion on a page that paints steadily at 30 or 45 Hz. Here each
-+// frame advances a clock by at most the page's own frame: the second longest of the last
-+// six frame intervals, held to twice the shortest of them, and never less than a 60 Hz
-+// frame. One long or dropped frame among them is not the page's frame, so a lone long
-+// frame is held to the page's frame and delays the motion by what it overran. A page that
-+// paints steadily slower keeps the wall clock, and so does one whose frames alternate
-+// between two lengths, as a 45 Hz page's do on a 60 or 120 Hz screen (17 and 25 ms, or 17
-+// and 33).
-+// The intervals are the page's, not one motion's: every clock that reads them sees the same
-+// frames, so a motion that starts while another runs, or just after one, starts at the
-+// page's rate. They are noted only while these clocks run, so a quarter second with no
-+// frame noted leaves them saying nothing of the page as it paints now (a slow stretch may
-+// have ended), and they are dropped. Until two intervals are noted again, a frame advances
-+// a clock by at most a 60 Hz frame, so a page that still paints slowly waits two frames for
-+// its own pace.
-+
-+import { FRAME_MS } from "./constants";
-+
-+/** How long the noted intervals stay the page's with no frame noted, in ms. */
-+const STALE_MS = 250;
-+/** How many of the page's last intervals are read. */
-+const WINDOW = 6;
-+
-+// The page's last intervals, oldest first, since they were last dropped.
-+const recent: number[] = [];
-+let notedAt = Number.NaN;
-+let capAt = Number.NaN;
-+let cap = FRAME_MS;
-+
-+/** The most the frame at `now` may advance a clock by, in ms, read from the intervals
-+ *  before that frame. Several clocks tick in one frame; they read one cap. */
-+function frameCap(now: number): number {
-+    if (now !== capAt) {
-+        capAt = now;
-+        if (!(now - notedAt <= STALE_MS)) recent.length = 0;
-+        const longest = [...recent].sort((a, b) => b - a);
-+        cap =
-+            longest.length < 2
-+                ? FRAME_MS
-+                : Math.max(FRAME_MS, Math.min(longest[1]!, 2 * longest.at(-1)!));
-+    }
-+    return cap;
-+}
-+
-+/** Notes `interval`, the time between the frame at `now` and the one before it. Several
-+ *  clocks tick in one frame; the frame is noted once, after its cap is read. A gap longer
-+ *  than the intervals are kept across is not a frame of the page's. */
-+function noteFrame(now: number, interval: number): void {
-+    if (now === notedAt || !(interval > 0)) return;
-+    frameCap(now);
-+    notedAt = now;
-+    if (interval > STALE_MS) return;
-+    recent.push(interval);
-+    if (recent.length > WINDOW) recent.shift();
-+}
-+
-+/** How far the frame at `now` advances a clock whose last time is `last`: the time between
-+ *  them, capped. `sinceFrame` says `last` was the clock's previous frame (not the moment it
-+ *  set out), so that time is a frame interval of the page, and it is noted. */
-+export function frameStep(now: number, last: number, sinceFrame: boolean): number {
-+    const elapsed = Math.max(0, now - last);
-+    const most = frameCap(now);
-+    if (sinceFrame) noteFrame(now, elapsed);
-+    return Math.min(elapsed, most);
-+}
 diff --git a/src/composables/motion/reveal/entranceRegister.ts b/src/composables/motion/reveal/entranceRegister.ts
 index b12d7ea..f0eea7d 100644
 --- a/src/composables/motion/reveal/entranceRegister.ts
@@ -2063,40 +2000,46 @@ index b12d7ea..f0eea7d 100644
  function settleMs(name: SpringPresetName): number {
      const { response, dampingFraction: z, settleBand } = springPreset(name);
 diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
-index 8597cbe..2b86aac 100644
+index 8597cbe..f69a567 100644
 --- a/src/composables/motion/spring/exitClock.ts
 +++ b/src/composables/motion/spring/exitClock.ts
-@@ -4,6 +4,7 @@
- // the entrance's fade as well as the exit. The spring mount kernel and the sheet's detent
- // engine both run on it.
+@@ -6,6 +6,18 @@
  
-+import { frameStep } from "../core/framePace";
  import type { SpringPresetName } from "./springPresets";
  
++/** The most one frame advances a clock glass ticks itself: one 30 Hz frame, in ms. */
++const FRAME_CAP_MS = 1000 / 30;
++
++/** How far the frame at `now` advances a clock whose last time is `last`: the time between
++ *  them, held to one 30 Hz frame. It keeps nothing from frame to frame. A page painting at
++ *  30 Hz or faster runs a motion on the wall clock, a lone long frame covers at most 33 ms
++ *  of it and delays the rest by what it overran, and a page painting slower stretches the
++ *  motion by its frame over 33 ms. The dock's springs and the exit clock step by it. */
++export function frameStep(now: number, last: number): number {
++    return Math.min(Math.max(0, now - last), FRAME_CAP_MS);
++}
++
  export interface ExitClock {
-@@ -65,11 +66,22 @@ export function runExitClock(
+     /** The run's length in ms. */
+     ms: number;
+@@ -65,11 +77,17 @@ export function runExitClock(
      done: () => void,
  ): () => void {
      let id = 0;
 -    let last: number | null = null;
-+    // Each frame advances the run by at most the page's own frame (`motion/core/framePace.ts`),
-+    // which is a 60 Hz frame unless the page paints steadily slower. The first frame covers
-+    // the time since the call, held to that, so on a page whose pace the clocks know a run
-+    // ends within its length and one frame of the call; after a rest, the page's pace is
-+    // read again from the run's own frames.
++    // Each frame advances the run by its interval and the first by the time since the call,
++    // each held to one 30 Hz frame (`frameStep`), so at 30 Hz or faster a run ends within
++    // its length and one frame of the call.
 +    // [2026-11-28 · 11.1.2] ~~`Math.min(now - last, 1000 / 60)`, from a first frame of 0~~:
 +    // on a page painting every 80 ms a Dialog's 0.18 s exit left the page about 870 ms
 +    // after its close.
 +    let last = performance.now();
-+    let sinceFrame = false;
      let elapsed = 0;
      const step = (now: number) => {
 -        if (last !== null) elapsed += Math.min(now - last, 1000 / 60);
 -        last = now;
-+        const at = Math.max(now, last);
-+        elapsed += frameStep(at, last, sinceFrame);
-+        sinceFrame = now >= last;
-+        last = at;
++        elapsed += frameStep(now, last);
++        last = Math.max(now, last);
          const k = Math.min(1, elapsed / clock.ms);
          frame(clock.ease(k));
          if (k < 1) {
@@ -2220,7 +2163,7 @@ index 8dde8cf..ec4d2e2 100644
  
  /** Project one spring through the exact horizon and density used by CSS tokens. */
 diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
-index 3ddecf8..c8a63e4 100644
+index 3ddecf8..a99fdc5 100644
 --- a/src/composables/motion/spring/useSpringMount.ts
 +++ b/src/composables/motion/spring/useSpringMount.ts
 @@ -27,6 +27,11 @@
@@ -2228,10 +2171,10 @@ index 3ddecf8..c8a63e4 100644
  // to the spring, which turns from where the surface is. Where the stylesheet resolves no
  // exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
 +//
-+// THE EXIT RUNS AT THE PAGE'S OWN FRAME: the exit clock advances each frame by at most the
-+// page's frame (`motion/core/framePace.ts`). The entrance's spring runs on keyframes.js's
-+// own loop, which that cap does not reach, so the entrance neither reads the page's frame
-+// nor notes its own frames into it.
++// THE EXIT CLOCK IS CAPPED AT ONE 30 HZ FRAME: it advances each frame by the frame's
++// interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
++// reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
++// entrance's spring runs on keyframes.js's own loop, which that cap does not reach.
  
  import {
      computed,
@@ -3100,19 +3043,16 @@ index 6e51593..d4f4708 100644
      it("reads the expanded endpoint with the expanded posture's chrome while collapsed", () => {
 diff --git a/tests/components/custom/dock/useDockSpring.frame-cap.test.ts b/tests/components/custom/dock/useDockSpring.frame-cap.test.ts
 new file mode 100644
-index 0000000..2fe5514
+index 0000000..cb76c6a
 --- /dev/null
 +++ b/tests/components/custom/dock/useDockSpring.frame-cap.test.ts
-@@ -0,0 +1,330 @@
-+// The dock's spring and the exit clock advance each frame by at most the page's own frame:
-+// the second longest of the last six frame intervals, held to twice the shortest of them,
-+// and never less than a 60 Hz frame, with a 60 Hz frame until two intervals are seen. The
-+// intervals are dropped after a quarter second with none noted. So a lone long frame slows
-+// a motion rather than skipping a stretch of it, a dropped frame before it does not raise
-+// what it may cover, a slow stretch that has ended hands nothing on, a page that paints
-+// steadily at 30 Hz, or alternates 17 and 25 ms frames, runs the motion at its own speed,
-+// and a reversal's clock runs on from the last frame the reversed spring painted, in the
-+// frame it was asked for.
+@@ -0,0 +1,243 @@
++// The dock's spring and the exit clock advance each frame by its interval, held to one 30 Hz
++// frame (`frameStep`), and keep nothing from frame to frame. So a page painting at 30 Hz or
++// faster runs a motion on the wall clock, a lone long frame covers at most 33 ms of it and
++// delays the rest by what it overran, a page painting slower stretches the motion by its
++// frame over 33 ms, and a reversal's clock runs on from the last frame the reversed spring
++// painted, in the frame it was asked for.
 +// On keyframes.js's own loop a frame covered the whole time since the last one: under a
 +// 4x CPU throttle the second frame of a close came 24 to 92 ms after the first, and the
 +// leaving face went from 0.91 to 0 in that one frame. Capped at a 60 Hz frame, a dock
@@ -3122,12 +3062,11 @@ index 0000000..2fe5514
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +
 +import { DOCK_SPRING } from "@glass/components/dock/constants";
-+import type { useDockSpring as UseDockSpring } from "@glass/components/dock/composables/useDockSpring";
-+import type { runExitClock as RunExitClock } from "@glass/composables/motion/spring/exitClock";
++import { useDockSpring } from "@glass/components/dock/composables/useDockSpring";
++import { runExitClock } from "@glass/composables/motion/spring/exitClock";
 +
++const CAP = 1000 / 30;
 +let queue: FrameRequestCallback[] = [];
-+let useDockSpring: typeof UseDockSpring;
-+let runExitClock: typeof RunExitClock;
 +
 +/** Run every pending animation-frame callback with the frame's timestamp. */
 +function frameAt(now: number): void {
@@ -3151,7 +3090,7 @@ index 0000000..2fe5514
 +
 +const now = (ms: number) => vi.spyOn(performance, "now").mockReturnValue(ms);
 +
-+beforeEach(async () => {
++beforeEach(() => {
 +    queue = [];
 +    now(1000);
 +    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
@@ -3161,10 +3100,6 @@ index 0000000..2fe5514
 +    vi.stubGlobal("cancelAnimationFrame", () => {
 +        queue = [];
 +    });
-+    // The page's frame intervals are module state: each case starts on a fresh page.
-+    vi.resetModules();
-+    ({ useDockSpring } = await import("@glass/components/dock/composables/useDockSpring"));
-+    ({ runExitClock } = await import("@glass/composables/motion/spring/exitClock"));
 +});
 +
 +afterEach(() => {
@@ -3172,25 +3107,25 @@ index 0000000..2fe5514
 +    vi.restoreAllMocks();
 +});
 +
-+describe("useDockSpring — the clock runs at the page's own frame", () => {
-+    it("covers one 60 Hz frame of the spring in a lone 100 ms frame", () => {
++describe("useDockSpring — each frame advances by its interval, held to one 30 Hz frame", () => {
++    it("covers one 30 Hz frame of the spring in a lone 80 ms frame, and the wall clock after it", () => {
 +        const spring = useDockSpring(DOCK_SPRING);
 +        const values: number[] = [];
 +        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
 +
 +        frameAt(1008);
-+        frameAt(1108);
-+
-+        expect(values.at(-1), "a 100 ms frame covers 1000 / 60 ms of the spring").toBeCloseTo(springAt(8 + 1000 / 60), 6);
 +        expect(values[0], "the first frame covers the time since the spring set out").toBeCloseTo(springAt(8), 6);
++        frameAt(1088);
++        expect(values.at(-1), "an 80 ms frame covers 1000 / 30 ms of the spring").toBeCloseTo(springAt(8 + CAP), 6);
++        frameAt(1096);
++        expect(values.at(-1), "the next 8 ms frame covers 8 ms: nothing is kept").toBeCloseTo(springAt(16 + CAP), 6);
 +        spring.dispose();
 +    });
 +
-+    it("caps the first frame too, and paints the start for a frame begun before it set out", () => {
++    it("holds the first frame to one 30 Hz frame, and paints the start for a frame begun before it set out", () => {
 +        const spring = useDockSpring(DOCK_SPRING);
 +        const values: number[] = [];
 +        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+
 +        frameAt(996);
 +        expect(values[0], "a frame begun before the spring set out").toBe(0);
 +        spring.dispose();
@@ -3199,98 +3134,40 @@ index 0000000..2fe5514
 +        const lateValues: number[] = [];
 +        late.playTo(0, 1, { onFrame: (value) => lateValues.push(value) });
 +        frameAt(1090);
-+        expect(lateValues[0], "a first frame 90 ms late").toBeCloseTo(springAt(1000 / 60), 6);
++        expect(lateValues[0], "a first frame 90 ms late").toBeCloseTo(springAt(CAP), 6);
 +        late.dispose();
 +    });
 +
-+    it("keeps the wall clock on steady 120 Hz frames", () => {
++    it("keeps the wall clock at 120 Hz and at 30 Hz, from its first frame", () => {
++        for (const hz of [120, 30]) {
++            const interval = 1000 / hz;
++            const spring = useDockSpring(DOCK_SPRING);
++            const values: number[] = [];
++            spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++            for (let i = 1; i <= 9; i++) frameAt(1000 + i * interval);
++            expect(values.at(-1), `${hz} Hz`).toBeCloseTo(springAt(9 * interval), 6);
++            spring.dispose();
++        }
++    });
++
++    it("keeps the wall clock at 45 Hz, on a 120 Hz screen (17 and 25 ms in turn) and a 60 Hz one (17 and 33)", () => {
++        for (const intervals of [[50 / 3, 25], [50 / 3, 100 / 3]]) {
++            const spring = useDockSpring(DOCK_SPRING);
++            const values: number[] = [];
++            spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
++            let t = 1000;
++            for (let i = 0; i < 12; i++) frameAt((t += intervals[i % 2]!));
++            expect(values.at(-1)).toBeCloseTo(springAt(t - 1000), 6);
++            spring.dispose();
++        }
++    });
++
++    it("stretches a motion on a page painting every 80 ms by 80 / 33.3", () => {
 +        const spring = useDockSpring(DOCK_SPRING);
 +        const values: number[] = [];
 +        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+
-+        for (let i = 1; i <= 12; i++) frameAt(1000 + i * (1000 / 120));
-+
-+        expect(values.at(-1)).toBeCloseTo(springAt(100), 6);
-+        spring.dispose();
-+    });
-+
-+    it("runs at 30 Hz on a page that paints at 30 Hz, and a lone long frame there still waits", () => {
-+        const interval = 1000 / 30;
-+        // A fresh page: the first three frames are capped at a 60 Hz frame, until two 30 Hz
-+        // intervals are seen.
-+        const first = useDockSpring(DOCK_SPRING);
-+        const values: number[] = [];
-+        first.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+        for (let i = 1; i <= 6; i++) frameAt(1000 + i * interval);
-+        const covered = 3 * (1000 / 60) + 3 * interval;
-+        expect(values.at(-1), "falls behind by 50 ms, then keeps the wall clock").toBeCloseTo(springAt(covered), 6);
-+        first.dispose();
-+
-+        // The page's intervals are kept from one motion to the next: a motion that sets out
-+        // 5 ms after the last runs at 30 Hz from its first frame.
-+        now(1000 + 6 * interval + 5);
-+        const later = useDockSpring(DOCK_SPRING);
-+        const laterValues: number[] = [];
-+        later.playTo(0, 1, { onFrame: (value) => laterValues.push(value) });
-+        for (let i = 7; i <= 15; i++) frameAt(1000 + i * interval);
-+        expect(laterValues.at(-1), "the wall clock").toBeCloseTo(springAt(9 * interval - 5), 6);
-+
-+        // A lone 100 ms frame on that page covers one 30 Hz frame.
-+        frameAt(1000 + 15 * interval + 100);
-+        expect(laterValues.at(-1)).toBeCloseTo(springAt(10 * interval - 5), 6);
-+        later.dispose();
-+    });
-+
-+    it("keeps the wall clock on a page whose frames alternate 17 and 25 ms", () => {
-+        // A 45 Hz page on a 120 Hz screen: two and three refreshes in turn.
-+        const intervals = [50 / 3, 25];
-+        const warm = useDockSpring(DOCK_SPRING);
-+        warm.playTo(0, 1, { onFrame: () => {} });
-+        let t = 1000;
-+        for (let i = 0; i < 4; i++) frameAt((t += intervals[i % 2]!));
-+        warm.dispose();
-+
-+        now(t);
-+        const spring = useDockSpring(DOCK_SPRING);
-+        const values: number[] = [];
-+        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+        const start = t;
-+        for (let i = 0; i < 12; i++) frameAt((t += intervals[i % 2]!));
-+
-+        expect(values.at(-1)).toBeCloseTo(springAt(t - start), 6);
-+        // A lone 100 ms frame there covers the page's longer frame.
-+        frameAt((t += 100));
-+        expect(values.at(-1)).toBeCloseTo(springAt(t - 100 - start + 25), 6);
-+        spring.dispose();
-+    });
-+
-+    it("lets no dropped frame before a lone long frame raise what it covers", () => {
-+        // A 60 Hz page that drops one frame, then holds a frame 100 ms.
-+        const f = 1000 / 60;
-+        const spring = useDockSpring(DOCK_SPRING);
-+        const values: number[] = [];
-+        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+        let t = 1000;
-+        for (const dt of [f, f, 2 * f, f, 100]) frameAt((t += dt));
-+        expect(values.at(-1), "a 60 Hz frame, not the dropped frame's 33 ms").toBeCloseTo(springAt(5 * f), 6);
-+        spring.dispose();
-+    });
-+
-+    it("drops the page's intervals after a quarter second with none noted", () => {
-+        // A motion on a page painting every 80 ms, then 1.6 s of rest.
-+        const slow = useDockSpring(DOCK_SPRING);
-+        slow.playTo(0, 1, { onFrame: () => {} });
-+        for (const t of [1080, 1160, 1240, 1320, 1400]) frameAt(t);
-+        slow.dispose();
-+
-+        // The next motion, on a 120 Hz page whose second frame is 88 ms long.
-+        now(3000);
-+        const spring = useDockSpring(DOCK_SPRING);
-+        const values: number[] = [];
-+        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
-+        frameAt(3008);
-+        frameAt(3096);
-+        expect(values.at(-1), "a 60 Hz frame, not the slow stretch's 80 ms").toBeCloseTo(springAt(8 + 1000 / 60), 6);
++        for (let i = 1; i <= 6; i++) frameAt(1000 + i * 80);
++        expect(values.at(-1), "six frames cover six 30 Hz frames").toBeCloseTo(springAt(6 * CAP), 6);
 +        spring.dispose();
 +    });
 +
@@ -3357,81 +3234,60 @@ index 0000000..2fe5514
 +    });
 +});
 +
-+describe("runExitClock — the same cap", () => {
-+    const clock = { ms: 180, ease: (k: number) => k };
++describe("runExitClock — the same step", () => {
++    /** The time from the call to the frame whose eased progress first reaches 1. */
++    function lastFrame(ms: number, firstFrame: number, interval: number): number {
++        const seen = { end: Number.NaN };
++        let frame = firstFrame;
++        runExitClock(
++            { ms, ease: (k) => k },
++            (k) => {
++                if (k === 1 && Number.isNaN(seen.end)) seen.end = frame;
++            },
++            () => {},
++        );
++        for (; Number.isNaN(seen.end) && frame < 6000; frame += interval) frameAt(frame);
++        return seen.end - 1000;
++    }
 +
-+    it("ends within its clock and one frame of the call on a page painting every 80 ms, whose pace a clock that ran just before read", () => {
-+        // The page's intervals, as a spring that ran before the exit noted them.
-+        const warm = useDockSpring(DOCK_SPRING);
-+        warm.playTo(0, 1, { onFrame: () => {} });
-+        for (let i = 1; i <= 4; i++) frameAt(1000 + i * 80);
-+        warm.dispose();
-+
-+        const closeAt = 1000 + 4 * 80 + 30;
-+        now(closeAt);
-+        let doneAt: number | null = null;
-+        let frame = 1000 + 5 * 80;
-+        runExitClock(clock, () => {}, () => (doneAt = frame));
-+        for (; frame <= closeAt + 600 && doneAt === null; frame += 80) frameAt(frame);
-+
-+        expect(doneAt, "the exit ended").not.toBeNull();
-+        expect(doneAt! - closeAt).toBeGreaterThanOrEqual(clock.ms);
-+        expect(doneAt! - closeAt).toBeLessThan(clock.ms + 80);
++    it("ends within its clock and one frame of the call at 30 Hz and at 120 Hz", () => {
++        for (const interval of [1000 / 30, 1000 / 120]) {
++            const end = lastFrame(180, 1000 + interval / 2, interval);
++            expect(end).toBeGreaterThanOrEqual(180);
++            expect(end).toBeLessThan(180 + interval);
++        }
 +    });
 +
-+    it("delays a run across a lone long frame rather than skipping it", () => {
++    it("ends a 250 ms exit 600 ms after the call on a page painting every 80 ms", () => {
++        // The first frame 40 ms after the call covers 33.3 ms, and each 80 ms frame after it
++        // 33.3: the eighth reaches 250.
++        expect(lastFrame(250, 1040, 80)).toBe(600);
++    });
++
++    it("covers one 30 Hz frame of the run in a lone 80 ms frame", () => {
++        const clock = { ms: 180, ease: (k: number) => k };
 +        const eased: number[] = [];
 +        runExitClock(clock, (k) => eased.push(k), () => {});
 +        frameAt(1008);
 +        frameAt(1016);
-+        frameAt(1116);
-+        frameAt(1124);
-+
++        frameAt(1096);
++        frameAt(1104);
 +        const steps = eased.slice(1).map((k, i) => k - eased[i]!);
-+        expect(Math.max(...steps), "no frame covers more than a 60 Hz frame of the run").toBeLessThanOrEqual(1000 / 60 / clock.ms + 1e-9);
++        expect(steps[1], "the 80 ms frame").toBeCloseTo(CAP / clock.ms, 9);
++        expect(steps[2], "the 8 ms frame after it").toBeCloseTo(8 / clock.ms, 9);
 +    });
 +
-+    it("covers the time since the call in its first frame, rather than standing still", () => {
++    it("covers the time since the call in its first frame, held to one 30 Hz frame", () => {
 +        const eased: number[] = [];
-+        runExitClock(clock, (k) => eased.push(k), () => {});
++        runExitClock({ ms: 180, ease: (k) => k }, (k) => eased.push(k), () => {});
 +        frameAt(1008);
-+        expect(eased[0]).toBeCloseTo(8 / clock.ms, 9);
-+    });
++        expect(eased[0]).toBeCloseTo(8 / 180, 9);
 +
-+    it("hands it nothing from a slow stretch that has ended", () => {
-+        const slow = useDockSpring(DOCK_SPRING);
-+        slow.playTo(0, 1, { onFrame: () => {} });
-+        for (const t of [1080, 1160, 1240, 1320, 1400]) frameAt(t);
-+        slow.dispose();
-+
-+        // 1.6 s later, on a 120 Hz page: an exit whose second frame is 88 ms long.
-+        now(3000);
-+        const eased: number[] = [];
-+        const stop = runExitClock(clock, (k) => eased.push(k), () => {});
-+        frameAt(3008);
-+        frameAt(3096);
-+        frameAt(3104);
-+        stop();
-+        const steps = eased.slice(1).map((k, i) => k - eased[i]!);
-+        expect(Math.max(...steps), "no frame covers more than a 60 Hz frame of the run").toBeLessThanOrEqual(1000 / 60 / clock.ms + 1e-9);
-+
-+        // And an exit whose close task ran 100 ms covers a 60 Hz frame in its first frame.
-+        now(4000);
++        now(2000);
 +        const late: number[] = [];
-+        runExitClock(clock, (k) => late.push(k), () => {});
-+        frameAt(4100);
-+        expect(late[0]).toBeCloseTo(1000 / 60 / clock.ms, 9);
-+    });
-+
-+    it("reads an 80 ms page's pace again over its first frames after a rest", () => {
-+        // A close on a page painting every 80 ms, no clock having run for a while: two
-+        // intervals are seen before a frame covers 80 ms.
-+        let doneAt: number | null = null;
-+        let frame = 1040;
-+        runExitClock(clock, () => {}, () => (doneAt = frame));
-+        for (; frame <= 1000 + 800 && doneAt === null; frame += 80) frameAt(frame);
-+        expect(doneAt, "the exit ended").not.toBeNull();
-+        expect(doneAt! - 1000).toBeLessThan(clock.ms + 3 * 80);
++        runExitClock({ ms: 180, ease: (k) => k }, (k) => late.push(k), () => {});
++        frameAt(2100);
++        expect(late[0], "a close task that ran 100 ms").toBeCloseTo(CAP / 180, 9);
 +    });
 +});
 diff --git a/tests/components/dock/collapsed-rim-fills-pill.test.ts b/tests/components/dock/collapsed-rim-fills-pill.test.ts

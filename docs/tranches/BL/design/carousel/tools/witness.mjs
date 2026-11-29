@@ -161,6 +161,23 @@
 //   --widths  takes any viewport width (844 tall at a phone width, 900 tall otherwise).
 // Every traced row now keeps the strip's end and offset read with the members' offsets
 // (`geo`), so `rests` comes from one reading.
+// Added by the eleventh fold (critique-r3.md, the tenth critic):
+//   hold      Chromium only (a moving touch): on the hero, a finger carries the strip 0.52 or
+//             0.6 of the strip's width, holds still 400 ms, then lifts there or carries the
+//             strip back to 0.3 of its width and lifts, both modes. Holds when the active
+//             member does not change while the finger is still, and the strip rests on the
+//             member nearest it at the lift with that member active.
+//   holdsyn   both engines (WebKit cannot send a moving touch): the same in the page. The
+//             touch events are dispatched on the strip, the strip is carried by script with
+//             its snap off to 0.45 or 0.52 of a pitch, held 400 ms, then lifted or carried
+//             back to 0.3 of a pitch, and the engine's settle after the lift is stood in for
+//             by a smooth scroll to the nearest member. Held as hold is, from the touch-down.
+//   --fracs   the hold cell's fractions of the strip's width (0.57 holds the hero at 390 at
+//             0.519 of a pitch).
+//   s16contend WebKit: on the 16rem strip, a stroke of 16 ms wheel steps run on a pitch past
+//             the strip's end, with the dot for the last member before the members the end
+//             clamps pressed once the strip comes within 60 px of it (if that member is not
+//             active yet), both modes. Held as the cont cells are.
 // Writes <out>/witness.<label>.<engine>.json and prints one line per cell.
 // --rejudge <file.json> judges a saved film again with the rules above and rewrites it.
 import { createRequire } from "node:module";
@@ -186,6 +203,7 @@ for (let i = 0; i < a.length; i++) {
     else if (a[i] === "--widths") opt.widths = a[++i].split(",").map(Number);
     else if (a[i] === "--bound") opt.bound = Object.fromEntries(a[++i].split(",").map((x) => x.split(":").map(Number)));
     else if (a[i] === "--nosnapchange") opt.nosnapchange = true;
+    else if (a[i] === "--fracs") opt.fracs = a[++i].split(",").map(Number);
 }
 const CELLS = new Set(opt.cells.split(","));
 const BASE = `http://127.0.0.1:${opt.port}`;
@@ -1032,6 +1050,140 @@ async function cellHole(browser, v, reduce, touch) {
     }
 }
 
+// The hero: a finger carries the strip `frac` of its width, holds still 400 ms, then lifts
+// there (how "lift") or carries it back to 0.3 of its width and lifts (how "back").
+async function cellHold(browser, v, reduce, frac, how) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        const cdp = await context.newCDPSession(page);
+        const b = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, HERO_STRIP);
+        const y = b.y + Math.min(b.h / 2, 300);
+        await page.evaluate(TRACE, HERO_STRIP);
+        await page.evaluate(() => { const tr = window.__tr; const now = () => +(performance.now() - tr.t0).toFixed(1); window.addEventListener("touchstart", () => tr.downs.push(now()), { capture: true, passive: true }); window.addEventListener("touchend", () => tr.lifts.push(now()), { capture: true, passive: true }); });
+        const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 }] });
+        const drag = async (from, to) => {
+            const t0 = Date.now();
+            for (let k = 1; k <= 9; k++) {
+                await touch("touchMove", from + ((to - from) * k) / 9);
+                const wait = t0 + (k * 150) / 9 - Date.now();
+                if (wait > 0) await sleep(wait);
+            }
+        };
+        const from = b.x + b.w * 0.8;
+        const to = from - b.w * frac;
+        await touch("touchStart", from);
+        await drag(from, to);
+        const still = await page.evaluate(() => +(performance.now() - window.__tr.t0).toFixed(1));
+        await sleep(400);
+        const held = await page.evaluate((s) => ({ t: +(performance.now() - window.__tr.t0).toFixed(1), sl: Math.round(document.querySelector(s).scrollLeft) }), HERO_STRIP);
+        const last = how === "back" ? from - b.w * 0.3 : to;
+        if (how === "back") await drag(to, last);
+        await touch("touchEnd", last);
+        const r = await traceEnd(page, HERO_STRIP, null, "hold", { w: v.w, reduce, frac, how, judgeFrom: "down", judgeDir: "all" });
+        return { ...r, still, held, errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
+// The same in the page, for an engine that cannot send a moving touch: touch events on the
+// strip, the strip carried by script with its snap off, and a smooth scroll to the nearest
+// member for the engine's settle after the lift.
+async function cellHoldSyn(browser, v, reduce, frac, how) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        await page.evaluate(TRACE, HERO_STRIP);
+        const syn = await page.evaluate(async ([s, frac, how]) => {
+            const el = document.querySelector(s);
+            const k = [...el.children];
+            const off = (i) => k[i].offsetLeft - k[0].offsetLeft;
+            const pitch = off(1);
+            const tr = window.__tr;
+            const now = () => +(performance.now() - tr.t0).toFixed(1);
+            const frame = () => new Promise((r) => requestAnimationFrame(r));
+            const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+            const touch = (type, x) => { const e = new Event(type); Object.defineProperty(e, "touches", { value: type === "touchend" ? [] : [{ clientX: x, clientY: 300 }] }); el.dispatchEvent(e); };
+            const carry = async (a, b) => { for (let i = 1; i <= 9; i++) { const x = a + ((b - a) * i) / 9; touch("touchmove", 600 - x); el.scrollLeft = x; await frame(); } };
+            el.style.setProperty("scroll-snap-type", "none", "important");
+            touch("touchstart", 600);
+            tr.downs.push(now());
+            const goal = Math.round(frac * pitch);
+            await carry(0, goal);
+            const still = now();
+            await wait(400);
+            const held = { t: now(), sl: Math.round(el.scrollLeft) };
+            if (how === "back") await carry(goal, Math.round(0.3 * pitch));
+            touch("touchend");
+            tr.lifts.push(now());
+            const at = el.scrollLeft;
+            let near = 0;
+            for (let i = 0; i < k.length; i++) if (Math.abs(off(i) - at) < Math.abs(off(near) - at)) near = i;
+            el.scrollTo({ left: off(near), behavior: "smooth" });
+            await wait(1000);
+            el.style.removeProperty("scroll-snap-type");
+            return { still, held, pitch, near };
+        }, [HERO_STRIP, frac, how]);
+        const r = await traceEnd(page, HERO_STRIP, null, "holdsyn", { w: v.w, reduce, frac, how, judgeFrom: "down", judgeDir: "all" });
+        return { ...r, ...syn, errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
+// WebKit: on the 16rem strip, a stroke run on a pitch past the strip's end, with the dot for
+// the last member before the clamped ones pressed once the strip comes within 60 px of it.
+async function cellContEnd(browser, v, reduce) {
+    const { context, page, errors } = await open(browser, { ...v, reduce }, `${BASE}/?c=carousel-hero&content=none${S16}`, [NO_AUTOPLAY, PRESS_EL]);
+    try {
+        await page.waitForSelector(HERO_STRIP, { timeout: 20000 });
+        await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), HERO);
+        await sleep(700);
+        const b = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + Math.min(r.height / 2, 300), w: r.width }; }, HERO_STRIP);
+        await page.mouse.move(b.x, b.y);
+        await page.evaluate(TRACE, HERO_STRIP);
+        const g = await page.evaluate(([s, root]) => {
+            const el = document.querySelector(s);
+            const k = [...el.children];
+            const max = el.scrollWidth - el.clientWidth;
+            const offsets = k.map((m) => Math.min(m.offsetLeft - k[0].offsetLeft, max));
+            const last = offsets.findIndex((o) => o >= max - 0.5) - 1;
+            const tr = window.__tr;
+            const now = () => +(performance.now() - tr.t0).toFixed(1);
+            const f = () => {
+                if (el.scrollLeft < offsets[last] - 60) return;
+                el.removeEventListener("scroll", f);
+                if (tr.act() === last) return void (tr.skipped = now());
+                tr.at.push(now());
+                tr.from.push(tr.act());
+                window.__pressEl(root, last, true).click();
+            };
+            el.addEventListener("scroll", f, { passive: true });
+            return { max, offsets, last, pitch: offsets[1] - offsets[0] };
+        }, [HERO_STRIP, HERO]);
+        const step = 40 * (b.w / 1440) > 12 ? Math.round(40 * (b.w / 1440)) : 12;
+        const n = Math.ceil((g.max + g.pitch) / step);
+        const start = Date.now();
+        for (let k = 0; k < n; k++) {
+            await page.mouse.wheel(step, 0);
+            const wait = start + (k + 1) * 16 - Date.now();
+            if (wait > 0) await sleep(wait);
+        }
+        await sleep(1200);
+        const r = await traceEnd(page, HERO_STRIP, null, "s16contend", { w: v.w, reduce, steps: n, stepPx: step, press: "dot", judgeFrom: "wheel", judgeDir: "back" });
+        r.pressFor = g.last;
+        r.skipped = await page.evaluate(() => window.__tr.skipped ?? null);
+        return { ...r, endGeo: g, errors };
+    } finally {
+        await context.close().catch(() => {});
+    }
+}
+
 // A cut is a one-frame step over a fifth of a pitch and over 1.25 times the largest step a
 // smooth press at rest takes on the hero in this run (or --bound). Under reduced motion a
 // press's own seat is a cut by the ratified row, so those cells judge only steps back.
@@ -1065,6 +1217,25 @@ function judge(rows) {
             const a = r.atRest;
             r.holds = a.rests >= 0 && a.active === a.rests && a.clickable.includes(a.rests) && r.lands && r.back === 0 && !r.cut;
             r.verdict = `rests on ${a.rests}, member ${a.active} active, ${a.clickable.join("+") || "none"} takes a click; Next: ${r.lands ? `member ${r.goal}` : `rests on ${r.rests}, member ${r.end.active} active`}${r.cut ? ", cut" : ""}`;
+        } else if (r.cell === "hold" || r.cell === "holdsyn") {
+            // Nothing commits under the still finger, and the strip rests on the member
+            // nearest it at the lift, with that member active.
+            const acts = r.acts.split(" ").map((x) => x.split(":").map(Number));
+            const lift = r.lifts?.[0] ?? Infinity;
+            // In the page the carry is script, whose every step ends in a `scrollend` where the
+            // engine fires one, and stays short of the observer's 55 %, so the window opens at
+            // the touch-down; under a real finger it opens once the finger is still.
+            const from = r.cell === "holdsyn" ? r.downs?.[0] ?? r.still : r.still;
+            const under = acts.filter(([t]) => t >= from && t <= (r.held?.t ?? lift));
+            const after = acts.find(([t]) => t >= lift);
+            let xLift = 0;
+            for (const [t, x] of r.xs) if (t <= lift) xLift = x;
+            const pitch = r.pitch;
+            const want = Math.round(xLift / pitch);
+            r.under = under.map(([t, a]) => `${t}:${a}`).join(" ");
+            r.afterLift = after ? `${after[0]}:${after[1]}` : null;
+            r.holds = under.length === 0 && r.end.active === r.rests && r.rests === want && !r.cut;
+            r.verdict = `held at ${r.held.sl} px (${(r.held.sl / pitch).toFixed(3)} of a pitch): ${under.length ? `member ${under.map(([t, a]) => `${a} at ${t}`).join(", ")} under the finger` : "no commit under the finger"}; rests on ${r.rests}, member ${r.end.active} active${after ? `; first commit after the lift ${after[1]} at ${after[0]} (lift ${lift})` : ""}${r.cut ? ", cut" : ""}`;
         } else if (r.cell.includes("cont")) {
             r.holds = r.end.active === r.rests && !r.cut;
             r.verdict = `rests on ${r.rests}, member ${r.end.active} active${r.cut ? ", cut" : ""}`;
@@ -1134,6 +1305,9 @@ async function main() {
             if (CELLS.has("wheelbackpv")) for (const reduce of [true, false]) rows.push(await cellWheelBack(browser, v, reduce, true).catch((e) => ({ ...err("wheelbackpv", v, e), reduce })));
             if (CELLS.has("wheelvar")) for (const reduce of [true, false]) for (let k = 0; k < (reduce && v.w > 500 ? 2 : 1); k++) for (const variant of Object.keys(VARIANTS)) rows.push(await cellWheel(browser, v, null, false, false, variant, reduce).catch((e) => ({ ...err("wheelvar", v, e), lag: variant, reduce })));
             if (CELLS.has("hole")) for (const reduce of [true, false]) for (const touch of opt.engine === "chromium" && v.w <= 500 ? [false, true] : [false]) rows.push(await cellHole(browser, v, reduce, touch).catch((e) => ({ ...err("hole", v, e), reduce, gesture: touch ? "touch" : "wheel" })));
+            if (CELLS.has("hold") && opt.engine === "chromium") for (const reduce of [true, false]) for (const frac of opt.fracs ?? [0.52, 0.6]) for (const how of ["lift", "back"]) rows.push(await cellHold(browser, v, reduce, frac, how).catch((e) => ({ ...err("hold", v, e), reduce, frac, how })));
+            if (CELLS.has("holdsyn")) for (const reduce of [true, false]) for (const frac of [0.45, 0.52]) for (const how of ["lift", "back"]) rows.push(await cellHoldSyn(browser, v, reduce, frac, how).catch((e) => ({ ...err("holdsyn", v, e), reduce, frac, how })));
+            if (CELLS.has("s16contend") && opt.engine === "webkit") for (const reduce of [true, false]) rows.push(await cellContEnd(browser, v, reduce).catch((e) => ({ ...err("s16contend", v, e), reduce })));
             if (CELLS.has("turnearly")) for (const lag of [110, 120, 130]) rows.push(await cellInk(browser, v, "hero", [[1, 0], [2, lag]], "turnearly").catch((e) => ({ ...err("turnearly", v, e), page: "hero" })));
             for (let k = first; k < rows.length; k++) rows[k].rep = rep;
         }

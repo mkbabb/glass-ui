@@ -1,0 +1,60 @@
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index 8597cbe..f69a567 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -6,6 +6,18 @@
+ 
+ import type { SpringPresetName } from "./springPresets";
+ 
++/** The most one frame advances a clock glass ticks itself: one 30 Hz frame, in ms. */
++const FRAME_CAP_MS = 1000 / 30;
++
++/** How far the frame at `now` advances a clock whose last time is `last`: the time between
++ *  them, held to one 30 Hz frame. It keeps nothing from frame to frame. A page painting at
++ *  30 Hz or faster runs a motion on the wall clock, a lone long frame covers at most 33 ms
++ *  of it and delays the rest by what it overran, and a page painting slower stretches the
++ *  motion by its frame over 33 ms. The dock's springs and the exit clock step by it. */
++export function frameStep(now: number, last: number): number {
++    return Math.min(Math.max(0, now - last), FRAME_CAP_MS);
++}
++
+ export interface ExitClock {
+     /** The run's length in ms. */
+     ms: number;
+@@ -65,11 +77,17 @@ export function runExitClock(
+     done: () => void,
+ ): () => void {
+     let id = 0;
+-    let last: number | null = null;
++    // Each frame advances the run by its interval and the first by the time since the call,
++    // each held to one 30 Hz frame (`frameStep`), so at 30 Hz or faster a run ends within
++    // its length and one frame of the call.
++    // [2026-11-28 · 11.1.2] ~~`Math.min(now - last, 1000 / 60)`, from a first frame of 0~~:
++    // on a page painting every 80 ms a Dialog's 0.18 s exit left the page about 870 ms
++    // after its close.
++    let last = performance.now();
+     let elapsed = 0;
+     const step = (now: number) => {
+-        if (last !== null) elapsed += Math.min(now - last, 1000 / 60);
+-        last = now;
++        elapsed += frameStep(now, last);
++        last = Math.max(now, last);
+         const k = Math.min(1, elapsed / clock.ms);
+         frame(clock.ease(k));
+         if (k < 1) {
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index 3ddecf8..a99fdc5 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -27,6 +27,11 @@
+ // popup and sooner than they arrived. A reopen during the exit hands the position back
+ // to the spring, which turns from where the surface is. Where the stylesheet resolves no
+ // exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
++//
++// THE EXIT CLOCK IS CAPPED AT ONE 30 HZ FRAME: it advances each frame by the frame's
++// interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
++// reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
++// entrance's spring runs on keyframes.js's own loop, which that cap does not reach.
+ 
+ import {
+     computed,
