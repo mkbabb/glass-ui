@@ -1237,3 +1237,5 @@ Binding on every lane below. Where a brief in section 5 and this section differ,
 - `sheet-animate`'s new comment names a 150 ms clock that no reading backs. The 11.1.2 close corrects the comment or reads the clock.
 
 **Amended 2026-11-29 14:10, the phone lane (rows of O-441 and G-2).** The detented sheet's compositor slide leaves 11.1.2. Rounds 5 and 6 each found a new detent-engine edge under it. 11.1.2 takes the phone cure without it; `slide.patch` rides 11.2.0 with round 6's late-host and growth cells as its witness, and atlas and Home Assistant are told. The dock-frames and phone conflict is ruled: `done` runs on the frame after the last painted frame, and dock-frames widens its two frame-cap test bounds by one frame at landing.
+
+**Amended 2026-11-29 15:15, daraksha's budget (O-445).** The owner raised daraksha's caps (490 KB total, 130 KB Scripture). Row 32's gate relaxes: no lane is blocked for growing daraksha's entry, and each close reports daraksha's per-route bytes against the new caps.
