@@ -127,6 +127,45 @@ describe("SheetContent detents — anatomy", () => {
         }
     });
 
+    it("never starts a sheet drag on an option inside it", async () => {
+        // Pointer capture retargets the pointerup and the click to the sheet, so an
+        // option row pressed inside a detented sheet was never picked.
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogTitle },
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
+                        <DialogTitle>Find</DialogTitle>
+                        <div role="listbox"><div role="option" data-test-option>First</div></div>
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        try {
+            await nextTick();
+            await nextTick();
+            const sheet = sheetEl();
+            let captured = 0;
+            sheet.setPointerCapture = () => {
+                captured += 1;
+            };
+            const option = sheet.querySelector("[data-test-option]")!;
+            expect(option).toBeTruthy();
+            option.dispatchEvent(
+                new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 9 }),
+            );
+            await nextTick();
+            expect(captured).toBe(0);
+            expect(sheet.hasAttribute("data-dragging")).toBe(false);
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
     it("publishes the rung scalar the stylesheet sizes from", async () => {
         const wrapper = await mountSheet(':detents="[0.25, 1]" :detent="0.25"');
         // The scalar is bound through the render, so it is on the element the moment the
