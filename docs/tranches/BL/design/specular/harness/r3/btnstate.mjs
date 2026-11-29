@@ -16,6 +16,7 @@
 //             (mouse down), the plate's face luma (witness.mjs's face mean) and its
 //             computed background-color and --glass-veil-rung at rest, hovered and held.
 //   dragging  a bare .glass-floating holding [data-dragging]: its ::before at rest.
+//   heldRestDiff  the three held Buttons at rest, base against cure, pixel by pixel.
 import { chromium, webkit } from "playwright";
 import { PNG } from "pngjs";
 import { writeFileSync } from "node:fs";
@@ -138,7 +139,8 @@ function summarise(rows, key) {
     };
 }
 
-async function hold(page) {
+const heldShots = {};
+async function hold(page, tag) {
     const r = { off: {}, on: {} };
     await page.mouse.move(2, 2); await sleep(400);
     const imgs = {};
@@ -149,6 +151,7 @@ async function hold(page) {
     for (const w of HOLD) {
         const [geo, img0] = imgs[w];
         const img1 = await shot(page, geo.box);
+        heldShots[`${tag}:${w}`] = img1;
         let maxUp = 0; let over4 = 0;
         for (let i = 0; i < img0.data.length; i += 4) { const d = luma(img1.data, i) - luma(img0.data, i); if (d > maxUp) maxUp = d; if (Math.abs(d) > 4) over4++; }
         const atRest = await before(page, w);
@@ -238,7 +241,7 @@ try {
                     t[`press-${motion}`] = {};
                     for (const w of PRESS) t[`press-${motion}`][w] = await press(page, w);
                     if (motion === "no-preference") {
-                        t.hold = await hold(page);
+                        t.hold = await hold(page, tree);
                         t.menu = await menu(page);
                         t.dragging = await before(page, "dragging");
                         t.position = await page.evaluate((ws) => Object.fromEntries(ws.map((w) => [w, getComputedStyle(document.querySelector(`[data-w="${w}"]`)).position])), [...HOLD, "btn-menu", "quiet"]);
@@ -265,6 +268,15 @@ try {
             } finally {
                 await tctx.close();
             }
+        }
+        // The held Buttons at rest, base against cure: pixels with any channel over 2 levels.
+        r.heldRestDiff = {};
+        for (const w of HOLD) {
+            const a = heldShots[`base:${w}`]; const b = heldShots[`cure:${w}`];
+            if (!a || !b || a.data.length !== b.data.length) { r.heldRestDiff[w] = "size differs"; continue; }
+            let n = 0;
+            for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 2 || Math.abs(a.data[i + 1] - b.data[i + 1]) > 2 || Math.abs(a.data[i + 2] - b.data[i + 2]) > 2) n++;
+            r.heldRestDiff[w] = n;
         }
         console.log(key, "done");
     }
