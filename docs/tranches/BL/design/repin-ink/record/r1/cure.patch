@@ -1,0 +1,355 @@
+diff --git a/src/components/_shared/disclosure/DisclosureChevron.vue b/src/components/_shared/disclosure/DisclosureChevron.vue
+new file mode 100644
+index 0000000..f90865a
+--- /dev/null
++++ b/src/components/_shared/disclosure/DisclosureChevron.vue
+@@ -0,0 +1,30 @@
++<script setup lang="ts">
++/* A disclosure chevron that draws both of its faces: the glyph at rest and the same
++   glyph turned half a turn. With motion the whole glyph turns as it always has (each
++   site's own rotate rule) and the turned face stays hidden. Under reduced motion the
++   glyph holds still and the two faces cross-fade where they stand
++   (utilities/a11y-overrides.css), so the state changes without travel and without a
++   cut. `open` names the face the state shows. One `<svg>`, so a site's size, class and
++   `> svg` rules reach it as they reached the icon it replaces. */
++defineProps<{ open: boolean }>();
++</script>
++
++<template>
++    <svg
++        xmlns="http://www.w3.org/2000/svg"
++        width="24"
++        height="24"
++        viewBox="0 0 24 24"
++        fill="none"
++        stroke="currentColor"
++        stroke-width="2"
++        stroke-linecap="round"
++        stroke-linejoin="round"
++        aria-hidden="true"
++        class="disclosure-chevron"
++        :data-turned="open || undefined"
++    >
++        <path d="m6 9 6 6 6-6" data-face="rest" />
++        <path d="m6 9 6 6 6-6" transform="rotate(180 12 12)" data-face="turned" />
++    </svg>
++</template>
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index 7e9b60d..226e5a8 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -172,10 +172,6 @@
+         .disclosure-content[data-state="closed"] {
+             animation-name: disclosure-fade-close;
+         }
+-
+-        .disclosure-icon {
+-            transition-duration: 0.01ms;
+-        }
+     }
+ 
+     @media (forced-colors: active) {
+diff --git a/src/components/accordion/AccordionTrigger.vue b/src/components/accordion/AccordionTrigger.vue
+index 26edfad..58203e3 100644
+--- a/src/components/accordion/AccordionTrigger.vue
++++ b/src/components/accordion/AccordionTrigger.vue
+@@ -5,8 +5,8 @@ import {
+     AccordionTrigger as RekaAccordionTrigger,
+     injectAccordionItemContext,
+ } from "reka-ui";
+-import { ChevronDown } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
++import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
+ 
+ export interface AccordionTriggerProps {
+@@ -49,8 +49,8 @@ const forwardedAttrs = computed(() => {
+         >
+             <slot />
+             <slot name="icon">
+-                <ChevronDown
+-                    aria-hidden="true"
++                <DisclosureChevron
++                    :open="itemContext.open.value"
+                     class="disclosure-icon transition-disclosure"
+                 />
+             </slot>
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index c513026..54e9363 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -1,8 +1,8 @@
+ <script setup lang="ts">
+ import "./styles.css";
+ import { computed, useId, useSlots, type HTMLAttributes } from "vue";
+-import { ChevronDown } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
++import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ 
+ /**
+  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
+@@ -163,10 +163,11 @@ const showActions = computed(
+                  `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
+                  A scoped `transition: transform …` would transition the WRONG property
+                  (Tailwind's `rotate-180` writes `rotate`, not `transform`, so it would SNAP);
+-                 the chevron shares the register the Accordion + Select carets use. -->
+-            <ChevronDown
++                 the chevron shares the register the Accordion + Select carets use.
++                 Under reduced motion it turns no more: its two faces cross-fade. -->
++            <DisclosureChevron
++                :open="!!open"
+                 class="configurator-layer-chevron h-4 w-4 shrink-0 text-muted-foreground group-data-[state=open]:rotate-180 transition-disclosure"
+-                aria-hidden="true"
+             />
+         </button>
+         <div
+@@ -192,7 +193,7 @@ const showActions = computed(
+             :aria-hidden="!open"
+             :inert="!open || undefined"
+             :data-state="stateAttr"
+-            class="configurator-layer-region grid motion-reduce:transition-none"
++            class="configurator-layer-region grid"
+             :style="{ gridTemplateRows: open ? '1fr' : '0fr' }"
+         >
+             <div class="min-h-0 overflow-hidden">
+@@ -233,6 +234,13 @@ const showActions = computed(
+  * sluggish linear ramp. The
+  * chevron rotation is owned by the shared `transition-disclosure` register
+  * (`btn.css`); no scoped chevron transition survives here.
++ *
++ * Under reduced motion the row does not travel and the body does not cut. Opening,
++ * the row takes its new height at once and the body fades in at it; closing, the body
++ * fades where it stands and the row gives up its height when the fade has run. The
++ * fade's clock is `!important` because the reduced-motion layer zeroes every normal
++ * clock; the row's change is a zero-length transition held by a delay, which that
++ * layer leaves alone.
+  */
+ @layer components {
+     .configurator-layer-region {
+@@ -240,7 +248,17 @@ const showActions = computed(
+     }
+     @media (prefers-reduced-motion: reduce) {
+         .configurator-layer-region {
+-            transition: none;
++            transition: grid-template-rows 0s linear;
++        }
++        .configurator-layer-region[data-state="closed"] {
++            transition-delay: var(--duration-control);
++        }
++        .configurator-layer-region > * {
++            transition: opacity var(--duration-control) var(--ease-standard);
++            transition-duration: var(--duration-control) !important;
++        }
++        .configurator-layer-region[data-state="closed"] > * {
++            opacity: 0;
+         }
+     }
+ }
+diff --git a/src/components/dock/DockTrigger.vue b/src/components/dock/DockTrigger.vue
+index b452521..5b32445 100644
+--- a/src/components/dock/DockTrigger.vue
++++ b/src/components/dock/DockTrigger.vue
+@@ -1,12 +1,13 @@
+ <script setup lang="ts">
+ import { computed, h, type FunctionalComponent, type HTMLAttributes } from "vue";
+ import {
++    injectSelectRootContext,
+     SelectTrigger,
+     SelectIcon,
+     PopoverTrigger,
+ } from "reka-ui";
+-import { ChevronDown } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
++import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ import { vSpecular } from "../../composables/glass";
+ import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
+ import { DOCK_SEAT_ATTR } from "./constants";
+@@ -51,6 +52,9 @@ const props = withDefaults(
+ 
+ const seat = { [DOCK_SEAT_ATTR]: "" };
+ 
++/* The select arm's chevron shows the face of the list's state. */
++const selectRoot = injectSelectRootContext(null);
++
+ /**
+  * The trigger's `<button>`, under each reka trigger's `as-child`. reka's own guards keep
+  * a disabled select and menu shut (they read the state, not the attribute); the click
+@@ -100,7 +104,10 @@ const triggerClass = computed(() =>
+             <slot />
+             <SelectIcon as-child>
+                 <slot name="icon">
+-                    <ChevronDown class="dock-select-trigger__chevron" aria-hidden="true" />
++                    <DisclosureChevron
++                        class="dock-select-trigger__chevron"
++                        :open="selectRoot?.open.value ?? false"
++                    />
+                 </slot>
+             </SelectIcon>
+         </SeatHost>
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 1549c04..82cfa38 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -10,11 +10,12 @@ export interface SelectTriggerProps {
+ <script setup lang="ts">
+ import { computed, useAttrs } from "vue";
+ import {
++    injectSelectRootContext,
+     SelectIcon as RekaSelectIcon,
+     SelectTrigger as RekaSelectTrigger,
+ } from "reka-ui";
+-import { ChevronDown } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
++import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+@@ -29,6 +30,7 @@ const props = defineProps<SelectTriggerProps>();
+ 
+ const attrs = useAttrs();
+ const openInput = injectSelectOpenInput();
++const selectRoot = injectSelectRootContext(null);
+ const forwardedAttrs = computed(() => {
+     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
+     return forwarded;
+@@ -71,8 +73,10 @@ const forwardedAttrs = computed(() => {
+                the `rotate` longhand on the spring's own settle clock
+                `--spring-present-duration` + the weighty `--ease-cartoon-punch`
+                arrival, PRM re-aliased to non-overshoot. One register, so the
+-               Accordion and Configurator carets settle on the SAME clock and curve. -->
+-            <ChevronDown
++               Accordion and Configurator carets settle on the SAME clock and curve.
++               Under reduced motion it turns no more: its two faces cross-fade. -->
++            <DisclosureChevron
++                :open="selectRoot?.open.value ?? false"
+                 class="transition-disclosure in-data-[state=open]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+             />
+         </RekaSelectIcon>
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 093d554..b58d8d3 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -91,8 +91,8 @@
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+        Below 30rem a Select's sheet and a dock's menu cover much of the page, so they
+        wear the overlay rung's ink and blur on a plate firmed toward the card: still
+-       glass, tinted by what is behind it, with its rows at 4.5:1 over a busy ground in
+-       both schemes. Its level is 0.35 of glass's, and the a11y brackets firm it the
++       glass, tinted by what is behind it, with its rows and their muted lines at 4.5:1
++       over a busy ground in both schemes. Its level is 0.35 of glass's, and the a11y brackets firm it the
+        way they firm every plate: more contrast to a third of the more-contrast level, and
+        reduced transparency or forced colours to the solid card with no backdrop. The
+        plate's children carry no backdrop of their own. */
+@@ -101,6 +101,22 @@
+         --glass-level: 0.35;
+         backdrop-filter: var(--glass-blur-overlay);
+     }
++    /* The plate's muted ink is its own. At 0.35 the page still shows through, so in
++       light a dark page darkens the ground and in dark a light page lifts it, and the
++       on-glass muted rung, set for a calm plate, falls to about 3:1 against it. The ink
++       here is that rung's strong step moved toward the foreground until a description
++       or caption holds 4.5:1 over the darkest ground the plate takes in light (a black
++       page, the highlighted row) and the brightest it takes in dark (a white page),
++       and no further, so it still reads under its row's name. The plate keeps its
++       glass. `:where()` keeps the seat at zero specificity, so the bright-backdrop
++       lift and the contrast-color() flip in ladder.css still win where they engage. */
++    :where([data-plate="firm"]) {
++        --muted-foreground: color-mix(in oklab, var(--foreground) 45%, var(--on-glass-muted-strong));
++        --muted-foreground-strong: var(--muted-foreground);
++    }
++    :where(.dark [data-plate="firm"]) {
++        --muted-foreground: color-mix(in oklab, var(--foreground) 25%, var(--on-glass-muted-strong));
++    }
+     @media (prefers-contrast: more) {
+         [data-plate="firm"] {
+             --glass-level: 0.1;
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 3f633c0..f6e78e4 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -16,7 +16,16 @@
+    `!important`, and a glass fade that must survive is a carve: an `!important`
+    declaration in `components` (the reveal, glass/reveal.css; the Toast's dissolve,
+    glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
+-   not carved: a user who asks for reduced motion outranks a per-element allowance. */
++   not carved: a user who asks for reduced motion outranks a per-element allowance.
++
++   Two kinds of motion become fades in this layer itself, by rules more specific than
++   the fallback, so a still glyph or a utility class never cuts where a fade can stand:
++   - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
++     them) keep their animation on its own clock, no longer than 150 ms. Their slide,
++     zoom and spin stay at rest, so what is left is the fade (and a blur, which does
++     not travel).
++   - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
++     faces on the control clock instead of turning. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -26,6 +35,37 @@
+             animation-iteration-count: 1;
+             transition-duration: 0s;
+         }
++
++        :is(
++                .animate-in,
++                .animate-out,
++                .sheet-animate,
++                [class*=":animate-in"],
++                [class*=":animate-out"]
++            ) {
++            animation-duration: min(var(--tw-animation-duration, var(--tw-duration, 150ms)), 150ms);
++            --tw-enter-translate-x: 0;
++            --tw-enter-translate-y: 0;
++            --tw-enter-scale: 1;
++            --tw-enter-rotate: 0;
++            --tw-exit-translate-x: 0;
++            --tw-exit-translate-y: 0;
++            --tw-exit-scale: 1;
++            --tw-exit-rotate: 0;
++        }
++
++        .disclosure-chevron {
++            rotate: none;
++        }
++        .disclosure-chevron > [data-face] {
++            transition: opacity var(--duration-control) var(--ease-standard);
++        }
++        .disclosure-chevron[data-turned] > [data-face="rest"] {
++            opacity: 0;
++        }
++        .disclosure-chevron[data-turned] > [data-face="turned"] {
++            opacity: 1;
++        }
+     }
+ }
+ 
+diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
+index 8d866b6..25c3806 100644
+--- a/src/styles/utilities/btn.css
++++ b/src/styles/utilities/btn.css
+@@ -79,14 +79,21 @@
+    settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
+    generic `--duration-*`); and the arrival is the weighty `--ease-cartoon-punch`
+    (the liquid-weight "morph more on move" register — a small quick control that
+-   still carries inertia). PRM:
+-   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
+-   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
+-   flips its state with zero overshoot frames — the vestibular floor. */
++   still carries inertia). Under `prefers-reduced-motion: reduce` a caret does not
++   turn: `DisclosureChevron` (_shared/disclosure) draws both faces, and the
++   reduced-motion layer (utilities/a11y-overrides.css) holds the glyph still and
++   cross-fades them. */
+ @utility transition-disclosure {
+     transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
+ }
+ 
++/* The turned face shows only under reduced motion; with motion the glyph turns. */
++@layer components {
++    .disclosure-chevron > [data-face="turned"] {
++        opacity: 0;
++    }
++}
++
+ /* ── The sheet slide-out animation grammar ──
+    The sheet-panel analogue of the overlay enter (the popover-class
+    surfaces now ride the spring-clocked `.glass-reveal`).

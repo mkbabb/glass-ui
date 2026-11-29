@@ -1,0 +1,384 @@
+
+== base webkit light reduce anim
+  show   host    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  show   slide   opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  show   zoom    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 24 px
+  show   spin    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 16 px
+  show   state   opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 6.4 px
+  show   spinner angles [0]..[0]: 1 distinct over 43 frames
+  hide   host    opacity 1->0 over 18 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  hide   slide   opacity 1->0 over 18 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  hide   zoom    opacity 1->0 over 18 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 24 px
+  hide   spin    opacity 1->0 over 18 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 16 px
+  hide   state   opacity 1->0 over 18 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 6.4 px
+  hide   spinner angles [0]..[0]: 1 distinct over 4 frames
+
+== base webkit light reduce chev
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 18 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 29 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 17 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 16 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  select-open      select     rotate none->180deg: 0.0->180.0 over 17 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 24 ms in 1 frames, largest step 1.0 CUT; between-values 0
+
+== base webkit light reduce config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 21 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  open             region height 0->455 over 21 ms in 1 frames, largest step 1.0 CUT
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 21 ms in 1 frames, largest step 1.0 CUT
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 17 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  close            region height 455->0 over 17 ms in 1 frames, largest step 1.0 CUT
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 17 ms in 1 frames, largest step 1.0 CUT
+
+== base webkit light reduce tooltip
+  hover    tip: first frame (64, 0); 0->1 over 211 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  unhover  tip: first frame (6, 1); 1->0.006 over 118 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  focus    tip: first frame (15, 0); 0->1 over 217 ms in 13 frames, largest step 0.1; frames painted 42; moved 0 px
+  blur     tip: first frame (9, 1); 1->0.017 over 115 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+  dock-hover tip: first frame (48, 0); 0->1 over 201 ms in 12 frames, largest step 0.1; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (13, 1); 1->0.017 over 116 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+
+== base webkit light reduce scrim
+  open     scrim: first frame (75, 0); 0->1 over 193 ms in 12 frames, largest step 0.11; frames painted 43; moved 0 px
+  close    scrim: first frame (-15, 1); 1->0.022 over 183 ms in 11 frames, largest step 0.11; frames painted 15; moved 0 px
+
+== base webkit light no-preference anim
+  show   host    opacity 0->1 over 202 ms in 12 frames, largest step 0.18; transform frames 11 (travel); box moved 8 px
+  show   slide   opacity 0->1 over 153 ms in 9 frames, largest step 0.26; transform frames 8 (travel); box moved 8 px
+  show   zoom    opacity 0->1 over 153 ms in 9 frames, largest step 0.27; transform frames 8 (travel); box moved 24 px
+  show   spin    opacity 0->1 over 302 ms in 18 frames, largest step 0.12; transform frames 17 (travel); box moved 25.6 px
+  show   state   opacity 0->1 over 153 ms in 9 frames, largest step 0.27; transform frames 8 (travel); box moved 6.4 px
+  show   spinner angles [-179.6, -174.2, -168.1]..[162, 167.8, 173.9]: 42 distinct over 42 frames (turns)
+  hide   host    opacity 1->0 over 202 ms in 12 frames, largest step 0.19; transform frames 11 (travel); box moved 8 px
+  hide   slide   opacity 1->0 over 152 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 8 px
+  hide   zoom    opacity 1->0 over 152 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 24 px
+  hide   spin    opacity 1->0 over 302 ms in 18 frames, largest step 0.13; transform frames 17 (travel); box moved 25.5 px
+  hide   state   opacity 1->0 over 152 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 6.4 px
+  hide   spinner angles [-114.1, -107.6, -101.9]..[-101.9, -96.1, -95.4]: 5 distinct over 5 frames (turns)
+
+== base webkit light no-preference chev errors=['ResizeObserver loop completed with undelivered notifications.']
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 130 ms in 8 frames, largest step 0.24; between-values 7
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 135 ms in 8 frames, largest step 0.21; between-values 7
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 202 ms in 12 frames, largest step 0.31; between-values 11
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 203 ms in 12 frames, largest step 0.31; between-values 11
+  select-open      select     rotate none->180deg: 0.0->180.0 over 215 ms in 13 frames, largest step 0.32; between-values 12
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 202 ms in 12 frames, largest step 0.31; between-values 11
+
+== base webkit light no-preference config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 203 ms in 12 frames, largest step 0.32; between-values 11
+  open             region height 0->455 over 221 ms in 13 frames, largest step 0.14
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 221 ms in 13 frames, largest step 0.14
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 201 ms in 12 frames, largest step 0.31; between-values 11
+  close            region height 455->0 over 221 ms in 13 frames, largest step 0.14
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 221 ms in 13 frames, largest step 0.14
+
+== base webkit light no-preference tooltip
+  hover    tip: first frame (76, 0); 0->1 over 207 ms in 13 frames, largest step 0.1; frames painted 44; moved 0 px
+  unhover  tip: first frame (13, 1); 1->0.006 over 117 ms in 7 frames, largest step 0.18; frames painted 8; moved 0 px
+  focus    tip: first frame (14, 0); 0->1 over 215 ms in 13 frames, largest step 0.11; frames painted 42; moved 0 px
+  blur     tip: first frame (9, 1); 1->0.049 over 110 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  dock-hover tip: first frame (45, 0); 0->1 over 202 ms in 12 frames, largest step 0.1; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (10, 1); 1->0 over 118 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+
+== base webkit light no-preference scrim
+  open     scrim: first frame (74, 0); 0->1 over 350 ms in 21 frames, largest step 0.16; frames painted 44; moved 0 px
+  close    scrim: first frame (-9, 1); 1->0.004 over 188 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px
+
+== base webkit dark reduce anim
+  show   host    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  show   slide   opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  show   zoom    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 24 px
+  show   spin    opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 16 px
+  show   state   opacity 0->1 over 24 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 6.4 px
+  show   spinner angles [0]..[0]: 1 distinct over 43 frames
+  hide   host    opacity 1->0 over 16 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  hide   slide   opacity 1->0 over 16 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 8 px
+  hide   zoom    opacity 1->0 over 16 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 24 px
+  hide   spin    opacity 1->0 over 16 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 16 px
+  hide   state   opacity 1->0 over 16 ms in 1 frames, largest step 1.0 CUT; transform frames 0; box moved 6.4 px
+  hide   spinner angles [0]..[0]: 1 distinct over 5 frames
+
+== base webkit dark reduce chev
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 26 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 20 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 16 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 17 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  select-open      select     rotate none->180deg: 0.0->180.0 over 19 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 24 ms in 1 frames, largest step 1.0 CUT; between-values 0
+
+== base webkit dark reduce config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 16 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  open             region height 0->455 over 16 ms in 1 frames, largest step 1.0 CUT
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 16 ms in 1 frames, largest step 1.0 CUT
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 16 ms in 1 frames, largest step 1.0 CUT; between-values 0
+  close            region height 455->0 over 16 ms in 1 frames, largest step 1.0 CUT
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 16 ms in 1 frames, largest step 1.0 CUT
+
+== base webkit dark reduce tooltip
+  hover    tip: first frame (68, 0); 0->1 over 205 ms in 13 frames, largest step 0.1; frames painted 44; moved 0 px
+  unhover  tip: first frame (17, 1); 1->0.03 over 113 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  focus    tip: first frame (16, 0); 0->1 over 210 ms in 13 frames, largest step 0.11; frames painted 43; moved 0 px
+  blur     tip: first frame (16, 1); 1->0.011 over 117 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+  dock-hover tip: first frame (38, 0); 0->1 over 201 ms in 12 frames, largest step 0.1; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (9, 1); 1->0.011 over 117 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+
+== base webkit dark reduce scrim
+  open     scrim: first frame (69, 0); 0->1 over 194 ms in 12 frames, largest step 0.11; frames painted 44; moved 0 px
+  close    scrim: first frame (-1, 1); 1->0.009 over 181 ms in 11 frames, largest step 0.1; frames painted 14; moved 0 px
+
+== base webkit dark no-preference anim
+  show   host    opacity 0->1 over 207 ms in 12 frames, largest step 0.19; transform frames 11 (travel); box moved 8 px
+  show   slide   opacity 0->1 over 156 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 8 px
+  show   zoom    opacity 0->1 over 156 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 24 px
+  show   spin    opacity 0->1 over 305 ms in 18 frames, largest step 0.14; transform frames 17 (travel); box moved 25.6 px
+  show   state   opacity 0->1 over 156 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 6.4 px
+  show   spinner angles [-173.9, -167.8, -162]..[167.8, 174.6, 180]: 42 distinct over 42 frames (turns)
+  hide   host    opacity 1->0 over 197 ms in 12 frames, largest step 0.19; transform frames 11 (travel); box moved 8 px
+  hide   slide   opacity 1->0 over 152 ms in 9 frames, largest step 0.23; transform frames 8 (travel); box moved 8 px
+  hide   zoom    opacity 1->0 over 152 ms in 9 frames, largest step 0.23; transform frames 8 (travel); box moved 24 px
+  hide   spin    opacity 1->0 over 298 ms in 18 frames, largest step 0.14; transform frames 17 (travel); box moved 25.6 px
+  hide   state   opacity 1->0 over 152 ms in 9 frames, largest step 0.23; transform frames 8 (travel); box moved 6.4 px
+  hide   spinner angles [-113.8, -108, -101.5]..[-95.8, -95, -94.7]: 6 distinct over 6 frames (turns)
+
+== base webkit dark no-preference chev errors=['ResizeObserver loop completed with undelivered notifications.']
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 135 ms in 9 frames, largest step 0.22; between-values 8
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 132 ms in 8 frames, largest step 0.21; between-values 7
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 219 ms in 13 frames, largest step 0.29; between-values 11
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 218 ms in 13 frames, largest step 0.3; between-values 12
+  select-open      select     rotate none->180deg: 0.0->180.0 over 214 ms in 13 frames, largest step 0.31; between-values 12
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 206 ms in 12 frames, largest step 0.33; between-values 11
+
+== base webkit dark no-preference config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 203 ms in 12 frames, largest step 0.32; between-values 11
+  open             region height 0->455 over 219 ms in 13 frames, largest step 0.14
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 219 ms in 13 frames, largest step 0.14
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 200 ms in 12 frames, largest step 0.31; between-values 11
+  close            region height 455->0 over 215 ms in 13 frames, largest step 0.13
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 215 ms in 13 frames, largest step 0.13
+
+== base webkit dark no-preference tooltip
+  hover    tip: first frame (67, 0); 0->1 over 209 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  unhover  tip: first frame (2, 1); 1->0.024 over 115 ms in 7 frames, largest step 0.18; frames painted 8; moved 0 px
+  focus    tip: first frame (12, 0); 0->1 over 215 ms in 13 frames, largest step 0.1; frames painted 42; moved 0 px
+  blur     tip: first frame (3, 1); 1->0.017 over 117 ms in 7 frames, largest step 0.17; frames painted 9; moved 0 px
+  dock-hover tip: first frame (44, 0); 0->1 over 215 ms in 13 frames, largest step 0.11; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (12, 1); 1->0.011 over 116 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+
+== base webkit dark no-preference scrim
+  open     scrim: first frame (65, 0); 0->1 over 358 ms in 20 frames, largest step 0.16; frames painted 43; moved 0 px
+  close    scrim: first frame (-13, 1); 1->0.015 over 186 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px
+
+== cure webkit light reduce anim
+  show   host    opacity 0->1 over 149 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   slide   opacity 0->1 over 149 ms in 9 frames, largest step 0.26; transform frames 0; box moved 0 px
+  show   zoom    opacity 0->1 over 149 ms in 9 frames, largest step 0.26; transform frames 0; box moved 0 px
+  show   spin    opacity 0->1 over 149 ms in 9 frames, largest step 0.26; transform frames 0; box moved 0 px
+  show   state   opacity 0->1 over 149 ms in 9 frames, largest step 0.26; transform frames 0; box moved 0 px
+  show   spinner angles [0]..[0]: 1 distinct over 43 frames
+  hide   host    opacity 1->0 over 150 ms in 9 frames, largest step 0.25; transform frames 0; box moved 0 px
+  hide   slide   opacity 1->0 over 150 ms in 9 frames, largest step 0.25; transform frames 0; box moved 0 px
+  hide   zoom    opacity 1->0 over 150 ms in 9 frames, largest step 0.25; transform frames 0; box moved 0 px
+  hide   spin    opacity 1->0 over 150 ms in 9 frames, largest step 0.25; transform frames 0; box moved 0 px
+  hide   state   opacity 1->0 over 150 ms in 9 frames, largest step 0.25; transform frames 0; box moved 0 px
+  hide   spinner angles [0]..[0]: 1 distinct over 5 frames
+
+== cure webkit light reduce chev
+  dock-open        dock       rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 132 ms in 8 frames, largest step 0.32 | turned 0->1 over 132 ms in 8 frames, largest step 0.32
+  dock-close       dock       rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 146 ms in 8 frames, largest step 0.39 | turned 1->0 over 146 ms in 8 frames, largest step 0.39
+  disclosure-open  disclosure rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 117 ms in 7 frames, largest step 0.32 | turned 0->1 over 137 ms in 8 frames, largest step 0.32
+  disclosure-close disclosure rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 135 ms in 8 frames, largest step 0.31 | turned 1->0 over 117 ms in 7 frames, largest step 0.31
+  select-open      select     rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 129 ms in 8 frames, largest step 0.3 | turned 0->1 over 129 ms in 8 frames, largest step 0.3
+  select-close     select     rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 120 ms in 7 frames, largest step 0.33 | turned 1->0 over 120 ms in 7 frames, largest step 0.33
+
+== cure webkit light reduce config
+  open             chevron    rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 137 ms in 8 frames, largest step 0.3 | turned 0->1 over 137 ms in 8 frames, largest step 0.3
+  open             region height 0->455 over 29 ms in 1 frames, largest step 1.0 CUT
+  open             body opacity  0->1 over 137 ms in 8 frames, largest step 0.3
+  open             line below y  407.8->862.8 over 29 ms in 1 frames, largest step 1.0 CUT
+  close            chevron    rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 122 ms in 7 frames, largest step 0.38 | turned 1->0 over 122 ms in 7 frames, largest step 0.38
+  close            region height 455->0 over 21 ms in 1 frames, largest step 1.0 CUT
+  close            body opacity  1->0 over 122 ms in 7 frames, largest step 0.38
+  close            line below y  862.8->407.8 over 21 ms in 1 frames, largest step 1.0 CUT
+
+== cure webkit light reduce tooltip
+  hover    tip: first frame (78, 0); 0->1 over 208 ms in 13 frames, largest step 0.12; frames painted 44; moved 0 px
+  unhover  tip: first frame (18, 1); 1->0.017 over 115 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  focus    tip: first frame (14, 0); 0->1 over 200 ms in 12 frames, largest step 0.11; frames painted 42; moved 0 px
+  blur     tip: first frame (8, 1); 1->0.03 over 114 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  dock-hover tip: first frame (53, 0); 0->1 over 215 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (9, 1); 1->0.017 over 116 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+
+== cure webkit light reduce scrim
+  open     scrim: first frame (99, 0); 0->1 over 196 ms in 12 frames, largest step 0.11; frames painted 43; moved 0 px
+  close    scrim: first frame (-9, 1); 1->0.022 over 188 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px
+
+== cure webkit light no-preference anim
+  show   host    opacity 0->1 over 205 ms in 12 frames, largest step 0.19; transform frames 11 (travel); box moved 8 px
+  show   slide   opacity 0->1 over 153 ms in 9 frames, largest step 0.25; transform frames 9 (travel); box moved 8 px
+  show   zoom    opacity 0->1 over 153 ms in 9 frames, largest step 0.25; transform frames 9 (travel); box moved 24 px
+  show   spin    opacity 0->1 over 304 ms in 18 frames, largest step 0.13; transform frames 18 (travel); box moved 25.6 px
+  show   state   opacity 0->1 over 153 ms in 9 frames, largest step 0.25; transform frames 9 (travel); box moved 6.4 px
+  show   spinner angles [-174.2, -168.5, -162]..[167.8, 174.2, 180]: 42 distinct over 42 frames (turns)
+  hide   host    opacity 1->0 over 201 ms in 12 frames, largest step 0.19; transform frames 11 (travel); box moved 8 px
+  hide   slide   opacity 1->0 over 151 ms in 9 frames, largest step 0.23; transform frames 8 (travel); box moved 8 px
+  hide   zoom    opacity 1->0 over 151 ms in 9 frames, largest step 0.23; transform frames 8 (travel); box moved 24 px
+  hide   spin    opacity 1->0 over 284 ms in 17 frames, largest step 0.13; transform frames 17 (travel); box moved 25.6 px
+  hide   state   opacity 1->0 over 151 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 6.4 px
+  hide   spinner angles [-114.1, -107.3, -102.2]..[-102.2, -101.5, -100.8]: 5 distinct over 5 frames (turns)
+
+== cure webkit light no-preference chev errors=['ResizeObserver loop completed with undelivered notifications.']
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 148 ms in 9 frames, largest step 0.21; between-values 8
+                              faces rest still at 1 | turned still at 0
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 136 ms in 8 frames, largest step 0.24; between-values 7
+                              faces rest still at 1 | turned still at 0
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 203 ms in 12 frames, largest step 0.29; between-values 11
+                              faces rest still at 1 | turned still at 0
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 201 ms in 12 frames, largest step 0.31; between-values 11
+                              faces rest still at 1 | turned still at 0
+  select-open      select     rotate none->180deg: 0.0->180.0 over 219 ms in 13 frames, largest step 0.33; between-values 12
+                              faces rest still at 1 | turned still at 0
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 203 ms in 12 frames, largest step 0.29; between-values 11
+                              faces rest still at 1 | turned still at 0
+
+== cure webkit light no-preference config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 217 ms in 13 frames, largest step 0.31; between-values 12
+                              faces rest still at 1 | turned still at 0
+  open             region height 0->455 over 217 ms in 13 frames, largest step 0.14
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 217 ms in 13 frames, largest step 0.14
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 200 ms in 12 frames, largest step 0.29; between-values 11
+                              faces rest still at 1 | turned still at 0
+  close            region height 455->0 over 217 ms in 13 frames, largest step 0.16
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 217 ms in 13 frames, largest step 0.16
+
+== cure webkit light no-preference tooltip
+  hover    tip: first frame (67, 0); 0->1 over 207 ms in 13 frames, largest step 0.1; frames painted 44; moved 0 px
+  unhover  tip: first frame (18, 1); 1->0.011 over 116 ms in 7 frames, largest step 0.18; frames painted 8; moved 0 px
+  focus    tip: first frame (11, 0); 0->1 over 216 ms in 13 frames, largest step 0.1; frames painted 42; moved 0 px
+  blur     tip: first frame (8, 1); 1->0.036 over 113 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+  dock-hover tip: first frame (48, 0); 0->1 over 217 ms in 13 frames, largest step 0.11; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (7, 1); 1->0.024 over 115 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+
+== cure webkit light no-preference scrim
+  open     scrim: first frame (68, 0); 0->1 over 359 ms in 20 frames, largest step 0.16; frames painted 43; moved 0 px
+  close    scrim: first frame (-9, 1); 1->0.009 over 184 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px
+
+== cure webkit dark reduce anim
+  show   host    opacity 0->1 over 154 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   slide   opacity 0->1 over 154 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   zoom    opacity 0->1 over 154 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   spin    opacity 0->1 over 154 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   state   opacity 0->1 over 154 ms in 9 frames, largest step 0.24; transform frames 0; box moved 0 px
+  show   spinner angles [0]..[0]: 1 distinct over 42 frames
+  hide   host    opacity 1->0 over 148 ms in 9 frames, largest step 0.23; transform frames 0; box moved 0 px
+  hide   slide   opacity 1->0 over 148 ms in 9 frames, largest step 0.23; transform frames 0; box moved 0 px
+  hide   zoom    opacity 1->0 over 148 ms in 9 frames, largest step 0.23; transform frames 0; box moved 0 px
+  hide   spin    opacity 1->0 over 148 ms in 9 frames, largest step 0.23; transform frames 0; box moved 0 px
+  hide   state   opacity 1->0 over 148 ms in 9 frames, largest step 0.23; transform frames 0; box moved 0 px
+  hide   spinner angles [0]..[0]: 1 distinct over 4 frames
+
+== cure webkit dark reduce chev
+  dock-open        dock       rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 131 ms in 8 frames, largest step 0.33 | turned 0->1 over 131 ms in 8 frames, largest step 0.33
+  dock-close       dock       rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 132 ms in 8 frames, largest step 0.35 | turned 1->0 over 114 ms in 7 frames, largest step 0.35
+  disclosure-open  disclosure rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 116 ms in 7 frames, largest step 0.3 | turned 0->1 over 116 ms in 7 frames, largest step 0.3
+  disclosure-close disclosure rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 118 ms in 7 frames, largest step 0.3 | turned 1->0 over 118 ms in 7 frames, largest step 0.3
+  select-open      select     rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 125 ms in 8 frames, largest step 0.34 | turned 0->1 over 140 ms in 9 frames, largest step 0.34
+  select-close     select     rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 138 ms in 8 frames, largest step 0.36 | turned 1->0 over 138 ms in 8 frames, largest step 0.36
+
+== cure webkit dark reduce config
+  open             chevron    rotate none->none: still at 0.0; between-values 0
+                              faces rest 1->0 over 119 ms in 7 frames, largest step 0.31 | turned 0->1 over 119 ms in 7 frames, largest step 0.31
+  open             region height 0->455 over 19 ms in 1 frames, largest step 1.0 CUT
+  open             body opacity  0->1 over 119 ms in 7 frames, largest step 0.3
+  open             line below y  407.8->862.8 over 19 ms in 1 frames, largest step 1.0 CUT
+  close            chevron    rotate none->none: still at 0.0; between-values 0
+                              faces rest 0->1 over 114 ms in 7 frames, largest step 0.34 | turned 1->0 over 114 ms in 7 frames, largest step 0.34
+  close            region height 455->0 over 15 ms in 1 frames, largest step 1.0 CUT
+  close            body opacity  1->0 over 114 ms in 7 frames, largest step 0.33
+  close            line below y  862.8->407.8 over 15 ms in 1 frames, largest step 1.0 CUT
+
+== cure webkit dark reduce tooltip
+  hover    tip: first frame (69, 0); 0->1 over 209 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  unhover  tip: first frame (4, 1); 1->0.011 over 116 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+  focus    tip: first frame (11, 0); 0->1 over 202 ms in 12 frames, largest step 0.11; frames painted 42; moved 0 px
+  blur     tip: first frame (10, 1); 1->0.017 over 116 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  dock-hover tip: first frame (36, 0); 0->1 over 203 ms in 12 frames, largest step 0.1; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (15, 1); 1->0.024 over 115 ms in 7 frames, largest step 0.18; frames painted 8; moved 0 px
+
+== cure webkit dark reduce scrim
+  open     scrim: first frame (67, 0); 0->1 over 211 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  close    scrim: first frame (-17, 1); 1->0.042 over 192 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px
+
+== cure webkit dark no-preference anim
+  show   host    opacity 0->1 over 199 ms in 12 frames, largest step 0.2; transform frames 11 (travel); box moved 8 px
+  show   slide   opacity 0->1 over 150 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 8 px
+  show   zoom    opacity 0->1 over 150 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 24 px
+  show   spin    opacity 0->1 over 299 ms in 18 frames, largest step 0.14; transform frames 17 (travel); box moved 25.6 px
+  show   state   opacity 0->1 over 150 ms in 9 frames, largest step 0.24; transform frames 8 (travel); box moved 6.4 px
+  show   spinner angles [-179.3, -173.9, -167.4]..[162.7, 167.8, 174.2]: 42 distinct over 42 frames (turns)
+  hide   host    opacity 1->0 over 201 ms in 12 frames, largest step 0.2; transform frames 11 (travel); box moved 8 px
+  hide   slide   opacity 1->0 over 150 ms in 9 frames, largest step 0.26; transform frames 8 (travel); box moved 8 px
+  hide   zoom    opacity 1->0 over 150 ms in 9 frames, largest step 0.26; transform frames 8 (travel); box moved 24 px
+  hide   spin    opacity 1->0 over 285 ms in 17 frames, largest step 0.13; transform frames 17 (travel); box moved 25.5 px
+  hide   state   opacity 1->0 over 150 ms in 9 frames, largest step 0.26; transform frames 8 (travel); box moved 6.4 px
+  hide   spinner angles [-113.4, -107.6, -101.5]..[-101.5, -95, -94.7]: 5 distinct over 5 frames (turns)
+
+== cure webkit dark no-preference chev errors=['ResizeObserver loop completed with undelivered notifications.']
+  dock-open        dock       rotate 0deg->180deg: 0.0->180.0 over 138 ms in 9 frames, largest step 0.24; between-values 8
+                              faces rest still at 1 | turned still at 0
+  dock-close       dock       rotate 180deg->0deg: 180.0->0.0 over 138 ms in 8 frames, largest step 0.22; between-values 7
+                              faces rest still at 1 | turned still at 0
+  disclosure-open  disclosure rotate none->180deg: 0.0->180.0 over 202 ms in 12 frames, largest step 0.32; between-values 11
+                              faces rest still at 1 | turned still at 0
+  disclosure-close disclosure rotate 180deg->none: 180.0->0.0 over 216 ms in 13 frames, largest step 0.31; between-values 12
+                              faces rest still at 1 | turned still at 0
+  select-open      select     rotate none->180deg: 0.0->180.0 over 219 ms in 13 frames, largest step 0.32; between-values 12
+                              faces rest still at 1 | turned still at 0
+  select-close     select     rotate 180deg->none: 180.0->0.0 over 222 ms in 13 frames, largest step 0.33; between-values 11
+                              faces rest still at 1 | turned still at 0
+
+== cure webkit dark no-preference config
+  open             chevron    rotate none->180deg: 0.0->180.0 over 201 ms in 12 frames, largest step 0.33; between-values 11
+                              faces rest still at 1 | turned still at 0
+  open             region height 0->455 over 217 ms in 13 frames, largest step 0.15
+  open             body opacity  still at 1
+  open             line below y  407.8->862.8 over 217 ms in 13 frames, largest step 0.15
+  close            chevron    rotate 180deg->none: 180.0->0.0 over 201 ms in 12 frames, largest step 0.29; between-values 11
+                              faces rest still at 1 | turned still at 0
+  close            region height 455->0 over 215 ms in 13 frames, largest step 0.15
+  close            body opacity  still at 1
+  close            line below y  862.8->407.8 over 215 ms in 13 frames, largest step 0.15
+
+== cure webkit dark no-preference tooltip
+  hover    tip: first frame (65, 0); 0->1 over 211 ms in 13 frames, largest step 0.1; frames painted 43; moved 0 px
+  unhover  tip: first frame (6, 1); 1->0.011 over 116 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+  focus    tip: first frame (12, 0); 0->1 over 217 ms in 13 frames, largest step 0.1; frames painted 42; moved 0 px
+  blur     tip: first frame (6, 1); 1->0.024 over 116 ms in 7 frames, largest step 0.17; frames painted 8; moved 0 px
+  dock-hover tip: first frame (50, 0); 0->1 over 200 ms in 12 frames, largest step 0.11; frames painted 43; moved 0 px
+  dock-unhover tip: first frame (10, 1); 1->0.011 over 116 ms in 7 frames, largest step 0.16; frames painted 8; moved 0 px
+
+== cure webkit dark no-preference scrim
+  open     scrim: first frame (61, 0); 0->1 over 361 ms in 20 frames, largest step 0.2; frames painted 43; moved 0 px
+  close    scrim: first frame (-9, 1); 1->0.01 over 185 ms in 11 frames, largest step 0.11; frames painted 14; moved 0 px

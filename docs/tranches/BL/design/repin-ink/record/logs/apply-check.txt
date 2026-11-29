@@ -1,0 +1,18 @@
+alone: ok
+colormix then mine: ok
+mine then colormix: ok
+phone-scroll-cure then mine: ok
+mine then phone-scroll-cure: ok
+phone-scroll-scrim then mine: ok
+mine then phone-scroll-scrim: ok
+overflow-v12 then mine: FAILS at repin-ink/cure.patch: error: patch failed: src/components/configurator/ConfiguratorLayer.vue:192 error: src/components/configurator/ConfiguratorLayer.vue: patch does not apply 
+mine then overflow-v12: FAILS at overflow/cure.patch: error: patch failed: src/components/configurator/ConfiguratorLayer.vue:193 error: src/components/configurator/ConfiguratorLayer.vue: patch does not apply 
+dock-frames then mine: FAILS at repin-ink/cure.patch: error: patch failed: src/styles/utilities/btn.css:79 error: src/styles/utilities/btn.css: patch does not apply 
+mine then dock-frames: FAILS at dock-frames/cure-11.1.2.patch: error: patch failed: src/styles/utilities/btn.css:75 error: src/styles/utilities/btn.css: patch does not apply 
+carousel then mine: ok
+mine then carousel: ok
+atlas-rows then mine: ok
+mine then atlas-rows: ok
+repin-leave then mine: absent repin-leave/cure.patch
+mine then repin-leave: absent repin-leave/cure.patch
+all siblings present, then mine: FAILS at phone-scroll/scrim.patch: error: patch failed: src/components/sheet/motion.ts:50 error: src/components/sheet/motion.ts: patch does not apply error: patch failed: tests/components/sheet/sheet-motion.test.ts:20 

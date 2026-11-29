@@ -1,0 +1,40 @@
+tests/components/a11y/focus-visible.test.ts: exit 0; Tests 8 passed (8)
+tests/components/accordion.contract.test.ts: exit 0; Tests 8 passed (8)
+tests/components/checkbox.contract.test.ts: exit 0; Tests 5 passed (5)
+tests/components/custom/configurator/ConfiguratorLayer.model.test.ts: exit 0; Tests 10 passed (10)
+tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts: exit 0; Tests 6 passed (6)
+tests/components/custom/dock/GlassDock.seat-floats-portal.test.ts: exit 0; Tests 5 passed (5)
+tests/components/custom/dock/dock-trigger-subpath.test.ts: exit 0; Tests 2 passed | 1 skipped (3)
+tests/components/custom/dock/g-dock-lattice.test.ts: exit 0; Tests 33 passed | 1 expected fail (34)
+tests/components/custom/dock/g-dock-seat-rule.test.ts: exit 0; Tests 24 passed (24)
+tests/components/custom/menu/DropdownMenuTrigger.action.test.ts: exit 0; Tests 7 passed (7)
+tests/components/dialog/ModalOverlay.test.ts: exit 0; Tests 6 passed (6)
+tests/components/dialog/dialog-dismiss.test.ts: exit 0; Tests 9 passed (9)
+tests/components/menu/click-family-graph.test.ts: exit 0; Tests 15 passed (15)
+tests/components/select.contract.test.ts: exit 0; Tests 6 passed (6)
+tests/components/select/picker-lane.test.ts: exit 0; Tests 10 passed (10)
+tests/components/select/sheet-plate.test.ts: exit 0; Tests 5 passed (5)
+tests/components/ui/surface/Surface.test.ts: exit 0; Tests 27 passed (27)
+tests/configurator-recursion.spec.ts: exit 0; Tests 1 passed (1)
+tests/gates/orphan-css-partial.test.ts: exit 0; Tests 9 passed (9)
+tests/gates/trap-gates.test.ts: exit 0; Tests 6 passed (6)
+tests/public-surface.spec.ts: exit 1; Tests 7 failed | 93 passed (100)
+     FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+    AssertionError: dist/ is absent — run `npm run build` first: expected false to be true // Object.is equality
+     FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+    AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+     FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+    AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+     FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+    AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+tests/styles/component-sheets.test.ts: exit 0; Tests 7 passed (7)
+tests/styles/contrast-computed.test.ts: exit 0; Tests 99 passed (99)
+tests/styles/dissolve.test.ts: exit 1; Tests 1 failed | 21 passed (22)
+     FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+    Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-ink/trees/critic-r2/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+tests/styles/engage-ladder.test.ts: exit 0; Tests 25 passed | 1 expected fail (26)
+tests/styles/feedback-motion.test.ts: exit 0; Tests 22 passed (22)
+tests/styles/overlay-plate-available-height.test.ts: exit 0; Tests 4 passed (4)
+tests/styles/overlay-plate-inline-bound.test.ts: exit 0; Tests 3 passed (3)
+tests/styles/prm-no-resurrection.test.ts: exit 0; Tests 7 passed (7)
+tests/styles/spring-authority.test.ts: exit 0; Tests 14 passed (14)

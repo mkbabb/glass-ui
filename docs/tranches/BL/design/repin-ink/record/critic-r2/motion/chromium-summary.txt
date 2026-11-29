@@ -1,0 +1,344 @@
+== base chromium anim reduce light
+  show        host         op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; x 24->16px over 0 ms, 1 frames, largest 1.00 CUT
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 6 ms, 2 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        host         op 1->0 over 0 ms, 1 frames, largest 1.00 CUT; x 16->24px over 0 ms, 1 frames, largest 1.00 CUT
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== base chromium anim reduce dark
+  show        host         op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; x 24->16px over 0 ms, 1 frames, largest 1.00 CUT
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 6 ms, 2 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        host         op 1->0 over 0 ms, 1 frames, largest 1.00 CUT; x 16->24px over 0 ms, 1 frames, largest 1.00 CUT
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== base chromium anim no-preference light
+  show        host         op 0->1 over 192 ms, 24 frames, largest 0.09; x 24->16px over 174 ms, 21 frames, largest 0.10
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 140 ms, 18 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.13
+  hide        host         op 1->0 over 183 ms, 23 frames, largest 0.10; x 16->24px over 175 ms, 21 frames, largest 0.10
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== base chromium anim no-preference dark
+  show        host         op 0->1 over 192 ms, 24 frames, largest 0.10; x 24->16px over 175 ms, 21 frames, largest 0.10
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 140 ms, 18 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.12
+  hide        host         op 1->0 over 183 ms, 23 frames, largest 0.10; x 16->24px over 175 ms, 21 frames, largest 0.10
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== base chromium chev reduce light
+  dock:open   dock         op held 0.5; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  dock:open   acc          op held 1
+  dock:open   sel          op held 0.5
+  dock:close  dock         op held 0.5
+  dock:close  acc          op held 1
+  dock:close  sel          op held 0.5
+  acc:open    dock         op held 0.5
+  acc:open    acc          op held 1; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 0 ms, 1 frames, largest 1.00 CUT
+  acc:close   dock         op held 0.5
+  acc:close   acc          op held 1; angle 180->0deg over 0 ms, 1 frames, largest 1.00 CUT
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 0 ms, 1 frames, largest 1.00 CUT
+  sel:open    dock         op held 0.5
+  sel:open    acc          op held 1
+  sel:open    sel          op held 0.5; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  sel:close   dock         op held 0.5
+  sel:close   acc          op held 1
+  sel:close   sel          op held 0.5
+== base chromium chev reduce dark
+  dock:open   dock         op held 0.5; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  dock:open   acc          op held 1
+  dock:open   sel          op held 0.5
+  dock:close  dock         op held 0.5
+  dock:close  acc          op held 1
+  dock:close  sel          op held 0.5
+  acc:open    dock         op held 0.5
+  acc:open    acc          op held 1; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 0 ms, 1 frames, largest 1.00 CUT
+  acc:close   dock         op held 0.5
+  acc:close   acc          op held 1; angle 180->0deg over 0 ms, 1 frames, largest 1.00 CUT
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 0 ms, 1 frames, largest 1.00 CUT
+  sel:open    dock         op held 0.5
+  sel:open    acc          op held 1
+  sel:open    sel          op held 0.5; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  sel:close   dock         op held 0.5
+  sel:close   acc          op held 1
+  sel:close   sel          op held 0.5
+== base chromium chev no-preference light
+  dock:open   dock         op held 0.5; angle 0->180deg over 117 ms, 15 frames, largest 0.13; height 12->12px over 117 ms, 14 frames, largest 0.16; y 46->46px over 117 ms, 14 frames, largest 0.15; x 666.9->666.9px over 117 ms, 14 frames, largest 0.15
+  dock:open   acc          op held 1
+  dock:open   sel          op held 0.5
+  dock:close  dock         op held 0.5; angle 180->0deg over 116 ms, 15 frames, largest 0.13; height 12->12px over 116 ms, 14 frames, largest 0.15; y 46->46px over 116 ms, 14 frames, largest 0.15; x 666.9->666.9px over 116 ms, 14 frames, largest 0.15
+  dock:close  acc          op held 1
+  dock:close  sel          op held 0.5
+  acc:open    dock         op held 0.5
+  acc:open    acc          op held 1; angle 0->180deg over 192 ms, 24 frames, largest 0.12; height 16->16px over 192 ms, 23 frames, largest 0.12; y 125.6->125.6px over 192 ms, 22 frames, largest 0.12; x 316->316px over 192 ms, 22 frames, largest 0.12
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 192 ms, 24 frames, largest 0.09
+  acc:close   dock         op held 0.5
+  acc:close   acc          op held 1; angle 180->0deg over 202 ms, 25 frames, largest 0.11; height 16->16px over 191 ms, 24 frames, largest 0.12; y 125.6->125.6px over 191 ms, 24 frames, largest 0.12; x 316->316px over 191 ms, 24 frames, largest 0.11
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 202 ms, 25 frames, largest 0.09
+  sel:open    dock         op held 0.5
+  sel:open    acc          op held 1
+  sel:open    sel          op held 0.5; angle 0->180deg over 200 ms, 25 frames, largest 0.11; height 16->16px over 192 ms, 24 frames, largest 0.13; y 200.3->200.3px over 200 ms, 25 frames, largest 0.13; x 211->211px over 192 ms, 24 frames, largest 0.13
+  sel:close   dock         op held 0.5
+  sel:close   acc          op held 1
+  sel:close   sel          op held 0.5; angle 180->0deg over 191 ms, 24 frames, largest 0.11; height 16->16px over 191 ms, 24 frames, largest 0.13; y 200.3->200.3px over 191 ms, 24 frames, largest 0.13; x 211->211px over 191 ms, 24 frames, largest 0.13
+== base chromium chev no-preference dark
+  dock:open   dock         op held 0.5; angle 0->180deg over 117 ms, 15 frames, largest 0.12; height 12->12px over 117 ms, 14 frames, largest 0.16; y 46->46px over 117 ms, 15 frames, largest 0.15; x 666.9->666.9px over 117 ms, 14 frames, largest 0.15
+  dock:open   acc          op held 1
+  dock:open   sel          op held 0.5
+  dock:close  dock         op held 0.5; angle 180->0deg over 116 ms, 15 frames, largest 0.11; height 12->12px over 116 ms, 15 frames, largest 0.15; y 46->46px over 116 ms, 15 frames, largest 0.15; x 666.9->666.9px over 116 ms, 14 frames, largest 0.15
+  dock:close  acc          op held 1
+  dock:close  sel          op held 0.5
+  acc:open    dock         op held 0.5
+  acc:open    acc          op held 1; angle 0->180deg over 192 ms, 24 frames, largest 0.10; height 16->16px over 192 ms, 24 frames, largest 0.13; y 125.6->125.6px over 192 ms, 24 frames, largest 0.13; x 316->316px over 192 ms, 24 frames, largest 0.12
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 192 ms, 24 frames, largest 0.09
+  acc:close   dock         op held 0.5
+  acc:close   acc          op held 1; angle 180->0deg over 193 ms, 24 frames, largest 0.10; height 16->16px over 193 ms, 24 frames, largest 0.15; y 125.6->125.6px over 193 ms, 24 frames, largest 0.15; x 316->316px over 193 ms, 23 frames, largest 0.15
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 193 ms, 24 frames, largest 0.10
+  sel:open    dock         op held 0.5
+  sel:open    acc          op held 1
+  sel:open    sel          op held 0.5; angle 0->180deg over 192 ms, 24 frames, largest 0.10; height 16->16px over 192 ms, 24 frames, largest 0.13; y 200.3->200.3px over 192 ms, 24 frames, largest 0.12; x 211->211px over 192 ms, 24 frames, largest 0.12
+  sel:close   dock         op held 0.5
+  sel:close   acc          op held 1
+  sel:close   sel          op held 0.5; angle 180->0deg over 199 ms, 25 frames, largest 0.10; height 16->16px over 190 ms, 24 frames, largest 0.13; y 200.3->200.3px over 199 ms, 25 frames, largest 0.13; x 211->211px over 190 ms, 24 frames, largest 0.12
+== base chromium config reduce light
+  open        chev         op held 1; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  open        region       op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        body         op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        below        op held 1; y 407.8->788.3px over 0 ms, 1 frames, largest 1.00 CUT
+  close       chev         op held 1; angle 180->0deg over 0 ms, 1 frames, largest 1.00 CUT
+  close       region       op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       body         op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       below        op held 1; y 788.3->407.8px over 0 ms, 1 frames, largest 1.00 CUT
+== base chromium config reduce dark
+  open        chev         op held 1; angle 0->180deg over 0 ms, 1 frames, largest 1.00 CUT
+  open        region       op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        body         op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        below        op held 1; y 407.8->788.3px over 0 ms, 1 frames, largest 1.00 CUT
+  close       chev         op held 1; angle 180->0deg over 0 ms, 1 frames, largest 1.00 CUT
+  close       region       op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       body         op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       below        op held 1; y 788.3->407.8px over 0 ms, 1 frames, largest 1.00 CUT
+== base chromium config no-preference light
+  open        chev         op held 1; angle 0->180deg over 205 ms, 22 frames, largest 0.10; height 16->16px over 205 ms, 22 frames, largest 0.13; y 346.4->346.4px over 205 ms, 22 frames, largest 0.13; x 318->318px over 205 ms, 22 frames, largest 0.13
+  open        region       op held 1; height 0->380.5px over 217 ms, 23 frames, largest 0.07
+  open        body         op held 1; height 0->380.5px over 217 ms, 23 frames, largest 0.08
+  open        below        op held 1; y 407.8->788.3px over 217 ms, 23 frames, largest 0.07
+  close       chev         op held 1; angle 180->0deg over 187 ms, 24 frames, largest 0.10; height 16->16px over 187 ms, 24 frames, largest 0.13; y 346.4->346.4px over 187 ms, 24 frames, largest 0.13; x 318->318px over 187 ms, 24 frames, largest 0.13
+  close       region       op held 1; height 380.5->0px over 204 ms, 26 frames, largest 0.07
+  close       body         op held 1; height 380.5->0px over 196 ms, 25 frames, largest 0.12
+  close       below        op held 1; y 788.3->407.8px over 204 ms, 26 frames, largest 0.07
+== base chromium config no-preference dark
+  open        chev         op held 1; angle 0->180deg over 203 ms, 24 frames, largest 0.11; height 16->16px over 193 ms, 23 frames, largest 0.11; y 346.4->346.4px over 193 ms, 23 frames, largest 0.11; x 318->318px over 193 ms, 23 frames, largest 0.11
+  open        region       op held 1; height 0->380.5px over 213 ms, 25 frames, largest 0.08
+  open        body         op held 1; height 0->380.5px over 213 ms, 25 frames, largest 0.07
+  open        below        op held 1; y 407.8->788.3px over 213 ms, 25 frames, largest 0.08
+  close       chev         op held 1; angle 180->0deg over 185 ms, 22 frames, largest 0.22; height 16->16px over 185 ms, 22 frames, largest 0.13; y 346.4->346.4px over 185 ms, 22 frames, largest 0.13; x 318->318px over 185 ms, 22 frames, largest 0.13
+  close       region       op held 1; height 380.5->0px over 201 ms, 24 frames, largest 0.12
+  close       body         op held 1; height 380.5->0px over 193 ms, 23 frames, largest 0.11
+  close       below        op held 1; y 788.3->407.8px over 201 ms, 24 frames, largest 0.12
+== base chromium tooltip reduce light
+  hover       tip          op 0->1 over 192 ms, 24 frames, largest 0.06
+  leave       tip          op 1->0.019 over 108 ms, 14 frames, largest 0.08
+  focus       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.026 over 107 ms, 14 frames, largest 0.08
+== base chromium tooltip reduce dark
+  hover       tip          op 0->1 over 199 ms, 25 frames, largest 0.06
+  leave       tip          op 1->0.017 over 108 ms, 14 frames, largest 0.09
+  focus       tip          op 0->1 over 193 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.029 over 107 ms, 14 frames, largest 0.08
+== base chromium tooltip no-preference light
+  hover       tip          op 0->1 over 201 ms, 25 frames, largest 0.05
+  leave       tip          op 1->0.019 over 109 ms, 14 frames, largest 0.10
+  focus       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.019 over 108 ms, 14 frames, largest 0.09
+== base chromium tooltip no-preference dark
+  hover       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  leave       tip          op 1->0.022 over 107 ms, 14 frames, largest 0.08
+  focus       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.019 over 108 ms, 14 frames, largest 0.08
+== base chromium scrim reduce light
+  open        scrim        op absent
+  close       scrim        op absent
+== base chromium scrim reduce dark
+  open        scrim        op absent
+  close       scrim        op absent
+== base chromium scrim no-preference light
+  open        scrim        op absent
+  close       scrim        op absent
+== base chromium scrim no-preference dark
+  open        scrim        op absent
+  close       scrim        op absent
+== cure chromium anim reduce light
+  show        host         op 0->1 over 142 ms, 18 frames, largest 0.12
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.12
+  hide        host         op 1->0 over 142 ms, 18 frames, largest 0.15
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== cure chromium anim reduce dark
+  show        host         op 0->1 over 142 ms, 18 frames, largest 0.13
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.13
+  hide        host         op 1->0 over 140 ms, 18 frames, largest 0.13
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== cure chromium anim no-preference light
+  show        host         op 0->1 over 192 ms, 24 frames, largest 0.09; x 24->16px over 174 ms, 21 frames, largest 0.10
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 140 ms, 18 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.13
+  hide        host         op 1->0 over 184 ms, 23 frames, largest 0.09; x 16->24px over 176 ms, 21 frames, largest 0.10
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== cure chromium anim no-preference dark
+  show        host         op 0->1 over 192 ms, 24 frames, largest 0.09; x 24->16px over 175 ms, 21 frames, largest 0.10
+  show        slideOnly    op 0->1 over 0 ms, 1 frames, largest 1.00 CUT; y 88->88px over 140 ms, 18 frames, largest 0.50
+  show        spinnerOpen  op 0->1 over 142 ms, 18 frames, largest 0.12
+  hide        host         op 1->0 over 183 ms, 23 frames, largest 0.10; x 16->24px over 175 ms, 21 frames, largest 0.10
+  hide        slideOnly    op 1->0 over 0 ms, 1 frames, largest 1.00 CUT
+  hide        spinnerOpen  op held 1
+== cure chromium chev reduce light
+  dock:open   dock         op held 0.5; rest 1->0 over 108 ms, 14 frames, largest 0.18; turned 0->1 over 108 ms, 14 frames, largest 0.18; turned>0 while angle>1deg: 0
+  dock:open   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  dock         op held 0.5; rest 0->1 over 107 ms, 14 frames, largest 0.18; turned 1->0 over 107 ms, 14 frames, largest 0.18; turned>0 while angle>1deg: 0
+  dock:close  acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    acc          op held 1; rest 1->0 over 108 ms, 14 frames, largest 0.21; turned 0->1 over 108 ms, 14 frames, largest 0.21; turned>0 while angle>1deg: 0
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 0 ms, 1 frames, largest 1.00 CUT; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   acc          op held 1; rest 0->1 over 110 ms, 14 frames, largest 0.19; turned 1->0 over 110 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 0 ms, 1 frames, largest 1.00 CUT; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    sel          op held 0.5; rest 1->0 over 108 ms, 14 frames, largest 0.19; turned 0->1 over 108 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+  sel:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   sel          op held 0.5; rest 0->1 over 108 ms, 14 frames, largest 0.18; turned 1->0 over 108 ms, 14 frames, largest 0.18; turned>0 while angle>1deg: 0
+== cure chromium chev reduce dark
+  dock:open   dock         op held 0.5; rest 1->0 over 110 ms, 14 frames, largest 0.19; turned 0->1 over 110 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+  dock:open   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  dock         op held 0.5; rest 0->1 over 116 ms, 15 frames, largest 0.18; turned 1->0 over 107 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+  dock:close  acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    acc          op held 1; rest 1->0 over 108 ms, 14 frames, largest 0.18; turned 0->1 over 117 ms, 15 frames, largest 0.18; turned>0 while angle>1deg: 0
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 0 ms, 1 frames, largest 1.00 CUT; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   acc          op held 1; rest 0->1 over 110 ms, 14 frames, largest 0.18; turned 1->0 over 110 ms, 14 frames, largest 0.18; turned>0 while angle>1deg: 0
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 0 ms, 1 frames, largest 1.00 CUT; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    sel          op held 0.5; rest 1->0 over 107 ms, 14 frames, largest 0.19; turned 0->1 over 117 ms, 15 frames, largest 0.18; turned>0 while angle>1deg: 0
+  sel:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   sel          op held 0.5; rest 0->1 over 116 ms, 15 frames, largest 0.19; turned 1->0 over 107 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+== cure chromium chev no-preference light
+  dock:open   dock         op held 0.5; angle 0->180deg over 118 ms, 15 frames, largest 0.11; height 12->12px over 118 ms, 15 frames, largest 0.16; y 46->46px over 118 ms, 15 frames, largest 0.16; x 666.9->666.9px over 118 ms, 14 frames, largest 0.16; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  dock         op held 0.5; angle 180->0deg over 117 ms, 15 frames, largest 0.13; height 12->12px over 117 ms, 15 frames, largest 0.15; y 46->46px over 117 ms, 13 frames, largest 0.16; x 666.9->666.9px over 117 ms, 15 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    acc          op held 1; angle 0->180deg over 199 ms, 25 frames, largest 0.10; height 16->16px over 191 ms, 24 frames, largest 0.12; y 125.6->125.6px over 191 ms, 24 frames, largest 0.12; x 316->316px over 191 ms, 24 frames, largest 0.12; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 199 ms, 25 frames, largest 0.10; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   acc          op held 1; angle 180->0deg over 193 ms, 24 frames, largest 0.10; height 16->16px over 193 ms, 24 frames, largest 0.13; y 125.6->125.6px over 193 ms, 24 frames, largest 0.13; x 316->316px over 193 ms, 24 frames, largest 0.13; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 193 ms, 24 frames, largest 0.09; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    sel          op held 0.5; angle 0->180deg over 198 ms, 25 frames, largest 0.10; height 16->16px over 190 ms, 24 frames, largest 0.12; y 200.3->200.3px over 198 ms, 25 frames, largest 0.12; x 211->211px over 190 ms, 24 frames, largest 0.12; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   sel          op held 0.5; angle 180->0deg over 192 ms, 24 frames, largest 0.11; height 16->16px over 192 ms, 24 frames, largest 0.13; y 200.3->200.3px over 192 ms, 24 frames, largest 0.13; x 211->211px over 192 ms, 24 frames, largest 0.13; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+== cure chromium chev no-preference dark
+  dock:open   dock         op held 0.5; angle 0->180deg over 117 ms, 15 frames, largest 0.11; height 12->12px over 117 ms, 15 frames, largest 0.15; y 46->46px over 117 ms, 15 frames, largest 0.15; x 666.9->666.9px over 117 ms, 14 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:open   sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  dock         op held 0.5; angle 180->0deg over 115 ms, 15 frames, largest 0.11; height 12->12px over 115 ms, 15 frames, largest 0.15; y 46->46px over 115 ms, 15 frames, largest 0.16; x 666.9->666.9px over 115 ms, 14 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  dock:close  sel          op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    acc          op held 1; angle 0->180deg over 192 ms, 24 frames, largest 0.10; height 16->16px over 192 ms, 24 frames, largest 0.13; y 125.6->125.6px over 192 ms, 24 frames, largest 0.13; x 316->316px over 192 ms, 24 frames, largest 0.13; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:open    sel          op held 0.5; y 200.3->240.3px over 192 ms, 24 frames, largest 0.09; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   acc          op held 1; angle 180->0deg over 192 ms, 24 frames, largest 0.12; height 16->16px over 192 ms, 22 frames, largest 0.15; y 125.6->125.6px over 192 ms, 22 frames, largest 0.15; x 316->316px over 192 ms, 22 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  acc:close   sel          op held 0.5; y 240.3->200.3px over 192 ms, 24 frames, largest 0.09; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:open    sel          op held 0.5; angle 0->180deg over 192 ms, 24 frames, largest 0.12; height 16->16px over 192 ms, 24 frames, largest 0.15; y 200.3->200.3px over 192 ms, 24 frames, largest 0.15; x 211->211px over 192 ms, 24 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   dock         op held 0.5; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   acc          op held 1; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  sel:close   sel          op held 0.5; angle 180->0deg over 200 ms, 25 frames, largest 0.12; height 16->16px over 191 ms, 24 frames, largest 0.12; y 200.3->200.3px over 200 ms, 25 frames, largest 0.12; x 211->211px over 191 ms, 24 frames, largest 0.12; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+== cure chromium config reduce light
+  open        chev         op held 1; rest 1->0 over 109 ms, 12 frames, largest 0.19; turned 0->1 over 109 ms, 12 frames, largest 0.19; turned>0 while angle>1deg: 0
+  open        region       op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        body         op 0->1 over 109 ms, 12 frames, largest 0.19; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        below        op held 1; y 407.8->788.3px over 0 ms, 1 frames, largest 1.00 CUT
+  close       chev         op held 1; rest 0->1 over 118 ms, 13 frames, largest 0.18; turned 1->0 over 118 ms, 13 frames, largest 0.18; turned>0 while angle>1deg: 0
+  close       region       op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       body         op 1->0 over 118 ms, 13 frames, largest 0.18; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       below        op held 1; y 788.3->407.8px over 0 ms, 1 frames, largest 1.00 CUT
+== cure chromium config reduce dark
+  open        chev         op held 1; rest 1->0 over 110 ms, 13 frames, largest 0.18; turned 0->1 over 110 ms, 13 frames, largest 0.18; turned>0 while angle>1deg: 0
+  open        region       op held 1; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        body         op 0->1 over 110 ms, 13 frames, largest 0.18; height 0->380.5px over 0 ms, 1 frames, largest 1.00 CUT
+  open        below        op held 1; y 407.8->788.3px over 0 ms, 1 frames, largest 1.00 CUT
+  close       chev         op held 1; rest 0->1 over 119 ms, 15 frames, largest 0.19; turned 1->0 over 110 ms, 14 frames, largest 0.19; turned>0 while angle>1deg: 0
+  close       region       op held 1; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       body         op 1->0 over 110 ms, 14 frames, largest 0.19; height 380.5->0px over 0 ms, 1 frames, largest 1.00 CUT
+  close       below        op held 1; y 788.3->407.8px over 0 ms, 1 frames, largest 1.00 CUT
+== cure chromium config no-preference light
+  open        chev         op held 1; angle 0->180deg over 199 ms, 24 frames, largest 0.11; height 16->16px over 199 ms, 24 frames, largest 0.15; y 346.4->346.4px over 199 ms, 23 frames, largest 0.15; x 318->318px over 199 ms, 23 frames, largest 0.15; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  open        region       op held 1; height 0->380.5px over 209 ms, 26 frames, largest 0.08
+  open        body         op held 1; height 0->380.5px over 209 ms, 26 frames, largest 0.07
+  open        below        op held 1; y 407.8->788.3px over 209 ms, 26 frames, largest 0.08
+  close       chev         op held 1; angle 180->0deg over 187 ms, 24 frames, largest 0.12; height 16->16px over 187 ms, 24 frames, largest 0.16; y 346.4->346.4px over 187 ms, 23 frames, largest 0.16; x 318->318px over 187 ms, 23 frames, largest 0.16; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  close       region       op held 1; height 380.5->0px over 202 ms, 26 frames, largest 0.08
+  close       body         op held 1; height 380.5->0px over 195 ms, 25 frames, largest 0.12
+  close       below        op held 1; y 788.3->407.8px over 202 ms, 26 frames, largest 0.08
+== cure chromium config no-preference dark
+  open        chev         op held 1; angle 0->180deg over 200 ms, 24 frames, largest 0.10; height 16->16px over 200 ms, 24 frames, largest 0.13; y 346.4->346.4px over 200 ms, 24 frames, largest 0.13; x 318->318px over 200 ms, 24 frames, largest 0.13; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  open        region       op held 1; height 0->380.5px over 209 ms, 26 frames, largest 0.07
+  open        body         op held 1; height 0->380.5px over 209 ms, 26 frames, largest 0.07
+  open        below        op held 1; y 407.8->788.3px over 209 ms, 26 frames, largest 0.07
+  close       chev         op held 1; angle 180->0deg over 190 ms, 24 frames, largest 0.11; height 16->16px over 190 ms, 24 frames, largest 0.13; y 346.4->346.4px over 190 ms, 24 frames, largest 0.13; x 318->318px over 190 ms, 24 frames, largest 0.13; rest held 1; turned held 0; turned>0 while angle>1deg: 0
+  close       region       op held 1; height 380.5->0px over 205 ms, 26 frames, largest 0.07
+  close       body         op held 1; height 380.5->0px over 198 ms, 25 frames, largest 0.11
+  close       below        op held 1; y 788.3->407.8px over 205 ms, 26 frames, largest 0.07
+== cure chromium tooltip reduce light
+  hover       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  leave       tip          op 1->0.021 over 109 ms, 14 frames, largest 0.09
+  focus       tip          op 0->1 over 191 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.01 over 107 ms, 14 frames, largest 0.09
+== cure chromium tooltip reduce dark
+  hover       tip          op 0->1 over 192 ms, 24 frames, largest 0.06
+  leave       tip          op 1->0.019 over 108 ms, 14 frames, largest 0.08
+  focus       tip          op 0->1 over 200 ms, 25 frames, largest 0.05
+  blur        tip          op 1->0.024 over 107 ms, 14 frames, largest 0.10
+== cure chromium tooltip no-preference light
+  hover       tip          op 0->1 over 200 ms, 25 frames, largest 0.05
+  leave       tip          op 1->0.02 over 108 ms, 14 frames, largest 0.09
+  focus       tip          op 0->1 over 200 ms, 25 frames, largest 0.05
+  blur        tip          op 1->0.026 over 107 ms, 14 frames, largest 0.09
+== cure chromium tooltip no-preference dark
+  hover       tip          op 0->1 over 199 ms, 25 frames, largest 0.06
+  leave       tip          op 1->0.019 over 108 ms, 14 frames, largest 0.09
+  focus       tip          op 0->1 over 192 ms, 24 frames, largest 0.05
+  blur        tip          op 1->0.02 over 108 ms, 14 frames, largest 0.09
+== cure chromium scrim reduce light
+  open        scrim        op absent
+  close       scrim        op absent
+== cure chromium scrim reduce dark
+  open        scrim        op absent
+  close       scrim        op absent
+== cure chromium scrim no-preference light
+  open        scrim        op absent
+  close       scrim        op absent
+== cure chromium scrim no-preference dark
+  open        scrim        op absent
+  close       scrim        op absent
