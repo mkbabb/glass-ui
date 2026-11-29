@@ -40,12 +40,13 @@ The standing law the cures answer to: nothing changes instantly; motion has weig
 **The cure.**
 
 - glass 11.1.2: the two faces trade on one window, out then in. The old face is gone by 55 % of the travel (about 80 ms); the new face starts at 45 % and fills in over about 180 ms. Each is at 0.09 at the middle, so they never show at strength together. The fade is on the face as a whole, so every seat in it fades together, wrapper or not. This is the window the dock's redesign uses.
-- keyframes.js: the first painted frame is the spring's start, and the clock runs from there (a first step of 0), as the redesign's own loop does. That bounds the step after a long first frame.
+- glass 11.1.2: the dock's spring covers at most one 60 Hz frame of its motion per frame, as glass's exit fades do, so a long frame slows the motion by what it overran instead of skipping that part in one step (second challenge, round 2).
+- ~~keyframes.js: the first painted frame is the spring's start (a first step of 0). That bounds the step after a long first frame.~~ It does not: the long frame falls on the spring's second frame. With a first step of 0, the old face's step across a 25, 36, 50, 80 or 92 ms frame is 0.18, 0.33, 0.54, 0.98 or 1.00, against 0.33, 0.49, 0.70, 0.91 and 0.91 today; with the capped clock it is 0.20 at every length.
 - The arm's cost is not a patch-sized change: it is the shape of the measurement and of a value that restyles the whole dock every frame. It is a requirement on the redesign in 11.2.0: the arm costs one frame's work.
 
-**Read with the cure** (Chromium): no seat shows in the first frame; the new face fills in over 174 to 185 ms in steps of at most 0.22 between frames 17 ms apart; the old face leaves in 74 to 77 ms in steps of at most 0.27; both at once peak at 0.07 to 0.09. WebKit reads the same: the new face over 171 to 201 ms in steps of at most 0.35, the old one gone in 78 to 98 ms in steps of at most 0.33, both at once at most 0.09. Where a long frame comes second, a step still jumps (0.45 to 0.91 on the fourier repro's first hover open after the page loads at 1440, after a 25 to 66 ms frame); that one is the arm's and keyframes.js's.
+**Read with the cure** (Chromium): no seat shows in the first frame; the new face fills in over 174 to 185 ms in steps of at most 0.22 between frames 17 ms apart; the old face leaves in 74 to 77 ms in steps of at most 0.27; both at once peak at 0.07 to 0.09. WebKit reads the same: the new face over 171 to 201 ms in steps of at most 0.35, the old one gone in 78 to 98 ms in steps of at most 0.33, both at once at most 0.09. Before the capped clock, a long second frame still made one step jump (0.45 to 0.91 on the fourier repro's first hover open after the page loads at 1440, after a 25 to 66 ms frame). With it, under a 4x CPU throttle in Chromium, no face steps more than 0.25 in a frame over 6 opens and 6 closes (11.1.1: 0.3 to 1), and with an 80 ms task at a motion's start no more than 0.24 in Chromium and 0.25 in WebKit (11.1.1: up to 1 in both); a motion with a long frame ends later by what the frame overran.
 
-**The release.** glass 11.1.2 (the fade); keyframes.js's next release (the first step); glass 11.2.0 (the arm).
+**The release.** glass 11.1.2 (the fade and the capped clock); glass 11.2.0 (the arm).
 
 ### 2. The dock drifts sideways while it moves
 
@@ -143,7 +144,7 @@ Read (Chromium): at 1440 a press and a key move no seat; at 390, where the row d
 
 **What glass changes.** Items 1 to 4, and the closed seal's tooltip (`demo/app/dock/ChromeDock.vue:688-697`) now closes when the dock opens instead of following the hidden seal 142 to 145 px. The transport dock's seat kept in both postures (`demo/components/instrument/transport/TransportDock.vue`) lands on its rest at the end of a motion.
 
-**What keyframes changes.** keyframes.js, the library: the first frame of a managed spring is its start, and the clock runs from there (`src/animation/physics/playback.ts:242`). Every site that uses glass's dock gets it when its lockfile moves to that release. The chrome dock itself needs nothing.
+**What keyframes changes.** Nothing for the dock: from 11.1.2 glass's dock springs run on glass's own capped clock. keyframes.js's managed loop (`src/animation/physics/playback.ts:242`) still covers the whole time since the last frame in one step, so its own springs jump after a long frame; the same cap there would bound them, and a first step of 0 alone does not. The chrome dock itself needs nothing.
 
 ### daraksha (daraksha.babb.dev, glass 11.0.2)
 

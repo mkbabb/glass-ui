@@ -25,7 +25,7 @@ No reading here depends on backdrop blur.
 
 | item | reproduces | root | whose | cure | release |
 | --- | --- | --- | --- | --- | --- |
-| 1. Rough first and last frames | The open's first frame: yes, for a seat in a `display: contents` group. Two faces at strength in one frame: yes, on every open and close. The fixed first step: yes. Long frames at a morph's start: yes, and a long frame there turns into one large step. The close's last frames: yes (item 4). | The entering seats' reveal is authored on the pane's direct children, over 55 ms (`layers.css:277-376`); the leaving pane fades on `1 − p` (`:202-204`), so it is still at 0.7 when the entering face is at 0.6. The arm's style work (`useDockMorph.ts:108-132`) lands in the morph's first frames. keyframes' managed loop takes a fixed 16.667 ms first step (`playback.ts:242`). | glass; keyframes.js | Both faces on one window, out then in (W-I.8's R-3), on the panes. The arm's cost is a hard cell of 11.2.0. keyframes.js starts the clock at the first painted frame. | 11.1.2; keyframes.js; 11.2.0 |
+| 1. Rough first and last frames | The open's first frame: yes, for a seat in a `display: contents` group. Two faces at strength in one frame: yes, on every open and close. The fixed first step: yes. Long frames at a morph's start: yes, and a long frame there turns into one large step. The close's last frames: yes (item 4). | The entering seats' reveal is authored on the pane's direct children, over 55 ms (`layers.css:277-376`); the leaving pane fades on `1 − p` (`:202-204`), so it is still at 0.7 when the entering face is at 0.6. The arm's style work (`useDockMorph.ts:108-132`) lands in the morph's first frames. keyframes' managed loop takes a fixed 16.667 ms first step (`playback.ts:242`). | glass; keyframes.js | Both faces on one window, out then in (W-I.8's R-3), on the panes. The arm's cost is a hard cell of 11.2.0. keyframes.js starts the clock at the first painted frame (withdrawn in the second challenge's round 2: the dock's spring runs on a clock capped at one 60 Hz frame per frame). | 11.1.2; keyframes.js; 11.2.0 |
 | 2. Sideways drift | The plate: no on glass's docks (centre held to 0.01 to 0.23 px); yes on daraksha, by daraksha's own fission row. The content: yes, 4 to 15.6 px. The layout box: yes, in one frame. | The pad lerp (`morph.css:119-123`, `:150-154`) under once-read origins. The reveal's 0.82 scale about each child's centre (`layers.css:315`). The reserve (`layers.css:127-132`). daraksha: `SiteDock.vue:476-488`. | glass; daraksha | The pad takes each posture's value. The pop is deleted. daraksha centres its pair at rest. | 11.1.2. daraksha now. The layout box and a seat that rides the edge are hard cells of 11.2.0. |
 | 3. The theme seat on hover, press and key | Hover: no. Press and a key's reach: yes, 4 px at 1440 and 12 to 14 px at 390, in one frame. | Reach counts the ring's room for a press that draws no ring (`useDockRun.ts:217-229`, `:401-406`). A fitting run still overflows its port by up to twice the ring's reach (`run.css:386-440`), so a key's reach scrolls it. The glide writes into a `mandatory` snap port (`useDockRun.ts:268-273`, `run.css:260`), which snaps every write. | glass | Reach counts the ring's room only where a ring paints. A fitting horizontal run is no scroll port. The glide holds the snap while it runs. | 11.1.2. wi8's 390 jump is a hard cell of 11.2.0. |
 | 4. The collapse's last frames jump | Yes. | The spring's default settle thresholds (`useDockSpring.ts:95-104`) give 280 to 300 ms of tail nobody sees. Endpoints are read as whole pixels (`dockMorphMeasure.ts:7-11`, `:316-320`, `:772`). The pad lerp (item 2). | glass | Settle at the scalar's first crossing. Read sizes to the fraction. Pin the pad. | 11.1.2. wi8's end snap is a hard cell of 11.2.0. |
@@ -74,6 +74,8 @@ The two faces trade on one window, out then in, as the redesign's R-3 rules (`wa
 
 ### The first step: keyframes.js
 
+**Withdrawn (second challenge, round 2).** A first step of 0 does not bound the step after a long frame; 11.1.2's dock spring runs on a capped clock instead (*Second challenge, round 2*, S1).
+
 Every open's first step is a fixed distance whatever the frame's length (record: 32.8 px at 1440 in both engines). keyframes.js's managed loop takes its first step as 16.667 ms:
 
 ```ts
@@ -96,7 +98,7 @@ In glass's 6.0.0 dist this is `sequence-BvpIpCGp.js:119-121`. At 120 Hz the firs
 
 **Why a long frame shows as a jump.** The spring's clock runs on wall time. The fourier repro's open at 1440 (`tools/fold/seal-series.mjs`, Chromium, the patched tree) paints the first spring frame at `p = 0.05` (the fixed 16.7 ms step), then waits 36 ms, then paints `p = 0.32`: the leaving face falls from 0.91 to 0.41 and the plate covers a quarter of its travel in one frame. That is the 0.45 to 0.91 step above, and the record's 47 to 363 px steps.
 
-**Placement.** The arm's cost is not a patch: it is the shape of `measure` and `anchor` (read, write, read again, in one task) and of a scalar that restyles the whole subtree each frame. It is a hard cell of 11.2.0 (*Hard cells*, 7). keyframes.js's first-step cure bounds the jump that follows a long first frame; it does not shorten the frame.
+**Placement.** The arm's cost is not a patch: it is the shape of `measure` and `anchor` (read, write, read again, in one task) and of a scalar that restyles the whole subtree each frame. It is a hard cell of 11.2.0 (*Hard cells*, 7). keyframes.js's first-step cure bounds the jump that follows a long first frame; it does not shorten the frame. (Withdrawn in the second challenge's round 2: it does not bound that jump; the capped clock does.)
 
 ### wi8's end snap
 
@@ -474,6 +476,421 @@ The browser suite (`vitest.browser.config.ts`) was not run.
 - **A reversal mid-morph with a persistent region.** The region's shift is written only for a morph that starts unscaled; a reversal starts scaled and holds its painted box by its origin, as before. No cell reverses a morph.
 - **WebKit on an idle machine after the region's shift.** Its last run was taken under load (frames often 20 to 50 ms); the run before it, of the patch without the shift, is kept beside it for the readings the shift does not touch.
 
+## Second challenge, round 1 (2026-11-28)
+
+Built by a workflow seat (claude-opus-5-5) from the fold's accepted list: value.js's items 2, 6, 8, 9, 10, 11(b), 11(d), 13 and 15 (`inbound/value-js-2026-11-24-four-sites.md`), the owner's rail end (`inbound/owner-2026-11-23-rail-end.md`) and LF-56.
+
+**Base.** `v11.1.1` itself: `git archive v11.1.1 -- . ':(exclude)docs'`, nothing applied, `node_modules` a symlink to the main checkout. The phone-scroll patch is no longer under the base. `cure-11.1.2.patch` is the cure tree's `git diff` against it: `git apply --check` is clean on a fresh archive, and `patch -p1` applies it with no fuzz and no offset.
+
+### What changed
+
+| item | change | files |
+| --- | --- | --- |
+| 2 | The face content's clip reads the directional `--dock-expand-t`, as the panes do; it read `--dock-morph-t`, which runs 0 to 1 both ways. | `dock/styles/crossfade.css` |
+| 6 | Each spring easing is sampled until its spring is within 0.1 %, and its clock is that horizon: the last out-of-band time × 49/48 (the last stop sits at 48/49 of the clock), rounded up to 10 ms. `--spring-<name>-settle`, and so `-duration`, is that horizon. The exit clocks keep their values: each is 0.6 × the row's band settle, written as its seconds. The header mirror gains a `clock` column; LAW 0's text now says what the band gates (whether a peak is visible), since every curve now carries its physical peak. The entrance register's engine-free solve follows the horizon; the field control's press curve is put on its own clock (`--spring-press-duration`; it rode `--duration-control`, 0.12 s, which matched the old horizon by chance). | `scripts/regen-spring-tokens.mjs`, `motion/spring/springProjection.ts`, `springPresets.ts`, `tokens/scheme-spring.css` (regenerated), `motion/reveal/entranceRegister.ts`, `_shared/field/control.css` |
+| 8 | Under reduced motion the faces trade on `--dock-fade-reduced` (0.14 s), in place. | `dock/styles/shell.css`, `layers.css` |
+| 9 | The scheme flip stamps `data-glass-scheme-flip` on the root for two frames, and in that window the dock controls' colour clock (`--dock-motion-fast`) is 0 s, so their words and glyph change on the frame the page does. | `composables/dark/useGlobalDark.ts`, `dock/styles/index.css` |
+| 10 | GlassDock stamps `data-summary` from a MutationObserver on the summary, and fades new content in (`--duration-fast`, WAAPI opacity) when it arrives on the folded face at rest; an arriving morph cancels the fade. | `dock/GlassDock.vue` |
+| 11(b) | `PopoverContent` places against its own root's trigger when no `reference` or `PopoverAnchor` names another: a trigger wrapped in a Tooltip registers with the Tooltip's popper root, and the popover's own root was left with no anchor. | `popover/PopoverContent.vue` |
+| 11(d) | Witnessed only: glass's tooltips pass from seat to seat on both trees and in both engines (the next seat's tooltip opens 46 to 78 ms after the pointer reaches it), so nothing is built. | – |
+| 13 | (a) `useAurora` releases its runtime once the canvas has left the page (at once without a leave transition, at the leave's end with one). (b) The root fades in from clear on mount over `--duration-slow`; reduced motion drops it. | `aurora/composables/useAurora.ts`, `aurora/Aurora.vue` |
+| 15 | The seven summary-emptiness rules read `[data-summary]` and `[data-persistent]`, stamped on the root by GlassDock; the run's five `:has(> .dock-run-mark)` rules read `[data-marked]`. Each attribute rule names `data-summary` twice to keep the specificity of the `:has()` it replaces; at one less, run.css's region margin won and the empty-summary pill was 6 px wider (witnessed, then fixed). | `dock/GlassDock.vue`, `dock/styles/morph.css`, `run.css` |
+| rail end | A vertical dock's `--dock-padding-block` defaults to its `--dock-padding-inline` (density.css), so the end pad equals the side pad. A page that sets its own block pad keeps it. The first version wrote the vertical rule's `padding-block` from the inline token, which would have overridden atlas's own `--dock-padding-block: 0.875rem` (`platform/chrome/dock/Dock.css:52`, inline 0 px); the token default leaves it alone. | `dock/styles/density.css`, `morph.css` |
+| LF-56 | The press-outside test, the seat-press test and the touch gate read `event.composedPath()`; `isTeleportedTarget` takes the event and walks its path. | `dock/composables/useDockState.ts`, `_shared/overlay/isTeleportedTarget.ts`, `composables/dom/useTouchGate.ts` |
+| – | `useInDockFace` (added by the first round, read nowhere) is deleted: the export-reach gate named it. | `dock/composables/dockContext.ts` |
+
+Tests changed with them: `GlassDock.shadow-root-press.test.ts` (new; 1 of 2 fails on v11.1.1), a last-step case in `springProjection.test.ts` (fails on v11.1.1: press steps 2.4 %), the exit-clock readers in `dissolve.test.ts` and `route-motion.test.ts` (the world:foreground figure for `zoom` is now 1.075, 0.72 s over 0.67 s), and the selector readers in `GlassDock.run-mark.test.ts`, `dock-hover-corner.test.ts`, `collapsed-rim-fills-pill.test.ts` and `forms-seam.test.ts`.
+
+`data-morphing` stays the public landing signal; nothing here renames or retimes it.
+
+### The probe
+
+`tools/second/probe.mjs` (mounts in `tools/second/mounts/`, built into each tree's `slim-dist` by `tools/root/slim/build.sh`; one browser per run, a context per cell, everything closed in `finally`; `tools/second/summary.py` prints a run). Readings: `tools/second/readings/probe-chromium.json` and `probe-webkit.json`. 1440 × 900, light.
+
+| cell | what is read | v11.1.1, Chromium | cure, Chromium | v11.1.1, WebKit | cure, WebKit |
+| --- | --- | --- | --- | --- | --- |
+| 2 | the active face's visible share through a fold | starts 0, ends 1, rises 24 times | starts 1, ends 0.001, rises 0 times | starts 0, ends 1, rises 15 times | starts 1, ends 0, rises 0 times |
+| 9 | after the page's theme flips: plate, a word seat, the glyph reach their final colour | plate 0 ms, word 207 ms, glyph 0 ms | plate 0 ms, word 0 ms, glyph 0 ms | plate 0 ms, word 205 ms, glyph 0 ms | plate 0 ms, word 0 ms, glyph 0 ms |
+| 10 | folded summary filled after empty: its opacity | first frame 1, full at once | first frame 0, full after 185 ms | first frame 1, full at once | first frame 0, full after 195 ms |
+| 10 | folded summary's content swapped | stays at 1 | drops to 0, fades in | stays at 1 | drops to 0, fades in |
+| 8 | reduced motion: each face's fade; the plate | open 202 ms, fold 207 ms; width in 1 step | open 140 ms, fold 146 ms; width in 1 step | open 215 ms, fold 208 ms; width in 1 step | open 151 ms, fold 152 ms; width in 1 step |
+| 11(b) | Tooltip-wrapped popover trigger pressed: the content | off screen at (0, -144) | 4 px below, end 0 px | off screen at (0, -144) | 4 px below, end 0 px |
+| 11(d) | seat to seat at 700/300 ms: the second seat's tooltip | opens after 46 ms | opens after 54 ms | opens after 73 ms | opens after 78 ms |
+| rail end | vertical dock, current seat's disc: px from the end / from the side | pill 12/16, rounded 12/16, own pad 18/16 | pill 16/16, rounded 16/16, own pad 18/16 | pill 12/16, rounded 12/16, own pad 18/16 | pill 16/16, rounded 16/16, own pad 18/16 |
+| rail end | horizontal dock, the same (measured, not cured) | 16/12 | 16/12 | 16/12 | 16/12 |
+| 13(a) | Aurora in a 600 ms leave: the context's release | released at 0 ms, canvas in the page; canvas left at 615 ms | released at 619 ms, canvas out of the page; canvas left at 617 ms | released at 0 ms, canvas in the page; canvas left at 634 ms | released at 630 ms, canvas out of the page; canvas left at 622 ms |
+| 13(b) | Aurora shown: the root's opacity | first frame 1 | first frame 0, full after 402 ms | first frame 1 | first frame 0, full after 401 ms |
+| LF-56 | dock in an open shadow root | seat press: folded, menu open; outside press: folded | seat press: open, menu open; outside press: folded | seat press: folded, menu open; outside press: folded | seat press: open, menu open; outside press: folded |
+| 15 | eight folded docks' boxes, v11.1.1 against the cure | 8 of 8 docks identical | | 8 of 8 docks identical | |
+
+"own pad" is a rail that sets `--dock-padding-block: 0.875rem` itself, as atlas's does; it keeps that pad on both trees. In both engines a press on the shadow-rooted dock's seat opened its menu on v11.1.1 too, but the dock folded under it.
+
+`probe-chromium.json` ran on a cure build whose spring clocks were split across two tokens, a version taken back (below); every clock and curve it reads had the same values. The cure page was then rebuilt from the final tree, and `probe-chromium-final-spring.json` re-reads its springs, its ends and its folded boxes there, to the same figures. The WebKit probe and both witness runs used the final build.
+
+The springs, read by seeking each paused transition (157 px glide; px; WebKit reads the same figures to 0.001 px):
+
+| spring | clock, v11.1.1 | step into the end | largest change in 16.7 ms, last quarter | clock, cure | step into the end | largest change in 16.7 ms, last quarter | peak past the end |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| press | 120 ms | 3.80 | 11.19 | 280 ms | 0.12 | 0.47 | 2.38 |
+| present | 200 ms | 3.85 | 5.22 | 330 ms | 0.16 | 0.37 | 0 |
+| dock | 210 ms | 4.21 | 6.21 | 430 ms | 0.14 | 0.16 | 0.47 |
+| panel | 450 ms | 0.96 (from above) | 1.16 | 670 ms | 0.14 | 0.15 | 6.60 |
+| bloom | 370 ms | 0.88 | 1.84 | 580 ms | 0.15 | 0.15 | 0.24 |
+| world | 570 ms | 0.87 | 0.93 | 720 ms | 0.16 | 0.19 | 0 |
+
+The press, dock and bloom curves now carry their physical peaks (1.5 %, 0.3 %, 0.15 %), each inside its row's band, so LAW 0's "lands dead" still holds at each row's amplitude.
+
+**Item 15's trace.** On the probe's page alone, no dock rule invalidates a subtree on either tree: an insertion outside a dock reaches no `:has()` subject. With one site-style root rule added (`:root:has(.r2-flag[data-on]) .glass-dock`, the shape of daraksha's `ControlsSeat.vue:238`), the root becomes a `:has()` subject and every insertion reaches it. Then, over 12 insertions and 12 removals:
+
+| tree | subtree invalidations from a dock rule | elements restyled per insertion (page: 192) |
+| --- | --- | --- |
+| v11.1.1 | 24, from `.glass-dock.collapsed:has(.dock-layer--summary:empty) .dock-persistent > *` and the two `.dock-run:has(> .dock-run-mark)` rules ending in `> *` and `[data-glass-dock-seat] *` | 214 to 215 |
+| cure | 0 | 11 to 12 |
+
+On the cure the trace names no dock rule; what each insertion still restyles is the inserted node, its ancestors and rules that end in their own subject.
+
+**The sweep** (`:has()` in `src/`). The criterion: an argument made of classes, attributes and tags is narrowed by Chromium's features, so an insertion reaches it only when the inserted node carries one; `:empty`, the other structural pseudo-classes and `:not()` inside the argument cannot be narrowed; a universal after the `:has()` spreads the restyle to a subtree.
+
+| rule | verdict |
+| --- | --- |
+| `morph.css`, the seven summary rules | cured (attributes) |
+| `run.css`, the five `:has(> .dock-run-mark)` rules | cured (`data-marked`) |
+| `run.css`, `.dock-run:has(> :not(.dock-run-mark))` and its `::before`/`::after` | stays: the subject is the run, with nothing after it, so an insertion restyles the run's own box |
+| `run.css`, `.dock-layers:has(+ .dock-persistent-end)` | stays: a class argument on a sibling |
+| `shell.css`, `:not(:has(.is-press-keepalive))` | stays: a class argument |
+| `grasp.css`, `glass/dock.css` plate carriers; card, configurator, number field, slider, sheet, dialog, tabs drag, surfaces | stay: class and attribute arguments |
+| `sortable-list`, `:not(:has(…)) > :not(…)` | stays: bounded to a row's children, class arguments |
+| `glass-atom`, `.badge-atom--bare > :not(svg, :has(svg))` | stays: a tag argument, ending in its subject's children |
+| `deck/styles/capture.css`, `:root:has([data-slot="deck-stage"])` | stays: an attribute argument, inside the print capture block; it is also the kind of root rule that exposes the rules above |
+
+**Apply with the colour-mix lane.** The plate's host colour-mix arm is the colour-mix lane's, and this patch carries none of it: the two patches share no file. On a fresh v11.1.1 archive the cure applies alone, before and after `design/colormix-crash/cure.patch`, and with the colour-mix patch and each of `audit/phone-scroll/cure.patch`, `audit/phone-scroll/scrim.patch` and `design/overflow/cure.patch`. Those three conflict among themselves (phone-scroll with scrim, phone-scroll with overflow, in the sheet), without this patch.
+
+### The first round's witness, re-read on v11.1.1
+
+`tools/root/witness.mjs` on the new base and the cure, built from the same trees as the probe (`tools/second/readings/witness-chromium.json`, `witness-webkit.json`). The fourier repro:
+
+| cell | tree | pop | leaving fade, open | entering fade, close | both faces, open / close | tail, open / close (ms) | open, close (ms) | entering seats' drift, open | press: move | key: move | tooltip open at the end |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1440 light | base | 1 | 238 / 0.24 | 60 / 0.3 | 1 / 0.68 | 292 / 295 | 553, 556 | 8.3 | -4 | -4 | True |
+| 1440 dark | base | 1 | 239 / 0.23 | 61 / 0.32 | 1 / 0.67 | 292 / 295 | 553, 556 | 8.87 | -4 | -4 | True |
+| 390 light | base | 1 | 234 / 0.14 | 58 / 0.33 | 1 / 0.68 | 294 / 290 | 552, 554 | 4 | -14 | -14 | – |
+| 390 dark | base | 1 | 237 / 0.14 | 58 / 0.29 | 1 / 0.66 | 296 / 296 | 557, 555 | 4 | -14 | -14 | – |
+| 1440 light | cure | 0 | 74 / 0.47 | 187 / 0.19 | 0 / 0.04 | – / – | 262, 262 | 0.02 | 0 | 0 | False |
+| 1440 dark | cure | 0 | 75 / 0.49 | 179 / 0.22 | 0.06 / 0.08 | – / – | 260, 257 | 0.02 | 0 | 0 | False |
+| 390 light | cure | 0 | 72 / 0.24 | 179 / 0.2 | 0.09 / 0.08 | – / – | 258, 259 | 0 | -14 | -14 | – |
+| 390 dark | cure | 0 | 77 / 0.27 | 176 / 0.19 | 0.04 / 0.09 | – / – | 261, 258 | 0 | -14 | -14 | – |
+
+The grouped page: the entering seats' drift on an open is 14.69 px at 1440 and 15.64 px at 390 on v11.1.1, 0 on the cure, and the close lands in 257 to 265 ms against 549 to 555. The harness page's persistent seat steps 0.97 px at the settle on v11.1.1 and 0.07 to 0.08 px on the cure. At 390 the row is wider than the dock, so a press on the theme seat still brings it 14 px: on v11.1.1 in one frame, on the cure over 13 to 14 frames of at most 2 px. Under reduced motion both trees land the width in one step and cross the faces, v11.1.1 over 197 to 205 ms, the cure over 143 to 147 ms. The readings match the first round's, which ran on 11.1.1 with the phone-scroll patch under it.
+
+In Playwright's WebKit:
+
+| cell | tree | pop | leaving fade, open | entering fade, close | both faces, open / close | tail, open / close (ms) | open, close (ms) | entering seats' drift, open | press: move | key: move | tooltip open at the end |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1440 light | base | 1 | 243 / 0.18 | 59 / 0.27 | 1 / 0.64 | 287 / 310 | 559, 582 | 8.65 | -4 | -4 | True |
+| 1440 dark | base | 1 | 256 / 0.2 | 63 / 0.25 | 1 / 0.67 | 295 / 294 | 566, 567 | 9.68 | -4 | -4 | True |
+| 390 light | base | 1 | 243 / 0.11 | 62 / 0.26 | 1 / 0.7 | 296 / 297 | 569, 566 | 4 | -14 | -14 | – |
+| 390 dark | base | 1 | 254 / 0.14 | 61 / 0.28 | 1 / 0.71 | 296 / 283 | 564, 556 | 4 | -14 | -14 | – |
+| 1440 light | cure | 0 | 83 / 0.26 | 192 / 0.18 | 0.09 / 0.08 | – / – | 281, 276 | 0 | 0 | 0 | False |
+| 1440 dark | cure | 0 | 88 / 0.23 | 194 / 0.19 | 0.09 / 0.08 | – / – | 267, 272 | 0 | 0 | 0 | False |
+| 390 light | cure | 0 | 91 / 0.23 | 191 / 0.23 | 0.08 / 0.06 | – / – | 271, 280 | 0 | -14 | -14 | – |
+| 390 dark | cure | 0 | 86 / 0.27 | 193 / 0.2 | 0.08 / 0.03 | – / – | 265, 282 | 0 | -14 | -14 | – |
+
+The grouped page's drift is 14.64 and 15.59 px on v11.1.1 and 0 on the cure; its seal steps 1.31 px at the settle at 1440 on v11.1.1 and 0.49 px on the cure. The harness page's persistent seat steps 0.97 px on v11.1.1 and 0.10 to 0.25 px on the cure. At 390 the cure glides the theme seat's 14 px over 10 to 11 frames of at most 3 px. Under reduced motion the cure crosses the faces over 139 to 162 ms (v11.1.1: 224 to 268 ms), with the width in one step on both.
+
+### Item 6 reaches every reader of a spring's clock
+
+The item asks for each spring's sampled duration to run until it settles within 0.1 %, in the generator. That clock is `--spring-<name>-settle` and its tempo reader `-duration`, so every reader of either moves with it: press 0.12 → 0.28 s, present 0.20 → 0.33, dock 0.21 → 0.43, panel 0.45 → 0.67, bloom 0.37 → 0.58, world 0.57 → 0.72. A transition that replays a spring on its own clock moves as before until its end, where it no longer steps. A bezier, a linear animation or a delay on one of those clocks runs longer:
+
+- in glass: `glass/grasp.css:202,206`; `utilities/btn.css:87` (the disclosure chevron); `slider/styles.css:318,524`; `dialog/styles.css:252` (the rebuff flash, 0.12 → 0.28 s); `expandable-container/styles.css:17,58`; `dock/styles/cta-seat.css:65,75`; `glass/reveal.css`'s fade and blur legs on the register clock (overlay 0.45 → 0.67 s, menu 0.20 → 0.33 s); HandMark's per-line delay; `liquid-enter.css`'s 0.618 overlap; the viz cascade's cap; and the press scale under `.motion-calm`, a bezier on the press clock;
+- at the sites: named in `SITES.md`.
+
+A second set of tokens, the band settle tempo-scaled, would keep those readers' lengths, but each reader would then have to be moved to it, glass's and the sites'. A version that made `-settle` the band settle and added a horizon token for the curve was built and taken back: Home Assistant re-declares `--spring-<name>-settle` from its theme and zeroes it under reduced motion (`frontend/src/styles/motion/tokens.css:32-37`, `:52-60`), and with `-duration` reading another token its springs would have kept running for reduced-motion users. As built, Home Assistant's chain holds once its theme is regenerated. This is left to the owner.
+
+### Checks
+
+- `vue-tsc --noEmit -p tsconfig.src.json`: clean.
+- Unit files on the cure (vitest, happy-dom, `--maxWorkers=2`): `tests/components/custom/dock` and `tests/components/dock` (269 tests; the only failures are the two selector readers above, then fixed), `tests/composables/motion`, `tests/styles`, `tests/components/custom/aurora`, `tests/composables/dark`, `useTouchGate`, dialog, menu, `_shared`, handmark, select, the popover, tooltip and theme-toggle contracts. The failures left are the same on v11.1.1 and read files the archive leaves out or a build it does not make: `docs/` (`dissolve.test.ts`'s reduced-motion case), `dist/` (`backdrop-prefix-normalization`, `public-surface`'s built-artifact rows), `dist-demo` and git (`tests/gates`: boot-graph, gate-register, ci-sparse-checkout, the lightningcss polyfill).
+- `GlassDock.shadow-root-press.test.ts`: 1 of 2 fails on v11.1.1, 2 of 2 pass on the cure. happy-dom does not retarget a composed event at the document, so the press is dispatched on the host with the path the engine gives; the browser probe presses a real shadow-rooted dock.
+
+### Not run
+
+- **Reduced motion's band in WebKit.** The faces cross on a 0.14 s clock; measured from the last frame at one end to the first at the other, the probe reads 140 to 146 ms in Chromium and 151 to 152 ms in WebKit, whose frames came further apart. Nothing travels on either tree.
+- **Item 15's trace in WebKit.** The trace reads Chromium's invalidation tracking over CDP; WebKit has no such record. The folded boxes were read in both engines.
+- **Real Safari, headed browsers.** Not allowed here.
+- **Live sites with the patch.** Read-only; the sites were read from source (`SITES.md`).
+- **atlas and gaggle at `origin/master`.** atlas's `origin/master` (e46ec71) still pins glass `^6.0.0`, and gaggle-site's (648b2b0) has no page dock. atlas was read at its deployed commit `f79d949` (glass `^10.1.0`), gaggle at `origin/site-redesign` (576762d).
+- **The horizontal dock's ends.** Measured, not cured: the end seat's disc sits 16 px from the end and 12 px from the sides on both trees, so it is 4 px inward of the round end's centre. Matching it means a wider row on every horizontal dock, which this list does not ask for.
+- **Daraksha's ring room in the clip** (O-437), scoped with item 2, is not in this seat's list and was not built.
+- **keyframes' `useDockTip`.** glass's own tooltips pass seat to seat; keyframes' hover-only wrapper was not read in a browser.
+- **The Springs lab** (`demo/stories/motion/springs/curve.ts`) keeps its own 2 % settle for arbitrary pairs; it is a demo surface, not a token.
+- **The first-frame `.no-transition` in `toggleDark`.** It is removed one frame after it is set, before the flip's style pass, so it likely masks nothing; not changed.
+- **Item 9 under a site's own colour transitions.** fourier's `EditorControlsDock` sets `--btn-hover-color: var(--tool-ink)`; the flip window zeroes only the dock controls' clock, so a site's own colour transition on its own clock still eases.
+
+## Second challenge, round 2 (2026-11-28)
+
+Built by a workflow seat (claude-opus-5-5) against the round-1 critic's two blocking items (`critique.md`, "Second challenge, round 1", S1 and S2), on the patch round 1 left. What round 1 built and read still holds except where this section says otherwise.
+
+**Trees.** Three plain directories under `trees/`, each `git archive v11.1.1 -- . ':(exclude)docs'` with `node_modules` a symlink to the main checkout:
+
+- `r2-base`: v11.1.1 as published.
+- `r1-cure`: v11.1.1 with round 1's patch (`tools/round2/round1.patch`), kept to read S1 and S2 as round 1 left them.
+- `r2-cure`: v11.1.1 with this patch. `cure-11.1.2.patch` is its `git diff` against v11.1.1 (a git index in the tree, the base committed from the archive).
+
+Chromium is Playwright 1.61.1's headless shell with `--use-angle=metal --enable-gpu-rasterization`; WebKit is Playwright's build 2311, under `guarded --exclusive webkit`, which is not Safari. The machine's load average was 13 to 44 through the runs. No reading depends on backdrop blur.
+
+### S1. The dock's spring runs on a frame-capped clock
+
+**Root.** `useDockSpring.ts` played every dock spring on keyframes.js's managed loop (`SpringProgress.play`). That loop's step is the whole time since the previous frame, and 16.667 ms for the first (keyframes.js `src/animation/physics/playback.ts:242`; glass's 6.0.0 dist `sequence-BvpIpCGp.js:119-121`). A long frame at a morph's start, the arm's restyle stretched by load, was covered in one step, so the morph skipped that stretch of its travel. The critic's figures for keyframes.js's first-step change hold (computed again here from the dock spring and the 0.55 window): the leaving face's step across one long second frame.
+
+| long frame | today (first step 16.7 ms) | first step 0 | the capped clock |
+| --- | --- | --- | --- |
+| 25 ms | 0.33 | 0.18 | 0.20 |
+| 36 ms | 0.49 | 0.33 | 0.20 |
+| 50 ms | 0.70 | 0.54 | 0.20 |
+| 80 ms | 0.91 | 0.98 | 0.20 |
+| 92 ms | 0.91 | 1.00 | 0.20 |
+
+The capped clock's column is the step across that frame when the first frame has covered a full 60 Hz frame; with a sooner first frame it is smaller. So the first-step change does not bound the step. Round 1's placement of it (*The first step: keyframes.js* and *Placement* above, STUDY item 1, and the fourier and keyframes notes) is withdrawn.
+
+**Cure** (`useDockSpring.ts`). The dock's spring factory ticks the spring itself, on each animation frame, by the time since the frame before, capped at 1000/60 ms. This is the bound glass's exit clock already ships (`src/composables/motion/spring/exitClock.ts:70`). A long frame then delays the motion by what it overran.
+
+- **The first frame** covers the time since the spring set out, capped the same way. A frame begun before the spring set out (one begun while the arming task still ran) paints the start.
+- **A reversal.** A re-based episode carries the live one's value and velocity as of its last frame, so its clock runs on from that frame. Starting it from the arm's own time left one painted frame where the plate stood still at the turn (read before this was changed).
+- **Unchanged.** Under reduced motion the spring lands in the call, and so does one with nowhere to go, as `play` did. `retarget` re-seats the live spring as before. `data-morphing` is set and cleared where it was.
+- **Reach.** Every dock spring is made by this factory: the morph, the run's glide, the run mark and `DockCrossfade`'s face swap. On steady frames the clock is the wall clock (the unit case); the first frame now paints the start, so a morph lands about a frame later than round 1's (the re-read witness below). Glass's springs outside the dock (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene) still run on keyframes.js's loop; they are not this item's.
+- **The bound, computed.** The clock never runs ahead of the wall clock, so between two frames 17.5 ms apart the spring covers at most 17.5 ms of its curve: at most 0.27 for the leaving face, 0.23 for the entering face and 0.15 of the plate's travel.
+
+**Witness.** `tools/round2/probe.mjs`, cells `cpu` and `long`, on the fourier repro at 1440 light, a freshly loaded page per tree. Per morph it reads the largest change in one painted frame of the strongest and the weakest run seat and of the seal ("face"), the plate's largest one-frame share of its travel, and the two faces together (the smaller of the seal and the strongest seat). The bound is the one the cure cites: no face step over 0.4 in a frame, and no plate step over a fifth of its travel in the first three frames.
+
+- `cpu` is the critic's cell: 6 opens and 6 closes, Chromium under a 4x CPU throttle; WebKit as the machine was.
+- `long` runs in both engines with no throttle: an 80 ms task inside the task that arms each morph, then an 80 ms task in the morph's second frame, 3 opens and 3 closes each. This is the WebKit witness the throttle cannot give.
+
+A unit file, `useDockSpring.frame-cap.test.ts`, holds the clock to one 60 Hz frame for a 100 ms frame, to the time since the spring set out for its first frame, to the reversed spring's last frame for a reversal, and to the wall clock on steady 120 Hz frames. All four cases fail on v11.1.1 and pass on the cure.
+
+**`cpu`, Chromium under a 4x CPU throttle**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.3 to 1 (5 of 6 over 0.4) | 0.05 to 0.52 | 0.13 to 0.52 | 0.43 to 0.68 | 14 to 67 | 558 to 578 |
+| v11.1.1 | close | 0.88 (6 of 6 over 0.4) | 0.39 to 0.52 | 0.39 to 0.52 | 0.43 to 0.56 | 50 to 68 | 574 to 587 |
+| round 1 | open | 0.23 to 0.91 (3 of 6 over 0.4) | 0.09 to 0.53 | 0.12 to 0.53 | 0 to 0.08 | 14 to 69 | 264 to 283 |
+| round 1 | close | 0.45 to 0.91 (6 of 6 over 0.4) | 0.25 to 0.61 | 0.25 to 0.61 | 0 to 0.07 | 33 to 83 | 274 to 293 |
+| round 2 | open | 0.18 to 0.25 (0 of 6 over 0.4) | 0 to 0.05 | 0.1 to 0.14 | 0 to 0.07 | 12 to 54 | 298 to 320 |
+| round 2 | close | 0.2 to 0.25 (0 of 6 over 0.4) | 0 to 0.01 | 0.11 to 0.14 | 0.03 to 0.09 | 21 to 53 | 312 to 344 |
+
+**`cpu`, WebKit as the machine was**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.29 to 0.51 (1 of 6 over 0.4) | 0.09 to 0.2 | 0.12 to 0.2 | 0.64 to 0.71 | 16 to 28 | 578 to 595 |
+| v11.1.1 | close | 0.27 to 0.31 (0 of 6 over 0.4) | 0.09 to 0.12 | 0.12 to 0.13 | 0.65 to 0.7 | 27 to 41 | 603 to 618 |
+| round 1 | open | 0.22 to 0.27 (0 of 6 over 0.4) | 0.09 to 0.13 | 0.12 to 0.16 | 0 to 0.09 | 16 to 30 | 284 to 300 |
+| round 1 | close | 0.21 to 0.3 (0 of 6 over 0.4) | 0.09 to 0.12 | 0.12 to 0.17 | 0 to 0.08 | 33 to 41 | 306 to 325 |
+| round 2 | open | 0.23 to 0.25 (0 of 6 over 0.4) | 0.02 to 0.05 | 0.12 to 0.14 | 0.05 to 0.09 | 15 to 31 | 289 to 325 |
+| round 2 | close | 0.21 to 0.25 (0 of 6 over 0.4) | 0.03 to 0.04 | 0.12 to 0.14 | 0 to 0.08 | 21 to 42 | 322 to 342 |
+
+**`long`, an 80 ms task inside the arming task, Chromium**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.56 to 0.7 | 0.56 to 0.7 | 0.24 to 0.39 | 74 to 100 | 560 to 565 |
+| v11.1.1 | close | 0.88 (3 of 3 over 0.4) | 0.62 to 0.65 | 0.62 to 0.65 | 0.3 to 0.33 | 83 to 89 | 558 to 563 |
+| round 1 | open | 0.91 (3 of 3 over 0.4) | 0.59 to 0.73 | 0.59 to 0.73 | 0 | 79 to 106 | 267 to 274 |
+| round 1 | close | 0.91 (3 of 3 over 0.4) | 0.59 to 0.61 | 0.59 to 0.61 | 0 | 79 to 82 | 263 to 268 |
+| round 2 | open | 0.15 to 0.24 (0 of 3 over 0.4) | 0.05 | 0.08 to 0.14 | 0.04 to 0.08 | 74 to 96 | 342 to 359 |
+| round 2 | close | 0.13 to 0.23 (0 of 3 over 0.4) | 0.05 | 0.07 to 0.13 | 0.04 to 0.08 | 78 to 91 | 343 to 352 |
+
+**`long`, the same, WebKit**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.27 to 0.33 (0 of 3 over 0.4) | 0.09 to 0.11 | 0.13 to 0.14 | 0.65 to 0.7 | 92 to 100 | 662 to 668 |
+| v11.1.1 | close | 0.25 to 0.29 (0 of 3 over 0.4) | 0.1 to 0.12 | 0.12 to 0.13 | 0.66 to 0.67 | 116 to 128 | 689 to 703 |
+| round 1 | open | 0.21 to 0.28 (0 of 3 over 0.4) | 0.06 to 0.1 | 0.11 to 0.15 | 0.02 to 0.07 | 87 to 98 | 354 to 373 |
+| round 1 | close | 0.21 to 0.27 (0 of 3 over 0.4) | 0.08 to 0.1 | 0.12 to 0.15 | 0.01 to 0.09 | 105 to 122 | 391 to 405 |
+| round 2 | open | 0.22 to 0.25 (0 of 3 over 0.4) | 0.06 to 0.08 | 0.12 to 0.14 | 0 to 0.06 | 90 to 94 | 363 to 371 |
+| round 2 | close | 0.21 to 0.24 (0 of 3 over 0.4) | 0.06 | 0.12 to 0.13 | 0.03 to 0.07 | 96 to 105 | 371 to 382 |
+
+**`long`, an 80 ms task in the morph's second frame, Chromium**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 1 (3 of 3 over 0.4) | 0.05 | 0.56 to 0.61 | 0.3 to 0.34 | 74 to 83 | 560 to 564 |
+| v11.1.1 | close | 0.68 to 0.76 (3 of 3 over 0.4) | 0.05 to 0.08 | 0.59 to 0.66 | 0.25 to 0.33 | 79 to 92 | 560 to 563 |
+| round 1 | open | 0.77 to 0.84 (3 of 3 over 0.4) | 0.05 to 0.08 | 0.57 to 0.62 | 0 | 76 to 84 | 262 to 264 |
+| round 1 | close | 0.83 to 0.84 (3 of 3 over 0.4) | 0.05 | 0.61 to 0.65 | 0 | 83 to 90 | 264 to 274 |
+| round 2 | open | 0.12 to 0.15 (0 of 3 over 0.4) | 0 to 0.01 | 0.07 to 0.08 | 0.06 to 0.07 | 75 to 81 | 347 to 348 |
+| round 2 | close | 0.13 to 0.16 (0 of 3 over 0.4) | 0 | 0.07 to 0.09 | 0.04 to 0.08 | 76 to 83 | 344 to 349 |
+
+**`long`, the same, WebKit**
+
+| tree | morph | largest face step in one frame | plate's largest share, first three frames | plate's largest share, any frame | both faces together | longest of the first four intervals (ms) | morph (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v11.1.1 | open | 0.97 to 1 (3 of 3 over 0.4) | 0.08 to 0.12 | 0.63 to 0.65 | 0.32 to 0.43 | 92 to 93 | 581 to 586 |
+| v11.1.1 | close | 0.63 to 0.66 (3 of 3 over 0.4) | 0.1 to 0.13 | 0.63 to 0.66 | 0.37 to 0.45 | 93 to 96 | 611 to 621 |
+| round 1 | open | 0.7 to 0.76 (3 of 3 over 0.4) | 0.09 to 0.12 | 0.62 to 0.64 | 0 | 90 to 91 | 287 to 297 |
+| round 1 | close | 0.71 to 0.78 (3 of 3 over 0.4) | 0.07 to 0.11 | 0.63 to 0.64 | 0 | 90 to 91 | 305 to 311 |
+| round 2 | open | 0.23 to 0.24 (0 of 3 over 0.4) | 0.07 to 0.09 | 0.12 to 0.13 | 0 to 0.08 | 87 to 90 | 366 to 372 |
+| round 2 | close | 0.22 to 0.24 (0 of 3 over 0.4) | 0.02 to 0.06 | 0.12 to 0.13 | 0.04 to 0.09 | 87 to 89 | 377 to 402 |
+
+**Read.** Under Chromium's throttle no face steps over 0.4 in a frame on round 2 (0.18 to 0.25), against 9 of 12 morphs over it on round 1 and 11 of 12 on v11.1.1, and the plate's first three frames move at most 0.05 of its travel. With the 80 ms task round 2 holds 0.12 to 0.25 in both engines, where round 1 and v11.1.1 reach 0.63 to 1. In WebKit only the task in the second frame does that on the older trees: there the arm's task delays the first frame, and keyframes.js's first step is fixed. A motion with a long frame lands later by what the frame overran: in Chromium, 298 to 344 ms under the throttle (round 1: 264 to 293) and 342 to 359 ms with the 80 ms task (round 1: 262 to 274).
+
+### S2. What arrives on the folded face fades in, and what stayed is left alone
+
+**Root.** Round 1's item 10 observed the summary with `{childList, characterData, subtree}` and, on any change at rest, faded the whole summary pane from 0 by WAAPI. A node added or removed beside content that did not change took that content to near 0 in one frame and back over about 190 ms.
+
+**Cure** (`GlassDock.vue`). The observer's records name what arrived, and each arrival fades in on its own element. An arrival is a node added to the summary, or the element whose text changed; only the outermost arrival in a nested set fades.
+
+- **The fade's keyframes.** The fade has one keyframe, opacity 0 at offset 0, so its end is the element's own opacity, read live. It multiplies into the pane's opacity, and a morph that starts during it fades over it with no step. The pane is never animated, so round 1's cancel at the arm, and the jump up it caused (the critic's minor 7), are gone.
+- **A text that is the pane's own child** has no element of its own. It fades with the pane only when nothing else in the pane stayed (an empty seat filled); otherwise it changes in place, as on v11.1.1.
+- **An arrival with an entrance of its own** is left to it: one that lands below full strength, as a `<Transition>`'s enter-from does (colour's seal hands its glyph over through `vj-morph`, value.js `demo/shell/dock/Dock.vue:501-512`, `demo/styles/animations.css:109-128`), one that runs an animation of its own (Home Assistant's not-working dot blooms in by a CSS animation, hassio-config `frontend/src/tiles/css/tabs.css:129-141`), or one still fading from an earlier change. While a morph runs the pane's own opacity is the morph's, so for the pane only its animations count.
+- **Arrivals while the summary is the entering face** fade too. The fade multiplies into the face's own, so content that lands mid-fold, as keyframes' does 120 to 200 ms into a fold, no longer appears at the face's current strength in one frame.
+- **The posture's own patch.** Round 1 stamped `data-summary` only from the observer, which runs after the arm's `measure`, so a posture patch that also changed what the summary holds was measured under the stale attribute. The dock now takes the observer's pending records and restamps the summary before `measure`; those records fade nothing, since they belong to the entering face.
+
+**Witness.** `tools/round2/probe.mjs`, cell `insert`, on the fold page (`tools/second/mounts/r2-fold.vue`) folded at rest, reading the opacity each frame paints (the element's own times its ancestors'): a node added beside the summary's text and removed again; the text changed; the summary emptied, then filled; a node added and the dock opened 60 ms later; a node that brings its own entrance (a scale animation, as Home Assistant's dot); a node that fades itself in as a `<Transition>` does (colour's seal).
+
+**At rest, Chromium: what the folded summary paints after a change (opacity)**
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| round 1 | first frame 0.083, full after 186.7 ms, largest rise 0.073 | first frame 0.083, full after 186.7 ms, largest rise 0.073 | first frame 0.062, full after 189.3 ms, largest rise 0.071 | first frame 0.073, full after 190.9 ms, largest rise 0.075 | first frame 0.067, full after 190.3 ms, largest rise 0.072 |
+| round 2 | stays at 1 | first frame 0.068, full after 189.6 ms, largest rise 0.101 | stays at 1 | first frame 0.068, full after 186.4 ms, largest rise 0.117 | first frame 0.012, full after 190.5 ms, largest rise 0.079 |
+
+**At rest, WebKit**
+
+| tree | node added: the text beside it | node added: the node | node removed: the text that stayed | text changed | filled after empty |
+| --- | --- | --- | --- | --- | --- |
+| v11.1.1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 | stays at 1 |
+| round 1 | first frame 0.153, full after 198 ms, largest rise 0.17 | first frame 0.153, full after 198 ms, largest rise 0.17 | first frame 0.098, full after 188 ms, largest rise 0.13 | first frame 0.106, full after 195 ms, largest rise 0.115 | first frame 0.114, full after 190 ms, largest rise 0.136 |
+| round 2 | stays at 1 | first frame 0.122, full after 193 ms, largest rise 0.129 | stays at 1 | first frame 0.098, full after 196 ms, largest rise 0.131 | first frame 0.106, full after 190 ms, largest rise 0.129 |
+
+**The rest, Chromium**
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.076 | stays at 1 / stays at 1 | first frame 0, full after 204.6 ms, largest rise 0.099 / stays at 1 |
+| round 1 | first frame 0.074, largest rise 0.197, largest fall 0.12 | first frame 0.058, full after 190.6 ms, largest rise 0.077 / first frame 0.058, full after 190.6 ms, largest rise 0.077 | first frame 0, full after 206.4 ms, largest rise 0.065 / first frame 0.059, full after 185.8 ms, largest rise 0.077 |
+| round 2 | first frame 0.057, largest rise 0.076, largest fall 0.119 | stays at 1 / stays at 1 | first frame 0, full after 210.8 ms, largest rise 0.081 / stays at 1 |
+
+**The rest, WebKit**
+
+| tree | node added, then an open 60 ms later: the node | a node with its own entrance (a scale): the node / the text beside it | a node that fades itself in: the node / the text beside it |
+| --- | --- | --- | --- |
+| v11.1.1 | first frame 1, largest rise 0, largest fall 0.117 | stays at 1 / stays at 1 | first frame 0, full after 222 ms, largest rise 0.137 / stays at 1 |
+| round 1 | first frame 0.191, largest rise 0.273, largest fall 0.242 | first frame 0.145, full after 198 ms, largest rise 0.17 / first frame 0.145, full after 198 ms, largest rise 0.17 | first frame 0, full after 220 ms, largest rise 0.128 / first frame 0.106, full after 190 ms, largest rise 0.136 |
+| round 2 | first frame 0.145, largest rise 0.16, largest fall 0.218 | stays at 1 / stays at 1 | first frame 0, full after 223 ms, largest rise 0.121 / stays at 1 |
+
+**Read.** On round 2 the text beside an added or removed node stays at 1 in both engines (round 1: down to 0.06 to 0.15 for about 190 ms). What arrived fades in over 186 to 196 ms in steps of at most 0.13. A node with its own entrance keeps it, as on v11.1.1, where round 1 faded it and the text beside it from 0.06 to 0.15. A node that fades itself in does so as on v11.1.1 (205 to 223 ms), with the text beside it left alone. A node added just before an open fades in and then leaves with the summary, its largest one-frame fall 0.12 in Chromium and 0.22 in WebKit; on round 1 the cancelled fade jumped it up by 0.20 and 0.27 at the arm.
+
+### The reversal (the critic's M5)
+
+The `reverse` cell reverses an open (Escape once the scalar passes 0.35) and a close (a press on the seal at 0.35), fired from a task, as a key or a press arrives; the critic's cell fired them inside a frame callback, which is where its still frame came from. The fourier repro at 1440 light; Chromium's frames came about 8 ms apart, WebKit's 6 to 36 ms:
+
+**Chromium**
+
+| tree | reversal | the plate's width step in each frame after it (px) | largest face step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | an open, by Escape at 0.35 | 55.23, 47.97, 1.55, -4.94, -13.71 | 0.494 |
+| v11.1.1 | a close, by a press on the seal at 0.35 | -44.16, -49.18, -2.81, 3.54, 11.32 | 0.514 |
+| round 1 | an open, by Escape at 0.35 | 50.39, 51.23, 3.51, -3.61, -10.35 | 0.419 |
+| round 1 | a close, by a press on the seal at 0.35 | -42.3, -52.08, -3.14, 10.27, 16.45 | 0.141 |
+| round 2 | an open, by Escape at 0.35 | 27.26, 31.34, 18.01, 6.35, -1.78 | 0.157 |
+| round 2 | a close, by a press on the seal at 0.35 | -34.99, -33.47, -13.61, -2.7, 9.27 | 0.135 |
+
+**WebKit**
+
+| tree | reversal | the plate's width step in each frame after it (px) | largest face step in one frame |
+| --- | --- | --- | --- |
+| v11.1.1 | an open, by Escape at 0.35 | 75.52, 39.19, -3.76, -21.88, -43.26 | 0.444 |
+| v11.1.1 | a close, by a press on the seal at 0.35 | -32.69, -51.24, -1.8, 6.33, 39.17 | 0.519 |
+| round 1 | an open, by Escape at 0.35 | 88.03, 35.3, -3.43, -17.13, -45.98 | 0.238 |
+| round 1 | a close, by a press on the seal at 0.35 | -67.93, -36.08, 11.68, 34.56, 42.6 | 0.248 |
+| round 2 | an open, by Escape at 0.35 | 61.24, 41.69, -1.45, -10.72, -33.47 | 0.249 |
+| round 2 | a close, by a press on the seal at 0.35 | -74.3, -35.25, 6.98, 29.72, 50.93 | 0.221 |
+
+The dock spring stops the speed a reversal inherits at 0.35 to 0.45 of its travel in 23 to 27 ms (computed). In Chromium, v11.1.1 and round 1 run on at full speed for two frames and then stop in one (48 to 52 px, then 1.6 to 3.5 px). Round 2's reversed episode starts from the live one's last frame, and the plate slows over four frames before it turns (31, 18 and 6 px on the open; 33, 14 and 3 px on the close). In WebKit every tree slows over two frames and turns in the third; v11.1.1's close steps further in its second frame after the reversal than in its first (33, then 51 px), and round 2's does not (74, then 35 px). The faces' largest step after the reversal is 0.13 to 0.16 on round 2 in Chromium and 0.22 to 0.25 in WebKit, against 0.49 to 0.51 and 0.44 to 0.52 on v11.1.1. Hard cell 9 is added for 11.2.0 (below).
+
+### The first round's witness, re-read
+
+`tools/root/witness.mjs`, `tools/second/probe.mjs` and the fold spec on `r2-base` and `r2-cure`, from the same builds as the round-2 probe (`tools/round2/readings/witness-*.json`, `second-probe-*.json`, `log-fold-spec-*.txt`). The fourier repro, Chromium:
+
+| cell | tree | pop | leaving fade, open | entering fade, close | both faces, open / close | tail, open / close (ms) | open, close (ms) | entering seats' drift, open | press: move | key: move | tooltip open at the end |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1440 light | v11.1.1 | 1 | 236 / 0.21 | 58 / 0.37 | 1 / 0.67 | 293 / 296 | 551, 552 | 8.69 | -4 | -4 | True |
+| 1440 dark | v11.1.1 | 1 | 238 / 0.17 | 59 / 0.32 | 1 / 0.67 | 300 / 297 | 559, 557 | 8.75 | -4 | -4 | True |
+| 390 light | v11.1.1 | 1 | 240 / 0.16 | 53 / 0.32 | 1 / 0.68 | 287 / 289 | 550, 549 | 4 | -14 | -14 | – |
+| 390 dark | v11.1.1 | 1 | 240 / 0.14 | 54 / 0.32 | 1 / 0.71 | 293 / 296 | 554, 557 | 4 | -14 | -14 | – |
+| 1440 light | round 2 | 0 | 75 / 0.24 | 179 / 0.19 | 0.07 / 0.09 | – / – | 293, 282 | 0.02 | 0 | 0 | False |
+| 1440 dark | round 2 | 0 | 79 / 0.29 | 178 / 0.2 | 0.05 / 0.06 | – / – | 283, 284 | 0.02 | 0 | 0 | False |
+| 390 light | round 2 | 0 | 83 / 0.25 | 182 / 0.2 | 0.06 / 0.05 | – / – | 284, 286 | 0 | -14 | -14 | – |
+| 390 dark | round 2 | 0 | 82 / 0.26 | 182 / 0.19 | 0.08 / 0.07 | – / – | 282, 288 | 0 | -14 | -14 | – |
+
+In Playwright's WebKit:
+
+| cell | tree | pop | leaving fade, open | entering fade, close | both faces, open / close | tail, open / close (ms) | open, close (ms) | entering seats' drift, open | press: move | key: move | tooltip open at the end |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1440 light | v11.1.1 | 1 | 258 / 0.13 | 62 / 0.28 | 1 / 0.71 | 297 / 300 | 567, 569 | 8.06 | -4 | -4 | True |
+| 1440 dark | v11.1.1 | 1 | 253 / 0.12 | 65 / 0.31 | 1 / 0.67 | 292 / 296 | 562, 570 | 7.77 | -4 | -4 | True |
+| 390 light | v11.1.1 | 1 | 246 / 0.14 | 72 / 0.35 | 1 / 0.63 | 280 / 301 | 559, 573 | 4 | -14 | -14 | – |
+| 390 dark | v11.1.1 | 1 | 251 / 0.13 | 79 / 0.17 | 1 / 0.61 | 298 / 282 | 563, 562 | 4 | -14 | -14 | – |
+| 1440 light | round 2 | 0 | 91 / 0.25 | 176 / 0.17 | 0.04 / 0.01 | – / – | 297, 289 | 0 | 0 | 0 | False |
+| 1440 dark | round 2 | 0 | 101 / 0.22 | 191 / 0.19 | 0.05 / 0.01 | – / – | 287, 292 | 0 | 0 | 0 | False |
+| 390 light | round 2 | 0 | 90 / 0.25 | 176 / 0.2 | 0.04 / 0 | – / – | 320, 316 | 0 | -14 | -14 | – |
+| 390 dark | round 2 | 0 | 99 / 0.24 | 203 / 0.22 | 0.07 / 0.04 | – / – | 320, 315 | 0 | -14 | -14 | – |
+
+Against round 1's re-read (*Second challenge, round 1*), what moved:
+
+- **The morph's length.** Opens and closes land in 282 to 293 ms in Chromium (round 1: 257 to 265 ms) and 287 to 320 ms in WebKit (round 1: 265 to 282 ms). The first frame no longer covers 16.7 ms of the spring before it paints, and the arm's frame (24 to 30 ms on Chromium's 1440 opens) counts as 16.7 ms. WebKit's frames came 9 to 32 ms apart here, and each one past 16.7 ms delays the motion by its excess, which is why its 390 cells land at 315 to 320 ms.
+- **The first open after a load.** The leaving face's step on it at 1440, 0.47 and 0.49 on round 1 in Chromium, is 0.24 and 0.29 (WebKit: 0.26 and 0.23 on round 1, 0.25 and 0.22 now).
+
+The rest reads as round 1's did, in both engines: no pop; the two faces together at 0.09 or less on the fourier repro and the grouped page; no drift on the fourier repro or the grouped page; at 1440 no press or key moves the theme seat, and at 390 the cure glides its 14 px over 14 frames of at most 1 px in Chromium and 11 to 12 of at most 2 px in WebKit; under reduced motion the width lands in one step and the faces cross over 138 to 146 ms in Chromium and 146 to 148 ms in WebKit; the vertical dock's persistent seat holds at the settle. The second probe's rows read as round 1's, its spring and folded-box cells to the same figures, and item 15's trace (Chromium) again names no dock rule on the cure (v11.1.1: 24 subtree invalidations from the same three rules). The shadow-rooted dock stays open on a seat press and folds on an outside press on the cure, and folds under its own seat press on v11.1.1, in both engines. The fold spec (`tests-visual/release-11-0-2.spec.ts -g "fold · a"`) passes 5 of 5 on the cure in Chromium; the config's `webkit` project matches only the 10.1.x release specs, so it does not run there.
+
+### The critic's other items
+
+| item | this round |
+| --- | --- |
+| M1, the scheme flip is now one frame | Not changed. The law (nothing changes instantly) and the placement (the words change on the plate's clock, which in a flip is one frame) disagree; the flip as one tween is the dock-redesign minor's. Open for the owner before 11.1.2 ships. |
+| M2, item 6 lengthens glass's own bezier and delay readers | Not changed. The readers round 1 listed run 1.3 to 2.3 times longer. Open for the owner: rule it, or move those readers to the band settle, before the release closes. |
+| M3, every vertical dock grows 8 px | The sites are told: fourier's `StageDock` in a phone's column (`web/src/components/shared/StageDock.vue:98`) and daraksha's `ControlsSeat` at 430 px and under (`src/shell/ControlsSeat.vue:161`) set no block pad of their own (both at `origin/master`). Each note says how to keep today's ends. |
+| M4, the stack | Read again on a fresh v11.1.1 archive with the lanes' patches as they stand (phone-scroll's `cure.patch` of 16:14, `scrim.patch`, overflow's `cure.patch` of 18:29, colour-mix's `cure.patch`). Each applies before and after this patch with `git apply --check` clean and `patch -p1` with no fuzz and no offset. Phone-scroll's patch no longer touches `PopoverContent.vue`; overflow's shares `dockMorphMeasure.ts` and `run.css` with this one, in hunks that do not overlap. |
+| M5, a reversal holds the plate and then lurches | Read with reversals fired from a task (above). The still frame the critic read came from firing inside a frame callback; v11.1.1 still stops in one frame, and round 2 slows into the turn, its reversed episode starting from the live one's last frame. Hard cell 9 is added. |
+| minor 1, `data-summary` is stamped on mount | Not built. Rendering it from the template needs the slot's emptiness from its vnodes, which differs from `:empty` for a component that renders nothing. No consumer prerenders a dock whose summary is empty: daraksha's prerendered docks author `#collapsed`. |
+| minor 2, specificity by repetition | Not changed. |
+| minor 3, the two token notes in comments | Not changed. |
+| minor 4, Aurora's entrance under reduced motion | Not changed: it still appears in one frame. A fade of 150 ms or less fits the house's reduced-motion rule; it was not built or witnessed here. |
+| minor 5, item 10's witness page | The insertion cells run on the fold page at 1440, as round 1's did; keyframes' 390 repro was not built. |
+| minor 6, the sweep table | Two rules stay that the table left out: `run.css`'s `[data-glass-dock-seat]:has([aria-current]…)` rules (the subject is the seat, with nothing after it) and the table cells' `[&:has([role=checkbox])]` (an attribute argument). sortable-list's rule stays because its subject is a sortable item's content, and its argument is `:not([data-sortable-handle])` alone. |
+| minor 7, a fade cancelled by a morph | Cured with S2: no fade is cancelled, and a morph fades over a running one. |
+| minor 8, two scope items in no patch | Unchanged. Daraksha's ring room in the clip (O-437) is not in this seat's list. The dock plate's host colour-mix arm (O-436 item 1) is the colour-mix lane's by the brief, and its `cure.patch` (as it stands, 11-24) touches only `glass.css`, `shadow.css` and a test, so neither patch carries that arm yet. |
+| minor 9, the rail end's other cells | Unchanged: the horizontal end seat stays 4 px inward of the round end, and the folded posture was not read. |
+| minor 10, 11 (d) has no red | Unchanged: nothing is built for it. |
+| minor 11, the keyframes note's tooltip timing | The note now reads 46 to 78 ms, Chromium and WebKit. |
+
+### Hard cell for 11.2.0's measure
+
+9. **A reversal turns the plate in place.** A morph reversed mid-travel by a key or a press slows to its turn over at least three frames at 120 Hz, and its faces step no more than 0.4 in a frame, in both engines. In Chromium v11.1.1 runs on for two frames and stops in one (48 to 1.6 px); 11.1.2 slows over four.
+
+### Checks
+
+- `vue-tsc --noEmit` on the cure: clean. With `-p tsconfig.test.json`: two errors, the same on v11.1.1 (`FourierField.smoke.test.ts` imports `@mkbabb/glass-ui/fourier-math`, the built package, which an archive does not build).
+- Unit files on the cure (vitest, happy-dom, `--maxWorkers=2`, one file per guarded call; `tools/round2/readings/units-r2-cure.txt`): `tests/components/custom/dock`, `tests/components/dock`, `tests/composables/motion` and `tests/styles`, 79 files: 792 tests pass, 3 are expected fails and 14 skip. Two fail, the same two on v11.1.1, and both read what an archive does not hold: `backdrop-prefix-normalization`'s shipped-dist case (`dist/`) and `dissolve.test.ts`'s reduced-motion case (`docs/`).
+- `useDockSpring.frame-cap.test.ts`: 4 of 4 pass on the cure and 4 of 4 fail on v11.1.1.
+- The fold spec (`tests-visual/release-11-0-2.spec.ts -g "fold · a"`, `CI=1`, one worker) on the cure: 5 of 5 in Chromium. The config's `webkit` project does not match this spec, so it was not run there. The demo server's dependency scan fails on a 10.1.5 visual file that imports a gitignored tree the archive leaves out; the server skips pre-bundling and serves the spec's pages.
+- The patch applies to a fresh v11.1.1 archive (`src`, `tests`, `tests-visual`, `scripts`) with `git apply --check` clean and `patch -p1` with no fuzz and no offset, alone and before and after each of colour-mix's `cure.patch`, phone-scroll's `cure.patch` and `scrim.patch`, and overflow's `cure.patch`. The colour-mix arm stays that lane's; the two patches share no file.
+- The register lint (`driver/register-lint.pattern`) over this section, `SITES.md`, `STUDY.md`, the round-2 tools and the patch's added lines: no hits. The patch's added comments carry no ids.
+
+### Not run
+
+- **A CPU throttle in WebKit.** Playwright's WebKit has none; the `long` cell stands in for it in both engines.
+- **The arm's own cost.** The long frame is still there; this round bounds what the spring does across it. Shortening it is hard cell 7, for 11.2.0.
+- **Glass's springs outside the dock** (`useSpring`, the sheet's detent spring, sortable-list, the drag morph, the scroll scene) still run on keyframes.js's uncapped loop; none was read under load.
+- **keyframes' 390 repro** for the insertion cells (minor 5): not built; the cells ran on the fold page at 1440.
+- **Real Safari, headed browsers.** Not allowed here.
+- **Live sites with the patch.** Read-only; the sites were read from source: fourier (89337ad), value.js (561137225), keyframes.js (2a11fb1f) and daraksha (c2d0bb8) at `origin/master`. atlas's `origin/master` (e46ec71) still pins glass `^6.0.0`, so its figure docks and rail were read at its checkout's HEAD (da0528f); gaggle's `origin/master` has no page dock, so it was read at `origin/site-redesign` (576762d); Home Assistant at hassio-config `hassos/master` (9ca7f5be5), since its `origin/master` (a820751bb) is July's.
+- **The owner's open rulings** (M1, M2): not changed here.
+- **Deleting the round-2 trees.** Refused by this session's permission check; not retried (*Files*).
+
 ## Files
 
 - `ROOT.md`: this file. `fold.md`: the fold of `critique.md`.
@@ -484,7 +901,15 @@ The browser suite (`vitest.browser.config.ts`) was not run.
 - `tools/root/trace-frames.mjs`, `trace-cure-x4.json` and `trace-cure-x1.json`: the morphs' first frames in the Chromium timeline.
 - `tools/fold/seal-series.mjs`: one open's scalar and seal per frame. `tools/fold/pers-series.mjs`: the harness page's persistent seat per frame through an open and a close, with its readings `pers-series-chromium.txt` (base and the patch before the region's shift), `pers-series-chromium-shift.txt` and `pers-series-webkit.txt` (base and the patch). `tools/fold/ranges.py`: the ranges the prose quotes. `tools/fold/run-all.sh`: the fold's browser runs in sequence.
 - `tools/root/live-probe.mjs`, `live-chromium.json`, `diag-close.mjs`, `diag-close-fourier-1440.json`, `diag-press.mjs`: the first rooting's live readings.
-- `trees/`: the archive trees (440 MB), gitignored. This seat's `rm -rf` of it was denied by the permission system, so it is still there and is to be deleted by hand.
+- `trees/`: the archive trees, gitignored. The first round's were deleted by the second challenge's seat (`~/.dev-logs/disk-reclaim/DELETED.tsv`), which made its own there and deleted them after its readings.
+- `cure-11.1.2.patch` is now against `v11.1.1` (second challenge).
+- `tools/second/probe.mjs`, `tools/second/mounts/`: the second challenge's probe and its pages (built by `tools/root/slim/build.sh`, whose page map now names them); `tools/second/summary.py` and `tools/second/tables.py` read a run; `tools/second/place-root.py` places that round's section here.
+- `tools/second/readings/`: the second challenge's readings (`probe-chromium.json`, `probe-chromium-final-spring.json`, `probe-webkit.json`, and the first round's witness re-read on v11.1.1, `witness-chromium.json` and `witness-webkit.json`).
+
+- `tools/round2/probe.mjs`: round 2's probe (cells `cpu`, `long`, `reverse` and `insert`, on the slim pages `tools/root/slim/build.sh` builds; one browser per run, a context per cell, everything closed in `finally`). `tools/round2/summary.py` prints a run and `tools/round2/tables.py` gives that section's tables. `tools/round2/run-all.sh` and `batch.sh` ran the round's other browser runs as two guarded batches, one per engine.
+- `tools/round2/readings/`: `probe-chromium.json` (`cpu` and `long` on v11.1.1 and round 1; its `r2-cure` cell is an earlier build of this patch and is not read), `probe-chromium-reverse.json` (the reversal on v11.1.1 and round 1), `probe-chromium-cure.json` (every cell on this patch), `probe-chromium-insert.json` (the insertion cells on v11.1.1 and round 1), `probe-webkit.json` (every cell on the three trees), the first round's witness and the second probe re-read (`witness-*.json`, `second-probe-*.json`), `units-r2-cure.txt` (one line per unit file), and each step's log (`log-*.txt`).
+- `tools/round2/round1.patch`: round 1's patch, which `r1-cure` carried.
+- `trees/r2-base`, `trees/r1-cure` and `trees/r2-cure` (17, 17 and 28 MB): their readings are taken and their `node_modules` links removed, but this session's permission check refused their removal, so they are still on disk for the owner or a later seat to delete. The stack check's scratch tree (`trees/r2-stack`) was removed by each pass (`~/.dev-logs/disk-reclaim/DELETED.tsv`).
 
 **To rerun the witness:**
 
@@ -492,3 +917,7 @@ The browser suite (`vitest.browser.config.ts`) was not run.
 2. Clone that tree (`cp -cR`) to `trees/cure` and apply this patch with `patch -p1`.
 3. Run `tools/root/slim/build.sh trees/<tree>` for each tree.
 4. Run `guarded -- node tools/root/witness.mjs chromium <out> base,cure`. For WebKit, run `guarded --exclusive webkit -- node tools/root/witness.mjs webkit <out> base,cure`.
+
+From the second challenge on, step 1 is `git archive v11.1.1 -- . ':(exclude)docs'` with nothing applied and `node_modules` a symlink to the main checkout, and step 2 applies this patch to a copy. Its probe runs as `guarded -- node tools/second/probe.mjs chromium <out> base,cure` and `guarded --exclusive webkit -- node tools/second/probe.mjs webkit <out> base,cure`.
+
+From round 2 on, the trees are `r2-base` (the archive), `r1-cure` (the archive with `tools/round2/round1.patch`, round 1's patch as it left it) and `r2-cure` (this patch), each built by `tools/root/slim/build.sh trees/<tree>`. The probe runs as `guarded -- node tools/round2/probe.mjs chromium <out> r2-base,r1-cure,r2-cure` and `guarded --exclusive webkit -- node tools/round2/probe.mjs webkit <out> r2-base,r1-cure,r2-cure`; `tools/round2/run-all.sh` runs the witness, the second probe and the fold spec after it.

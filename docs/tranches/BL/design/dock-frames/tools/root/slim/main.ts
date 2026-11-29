@@ -1,4 +1,4 @@
-// The O-420 witness page: /slim/?c=<fourier-dock|dock|group-dock|tip-dock>[&scheme=dark].
+// The witness page: /slim/?c=<fourier-dock|dock|group-dock|tip-dock|r2-*>[&scheme=dark].
 import "../demo/demo.css";
 import "./anim.css";
 import { createApp, defineAsyncComponent, h, nextTick, type Component } from "vue";
@@ -15,6 +15,13 @@ const PAGES: Record<string, () => Promise<unknown>> = {
     dock: () => import("./mounts/dock.vue"),
     "group-dock": () => import("./mounts/group-dock.vue"),
     "tip-dock": () => import("./mounts/tip-dock.vue"),
+    "r2-fold": () => import("./mounts/r2-fold.vue"),
+    "r2-tips": () => import("./mounts/r2-tips.vue"),
+    "r2-rail": () => import("./mounts/r2-rail.vue"),
+    "r2-geom": () => import("./mounts/r2-geom.vue"),
+    "r2-aurora": () => import("./mounts/r2-aurora.vue"),
+    "r2-shadow": () => import("./mounts/r2-shadow.vue"),
+    "r2-spring": () => import("./mounts/r2-spring.vue"),
 };
 const params = new URLSearchParams(window.location.search);
 const name = params.get("c") ?? "dock";
@@ -37,7 +44,7 @@ if (!loader) {
         app.mount("#app");
         await nextTick();
         const t0 = performance.now();
-        while (!document.querySelector(".glass-dock") && performance.now() - t0 < 8000) await new Promise((r) => setTimeout(r, 30));
+        while (!document.querySelector(".glass-dock, [data-r2-ready]") && performance.now() - t0 < 8000) await new Promise((r) => setTimeout(r, 30));
         await document.fonts?.ready;
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         window.__animReady = true;
