@@ -1,0 +1,66 @@
+alone
+  mine: applies
+beside colour-mix
+  colour-mix first: applies
+  then mine: applies
+  mine first: applies
+  then colour-mix: applies
+beside phone-scroll cure
+  phone-scroll cure first: applies
+  then mine: does not apply
+      error: patch failed: src/components/dialog/DialogContent.vue:18
+      error: src/components/dialog/DialogContent.vue: patch does not apply
+      error: patch failed: src/components/popover/Popover.vue:28
+      error: src/components/popover/Popover.vue: patch does not apply
+      error: patch failed: src/components/popover/PopoverContent.vue:8
+      error: src/components/popover/PopoverContent.vue: patch does not apply
+      error: patch failed: src/components/sheet/SheetContent.vue:17
+      error: src/components/sheet/SheetContent.vue: patch does not apply
+      error: patch failed: src/components/sheet/detents/use.ts:187
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  mine first: applies
+  then phone-scroll cure: does not apply
+      error: patch failed: src/components/dialog/DialogContent.vue:20
+      error: src/components/dialog/DialogContent.vue: patch does not apply
+      error: patch failed: src/components/popover/Popover.vue:27
+      error: src/components/popover/Popover.vue: patch does not apply
+      error: patch failed: src/components/popover/PopoverContent.vue:10
+      error: src/components/popover/PopoverContent.vue: patch does not apply
+      error: patch failed: src/components/sheet/SheetContent.vue:19
+      error: src/components/sheet/SheetContent.vue: patch does not apply
+      error: patch failed: src/components/sheet/detents/use.ts:186
+      error: src/components/sheet/detents/use.ts: patch does not apply
+beside phone-scroll scrim
+  phone-scroll scrim first: applies
+  then mine: applies
+  mine first: applies
+  then phone-scroll scrim: applies
+beside overflow v12
+  overflow v12 first: applies
+  then mine: applies
+  mine first: applies
+  then overflow v12: applies
+beside dock-frames
+  dock-frames first: applies
+  then mine: applies
+  mine first: applies
+  then dock-frames: applies
+beside carousel
+  carousel first: applies
+  then mine: applies
+  mine first: applies
+  then carousel: applies
+beside atlas-rows
+  atlas-rows first: applies
+  then mine: does not apply
+      error: patch failed: src/components/sheet/SheetContent.vue:199
+      error: src/components/sheet/SheetContent.vue: patch does not apply
+  mine first: applies
+  then atlas-rows: does not apply
+      error: patch failed: src/components/sheet/SheetContent.vue:197
+      error: src/components/sheet/SheetContent.vue: patch does not apply
+beside repin-ink
+  repin-ink first: applies
+  then mine: applies
+  mine first: applies
+  then repin-ink: applies

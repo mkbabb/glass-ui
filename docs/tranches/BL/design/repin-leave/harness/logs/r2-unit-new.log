@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/cure
+
+ ❯ tests/components/_shared/held-leave.test.ts (4 tests | 1 failed) 23ms
+     × announces at an unmount that cuts the leave short 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/held-leave.test.ts > useHeldLeaveFinished > announces at an unmount that cuts the leave short
+AssertionError: expected [ 'emit' ] to deeply equal [ 'emit', 'event:sheet' ]
+
+- Expected
++ Received
+
+  [
+    "emit",
+-   "event:sheet",
+  ]
+
+ ❯ tests/components/_shared/held-leave.test.ts:83:23
+     81|         await nextTick();
+     82|         wrapper.unmount();
+     83|         expect(heard).toEqual(["emit", "event:sheet"]);
+       |                       ^
+     84|     });
+     85| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 23 passed (24)
+   Start at  07:11:48
+   Duration  1.92s (transform 767ms, setup 247ms, import 1.71s, tests 309ms, environment 880ms)
+
