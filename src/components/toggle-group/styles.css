@@ -54,6 +54,9 @@
         display: inline-flex;
         flex: none;
         min-inline-size: var(--toggle-group-item-size);
+        /* An item never outgrows the row: past it, its label wraps between words and
+           the item is a bar. */
+        max-inline-size: 100%;
         min-block-size: var(--toggle-group-item-size);
         align-items: center;
         justify-content: center;

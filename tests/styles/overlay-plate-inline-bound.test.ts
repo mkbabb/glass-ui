@@ -27,9 +27,10 @@ describe("overlay plate — one inline bound", () => {
     });
 
     it("reads it on every anchored arm and never measures room in vw", () => {
-        // `none` is the sheet form, which spans the screen and is not anchored.
+        // `none` is the sheet form, which spans the screen and is not anchored. The
+        // overlay arm, the tooltip arm and the Select plate each read the bound.
         const caps = (plate.match(/max-inline-size:\s*[^;]+;/g) ?? []).filter((c) => !c.endsWith("none;"));
-        expect(caps.length).toBe(2);
+        expect(caps.length).toBe(3);
         for (const cap of caps) expect(cap).toBe("max-inline-size: var(--overlay-inline-cap);");
         expect(plate).not.toMatch(/100vw\s*-/);
     });

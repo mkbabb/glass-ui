@@ -91,6 +91,9 @@
         contain: layout paint;
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
+        /* The grip and the region take the rung's width, never their own min-content,
+           so a row that can shrink lays out at the rung's width instead of past it. */
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* THE LIVE-BEHIND LAYER CONTRACT. `<Dialog :modal="false">` is reka's own non-modal arm
@@ -112,6 +115,20 @@
         touch-action: none;
     }
 
+    /* A scroller inside the header ends the header's `none` (Pointer Events read
+       `touch-action` only up to the nearest scroll container), so a gesture begun on
+       it, a tab strip whose tabs run past it, went to the browser: it cancelled a top
+       or bottom sheet's drag, and a vertical swipe scrolled the page behind a side
+       sheet. Every box in the header pans sideways only. A box that does not scroll
+       still reads the header's `none`; a strip that scrolls keeps its sideways pan and
+       passes no vertical swipe on. In a top or bottom sheet the vertical drag stays
+       the sheet's; in a side sheet the strip's pan takes the drag's axis, and the
+       sheet drags from the grip or from the header beside the strip. A box in the
+       header that scrolls vertically (a list, a textarea) does not scroll by touch. */
+    :where([data-slot="sheet-content"][data-detents] [data-slot="dialog-header"] *) {
+        touch-action: pan-x;
+    }
+
     :where([data-slot="sheet-content"][data-dragging]) {
         cursor: grabbing;
         user-select: none;
@@ -122,6 +139,11 @@
      * graded sampler with the scrollport. */
     :where([data-slot="sheet-content"] > [data-slot="sheet-content-region"]) {
         display: grid;
+        /* THE REGION IS THE SHEET'S WIDTH. An implicit `auto` column takes the widest
+           child's min-content, so a narrow sheet (a side rung, a phone) grew a region
+           wider than itself and cut the overhang at its paint containment. A `0` floor
+           lets every row reflow to the sheet instead. */
+        grid-template-columns: minmax(0, 1fr);
         align-content: start;
         gap: var(--space-body);
     }
@@ -535,8 +557,9 @@
      * the engine still requests the close. Below the floor the box stops shrinking, so the
      * plate slides by the difference instead: what shows of it is always the rung's share of
      * the viewport, and at 0 it is wholly past the edge when it unmounts, on every route
-     * that closes it. The INLINE axis takes no floor: a narrow side rung clips along that
-     * axis.
+     * that closes it. The INLINE axis takes no floor: a narrow side rung lays its rows out
+     * at the rung's width (the region's `minmax(0, 1fr)` column), and a row with a fixed
+     * minimum wider than the rung is still cut at the plate's paint containment.
      *
      * On the way in the box takes the rung it opens to on its first frame
      * (`--_detent-size`, written beside the scalar) and the same slide carries it in from

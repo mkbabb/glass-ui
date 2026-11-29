@@ -368,16 +368,19 @@
         display: none;
     }
 
-    /* THE TRAILING RESERVE IS A BOX, not padding, on a horizontal run. WebKit counts a
-       flex row scroller's END padding as scrollable overflow only once the seats pass
-       the padding box, so a run whose seats overrun its content box by less than the
-       reserve would read `scrollWidth = clientWidth`, never scroll, and clip its
-       focused, hovered end seat's ink. A spacer box is overflow in every engine, and a
-       whole-pixel reserve past it holds the end seat's ink at the end WebKit's
-       whole-pixel scroll offset reaches. The spacer is the reserve long, and its
-       leading margin takes back the run gap the flex layout puts before it, so its end
-       lies the reserve past the last seat: the padding's own place, with the run's
-       outer box and every seat unchanged. A run with no seat keeps its padding. The
+    /* THE TRAILING RESERVE IS A BOX as well as padding, on a horizontal run. WebKit
+       counts a flex row scroller's END padding as scrollable overflow only once the
+       seats pass the padding box, so a run whose seats overrun its content box by less
+       than the reserve would read `scrollWidth = clientWidth`, never scroll, and clip
+       its focused, hovered end seat's ink. A spacer box is overflow in every engine, and
+       a whole-pixel reserve past it holds the end seat's ink at the end WebKit's
+       whole-pixel scroll offset reaches. The spacer is the reserve long; its leading
+       margin takes back the run gap the flex layout puts before it, and its trailing
+       margin takes back its own length, so it lies in the end padding: the padding's
+       twin, as `::before` is the leading padding's. The padding stays, so the run's
+       outer box is its slot and its clip reaches the reserve past the slot at both
+       ends: a run whose seats fill the slot has no scroll range, and an end seat's ring
+       shows at rest. A run with no seat keeps its padding. The
        vertical run keeps its block-end padding: the same spacer, rotated, follows the
        port a morph moves, so a host that resizes a vertical dock mid-expand steps its
        seats at the settle, and a bottom-anchored dock's leaving summary misses its rest
@@ -419,10 +422,6 @@
         padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
     }
 
-    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark)) {
-        padding-inline-end: 0;
-    }
-
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before,
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
         content: "";
@@ -436,7 +435,7 @@
     }
 
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
-        margin-inline-start: calc(-1 * var(--dock-run-gap));
+        margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
     }
 
     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
@@ -495,6 +494,20 @@
            unit-8 record struck. This rule is where it BINDS hardest, though — the
            `width: 100%` that fixed this run's cross axis is what made the reserve read as
            zero, and the whole 8px overflow the re-capture measured was here. */
+    }
+
+    /* A RUN WHOSE SEATS ALL SHOW PASSES THE OTHER AXIS ON. `pan-<axis>` gives the run's
+       own axis to the scroller and refuses the other, which holds a long run to its
+       axis. A run whose seats all show (`data-run-fits`) keeps at most the reserves'
+       range: a horizontal run in a host a few pixels narrower than it asks scrolls by
+       up to twice the ring's reach (above), so a focused end seat's ring comes into
+       view. On such a run the refusal only kept a vertical swipe begun on an in-flow
+       dock from scrolling the page. There both pans pass: a sideways swipe still pans
+       the range the run has, and a vertical one goes to whatever holds the dock. A long
+       run keeps its one axis. The rule follows the vertical run's, which it overrides
+       on a vertical run whose seats fit. */
+    .glass-dock[data-run-fits] :where(.dock-layers) > .dock-run {
+        touch-action: pan-x pan-y;
     }
 
     /* ══ W4 · THE OPEN SEAT ══════════════════════════════════════════════════════

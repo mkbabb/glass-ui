@@ -21,6 +21,10 @@
     :where([data-slot="dialog-content"]) {
         border-radius: var(--radius-3xl);
         display: grid;
+        /* One column the plate's width: an implicit `auto` column takes the widest
+           child's min-content (a long file name in a description) and runs past the
+           plate. With a `0` floor the line law breaks the word inside the plate. */
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-body);
         inline-size: min(100% - 2 * var(--space-section), 32rem);
         padding-inline: var(--space-family);

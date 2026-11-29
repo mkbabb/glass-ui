@@ -110,7 +110,9 @@ const viewportClass = computed(() => {
             v-bind="toastRootProps(toast)"
             @animationend="onToastExitComplete(toast.id, $event)"
         >
-            <div class="grid gap-1">
+            <!-- `grid-cols-1` is one `minmax(0, 1fr)` column: the body shrinks beside the
+                 action instead of holding the toast open at a long word's width. -->
+            <div class="grid grid-cols-1 gap-1">
                 <ToastTitle v-if="toast.title">
                     {{ toast.title }}
                 </ToastTitle>

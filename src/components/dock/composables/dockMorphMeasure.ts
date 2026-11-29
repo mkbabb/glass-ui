@@ -77,11 +77,8 @@ function keepScroll<T>(scroller: HTMLElement, measure: () => T): T {
  * content-sized root grows by it while a root the host constrains or stretches does not.
  *
  * The chrome is taken against the layers box, not the pane's border box, because the
- * pane's border box is not the slot it fills. A horizontal run hands its reserve back by
- * negative margins and its trailing reserve is a box in its content, so its border box
- * exceeds its slot by a different length expanded (where the expanded posture's
- * `width: 100%` sizes its content box) than read from the collapsed posture (where its
- * content box is its max-content). The layers box is the slot in either posture.
+ * pane's border box is not the slot it fills: a run hands its reserve back by negative
+ * margins. The layers box is the slot in either posture.
  */
 function restSize(
     root: HTMLElement,
