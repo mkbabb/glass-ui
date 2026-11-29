@@ -1229,3 +1229,9 @@ Binding on every lane below. Where a brief in section 5 and this section differ,
 **The order seats are given, as each frees:** B3 (ports; its early five gate the freeze), B13 (the atlas minor's round 5), B15 (the asks), B14 (M1 ports), B25 (the slider), B4 (surfaces), B5 (the dock), B7 (the Blob), then the 11.2.1 lanes and the tenth pass's reading.
 
 **Amended 2026-11-29 07:00, the frame clock (rows 40, M-5, Q-6, B13).** The cap is stateless: each frame advances by its real interval, capped at one 30 Hz frame, from one shared function (dock-frames round 5, `bl-dock-frames-r5.js`). The estimate in round 3's and round 4's `framePace.ts` is cut. B13 and every later lane take the function as dock-frames lands it.
+
+**Amended 2026-11-29 07:40, repin-ink closed (952126cf2 on release/11.1.2).** Its critic's should-fix notes are routed:
+- The tooltip's and the Accordion content's reduced fades (183 to 200 ms, over P6's 150 ms) go to B11, the reduced-motion lane (11.2.1).
+- A floating or wide menu plate in dark over a light or white page reads its row names at 1.31 to 1.63:1, the same on v11.1.1. B4 (surfaces) reads it first and places it, a fault under the 4.5:1 floor.
+- The highlighted row's shortcut in light over colour's light page (3.15) goes to B4 with it.
+- `sheet-animate`'s new comment names a 150 ms clock that no reading backs. The 11.1.2 close corrects the comment or reads the clock.
