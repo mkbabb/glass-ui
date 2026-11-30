@@ -10,7 +10,8 @@ export type { CarouselAutoplay, UseCarouselAutoplayOptions } from "./useCarousel
 
 // The member projection's three laws, pure and testable: the distance function
 // (lifted intact — it was the one piece of the old engine shaped like a law), the
-// travel-clock scale, and the bounded velocity lag the interior content rides.
+// travel-clock scale, and the bounded velocity lag. The Carousel itself draws its
+// scale in CSS and writes no lag; these are for a consumer that projects its own.
 export {
     memberDistance,
     memberScale,

@@ -11,39 +11,28 @@ import type { DeckCore } from "./useDeck";
    vocabulary LAW 11 forbids; it is not imported here, and the strip does the
    scrolling.
 
-   THE SETTLED INDEX comes from `scrollsnapchange` where the engine fires it, and
-   from ONE IntersectionObserver where it does not. There is no scroll-position
-   arithmetic in the commit path: an index is committed because the platform said a
-   snap target changed, or because a member is observed to hold the viewport.
+   THE SETTLED INDEX comes from the platform's reports: `scrollsnapchange` commits
+   its snap target where the engine fires it, and in every engine an
+   IntersectionObserver says when a member crosses 55 % of its own box in view. The
+   observer is the trigger, not the reader: on a strip that shows several members
+   whole, the member with the most of its box in view is often one at the far edge,
+   so the commit is the member whose snap position the strip is nearest, read from
+   the members' own offsets. The same reading commits each time the strip rests,
+   since a strip that shows part of a card can make its last crossing while it is
+   still nearer the member it is leaving, and after this arm's own scroll, whose
+   reports were held back.
 
    THE CONTINUOUS CHANNEL is fed from the same scroll the platform is already
-   dispatching — a fractional member position plus its derivative — so the
-   member-projection arm has a real timeline instead of a stepped one. The feed is
-   the deck core's OPTIONAL channel: a deck driven by transforms rather than scroll
+   dispatching — a fractional member position plus its derivative, zeroed at rest —
+   for a consumer that reads the deck's position. The Carousel's own travel scale
+   does not read it: the platform draws that from a view timeline. The feed is the
+   deck core's OPTIONAL channel: a deck driven by transforms rather than scroll
    simply never mounts this arm.
 
-   THE VELOCITY SETTLES TO ZERO. The scroll stream has no last event that says "at
-   rest": the final `scroll` carries whatever derivative the last two frames had. Fed
-   as the resting velocity, that number holds the interior lag (LAW 3) off its seat
-   for good: the active member's content rested up to 8% of its width to the left, in
-   WebKit more than Chromium (U/HERO, WebKit 2287: −52 to −84 px at 1440). So the arm
-   feeds a zero velocity on `scrollend`, and on an idle floor for an engine that does
-   not fire it.
-
-   A PAGE TURN IS A SPRING, NOT A SMOOTH SCROLL. A programmatic move (a chevron, a
-   dot, the autoplay) jumps the strip to the target's exact snap offset and lets the
-   members travel the distance on the glass `dock` spring (a `translate` transition on
-   `--spring-dock`), with the snap suspended in flight and restored on landing. The platform's smooth scroll is an engine-private curve that
-   lands short and is then nudged by the snap; this lands where the snap is, on the
-   library's clock. A reader's own swipe is untouched: that stays the platform's.
-   Reduced motion jumps with no travel.
-
-   THE EXTENT FOLLOWS THE STRIP. A ResizeObserver re-measures the pitch and re-seats
-   the strip on its member, so a strip that changes width after mount (fonts, a dock
-   opening, a rotation) never pages on a stale pitch.
-
-   Scroll-position reads are `scrollLeft`/`scrollTop` and a cached member extent —
-   never a per-frame `getBoundingClientRect` over the members. */
+   THE STRIP CAN CHANGE SIZE (a rotation, a resized window). A snap position is read
+   from the member's own offset when it is needed, never from a cached pitch; a
+   ResizeObserver re-measures the pitch the continuous channel divides by. Nothing
+   here reads a `getBoundingClientRect` per frame. */
 
 export interface UseDeckSnapOptions {
     /** The scroll container (the strip). Its element children are the members. */
@@ -58,7 +47,9 @@ export interface UseDeckSnapOptions {
 }
 
 export interface UseDeckSnap {
-    /** Scroll a member into view. `smooth` rides the platform's own inertia. */
+    /** Scroll a member into view. `smooth` rides the platform's own inertia; under
+        reduced motion every press seats the strip at once. A press made while the
+        reader's gesture still settles waits for the strip to rest. */
     scrollTo(index: number, behavior?: ScrollBehavior): void;
     /** Re-measure the member extent (a resize, a member count change). */
     measure(): void;
@@ -73,16 +64,40 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     const { strip, deck } = options;
     const feedContinuous = options.continuous !== false;
 
-    /** The member extent along the axis, in px — measured, never per frame. */
+    /** The member pitch along the axis, in px, for the continuous channel only. */
     let extent = 0;
-    /** Suppress the commit path while a programmatic scroll is settling. */
+    /** Hold the commit path while a programmatic scroll is settling. */
     let programmatic = 0;
+    /** The member the strip is heading to: the last one it reported, or the last one
+        this arm sent it to. */
+    let heading = -1;
     let lastPosition = 0;
     let lastTime = 0;
     let observer: IntersectionObserver | null = null;
     let resizer: ResizeObserver | null = null;
-    let restTimer: ReturnType<typeof setTimeout> | null = null;
     const reduced = useReducedMotion();
+    /** No scroll event for this long is rest. An engine without `scrollend` (Safari
+        before 26.2) gets the event from it. */
+    const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
+    const REST_IDLE_MS = 150;
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    /** The strip has scrolled since it last rested. */
+    let moving = false;
+    /** The finger on the strip as it came down, and whether the reader's last touch first
+        moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
+    let start: Touch | undefined;
+    let along: boolean | null | undefined;
+    const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
+    /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
+        A wheel has no end of its own and the engine snaps once it pauses (WebKit about
+        115 ms after the last event), so a `scrollend` before then is the wheel's, not rest. */
+    let wheeling: ReturnType<typeof setTimeout> | undefined;
+    let wheelSign = 0;
+    /** A press waits for the strip to rest, holding the strip's reports. */
+    let waiting = false;
+    /** The side the member pressed for lay on when it was pressed, read from the member
+        the strip was nearest: 1 ahead, -1 behind, 0 that member. */
+    let side = 0;
 
     const members = (): HTMLElement[] => {
         const el = strip.value;
@@ -99,7 +114,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
             return;
         }
         // The PITCH, not the member's own box: a gutter between members makes the
-        // two different, and every snap position is a multiple of the pitch.
+        // two different.
         const vertical = deck.axis.value === "vertical";
         const second = kids[1];
         if (second) {
@@ -119,134 +134,131 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         return deck.axis.value === "vertical" ? el.scrollTop : el.scrollLeft;
     }
 
-    function commit(index: number): void {
-        if (programmatic > 0) return;
-        deck.go(index);
-    }
-
-    /** The scroll offset that seats member `index` at the strip's start: its own
-        offset from the first member, so a gutter or a sub-pixel pitch cannot drift. */
+    /** The offset that seats member `index` at the strip's start, from the members'
+        live offsets, clamped to the strip's end. */
     function offsetOf(index: number): number {
+        const el = strip.value;
         const kids = members();
         const first = kids[0];
         const kid = kids[index];
-        if (!first || !kid) return index * extent;
-        return deck.axis.value === "vertical"
-            ? kid.offsetTop - first.offsetTop
-            : kid.offsetLeft - first.offsetLeft;
+        if (!el || !first || !kid) return 0;
+        const vertical = deck.axis.value === "vertical";
+        const to = vertical ? kid.offsetTop - first.offsetTop : kid.offsetLeft - first.offsetLeft;
+        const max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+        return Math.min(to, max);
     }
 
-    /** The strip is at rest: the channel reads the settled position with no velocity. */
+    /** The member whose snap position the strip rests on; where the strip's end
+        clamps several to one offset, the first of them. */
+    function restingOn(): number {
+        const at = offset();
+        const n = members().length;
+        let best = 0;
+        let gap = Infinity;
+        for (let i = 0; i < n; i++) {
+            const d = Math.abs(offsetOf(i) - at);
+            if (d < gap - 0.5) {
+                best = i;
+                gap = d;
+            }
+        }
+        return best;
+    }
+
+    /** The strip reports the member it is settling on. It is already going there, so
+        the commit never scrolls it again. */
+    function commit(index: number): void {
+        if (programmatic > 0 || waiting) return;
+        // A strip that shows several members reports the ones beside the member it rests
+        // on (the observer catches up a frame after an instant seat). While the strip
+        // rests on the member it is heading to, such a report changes nothing.
+        if (heading >= 0 && index !== heading && Math.abs(offset() - offsetOf(heading)) < 1) return;
+        heading = index;
+        deck.go(index);
+    }
+
+    /** The strip is at rest: a waiting press goes, the strip commits the member it rests
+        on, and the continuous channel reads its position, still. While a wheel is armed or
+        a finger is down, the wheel's pause commits instead, and so does the lift: at once on
+        a still strip, else at the rest that follows. */
     function rest(): void {
-        if (restTimer) clearTimeout(restTimer);
-        restTimer = null;
+        moving = false;
         lastTime = 0;
+        settle();
+        if (!wheeling && !start) commit(restingOn());
         if (!feedContinuous || extent <= 0) return;
         lastPosition = offset() / extent;
         deck.feed(lastPosition, 0);
     }
 
-    /** The idle floor for `scrollend`: no scroll for this long is rest. */
-    const REST_IDLE_MS = 150;
+    /** A waiting press seats once the strip rests, no wheel coasts and no finger is down.
+        Dropped, it goes, and the strip commits where it is now and again where it rests. */
+    function settle(drop = false): void {
+        const el = strip.value;
+        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
+        waiting = false;
+        if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
+        commit(restingOn());
+    }
+
+    // The reader's next gesture decides a waiting press. A finger on the strip holds it, and
+    // its first move decides: along the axis the press drops, across it (a page pan begun on
+    // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
+    function onTouch(event: TouchEvent): void {
+        const t = event.touches[0];
+        if (!t) {
+            if (!start) return;
+            start = undefined;
+            settle(along === null);
+            if (!moving) commit(restingOn());
+        } else if (!start) {
+            start = t;
+            along = null;
+        } else if (along === null) {
+            const dx = Math.abs(t.clientX - start.clientX);
+            const dy = Math.abs(t.clientY - start.clientY);
+            if (dx < 10 && dy < 10) return;
+            along = deck.axis.value === "vertical" ? dy > dx : dx > dy;
+            if (along) settle(true);
+        }
+    }
+
+    function onWheel(event: WheelEvent): void {
+        const vertical = deck.axis.value === "vertical";
+        const [delta, across] = vertical ? [event.deltaY, event.deltaX] : [event.deltaX, event.deltaY];
+        // A wheel across the strip's axis (a page scroll passing over it) does nothing.
+        if (Math.abs(delta) <= Math.abs(across)) return;
+        const sign = Math.sign(delta);
+        // The coast of the gesture a waiting press was made in keeps it waiting. A wheel
+        // that starts anew (after a pause, or turning back) is the reader's next gesture.
+        const anew = !wheeling || sign !== wheelSign;
+        wheelSign = sign;
+        along = undefined;
+        clearTimeout(wheeling);
+        wheeling = setTimeout(() => {
+            wheeling = undefined;
+            if (!moving) rest();
+        }, REST_IDLE_MS);
+        if (anew) settle(true);
+    }
 
     function onScroll(): void {
+        moving = true;
+        // Under reduced motion a waiting press drops once the reader's gesture carries the
+        // strip past the member pressed for (for the member it was nearest, once another is
+        // nearer), so the press never takes the strip back.
+        if (waiting && reduced.value && (side ? (offset() - offsetOf(heading)) * side > 1 : restingOn() !== heading)) settle(true);
+        clearTimeout(idle);
+        const end = scrollEnds ? rest : () => strip.value?.dispatchEvent(new Event("scrollend"));
+        idle = setTimeout(end, REST_IDLE_MS);
         if (!feedContinuous || extent <= 0) return;
         const now = performance.now();
         const position = offset() / extent;
         const dt = lastTime ? (now - lastTime) / 1000 : 0;
-        // A programmatic page turn jumps in one frame; its travel is the members'
-        // spring, so the jump itself carries no velocity.
-        const velocity = programmatic > 0 ? 0 : dt > 0 ? (position - lastPosition) / dt : 0;
+        const velocity = dt > 0 ? (position - lastPosition) / dt : 0;
         lastPosition = position;
         lastTime = now;
         deck.feed(position, velocity);
-        if (restTimer) clearTimeout(restTimer);
-        restTimer = setTimeout(rest, REST_IDLE_MS);
-    }
-
-    /** The members' live travel offset, in px, read from their running transition. */
-    function liveTravel(member: HTMLElement): number {
-        const t = getComputedStyle(member).translate;
-        if (!t || t === "none") return 0;
-        const [x = "0", y = "0"] = t.split(" ");
-        return parseFloat(deck.axis.value === "vertical" ? y : x) || 0;
-    }
-
-    /** A page turn in flight: its members travel on the spring while the strip's snap
-        is suspended, because a snap area is measured on the TRANSFORMED box and a
-        member translated off its seat moves the snap point under the scroll (Chromium
-        re-snapped a one-page turn to 1995 px of a 1076 px pitch). */
-    let flight: { cancel: () => void } | null = null;
-
-    /** Clear every member's travel. */
-    function clearTravel(kids: HTMLElement[]): void {
-        for (const m of kids) {
-            m.style.removeProperty("transition");
-            m.style.removeProperty("translate");
-        }
-    }
-
-    /**
-     * Travel every member from `delta` px back to its seat on the glass dock spring,
-     * then land: restore the snap on the exact offset and release the commit path.
-     */
-    function travel(el: HTMLElement, to: number, delta: number, release: () => void): void {
-        const kids = members();
-        const vertical = deck.axis.value === "vertical";
-        const at = (d: number) => (vertical ? `0 ${d}px` : `${d}px 0`);
-        // Seat the start without a transition, keeping whatever the member's own sheet
-        // transitions (its opacity channel) so only the travel is added.
-        const base = kids.map((m) => {
-            m.style.removeProperty("transition");
-            const own = getComputedStyle(m).transition;
-            m.style.transition = "none";
-            m.style.translate = at(delta);
-            return own && own !== "none" && !own.startsWith("all 0s") ? `${own}, ` : "";
-        });
-        void el.offsetWidth;
-        kids.forEach((m, i) => {
-            m.style.transition = `${base[i]}translate var(--spring-dock-duration) var(--spring-dock)`;
-            m.style.translate = at(0);
-        });
-        let done = false;
-        const first = kids[0];
-        const land = () => {
-            if (done) return;
-            done = true;
-            first?.removeEventListener("transitionend", onEnd);
-            clearTimeout(floor);
-            flight = null;
-            clearTravel(kids);
-            el.style.removeProperty("scroll-snap-type");
-            seat(el, to);
-            // The restored snap may echo a snap change; hold the commit path one beat.
-            setTimeout(release, 120);
-        };
-        const onEnd = (event: TransitionEvent) => {
-            if (event.target === first && event.propertyName === "translate") land();
-        };
-        first?.addEventListener("transitionend", onEnd);
-        // The floor for an engine that drops the transitionend (a hidden tab).
-        const floor = setTimeout(land, 1500);
-        flight = {
-            cancel: () => {
-                if (done) return;
-                done = true;
-                first?.removeEventListener("transitionend", onEnd);
-                clearTimeout(floor);
-                flight = null;
-                release();
-            },
-        };
-    }
-
-    /** Scroll the strip to `to` at once. */
-    function seat(el: HTMLElement, to: number): void {
-        el.scrollTo(
-            deck.axis.value === "vertical"
-                ? { top: to, behavior: "instant" }
-                : { left: to, behavior: "instant" },
-        );
     }
 
     function onSnapChange(event: Event): void {
@@ -264,14 +276,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         observer?.disconnect();
         observer = new IntersectionObserver(
             (entries) => {
-                let best: IntersectionObserverEntry | null = null;
-                for (const entry of entries) {
-                    if (!best || entry.intersectionRatio > best.intersectionRatio)
-                        best = entry;
-                }
-                if (!best || best.intersectionRatio < 0.55) return;
-                const i = members().indexOf(best.target as HTMLElement);
-                if (i >= 0) commit(i);
+                if (entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
             },
             { root: el, threshold: [0.55, 0.75, 1] },
         );
@@ -280,67 +285,59 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
 
     function scrollTo(index: number, behavior: ScrollBehavior = "smooth"): void {
         const el = strip.value;
-        if (!el || extent <= 0) return;
+        if (!el || !members()[index]) return;
+        heading = index;
+        side = Math.sign(index - restingOn());
+        if (waiting) return;
+        // A strip settling from the reader carries itself back off a scroll sent into it, so
+        // the press waits for rest: under reduced motion after any gesture (an instant seat
+        // never stops a settle), with motion allowed after a touch (its settle resumes when a
+        // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
+        // arm sent is retargeted at once. Under reduced motion a press seats at once.
+        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
+        else seat(el, index, reduced.value ? "instant" : behavior);
+    }
+
+    /** Scroll the strip to member `index`, holding its reports until it rests. */
+    function seat(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
         const to = offsetOf(index);
-        const from = offset();
-        // A turn interrupting a turn starts from where the reader sees the strip: the
-        // travel still in flight carries over.
-        const kids = members();
-        const carried = flight && kids[0] ? liveTravel(kids[0]) : 0;
-        flight?.cancel();
-        if (Math.abs(from - to) < 1 && Math.abs(carried) < 1) {
-            clearTravel(kids);
-            el.style.removeProperty("scroll-snap-type");
-            return;
-        }
+        if (Math.abs(offset() - to) < 1) return;
         programmatic += 1;
+        el.scrollTo(
+            deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
+        );
+        // Release the hold once, on the platform's `scrollend` or on the floor for an
+        // engine that never fires one, whichever comes first. A second release would drop
+        // a later scroll's hold. A `scrollend` while a wheel coasts is the wheel's, and one
+        // that finds the strip short of where it was sent is another scroll's (a wheel's,
+        // just after its pause) unless the strip is still 150 ms later.
         let released = false;
-        const release = () => {
-            if (released) return;
+        // Released at rest, the strip commits the member it rests on, which is the one it
+        // was sent to unless a reader's swipe or the page's own scroll took it elsewhere:
+        // the reports it made during the hold were held back. Released while it moves, it
+        // commits at its next rest.
+        const release = (event?: Event): void => {
+            if (released || (event && wheeling)) return;
+            if (event && Math.abs(offset() - to) > 1) {
+                setTimeout(() => moving || release(), REST_IDLE_MS);
+                return;
+            }
             released = true;
-            programmatic = Math.max(0, programmatic - 1);
+            clearTimeout(floor);
             el.removeEventListener("scrollend", release);
-            rest();
+            programmatic -= 1;
+            if (programmatic === 0 && !moving) commit(restingOn());
         };
-        if (behavior === "smooth" && !reduced.value) {
-            el.style.scrollSnapType = "none";
-            seat(el, to);
-            travel(el, to, to - from + carried, release);
-            return;
-        }
-        clearTravel(kids);
-        el.style.removeProperty("scroll-snap-type");
-        seat(el, to);
-        // Release the suppression once the platform has settled the scroll. The
-        // `scrollend` event is the honest signal; the timeout is its floor for an
-        // engine that never fires one (a zero-distance programmatic scroll).
-        el.addEventListener("scrollend", release, { once: true });
-        setTimeout(release, 300);
+        const floor = setTimeout(release, 900);
+        el.addEventListener("scrollend", release);
     }
 
-    /** Re-measure and re-seat the strip on its member after the strip changes size. */
-    function reseat(): void {
-        const before = extent;
-        measure();
-        if (extent > 0 && extent !== before) {
-            const el = strip.value;
-            const to = offsetOf(deck.index.value);
-            if (el && Math.abs(offset() - to) >= 1) {
-                programmatic += 1;
-                el.scrollTo(deck.axis.value === "vertical" ? { top: to, behavior: "instant" } : { left: to, behavior: "instant" });
-                setTimeout(() => {
-                    programmatic = Math.max(0, programmatic - 1);
-                    rest();
-                }, 0);
-            } else rest();
-        }
-    }
-
-    // The index authority drives the strip; the strip commits the index back. The
-    // guard above is what keeps that from being a loop.
+    // The index drives the strip and the strip commits the index. The strip moves only
+    // when the index is not where it is already heading, so a commit it made itself
+    // never scrolls it again.
     watch(
         () => deck.index.value,
-        (i) => scrollTo(i),
+        (i) => i !== heading && scrollTo(i),
     );
     watch(() => deck.total.value, () => {
         measure();
@@ -351,17 +348,20 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const el = strip.value;
         if (!el) return;
         measure();
-        // `scrollsnapchange` is the platform's own settled-snap signal; the
-        // observer is the ONE fallback for an engine that has not shipped it.
+        // `scrollsnapchange` is the platform's settled-snap signal. Chromium fires it
+        // only at rest, so the observer (installed by the member count's watcher, in
+        // every engine) is what commits while the strip still moves.
         if ("onscrollsnapchange" in el) {
             el.addEventListener("scrollsnapchange", onSnapChange);
         } else {
             observe();
         }
         el.addEventListener("scroll", onScroll, { passive: true });
+        el.addEventListener("wheel", onWheel, { passive: true });
+        for (const type of TOUCH) el.addEventListener(type, onTouch, { passive: true });
         el.addEventListener("scrollend", rest);
         if (typeof ResizeObserver !== "undefined") {
-            resizer = new ResizeObserver(reseat);
+            resizer = new ResizeObserver(() => measure());
             resizer.observe(el);
         }
         scrollTo(deck.index.value, "instant");
@@ -371,12 +371,15 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const el = strip.value;
         el?.removeEventListener("scrollsnapchange", onSnapChange);
         el?.removeEventListener("scroll", onScroll);
+        el?.removeEventListener("wheel", onWheel);
+        for (const type of TOUCH) el?.removeEventListener(type, onTouch);
         el?.removeEventListener("scrollend", rest);
+        clearTimeout(wheeling);
         observer?.disconnect();
         observer = null;
         resizer?.disconnect();
         resizer = null;
-        if (restTimer) clearTimeout(restTimer);
+        clearTimeout(idle);
     });
 
     return { scrollTo, measure };

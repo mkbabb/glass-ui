@@ -8,14 +8,16 @@
 // member off the identical `t` in the identical statement, which is one channel
 // wearing two properties: the fade cannot lead, the scale cannot lag, and the
 // arrival has no interior. The split is now structural rather than a matter of
-// discipline: SCALE rides the INERTIAL travel clock (written per scroll frame off
-// the continuous position), OPACITY rides a FIRED clock (a CSS transition keyed on
-// `[data-state]`, on a governed spring). Two clocks that cannot be collapsed by
-// accident, because they are not even in the same language.
+// discipline: SCALE rides the INERTIAL travel clock (the Carousel's stylesheet draws
+// it from the scroll position on a view timeline), OPACITY rides a FIRED clock (a CSS
+// transition keyed on `[data-state]`, on a governed spring). Two clocks that cannot be
+// collapsed by accident, because they are not even in the same language.
 //
-// LAW 3 — CONTENT-LAG IS A SPRING, NEVER A PARENT TRANSFORM. The interior lag is
-// written on the member's CONTENT node off the travel VELOCITY, using the same
-// velocity-lag law the pager worm's trail edge runs. One law, two consumers.
+// LAW 3 — CONTENT-LAG IS A SPRING, NEVER A PARENT TRANSFORM. `memberLag` is the
+// bounded velocity lag the pager worm's trail edge runs, for a member's CONTENT node.
+// The Carousel no longer writes it: a lag reads the scroll's velocity, which CSS
+// cannot, and a lag written per scroll frame stepped the content backwards against
+// its member through every settle. It stays for a consumer that projects its own.
 //
 // I4b / #29 — THE PARTICIPATION FLAG. "The neighbours do not move." An expansion
 // is a WINDOW, not a track translation: in `"window"` projection only the active
