@@ -332,8 +332,10 @@ describe("EasingPicker product contract", () => {
         expect(frames.size).toBe(0);
         expect(transport().text()).toContain("Replay");
 
+        // The picker was the query's last consumer, so its unmount releases the one
+        // shared listener.
         wrapper.unmount();
-        expect(mediaQuery.removeEventListener).not.toHaveBeenCalled();
+        expect(mediaQuery.removeEventListener).toHaveBeenCalledTimes(1);
     });
 
     it("stays idle under initial PRM and completes only after a requested preview", async () => {

@@ -150,10 +150,13 @@
        the field's own chroma through the plate, so a painted fringe is a second,
        fictional source. */
 
-    /* The moving-specular gleam radius (glass/material.css `::before`). The ONE knob
-       BOUNDING the gleam geometry as a percentage of the plate so it can NEVER become a
-       whole-surface disc — an unbounded implicit `circle at …` runs its stops to 55–75%
-       of the half-diagonal, a wash on a small tile. 36% reads as a tracked edge glint. */
+    /* The `::before` light's radius (glass/material.css): the moving light on a surface
+       armed with `.glass-specular-track`, and the still state light on a rung or glass
+       Button that holds a state (the dock family sets its own, dock/styles/controls.css).
+       The ONE knob BOUNDING its geometry as a percentage of the plate so it can NEVER
+       become a whole-surface disc — an unbounded implicit `circle at …` runs its stops
+       to 55–75% of the half-diagonal, a wash on a small tile. 36% reads as a tracked
+       edge glint. */
     --glass-specular-size: 36%;
 
     /* Chassis curvature illusion — a subtle radial gradient at a plate's top centre that

@@ -63,8 +63,9 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
     /**
      * The custom-property NAME the live press value (0..1) is written under, for the
      * surface CSS to read for the coupled brightness/specular leg. Default
-     * `"--press-t"`. Button passes `"--glass-btn-press-t"` (the drive
-     * the gleam already reads); the dock control passes `"--dock-press-t"`.
+     * `"--press-t"`. Button passes `"--glass-btn-press-t"`, which only a surface
+     * armed with `.glass-specular-track` reads (glass/material.css); the dock
+     * control passes `"--dock-press-t"`.
      */
     pressVar?: string;
     /**

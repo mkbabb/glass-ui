@@ -62,10 +62,16 @@
        defect the envelope table exists to forbid.
    So: a control's surface may be re-clocked toward EITHER channel, never across
    them. Both figures live in their own registers — the beat in scheme-motion.css,
-   the envelope pair in engageEnvelopes.ts — and neither is restated here. */
+   the envelope pair in engageEnvelopes.ts — and neither is restated here.
+
+   The control surface's fill (`--control-surface-fill`, glass/control-surfaces.css)
+   is re-clocked onto the RELEASE channel: its hover is a colour on the page's thread,
+   which keeps five frames at 30 fps only at 167 ms or more (motion canon, P0a). */
 @utility transition-control {
-    transition-property: background-color, color, box-shadow, border-color;
-    transition-duration: var(--duration-control);
+    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill;
+    transition-duration:
+        var(--duration-control), var(--duration-control), var(--duration-control),
+        var(--duration-control), var(--engage-control-engage-release);
     transition-timing-function: var(--ease-standard);
 }
 

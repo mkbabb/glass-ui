@@ -8,7 +8,6 @@ import {
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
-import { vSpecular } from "../../composables/glass";
 import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
 import { DOCK_SEAT_ATTR } from "./constants";
 
@@ -95,7 +94,6 @@ const triggerClass = computed(() =>
 <template>
     <SelectTrigger
         v-if="props.for === 'select'"
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         :class="triggerClass"
@@ -115,7 +113,6 @@ const triggerClass = computed(() =>
 
     <DropdownMenuTrigger
         v-else-if="props.for === 'dropdown'"
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         action="pointerdown"
@@ -126,7 +123,6 @@ const triggerClass = computed(() =>
 
     <PopoverTrigger
         v-else
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         :class="triggerClass"

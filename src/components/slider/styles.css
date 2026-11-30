@@ -252,7 +252,10 @@
     border: none;
     background: var(--slider-thumb-bg, var(--foreground));
     box-shadow: var(--shadow-sm);
-    transition: transform var(--spring-press-duration) var(--spring-press);
+    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
+    transition:
+        transform var(--spring-press-duration) var(--spring-press),
+        box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
@@ -262,8 +265,8 @@
 }
 
 /* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
-   tint strength walks 88% → 100% on the material channel, which `liquid-fill.css`
-   already transitions. It declares no `box-shadow`, so the register's rim and
+   tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
+   fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
    under-shadow persist by construction rather than by remembering to re-inline a leg.
    STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
    here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
@@ -316,6 +319,7 @@
     transition:
         transform var(--duration-normal) var(--ease-cartoon-punch),
         --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
+        --liquid-fill-strength var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
 }
 

@@ -37,6 +37,15 @@
    hole).
    ════════════════════════════════════════════════════════════════════════ */
 
+/* The strength is registered so a change to it (the Slider's hover densify) can tween;
+   an unregistered custom property swaps in one frame. It inherits, so a consumer's
+   override on an ancestor still reaches the fill. */
+@property --liquid-fill-strength {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 88%;
+}
+
 @layer components {
     .glass-liquid-fill {
         border-radius: var(--radius-pill);

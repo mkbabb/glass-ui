@@ -221,8 +221,7 @@
     --dock-control-active-bg: var(--glass-plate-floating);
 
     /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
-       blooms a tile-filling disc on it. 22% wakes as a restrained edge-catch instead;
-       the global card/panel size is untouched. */
+       would fill it. The state light on a selected tile reads 22% instead. */
     --dock-control-specular-size: 22%;
 
     /* The layer switcher is a HAIRLINE register, not a fused tinted gutter: the

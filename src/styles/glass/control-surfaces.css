@@ -7,6 +7,14 @@
    AFTER surfaces.css and BEFORE surface-axis.css — same `@layer components`, same
    source order, so the carve is byte-isomorphic.
    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+/* The control surface's fill, registered so a change to it interpolates. It does not
+   inherit: each control resolves its own. */
+@property --control-surface-fill {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+
 @layer components {
     /* ── Pill input ───────────────────────────────── */
     .input-pill {
@@ -76,14 +84,28 @@
        lighter `glass-wash` gray before; this is the no-gray control-family seam).
        It carries the bg/border/blur ONLY (each control owns its own height/radius/
        padding/font), so a non-pill control composes `.control-surface` + its own
-       geometry. The hover lift brightens the fill one step toward the resting rung. */
+       geometry. The hover lift brightens the fill one step toward the resting rung.
+       The fill is `--control-surface-fill`, a registered colour, and the hover moves
+       only it: it paints as the background colour here and as the plate layer of the
+       defined skin (glass/defined.css, which keeps this background colour
+       transparent), and either way the step tweens. A `background` shorthand on hover
+       would swap the skin's gradient image for a flat colour in one frame. The fill
+       is a colour on the page's thread, so it rides the control family's release
+       clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
+       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). The Select
+       trigger's `transition-control` lists the fill on the same clock. */
     .control-surface {
-        background: var(--control-surface-bg);
+        --control-surface-fill: var(--control-surface-bg);
+        background-color: var(--control-surface-fill);
         border: 1px solid var(--control-surface-border);
         backdrop-filter: var(--control-surface-blur);
+        transition:
+            --control-surface-fill var(--engage-control-engage-release)
+                var(--ease-standard),
+            background-color var(--engage-control-engage-release) var(--ease-standard);
     }
     .control-surface:hover:not(:disabled, [data-disabled]) {
-        background: var(--control-surface-bg-hover);
+        --control-surface-fill: var(--control-surface-bg-hover);
     }
 
     /* Keyboard-focus ring only. Was bare `:focus` (showed the

@@ -43,8 +43,9 @@ const forwardedAttrs = computed(() => {
        `.glass-control-edge` (the keyed two-stop warm rim,
        glass/control-edge.css — it fixes the `box-shadow: none` cream-on-cream melt, so
        the trigger reads as a lifted glass plate with a defined warm edge over the
-       field) + `.glass-capsule-hover` (the shipped specular-lift hover/press step,
-       glass-capsule.css — the "ready to open" lift a flat cream pill lacks).
+       field) + `.glass-capsule-hover` (names a hover-answering capsule; the hover is
+       the control surface's fill step, control-surfaces.css, the "ready to open" lift
+       a flat cream pill lacks).
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
     <RekaSelectTrigger

@@ -87,15 +87,13 @@
         scale: 1;
         --scale-press: var(--scale-press-sm);
         /* THE MERGED LIST, AUTHORED RATHER THAN ACCIDENTAL. `transition` is a
-           shorthand: `.tap-squish` (utilities) and `.glass-capsule-hover` (glass) tie
-           at (0,1,0) and the later import replaces the whole list, so on HEAD the
-           button's authored surface legs were simply gone and hover moved `scale` and
-           nothing else. `.button` is imported after both, so it declares the coherent
-           set ONCE and wins deliberately, mirroring `.tap-squish`'s legs so a
-           library-wide re-point of either clock flows through here unchanged. Deleting
-           the `scale` leg from the loser (the other candidate cure) resurrects nothing
-           — it leaves `scale` with no transition on every `.tap-squish` consumer in
-           the library. */
+           shorthand, and `.tap-squish` (utilities) declares one at (0,1,0) too, so the
+           later import replaces the whole list. `.button` is imported after it, so it
+           declares the coherent set ONCE and wins deliberately, mirroring `.tap-squish`'s
+           legs so a library-wide re-point of either clock flows through here unchanged.
+           Deleting the `scale` leg from the loser (the other candidate cure) resurrects
+           nothing — it leaves `scale` with no transition on every `.tap-squish` consumer
+           in the library. */
         transition:
             background-color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
@@ -103,6 +101,12 @@
             color var(--engage-control-engage-release) var(--ease-standard),
             opacity var(--engage-control-engage-release) var(--ease-standard),
             scale var(--spring-press-duration) var(--transition-liquid-spatial);
+    }
+
+    /* A glass Button is a positioned box, so a part placed absolutely inside it
+       anchors to it and a `z-index` on it applies outside flex and grid. */
+    .button.glass-capsule {
+        position: relative;
     }
 
     .button > svg {
@@ -193,6 +197,44 @@
        and stays latched, painting a command as permanently pointed-at. The coarse
        answer is the press rung below, which every arm carries. */
     @media (hover: hover) {
+        /* The glass plate answers hover the way a dock seat does: its fill steps by the
+           dock seat's own hover tint (the seat goes from no fill to the resting plate,
+           `--glass-veil-resting` of veil ink), added to the plate's rung, so the earned
+           darken, the warm floor and a tone tint all ride along. The capsule's warm
+           floor takes 16% of the fill, which leaves the veil's share of the tint short
+           of the seat's, so the rung steps a tenth over it; the full share would
+           overshoot the seat over a bright page. It tweens on the button's
+           `background-color` leg; nothing follows the pointer. The step is named,
+           `--button-hover-veil`, so the press below steps on from it. */
+        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-loading]
+            ) {
+            --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
+            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
+        }
+
+        /* In dark a deeper veil reads as a hole, so the plate lifts toward the
+           foreground instead, by the 8% the dock seat's dark hover uses
+           (tokens/dark-arm.css). One mix on the capsule's rest fill
+           (`--glass-capsule-rest`, glass/glass-capsule.css), on the tweened
+           background-color. Neither endpoint is spelled as a `color-mix()`, and only the
+           fill holds one, which WebKit applies. */
+        .dark
+            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-loading]
+            ) {
+            --glass-veil-rung: var(--glass-veil-rest);
+            background-color: color-mix(
+                in oklab,
+                var(--glass-capsule-rest),
+                var(--foreground) 8%
+            );
+        }
+
         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
             --button-ink: var(--button-tone);
             background: color-mix(
@@ -208,9 +250,9 @@
     }
 
     /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
-       the gleam LERP at the foot of this file, the quiet arm steps its fill from the
-       transient rung to the persistent one, the text arm gains the transient fill under
-       its accent. One drive, three carriers. */
+       the squish (and under reduced motion the fill step below), the quiet arm steps its
+       fill from the transient rung to the persistent one, the text arm gains the
+       transient fill under its accent. One drive, three carriers. */
     .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
         background: color-mix(
             in oklab,
@@ -228,14 +270,33 @@
     }
 
     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
-       scale there), so the glass arms show it as a fill step: the plate takes one rung
-       more of its veil ink while pressed. */
+       scale there), so the glass arms show it as a fill step past the hover, the way a
+       dock seat's press climbs past its hover. In light the plate takes one rung more of
+       its veil ink than it shows hovered (no hover on a coarse pointer, so one rung over
+       rest there). In dark it lifts further toward the foreground, by the 11% the seat's
+       dark press uses (tokens/dark-arm.css); the dark arm comes after the dark hover arm,
+       at the same weight, so it wins while both match. */
     @media (prefers-reduced-motion: reduce) {
         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                 :disabled,
                 [aria-disabled="true"]
             ) {
-            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--glass-veil-step));
+            --glass-veil-rung: calc(
+                var(--glass-veil-rest) + var(--button-hover-veil, 0) + var(--glass-veil-step)
+            );
+        }
+
+        .dark
+            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
+                :disabled,
+                [aria-disabled="true"]
+            ) {
+            --glass-veil-rung: var(--glass-veil-rest);
+            background-color: color-mix(
+                in oklab,
+                var(--glass-capsule-rest),
+                var(--foreground) 11%
+            );
         }
     }
 
@@ -291,19 +352,5 @@
        which no cursor can resolve through. */
     .button[data-loading] {
         cursor: progress;
-    }
-
-    /* The press-coupled gleam, re-keyed onto the `::before` seat this host actually
-       carries. It rides the ONE `--glass-btn-press-t` spring drive, so the catch-light
-       tracks the squish frame-for-frame instead of snapping between two CSS states. */
-    .button.glass-specular-track:active::before {
-        --specular-intensity: calc(
-            var(--glass-specular-intensity-hover) +
-                (
-                    var(--glass-specular-intensity-active) -
-                        var(--glass-specular-intensity-hover)
-                ) *
-                var(--glass-btn-press-t)
-        );
     }
 }
