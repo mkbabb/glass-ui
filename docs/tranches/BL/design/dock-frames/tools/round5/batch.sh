@@ -12,6 +12,8 @@
 #   r5-base and r5-cure);
 #   round 2's (cpu, long, reverse, insert; cpu is Chromium's 4x CPU throttle, WebKit as the
 #   machine is); round 4's (hoverfade, moved, swapglyph); and this round's (pulse, bloom).
+# Superseded by run.sh: under the machine's load this single call ran too slowly for its guard
+# timeout, so it was stopped after its first probe (critic5's JSON) and run.sh ran the rest.
 set -u
 E="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -26,4 +28,4 @@ node tools/round3/probe.mjs "$E" "$R/ship-$E.json" r5-ship exit,exitreduced,exit
 node tools/round3/probe.mjs "$E" "$R/squeeze-$E.json" "$T" squeeze > "$R/log-squeeze-$E.txt" 2>&1; echo "squeeze exit $?"
 node tools/round2/probe.mjs "$E" "$R/round2-$E.json" "$T" cpu,long,reverse,insert > "$R/log-round2-$E.txt" 2>&1; echo "round2 exit $?"
 node tools/round4/probe.mjs "$E" "$R/round4-$E.json" "$T" hoverfade,moved,swapglyph > "$R/log-round4-$E.txt" 2>&1; echo "round4 exit $?"
-node tools/round5/probe.mjs "$E" "$R/round5-$E.json" "$T" pulse,bloom > "$R/log-round5-$E.txt" 2>&1; echo "round5 exit $?"
+node tools/round5/probe.mjs "$E" "$R/round5-$E.json" r5-base,r5-r4,r5-cure pulse,bloom > "$R/log-round5-$E.txt" 2>&1; echo "round5 exit $?"

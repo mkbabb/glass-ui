@@ -26,12 +26,12 @@ step() { # <label> <patch>: git apply --check held to the copy, then patch -p1 -
   local chk out notes
   chk=$(cd "$X" && git apply --check "$2" 2>&1 | head -2 | tr '\n' ';')
   out=$(cd "$X" && patch -p1 --verbose --no-backup-if-mismatch < "$2" 2>&1)
-  notes=$(echo "$out" | grep -E 'fuzz|offset|FAILED|reject' | sed -E 's/^Hunk //' | head -8 | tr '\n' ';')
+  notes=$(echo "$out" | grep -iE 'fuzz|offset|failed' | sed -E 's/^Hunk //' | head -8 | tr '\n' ';')
   local gitv="git apply --check clean"; [ -n "$chk" ] && gitv="git apply --check FAILS ($chk)"
   local pv="patch -p1 clean"; [ -n "$notes" ] && pv="patch -p1: $notes"
   echo "  $1: $gitv; $pv"
   find "$X" -name '*.rej' -delete
-  echo "$out" | grep -q 'FAILED' && return 1 || return 0
+  echo "$out" | grep -qi 'failed' && return 1 || return 0
 }
 chain() { # <title> <label:patch>...
   echo "$1"; shift; fresh
@@ -44,6 +44,8 @@ for lane in "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "repin-leave:$RL"
   chain "${lane%%:*} then cure" "$lane" "cure:$CURE"
 done
 chain "colour-mix, phone-scroll, overflow, repin-leave, then cure" "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "repin-leave:$RL" "cure:$CURE"
+chain "colour-mix, phone-scroll, overflow, then cure" "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "cure:$CURE"
+chain "colour-mix, overflow, repin-leave, then cure" "colour-mix:$CM" "overflow:$OV" "repin-leave:$RL" "cure:$CURE"
 chain "phone-scroll, repin-leave, then cure (the landing order)" "phone-scroll:$PS" "repin-leave:$RL" "cure:$CURE"
 chain "lanes alone: phone-scroll then overflow" "phone-scroll:$PS" "overflow:$OV"
 chain "lanes alone: phone-scroll then repin-leave" "phone-scroll:$PS" "repin-leave:$RL"
@@ -58,6 +60,6 @@ chain "phone-scroll, repin-leave, then cure (the landing order)" "phone-scroll:$
 chain "lanes alone: phone-scroll then repin-leave" "phone-scroll:$PS" "repin-leave:$RL"
 echo "== negative control: the cure with one run.css context line changed, on v11.1.1"
 BASE="$REC/trees/r5-base"; NEG="$REC/trees/r5-neg.patch"
-awk 'BEGIN{d=0} /^diff --git a\/src\/components\/dock\/styles\/run.css/{f=1} f && !d && /^ [^ ]/ {sub(/^ /," /*x*/ "); d=1} {print}' "$CURE" > "$NEG"
+awk '/^diff --git/{f=($0 ~ /styles\/run\.css/)} f && !d && /^ ./ {sub(/^ /," /*x*/ "); d=1} {print}' "$CURE" > "$NEG"
 chain "negative control" "neg:$NEG"
 rm -f "$NEG"; rm -rf "$X"

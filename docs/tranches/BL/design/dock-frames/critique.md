@@ -994,3 +994,468 @@ Every cell below ran on my trees in both engines, and reproduces round 4's table
 1. Make `trees/c6-base`, `trees/c6-cure` and `trees/c6-ship` as above, and build them with `tools/round3/build-all.sh c6-base c6-cure c6-ship`.
 2. Run `guarded --timeout 60 -- bash tools/critique5/batch.sh chromium` and `guarded --exclusive webkit --timeout 75 -- bash tools/critique5/batch.sh webkit`.
 3. Run `bash tools/critique5/stack.sh cure-11.1.2.patch` for the stack.
+
+# Second challenge, round 5
+
+Written 2026-11-29 by a critic seat (claude-opus-5-5). It judges this round's `cure-11.1.2.patch`, the `ROOT.md` section "Second challenge, round 5" and the round-5 text of `SITES.md` and `STUDY.md`. It reads them against two things: round 4's critic (C1, N1, N2 and minors 1 to 6), and the orchestrator's ruling on the frame clock, as stated in the brief (`driver/bl-dock-frames-r5.js`), the scope's O-442 paragraph and the release train's amendment of 2026-11-29 07:00. The ruling, in short:
+
+- cut the estimate;
+- each frame advances a motion by its real interval, held to one 30 Hz frame, from one shared function that the dock spring, `runExitClock` and `useSpringMount` take;
+- restate the exit bound to match;
+- witness the steady rates, the load cells, the exits on the 80 ms lane and under reduced motion, and the stale cells, in Chromium and Playwright's WebKit;
+- report every face step over 0.4 with its frame, and add no state to hide one.
+
+The owner's laws apply throughout: nothing changes instantly, no masking fallback, cure at the root.
+
+**Read.**
+
+- The patch in full, with a file-by-file diff against round 4's (`tools/round4/cure-r4.patch`).
+- `ROOT.md`'s round-5 section and the sections it amends, `SITES.md`, `STUDY.md` and this file.
+- `tools/round5/`: its probes, `run.sh`, `stack.sh`, `sim.mjs`, `tables.py` and the readings the reset left.
+- The scope's amended O-442 paragraph and the release train's rows 40, M-5 and Q-6, with the train's 07:00 amendment.
+- phone-scroll's current `cure.patch` (sha256 `7a11849e…`: its round 7, which is round 6's cure without the slide), with its own `exit-clock.test.ts`.
+- repin-leave's `cure.patch`, which touches neither the exit clock nor the dock.
+- release/11.1.2's head in `~/Programming/.glass-release-1112`. It has moved to c61bad04b since round 5 read 952126cf2. The five new commits touch Command, the Sheet's close button, a detented Sheet's taps and Slider drags, and a range Slider's ends.
+- Consumers, read-only with `git show` and `git grep`, each ref checked against `git ls-remote`:
+  - fourier-analysis 8fa4188, value.js ad3a4df63, keyframes.js 9ede803f, daraksha c2d0bb8 and gaggle 648b2b0, each at `origin/master`, all unchanged since round 4;
+  - atlas at its live line, `.u-build/lv-atlas` (`u/lv-atlas`), now at 0adfdff. Its reflog shows it fast-forwarded there from da0528f at 12:09 today (`merge u/s24-atlas`, 68 commits made from 11-24 to 11-29);
+  - Home Assistant at hassio-config `hassos/master`, now at 06d4dc40c. Since 0185da0d7 it has changed only docs.
+
+**My trees.**
+
+- `trees/c7-base` holds `git archive v11.1.1 -- . ':(exclude)docs'`.
+- `trees/c7-cure` is a copy of it with this patch.
+  - `patch -p1 --verbose` applied it with no fuzz and no offset.
+  - `git apply --check` was clean, with git held to the copy (`GIT_CEILING_DIRECTORIES`).
+  - A negative control (one `exitClock.ts` context line changed) fails that check, so the check reads.
+- `trees/c7-ship` is `git archive` of release/11.1.2's head (c61bad04b) with phone-scroll's `cure.patch` and then this patch. Each was checked with `git apply --check` held to the tree (clean) and applied with `patch -p1` (offsets only, no fuzz). That is the stack 11.1.2 ships, short of repin-leave's patch (*What checks out*, the stack).
+- `trees/c7-rel` (the head alone) for the stack check, and the check's scratch copies.
+- `node_modules` is a symlink to the main checkout.
+- The slim witness page no longer builds as the record gives it (D3). I built it with my own copy of the build script (`tools/critique6/build.sh`). That copy uses the animation harness's `anim.css`, recovered from its compiled form, and a stand-in for the harness's dock page, which no cell here opens.
+- Every browser run went through `guarded`, with one batch per engine and WebKit under `--exclusive webkit`. Each run used one browser and a context per cell, and closed everything in `finally`.
+  - Chromium is Playwright 1.61.1's headless shell with `--use-angle=metal --enable-gpu-rasterization`, painting at 120 Hz.
+  - WebKit is Playwright's build, which is not Safari. The WebKit batch waited an hour for the shared lock, then ran.
+- The load average was 11 to 44 through the runs. No reading depends on backdrop blur.
+
+## The verdict
+
+Holds after fixes. The clock is the one the ruling asks for, and it does what the record says.
+
+- `framePace.ts` is gone. `frameStep(now, last)` in `exitClock.ts` is `min(max(0, now − last), 1000 / 30)` and keeps nothing.
+- The dock's springs and `runExitClock` step by it, and `useSpringMount` takes it through the exit clock.
+- On my trees every cell the brief names reproduces the round's tables, in both engines, within the spread between runs (*What checks out*).
+- C1's window is gone. Each reading of `quarter`, `quarterexit`, `stale` and `stalexit` is the same on a fresh page as 20 ms, 400 ms and 1 s after a slow stretch. Where it differs, the difference is the frames the page painted, since the clock keeps no state.
+- I added a cell the round ran only as unit cases: the exits on steady 30, 40, 60 and 120 Hz lanes (`exitsteady`). On this patch every exit there leaves within its clock and one frame, in both engines, as the restated bound says.
+
+One thing blocks. It is note text, found by reading a consumer at its live line:
+
+1. **atlas's note is written against the ref its live line left at 12:09 today.** One of its items names a timer that no longer exists there. If atlas followed it, it would undo atlas's own fix, which holds a dial's pick until its list has finished leaving.
+
+Two majors follow. One needs the orchestrator to take a restated bound. The other is the round's witness, which can no longer be rebuilt from the record. Six minor items follow them.
+
+## Blocking
+
+### D1. atlas's note is read at da0528f, and atlas's live line has moved past it
+
+**What the note says.** Under "At the bump, change", `SITES.md`'s atlas note lists the script readers of glass's spring clocks that round 3's critic asked for (B4), as they stood at da0528f. Two of its items:
+
+- "The hover intent before a seat unfolds, `charts/frame/PlateDial.vue:70`, on the press clock: 0.12 s, where it would wait 0.28 s."
+- "The period play's step and its cap, `charts/scene/PeriodControl.vue:88`, `:97` and `:140`".
+
+**What atlas's live line holds.** `u/lv-atlas` stood at da0528f (11-24 05:30) until 12:09 today, when it fast-forwarded to 0adfdff. That merge brought in the lanes' 68 commits, among them the dropdowns lane (14842d3).
+
+- The hover intent is gone. The dropdowns lane rewrote `PlateDial.vue` (3450ab8, 40a0f2f and ac0b7cc: 103 lines in, 292 out), and a figure dial is now glass's Select.
+- Line 70 is now `pending = { value: v, timer: setTimeout(flush, surfaceClock("popover", reduced.value).outMs) }`. ac0b7cc added it as its fix, "a dial's pick changes the figure after the list's exit, so the exit keeps its frames". The timer waits out the popover's exit clock (`outMs`, `motion/rule.ts:123-127`).
+- The note itself says the exit clocks keep their lengths in 11.1.2, so this line needs nothing. Set to 0.12 s, as the note asks, it would change the figure while the list is still leaving: the fault ac0b7cc cured.
+- `PeriodControl.vue`'s three timers are now at `:89`, `:98` and `:142`.
+- One script reader added since is not in the note. `charts/frame/reading-export.ts:76` waits one `chartChange` clock (the bloom row) for the charts to repaint before an export. It waits for the chart change's own spring, like `Dock.vue:384`, which the note already says needs nothing, and the note could say the same of it.
+- The note's other lines hold at 0adfdff: `Dock.vue:361`, `:384` and `:500`, `PlateDock.vue:250-256`, `:343` and `:414`, and the files that have not changed. The only other reader added since is a `background-color` transition on `--transition-control`. The note's line for `design/tokens/motion.css:58` covers it.
+
+**What the record says.** ROOT, round 5, *Not run*: "the sites were read from source at the refs round 4 lists: … atlas's live line da0528f". That ref was right for rounds 1 to 4. Round 5 ran after the live line moved, and kept round 4's ref.
+
+**First judgment.** The note goes out under the owner's name and tells atlas which lines to change at the bump. One of its items names a timer that atlas's live line no longer holds. The line there now is atlas's own cure for a dial's pick cutting its list's exit short, and the note's change would undo it. Round 3's critic blocked because atlas's note left out eleven lines (B4). A line that is wrong does more harm than one left out, if someone follows it. It blocks.
+
+**Second judgment.** Would atlas's session see the mismatch and stop? The note's words ("the hover intent before a seat unfolds") no longer match the line, so a careful reader would. But the note is the instruction, and the fix is a few lines of text. Is it outside this round, since round 4 settled M2's list? That list was right at da0528f. But the live line moved four hours before this round read the sites, and the brief asks for each consumer to be read at its live state. The block holds.
+
+**The fix.** Re-read atlas at its live line and correct the note:
+
+- drop the `PlateDial.vue:70` item, or say that it waits on an exit clock and needs nothing;
+- move the `PeriodControl.vue` lines to `:89`, `:98` and `:142`;
+- name `reading-export.ts:76` beside `Dock.vue:384` as a wait that needs nothing;
+- give the ref read in the round's text.
+
+## Major
+
+### D2. The brief's steady bound fails as worded at 60 and 120 Hz; the restated one holds, and the orchestrator has to take it
+
+The brief asks that "the steady cells at 30, 45, 60 and 120 Hz land within v11.1.1's time plus one frame". ROOT says the bound holds only as "within v11.1.1's time, its 17 ms first step and one frame". It adds that the brief's form could be met only by putting the fixed first step back, which is item 1's fault. My `steady` cell (round 3's probe, 3 opens and 3 closes per rate; `tools/critique6/steady.py`):
+
+| frame callback busy for | engine | median frame (ms) | v11.1.1: the plate lands (ms) | this patch (ms) | past v11.1.1's latest (the page's frames) | the same, less v11.1.1's 16.7 ms first step |
+| --- | --- | --- | --- | --- | --- | --- |
+| 31 ms | Chromium | 33.4 | 308 to 309 | 308 to 342 | 1.0 | 0.5 |
+| 31 ms | WebKit | 35 | 279 to 313 | 314 to 330 | 0.5 | 0.0 |
+| 20 ms | Chromium | 25 | 274 to 292 | 292 to 325 | 1.3 | 0.6 |
+| 20 ms | WebKit | 24 | 276 to 292 | 289 to 315 | 1.0 | 0.3 |
+| 14 ms | Chromium | 16.7 | 267 to 276 | 291 to 309 | 2.0 | 1.0 |
+| 14 ms | WebKit | 17 | 265 to 277 | 282 to 304 | 1.6 | 0.6 |
+| 10 ms | Chromium | 16.3 | 258 to 276 | 283 to 300 | 1.5 | 0.5 |
+| 10 ms | WebKit | 17 | 264 to 274 | 281 to 291 | 1.0 | 0.0 |
+| nothing | Chromium | 8.3 | 258 | 275 | 2.0 | 0.0 |
+| nothing | WebKit | 17 | 264 to 278 | 283 to 290 | 0.7 | −0.3 |
+
+- Read as the brief words it, the bound fails:
+  - in Chromium at 60 Hz (2.0 frames past v11.1.1's latest), at 120 Hz (2.0), at 40 Hz (1.3), and with a 10 ms callback (1.5);
+  - in WebKit at 60 Hz with a 14 ms callback (1.6).
+- ROOT's sentence "it holds in Chromium at 60 Hz (a 14 ms callback)" does not reproduce. My 60 Hz row in Chromium lands 291 to 309 ms, against v11.1.1's 267 to 276. The notes' figures for that rate (283 to 292, against 258 to 275) are within the spread of a loaded machine, but the sentence should go.
+- With v11.1.1's 16.7 ms first step taken out, every rate lands within one frame: 0.0 to 1.0 frames in Chromium, and 0.6 or less in WebKit.
+
+**Judgment.** ROOT is right about the cause.
+
+- v11.1.1 credits its first frame with 16.7 ms of the spring, whatever time has passed. On a page painting at 60 Hz or faster, that runs the motion up to 17 ms ahead of the wall clock.
+- This patch credits the time that has passed, so it lands on the spring's own time: at most one frame later, where the end falls between two frames.
+- The scope's own words, "at 30 Hz or faster every motion runs at its own clock", hold.
+- The brief measures against a baseline that runs ahead of time, and its bound cannot be met without putting that fault back.
+
+Taking the restated bound is the orchestrator's call before 11.1.2 closes, in the scope's O-442 paragraph and in the release train's rows, in the form ROOT gives it.
+
+The same goes for the exits. The scope's "a 250 ms exit near 600 ms on an 80 ms lane" is this patch's own figure: 630 to 636 ms in Chromium and 644 to 645 in WebKit. On the stack 11.1.2 ships, the exit's last frame comes there, and `role="dialog"` leaves one 80 ms frame later: 708 to 716 ms in Chromium and 726 to 733 in WebKit. ROOT and the notes say so, and the scope's figure should give the stack's.
+
+### D3. The round's browser readings are lost, and its witness page no longer builds from the record
+
+ROOT says the 16:00 reset removed every raw reading of the round's browser cells, and that "`run.sh` reruns any cell on trees built as *Files* says". As the record stands, it cannot:
+
+- `tools/root/slim/build.sh` copies `anim.css` and the dock page from `audit/animation/harness/app/`;
+- that folder was never committed, and the reset's `git clean` removed it;
+- on a fresh tree the build stops at its first `cp`.
+
+I recovered `anim.css` from the harness's compiled CSS (`audit/animation/harness/tree-11.1.0-acd8db1eb/dist-demo/assets/entry-VBEBvBsZ.css`, which holds all six of its rules) and stood in for the dock page, which none of the brief's cells opens. My readings are now the round's browser witness, and they reproduce its tables (*What checks out*). The record should:
+
+- point `build.sh` at a copy it holds (`tools/critique6/slim/anim.css` will do);
+- say that the harness's dock page, and the cells that need it (the first round's witness and the vertical dock), are not rebuilt;
+- cite these readings for its round-5 tables.
+
+## Minor
+
+1. **The exit clock's doc comment.** On this patch alone and on the stack, `runExitClock`'s doc comment still says "It advances by at most one 60 Hz frame per frame", while its body, and the inline comment above `last`, step one 30 Hz frame. ROOT explains why the patch leaves the comment alone (phone-scroll's patch rewrites the same lines) and says that "at landing it should read one 30 Hz frame". That instruction is only in this record. It belongs in the line ROOT writes for the phone-scroll lane, or in the release train's landing row; otherwise 11.1.2 ships a function whose two comments disagree.
+2. **The list of steps over 0.4 is one run's.** On my trees, with the task in the second frame:
+   - `long` steps three Chromium opens 0.40 to 0.41 (0.413, 0.403 and 0.402), where ROOT's table reads 0.38 to 0.39 and its list names none. In WebKit it steps six morphs 0.41 to 0.44.
+   - `stale` gives four steps over 0.4 in Chromium (0.42, 0.407 and 0.412 on opens, 0.404 on a close), where ROOT lists one.
+
+   Each is read in frame 4, after the 75 to 88 ms frame, so the list's rule still holds: every step over 0.4 crosses a frame of 31 ms or more. The text should say that these readings run 0.38 to 0.47 there, and that the list is one run's.
+3. **The one placement where v11.1.1 reads less** also moves the plate more. ROOT gives the face's figure: with the close's own 80 ms task before its first frame (`quarter`, the arming task), v11.1.1 steps a face 0.17 to 0.19 in Chromium, and this patch 0.29. The plate's largest share of its travel in its first three frames is 0.05 to 0.06 on v11.1.1 and 0.16 on this patch. In WebKit, v11.1.1 steps the face 0.30 to 0.43 and the plate 0.06 to 0.17, and this patch steps them 0.29 to 0.36 and 0.16 to 0.20, so this placement is not worse there. The ruling sets no bound on the plate, and nothing here changes instantly, so this is a figure, not a fault. The notes could give the plate's figure beside the face's.
+4. **release/11.1.2's head has moved** to c61bad04b since round 5 read 952126cf2. On the new head, the stack check, the stack's unit files and the stack's exits read as the record's (*What checks out*), so nothing changes, but ROOT should name the new head.
+5. **An exit at steady 30 Hz or faster** is in ROOT's *Not run* ("read by the unit cases"). `exitsteady` reads it in both engines (*What checks out*), and the witness can take it.
+6. **This patch depends on phone-scroll's end frame.** On this patch alone, `runExitClock` runs `done` in the same frame as its end. Since each frame now covers up to 33 ms, the frame before the end can fall well short of it.
+   - At 30 Hz a side Sheet's last painted frame is 28.5 to 35.4 px short of its end in Chromium and 15.3 to 19 px short in WebKit. The strip then goes in one frame. On the 80 ms lane it is 19 and 16.5 px short.
+   - v11.1.1 ends those exits 0 px short, and so does the stack, where phone-scroll's patch paints the end before `done`.
+   - The train already lands phone-scroll's patch first. ROOT should say that this patch ships only with that change, since alone it adds an instant change to every Sheet's exit at 30 Hz.
+
+## What checks out
+
+Every cell below ran on my trees in both engines, unless it says otherwise. The readings are in `tools/critique6/readings/`, and `tools/critique6/tables.py <engine>` prints them (`tables-chromium.md`, `tables-webkit.md`).
+
+- **The clock** is the ruling's.
+  - `framePace.ts`, the flag in each clock and the estimate's window cases are gone.
+  - Against round 4's patch, the round changes only `useDockSpring.ts`, `exitClock.ts`, `useSpringMount.ts` (its note), the frame-cap test, `GlassDock.vue` (`entersByAnimation`), `deck/styles/turn.css` and one comment in `crossfade.css`.
+  - `frameStep` is on no barrel: `useSpringMount` exports only its own names, and only the dock spring imports `frameStep`.
+  - `tickDt` takes milliseconds (keyframes.js 6.0.0's `SpringProgress`), as the patch passes them.
+- **The frame-cap unit file** passes 12 of 12 on this patch and on the stack.
+  - Copied into v11.1.1, it fails 11 of 12. The 45 Hz case passes there, as ROOT says, so it guards against a regression and does not bite.
+  - It keeps the cases the brief names: the cap at 30 Hz and at 45 Hz, one 80 ms frame, and an 80 ms lane.
+- **The engine-free model.** `tools/round5/sim.mjs`, rerun here, prints `readings/sim.json` byte for byte.
+- **The stack.** `tools/critique6/stack.sh` is round 5's check on my trees (`readings/stack.txt`).
+  - Over v11.1.1, and over release/11.1.2's moved head, it reads as round 5's: clean with `git apply --check`, and `patch` needs offsets only, alone and before or after each lane.
+  - The only failures are the lanes' own, with or without this patch: repin-leave's patch after phone-scroll's (`DialogContent.vue`) and over the head (`SheetContent.vue`).
+  - The negative control fails, so the check reads.
+- **The stack's units and types.** These ran on `c7-ship`, one vitest file per guarded light run (`readings/units-ship.txt`).
+  - All pass: the frame-cap file; phone-scroll's `exit-clock.test.ts`, `sheet-motion`, `sheet-reach`, `overlay-outside` and `root-scroll-lock`; and the head's `sheet-detents`, `sheet-close-rung` and `sheet-gesture`.
+  - phone-scroll's exit-clock test starts its frames at 0 and does not mock `performance.now()`, which this patch now reads at the call. Its frames advance by 0 until they pass the call's time, so it still passes.
+  - `vue-tsc --noEmit -p tsconfig.src.json` is clean on `c7-cure` and on `c7-ship`.
+- **C1's window is gone.** In `quarter` and `stale`, this patch reads the same on a fresh page as 20 ms, 400 ms and 1.2 s after a stretch at 80 ms frames. The figures are each face's largest change in one frame, with the plate's largest share of its travel in one of its first three frames in brackets; each range covers all the placements:
+
+  | cell | the 80 ms task in | Chromium, v11.1.1 | Chromium, this patch | WebKit, v11.1.1 | WebKit, this patch |
+  | --- | --- | --- | --- | --- | --- |
+  | `quarter` (a close) | the arming task | 0.17 to 0.19 (0.05 to 0.06) | 0.29 (0.16) | 0.30 to 0.43 (0.06 to 0.17) | 0.29 to 0.36 (0.16 to 0.20) |
+  | `quarter` (a close) | the first frame | 0.88 (0.57 to 0.71) | 0.29 (0.16) | 0.88 (0.65 to 0.72) | 0.29 to 0.32 (0.16 to 0.18) |
+  | `stale` (opens and closes) | the arming task | 0.88 to 1 (0.56 to 0.62) | 0.29 to 0.33 (0.16 to 0.18) | 0.27 to 0.37 (0.05 to 0.10) | 0.29 (0.16) |
+  | `stale` | the first frame | 0.88 to 1 (0.56 to 0.62) | 0.29 to 0.34 (0.16 to 0.18) | 0.88 to 1 (0.62 to 0.66) | 0.29 to 0.32 (0.16 to 0.18) |
+  | `stale` | the second frame | 0.75 to 1 (0.05) | 0.30 to 0.42 (0 to 0.02) | 0.66 to 1 (0.06 to 0.10) | 0.39 to 0.47 (0.01 to 0.07) |
+
+  In WebKit, `quarter` with the task in the arming task reads 0.33 to 0.36 at the 20 ms placement, against 0.29 on a fresh page. There the page's second frame came 22 to 24 ms after the first, and the step crosses that frame at the face's steepest point. The clock keeps no state that could differ.
+- **The exit's long frame** (`quarterexit`, `stalexit`). A long frame inside an exit covers 33 ms of it, the same at every placement.
+  - The Sheet steps 41.1 to 41.4 px in Chromium and 41.6 to 43.7 in WebKit, where v11.1.1 steps 19 to 22.1 and 29 to 29.3.
+  - The Dialog's fade steps 0.156 and 0.158 to 0.159, where v11.1.1 steps 0.071 and 0.105 to 0.106.
+  - With an 80 ms close task before the exit, the Sheet steps 14.8 to 16.2 px on this patch and 15.1 to 19 on v11.1.1 in Chromium, and 29.8 to 33.2 against 29.1 to 29.2 in WebKit.
+
+  That is the step a 30 Hz page takes on this patch, as ROOT says.
+- **Under load.**
+  - Under Chromium's 4x CPU throttle (`cpu`, 6 opens and 6 closes), a face's largest step in one frame is 0.13 to 0.25 on this patch. v11.1.1 reads 0.18 to 0.88, with 9 of 12 over 0.4. On this patch the plate moves at most 0.01 of its travel in each of its first three frames.
+  - In WebKit, as the machine was, this patch reads 0.24 to 0.28 and v11.1.1 0.33 to 0.37.
+  - With an 80 ms task in the arming task (`long`), this patch reads 0.29 to 0.34 in Chromium and 0.29 in WebKit. v11.1.1 reads 0.88 to 1 in Chromium and 0.33 to 0.39 in WebKit.
+- **The steps over 0.4 on this patch** each cross a frame of 33 ms or more, and cover 33 ms of the spring there:
+
+  | cell | Chromium: this patch (v11.1.1) | WebKit: this patch (v11.1.1) | read in, after |
+  | --- | --- | --- | --- |
+  | `mid` | 0.47 to 0.49 (0.45 to 0.48) | 0.43 to 0.50 (0.46 to 0.53) | frame 6, after an 85 to 100 ms frame |
+  | `middrop` | 0.39 to 0.44 (0.45 to 0.83) | 0.39 to 0.49 (0.55 to 0.65) | frame 4 or 6, after a 33 to 41 ms or an 82 to 86 ms frame |
+  | `long` and `stale`, the task in the second frame | 0.30 to 0.42 (0.75 to 1) | 0.39 to 0.47 (0.66 to 1) | frame 4, after the 80 ms frame |
+
+  No state is added to hide them.
+- **The exits on the 80 ms lane** (ms from the close until `role="dialog"` leaves, three closes each):
+
+  | engine | tree | Dialog, 180 ms | Sheet, 250 ms | Dialog, reduced motion | Sheet, reduced motion (200 ms) | one 80 ms frame on a fast page: Dialog / Sheet |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Chromium | v11.1.1 | 866 to 875 | 1262 to 1268 | 866 to 867 | 1033 to 1036 | 235 to 241 / 311 to 317 |
+  | Chromium | this patch | 470 to 476 | 630 to 636 | 473 to 476 | 475 to 478 | 229 to 231 / 296 to 298 |
+  | Chromium | the stack | 550 to 555 | 708 to 716 | 549 to 554 | 551 to 556 | 236 to 240 / 303 to 308 |
+  | WebKit | v11.1.1 | 883 to 887 | 1291 to 1300 | 875 to 880 | 1044 to 1046 | 255 to 273 / 330 to 339 |
+  | WebKit | this patch | 477 to 479 | 644 to 645 | 479 to 480 | 484 to 486 | 241 to 244 / 307 to 309 |
+  | WebKit | the stack | 563 to 572 | 726 to 733 | 561 to 573 | 573 to 576 | 257 to 262 / 321 to 326 |
+
+  Each row reproduces ROOT's within about 10 ms. Under reduced motion `role="dialog"` leaves with the surface, as it does without.
+  - The probe's frame callback is queued before the exit clock's, which `useSpringMount` starts from a watcher after the close, so "gone" is the first frame painted without the surface.
+  - On the stack, the frame before it shows the surface at its end: off the screen, or at opacity 0.
+- **`exitsteady`**: a lane's frame callback busy for 31, 20, 14 or 0 ms, three closes per surface per lane. The figures are how far past its clock `role="dialog"` leaves, in the page's frames:
+
+  | tree | Chromium | WebKit |
+  | --- | --- | --- |
+  | v11.1.1 | 2.1 to 7.9 at 30 and 40 Hz; −0.5 to 0.5 at 60 and 120 Hz | 2.6 to 8.5 at 30 and 45 Hz; 0.9 to 1.5 at 60 Hz |
+  | this patch | 0.07 to 0.99 | 0.12 to 1.0 |
+  | the stack | 0.87 to 2.04 | 1.09 to 2.0 |
+
+  - On this patch every exit at 30 Hz or faster leaves within its clock and one frame, as the restated bound says.
+  - On the stack it leaves on the frame after its last. The last frame comes within its clock and one frame, to within a millisecond, and shows the surface at its end.
+  - v11.1.1 at 30 Hz leaves 5 to 8.5 frames past its clock.
+- **What the rounds settled** holds on my trees:
+  - `inframe`: a reversal from a frame callback moves in that frame (45.15, 36.41, 18.48 px in Chromium; 83.5, 53.23, −22.08 in WebKit), where v11.1.1 stands still for a frame (45.29, 0, 55.42; 89.36, 0, 53.61).
+  - `reverse`: a reversal from a task glides. A face's largest step is 0.127 to 0.133 in Chromium and 0.256 to 0.286 in WebKit, where v11.1.1 steps 0.458 to 0.484.
+  - `keyed`, `ticker`, `badge`, `moved` and `swapglyph` stay at 1.
+  - `insert`: what stayed stays at 1, and the arrival fades in over 192 to 200 ms.
+  - `rest` and `hoverfade` fade a glyph in to 0.8, from 0 in Chromium and from 0.07 in WebKit.
+  - `pulse`: the dot with an endless pulse fades in from 0.06 (Chromium) and 0.13 (WebKit), where v11.1.1 shows it whole. `bloom` keeps its own bloom on both trees.
+  - `rm`: the faces trade by a fade of 141 to 152 ms in Chromium and 147 to 219 in WebKit (v11.1.1: 200, and 199 to 266), and the plate's width changes in one frame on both trees.
+  - `squeeze`: a run 1 to 4 px narrower than it asks has visible overflow, scrolls 0, moves 0 on the key's reach, and has its ring cut by 0. That holds on this patch and on the stack, which still fits at 8 px. v11.1.1 moves the row 4 to 12 px.
+- **The notes' figures.** Every note's exit bullet gives the stack's figures, and my stack reads them within about 10 ms. Each note's dock bullets give this patch's figures. The stack's code does not change those, since phone-scroll's patch touches the exit clock's end and not `frameStep`. The steady figures differ from mine by the spread between runs (D2).
+- **Round 4's minors.**
+  - The chevron column is dropped, with its reason.
+  - `useSpringMount`'s note is corrected.
+  - The deck's flat push plays 0.45 s.
+  - An endless animation no longer counts as an entrance (`entersByAnimation`). `fadeIn`'s one keyframe at 0 ends on the element's live opacity, so a pulse that animates opacity takes over with no jump.
+- **The release train** carries the 07:00 amendment for rows 40, M-5, Q-6 and B13, and ROOT says that restating the rows' own text is the orchestrator's job.
+- **Record hygiene.**
+  - The patch's added comments carry no ids.
+  - The register lint finds nothing in ROOT's round-5 section, `SITES.md`, `STUDY.md` or this section.
+- **Consumers.** No consumer imports `exitClock`, `runExitClock`, `useDockSpring` or the old `framePace`, whether at its `origin/master` or, for atlas and Home Assistant, at its live line. The files Home Assistant's note cites have not changed.
+
+## Not run
+
+- **Real Safari, headed browsers, and a device at 30 Hz or in Low Power Mode.** None is allowed here. The slow rates come from a busy frame callback.
+- **A CPU throttle in WebKit.** Playwright's WebKit has none.
+- **The harness's dock page and the cells that need it**: the first round's witness, the vertical dock and the fold spec. They are not rebuilt (D3).
+- **glass's springs outside the dock and the exit clock**: `useSpring`, `useSpringMount`'s entrance spring and the detent spring. They run on keyframes.js's loop, as on v11.1.1, and the scope's amendment moves them to 11.2.0. By the code, a Dialog's entrance under a long first frame behaves as on v11.1.1.
+- **The whole unit suite on the stack.** I ran the files the stack's lanes touch, listed above, one at a time.
+- **Live sites with the patch.** These were read only, from source.
+
+## Files
+
+- `tools/critique6/build.sh`: the slim page's build, with the recovered `anim.css` (`tools/critique6/slim/anim.css`) and a stand-in for the dock page (`slim/dock.vue`).
+- `tools/critique6/batch.sh <engine>`: one guarded call per engine. It runs:
+  - round 5's copies of the critics' probes (`tools/round5/critic5.mjs` and `critic4.mjs`);
+  - round 3's probe, and this critic's copy of it (`tools/critique6/probe.mjs`, which adds `exitsteady` and keeps every exit frame);
+  - the squeeze;
+  - round 2's, round 4's and round 5's probes.
+- `tools/critique6/stack.sh <patch>`: round 5's stack check on `trees/c7-base` and `trees/c7-rel`.
+- `tools/critique6/tables.py <engine>`: every table from a run. `tools/critique6/steady.py <engine>`: D2's table.
+- `tools/critique6/readings/`:
+  - each engine's runs (`critic5-*.json`, `critic4-*.json`, `round3-*.json`, `exits-*.json`, `squeeze-*.json`, `round2-*.json`, `round4-*.json` and `round5-*.json`) and their tables (`tables-*.md`);
+  - `stack.txt`, `units-ship.txt`, `typecheck.txt` and `sim-rerun.json`;
+  - each run's log.
+- `trees/c7-rel` was removed after the stack check, and the check's scratch copy (`trees/c7-x`) after each pass; `trees/c7-rel` is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+- `trees/c7-base`, `c7-cure` and `c7-ship` (18 MB each) and `trees/c7-cure-apply.log` are still on disk. Their readings are taken, but this session's permission check refused their removal. They are gitignored, each holds only a `node_modules` link into the main checkout, and they are left for the owner or a later seat to delete. Nothing is logged as deleted for them.
+
+**To rerun:**
+
+1. Make `trees/c7-base`, `trees/c7-cure` and `trees/c7-ship` as above.
+2. Build each with `bash tools/critique6/build.sh trees/<tree>` under `guarded`.
+3. Run `guarded --timeout 75 -- bash tools/critique6/batch.sh chromium` and `guarded --exclusive webkit --timeout 85 -- bash tools/critique6/batch.sh webkit`.
+4. For the stack, make `trees/c7-rel` (`git archive` of release/11.1.2's head) and run `bash tools/critique6/stack.sh cure-11.1.2.patch`.
+
+# Second challenge, round 6
+
+Written 2026-11-29 by a critic seat (claude-opus-5-5). It judges round 6: `cure-11.1.2.patch`, `ROOT.md`'s section "Second challenge, round 6", and the round-6 text of `SITES.md` and `STUDY.md`. It reads them against the round-5 critic (D1, which blocked; the majors D2 and D3; minors 1 to 6) and against the orchestrator's ruling on the frame clock, as round 5's critic set it out above. The owner's laws apply throughout: nothing changes instantly, no masking fallback, cure at the root.
+
+**Read.**
+
+- The patch in full. It is round 5's byte for byte (sha256 `3536bc14…`, the same as `tools/round5/cure-r5.patch`), as ROOT says.
+- `ROOT.md`'s round-6 section and the sections it points into, `SITES.md` and `STUDY.md` in full, and this file.
+- `tools/round6/` (`stack.sh`, `units.sh`, `notes.py`, `root.py` and its readings), `tools/root/slim/build.sh` with its two new files, and `tools/round3/build-all.sh`.
+- The lanes' patches, hashed before and after my stack check (`tools/critique7/readings/lane-hashes.txt`): phone-scroll's `cure.patch` (`7a11849e…`), overflow's (`32e67d9e…`), colour-mix's (`bbcb2460…`), and repin-leave's `cure.patch` and release variant as rewritten at 18:48 (`5634d59c…` and `f4a287ae…`), three minutes after round 6 hashed them at 18:45.
+- release/11.1.2's head in `~/Programming/.glass-release-1112`, read only: 980ecba68, as ROOT names it.
+- Consumers, read only with `git show` and `git grep`, each ref checked against `git ls-remote` at 19:20:
+  - fourier-analysis 8fa4188, gaggle-site 648b2b0 and Home Assistant's `hassos/master` e98bc82f8, as round 6 read them;
+  - atlas at its live line, `.u-build/lv-atlas` (`u/lv-atlas`), still at 0adfdff;
+  - value.js, keyframes.js and daraksha, which each merged a `ship-1129` pull request between 19:10:48 and 19:10:58 today, after round 6 read them: value.js ad3a4df63 → b447e4304 (70 commits), keyframes.js 9ede803f → 67654b86 (43) and daraksha c2d0bb8 → b32d598 (163). I read each note's lines at both refs (E2).
+
+**My trees.**
+
+- `trees/c8-base` holds `git archive v11.1.1 -- . ':(exclude)docs'`.
+- `trees/c8-cure` is a copy of it with this patch: `git apply --check` clean with git held to the copy (`GIT_CEILING_DIRECTORIES`), and `patch -p1 --verbose` with no fuzz and no offset.
+- `trees/c8-ship` is `git archive` of release/11.1.2's head with phone-scroll's `cure.patch` and then this patch, each checked the same way and applied with offsets only. That is the stack 11.1.2 ships, short of repin-leave's patch.
+- `trees/c8-rel` (the head alone) and scratch copies (`trees/c8-x`) for the stack check.
+- `node_modules` is a symlink to the main checkout, never installed into.
+- All three trees built with `tools/round3/build-all.sh c8-base c8-cure c8-ship` under `guarded`, which runs the record's own `tools/root/slim/build.sh` (D3).
+- Every browser run went through `guarded`, one batch per engine (`tools/critique7/batch.sh`), WebKit under `--exclusive webkit`. Each run used one browser and a context per cell, and closed both in `finally`. Chromium is Playwright 1.61.1's headless shell with `--use-angle=metal --enable-gpu-rasterization`, painting at 120 Hz. WebKit is Playwright's build, which is not Safari. The WebKit batch waited 15 minutes for the shared lock, then ran from 19:26 to 19:44.
+- The load average was 18 to 38 through the runs. Free disk was 51 GB at the start, and the kernel zone read about 18.7 thousand elements.
+
+## The verdict
+
+Holds after fixes. The clock is the ruling's, and every cell the brief names reproduces the round's figures on my trees, within the spread between runs (*What checks out*). D1 and D3 are cured as ROOT says, and D2's quote is ready for the orchestrator, with one exception it leaves out (minor 1).
+
+Two things block. The first is a glass line and the notes' text; the second is note text:
+
+1. **E1. Item 6 speeds up every spring curve played on a clock that is not its own.** The record says that two of glass's own lines of this kind play as on v11.1.1. One of them, the sortable ghost's landing fade, now moves up to 0.49 of its travel within 16.7 ms in Chromium, past the house's 0.4, and 0.36 in one WebKit frame. Five of fourier's lines cross the same bound in Chromium. No note names a line of this kind except value.js's colour picker.
+2. **E2. daraksha's master moved at 19:10 today, and its note is now wrong there.** Its first item asks daraksha to hold its dock still, which daraksha's master now does, and its lines point at other code.
+
+Six minor items follow.
+
+## Blocking
+
+### E1. Spring curves on clocks not their own play faster, and the record says glass's play as before
+
+**What changes.** Item 6 samples each spring curve to its 0.1 % horizon and makes that horizon the row's clock. A `linear()` curve stretches over whatever length it is given. Played on its own clock, it moves as it did, which is what every note says ("A transition that rides a spring on its own clock moves as it did until the end"). Played over a fixed length, the spring inside it now runs faster by the ratio of the new horizon to the old: press 2.33, present 1.65, dock 2.05, panel 1.49, bloom 1.57 and world 1.26. Over another row's clock, which grows too, it runs faster by its own row's ratio over the other's. The record and the notes do not say so.
+
+I measured it two ways:
+
+- Engine-free (`tools/critique7/curves.py`, `readings/curves.md`): each curve parsed from the tokens on both trees and stepped at 60 Hz. On its own clock each row reads the same on both trees to within 0.001, which confirms the record's claim for that case.
+- In the browser (`foreign`, `tools/critique7/probe.mjs`): on the slim page of each tree, one element per rule, written as the lines below write it, read every frame, three runs each. The figures are the largest change of the value within 16.7 ms, and the time to 0.9 of its travel.
+
+| rule, as written | where | Chromium, v11.1.1 | Chromium, this patch | WebKit, v11.1.1 | WebKit, this patch |
+| --- | --- | --- | --- | --- | --- |
+| `opacity var(--spring-press-exit-duration) var(--spring-press)` | glass's sortable ghost | 0.20 to 0.21; 96 to 100 ms | 0.35 to 0.49; 42 to 47 ms | 0.19 to 0.21; 103 to 105 ms | 0.36; 45 ms |
+| `transform var(--duration-control) var(--spring-press)` | fourier's five lines | 0.21 to 0.22; 96 to 103 ms | 0.41 to 0.48; 41 to 49 ms | 0.19 to 0.22; 104 to 108 ms | 0.36 to 0.40; 43 to 44 ms |
+| `… var(--duration-slow) var(--spring-dock)` | fourier's dock, the page seats' slot | 0.06 to 0.07; 340 to 354 ms | 0.12 to 0.14; 170 ms | 0.06 to 0.07; 345 to 353 ms | 0.12 to 0.13; 171 to 178 ms |
+| `… var(--duration-normal) var(--spring-present)` | glass's `.gl-list-item` default, atlas's focus rim | 0.11 to 0.12; 205 to 209 ms | 0.18 to 0.20; 127 to 129 ms | 0.10 to 0.11; 208 to 210 ms | 0.14 to 0.17; 133 ms |
+| `… var(--duration-fast) var(--spring-panel)` | keyframes' lane drop | 0.24 to 0.25; 82 to 87 ms | 0.31 to 0.36; 51 to 55 ms | 0.23 to 0.25; 88 to 91 ms | 0.28 to 0.37; 59 ms |
+| `… var(--duration-fast) var(--spring-present)` | Home Assistant's rise and avatar fade | 0.16 to 0.17; 140 to 149 ms | 0.26 to 0.27; 83 to 94 ms | 0.17 to 0.18; 148 to 150 ms | 0.24 to 0.27; 87 to 91 ms |
+| `… var(--spring-press-duration) var(--spring-press)`, for reference | the press on its own clock | 0.22; 96 to 102 ms | 0.19 to 0.20; 95 to 100 ms | 0.18 to 0.21; 104 to 108 ms | 0.20; 105 to 108 ms |
+
+WebKit painted every 12 to 18 ms here, so its 16.7 ms window holds one frame. There the press's first frame alone moves 0.33 to 0.36 of its travel, and its first two 0.69 to 0.73, where v11.1.1 moves 0.06 to 0.09 and 0.24 to 0.27.
+
+**The lines.**
+
+- glass:
+  - `sortable-list/styles.css:226`, the ghost's landing fade: the press curve on the press exit clock. That clock is 0.12 s on both trees. On v11.1.1 it was also the curve's own length (press `-settle` 0.12 s), so the fade played the spring at its own speed. On this patch the curve is 0.28 s long and plays in 0.12 s. ROOT's round-3 M2 bullet "Kept" says "`sortable-list/styles.css:226`, a spring curve on an exit clock, as on v11.1.1". It is not as on v11.1.1, and it crosses the 0.4 bound in two of three Chromium runs.
+  - `deck/styles/turn.css:174`, the flat push: the world curve over `--duration-slow`. ROOT's round 5 keeps its 0.45 s (round 4's critic, minor 3). The world spring inside it ran at 1.27 times its own speed on v11.1.1 and now runs at 1.6 (half its travel at 101 ms on v11.1.1, 80 ms now; engine-free). It stays inside the bound, and no consumer uses the deck's turn.
+  - `styles/tokens/scroll-tokens.css:72` and `:81`, the `.gl-list-item` view transition's default: the present curve over `--duration-normal`, 0.3 s. `view-transition.css:39-42` says the default "rides the arrival row's OWN settle clock", but its fallback never applies, since the root sets `--vt-duration`. The spring played at 0.67 of its own speed on v11.1.1 and now at 1.1, half its travel at 88 ms then and 54 ms now. Inside the bound.
+- fourier, at `origin/master` 8fa4188:
+  - five lines play the press curve over `--duration-control`, 0.12 s: `web/src/components/equation/EquationResult.vue:259` and `convergence/ConvergenceTimeline.vue:155` (a transform each), `EquationView.vue:1054` (colour and background), `convergence/ConvergenceLegend.vue:109` (background) and `web/src/components/morph/HarmonicLevelGrid.vue:372` (colour). On v11.1.1 that length was the press curve's own, so each played its spring as glass does. At 11.1.2 each moves 0.41 to 0.48 of its travel within 16.7 ms and reaches 0.9 of it in 41 to 49 ms.
+  - `web/src/components/layout/AppDock.vue:846`, the page seats' slot (`inline-size var(--duration-slow) var(--spring-dock)`), on the owner's dock. It reaches 0.9 of its width change at 170 ms where it reached it at 340 to 354 ms. Inside the bound, but it is a change on the dock the owner asked to refine, and fourier's note does not mention it.
+- keyframes.js, at both refs: `demo/scenes/sequence/SequenceTarget.css:192`, the lane drop, the panel curve over `--duration-fast`. It ran its spring 2.25 times its own speed and now runs it 3.35 times.
+- value.js, at both refs: `demo/app/composables/boot/overture.css:160` (the dock curve) and `:192` (the present curve), both over `--overture-plate-land`, the panel clock. Both lengths grow, so the change is small: half the travel at 161 → 117 ms and 132 → 120 ms (engine-free). The note names the plate's own landing (`:96`, `:128`) and the picker's press (`demo/picker/ColorPicker.vue:589`), which is this same case, but not these two.
+- atlas, at 0adfdff: `src/charts/frame/VizPlate.css:65-66`, the focus rim's travel, the present curve over `--duration-normal`, as the `.gl-list-item` row above.
+- Home Assistant, at e98bc82f8: `frontend/src/core/arrive_view.ts:64-67` (a view's rise) and `frontend/src/cards/glass-house/Resident.ts:134` (the avatar's fade), the present curve over `--l-motion-show`, which is glass's `--duration-fast`, 0.2 s (`frontend/src/styles/motion/tokens.css:39`). The theme is generated from glass's published styles (`frontend/scripts/codegen-theme.ts`), so the new curve reaches these lines when the theme is regenerated at the bump.
+- daraksha and gaggle play no spring on a clock not its own, at either of daraksha's refs.
+
+**First judgment.** This patch takes glass's own sortable ghost past the house's bound, and the record says the line plays as it did. Five of fourier's lines cross the same bound at the bump, on the site whose dock started this work. Nothing changes in one frame, but 0.9 of a press in 41 ms is close to the instant change the owner's law rules out, and the brief's 0.4 is the house's test for it. The notes say a spring on its own clock needs nothing and say nothing of the converse, though round 6 knew the case: value.js's note asks for the picker's press to move to its own clock. Round 3's critic blocked on eleven lines left out of atlas's note (B4), and round 5's on a wrong one (D1). This blocks.
+
+**Second judgment.** Is this outside the M2 ruling? The ruling says spring curves keep their horizons, and what is not the spring keeps its length. A spring curve on a fixed length is both, and the ruling does not say which wins; round 5 chose the length for the flat push, and round 3 left the ghost alone on a claim that does not hold. Either choice is open to the orchestrator, but the record has to say which it takes and what the other costs. Are the consumers' lines theirs to fix? They are, and the notes are how glass tells them. The block holds.
+
+**The fix.**
+
+- `sortable-list/styles.css:226`: either the press spring on its own clock (`opacity var(--spring-press-duration) var(--spring-press)`, 0.28 s), or the exit clock with a bezier (`var(--spring-press-exit-duration) var(--exit-curve)`, 0.12 s). Either fits the ghost's removal, which waits for its first `transitionend` behind a 400 ms fence (`sortable-list/drag.ts:367-373`). Correct ROOT's "Kept" bullet.
+- ROOT and every note: say that a spring curve over a fixed length, or over another row's clock, now plays its spring faster by its row's factor (press 2.33, present 1.65, dock 2.05, panel 1.49, bloom 1.57, world 1.26), and that the two cures are the row's own clock, which keeps the motion and lengthens it, and a bezier, which keeps the length.
+- Name each line above in its site's note, with its factor and the two choices. fourier's five press lines cross the bound, so they need one of them at the bump. State the flat push's and the `.gl-list-item` default's speeds in ROOT.
+
+### E2. daraksha's master moved at 19:10, and its note is wrong there
+
+value.js, keyframes.js and daraksha merged their `ship-1129` pull requests at 19:10 today, after round 6 read them. I read each note's lines at both refs, and every script and style reader of glass's spring and duration tokens, compared as text (file and line):
+
+- **value.js** (b447e4304). Every line its note cites reads the same: `demo/shell/flipRegions.ts:47`, `overture.css:25`, `:96` and `:128`, `ColorPicker.vue:589` and `ImageEyedropper.vue:548` and `:555`. The new readers are fixed durations with beziers (`demo/scenes/about/fade.ts`, `SpaceMix.vue`, the gradient workbench, the seal's ink in `demo/shell/dock/Dock.vue`), which need nothing. The note holds.
+- **keyframes.js** (67654b86). Every line its note cites reads the same: `ChannelOptions.vue:420`, `:421`, `:479`, `:484-485`, `:489-490`, `:494-495`, and `src/animation/physics/playback.ts:242`, whose loop is unchanged (the library change is in `src/animation/compile/emit/selector.ts`). The new readers are fixed durations with beziers. The note holds.
+- **daraksha** (b32d598). `src/shell/SiteDock.vue` gained 354 lines, `src/scripture/Folio.vue` 300, and `ControlsSeat.vue` and `PortraitsPage.vue` changed:
+  - **The note's first item is done.** It says the whole dock moves 58.95 px sideways on each open and close, from the fission row's centring, and asks daraksha to "Centre the pair at rest and hold it still while the dock moves". daraksha's master now does that. The fission block's comment (`src/shell/SiteDock.vue:599-610`) says "The row rests centred and holds still (…, glass's dock-frames study): the main plate grows and folds in place (its centre moves 0 px) and only the seat travels, wherever the open pair fits its band. It moved by half the seat and the gap with t (58.95 px with the "i")". On an upright phone, where the open pair would pass the band's end, the plate now gives up to half the seat and gap to its left as it opens (`:624-636`). The commits are 4838dcd (11-28 11:37) and later, all after c2d0bb8. I did not read it in a browser.
+  - **The lines have moved.** At b32d598: the Folio delay is at `Folio.vue:544` (the note says `:444`, now `--panel-crest: 9px;`), the colour and shadow at `:837-838` (the note says `:547-548`, now a comment and a selector), the room itself at `:535` and `:543` (the note: `:435`, `:443`), the portraits at `PortraitsPage.vue:993-994` (`:968-969`), the root rule at `ControlsSeat.vue:273` (`:238`), and the fission block at `SiteDock.vue:611` (`:476-488`). `PagesMark.vue:46` and `HerGround.vue:27` hold.
+  - **Two of the "needs nothing" citations are gone.** `src/scripture/PhraseTray.vue` no longer reads a spring token, and `correspond.ts:97`'s reader of the panel spring is gone (its exit at `:177` reads `--spring-panel-exit-duration`, which keeps its length). Two new lines play the panel spring on its own clock and need nothing: `Folio.vue:683` and `:700`.
+
+**First judgment.** This is D1's case: a note, sent under the owner's name, that asks a site to make a fix the site has already made, and whose lines now point at other code. daraksha's session would find the delay it is told to change at `:444` as a custom property. It blocks, though the fix is text.
+
+**Second judgment.** The master moved after round 6 read it, so round 6 is not at fault, and a careful reader would see the mismatch. But the brief asks for each consumer to be read at its `origin/master`, D1 blocked on the same ground, and the note cannot go as it stands. The block holds.
+
+**The fix.** Re-read daraksha's note at b32d598: thank daraksha for the still dock and say what it still does on an upright phone, or that it was not read there; move every line as above; drop `PhraseTray.vue` and `correspond.ts:97`; and name `Folio.vue:683` and `:700` beside the room as needing nothing. Give the read's date in the note and the refs in ROOT. Before the notes go out, check each consumer's `origin/master` against the ref its note was read at.
+
+## Minor
+
+1. **D2's quote leaves out round 5's one exception, and one figure.** ROOT's D2 text says that with v11.1.1's first step taken out every rate lands within one of the page's frames "except round 5's one light-load row, where one morph's end fell after a 25 ms frame (1.9)". The quote for the orchestrator drops that clause. My `steady` run has no exception: with the 16.7 ms taken out, every rate lands within 0.4 of a frame of v11.1.1's latest in Chromium and within 0.8 in WebKit (`steady.py`). The quote can keep its words if ROOT says that one row in three runs falls outside, or it can say "within about one of the page's frames". Its "where 11.1.1 took 1.26 to 1.30 s" reads up to 1.31 s in my WebKit run (1295 to 1309 ms).
+2. **The figures and the rule for steps over 0.4.**
+   - The notes give 0.29 to 0.42 in Chromium and 0.29 to 0.47 in WebKit for an 80 ms task at a motion's start. With the task in the morph's second frame my `long` stepped two Chromium opens 0.441 and 0.455, and three WebKit opens 0.415 to 0.485, each read in frame 4 after the 80 ms frame. The notes could give 0.29 to 0.46 and 0.29 to 0.49.
+   - ROOT says every step over 0.4 crosses a frame of 31 ms or more. One of mine does not: in WebKit's `quarter`, with the close's own 80 ms task 400 ms after an open that ran at 80 ms frames, a face stepped 0.434 across the 29 ms between the motion's first two frames. Across 21 to 26 ms there it stepped 0.31 to 0.39. That is the step ROOT already describes, 33 ms or a little less of the spring at the face's steepest point, about what a page painting near 30 Hz shows in every frame. The rule should say a frame of about 29 ms or more, and the list should carry this step. No state is owed to hide it.
+3. **"under reduced motion too".** Each note's exit bullet ends its figures for the 80 ms page with "under reduced motion too". That holds for the Dialog. A side Sheet's reduced exit is a 0.20 s clock, and it leaves 549 to 557 ms after its close on the stack in Chromium and 564 ms in WebKit, not 708 to 716. The sentence can say so.
+4. **The witness's new files are untracked.** `tools/root/slim/anim.css` and `dock.vue`, `tools/round6/` and `tools/critique6/` are untracked, and `tools/root/slim/build.sh`'s change is uncommitted. A `git clean` before the checkpoint loses D3's cure again. They go in with the checkpoint commit, with `tools/critique7/`.
+5. **repin-leave rewrote both its patches at 18:48**, after round 6's stack check hashed them at 18:45. On the rewrite the stack reads as round 6 says (*What checks out*), so nothing changes, but ROOT should name the hashes it checked against and the ones now in the lane.
+6. **atlas's settle bound and the panel clock part.** `src/charts/composables/useEChart.ts:299-303` says a figure's settle bound covers its entrance, which it takes as twice the panel row's analytic settle (`springSettleMs("panel")`, 475 ms, from glass's presets). Each mark's bound adds a 250 ms frame allowance to that (`SETTLE_BOUND_MS`, 1.2 s). The entrance itself runs on the panel clock read from glass's tokens (`springClock("panel").ms`), after a stagger of 24 ms a point held to that clock. On v11.1.1 that is at most 0.90 s. At 11.1.2 the clock is 0.67 s, so the entrance runs up to 1.34 s: past the span for a figure of more than 12 points, and past the bound for more than 23. atlas's spec page loads no glass tokens, so its specs fall back to the analytic clock and still pass, and nothing at run time reads the bound. The atlas note could tell it.
+
+## What checks out
+
+Every cell below ran on my trees in both engines, unless it says otherwise. The readings are in `tools/critique7/readings/`, and `tools/critique7/tables.py <engine>` prints them (`tables-chromium.md`, `tables-webkit.md`).
+
+- **The clock** is the ruling's. `frameStep(now, last)` is `min(max(0, now − last), 1000 / 30)` and keeps nothing. The dock spring ticks by it and takes the later of the two times as its last; with no spring live, a motion's start sets `last` to now. `runExitClock` sets `last` at the call, so its first frame covers the time since the call, capped. The morph settles at its first crossing while the spring is live. No state hides a step.
+- **D1 is cured.** atlas's script readers of glass's clocks (`springClock`, `motionClock`, `surfaceClock`, `springProgress`, `springSettleMs`, `opacityInMs`, `opacityOutMs`, specs left out), listed at da0528f and 0adfdff, differ only at `PlateDial.vue:70` and `reading-export.ts:76`, as ROOT says. Every line atlas's note cites reads at 0adfdff as the note says, its CSS lines among them, and `Dock.vue:375` and `DockSearchPalette.vue:37` are waits on an exit clock. Of DockCrest's press (`DockCrest.vue:36-48`): atlas changed it on 11-09 (48af882), before the film; the film's fault, the pointer's arrival opening the rail before the press lands, reads the same at 0adfdff.
+- **D3 is cured.** `tools/round3/build-all.sh` builds the slim page on all three of my trees from the record's own files.
+- **The stack.** `tools/critique7/stack.sh` is round 6's check on my trees, with repin-leave's rewritten patches (`readings/stack.txt`).
+  - On v11.1.1 this patch applies alone, and before and after each of colour-mix's, phone-scroll's, overflow's and repin-leave's patches, and in the chains round 6 names: every `git apply --check` of it is clean, and `patch -p1 --verbose` gives offsets only, no fuzz.
+  - Over release/11.1.2's head (980ecba68) it applies the same way, alone, before and after phone-scroll's, and before and after repin-leave's release variant.
+  - The failures are the lanes' own, with or without this patch: repin-leave's `cure.patch` after phone-scroll's (`dialog/DialogContent.vue`, hunk 1) and over the head (`sheet/SheetContent.vue`), and its release variant after phone-scroll's (`DialogContent.vue`).
+  - The negative control (one `run.css` context line changed) fails `git apply --check`, so the check reads.
+- **Units and types.** The frame-cap file passes 12 of 12 on `c8-cure` and `c8-ship`, and fails 11 of 12 copied into `c8-base` (`readings/units-frame-cap-*.txt`). `vue-tsc --noEmit -p tsconfig.src.json` is clean on `c8-ship` (`readings/typecheck-ship.txt`).
+- **Under load** (a face's largest change in one frame, with v11.1.1 in brackets). In Chromium:
+  - Chromium's 4x CPU throttle (`cpu`, 6 opens and 6 closes): 0.13 to 0.22 (0.27 to 0.88). The plate moves at most 0.01 of its travel in each of its first three frames.
+  - An 80 ms task in the arming task (`long`): 0.29 to 0.37 (0.88 to 1); in the first frame (`stale`): 0.29 to 0.36 (0.88 to 1); in the second frame: 0.33 to 0.46 (0.72 to 1), the steps over 0.4 read in frame 4, after the 80 ms frame (minor 2).
+  - `mid`, the task in the fourth frame: 0.39 to 0.49 (0.46 to 0.51), each step over 0.4 read in frame 6 after a 96 to 103 ms frame. `middrop`: 0.37 to 0.44 (0.51 to 0.76), read in frame 4 after a 36 to 37 ms frame.
+  - In WebKit, as the machine was (`cpu`): 0.21 to 0.28 (0.27 to 0.41). An 80 ms task in the arming task: 0.29 (0.29 to 0.39); in the first frame: 0.29 to 0.31 (0.88 to 1); in the second: 0.40 to 0.49 (0.65 to 1), each step over 0.4 read in frame 4 after the 80 ms frame. `mid`: 0.46 to 0.50 (0.47 to 0.58), read after an 86 to 89 ms frame. `middrop`: 0.40 to 0.47 (0.54 to 0.59), read after a 33 to 34 ms or an 84 to 87 ms frame.
+- **C1's window stays gone.** In Chromium `quarter` reads 0.29, with the plate at 0.16 of its travel, at every placement and in both of the close's tasks, and `stale` reads the same on a fresh page and after a stretch at 80 ms frames. v11.1.1 reads 0.17 to 0.28 where its task comes before the motion's first frame, and 0.88 where it comes in it. In WebKit this patch reads 0.29 to 0.32 on a fresh page and 0.31 to 0.43 after a slow open, the difference being the 21 to 29 ms frame that followed the motion's first (minor 2); v11.1.1 reads 0.27 to 0.61 and 0.88 there.
+- **The exits' long frame** (`quarterexit`, `stalexit`) covers 33 ms: the Sheet steps 41.1 px in Chromium and 41.6 to 42.3 in WebKit (v11.1.1: 19 to 21.6 and 28.3 to 29.3), and the Dialog's fade 0.156 and 0.158 to 0.159 (0.071 and 0.100 to 0.105).
+- **The exits on the 80 ms lane** (ms from the close until `role="dialog"` leaves, three closes each):
+
+  | engine | tree | Dialog, 180 ms | Sheet, 250 ms | Dialog, reduced motion | Sheet, reduced motion (200 ms) | one 80 ms frame: Dialog / Sheet |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Chromium | v11.1.1 | 863 to 868 | 1256 to 1261 | 861 to 864 | 1023 to 1026 | 240 to 245 / 303 to 313 |
+  | Chromium | this patch | 471 to 472 | 629 to 633 | 469 to 475 | 469 to 472 | 223 to 227 / 293 to 298 |
+  | Chromium | the stack | 550 to 555 | 707 to 711 | 553 to 556 | 549 to 557 | 235 to 243 / 306 to 310 |
+  | WebKit | v11.1.1 | 882 to 890 | 1295 to 1309 | 879 to 888 | 1046 to 1050 | 254 to 262 / 330 to 336 |
+  | WebKit | this patch | 485 to 490 | 647 to 654 | 484 to 488 | 486 to 487 | 231 to 242 / 305 to 313 |
+  | WebKit | the stack | 558 to 566 | 723 to 729 | 558 to 560 | 564 | 246 to 257 / 316 to 324 |
+
+  Each row reproduces ROOT's and the notes' within about 10 ms. D2's quote holds: on this patch a 250 ms Sheet's last frame comes 629 to 654 ms after its close, and on the stack it leaves 707 to 729 ms after.
+- **`exitsteady`** (how far past its clock `role="dialog"` leaves, in the page's frames): this patch 0.09 to 1.12 in Chromium, the stack 0.88 to 2.47 (ROOT: 0.07 to 0.99 and 0.87 to 2.04). The two tops are the cap and the frames as painted:
+  - this patch's 1.12 is a Sheet on the 31 ms lane, whose frames ran 32 to 34 ms, at the cap;
+  - on the stack, counting the probe's one-frame lag as round 5's critic set it out, every exit paints its end within its clock and one frame of the close and leaves on the next frame, except one Dialog on the 31 ms lane whose end frame took 38 ms, past the cap, and came 4 ms late. The 2.47 is a Sheet at 120 Hz whose last frames came 10 ms apart against an 8 ms median.
+
+  In WebKit: this patch 0.05 to 0.94, the stack 1.12 to 2.06. v11.1.1 leaves 2.1 to 8.7 frames past at 30 and 45 Hz in Chromium, and up to 8.8 in WebKit.
+- **`steady`** (the plate lands, in ms, v11.1.1 in brackets). Chromium: a 31 ms callback 325 to 330 (298 to 308), 20 ms 304 to 312 (270 to 293), 14 ms 283 to 303 (264 to 281), 10 ms 282 to 296 (254 to 274), none 271 to 274 (254 to 259). WebKit: 31 ms 322 to 338 (284 to 296), 20 ms 289 to 314 (270 to 289), 14 ms 281 to 306 (262 to 284), 10 ms 276 to 300 (260 to 270), none 289 (273 to 274). Each sits within the notes' ranges or the spread between runs, and `data-morphing` lasts until the plate lands or a frame after. WebKit's 31 ms lane painted every 36 ms, slower than 30 Hz.
+- **What the rounds settled** holds:
+  - `inframe`: a reversal from a frame callback moves in that frame (43.36, 34.88, 19.55 px in Chromium; 115.24, 47.72, −38.8 in WebKit), where v11.1.1 stands still for a frame (49.93, 0, 53.48; 71.46, 0, 50.61).
+  - `reverse`: a reversal from a task glides; a face's largest step is 0.13 to 0.17 in Chromium and 0.24 in WebKit (v11.1.1: 0.50 to 0.51 and 0.43 to 0.48).
+  - `keyed`, `ticker`, `badge`, `moved` and `swapglyph` stay at 1. `rest` and `hoverfade` fade the glyph in, from 0 in Chromium and from 0.06 to 0.08 in WebKit. `pulse` fades its dot in from 0.08 and 0.14, and `bloom` keeps its own bloom.
+  - `rm`: no frame carries `data-morphing`, and the faces trade by a fade of 140 to 147 ms in Chromium and 140 to 221 in WebKit (v11.1.1: 202 to 207, and 200 to 266).
+  - `squeeze`: a run 1 to 4 px narrower than it asks has visible overflow, scrolls 0, moves 0 on the key's reach, and its ring is cut by 0, on this patch and on the stack, in both engines; v11.1.1 moves the row 4 to 12 px.
+- **Consumers' refs.** fourier, gaggle, Home Assistant and atlas's live line are where round 6 read them; value.js and keyframes.js moved, and their notes hold at the new refs (E2). No consumer imports `exitClock`, `runExitClock` or `useDockSpring` at either ref.
+- **Record hygiene.** The register lint finds nothing in ROOT's round-6 section, `SITES.md`, `STUDY.md` or this section. The patch's comments carry no ids.
+
+## Not run
+
+- **Real Safari, headed browsers, and a device at 30 Hz or in Low Power Mode.** None is allowed here. The slow rates come from a busy frame callback.
+- **A CPU throttle in WebKit.** Playwright's WebKit has none.
+- **The consumers' own pages.** E1's lines were read from source and measured as glass's slim page plays the same rules; daraksha's still dock at b32d598 was read from its source and comments only.
+- **The whole unit suite on the stack.** Only the frame-cap file and the typecheck ran on my trees; round 6's stack units (`tools/round6/readings/units-ship.txt`) were not rerun.
+
+## Files
+
+- `tools/critique7/batch.sh <engine>`: one guarded call per engine on `trees/c8-base`, `c8-cure` and `c8-ship`, running the earlier critics' probes and round 2's to 5's (as `tools/critique6/batch.sh` did), and `foreign`.
+- `tools/critique7/probe.mjs`: the `foreign` cell, glass's spring curves on clocks not their own, written as the lines in E1 write them. One browser per run, a context per tree, both closed in `finally`.
+- `tools/critique7/curves.py`: the same pairings, engine-free, from each tree's tokens (`readings/curves.md`).
+- `tools/critique7/stack.sh`: round 6's stack check on `trees/c8-base` and `trees/c8-rel`.
+- `tools/critique7/tables.py <engine>` and `steady.py <engine>`: the tables from a run.
+- `tools/critique7/readings/`: each engine's runs and logs, `tables-*.md`, `curves.md`, `stack.txt`, `lane-hashes.txt`, `units-frame-cap-*.txt` and `typecheck-ship.txt`.
+- `trees/c8-rel` was removed after the stack check, and `trees/c8-base`, `c8-cure` and `c8-ship` (17 MB each) after the browser batches, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Their apply logs are in `readings/` (`c8-cure-apply.log`, `c8-ship-ps.log`, `c8-ship-cure.log`).
+
+**To rerun:** make the three trees as above, run `tools/round3/build-all.sh c8-base c8-cure c8-ship` under `guarded`, then `guarded --timeout 75 -- bash tools/critique7/batch.sh chromium` and `guarded --exclusive webkit --timeout 85 -- bash tools/critique7/batch.sh webkit`. For the stack, make `trees/c8-rel` from release/11.1.2's head and run `bash tools/critique7/stack.sh cure-11.1.2.patch`.

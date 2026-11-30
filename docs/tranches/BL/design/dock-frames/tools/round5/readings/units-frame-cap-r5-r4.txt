@@ -1,0 +1,124 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/trees/r5-r4
+
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts (12 tests | 8 failed) 23ms
+     × covers one 30 Hz frame of the spring in a lone 80 ms frame, and the wall clock after it 11ms
+     × holds the first frame to one 30 Hz frame, and paints the start for a frame begun before it set out 1ms
+     × keeps the wall clock at 120 Hz and at 30 Hz, from its first frame 1ms
+     × keeps the wall clock at 45 Hz, on a 120 Hz screen (17 and 25 ms in turn) and a 60 Hz one (17 and 33) 1ms
+     × ends within its clock and one frame of the call at 30 Hz and at 120 Hz 1ms
+     × ends a 250 ms exit 600 ms after the call on a page painting every 80 ms 2ms
+     × covers one 30 Hz frame of the run in a lone 80 ms frame 1ms
+     × covers the time since the call in its first frame, held to one 30 Hz frame 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > useDockSpring — each frame advances by its interval, held to one 30 Hz frame > covers one 30 Hz frame of the spring in a lone 80 ms frame, and the wall clock after it
+AssertionError: an 80 ms frame covers 1000 / 30 ms of the spring: expected 0.09866834147084313 to be close to 0.22639324298192898, received difference is 0.12772490151108584, but expected 5e-7
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:70:83
+     68|         expect(values[0], "the first frame covers the time since the s…
+     69|         frameAt(1088);
+     70|         expect(values.at(-1), "an 80 ms frame covers 1000 / 30 ms of t…
+       |                                                                                   ^
+     71|         frameAt(1096);
+     72|         expect(values.at(-1), "the next 8 ms frame covers 8 ms: nothin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > useDockSpring — each frame advances by its interval, held to one 30 Hz frame > holds the first frame to one 30 Hz frame, and paints the start for a frame begun before it set out
+AssertionError: a first frame 90 ms late: expected 0.04966464578351726 to be close to 0.1621788234431445, received difference is 0.11251417765962723, but expected 5e-7
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:88:59
+     86|         late.playTo(0, 1, { onFrame: (value) => lateValues.push(value)…
+     87|         frameAt(1090);
+     88|         expect(lateValues[0], "a first frame 90 ms late").toBeCloseTo(…
+       |                                                           ^
+     89|         late.dispose();
+     90|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > useDockSpring — each frame advances by its interval, held to one 30 Hz frame > keeps the wall clock at 120 Hz and at 30 Hz, from its first frame
+AssertionError: 30 Hz: expected 0.9473934482849588 to be close to 1.00276859550496, received difference is 0.05537514722000114, but expected 5e-7
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:99:47
+     97|             spring.playTo(0, 1, { onFrame: (value) => values.push(valu…
+     98|             for (let i = 1; i <= 9; i++) frameAt(1000 + i * interval);
+     99|             expect(values.at(-1), `${hz} Hz`).toBeCloseTo(springAt(9 *…
+       |                                               ^
+    100|             spring.dispose();
+    101|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > useDockSpring — each frame advances by its interval, held to one 30 Hz frame > keeps the wall clock at 45 Hz, on a 120 Hz screen (17 and 25 ms in turn) and a 60 Hz one (17 and 33)
+AssertionError: expected 1.0019433398767887 to be close to 1.00276859550496, received difference is 0.0008252556281711509, but expected 5e-7
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:111:35
+    109|             let t = 1000;
+    110|             for (let i = 0; i < 12; i++) frameAt((t += intervals[i % 2…
+    111|             expect(values.at(-1)).toBeCloseTo(springAt(t - 1000), 6);
+       |                                   ^
+    112|             spring.dispose();
+    113|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same step > ends within its clock and one frame of the call at 30 Hz and at 120 Hz
+AssertionError: expected 283.3333333333328 to be less than 213.33333333333334
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:208:25
+    206|             const end = lastFrame(180, 1000 + interval / 2, interval);
+    207|             expect(end).toBeGreaterThanOrEqual(180);
+    208|             expect(end).toBeLessThan(180 + interval);
+       |                         ^
+    209|         }
+    210|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same step > ends a 250 ms exit 600 ms after the call on a page painting every 80 ms
+AssertionError: expected 440 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 440
+
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:215:42
+    213|         // The first frame 40 ms after the call covers 33.3 ms, and ea…
+    214|         // 33.3: the eighth reaches 250.
+    215|         expect(lastFrame(250, 1040, 80)).toBe(600);
+       |                                          ^
+    216|     });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same step > covers one 30 Hz frame of the run in a lone 80 ms frame
+AssertionError: the 80 ms frame: expected 0.09259259259259263 to be close to 0.1851851851851852, received difference is 0.09259259259259257, but expected 5e-10
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:227:45
+    225|         frameAt(1104);
+    226|         const steps = eased.slice(1).map((k, i) => k - eased[i]!);
+    227|         expect(steps[1], "the 80 ms frame").toBeCloseTo(CAP / clock.ms…
+       |                                             ^
+    228|         expect(steps[2], "the 8 ms frame after it").toBeCloseTo(8 / cl…
+    229|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts > runExitClock — the same step > covers the time since the call in its first frame, held to one 30 Hz frame
+AssertionError: a close task that ran 100 ms: expected 0.0925925925925926 to be close to 0.1851851851851852, received difference is 0.0925925925925926, but expected 5e-10
+ ❯ tests/components/custom/dock/useDockSpring.frame-cap.test.ts:241:57
+    239|         runExitClock({ ms: 180, ease: (k) => k }, (k) => late.push(k),…
+    240|         frameAt(2100);
+    241|         expect(late[0], "a close task that ran 100 ms").toBeCloseTo(CA…
+       |                                                         ^
+    242|     });
+    243| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 4 passed (12)
+   Start at  16:23:57
+   Duration  511ms (transform 72ms, setup 65ms, import 66ms, tests 23ms, environment 179ms)
+

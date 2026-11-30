@@ -18,9 +18,20 @@ LABEL = {"r5-base": "v11.1.1", "r5-r4": "round 4's patch", "r5-cure": "this patc
 TREES = ("r5-base", "r5-cure")
 
 
-def load(name):
-    p = os.path.join(R, name)
-    return json.load(open(p))["cells"] if os.path.exists(p) else {}
+def load(name, *more):
+    """A run's cells, with an errored cell dropped; each later file (a rerun of some cells)
+    fills in what the first lacks."""
+    out = {}
+    for n in (name, *more):
+        p = os.path.join(R, n)
+        if not os.path.exists(p):
+            continue
+        for t, cells in json.load(open(p))["cells"].items():
+            for c, v in cells.items():
+                if isinstance(v, dict) and "error" in v:
+                    continue
+                out.setdefault(t, {})[c] = v
+    return out
 
 
 def rng(xs, nd=2):
@@ -35,9 +46,10 @@ def over(ms):
     """The morphs whose largest face step exceeds 0.4, as 'step (frame n, interval ms)'."""
     out = []
     for m in ms:
-        a = m.get("faceAt") or {}
+        a = m.get("faceAt") or max((m.get(k) or {} for k in ("sMax", "sMin", "seal")), key=lambda x: x.get("max") or 0)
         if (m.get("face") or 0) > 0.4:
-            out.append(f"{m['face']:g} (frame {a.get('frame', -1) + 1}, {a.get('dt')} ms)")
+            prev = f", the one before {a['prevDt']} ms" if a.get("prevDt") is not None else ""
+            out.append(f"{m['face']:g} (read in frame {a.get('frame', -1) + 1}: {a.get('dt')} ms{prev})")
     return "; ".join(out) if out else "none"
 
 
@@ -53,7 +65,7 @@ def morph_cells(ms):
     )
 
 
-HEAD = "| tree | morph | largest face step in one frame | over 0.4: the step (its frame, its interval) | plate's largest share, first three frames | largest face step, first three frames |"
+HEAD = "| tree | morph | largest face step in one frame | over 0.4: the step (the frame it was read in: that frame's interval, and the one before) | plate's largest share, first three frames | largest face step, first three frames |"
 SEP = "| --- | --- | --- | --- | --- | --- |"
 
 
@@ -73,7 +85,7 @@ def morph_table(title, pick, trees=TREES):
 
 
 c5 = load(f"critic5-{E}.json")
-c4 = load(f"critic4-{E}.json")
+c4 = load(f"critic4-{E}.json", f"critic4-rerun-{E}.json")
 r3 = load(f"round3-{E}.json")
 ship = load(f"ship-{E}.json")
 sq = load(f"squeeze-{E}.json")
@@ -87,7 +99,7 @@ if all("cpu" in r2.get(t, {}) for t in TREES):
     morph_table("`cpu` (Chromium's 4x CPU throttle; WebKit as the machine was), 6 opens and 6 closes" if E == "chromium" else "`cpu` (WebKit has no CPU throttle: the machine as it was), 6 opens and 6 closes", lambda t: r2[t]["cpu"]["morphs"])
 if all("long" in r2.get(t, {}) for t in TREES):
     morph_table("`long`, an 80 ms task in the arming task", lambda t: r2[t]["long"]["morphs"]["arm"])
-    morph_table("`long`, an 80 ms task in the morph's first frame (its second frame is long)", lambda t: r2[t]["long"]["morphs"]["second"])
+    morph_table("`long`, an 80 ms task in the morph's second frame", lambda t: r2[t]["long"]["morphs"]["second"])
 
 if all("stale" in c4.get(t, {}) for t in TREES):
     names = {"arm": "the arming task", "first": "the first frame", "second": "the second frame"}
@@ -102,7 +114,7 @@ for cell, title in (("mid", "an 80 ms task in the morph's fourth frame"), ("midd
 
 if all("quarter" in c5.get(t, {}) for t in TREES):
     print("**`quarter`** (the close 20 ms after an open that ran at 80 ms frames landed, or 400 ms after, or on a fresh page; an 80 ms task in the close's arming task or its first frame)\n")
-    print("| tree | the task in | placement | largest face step in one frame | over 0.4: the step (its frame, its interval) | plate's largest share, first three frames | largest face step, first three frames |")
+    print("| tree | the task in | placement | largest face step in one frame | over 0.4: the step (the frame it was read in: that frame's interval, and the one before) | plate's largest share, first three frames | largest face step, first three frames |")
     print("| --- | --- | --- | --- | --- | --- | --- |")
     for t in TREES:
         for way, wl in (("arm", "the arming task"), ("first", "the first frame")):
@@ -276,15 +288,15 @@ if inf:
 rev = [t for t in TREES if "reverse" in r2.get(t, {})]
 if rev:
     print("**`reverse`** (a reversal from a task at 0.35)\n")
-    print("| tree | reversal | the plate's width step in each frame after it (px) | largest face step in one frame |")
+    print("| tree | reversal | the plate's width step in each frame from the reversal (px) | largest face step in one frame |")
     print("| --- | --- | --- | --- |")
     for t in rev:
         c = r2[t]["reverse"]
-        for k, lab in (("open", "an open, by Escape at 0.35"), ("close", "a close, by a press on the seal at 0.35")):
+        for k, lab in (("openReversed", "an open, by Escape at 0.35"), ("closeReversed", "a close, by a press on the seal at 0.35")):
             v = c.get(k)
             if v:
-                steps = v.get("widthStepsAfter") or v.get("steps") or []
-                print(f"| {LABEL[t]} | {lab} | {', '.join(f'{x:g}' for x in steps[:5])} | {v.get('face', '–')} |")
+                steps = v.get("widthStepsFromReversal") or []
+                print(f"| {LABEL[t]} | {lab} | {', '.join(f'{x:g}' for x in steps[:5])} | {(v.get('read') or {}).get('face', '–')} |")
     print()
 
 sqt = {**{t: sq[t] for t in TREES if t in sq}, **({"r5-ship": ship["r5-ship"]} if "squeeze" in ship.get("r5-ship", {}) else {})}

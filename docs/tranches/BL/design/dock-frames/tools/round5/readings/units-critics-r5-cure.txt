@@ -1,0 +1,123 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/trees/r5-cure
+
+stdout | tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > dock: a motion set out 100 ms after it, whose first frame comes 88 ms later, covers a 60 Hz frame
+dock first frame: value 0.1621788234431445 springAt(80) 0.5368442337325998 springAt(F) 0.04966464578351726
+
+stdout | tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > exit: an exit set out 100 ms after it, with a lone 88 ms second frame, covers a 60 Hz frame there
+exit steps (ms of the run) [ 33.33, 8 ]
+
+ ❯ tests/components/custom/dock/frame-pace.window.critic.test.ts (3 tests | 3 failed) 31ms
+     × dock: a motion set out 100 ms after it, whose first frame comes 88 ms later, covers a 60 Hz frame 27ms
+     × exit: an exit set out 100 ms after it, with a lone 88 ms second frame, covers a 60 Hz frame there 3ms
+     × past the quarter second, the same exit covers a 60 Hz frame 1ms
+stdout | tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > fresh page: a lone 80 ms second frame covers one 60 Hz frame
+fresh [8,33.33,8,8]
+
+stdout | tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > stale: after a motion at 80 ms frames, a fast page's lone long second frame covers 80 ms
+stale [8,33.33,8,8,8,8]
+
+stdout | tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame
+exit stale [8,41.33,49.33,57.33] [33.33,8,8]
+
+stdout | tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame
+exit first after a 100 ms close task, stale 33.33
+
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts (5 tests | 4 failed) 34ms
+     × fresh page: a lone 80 ms second frame covers one 60 Hz frame 27ms
+     × stale: after a motion at 80 ms frames, a fast page's lone long second frame covers 80 ms 2ms
+     × exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame 1ms
+     × exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > fresh page: a lone 80 ms second frame covers one 60 Hz frame
+AssertionError: expected 33.33 to be less than or equal to 16.71666666666667
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:64:26
+     62|         const steps = covered([1008, 1096, 1104, 1112]);
+     63|         console.log("fresh", JSON.stringify(steps));
+     64|         expect(steps[1]).toBeLessThanOrEqual(1000 / 60 + 0.05);
+       |                          ^
+     65|     });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > stale: after a motion at 80 ms frames, a fast page's lone long second frame covers 80 ms
+AssertionError: covers what the earlier slow page's frame was: expected 33.33 to be greater than 70
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:73:75
+     71|         const steps = covered([3008, 3096, 3104, 3112, 3120, 3128]);
+     72|         console.log("stale", JSON.stringify(steps));
+     73|         expect(steps[1], "covers what the earlier slow page's frame wa…
+       |                                                                           ^
+     74|     });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: after the page's frames were noted at 80 ms, a fast page's exit covers 80 ms in a lone long frame
+AssertionError: expected 33.33 to be greater than 70
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:93:36
+     91|         const steps = eased.slice(1).map((k, i) => +((k - eased[i]!) *…
+     92|         console.log("exit stale", JSON.stringify(eased.map((k) => +(k …
+     93|         expect(Math.max(...steps)).toBeGreaterThan(70);
+       |                                    ^
+     94|     });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.critic.test.ts > critic: the shared pace > exit, stale: a close whose own task runs 100 ms covers the stale cap in its first frame
+AssertionError: expected 33.333333333333336 to be greater than 70
+ ❯ tests/components/custom/dock/frame-pace.critic.test.ts:103:33
+    101|         frameAt(3100);
+    102|         console.log("exit first after a 100 ms close task, stale", +(e…
+    103|         expect(eased[0]! * 180).toBeGreaterThan(70);
+       |                                 ^
+    104|     });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > dock: a motion set out 100 ms after it, whose first frame comes 88 ms later, covers a 60 Hz frame
+AssertionError: v11.1.1 takes 16.667 ms: expected 0.1621788234431445 to be close to 0.04966464578351726, received difference is 0.11251417765962723, but expected 0.00005
+ ❯ tests/components/custom/dock/frame-pace.window.critic.test.ts:70:54
+     68|         frameAt(1588);
+     69|         console.log("dock first frame: value", values[0], "springAt(80…
+     70|         expect(values[0], "v11.1.1 takes 16.667 ms").toBeCloseTo(sprin…
+       |                                                      ^
+     71|         spring.dispose();
+     72|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > exit: an exit set out 100 ms after it, with a lone 88 ms second frame, covers a 60 Hz frame there
+AssertionError: expected 33.333333333333336 to be less than or equal to 16.66666766666667
+ ❯ tests/components/custom/dock/frame-pace.window.critic.test.ts:88:36
+     86|         const steps = eased.slice(1).map((k, i) => (k - eased[i]!) * c…
+     87|         console.log("exit steps (ms of the run)", steps.map((s) => +s.…
+     88|         expect(Math.max(...steps)).toBeLessThanOrEqual(F + 1e-6);
+       |                                    ^
+     89|     });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/components/custom/dock/frame-pace.window.critic.test.ts > critic, round 4: a slow stretch that ended under a quarter second ago > past the quarter second, the same exit covers a 60 Hz frame
+AssertionError: expected 33.333333333333336 to be less than or equal to 16.66666766666667
+ ❯ tests/components/custom/dock/frame-pace.window.critic.test.ts:102:36
+    100|         stop();
+    101|         const steps = eased.slice(1).map((k, i) => (k - eased[i]!) * c…
+    102|         expect(Math.max(...steps)).toBeLessThanOrEqual(F + 1e-6);
+       |                                    ^
+    103|     });
+    104| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 1 passed (8)
+   Start at  16:24:03
+   Duration  481ms (transform 118ms, setup 121ms, import 70ms, tests 66ms, environment 356ms)
+

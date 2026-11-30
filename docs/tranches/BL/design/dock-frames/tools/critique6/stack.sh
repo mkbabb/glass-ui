@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# stack.sh <cure.patch>: the round-5 critic's copy of round 5's stack check. Each step runs on a scratch copy of a base
+# tree with git held to that copy (GIT_CEILING_DIRECTORIES: inside glass-ui's work tree,
+# `git apply` reads a `diff --git` patch's paths from that repository's root and skips them
+# all, so its check passes unread), then `patch -p1 --verbose`, whose output names fuzz and
+# offsets. Two bases:
+#   trees/c7-base  v11.1.1 (git archive v11.1.1, docs/ left out);
+#   trees/c7-rel   release/11.1.2's head (git archive of ~/Programming/.glass-release-1112's
+#                  HEAD, docs/ left out), which already carries colour-mix's and overflow's
+#                  cures as landed.
+# The lanes: colour-mix, phone-scroll and overflow's cure.patch, and repin-leave's.
+export GIT_CEILING_DIRECTORIES="$(cd "$(dirname "$0")/../.." && pwd)/trees"
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+REC="$(cd "$HERE/../.." && pwd)"
+BL="$(cd "$REC/../.." && pwd)"
+CURE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+X="$REC/trees/c7-x"
+CM="$BL/design/colormix-crash/cure.patch"
+PS="$BL/audit/phone-scroll/cure.patch"
+OV="$BL/design/overflow/cure.patch"
+RL="$BL/design/repin-leave/cure.patch"
+BASE=""
+fresh() { rm -rf "$X"; mkdir -p "$X"; (cd "$BASE" && tar -cf - --exclude node_modules --exclude slim --exclude slim-dist src tests tests-visual scripts) | tar -xf - -C "$X"; }
+step() { # <label> <patch>: git apply --check held to the copy, then patch -p1 --verbose
+  local chk out notes
+  chk=$(cd "$X" && git apply --check "$2" 2>&1 | head -2 | tr '\n' ';')
+  out=$(cd "$X" && patch -p1 --verbose --no-backup-if-mismatch < "$2" 2>&1)
+  notes=$(echo "$out" | grep -iE 'fuzz|offset|failed' | sed -E 's/^Hunk //' | head -8 | tr '\n' ';')
+  local gitv="git apply --check clean"; [ -n "$chk" ] && gitv="git apply --check FAILS ($chk)"
+  local pv="patch -p1 clean"; [ -n "$notes" ] && pv="patch -p1: $notes"
+  echo "  $1: $gitv; $pv"
+  find "$X" -name '*.rej' -delete
+  echo "$out" | grep -qi 'failed' && return 1 || return 0
+}
+chain() { # <title> <label:patch>...
+  echo "$1"; shift; fresh
+  for lp in "$@"; do step "${lp%%:*}" "${lp#*:}" || { echo "  (stopped)"; return; }; done
+}
+echo "== on v11.1.1 (trees/c7-base)"; BASE="$REC/trees/c7-base"
+chain "cure alone" "cure:$CURE"
+for lane in "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "repin-leave:$RL"; do
+  chain "cure then ${lane%%:*}" "cure:$CURE" "$lane"
+  chain "${lane%%:*} then cure" "$lane" "cure:$CURE"
+done
+chain "colour-mix, phone-scroll, overflow, repin-leave, then cure" "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "repin-leave:$RL" "cure:$CURE"
+chain "colour-mix, phone-scroll, overflow, then cure" "colour-mix:$CM" "phone-scroll:$PS" "overflow:$OV" "cure:$CURE"
+chain "colour-mix, overflow, repin-leave, then cure" "colour-mix:$CM" "overflow:$OV" "repin-leave:$RL" "cure:$CURE"
+chain "phone-scroll, repin-leave, then cure (the landing order)" "phone-scroll:$PS" "repin-leave:$RL" "cure:$CURE"
+chain "lanes alone: phone-scroll then overflow" "phone-scroll:$PS" "overflow:$OV"
+chain "lanes alone: phone-scroll then repin-leave" "phone-scroll:$PS" "repin-leave:$RL"
+chain "lanes alone: overflow then repin-leave" "overflow:$OV" "repin-leave:$RL"
+echo "== over release/11.1.2's head (trees/c7-rel)"; BASE="$REC/trees/c7-rel"
+chain "cure alone" "cure:$CURE"
+chain "phone-scroll then cure" "phone-scroll:$PS" "cure:$CURE"
+chain "repin-leave then cure" "repin-leave:$RL" "cure:$CURE"
+chain "cure then phone-scroll" "cure:$CURE" "phone-scroll:$PS"
+chain "cure then repin-leave" "cure:$CURE" "repin-leave:$RL"
+chain "phone-scroll, repin-leave, then cure (the landing order)" "phone-scroll:$PS" "repin-leave:$RL" "cure:$CURE"
+chain "lanes alone: phone-scroll then repin-leave" "phone-scroll:$PS" "repin-leave:$RL"
+echo "== negative control: the cure with one run.css context line changed, on v11.1.1"
+BASE="$REC/trees/c7-base"; NEG="$REC/trees/c7-neg.patch"
+awk '/^diff --git/{f=($0 ~ /styles\/run\.css/)} f && !d && /^ ./ {sub(/^ /," /*x*/ "); d=1} {print}' "$CURE" > "$NEG"
+chain "negative control" "neg:$NEG"
+rm -f "$NEG"; rm -rf "$X"
