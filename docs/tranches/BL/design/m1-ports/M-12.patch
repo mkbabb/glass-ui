@@ -1,0 +1,281 @@
+diff --git a/src/components/command/CommandDialog.vue b/src/components/command/CommandDialog.vue
+index 80f5f81..2c3a7e5 100644
+--- a/src/components/command/CommandDialog.vue
++++ b/src/components/command/CommandDialog.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+-import { computed } from "vue";
++import { computed, provide } from "vue";
+ import Command from "./Command.vue";
++import { COMMAND_INPUT_REGISTER } from "./register";
+ import Dialog from "../dialog/Dialog.vue";
+ import DialogContent from "../dialog/DialogContent.vue";
+ import type { CommandDialogEmits, CommandDialogProps } from "./types";
+@@ -32,6 +33,8 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
+     unmountOnHide: undefined,
+ });
+ const emit = defineEmits<CommandDialogEmits>();
++// The search row is the plate's header here, not a field (register.ts).
++provide(COMMAND_INPUT_REGISTER, "palette");
+ 
+ /* OMITTED WHEN UNSET, not bound as `undefined` — the same shape `Command.vue`
+  * uses for the same reason: the key's absence is the signal reka's passive
+diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
+index 68ce6be..fbe645f 100644
+--- a/src/components/command/CommandInput.vue
++++ b/src/components/command/CommandInput.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, onBeforeUnmount, useAttrs, watch } from "vue";
++import { computed, inject, onBeforeUnmount, useAttrs, watch } from "vue";
+ import { Search } from "@lucide/vue";
+ import { ComboboxInput as RekaComboboxInput, injectDialogRootContext } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+@@ -8,12 +8,16 @@ import type {
+     ComboboxInputEmits,
+     ComboboxInputProps,
+ } from "../_shared/selection";
++import { COMMAND_INPUT_REGISTER } from "./register";
+ 
+ defineOptions({ name: "CommandInput", inheritAttrs: false });
+ 
+ const props = defineProps<ComboboxInputProps>();
+ const emit = defineEmits<ComboboxInputEmits>();
+ const attrs = useAttrs();
++/* A field unless a dialog hosts it (register.ts). The field composes the control register
++ * the Select trigger wears, so a finder and a select in one drawer are one field style. */
++const register = inject(COMMAND_INPUT_REGISTER, "field");
+ const forwardedAttrs = computed(() => ({
+     ...fixedHostAttrs(attrs),
+     placeholder: props.placeholder,
+@@ -41,7 +45,16 @@ onBeforeUnmount(() => {
+ </script>
+ 
+ <template>
+-    <div class="command__input-wrapper" data-slot="command-input-wrapper">
++    <div
++        data-slot="command-input-wrapper"
++        :data-register="register"
++        :class="
++            cn(
++                'command__input-wrapper',
++                register === 'field' && 'control-surface glass-control-edge',
++            )
++        "
++    >
+         <Search class="command__input-icon" aria-hidden="true" />
+         <RekaComboboxInput
+             v-bind="forwardedAttrs"
+diff --git a/src/components/command/register.ts b/src/components/command/register.ts
+new file mode 100644
+index 0000000..ca31315
+--- /dev/null
++++ b/src/components/command/register.ts
+@@ -0,0 +1,12 @@
++import type { InjectionKey } from "vue";
++
++/* Which search row a Command draws. Inside `<CommandDialog>` the row is the plate's own
++ * header: borderless, inset by the plate's pad, a seam beneath it. Anywhere else (a
++ * finder in a filter drawer, a palette in a dock) no plate holds the row, so it is a
++ * FIELD on the Select trigger's register: its paper, rim, height and stadium corner. The
++ * dialog says which; nothing else needs to. */
++export type CommandInputRegister = "field" | "palette";
++
++export const COMMAND_INPUT_REGISTER: InjectionKey<CommandInputRegister> = Symbol(
++    "glass-ui.command-input-register",
++);
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 1e244d0..4853921 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -13,19 +13,48 @@
+         color: var(--popover-foreground);
+     }
+ 
++    /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
++       the results shrank under the reader's typing; seated at 18dvh it stays put and the
++       list grows and shrinks below it. The translate keeps the dialog's inline centring
++       and its rebuff channel. */
+     .command-dialog__content {
+         overflow: hidden;
+         padding: 0;
++        top: 18dvh;
++        translate: calc(-50% + var(--rebuff-x, 0px)) 0;
+     }
+ 
+     .command__input-wrapper {
+         display: flex;
+         align-items: center;
+-        /* The seam under the search field is the SAME in-content ink as the divider
+-           between groups (`--ink-seam` 0.08) — it is the same kind of line. */
++        padding-inline: 0.75rem;
++    }
++
++    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and stadium
++       corner beside the paper and rim it composes (CommandInput.vue), so a finder and a
++       select in one drawer are one field style, flush with the column. It does not shrink:
++       a height-bounded command column took the row below `--control-h-md`. */
++    .command__input-wrapper[data-register="field"] {
++        flex: none;
++        block-size: var(--control-h-md);
++        border-radius: var(--radius-pill);
++    }
++
++    /* A palette that composes a rung (`<Command class="glass-floating">`, the documented
++       way to plate one) holds its field off the plate's edge by the plate's pad, as the
++       dialog does. Bare inline, the field is flush with its column. */
++    .command:where(.glass-floating, .glass-overlay) > .command__input-wrapper[data-register="field"] {
++        margin: var(--overlay-pad) var(--overlay-pad) 0;
++    }
++
++    /* In the dialog the row is the plate's header, inset by the plate's pad. The seam
++       under it is the same in-content ink as the divider between groups (`--ink-seam`
++       0.08): it is the same kind of line. */
++    .command__input-wrapper[data-register="palette"] {
++        padding-block: var(--overlay-pad) calc(var(--overlay-pad) - 4px);
++        padding-inline: calc(var(--overlay-pad) + 0.75rem);
+         border-block-end: 1px solid
+             color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+-        padding-inline: 0.75rem;
+     }
+ 
+     .command__input-icon {
+@@ -61,7 +90,15 @@
+     }
+ 
+     .command-dialog__content .command__input {
+-        height: 3rem;
++        height: var(--control-h-lg);
++    }
++
++    /* The field's input fills the field: the field carries the height and its coarse
++       floor (`--control-h-md`), so the input states no second height inside the rim. */
++    .command__input-wrapper[data-register="field"] .command__input {
++        height: auto;
++        align-self: stretch;
++        padding-block: 0;
+     }
+ 
+     .command__input::placeholder {
+@@ -120,11 +157,22 @@
+         pointer-events: none;
+     }
+ 
++    /* Inline, the empty row is a quiet caption at the field's text inset (the field's
++       pad, the icon and its gap, less the list's own pad), so one mistyped letter does not
++       push a drawer down and back. The dialog keeps the centred, roomier row. */
+     .command__empty {
+-        /* 20, on the space series. The former 24 was the one number in this file that
+-           belonged to no rung. */
++        padding-block: 0.5rem;
++        padding-inline-start: calc(0.75rem + 1rem + 0.5rem - var(--overlay-pad));
++        color: var(--muted-foreground);
++        font-size: var(--type-caption);
++    }
++
++    .command-dialog__content .command__empty {
++        /* 20, on the space series. */
+         padding-block: 1.25rem;
++        padding-inline-start: 0;
+         text-align: center;
++        color: inherit;
+         font-size: var(--dropdown-text);
+     }
+ 
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 0571b63..4047da5 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -224,7 +224,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+ // position, layer, the surface tier and the room corner.
+ const contentClass = computed(() =>
+     cn(
+-        "fixed left-1/2 top-1/2 z-modal",
++        "fixed z-modal",
+         surfaceClass("floating"),
+         props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
+         props.class,
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 515a28f..bb9492b 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -37,7 +37,11 @@
+         /* The centring is a `translate` LONGHAND on its own channel, authored here rather
+            than as a utility, so it holds at `motion="off"` when no spring style is written
+            at all — and so the entrance's `scale:` can never compose one matrix with it and
+-           drift the plate off centre mid-bloom. */
++           drift the plate off centre mid-bloom. The point it centres on is authored beside
++           it, not as a utility, so a plate that composes the dialog (the command palette's
++           fixed top) can seat it from this layer. Both are physical, as the translate is. */
++        left: 50%;
++        top: 50%;
+         translate: -50% -50%;
+     }
+ 
+diff --git a/tests/components/command/field-register.test.ts b/tests/components/command/field-register.test.ts
+new file mode 100644
+index 0000000..29252ea
+--- /dev/null
++++ b/tests/components/command/field-register.test.ts
+@@ -0,0 +1,61 @@
++// The Command's search row has two registers. Inline it is a FIELD on the Select
++// trigger's register (`control-surface glass-control-edge`, its height and stadium); in a
++// CommandDialog it is the plate's header (no field classes, a seam beneath). The paint,
++// the palette's 18dvh seat and the empty row's place are read in the browser.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { h, nextTick } from "vue";
++import {
++    Command,
++    CommandDialog,
++    CommandEmpty,
++    CommandInput,
++    CommandItem,
++    CommandList,
++} from "@glass/components/command";
++
++const wrappers: Array<{ unmount: () => void }> = [];
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++    document.body.innerHTML = "";
++});
++
++const rows = () => [
++    h(CommandInput, { placeholder: "Find" }),
++    h(CommandList, null, () => [
++        h(CommandEmpty, null, () => "No match"),
++        h(CommandItem, { value: "durham" }, () => "Durham"),
++    ]),
++];
++
++describe("CommandInput's register", () => {
++    it("is a field inline, on the Select trigger's register", () => {
++        const w = mount(Command, { slots: { default: rows }, attachTo: document.body });
++        wrappers.push(w);
++        const row = w.get('[data-slot="command-input-wrapper"]');
++        expect(row.attributes("data-register")).toBe("field");
++        expect(row.classes()).toEqual(
++            expect.arrayContaining(["command__input-wrapper", "control-surface", "glass-control-edge"]),
++        );
++    });
++
++    it("is the plate's header in a CommandDialog", async () => {
++        const w = mount(CommandDialog, {
++            props: { open: true },
++            slots: { default: rows },
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        wrappers.push(w);
++        await nextTick();
++        const row = document.querySelector('[data-slot="command-input-wrapper"]');
++        expect(row?.getAttribute("data-register")).toBe("palette");
++        expect(row?.classList.contains("control-surface")).toBe(false);
++        expect(row?.classList.contains("glass-control-edge")).toBe(false);
++        const plate = document.querySelector('[data-slot="dialog-content"]');
++        expect(plate?.classList.contains("command-dialog__content")).toBe(true);
++        // The plate's anchor is the stylesheet's, so the palette can seat itself.
++        expect(plate?.classList.contains("top-1/2")).toBe(false);
++        expect(plate?.classList.contains("left-1/2")).toBe(false);
++    });
++});

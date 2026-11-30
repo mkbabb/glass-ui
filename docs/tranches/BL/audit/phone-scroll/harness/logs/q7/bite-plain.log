@@ -1,0 +1,134 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/q7-pbite
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts (5 tests | 4 failed) 10ms
+     × pads the right side by the width the root gains there, and lets it go 6ms
+     × pads the right side in a right-to-left page whose bar stays on the right 1ms
+     × pads the left side where the bar sat on the left 0ms
+     × pads nothing where the gutter holds 1ms
+ ❯ tests/components/sheet/sheet-reach.test.ts (15 tests | 1 failed) 17ms
+     × translates a detented sheet only by what is not up — at every resting rung the box is stationary 5ms
+ ❯ tests/composables/motion/exit-clock.test.ts (2 tests | 1 failed) 7ms
+     × never calls done once stopped on its last frame 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side by the width the root gains there, and lets it go
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:42:47
+     40|         acquireRootScrollLock();
+     41|         expect(root.style.overflow).toBe("hidden");
+     42|         expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\…
+       |                                               ^
+     43|         expect(root.style.paddingLeft).toBe("");
+     44|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side in a right-to-left page whose bar stays on the right
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:53:47
+     51|         stubBar(15, "right");
+     52|         acquireRootScrollLock();
+     53|         expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\…
+       |                                               ^
+     54|         expect(root.style.paddingLeft).toBe("");
+     55|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the left side where the bar sat on the left
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:63:46
+     61|         stubBar(15, "left");
+     62|         acquireRootScrollLock();
+     63|         expect(flat(root.style.paddingLeft)).toMatch(/calc\(.*\+15px\)…
+       |                                              ^
+     64|         expect(root.style.paddingRight).toBe("");
+     65|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads nothing where the gutter holds
+AssertionError: expected '' to be 'hidden' // Object.is equality
+
+- Expected
++ Received
+
+- hidden
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:72:37
+     70|         stubBar(0);
+     71|         acquireRootScrollLock();
+     72|         expect(root.style.overflow).toBe("hidden");
+       |                                     ^
+     73|         expect(root.style.paddingLeft).toBe("");
+     74|         expect(root.style.paddingRight).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/sheet/sheet-reach.test.ts > gate:G-SHEET-REACH — a detent is a size, so the actions stay on the edge > translates a detented sheet only by what is not up — at every resting rung the box is stationary
+AssertionError: expected 2 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 2
+
+ ❯ tests/components/sheet/sheet-reach.test.ts:95:35
+     93|         expect(detentRules).not.toMatch(/\btransform\s*:/);
+     94|         const translates = detentRules.match(/\btranslate\s*:[^;]*;/g)…
+     95|         expect(translates.length).toBe(4);
+       |                                   ^
+     96|         expect(translates.filter((t) => t.includes("var(--_sheet-below…
+     97|         expect(translates.filter((t) => t.includes("var(--_sheet-past-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/composables/motion/exit-clock.test.ts > runExitClock > never calls done once stopped on its last frame
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/composables/motion/exit-clock.test.ts:65:22
+     63|         }
+     64|         expect(ended).toBe(true);
+     65|         expect(done).toBe(0);
+       |                      ^
+     66|     });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 16 passed (22)
+   Start at  19:04:52
+   Duration  925ms (transform 76ms, setup 158ms, import 57ms, tests 34ms, environment 770ms)
+

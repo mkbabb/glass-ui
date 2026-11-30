@@ -1,0 +1,47 @@
+git apply --cached on 980ecba68, 2026-11-29 21:38:01
+rows alone, together, either order
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+dock-frames then rows
+  ok   design/dock-frames/cure-11.1.2.patch (ed2e5cf3)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+rows then dock-frames
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/dock-frames/cure-11.1.2.patch (ed2e5cf3)
+audit/phone-scroll/cure.patch then rows
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+rows then audit/phone-scroll/cure.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+design/repin-leave/cure-release-11.1.2.patch then rows
+  ok   design/repin-leave/cure-release-11.1.2.patch (2da5a406)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+rows then design/repin-leave/cure-release-11.1.2.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/repin-leave/cure-release-11.1.2.patch (2da5a406)
+design/atlas-minor/cure.patch then rows
+  ok   design/atlas-minor/cure.patch (d8b0a0e3)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+rows then design/atlas-minor/cure.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/atlas-minor/cure.patch (d8b0a0e3)
+landing order: dock-frames, phone, repin-leave, atlas-minor, rows
+  ok   design/dock-frames/cure-11.1.2.patch (ed2e5cf3)
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  MISS design/repin-leave/cure-release-11.1.2.patch: patch failed: src/components/dialog/DialogContent.vue:19 patch failed: src/components/popover/Popover.vue:28 patch failed: src/components/popover/PopoverContent.vue:8 patch failed: src/components/sheet/SheetContent.vue:17 
+  MISS design/atlas-minor/cure.patch: patch failed: src/components/dialog/DialogContent.vue:83 patch failed: src/composables/motion/spring/exitClock.ts:6 patch failed: src/composables/motion/spring/useSpringMount.ts:27 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)

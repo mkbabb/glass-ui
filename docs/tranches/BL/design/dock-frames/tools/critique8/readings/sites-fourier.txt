@@ -1,0 +1,35 @@
+aliases: 
+docs/constellation/DOCK-ANIMATION-CONVERGENCE.md:40: [present] motion path — the native VT path runs `--vt-ease` (~+27.5% overshoot, no settle)
+docs/constellation/DOCK-ANIMATION-CONVERGENCE.md:43: [dock] `--dock-resize-spring: var(--spring-snappy)`, **both paths consume it**, gated by
+docs/constellation/DOCK-ANIMATION-CONVERGENCE.md:115: [dock] | **VT-parity spring** (the headline animation finding) | **W6-dock-c** — `--dock-resize-spring: var(--spring-snappy)`, both paths, `proof:dock-motion-parity` | **CONVERGENT — covered, drive AT.W6-doc
+docs/constellation/DOCK-ANIMATION-CONVERGENCE.md:231: [dock] - **VT-parity spring** (`e906448`, AT.W6-dock-c) — `--dock-resize-spring:
+docs/constellation/DOCK-ANIMATION-CONVERGENCE.md:232: [present] var(--spring-snappy)`, both VT + FLIP paths; `--vt-ease` retired on the dock
+docs/constellation/tri-tranche-run/glass-ui-next/CHARTER.md:64: [dock] `--dock-resize-spring`, `proof:dock-motion-parity`); the touch-gate B′
+docs/constellation/tri-tranche-run/glass-ui-next/audit/at-state.md:30: [dock] | `e906448` | AT.W6-dock-c | VT/FLIP timing-parity — `--dock-resize-spring` minted in `tokens.css §20`; BOTH the FLIP path (`dock.css --dock-motion-resize`) and native-VT path (`view-transition.css ::
+docs/constellation/tri-tranche-run/glass-ui-next/audit/at-state.md:32: [press] | `8e4cb9f` | AT.W7-dock-a/b/c | overflow clean break (`overflow?: "grow"\|"wrap"\|"scroll"`, `wrap` boolean DELETED, `.dock-wrap`→`.dock-overflow-wrap`, `640px`→`--dock-overflow-bp`); token-only desi
+docs/constellation/tri-tranche-run/glass-ui-next/audit/at-state.md:66: [dock] | `proof:dock-motion-parity` (`--dock-resize-spring` VT-fork reconcile) | W6-dock-c | **DONE** | `scripts/proof-dock-motion-parity.mjs`; `e906448` |
+docs/constellation/tri-tranche-run/glass-ui-next/audit/deferred-lineage.md:67: [dock] | 12 | **spring-fidelity unification + micro-feedback + `will-change`** (press-scale canon, glass-hover) | AT.W0b B1/B3 | dock motion is functionally sound; B3 found the fidelity is non-uniform | **FO
+docs/constellation/tri-tranche-run/glass-ui-next/audit/precept-prompt-recap.md:200: [dock] | **ASK-6 VT-parity dock spring** (the dock-animation convergence headline) | keyframes C animation audit + AT.W1b-dock §W6-dock-c (independently reached) | `--dock-resize-spring: var(--spring-snappy)
+docs/constellation/tri-tranche-run/glass-ui-next/audit/slides-coupling.md:52: [dock] `var(--dock-resize-spring, var(--spring-snappy))`, and `dock.css:26` defines
+docs/constellation/tri-tranche-run/glass-ui-next/audit/slides-coupling.md:53: [dock] `--dock-motion-resize: var(--duration-normal) var(--dock-resize-spring)`. The
+docs/constellation/tri-tranche-run/glass-ui-next/audit/slides-coupling.md:54: [present] `--vt-ease` overshoot (Problem 1/3) is GONE.
+docs/constellation/tri-tranche-run/glass-ui-next/waves/AU.W2.md:13: [dock] (`view-transition.css:61` runs `--dock-resize-spring`, the overshoot is GONE) — but
+docs/constellation/tri-tranche-run/glass-ui-next/waves/AU.W2.md:31: [dock] `--dock-resize-spring` already landed (`e906448`), unifying the dock's motion
+docs/constellation/tri-tranche-run/glass-ui-next/waves/AU.W8.md:35: [dock] convergent `--dock-resize-spring` (`e906448`), unifying the dock's motion vocabulary.
+web/src/components/equation/EquationResult.vue:259: [press] transition: opacity var(--duration-control) var(--ease-out), transform var(--duration-control) var(--spring-press);
+web/src/components/equation/EquationView.vue:1054: [press] transition: color var(--duration-control) var(--spring-press), background-color var(--duration-control) var(--spring-press);
+web/src/components/equation/convergence/ConvergenceLegend.vue:109: [press] background-color var(--duration-control) var(--spring-press),
+web/src/components/equation/convergence/ConvergenceTimeline.vue:155: [press] transition: opacity var(--duration-control) var(--ease-out), transform var(--duration-control) var(--spring-press);
+web/src/components/layout/AppDock.vue:846: [dock] transition: inline-size var(--duration-slow) var(--spring-dock);
+web/src/components/layout/AppDock.vue:886: [dock own] transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+web/src/components/morph/HarmonicLevelGrid.vue:372: [press] transition: color var(--duration-control) var(--spring-press);
+web/src/components/paper/PaperTocDrawer.vue:353: [present] transition-timing-function: var(--spring-present);
+web/src/components/shared/CoefficientsSpectrum.vue:241: [dock own] transform var(--spring-dock-duration) var(--spring-dock),
+web/src/components/shared/CoefficientsSpectrum.vue:248: [present own] transition: opacity var(--spring-present-duration) var(--ease-out), transform var(--spring-present-duration) var(--spring-present);
+web/src/components/shared/CoefficientsSpectrum.vue:262: [dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+web/src/components/visualization/ContourSettings.vue:329: [present own] <ChevronRight class="transition-transform duration-(--spring-present-duration) ease-(--spring-present)" :class="{ 'rotate-90': advancedOpen }" />
+web/src/components/visualization/VisualizationView.vue:415: [panel] * content's translate enter together, on the glass `--spring-panel` pair) and
+web/src/components/visualization/VisualizationView.vue:788: [panel] with it (`viz-sidebar`, glass `--spring-panel`, PRM-honoured). -->
+web/src/components/visualization/VisualizationView.vue:1337: [panel own] grid-template-columns var(--spring-panel-duration) var(--spring-panel),
+web/src/components/visualization/VisualizationView.vue:1338: [panel own] gap var(--spring-panel-duration) var(--spring-panel);
+web/src/components/visualization/VisualizationView.vue:1364: [panel own] transform var(--spring-panel-duration) var(--spring-panel);

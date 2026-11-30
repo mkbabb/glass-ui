@@ -1,0 +1,198 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 858f484..a831308 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -29,7 +29,7 @@ import { computed, nextTick, ref, useId, useSlots, useTemplateRef, watch } from
+ // (docs/consumer-evidence/use-glass-backdrop-luminance.md names the booked trigger).
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+ import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
+-import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
++import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
+ import { DockFace, provideDockContext } from "./composables/dockContext";
+ import { useDockState } from "./composables/useDockState";
+ import { useDockMorphOrchestrator } from "./composables/useDockMorph";
+@@ -163,6 +163,7 @@ const {
+     rootEl: dockEl,
+     alwaysExpanded,
+     expandOn: computed(() => props.expandOn),
++    hoverIntent: computed(() => props.hoverIntent ?? HOVER_INTENT_MS),
+     initialExpanded: !startCollapsed.value,
+     isTransitioning,
+     dockId,
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index e4c17a5..142dd28 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -37,6 +37,7 @@ the existing Reka-backed menu, select, or popover families.
+ | `shape` | `pill`, `rounded`, `card` | `pill` |
+ | `collapse` | `"closed"`, `"open"`, `false` | `"closed"` |
+ | `expandOn` | `hover`, `press` | `hover` |
++| `hoverIntent` | ms | `60` |
+ | `anchor` | `center`, `start`, `end` | `center` |
+ | `collapsedLabel` | string | `"Expand dock"` |
+ | `backdropMode` | `live`, `static` | `live` |
+@@ -58,6 +59,8 @@ once the pointer and focus have left it. A dock mounted `"open"` arms that windo
+ mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
+ posture from outside.
+ 
++`hoverIntent` is how long a pointer stays in a collapsed dock before the hover opens it;
++a pointer that leaves sooner opens nothing, and focus or a press opens it at once.
+ `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
+ hover, focus and the idle timer are inert, and Escape, a press outside or focus leaving
+ the dock closes it. Use it where a page carries many docks (one per figure). `anchor` is
+diff --git a/src/components/dock/composables/useDockShellProps.ts b/src/components/dock/composables/useDockShellProps.ts
+index b8d1b99..579d62f 100644
+--- a/src/components/dock/composables/useDockShellProps.ts
++++ b/src/components/dock/composables/useDockShellProps.ts
+@@ -117,6 +117,12 @@ export interface DockProps {
+      * dock, e.g. `"Tools for Fund balance by year"`.
+      */
+     collapsedLabel?: string;
++    /**
++     * The hover intent: how long, in ms, a pointer stays in a collapsed dock before the
++     * hover opens it (default `HOVER_INTENT_MS`, 60). A pointer that leaves sooner opens
++     * nothing. Focus and a press open the dock at once, whatever this says.
++     */
++    hoverIntent?: number;
+     /**
+      * The KNOWN background-layer canvas the dock floats over (an aurora/blob
+      * `<canvas>`) — an element, a getter, or a CSS selector. When present, the
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 770d1e2..e1e47ad 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -22,6 +22,8 @@ export interface UseDockStateOptions {
+      *  hover, focus-in and idle-timer writers are inert, and focus leaving the dock
+      *  and its portals collapses it. */
+     expandOn?: Ref<DockExpandOn> | DockExpandOn;
++    /** The hover intent in ms, read as each hover starts. Defaults to `HOVER_INTENT_MS`. */
++    hoverIntent?: Ref<number> | number;
+     /* ~~`interaction`: `"manual"` suppresses every environmental writer at BOTH
+        poles, leaving only `expand()`/`collapse()` — the consumer owns posture~~ —
+        [2026-08-12 · BK #47 W1 SURFACE] STRUCK with the `interaction` dock prop. The
+@@ -138,6 +140,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         rootEl,
+         alwaysExpanded = false,
+         expandOn = "hover",
++        hoverIntent = HOVER_INTENT_MS,
+         initialExpanded = false,
+         isTransitioning,
+         dockId,
+@@ -590,7 +593,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                 state.value = "hover";
+                 syncDerived();
+             }
+-        }, HOVER_INTENT_MS);
++        }, typeof hoverIntent === "number" ? hoverIntent : hoverIntent.value);
+     }
+ 
+     function onMouseLeave(e?: MouseEvent) {
+diff --git a/tests/components/custom/dock/GlassDock.hover-intent.test.ts b/tests/components/custom/dock/GlassDock.hover-intent.test.ts
+new file mode 100644
+index 0000000..e171b6c
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.hover-intent.test.ts
+@@ -0,0 +1,90 @@
++// GlassDock's `hoverIntent`: the wait before a hover opens a collapsed dock. The default is
++// HOVER_INTENT_MS (60 ms), as every dock waited before the prop; a figure dock passes a
++// longer one. A pointer that leaves inside the wait opens nothing; focus is not delayed.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
++
++const wrappers: Array<{ unmount: () => void }> = [];
++
++function mountDock(props: Record<string, unknown> = {}) {
++    const wrapper = mount(GlassDock, {
++        props,
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Options" }, () => "o"),
++                h(DockControl, { "aria-label": "Download" }, () => "d"),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    wrappers.push(wrapper);
++    return wrapper;
++}
++
++const isExpanded = (w: ReturnType<typeof mountDock>) => w.classes().includes("expanded");
++
++// The pointer comes in and moves, as a real one does, so the case reads the same whether
++// the wait counts from the enter or from the first move inside.
++async function hoverFor(w: ReturnType<typeof mountDock>, ms: number) {
++    await w.trigger("mouseenter");
++    await w.trigger("pointermove", { screenX: 5, screenY: 5 });
++    vi.advanceTimersByTime(ms);
++    await nextTick();
++}
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++describe("GlassDock hoverIntent", () => {
++    it("defaults to HOVER_INTENT_MS, the wait every dock had", async () => {
++        expect(HOVER_INTENT_MS).toBe(60);
++        const w = mountDock();
++        await hoverFor(w, HOVER_INTENT_MS - 1);
++        expect(isExpanded(w)).toBe(false);
++        vi.advanceTimersByTime(1);
++        await nextTick();
++        expect(isExpanded(w)).toBe(true);
++    });
++
++    it("delays the open by the intent it is given", async () => {
++        const w = mountDock({ hoverIntent: 120 });
++        await hoverFor(w, 119);
++        expect(isExpanded(w)).toBe(false);
++        vi.advanceTimersByTime(1);
++        await nextTick();
++        expect(isExpanded(w)).toBe(true);
++    });
++
++    it("opens nothing for a pointer that leaves inside the intent", async () => {
++        const w = mountDock({ hoverIntent: 120 });
++        await hoverFor(w, 100);
++        await w.trigger("mouseleave");
++        vi.advanceTimersByTime(500);
++        await nextTick();
++        expect(isExpanded(w)).toBe(false);
++    });
++
++    it("reads a changed intent at the next hover", async () => {
++        const w = mountDock({ hoverIntent: 120 });
++        await w.setProps({ hoverIntent: 30 });
++        await hoverFor(w, 30);
++        expect(isExpanded(w)).toBe(true);
++    });
++
++    it("leaves focus instant", async () => {
++        const w = mountDock({ hoverIntent: 400 });
++        await w.trigger("focusin");
++        await nextTick();
++        expect(isExpanded(w)).toBe(true);
++    });
++});
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 2a21a54..b1fa220 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -189,6 +189,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
+                 "expandOn",
+                 "anchor",
+                 "collapsedLabel",
++                // How long a pointer stays before the hover opens the dock.
++                "hoverIntent",
+             ].sort(),
+         );
+     });

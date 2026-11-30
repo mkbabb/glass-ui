@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k8-slide
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts (9 tests | 1 failed) 76ms
+     × binds no dismiss intent anywhere in demo/ 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-dismiss.test.ts > G-DLG-DISMISS · no consumer-side guards > binds no dismiss intent anywhere in demo/
+AssertionError: expected [ 'demo/__phone/Page.vue' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "demo/__phone/Page.vue",
++ ]
+
+ ❯ tests/components/dialog/dialog-dismiss.test.ts:85:27
+     83|             DISMISS_INTENTS.test(readFileSync(f, "utf8")),
+     84|         );
+     85|         expect(offenders).toEqual([]);
+       |                           ^
+     86|     });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 119 passed (120)
+   Start at  20:22:41
+   Duration  14.24s (transform 888ms, setup 857ms, import 5.50s, tests 14.68s, environment 3.95s)
+

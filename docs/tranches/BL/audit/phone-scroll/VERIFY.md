@@ -1622,3 +1622,376 @@ another way. They should be deleted, each with a line in
 - `trees/k6-plain`, `trees/k6-cure` and `trees/k6-1112`, 15 MB each, every reading taken.
 
 `trees/k6-apply.log` stays with the record.
+
+## Round 7: the iPhone gate where `cure.patch` changes it (the build, 2026-11-29)
+
+Written by the seventh round's build seat, not by a critic. The orchestrator ruled that the
+detented sheet's compositor slide leaves 11.1.2, so `cure.patch` is the sixth round's cure
+without it and `slide.patch`, over it, carries the slide to 11.2.0 (ROOT.md, "The cure's
+seventh round"). The gate in that section replaces the sixth round's. Four steps change,
+each because a detented sheet on 11.1.2 moves by 11.1.1's motion:
+
+- **Step 8.** The drawer and the sheet that rests at several heights rise into place at the
+  height they rest at, and as they close they shrink toward the foot to their header and
+  buttons and slide out past the edge with them. The dim behind them fades in from nothing
+  and out to nothing. The sixth round's "slide in and out whole, at the height they rest
+  at", with its frosted edge travelling with the sheet, is the slide's, and moves to 11.2.0's
+  gate with `slide.patch`.
+- **Step 14** adds the side sheet that rests at several heights: it grows in from past the
+  edge and narrows out past it, with no strip left at the edge before it goes.
+- **Step 16.** keyframes.js's rail, let go toward its edge, folds to its narrow strip at the
+  edge as it does today, with its grip in reach, where the sixth round's came back to where
+  it rested.
+- **Step 17.** keyframes.js's upright sheet goes down as it fades and is gone; nothing of it
+  rises.
+
+The sixth round's two blocking items were both in the slide, so on `cure.patch` they have
+no code to stand on; ROOT.md's seventh round reads the cells this file's round 6 named (the
+Back-routed host, the 30 and 50 ms answers, 4x CPU in Chromium, the close while the box
+grows) on both patches, against 11.1.1.
+
+## Round 7 of the cure: the critic (2026-11-29)
+
+Critic: claude-opus-5-5. I did not write the cure.
+
+What I read:
+
+- ROOT.md's seventh round in full (lines 12 to 932) and its earlier rounds.
+- This file's earlier rounds, the build's round-7 gate section included.
+- `cure.patch` (sha256 `7a11849e…b9c0`, 20 files) and `slide.patch` (`dacdf50b…dc3d`), as the
+  record names them.
+- `cure.patch` against `cure-round6.patch` (`468189f6…`), file by file, with line numbers
+  set aside:
+  - 11 files' hunks are the same;
+  - 6 differ: `ModalScrim.vue` (it drops the sixth round's `data-slot`), `SheetContent.vue`,
+    `sheet/motion.ts`, `sheet/styles.css`, `exitClock.ts` and the two sheet test files;
+  - 4 are gone: `detents/use.ts`, `detents/travel.ts`, `sheet-travel.test.ts` and
+    `tests/setup.ts`.
+
+  This is as the record says.
+- NOTE-atlas.md.
+
+I read the consumers read-only:
+
+- atlas on its live line `u/lv-atlas` (`0adfdff`). sci-report's `origin/master` (`bbcbd503`,
+  2026-09-23) holds neither `FilterPanel.vue` nor `EntityDetail.vue`.
+- keyframes.js at `origin/master` (`67654b86`).
+- Home Assistant on `hassio-config`'s `master` (`68f8fdbce`). Its `origin/master`
+  (`a820751bb`, 2026-07-05) has no `tiles/sheet.ts`.
+- value.js (`b447e4304`), fourier-analysis (`8fa4188`), daraksha (`b32d598`) and gaggle
+  (`648b2b0`) at `origin/master`. None of them mounts a detented sheet.
+
+I changed no source and staged nothing.
+
+### Verdict: holds after fixes
+
+These claims hold on my trees in headless Chromium 149.0.7827.55, in its default shell:
+
+- **The page holds by touch.** By a finger, upright (390x844) and sideways (844x390), every
+  non-modal surface holds the page: the Select, the dock's Select, the menus, the popovers
+  and both drawers. On 11.1.1 a swipe beside each of them moves the page by 270 to 340 px.
+  Their lists still scroll.
+- **The exits.** Every Sheet's last frame shows 0.00 % of it, against 0.40 to 6.19 % on
+  11.1.1. The side detented sheets and the inset sheets start at 0 px, against 42 px and
+  20 px. No exit route cuts the scrim; on 11.1.1 the routes of three cells do.
+- **The frost sampler.** It follows the side plate's new translate past its edge to within
+  0.1 px on every frame.
+- **The page's width.** It holds under the lock in both directions.
+- **The engine's lanes.** The held, late-host and settle lanes read as they do on 11.1.1,
+  whose engine this is.
+
+Where the patch applies:
+
+- alone, to `v11.1.1` (`82d8691c8`) and to `release/11.1.2` at `980ecba68`;
+- beside dock-frames' and repin-ink's patches, in either order, with the same tree.
+
+tsc is clean on both.
+
+Two items block:
+
+1. **The scrim's floor follows the live lowest rung while the sheet rises.** Home
+   Assistant's phone sheet moves its lowest rung as its body lays out. A body that arrives
+   during the rise therefore steps the dim by up to 0.19 in one frame. 11.1.1's dim does
+   not depend on the ladder and has no step.
+2. **Whether the frost sampler follows that translate in WebKit is unread.** The translate
+   is new in this patch. Chromium follows it, but WebKit's anchor positioning is a separate
+   implementation. My WebKit runs were refused for low disk.
+
+### What I ran
+
+Trees under `trees/`, each a `git archive` with `node_modules` linked from the main
+checkout:
+
+- `q7-plain`: `82d8691c8`, less `docs/`, `tests/docs/` and `tests-visual/`;
+- `q7-cure`: the same tree with `cure.patch` applied;
+- `q7-mut`: the cure tree again, for the unit suite and the mutants;
+- `q7r-plain` and `q7r-cure`: fresh copies for the ladder read;
+- scratch trees for the application checks, read and deleted (list at the end).
+
+| What | How | Result |
+|---|---|---|
+| application | `harness/combine-q7.sh`: `patch -p1 -F0 -N` on archives of `82d8691c8`, `980ecba68` and `c61bad04b`. Each lane's current patch is copied and hashed in `logs/q7/lane-patches.sha` (dock-frames `3536bc14…`, repin-ink `80f404b2…`, repin-leave `5634d59c…` and `f4a287ae…`) | `cure.patch` alone: rc 0 on all three. Beside dock-frames: rc 0 in each order and the same tree. Beside repin-ink: rc 0 on 11.1.1; on 11.1.2 repin-ink's hunks are already in (`-N` ignores them). Beside repin-leave: the same 6 hunks in 4 files fail in each order on every base (`logs/q7/combine.log`) |
+| `slide.patch` over the cure | `git apply --check` on 11.1.1 and on `980ecba68`, each with `cure.patch` applied | applies on both; offsets of 1 to 18 lines on 11.1.2 |
+| types | `tsc` on the cure, and on 11.1.2 with it | rc 0 on both |
+| unit suite | vitest `--maxWorkers=2` on `q7-mut` | 40 failed, 2450 passed. The failures are the archive's own (gates that read `docs/`, a built demo, the tranche files), the same as on 11.1.1. On 11.1.2 with the cure, the sheet, dialog, select, popover and menu tests with the lock, outside and exit-clock files: 191 of 191. On 11.1.1 with the cure and dock-frames' patch, the sheet and motion tests with the dock's frame cap: 140 of 140 |
+| the patch's new tests on 11.1.1 | `logs/q7/bite-plain.log` | 6 of 22 fail: the lock's 4, one in `sheet-reach`, and the exit clock's second. The exit clock's first passes on 11.1.1 (note 4) |
+| the floor's mutants | `logs/q7/mutant-m1` to `m4` | the law's floor on the way out: 3 of 20 fail. No close floor: 2. Floor never cleared: 3. No reset at the reopen: 0 (note 5) |
+| the ladder read | `harness/q7-refit.test.ts`, on `q7r-plain` and `q7r-cure` | item 1 |
+| `critic-q7.mjs edge` | 1440 by mouse. A right detented sheet, a right non-modal one and a left one, three runs each, plus two under Reduce Motion. Plate and sampler are read on every frame | sampler and plate at 0 px on the first frame and the last, against 42 px on 11.1.1. Their leading edges are within 0.1 px. No scrim cut, where 11.1.1 drops 0.28 in one frame on every run of the two modal cells. Reduce Motion is the same on both trees |
+| `critic-q7.mjs strip` | a right detented rail at [0.36, 0.46, 0.6] at 844x390, closed by its host as it asks. Dragged to within its 42 px strip and let go with no speed. Mouse and finger, modal and not | note 1 |
+| `critic-q7.mjs lands` | Home Assistant's held modal sheet, whose act lands 600 ms after the request | note 2 |
+| `witness-r8.mjs halo`, `held` | the record's lanes | halo: the largest gap is 0.1 px on both trees. held: cell for cell as ROOT has it (the rail's 42 px handle, the held sheet's 0.28 dim, keyframes.js's upright sheet gone in 545 ms and rising on no frame) |
+| `exits.mjs all` | 390x844, every cell and route | as the verdict says |
+| `critic-r6.mjs settle`, `hist` | the sixth round's critic's lanes | settle: one frame standing in one run, which 11.1.1 also shows. hist: no rise and no climb for Back or for the 30 and 50 ms answers, by finger, by mouse, or at 4x CPU |
+| `witness-r7.mjs rtl` | left-to-right and right-to-left pages, a sheet and a dialog | on 11.1.1 the centre moves from 632.5 to 640 px. On the cure it stays at 632.5, with 15 px on the bar's side in both directions |
+| `probe.mjs all` | 390x844 and 844x390, by CDP touch | as the verdict says. Every modal surface is green on both trees |
+
+The browser runs were all in Chromium, under `guarded`, one at a time.
+
+### The blocking items, each judged twice
+
+#### 1. A ladder that moves under a rising sheet steps the dim
+
+**First judgement.** The cured `SheetContent.vue` sets the floor and the dim like this:
+
+- `edgeFloor` is `lowestRung.value` while `edgeFloorAt` is -1, which is from the open until
+  the sheet first reaches its lowest rung;
+- `scrimAlpha` is `scrimDetentRamp(t, edgeFloor)` times the opacity;
+- `scrimDetentRamp(t, floor)` returns `scrimDetentOpacity(t) * min(1, t / floor)`.
+
+The floor and the watch that clears it (`t >= lowestRung - 1e-3`) both read the ladder as it
+stands now. So when the host changes the ladder during the rise, the dim moves to a new
+value in the same frame:
+
+- if the lowest rung drops below `t`, the watch clears the floor and the dim jumps from the
+  ramp to the law;
+- if the lowest rung moves anywhere else, the ramp's slope changes under the same `t`.
+
+Home Assistant's phone sheet does this. `tiles/sheet.ts` on `master`:
+
+- opens a modal bottom sheet on `DETENTS`, `[0.55, 1]`, at 0.55;
+- on every change to its body's size, sets the ladder to `[its own height, 1]` and the rung
+  to its first (`fit`, lines 257 to 271), until the person moves the sheet;
+- watches the body's size with a ResizeObserver on the body and each child, plus a
+  MutationObserver for children that arrive later ("a sheet's body loaded on demand",
+  `watchContent`).
+
+`harness/q7-refit.test.ts` mounts that shape with the engine stood in by refs, as the
+record's four floor tests do. It sets `t`, moves the lowest rung, and reads the scrim's
+opacity before and after. I ran it on a fresh 11.1.1 archive and on the same archive with
+`cure.patch` (`logs/q7/refit-plain.txt`, `logs/q7/refit-cure2.txt`):
+
+| lowest rung, at t | 11.1.1 | `cure.patch` |
+|---|---|---|
+| 0.55 to 0.3, at 0.3 | 0.412, then 0.412 | 0.225, then 0.412 (+0.187) |
+| 0.55 to 0.3, at 0.2 | 0.368, then 0.368 | 0.134, then 0.245 (+0.112) |
+| 0.55 to 0.35, at 0.34 | 0.430, then 0.430 | 0.266, then 0.417 (+0.152) |
+| 0.35 to 0.45, at 0.3 | 0.412, then 0.412 | 0.353, then 0.275 (-0.078) |
+
+**Second judgement.** Home Assistant's first `fit` comes with the first layout, while `t` is
+near 0. At that point the ramp is near 0 under either floor, so the step there is about 0.01
+and nobody would see it. The step comes from a later `fit` inside the rise: a body loaded on
+demand, or content whose height changes as its state arrives.
+
+I could not read this in a browser. The ladder lane is written (`critic-q7.mjs refit` and
+`critic-q7/Critic.vue`'s `c=refit`, lowering the rung 6 and 12 frames into the open), but its
+build was refused for low disk. I also have no timing from a phone, so how often Home
+Assistant meets the step is unread.
+
+The step is the cure's own, though. 11.1.1's dim is `scrimDetentOpacity(t)`, and it changes
+by 0.000 in every row. A step of 0.11 to 0.19 in the modal dim within one frame is a cut,
+which the owner's first law rules out. The record's limits do not state it: limit 16 reads
+a change of the rung, not of the ladder. It stays blocking.
+
+**Cure.** Keep the dim continuous when the ladder moves. Two ways to do that:
+
+- take the floor from the ladder once, at the open, and ease it to a new lowest rung over a
+  short spring when the ladder moves before the sheet reaches it; or
+- end the ramp at a floor that does not come from the ladder.
+
+**Witness.** A unit test of this shape that fails on the current patch, and the ladder lane
+read in both engines.
+
+#### 2. The frost sampler under the translate past the edge, in WebKit
+
+**First judgement.** On the way in and the way out, the cure moves a side detented plate
+past its edge with a CSS `translate` (`--_sheet-past-edge` in `sheet/styles.css`). The frost
+sampler is a sibling of the plate, placed by anchor positioning: `position-anchor:
+--glass-sheet-edge`, and on the right arm `left: anchor(left)` with `width: 100dvw`.
+
+The record does not read the sampler this round. Its words: "on `cure.patch`
+`detents/use.ts` is 11.1.1's file and the plate and sampler move by its script, so the sixth
+round's reads of 11.1.1 stand for it". But the translate is neither 11.1.1's nor the
+script's. It is the one new thing between the plate and the sampler.
+
+If an engine places the sampler from the plate's untransformed box, the sampler stands 42 px
+at the edge on the open's first frame and the close's last. That is the strip G-2 removes,
+shown in frost instead of plate, at 32 to 45 % under the mask's first stops. The build's
+WebKit exits read the plate (0 px on the first frame, 0.00 % on the last) but not the
+sampler.
+
+**Second judgement.** In Chromium the sampler follows:
+
+- `critic-q7.mjs edge` reads plate and sampler at 0 px on the first and last frames, with
+  their leading edges within 0.1 px on every frame
+  (`data/q7/critic-q7-edge-chromium-cure.json`);
+- `witness-r8.mjs halo` reads the same, a largest gap of 0.1 px.
+
+WebKit implements anchor positioning on its own, so Chromium's reading does not stand for
+it. Both lanes are in `chain-q7.sh` for WebKit, and that run was refused for low disk
+(below). The claim is unread, so it blocks by default.
+
+**Cure.** A WebKit reading that shows the sampler at 0 px along with the plate clears this
+item without any code. If WebKit does not follow the translate, the sampler needs the same
+translate, or the plate's `data-past-edge` must hide it.
+
+### Checked and holding
+
+- **Application.** As in the table. repin-leave's six rejected hunks over the cure on
+  `980ecba68`, read one by one, are the ones the merge notes resolve:
+  - `DialogContent.vue`'s import list;
+  - `Popover.vue`'s `modal` comment;
+  - `PopoverContent.vue`'s import list and its first child;
+  - `SheetContent.vue`'s import list and its root.
+
+  The resolution text fits them. Note 3 covers what in the notes has gone stale.
+- **The public scrim function** is 11.1.1's, `scrimDetentOpacity(t)` with one argument.
+  `scrimDetentRamp` is not exported from `sheet/index.ts`.
+- **The engine** is 11.1.1's: `detents/use.ts` is not in the patch. The sixth round's two
+  blocking items stood on the slide and have nothing to stand on here: hist reads no rise.
+- **The floor.** The code matches the record's description. The opening, closing and
+  clearing parts of the rule are each witnessed by a unit mutant (3, 2 and 3 tests fail);
+  the reopen reset is not (note 5).
+- **atlas.** `FilterPanel` on a phone and `EntityDetail` are non-modal bottom sheets. With
+  no scrim, item 1 cannot reach them, and with the bottom edge, neither can the translate.
+  `EntityDetail` lowers its first rung for one opening (`firstDetent`), but before the open,
+  not during it. NOTE-atlas.md states that the touch hold now applies under both.
+- **keyframes.js.** The landscape rail keeps its 42 px handle when it is brought down and
+  kept open (held, `rail-peek`, on both trees). The upright sheet goes in 545 ms and rises
+  on no frame.
+- **The laws.**
+  - Nothing changes instantly: the exits, the edge cells, the strip and the late hosts read
+    no cut the cure adds, apart from item 1 and note 1.
+  - No masking fallback: the floor is one rule in `SheetContent.vue`, with no second path.
+  - At the root: the hold is keyed to the input in `outside.ts`, and the lock lives in
+    `root-scroll-lock.ts`.
+  - No sideways scroll: G-4's room (padding with a matching negative margin, and
+    `overflow-x: hidden` on the detented region and body) is in the CSS and the
+    `sheet-reach` units. I did not read it in a browser this round.
+- **NOTE-atlas.md** and the build's round-7 gate section pass the register lint.
+
+### Notes (not blocking)
+
+1. **Limit 24, now read in Chromium.** The rail let go inside its strip, closed by its host:
+   - on the close's first frame it steps from 42 px to 19 px (a 23 px step, by mouse and by
+     finger, modal and not);
+   - it then slides to 0 over 52 to 55 frames;
+   - on the modal arm the dim fades from 0.29 to 0.
+   On 11.1.1 the 42 px strip stays to the last frame, then goes in one frame, and on the
+   modal arm the 0.28 dim goes with it. For Chromium, the limit can drop "Not read in a
+   browser". The 23 px step is the translate past the edge arriving at once. It is smaller
+   than 11.1.1's cut, but it is still a step.
+2. **A close that starts at `t` = 0 still cuts.** Read on Home Assistant's held sheet whose
+   act lands (`critic-q7.mjs lands`): the 0.28 dim goes in one frame, on both trees.
+   - The cure's close floor is `min(lowest, t)`, which is 0 there, so the scrim keeps the
+     law until the unmount.
+   - By the code, keyframes.js's rail closed from its 42 px handle cuts its strip the same
+     way. I did not read that case.
+   - This was already in 11.1.1, so it does not block. Limit 19 leaves the held sheet "out of
+     sight under its 0.28 dim" without saying how it leaves, and it should say. Under
+     `slide.patch` the box would stand where the finger let it go and slide out on the
+     answer. I did not read that.
+3. **The merge notes cite repin-leave's 14:02 patches** (`becc700e…` and `7bb2c062…`). The
+   current ones, from 18:48, are `5634d59c…` (`cure.patch`) and `f4a287ae…`
+   (`cure-release-11.1.2.patch`).
+   - The same six hunks fail.
+   - The table row "the same 6, and one of its own: its `detents/use.ts` hunk fails against
+     `c61bad04b`" no longer holds. The current release patch applies alone on `c61bad04b`
+     and on `980ecba68`.
+4. **The exit clock's first test passes on 11.1.1.** "calls done on the frame after the one
+   that reached the end" checks the order of the log, and that order is the same when
+   `done` shares the last frame. To catch the change it needs a mark at each frame's start.
+   The second test does catch it.
+5. **The reopen reset has no witness.** With the reset removed (mutant m4), all 20 tests in
+   `sheet-motion` pass. A sheet closed from below its lowest rung would then open again with
+   the close's floor (say 0.02), and its dim would reach the law at once: B3's cut, on the
+   second open. A unit test that opens, closes from below the rung and opens again would be
+   its witness.
+6. **keyframes.js's `.sheet-head-row` moves 4 px outward** with G-4's room. The record states
+   this cost. No outward note goes to keyframes.js.
+7. **One slow drag route.** In my one run, `det-tall`'s drag route took 129 frames to unmount
+   on the cure: 96 on 11.1.1, and 96 on the cure in the build's run. The engine is 11.1.1's,
+   so I read this as the release speed varying from run to run. It was one run.
+8. **`slide.patch`, for 11.2.0.** It applies over `cure.patch` on both bases.
+   - On the 30 and 50 ms answers, the box stands where the finger let it go for 3 to 7
+     frames by finger and 2 to 5 by mouse in Chromium, and 1 to 3 in WebKit. On 11.1.1 it is
+     0 to 2 (the build's hist). It waits for the host, and "intent first" says the motion
+     should already answer the finger.
+   - Limit 25 (a host that never answers) holds as stated.
+   - Note 2 is the case it would cure.
+
+### Not run
+
+- **My WebKit chain** was never run: `critic-q7.mjs` edge, strip and lands; `witness-r8.mjs`
+  halo and held; `exits.mjs`; settle; rtl; `modal.mjs`.
+  - The guard refused the next heavy step at 19:38:06 for low disk: 35 GB free against its
+    40 GB line, a flag that clears above 60 GB (`logs/q7/build-q7r-plain.log`).
+  - `run-q7.sh` stops on a refusal, so the WebKit chain behind it never started.
+  - At 19:43 the disk had 57 GB free, so I did not try again.
+  - For WebKit I read the build's own data (`data/k7/*webkit*`) where it covers a claim. It
+    does not cover the sampler (item 2).
+- **The ladder lane in a browser**, in either engine: refused for the same reason.
+- **One stop of my own.** Earlier in the run I queued a build while the unit suite was
+  running, and stopped it while it waited for its slot (rc 143, nothing built), so that this
+  seat never held two heavy runs. Its work moved into `run-q7.sh`.
+- **Other devices.** No iPhone, no Safari, no finger in WebKit, no iPad, Firefox or Android,
+  as in the record.
+
+### My trees
+
+Each tree was deleted once read, with a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`:
+
+| Tree | Size |
+|---|---|
+| `q7-comb` | 29M |
+| `q7-rl` | 9.3M |
+| `q7-r6` | 9.2M |
+| `q7-pbite` | 12M |
+| `q7-1112` | 12M |
+| `q7-dock` | 16M |
+| `q7-sl` | 9.4M |
+| `q7-rej` | 9.8M |
+| `q7-plain` | 15M |
+| `q7-cure` | 15M |
+| `q7-mut` | 12M |
+| `q7r-plain` | 12M |
+| `q7r-cure` | 12M |
+
+The harness files I added are in `harness/` and the logs are in `harness/logs/q7/`:
+
+- `combine-q7.sh`, `make-q7r.sh`, `build-q7.sh`, `batch-q7.sh`, `chain-q7.sh` and `run-q7.sh`;
+- `critic-q7.mjs` with `critic-q7/`;
+- `q7-refit.test.ts`;
+- `summarize-q7.py` and `summarize-q7c.py`.
+
+## Round 8: the iPhone gate where `cure.patch` changes it (the build, 2026-11-29)
+
+Written by the eighth round's build seat, not by a critic. ROOT.md's eighth round cures the
+seventh round's critic's two items. The dim of a modal sheet that rests at several heights
+no longer steps when its host changes those heights while it opens. The frost sampler is
+read following the side plate's slide past its edge in WebKit, which needs no code. The
+seventh round's gate (ROOT.md, "The cure's seventh round") stands, with one step read more
+closely:
+
+- **Step 14.** As the side sheet that rests at several heights grows in from past the edge
+  and narrows out past it, its frosted edge goes with it: no strip of frost stays at the
+  edge before the sheet shows or after it has gone. Playwright's WebKit reads that; Safari
+  on the phone is the reading that counts.
+
+No page on the candidate changes a sheet's heights while it opens, so the dim's cure has no
+gate step. Once Home Assistant runs 11.1.2 on the owner's phone, a check after the ship:
+open a tile whose sheet's body fills in after it opens, and watch the dim behind the sheet
+as it settles to its own height. The dim rises with the sheet and does not jump.
+
+The seventh round's critic's notes 1 to 8 are answered in ROOT.md's eighth round, "The
+critic's other notes".

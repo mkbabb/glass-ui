@@ -1459,3 +1459,165 @@ Every cell below ran on my trees in both engines, unless it says otherwise. The 
 - `trees/c8-rel` was removed after the stack check, and `trees/c8-base`, `c8-cure` and `c8-ship` (17 MB each) after the browser batches, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Their apply logs are in `readings/` (`c8-cure-apply.log`, `c8-ship-ps.log`, `c8-ship-cure.log`).
 
 **To rerun:** make the three trees as above, run `tools/round3/build-all.sh c8-base c8-cure c8-ship` under `guarded`, then `guarded --timeout 75 -- bash tools/critique7/batch.sh chromium` and `guarded --exclusive webkit --timeout 85 -- bash tools/critique7/batch.sh webkit`. For the stack, make `trees/c8-rel` from release/11.1.2's head and run `bash tools/critique7/stack.sh cure-11.1.2.patch`.
+
+# Second challenge, round 7
+
+Written 2026-11-29 by a critic seat (claude-opus-5-5). It judges round 7: `cure-11.1.2.patch` (sha256 `ed2e5cf3…`), its release variant `cure-release-11.1.2.patch` (`e1d25aca…`), `ROOT.md`'s section "Second challenge, round 7" and the pointers it put into the earlier sections, and the round-7 text of `SITES.md` and `STUDY.md`. It reads them against the round-6 critic (E1 and E2, which blocked; minors 1 to 6) and the orchestrator's ruling on item 6, as ROOT quotes it. The owner's laws apply throughout: nothing changes instantly, no masking fallback, cure at the root.
+
+**Read.**
+
+- The patch. v11.1.1 with round 6's patch and v11.1.1 with this one differ in seven files (`tools/critique8/readings/c9-r6-to-r7.diff`): `sortable-list/drag.ts` and `styles.css`, `deck/styles/turn.css`, `styles/scroll-choreography.css`, `styles/tokens/scroll-tokens.css`, `styles/view-transition.css` and `tests/styles/spring-authority.test.ts`. I read each in full around its change, with `sortable-list/ghost.ts` and `motion.ts`, `motion-registers.css` and the reduced-motion layer. The other 66 files are round 6's, which the round-6 critic read in full. The release variant adds and removes the same lines, file for file, as the patch.
+- `ROOT.md`'s round-7 section and its pointers in rounds 3, 5 and 6; `SITES.md` and `STUDY.md` in full; this file's round 6, round 3's B4, and the fold's head.
+- `tools/round7/`: `sweep.py`, `sites.py`, `fit.py`, `probe.mjs` with its two pages, `stack.sh`, `units.sh`, and the readings.
+- release/11.1.2 in `~/Programming/.glass-release-1112`, read only, its log first: still 697e7b750 (20:59), as ROOT names it.
+- Consumers, read only with `git show` and `git grep` at each `origin/master`, each ref checked against `git ls-remote` at 21:15 and again at 22:03: fourier-analysis 8fa4188, value.js b447e4304, keyframes.js 67654b86, daraksha b32d598, gaggle-site 648b2b05, Home Assistant's `hassos/master` 57467e924, and atlas's live line `.u-build/lv-atlas` (`u/lv-atlas`, no remote) at 0adfdff. Each matches ROOT's table.
+- The lanes' patches, hashed before and after my stack check (`readings/lane-hashes.txt`): repin-leave's `481f0d74…` and `2da5a406…`, phone-scroll's `6bc97806…`, overflow's `32e67d9e…`, colour-mix's `bbcb2460…`, the same as ROOT's last check.
+
+**My trees.**
+
+- `trees/c9-base` holds `git archive v11.1.1 -- . ':(exclude)docs'`.
+- `trees/c9-cure` is a copy with this patch: `git apply --check` clean with git held to the copy (`GIT_CEILING_DIRECTORIES`), and `patch -p1 -E --verbose` with no fuzz and no offset (`readings/c9-cure-apply.log`).
+- `trees/c9-rel` is `git archive` of the release head, and `trees/c9-ship` a copy of it with phone-scroll's `cure.patch` and then `cure-release-11.1.2.patch`, each checked the same way and applied with offsets only, no fuzz (`c9-ship-ps.log`, `c9-ship-cure.log`).
+- `trees/c9-r6`, v11.1.1 with round 6's patch, for the diff above; removed once it was read.
+- `node_modules` is a symlink to the main checkout, never installed into.
+- The three page trees were built with `tools/round3/build-all.sh c9-base c9-cure c9-ship` under `guarded` (`readings/build.txt`).
+- Every browser run went through `guarded`, one call per engine (`tools/critique8/batch.sh`), WebKit under `--exclusive webkit`. Each run used one browser and a context per cell, and closed both in `finally`. Chromium is Playwright's headless shell with `--use-angle=metal --enable-gpu-rasterization`; WebKit is Playwright's build, which is not Safari.
+- The load average was 15 to 61 through the runs. Free disk was 48 GB, and the kernel zone read about 20.5 thousand elements.
+
+## The verdict
+
+Holds after fixes. The code holds. The four lines play as ROOT says in both engines. The ghost's new removal is load-bearing: in one of three drops under Chromium's 4x throttle, the lift's legs ended 0.6 ms into the fade, where any `transitionend` would have taken the plate at full strength, and the plate left on its opacity's end with nothing showing. The clock fence bites on v11.1.1 and passes on the cure and the stack, and both variants of the patch apply as ROOT says. The dock's first frames under load read as round 6's.
+
+Two things block. Both are note text, and both come from one gap: the sweeps of the sites read glass's curves and clocks by their own names (`var(--spring-<row>)`, `--spring-<row>-duration`), never through glass's aliases of them, and two sites reach them only that way.
+
+1. **F1. daraksha's note says none of its lines plays a spring easing over another length.** Its pages, views, turns and dock group play glass's world spring, through `--route-world-spring`, over 382 ms and less, and at 11.1.2 each runs 1.26 times as fast.
+2. **F2. keyframes' note leaves out its scene swap's fades, delays and fold trades**, which read the dock clock through `--vt-duration`, so they double at 11.1.2. The fold's trade then runs well past the glide it was set across.
+
+Six minor items follow.
+
+## Blocking
+
+### F1. daraksha plays glass's world spring over its own clocks, and its note says it plays none
+
+**What it is.** daraksha's master (b32d598) sets its one motion language in `src/styles.css:50-52`:
+
+```css
+--page-clock: 382ms;
+--page-exit-clock: calc(var(--page-clock) * 0.6);
+--page-ease: var(--route-world-spring);
+```
+
+glass's `--route-world-spring` is `var(--spring-world)` (`styles/tokens/motion-registers.css:105`, on both trees). So every line on `--page-ease` plays the world spring over 382 ms, 229 ms or less. None of those is the world spring's own clock, 0.57 s on v11.1.1 and 0.72 s at 11.1.2, so by ROOT's own rule each runs 1.26 times as fast at the bump:
+
+- `src/App.vue:68-69`, the arriving page's fade and slide (382 ms, after 229 ms), and `:78-79`, the leaving page's (229 ms);
+- `src/App.vue:99`, the dock's own view-transition group (382 ms). Its comment says the page clock "keeps every step near a tenth";
+- `src/styles.css:236` and `:240`, the crossing's `dk-page-out` (229 ms) and `dk-page-in` (382 ms, after 229 ms);
+- `src/pages/ScripturePage.vue:1692` and `:1729`, and `src/scripture/PhraseTray.vue:272` (382 ms);
+- `src/scripture/reader.css:526`, the folio number's and the surah name's fade (191 ms);
+- in script: `src/shell/lateral.ts:29`, a view's arrival (382 ms); `src/scripture/turn.ts:191`, the words' waves, through `--turn-ease` (`reader.css:552`; 180 and 191 ms); and `src/pages/PortraitsPage.vue:188`, the portraits' glide (382 and 229 ms).
+
+Engine-free, with round 7's own fit (`tools/critique8/fit_daraksha.py`, which calls `tools/round7/fit.py`; `readings/fit-daraksha.md`):
+
+| length | v11.1.1: in 16.7 ms; 0.9 at | 11.1.2 as it stands: in 16.7 ms; 0.9 at; gap | own clock, 0.72 s: gap | `--ease-out` at the length: gap (mean) |
+| --- | --- | --- | --- | --- |
+| 382 ms | 0.12; 200 ms | 0.15; 158 ms; 0.126 | 0.214 | 0.135 (0.020) |
+| 229 ms | 0.20; 120 ms | 0.25; 95 ms; 0.126 | 0.462 | 0.135 (0.012) |
+| 191 ms | 0.24; 100 ms | 0.29; 79 ms; 0.126 | 0.538 | 0.135 (0.010) |
+| 180 ms | 0.25; 94 ms | 0.31; 75 ms; 0.126 | 0.562 | 0.135 (0.009) |
+
+None crosses the house's 0.4. The world row's factor is the smallest of the six, so here the line as it stands is about as close to its 11.1.1 path as the best bezier, and the own clock is the farthest of the three, since it would almost double each length. daraksha's own bezier for the world spring's shape (`cubic-bezier(0.22, 1, 0.36, 1)`, `reader.css:547`, the turn's fallback) is 0.246 off.
+
+**What the record says.** daraksha's note: "None of your lines plays a spring easing over another length." ROOT, under the E1 site table: "daraksha and gaggle play no spring curve over another length." STUDY's item 4 lists the sites' lines of this kind without daraksha. The round-6 critic said the same, which is where this began. `tools/round7/sites.py` greps `var(--spring-<row>)` and `--transition-liquid-spatial` only. My sweep (`tools/critique8/sites.py`) follows glass's curve aliases and the site's own aliases of them through any number of hops (`readings/sites-*.txt`). At every other site it finds no line of this kind that its note leaves out.
+
+**First judgment.** The ruling's own subject is "in every site note, … name each of the site's own lines". This note tells daraksha the opposite of what the bump does, for every page crossing, every view's arrival, the scripture's turn and the dock's own group. daraksha tuned the clock for its steps ("near a tenth"), and at 11.1.2 they are 0.15 at the page clock and up to 0.31 in the turn's waves. D1 and E2 blocked on a note that told a site the wrong thing. This blocks.
+
+**Second judgment.** Is it outside the ruling, since the round-6 critic did not list daraksha? The ruling asks the notes for the critic's lines, but this note goes further and says daraksha has none. That claim is round 7's own, and it is false. Since nothing crosses 0.4 and leaving the lines is as close as a bezier, is the harm small? The notes name lines of the same size elsewhere: value.js's overture card at 1.11 (0.056 off as it stands) and atlas's focus rim at 1.65. A site cannot weigh a choice it is not told of. The block holds.
+
+**The fix.** In daraksha's note, replace that sentence with the lines above, the factor 1.26, and the two cures with their costs: the world spring's own clock, which nearly doubles each length; or a bezier at the line's length, `--ease-out` within 0.135. Then say that, as the lines stand, each is 0.126 off its 11.1.1 path, its steps grow by a quarter, and leaving them is daraksha's call. Add daraksha to ROOT's E1 site table and STUDY's item 4, and to STUDY's daraksha entry. Make the sites sweep follow glass's aliases (`--route-*-spring`, `--enter-*-spring`, `--reveal-spring`, `--vt-ease`, `--ease-scroll-spring`, `--dock-resize-spring`, `--field-control-ease`, `--dock-press-spring`) and each site's own.
+
+### F2. keyframes' scene swap reads the dock clock through `--vt-duration`, and its note names none of those lines
+
+**What it is.** keyframes sets the view-transition pair for its scene swap to glass's lateral route row (`demo/app/App.vue:537-538`, inside `:root:active-view-transition-type(kf-page)`): `--vt-duration: var(--route-lateral-clock)`, which is `var(--spring-dock-duration)`, 0.21 s on v11.1.1 and 0.43 s at 11.1.2, and `--vt-ease: var(--route-lateral-spring)`. The glides on that pair (`demo/styles/dock-swap.css:204`, `:226`, `:239`, `:246`, `:253`) are the dock spring on its own clock and need nothing, as the note says of the pills. Beside them, these lines put a bezier, a linear trade or a delay on the same clock:
+
+| line | what | v11.1.1 | 11.1.2 |
+| --- | --- | --- | --- |
+| `dock-swap.css:96`; `:102-103` | a seat with no partner leaves over 0.4 of the clock; one arrives after 0.4, over 0.6 | 84 ms; 126 ms after 84 | 172 ms; 258 ms after 172 |
+| `:108`; `:112` | the traded seat leaves over 0.4 on `--ease-out`; its successor arrives over 0.75 after 0.25 | 84 ms; 158 ms after 53 | 172 ms; 323 ms after 108 |
+| `:135`, `:140`, `:245`, `:252` | a fold's trade: linear over the clock, the old image out from 25 % to 65 % of it, the live dock in from 30 % to 70 % | out 53 to 137 ms, in 63 to 147 ms | out 108 to 280 ms, in 129 to 301 ms |
+| `demo/styles/page-swap.css:65`; `:69` | the page parts leave over 0.45 on `--ease-out`; they arrive over 0.7 after 0.3 | 95 ms; 147 ms after 63 | 194 ms; 301 ms after 129 |
+
+The dock spring reaches 0.9 of its glide 159 ms in on both trees (`readings/curves-dock.md`). On v11.1.1 the fold's trade sits across the glide's middle, as its comment (`dock-swap.css:127-132`) says it must: "the open dock's words go before the capsule is a circle". At 11.1.2 the trade has hardly begun when the glide is at its middle (76 ms), and the open dock's words are at about half strength at 194 ms, when the capsule is a circle. The comment says this is the frame it was set to avoid ("Held to the end, the circle was its middle seat cut to "@mba" for the glide's last frames").
+
+**What the record says.** keyframes' note, "At the bump, change", names `ChannelOptions.vue`'s drill and the lane drop, and its seventh-round block says the pills "ride your own pair (…), which needs nothing". STUDY's keyframes entry names only the drill. These are round 3's class (a bezier, a linear fade or a delay on a spring's clock), which glass took to fixed lengths on its own route grammar: the cut's fade and the world's on `--route-route-fade-clock` and `--route-world-fade-clock`, the lateral card's handover on `--route-inhale-clock`. The lines stand at both of keyframes' refs (9ede803f and 67654b86), so every round since the third missed them, the same way as F1. My clock sweep (`tools/critique8/clocks.py`: glass's custom properties that resolve to a spring row's clock, and each site's aliases of them) finds no other reader at any site, apart from two settings of daraksha's (minor 6).
+
+**First judgment.** Round 3's B4 blocked on eleven lines left out of atlas's note under the same ruling. These are ten lines on keyframes' two docks, the docks this study is about, and at 11.1.2 one of them brings back the frame its comment was written against. This blocks.
+
+**Second judgment.** Is keyframes' scene swap its own business? The lines are keyframes' to change. glass's note is how keyframes learns that the clock under them doubles, and the note says what keyframes must change. The block holds.
+
+**The fix.** Name the lines in keyframes' note with their lengths, and the cure glass took: a clock of keyframes' own at the dock clock's 11.1.1 length, set beside the pair, for example `--kf-swap-clock: calc(0.21s * var(--motion-tempo))` at `App.vue:537`, read in place of `--vt-duration` on these lines, while the glides keep `--vt-duration`. Add them to ROOT's site lines and STUDY's keyframes entry.
+
+## Minor
+
+1. **keyframes' pills.** The note names five `gl-list-item` lines. Two more carry the class: `demo/components/instrument/transport/TransportDock.vue:454`, the transport dock's traded seat, and the die, `demo/scenes/cube/CubeTarget.css:62`. Both are named only in the scene swap and ride keyframes' pair there, so the note's sentence holds for them.
+2. **The cascade's columns.** `.scroll-cascade--columns` adds `--scroll-cascade-column-stagger` (6 %) a column to the range end (`scroll-choreography.css:149-155`), and the stagger did not grow. Column c's build plays the world spring 1.263 × (45 + 6c) / (57 + 6c) times its 11.1.1 speed: 1.00 for the first column, 1.06 for the fourth and 1.09 for the sixth. No glass page and no site takes the variant (only `demo/capture/capture.css:58` names it). The stagger could grow by the factor (7.6 %), or the comment could say it stays. The comment above it still quotes `calc(45% + 60ms * 0)` (`:143`).
+3. **A short line.** The reflowed comment in `scroll-tokens.css:44-46` leaves "column-stagger delay is" on a line of its own.
+4. **The landing order is not stackable yet.** Over the release head, repin-leave's release variant fails after phone-scroll's `cure.patch` (`dialog/DialogContent.vue`, hunk 1), so the order the brief names (phone-scroll, repin-leave, then this) has not been built with all three. This patch's variant applies after each of the two alone. It shares two files with repin-leave's patches (`popover/PopoverContent.vue`, `styles/glass/reveal.css`) and none with phone-scroll's. When repin-leave cuts its patch again over phone-scroll's, this variant wants the check again. ROOT's "a later move of the head" covers a moved head, not this.
+5. **daraksha's route cut.** `src/styles/phi.css:31` sets `--route-route-clock: 382ms`, which on v11.1.1 is the route cut's fade. At 11.1.2 the cut reads `--route-route-fade-clock` (`view-transition.css:98`), so the setting reaches nothing. daraksha crosses pages with `lateral` (`src/shell/pageTransition.ts:83`), which has no root fade, so nothing it shows changes. The note could tell daraksha the line can go. `Gloss.vue:185-186` sets the reveal register to `--ease-out` over 220 ms of its own and needs nothing.
+6. **Untracked.** `tools/round7/` and this critic's `tools/critique8/` are untracked, and `tools/root/slim/build.sh` and `main.ts` carry three uncommitted lines. The checkpoint commit should take them, as round 6's minor 4 asked.
+
+## What checks out
+
+The readings are in `tools/critique8/readings/`.
+
+- **The ghost** (round 7's `ghost` cell on my three trees; nine drops a tree):
+
+  | engine | tree | in one frame | within 16.7 ms | 0.9 at | seen to end | leaves, after the fade begins | showing then |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Chromium | v11.1.1 | 0.11 | 0.21 to 0.22 | 99 to 100 ms | before it leaves | 124 to 125 ms | 0.026 to 0.028 |
+  | Chromium | this patch | 0.11 to 0.12 | 0.21 to 0.22 | 99 to 101 ms | 132 to 133 ms | 283 to 284 ms | 0 |
+  | Chromium | the stack | 0.11 to 0.12 | 0.21 to 0.22 | 100 ms | 132 to 134 ms | 283 to 284 ms | 0 |
+  | WebKit | v11.1.1 | 0.21 to 0.23 | 0.20 to 0.22 | 98 to 101 ms | before it leaves | 132 to 134 ms | 0.020 to 0.028 |
+  | WebKit | this patch | 0.21 to 0.24 | 0.19 to 0.22 | 98 to 100 ms | 132 to 147 ms | 281 to 285 ms | 0 |
+  | WebKit | the stack | 0.21 to 0.24 | 0.20 to 0.22 | 98 to 102 ms | 132 to 149 ms | 281 to 286 ms | 0 |
+
+  The flights took 308 to 318 ms in Chromium and 315 to 335 in WebKit, on every tree.
+
+  The landing fade plays the press spring on its own clock: the same path as v11.1.1's for 0.12 s, then the spring's last 2 % under 0 opacity, so it is seen to end at 132 to 134 ms in Chromium and leaves on its opacity's end with nothing showing. v11.1.1 left at 124 to 126 ms with 0.026 to 0.028 still showing, a small step to gone that the cure takes away.
+- **The ghost's removal** (`tools/critique8/probe.mjs`):
+  - `ghostcpu`, under Chromium's 4x throttle: in one of three drops, the radius, shadow, backdrop and the row's scale ended 0.6 ms after the fade began. Round 6's listener, the first `transitionend` of any kind, would have taken the plate there at full strength. This patch waited for its opacity, 292 to 293 ms after the fade began, with 0 showing (v11.1.1: 133 ms, 0.026 to 0.028 showing).
+  - `ghostzero`, a drop with no flight (the row taken down 40 px and brought back): the lift's legs, the row's scale and the fade all end together, at 292 ms in Chromium and 297 to 301 in WebKit, and the plate leaves on the opacity's end with 0 showing. v11.1.1 retired it on another leg's end, the row's scale (a child's `transitionend`) at 133 to 134 ms in Chromium and the backdrop's at 150 to 152 in WebKit, with 0.025 to 0.046 showing.
+  - `ghostlong`, an 80 ms task in the fade's second frame: the fade steps 0.78 across the 75 ms frame in Chromium and 0.62 to 0.67 across the 80 ms frame in WebKit, on both trees alike, as read on the main thread. The fade's path is v11.1.1's for its first 0.12 s, so this step is v11.1.1's too.
+  - Under reduced motion glass's layer runs every transition on a zero clock, so no `transitionend` comes and the 400 ms fence retires a plate already at 0, as on v11.1.1.
+- **The other three lines**, Chromium (and WebKit), reproduce ROOT's table: the `.gl-list-item` default reaches 0.9 at 192 ms in Chromium and 198 to 202 in WebKit (v11.1.1: 208 to 209 and 215 to 218), at most 0.14 within 16.7 ms on any tree; the flat push reaches 0.9 at 300 ms and 302 to 315 ms and ends at 702 to 714 ms (v11.1.1: 0.9 at 241 to 258 and 235 to 237, the end at 450 to 467), at most 0.08 within 16.7 ms (v11.1.1: 0.10); the cascade's child is half built at 0.0789 of its entry and at 0.9 at 0.2306, on the cure and the stack in both engines, against 0.0791 and 0.2307. Under Chromium's 4x throttle the default and the push read as without it (`vtcpu`, `turncpu`).
+- **The dock's first frames under load**, Chromium (round 2's, the round-3 critic's and the round-4 critic's cells, on v11.1.1 and this patch; v11.1.1 in brackets): the 4x throttle 0.13 to 0.25 (0.31 to 0.88); an 80 ms task in the arming task 0.29 to 0.35 (0.88 to 1); in the first frame 0.29 to 0.34 (0.88 to 1); in the second 0.33 to 0.42 (0.73 to 1), the four steps over 0.4 (0.402 to 0.421) each read in frame 4 after a 75 to 83 ms frame; in the fourth 0.48 to 0.49 (0.44 to 0.50); `quarter` 0.29 at every placement (0.17 to 0.88). In WebKit, as the machine was: 0.24 to 0.29 (0.25 to 0.38); the arming task 0.29 (0.23 to 0.35); the first frame 0.29 to 0.31 (0.88 to 1); the second 0.41 to 0.45 (0.61 to 1), each step over 0.4 read in frame 4 after the 80 ms frame; the fourth 0.48 to 0.50 (0.46 to 0.57); `quarter` 0.29 to 0.36 (0.22 to 0.88). Each sits within the notes' ranges.
+- **The clock fence.** The cure's `spring-authority.test.ts`, copied into `c9-base`, fails one case and names one line, the ghost's (`readings/units-fence-on-base.txt`). It passes 15 of 15 on `c9-cure` and `c9-ship`.
+- **Units and types** (`readings/units.txt`, one guarded light run a file): `spring-authority` (15), the sortable list's battery (30), `useViewTransition` (13), `route-motion` (22), `glass-subtlety` (36) and the frame-cap file (12) pass on `c9-cure` and `c9-ship`. `vue-tsc --noEmit -p tsconfig.src.json` is clean on `c9-ship`.
+- **Glass's own lines.** My sweep of `src/` and `demo/` (`tools/critique8/aliases.py`, through aliases of any depth) finds the lines round 7's sweep finds, and every curve read without a length of its own in its segment sits beside its own clock in its rule. The release head and phone-scroll's patch add no such line: round 7's sweep reads the same on `c9-cure` and `c9-ship` (`readings/sweep-*.txt`). Script readers need nothing: HandMark's re-ink reads the press settle with the press curve, and `useElementMorph` samples keyframes.js's own spring over its own span.
+- **The four choices.** The ghost on its own clock (0.019 off) and the `.gl-list-item` default on `--ease-apple` (0.033 off, no overshoot, `cubic-bezier(0.25, 0.1, 0.25, 1)`) each keep their look. The flat push and the cascade on their own clocks are within 0.13 and 0.005. For the push, ROOT states its cost: 0.9 at 300 ms where v11.1.1 reached it at 233 to 258, the end at 708 ms where it was 450. The bezier's mean gap is the smaller there, and either cure is the ruling's to allow.
+- **The stack** (`tools/critique8/stack.sh`, round 7's check on my trees, `readings/stack.txt`) reads as ROOT says. On v11.1.1 the patch applies alone and before and after each lane's patch, in each chain, 0 fuzz and 0 failures. Over the head, the release variant applies alone, before and after phone-scroll's `cure.patch`, and before and after repin-leave's release variant. The failures are the lanes' own. The negative control fails `git apply --check` and applies with fuzz 1.
+- **The minors.**
+  - D2's quote (minor 1) and the rule over 0.4 (minor 2) are restated as asked. The reduced Sheet (minor 3) is in each note. The checkpoint commit faa4a8313 of 19:50 took round 6's tools (minor 4). Both sets of repin-leave hashes are named (minor 5), and atlas's span is in its note, its lines read at 0adfdff (minor 6).
+  - E2's lines all read at b32d598 as the note now gives them: `Folio.vue:535`, `:543`, `:544`, `:683`, `:700` and `:837-838`, `PortraitsPage.vue:993-994`, `ControlsSeat.vue:181` and `:273`, `SiteDock.vue:584`, `:599-611` and `:624-636`, `PagesMark.vue:46`, `HerGround.vue:27` and `correspond.ts:177`.
+  - fourier's two icon swaps are `out-in` transitions (`EquationResult.vue:91`, `ConvergenceTimeline.vue:89`), as its note says. value.js's overture and picker lines read as its note gives them.
+- **Record hygiene.** The register lint finds nothing in ROOT's round-7 section, `SITES.md`, `STUDY.md`, the patch's added lines or this section, and the notes carry no internal ids.
+
+## Not run
+
+- **Real Safari, headed browsers, and a device at 30 Hz or in Low Power Mode.** None is allowed here.
+- **A CPU throttle in WebKit.** Playwright's WebKit has none.
+- **The consumers' own pages.** F1's and F2's lines were read from source, and their figures fitted engine-free from each tree's tokens.
+- **The exits, the squeeze, the steady rates and the folded-seat cells.** This round changes none of that code. Round 6's critic read them on round 6's patch, and the patch differs from it only in the seven files above.
+- **The whole unit suite.**
+- **The stack in the landing order with all three lanes** (minor 4).
+
+## Files
+
+- `tools/critique8/batch.sh <engine>`: one guarded call per engine on `trees/c9-base`, `c9-cure` and `c9-ship`: round 7's probe, this critic's, and the earlier rounds' dock cells under load (round 2's `cpu` and `long`, the round-3 critic's `stale` and `mid`, the round-4 critic's `quarter`).
+- `tools/critique8/probe.mjs`: `ghostcpu`, `ghostlong`, `ghostzero`, `turncpu` and `vtcpu`. One browser per run, a context per tree and cell, closed in `finally`; the throttle cells run in Chromium only.
+- `tools/critique8/sites.py <repo> <ref>`: every line at a site's ref that names a glass spring curve, through glass's aliases and the site's own. `tools/critique8/clocks.py <glass-tree> <repo> <ref>`: every reader of glass's aliases of a spring clock at a site's ref. `tools/critique8/aliases.py <tree>`: glass's own lines, through aliases of any depth.
+- `tools/critique8/fit_daraksha.py <base> <cure>` and `curves.py <base> <cure> <row> <ms>...`: the engine-free fits above.
+- `tools/critique8/stack.sh`: round 7's stack check on `trees/c9-base` and `trees/c9-rel`. `tools/critique8/tables.py <engine>`: the dock tables from a run (the round-6 critic's, on my trees).
+- `tools/critique8/readings/`: each engine's runs and logs, `sites-*.txt`, `clocks-*.txt`, `aliases-*.txt`, `sweep-*.txt`, `fit-daraksha.md`, `curves-*.md`, `stack.txt`, `lane-hashes.txt`, `units.txt`, `units-fence-on-base.txt`, `typecheck-ship.txt`, `build.txt`, the apply logs and `c9-r6-to-r7.diff`.
+- `trees/c9-r6` was removed once its diff was taken, and logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `trees/c9-base`, `c9-cure`, `c9-ship` and `c9-rel` (17 to 18 MB each) are still on disk: this session's permission check refused their removal, so they are left for the owner or a later seat to delete. Each holds only a `node_modules` link into the main checkout. Round 7's `trees/r7-*` are there too, as ROOT says.
+
+**To rerun:** make the trees as above, run `tools/round3/build-all.sh c9-base c9-cure c9-ship` under `guarded`, then `guarded --timeout 60 -- bash tools/critique8/batch.sh chromium` and `guarded --exclusive webkit --timeout 85 -- bash tools/critique8/batch.sh webkit`. For the stack, `RELTREE=$PWD/trees/c9-rel CUREREL=$PWD/cure-release-11.1.2.patch bash tools/critique8/stack.sh cure-11.1.2.patch`.

@@ -1,0 +1,98 @@
+== on v11.1.1 (trees/r7-base)
+cure alone
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+cure then colour-mix
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  colour-mix: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+colour-mix then cure
+  colour-mix: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+cure then phone-scroll
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  phone-scroll: git apply --check clean; patch -p1: #2 succeeded at 150 (offset -1 lines).;#3 succeeded at 202 (offset 12 lines).;#1 succeeded at 70 (offset 12 lines).;#2 succeeded at 84 (offset 6 lines).; [whole output: 0 fuzz, 0 failed]
+phone-scroll then cure
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 79 (offset 2 lines).; [whole output: 0 fuzz, 0 failed]
+cure then overflow
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 89 (offset 12 lines).;#1 succeeded at 370 (offset 2 lines).;#2 succeeded at 435 (offset 13 lines).;#3 succeeded at 437 (offset 2 lines).;#4 succeeded at 509 (offset 13 lines).; [whole output: 0 fuzz, 0 failed]
+overflow then cure
+  overflow: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;#4 succeeded at 617 (offset 3 lines).;#5 succeeded at 638 (offset 10 lines).; [whole output: 0 fuzz, 0 failed]
+cure then repin-leave
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check clean; patch -p1: #3 succeeded at 194 (offset 11 lines).;#1 succeeded at 213 (offset 6 lines).; [whole output: 0 fuzz, 0 failed]
+repin-leave then cure
+  repin-leave: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 98 (offset 7 lines).;#2 succeeded at 173 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+colour-mix, phone-scroll, overflow, repin-leave, then cure
+  colour-mix: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 117 (offset 2 lines).;#3 succeeded at 143 (offset 4 lines).;#4 succeeded at 586 (offset 29 lines).; [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:18;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 18.;#2 succeeded at 178 (offset 8 lines).;#3 succeeded at 243 (offset 8 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 10 failed]
+  (stopped)
+colour-mix, phone-scroll, overflow, then cure
+  colour-mix: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 117 (offset 2 lines).;#3 succeeded at 143 (offset 4 lines).;#4 succeeded at 586 (offset 29 lines).; [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;#4 succeeded at 617 (offset 3 lines).;#5 succeeded at 638 (offset 10 lines).; [whole output: 0 fuzz, 0 failed]
+colour-mix, overflow, repin-leave, then cure
+  colour-mix: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  overflow: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check clean; patch -p1: #2 succeeded at 388 (offset 22 lines).; [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 253 (offset 4 lines).;#2 succeeded at 160 (offset -3 lines).;#3 succeeded at 637 (offset -3 lines).;#4 succeeded at 748 (offset -3 lines).;#2 succeeded at 409 (offset 3 lines).;#3 succeeded at 607 (offset 10 lines).;#4 succeeded at 617 (offset 3 lines).;#5 succeeded at 638 (offset 10 lines).; [whole output: 0 fuzz, 0 failed]
+phone-scroll, repin-leave, then cure (the landing order)
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:18;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 18.;#2 succeeded at 178 (offset 8 lines).;#3 succeeded at 243 (offset 8 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 10 failed]
+  (stopped)
+lanes alone: phone-scroll then overflow
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  overflow: git apply --check clean; patch -p1: #1 succeeded at 95 (offset 4 lines).;#2 succeeded at 117 (offset 2 lines).;#3 succeeded at 143 (offset 4 lines).;#4 succeeded at 586 (offset 29 lines).; [whole output: 0 fuzz, 0 failed]
+lanes alone: phone-scroll then repin-leave
+  phone-scroll: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:18;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 18.;#2 succeeded at 178 (offset 8 lines).;#3 succeeded at 243 (offset 8 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 10 failed]
+  (stopped)
+lanes alone: overflow then repin-leave
+  overflow: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check clean; patch -p1: #2 succeeded at 388 (offset 22 lines).; [whole output: 0 fuzz, 0 failed]
+== over release/11.1.2's head (r7-rel2)
+cure alone
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+phone-scroll then cure
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).;#6 succeeded at 312 (offset 6 lines).;#7 succeeded at 418 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 93 (offset 2 lines).;#2 succeeded at 174 (offset 8 lines).;#2 succeeded at 79 (offset 2 lines).; [whole output: 0 fuzz, 0 failed]
+repin-leave then cure
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/sheet/SheetContent.vue:199;error: src/components/sheet/SheetContent.vue: patch does not apply;); patch -p1: #1 succeeded at 19 (offset 1 line).;#2 succeeded at 179 (offset 9 lines).;#3 succeeded at 242 (offset 7 lines).;#4 succeeded at 148 (offset 19 lines).;#5 succeeded at 182 (offset 1 line).;#2 succeeded at 162 (offset 1 line).;#3 succeeded at 170 (offset 1 line).;#4 failed at 202.; [whole output: 0 fuzz, 5 failed]
+  (stopped)
+cure then phone-scroll
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#2 succeeded at 150 (offset -1 lines).;#3 succeeded at 202 (offset 12 lines).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).; [whole output: 0 fuzz, 0 failed]
+cure then repin-leave
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/sheet/SheetContent.vue:199;error: src/components/sheet/SheetContent.vue: patch does not apply;); patch -p1: #1 succeeded at 19 (offset 1 line).;#2 succeeded at 179 (offset 9 lines).;#3 succeeded at 242 (offset 7 lines).;#3 succeeded at 194 (offset 11 lines).;#4 succeeded at 148 (offset 19 lines).;#5 succeeded at 182 (offset 1 line).;#2 succeeded at 162 (offset 1 line).;#3 succeeded at 170 (offset 1 line).; [whole output: 0 fuzz, 5 failed]
+  (stopped)
+phone-scroll, repin-leave, then cure (the landing order)
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).;#6 succeeded at 312 (offset 6 lines).;#7 succeeded at 418 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:18;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 18.;#2 succeeded at 188 (offset 18 lines).;#3 succeeded at 241 (offset 6 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 13 failed]
+  (stopped)
+lanes alone: phone-scroll then repin-leave
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).;#6 succeeded at 312 (offset 6 lines).;#7 succeeded at 418 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+  repin-leave: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:18;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 18.;#2 succeeded at 188 (offset 18 lines).;#3 succeeded at 241 (offset 6 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 13 failed]
+  (stopped)
+repin-leave's release variant then cure
+  repin-leave-rel: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  cure: git apply --check clean; patch -p1: #1 succeeded at 98 (offset 7 lines).;#2 succeeded at 173 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+cure then repin-leave's release variant
+  cure: git apply --check clean; patch -p1 clean [whole output: 0 fuzz, 0 failed]
+  repin-leave-rel: git apply --check clean; patch -p1: #3 succeeded at 194 (offset 11 lines).;#1 succeeded at 213 (offset 6 lines).; [whole output: 0 fuzz, 0 failed]
+phone-scroll, repin-leave's release variant, then cure
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).;#6 succeeded at 312 (offset 6 lines).;#7 succeeded at 418 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+  repin-leave-rel: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:19;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 19.;#2 succeeded at 188 (offset 8 lines).;#3 succeeded at 259 (offset 8 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 10 failed]
+  (stopped)
+lanes alone: phone-scroll then repin-leave's release variant
+  phone-scroll: git apply --check clean; patch -p1: #1 succeeded at 21 (offset 1 line).;#2 succeeded at 83 (offset 1 line).;#3 succeeded at 160 (offset 19 lines).;#3 succeeded at 138 (offset 1 line).;#4 succeeded at 177 (offset 1 line).;#5 succeeded at 260 (offset 1 line).;#6 succeeded at 312 (offset 6 lines).;#7 succeeded at 418 (offset 7 lines).; [whole output: 0 fuzz, 0 failed]
+  repin-leave-rel: git apply --check FAILS (error: patch failed: src/components/dialog/DialogContent.vue:19;error: src/components/dialog/DialogContent.vue: patch does not apply;); patch -p1: #1 failed at 19.;#2 succeeded at 188 (offset 8 lines).;#3 succeeded at 259 (offset 8 lines).;1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej';#2 succeeded at 106 (offset 6 lines).;#3 succeeded at 129 (offset 1 line).;#1 failed at 28.;#2 succeeded at 116 (offset 2 lines).; [whole output: 0 fuzz, 10 failed]
+  (stopped)
+== negative control: the cure with one run.css context line changed, on v11.1.1
+negative control
+  neg: git apply --check FAILS (error: patch failed: src/components/dock/styles/run.css:193;error: src/components/dock/styles/run.css: patch does not apply;); patch -p1: #1 succeeded at 193 with fuzz 1.; [whole output: 1 fuzz, 0 failed]

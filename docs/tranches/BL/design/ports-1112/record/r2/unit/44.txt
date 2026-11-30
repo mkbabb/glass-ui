@@ -1,0 +1,9 @@
+row 44 (44-select-chevron-own-trigger.patch)
+ red (base + the row's tests):
+  tests/components/select/chevron-trigger-state.test.ts: exit 1; Tests 1 failed | 1 passed (2)
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+      AssertionError: expected '<template>\n    <!-- The trigger comp…' not to match /in-data-\[state=open\]/
+ alone (base + 44):
+  tests/components/select/chevron-trigger-state.test.ts: exit 0; Tests 2 passed (2)
+ chain:
+  tests/components/select/chevron-trigger-state.test.ts: exit 0; Tests 2 passed (2)

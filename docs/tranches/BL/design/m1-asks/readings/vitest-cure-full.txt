@@ -1,0 +1,11 @@
+The full unit suite on the cure tree, M-13 as cut at dd457e82 and M-14 at f66d7cc7, run 19:22 under
+guarded --timeout 30, npx vitest run --maxWorkers=2. Its log, vitest-cure-full.log, was overwritten
+at 19:46 by a rerun on the final cut (4c922473, comments and the README only), which the guard
+refused for low disk (vitest-cure-final-refused.log) and which was not retried. The run's summary,
+copied from its console output:
+
+ Test Files  12 failed | 270 passed | 4 skipped (286)
+      Tests  39 failed | 2483 passed | 5 expected fail | 14 skipped (2541)
+
+Its 39 failing tests matched by name the head's 39 (vitest-base-full.log): diff of the sorted
+" FAIL " lines printed no difference.

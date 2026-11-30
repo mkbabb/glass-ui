@@ -1,0 +1,27 @@
+aliases: 
+CHANGELOG.md:982: [present] re-point to `--spring-present` / `--spring-dock`. `StoryCard` padding reads the glass space series.
+MIGRATION.md:531: [press own] | `--ease-engrave`, `--ease-overshoot`, `--ease-morph` | deleted; use glass's `--ease-out-expo` and the glass spring rows (`--spring-press` on `--spring-press-duration`) | read the glass token |
+src/charts/frame/VizPlate.css:53: [present] `--spring-present` (the scheme-spring table's position-movement register — a ~3% overshoot that
+src/charts/frame/VizPlate.css:65: [present] left var(--duration-normal, 0.3s) var(--spring-present),
+src/charts/frame/VizPlate.css:66: [present] top var(--duration-normal, 0.3s) var(--spring-present);
+src/charts/scene/ScrollTimeline.vue:308: [press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/charts/scene/ScrollTimeline.vue:350: [press own] scale var(--spring-press-duration) var(--spring-press),
+src/design/recipes/affordance.css:59: [press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/design/tokens/motion.css:17: [panel] `.glass-reveal[data-reveal]` register (the panel row reads `--enter-overlay-spring`, the
+src/design/tokens/motion.css:18: [panel] `--spring-panel` arrival), so the popover bloom is the library's and atlas re-points nothing. */
+src/design/tokens/motion.css:46: [press own] (`--spring-press` on `--spring-press-duration`, the release on `--spring-press-exit-duration`), and
+src/design/tokens/motion.css:92: [present] lands these alias FALLBACK-FIRST off the SHIPPED glass-ui register (`--spring-present`, the rung
+src/design/tokens/motion.css:98: [present] --spring-present
+src/editorial/AnimatedRule.vue:185: [panel own] transition: transform var(--spring-panel-duration) var(--spring-panel);
+src/interaction/HoverCard.vue:942: [dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/motion/lean-catalog.ts:131: [press] const OVERSHOOT = "--spring-press";
+src/platform/chrome/dock/Dock.css:357: [dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/platform/chrome/dock/MembraneTitleLozenge.vue:85: [dock own] clip-path var(--spring-dock-duration) var(--spring-dock),
+src/platform/chrome/dock/components/DockNavItem.vue:98: [press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/dock/components/DockNavItem.vue:134: [dock] /* The rung rise rides the library spring register (`--spring-dock` + its duration). No
+src/platform/chrome/dock/components/DockNavItem.vue:138: [dock] var(--spring-dock) both;
+src/platform/chrome/masthead/BrandMark.vue:149: [press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/shell/SiteShell.vue:201: [dock own] animation: site-arrive var(--spring-dock-duration) var(--spring-dock) both;
+tests/unit/dp5-motion-root.spec.ts:43: [press] expect(css).toMatch(/\[data-afd="click"\]:active \{[^}]*var\(--spring-press\)/);
+tests/unit/spring-clock.spec.ts:16: [dock] expect(shell).not.toMatch(/var\(--spring-dock,\s*ease\)/);
+tests/unit/spring-clock.spec.ts:17: [dock own] expect(shell).toMatch(/var\(--spring-dock-duration\) var\(--spring-dock\)/);

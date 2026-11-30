@@ -1,0 +1,342 @@
+[guarded] waiting for headroom (load 40 > 36)
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-asks/trees/critic-r2-base
+
+ ❯ tests/components/custom/handmark/g-hm-layer.test.ts (29 tests | 4 failed) 349ms
+     × the band is one law on two papers — light-dark() over one hue, the focal ink's unless given 4ms
+     × a scroll, on the document or on a pane, moves nothing and reads no layout 168ms
+     × a hover, a press and a focus leave the drawn mark as it is 68ms
+     × with no colour the ink is a host's --hm-ink, else --primary; a colour wins 4ms
+(node:64764) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts (27 tests | 15 failed) 373ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 13ms
+     × a touch enter and move start nothing 50ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 16ms
+     × a touch enter and move start nothing 10ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 7ms
+     × a move into the dock as the page's first pointer event opens it once it reports movement 10ms
+     × a touch enter and move start nothing 13ms
+     × the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves 23ms
+     × the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves 9ms
+     × a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves 5ms
+     × a context menu opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × a select's list opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the window loses focus: a dock that then comes under the pointer stays shut until it moves 7ms
+     × the page is hidden: a dock that then comes under the pointer stays shut until it moves 6ms
+     × an enter that only sends the compatibility event arms the intent; a move inside opens it 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are π-BAND > the band is one law on two papers — light-dark() over one hue, the focal ink's unless given
+AssertionError: expected '<style scoped>\n@layer components {\n…' to match /--hm-band:\s*light-dark\(\s*oklch\(f…/s
+
+- Expected:
+/--hm-band:\s*light-dark\(\s*oklch\(from var\(--hm-ink,\s*var\(--primary\)\) 0\.86\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*,\s*oklch\(from var\(--hm-ink,\s*var\(--primary\)\) 0\.44\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*\)/s
+
++ Received:
+"<style scoped>
+@layer components {
+    .hm {
+        position: relative;
+        display: inline;
+        isolation: isolate;
+        padding-inline: var(--hm-reserve, 0px);
+         
+        --hm-band: light-dark(
+            oklch(from var(--primary) 0.86 0.16 var(--hm-h, h)),
+            oklch(from var(--primary) 0.44 0.16 var(--hm-h, h))
+        );
+    }
+    .hm del {
+        text-decoration: none;
+    }
+    .hm mark {
+        background: none;
+        color: inherit;
+    }
+     
+    .hm-reveal {
+        position: absolute;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    .hm-mark {
+        position: absolute;
+        overflow: visible;
+        pointer-events: none;
+    }
+    .hm[data-shape=\"highlight\"] .hm-reveal {
+        z-index: -1;
+    }
+    .hm-mark--settling {
+        transition: translate var(--spring-world-duration) var(--spring-world);
+    }
+    .hm-ink {
+         
+        animation: hm-settle var(--spring-present-duration) var(--spring-present) both;
+    }
+    .hm-guide {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+    .hm[data-ink=\"wait\"] .hm-ink {
+        animation: none;
+    }
+     
+    @media screen and (prefers-reduced-motion: no-preference) {
+         
+        .hm[data-ink=\"draw\"] :is(.hm-reveal, .hm-mark, .hm-guide) {
+            animation-duration: var(--spring-present-duration);
+            animation-timing-function: var(--spring-present);
+            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
+            animation-fill-mode: both;
+        }
+        .hm[data-ink=\"draw\"]:not([data-shape=\"circle\"]) .hm-reveal {
+            animation-name: hm-reveal;
+        }
+        .hm[data-ink=\"draw\"]:not([data-shape=\"circle\"]) .hm-mark {
+            animation-name: hm-frame;
+        }
+        .hm[data-ink=\"draw\"][data-shape=\"circle\"] .hm-guide {
+            animation-name: hm-draw;
+        }
+        .hm[data-ink=\"wait\"]:not([data-shape=\"circle\"]) .hm-reveal {
+            transform: translateX(-100%);
+        }
+        .hm[data-ink=\"wait\"]:not([data-shape=\"circle\"]) .hm-mark {
+            transform: translateX(var(--hm-wipe));
+        }
+        .hm[data-ink=\"wait\"] .hm-guide {
+            stroke-dashoffset: 1;
+        }
+    }
+}
+@keyframes hm-reveal {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes hm-frame {
+    from {
+        transform: translateX(var(--hm-wipe));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes hm-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes hm-settle {
+    from {
+        opacity: 0.85;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@layer components {
+    @media (prefers-reduced-motion: reduce) {
+        .hm-mark {
+            translate: none !important;
+        }
+        .hm-mark--settling {
+            transition: none;
+        }
+        .hm-ink {
+            animation: none;
+        }
+    }
+    @media print {
+        .hm-mark {
+            translate: none;
+        }
+        .hm-ink {
+            animation: none;
+        }
+    }
+}
+</style>
+"
+
+ ❯ tests/components/custom/handmark/g-hm-layer.test.ts:347:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > a scroll, on the document or on a pane, moves nothing and reads no layout
+AssertionError: the mark measured itself on a scroll: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/components/custom/handmark/g-hm-layer.test.ts:404:63
+    402|         await nextTick();
+    403|
+    404|         expect(reads, "the mark measured itself on a scroll").toBe(0);
+       |                                                               ^
+    405|         expect(frame.attributes("style") ?? "", "the frame trails its …
+    406|         expect(frame.classes()).not.toContain("hm-mark--settling");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > a hover, a press and a focus leave the drawn mark as it is
+AssertionError: an interaction started an animation on the mark: expected [ 'hm-mark' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "hm-mark",
++ ]
+
+ ❯ tests/components/custom/handmark/g-hm-layer.test.ts:439:78
+    437|             await new Promise((resolve) => setTimeout(resolve, 60));
+    438|             await nextTick();
+    439|             expect(calls, "an interaction started an animation on the …
+       |                                                                              ^
+    440|             expect(w.find("path.hm-ink").attributes("d"), "the nib cha…
+    441|             w.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > with no colour the ink is a host's --hm-ink, else --primary; a colour wins
+AssertionError: expected 'var(--primary)' to be 'var(--hm-ink, var(--primary))' // Object.is equality
+
+Expected: "var(--hm-ink, var(--primary))"
+Received: "var(--primary)"
+
+ ❯ tests/components/custom/handmark/g-hm-layer.test.ts:456:62
+    454|         });
+    455|         await nextTick();
+    456|         expect(plain.find("path.hm-ink").attributes("fill")).toBe("var…
+       |                                                              ^
+    457|         plain.unmount();
+    458|         const given = mount(HandMark, {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in chromium's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in gecko's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+AssertionError: open with no move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts:123:50
+    121|         vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
+    122|         await nextTick();
+    123|         expect(expanded(w), "open with no move").toBe(false);
+       |                                                  ^
+    124|         fire(w.element, "pointermove", { x: 124, y: 300, dx: order ===…
+    125|         vi.advanceTimersByTime(HOVER_INTENT_MS - 20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in chromium's order > a touch enter and move start nothing
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in gecko's order > a touch enter and move start nothing
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a touch enter and move start nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts:152:29
+    150|         vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
+    151|         await nextTick();
+    152|         expect(expanded(w)).toBe(false);
+       |                             ^
+    153|     });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a move into the dock as the page's first pointer event opens it once it reports movement
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts:139:29
+    137|         await nextTick();
+    138|         // Playwright's WebKit reports no movement, so the move is not…
+    139|         expect(expanded(w)).toBe(order !== "webkit");
+       |                             ^
+    140|         fire(w.element, "pointermove", { x: 123, y: 300 }, bubbles);
+    141|         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a context menu opens: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a select's list opens: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the window loses focus: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the page is hidden: a dock that then comes under the pointer stays shut until it moves
+AssertionError: open with no move the page saw: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts:229:63
+    227|         vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
+    228|         await nextTick();
+    229|         expect(expanded(w), "open with no move the page saw").toBe(fal…
+       |                                                               ^
+    230|         fire(w.element, "pointermove", { x: 123, y: 300, dx: 3 }, bubb…
+    231|         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > what else opens and closes the dock > an enter that only sends the compatibility event arms the intent; a move inside opens it
+AssertionError: open with no move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.intent-move.test.ts:272:50
+    270|         vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
+    271|         await nextTick();
+    272|         expect(expanded(w), "open with no move").toBe(false);
+       |                                                  ^
+    273|         fire(w.element, "pointermove", { x: 5, y: 5 }, bubbles);
+    274|         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+
+ Test Files  2 failed | 31 passed (33)
+      Tests  19 failed | 322 passed | 1 expected fail | 1 skipped (343)
+   Start at  22:24:28
+   Duration  16.88s (transform 3.21s, setup 1.65s, import 9.92s, tests 8.65s, environment 7.73s)
+

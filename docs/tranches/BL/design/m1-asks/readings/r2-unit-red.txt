@@ -1,0 +1,37 @@
+=== r2-base
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 11ms
+     × a touch enter and move start nothing 5ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 6ms
+     × a touch enter and move start nothing 5ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 4ms
+     × a move into the dock as the page's first pointer event opens it once it reports movement 4ms
+     × a touch enter and move start nothing 5ms
+     × the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves 14ms
+     × the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves 4ms
+     × a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves 6ms
+     × a context menu opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × a select's list opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the window loses focus: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the page is hidden: a dock that then comes under the pointer stays shut until it moves 5ms
+     × an enter that only sends the compatibility event arms the intent; a move inside opens it 4ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  15 failed | 12 passed (27)
+=== r2-r1cure
+     × a touch enter and move start nothing 9ms
+     × a move into the dock opens it after the wait, counted from that move 5ms
+     × a move into the dock as the page's first pointer event opens it once it reports movement 5ms
+     × a touch enter and move start nothing 4ms
+     × a pointer crossing from one dock straight into another opens the second 7ms
+     × a touch enter and move start nothing 5ms
+     × the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves 14ms
+     × the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves 5ms
+     × a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves 5ms
+     × a context menu opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × a select's list opens: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the window loses focus: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the page is hidden: a dock that then comes under the pointer stays shut until it moves 5ms
+     × a dock opened by focus and folded under the resting pointer is not reopened by a move inside, as before 9ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  14 failed | 13 passed (27)
+=== r2-work
+      Tests  27 passed (27)

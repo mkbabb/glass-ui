@@ -1,0 +1,168 @@
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 1e244d04103dbf582c923c00b3b911b382d7c178..f54f0a4be2fd71f1c7292747676328c0ca900e85 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -26,6 +26,30 @@
+         border-block-end: 1px solid
+             color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+         padding-inline: 0.75rem;
++        position: relative;
++    }
++
++    /* THE ROW DRAWS THE FIELD'S KEYBOARD RING. The field is borderless with no plate of
++       its own and sets `outline: 0`, so a palette showed no focus at all; a ring on the
++       field's own box would run into the plate's clipped edge, blind to its corner. The
++       row draws the house ring (`.focus-ring`, utilities/base.css) inside itself instead,
++       inset 4px with radius r - 4, so it is concentric with the plate's `--radius-card`
++       corner and the plate never cuts it. */
++    .command__input-wrapper:has(.command__input:focus-visible)::after {
++        content: "";
++        position: absolute;
++        inset: 4px;
++        border-radius: calc(var(--radius-card) - 4px);
++        outline: var(--focus-ring-width) solid
++            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline-offset: calc(-1 * var(--focus-ring-width));
++        pointer-events: none;
++    }
++
++    @media (forced-colors: active) {
++        .command__input-wrapper:has(.command__input:focus-visible)::after {
++            outline-color: Highlight;
++        }
+     }
+ 
+     .command__input-icon {
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 77530bd5f6683c7937a482ac0d189e9b685be954..dd67f4fee479fbe5a84c8ec4309bb2c57ac41caa 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -396,6 +396,7 @@ onMounted(() => {
+         data-control-target
+         :class="props.class"
+         :data-variant="v"
++        :data-range="isRange || undefined"
+         :data-size="s"
+         :data-invalid="props.invalid || undefined"
+         :data-held="isHeld || undefined"
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 088b6ebab5b4c1c4bc2a94683556809907321857..52c640655a1fa5de7f9ca6d20141b48291bb6a6d 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -287,6 +287,16 @@
+     box-shadow: var(--focus-ring-shadow);
+ }
+ 
++/* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
++   end the keys move, so focus passing from one end to the other changed nothing on
++   screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
++   beside the track's; a single thumb keeps the track's ring alone. */
++.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
++    outline: var(--focus-ring-width) solid
++        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++    outline-offset: 2px;
++}
++
+ /* THE WEIGHT-TRAIN. The fill is a column of warm glass you PULL: it compresses Y and
+    widens X on the grab, smears toward the drag by the live `--atom-drag-v`, and
+    overshoots on release. The track never moves — only the fill deforms, on the
+@@ -454,9 +464,12 @@
+     }
+     /* Forced colours drop every box-shadow, the focus ring with them, so the focused
+        track (the valid and invalid arms) and the focused spectrum thumb draw a
+-       system-colour outline instead. */
++       system-colour outline instead. A range's focused end keeps its outline in
++       `Highlight` too: the thumb opts out of forced colours, so its ink is not swapped
++       for a system colour on its own. */
+     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
+-    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
++    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
++    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+         outline: var(--focus-ring-width) solid Highlight;
+         outline-offset: 2px;
+     }
+diff --git a/tests/components/command/command-row-ring.test.ts b/tests/components/command/command-row-ring.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6059cf2fc3fca64feb454e260a5d89d8bf3c0b8c
+--- /dev/null
++++ b/tests/components/command/command-row-ring.test.ts
+@@ -0,0 +1,31 @@
++// The command field shows keyboard focus: the row draws the house ring inside itself.
++//
++// The field is borderless and sets `outline: 0`, so a palette showed no focus. The row
++// (`.command__input-wrapper`) draws the ring on its `::after`, inset 4px at radius r - 4
++// so the plate's clipped corner never cuts it, with a forced-colours arm.
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++const css = readFileSync("src/components/command/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++const RING = ".command__input-wrapper:has(.command__input:focus-visible)::after";
++
++const bodyOf = (src: string, sel: string) => {
++    const at = src.indexOf(sel);
++    return at < 0 ? "" : src.slice(src.indexOf("{", at) + 1, src.indexOf("}", at));
++};
++
++describe("Command field focus ring", () => {
++    it("draws the house ring inside the row", () => {
++        const body = bodyOf(css, RING);
++        expect(body).toMatch(/inset:\s*4px/);
++        expect(body).toMatch(/border-radius:\s*calc\(var\(--radius-card\) - 4px\)/);
++        expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid\s+color-mix\(in oklab, var\(--foreground\) calc\(var\(--ink-perimeter\) \* 100%\), transparent\)/);
++        expect(body).toMatch(/outline-offset:\s*calc\(-1 \* var\(--focus-ring-width\)\)/);
++        expect(bodyOf(css, ".command__input-wrapper {")).toMatch(/position:\s*relative/);
++    });
++
++    it("draws it in Highlight under forced colours", () => {
++        const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
++        expect(bodyOf(forced, RING)).toMatch(/outline-color:\s*Highlight/);
++    });
++});
+diff --git a/tests/components/slider.range-end-ring.test.ts b/tests/components/slider.range-end-ring.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b2d7b48587b4e9ccfb117f5a53142e75a94a726
+--- /dev/null
++++ b/tests/components/slider.range-end-ring.test.ts
+@@ -0,0 +1,42 @@
++// A two-value range rings the end that has keyboard focus, beside the track's ring.
++//
++// With two thumbs the track's ring alone cannot say which end the keys move, so focus
++// passing from one end to the other changed nothing on screen. The root marks a range
++// (`data-range`), and a range's focused thumb takes the house outline recipe, with a
++// forced-colours arm, since the thumb opts out of forced colours. happy-dom runs no
++// cascade, so the rules are read from the stylesheet and the hook from the mounted tree.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { describe, expect, it } from "vitest";
++
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++const RANGE_END = '.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible';
++const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
++
++describe("Slider range focus ring", () => {
++    it("marks a two-value range and leaves a single thumb unmarked", () => {
++        const range = mount(Slider, { props: { modelValue: [20, 80], "aria-label": "Enrollment" } });
++        const single = mount(Slider, { props: { modelValue: [40], "aria-label": "Opacity" } });
++        expect(range.attributes("data-range")).toBe("true");
++        expect(single.attributes("data-range")).toBeUndefined();
++    });
++
++    it("rings a range's focused end on the house outline", () => {
++        const at = css.indexOf(RANGE_END);
++        expect(at).toBeGreaterThan(-1);
++        const body = css.slice(css.indexOf("{", at) + 1, css.indexOf("}", at));
++        expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid\s+color-mix\(in oklab, var\(--foreground\) calc\(var\(--ink-perimeter\) \* 100%\), transparent\)/);
++        expect(body).toMatch(/outline-offset:\s*2px/);
++        // the single-thumb suppressor stays: a lone thumb rings through its track only
++        expect(css).toMatch(/\.glass-slider:not\(\[data-variant="spectrum"\]\) \.slider-thumb:focus-visible\s*\{\s*outline:\s*none;/);
++    });
++
++    it("draws the focused end in Highlight under forced colours", () => {
++        const at = forced.indexOf(RANGE_END);
++        expect(at).toBeGreaterThan(-1);
++        const body = forced.slice(forced.indexOf("{", at) + 1, forced.indexOf("}", at));
++        expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid\s+Highlight/);
++    });
++});

@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/q7-mut
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (20 tests | 2 failed) 171ms
+     × fades out from what it shows when a close starts below the lowest rung 21ms
+     × fades out from the lowest rung on a close from rest 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from what it shows when a close starts below the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:201:24
+    199|         open.value = false;
+    200|         await at(0.2);
+    201|         expect(past()).toBe(true);
+       |                        ^
+    202|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+    203|         await at(0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from the lowest rung on a close from rest
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:216:24
+    214|         open.value = false;
+    215|         await at(0.6);
+    216|         expect(past()).toBe(true);
+       |                        ^
+    217|         expect(dim()).toBeCloseTo(LAW(0.6), 6);
+    218|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  19:05:17
+   Duration  1.23s (transform 437ms, setup 64ms, import 681ms, tests 171ms, environment 177ms)
+

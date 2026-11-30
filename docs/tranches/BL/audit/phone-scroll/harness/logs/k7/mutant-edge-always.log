@@ -1,0 +1,66 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k7-cure
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (20 tests | 3 failed) 237ms
+     × fades in from 0 and slides past the edge on the way in, until the lowest rung 66ms
+     × keeps the law and the side floor when it is brought to 0 while it stays open 21ms
+     × fades out from what it shows when a close starts below the lowest rung 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades in from 0 and slides past the edge on the way in, until the lowest rung
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:176:24
+    174|         expect(dim()).toBeCloseTo(LAW(0.2) / 2, 6);
+    175|         await at(0.4);
+    176|         expect(past()).toBe(false);
+       |                        ^
+    177|         expect(dim()).toBeCloseTo(LAW(0.4), 6);
+    178|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > keeps the law and the side floor when it is brought to 0 while it stays open
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:186:24
+    184|         await at(1);
+    185|         await at(0.2);
+    186|         expect(past()).toBe(false);
+       |                        ^
+    187|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+    188|         await at(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from what it shows when a close starts below the lowest rung
+AssertionError: expected 0.18400000000000002 to be close to 0.36800000000000005, received difference is 0.18400000000000002, but expected 5e-7
+ ❯ tests/components/sheet/sheet-motion.test.ts:202:23
+    200|         await at(0.2);
+    201|         expect(past()).toBe(true);
+    202|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+       |                       ^
+    203|         await at(0.1);
+    204|         expect(dim()).toBeCloseTo(LAW(0.1) / 2, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  16:15:53
+   Duration  2.04s (transform 800ms, setup 95ms, import 1.20s, tests 237ms, environment 281ms)
+

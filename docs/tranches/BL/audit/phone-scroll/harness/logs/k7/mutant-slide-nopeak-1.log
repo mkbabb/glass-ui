@@ -1,0 +1,44 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k7-slide
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > takes the size its path peaks at and rises to it with no frame held at rest
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (11 tests | 1 failed) 946ms
+     × takes the size its path peaks at and rises to it with no frame held at rest 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > takes the size its path peaks at and rises to it with no frame held at rest
+AssertionError: expected 0.7620285841049141 to be greater than 0.7620285841049141
+ ❯ tests/components/sheet/sheet-travel.test.ts:453:22
+    451|         const close = slides()[1]!;
+    452|         const size = Number(el.style.getPropertyValue("--_detent-size"…
+    453|         expect(size).toBeGreaterThan(grown);
+       |                      ^
+    454|         // The part on screen is where the box stood; the path rises t…
+    455|         // there, within half a pixel of rest for no more than the two…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > takes the size its path peaks at and rises to it with no frame held at rest
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  16:16:57
+   Duration  2.65s (transform 796ms, setup 73ms, import 1.19s, tests 946ms, environment 232ms)
+

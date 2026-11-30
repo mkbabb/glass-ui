@@ -1,0 +1,11 @@
+row 45 (45-select-command-coarse-floor.patch)
+ red (base + the row's tests):
+  tests/components/select/coarse-touch-floor.test.ts: exit 1; Tests 2 failed (2)
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the Select trigger with data-control-target
+      AssertionError: expected { Object (data-slot, class, ...) } to have property "data-control-target"
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the command field with data-control-target
+      AssertionError: expected { 'aria-disabled': 'false', …(10) } to have property "data-control-target"
+ alone (base + 44 + 45):
+  tests/components/select/coarse-touch-floor.test.ts: exit 0; Tests 2 passed (2)
+ chain:
+  tests/components/select/coarse-touch-floor.test.ts: exit 0; Tests 2 passed (2)

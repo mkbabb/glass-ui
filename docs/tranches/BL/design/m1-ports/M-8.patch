@@ -1,0 +1,432 @@
+diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
+index e573928..c4d53a9 100644
+--- a/src/components/constellation/README.md
++++ b/src/components/constellation/README.md
+@@ -549,3 +549,33 @@ Constellation renders on **Canvas2D** through `useCanvas2D` over the shared
+ `createCanvasLifecycle` leaf. Its deterministic CPU field feeds one edge scan and one ordered vector
+ paint; the consumer overlay is the final pass. Constellation owns no WebGPU/WebGL setup, shader,
+ bridge, or GPU context.
++
++## The still field (`StillConstellation`)
++
++The constellation's still register: real positions joined by proximity hairlines,
++painted once as one SVG. It has no canvas, no GPU context, no frame loop, no transition
++and no pointer response, and it is decorative (`aria-hidden`).
++
++```vue
++<StillConstellation :nodes="points" :aspect="2.67" :link="0.045" :degree="3" fit="meet" />
++```
++
++- `nodes` are `[x, y]` pairs in the unit square (`StillPoint`); `aspect` is the field's
++  width over its height, so a link is the same length across and down.
++- Every pair within `link` (a share of the width, default 0.045) joins with the live
++  lattice's weight, `1 − d²/reach²`, so the two registers draw one material.
++- Each point keeps at most `degree` hairlines (default 3), nearest first, and a pair
++  joins only while both ends have room. Real places cluster, and joining every pair in a
++  city draws a star-shaped knot; capped, a cluster reads at the density of the open
++  country.
++- The edges fall into three opacity buckets (1/6, 1/2 and 5/6 of the edge ink), so the
++  DOM is four paths whatever the point count, and nothing is computed again until the
++  props change.
++- Nodes take `--constellation-node`, the live lattice's node tone. Edges take
++  `--constellation-edge`, which falls back to the lattice's hairline ink,
++  `--constellation-line`. Set both to dim the field to texture.
++- `fit` is `meet` (the whole field in the box, default) or `slice` (the box filled,
++  centred and cropped).
++
++It draws places and proximity only. It is not a data-graph renderer: there are no
++labels, no weights from data, no layout and no hover.
+diff --git a/src/components/constellation/StillConstellation.vue b/src/components/constellation/StillConstellation.vue
+new file mode 100644
+index 0000000..26a97ad
+--- /dev/null
++++ b/src/components/constellation/StillConstellation.vue
+@@ -0,0 +1,83 @@
++<script setup lang="ts">
++import { computed } from "vue";
++import { stillEdges, type StillPoint } from "./stillField";
++
++/* StillConstellation: real positions and the hairlines between near neighbours, painted
++   once as one SVG.
++
++   It is the constellation's still register: no canvas, no GPU context, no frame loop, no
++   transition and no pointer response. It draws places and proximity, nothing else, and
++   it is decorative (`aria-hidden`). The edges follow the live lattice's falloff law
++   (`edgeAlpha`), capped at `degree` a point and bucketed into three paths, so the DOM is
++   four paths whatever the point count.
++
++   The ink is the live lattice's: nodes take `--constellation-node`, edges take
++   `--constellation-edge`, which falls back to the lattice's hairline ink,
++   `--constellation-line`. A consumer dims them to texture. Nodes are 2.5 px round caps
++   and edges 1 px hairlines, both `non-scaling-stroke`, so neither thickens with the box. */
++
++const props = withDefaults(
++    defineProps<{
++        /** The points, in the unit square. */
++        nodes: readonly StillPoint[];
++        /** The field's own width over its height. */
++        aspect: number;
++        /** The link reach, as a share of the width. */
++        link?: number;
++        /** The most hairlines one point keeps, nearest first, so a dense cluster reads
++            as a mesh rather than a knot. */
++        degree?: number;
++        /** How the field meets its box: whole (`meet`) or filled and cropped (`slice`). */
++        fit?: "meet" | "slice";
++    }>(),
++    { link: 0.045, degree: 3, fit: "meet" },
++);
++
++const field = computed(() => stillEdges(props.nodes, props.aspect, props.link, props.degree));
++const ratio = computed(() => `xMidYMid ${props.fit}`);
++</script>
++
++<template>
++    <svg
++        data-slot="still-constellation"
++        class="still-constellation"
++        :viewBox="`0 0 ${field.width} ${field.height}`"
++        :preserveAspectRatio="ratio"
++        aria-hidden="true"
++        focusable="false"
++    >
++        <path
++            v-for="(d, k) in field.edges"
++            :key="k"
++            :d="d"
++            :stroke-opacity="field.weights[k]"
++            class="still-constellation__edges"
++        />
++        <path :d="field.nodes" class="still-constellation__nodes" />
++    </svg>
++</template>
++
++<style scoped>
++@layer components {
++    .still-constellation {
++        display: block;
++        inline-size: 100%;
++        block-size: 100%;
++        overflow: visible;
++        pointer-events: none;
++    }
++    .still-constellation__edges {
++        fill: none;
++        stroke: var(--constellation-edge, var(--constellation-line));
++        stroke-width: 1;
++        vector-effect: non-scaling-stroke;
++    }
++    .still-constellation__nodes {
++        fill: none;
++        stroke: var(--constellation-node);
++        stroke-width: 2.5;
++        stroke-linecap: round;
++        vector-effect: non-scaling-stroke;
++    }
++}
++</style>
+diff --git a/src/components/constellation/constellationField.ts b/src/components/constellation/constellationField.ts
+index 9f60bed..e1f5629 100644
+--- a/src/components/constellation/constellationField.ts
++++ b/src/components/constellation/constellationField.ts
+@@ -257,6 +257,17 @@ export function stepField(
+ 
+ import type { ConstellationEdge } from "./constellationTypes";
+ 
++/**
++ * The one edge falloff law: two points `d` apart (`d2 = d²`) under a reach `r`
++ * (`reach2 = r²`) join with weight `1 − d²/r²`, and not at all at or past the reach. The
++ * live lattice's scan and the still field (`stillField.ts`) both call it, so the two
++ * registers draw one material.
++ */
++export function edgeAlpha(d2: number, reach2: number): number {
++    if (!(reach2 > 0) || d2 >= reach2) return 0;
++    return 1 - d2 / reach2;
++}
++
+ /**
+  * Scan the proximity graph and return its edge SET (the `1 − d²/reach²` distance-falloff
+  * weight per pair within `reach = link·k`). `accentIndex ≥ 0` marks the edges incident on
+@@ -283,7 +294,7 @@ export function buildEdges(
+             const dy = a.y - b.y;
+             const d2 = dx * dx + dy * dy;
+             if (d2 > reach2) continue;
+-            const alpha = 1 - d2 / reach2;
++            const alpha = edgeAlpha(d2, reach2);
+             const accent =
+                 accentIndex >= 0 && (i === accentIndex || j === accentIndex) ? 1 : 0;
+             edges.push({
+@@ -332,7 +343,7 @@ export function appendPointerWeb(
+             ay: pointer.y,
+             bx: p.x,
+             by: p.y,
+-            alpha: 1 - d2 / reach2,
++            alpha: edgeAlpha(d2, reach2),
+             accent: 0,
+             focus: 1,
+         });
+diff --git a/src/components/constellation/index.ts b/src/components/constellation/index.ts
+index 5d23e40..cf224c3 100644
+--- a/src/components/constellation/index.ts
++++ b/src/components/constellation/index.ts
+@@ -1,5 +1,7 @@
+ // The Constellation package barrel.
+ export { default as Constellation } from "./Constellation.vue";
++export { default as StillConstellation } from "./StillConstellation.vue";
++export type { StillPoint } from "./stillField";
+ export {
+     seedField,
+     stepField,
+diff --git a/src/components/constellation/stillField.ts b/src/components/constellation/stillField.ts
+new file mode 100644
+index 0000000..05eaf01
+--- /dev/null
++++ b/src/components/constellation/stillField.ts
+@@ -0,0 +1,88 @@
++// THE STILL FIELD: a constellation of real positions, computed once.
++//
++// The live lattice seeds its own nodes and scans its edges every frame. The still field
++// takes points that mean something (a consumer's own places, in the unit square) and
++// joins every pair within `link` by the one falloff law, `edgeAlpha`, once. The edges
++// fall into three opacity buckets, so the paint is three paths however many edges there
++// are, and nothing is derived again until the props change.
++//
++// THE DEGREE CAP. Real places cluster: a city holds dozens of points inside one link,
++// and joining every pair there draws a star-shaped knot (n² hairlines on one spot) that
++// reads as a blot at any opacity. So each point keeps at most `degree` hairlines,
++// nearest first, and a pair is drawn only while both ends have room. A cluster then
++// reads as a mesh of near neighbours, at the density of the open country, and the
++// sparse places keep every link they had.
++
++import { edgeAlpha } from "./constellationField";
++
++/** A point in the unit square: `[x, y]`, both in [0, 1]. */
++export type StillPoint = readonly [number, number];
++
++/** The still field's paint, in viewBox units: one node path and three edge paths. */
++export interface StillField {
++    /** The viewBox width (fixed) and height (`width / aspect`). */
++    width: number;
++    height: number;
++    /** Every node as a zero-length segment; a round cap paints the dot. */
++    nodes: string;
++    /** The edge paths, faintest bucket first. */
++    edges: [string, string, string];
++    /** The opacity each bucket paints at, as a share of the edge ink. */
++    weights: [number, number, number];
++}
++
++/** The fixed viewBox width; the height follows the aspect. */
++const VIEW_W = 1000;
++const BUCKETS = 3;
++
++const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
++
++/**
++ * The still field's paths. `link` is a share of the field's WIDTH, measured in the
++ * field's own aspect, so a link is the same length across and down.
++ */
++export function stillEdges(
++    points: readonly StillPoint[],
++    aspect: number,
++    link: number,
++    degree = 3,
++): StillField {
++    const width = VIEW_W;
++    const height = VIEW_W / (aspect > 0 ? aspect : 1);
++    const reach = link * width;
++    const reach2 = reach * reach;
++    const xy = points.map(([x, y]) => [x * width, y * height] as const);
++
++    const nodes = xy.map(([x, y]) => `M${fmt(x)} ${fmt(y)}h0`).join("");
++    const pairs: [number, number, number][] = [];
++    for (let i = 0; i < xy.length; i++) {
++        const [ax, ay] = xy[i]!;
++        for (let j = i + 1; j < xy.length; j++) {
++            const [bx, by] = xy[j]!;
++            const d2 = (ax - bx) ** 2 + (ay - by) ** 2;
++            if (d2 < reach2) pairs.push([d2, i, j]);
++        }
++    }
++    // Nearest first; ties break on the indices, so the field is the same every build.
++    pairs.sort((p, q) => p[0] - q[0] || p[1] - q[1] || p[2] - q[2]);
++    const used = new Uint32Array(xy.length);
++    const edges: [string[], string[], string[]] = [[], [], []];
++    for (const [d2, i, j] of pairs) {
++        if (used[i]! >= degree || used[j]! >= degree) continue;
++        const alpha = edgeAlpha(d2, reach2);
++        if (alpha <= 0) continue;
++        used[i]! += 1;
++        used[j]! += 1;
++        const k = Math.min(BUCKETS - 1, Math.floor(alpha * BUCKETS));
++        const [ax, ay] = xy[i]!;
++        const [bx, by] = xy[j]!;
++        edges[k].push(`M${fmt(ax)} ${fmt(ay)}L${fmt(bx)} ${fmt(by)}`);
++    }
++    return {
++        width,
++        height,
++        nodes,
++        edges: [edges[0].join(""), edges[1].join(""), edges[2].join("")],
++        weights: [1 / 6, 1 / 2, 5 / 6],
++    };
++}
+diff --git a/tests/components/constellation/still.test.ts b/tests/components/constellation/still.test.ts
+new file mode 100644
+index 0000000..392a2be
+--- /dev/null
++++ b/tests/components/constellation/still.test.ts
+@@ -0,0 +1,153 @@
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { StillConstellation, buildEdges, appendPointerWeb } from "@glass/components/constellation";
++import * as barrel from "@glass/components/constellation";
++import { edgeAlpha } from "@glass/components/constellation/constellationField";
++import { stillEdges } from "@glass/components/constellation/stillField";
++
++type Field = Parameters<typeof buildEdges>[0];
++
++describe("edgeAlpha, the one falloff law", () => {
++    it("is 1 at zero distance, 1 - d²/r² inside, 0 at and past the reach", () => {
++        expect(edgeAlpha(0, 100)).toBe(1);
++        expect(edgeAlpha(25, 100)).toBe(0.75);
++        expect(edgeAlpha(100, 100)).toBe(0);
++        expect(edgeAlpha(144, 100)).toBe(0);
++        expect(edgeAlpha(1, 0)).toBe(0);
++    });
++
++    // The live lattice draws exactly what it drew: its scan now calls the law, and each
++    // weight is the same double the inline `1 - d2 / reach2` gave.
++    it("leaves the live lattice's edges and pointer web unchanged", () => {
++        let seed = 7;
++        const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
++        const nodes = Array.from({ length: 64 }, () => ({ x: rand() * 400, y: rand() * 300 }));
++        const field = { nodes, k: 1 } as unknown as Field;
++        const link = 60;
++        const reach2 = link * link;
++        const edges = buildEdges(field, link);
++        expect(edges.length).toBeGreaterThan(20);
++        for (const e of edges) {
++            const d2 = (e.ax - e.bx) ** 2 + (e.ay - e.by) ** 2;
++            expect(e.alpha).toBe(1 - d2 / reach2);
++        }
++        const web: typeof edges = [];
++        appendPointerWeb(web, field, link, { x: 200, y: 150 } as never);
++        expect(web.length).toBeGreaterThan(0);
++        for (const e of web) {
++            const d2 = (e.ax - e.bx) ** 2 + (e.ay - e.by) ** 2;
++            expect(e.alpha).toBe(1 - d2 / reach2);
++        }
++    });
++});
++
++describe("stillEdges", () => {
++    it("joins only pairs inside the reach, measured in the field's own aspect", () => {
++        // aspect 2: the viewBox is 1000 x 500. Points 0.04 apart across are 40 units, 0.08
++        // apart down are 40 units: both inside a 0.045 link (45 units).
++        const f = stillEdges(
++            [
++                [0.5, 0.5],
++                [0.54, 0.5],
++                [0.5, 0.58],
++                [0.9, 0.1],
++            ],
++            2,
++            0.045,
++        );
++        expect(f.width).toBe(1000);
++        expect(f.height).toBe(500);
++        // (0,1) and (0,2) join; (1,2) is about 56.6 apart; the far point joins nothing.
++        expect((f.edges.join("").match(/M/g) ?? []).length).toBe(2);
++        expect((f.nodes.match(/h0/g) ?? []).length).toBe(4);
++    });
++
++    it("buckets a near pair into the strongest path", () => {
++        const f = stillEdges(
++            [
++                [0.1, 0.1],
++                [0.101, 0.1],
++            ],
++            1,
++            0.045,
++        );
++        expect(f.edges[2]).not.toBe("");
++        expect(f.edges[0] + f.edges[1]).toBe("");
++    });
++});
++
++describe("stillEdges, the degree cap", () => {
++    // Twelve points inside one link: uncapped they draw all 66 pairs, a knot.
++    const cluster = Array.from(
++        { length: 12 },
++        (_, i) => [0.5 + 0.004 * Math.cos(i), 0.5 + 0.004 * Math.sin(i)] as const,
++    );
++    const ends = (d: string) =>
++        [...d.matchAll(/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g)].flatMap((m) => [
++            `${m[1]},${m[2]}`,
++            `${m[3]},${m[4]}`,
++        ]);
++
++    it("keeps at most `degree` hairlines a point", () => {
++        for (const degree of [1, 2, 3]) {
++            const f = stillEdges(cluster, 1, 0.045, degree);
++            const counts = new Map<string, number>();
++            for (const p of ends(f.edges.join(""))) counts.set(p, (counts.get(p) ?? 0) + 1);
++            expect(Math.max(...counts.values())).toBeLessThanOrEqual(degree);
++            expect((f.edges.join("").match(/M/g) ?? []).length).toBeLessThanOrEqual(
++                (12 * degree) / 2,
++            );
++        }
++    });
++
++    it("leaves a sparse field's links alone", () => {
++        const f = stillEdges(
++            [
++                [0.1, 0.1],
++                [0.13, 0.1],
++                [0.16, 0.1],
++            ],
++            1,
++            0.045,
++            3,
++        );
++        expect((f.edges.join("").match(/M/g) ?? []).length).toBe(2);
++    });
++
++    it("is the same field every build", () => {
++        expect(stillEdges(cluster, 1, 0.045, 2)).toEqual(stillEdges(cluster, 1, 0.045, 2));
++    });
++});
++
++describe("StillConstellation", () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    it("paints one decorative SVG of four paths, with no canvas and no frame loop", async () => {
++        const raf = vi.spyOn(window, "requestAnimationFrame");
++        const wrapper = mount(StillConstellation, {
++            props: {
++                nodes: [
++                    [0.2, 0.2],
++                    [0.21, 0.2],
++                    [0.7, 0.6],
++                ],
++                aspect: 2.67,
++                fit: "slice",
++            },
++        });
++        await wrapper.setProps({ degree: 2 });
++        const svg = wrapper.get("svg");
++        expect(svg.attributes("aria-hidden")).toBe("true");
++        expect(svg.attributes("preserveAspectRatio")).toBe("xMidYMid slice");
++        expect(wrapper.findAll("path")).toHaveLength(4);
++        expect(wrapper.find("canvas").exists()).toBe(false);
++        expect(raf).not.toHaveBeenCalled();
++        wrapper.unmount();
++    });
++
++    it("is exported with its point type and nothing else new", () => {
++        expect(barrel.StillConstellation).toBe(StillConstellation);
++        expect("stillEdges" in barrel).toBe(false);
++        expect("edgeAlpha" in barrel).toBe(false);
++    });
++});

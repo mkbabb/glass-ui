@@ -1,0 +1,44 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: --vt-ease=dock
+site clock aliases: --drill-clock=present, --vt-duration=dock
+demo/app/App.vue:532: [clock dock; curve dock] `ease`: glass's list-item grammar reads `--vt-duration` / `--vt-ease`, and
+demo/app/App.vue:537: [clock dock] --vt-duration: var(--route-lateral-clock);
+demo/app/App.vue:538: [curve dock] --vt-ease: var(--route-lateral-spring);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:419: [curve present] (`--spring-present`), not 300 ms on the standard bezier. */
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:420: [clock present] --drill-clock: var(--spring-present-duration);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:421: [clock present; curve present own] transition: grid-template-rows var(--drill-clock) var(--spring-present);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:479: [clock present] transition: opacity calc(var(--drill-clock) * 0.4) var(--ease-out);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:484: [clock present] transition: opacity calc(var(--drill-clock) * 0.6) var(--ease-out)
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:485: [clock present] calc(var(--drill-clock) * 0.4);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:489: [clock present] opacity calc(var(--drill-clock) * 0.4) var(--ease-out),
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:490: [clock present; curve present own] padding-block var(--drill-clock) var(--spring-present);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:494: [clock present] opacity calc(var(--drill-clock) * 0.6) var(--ease-out) calc(var(--drill-clock) * 0.4),
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:495: [clock present; curve present own] padding-block var(--drill-clock) var(--spring-present);
+demo/components/instrument/transport/AnimationControlsGroup.css:233: [clock dock; curve dock own] translate var(--spring-dock-duration) var(--spring-dock),
+demo/components/instrument/transport/AnimationControlsGroup.css:234: [clock dock; curve dock own] scale var(--spring-dock-duration) var(--spring-dock);
+demo/components/instrument/transport/AnimationControlsGroup.css:252: [clock dock; curve dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+demo/scenes/cube/CubeTarget.css:56: [clock dock] glass's own slide), on the route's lateral clock (`--vt-duration` /
+demo/scenes/cube/CubeTarget.css:57: [curve dock] `--vt-ease`, set on the root for the transition: App.vue). Named only while
+demo/scenes/sequence/SequenceTarget.css:192: [curve panel] animation: seq-lane-drop var(--duration-fast, 200ms) var(--spring-panel) backwards;
+demo/styles/dock-swap.css:53: [clock dock; curve dock] on the route's clock and spring (`--vt-duration`, `--vt-ease`), so the
+demo/styles/dock-swap.css:65: [clock dock; curve dock] (`--vt-duration`, `--vt-ease`, App.vue), through glass's list-item group. */
+demo/styles/dock-swap.css:96: [clock dock] animation-duration: calc(var(--vt-duration) * 0.4);
+demo/styles/dock-swap.css:102: [clock dock] animation-delay: calc(var(--vt-duration) * 0.4);
+demo/styles/dock-swap.css:103: [clock dock] animation-duration: calc(var(--vt-duration) * 0.6);
+demo/styles/dock-swap.css:108: [clock dock] animation: gl-vt-route-out calc(var(--vt-duration) * 0.4) var(--ease-out) both;
+demo/styles/dock-swap.css:112: [clock dock] animation: gl-vt-route-in calc(var(--vt-duration) * 0.75) var(--ease-out) calc(var(--vt-duration) * 0.25) both;
+demo/styles/dock-swap.css:135: [clock dock] animation: kf-dock-fold-out var(--vt-duration) linear both;
+demo/styles/dock-swap.css:140: [clock dock] animation: kf-dock-fold-in var(--vt-duration) linear both;
+demo/styles/dock-swap.css:204: [clock dock; curve dock own] animation: kf-dock-glide-group var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:226: [clock dock; curve dock own] animation: kf-dock-glide-pair var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:239: [clock dock; curve dock own] animation: kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:245: [clock dock] kf-dock-fold-out var(--vt-duration) linear both,
+demo/styles/dock-swap.css:246: [clock dock; curve dock own] kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:252: [clock dock] kf-dock-fold-in var(--vt-duration) linear both,
+demo/styles/dock-swap.css:253: [clock dock; curve dock own] kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/page-swap.css:60: [clock dock] animation-duration: var(--vt-duration);
+demo/styles/page-swap.css:61: [curve dock] animation-timing-function: var(--vt-ease);
+demo/styles/page-swap.css:65: [clock dock] animation: gl-vt-route-out calc(var(--vt-duration) * 0.45) var(--ease-out) both;
+demo/styles/page-swap.css:69: [clock dock] animation: kf-page-part-in calc(var(--vt-duration) * 0.7) var(--ease-out) calc(var(--vt-duration) * 0.3) both;
+scripts/observe/demo/last-ten.mjs:195: [clock dock] const clock = getComputedStyle(document.documentElement).getPropertyValue("--route-lateral-clock").trim();

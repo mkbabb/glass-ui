@@ -1,0 +1,25 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: 
+site clock aliases: 
+web/src/components/equation/EquationResult.vue:259: [curve press] transition: opacity var(--duration-control) var(--ease-out), transform var(--duration-control) var(--spring-press);
+web/src/components/equation/EquationView.vue:1054: [curve press] transition: color var(--duration-control) var(--spring-press), background-color var(--duration-control) var(--spring-press);
+web/src/components/equation/convergence/ConvergenceLegend.vue:109: [curve press] background-color var(--duration-control) var(--spring-press),
+web/src/components/equation/convergence/ConvergenceTimeline.vue:155: [curve press] transition: opacity var(--duration-control) var(--ease-out), transform var(--duration-control) var(--spring-press);
+web/src/components/layout/AppDock.vue:846: [curve dock] transition: inline-size var(--duration-slow) var(--spring-dock);
+web/src/components/layout/AppDock.vue:886: [clock dock; curve dock own] transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+web/src/components/morph/HarmonicLevelGrid.vue:372: [curve press] transition: color var(--duration-control) var(--spring-press);
+web/src/components/paper/PaperTocDrawer.vue:352: [clock present] transition-duration: var(--spring-present-duration);
+web/src/components/paper/PaperTocDrawer.vue:353: [curve present] transition-timing-function: var(--spring-present);
+web/src/components/shared/CoefficientsSpectrum.vue:241: [clock dock; curve dock own] transform var(--spring-dock-duration) var(--spring-dock),
+web/src/components/shared/CoefficientsSpectrum.vue:248: [clock present; curve present own] transition: opacity var(--spring-present-duration) var(--ease-out), transform var(--spring-present-duration) var(--spring-present);
+web/src/components/shared/CoefficientsSpectrum.vue:262: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+web/src/components/visualization/ContourSettings.vue:329: [clock present; curve present own] <ChevronRight class="transition-transform duration-(--spring-present-duration) ease-(--spring-present)" :class="{ 'rotate-90': advancedOpen }" />
+web/src/components/visualization/VisualizationView.vue:415: [curve panel] * content's translate enter together, on the glass `--spring-panel` pair) and
+web/src/components/visualization/VisualizationView.vue:788: [curve panel] with it (`viz-sidebar`, glass `--spring-panel`, PRM-honoured). -->
+web/src/components/visualization/VisualizationView.vue:1337: [clock panel; curve panel own] grid-template-columns var(--spring-panel-duration) var(--spring-panel),
+web/src/components/visualization/VisualizationView.vue:1338: [clock panel; curve panel own] gap var(--spring-panel-duration) var(--spring-panel);
+web/src/components/visualization/VisualizationView.vue:1354: [clock panel] transition: opacity var(--spring-panel-duration) var(--ease-out);
+web/src/components/visualization/VisualizationView.vue:1363: [clock panel] transition: opacity var(--spring-panel-duration) var(--ease-out),
+web/src/components/visualization/VisualizationView.vue:1364: [clock panel; curve panel own] transform var(--spring-panel-duration) var(--spring-panel);
+web/src/router/index.ts:17: [clock present] // `--route-route-clock`), and glass alone gates it — no API or reduced motion

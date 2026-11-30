@@ -1,0 +1,91 @@
+git apply --cached on base 697e7b750, 2026-11-29 22:12:44
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-14.patch design/m1-asks/M-13.patch
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+chain: audit/phone-scroll/cure.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch audit/phone-scroll/cure.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+chain: design/repin-leave/cure-release-11.1.2.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/repin-leave/cure-release-11.1.2.patch (2da5a406)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch design/repin-leave/cure-release-11.1.2.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/repin-leave/cure-release-11.1.2.patch (2da5a406)
+chain: design/dock-frames/cure-11.1.2.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  MISS design/dock-frames/cure-11.1.2.patch (ed2e5cf3): patch failed: src/components/button/styles.css:102 patch failed: src/components/slider/styles.css:309 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch design/dock-frames/cure-11.1.2.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  MISS design/dock-frames/cure-11.1.2.patch (ed2e5cf3): patch failed: src/components/button/styles.css:102 patch failed: src/components/slider/styles.css:309 
+chain: design/atlas-minor/cure.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/atlas-minor/cure.patch (d8b0a0e3)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch design/atlas-minor/cure.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/atlas-minor/cure.patch (d8b0a0e3)
+-- the binding order (section 8, L3; section 6.2): phone, repin-leave, dock-frames on 11.1.2; the atlas minor, the M1 ports, the asks on 11.2.0
+chain: audit/phone-scroll/cure.patch design/repin-leave/cure-release-11.1.2.patch design/dock-frames/cure-11.1.2.patch design/atlas-minor/cure.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  MISS design/repin-leave/cure-release-11.1.2.patch (2da5a406): patch failed: src/components/dialog/DialogContent.vue:19 patch failed: src/components/popover/Popover.vue:28 patch failed: src/components/popover/PopoverContent.vue:8 patch failed: src/components/sheet/SheetContent.vue:17 
+  MISS design/dock-frames/cure-11.1.2.patch (ed2e5cf3): patch failed: src/components/button/styles.css:102 patch failed: src/components/slider/styles.css:309 
+  MISS design/atlas-minor/cure.patch (d8b0a0e3): patch failed: src/components/dialog/DialogContent.vue:83 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the M1 ports' dock rows, which 6.2 lands before the asks
+chain: design/m1-ports/M-10.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  MISS design/m1-asks/M-13.patch (59961ae9): patch failed: src/components/dock/composables/useDockState.ts:502 
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-9.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-9.patch (d5787ed5)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-13.patch design/m1-ports/M-10.over-M-13.patch
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-ports/M-10.over-M-13.patch (fb37c3d7)
+chain: design/m1-ports/M-9.patch design/m1-ports/M-10.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-9.patch (d5787ed5)
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  MISS design/m1-asks/M-13.patch (59961ae9): patch failed: src/components/dock/composables/useDockState.ts:502 
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-11.1.2.patch design/m1-ports/M-9.over-dock-frames.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  MISS design/dock-frames/cure-11.1.2.patch (ed2e5cf3): patch failed: src/components/button/styles.css:102 patch failed: src/components/slider/styles.css:309 
+  MISS design/m1-ports/M-9.over-dock-frames.patch (018f4761): patch failed: src/components/dock/GlassDock.vue:604 
+  MISS design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1): patch failed: src/components/dock/GlassDock.vue:40 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-11.1.2.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch design/m1-ports/M-10.over-M-13.patch
+  MISS design/dock-frames/cure-11.1.2.patch (ed2e5cf3): patch failed: src/components/button/styles.css:102 patch failed: src/components/slider/styles.css:309 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-ports/M-10.over-M-13.patch (fb37c3d7)
+chain: design/m1-ports/M-8.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-8.patch (ae5112f9)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-11.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  MISS design/m1-ports/M-11.patch (43f28a72): patch failed: src/components/dialog/DialogContent.vue:20 patch failed: tests/components/dialog/dialog-attrs.test.ts:50 
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-12.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-12.patch (f1c29cb9)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-25.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-25.patch (12c4ab4a)
+  ok   design/m1-asks/M-13.patch (59961ae9)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)

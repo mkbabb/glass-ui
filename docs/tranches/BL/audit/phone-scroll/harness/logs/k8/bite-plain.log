@@ -1,0 +1,352 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k8-bite
+
+ ❯ tests/components/sheet/sheet-reach.test.ts (15 tests | 1 failed) 24ms
+     × translates a detented sheet only by what is not up — at every resting rung the box is stationary 8ms
+stderr | tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds nothing when a mouse opened it on a fine pointer, at any width
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds the page and lays the layer when a touch opened it, and lets go on close
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds the page on a coarse primary pointer whatever pressed last
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > lays the layer for a modal surface and leaves its hold to reka
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > reads the input once, as the surface opens
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ tests/components/_shared/overlay-outside.test.ts (5 tests | 5 failed) 20ms
+     × holds nothing when a mouse opened it on a fine pointer, at any width 14ms
+     × holds the page and lays the layer when a touch opened it, and lets go on close 2ms
+     × holds the page on a coarse primary pointer whatever pressed last 1ms
+     × lays the layer for a modal surface and leaves its hold to reka 1ms
+     × reads the input once, as the surface opens 1ms
+ ❯ tests/components/_shared/root-scroll-lock.test.ts (5 tests | 4 failed) 11ms
+     × pads the right side by the width the root gains there, and lets it go 6ms
+     × pads the right side in a right-to-left page whose bar stays on the right 1ms
+     × pads the left side where the bar sat on the left 1ms
+     × pads nothing where the gutter holds 1ms
+ ❯ tests/components/sheet/sheet-motion.test.ts (23 tests | 8 failed) 215ms
+     × travels the box and its gap to the edge, so a sheet set in from it leaves wholly 5ms
+     × scales the law to 0 below its floor 1ms
+     × is the law at and above its floor, and wherever the floor is 0 0ms
+     × fades in from 0 and slides past the edge on the way in, until the lowest rung 47ms
+     × fades out from what it shows when a close starts below the lowest rung 17ms
+     × fades out from the lowest rung on a close from rest 14ms
+     × opens again from 0 after a close that started below the lowest rung 20ms
+     × carries the dim on when the host lowers its lowest rung on the way in 11ms
+ ❯ tests/composables/motion/exit-clock.test.ts (2 tests | 2 failed) 10ms
+     × calls done on the frame after the one that reached the end 8ms
+     × never calls done once stopped on its last frame 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds nothing when a mouse opened it on a fine pointer, at any width
+ FAIL  tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds the page and lays the layer when a touch opened it, and lets go on close
+ FAIL  tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > holds the page on a coarse primary pointer whatever pressed last
+ FAIL  tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > lays the layer for a modal surface and leaves its hold to reka
+ FAIL  tests/components/_shared/overlay-outside.test.ts > useOverlayOutside (the input decides) > reads the input once, as the surface opens
+TypeError: useOverlayOutside is not a function
+ ❯ setup tests/components/_shared/overlay-outside.test.ts:33:25
+     31|         defineComponent({
+     32|             setup() {
+     33|                 state = useOverlayOutside(
+       |                         ^
+     34|                     () => open.value,
+     35|                     () => modal,
+ ❯ callWithErrorHandling ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ ReactiveEffect.componentUpdateFn [as fn] ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6137:11
+ ❯ ReactiveEffect.run ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:268:19
+ ❯ setupRenderEffect ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6265:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side by the width the root gains there, and lets it go
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:42:47
+     40|         acquireRootScrollLock();
+     41|         expect(root.style.overflow).toBe("hidden");
+     42|         expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\…
+       |                                               ^
+     43|         expect(root.style.paddingLeft).toBe("");
+     44|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side in a right-to-left page whose bar stays on the right
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:53:47
+     51|         stubBar(15, "right");
+     52|         acquireRootScrollLock();
+     53|         expect(flat(root.style.paddingRight)).toMatch(/calc\(.*\+15px\…
+       |                                               ^
+     54|         expect(root.style.paddingLeft).toBe("");
+     55|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the left side where the bar sat on the left
+AssertionError: expected '' to match /calc\(.*\+15px\)/
+
+- Expected:
+/calc\(.*\+15px\)/
+
++ Received:
+""
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:63:46
+     61|         stubBar(15, "left");
+     62|         acquireRootScrollLock();
+     63|         expect(flat(root.style.paddingLeft)).toMatch(/calc\(.*\+15px\)…
+       |                                              ^
+     64|         expect(root.style.paddingRight).toBe("");
+     65|         releaseRootScrollLock();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads nothing where the gutter holds
+AssertionError: expected '' to be 'hidden' // Object.is equality
+
+- Expected
++ Received
+
+- hidden
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:72:37
+     70|         stubBar(0);
+     71|         acquireRootScrollLock();
+     72|         expect(root.style.overflow).toBe("hidden");
+       |                                     ^
+     73|         expect(root.style.paddingLeft).toBe("");
+     74|         expect(root.style.paddingRight).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetSlideTransform — a translate LONGHAND, never a transform fn > travels the box and its gap to the edge, so a sheet set in from it leaves wholly
+AssertionError: expected '100% 0' to be 'calc(1 * (100% + 20px)) 0' // Object.is equality
+
+Expected: "calc(1 * (100% + 20px)) 0"
+Received: "100% 0"
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:69:53
+     67|
+     68|     it("travels the box and its gap to the edge, so a sheet set in fro…
+     69|         expect(sheetSlideTransform("right", 1, 20)).toBe("calc(1 * (10…
+       |                                                     ^
+     70|         expect(sheetSlideTransform("left", 1, 20)).toBe("calc(-1 * (10…
+     71|         expect(sheetSlideTransform("bottom", 0.5, 12)).toBe("0 calc(0.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > scrimDetentRamp (the law on the way in and out) > scales the law to 0 below its floor
+TypeError: scrimDetentRamp is not a function
+ ❯ tests/components/sheet/sheet-motion.test.ts:101:16
+     99| describe("scrimDetentRamp (the law on the way in and out)", () => {
+    100|     it("scales the law to 0 below its floor", () => {
+    101|         expect(scrimDetentRamp(0, 0.4)).toBe(0);
+       |                ^
+    102|         expect(scrimDetentRamp(-0.02, 0.4)).toBe(0);
+    103|         expect(scrimDetentRamp(0.2, 0.4)).toBeCloseTo((0.28 + 0.44 * 0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > scrimDetentRamp (the law on the way in and out) > is the law at and above its floor, and wherever the floor is 0
+TypeError: scrimDetentRamp is not a function
+ ❯ tests/components/sheet/sheet-motion.test.ts:108:47
+    106|
+    107|     it("is the law at and above its floor, and wherever the floor is 0…
+    108|         for (const t of [0.4, 0.7, 1]) expect(scrimDetentRamp(t, 0.4))…
+       |                                               ^
+    109|         expect(scrimDetentRamp(0, 0)).toBe(0.28);
+    110|         expect(scrimDetentRamp(0.1, 0)).toBeCloseTo(0.28 + 0.44 * 0.1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades in from 0 and slides past the edge on the way in, until the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:172:24
+    170|         open.value = true;
+    171|         await at(0);
+    172|         expect(past()).toBe(true);
+       |                        ^
+    173|         expect(dim()).toBe(0);
+    174|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from what it shows when a close starts below the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:202:24
+    200|         open.value = false;
+    201|         await at(0.2);
+    202|         expect(past()).toBe(true);
+       |                        ^
+    203|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+    204|         await at(0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from the lowest rung on a close from rest
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:217:24
+    215|         open.value = false;
+    216|         await at(0.6);
+    217|         expect(past()).toBe(true);
+       |                        ^
+    218|         expect(dim()).toBeCloseTo(LAW(0.6), 6);
+    219|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > opens again from 0 after a close that started below the lowest rung
+AssertionError: expected 0.28 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.28
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:234:23
+    232|         open.value = true;
+    233|         await at(0);
+    234|         expect(dim()).toBe(0);
+       |                       ^
+    235|         await at(0.1);
+    236|         expect(dim()).toBeCloseTo(LAW(0.1) / 4, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > carries the dim on when the host lowers its lowest rung on the way in
+AssertionError: expected 0.41200000000000003 to be close to 0.22472727272727272, received difference is 0.1872727272727273, but expected 5e-7
+ ❯ tests/components/sheet/sheet-motion.test.ts:247:24
+    245|         await at(0.3);
+    246|         const before = dim();
+    247|         expect(before).toBeCloseTo((LAW(0.3) * 0.3) / 0.55, 6);
+       |                        ^
+    248|         lowest.value = 0.3;
+    249|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  tests/components/sheet/sheet-reach.test.ts > gate:G-SHEET-REACH — a detent is a size, so the actions stay on the edge > translates a detented sheet only by what is not up — at every resting rung the box is stationary
+AssertionError: expected 2 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 2
+
+ ❯ tests/components/sheet/sheet-reach.test.ts:95:35
+     93|         expect(detentRules).not.toMatch(/\btransform\s*:/);
+     94|         const translates = detentRules.match(/\btranslate\s*:[^;]*;/g)…
+     95|         expect(translates.length).toBe(4);
+       |                                   ^
+     96|         expect(translates.filter((t) => t.includes("var(--_sheet-below…
+     97|         expect(translates.filter((t) => t.includes("var(--_sheet-past-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  tests/composables/motion/exit-clock.test.ts > runExitClock > calls done on the frame after the one that reached the end
+AssertionError: expected [ 'frame 0.67', 'tick', …(2) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+  [
++   "frame 0.67",
+    "tick",
+    "frame 1.00",
+-   "tick",
+    "done",
+  ]
+
+ ❯ tests/composables/motion/exit-clock.test.ts:38:31
+     36|         expect(seen[seen.length - 1]).toBe(1);
+     37|         // The end is a frame of its own; done follows it on the next,…
+     38|         expect(log.slice(-4)).toEqual(["tick", "frame 1.00", "tick", "…
+       |                               ^
+     39|         expect(log.filter((l) => l === "done")).toHaveLength(1);
+     40|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  tests/composables/motion/exit-clock.test.ts > runExitClock > never calls done once stopped on its last frame
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/composables/motion/exit-clock.test.ts:66:22
+     64|         }
+     65|         expect(ended).toBe(true);
+     66|         expect(done).toBe(0);
+       |                      ^
+     67|     });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  20 failed | 30 passed (50)
+   Start at  20:03:04
+   Duration  1.88s (transform 606ms, setup 265ms, import 1.15s, tests 280ms, environment 1.00s)
+

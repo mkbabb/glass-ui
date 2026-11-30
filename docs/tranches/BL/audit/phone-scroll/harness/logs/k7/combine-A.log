@@ -1,0 +1,69 @@
+== 11.1.1, cure.patch then dock-frames.patch
+first rc=0
+second rc=0
+== 11.1.2, cure.patch then dock-frames.patch
+first rc=0
+second rc=0
+== 11.1.1, cure.patch then repin-ink.patch
+first rc=0
+second rc=0
+== 11.1.1, cure.patch then repin-leave.patch
+first rc=0
+second rc=1
+  1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej'
+  1 out of 2 hunks failed--saving rejects to 'src/components/popover/Popover.vue.rej'
+  2 out of 3 hunks failed--saving rejects to 'src/components/popover/PopoverContent.vue.rej'
+  2 out of 7 hunks failed--saving rejects to 'src/components/sheet/SheetContent.vue.rej'
+  rej ./src/components/dialog/DialogContent.vue.rej
+  rej ./src/components/popover/Popover.vue.rej
+  rej ./src/components/popover/PopoverContent.vue.rej
+  rej ./src/components/sheet/SheetContent.vue.rej
+== 11.1.2, cure.patch then repin-leave-1112.patch
+first rc=0
+second rc=1
+  1 out of 3 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej'
+  1 out of 2 hunks failed--saving rejects to 'src/components/popover/Popover.vue.rej'
+  2 out of 3 hunks failed--saving rejects to 'src/components/popover/PopoverContent.vue.rej'
+  2 out of 7 hunks failed--saving rejects to 'src/components/sheet/SheetContent.vue.rej'
+  1 out of 2 hunks failed--saving rejects to 'src/components/sheet/detents/use.ts.rej'
+  rej ./src/components/dialog/DialogContent.vue.rej
+  rej ./src/components/popover/Popover.vue.rej
+  rej ./src/components/popover/PopoverContent.vue.rej
+  rej ./src/components/sheet/SheetContent.vue.rej
+  rej ./src/components/sheet/detents/use.ts.rej
+== 11.1.1, dock-frames.patch then cure.patch
+first rc=0
+second rc=0
+== 11.1.2, dock-frames.patch then cure.patch
+first rc=0
+second rc=0
+== 11.1.1, repin-ink.patch then cure.patch
+first rc=0
+second rc=0
+== 11.1.1, repin-leave.patch then cure.patch
+first rc=0
+second rc=1
+  1 out of 2 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej'
+  1 out of 1 hunks failed--saving rejects to 'src/components/popover/Popover.vue.rej'
+  2 out of 3 hunks failed--saving rejects to 'src/components/popover/PopoverContent.vue.rej'
+  2 out of 7 hunks failed--saving rejects to 'src/components/sheet/SheetContent.vue.rej'
+  rej ./src/components/dialog/DialogContent.vue.rej
+  rej ./src/components/popover/Popover.vue.rej
+  rej ./src/components/popover/PopoverContent.vue.rej
+  rej ./src/components/sheet/SheetContent.vue.rej
+== 11.1.2, repin-leave-1112.patch then cure.patch
+first rc=1
+  1 out of 2 hunks failed--saving rejects to 'src/components/sheet/detents/use.ts.rej'
+second rc=1
+  1 out of 2 hunks failed--saving rejects to 'src/components/dialog/DialogContent.vue.rej'
+  1 out of 1 hunks failed--saving rejects to 'src/components/popover/Popover.vue.rej'
+  2 out of 3 hunks failed--saving rejects to 'src/components/popover/PopoverContent.vue.rej'
+  2 out of 7 hunks failed--saving rejects to 'src/components/sheet/SheetContent.vue.rej'
+  rej ./src/components/dialog/DialogContent.vue.rej
+  rej ./src/components/popover/Popover.vue.rej
+  rej ./src/components/popover/PopoverContent.vue.rej
+  rej ./src/components/sheet/SheetContent.vue.rej
+  rej ./src/components/sheet/detents/use.ts.rej
+dock-frames on 11.1.1: both orders give the same tree
+dock-frames on 11.1.2: both orders give the same tree
+repin-ink on 11.1.1: both orders give the same tree

@@ -1,5 +1,5 @@
 diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
-index bb4c604..daebd5a 100644
+index bb4c60469fd2a31189298d047622a56aee629932..daebd5a376e14ba98d7dff9d5f7ebb7c974f3b58 100644
 --- a/src/components/dock/composables/useDockRunMark.ts
 +++ b/src/components/dock/composables/useDockRunMark.ts
 @@ -77,10 +77,13 @@ function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
@@ -18,34 +18,42 @@ index bb4c604..daebd5a 100644
      }
      return null;
 diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
-index 9a8605b..2518e16 100644
+index 9a8605ba09cf16496f911c9374f2e40d1a55fe74..3573310b011a1a7ac80e88055d5c018f9a24dc04 100644
 --- a/src/components/pager-dots/PagerDots.vue
 +++ b/src/components/pager-dots/PagerDots.vue
-@@ -451,6 +451,11 @@ const liveMessage = computed(() => {
- 
-         gap: var(--pager-rail-gap);
-         position: relative;
-+        /* The rail is never narrower than its pips: a parent that sizes or flexes it
-+           (a dock seat, a flex row) would otherwise shrink the hit cells under a bed
-+           that keeps its own, and cut the end dots in half. */
-+        flex: none;
-+        min-inline-size: max-content;
+@@ -468,8 +468,16 @@ const liveMessage = computed(() => {
+         flex-direction: column;
      }
  
-     /* THE BED LAYER — N crisp pips, NEVER filtered. */
-@@ -559,6 +564,7 @@ const liveMessage = computed(() => {
++    /* THE BED AND THE TARGETS SIZE BY ONE RULE. Both rows are the rail's flex rows on
++       the one gap, each cell `--pager-hit-cell` at rest and shrinking alike when the
++       rail's parent gives it less room than its cells, so a pip's centre stays its
++       target's centre and the rail stays inside the box it is given. A bed that kept
++       its cells while the targets shrank set the taps off their pips and ran the end
++       pips past the rail. */
+     .goo-dot {
+-        flex: 0 0 var(--pager-hit-cell);
++        flex: 0 1 var(--pager-hit-cell);
++        min-inline-size: 0;
++        min-block-size: 0;
+         width: var(--pager-hit-cell);
+         height: var(--pager-hit-cell);
+         display: grid;
+@@ -559,6 +567,9 @@ const liveMessage = computed(() => {
      .pager-dot {
          position: relative;
          z-index: 1;
-+        flex: 0 0 var(--pager-hit-cell);
++        flex: 0 1 var(--pager-hit-cell);
++        min-inline-size: 0;
++        min-block-size: 0;
          /* target ≡ cell, so the inset is identically zero and does not exist */
          width: var(--pager-hit-cell);
          height: var(--pager-hit-cell);
 diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
-index 077233b..56adea0 100644
+index eb424cbb78a11873ffbacd17d4f5164d17088f5b..e193b175b89fcddd058296082ddef1d1d9876767 100644
 --- a/src/styles/glass/glass-capsule.css
 +++ b/src/styles/glass/glass-capsule.css
-@@ -132,9 +132,12 @@
+@@ -105,9 +105,12 @@
         home of the safe-inset routing (the standalone `padding`/`background-clip`
         sites in the dock-control recipe files collapsed onto it — proof:dock-controls
         C3). Two legs, ONE token home:
@@ -61,7 +69,7 @@ index 077233b..56adea0 100644
         • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
           read. A fixed-square icon control needs `padding` to define a content box
           SMALLER than the cell (the plate insets within the square); a text control
-@@ -145,7 +148,6 @@
+@@ -118,7 +121,6 @@
         face with the `background` shorthand (`active`, the `--dock-active-*` cohort in
         controls/icon-button.css), which would reset the clip to `border-box`: an icon
         control's plate is one inset box at rest, hovered, pressed and selected. */
@@ -71,17 +79,18 @@ index 077233b..56adea0 100644
      }
 diff --git a/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
 new file mode 100644
-index 0000000..c3c67fa
+index 0000000000000000000000000000000000000000..3439169a864101a15ecec5357bed0b4c3637e773
 --- /dev/null
 +++ b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,114 @@
 +// A PagerDots in a dock is never the run's destination.
 +//
 +// The run's mark glides one selected plate onto the first `aria-current` element on the
 +// run's coordinates. A PagerDots in the `group` register marks its current dot with
 +// `aria-current="true"`, which is a position inside the pager, not a destination of the
-+// dock, so the plate must not glide onto it. And the pager rail is never flexed below its
-+// pips, nor does the dock's content-box fill clip reach a consumer's capsule.
++// dock, so the plate must not glide onto it. The pager's pips and targets size by one
++// rule, so a rail its parent squeezes keeps each tap on its pip and stays in its box; and
++// the dock's content-box fill clip does not reach a consumer's capsule.
 +import { readFileSync } from "node:fs";
 +import { resolve } from "node:path";
 +
@@ -164,15 +173,18 @@ index 0000000..c3c67fa
 +        wrapper.unmount();
 +    });
 +
-+    it("holds the rail at its pips when a parent flexes it", () => {
++    it("sizes the bed's pips and the targets by one rule, and never pins the rail", () => {
 +        const sfc = strip(
 +            readFileSync(resolve(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8"),
 +        );
 +        const rail = sfc.match(/\n\s*\.pager-dots\s*\{([^}]*)\}/)?.[1] ?? "";
-+        expect(rail).toMatch(/flex:\s*none/);
-+        expect(rail).toMatch(/min-inline-size:\s*max-content/);
-+        const dot = sfc.match(/\n\s*\.pager-dot\s*\{([^}]*)\}/)?.[1] ?? "";
-+        expect(dot).toMatch(/flex:\s*0 0 var\(--pager-hit-cell\)/);
++        expect(rail).not.toMatch(/flex:\s*none/);
++        expect(rail).not.toMatch(/min-inline-size:\s*max-content/);
++        for (const sel of ["goo-dot", "pager-dot"]) {
++            const cell = sfc.match(new RegExp(`\\n\\s*\\.${sel}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
++            expect(cell).toMatch(/flex:\s*0 1 var\(--pager-hit-cell\)/);
++            expect(cell).toMatch(/min-inline-size:\s*0/);
++        }
 +    });
 +
 +    it("clips only the dock's own icon control to its content box", () => {

@@ -21,6 +21,12 @@ the release is cut.
   painted, the leaving surface is inert, and the same Enter reopens it with the highlight
   where you left it. A row picked with Enter or Space still closes the list and leaves focus
   on the trigger, with nothing reopened by the key's release.
+- A Select or a modal menu hides the rest of the page from screen readers while it is open,
+  and on 11.1.1 that hide stayed until the surface had gone. Now the trigger, and the part of
+  the page it sits in, come out of the hide the moment focus lands on the trigger, so a
+  screen reader is never left on a hidden control; the rest of the page comes back when the
+  surface has gone, as before. Inside a modal dialog, the dialog's own hide of the page
+  stays.
 - Glass now decides where focus goes when one of these leaves, so it ends in one place each
   time. It goes back to the trigger, unless the reader moves it during the leave: a Tab
   right after Escape lands on the next control and stays there (in Safari that is
@@ -32,9 +38,13 @@ the release is cut.
   close of the same menu by a pick sends focus back to its trigger.
 - A leaving list, menu or click popover lets every tap and click through, as a leaving sheet
   or dialog already does. It keeps its place on the page while it fades: if its trigger is
-  re-laid under it, it stays put; if the page or the box it sits in scrolls, it moves with
-  its trigger; and if the trigger sits in a sticky bar or a fixed dock that holds still
-  while the page scrolls under it, the surface holds still with it, as on 11.1.1.
+  re-laid under it, it stays put, also when the page or another box scrolls a moment later;
+  if the page or the box the trigger sits in scrolls, it moves with its trigger; if the
+  trigger sits in a sticky bar or a fixed dock that holds still while the page scrolls under
+  it, the surface holds still with it, as on 11.1.1; and one you place against a box of your
+  own keeps to that box. If it reopens after its trigger moved, it glides back to the
+  trigger over about a dozen frames (some 200 ms on a 60 Hz screen) instead of jumping
+  there.
 - If your own `close-auto-focus` listener prevents the event to send focus somewhere
   itself, that still wins, as before.
 
@@ -44,7 +54,9 @@ the release is cut.
   last painted frame. On the reka-ui 2.11 that colour runs, 11.1.1 sent it 3 to 8 ms after
   the Escape, with the plate still at full light. With the fix each event lands just after
   the overlay's last faded frame: about 190 to 215 ms after the close for the dialog, and
-  200 to 275 ms for the drawer, in Chromium and WebKit on colour's reka.
+  200 to 275 ms for the drawer, in Chromium on colour's reka. I read WebKit on the release's
+  own reka (2.10.1), not colour's: there the dialog's lands 209 to 225 ms after the close and
+  the drawer's about 300 ms (242 ms with reduced motion).
   When colour takes the release, those three overlays can go back from `close-auto-focus`
   to `leave-finished`.
 - The colour-space Select's sheet at 390 no longer takes a press while it leaves. A tap
@@ -74,6 +86,9 @@ the release is cut.
   last painted frame. On the detented sheet it lands 372 to 409 ms after the close, one
   frame after the last faded frame, and 232 to 366 ms with reduced motion, in Chromium and
   WebKit; on 11.1.1 it came when the spring settled, about 760 ms after the close.
+- The easing picker in the short layout hangs from the screen's top through its own box.
+  If the controls pane scrolls while the picker leaves, it stays at the top, as on 11.1.1.
+  I read that with a popover placed against a box pinned to the top of a page that scrolls.
 - Your dock menus place against their own `reference`. A leaving menu now holds against
   that reference as it holds against a trigger; I read that in glass's tests, not on your
   page. The dock menu prevents its own `close-auto-focus` while the share popover or a
@@ -89,9 +104,10 @@ the release is cut.
 - The easing Select at 390 keeps its value when a tap or a key meant to reopen it comes
   while it leaves; that was the one regression against production.
 - A leaving dock menu holds where it is. When a section pick re-lays the dock during the
-  menu's fade, the menu now stays put: 30 px of travel with its trigger on 11.1.1, 0 px with
-  the fix, at 390 and 1440, in Chromium and WebKit. A tap where the leaving menu stood
-  reaches the page; on 11.1.1 it chose the item under it.
+  menu's fade, and `<main>` then scrolls to the section's place, the menu stays put through
+  both: 30 px of travel with its trigger on 11.1.1, 0 px with the fix, in Chromium and
+  WebKit (the re-lay alone at 390 and 1440, the re-lay and the scroll at 1440). A tap where
+  the leaving menu stood reaches the page; on 11.1.1 it chose the item under it.
 - The paper's contents popover on the phone opens from the sticky bar, and a chosen row or
   Scroll to top scrolls the paper while the popover leaves. The leaving panel stays under
   the bar with its trigger, as on 11.1.1, at both motions. The admin audit log's filters
@@ -113,18 +129,19 @@ the release is cut.
 ## daraksha
 
 - daraksha gets the same fixes on its menus, its popover and its sheets, and the release
-  fits the caps you raised: 490 KB of script in all and 130 KB for the Scripture route.
+  fits the caps you raised: 490 KB of script in all and 130 KB for the Scripture route. I
+  built today's master on 11.1.1 and on the fix and ran your `check-budget.mjs` on each;
+  both pass.
 - The eager entry doesn't grow. The dock, the tooltip and motion-core pull the same 39
-  modules and the same bytes as on 11.1.1, and the Scripture route read 129,760 B on my
-  last build of daraksha against 129,770 B before, which is chunk-hash noise, so it sits
-  about 3.4 KB under its new cap.
-- The lazy chunks grow by about 1.3 KB gzipped in all, most of it in the popover's chunk:
+  modules and the same bytes as on 11.1.1, and every module in the entry chunk renders to
+  the same size. The Scripture route reads 129,905 B against 129,875 B on 11.1.1, about
+  3.2 KB under its new cap; the 30 B are the new chunk names inside its chunks, a few
+  bytes each.
+- Script in all grows by about 1.8 KB gzipped, most of it in the popover's lazy chunk:
   the code that holds the page for a modal popover ships with every popover, though
   daraksha's isn't modal, and the popover's chunk also carries what keeps a leaving list or
-  menu in place. My last build of daraksha read 494,850 B in all, and this glass weighs
-  about what that build was made on, so the total should sit near 494,850 B, about 6.9 KB
-  under the new 501,760 B cap. daraksha's own reading of the 11.1.2 cure, 493,592 B in all
-  and 129,773 B on Scripture, fits too.
+  menu in place. The total reads 496,929 B against 495,164 B on 11.1.1, about 4.7 KB under
+  the new 501,760 B cap.
 
 Thanks,
 Mike

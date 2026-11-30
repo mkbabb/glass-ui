@@ -1,0 +1,24 @@
+ ✓ tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > defaults to HOVER_INTENT_MS, the wait every dock had 48ms
+ × tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > delays the open by the intent it is given 13ms
+ × tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > opens nothing for a pointer that leaves inside the intent 7ms
+ × tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > reads a changed intent at the next hover 5ms
+ ✓ tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > leaves focus instant 5ms
+ × tests/components/command/field-register.test.ts > CommandInput's register > is a field inline, on the Select trigger's register 50ms
+ × tests/components/command/field-register.test.ts > CommandInput's register > is the plate's header in a CommandDialog 26ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots without slideLabel > names each dot by its number and renders no tooltip 22ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots without slideLabel > selects on a long press, as before 7ms
+ × tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > names each dot by what it opens 7ms
+ × tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > shows the name while a long touch press stays down, and the lift selects nothing 4ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > selects on a tap and shows no name 3ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > lets the next tap select after a long press that fired no click 3ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > drops the long press once the finger travels past the slop 2ms
+ ✓ tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > opens nothing for a mouse held down 2ms
+ ✓ tests/components/custom/dock/GlassDock.run-plain.test.ts > GlassDock run > writes nothing by default, so the run stays a snap scroller 35ms
+ × tests/components/custom/dock/GlassDock.run-plain.test.ts > GlassDock run > marks the root data-run="plain" in both postures 8ms
+ × tests/components/custom/dock/GlassDock.run-plain.test.ts > GlassDock run > is read by the run's clip, its pan and the cap's off switch 1ms
+ FAIL  tests/components/constellation/still.test.ts [ tests/components/constellation/still.test.ts ]
+Error: Failed to resolve import "@glass/components/constellation/stillField" from "tests/components/constellation/still.test.ts". Does the file exist?
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+       ×1.17). See density.css's coarse register. */
+ Test Files  5 failed (5)
+      Tests  9 failed | 9 passed (18)

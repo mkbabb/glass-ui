@@ -1,0 +1,371 @@
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 9a8605b..f58c4e0 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -1,7 +1,9 @@
+ <script setup lang="ts">
+-import type { HTMLAttributes } from "vue";
+-import { computed, nextTick, ref, watch } from "vue";
++import type { FunctionalComponent, HTMLAttributes } from "vue";
++import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
++import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ import { cn } from "../_shared/class-names";
++import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+ import { usePagerWorm } from "./worm";
+ 
+@@ -60,8 +62,10 @@ export interface PagerDotsProps {
+      */
+     panelIds?: string[];
+     /**
+-     * Resolve a member's accessible name for the step announcement. With it the
+-     * rail announces "Slide 3 of 8: Materials"; without it, "Slide 3 of 8".
++     * Name each member by what its dot opens. With it each dot is called
++     * "Materials, 3 of 8" and shows that name in a glass tooltip on hover, on keyboard
++     * focus and on a long press, and the rail announces "Slide 3 of 8: Materials";
++     * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
+      */
+     slideLabel?: (index: number) => string;
+     /** Announce the step in an owned polite region. Default true. */
+@@ -223,9 +227,74 @@ function select(i: number, policy: SequenceWindowPolicy = "recentre"): void {
+ 
+ /** A pointer activation. The touched dot must not move under the pointer. */
+ function press(i: number): void {
++    // A long press showed the dot's name; lifting the finger after it goes nowhere.
++    if (pressNamed) {
++        pressNamed = false;
++        return;
++    }
+     select(i, "nudge");
+ }
+ 
++// A NAMED DOT SAYS WHERE IT GOES. With `slideLabel` each dot sits in a glass Tooltip and
++// carries its member's name; without it the rail renders what it always did, with no
++// tooltip nodes, and `Bare` stands in for the three wrappers. The name opens on a mouse
++// hover and on keyboard focus; the focus a tap leaves opens nothing
++// (`ignore-non-keyboard-focus`), and a touch or a pen opens no hover. On a touch screen a
++// long press shows the name while the finger stays down. The plate keeps a 16 px gutter
++// from the screen's edge and wraps at the tooltip's inline cap.
++const Bare: FunctionalComponent = (_props, { slots }) => slots.default?.();
++Bare.inheritAttrs = false;
++const named = computed(() => typeof props.slideLabel === "function");
++function dotLabel(i: number): string {
++    return named.value
++        ? `${props.slideLabel!(i)}, ${i + 1} of ${count.value}`
++        : `Go to slide ${i + 1}`;
++}
++
++const NAME_PRESS_MS = 500;
++const NAME_PRESS_SLOP_PX = 10;
++const nameIndex = ref<number | null>(null);
++let namePressTimer: ReturnType<typeof setTimeout> | null = null;
++let namePressFrom: { x: number; y: number } | null = null;
++let pressNamed = false;
++
++function setNameOpen(i: number, open: boolean): void {
++    if (open) nameIndex.value = i;
++    else if (nameIndex.value === i) nameIndex.value = null;
++}
++function cancelNamePress(): void {
++    if (namePressTimer) clearTimeout(namePressTimer);
++    namePressTimer = null;
++    namePressFrom = null;
++}
++function onDotDown(i: number, event: PointerEvent): void {
++    pressIndex.value = i;
++    pressNamed = false;
++    cancelNamePress();
++    if (!named.value || event.pointerType === "mouse") return;
++    namePressFrom = { x: event.clientX, y: event.clientY };
++    namePressTimer = setTimeout(() => {
++        namePressTimer = null;
++        pressNamed = true;
++        nameIndex.value = i;
++    }, NAME_PRESS_MS);
++}
++function onDotMove(event: PointerEvent): void {
++    if (!namePressFrom) return;
++    const moved = Math.hypot(event.clientX - namePressFrom.x, event.clientY - namePressFrom.y);
++    if (moved > NAME_PRESS_SLOP_PX) cancelNamePress();
++}
++function onDotEnd(event: PointerEvent): void {
++    releasePress();
++    cancelNamePress();
++    if (pressNamed) nameIndex.value = null;
++    if (event.type === "pointercancel") pressNamed = false;
++}
++function onDotContextMenu(event: Event): void {
++    if (pressNamed) event.preventDefault();
++}
++onBeforeUnmount(cancelNamePress);
++
+ // The hand's state, held where the paint is. The pips live in the bed layer and
+ // the pointer is over a button in a different layer, so no CSS selector relates
+ // them; two integers do. Before this, rest, hover and press computed
+@@ -376,37 +445,53 @@ const liveMessage = computed(() => {
+         </div>
+ 
+         <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+-        <button
+-            v-for="(i, k) in shown"
+-            :key="i"
+-            :ref="(el) => setDot(i, el as Element | null)"
+-            type="button"
+-            :role="pattern === 'group' ? undefined : 'tab'"
+-            :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
+-            :aria-controls="
+-                pattern === 'group' ? undefined : panelIds?.[i] || undefined
+-            "
+-            :aria-current="
+-                pattern === 'group' && i === activeIndex ? 'true' : undefined
+-            "
+-            :aria-label="`Go to slide ${i + 1}`"
+-            :tabindex="rovingTabindex(i)"
+-            :data-active="i === activeIndex ? '' : undefined"
+-            :data-edge="
+-                (k === 0 && win.clippedStart) ||
+-                (k === shown.length - 1 && win.clippedEnd)
+-                    ? ''
+-                    : undefined
+-            "
+-            data-slot="pager-dot"
+-            class="pager-dot focus-ring"
+-            @click="press(i)"
+-            @pointerenter="hoverIndex = i"
+-            @pointerleave="hoverIndex === i && (hoverIndex = null)"
+-            @pointerdown="pressIndex = i"
+-            @pointerup="releasePress"
+-            @pointercancel="releasePress"
+-        />
++        <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
++             keyboard gave it, and on a touch or pen press held half a second. Without it the
++             wrappers render nothing of their own. -->
++        <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
++            <component
++                :is="named ? Tooltip : Bare"
++                v-for="(i, k) in shown"
++                :key="i"
++                :open="nameIndex === i"
++                @update:open="setNameOpen(i, $event)"
++            >
++                <component :is="named ? TooltipTrigger : Bare" as-child>
++                    <button
++                        :ref="(el) => setDot(i, el as Element | null)"
++                        type="button"
++                        :role="pattern === 'group' ? undefined : 'tab'"
++                        :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
++                        :aria-controls="
++                            pattern === 'group' ? undefined : panelIds?.[i] || undefined
++                        "
++                        :aria-current="
++                            pattern === 'group' && i === activeIndex ? 'true' : undefined
++                        "
++                        :aria-label="dotLabel(i)"
++                        :tabindex="rovingTabindex(i)"
++                        :data-active="i === activeIndex ? '' : undefined"
++                        :data-edge="
++                            (k === 0 && win.clippedStart) ||
++                            (k === shown.length - 1 && win.clippedEnd)
++                                ? ''
++                                : undefined
++                        "
++                        data-slot="pager-dot"
++                        class="pager-dot focus-ring"
++                        @click="press(i)"
++                        @pointerenter="hoverIndex = i"
++                        @pointerleave="hoverIndex === i && (hoverIndex = null)"
++                        @pointerdown="onDotDown(i, $event)"
++                        @pointermove="onDotMove"
++                        @pointerup="onDotEnd"
++                        @pointercancel="onDotEnd"
++                        @contextmenu="onDotContextMenu"
++                    />
++                </component>
++                <TooltipContent v-if="named" side="top">{{ slideLabel!(i) }}</TooltipContent>
++            </component>
++        </component>
+ 
+         <!-- The step announcement's owned region. -->
+         <span
+@@ -566,6 +651,7 @@ const liveMessage = computed(() => {
+         border: 0;
+         cursor: pointer;
+         background: transparent;
++        -webkit-touch-callout: none;
+     }
+ 
+     /* THE RAIL IS ALIVE IN THE HAND. Rest, hover and press computed byte-identical
+diff --git a/src/components/pager-dots/README.md b/src/components/pager-dots/README.md
+index fda1b12..37df45a 100644
+--- a/src/components/pager-dots/README.md
++++ b/src/components/pager-dots/README.md
+@@ -75,6 +75,16 @@ than fixed.
+ index and the accessible name, so it owns the "Slide 3 of 8: Materials"
+ announcement. Pass `:announce="false"` when the host already has one.
+ 
++## Named dots
++
++With `slideLabel` a dot is named by what it opens: its accessible name is
++"Materials, 3 of 8", and it shows "Materials" in a glass `Tooltip` above the rail. The
++name opens on a mouse hover and on keyboard focus. On a touch screen a tap selects the
++dot and shows no name, and a long press shows the name while the finger stays down;
++lifting the finger after it selects nothing. The tooltip keeps a 16 px gutter from the
++screen's edge. Without `slideLabel` a dot is "Go to slide 3" and the rail renders no
++tooltip.
++
+ ## Props
+ 
+ `count` · `v-model:active` · `orientation` · `windowFit` · `ring` · `pattern`
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index d078e9f..d9667f2 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -41,6 +41,9 @@ const placementProps = computed(() => ({
+     align: props.align,
+     alignOffset: props.alignOffset,
+     avoidCollisions: true,
++    // The family's edge: a hint ends 16px short of the screen, as a menu, a select and a
++    // popover do, so a name over an end dot stays whole.
++    collisionPadding: 16,
+ }));
+ 
+ /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
+diff --git a/tests/components/pager-dots/named.test.ts b/tests/components/pager-dots/named.test.ts
+new file mode 100644
+index 0000000..0078b4b
+--- /dev/null
++++ b/tests/components/pager-dots/named.test.ts
+@@ -0,0 +1,133 @@
++// PagerDots names its dots from `slideLabel`, in a glass Tooltip. Without the prop the
++// rail is what it was: "Go to slide n" and no tooltip nodes. With it, a touch or pen
++// press held for half a second shows the name while the finger stays down, and the lift
++// that follows selects nothing; a tap selects and shows nothing. The hover and the
++// keyboard-focus paths are reka's, read in a browser.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++import PagerDots from "@glass/components/pager-dots/PagerDots.vue";
++
++const NAMES = ["Materials", "Methods", "Results"];
++const wrappers: Array<{ unmount: () => void }> = [];
++
++function mountRail(props: Record<string, unknown> = {}) {
++    const wrapper = mount(PagerDots, { props: { count: 3, ...props }, attachTo: document.body });
++    wrappers.push(wrapper);
++    return wrapper;
++}
++
++// The test renderer stubs the portal, so the name's state is read off its trigger: reka
++// writes `data-state` (open: "instant-open" or "delayed-open") and `aria-describedby`.
++const named = (el: { attributes: (k: string) => string | undefined }) =>
++    (el.attributes("data-state") ?? "closed") !== "closed";
++
++function pointer(el: Element, type: string, init: PointerEventInit = {}) {
++    el.dispatchEvent(
++        new PointerEvent(type, { bubbles: true, pointerType: "touch", clientX: 10, clientY: 10, ...init }),
++    );
++}
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++describe("PagerDots without slideLabel", () => {
++    it("names each dot by its number and renders no tooltip", () => {
++        const w = mountRail();
++        const dots = w.findAll('[data-slot="pager-dot"]');
++        expect(dots.map((d) => d.attributes("aria-label"))).toEqual([
++            "Go to slide 1",
++            "Go to slide 2",
++            "Go to slide 3",
++        ]);
++        expect(dots[0]!.attributes("data-state")).toBeUndefined();
++    });
++
++    it("selects on a long press, as before", async () => {
++        const w = mountRail();
++        const dot = w.findAll('[data-slot="pager-dot"]')[1]!;
++        pointer(dot.element, "pointerdown");
++        vi.advanceTimersByTime(700);
++        pointer(dot.element, "pointerup");
++        await dot.trigger("click");
++        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
++        expect(named(dot)).toBe(false);
++    });
++});
++
++describe("PagerDots with slideLabel", () => {
++    const slideLabel = (i: number) => NAMES[i]!;
++
++    it("names each dot by what it opens", () => {
++        const w = mountRail({ slideLabel });
++        expect(w.findAll('[data-slot="pager-dot"]').map((d) => d.attributes("aria-label"))).toEqual(
++            ["Materials, 1 of 3", "Methods, 2 of 3", "Results, 3 of 3"],
++        );
++    });
++
++    it("shows the name while a long touch press stays down, and the lift selects nothing", async () => {
++        const w = mountRail({ slideLabel });
++        const dot = w.findAll('[data-slot="pager-dot"]')[2]!;
++        pointer(dot.element, "pointerdown");
++        vi.advanceTimersByTime(499);
++        await nextTick();
++        expect(named(dot)).toBe(false);
++        vi.advanceTimersByTime(1);
++        await nextTick();
++        expect(named(dot)).toBe(true);
++        expect(dot.attributes("aria-describedby")).toBeTruthy();
++        pointer(dot.element, "pointerup");
++        await dot.trigger("click");
++        await nextTick();
++        expect(w.emitted("update:active")).toBeUndefined();
++        expect(named(dot)).toBe(false);
++    });
++
++    it("selects on a tap and shows no name", async () => {
++        const w = mountRail({ slideLabel });
++        const dot = w.findAll('[data-slot="pager-dot"]')[1]!;
++        pointer(dot.element, "pointerdown");
++        vi.advanceTimersByTime(120);
++        pointer(dot.element, "pointerup");
++        await dot.trigger("click");
++        vi.advanceTimersByTime(1000);
++        await nextTick();
++        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
++        expect(named(dot)).toBe(false);
++    });
++
++    it("lets the next tap select after a long press that fired no click", async () => {
++        const w = mountRail({ slideLabel });
++        const dot = w.findAll('[data-slot="pager-dot"]')[1]!;
++        pointer(dot.element, "pointerdown");
++        vi.advanceTimersByTime(600);
++        pointer(dot.element, "pointerup");
++        pointer(dot.element, "pointerdown");
++        pointer(dot.element, "pointerup");
++        await dot.trigger("click");
++        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
++    });
++
++    it("drops the long press once the finger travels past the slop", async () => {
++        const w = mountRail({ slideLabel });
++        const dot = w.findAll('[data-slot="pager-dot"]')[1]!;
++        pointer(dot.element, "pointerdown");
++        pointer(dot.element, "pointermove", { clientX: 10, clientY: 30 });
++        vi.advanceTimersByTime(700);
++        await nextTick();
++        expect(named(dot)).toBe(false);
++    });
++
++    it("opens nothing for a mouse held down", async () => {
++        const w = mountRail({ slideLabel });
++        const dot = w.findAll('[data-slot="pager-dot"]')[1]!;
++        pointer(dot.element, "pointerdown", { pointerType: "mouse" });
++        vi.advanceTimersByTime(700);
++        await nextTick();
++        expect(named(dot)).toBe(false);
++    });
++});

@@ -1,5 +1,5 @@
 diff --git a/src/components/dock/styles/adaptive-legibility.css b/src/components/dock/styles/adaptive-legibility.css
-index 01bde56..5aca646 100644
+index 01bde5664eee0f27131fcc77f7c45236ae9d19c5..5aca6467f308a3f1ab1a8a3a6b7ca7b41157d78d 100644
 --- a/src/components/dock/styles/adaptive-legibility.css
 +++ b/src/components/dock/styles/adaptive-legibility.css
 @@ -94,10 +94,12 @@
@@ -19,9 +19,28 @@ index 01bde56..5aca646 100644
          backdrop-filter: none;
          -webkit-backdrop-filter: none;
      }
+diff --git a/src/components/dock/styles/dock.css b/src/components/dock/styles/dock.css
+index 7fc6b34984aae46340b40b1527d4bc2b527dfce0..bae486e2c04a1887ad27259a0a42ff75c1025584 100644
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -133,10 +133,10 @@
+            `--glass-border-floating`, by t (`--_dock-edge-lerp`). The library writes
+            both tokens as relative colours of `--foreground` (tokens/glass.css), since
+            a mix whose two arms are both translucent mixes kills the page in
+-           Playwright WebKit. A held or static dock paints both ends in
+-           `--glass-border-floating` (morph.css, adaptive-legibility.css) and sets the
+-           lerp to that token alone, so a host's translucent mix there is never mixed
+-           with itself.
++           Playwright WebKit. A held dock paints both ends in `--glass-border-floating`
++           (morph.css) and a static one in `--glass-border-dock`
++           (adaptive-legibility.css), each setting the lerp to that token alone, so a
++           host's translucent mix there is never mixed with itself.
+ 
+            A host colours either end with `--dock-plate-expanded-border` or
+            `--dock-plate-collapsed-border`. The library declares neither, so with
 diff --git a/tests/styles/dock-static-edge.test.ts b/tests/styles/dock-static-edge.test.ts
 new file mode 100644
-index 0000000..1e95894
+index 0000000000000000000000000000000000000000..1e95894f264409fd55d868b157a7698339eef760
 --- /dev/null
 +++ b/tests/styles/dock-static-edge.test.ts
 @@ -0,0 +1,37 @@

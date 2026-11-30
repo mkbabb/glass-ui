@@ -1,0 +1,119 @@
+aliases: --tw-ease=bloom
+docs/restart/apotheosis/tranches/T6/artefacts/W1-gates.txt:24: [press] '200ms', 'cubic-bezier(', '0.3s', 'var(--spring-press,' -> RED (4), rc=1
+docs/restart/apotheosis/tranches/T6/artefacts/W1-gates.txt:49: [press] UM-13 `transition-timing-function: var(--spring-press, ease)` appended to tokens.css
+docs/restart/apotheosis/tranches/T6/artefacts/W1-gates.txt:50: [press] -> tokens.css:40 'var(--spring-press,'; RED (1) rc=1; reverted -> GREEN rc=0
+docs/restart/apotheosis/tranches/T6/artefacts/W1-gates.txt:115: [press] UM-13 `200ms cubic-bezier(` -> 2 hits rc=1; `var(--spring-press, ease)` -> rc=1; `0.3s linear(0, 1)` -> rc=1.
+docs/restart/apotheosis/tranches/T6/artefacts/W1-gates.txt:272: [press] glass.yaml:24; UM-13 `200ms cubic-bezier(` (2), `var(--spring-press,` (1), `0.3s linear(0` in main.ts (2);
+docs/restart/apotheosis/tranches/T6/r11/R11-SPEC-DESIGN.md:265: [present] | dock pop-ups (floor choice, •••) | glass-ui `Popover`'s own presence, not restyled | `--spring-present` | seats at once |
+docs/restart/apotheosis/tranches/T6/r11/R11-SPEC-DESIGN.md:268: [bloom] | warning count appearing or leaving | scale | `--spring-bloom` | seats at once |
+docs/restart/apotheosis/tranches/T6/r11/R11-SPEC-DESIGN.md:271: [press] | two knobs merging into a capsule | the capsule's length | `--spring-press` | seats at once |
+docs/restart/apotheosis/tranches/T6/r11/R11-SPEC-DESIGN.md:272: [present] | White / Color rail swap | the rail row's height | `--spring-present` | seats at once |
+docs/restart/apotheosis/tranches/T6/r11/R11-SPEC-DESIGN.md:273: [bloom] | a rail appearing on a plate row | scale along the row, from the start edge | `--spring-bloom` | seats at once |
+docs/restart/apotheosis/tranches/T6/r11/archive/dig-apex.md:68: [present] | C8 | Owner checklist items (UI-C5, UI-CG3, UI-W0-SEAM). "a sheet enters on the dock curve and dismisses on the gentle one". "the radius ladder 24, 16, 10 and pill holds in WebKit and Chromium". "the
+docs/restart/apotheosis/tranches/T6/r11/views/climate.md:242: [bloom] | a knob arriving or leaving (Heat/Cool to Heat drops the cool knob; off drops both) | scale | `--spring-bloom` | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/climate.md:244: [press] | a set point changed from elsewhere | the knob's `translate`; the set arc redrawn under an opacity cross-fade | `--spring-press`; ease token | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/climate.md:248: [bloom] | the dashed track; "Back to schedule" arriving | opacity (G11); scale | `--duration-slow`; `--spring-bloom` | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/climate.md:249: [bloom] | a rail arriving on a row | scale from the start edge (`SD:273`) | `--spring-bloom` | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/grammar.md:254: [press] | failed control springing back | translate (thumb) or inline-size (fill) | `--spring-press` | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/grammar.md:255: [bloom] | alert mark, door glyph arriving or leaving | scale | `--spring-bloom` | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/grammar.md:257: [dock] | dock tab selection | **glass-ui's own: the seats' `inline-size`** (`--spring-dock`); the one layout motion we accept, because it is the part's (owner decision pending, G3) | glass-ui's | at once |
+docs/restart/apotheosis/tranches/T6/r11/views/grammar.md:258: [panel] | sheet, pop-up | as G10 and `SD:` s8a | `--spring-panel`, `--spring-present` | the fade alone |
+docs/restart/apotheosis/tranches/T6/r11/views/plants.md:75: [bloom] Every part below was checked in the pinned `GU/` 11.0.0 typings or CSS, or in `FE/`. **value.js** is used once: the lit head bubble's glyph ink is G5's on-lit rule, value.js `contrastInk`, 3:1. **keyf
+docs/restart/apotheosis/tranches/T6/r11/views/plants.md:107: [press] **The fold is glass-ui's `Collapsible`, with its size animation switched off by its own token** (O20: "true glass-ui ... components, throughout"). The part animates `block-size` (`GU/collapsible.css`,
+docs/restart/apotheosis/tranches/T6/r11/views/plants.md:144: [bloom] | motion | sprigs: `scaleY` only, `--spring-bloom`, staggered. Today's rule also moves each sprig's opacity from 0.9 to 1 (`marks.css:82-95`), two properties on one element against G11; that transitio
+docs/restart/apotheosis/tranches/T6/r11/views/plants.md:297: [bloom] 8. LOW, keyframes.js reason overstated: restated as per-play loops during a stagger; `springLinearStops` is the source of `--spring-bloom` (section 3).
+docs/restart/apotheosis/tranches/T6/r11/views/schedule.md:116: [press] - Refused: the handle springs back (`--spring-press`); the sheet stays open with HA's words.
+docs/restart/apotheosis/tranches/T6/r11/views/schedule.md:119: [present] - **Motion.** One property each: a held handle's `translate`; the centre's words swap by `opacity`. **When the clock changes the phase, the centre's glyph changes by one `translate`**: the sun and moo
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:25: [panel] - **Arrival and exit.** `sheet-rise`: 26px and 0.98, on `--spring-panel` (`FE/tiles/css/sheet.css:23,115-120`). Every way out (close, Escape, a tap on the veil, a pull on the grabber past 96px, `FE/ti
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:28: [press] - **The head is the power control** for anything that switches (light, fan, purifier, humidifier, switch, plug). The 96px bubble, centred, glyph at 40 in its pose, is `role="switch"` with `aria-checke
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:74: [present] - **Off (the state the owner photographed).** HA reports no brightness, `color_mode` or colour for an off light, so there is nothing true to draw on a rail, and an empty rail is the grey slab of `19-2
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:83: [present] - *Light off (the state in `19-25-37.png`):* there are no rails to mark, so hover or focus brings a **preview block below the presets** (below, so the item under the pointer does not move): the bright
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:127: [bloom] | stop | `STOP` (8), in the rail form | `Button emphasis="secondary" iconOnly size="lg"`, name "Stop" | its 44px slot at the end of the line is reserved and empty at rest; Stop springs in by scale (`-
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:131: [present] - **In flight the rail tells the truth about travel** (O24: "closing, opening ... in progress"). While a finger is down the fill is under it (G9). On release the asked position stays as **one `marks` 
+docs/restart/apotheosis/tranches/T6/r11/views/sheets.md:216: [present] - **Motion** is G11's table. Used here: the sheet's rise and its reverse; the head's breath and its press; the rail block and the preview block arriving and leaving by height on `--spring-present` (`S
+docs/restart/apotheosis/tranches/T6/r11/views/shell.md:114: [present] - **Motion.** The pop-up's own presence, `--spring-present`; under reduced motion it appears at once (G11).
+docs/restart/apotheosis/tranches/T6/r11/views/shell.md:139: [bloom] - **Motion.** The ring blooms on arrival (`--spring-bloom`, one property, `Resident.ts:64-70`); still otherwise.
+docs/restart/apotheosis/tranches/T6/r11/views/shell.md:147: [bloom] - **States.** Unavailable (the engine's phase select is gone): the seat is absent and the count carries it (3.6). **Motion:** the glyph changes pose on a phase edge, `--spring-bloom`, one property.
+docs/restart/apotheosis/tranches/T6/r11/views/shell.md:162: [bloom] - **Motion.** It arrives and leaves on `scale`, `--spring-bloom`; the number changes with no motion; the tabs do not move (3.1).
+docs/restart/apotheosis/tranches/T6/r14/PEERS-2026-11-27.md:24: [present] - Points glass names as ours already: the floor chevron is our own and turns on `--spring-present`, so glass's caret
+docs/restart/refinement/frontend-lab/pass-2/PASS-2-REPORT.md:36: [dock] registers (30→31), the full `var()` closure resolves in the real CSS engine, `--spring-dock`
+frontend/src/cards/glass-house/Resident.ts:71: [bloom own] "transition-[opacity,transform] duration-(--spring-bloom-duration) ease-(--spring-bloom) " +
+frontend/src/cards/glass-house/Resident.ts:134: [present] class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+frontend/src/core/arrive_view.ts:66: [present] easing: style.getPropertyValue("--spring-present").trim()
+frontend/src/features/glass-exception/tier.ts:37: [present own] enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+frontend/src/styles/motion/tokens.css:8: [dock own] * (`var(--spring-dock-duration) var(--spring-dock)`; a leaving part on `--spring-<x>-exit-duration`),
+frontend/src/styles/motion/tokens.css:24: [press] --spring-press: var(--l-motion-spring-press);
+frontend/src/styles/motion/tokens.css:25: [present] --spring-present: var(--l-motion-spring-present);
+frontend/src/styles/motion/tokens.css:26: [dock] --spring-dock: var(--l-motion-spring-dock);
+frontend/src/styles/motion/tokens.css:27: [panel] --spring-panel: var(--l-motion-spring-panel);
+frontend/src/styles/motion/tokens.css:28: [bloom] --spring-bloom: var(--l-motion-spring-bloom);
+frontend/src/styles/motion/tokens.css:29: [world] --spring-world: var(--l-motion-spring-world);
+frontend/src/tiles/arrive.ts:4: [present] * 10). It arrives by height on `--spring-present` and leaves by height on the shorter exit clock,
+frontend/src/tiles/css/bubble.css:146: [bloom own] animation: bubble-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/day.css:81: [present own] transition: height var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/day_lines.css:169: [bloom own] animation: phase-pose var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/device.css:137: [bloom own] animation: stop-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/device.css:178: [present own] transition: rotate var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/device.css:208: [present] * speed, an off light's preview. By height on `--spring-present`, out on the shorter exit clock;
+frontend/src/tiles/css/device.css:224: [present own] animation: by-height var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/dial.css:199: [dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+frontend/src/tiles/css/dial.css:277: [bloom own] transition: scale var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/home.css:86: [press own] transition: translate var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/marks.css:37: [bloom own] transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:81: [bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:98: [present own] transition: transform var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/marks.css:110: [bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:166: [bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:178: [bloom own] transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/rooms.css:265: [dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+frontend/src/tiles/css/rooms.css:271: [present own] transform var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/sheet.css:167: [present own] transition: grid-template-rows var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/slide.css:155: [press own] clip-path var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:199: [press own] transition: transform var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:205: [press own] transition: scale var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:237: [press own] animation: slide-nudge var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:242: [press own] animation: slide-nudge var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:276: [bloom own] animation: slide-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/tabs.css:127: [bloom own] animation: dock-bloom var(--spring-bloom-duration) var(--spring-bloom) both;
+tests/frontend/cards/glass-space/u13_fix2.component.ts:143: [present] test("arrive and leave as one block by height, on --spring-present", async () => {
+tests/frontend/unit/core/arrive_view.test.ts:13: [present] element.style.setProperty("--spring-present", "ease-in-out");
+tests/frontend/unit/gates/fixtures/motion_literal/clean.css:5: [press own] transform var(--spring-press-duration) var(--spring-press);
+tests/frontend/unit/gates/fixtures/motion_literal/seeded-fallback.css:3: [press] transition-timing-function: var(--spring-press, ease-out);
+tests/frontend/unit/gates/static_gates.test.ts:74: [press] expect(found.map(({ match }) => match)).toEqual(["var(--spring-press,"]);
+www/glass/chunks/sheet.CZQUIcgD.js:4: [dock own] ":host{--ink:var(--l-color-foreground);--ink-soft:color-mix(in oklab, var(--l-color-foreground) 68%, transparent);--chrome-room:calc(var(--header-height,56px) + env(safe-area-inset-top) + 76px);color:
+www/glass/chunks/sheet.CZQUIcgD.js:7: [bloom own] ".glyph{fill:none;stroke:currentColor;stroke-width:var(--glyph-stroke);stroke-linecap:round;stroke-linejoin:round;overflow:visible}:not(.button)>.glyph{inline-size:var(--icon-lg);block-size:var(--icon
+www/glass/chunks/sheet.CZQUIcgD.js:8: [press own] ".schedule{container:schedule/inline-size}.schedule-body{flex-direction:column;align-items:center;gap:24px;display:flex}.schedule-column{flex-direction:column;gap:8px;inline-size:min(100%,440px);displ
+www/glass/chunks/sheet.CZQUIcgD.js:9: [bloom own] ".row.goodnight-row{display:flex}.row.goodnight-row>.goodnight-name{font-size:var(--type-body);font-weight:600}.goodnight-wait{inline-size:100%;block-size:var(--row-h)}.coming-paused{min-height:var(--
+www/glass/chunks/sheet.CZQUIcgD.js:11: [dock own] ".dial{aspect-ratio:1;width:100%;color:inherit;font:inherit;touch-action:pan-y;background:0 0;border:0;padding:0;display:block;position:relative;container:dial/inline-size}button.dial{border-radius:va
+www/glass/chunks/sheet.CZQUIcgD.js:13: [press own] ".home-top{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 0 0;display:flex}.home-headline{font-size:var(--type-display-2);letter-spacing:-.03em;text-wrap:balance;color:var(--foregro
+www/glass/chunks/sheet.CZQUIcgD.js:14: [present own] ".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:none}[data
+www/glass/chunks/sheet.CZQUIcgD.js:16: [bloom own] ".dock-spacer{display:block}.dock-pin{box-sizing:border-box;display:flex;position:relative}.dock-pin[data-pinned]{position:fixed;inset-block-start:calc(var(--header-height) + var(--safe-area-inset-top
+www/glass/chunks/sheet.CZQUIcgD.js:18: [bloom own] ".detail,.sheet-controls,.light-body{flex-direction:column;gap:16px;display:flex}.sheet-controls[data-gone]{opacity:var(--opacity-disabled)}.sheet-head-block{flex-direction:column;align-items:center;g
+www/glass/chunks/sheet.CZQUIcgD.js:21: [press own] ".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-from);--slide-text:var(--foreground);block-size:var(--slide-h);border-r
+www/glass/chunks/sheet.CZQUIcgD.js:23: [present own] ".auto{gap:16px;max-inline-size:560px;margin-inline:auto;display:grid;container:auto/inline-size}.auto-section{gap:12px;display:grid}.auto-words-focal{font-size:var(--type-display-2);text-wrap:balance
+www/glass/chunks/sheet.CZQUIcgD.js:24: [bloom own] ".bubble,.slide{--fill-secured:color-mix(in oklab, var(--l-color-success) var(--l-secured-strength), transparent);--fill-open:color-mix(in oklab, var(--l-color-alarm-bright) var(--l-open-strength), tr
+www/glass/chunks/sheet.PoF74Pm2.js:4: [dock own] ":host{--ink:var(--l-color-foreground);--ink-soft:color-mix(in oklab, var(--l-color-foreground) 68%, transparent);--chrome-room:calc(var(--header-height,56px) + env(safe-area-inset-top) + 76px);color:
+www/glass/chunks/sheet.PoF74Pm2.js:7: [bloom own] ".glyph{fill:none;stroke:currentColor;stroke-width:var(--glyph-stroke);stroke-linecap:round;stroke-linejoin:round;overflow:visible}:not(.button)>.glyph{inline-size:var(--icon-lg);block-size:var(--icon
+www/glass/chunks/sheet.PoF74Pm2.js:8: [present own] ".schedule{container:schedule/inline-size}.schedule-frame{flex-direction:column;display:flex}.schedule-body{flex-direction:column;gap:24px;display:flex}.schedule-sky{inline-size:100%}.schedule-column{
+www/glass/chunks/sheet.PoF74Pm2.js:9: [bloom own] ".row.goodnight-row{display:flex}.row.goodnight-row>.goodnight-name{font-size:var(--type-body);font-weight:600}.goodnight-wait{inline-size:100%;block-size:var(--row-h)}.coming-paused{margin:8px 0 0}.c
+www/glass/chunks/sheet.PoF74Pm2.js:11: [dock own] ".dial{aspect-ratio:1;width:100%;color:inherit;font:inherit;touch-action:pan-y;background:0 0;border:0;padding:0;display:block;position:relative;container:dial/inline-size}button.dial{border-radius:va
+www/glass/chunks/sheet.PoF74Pm2.js:14: [press own] ".home-top{justify-items:start;margin-block-end:0}.home-words-enter-active,.home-words-leave-active{transition:opacity var(--l-motion-show) var(--ease-out)}.home-words-leave-active{transition-duration
+www/glass/chunks/sheet.PoF74Pm2.js:15: [present own] ".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:none}[data
+www/glass/chunks/sheet.PoF74Pm2.js:17: [bloom own] ".dock-spacer{display:block}:host(glass-shell-dock){z-index:3;position:fixed;inset-block-start:calc(var(--header-height) + var(--safe-area-inset-top) + 8px)}:host(glass-shell-dock[data-raised]){z-inde
+www/glass/chunks/sheet.PoF74Pm2.js:19: [bloom own] ".detail,.sheet-controls,.light-body{flex-direction:column;gap:16px;display:flex}.sheet-controls[data-gone]{opacity:var(--opacity-disabled)}.sheet-head-block{flex-direction:column;align-items:center;g
+www/glass/chunks/sheet.PoF74Pm2.js:22: [press own] ".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-from);--slide-text:var(--foreground);block-size:var(--slide-h);border-r
+www/glass/chunks/sheet.PoF74Pm2.js:25: [bloom own] ".bubble,.slide{--fill-secured:color-mix(in oklab, var(--l-color-success) var(--l-secured-strength), transparent);--fill-open:color-mix(in oklab, var(--l-color-alarm-bright) var(--l-open-strength), tr
+www/glass/chunks/tier.Z0I6lYtU.js:12: [present own] enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+www/glass/chunks/tier.ibSYy25-.js:12: [present own] enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+www/glass/glass-ha.DBpL9GPG.js:73: [present] easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.DBpL9GPG.js:120: [press own] var rt = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press
+www/glass/glass-ha.DBpL9GPG.js:588: [bloom own] }), $t = "glass-people", en = "fill", tn = Symbol("glass-house opens"), nn = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foregr
+www/glass/glass-ha.DBpL9GPG.js:633: [present] class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+www/glass/glass-ha.De8yQbdI.js:74: [present] easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.De8yQbdI.js:121: [press own] var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press
+www/glass/glass-ha.De8yQbdI.js:596: [bloom own] }), tn = "glass-people", nn = "fill", rn = Symbol("glass-house opens"), an = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foregr
+www/glass/glass-ha.De8yQbdI.js:641: [present] class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+www/glass/glass-ha.SR60u8kx.js:73: [present] easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.SR60u8kx.js:120: [press own] var rt = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press
+www/glass/glass-ha.SR60u8kx.js:588: [bloom own] }), $t = "glass-people", en = "fill", tn = Symbol("glass-house opens"), nn = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foregr
+www/glass/glass-ha.SR60u8kx.js:633: [present] class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"

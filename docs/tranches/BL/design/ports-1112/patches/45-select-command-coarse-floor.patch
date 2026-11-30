@@ -1,5 +1,5 @@
 diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
-index 68ce6be..5bb605f 100644
+index 68ce6be752bdfc233e5259039f6a1539e0405738..5bb605f2675f8f3c2c90b6acf6c614e259fe4d26 100644
 --- a/src/components/command/CommandInput.vue
 +++ b/src/components/command/CommandInput.vue
 @@ -41,11 +41,14 @@ onBeforeUnmount(() => {
@@ -18,11 +18,11 @@ index 68ce6be..5bb605f 100644
              :auto-focus="props.autoFocus"
              :disabled="props.disabled"
 diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
-index 82cfa38..cf9ed2b 100644
+index 2f390e7d4d9ee6eb58f6befc486f6eb8287378be..32fb5619c76286e9c6d5407b36aea68476cd8102 100644
 --- a/src/components/select/SelectTrigger.vue
 +++ b/src/components/select/SelectTrigger.vue
-@@ -47,8 +47,13 @@ const forwardedAttrs = computed(() => {
-        glass-capsule.css — the "ready to open" lift a flat cream pill lacks).
+@@ -48,8 +48,13 @@ const forwardedAttrs = computed(() => {
+        a flat cream pill lacks).
         `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
         are `cursor-default`, the thing you click to open them is not. -->
 +    <!-- `data-control-target` is the shared coarse-pointer 44px floor
@@ -37,7 +37,7 @@ index 82cfa38..cf9ed2b 100644
          @pointerdown="openInput?.mark('pointer')"
 diff --git a/tests/components/select/coarse-touch-floor.test.ts b/tests/components/select/coarse-touch-floor.test.ts
 new file mode 100644
-index 0000000..bb53b6e
+index 0000000000000000000000000000000000000000..bb53b6e5721b81f78a71fd7c6d4a81e1278ff7d0
 --- /dev/null
 +++ b/tests/components/select/coarse-touch-floor.test.ts
 @@ -0,0 +1,53 @@

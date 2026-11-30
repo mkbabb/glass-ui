@@ -1,0 +1,733 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b28fe45..e4c17a5 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -50,6 +50,9 @@ the existing Reka-backed menu, select, or popover families.
+ - `false` never collapses: hover, focus, the idle window and outside clicks leave it
+   open.
+ 
++A pointer opens a collapsed dock once it has moved into or inside it and stayed inside
++for `HOVER_INTENT_MS` (60 ms). A page scrolled under a still pointer carries a dock under
++it with no move, so that dock stays closed until the pointer moves.
+ A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
+ once the pointer and focus have left it. A dock mounted `"open"` arms that window at
+ mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index dd171aa..917bb5a 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -66,7 +66,7 @@ export interface UseDockStateReturn {
+      * answers a hand, and "a popover is open" is not one.
+      */
+     graspHeld: ComputedRef<boolean>;
+-    /** Mouseenter handler — transitions `collapsed → hover`. */
++    /** Mouseenter handler — cancels a pending fold. The root's own `pointerenter` starts the hover intent, or arms it for the first pointer move inside. */
+     onMouseEnter: () => void;
+     /** Mouseleave handler — schedules `hover → collapsed` after `collapseDelay`. */
+     onMouseLeave: (e?: MouseEvent) => void;
+@@ -86,12 +86,99 @@ export interface UseDockStateReturn {
+     collapse: () => void;
+ }
+ 
++/* WHERE THE POINTER LAST STOOD. One record for every mounted dock: the screen point of
++   the last mouse or pen move this page saw. Every engine sends a dock its `pointerenter`
++   before the move that carried the pointer in, so at that enter the record is where the
++   pointer was before it. An enter at another point is the pointer moving into the dock;
++   an enter at the same point is the dock moving under a pointer that stands still.
++   The record holds only while the page sees the pointer's moves, so it is forgotten when
++   it stops seeing them: the pointer goes into a frame, whose moves are the frame's; it
++   leaves the page (a `pointerout` to nothing); a context menu or a select's list opens;
++   the window loses focus; the page is hidden. A native drag needs nothing of its own: an
++   engine either sends that `pointerout` as the drag starts, or sends no enter after the
++   drop until the pointer moves. A point the page does not know proves no move, so such
++   an enter only arms the intent. */
++let pointerX = NaN;
++let pointerY = NaN;
++let pointerWatchers = 0;
++
++function forgetPointer() {
++    pointerX = NaN;
++    pointerY = NaN;
++}
++
++/** The innermost element an event hit, through open shadow roots. */
++function hitOf(e: Event): Element | null {
++    const t = e.composedPath()[0];
++    return t instanceof Element ? t : null;
++}
++
++const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
++    [
++        "pointermove",
++        (e) => {
++            const p = e as PointerEvent;
++            if (p.pointerType === "touch") return;
++            pointerX = p.screenX;
++            pointerY = p.screenY;
++        },
++    ],
++    [
++        "pointerover",
++        (e) => {
++            if (hitOf(e)?.matches("iframe, object, embed")) forgetPointer();
++        },
++    ],
++    [
++        "pointerdown",
++        (e) => {
++            if (hitOf(e)?.closest("select")) forgetPointer();
++        },
++    ],
++    [
++        "pointerout",
++        (e) => {
++            if (!(e as PointerEvent).relatedTarget) forgetPointer();
++        },
++    ],
++    ["contextmenu", forgetPointer],
++    [
++        "blur",
++        (e) => {
++            // The window's own blur; an element's blur reaches this capture listener too.
++            if (!(e.target instanceof Node)) forgetPointer();
++        },
++    ],
++    [
++        "visibilitychange",
++        () => {
++            if (document.visibilityState === "hidden") forgetPointer();
++        },
++    ],
++];
++
++function watchPointer(): () => void {
++    if (typeof window === "undefined") return () => {};
++    if (pointerWatchers++ === 0) {
++        for (const [type, listener] of POINTER_RECORD) {
++            window.addEventListener(type, listener, { capture: true, passive: true });
++        }
++    }
++    return () => {
++        if (--pointerWatchers > 0) return;
++        for (const [type, listener] of POINTER_RECORD) {
++            window.removeEventListener(type, listener, { capture: true });
++        }
++        forgetPointer();
++    };
++}
++
+ /**
+  * Dock state machine with three states and ref-counted child holds.
+  *
+  * ```
+  * State Machine:
+- *   COLLAPSED ──(mouseenter/focusin)──→ HOVER
++ *   COLLAPSED ──(a pointer moving in, or moving after it, or focusin)──→ HOVER
+  *   HOVER ──(mouseleave + timeout)──→ COLLAPSED
+  *   HOVER ──(clickCollapsed)──→ PINNED
+  *   PINNED ──(clickOutside)──→ COLLAPSED
+@@ -107,7 +194,7 @@ export interface UseDockStateReturn {
+ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     // The collapse delay is the one idle window, `DOCK_COLLAPSE_DELAY_MS` (six
+     // seconds), a forgiving window before auto-collapse. The ~60ms HOVER_INTENT_MS
+-    // enter dwell is kept as a sweep-past guard. The stationary, state-sized hit frame
++    // intent dwell is kept as a sweep-past guard. The stationary, state-sized hit frame
+     // removes the moving-edge recheck because it never sweeps the cursor.
+     const {
+         collapseDelay = DOCK_COLLAPSE_DELAY_MS,
+@@ -156,7 +243,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     let isCollapsing = false;
+ 
+     /* The hover intent dwell is a genuine sweep-past guard. A collapsed→hover expansion
+-       from `onMouseEnter` is deferred briefly;
++       from a pointer moving in (`startHoverIntent`) is deferred briefly;
+        a spurious enter from a fast cursor sweep is canceled by the immediately-following
+        leave (which clears the pending dwell via `clearHoverIntent`) before it commits. A
+        genuine human hover dwells past the window and expands. The dwell is bypassed for
+@@ -169,7 +256,29 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        re-fire enter↔leave — there is nothing to guard. Clean break, no alias. */
+     let hoverIntentTimer: ReturnType<typeof setTimeout> | null = null;
+ 
++    /* THE INTENT COUNTS FROM A MOVE. An enter alone is not the reader reaching for the
++       dock: a page scrolled under a still pointer carries an in-flow dock under it, and the
++       engine sends the dock an enter with no move behind it. The root's own `pointerenter`
++       decides, since every engine sends it before the move that brought the pointer in
++       (one sends the compatibility `mouseenter` only after that move). An enter at a point
++       other than where the pointer last stood is that move, and starts the dwell. Otherwise
++       (the same point, or a point the page does not know) the enter only arms the intent,
++       and the first pointer move inside that goes somewhere starts it. A move the engine
++       sends after a scroll with the pointer still (the same screen point, no movement) is
++       not one. A touch has no hover and starts nothing here. The arm lasts while the dock
++       stays collapsed; focus-in stays instant. */
++    let intentArmed = false;
++    let armedX = NaN;
++    let armedY = NaN;
++
++    function armHoverIntent(x: number, y: number) {
++        intentArmed = true;
++        armedX = x;
++        armedY = y;
++    }
++
+     function clearHoverIntent() {
++        intentArmed = false;
+         if (hoverIntentTimer) {
+             clearTimeout(hoverIntentTimer);
+             hoverIntentTimer = null;
+@@ -405,10 +514,16 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         (root, _, onCleanup) => {
+             if (!root) return;
+             root.addEventListener("pointerdown", onPressStart, true);
++            root.addEventListener("pointerenter", onPointerEnter);
++            root.addEventListener("pointermove", onPointerMove, { passive: true });
+             window.addEventListener("pointerdown", onAnyPressStart, true);
++            const unwatchPointer = watchPointer();
+             onCleanup(() => {
+                 root.removeEventListener("pointerdown", onPressStart, true);
++                root.removeEventListener("pointerenter", onPointerEnter);
++                root.removeEventListener("pointermove", onPointerMove);
+                 window.removeEventListener("pointerdown", onAnyPressStart, true);
++                unwatchPointer();
+             });
+         },
+         // Attached with the ref itself, so no press can precede it.
+@@ -420,6 +535,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         if (getAlwaysExpanded()) {
+             state.value = "pinned";
+         }
++        // An open dock has no intent to arm: whatever opened it (the dwell, a focus, a
++        // press, `expand()`) used it, and a fold under a resting pointer arms nothing.
++        if (state.value !== "collapsed") intentArmed = false;
+         if (onStateChange && prevState !== state.value) {
+             onStateChange(state.value, prevState);
+         }
+@@ -502,34 +620,54 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+ 
+     // --- Mouse handlers ---
+ 
++    function onPointerEnter(e: PointerEvent) {
++        if (e.pointerType === "touch" || isQuiet() || pressOnly()) return;
++        if (state.value !== "collapsed") return;
++        clearHoverIntent();
++        const known = !Number.isNaN(pointerX);
++        if (known && (e.screenX !== pointerX || e.screenY !== pointerY)) startHoverIntent();
++        else armHoverIntent(e.screenX, e.screenY);
++    }
++
+     function onMouseEnter() {
+         if (isQuiet() || pressOnly()) return;
+         clearTimer();
+-        if (state.value === "collapsed") {
+-            // Defer collapsed→hover expansion by the intent
+-            // dwell. A spurious enter from the morphing edge sweeping back over a
+-            // stationary cursor is canceled by the immediately-following leave
+-            // (`onMouseLeave` clears the pending dwell) before the expand commits,
+-            // breaking the enter↔leave oscillation. A genuine human hover dwells
+-            // past the window. The dwell re-checks `state === "collapsed"` at fire
+-            // time so a pin/expand mid-dwell is honoured.
+-            clearHoverIntent();
+-            hoverIntentTimer = setTimeout(() => {
+-                hoverIntentTimer = null;
+-                if (isQuiet() || seatAct) return;
+-                if (state.value === "collapsed") {
+-                    if (pressHolds()) {
+-                        expandOnPressEnd ??= "hover";
+-                        return;
+-                    }
+-                    state.value = "hover";
+-                    syncDerived();
+-                }
+-            }, HOVER_INTENT_MS);
++        // The root's `pointerenter` has started or armed the intent. An enter it did not
++        // see (a chassis or a test that sends only this event) arms it.
++        if (state.value === "collapsed" && !intentArmed && !hoverIntentTimer) {
++            armHoverIntent(NaN, NaN);
+         }
+         // If pinned, no-op (stays pinned)
+     }
+ 
++    function onPointerMove(e: PointerEvent) {
++        if (!intentArmed || e.pointerType === "touch") return;
++        const still =
++            e.screenX === armedX && e.screenY === armedY && !e.movementX && !e.movementY;
++        if (!still) startHoverIntent();
++    }
++
++    function startHoverIntent() {
++        intentArmed = false;
++        if (isQuiet() || pressOnly() || state.value !== "collapsed") return;
++        // Defer collapsed→hover expansion by the intent dwell. A sweep that leaves
++        // inside it clears the pending dwell (`onMouseLeave`) before the expand commits;
++        // a genuine hover dwells past it. The dwell re-checks `state === "collapsed"`
++        // at fire time so a pin/expand mid-dwell is honoured.
++        hoverIntentTimer = setTimeout(() => {
++            hoverIntentTimer = null;
++            if (isQuiet() || seatAct) return;
++            if (state.value === "collapsed") {
++                if (pressHolds()) {
++                    expandOnPressEnd ??= "hover";
++                    return;
++                }
++                state.value = "hover";
++                syncDerived();
++            }
++        }, HOVER_INTENT_MS);
++    }
++
+     function onMouseLeave(e?: MouseEvent) {
+         if (isQuiet() || pressOnly()) return;
+         // A leave cancels any pending hover-intent dwell: a
+diff --git a/src/components/dock/constants.ts b/src/components/dock/constants.ts
+index 1b65c15..1a66190 100644
+--- a/src/components/dock/constants.ts
++++ b/src/components/dock/constants.ts
+@@ -40,8 +40,9 @@ export const DOCK_CONTEXT_LABEL = "glass-ui:dock-context";
+ /** `Symbol()` label for the `DockCrossfadeContext` injection key (`dockCrossfadeContext.ts`). */
+ export const DOCK_LAYER_GROUP_LABEL = "glass-ui:dock-layer-group";
+ 
+-/** Intent dwell before a collapsed→hover expand commits. A chasing leave inside
+- * this window cancels the expansion. */
++/** Intent dwell before a collapsed→hover expand commits, counted from the pointer's move
++ * into the dock, or from its first move inside when the dock came under a still pointer.
++ * A chasing leave inside this window cancels the expansion. */
+ export const HOVER_INTENT_MS = 60;
+ 
+ /** A touch or pen press held this long on a collapsed dock's persistent seat expands
+diff --git a/tests-visual/dock-morph-family.spec.ts b/tests-visual/dock-morph-family.spec.ts
+index 635d5a7..77c457a 100644
+--- a/tests-visual/dock-morph-family.spec.ts
++++ b/tests-visual/dock-morph-family.spec.ts
+@@ -93,6 +93,8 @@ test("(c) — under PRM the dock seats synchronously (every control inside the b
+         if (!dock) return { found: false } as const;
+         // Hover to expand (the dock's expand-on-hover), wait for the synchronous seat.
+         dock.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
++        // The intent counts from the first pointer move inside, not from the enter.
++        dock.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, screenX: 1, screenY: 1, pointerType: "mouse" }));
+         await sleep(400);
+         const box = dock.getBoundingClientRect();
+         // Every interactive control must seat INSIDE the dock rect (no control outside,
+diff --git a/tests/components/custom/dock/GlassDock.figure-props.test.ts b/tests/components/custom/dock/GlassDock.figure-props.test.ts
+index 22a1313..19b4fdf 100644
+--- a/tests/components/custom/dock/GlassDock.figure-props.test.ts
++++ b/tests/components/custom/dock/GlassDock.figure-props.test.ts
+@@ -45,6 +45,7 @@ describe("GlassDock expandOn", () => {
+         const w = mountDock();
+         expect(isExpanded(w)).toBe(false);
+         await w.trigger("mouseenter");
++        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
+         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+         await nextTick();
+         expect(isExpanded(w)).toBe(true);
+@@ -53,6 +54,7 @@ describe("GlassDock expandOn", () => {
+     it("press: a hover dwell and focus inside do not open it", async () => {
+         const w = mountDock({ expandOn: "press" });
+         await w.trigger("mouseenter");
++        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
+         vi.advanceTimersByTime(HOVER_INTENT_MS + 500);
+         await nextTick();
+         expect(isExpanded(w)).toBe(false);
+diff --git a/tests/components/custom/dock/GlassDock.idle-window.test.ts b/tests/components/custom/dock/GlassDock.idle-window.test.ts
+index d520f7c..5caf7ba 100644
+--- a/tests/components/custom/dock/GlassDock.idle-window.test.ts
++++ b/tests/components/custom/dock/GlassDock.idle-window.test.ts
+@@ -32,6 +32,7 @@ it("a dock the pointer leaves stays open for six seconds, then folds", async ()
+     wrappers.push(w);
+     const expanded = () => w.classes().includes("expanded");
+     await w.trigger("mouseenter");
++    await w.trigger("pointermove", { screenX: 5, screenY: 5 });
+     vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+     await nextTick();
+     expect(expanded()).toBe(true);
+diff --git a/tests/components/custom/dock/GlassDock.intent-move.test.ts b/tests/components/custom/dock/GlassDock.intent-move.test.ts
+new file mode 100644
+index 0000000..ae25880
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.intent-move.test.ts
+@@ -0,0 +1,295 @@
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import DockControl from "@glass/components/dock/DockControl.vue";
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import { DOCK_COLLAPSE_DELAY_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
++
++/**
++ * The hover intent counts from a pointer move, not from the enter. A page scrolled under a
++ * still pointer carries an in-flow dock under it, and the engine sends the dock an enter
++ * with no move behind it, so that enter opens nothing until the pointer moves.
++ *
++ * Each engine orders the enter and the move that caused it differently (read in Chromium
++ * 149, Firefox 151 and Playwright WebKit 26.5), and every one sends the dock's own
++ * `pointerenter` before that move. The cells replay each order. The engine half is the
++ * lane's browser witness.
++ */
++
++const wrappers: VueWrapper[] = [];
++
++function mountDock() {
++    const w = mount(GlassDock, {
++        slots: {
++            default: () => [h(DockControl, { "aria-label": "Options" }, () => "o")],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    wrappers.push(w);
++    return w;
++}
++
++const expanded = (w: VueWrapper) => w.classes().includes("expanded");
++
++interface At {
++    x: number;
++    y: number;
++    dx?: number;
++    dy?: number;
++    pointerType?: string;
++}
++
++function fire(el: EventTarget, type: string, at: At, init: MouseEventInit = {}) {
++    const e = new MouseEvent(type, { screenX: at.x, screenY: at.y, ...init });
++    Object.defineProperties(e, {
++        movementX: { value: at.dx ?? 0 },
++        movementY: { value: at.dy ?? 0 },
++        pointerType: { value: at.pointerType ?? "mouse" },
++    });
++    el.dispatchEvent(e);
++}
++
++const bubbles = { bubbles: true };
++
++/** A pointer move on the page outside the dock: where the pointer last stood. */
++const standAt = (x: number, y: number) => fire(document.body, "pointermove", { x, y, dx: 1 });
++
++type Order = "chromium" | "gecko" | "webkit";
++
++/** A real move into the dock, as each engine dispatches it. Playwright's WebKit reports
++ *  no movement; the other two report the move's. */
++function moveIn(el: Element, order: Order, at: At) {
++    const move = { ...at, dx: order === "webkit" ? 0 : (at.dx ?? 40), dy: order === "webkit" ? 0 : (at.dy ?? 40) };
++    const pointerMove = () => fire(el, "pointermove", move, bubbles);
++    if (order === "chromium") {
++        fire(el, "pointerover", at, bubbles);
++        fire(el, "pointerenter", at);
++        fire(el, "mouseover", at, bubbles);
++        fire(el, "mouseenter", at);
++        pointerMove();
++    } else if (order === "gecko") {
++        fire(el, "pointerover", at, bubbles);
++        fire(el, "pointerenter", at);
++        pointerMove();
++        fire(el, "mouseover", at, bubbles);
++        fire(el, "mouseenter", at);
++    } else {
++        fire(el, "pointerover", at, bubbles);
++        fire(el, "mouseover", at, bubbles);
++        fire(el, "pointerenter", at);
++        fire(el, "mouseenter", at);
++        pointerMove();
++    }
++}
++
++/** The dock scrolled under a still pointer: the enter and no move, and in WebKit a move to
++ *  the same screen point with no movement. */
++function comeUnder(el: Element, order: Order, at: At) {
++    fire(el, "pointerover", at, bubbles);
++    fire(el, "pointerenter", at);
++    fire(el, "mouseover", at, bubbles);
++    fire(el, "mouseenter", at);
++    if (order === "webkit") fire(el, "pointermove", { x: at.x, y: at.y }, bubbles);
++}
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++describe.each<Order>(["chromium", "gecko", "webkit"])("the hover intent, in %s's order", (order) => {
++    it("a move into the dock opens it after the wait, counted from that move", async () => {
++        const w = mountDock();
++        standAt(40, 40);
++        moveIn(w.element, order, { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS - 20);
++        await nextTick();
++        expect(expanded(w), "open before the wait").toBe(false);
++        vi.advanceTimersByTime(40);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("a dock scrolled under a still pointer stays shut, and the first move opens it", async () => {
++        const w = mountDock();
++        standAt(120, 300);
++        comeUnder(w.element, order, { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
++        await nextTick();
++        expect(expanded(w), "open with no move").toBe(false);
++        fire(w.element, "pointermove", { x: 124, y: 300, dx: order === "webkit" ? 0 : 4 }, bubbles);
++        vi.advanceTimersByTime(HOVER_INTENT_MS - 20);
++        await nextTick();
++        expect(expanded(w), "open before the wait from the move").toBe(false);
++        vi.advanceTimersByTime(40);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("a move into the dock as the page's first pointer event opens it once it reports movement", async () => {
++        const w = mountDock();
++        moveIn(w.element, order, { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        // Playwright's WebKit reports no movement, so the move is not told from the scroll.
++        expect(expanded(w)).toBe(order !== "webkit");
++        fire(w.element, "pointermove", { x: 123, y: 300 }, bubbles);
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("a touch enter and move start nothing", async () => {
++        const w = mountDock();
++        standAt(40, 40);
++        moveIn(w.element, order, { x: 120, y: 300, dx: 30, dy: 30, pointerType: "touch" });
++        vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
++        await nextTick();
++        expect(expanded(w)).toBe(false);
++    });
++
++    it("a pointer crossing from one dock straight into another opens the second", async () => {
++        const a = mountDock();
++        const b = mountDock();
++        standAt(40, 40);
++        moveIn(a.element, order, { x: 100, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(a)).toBe(true);
++        a.element.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: b.element }));
++        moveIn(b.element, order, { x: 140, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(b)).toBe(true);
++    });
++});
++
++describe("the page forgets where the pointer stood when it stops seeing its moves", () => {
++    const frame = () => {
++        const f = document.createElement("iframe");
++        document.body.append(f);
++        return f;
++    };
++    let hidden = false;
++    beforeEach(() => {
++        hidden = false;
++        Object.defineProperty(document, "visibilityState", {
++            configurable: true,
++            get: () => (hidden ? "hidden" : "visible"),
++        });
++    });
++    afterEach(() => {
++        delete (document as { visibilityState?: unknown }).visibilityState;
++        for (const f of document.querySelectorAll("iframe")) f.remove();
++    });
++
++    const cases: ReadonlyArray<readonly [string, () => void]> = [
++        ["the pointer goes into a frame", () => fire(frame(), "pointerover", { x: 120, y: 200 }, bubbles)],
++        ["the pointer leaves the page", () => fire(document.body, "pointerout", { x: 120, y: -4 }, { bubbles: true, relatedTarget: null })],
++        [
++            "a native drag starts (the pointerout to nothing it sends)",
++            () => {
++                document.body.dispatchEvent(new Event("dragstart", bubbles));
++                fire(document.body, "pointerout", { x: 0, y: 0 }, { bubbles: true, relatedTarget: null });
++            },
++        ],
++        ["a context menu opens", () => fire(document.body, "contextmenu", { x: 120, y: 200 }, bubbles)],
++        [
++            "a select's list opens",
++            () => {
++                const select = document.createElement("select");
++                document.body.append(select);
++                fire(select, "pointerdown", { x: 120, y: 200 }, bubbles);
++                select.remove();
++            },
++        ],
++        ["the window loses focus", () => window.dispatchEvent(new Event("blur"))],
++        [
++            "the page is hidden",
++            () => {
++                hidden = true;
++                document.dispatchEvent(new Event("visibilitychange", bubbles));
++            },
++        ],
++    ];
++
++    it.each(cases)("%s: a dock that then comes under the pointer stays shut until it moves", async (_, stopSeeing) => {
++        const w = mountDock();
++        standAt(120, 200);
++        stopSeeing();
++        // The pointer moved where the page could not see it, and the page scrolled the dock
++        // under it there.
++        comeUnder(w.element, "chromium", { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
++        await nextTick();
++        expect(expanded(w), "open with no move the page saw").toBe(false);
++        fire(w.element, "pointermove", { x: 123, y: 300, dx: 3 }, bubbles);
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("a pointer seen again counts as before: a move into the dock opens it", async () => {
++        const w = mountDock();
++        standAt(120, 200);
++        window.dispatchEvent(new Event("blur"));
++        standAt(60, 60);
++        moveIn(w.element, "webkit", { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++});
++
++describe("what else opens and closes the dock", () => {
++    it("a leave inside the wait cancels it", async () => {
++        const w = mountDock();
++        standAt(40, 40);
++        moveIn(w.element, "chromium", { x: 120, y: 300 });
++        vi.advanceTimersByTime(HOVER_INTENT_MS / 2);
++        w.element.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: document.body }));
++        vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
++        await nextTick();
++        expect(expanded(w)).toBe(false);
++    });
++
++    it("focus inside still opens it at once", async () => {
++        const w = mountDock();
++        w.element.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("an enter that only sends the compatibility event arms the intent; a move inside opens it", async () => {
++        const w = mountDock();
++        w.element.dispatchEvent(new MouseEvent("mouseenter"));
++        vi.advanceTimersByTime(HOVER_INTENT_MS * 10);
++        await nextTick();
++        expect(expanded(w), "open with no move").toBe(false);
++        fire(w.element, "pointermove", { x: 5, y: 5 }, bubbles);
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++    });
++
++    it("a dock opened by focus and folded under the resting pointer is not reopened by a move inside, as before", async () => {
++        const w = mountDock();
++        standAt(120, 300);
++        comeUnder(w.element, "chromium", { x: 120, y: 300 });
++        w.element.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
++        await nextTick();
++        expect(expanded(w)).toBe(true);
++        w.element.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: null }));
++        vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS + 50);
++        await nextTick();
++        expect(expanded(w), "folded after focus left").toBe(false);
++        fire(w.element, "pointermove", { x: 122, y: 300, dx: 2 }, bubbles);
++        vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
++        await nextTick();
++        expect(expanded(w)).toBe(false);
++    });
++});
+diff --git a/tests/components/custom/dock/GlassDock.persistent-face.test.ts b/tests/components/custom/dock/GlassDock.persistent-face.test.ts
+index 5115676..948394c 100644
+--- a/tests/components/custom/dock/GlassDock.persistent-face.test.ts
++++ b/tests/components/custom/dock/GlassDock.persistent-face.test.ts
+@@ -18,6 +18,10 @@ import { DOCK_LONG_PRESS_MS, HOVER_INTENT_MS } from "@glass/components/dock/cons
+ 
+ const wrappers: VueWrapper[] = [];
+ 
++/** A pointer move inside the dock: the hover intent counts from it, not from the enter. */
++const moveIn = (el: Element) =>
++    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
++
+ function pointer(type: string, init: { pointerType?: string; x?: number; y?: number } = {}): Event {
+     const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
+     Object.defineProperties(event, {
+@@ -130,6 +134,7 @@ describe("a press on a persistent seat is the seat's", () => {
+             const seat = root.querySelector<HTMLElement>('[data-seat="theme"]')!;
+             await pastMount();
+             root.dispatchEvent(new MouseEvent("mouseenter"));
++            moveIn(root);
+             seat.dispatchEvent(pointer("pointerdown"));
+             seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+             seat.dispatchEvent(pointer("pointerup"));
+@@ -147,6 +152,7 @@ describe("a press on a persistent seat is the seat's", () => {
+         seat.dispatchEvent(pointer("pointerdown", { pointerType: "touch" }));
+         seat.dispatchEvent(pointer("pointerup", { pointerType: "touch" }));
+         root.dispatchEvent(new MouseEvent("mouseenter"));
++        moveIn(root);
+         seat.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+         seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+         seat.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+@@ -159,6 +165,7 @@ describe("a press on a persistent seat is the seat's", () => {
+     it("a hover-opened dock the pointer leaves after a seat press collapses at once", async () => {
+         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
+         root.dispatchEvent(new MouseEvent("mouseenter"));
++        moveIn(root);
+         await wait(HOVER_INTENT_MS + 20);
+         await nextTick();
+         expect(root.classList.contains("expanded")).toBe(true);
+@@ -175,6 +182,7 @@ describe("a press on a persistent seat is the seat's", () => {
+     it("a press on the run keeps the patient dwell", async () => {
+         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
+         root.dispatchEvent(new MouseEvent("mouseenter"));
++        moveIn(root);
+         await wait(HOVER_INTENT_MS + 20);
+         await nextTick();
+         const run = root.querySelector<HTMLElement>('[data-seat="run"]')!;
+diff --git a/tests/components/custom/dock/GlassDock.posture.test.ts b/tests/components/custom/dock/GlassDock.posture.test.ts
+index df8c551..1d8f319 100644
+--- a/tests/components/custom/dock/GlassDock.posture.test.ts
++++ b/tests/components/custom/dock/GlassDock.posture.test.ts
+@@ -74,9 +74,12 @@ afterEach(() => {
+ });
+ 
+ describe("useDockState — the auto FSM floor", () => {
+-    it("hover-expand fires after the intent dwell", () => {
++    it("hover-expand fires after the intent dwell, counted from the first move", () => {
+         const { handle } = mountState();
+         handle.onMouseEnter();
++        document
++            .querySelector(".state-root")!
++            .dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
+         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
+         expect(handle.state.value).toBe("hover");
+     });
+diff --git a/tests/components/custom/dock/GlassDock.press-posture.test.ts b/tests/components/custom/dock/GlassDock.press-posture.test.ts
+index 1dee15d..fbdf230 100644
+--- a/tests/components/custom/dock/GlassDock.press-posture.test.ts
++++ b/tests/components/custom/dock/GlassDock.press-posture.test.ts
+@@ -101,12 +101,14 @@ describe("GlassDock — a press holds the posture until it resolves", () => {
+         await seat.trigger("pointerdown", { button: 0, pointerType: "touch" });
+         await seat.trigger("pointerup", { button: 0, pointerType: "touch" });
+         await root.trigger("mouseenter");
++        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
+         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
+         await wrapper.vm.$nextTick();
+         expect(root.classes()).toContain("collapsed");
+         // Once the pointer has left, a fresh hover is the dock's again.
+         await root.trigger("mouseleave");
+         await root.trigger("mouseenter");
++        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
+         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
+         await wrapper.vm.$nextTick();
+         expect(root.classes()).toContain("expanded");
+@@ -121,6 +123,7 @@ describe("GlassDock — a press holds the posture until it resolves", () => {
+         // The press defers a hover while the finger is down; no tap follows.
+         await seat.trigger("pointerdown", { button: 0, pointerType: "touch" });
+         await root.trigger("mouseenter");
++        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
+         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
+         await seat.trigger("pointerup", { button: 0, pointerType: "touch" });
+         expect(root.classes()).toContain("collapsed");

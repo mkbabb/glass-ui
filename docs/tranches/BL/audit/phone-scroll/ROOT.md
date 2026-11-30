@@ -4,9 +4,1613 @@ O-419 (the owner, 2026-11-23: "the dropdowns scroll the entire screen when using
 "the filter drawer scrolls the entire screen, too, on mobile"), O-348 (2), O-347 (1). Read
 on `release/11.1.1` at `108fd6051` (the tip on 2026-11-23 11:20; both trees below are that
 commit's `src`). This record is the first row of 11.1.2: the build takes `cure.patch` alone,
-which carries `scrim.patch`'s law (the cure's sixth round, next, and the fifth, fourth and
-third rounds under it). The sections after it are the earlier rounds, kept as they stood,
-with a line where a later round withdrew a claim.
+which carries `scrim.patch`'s law (the cure's eighth round, next, and the seventh to third
+rounds under it). `slide.patch`, which applies over it, carries the detented sheet's
+compositor slide to 11.2.0. The sections after the eighth round are the earlier rounds,
+kept as they stood, with a line where a later round withdrew a claim.
+
+## The cure's eighth round (2026-11-29)
+
+The seventh round's critic (VERIFY.md, "Round 7 of the cure: the critic") found the round
+holding after fixes, with two items blocking `cure.patch`. First, the scrim's floor followed
+the live lowest rung while the sheet rose, so a host that set a new ladder during the open
+stepped the dim in one frame; Home Assistant's phone sheet does that as its body lays out.
+Second, whether the frost sampler follows the side plate's new translate past its edge in
+WebKit was unread. This round cures the first in `SheetContent.vue` and reads the second in
+WebKit, where the sampler follows the plate, so it needs no code. It also takes up the
+critic's notes 3, 4 and 5, and restates the two limits its notes 1 and 2 read. `cure.patch`
+is for 11.1.2. `slide.patch` applies over it for 11.2.0 and carries the seventh round's
+slide unchanged, cut again over the new `cure.patch`. The critic holds or blocks
+`cure.patch`; `slide.patch` is reviewed and does not block it.
+
+Every table names its trees:
+
+- `plain` is `release/11.1.1` at `82d8691c8` as it is;
+- `cure` is it with `cure.patch`;
+- `c1112` is `release/11.1.2` at `980ecba68` with `cure.patch`. That is the branch's head on
+  2026-11-29: eleven commits over 11.1.1, among them repin-ink's `952126cf2`, the sheet
+  fixes `a91a0fcfa`, `07b6dbe3f` and `fded56da7`, and the carousel's `980ecba68`;
+- `slide` is `release/11.1.1` with `cure.patch` and `slide.patch`.
+
+The seventh round's patch is kept beside them as `cure-round7.patch`. Nothing is committed.
+
+- `cure.patch` (sha256 `6bc97806…91e5`): the seventh round's 20 files, 15 in `src` and 5
+  tests. Against `cure-round7.patch` three files differ: `sheet/SheetContent.vue` (the
+  floor, below), `sheet-motion.test.ts` (three tests) and `exit-clock.test.ts` (one test
+  made exact). It applies with `patch -p1` and no fuzz to a `git archive` of
+  `release/11.1.1` (no offset), giving `trees/k8-cure` file for file, and to
+  `release/11.1.2` at `980ecba68`, with 13 hunks at an offset in the four files 11.1.2
+  changed that it touches (`harness/logs/k8/filecheck.log`, `apply-1112-verbose.log`).
+- `slide.patch` (sha256 `f2b57944…ee09`): 9 files, 5 in `src` and 4 tests, over
+  `cure.patch`. The tree it gives is the seventh round's slide tree, `src` file for file;
+  its tests differ from that tree only in `exit-clock.test.ts`, which is `cure.patch`'s
+  and which the slide leaves alone. It applies with no fuzz over the cured tree of
+  `release/11.1.1` (no offset) and of `release/11.1.2` at `980ecba68` (offsets only).
+
+`NOTE-atlas.md` is unchanged this round. atlas's sheets are non-modal and keep their ladder
+through the open (the entity sheet lowers its first rung before it opens, not during it), so
+the floor's cure does not reach them, and the note already moves the slide to 11.2.0.
+
+### The iPhone gate
+
+The seventh round's gate (below, "The cure's seventh round") stands. Step 14 now names the
+frost: as the side sheet that rests at several heights grows in from past the edge and
+narrows out past it, its frosted edge goes with it, and no strip of frost stays at the edge
+before the sheet shows or after it has gone. Playwright's WebKit reads that (below); Safari
+on the phone is the reading that counts. No page on the candidate changes a sheet's heights
+while it opens, so the dim's cure has no gate step. VERIFY.md's round 8 section names the
+check for it in Home Assistant once it runs 11.1.2.
+
+### The dim when the host moves its ladder during the open (the critic's item 1)
+
+**Cause.** On the seventh round's patch the floor on the way in was `lowestRung`, a computed
+over the live ladder, until the sheet first reached it, and the watch that cleared it read
+the same live value. A ladder that moved during the rise moved the floor with it in one
+frame: the ramp `scrimDetentOpacity(t) * min(1, t / floor)` changed its slope under the same
+`t`, or, if the new lowest rung fell to or below `t`, the floor cleared and the dim jumped
+to the law. Home Assistant's `tiles/sheet.ts` (`fit`, on `hassio-config`'s `master`) sets
+its ladder to `[its own height, 1]` and its rung to the first on every change to its body's
+size, bodies loaded on demand included, until the person moves the sheet.
+
+**Cure** (`SheetContent.vue`, the block over `edgeFloor`). The floor is now a value the
+sheet holds. An open from 0 sets it to the lowest rung of the ladder at that moment, and a
+close sets it as before. While the sheet comes in, the floor never takes a new rung in one
+frame:
+
+- a lower lowest rung set before the sheet reaches the floor: the floor travels down to it
+  on a spring, the `dock` row the engine moves the box a rung on, at the site's tempo, so
+  the floor moves on the clock the box itself takes to the new rung;
+- a higher one: the floor stays where it was. The ramp ends there and the law holds above
+  it, so the dim at the new rung is the law, and nothing in the dim moves at the write.
+
+The floor clears once the sheet reaches the higher of the floor and the live lowest rung.
+That is the seventh round's rule wherever the ladder holds still, since the floor is then
+the lowest rung or, after a reopen mid-exit, below it. Where the floor is travelling down,
+the sheet stands at or above it when it clears, so the ramp is already at the law there and
+the clearing moves nothing. A ladder changed after the sheet first reaches its lowest rung
+changes nothing, since the floor is then 0. The side plate's slide past its edge
+(`data-past-edge`) keeps the seventh round's span: it reads only whether the floor is above
+0, and its translate is 0 wherever the scalar shows more than the plate's 42 px floor.
+
+**Tests** (`sheet-motion.test.ts`, "a detented sheet's way in and way out", three new, read
+through the sheet with its engine stood in by refs as the four before them are):
+
+- the host lowers the lowest rung from 0.55 to 0.3 with the sheet at 0.3: the dim moves by
+  under 0.005 at the write, then rises without a fall to the law at 0.3 (0.412);
+- the host raises it from 0.35 to 0.45 with the sheet at 0.3: the dim does not move at the
+  write, and is the law at 0.35 and at 0.45;
+- a sheet closed from 0.2, below its lowest rung of 0.4, and opened again from 0 shows a
+  quarter of the law at 0.1, the ramp to its lowest rung, not the close's floor (the
+  critic's note 5).
+
+On the seventh round's patch the first two fail and the third passes
+(`harness/logs/k8/bite-round7.log`). On 11.1.1 the first and third fail with the four
+before them, and the second passes, since 11.1.1's dim does not read the ladder
+(`bite-plain.log`). `harness/mutants-k8.sh` makes four mutants of the new code, and each
+fails one test (`logs/k8/mutant-*.log`):
+
+| mutant | the test that fails |
+|---|---|
+| m1: the open from 0 keeps the close's floor (no reset) | opens again from 0 after a close that started below the lowest rung |
+| m2: a lower rung becomes the floor in one frame | carries the dim on when the host lowers its lowest rung on the way in |
+| m3: a higher rung becomes the floor in one frame | keeps the dim when the host raises its lowest rung on the way in |
+| m4: the floor clears at the live lowest rung, as in the seventh round | carries the dim on when the host lowers its lowest rung on the way in |
+
+The critic's own read (`harness/q7-refit.test.ts`, run on `trees/k8-cure`;
+`harness/logs/k8/refit-cure.txt`):
+
+| lowest rung, at t | 11.1.1 | seventh round's patch | `cure.patch` |
+|---|---|---|---|
+| 0.55 to 0.3, at 0.3 | 0.412, then 0.412 | 0.225, then 0.412 (+0.187) | 0.225, then 0.225 (0.000) |
+| 0.55 to 0.3, at 0.2 | 0.368, then 0.368 | 0.134, then 0.245 (+0.112) | 0.134, then 0.134 (0.000) |
+| 0.55 to 0.35, at 0.34 | 0.430, then 0.430 | 0.266, then 0.417 (+0.152) | 0.266, then 0.266 (0.000) |
+| 0.35 to 0.45, at 0.3 | 0.412, then 0.412 | 0.353, then 0.275 (-0.078) | 0.353, then 0.353 (0.000) |
+
+**In a browser** (`critic-q7.mjs refit`, the critic's lane, unchanged: a modal bottom sheet
+at `[0.55, 1]` opened by a trigger at 390x844 by a mouse, whose host sets its first rung and
+its rung to 0.3 at the open's 6th and 12th frames, or to 0.45 at the 12th; two runs each;
+the scrim on every frame of the open, the largest change between two frames, and the frames
+around the write, three before it and three after):
+
+| cell | engine | tree | first scrim | largest scrim step between two frames (runs) | at frame (runs) | scrim on the frames around the write, run 1 | scrim at rest (runs) |
+|---|---|---|---|---|---|---|---|
+| to-0.3-at-6 | chromium | plain | 0.28 | 0.021, 0.021 | 7 (write 6), 7 (write 6) | 0.302 0.312 0.323 0.323 0.344 0.353 0.362 | 0.412, 0.412 |
+| to-0.3-at-6 | chromium | cure | 0 | 0.036, 0.039 | 7 (write 6), 7 (write 6) | 0.029 0.042 0.059 0.059 0.095 0.114 0.133 | 0.412, 0.412 |
+| to-0.3-at-6 | chromium | slide | 0 | 0.047, 0.033 | 6 (write 6), 6 (write 6) | 0.008 0.016 0.027 0.074 0.098 0.121 0.143 | 0.412, 0.412 |
+| to-0.3-at-6 | webkit | plain | 0.28 | 0.024, 0.027 | 5 (write 6), 5 (write 6) | 0.314 0.337 0.361 0.361 0.381 0.394 0.402 | 0.412, 0.412 |
+| to-0.3-at-6 | webkit | cure | 0 | 0.046, 0.043 | 5 (write 6), 9 (write 6) | 0.053 0.088 0.134 0.134 0.176 0.219 0.253 | 0.412, 0.412 |
+| to-0.3-at-6 | webkit | slide | 0 | 0.176, 0.15 | 6 (write 6), 6 (write 6) | 0.05 0.085 0.127 0.303 0.357 0.396 0.412 | 0.412, 0.412 |
+| to-0.3-at-12 | chromium | plain | 0.28 | 0.017, 0.017 | 13 (write 12), 13 (write 12) | 0.37 0.382 0.393 0.393 0.41 0.415 0.419 | 0.412, 0.412 |
+| to-0.3-at-12 | chromium | cure | 0 | 0.042, 0.041 | 13 (write 12), 13 (write 12) | 0.14 0.163 0.185 0.185 0.227 0.245 0.262 | 0.412, 0.412 |
+| to-0.3-at-12 | chromium | slide | 0 | 0.153, 0.133 | 12 (write 12), 12 (write 12) | 0.096 0.115 0.139 0.292 0.326 0.354 0.379 | 0.412, 0.412 |
+| to-0.3-at-12 | webkit | plain | 0.28 | 0.023, 0.024 | 6 (write 12), 5 (write 12) | 0.431 0.447 0.462 0.462 0.469 0.467 0.462 | 0.412, 0.412 |
+| to-0.3-at-12 | webkit | cure | 0 | 0.048, 0.046 | 7 (write 12), 8 (write 12) | 0.271 0.308 0.351 0.351 0.378 0.394 0.404 | 0.412, 0.412 |
+| to-0.3-at-12 | webkit | slide | 0 | 0.049, 0.071 | 8 (write 12), 12 (write 12) | 0.295 0.334 0.367 0.412 0.412 0.412 0.412 | 0.412, 0.412 |
+| to-0.45-at-12 | chromium | plain | 0.28 | 0.02, 0.02 | 13 (write 12), 13 (write 12) | 0.371 0.382 0.393 0.393 0.413 0.422 0.43 | 0.478, 0.478 |
+| to-0.45-at-12 | chromium | cure | 0 | 0.046, 0.046 | 13 (write 12), 13 (write 12) | 0.138 0.161 0.184 0.184 0.23 0.253 0.275 | 0.478, 0.478 |
+| to-0.45-at-12 | chromium | slide | 0 | 0.056, 0.059 | 12 (write 12), 12 (write 12) | 0.095 0.117 0.138 0.194 0.219 0.246 0.269 | 0.478, 0.478 |
+| to-0.45-at-12 | webkit | plain | 0.28 | 0.025, 0.026 | 6 (write 12), 6 (write 12) | 0.432 0.448 0.463 0.463 0.473 0.479 0.482 | 0.478, 0.478 |
+| to-0.45-at-12 | webkit | cure | 0 | 0.052, 0.049 | 7 (write 12), 8 (write 12) | 0.264 0.303 0.342 0.342 0.375 0.4 0.42 | 0.478, 0.478 |
+| to-0.45-at-12 | webkit | slide | 0 | 0.115, 0.115 | 12 (write 12), 12 (write 12) | 0.277 0.323 0.355 0.47 0.478 0.478 0.478 | 0.478, 0.478 |
+
+On `cure.patch` the dim moves with the sheet through the write in both engines. At the
+write it stands one frame, as 11.1.1's does: that is the engine's stand at a rung written
+mid-open (limit 16). On the next frame the scalar makes up the frame it stood, and the dim
+with it, and from there it rises on to the law of the rung it rests at. The largest change
+between two frames is that frame in Chromium (0.036 to 0.046) and a frame of the ramp's own
+rise in WebKit (0.043 to 0.052, at 60 Hz). The ramp rises from 0 to the law, so it changes
+about twice as fast as 11.1.1's dim, which goes from 0.28 to the law (at most 0.021 a frame
+in Chromium and 0.027 in WebKit). The floor adds nothing at the write: with the ladder
+raised, where the floor does not move, the frame after the write changes as much (0.046 in
+Chromium) as with the ladder lowered. 11.1.1's dim starts at 0.28 on the first frame (B3's
+cut, which `cure.patch` removes). On `slide.patch` the dim steps at the write: limit 29,
+below.
+
+### The frost sampler under the slide past the edge, in WebKit (the critic's item 2)
+
+`critic-q7.mjs edge` (the critic's lane: the right detented sheet modal and not and the left
+one at 1440x900 by a mouse, three runs each, then the two right ones under Reduce Motion;
+plate and sampler read on every frame, as px of each on screen along the axis) and
+`witness-r8.mjs halo` (the modal right detented sheet at 1440 and the tall bottom one at
+390, the gap between the two leading edges on every frame), in both engines. WebKit's were
+read first, on their own, at 20:15 to 20:17 (`harness/logs/k8/first-webkit.log`):
+
+| cell | engine | tree | open's first frame: plate px/sampler px (runs) | close's last frame: plate px/sampler px (runs) | largest gap between the two edges | scrim cuts (runs) |
+|---|---|---|---|---|---|---|
+| right-det | chromium | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | vanishes 0.28; vanishes 0.28; vanishes 0.28 |
+| right-det | chromium | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| right-det | webkit | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | vanishes 0.28; vanishes 0.28; vanishes 0.28 |
+| right-det | webkit | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| right-det-free | chromium | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | none; none; none |
+| right-det-free | chromium | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| right-det-free | webkit | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | none; none; none |
+| right-det-free | webkit | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| left-det | chromium | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | vanishes 0.28; vanishes 0.28; vanishes 0.28 |
+| left-det | chromium | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| left-det | webkit | plain | 42/42, 42/42, 42/42 | 42/42, 42/42, 42/42 | 0 | appears 0.28, vanishes 0.28; appears 0.28, vanishes 0.28; appears 0.28, vanishes 0.28 |
+| left-det | webkit | cure | 0/0, 0/0, 0/0 | 0/0, 0/0, 0/0 | 0.1 | none; none; none |
+| right-det-rm | chromium | plain | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-rm | chromium | cure | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-rm | webkit | plain | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-rm | webkit | cure | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-free-rm | chromium | plain | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-free-rm | chromium | cure | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-free-rm | webkit | plain | 1008/1008 | 1008/1008 | 0 | none |
+| right-det-free-rm | webkit | cure | 1008/1008 | 1008/1008 | 0 | none |
+
+| cell | engine | tree | open: frames, largest gap px, frames over 1 px | at rest | close: frames, largest gap px, frames over 1 px |
+|---|---|---|---|---|---|
+| right-det | chromium | plain | 46, 0, 0 | 0 | 67, 0, 0 |
+| right-det | chromium | cure | 42, 0, 0 | 0 | 72, 0, 0 |
+| right-det | webkit | plain | 73, 0, 0 | 0 | 46, 0, 0 |
+| right-det | webkit | cure | 73, 0, 0 | 0 | 45, 0, 0 |
+| det-tall | chromium | plain | 134, 0.1, 0 | 0 | 87, 0.1, 0 |
+| det-tall | chromium | cure | 135, 0.1, 0 | 0 | 90, 0, 0 |
+| det-tall | webkit | plain | 73, 0, 0 | 0 | 45, 0, 0 |
+| det-tall | webkit | cure | 73, 0.1, 0 | 0 | 45, 0, 0 |
+
+In WebKit 26.5, as in Chromium, the sampler stands where the plate stands on every frame:
+on the open's first frame and the close's last both are at 0 px, against 11.1.1's 42 px,
+and their leading edges are never more than 0.1 px apart. The sampler is placed by anchor
+positioning from the plate's box, and both engines take that box with its `translate`. So
+G-2's strip does not come back as frost, and the item needs no code. Playwright's WebKit is
+not Safari; step 14 of the gate reads it on the phone.
+
+### The critic's other notes
+
+1. **Limit 24** (a side sheet let go inside its strip) is restated below with the reading in
+   both engines: 42 to 19 px (Chromium) or 20 px (WebKit) on the close's first frame, then a
+   slide to 0. It stays, as the critic judged it: smaller than 11.1.1's cut, and
+   `slide.patch` has no such step.
+2. **Limit 19** now says how Home Assistant's held sheet leaves: its close starts at 0, so
+   the 0.28 dim goes in the frame the sheet unmounts, as on 11.1.1 (read in both engines).
+3. **The merge notes** are written again for repin-leave's current patches (below).
+4. **The exit clock's first test** marks the start of each frame, so it reads `done` on the
+   frame after the end, not only after it in the log. It now fails on 11.1.1 with the second.
+5. **The reopen reset** has its test and its mutant (above).
+6. **keyframes.js's `.sheet-head-row`** moves 4 px outward with G-4's room, as the seventh
+   round stated. This round does not change G-4's room.
+7. **`det-tall`'s drag route**: read again in Chromium (the exits, below); WebKit's exits
+   have no drag route.
+8. **`slide.patch`** is not changed this round. Its hold on a 30 or 50 ms answer and limit 25
+   stand as the critic read them; its new reading is limit 29.
+
+### The witnesses, read again on the new `cure.patch`
+
+The change is in the floor alone, and wherever the ladder holds still the floor is the
+seventh round's value at every frame. The lanes below read that on the new trees, in both
+engines: Playwright's headless Chromium shell 149.0.7827.55 and its WebKit 26.5, from
+`harness/`, one browser per run and a new context per cell, each closed in `finally`, on
+Chromium's software lane. The trees are under `trees/` (`k8-plain`, `k8-cure`, `k8-slide`,
+`k8-1112`), each a `git archive` less `docs/`, `tests/docs/` and `tests-visual/`, with
+`node_modules` linked from the main checkout, and each built by `build-q7.sh` (the record's
+page on `?ps=1`, the hosts page on `?r8=1`, the sixth round's critic's page on `?k6=1`, the
+seventh round's critic's page on `?q7=1`). The data are in `harness/data/k8/`, the logs in
+`harness/logs/k8/`, and `summarize-k8.py` prints every table here from them.
+
+**G-2 and the inset drawer** (`exits.mjs`, its routes folded: the open's first painted frame
+as px of the plate on screen, the most of the plate seen on a frame before it unmounts, the
+painted exit frames, the largest fall between two of them, and the detented scrim's cuts):
+
+Chromium:
+
+| cell (routes) | plain: first frame px; last frame seen at most; exit frames; largest fall; scrim | cure | c1112 |
+|---|---|---|---|
+| bottom-modal (close, escape, scrim) | 390x0; **2.34 %**; 32-32; 0.042; no cut | 390x0; 0.00 %; 32-35; 0.042; no cut | 390x0; 0.00 %; 32-35; 0.042; no cut |
+| top-modal (close, escape, scrim) | 390x0; **2.37 %**; 31-33; 0.041; no cut | 390x0; 0.00 %; 32-33; 0.041; no cut | 390x0; 0.00 %; 33-34; 0.042; no cut |
+| bottom-free (close, escape, press, trigger) | 390x0; **2.34 %**; 31-33; 0.042; none | 390x0; 0.00 %; 32-34; 0.042; none | 390x0; 0.00 %; 33-34; 0.071; none |
+| det-tall (close, drag, escape, scrim) | 390x0; 0.00 %; 86-98; 0.098; **cuts** | 390x0; 0.00 %; 84-97; 0.098; no cut | 390x0; 0.00 %; 88-95; 0.082; no cut |
+| pdrawer (close, drag, escape, press) | 390x0; 0.00 %; 91-98; 0.05; none | 390x0; 0.00 %; 91-97; 0.049; none | 390x0; 0.00 %; 91-97; 0.053; none |
+| right-modal (close, escape, scrim) | 0x900; **2.15 %**; 22-26; 0.076; no cut | 0x900; 0.00 %; 22-25; 0.076; no cut | 0x900; 0.00 %; 26-28; 0.076; no cut |
+| left-modal (close, escape, scrim) | 0x900; 0.19 %; 22-25; 0.076; no cut | 0x900; 0.00 %; 24-27; 0.076; no cut | 0x900; 0.00 %; 25-28; 0.076; no cut |
+| right-free (close, escape, press, trigger) | 0x900; **2.05 %**; 25-27; 0.076; none | 0x900; 0.00 %; 29-30; 0.076; none | 0x900; 0.00 %; 29-31; 0.075; none |
+| drawer (close, escape, trigger) | 0x900; **2.23 %**; 24-26; 0.076; none | 0x900; 0.00 %; 27-28; 0.076; none | 0x900; 0.00 %; 27-29; 0.076; none |
+| right-det (close, escape, scrim) | 42x900; **4.17 %**; 59-62; **0.458**; **cuts** | 0x900; 0.00 %; 69-73; **0.331**; no cut | 0x900; 0.00 %; 69-75; **0.341**; no cut |
+| left-det (close, escape) | 42x900; **4.17 %**; 61-63; **0.44**; **cuts** | 0x900; 0.00 %; 68-74; **0.366**; no cut | 0x900; 0.00 %; 74-74; **0.319**; no cut |
+| det-free (close, escape, press, trigger) | 390x0; 0.00 %; 85-87; 0.098; none | 390x0; 0.00 %; 89-90; 0.089; none | 390x0; 0.00 %; 89-90; 0.053; none |
+| pdrawer-bar (trigger) | 390x0; 0.00 %; 92-92; 0.05; none | 390x0; 0.00 %; 92-92; 0.049; none | 390x0; 0.00 %; 92-92; 0.049; none |
+| right-det-free (close, escape, trigger) | 42x900; **4.17 %**; 61-67; **0.431**; none | 0x900; 0.00 %; 71-73; **0.371**; none | 0x900; 0.00 %; 70-75; **0.389**; none |
+| inset-desk (close, escape, trigger) | 20x743; **5.50 %**; 22-27; 0.076; none | 0x743; 0.00 %; 28-30; 0.079; none | 0x743; 0.00 %; 28-29; 0.079; none |
+| inset-desk-touch (close, escape, trigger) | 20x747; **7.15 %**; 22-23; 0.076; none | 0x747; 0.00 %; 27-30; 0.08; none | 0x747; 0.00 %; 24-27; 0.08; none |
+| inset-land (close, escape, trigger) | 20x350; **7.15 %**; 31-33; 0.072; none | 0x350; 0.00 %; 32-33; 0.044; none | 0x350; 0.00 %; 33-34; 0.043; none |
+| inset-land-mouse (close, escape, trigger) | 20x350; **7.33 %**; 31-32; 0.073; none | 0x350; 0.00 %; 32-32; 0.043; none | 0x350; 0.00 %; 32-33; 0.044; none |
+
+WebKit:
+
+| cell (routes) | plain: first frame px; last frame seen at most; exit frames; largest fall; scrim | cure | c1112 |
+|---|---|---|---|
+| bottom-modal (close, escape, scrim) | 390x0; **3.43 %**; 17-17; 0.076; no cut (did not close: scrim) | 390x0; 0.00 %; 18-18; 0.076; no cut | 390x0; 0.00 %; 18-18; 0.076; no cut |
+| top-modal (close, escape, scrim) | 390x0; **2.12 %**; 17-17; 0.076; no cut (did not close: scrim) | 390x0; 0.00 %; 18-18; 0.076; no cut | 390x0; 0.00 %; 18-18; 0.076; no cut |
+| bottom-free (close, escape, press, trigger) | 390x0; **3.63 %**; 17-17; 0.076; none | 390x0; 0.00 %; 18-18; 0.076; none | 390x0; 0.00 %; 18-19; 0.076; none |
+| det-tall (close, drag, escape, scrim) | 390x0; 0.00 %; 46-47; 0.129; **cuts** (did not close: scrim) | 390x0; 0.00 %; 45-46; 0.112; no cut | 390x0; 0.00 %; 45-45; 0.1; no cut |
+| pdrawer (close, drag, escape, press) | 390x0; 0.00 %; 46-47; 0.1; none | 390x0; 0.00 %; 47-48; 0.129; none | 390x0; 0.00 %; 46-46; 0.107; none |
+| right-modal (close, escape, scrim) | 0x900; **3.16 %**; 17-17; 0.076; no cut | 0x900; 0.00 %; 18-19; 0.076; no cut | 0x900; 0.00 %; 18-19; 0.076; no cut |
+| left-modal (close, escape, scrim) | 0x900; **4.84 %**; 17-18; 0.076; no cut | 0x900; 0.00 %; 18-18; 0.076; no cut | 0x900; 0.00 %; 18-19; 0.076; no cut |
+| right-free (close, escape, press, trigger) | 0x900; **3.47 %**; 17-18; 0.076; none | 0x900; 0.00 %; 18-19; 0.076; none | 0x900; 0.00 %; 18-18; 0.076; none |
+| drawer (close, escape, trigger) | 0x900; **2.95 %**; 17-18; 0.076; none | 0x900; 0.00 %; 18-19; 0.076; none | 0x900; 0.00 %; 18-18; 0.076; none |
+| right-det (close, escape, scrim) | 42x900; **4.17 %**; 45-45; 0.111; **cuts** | 0x900; 0.00 %; 45-45; 0.1; no cut | 0x900; 0.00 %; 45-46; 0.106; no cut |
+| left-det (close, escape) | 42x900; **4.17 %**; 46-47; 0.126; **cuts** | 0x900; 0.00 %; 45-45; 0.105; no cut | 0x900; 0.00 %; 45-46; 0.105; no cut |
+| det-free (close, escape, press, trigger) | 390x0; 0.00 %; 45-47; 0.134; none | 390x0; 0.00 %; 45-47; 0.145; none | 390x0; 0.00 %; 45-47; 0.118; none |
+| pdrawer-bar (trigger) | 390x0; 0.00 %; 46-46; 0.101; none | 390x0; 0.00 %; 45-45; 0.193; none | 390x0; 0.00 %; 47-47; 0.102; none |
+| right-det-free (close, escape, trigger) | 42x900; **4.17 %**; 46-47; 0.103; none | 0x900; 0.00 %; 23-46; 0.192; none | 0x900; 0.00 %; 45-46; 0.101; none |
+| inset-desk (close, escape, trigger) | 20x742; **7.16 %**; 17-18; 0.076; none | 0x742; 0.00 %; 18-18; 0.08; none | 0x742; 0.00 %; 18-19; 0.08; none |
+| inset-desk-touch (close, escape, trigger) | 20x746; **8.69 %**; 17-17; 0.087; none | 0x746; 0.00 %; 18-18; 0.08; none | 0x746; 0.00 %; 18-19; 0.08; none |
+| inset-land (close, escape, trigger) | 20x350; **8.48 %**; 17-17; 0.085; none | 0x350; 0.00 %; 18-18; 0.08; none | 0x350; 0.00 %; 18-19; 0.08; none |
+| inset-land-mouse (close, escape, trigger) | 20x350; **6.19 %**; 17-18; 0.076; none | 0x350; 0.00 %; 18-18; 0.08; none | 0x350; 0.00 %; 18-19; 0.08; none |
+
+**The refused close** (`witness-r8.mjs held`; keyframes.js's landscape rail from its peek
+and its open rung, Home Assistant's held phone sheet, keyframes.js's upright sheet fading
+for 180 ms before it closes, and the same sheet closing at once):
+
+| cell | engine | tree | px at release; fewest after | 1.5 s after: px on screen, --detent-t, grip in reach | frames back to rest; stands on the way | scrim: fewest after; 1.5 s after (pointer events) | a click on the page's button: lands on, acts | asks |
+|---|---|---|---|---|---|---|---|---|
+| rail-peek | chromium | plain | 44; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | chromium | cure | 44; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | plain | 109; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | cure | 109; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-open | chromium | plain | 128; 105 | **304** (rest 388), 0.36, yes | 31; 1 | none | - | 1 |
+| rail-open | chromium | cure | 128; 105 | **304** (rest 388), 0.36, yes | 31; 2 | none | - | 1 |
+| rail-open | webkit | plain | 193; 103 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-open | webkit | cure | 128; 103 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-peek-touch | chromium | plain | 109; 42 | **42** (rest 304), 0.0, yes | 2; 1 | none | - | 1 |
+| rail-peek-touch | chromium | cure | 109; 42 | **42** (rest 304), 0.0, yes | 2; 1 | none | - | 1 |
+| held | chromium | plain | 122; 0 | **0** (rest 422), 0.0, no | 17; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | chromium | cure | 122; 0 | **0** (rest 422), 0.0, no | 13; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | webkit | plain | 182; 0 | **0** (rest 422), 0.0, no | 7; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | webkit | cure | 182; 0 | **0** (rest 422), 0.0, no | 7; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| kf-upright | chromium | plain | 84; 0 | gone 551 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | chromium | cure | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | plain | 84; 0 | gone 560 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | cure | 139; 0 | gone 555 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | plain | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | cure | 84; 0 | gone 550 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | plain | 139; 0 | gone 557 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | cure | 139; 0 | gone 555 ms after the release; rises shown 0 | | | | 1 |
+
+**The strip and the late act** (`critic-q7.mjs strip` and `lands`, the critic's lanes):
+
+| cell | engine | tree | at the release: px, --detent-t | px on the frames after the release (first 6) | last frame px; frames to the unmount | largest step | scrim after the release (first 4), last |
+|---|---|---|---|---|---|---|---|
+| strip-mouse-modal0 | chromium | plain | 42, 0.0225 | [42, 42, 42, 42, 42, 42] | 42; 50 | 0 | none |
+| strip-mouse-modal0 | chromium | cure | 42, 0.0225 | [19, 19, 18, 17, 16, 16] | 0; 50 | 23 | none |
+| strip-mouse-modal0 | webkit | plain | 42, 0.0247 | [42, 42, 42, 42, 42, 42] | 42; 26 | 0 | none |
+| strip-mouse-modal0 | webkit | cure | 42, 0.0247 | [20, 19, 18, 16, 14, 12] | 0; 26 | 22 | none |
+| strip-touch-modal0 | chromium | plain | 42, 0.0237 | [42, 42, 42, 42, 42, 42] | 42; 51 | 0 | none |
+| strip-touch-modal0 | chromium | cure | 42, 0.0237 | [42, 19, 19, 18, 17, 16] | 0; 51 | 23 | none |
+| strip-mouse-modal1 | chromium | plain | 42, 0.0225 | [42, 42, 42, 42, 42, 42] | 42; 50 | 0 | [0.29, 0.29, 0.289, 0.289], 0.28 |
+| strip-mouse-modal1 | chromium | cure | 42, 0.0225 | [19, 19, 18, 17, 16, 16] | 0; 50 | 23 | [0.29, 0.281, 0.272, 0.261], 0 |
+| strip-mouse-modal1 | webkit | plain | 42, 0.0235 | [42, 42, 42, 42, 42, 42] | 42; 26 | 0 | [0.29, 0.29, 0.289, 0.288], 0.28 |
+| strip-mouse-modal1 | webkit | cure | 42, 0.0247 | [20, 19, 18, 17, 15, 12] | 0; 26 | 22 | [0.29, 0.282, 0.265, 0.241], 0 |
+| strip-touch-modal1 | chromium | plain | 42, 0.0237 | [42, 42, 42, 42, 42, 42] | 42; 51 | 0 | [0.29, 0.29, 0.29, 0.289], 0.28 |
+| strip-touch-modal1 | chromium | cure | 42, 0.0237 | [42, 19, 19, 18, 17, 16] | 0; 51 | 23 | [0.29, 0.29, 0.281, 0.272], 0 |
+
+| engine | tree | plate px and scrim before the close | the frames around the close: [px, scrim] | last scrim before it goes; cuts |
+|---|---|---|---|---|
+| chromium | plain | {'plate': 0, 'scrim': 0.28} | [[0, 0.28], [0, 0.28], [0, 0.28], [0, 0.28], [None, None], [None, None]] | 0.28; ['vanishes 0.28'] |
+| chromium | cure | {'plate': 0, 'scrim': 0.28} | [[0, 0.28], [0, 0.28], [0, 0.28], [0, 0.28], [None, None], [None, None]] | 0.28; ['vanishes 0.28'] |
+| webkit | plain | {'plate': 0, 'scrim': 0.28} | [[0, 0.28], [0, 0.28], [0, 0.28], [0, 0.28], [None, None], [None, None]] | 0.28; ['vanishes 0.28'] |
+| webkit | cure | {'plate': 0, 'scrim': 0.28} | [[0, 0.28], [0, 0.28], [0, 0.28], [0, 0.28], [None, None], [None, None]] | 0.28; ['vanishes 0.28'] |
+
+**A close while the box grows** (`critic-r6.mjs settle`) and **a host that answers late**
+(`critic-r6.mjs hist`, Back and the 30 and 50 ms answers):
+
+| cell | engine | tree | frames around the Escape (the bar marks it), px on screen (run 1) | frames standing before the first fall (runs) |
+|---|---|---|---|---|
+| key-60 | chromium | plain | 491 518 548 577 \| 606 634 632 621 | 0, 0 |
+| key-120 | chromium | plain | 658 682 704 723 \| 734 702 648 580 | 0, 0 |
+| fling-40 | chromium | plain | 582 625 647 670 \| 688 701 674 623 | 0, 0 |
+| fling-100 | chromium | plain | 708 726 741 768 \| 766 750 726 664 | 0, 0 |
+| key-60 | chromium | cure | 491 519 548 577 \| 606 634 632 621 | 0, 0 |
+| key-120 | chromium | cure | 681 703 723 740 \| 747 715 689 657 | 0, 0 |
+| fling-40 | chromium | cure | 621 642 662 682 \| 701 712 701 683 | 0, 0 |
+| fling-100 | chromium | cure | 726 756 768 779 \| 798 790 771 714 | 0, 0 |
+| key-60 | webkit | plain | 422 443 488 550 \| 606 634 623 585 | 0, 0 |
+| key-120 | webkit | plain | 599 654 698 737 \| 766 767 731 670 | 0, 0 |
+| fling-40 | webkit | plain | 529 582 582 627 \| 665 681 665 624 | 0, 0 |
+| fling-100 | webkit | plain | 668 708 742 768 \| 790 784 747 683 | 0, 0 |
+| key-60 | webkit | cure | 422 443 495 547 \| 606 634 622 567 | 0, 0 |
+| key-120 | webkit | cure | 606 657 703 741 \| 771 771 734 672 | 1, 0 |
+| fling-40 | webkit | cure | 529 582 582 627 \| 672 688 665 619 | 0, 0 |
+| fling-100 | webkit | cure | 670 708 740 771 \| 789 783 740 678 | 0, 0 |
+
+| cell | engine | tree | host's delay ms (runs) | climb px (runs) | frames held where it was let go (runs) | gone after ms (runs) |
+|---|---|---|---|---|---|---|
+| Back, a finger | chromium | plain | 0.6, 0.7 | 0, 0 | 2, 2 | 462, 463 |
+| Back, a finger | chromium | cure | 0.7, 0.7 | 0, 0 | 2, 2 | 467, 472 |
+| a 30 ms answer, a finger | chromium | plain | 31.7, 31.2 | 0, 0 | 2, 2 | 472, 458 |
+| a 30 ms answer, a finger | chromium | cure | 31, 30.3 | 0, 0 | 2, 2 | 461, 459 |
+| a 50 ms answer, a finger | chromium | plain | 50.7, 51 | 0, 0 | 2, 2 | 467, 473 |
+| a 50 ms answer, a finger | chromium | cure | 52.6, 50.9 | 0, 0 | 2, 2 | 469, 482 |
+| Back, a mouse | chromium | plain | 1.9, 1.4 | 0, 0 | 0, 0 | 417, 447 |
+| Back, a mouse | chromium | cure | 1.7, 1.5 | 0, 0 | 0, 0 | 427, 418 |
+| a 30 ms answer, a mouse | chromium | plain | 31, 33.3 | 0, 0 | 0, 0 | 459, 425 |
+| a 30 ms answer, a mouse | chromium | cure | 31.2, 30.5 | 0, 0 | 0, 0 | 452, 414 |
+| a 50 ms answer, a mouse | chromium | plain | 51.4, 51.1 | 0, 0 | 0, 0 | 424, 427 |
+| a 50 ms answer, a mouse | chromium | cure | 50.7, 51.1 | 0, 0 | 0, 0 | 448, 416 |
+| Back, a mouse | webkit | plain | 3, 3 | 0, 0 | 0, 0 | 704, 690 |
+| Back, a mouse | webkit | cure | 1, 2 | 0, 0 | 0, 0 | 689, 692 |
+| a 30 ms answer, a mouse | webkit | plain | 30, 31 | 0, 0 | 0, 0 | 692, 689 |
+| a 30 ms answer, a mouse | webkit | cure | 30, 31 | 0, 0 | 0, 0 | 694, 685 |
+| a 50 ms answer, a mouse | webkit | plain | 51, 51 | 0, 0 | 0, 0 | 689, 695 |
+| a 50 ms answer, a mouse | webkit | cure | 51, 51 | 0, 0 | 0, 0 | 696, 694 |
+
+**The lock's sides** (`witness-r7.mjs rtl`):
+
+| dir | surface | engine | tree | before: centre, root box, clientLeft, pad L/R | open | after |
+|---|---|---|---|---|---|---|
+| ltr | sheet | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+
+On the new `cure.patch`, and on 11.1.2 with it, every cell reads as in the seventh round,
+in both engines:
+
+- **The exits.** The open's first painted frame and the last frame before the unmount show
+  none of any sheet, on every cell and route, and no detented scrim is cut. On 11.1.1 the
+  side detented sheets show their 42 px strip on both frames. The inset cells show 20 px on
+  the first and up to 7.33 % (Chromium) and 8.69 % (WebKit) on the last, and the other side
+  and foot sheets up to 2.37 % and 4.84 % on the last. The tall sheet and the side detented
+  ones cut their scrim, and in WebKit three scrim taps leave the sheet open (the bottom, top
+  and tall modal sheets), where the cure closes each.
+- **`det-tall`'s drag route** (the critic's note 7) took 97 frames on the cure in Chromium,
+  95 on 11.1.2 with it and 98 on 11.1.1, so the critic's 129 reads as one run's release
+  speed, as the critic took it.
+- **The refused close.** The rail folds to its 42 px strip with its grip in reach. Home
+  Assistant's held sheet runs to 0 under its 0.28 dim, which takes the page's click and acts
+  on nothing. keyframes.js's upright sheet is gone 547 to 555 ms after the release with no
+  frame rising.
+- **The late hosts and the settle cell.** No late host climbs. The settle cell stands at most
+  one frame before its first fall, in one WebKit run of `key-120` on the cure; the seventh
+  round read such a frame on 11.1.1 too.
+- **The lock** keeps the centre at 632.5 px in both directions, with 15 px on the bar's side.
+
+In WebKit two of the cure's exits read apart from the rest in the chain: `right-det-free`'s
+trigger route painted 23 frames with a largest fall of 0.192, and `pdrawer-bar` fell 0.193
+between two frames, against about 0.1 on every other route and tree. Neither run dropped a
+frame of more than 40 ms; 23 frames over the 785 ms exit is one frame in about 34 ms, a run
+painted at half rate on a loaded machine, and 11.1.2 with the same code read 46 frames and
+0.101 there. Read again at 22:04, twice on each tree (`harness/data/k8/exits-again*`):
+`right-det-free` 45 to 46 frames on every route, with falls of 0.097 to 0.135 on the cure and
+0.097 to 0.105 on 11.1.1, and `pdrawer-bar` 47 frames with falls of 0.098 and 0.116 on the
+cure, 46 and 0.106 to 0.107 on 11.1.1. Every route showed 0 px of the plate on the cure's
+first and last frames, and 42 px and 4.17 % on 11.1.1's side sheet.
+
+### Applying it
+
+`harness/combine-k8.sh` (no browser): two `git archive`s holding only `src/`, `tests/`,
+`scripts/` and the one `tests-visual/` file dock-frames' patch touches (9.7 MB each, against
+the sixth round's critic's 7.1 GB), of `release/11.1.1` at `82d8691c8` and `release/11.1.2`
+at `980ecba68`; each check copies a base into one scratch directory and applies the patches
+with `patch -p1 -F0 -N` (no fuzz), each lane's patch before and after `cure.patch`, and sums
+the tree. The log is `harness/logs/k8/combine.log`. The lanes' patches were copied into
+`harness/logs/k8/lanes/` at 20:18 (`logs/k8/lane-patches.sha`): dock-frames'
+`cure-11.1.2.patch` (`3536bc14…`, 16:08), repin-ink's `cure.patch` (`80f404b2…`, 03:51),
+repin-leave's `cure.patch` (`5634d59c…`, 18:48) and its `cure-release-11.1.2.patch`
+(`f4a287ae…`, 18:48).
+
+| check | result |
+|---|---|
+| `cure.patch` alone on `release/11.1.1` | clean, no offset; equal to `trees/k8-cure`'s `src` and `tests`, file for file |
+| `cure.patch` alone on `release/11.1.2` at `980ecba68` | clean, 13 hunks at an offset in four files: `DialogContent.vue` 2 (1 line), `SelectContent.vue` 1 (19), `SheetContent.vue` 6 (1 to 11), `sheet/styles.css` 4 (3 to 33); equal to `trees/k8-1112`'s `src` and `tests`; typecheck clean (`logs/k8/tsc-k8-1112.log`) |
+| `slide.patch` over it, on 11.1.1 and on 11.1.2 | clean; on 11.1.2 offsets only, in `SheetContent.vue` (1 to 12 lines), `detents/use.ts` (6) and `sheet/styles.css` (4 and 32) (`logs/k8/apply-slide-1112-verbose.log`) |
+| dock-frames' patch, on 11.1.1 and 11.1.2, each order | clean; the same tree either way on each base |
+| repin-ink's patch on 11.1.1, each order | clean; the same tree either way |
+| repin-ink's patch on 11.1.2 | landed as `952126cf2`: `-N` finds its hunks in, and one hunk of `ConfiguratorLayer.vue` the landing changed is refused, with or without `cure.patch`, in either order (the same tree either way) |
+| dock-frames', then `cure.patch`, then repin-ink's, on 11.1.1 | clean |
+| repin-leave's `cure.patch` on 11.1.1, and its release patch on 11.1.2, each alone | clean |
+| either of them beside `cure.patch`, each order, on its base | 6 hunks fail in 4 files, the same 6 in each order and on each base (the merge notes, below) |
+
+**Dock-frames, as ruled.** The two patches share `popover/PopoverContent.vue` and
+`composables/motion/spring/exitClock.ts`, with no line changed by both. `done` runs on the
+frame after the last painted frame, as the orchestrator ruled (the leave-finished rule), and
+`cure.patch`'s doc comment leaves 11.1.1's "one 60 Hz frame" sentence for dock-frames'
+landing to restate at its 30 Hz cap. This round's exit-clock test reads the frame `done`
+runs on, not the frame's length, so it holds at either cap: on 11.1.1 with `cure.patch`, then
+dock-frames' patch, dock-frames' `useDockSpring.frame-cap.test.ts`, the dock suites, the
+sheet suites, the motion composables and the lock and outside tests pass, 401 passed, 1
+expected fail and 1 skipped of 403 (`harness/logs/k8/vitest-dock-A.log`). The two frame-cap
+bounds the ruling has dock-frames widen by one frame at landing pass on this tree without
+the widening; the ruling stands for its landing.
+
+**Merge notes for repin-leave's current patches** (`cure.patch` `5634d59c…` on 11.1.1, and
+`cure-release-11.1.2.patch` `f4a287ae…` on 11.1.2, both 18:48). The same six hunks fail
+in each order on each base, and they resolve the same way on both:
+
+- `dialog/DialogContent.vue`, the overlay import list (1 hunk). `cure.patch` adds
+  `useOverlayOutside` after `useModalShortcutBarrier`; repin-leave drops `useLeaveFinished`
+  and imports `useHeldLeaveFinished` from `held-leave`. Take both: the list without
+  `useLeaveFinished` and with `useOverlayOutside`, and repin-leave's import below it.
+- `popover/Popover.vue`, the `modal` prop's doc comment (1). Both restate it. One text:
+  `false`: focus never trapped; with a mouse the page stays operable, and on touch an open
+  click popover holds the page still. `true`: modal while open (focus held in the plate,
+  outside pointers taken, the page inert), and the hold lifts at the close. Either way, on
+  touch a tap beside it closes it and presses nothing.
+- `popover/PopoverContent.vue` (2):
+  - the import lists: take the union, `cure.patch`'s `outsideAttrs` and `useOverlayOutside`
+    with repin-leave's `useExitPress` and `useRootScrollLock`, its `PointerDownOutsideEvent`
+    type and its `useLeavingPopper` import;
+  - the template's first child, and repin-leave's script block above it, which carries the
+    modal popover's hold (`exitPress`, `holdPage`, `useLeavingPopper`). Both lay a clear
+    layer with the same slot, marker and click answer: `cure.patch` whenever an open click
+    popover was opened by touch, modal or not (`outsideLayer`); repin-leave under a modal
+    popover while it is open (`exitPress.blockOutside`). Take repin-leave's script block
+    whole, and lay one layer: `v-if="outsideLayer || exitPress.blockOutside.value"` with
+    `outsideAttrs('var(--z-popover)', dock.portalAttrs.value)`, whose output is
+    repin-leave's inline markup. The two root locks do not overlap: `cure.patch` takes it
+    for a non-modal popover on touch, repin-leave for a modal one.
+  - `outside.ts`'s comment says "reka's modal menu and popover hold the page themselves"
+    and "A modal menu or popover turns `body`'s pointer events off". With repin-leave the
+    modal popover renders reka's non-modal arm and holds the page itself, so the landing
+    restates those two lines for the popover; the menus are unchanged.
+- `sheet/SheetContent.vue` (2):
+  - the overlay and motion import lists: take both. `useOverlayOutside` is added,
+    `useLeaveFinished` is replaced by repin-leave's held-leave import, and the motion list
+    takes `scrimDetentRamp` in place of `scrimDetentOpacity`, with `sheetEdgeGap`.
+    `cure.patch`'s first hunk (the `onScopeDispose` import and the `SpringProgress`,
+    `springPreset` and `motionTempo` imports the floor's spring needs) applies in either
+    order and needs nothing;
+  - the template: take repin-leave's root, `<div v-if="present" data-slot="sheet"
+    style="display: contents">`, and its re-indented content, and add `cure.patch`'s one
+    line beside `:data-detents`:
+    `:data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"`.
+
+The seventh round's notes cited repin-leave's 14:02 patches, and its row "the same 6, and
+one of its own" on 11.1.2 no longer holds: the current release patch applies alone on
+`980ecba68`. The slide's two points with repin-leave (the scrim and the frost sampler found
+from repin-leave's root rather than as the plate's siblings, and repin-leave's `onFrame`
+rule with no scalar close under the slide) stay with `slide.patch` for 11.2.0. Nothing in
+`cure.patch` reads the plate's siblings, and `detents/use.ts` is 11.1.1's file.
+
+### Unit tests and the typecheck
+
+The unit suite (`vitest run --maxWorkers=2`, under the guard; `harness/units-k8.sh`, and
+11.1.1 after it) on each built tree:
+
+| tree | passed | failed | expected to fail | skipped | of |
+|---|---|---|---|---|---|
+| `k8-plain` | 2430 | 40 | 4 | 14 | 2488 |
+| `k8-cure` | 2453 | 40 | 4 | 14 | 2511 |
+| `k8-1112` | 2490 | 40 | 4 | 14 | 2548 |
+| `k8-slide` | 2457 | 40 | 4 | 14 | 2515 |
+
+On every tree two files fail to load (`FourierField.smoke.test.ts` and
+`drive-tokens.test.ts`), and the 40 failures are the same names as 11.1.1's own on the same
+kind of tree (`logs/k8/vitest-*.fails`, equal line for line). They are the archive's: gates
+that read `docs/` or the tranche files; the comment census, which reads git and finds the
+empty repository the build makes; the boot graph, which measures the harness's wrapper
+page; and `dialog-dismiss.test.ts`'s scan of `demo/`, which finds the record's harness page
+(`demo/__phone/Page.vue`).
+
+The focused runs (light, under the guard):
+
+- `sheet-motion.test.ts` on the cure: 23 of 23. The patch's five test files on 11.1.1: 20 of
+  50 fail (`logs/k8/bite-plain.log`); the new tests on the seventh round's patch: 2 of 23
+  fail (`bite-round7.log`).
+- On 11.1.2 with the cure, the sheet, dialog, select, popover, menu, `_shared` and exit-clock
+  tests: 220 of 221, the one failure the demo scan (`vitest-1112-focused.log`).
+- On the slide tree, `sheet-travel.test.ts` 11 of 11 in each of three runs, and the sheet,
+  dialog and exit-clock tests 119 of 120, the one failure the demo scan.
+- On 11.1.1 with the cure and dock-frames' patch: 401 passed, 1 expected fail and 1 skipped
+  of 403 (above).
+
+`vue-tsc --noEmit -p tsconfig.src.json` is clean on `k8-cure` and `k8-1112`
+(`logs/k8/tsc-*.log`, rc 0).
+
+### What the seventh round said that this round withdraws
+
+- "On the way in the floor is the lowest rung, until the sheet first reaches it", where the
+  seventh round meant the live lowest rung: the floor is the lowest rung as the open
+  starts, travels to a lower one, and leaves a higher one (above, and limit 28).
+- Its merge notes' patches (`becc700e…` and `7bb2c062…`) and the row that had repin-leave's
+  release patch fail a hunk of its own on 11.1.2 (above).
+- "The stall, video and halo lanes: ... the plate and sampler move by its script, so the
+  sixth round's reads of 11.1.1 stand for it": the sampler under the slide past the edge is
+  read this round, in both engines.
+
+### The limits (the seventh round's, updated)
+
+1 to 18, 20 to 22 and 25 to 27 hold as the seventh round stated them. 19, 23 and 24 are
+restated, and 28 and 29 are new.
+
+19. **A release toward the edge.** `cure.patch`: as on 11.1.1, the scalar runs to 0 whatever
+    the host answers. A host that closes then (atlas's sheets, Home Assistant's when it is
+    not holding) gives one motion out. A host that keeps the sheet open has it at 0, which
+    is keyframes.js's rail's 42 px strip with its grip in reach, and Home Assistant's held
+    sheet out of sight under its 0.28 dim, as on 11.1.1. When that held sheet's act lands
+    and its host closes it, the close starts at 0, so the floor is 0 and the 0.28 dim goes
+    in the frame the sheet unmounts, in both engines, as on 11.1.1 (`critic-q7.mjs lands`).
+    By the same rule keyframes.js's rail closed from its 42 px strip would go in one frame;
+    that case is not read. `slide.patch`: the box stays where the finger left it until the
+    host answers, however late; a host that never answers leaves it there (25).
+23. **A sheet flung shut on its way in.** On `cure.patch` the floor is the lowest rung as the
+    open starts, until the sheet first reaches it. A sheet grabbed in the first part of its
+    open, below that rung, and flung shut to a host that keeps it open goes out of sight
+    while the dialog stays open (a side plate past its edge, the scrim faded), where 11.1.1
+    keeps the side plate's strip and the 0.28 dim. Read only by the unit tests' rule; no
+    host here holds a sheet that early.
+24. **A side sheet let go inside its strip.** On `cure.patch`, a side detented sheet dragged
+    to within 42 px of its edge and let go to a host that closes it steps on the close's
+    first frame from its 42 px strip to the scalar's share of the viewport, and slides out
+    from there: 42 to 19 px in Chromium and 42 to 20 px in WebKit at 844x390, by a mouse
+    and, in Chromium, by a finger, modal and not (`critic-q7.mjs strip`). On the modal arm
+    the dim then fades from 0.29 to 0. On 11.1.1 the strip stays on screen to the last frame
+    and goes at once, with the modal arm's 0.28 dim. `slide.patch` keeps the 42 px strip
+    until the host answers and slides the box out whole, so this step is `cure.patch`'s
+    alone.
+28. **A ladder the host lowers while the sheet comes in.** The floor travels to the new
+    lowest rung on the `dock` spring (response 0.3 s at the default tempo), so while it
+    travels the dim stays under the law at a sheet that may already rest at the new rung,
+    and it rises to the law as the floor reaches the box. A ladder raised then leaves the floor where it
+    was, and the law holds from there, below the new lowest rung. The side plate's slide
+    past its edge ends at the higher of the two, where its translate is already 0.
+29. **A rung written during the open, on `slide.patch`.** The dim steps on the write's frame,
+    from the slide's ramp toward the law: by 0.033 to 0.153 in Chromium and 0.045 to 0.176
+    in WebKit across the refit lane's twelve runs (the least, 0.367 to 0.412, in WebKit's
+    first run of the write at the 12th frame), where `cure.patch` stands one frame and rises
+    on. By the
+    code, the write ends the open slide and hands the sheet to the script, whose scrim is
+    the law with no floor, so any rung written while the slide's open runs would step it,
+    with the ladder moved or not; the lane writes both, so the rung alone is not read. An
+    item for 11.2.0, with `slide.patch`: the script's scrim needs `cure.patch`'s floor
+    until the sheet first reaches its lowest rung.
+
+### Not run in this round
+
+- **The iPhone gate.** No iPhone and no Safari. Every engine reading here is Playwright's
+  headless WebKit 26.5 or Chromium 149.0.7827.55, not a shipping browser.
+- **A finger in WebKit**, an iPad, a touch laptop, Firefox, Android Chrome: as in the
+  seventh round.
+- **The frames, turn, re-aim, stall, video, 4x CPU and ungated lanes**: the floor is the
+  seventh round's value at every frame where the ladder holds still, and none of those
+  cells moves its ladder; their seventh-round readings stand. `slide.patch`'s readings of
+  the seventh round stand too: its trees' `src` is the seventh round's, file for file.
+- **The record's earlier batteries** (`probe.mjs`, `modal.mjs`, `nested.mjs`, `cuts.mjs`):
+  `cure.patch` changes only `SheetContent.vue`'s floor and two test files against the
+  seventh round's patch, which the seventh round's critic read with `probe.mjs` in Chromium.
+- **No consumer page on either patch.** Home Assistant's fitted sheet, keyframes.js's rail
+  and upright sheet and atlas's viewer are read through the cells shaped like them.
+- **The release battery** on the cured tree, and **dock-frames' patch beside this one in a
+  browser** (read by the unit suites, above).
+- **Any tree with repin-leave's patch beside this one.** Six hunks fail in each order, and
+  the merge notes are text: no merged tree was built, typechecked or read.
+
+### Running it again
+
+Four plain directories under `trees/`, each a `git archive` less `docs/`, `tests/docs/` and
+`tests-visual/`, with `node_modules` linked from the main checkout: `k8-plain`
+(`release/11.1.1` at `82d8691c8`), `k8-cure` (it with `cure.patch`), `k8-slide` (it with
+`cure.patch`, then `slide.patch`) and `k8-1112` (`release/11.1.2` at `980ecba68` with
+`cure.patch`). `builds-k8.sh` builds the four pages into them (`build-q7.sh`, the seventh
+round's critic's build). `run-k8.sh` runs, one guarded run after the other, the WebKit chain
+under `--exclusive webkit` and the Chromium chain (`chain-k8.sh <engine>`: edge, halo,
+refit, strip, lands, held, exits, settle, hist, rtl), and `batch-k8.sh` serves the trees in
+`K8_TREES` (ports 5991 to 5994) as children of the batch and stops them by PID on exit.
+`mutants-k8.sh <tree>` runs the floor's four mutants on a scratch copy of the cured tree.
+`make-patch-k8.sh <base> <tree> <out>` cuts a patch (`cure.patch` from `k8-plain` and
+`k8-cure`, `slide.patch` from `k8-cure` and `k8-slide`), `filecheck-k8.sh` checks both
+against the base archive, `combine-k8.sh` runs the application checks, and
+`summarize-k8.py` prints the tables. `k8-slide` was made from `release/11.1.1` with
+`cure-round7.patch` and the seventh round's `slide.patch` (`harness/logs/k8/`), with
+`cure.patch`'s `exit-clock.test.ts` copied in.
+
+**Runs: none refused, one stopped.** The guard refused no run and ended none on its
+limits. Free disk was 61 to 63 GB at the first runs and 46 GB at 22:06, after the last.
+The heavy runs went one at a time: the builds (20:06), WebKit's edge and halo lanes (20:15
+to 20:17, after a wait for the WebKit lock), the WebKit chain (20:23 to 20:39), the Chromium
+chain (20:39 to 20:57), the unit suites (21:09 to 21:46, then 11.1.1's to 21:56), and the
+second WebKit reading (22:04). The seat stopped one run before it started: the second WebKit
+reading, queued at 20:58 behind another seat's WebKit run, was stopped at 21:09 so the unit
+suites could go first, and queued again after them.
+
+**Trees not deleted.** The permission system denied this seat's deletions: `rm -rf` on its
+scratch tree `k8-bite` at 20:00 and on `k8-comb` at 22:05, each once; neither was retried.
+No tree of this round is deleted, so none is logged in `DELETED.tsv`. They stay for the
+owner or the next seat to remove, about 100 MB in all, under `trees/`:
+
+| tree | size | what it held |
+|---|---|---|
+| `k8-plain` | 15 MB | `release/11.1.1` at `82d8691c8`, built |
+| `k8-cure` | 15 MB | it with `cure.patch`, built |
+| `k8-slide` | 15 MB | it with `cure.patch` and `slide.patch`, built |
+| `k8-1112` | 15 MB | `release/11.1.2` at `980ecba68` with `cure.patch`, built |
+| `k8-bite` | 12 MB | scratch: the new tests on the seventh round's patch and on 11.1.1, the mutants, and 11.1.1 with `cure.patch` and dock-frames' patch |
+| `k8-comb` | 29 MB | the two base archives and the scratch directory of `combine-k8.sh` and `filecheck-k8.sh` |
+
+No tree this round passed 30 MB.
+
+## The cure's seventh round (2026-11-29)
+
+The sixth round's critic (VERIFY.md, "Round 6 of the cure: the critic") found the round
+holding after fixes, with two items blocking, both in the detented sheet's compositor slide:
+the engine read the host's answer one render after it asked, so a host that closed a moment
+later saw its sheet turn back up first; and a close that started while the box grew toward
+a higher rung stood still for one to five frames. The orchestrator then ruled that the slide
+(O-441's row, added in the fifth round) leaves 11.1.2: each round since has found a new edge
+of the detent engine under it. This round builds two patches. `cure.patch` is for 11.1.2:
+the sixth round's cure with the slide taken out, so a detented sheet opens, closes and
+settles by 11.1.1's motion, with everything else kept. `slide.patch` applies over it and is
+for 11.2.0: the slide, with the critic's two items cured at their root. The critic holds or
+blocks `cure.patch`; `slide.patch` is reviewed and does not block it.
+
+Every table names its trees: `plain` is `release/11.1.1` at `82d8691c8` as it is; `cure` is
+it with `cure.patch`; `c1112` is `release/11.1.2` at `c61bad04b` (its head: ten commits over
+11.1.1, among them repin-ink's `952126cf2` and the sheet fixes `a91a0fcfa`, `07b6dbe3f` and
+`fded56da7`) with `cure.patch`; `slide` is `release/11.1.1` with `cure.patch` and
+`slide.patch`; `ungated` is `cure` with one line changed, read in the held lane (below,
+"The witnesses"). The sixth round's patch is kept beside them as `cure-round6.patch`. Nothing is
+committed.
+
+- `cure.patch` (sha256 `7a11849e…b9c0`): 20 files, 15 in `src` and 5 tests. It applies with
+  `patch -p1` and no fuzz to a `git archive` of `release/11.1.1` (no offset), giving the
+  cured tree the witnesses read, file for file (`harness/logs/k7/filecheck.log`), and of
+  `release/11.1.2` at `c61bad04b` (offsets only, in the four files 11.1.2 changed that it
+  touches). It applies beside dock-frames' and repin-ink's current patches in either order,
+  giving the same tree, and fails six hunks in four files beside repin-leave's (the merge
+  notes, below).
+- `slide.patch` (sha256 `dacdf50b…dc3d`): 9 files, 5 in `src` and 4 tests, over
+  `cure.patch`. It applies with no fuzz over the cured tree of `release/11.1.1` (no offset)
+  and of `release/11.1.2` at `c61bad04b` (offsets only).
+
+### The iPhone gate (it replaces the sixth round's)
+
+On the 11.1.2 candidate in Safari on the owner's iPhone; the build names the candidate's
+URL, and for steps 16 and 17 the URL of keyframes.js's site built on the candidate. Note the
+iOS version first (Settings > General > About). Hold the phone upright for steps 1 to 13, 15
+and 17; steps 14 and 16 are held sideways. Steps 1 and 5 gate the ship: if either acts, the
+build cures it in the same change. Against the sixth round's gate, steps 8, 14, 16 and 17
+change: a sheet that rests at several heights moves as it does on 11.1.1, less the strip it
+left at its edge and the dim it cut.
+
+1. Scroll the page a little, open a Select with four options, and swipe up and down on the
+   options. The page stays still, the Select stays open, and nothing is picked.
+2. Open a Select with a long list and swipe on the list. The list scrolls and the page does
+   not.
+3. Open a Select, a menu and a popover in turn, and tap the page beside each. Each closes,
+   and nothing under the finger is pressed. Then do the same with a menu and a popover that
+   make the page behind them inert, and with a menu opened by a long press.
+4. Open the filter drawer shaped like the reading site's: it rises from the foot of the
+   screen to nine tenths of its height and has its own scrolling list of filters. Swipe on
+   its list, on its header, and on the strip of page above it. The page does not move, and
+   the drawer stays open. Then tap the button in the strip above it. The strip is not dimmed
+   while the drawer is open; the tap closes the drawer, and the button acts.
+5. In the drawer, start a swipe on a Select's field. The Select does not open.
+6. In the same drawer, scroll its list down a little, then swipe up on it, and do it again
+   with the list at its top. Note whether the list follows the finger each time, or whether
+   the first swipe moves nothing.
+7. Tap the dim area behind a dialog, a sheet and the command palette. Each closes. In a
+   dialog with a text field, type in the field, then tap the dim area of a dialog that
+   refuses to close: the caret stays in the field and the keyboard stays up.
+8. Open and close, one at a time, a Select, a menu, a popover, a dialog, a sheet from the
+   foot, the drawer and a sheet that rests at several heights. Watch each as it opens and as
+   it closes, closing it once by its own button or a row, once by a tap beside it or on the
+   dim area, and once by the button that opened it where that button is still in reach. Each
+   one grows, slides or fades in and out; none appears or vanishes at once, none jumps as
+   it closes, and no strip of it is left on screen in the moment before it goes. The drawer
+   and the sheet that rests at several heights rise into place at the height they rest at,
+   their header and buttons where they will rest; as they close they shrink toward the
+   foot to their header and buttons and slide out past the edge with them. The dim behind
+   the sheet that rests at several heights fades in from nothing and out to nothing with
+   it. Then close that sheet while it is still rising, and, where its button is still in
+   reach, open it again while it is still leaving: each time it turns where it stands, with
+   no pause before it moves the other way.
+9. In a sheet or a dialog with a text field, tap the field so the keyboard comes up, then
+   swipe on the sheet, on its list and on the page beside it. Note whether the page behind
+   moves. It may: iOS lets the page scroll while the keyboard is up, and that is a known
+   limit of this fix.
+10. In a dialog with a menu, open the menu and tap a button on the dialog beside it. Note
+    whether the button acts.
+11. At every open and close, watch the address bar and the page. Neither jumps.
+12. Scroll until the toolbar shrinks, then repeat steps 1 and 4.
+13. Open a surface and start a swipe at once, without lifting the finger between the tap and
+    the swipe. Note whether the page moves.
+14. Hold the phone sideways and repeat steps 1, 3, 4 and 8. At this width the reading site's
+    filter drawer is a rounded panel about 26rem wide, set in from the screen's top and
+    right edges by a small margin, as tall as its content up to the screen's height less two
+    margins: open the drawer shaped like it and swipe on its list, its foot and the page
+    beside it, and the page does not move. Open and close it by each way it closes: it comes
+    in from wholly past the right edge and leaves wholly, and no strip of it shows at the
+    edge as it starts to open or in the moment before it goes. A sheet that rests at several
+    heights at the right edge grows in from past the edge and narrows out past it, and no
+    strip of it is left at the edge in the moment before it goes.
+15. Open a sheet that rests at several heights and holds a row a little wider than the
+    sheet, and swipe sideways on that row and on the rest of the sheet's body. Nothing moves
+    sideways, and the body still scrolls up and down.
+16. On keyframes.js's site, open a scene and hold the phone sideways: its controls rest as a
+    narrow panel at the right edge. Drag the panel by its header toward the right edge and
+    let go quickly. It folds to a narrow strip at the edge, as it does today, with its grip
+    in reach: drag the grip back and the panel comes back. The scene beside it still takes a
+    tap.
+17. On the same site, hold the phone upright, open the controls, and flick the sheet down.
+    It goes down as it fades and is gone; nothing of it rises.
+
+### `cure.patch`, for 11.1.2: the sixth round's cure without the slide
+
+**What leaves.** The slide's own files and lines, every one of them added in the fifth or
+sixth round:
+
+- `sheet/detents/travel.ts` (the slide) and `tests/components/sheet/sheet-travel.test.ts`;
+- every change to `sheet/detents/use.ts`: the engine is 11.1.1's, byte for byte, so the
+  open, the close, a rung change and a release toward the edge run on 11.1.1's scalar, and
+  a release toward the edge asks the host to close and runs the scalar to 0 whatever the
+  host answers, as 11.1.1 does;
+- in `sheet/SheetContent.vue`, the plate, frost sampler and scrim handed to the engine, and
+  the slide's comment over the detented style (11.1.1's is back);
+- `dialog/ModalScrim.vue`'s `data-slot="modal-scrim"`, by which the slide found its scrim;
+- `tests/setup.ts`'s `pause` on the stand-in for `Element.animate`;
+- in `sheet/styles.css`, the side detented box's width read from `--_detent-size` (it reads
+  the scalar again, as on 11.1.1) and the slide's two comments (11.1.1's are back).
+
+**What stays**, as the sixth round had it: the input-keyed touch hold and its one passive
+listener for the document (`_shared/overlay/outside.ts`), the keyboard limit, the clear
+layer under a Select, a menu and a click Popover opened by touch, the scrim's press and tap
+(`ModalScrim.vue`), MB-07's ruling (no layer under a non-modal sheet), G-2's exit frame
+(`exitClock.ts`: `done` on the frame after the last), the last-frame strip of the side
+detented sheet (below), the scrim law below the lowest rung (below), G-4's ring room on the
+detented region and body, the `scroll` region's `contain`, GL-11's gutter and the lock's
+right-to-left sides (`root-scroll-lock.ts`), and the inset side sheet's slide by its own
+size plus its gap to the edge (`sheetEdgeGap`, `sheet/motion.ts`, and its watcher in
+`SheetContent.vue`).
+
+**What changes, and why.** Three things, each read below.
+
+1. **The public scrim function stays as 11.1.1 has it** (the orchestrator's D3, release
+   train row 220). `scrimDetentOpacity(t)` takes one argument and returns 0.28 at 0 again;
+   the fourth to sixth rounds had made the ladder a required second argument and the value
+   at 0 a 0. The ramp to 0 below a floor is `scrimDetentRamp(t, floor)` in
+   `sheet/motion.ts`, which `sheet/index.ts` does not export, so the package's `./sheet`
+   subpath publishes the 11.1.1 function only. `sheet-motion.test.ts` has D3's test: a
+   one-argument call returns 11.1.1's value at 0, 0.5 and past 1.
+2. **The scrim's fade and the side plate's slide past its edge hold on the way in and the
+   way out only.** The fourth round put both in for a sheet that runs its scalar to 0 and
+   unmounts: the scrim fades to 0 below the lowest rung instead of mounting and unmounting
+   at 0.28 (B3's cut), and a side detented plate, whose padding and inner edge stop it
+   narrowing past 42 px, slides past its edge by the difference (G-2's 4.17 % strip). With
+   11.1.1's engine back, a release toward the edge that the host refuses runs the scalar to
+   0 with the dialog still open, and both rules then hide what 11.1.1 shows: keyframes.js's
+   rail went from 11.1.1's 42 px strip with its grip in reach to 0 px, and Home Assistant's
+   held sheet kept its page blocked under a dim faded to 0 instead of 11.1.1's 0.28. The
+   fifth round's critic judged both of those worse than 11.1.1 (its item 1: "Here the sheet
+   stays open, and the strip is the reader's handle on it"). So `SheetContent.vue` names a
+   floor: the lowest rung on the way in, from the open until the sheet first reaches that
+   rung; on the way out, the lower of that rung and where the box stood when the close
+   began, so the scrim fades on from what it shows; 0 between the two. Below a floor above 0
+   the scrim takes the ramp, and the plate carries `data-past-edge`, which the side arm's
+   translate now requires. A sheet that has been up and is brought down while it stays open
+   (a drag, a release its host keeps open) keeps the law's 0.28 and its side plate's strip,
+   as on 11.1.1. Four unit tests in `sheet-motion.test.ts` read it through the sheet with
+   its engine stood in by refs; a mutation that keeps the floor at the lowest rung fails
+   three of them (`harness/logs/k7/mutant-edge-always.log`, by `harness/mutants-k7.sh`).
+3. **The exit clock's doc comment no longer restates the 60 Hz line.** The sixth round's
+   hunk rewrapped 11.1.1's sentence "It advances by at most one 60 Hz frame per frame",
+   which dock-frames' patch makes one 30 Hz frame. The hunk now changes only the sentence
+   about `done`, so the 60 Hz sentence is 11.1.1's text and dock-frames' landing restates it
+   (the orchestrator's ruling on the conflict, below).
+
+`sheetSlideTransform` keeps the optional third argument the fifth round gave it (the gap);
+called with one or two arguments it returns 11.1.1's value (`sheet-motion.test.ts`).
+
+### `slide.patch`, for 11.2.0: the slide, with the sixth round's two items cured
+
+`slide.patch` puts back the sixth round's slide over `cure.patch` (`travel.ts`, the engine's
+open and close in `use.ts`, the plate, frost sampler and scrim handed to it, the side box's
+width read from `--_detent-size`, `ModalScrim`'s slot, `setup.ts`'s `pause`, and
+`sheet-travel.test.ts`) and changes it in four places.
+
+**1. The engine closes only on the host's answer, however late.** Cause: the sixth round's
+release toward the edge asked the host to close, waited one `nextTick`, and read a dialog
+still open as a refusal, seating the rung spring at the finger's speed and settling back
+to the seated rung (`onPointerup`). A host that closed after that tick (keyframes.js's
+upright sheet after its 180 ms fade, atlas's viewer and glossary after a `popstate`, any
+timer) found the box on its way back up, and the close left from there with the spring's
+upward speed. Cure (`use.ts`, `onPointerup`): a release toward the edge seats the rung spring
+where the finger left the box, at the finger's speed, asks the host to close, and does
+nothing more. The box stays where the finger left it. The dialog's open state is read when
+it changes, in the open watcher, as for every other close: whenever it turns false, `leave`
+slides the box out from where it stands, at the seated spring's speed, the finger's. A rung
+the host writes instead (keyframes.js's rail from its open rung writes its peek) settles
+from there, carrying the same speed. The tick, its refusal branch and the `flung` and
+`disposed` state are gone.
+
+What a host that never answers sees changes with it: keyframes.js's landscape rail stays
+where the reader let it go, near its edge with its grip in reach, as 11.1.1's 42 px strip
+is; Home Assistant's held sheet stays where it was let go under the law's dim until its act
+lands and it closes. Neither settles back to its rung, as the sixth round's did. iOS springs
+a refusing sheet back; the orchestrator's ruling keeps the box seated until the host
+answers, and a host can bring it back itself by writing its rung.
+
+**2. A close that starts while the box grows takes the size its path peaks at.** Cause:
+when no slide runs, `leave` slid the box out at the size it had, from rest, at the rung
+spring's speed; the sampled path is held inside [0, 1], so while the spring's speed pointed
+toward open every sample above 1 was held at 1 and the box stood still. Cure (`use.ts`,
+`leave`, and `peakOf` in `travel.ts`): `leave` samples the close's own spring (the `bloom`
+row at the site's tempo) from where the box stands at its speed, as `samplePath` samples,
+and takes the highest value it reaches before it turns. The box takes that size, the slide
+starts at the box's share of it (below 1), and the rest of the growth plays as the slide's
+rise: the path reaches 1 on one of its own samples and turns there. A close whose box takes
+a new size waits for the render that lays the box out, as an open does, before its first
+frame is painted. The same rule covers a close during an open slide whose path would rise
+past rest; a box at the full height cannot grow past it, so there the path is still held
+at 1 (limit 26).
+
+**3. The scrim on the slide's clock.** The slide's keyframes take the scrim from
+`scrimDetentRamp` with the floor at the lower of the lowest rung and the size the box slides
+at, so an open fades the scrim in from 0, a close fades it out to 0, and a close from a box
+let go below its lowest rung starts at the dim it shows. Script's own scrim is the law
+(`scrimDetentOpacity(t)`) again: with the slide, the scalar no longer runs to or from 0 on
+the way in or out, so `cure.patch`'s floor and `data-past-edge`, which serve that scalar,
+leave with this patch, and so does the side arm's slide past its edge (a release near the
+edge now leaves the plate's 42 px strip on screen until the host answers, and the close
+slides that box out whole).
+
+**4. A sample at rest reads 0.** `offsetAt` rounds each keyframe's offset to a thousandth
+of a pixel, so the sample at the path's peak is `translateY(0px)`, not a float's remainder.
+
+Tests (`sheet-travel.test.ts`, 11 tests, three new and one changed): the refused release
+stays where the finger let it go, runs no close and keeps the sheet mounted 300 ms on; a
+host that closes 50 ms after its render gets a close from where the box was let go, moving
+toward the edge on every sample; `peakOf` rises only for a growing box; and a close 60 ms
+after a rung change upward takes a size above the box's, starts at the part on screen,
+rises to rest on the samples before its peak and stands within half a pixel of rest for no
+more than two samples. The release test fails with the sixth round's release put back
+(`harness/logs/k7/mutant-slide-r6release.log`: both release tests fail), and the growth test
+fails with the peak taken out (`mutant-slide-nopeak-1.log` to `-3.log`, three of three
+runs). `harness/mutants-k7.sh` runs both, and puts the original file back with its own time.
+
+### What the sixth round said that this round withdraws or moves
+
+- For 11.1.2, every claim of the fifth and sixth rounds about the compositor slide: the
+  detented sheet that slides whole at its size, keeps its frost sampler and scrim on the
+  slide's clock, moves through a busy page thread, and turns where it stands. They hold for
+  `slide.patch` and move with it to 11.2.0; on `cure.patch` the detented sheet moves as on
+  11.1.1 (limit 27).
+- "A refused release settles back to its rung" (the sixth round's item 1 and its limit 19):
+  on `cure.patch` a release toward the edge runs on to 0 as on 11.1.1; on `slide.patch` the
+  box stays where the finger let it go until the host answers (limit 19, restated).
+- The keyframes.js line routed to the orchestrator (the upright sheet rising as it fades):
+  no frame rises on either patch, so there is nothing to route.
+- Gate steps 8, 16 and 17 as the sixth round wrote them: they read the slide. This round's
+  gate, above, reads 11.1.1's motion with the strip and the dim cured.
+
+### The witnesses
+
+Playwright's headless Chromium shell 149.0.7827.55 and its WebKit 26.5 (not Safari), from
+`harness/`, one browser per run and a new context per cell, each closed in `finally`. The
+trees were under `trees/` (`k7-plain`, `k7-cure`, `k7-1112`, `k7-slide`, and `k7-ungated`,
+below), each a `git archive` less `docs/`, `tests/docs/` and `tests-visual/`, with
+`node_modules` linked from the main checkout, and each page built by `build-k6.sh` (the
+record's page on `?ps=1`, the hosts page on `?r8=1`, the sixth round's critic's page on
+`?k6=1`). The data are in `harness/data/k7/`, the logs in `harness/logs/k7/`, and
+`summarize-k7.py` prints every table here from them. Where a lane says GPU, Chromium ran on
+ANGLE Metal and every cell recorded `ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max,
+Unspecified Version)`; `held`, `hist`, `histcpu`, `settle`, `rtl` and `exits.mjs` ran on
+Chromium's software lane, as in the earlier rounds.
+
+`k7-ungated` is `k7-cure` with one line changed in `SheetContent.vue`: the floor is the
+lowest rung always (`edgeFloor = computed(() => lowestRung.value + 0 * edgeFloorAt.value)`),
+so the scrim's fade and the side plate's slide past its edge hold whenever the sheet is
+below that rung, as the fourth to sixth rounds had them, on 11.1.1's engine. It reads in the
+held lane why `cure.patch` gates them.
+
+**G-2 and the inset drawer** (`exits.mjs`, its routes folded: the open's first painted frame
+as px of the plate on screen, the most of the plate seen on a frame before it unmounts, the
+painted exit frames, the largest fall between two of them, and the detented scrim's cuts).
+
+Chromium:
+
+| cell (routes) | 11.1.1 (`plain`): first frame px; last frame seen at most; exit frames; largest fall; scrim | cure | c1112 | slide |
+|---|---|---|---|---|
+| bottom-modal (close, escape, scrim) | 390x0; **2.31 %**; 31-33; 0.041; no cut | 390x0; 0.00 %; 32-34; 0.042; no cut | 390x0; 0.00 %; 33-34; 0.042; no cut | 390x0; 0.00 %; 32-35; 0.043; no cut |
+| top-modal (close, escape, scrim) | 390x0; **2.37 %**; 31-33; 0.042; no cut | 390x0; 0.00 %; 32-34; 0.043; no cut | 390x0; 0.00 %; 33-34; 0.042; no cut | 390x0; 0.00 %; 33-34; 0.042; no cut |
+| bottom-free (close, escape, press, trigger) | 390x0; **2.19 %**; 32-33; 0.041; none | 390x0; 0.00 %; 33-34; 0.042; none | 390x0; 0.00 %; 32-34; 0.042; none | 390x0; 0.00 %; 32-33; 0.042; none |
+| det-tall (close, drag, escape, scrim) | 390x0; 0.00 %; 88-96; 0.097; **cuts** | 390x0; 0.00 %; 87-96; 0.097; no cut | 390x0; 0.00 %; 86-92; 0.099; no cut | 390x0; 0.00 %; 47-90; 0.099; no cut |
+| pdrawer (close, drag, escape, press) | 390x0; 0.00 %; 91-97; 0.052; none | 390x0; 0.00 %; 91-97; 0.053; none | 390x0; 0.00 %; 91-97; 0.054; none | 390x0; 0.00 %; 50-93; 0.053; none |
+| right-modal (close, escape, scrim) | 0x900; **2.41 %**; 23-26; 0.076; no cut | 0x900; 0.00 %; 24-29; 0.076; no cut | 0x900; 0.00 %; 27-28; 0.076; no cut | 0x900; 0.00 %; 22-24; 0.076; no cut |
+| left-modal (close, escape, scrim) | 0x900; 0.35 %; 20-26; 0.076; no cut | 0x900; 0.00 %; 24-27; 0.076; no cut | 0x900; 0.00 %; 28-28; 0.076; no cut | 0x900; 0.00 %; 21-24; 0.076; no cut |
+| right-free (close, escape, press, trigger) | 0x900; **2.24 %**; 24-26; 0.076; none | 0x900; 0.00 %; 28-29; 0.076; none | 0x900; 0.00 %; 25-27; 0.076; none | 0x900; 0.00 %; 24-28; 0.076; none |
+| drawer (close, escape, trigger) | 0x900; 0.39 %; 23-27; 0.076; none | 0x900; 0.00 %; 27-29; 0.076; none | 0x900; 0.00 %; 22-25; 0.076; none | 0x900; 0.00 %; 24-27; 0.076; none |
+| right-det (close, escape, scrim) | 42x900; **4.17 %**; 60-62; **0.461**; **cuts** | 0x900; 0.00 %; 61-71; **0.385**; no cut | 0x900; 0.00 %; 61-65; **0.409**; no cut | 0x900; 0.00 %; 27-34; **0.423**; no cut |
+| left-det (close, escape) | 42x900; **4.17 %**; 59-67; **0.341**; **cuts** | 0x900; 0.00 %; 68-70; **0.345**; no cut | 0x900; 0.00 %; 65-71; **0.354**; no cut | 0x900; 0.00 %; 26-34; **0.387**; no cut |
+| det-free (close, escape, press, trigger) | 390x0; 0.00 %; 85-88; 0.099; none | 390x0; 0.00 %; 88-90; 0.102; none | 390x0; 0.00 %; 86-89; 0.101; none | 390x0; 0.00 %; 48-50; 0.098; none |
+| pdrawer-bar (trigger) | 390x0; 0.00 %; 92-92; 0.051; none | 390x0; 0.00 %; 92-92; 0.055; none | 390x0; 0.00 %; 92-92; 0.053; none | 390x0; 0.00 %; 51-51; 0.051; none |
+| right-det-free (close, escape, trigger) | 42x900; **4.17 %**; 64-69; **0.391**; none | 0x900; 0.00 %; 70-74; **0.341**; none | 0x900; 0.00 %; 62-67; **0.432**; none | 0x900; 0.00 %; 30-35; **0.315**; none |
+| inset-desk (close, escape, trigger) | 20x743; **5.14 %**; 26-27; 0.076; none | 0x743; 0.00 %; 25-28; 0.08; none | 0x743; 0.00 %; 26-27; 0.08; none | 0x743; 0.00 %; 24-29; 0.08; none |
+| inset-desk-touch (close, escape, trigger) | 20x747; **6.92 %**; 25-27; 0.076; none | 0x747; 0.00 %; 24-26; 0.08; none | 0x747; 0.00 %; 22-26; 0.08; none | 0x747; 0.00 %; 25-30; 0.079; none |
+| inset-land (close, escape, trigger) | 20x350; **7.30 %**; 32-33; 0.073; none | 0x350; 0.00 %; 33-34; 0.044; none | 0x350; 0.00 %; 33-34; 0.044; none | 0x350; 0.00 %; 32-34; 0.044; none |
+| inset-land-mouse (close, escape, trigger) | 20x350; **7.21 %**; 31-32; 0.072; none | 0x350; 0.00 %; 32-33; 0.043; none | 0x350; 0.00 %; 32-33; 0.044; none | 0x350; 0.00 %; 32-32; 0.044; none |
+
+WebKit:
+
+| cell (routes) | 11.1.1 (`plain`): first frame px; last frame seen at most; exit frames; largest fall; scrim | cure | c1112 | slide |
+|---|---|---|---|---|
+| bottom-modal (close, escape, scrim) | 390x0; **3.43 %**; 19-19; 0.076; no cut (did not close: scrim) | 390x0; 0.00 %; 19-20; 0.076; no cut | 390x0; 0.00 %; 19-20; 0.073; no cut | 390x0; 0.00 %; 19-20; 0.074; no cut |
+| top-modal (close, escape, scrim) | 390x0; **2.51 %**; 18-19; 0.076; no cut (did not close: scrim) | 390x0; 0.00 %; 20-20; 0.076; no cut | 390x0; 0.00 %; 19-20; 0.076; no cut | 390x0; 0.00 %; 20-20; 0.075; no cut |
+| bottom-free (close, escape, press, trigger) | 390x0; **1.15 %**; 19-19; 0.076; none | 390x0; 0.00 %; 19-21; 0.076; none | 390x0; 0.00 %; 19-20; 0.076; none | 390x0; 0.00 %; 19-20; 0.076; none |
+| det-tall (close, drag, escape, scrim) | 390x0; 0.00 %; 50-51; 0.092; **cuts** (did not close: scrim) | 390x0; 0.00 %; 48-49; 0.108; no cut | 390x0; 0.00 %; 48-49; 0.105; no cut | 390x0; 0.00 %; 28-29; 0.11; no cut |
+| pdrawer (close, drag, escape, press) | 390x0; 0.00 %; 51-52; 0.103; none | 390x0; 0.00 %; 50-52; 0.094; none | 390x0; 0.00 %; 51-51; 0.106; none | 390x0; 0.00 %; 28-30; 0.111; none |
+| right-modal (close, escape, scrim) | 0x900; **4.09 %**; 18-20; 0.075; no cut | 0x900; 0.00 %; 19-19; 0.076; no cut | 0x900; 0.00 %; 19-19; 0.076; no cut | 0x900; 0.00 %; 19-20; 0.076; no cut |
+| left-modal (close, escape, scrim) | 0x900; **1.38 %**; 18-20; 0.075; no cut | 0x900; 0.00 %; 18-20; 0.076; no cut | 0x900; 0.00 %; 19-20; 0.076; no cut | 0x900; 0.00 %; 19-20; 0.075; no cut |
+| right-free (close, escape, press, trigger) | 0x900; **3.57 %**; 18-19; 0.076; none | 0x900; 0.00 %; 19-20; 0.076; none | 0x900; 0.00 %; 19-20; 0.076; none | 0x900; 0.00 %; 20-20; 0.076; none |
+| drawer (close, escape, trigger) | 0x900; **4.62 %**; 18-19; 0.076; none | 0x900; 0.00 %; 19-20; 0.076; none | 0x900; 0.00 %; 19-20; 0.076; none | 0x900; 0.00 %; 19-20; 0.073; none |
+| right-det (close, escape, scrim) | 42x900; **4.17 %**; 51-51; 0.094; **cuts** | 0x900; 0.00 %; 49-50; 0.104; no cut | 0x900; 0.00 %; 50-51; 0.096; no cut | 0x900; 0.00 %; 28-30; 0.104; no cut |
+| left-det (close, escape) | 42x900; **4.17 %**; 49-50; 0.1; **cuts** | 0x900; 0.00 %; 49-51; 0.098; no cut | 0x900; 0.00 %; 50-51; 0.095; no cut | 0x900; 0.00 %; 28-29; 0.106; no cut |
+| det-free (close, escape, press, trigger) | 390x0; 0.00 %; 49-51; 0.103; none | 390x0; 0.00 %; 48-50; 0.106; none | 390x0; 0.00 %; 49-51; 0.111; none | 390x0; 0.00 %; 28-28; 0.104; none |
+| pdrawer-bar (trigger) | 390x0; 0.00 %; 51-51; 0.085; none | 390x0; 0.00 %; 50-50; 0.094; none | 390x0; 0.00 %; 51-51; 0.093; none | 390x0; 0.00 %; 28-28; 0.111; none |
+| right-det-free (close, escape, trigger) | 42x900; **4.17 %**; 50-51; 0.111; none | 0x900; 0.00 %; 49-49; 0.105; none | 0x900; 0.00 %; 51-52; 0.103; none | 0x900; 0.00 %; 28-29; 0.11; none |
+| inset-desk (close, escape, trigger) | 20x742; **8.90 %**; 19-19; 0.089; none | 0x742; 0.00 %; 19-20; 0.08; none | 0x742; 0.00 %; 19-19; 0.08; none | 0x742; 0.00 %; 19-20; 0.08; none |
+| inset-desk-touch (close, escape, trigger) | 20x746; **8.79 %**; 18-19; 0.088; none | 0x746; 0.00 %; 19-20; 0.08; none | 0x746; 0.00 %; 19-20; 0.08; none | 0x746; 0.00 %; 19-20; 0.078; none |
+| inset-land (close, escape, trigger) | 20x350; **7.06 %**; 18-19; 0.076; none | 0x350; 0.00 %; 19-21; 0.079; none | 0x350; 0.00 %; 19-19; 0.08; none | 0x350; 0.00 %; 19-20; 0.08; none |
+| inset-land-mouse (close, escape, trigger) | 20x350; **8.38 %**; 18-19; 0.084; none | 0x350; 0.00 %; 19-19; 0.08; none | 0x350; 0.00 %; 19-19; 0.079; none | 0x350; 0.00 %; 19-20; 0.077; none |
+
+On `cure.patch`, on 11.1.1 and on 11.1.2 with it, the open's first painted frame shows none
+of any sheet and the last frame before the unmount shows none, on every cell and route, in
+both engines, and no detented scrim is cut. On 11.1.1 the side detented sheets show their 42
+px strip on both (4.17 %), the inset cells 20 px on the first and up to 7.30 % on the last,
+and the other side and foot sheets up to 2.41 % on the last in Chromium (the left sheet and
+the drawer 0.35 and 0.39 %, under the 1 % line), and the tall sheet and the side detented
+ones cut their scrim. In WebKit 11.1.1 shows up to 8.90 % on a last frame, the side detented
+sheets' strip on both, the same cut scrims, and three scrim taps that leave the sheet open
+(the bottom, top and tall modal sheets); on the cure each closes. Where 11.1.1 shows none
+(the tall sheet's and the drawers' last frames, every bottom sheet's first), the cure shows
+none. On `slide.patch` the same holds, and most of its detented exits take about half the
+frames, as the sixth round's did.
+
+The side detented sheets' largest falls in Chromium's software lane are where the lane drops
+frames. Each of those exits drops 15 to 19 frames on 11.1.1 and 12 to 15 on the cure, and
+the largest fall between two painted frames is 0.31 to 0.46 of the plate on 11.1.1 and 0.23
+to 0.39 on the cure. The cure runs 11.1.1's scalar and carries the last 42 px out past the
+edge instead of leaving them. The first reading (below, "Running it again") had 0.28 to 0.42
+on 11.1.1 and 0.29 to 0.53 on the cure: the spread follows where the dropped frames fall. On
+the GPU lane (the frames table below) no fall between two frames passes 0.06 on any tree.
+WebKit drops no frame in these exits, and its largest fall is 0.09 to 0.11 of the plate on
+every tree.
+
+**The frames lane** (`witness-r7.mjs frames`; three runs per cell):
+
+| cell | engine | tree | open's first frame px | box along the axis, open / close | largest rise / fall between two frames | last frame px (seen) | gaps over 40 ms |
+|---|---|---|---|---|---|---|---|
+| right-det-free | chromium GPU | plain | **42** | 42-1010 / **42-1008** | 0.1461 / 0.0544 | **42 (4.17 %)** | 0 |
+| right-det | chromium GPU | plain | **42** | 42-1010 / **42-1008** | 0.0847 / 0.0524 | **42 (4.17 %)** | 0 |
+| det-tall | chromium GPU | plain | 0 | 591-591 / **171-591** | 0.051 / 0.0543 | 0 (0.00 %) | 0 |
+| pdrawer | chromium GPU | plain | 0 | 760-760 / **171-760** | 0.0525 / 0.0542 | 0 (0.00 %) | 0 |
+| right-det-free | chromium GPU | cure | 0 | 42-1010 / **42-1008** | 0.1834 / 0.0531 | 0 (0.00 %) | 0 |
+| right-det | chromium GPU | cure | 0 | 42-1010 / **42-1008** | 0.0667 / 0.0544 | 0 (0.00 %) | 0 |
+| det-tall | chromium GPU | cure | 0 | 591-591 / **171-591** | 0.0548 / 0.0519 | 0 (0.00 %) | 0 |
+| pdrawer | chromium GPU | cure | 0 | 760-760 / **171-760** | 0.055 / 0.0525 | 0 (0.00 %) | 0 |
+| right-det-free | chromium GPU | c1112 | 0 | 42-1010 / **42-1008** | 0.095 / 0.0525 | 0 (0.00 %) | 0 |
+| right-det | chromium GPU | c1112 | 0 | 42-1010 / **42-1008** | 0.0672 / 0.0503 | 0 (0.00 %) | 0 |
+| det-tall | chromium GPU | c1112 | 0 | 591-591 / **171-591** | 0.0657 / 0.0492 | 0 (0.00 %) | 0 |
+| pdrawer | chromium GPU | c1112 | 0 | 760-760 / **171-760** | 0.0525 / 0.0506 | 0 (0.00 %) | 0 |
+| right-det-free | chromium GPU | slide | 0 | 1008-1008 / 1008-1008 | 0.1071 / 0.0492 | 0 (0.00 %) | 0 |
+| right-det | chromium GPU | slide | 0 | 1008-1008 / 1008-1008 | 0.0513 / 0.0531 | 0 (0.00 %) | 0 |
+| det-tall | chromium GPU | slide | 0 | 591-591 / 591-591 | 0.0526 / 0.0536 | 0 (0.00 %) | 0 |
+| pdrawer | chromium GPU | slide | 0 | 760-760 / 760-760 | 0.0547 / 0.053 | 0 (0.00 %) | 0 |
+| right-det-free | webkit | plain | **42** | 42-1010 / **42-1008** | 0.1056 / 0.104 | **42 (4.17 %)** | 0 |
+| right-det | webkit | plain | **42** | 42-1010 / **42-1008** | 0.1056 / 0.104 | **42 (4.17 %)** | 0 |
+| det-tall | webkit | plain | 0 | 591-591 / **171-591** | 0.1076 / 0.1322 | 0 (0.00 %) | 0 |
+| pdrawer | webkit | plain | 0 | 760-760 / **171-760** | 0.1536 / 0.0999 | 0 (0.00 %) | 0 |
+| right-det-free | webkit | cure | 0 | 42-1010 / **42-1008** | 0.0989 / 0.1033 | 0 (0.00 %) | 0 |
+| right-det | webkit | cure | 0 | 42-1010 / **42-1008** | 0.1046 / 0.1101 | 0 (0.00 %) | 0 |
+| det-tall | webkit | cure | 0 | 591-591 / **171-591** | 0.1057 / 0.1209 | 0 (0.00 %) | 0 |
+| pdrawer | webkit | cure | 0 | 760-760 / **171-760** | 0.1289 / 0.1058 | 0 (0.00 %) | 0 |
+| right-det-free | webkit | c1112 | 0 | 42-1010 / **42-1008** | 0.154 / 0.1152 | 0 (0.00 %) | 0 |
+| right-det | webkit | c1112 | 0 | 42-1010 / **42-1008** | 0.1408 / 0.0946 | 0 (0.00 %) | 0 |
+| det-tall | webkit | c1112 | 0 | 591-591 / **171-591** | 0.1055 / 0.1177 | 0 (0.00 %) | 0 |
+| pdrawer | webkit | c1112 | 0 | 760-760 / **171-760** | 0.1133 / 0.0998 | 0 (0.00 %) | 0 |
+| right-det-free | webkit | slide | 0 | 1008-1008 / 1008-1008 | 0.1055 / 0.112 | 0 (0.00 %) | 0 |
+| right-det | webkit | slide | 0 | 1008-1008 / 1008-1008 | 0.1161 / 0.1037 | 0 (0.00 %) | 0 |
+| det-tall | webkit | slide | 0 | 591-591 / 591-591 | 0.1047 / 0.1253 | 0 (0.00 %) | 0 |
+| pdrawer | webkit | slide | 0 | 760-760 / 760-760 | 0.1104 / 0.1098 | 0 (0.00 %) | 0 |
+
+On the cure, a detented sheet moves as on 11.1.1: the side sheets grow in from their 42 px
+floor and narrow back to it, and the tall sheet and the drawer rise at their size and shrink
+to their header and buttons as they close. What changes is the strip: the side sheet's open
+starts and its close ends wholly past its edge, where 11.1.1 shows 42 px on both. On
+`slide.patch` every box holds its size on both legs, as in the sixth round. The largest rise
+between two frames in Chromium is about 0.05 of the plate on every run but the first of each
+tree's batch, where the right side sheet's open rises 0.10 to 0.18 between two frames on
+every tree, 11.1.1 included (0.146). In WebKit, whose frames come at 60 Hz, every tree rises
+and falls by 0.09 to 0.15 of the plate between two frames.
+
+**The refused close** (`witness-r8.mjs held`; the cells as the sixth round read them:
+keyframes.js's landscape rail at 844x390, from its peek by a mouse and by a finger in
+Chromium, and from its open rung; Home Assistant's held phone sheet at 390x844 by a mouse;
+keyframes.js's upright sheet, which fades its plate for 180 ms before it closes, and the
+same sheet closing at once):
+
+| cell | engine | tree | px at release; fewest after | 1.5 s after: px on screen, --detent-t, grip in reach | frames back to rest; stands on the way | scrim: fewest after; 1.5 s after (pointer events) | a click on the page's button: lands on, acts | asks |
+|---|---|---|---|---|---|---|---|---|
+| rail-peek | chromium | plain | 44; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | chromium | cure | 44; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | chromium | c1112 | 44; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | chromium | slide | 44; 44 | **44** (rest 304), 0.052, yes | 1; 0 | none | - | 1 |
+| rail-peek | chromium | ungated | 44; 0 | **0** (rest 304), 0.0, no | 2; 0 | none | - | 1 |
+| rail-peek | webkit | plain | 109; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | cure | 109; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | c1112 | 109; 42 | **42** (rest 304), 0.0, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | slide | 109; 44 | **44** (rest 304), 0.052, yes | 1; 0 | none | - | 1 |
+| rail-peek | webkit | ungated | 109; 0 | **0** (rest 304), 0.0, no | 2; 0 | none | - | 1 |
+| rail-open | chromium | plain | 128; 113 | **304** (rest 388), 0.36, yes | 30; 0 | none | - | 1 |
+| rail-open | chromium | cure | 128; 102 | **304** (rest 388), 0.36, yes | 31; 2 | none | - | 1 |
+| rail-open | chromium | c1112 | 128; 101 | **304** (rest 388), 0.36, yes | 31; 1 | none | - | 1 |
+| rail-open | chromium | slide | 128; 106 | **304** (rest 388), 0.36, yes | 31; 1 | none | - | 1 |
+| rail-open | chromium | ungated | 128; 107 | **304** (rest 388), 0.36, yes | 31; 2 | none | - | 1 |
+| rail-open | webkit | plain | 193; 101 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-open | webkit | cure | 193; 99 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-open | webkit | c1112 | 193; 103 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-open | webkit | slide | 193; 101 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-open | webkit | ungated | 193; 99 | **304** (rest 388), 0.36, yes | 16; 0 | none | - | 1 |
+| rail-peek-touch | chromium | plain | 109; 42 | **42** (rest 304), 0.0, yes | 2; 1 | none | - | 1 |
+| rail-peek-touch | chromium | cure | 109; 42 | **42** (rest 304), 0.0, yes | 3; 2 | none | - | 1 |
+| rail-peek-touch | chromium | c1112 | 109; 42 | **42** (rest 304), 0.0, yes | 3; 2 | none | - | 1 |
+| rail-peek-touch | chromium | slide | 109; 44 | **44** (rest 304), 0.052, yes | 1; 0 | none | - | 1 |
+| rail-peek-touch | chromium | ungated | 109; 0 | **0** (rest 304), 0.0, no | 3; 1 | none | - | 1 |
+| held | chromium | plain | 122; 0 | **0** (rest 422), 0.0, no | 13; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | chromium | cure | 122; 0 | **0** (rest 422), 0.0, no | 12; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | chromium | c1112 | 122; 0 | **0** (rest 422), 0.0, no | 14; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | chromium | slide | 122; 122 | **122** (rest 422), 0.145, yes | 1; 0 | 0.344; 0.344 (auto) | scrim, does not act | 1 |
+| held | chromium | ungated | 122; 0 | **0** (rest 422), 0.0, no | 10; 0 | 0; 0 (auto) | scrim, does not act | 1 |
+| held | webkit | plain | 182; 0 | **0** (rest 422), 0.0, no | 5; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | webkit | cure | 182; 0 | **0** (rest 422), 0.0, no | 6; 0 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | webkit | c1112 | 182; 0 | **0** (rest 422), 0.0, no | 7; 1 | 0.28; 0.28 (auto) | scrim, does not act | 1 |
+| held | webkit | slide | 182; 122 | **122** (rest 422), 0.145, yes | 1; 0 | 0.344; 0.344 (auto) | scrim, does not act | 1 |
+| held | webkit | ungated | 122; 0 | **0** (rest 422), 0.0, no | 6; 0 | 0; 0 (auto) | scrim, does not act | 1 |
+| kf-upright | chromium | plain | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | chromium | cure | 84; 0 | gone 545 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | chromium | c1112 | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | chromium | slide | 84; 0 | gone 272 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | chromium | ungated | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | plain | 139; 0 | gone 558 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | cure | 139; 0 | gone 561 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | c1112 | 139; 0 | gone 555 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | slide | 139; 0 | gone 266 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright | webkit | ungated | 84; 0 | gone 564 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | plain | 84; 0 | gone 546 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | cure | 84; 0 | gone 546 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | c1112 | 84; 0 | gone 546 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | slide | 84; 0 | gone 87 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | chromium | ungated | 84; 0 | gone 547 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | plain | 139; 0 | gone 562 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | cure | 139; 0 | gone 554 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | c1112 | 139; 0 | gone 557 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | slide | 139; 0 | gone 73 ms after the release; rises shown 0 | | | | 1 |
+| kf-upright-now | webkit | ungated | 139; 0 | gone 555 ms after the release; rises shown 0 | | | | 1 |
+
+On `cure.patch` each cell reads as on 11.1.1, in both engines: the rail released toward its
+edge folds to its 42 px strip with its grip in reach, and Home Assistant's held sheet runs
+to 0 under the 0.28 dim, which takes the page's click and acts on nothing. keyframes.js's
+upright sheet goes down as it fades and is gone 545 to 547 ms after the release in Chromium
+and 554 to 562 ms in WebKit, with no frame rising, on 11.1.1, the cure and 11.1.2 with it;
+the sixth round's patch rose on 19 to 21 frames there in Chromium and 10 in WebKit
+(VERIFY.md, round 6). WebKit reads its release frame before the drag's last step is painted,
+so its first column reads more of the plate (109, 182 and 139 px) on every tree. On
+`k7-ungated`, the floor held at the lowest rung, the rail goes to 0 px with its grip out of
+reach and the held sheet's dim to 0 (the table's `ungated` rows), which is why `cure.patch`
+keeps both rules to the way in and the way out.
+
+On `slide.patch` the box stays where the finger let it go while the host keeps the dialog
+open: the rail at 44 px, its grip in reach; the held sheet at 122 px under the law's dim at
+that height (0.344), which still takes the click, in both engines. keyframes.js's upright
+sheet holds where it was let go as it fades and is gone 272 ms after the release (266 in
+WebKit), and 87 ms when its host closes at once (73); no frame rises in either.
+
+**A host that answers late** (`critic-r6.mjs hist`, the sixth round's critic's lane: atlas's
+data viewer and glossary shape, a modal bottom sheet at `[1]` whose host goes Back, and the
+same host answering by a timer; the header dragged 420 px down in six 16 ms steps at 390x844
+and let go; "climb" is how far the plate rises above its lowest point after the release, and
+"held" the frames after the release that stand where it was let go):
+
+| cell | engine | tree | host's delay ms (runs) | climb px (runs) | frames held where it was let go (runs) | gone after ms (runs) |
+|---|---|---|---|---|---|---|
+| Back, a finger | chromium | plain | 0.9, 0.7 | 0, 0 | 2, 2 | 488, 477 |
+| Back, a finger | chromium | cure | 0.7, 0.8 | 0, 0 | 2, 2 | 465, 488 |
+| Back, a finger | chromium | c1112 | 1, 0.9 | 0, 0 | 2, 2 | 487, 488 |
+| Back, a finger | chromium | slide | 1.1, 1.1 | 0, 0 | 1, 1 | 426, 436 |
+| a 30 ms answer, a finger | chromium | plain | 31.2, 31 | 0, 0 | 2, 2 | 493, 485 |
+| a 30 ms answer, a finger | chromium | cure | 32.5, 30.9 | 0, 0 | 2, 2 | 478, 480 |
+| a 30 ms answer, a finger | chromium | c1112 | 32.6, 30.6 | 0, 0 | 2, 2 | 476, 483 |
+| a 30 ms answer, a finger | chromium | slide | 31.1, 30.3 | 0, 0 | 4, 3 | 440, 455 |
+| a 50 ms answer, a finger | chromium | plain | 50.7, 51.5 | 0, 0 | 2, 2 | 495, 483 |
+| a 50 ms answer, a finger | chromium | cure | 51.3, 50.9 | 0, 0 | 2, 2 | 473, 464 |
+| a 50 ms answer, a finger | chromium | c1112 | 51.2, 52.7 | 0, 0 | 2, 2 | 489, 477 |
+| a 50 ms answer, a finger | chromium | slide | 52, 50.2 | 0, 0 | 7, 6 | 461, 487 |
+| Back, a mouse | chromium | plain | 2.1, 1.7 | 0, 0 | 0, 0 | 456, 438 |
+| Back, a mouse | chromium | cure | 1.6, 1.8 | 0, 0 | 0, 0 | 446, 447 |
+| Back, a mouse | chromium | c1112 | 2.4, 1.6 | 0, 0 | 0, 0 | 455, 420 |
+| Back, a mouse | chromium | slide | 2.7, 1.8 | 0, 0 | 0, 0 | 397, 371 |
+| a 30 ms answer, a mouse | chromium | plain | 32.4, 30.9 | 0, 0 | 0, 0 | 447, 452 |
+| a 30 ms answer, a mouse | chromium | cure | 31.8, 30.3 | 0, 0 | 0, 0 | 436, 438 |
+| a 30 ms answer, a mouse | chromium | c1112 | 30.7, 30.5 | 0, 0 | 0, 0 | 455, 447 |
+| a 30 ms answer, a mouse | chromium | slide | 31.2, 31.2 | 0, 0 | 2, 3 | 432, 410 |
+| a 50 ms answer, a mouse | chromium | plain | 50.3, 50.8 | 0, 0 | 0, 0 | 455, 433 |
+| a 50 ms answer, a mouse | chromium | cure | 53.2, 50.5 | 0, 0 | 0, 0 | 439, 443 |
+| a 50 ms answer, a mouse | chromium | c1112 | 53.4, 50.5 | 0, 0 | 0, 0 | 447, 676 |
+| a 50 ms answer, a mouse | chromium | slide | 51.1, 50.1 | 0, 0 | 4, 5 | 439, 436 |
+| Back, a mouse | webkit | plain | 3, 4 | 0, 0 | 0, 0 | 698, 710 |
+| Back, a mouse | webkit | cure | 3, 2 | 0, 0 | 1, 0 | 701, 681 |
+| Back, a mouse | webkit | c1112 | 8, 3 | 0, 0 | 0, 0 | 448, 708 |
+| Back, a mouse | webkit | slide | 2, 2 | 0, 0 | 0, 0 | 374, 366 |
+| a 30 ms answer, a mouse | webkit | plain | 31, 33 | 0, 0 | 0, 0 | 692, 698 |
+| a 30 ms answer, a mouse | webkit | cure | 31, 32 | 0, 0 | 1, 0 | 695, 429 |
+| a 30 ms answer, a mouse | webkit | c1112 | 32, 30 | 0, 0 | 0, 0 | 462, 709 |
+| a 30 ms answer, a mouse | webkit | slide | 32, 32 | 0, 0 | 1, 1 | 388, 387 |
+| a 50 ms answer, a mouse | webkit | plain | 50, 52 | 0, 0 | 0, 0 | 711, 716 |
+| a 50 ms answer, a mouse | webkit | cure | 51, 52 | 0, 0 | 0, 0 | 711, 701 |
+| a 50 ms answer, a mouse | webkit | c1112 | 50, 51 | 0, 0 | 0, 1 | 683, 437 |
+| a 50 ms answer, a mouse | webkit | slide | 52, 51 | 0, 0 | 2, 3 | 415, 424 |
+
+The full table, with answers at 0 and 16 ms, on the next frame and the non-modal arm, is
+`summarize-k7.py hist`: no cell climbs on any tree, in either engine. On `cure.patch` the
+release runs the scalar on toward the edge whatever the host answers, as on 11.1.1, and the
+close lands on it. On `slide.patch` the box stays where it was let go until the host's
+answer and leaves from there: it holds 1 to 3 frames on an answer within 16 ms by a finger
+(11.1.1 holds 2 there), 3 to 7 on a 30 or 50 ms answer (a finger at 120 Hz), and 0 to 5 by a
+mouse, and then goes straight down. The sixth round's patch climbed 56 to 59 px on a 30 ms
+answer by a finger and 122 to 143 px on a 50 ms one by a mouse in Chromium (VERIFY.md, round
+6).
+
+At 4x CPU in Chromium (`histcpu`, atlas's Back-routed close, eight runs by a finger and
+eight by a mouse):
+
+| tree | input | host's delay ms (8 runs) | climb above its lowest px (8 runs) | frames held where it was let go (8 runs) |
+|---|---|---|---|---|
+| plain | phone | 5.1, 4.8, 4.3, 32.5, 5.4, 36, 34.6, 13.9 | 0, 0, 0, 0, 0, 0, 0, 0 | 3, 2, 2, 2, 2, 2, 2, 2 |
+| plain | phone-mouse | 19.7, 32.5, 11.3, 27.1, 57.5, 33.3, 9.3, 20.2 | 0, 0, 0, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0, 0, 0, 0 |
+| cure | phone | 4.2, 3.7, 3.1, 28.7, 13.1, 26.3, 3.7, 4.1 | 0, 0, 0, 0, 0, 0, 0, 0 | 3, 3, 3, 1, 2, 2, 2, 2 |
+| cure | phone-mouse | 8.5, 30.7, 10.2, 9.8, 9.6, 26.6, 20.9, 20.3 | 0, 0, 0, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0, 0, 0, 0 |
+| slide | phone | 5.2, 4.7, 17.6, 15.8, 6.5, 6.1, 17.2, 5.8 | 0, 0, 0, 0, 0, 0, 0, 0 | 1, 3, 2, 2, 1, 1, 2, 1 |
+| slide | phone-mouse | 14.5, 16.3, 16.8, 18.7, 18.9, 15.7, 14.7, 11.3 | 0, 0, 0, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 1, 0, 0, 0 |
+
+No run climbs on any tree; the sixth round's patch climbed 56 to 211 px in six of sixteen
+runs there.
+
+**A close while the box grows** (`critic-r6.mjs settle`: the entity-sheet cell resting at
+0.5 of `[0.5, 1]`, sent toward 1 by the grip's ArrowUp or a flick up on the header, with
+Escape 40 to 120 ms later):
+
+| cell | engine | tree | frames around the Escape (the bar marks it), px on screen (run 1) | frames standing before the first fall (runs) |
+|---|---|---|---|---|
+| key-60 | chromium | plain | 519 549 578 607 \| 635 632 604 582 | 0, 0 |
+| key-120 | chromium | plain | 603 633 658 704 \| 718 709 667 574 | 0, 1 |
+| fling-40 | chromium | plain | 615 652 673 691 \| 709 718 685 600 | 0, 0 |
+| fling-100 | chromium | plain | 704 723 778 789 \| 798 790 746 716 | 0, 0 |
+| key-60 | chromium | cure | 490 519 548 577 \| 633 658 654 623 | 0, 0 |
+| key-120 | chromium | cure | 580 608 660 725 \| 735 679 617 585 | 0, 1 |
+| fling-40 | chromium | cure | 582 582 614 633 \| 671 684 675 635 | 0, 0 |
+| fling-100 | chromium | cure | 635 672 693 743 \| 779 775 734 635 | 0, 0 |
+| key-60 | chromium | c1112 | 465 491 519 547 \| 577 608 607 582 | 0, 0 |
+| key-120 | chromium | c1112 | 633 656 704 741 \| 748 715 690 658 | 0, 0 |
+| fling-40 | chromium | c1112 | 582 607 623 660 \| 672 598 568 504 | 0, 0 |
+| fling-100 | chromium | c1112 | 661 681 716 760 \| 759 661 590 515 | 0, 0 |
+| key-60 | chromium | slide | 488 517 547 578 \| 658 654 642 572 | 0, 0 |
+| key-120 | chromium | slide | 606 659 682 722 \| 703 650 546 510 | 0, 0 |
+| fling-40 | chromium | slide | 625 644 687 717 \| 717 663 635 603 | 1, 0 |
+| fling-100 | chromium | slide | 729 745 772 783 \| 793 748 682 605 | 0, 0 |
+| key-60 | webkit | plain | 443 476 526 578 \| 632 657 647 611 | 0, 0 |
+| key-120 | webkit | plain | 622 674 708 743 \| 764 766 736 693 | 0, 0 |
+| fling-40 | webkit | plain | 529 582 626 665 \| 699 710 673 613 | 0, 0 |
+| fling-100 | webkit | plain | 699 731 759 779 \| 796 788 753 698 | 0, 0 |
+| key-60 | webkit | cure | 422 443 492 536 \| 589 619 608 581 | 0, 0 |
+| key-120 | webkit | cure | 635 682 715 747 \| 771 771 734 680 | 1, 0 |
+| fling-40 | webkit | cure | 529 582 624 658 \| 699 710 688 645 | 0, 0 |
+| fling-100 | webkit | cure | 720 744 768 788 \| 804 794 751 705 | 0, 0 |
+| key-60 | webkit | c1112 | 443 488 529 589 \| 635 660 651 616 | 0, 0 |
+| key-120 | webkit | c1112 | 599 645 685 729 \| 751 755 730 683 | 0, 0 |
+| fling-40 | webkit | c1112 | 529 582 627 662 \| 703 715 685 635 | 0, 0 |
+| fling-100 | webkit | c1112 | 665 716 749 765 \| 787 782 760 698 | 0, 0 |
+| key-60 | webkit | slide | 422 443 492 547 \| 623 618 587 540 | 0, 0 |
+| key-120 | webkit | slide | 589 632 679 715 \| 755 730 684 629 | 0, 0 |
+| fling-40 | webkit | slide | 529 582 626 662 \| 710 689 637 593 | 0, 0 |
+| fling-100 | webkit | slide | 699 732 755 782 \| 785 754 700 639 | 0, 0 |
+
+No tree stands more than one frame before the first fall. That one frame is the turn's apex,
+in one run of one cell each on 11.1.1 (`key-120`, Chromium), the cure (`key-120`, in both
+engines) and the slide (`fling-40`, Chromium). The sixth round's patch stood 2 frames in
+every Chromium run of `key-60` (VERIFY.md, round 6).
+
+**A turn and a rung the host writes** (`witness-r8.mjs turn` and `reaim`, GPU lane in
+Chromium):
+
+| cell | engine | tree | frames around the turn (the bar marks it), px on screen (run 1) | frames stalled around the turn (runs) | first frame the new way (runs) | frames on the old way first (runs) | largest step |
+|---|---|---|---|---|---|---|---|
+| right-escape | chromium GPU | plain | 735 763 789 \| 813 827 827 817 795 768 735 699 | 0, 0, 0 | 4, 4, 4 | 2, 3, 2 | 138 |
+| right-escape | chromium GPU | cure | 735 760 789 \| 813 835 847 845 832 810 781 747 | 0, 0, 0 | 4, 4, 4 | 3, 2, 3 | 147 |
+| right-escape | chromium GPU | slide | 669 704 735 \| 756 762 756 741 720 691 660 625 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 104 |
+| right-escape | webkit | plain | 620 679 732 \| 782 801 782 730 681 594 537 463 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 111 |
+| right-escape | webkit | cure | 615 679 732 \| 782 801 782 733 680 608 542 467 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 101 |
+| right-escape | webkit | slide | 560 621 684 \| 754 775 765 733 675 614 542 487 | 0, 0, 0 | 3, 2, 2 | 2, 1, 1 | 106 |
+| right-reopen | chromium GPU | plain | 304 273 245 \| 219 195 174 154 143 146 161 185 | 0, 0, 0 | 6, 5, 5 | 5, 4, 4 | 54 |
+| right-reopen | chromium GPU | cure | 304 273 245 \| 219 195 174 161 163 176 198 227 | 0, 0, 0 | 5, 5, 5 | 4, 4, 4 | 70 |
+| right-reopen | chromium GPU | slide | 304 274 247 \| 219 203 201 211 230 255 286 321 | 0, 0, 0 | 4, 4, 5 | 3, 3, 3 | 55 |
+| right-reopen | webkit | plain | 435 375 309 \| 262 197 176 171 166 155 178 228 | 0, 0, 0 | 7, 7, 6 | 6, 6, 5 | 104 |
+| right-reopen | webkit | cure | 421 357 286 \| 242 192 176 168 164 155 190 251 | 0, 0, 0 | 7, 6, 7 | 6, 5, 6 | 111 |
+| right-reopen | webkit | slide | 374 308 261 \| 211 199 196 182 192 232 286 364 | 0, 0, 0 | 5, 4, 5 | 4, 3, 4 | 97 |
+| tall-escape | chromium GPU | plain | 430 447 462 \| 476 485 485 478 466 450 431 409 | 0, 0, 0 | 4, 5, 4 | 2, 3, 2 | 29 |
+| tall-escape | chromium GPU | cure | 413 430 447 \| 462 476 485 485 479 466 450 431 | 0, 0, 0 | 5, 4, 4 | 3, 3, 2 | 31 |
+| tall-escape | chromium GPU | slide | 394 413 431 \| 443 447 443 434 421 405 387 366 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 30 |
+| tall-escape | webkit | plain | 339 376 414 \| 445 459 449 426 392 351 316 276 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 62 |
+| tall-escape | webkit | cure | 358 403 435 \| 465 476 464 436 400 359 323 260 | 0, 0, 0 | 3, 3, 3 | 2, 2, 2 | 63 |
+| tall-escape | webkit | slide | 356 394 428 \| 443 437 417 376 346 307 271 232 | 0, 0, 0 | 2, 2, 2 | 1, 1, 1 | 58 |
+
+| cell | engine | tree | frames around the write (the bar marks it), px on screen (run 1) | stalls around the write (runs); stands mid-travel in the open (runs) | frames moving back (runs) | largest step |
+|---|---|---|---|---|---|---|
+| to-0.42-at-3 | chromium GPU | plain | 0 11 24 \| 24 61 83 106 131 154 | **1, 1; 1, 1** | 1, 1 | 37 |
+| to-0.42-at-3 | chromium GPU | slide | 0 0 3 \| 11 35 50 67 84 101 | **0, 0; 1, 0** | 0, 0 | 24 |
+| to-0.42-at-3 | webkit | plain | 0 11 38 \| 38 78 122 161 200 233 | **1, 1; 1, 1** | 1, 1 | 44 |
+| to-0.42-at-3 | webkit | slide | 0 6 22 \| 51 76 116 141 173 195 | 0, 0; 0, 0 | 0, 0 | 40 |
+| to-1-at-3 | chromium GPU | plain | 0 11 24 \| 24 85 132 187 243 300 | **1, 1; 1, 1** | 0, 0 | 61 |
+| to-1-at-3 | chromium GPU | slide | 0 3 11 \| 27 50 80 114 152 192 | 0, 0; 0, 0 | 0, 0 | 43 |
+| to-1-at-3 | webkit | plain | 0 11 34 \| 34 97 195 283 383 470 | **1, 1; 1, 1** | 0, 0 | 102 |
+| to-1-at-3 | webkit | slide | 0 3 16 \| 52 109 177 249 308 398 | 0, 0; 0, 0 | 0, 0 | 90 |
+| to-0.42-at-12 | chromium GPU | plain | 160 180 199 \| 199 234 250 264 277 289 | **1, 1; 1, 1** | 0, 0 | 36 |
+| to-0.42-at-12 | chromium GPU | slide | 137 158 178 \| 197 214 230 244 257 269 | 0, 0; 0, 0 | 0, 0 | 23 |
+| to-0.42-at-12 | webkit | plain | 269 289 312 \| 312 332 342 350 355 358 | **1, 1; 1, 1** | 5, 3 | 40 |
+| to-0.42-at-12 | webkit | slide | 252 282 306 \| 324 337 349 355 355 355 | 0, 0; 0, 0 | 0, 0 | 44 |
+| to-1-at-12 | chromium GPU | plain | 158 178 197 \| 197 257 298 343 388 434 | **1, 1; 1, 1** | 0, 0 | 60 |
+| to-1-at-12 | chromium GPU | slide | 136 158 178 \| 200 227 257 289 323 357 | 0, 0; 0, 0 | 0, 0 | 38 |
+| to-1-at-12 | webkit | plain | 234 263 289 \| 311 311 355 411 474 540 | **1, 1; 1, 1** | 0, 0 | 77 |
+| to-1-at-12 | webkit | slide | 264 288 311 \| 339 381 456 507 544 592 | 0, 0; 0, 0 | 0, 0 | 75 |
+
+No tree stalls at a turn. A rung written during the open stands one frame at the write on
+11.1.1, whose engine `cure.patch` keeps byte for byte (the lane does not read the cure;
+limit 16). On `slide.patch` the write does not stand. Its one counted stand, in one Chromium
+run of `to-0.42-at-3`, is 3 px short of rest (352 of 355), 40 frames after the write, where
+the approach moves under a pixel a frame; WebKit counts none.
+
+**The lock's sides** (`witness-r7.mjs rtl`; the root's box, centre and padding before, while
+a sheet or dialog is open, and after, left to right and right to left):
+
+| dir | surface | engine | tree | before: centre, root box, clientLeft, pad L/R | open | after |
+|---|---|---|---|---|---|---|
+| ltr | sheet | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | chromium | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | chromium | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | webkit | plain | 632.5, 0-1265, 0, 0px/0px | 640, 0-1280, 0, 0px/0px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | sheet | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| ltr | dialog | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | sheet | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+| rtl | dialog | webkit | cure | 632.5, 0-1265, 0, 0px/0px | 632.5, 0-1280, 0, 0px/15px | 632.5, 0-1265, 0, 0px/0px |
+
+In both engines the root's bar stands at the right in either direction. While a sheet or
+dialog is open, the cure pads the right by the bar's 15 px and the centre stays at 632.5 px,
+left to right and right to left; on 11.1.1 the root widens to 1280 and the centre moves to
+640. A bar at the left, which neither engine draws here, is read by the unit tests
+(`root-scroll-lock.test.ts`, "pads the left side where the bar sat on the left").
+
+**Unit tests and the typecheck.** The unit suite (`vitest run --maxWorkers=2`, under the
+guard) on `k7-cure`: 2450 passed, 40 failed, 4 expected to fail and 14 skipped of 2508
+tests, and two files fail to load (`FourierField.smoke.test.ts` and `drive-tokens.test.ts`).
+The 40 and the two files are 11.1.1's own, name for name (`logs/r7/vitest-plain.fails`
+against `logs/k7/vitest-k7-cure.fails`). On `k7-1112`: 2458 passed and 40 failed of 2516,
+the same names, which are also the fifth round's critic's 11.1.2 list
+(`logs/k5/vitest-1112.fails`). On `k7-slide`: 2456 passed and 41 failed of 2515: 11.1.1's 40
+and the boot-graph gate's freshness test ("the dist-demo it measures is NEWER than every
+source it is built from"). That test fails because the first pass's release mutation swapped
+`detents/use.ts` out and back at 14:44, after the tree's build at 14:36. The file holds the
+bytes it was built from: the tree's `src` and `tests` equal 11.1.1 with both patches, file
+for file (`logs/k7/filecheck.log`), and `slide.patch` was cut at 14:34. The focused runs
+(`mutants-k7.sh`; `logs/k7/vitest-k7-*-sheet.log`) are these:
+
+- 122 of 123 tests on the cure, and 119 of 120 on the slide. The one failure in each is
+  `dialog-dismiss.test.ts`'s scan of `demo/`, which finds the record's harness page that
+  the build adds (`demo/__phone/Page.vue`). It is one of 11.1.1's 40 on a built tree.
+- 121 of 121 on 11.1.2 with both patches, a tree with no harness page.
+- The exit clock's and motion composables' 35 on the cure.
+- `sheet-travel.test.ts`, 11 of 11 on the slide in each of three runs.
+
+`vue-tsc --noEmit -p tsconfig.src.json` is clean on `k7-cure`, `k7-1112`, `k7-slide` and
+11.1.2 with both patches (`logs/k7/tsc-*.log`, rc 0).
+
+### Applying it
+
+`combine-k7.sh` (no browser): fresh `git archive`s of `release/11.1.1` (`82d8691c8`) and
+`release/11.1.2` (`c61bad04b`) holding only `src/`, `tests/`, `scripts/` and the one
+`tests-visual/` file dock-frames' patch touches (about 10 MB each, against the sixth round's
+critic's 7.1 GB), patched with `patch -p1 -F0 -N` (no fuzz), each lane's patch before and
+after `cure.patch`. The log is `harness/logs/k7/combine-A.log`. The lanes' patches were
+copied into `harness/logs/k7/lanes/` at 14:24, and again at 16:12 after the wipe (below),
+with the same sha256 both times (`logs/k7/lane-patches.sha`): dock-frames'
+`cure-11.1.2.patch` (`3536bc14…7f26`, 10:49), repin-ink's `cure.patch` (`80f404b2…ba77`,
+03:51), repin-leave's `cure.patch` (`becc700e…a35a`, 14:02) and its
+`cure-release-11.1.2.patch` (`7bb2c062…519a`, 14:02).
+
+| check | result |
+|---|---|
+| `cure.patch` alone on `release/11.1.1` | clean, no offset; a fresh archive with it equals `trees/k7-cure`'s `src` and `tests`, file for file (`logs/k7/filecheck.log`) |
+| `cure.patch` on `release/11.1.2` at `c61bad04b` | clean, 13 hunks at an offset in four files (`logs/k7/apply-1112.log`): DialogContent.vue 2 (1 line), SelectContent.vue 1 (19), SheetContent.vue 6 (1 to 18), `sheet/styles.css` 4 (3 to 36); typecheck clean (`logs/k7/tsc-k7-1112.log`); the full unit suite below |
+| `slide.patch` over it, on 11.1.1 and on 11.1.2 | clean; on 11.1.2 offsets only, in SheetContent.vue (1 to 18 lines), `detents/use.ts` (6, after `a91a0fcfa`'s and `07b6dbe3f`'s `INTERACTIVE` lines) and `sheet/styles.css` (32 and 36) (`logs/k7/apply-slide-1112.log`); typecheck and the sheet and dialog suites clean there (`logs/k7/tsc-k7-s1112.log`, `vitest-k7-s1112-sheet.log`: 121 of 121) |
+| dock-frames' patch, on 11.1.1 and 11.1.2, each order | clean; the same tree either way on each base |
+| repin-ink's patch on 11.1.1, each order | clean; the same tree either way. On 11.1.2 it is the landed `952126cf2`, under `c61bad04b` |
+| repin-leave's `cure.patch` on 11.1.1, each order | 6 hunks fail in 4 files (below) |
+| repin-leave's release patch on 11.1.2, each order | the same 6, and one of its own: its `detents/use.ts` hunk fails against `c61bad04b` alone, before or after `cure.patch`, on the `INTERACTIVE` lines ports' `a91a0fcfa` and `07b6dbe3f` changed. `cure.patch` does not touch `use.ts` |
+
+**Dock-frames, as ruled.** The two patches share `popover/PopoverContent.vue` and
+`composables/motion/spring/exitClock.ts`, with no line changed by both. `done` runs on the
+frame after the last painted frame, as the orchestrator ruled (the leave-finished rule);
+this patch's doc comment now leaves 11.1.1's "one 60 Hz frame" sentence alone, so
+dock-frames' landing restates that sentence to its 30 Hz cap and nothing of this patch's
+says otherwise. On the tree with both (`k7-dock`, 11.1.1 with `cure.patch` then dock-frames'
+patch), dock-frames' `useDockSpring.frame-cap.test.ts`, the exit-clock tests, the sheet
+suites, the dock suites and the motion composables pass: 386 passed, 1 expected fail and 1
+skipped of 388 (`logs/k7/vitest-dock-A.log`). The two frame-cap bounds the ruling has
+dock-frames widen by one frame at landing pass on this tree without the widening; the
+ruling stands for its landing.
+
+**Merge notes for repin-leave's current patch** (`cure.patch` `becc700e…`, 14:02, on
+11.1.1; `cure-release-11.1.2.patch` `7bb2c062…`, 14:02, on 11.1.2). With the slide out of
+`cure.patch`, the two patches no longer meet in `detents/use.ts`: repin-leave's `onFrame`
+rule (a closing sheet goes once its scalar passes `EXIT_EDGE`) applies to 11.1.1's engine,
+which `cure.patch` leaves as it is, and its hunk applies on 11.1.1 in either order. The six
+hunks that fail, and their resolution:
+
+- `dialog/DialogContent.vue`, the overlay import list (1 hunk): `cure.patch` adds
+  `useOverlayOutside` after `useModalShortcutBarrier`; repin-leave drops `useLeaveFinished`
+  and imports `useHeldLeaveFinished` from `held-leave`. Take both: the list without
+  `useLeaveFinished` and with `useOverlayOutside`, and repin-leave's import below it.
+- `popover/Popover.vue`, the `modal` prop's doc comment (1): both restate it. One text:
+  `false`: focus never trapped; with a mouse the page stays operable, and on touch an open
+  click popover holds the page still. `true`: modal while open (focus held in the plate,
+  outside pointers taken, the page inert), and the hold lifts at the close. Either way, on
+  touch a tap beside it closes it and presses nothing.
+- `popover/PopoverContent.vue` (2): the import list (take the union: `outsideAttrs` and
+  `useOverlayOutside` with repin-leave's `returnFocusQuietly`, `useExitPress` and
+  `useRootScrollLock`, and its `PointerDownOutsideEvent` and `useLeavingPopper` imports),
+  and the template's first child. Both lay a clear layer with the same slot, marker and
+  click answer: `cure.patch` whenever an open click popover was opened by touch, modal or
+  not (`outsideLayer`), repin-leave under a modal popover while it is open
+  (`exitPress.blockOutside`). Lay one: `v-if="outsideLayer || exitPress.blockOutside.value"`
+  with `outsideAttrs('var(--z-popover)', dock.portalAttrs.value)`, whose output is
+  repin-leave's inline markup. The two root locks do not overlap: `cure.patch` takes it for
+  a non-modal popover on touch (`held` is the layer and not modal), repin-leave for a modal
+  one. `outside.ts`'s comment says "reka's modal menu and popover hold the page
+  themselves" and "A modal menu or popover turns `body`'s pointer events off"; with
+  repin-leave the modal popover renders reka's non-modal arm and holds the page itself, so
+  the landing restates those two lines for the popover (the menus are unchanged).
+- `sheet/SheetContent.vue` (2): the import lists (take both: `useOverlayOutside` added,
+  `useLeaveFinished` replaced by repin-leave's held-leave import, and the motion list with
+  `scrimDetentRamp` in place of `scrimDetentOpacity` and `sheetEdgeGap`), and the template:
+  take repin-leave's `<div v-if="present" data-slot="sheet">` root and its re-indented
+  content, and add `cure.patch`'s one line beside `:data-detents`:
+  `:data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"`.
+
+The fifth and sixth rounds' other two points were the slide's and move to `slide.patch`:
+the slide must find the scrim and the frost sampler from repin-leave's sheet root rather
+than as the plate's siblings, and repin-leave's `onFrame` rule has no scalar close to act on
+under the slide. Nothing in `cure.patch` reads the plate's siblings.
+
+### The limits (the sixth round's, updated)
+
+1 to 10, 12 and 17 are the sixth round's and hold for both patches. 13 to 15, 18, 21 and
+22 are the slide's and hold for `slide.patch` alone. 11, 16, 19 and 20 are restated, and 23
+to 27 are new.
+
+11. **The side detented sheet in the software lane.** On `cure.patch`, as on 11.1.1, a
+    1008 px plate at 1440 drops 12 to 19 frames per close in headless Chromium's software
+    lane across this round's two readings, and the sampler there reads falls of 0.23 to
+    0.53 of the plate between two frames (0.28 to 0.46 on 11.1.1). On the GPU lane no fall
+    passes 0.07 on any tree in either reading. On `slide.patch`, as the fourth round read
+    it.
+16. **A rung change mid-open, and a press mid-slide.** `cure.patch`: as on 11.1.1, on its
+    scalar (the re-aim lane's reading of 11.1.1, whose `detents/use.ts` the cure keeps byte
+    for byte: one frame stands at the write).
+    `slide.patch`: as the sixth round read it.
+19. **A release toward the edge.** `cure.patch`: as on 11.1.1, the scalar runs to 0 whatever
+    the host answers. A host that closes then (atlas's sheets, Home Assistant's when it is
+    not holding) gives one motion out. A host that keeps the sheet open has it at 0, which
+    is keyframes.js's rail's 42 px strip with its grip in reach, and Home Assistant's held
+    sheet out of sight under its 0.28 dim, as on 11.1.1. `slide.patch`: the box stays where
+    the finger left it until the host answers, however late; a host that never answers
+    leaves it there (25).
+20. **keyframes.js's upright sheet**, whose host keeps the dialog open while it fades the
+    plate: on `cure.patch` it goes down as it fades, as on 11.1.1; on `slide.patch` it holds
+    where the finger left it as it fades. Nothing rises on either, so the line the sixth
+    round routed to keyframes.js is withdrawn.
+23. **A sheet flung shut on its way in.** On `cure.patch` the floor is the lowest rung until
+    the sheet first reaches it. A sheet grabbed in the first part of its open, below its
+    lowest rung, and flung shut to a host that keeps it open goes out of sight while the
+    dialog stays open (a side plate past its edge, the scrim faded), where 11.1.1 keeps the
+    side plate's strip and the 0.28 dim. Read only by the unit tests' rule; no host here
+    holds a sheet that early.
+24. **A side sheet let go inside its strip.** On `cure.patch`, a side detented sheet dragged
+    to within 42 px of its edge and let go to a host that closes it steps, on the close's
+    first frame, from its 42 px strip to the scalar's share of the viewport (by up to 42 px)
+    and slides out from there. On 11.1.1 the same strip stays on screen to the last frame
+    and goes at once. Not read in a browser.
+25. **A host that never answers** a release toward the edge, on `slide.patch`, leaves the
+    sheet where the reader let it go, between rungs if that is where it was let go, until
+    the reader moves it, the host writes a rung, or the host closes it.
+26. **A full-height box that still grows** when a close starts, on `slide.patch`, cannot take
+    a larger size, so its path is held at rest for the samples it would rise past. No cell
+    here reads it: the settle cell's box grows toward 1 from 0.5, and the close comes while
+    the size its path peaks at is still below 1.
+27. **A busy page thread under a detented sheet's open or close.** On `cure.patch` the
+    sheet runs on 11.1.1's script, so a long task on the page's thread holds it where it
+    stands and it then jumps (the sixth round's stall lane on 11.1.1: 345 to 670 px in one
+    frame after a 200 ms task). The frost sampler moves with it, as on 11.1.1. `slide.patch`
+    moves it on the compositor through the task, as the sixth round read it. The stall lane
+    was not run again: `detents/use.ts` is 11.1.1's file on `cure.patch`.
+
+### Not run in this round
+
+- **The iPhone gate.** No iPhone and no Safari. Every engine reading here is Playwright's
+  headless WebKit 26.5 or Chromium 149.0.7827.55, not a shipping browser.
+- **A finger in WebKit**: `held`, `hist` and `settle` drag with a mouse there (Chromium reads
+  the rail, the late hosts and the settle cell by a finger too). An iPad, a touch laptop,
+  Firefox, Android Chrome: as in the fifth round.
+- **The stall, video and halo lanes**: on `cure.patch` `detents/use.ts` is 11.1.1's file and
+  the plate and sampler move by its script, so the sixth round's reads of 11.1.1 stand for it
+  (limit 27); on `slide.patch` the sixth round's reads of the slide stand, since this round
+  changes the release and the close's size and neither lane's cells release or grow.
+- **The `fling` and `idle` lanes** of the sixth round's critic. `fling`'s dip past 0 was the
+  sixth round's settle-back, which neither patch has; `idle` read the slide's start time,
+  which this round does not change.
+- **The record's earlier batteries** (`probe.mjs`, `modal.mjs`, `nested.mjs`, `cuts.mjs`):
+  `cure.patch` keeps the sixth round's files byte for byte but those the slide touched
+  (`SheetContent.vue`, `ModalScrim.vue`, which loses only its slot, `detents/use.ts`,
+  `motion.ts`, `sheet/styles.css`, `exitClock.ts`'s comment and their tests), read against
+  a fresh archive with the sixth round's patch.
+- **11.1.2 in the turn, re-aim, rtl and 4x CPU lanes, the cure in the re-aim lane, and
+  `slide.patch` on 11.1.2 in any browser.** 11.1.2 with the cure runs the same engine as
+  `cure`, and the cure runs 11.1.1's engine byte for byte; `slide.patch` on 11.1.2 was read
+  by the typecheck and the sheet and dialog suites.
+- **No consumer page on either patch.** keyframes.js's rail and upright sheet, Home
+  Assistant's held sheet and atlas's viewer are read through the cells shaped like them on
+  the hosts page and the sixth round's critic's page.
+- **The release battery** on the cured tree.
+- **Any tree with repin-leave's patch beside this one**: six hunks fail in each order.
+- **dock-frames' patch beside this one in a browser**: read by the unit suites only (above).
+
+### Running it again
+
+Five plain directories under `trees/`, each a `git archive` less `docs/`, `tests/docs/` and
+`tests-visual/`, with `node_modules` linked from the main checkout: `k7-plain`
+(`release/11.1.1` at `82d8691c8`), `k7-cure` (it with `cure.patch`), `k7-1112`
+(`release/11.1.2` at `c61bad04b` with `cure.patch`), `k7-slide` (`release/11.1.1` with
+`cure.patch`, then `slide.patch`) and `k7-ungated` (`k7-cure` with the one line above).
+`build-k6.sh <tree>` builds the three pages into a tree, and `builds-k7.sh` builds the first
+four. `chain-k7.sh chromium` runs every Chromium lane, one browser at a time (`held`, `hist`,
+`settle`, `histcpu`, `rtl`, `frames` on the GPU lane, `turn` and `reaim` on the GPU lane,
+`exits.mjs`), and `chain-k7w.sh` the WebKit lanes under `--exclusive webkit`, with the
+ungated tree's held lane. `run-k7.sh` runs, one guarded run after another, the three unit
+suites, the Chromium chain, the ungated tree's held lane in Chromium and the WebKit chain.
+`mutants-k7.sh` runs the focused suites and the three mutations (light runs). `batch-k7.sh` serves
+the trees in `K7_TREES` (ports 5791 to 5795) as children of the batch and stops them by PID
+on exit. `make-patch-k7.sh <base> <tree> <out>` cuts a patch (`cure.patch` from `k7-plain`
+and `k7-cure`, `slide.patch` from `k7-cure` and `k7-slide`), `filecheck-k7.sh` checks both
+against fresh archives, `combine-k7.sh <patch> <tag>` runs the application checks on
+`src`-and-`tests` archives, and `summarize-k7.py` prints the tables. New this round:
+`make-patch-k7.sh`, `filecheck-k7.sh`, `combine-k7.sh`, `batch-k7.sh`, `builds-k7.sh`,
+`chain-k7.sh`, `chain-k7w.sh`, `run-k7.sh`, `mutants-k7.sh` and `summarize-k7.py`.
+
+**The 16:00 wipe, and the second reading.** At 16:00:50 the glass-ui working tree was reset
+to `HEAD` from outside this seat, and its untracked files were removed. That took every file
+this round had written that was not committed: `slide.patch`, `cure-round6.patch`, this
+round's scripts, `harness/data/k7/` and `harness/logs/k7/`, and this round's changes to
+`cure.patch`, `NOTE-atlas.md` and `VERIFY.md`. The trees under `trees/`, which git ignores,
+stayed. The seat then:
+
+- made `cure.patch` and `slide.patch` again from the trees with `make-patch-k7.sh`, which
+  gave the same bytes (the sha256 above);
+- rebuilt its scripts from this session's transcript, and put the note's and VERIFY.md's
+  changes back;
+- ran every check and lane again: the application checks, the offsets on 11.1.2 with its
+  typecheck and sheet suites, the file check, the typechecks, the focused suites and
+  mutations, the dock-frames tree's suites, the three unit suites, both chains and the
+  ungated lane.
+
+Every table and log here is from that second reading, from 16:12 on. The first reading
+covered Chromium's lanes and the three unit suites, from 14:37 to 15:25. It read the same
+on every point the tables make: the same cells fail on 11.1.1 and pass on the cure, the same
+unit tests fail, and its counts of frames and milliseconds fall within a few of these.
+
+The page builds were not run again. The trees' builds of 14:36 and 14:44 stayed, and their
+logs did not.
+
+**Runs stopped; none refused.** The guard refused no run and ended none on its limits. The
+seat stopped two runs, and neither had started its work. The first, `after-k7.sh`, was
+stopped at 15:16:41, while its first step (the ungated tree's held lane in Chromium) waited
+second in line for a browser slot. Its successor was stopped at 16:11, after its WebKit run
+had waited 48 minutes for the lock: the wipe had taken the log that run wrote to. In the
+second reading, the WebKit chain waited 65 minutes for the lock (17:15 to 18:20).
+
+**Trees deleted**, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`:
+
+- the sixth round's critic's trees, which its permission check had kept it from removing:
+  `k6-comb` (7.1 GB, read into `logs/k6/combine.log`), and `k6-plain`, `k6-cure` and
+  `k6-1112` (15 MB each);
+- `k7-r6` (12 MB): 11.1.1 with the sixth round's patch, the source of `slide.patch`'s files;
+- five `src`-and-`tests` archives for the file-for-file checks (9.2 MB each): four of the
+  two patches against the trees, and one of the sixth round's patch against this one's;
+- the first `k7-1112` (12 MB), made with a draft of `cure.patch` and made again;
+- `k7-s1112` twice (12 MB): 11.1.2 with both patches, read by the offsets, the typecheck and
+  the sheet suites;
+- `k7-comb` three times (97 MB) and `k7-dock` three times (12 MB). The first pass used a
+  draft of `cure.patch`, the second the final one, and the third ran after the wipe;
+- once every reading here was taken, `k7-plain`, `k7-cure`, `k7-1112`, `k7-slide` and
+  `k7-ungated` (15 MB each).
+
+No tree this round passed 100 MB. To read again, make the trees as above, then run
+`builds-k7.sh` and `run-k7.sh` under the guard.
 
 ## The cure's sixth round (2026-11-29)
 

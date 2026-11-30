@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k8-bite
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (23 tests | 1 failed) 478ms
+     × opens again from 0 after a close that started below the lowest rung 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > opens again from 0 after a close that started below the lowest rung
+AssertionError: expected 0.324 to be close to 0.081, received difference is 0.243, but expected 5e-7
+ ❯ tests/components/sheet/sheet-motion.test.ts:236:23
+    234|         expect(dim()).toBe(0);
+    235|         await at(0.1);
+    236|         expect(dim()).toBeCloseTo(LAW(0.1) / 4, 6);
+       |                       ^
+    237|     });
+    238|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  20:00:19
+   Duration  1.94s (transform 541ms, setup 69ms, import 929ms, tests 478ms, environment 308ms)
+

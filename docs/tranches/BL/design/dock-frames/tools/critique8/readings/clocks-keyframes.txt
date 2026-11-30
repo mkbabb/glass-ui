@@ -1,0 +1,25 @@
+glass clock aliases: --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site aliases: --vt-duration=dock
+demo/app/App.vue:532: `ease`: glass's list-item grammar reads `--vt-duration` / `--vt-ease`, and
+demo/app/App.vue:537: --vt-duration: var(--route-lateral-clock);
+demo/scenes/cube/CubeTarget.css:56: glass's own slide), on the route's lateral clock (`--vt-duration` /
+demo/styles/dock-swap.css:53: on the route's clock and spring (`--vt-duration`, `--vt-ease`), so the
+demo/styles/dock-swap.css:65: (`--vt-duration`, `--vt-ease`, App.vue), through glass's list-item group. */
+demo/styles/dock-swap.css:96: animation-duration: calc(var(--vt-duration) * 0.4);
+demo/styles/dock-swap.css:102: animation-delay: calc(var(--vt-duration) * 0.4);
+demo/styles/dock-swap.css:103: animation-duration: calc(var(--vt-duration) * 0.6);
+demo/styles/dock-swap.css:108: animation: gl-vt-route-out calc(var(--vt-duration) * 0.4) var(--ease-out) both;
+demo/styles/dock-swap.css:112: animation: gl-vt-route-in calc(var(--vt-duration) * 0.75) var(--ease-out) calc(var(--vt-duration) * 0.25) both;
+demo/styles/dock-swap.css:135: animation: kf-dock-fold-out var(--vt-duration) linear both;
+demo/styles/dock-swap.css:140: animation: kf-dock-fold-in var(--vt-duration) linear both;
+demo/styles/dock-swap.css:204: animation: kf-dock-glide-group var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:226: animation: kf-dock-glide-pair var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:239: animation: kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:245: kf-dock-fold-out var(--vt-duration) linear both,
+demo/styles/dock-swap.css:246: kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:252: kf-dock-fold-in var(--vt-duration) linear both,
+demo/styles/dock-swap.css:253: kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/page-swap.css:60: animation-duration: var(--vt-duration);
+demo/styles/page-swap.css:65: animation: gl-vt-route-out calc(var(--vt-duration) * 0.45) var(--ease-out) both;
+demo/styles/page-swap.css:69: animation: kf-page-part-in calc(var(--vt-duration) * 0.7) var(--ease-out) calc(var(--vt-duration) * 0.3) both;
+scripts/observe/demo/last-ten.mjs:195: const clock = getComputedStyle(document.documentElement).getPropertyValue("--route-lateral-clock").trim();

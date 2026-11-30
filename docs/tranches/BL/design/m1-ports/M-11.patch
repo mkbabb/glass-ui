@@ -1,0 +1,642 @@
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index e556449..a8974fe 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -14,6 +14,7 @@ export {
+     type LeaveKind,
+ } from "./leave-finished";
+ export { returnFocusQuietly } from "./focus-return";
++export { originFrame, readOrigin, type OriginBox, type OriginSource } from "./origin";
+ export { isTeleportedTarget } from "./isTeleportedTarget";
+ export {
+     useDockParticipation,
+diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
+new file mode 100644
+index 0000000..4b8053f
+--- /dev/null
++++ b/src/components/_shared/overlay/origin.ts
+@@ -0,0 +1,41 @@
++/**
++ * THE ORIGIN: where a surface grows from and returns to. The Dialog and the
++ * ExpandableContainer both read it here, so a plate and an enlarged panel open from
++ * their opener by one rule and one frame.
++ *
++ * An element is read at each edge, the open and the close, so the surface returns to
++ * where its opener is at that moment; a rect is used as given. Either under a pixel is no
++ * origin, so a caller keeps the rect it read at the open when its opener has left the
++ * page. The frame lays the surface's resting box over the origin's rect: its centre moves
++ * by the gap between the two centres and its size scales about that centre, both linear in
++ * `p`, so a step in `p` moves every edge by a fixed share of its travel.
++ */
++
++/** Where a surface grows from and returns to: the control that opened it, or a rect in
++ *  viewport coordinates. `null` when nothing on the page opened it. */
++export type OriginSource = Element | DOMRectReadOnly | null;
++
++/** A rect in viewport coordinates. */
++export type OriginBox = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
++
++/** The origin's rect now, or `null` when there is none of at least a pixel each way. */
++export function readOrigin(source: OriginSource | undefined): OriginBox | null {
++    if (!source) return null;
++    const rect =
++        source instanceof Element
++            ? source.isConnected
++                ? source.getBoundingClientRect()
++                : null
++            : source;
++    return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
++}
++
++/** The transform that lays a surface resting at `rest` over `from`, `p` of the way (0 at
++ *  rest, 1 on the origin), about the surface's centre (`transform-origin: 50% 50%`). */
++export function originFrame(from: OriginBox, rest: OriginBox, p: number): string {
++    const x = (from.x + from.width / 2 - (rest.x + rest.width / 2)) * p;
++    const y = (from.y + from.height / 2 - (rest.y + rest.height / 2)) * p;
++    const sx = 1 - p + (from.width / rest.width) * p;
++    const sy = 1 - p + (from.height / rest.height) * p;
++    return `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
++}
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 326ebf3..70adb37 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -20,6 +20,7 @@ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "./ModalOverlay.vue";
+ import { DIALOG_ORIGIN } from "./origin";
++import { originFrame, readOrigin as readOriginBox, type OriginBox } from "../_shared/overlay/origin";
+ import { useResizeObserver } from "../../composables/dom";
+ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+@@ -97,23 +98,14 @@ useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
+ // frame lerps the plate's centre and size between that rect and its own resting box on the
+ // mount position. Both rects are read at each edge, the opener's at the open and again at
+ // the close (it keeps the open's rect if it has left the page), the plate's own once it is
+-// laid out. Without one, the plate blooms in place.
+-type Box = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
++// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
++// every surface with an origin reads (`_shared/overlay/origin.ts`).
++type Box = OriginBox;
+ const origin = inject(DIALOG_ORIGIN, () => null);
+ const from = shallowRef<Box | null>(null);
+ const rest = shallowRef<Box | null>(null);
+ 
+-function readOrigin(): Box | null {
+-    const source = origin();
+-    if (!source) return null;
+-    const rect =
+-        source instanceof Element
+-            ? source.isConnected
+-                ? source.getBoundingClientRect()
+-                : null
+-            : source;
+-    return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
+-}
++const readOrigin = (): Box | null => readOriginBox(origin());
+ 
+ /** The plate's own box, without the frame this component writes on `transform`. */
+ function restRect(el: HTMLElement): Box | null {
+@@ -180,14 +172,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+         // Until the plate is laid out its resting box is unknown, and it paints nothing.
+         if (!rest.value)
+             return { transform: "none", scale: "1", opacity: "0", transition: "none" };
+-        const a = from.value;
+-        const b = rest.value;
+-        const x = (a.x + a.width / 2 - (b.x + b.width / 2)) * p;
+-        const y = (a.y + a.height / 2 - (b.y + b.height / 2)) * p;
+-        const sx = 1 - p + (a.width / b.width) * p;
+-        const sy = 1 - p + (a.height / b.height) * p;
+         return {
+-            transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`,
++            transform: originFrame(from.value, rest.value, p),
+             transformOrigin: "50% 50%",
+             scale: "1",
+             opacity: String(1 - p),
+diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
+index 13a9582..4519bae 100644
+--- a/src/components/dialog/origin.ts
++++ b/src/components/dialog/origin.ts
+@@ -1,8 +1,10 @@
+ import type { InjectionKey } from "vue";
++import type { OriginSource } from "../_shared/overlay/origin";
+ 
+ /** Where a dialog grows from and returns to: the control that opened it, or a rect in
+- *  viewport coordinates. `null` when nothing on the page opened it. */
+-export type DialogOrigin = Element | DOMRectReadOnly | null;
++ *  viewport coordinates. `null` when nothing on the page opened it. The rule is the one
++ *  every surface with an origin reads (`_shared/overlay/origin.ts`). */
++export type DialogOrigin = OriginSource;
+ 
+ /** The root hands its `origin` to the content, which runs the motion. */
+ export const DIALOG_ORIGIN: InjectionKey<() => DialogOrigin | undefined> = Symbol("dialog-origin");
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index cdb702e..4d40091 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -10,7 +10,10 @@
+             <div
+                 class="expandable-container"
+                 :data-state="placed ? 'expanded' : 'collapsed'"
++                :data-phase="phase"
+                 :data-leaving="placed && !open ? '' : undefined"
++                :data-origin="grown ? '' : undefined"
++                :data-hold="holding ? '' : undefined"
+                 :data-surface="open ? surface : undefined"
+                 :role="open ? 'dialog' : undefined"
+                 :aria-label="open ? expandLabel : undefined"
+@@ -59,7 +62,7 @@
+                     </slot>
+                 </div>
+ 
+-                <div data-part="panel">
++                <div ref="panelEl" data-part="panel">
+                     <slot :fullscreen="placed" />
+                 </div>
+             </div>
+@@ -68,13 +71,21 @@
+ </template>
+ 
+ <script setup lang="ts">
+-import { nextTick, onUnmounted, ref, watch } from "vue";
++import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
+ import { Maximize2, Minimize2 } from "@lucide/vue";
+ import { FocusScope } from "reka-ui";
+ import { registerShortcut } from "../../composables/keyboard";
+ import type { Surface } from "../_shared/axes";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+-import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
++import {
++    acquireRootScrollLock,
++    originFrame,
++    readOrigin,
++    releaseRootScrollLock,
++    type OriginBox,
++    type OriginSource,
++} from "../_shared/overlay";
++import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -101,17 +112,35 @@ const props = withDefaults(
+         expandLabel?: string;
+         collapseLabel?: string;
+         surface?: Surface;
++        /** Where the panel grows from and returns to: an element (read at the open and
++         *  again at the close) or a rect in viewport coordinates, by the Dialog's rule.
++         *  Default `null`: the panel grows in place. */
++        origin?: OriginSource;
++        /** Called once the content has moved into the layer, before the panel comes in.
++         *  When it returns a promise, the panel holds where it starts (at its origin, or
++         *  unseen) until that settles and one frame has been shown, so content that redraws
++         *  at its new size (a canvas, a map) enters drawn. The scrim comes in meanwhile. */
++        moved?: () => unknown;
+     }>(),
+     {
+         buttonPosition: "right",
+         expandLabel: "Fullscreen",
+         collapseLabel: "Exit fullscreen",
+         surface: "glass",
++        origin: null,
++        moved: undefined,
+     },
+ );
+ 
++const emit = defineEmits<{
++    /** Once per transition, when its motion has finished, with the state it reached. An
++     *  open turned round by a close emits only `"closed"`. */
++    settle: [state: "open" | "closed"];
++}>();
++
+ const open = defineModel<boolean>("open", { default: false });
+ const scope = ref<{ $el: HTMLElement } | null>(null);
++const panelEl = ref<HTMLElement | null>(null);
+ 
+ function getContainer() {
+     const element = scope.value?.$el;
+@@ -191,6 +220,35 @@ function onScopeMountAutoFocus(event: Event) {
+  */
+ const placed = ref(open.value);
+ let leave = 0;
++/* `data-phase`: where the transition stands, `collapsed`, `opening`, `open` or `closing`. */
++const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "open" : "collapsed");
++
++/* THE ORIGIN (`_shared/overlay/origin.ts`, the Dialog's rule and frame). With one, the
++   panel grows out of its origin's rect and returns to it on `transform` alone, at full
++   opacity: the panel is the same content the reader saw in its place, moved, so it travels
++   whole where the Dialog's new plate fades in. The opening reads the origin before the
++   content moves, and the panel's resting box once it is laid out in the layer; the close
++   reads the origin again and keeps the opening's rect if the origin has gone. Without an
++   origin, or under reduced motion, the panel comes in place as before. */
++const grown = ref(false);
++const holding = ref(false);
++const from = shallowRef<OriginBox | null>(null);
++const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
++
++/** The panel's resting box in the layer, its own transform set aside: the layer is fixed
++ *  and untransformed, and offsets ignore the panel's transform. */
++function restBox(panel: HTMLElement): OriginBox | null {
++    const layer = getContainer();
++    if (!layer) return null;
++    const box = layer.getBoundingClientRect();
++    const rect = {
++        x: box.x + layer.clientLeft + panel.offsetLeft,
++        y: box.y + layer.clientTop + panel.offsetTop,
++        width: panel.offsetWidth,
++        height: panel.offsetHeight,
++    };
++    return rect.width >= 1 && rect.height >= 1 ? rect : null;
++}
+ /* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
+    opened from inside it stands above it, and its Escape yields to any surface above it:
+    a modal layer that covers it, an open layer that opened after it (a popover, a menu or
+@@ -230,16 +288,70 @@ function overlayTransitions(): Animation[] {
+         );
+ }
+ 
++/** Runs `done` when the overlay's running transitions have finished, at once when none
++ *  runs. */
++function whenSettled(done: () => void): void {
++    const running = overlayTransitions();
++    if (running.length === 0) return done();
++    void Promise.allSettled(running.map((a) => a.finished)).then(done);
++}
++
+ function settle(run: number) {
+     if (run !== leave || open.value) return;
+     placed.value = false;
++    phase.value = "collapsed";
++    grown.value = false;
++    from.value = null;
++    const panel = panelEl.value;
++    panel?.style.removeProperty("transform");
++    panel?.style.removeProperty("transition");
+     syncRootOverflowLock(false);
+     nextTick(restoreFocus);
++    emit("settle", "closed");
++}
++
++/* THE WAY IN, after the render that places the content in the layer. From an origin the
++   panel is laid over it with no transition, the frame is resolved, and the transition the
++   stylesheet names carries it home; a `moved` hook holds it there first. A reopen during
++   the way out turns the running transitions round from where they stand. */
++async function enter(run: number, reopen: boolean) {
++    const panel = panelEl.value;
++    if (grown.value && panel && !reopen) {
++        const rest = restBox(panel);
++        if (rest && from.value) {
++            panel.style.transition = "none";
++            panel.style.transform = originFrame(from.value, rest, 1);
++            void getComputedStyle(panel).transform;
++        }
++    }
++    if (props.moved && !reopen) {
++        // A hook that throws or rejects still lets the panel in; its error stays its own.
++        await Promise.allSettled([Promise.resolve().then(props.moved)]);
++        await nextFrame();
++        if (run !== leave || !open.value) return;
++    }
++    holding.value = false;
++    if (panel) {
++        panel.style.removeProperty("transition");
++        panel.style.removeProperty("transform");
++    }
++    await nextTick();
++    whenSettled(() => {
++        if (run !== leave || !open.value) return;
++        phase.value = "open";
++        emit("settle", "open");
++    });
+ }
+ 
+ watch(
+     open,
+     (isOpen, wasOpen) => {
++        if (isOpen && wasOpen === false && !placed.value) {
++            // Read before the render that moves the content, where the reader saw it.
++            from.value = readReducedMotion() ? null : readOrigin(props.origin);
++            grown.value = from.value !== null;
++            holding.value = !!props.moved;
++        }
+         if (isOpen) {
+             leave++;
+             placed.value = true;
+@@ -265,22 +377,37 @@ watch(
+     { immediate: true },
+ );
+ 
+-/* After the render that marks the exit, the overlay's transitions exist; the subtree
+-   goes home when they have all finished, or at once when none runs (no channel
+-   changes, or in a DOM without animations). */
++/* After the render that marks an edge, the overlay's transitions exist. The way in
++   settles open when they have all finished; on the way out the subtree goes home then,
++   or at once when none runs (no channel changes, or in a DOM without animations). */
+ watch(
+     open,
+     (isOpen, wasOpen) => {
++        if (isOpen && !wasOpen) {
++            const reopen = phase.value === "closing";
++            phase.value = "opening";
++            void enter(leave, reopen);
++            return;
++        }
+         if (isOpen || !wasOpen) return;
+         const run = ++leave;
+-        const running = overlayTransitions();
+-        if (running.length === 0) return settle(run);
+-        void Promise.allSettled(running.map((a) => a.finished)).then(() => settle(run));
++        phase.value = "closing";
++        holding.value = false;
++        const panel = panelEl.value;
++        if (grown.value && panel) {
++            // Back to the origin where it stands now, or to the rect read at the open.
++            const to = readOrigin(props.origin) ?? from.value;
++            const rest = restBox(panel);
++            panel.style.removeProperty("transition");
++            if (to && rest) panel.style.transform = originFrame(to, rest, 1);
++        }
++        whenSettled(() => settle(run));
+     },
+     { flush: "post" },
+ );
+ 
+ onUnmounted(() => {
++    leave++;
+     unregEsc?.();
+     unregEsc = null;
+     syncRootOverflowLock(false);
+diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
+index 3ba6d11..62852af 100644
+--- a/src/components/expandable-container/README.md
++++ b/src/components/expandable-container/README.md
+@@ -26,3 +26,28 @@ overlay through a disabled/enabled Teleport.
+ Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
+ `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
+ share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
++
++## The origin, the settle and the phase
++
++```vue
++<ExpandableContainer v-model:open="open" :origin="frameEl" :moved="redraw" @settle="onSettle">
++    …panel content…
++</ExpandableContainer>
++```
++
++- **`origin`** is where the panel grows from and returns to: an element, read at the open
++  and again at the close, or a rect in viewport coordinates. It is the Dialog's `origin`
++  rule and frame (`_shared/overlay/origin.ts`): the panel's resting box is laid over the
++  origin's rect and carried home on `transform`, its centre and size each moving by a fixed
++  share of their travel. The panel travels at full opacity, since it is the content the
++  reader saw, moved. The close goes back to the element where it is then, or to the rect
++  read at the open if the element has left the page. Under reduced motion the origin is
++  set aside and the panel fades in place. Without one, the panel grows in place as before.
++- **`moved`** is called once the content is in the layer, before the panel comes in. When
++  it returns a promise, the panel holds where its entrance starts (on its origin, or unseen
++  when there is none) until the promise settles and one frame has been shown, so a canvas
++  or a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
++  that throws or rejects still lets the panel in.
++- **`@settle`** fires once per transition, when its motion has finished, with `"open"` or
++  `"closed"`. An open turned round by a close emits only `"closed"`.
++- **`data-phase`** on the root reads `collapsed`, `opening`, `open` or `closing`.
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 3bbd0cd..9dbf1c5 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -62,6 +62,27 @@
+         }
+     }
+ 
++    /* FROM AN ORIGIN the panel travels on `transform` alone, the frame the component
++       writes from the origin's rect (`_shared/overlay/origin.ts`), at full opacity and its
++       own size: it is the content the reader saw, moved. It comes home on the same clock
++       as the panel's scale above and returns on the exit clock below. */
++    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"] {
++        transform-origin: 50% 50%;
++        transition: transform var(--spring-dock-duration) var(--spring-dock);
++        @starting-style {
++            opacity: 1;
++            scale: 1;
++        }
++    }
++
++    /* A panel held for its `moved` hook waits unseen where its entrance starts, so it comes
++       in drawn; from an origin it waits laid over the origin instead (the component's
++       frame). The scrim comes in meanwhile. */
++    .expandable-container[data-state="expanded"][data-hold]:not([data-origin]) > [data-part="panel"] {
++        opacity: 0;
++        scale: 0.78;
++    }
++
+     /* A leaving overlay takes no press: one on the page beneath it, or on whatever
+        reopens it, reaches its target. */
+     .expandable-container[data-state="expanded"][data-leaving] {
+@@ -78,6 +99,12 @@
+             opacity var(--spring-dock-exit-duration) var(--exit-curve);
+     }
+ 
++    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
++        opacity: 1;
++        scale: 1;
++        transition: transform var(--spring-dock-exit-duration) var(--exit-curve);
++    }
++
+     .expandable-container__chrome {
+         display: contents;
+     }
+diff --git a/tests/components/dialog/dialog-attrs.test.ts b/tests/components/dialog/dialog-attrs.test.ts
+index 497b1bd..f7c81a7 100644
+--- a/tests/components/dialog/dialog-attrs.test.ts
++++ b/tests/components/dialog/dialog-attrs.test.ts
+@@ -50,8 +50,11 @@ describe("Dialog root — the origin", () => {
+     it("declares an element or a rect on the ROOT, typed", () => {
+         const source = readFileSync("src/components/dialog/Dialog.vue", "utf8");
+         expect(source).toMatch(/origin\?:\s*DialogOrigin/);
++        // The type is the shared origin rule's, the one the ExpandableContainer reads too.
+         const types = readFileSync("src/components/dialog/origin.ts", "utf8");
+-        expect(types).toMatch(/DialogOrigin\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
++        expect(types).toMatch(/DialogOrigin\s*=\s*OriginSource/);
++        const shared = readFileSync("src/components/_shared/overlay/origin.ts", "utf8");
++        expect(shared).toMatch(/OriginSource\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
+     });
+ 
+     it("never forwards it into the DOM", async () => {
+diff --git a/tests/components/expandable-container/origin.test.ts b/tests/components/expandable-container/origin.test.ts
+new file mode 100644
+index 0000000..955d6e0
+--- /dev/null
++++ b/tests/components/expandable-container/origin.test.ts
+@@ -0,0 +1,174 @@
++// ExpandableContainer's origin, `@settle` and `data-phase`, and the shared origin rule the
++// Dialog reads too. The per-frame travel is read in a browser; here
++// the DOM has no transitions, so each edge settles in the tick after it is marked.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++import ExpandableContainer from "@glass/components/expandable-container/ExpandableContainer.vue";
++import { originFrame, readOrigin } from "@glass/components/_shared/overlay/origin";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++    document.documentElement.style.overflow = "";
++    vi.restoreAllMocks();
++});
++
++const flush = async () => {
++    for (let i = 0; i < 4; i++) await nextTick();
++    await new Promise((r) => setTimeout(r, 0));
++};
++
++function mountEC(props: Record<string, unknown> = {}) {
++    const host = document.createElement("div");
++    document.body.append(host);
++    return mount(ExpandableContainer, {
++        attachTo: host,
++        props,
++        global: { stubs: { teleport: false } },
++        slots: { default: () => h("div", { "data-content": "" }, "Chart") },
++    });
++}
++
++const root = () => document.querySelector(".expandable-container")!;
++
++function opener(rect = { x: 40, y: 300, width: 320, height: 180 }) {
++    const el = document.createElement("div");
++    document.body.append(el);
++    vi.spyOn(el, "getBoundingClientRect").mockReturnValue(
++        DOMRectReadOnly.fromRect(rect),
++    );
++    return el;
++}
++
++describe("the shared origin rule", () => {
++    it("reads a connected element and a rect of at least a pixel, and nothing else", () => {
++        const el = opener();
++        expect(readOrigin(el)).toMatchObject({ x: 40, y: 300, width: 320, height: 180 });
++        el.remove();
++        expect(readOrigin(el)).toBeNull();
++        expect(readOrigin(DOMRectReadOnly.fromRect({ x: 0, y: 0, width: 0.5, height: 20 }))).toBeNull();
++        expect(readOrigin(null)).toBeNull();
++        expect(readOrigin(undefined)).toBeNull();
++    });
++
++    it("lays the resting box over the origin at 1 and leaves it at 0", () => {
++        const from = { x: 40, y: 300, width: 320, height: 180 };
++        const rest = { x: 0, y: 0, width: 1280, height: 720 };
++        expect(originFrame(from, rest, 0)).toBe("translate(0px, 0px) scale(1, 1)");
++        // Centres (200, 390) and (640, 360); sizes a quarter each way.
++        expect(originFrame(from, rest, 1)).toBe("translate(-440px, 30px) scale(0.25, 0.25)");
++        expect(originFrame(from, rest, 0.5)).toBe("translate(-220px, 15px) scale(0.625, 0.625)");
++    });
++});
++
++describe("ExpandableContainer's phase and settle", () => {
++    it("walks collapsed, opening, open, closing, collapsed and settles once per edge", async () => {
++        const w = mountEC();
++        expect(root().getAttribute("data-phase")).toBe("collapsed");
++        await w.setProps({ open: true });
++        expect(root().getAttribute("data-phase")).toBe("opening");
++        await flush();
++        expect(root().getAttribute("data-phase")).toBe("open");
++        expect(w.emitted("settle")).toEqual([["open"]]);
++        await w.setProps({ open: false });
++        await flush();
++        expect(root().getAttribute("data-phase")).toBe("collapsed");
++        expect(w.emitted("settle")).toEqual([["open"], ["closed"]]);
++        w.unmount();
++    });
++
++    it("emits only closed for an open turned round by a close", async () => {
++        const w = mountEC({ moved: () => new Promise(() => {}) });
++        await w.setProps({ open: true });
++        await w.setProps({ open: false });
++        await flush();
++        expect(w.emitted("settle")).toEqual([["closed"]]);
++        expect(root().getAttribute("data-phase")).toBe("collapsed");
++        w.unmount();
++    });
++
++    it("starts open when mounted open", () => {
++        const w = mountEC({ open: true });
++        expect(root().getAttribute("data-phase")).toBe("open");
++        w.unmount();
++    });
++});
++
++describe("ExpandableContainer's origin", () => {
++    it("grows from an origin and marks the layer", async () => {
++        const w = mountEC({ origin: opener() });
++        await w.setProps({ open: true });
++        expect(root().hasAttribute("data-origin")).toBe(true);
++        await w.setProps({ open: false });
++        await flush();
++        expect(root().hasAttribute("data-origin")).toBe(false);
++        w.unmount();
++    });
++
++    it("grows in place with no origin, or an origin that has left the page", async () => {
++        const gone = opener();
++        gone.remove();
++        const w = mountEC({ origin: gone });
++        await w.setProps({ open: true });
++        expect(root().hasAttribute("data-origin")).toBe(false);
++        w.unmount();
++    });
++
++    it("sets the origin aside under reduced motion", async () => {
++        const real = window.matchMedia;
++        window.matchMedia = ((q: string) => ({
++            ...real.call(window, q),
++            matches: q.includes("prefers-reduced-motion: reduce"),
++        })) as typeof window.matchMedia;
++        try {
++            const w = mountEC({ origin: opener() });
++            await w.setProps({ open: true });
++            expect(root().hasAttribute("data-origin")).toBe(false);
++            w.unmount();
++        } finally {
++            window.matchMedia = real;
++        }
++    });
++});
++
++describe("ExpandableContainer's moved hook", () => {
++    it("holds the panel until the hook's promise settles and a frame is shown", async () => {
++        let done!: () => void;
++        const moved = vi.fn(() => new Promise<void>((r) => (done = r)));
++        const w = mountEC({ moved });
++        await w.setProps({ open: true });
++        await flush();
++        expect(moved).toHaveBeenCalledTimes(1);
++        expect(root().hasAttribute("data-hold")).toBe(true);
++        expect(w.emitted("settle")).toBeUndefined();
++        done();
++        await flush();
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        await flush();
++        expect(root().hasAttribute("data-hold")).toBe(false);
++        expect(w.emitted("settle")).toEqual([["open"]]);
++        w.unmount();
++    });
++
++    it("lets the panel in when the hook throws", async () => {
++        const w = mountEC({
++            moved: () => {
++                throw new Error("redraw failed");
++            },
++        });
++        await w.setProps({ open: true });
++        await flush();
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        await flush();
++        expect(root().hasAttribute("data-hold")).toBe(false);
++        expect(w.emitted("settle")).toEqual([["open"]]);
++        w.unmount();
++    });
++
++    it("holds nothing without a hook", async () => {
++        const w = mountEC();
++        await w.setProps({ open: true });
++        expect(root().hasAttribute("data-hold")).toBe(false);
++        w.unmount();
++    });
++});

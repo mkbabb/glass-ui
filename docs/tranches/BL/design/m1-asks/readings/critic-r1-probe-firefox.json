@@ -1,0 +1,88 @@
+{
+ "engine": "firefox",
+ "version": "151.0",
+ "at": "2026-11-30T01:03:38.859Z",
+ "order": {
+  "moveIn": [
+   "box:pointerover@724,389 m0,0",
+   "box:pointerenter@724,389 m0,0",
+   "window:pointermove@724,389 m715,295",
+   "box:pointermove@724,389 m715,295",
+   "box:mouseover@724,389 m0,0",
+   "box:mouseenter@724,389 m0,0",
+   "box:mousemove@724,389 m715,295"
+  ],
+  "scrollUnder": [
+   "box:pointerover@724,389 m0,0",
+   "box:pointerenter@724,389 m0,0",
+   "box:mouseover@724,389 m0,0",
+   "box:mouseenter@724,389 m0,0"
+  ]
+ },
+ "targets": {
+  "base": {
+   "flick": {
+    "openAfterOneMove": true,
+    "openAfterASecondMove": true,
+    "events": [
+     "pointerenter@724,539 m0,0",
+     "pointermove@724,539 m680,390",
+     "mouseenter@724,539 m0,0",
+     "pointermove@726,539 m2,0"
+    ],
+    "errors": []
+   },
+   "iframe": {
+    "underPointer": true,
+    "openWithNoMove": true,
+    "events": [
+     "pointerenter@724,389 m0,0",
+     "mouseenter@724,389 m0,0"
+    ],
+    "errors": []
+   },
+   "scroll": {
+    "shutAfterScroll": false,
+    "openAfterMove": true,
+    "events": [
+     "pointerenter@724,389 m0,0",
+     "mouseenter@724,389 m0,0",
+     "pointermove@728,389 m4,0"
+    ],
+    "errors": []
+   }
+  },
+  "cure": {
+   "flick": {
+    "openAfterOneMove": false,
+    "openAfterASecondMove": true,
+    "events": [
+     "pointerenter@724,539 m0,0",
+     "pointermove@724,539 m680,390",
+     "mouseenter@724,539 m0,0",
+     "pointermove@726,539 m2,0"
+    ],
+    "errors": []
+   },
+   "iframe": {
+    "underPointer": true,
+    "openWithNoMove": true,
+    "events": [
+     "pointerenter@724,389 m0,0",
+     "mouseenter@724,389 m0,0"
+    ],
+    "errors": []
+   },
+   "scroll": {
+    "shutAfterScroll": true,
+    "openAfterMove": true,
+    "events": [
+     "pointerenter@724,389 m0,0",
+     "mouseenter@724,389 m0,0",
+     "pointermove@728,389 m4,0"
+    ],
+    "errors": []
+   }
+  }
+ }
+}

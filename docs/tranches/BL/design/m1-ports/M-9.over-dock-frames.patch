@@ -1,0 +1,229 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 9de406e..56eb994 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -96,6 +96,7 @@ const props = withDefaults(defineProps<DockProps>(), {
+     backdropMode: "live",
+     collapse: "closed",
+     expandOn: "hover",
++    run: "scroll",
+     anchor: "center",
+     collapsedLabel: "Expand dock",
+ });
+@@ -604,6 +605,7 @@ defineExpose({
+         ]"
+         :data-backdrop-mode="props.backdropMode"
+         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
++        :data-run="props.run === 'plain' ? 'plain' : undefined"
+         :data-held="graspHeld || undefined"
+         :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
+         @mouseenter="onMouseEnter"
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b28fe45..7178854 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -41,6 +41,7 @@ the existing Reka-backed menu, select, or popover families.
+ | `collapsedLabel` | string | `"Expand dock"` |
+ | `backdropMode` | `live`, `static` | `live` |
+ | `fitContent` | boolean | `false` |
++| `run` | `scroll`, `plain` | `scroll` |
+ | `backgroundCanvas` | canvas, getter, selector, or `null` | `null` |
+ 
+ `collapse` is the one collapse member, on both orientations:
+@@ -69,7 +70,11 @@ Fund balance by year". A dock whose collapsed face is its persistent seats (belo
+ no summary to name.
+ 
+ A run that exceeds its size cap scrolls natively, and the plate's end caps show which
+-way more seats lie. `backdropMode="static"` paints an opaque plate from the dock's
++way more seats lie. `run="plain"` lays the run out as a plain row instead: it clips on both
++axes and scrolls nothing, so no layer of the dock is a scroll container in any posture,
++the plate keeps its resting corner, and a swipe that starts on the dock moves the page.
++Use it for a dock that changes form instead of scrolling; seats wider than the dock are
++cut at its edge. `backdropMode="static"` paints an opaque plate from the dock's
+ veil ink with no backdrop sampling or filtering (a `"live"` dock samples the painted
+ backdrop by default).
+ 
+diff --git a/src/components/dock/composables/useDockShellProps.ts b/src/components/dock/composables/useDockShellProps.ts
+index b8d1b99..0749235 100644
+--- a/src/components/dock/composables/useDockShellProps.ts
++++ b/src/components/dock/composables/useDockShellProps.ts
+@@ -35,6 +35,9 @@ export type DockCollapse = false | "closed" | "open";
+ /** What opens a collapsible dock: a hover dwell (default) or a press. */
+ export type DockExpandOn = "hover" | "press";
+ 
++/** How the expanded run lays its seats out: a snap scroller (default) or a plain row. */
++export type DockRun = "scroll" | "plain";
++
+ /** The edge the size morph grows from, on the dock's own axis (logical, RTL-aware). */
+ export type DockAnchor = "center" | "start" | "end";
+ 
+@@ -100,6 +103,17 @@ export interface DockProps {
+      *                         (one per figure), where a pointer sweep must open none.
+      */
+     expandOn?: DockExpandOn;
++    /**
++     * How the expanded run lays its seats out.
++     *   `"scroll"` (default) — the snap scroller: the run scrolls on its axis, and a seat
++     *                          past the size cap is reached by scrolling.
++     *   `"plain"`            — a plain row: the run clips on both axes and scrolls nothing,
++     *                          so no layer of the dock is a scroll container in any
++     *                          posture, and a swipe that starts on it moves the page. For
++     *                          a dock that changes form instead of scrolling. Seats wider
++     *                          than the dock are cut at its edge.
++     */
++    run?: DockRun;
+     /**
+      * A `data-anchor` hook for your own CSS: `"start"`, `"end"`, or `"center"`
+      * (default). A value other than `"center"` is written to the root as
+diff --git a/src/components/dock/index.ts b/src/components/dock/index.ts
+index 29a9504..b91d6e9 100644
+--- a/src/components/dock/index.ts
++++ b/src/components/dock/index.ts
+@@ -6,6 +6,7 @@ export type {
+     DockAnchor,
+     DockCollapse,
+     DockExpandOn,
++    DockRun,
+     DockProps,
+ } from "./composables/useDockShellProps";
+ export { default as DockLayerGroup } from "./DockLayerGroup.vue";
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 7b0644a..16c7186 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -521,10 +521,23 @@
+        the range the run has, and a vertical one goes to whatever holds the dock. A long
+        run keeps its one axis. The rule follows the vertical run's, which it overrides
+        on a vertical run whose seats fit. */
+-    .glass-dock[data-run-fits] :where(.dock-layers) > .dock-run {
++    .glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
+         touch-action: pan-x pan-y;
+     }
+ 
++    /* THE PLAIN RUN (`run="plain"`). A dock that changes form instead of scrolling lays
++       its run out as a plain row: `overflow: clip` on both axes, which makes no scroll
++       box, so no layer of the dock is a scroll container in any posture and the engine
++       has no scroller to flash a bar on. The clip edge is the run's padding box, the same
++       edge a scroll port clips at, so the ring reserve still holds an end seat's ring.
++       Snap and the scroll timeline have nothing to act on; the cap's animations are off
++       (THE CAP RUNS ONLY ON A RUN THAT HIDES SOMETHING, below), so the plate rests at its
++       corner, and both pans pass to the page (above). Seats wider than the dock are cut
++       at its edge. It follows the vertical run's rule, which it overrides. */
++    .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run {
++        overflow: clip;
++    }
++
+     /* ══ W4 · THE OPEN SEAT ══════════════════════════════════════════════════════
+        [2026-08-24 · BK #47 W4 SEAT]
+ 
+@@ -937,7 +950,7 @@
+     }
+ 
+     @media (prefers-reduced-motion: reduce) {
+-        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
++        .glass-dock:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
+             animation: none;
+             border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+             border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+@@ -945,7 +958,7 @@
+             border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+         }
+ 
+-        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
++        .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
+             border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+             border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+             border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+@@ -963,8 +976,8 @@
+        and clips square. When the seats overflow again the animations re-apply and bind
+        to the timeline afresh. A collapsed dock's run is not the visible run, so it
+        hides nothing either, and its plate is the circle. */
+-    .glass-dock:is([data-run-fits], .collapsed) .dock-plate,
+-    .glass-dock:is([data-run-fits], .collapsed) :where(.dock-layers) > .dock-run {
++    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) .dock-plate,
++    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) :where(.dock-layers) > .dock-run {
+         animation: none;
+     }
+ 
+diff --git a/tests/components/custom/dock/GlassDock.run-plain.test.ts b/tests/components/custom/dock/GlassDock.run-plain.test.ts
+new file mode 100644
+index 0000000..ad83b39
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.run-plain.test.ts
+@@ -0,0 +1,63 @@
++// GlassDock's `run`: `"plain"` writes `data-run="plain"` on the root, which run.css reads
++// to lay the run out as a plain row (no scroll container, no cap). The default writes
++// nothing, so every existing dock keeps its snap scroller. The computed overflow, the
++// plate's corner and the page pan are read in a browser.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++
++const wrappers: Array<{ unmount: () => void }> = [];
++
++function mountDock(props: Record<string, unknown> = {}) {
++    const wrapper = mount(GlassDock, {
++        props,
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Options" }, () => "o"),
++                h(DockControl, { "aria-label": "Download" }, () => "d"),
++            ],
++        },
++        attachTo: document.body,
++    });
++    wrappers.push(wrapper);
++    return wrapper;
++}
++
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++});
++
++describe("GlassDock run", () => {
++    it("writes nothing by default, so the run stays a snap scroller", () => {
++        expect(mountDock().attributes("data-run")).toBeUndefined();
++        expect(mountDock({ run: "scroll" }).attributes("data-run")).toBeUndefined();
++    });
++
++    it('marks the root data-run="plain" in both postures', async () => {
++        const w = mountDock({ run: "plain", collapse: "open" });
++        expect(w.attributes("data-run")).toBe("plain");
++        await w.setProps({ collapse: "closed" });
++        await nextTick();
++        expect(w.attributes("data-run")).toBe("plain");
++        await w.setProps({ run: "scroll" });
++        expect(w.attributes("data-run")).toBeUndefined();
++    });
++
++    // The stylesheet is the mechanism; this pins the three places that read the hook.
++    it("is read by the run's clip, its pan and the cap's off switch", () => {
++        const css = readFileSync("src/components/dock/styles/run.css", "utf8");
++        expect(css).toMatch(
++            /\.glass-dock\[data-run="plain"\] :where\(\.dock-layers\) > \.dock-run \{\s*overflow: clip;/,
++        );
++        expect(css).toContain(
++            '.glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {\n        touch-action: pan-x pan-y;',
++        );
++        expect(css).toContain(
++            '.glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) .dock-plate,',
++        );
++    });
++});
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 2a21a54..99728af 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -181,6 +181,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
+         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
+             [
+                 "fitContent",
++                // A figure dock whose run never scrolls.
++                "run",
+                 "backdropMode",
+                 "shape",
+                 "orientation",

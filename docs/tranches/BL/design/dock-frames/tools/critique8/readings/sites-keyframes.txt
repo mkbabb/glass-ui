@@ -1,0 +1,144 @@
+aliases: 
+demo/app/App.vue:532: [present] `ease`: glass's list-item grammar reads `--vt-duration` / `--vt-ease`, and
+demo/app/App.vue:538: [dock] --vt-ease: var(--route-lateral-spring);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:419: [present] (`--spring-present`), not 300 ms on the standard bezier. */
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:421: [present] transition: grid-template-rows var(--drill-clock) var(--spring-present);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:490: [present] padding-block var(--drill-clock) var(--spring-present);
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:495: [present] padding-block var(--drill-clock) var(--spring-present);
+demo/components/instrument/transport/AnimationControlsGroup.css:233: [dock own] translate var(--spring-dock-duration) var(--spring-dock),
+demo/components/instrument/transport/AnimationControlsGroup.css:234: [dock own] scale var(--spring-dock-duration) var(--spring-dock);
+demo/components/instrument/transport/AnimationControlsGroup.css:252: [dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+demo/scenes/cube/CubeTarget.css:57: [present] `--vt-ease`, set on the root for the transition: App.vue). Named only while
+demo/scenes/sequence/SequenceTarget.css:192: [panel] animation: seq-lane-drop var(--duration-fast, 200ms) var(--spring-panel) backwards;
+demo/styles/dock-swap.css:53: [present] on the route's clock and spring (`--vt-duration`, `--vt-ease`), so the
+demo/styles/dock-swap.css:65: [present] (`--vt-duration`, `--vt-ease`, App.vue), through glass's list-item group. */
+demo/styles/dock-swap.css:204: [present] animation: kf-dock-glide-group var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:226: [present] animation: kf-dock-glide-pair var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:239: [present] animation: kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:246: [present] kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/dock-swap.css:253: [present] kf-dock-glide-image var(--vt-duration) var(--vt-ease) both;
+demo/styles/page-swap.css:61: [present] animation-timing-function: var(--vt-ease);
+docs/tranches/B/asks/glass-ui-dock-forward.md:541: [present] a spring. The fix: point `--vt-ease` for `.gl-dock-layer` at the keyframes-
+docs/tranches/C/FINAL.md:136: [dock] convergent headline — the VT-parity spring `--dock-resize-spring:
+docs/tranches/C/audit/animation/SUMMARY.md:107: [present] exact browsers the constellation targets. The fix: point `--vt-ease` for
+docs/tranches/C/audit/animation/affordance-hierarchy.md:218: [present] `--vt-ease` = `cubic-bezier(...,1.275)`, +27.5% overshoot, no settle).
+docs/tranches/C/audit/animation/affordance-hierarchy.md:416: [present] - VT-path divergence (the dock's most-seen morph is non-spring): `--vt-ease` =
+docs/tranches/C/audit/animation/dock-harden.md:204: [present] `--vt-ease` = `--ease-apple-spring` = **`cubic-bezier(0.175, 0.885, 0.32,
+docs/tranches/C/audit/animation/dock-harden.md:214: [dock] books **W6-dock-c `proof:dock-motion-parity`** — mint `--dock-resize-spring:
+docs/tranches/C/audit/animation/dock-harden.md:224: [present] > the constellation targets. The fix is to point `--vt-ease` (for `.gl-dock-
+docs/tranches/C/audit/animation/dock-harden.md:456: [present] point `--vt-ease`/`.gl-dock-layer` at the keyframes-derived spring via
+docs/tranches/C/audit/animation/dock-harden.md:457: [dock] `--dock-resize-spring`). The 123-LOC fork deletion is the secondary benefit.
+docs/tranches/C/audit/animation/ios-dock-animation.md:215: [present] animation-timing-function: var(--vt-ease, var(--ease-apple-spring)); }
+docs/tranches/C/audit/animation/ios-dock-animation.md:217: [present] with `--vt-ease = var(--ease-apple-spring) = cubic-bezier(0.175, 0.885, 0.32,
+docs/tranches/C/audit/animation/ios-dock-animation.md:225: [present] `--dock-motion-resize` spring maps here to `--vt-ease`" — but it does not: one
+docs/tranches/C/audit/animation/ios-dock-animation.md:335: [present] Resolve Finding II.2: point `--vt-ease` (for the dock group) at the **keyframes
+docs/tranches/C/audit/dock/glass-ui.md:428: [dock] `--dock-resize-spring: var(--spring-snappy)` so the native VT path and the
+docs/tranches/D/audit/prompt-recap.md:75: [dock] | D-C1 | The dock+animation convergence (keyframes' arm) | ADDRESSED | C is one arm; the VT-parity spring (`--dock-resize-spring: var(--spring-snappy)`) shipped in glass-ui (PR #1, its own CI). The sl
+docs/tranches/H/FINAL.md:72: [dock] | **D5 dock LAG** (+ **D9 @mbabb popover**) | D5: M3 — column-migration to HANDOFF with NO paired gate; D9: dropped from the chronic table | **D5 — `proof:dock-morph-settled` GREEN** (the `--spring-do
+docs/tranches/H/H.md:208: [dock] | **D5** (dock LAG, cross-repo) · `a-historical-dock` · `a-perf-dock-lag` · `a-glassmorphism-perf` G4 · `a-glass-ui-consumption` D5 | **H.W8** (kf consume-leg + born-RED gate, BLK-5) | the dock lag | 
+docs/tranches/H/H.md:672: [dock] - **§The state, verified (file:line / live anchors):** the A→G gate lattice locks SOURCE-SHAPE + NOT-BLANK; it has NO appearance axis, NO interaction axis, and a drifted SCENES manifest (`demo-driver.
+docs/tranches/H/H.md:674: [dock] - **§Scope:** **S1 (I-1)** — re-source the `SCENES` manifest from `scenes.ts` (WHAT: the manifest sync; WHY: 3 of 9 scenes are never gate-visited — adding a scene without a manifest entry must red). *
+docs/tranches/H/H.md:675: [dock] - **§Hard gate — `proof:manifest-sourced` + `proof:visual-lock` + the chronic meta-gate (BORN-RED TODAY):** adding a scene to `scenes.ts` without a manifest entry reds (RED: 3 scenes drifted today); r
+docs/tranches/H/H.md:677: [dock] - **§Design decisions RESOLVED:** the dock lag is now a kf CONSUME-LEG (glass-ui owns `--spring-dock`; the retune `53c1b07` IS published in 3.5.0+, so kf bumps `^3.4.0 → ^3.5.1` to consume it; NO kf f
+docs/tranches/H/H.md:806: [dock] | **Dock LAG** (D5-b) — the pre-AW.W2 `--spring-dock` | glass-ui (AW tranche — `53c1b07` PUBLISHED) | installed (pinned `^3.4.0`) `--spring-dock: 0.10932…` (ramp peak +16.3%); the retune `53c1b07` IS 
+docs/tranches/H/PROGRESS.md:217: [dock] HANDOFF): the pre-AW.W2 `--spring-dock`, the MEASURE-FIRST blur posture (free at dpr=1),
+docs/tranches/H/PROGRESS.md:284: [dock] `--spring-dock: …0.10932…` = the OLD (0.5, 0.5) register, **sampled ramp peak +16.3%**
+docs/tranches/H/PROGRESS.md:336: [dock] regression. The kf-side pairing `proof:dock-morph-settled` (token-peak form, `--spring-dock`
+docs/tranches/H/PROGRESS.md:378: [dock] | **dock LAG (D5)** + **@mbabb popover (D9)** | D5: M3 — column-migration to HANDOFF with NO paired kf gate; D9: dropped from the chronic table entirely (CP-MED-5) | **D5 — CLOSED via a passing SYSTEM
+docs/tranches/H/audit/a-design-language.md:129: [press] The lag (D5) and the non-springy slow drawer (D13) are owned by other lanes (dock = glass-ui-HANDOFF; drawer = the mobile lane dogfooding `SpringProgress`). **Design-language angle:** the dock press u
+docs/tranches/H/audit/a-design-language.md:154: [press] | A9 | Dock/drawer motion: specular per-frame repaint + backdrop cost; `--spring-snappy` over-calmed for drawer | live `--dock-press-spring`; style.css:147 | **glass-ui-HANDOFF** + **MEASURE-FIRST** |
+docs/tranches/H/audit/a-historical-dock.md:35: [dock] retune** — so the installed dock still runs the OLD bouncy `--spring-dock` (the lag/bounce
+docs/tranches/H/audit/a-historical-dock.md:117: [dock] - The morph spring is mirrored to a build-time CSS token `--spring-dock` (a `linear()` ramp,
+docs/tranches/H/audit/a-historical-dock.md:144: [dock] --spring-dock:  linear(0, 0.10932 2.041%, 0.35412 4.082% …) ← the OLD bouncy register
+docs/tranches/H/audit/a-historical-dock.md:145: [dock] --dock-resize-spring: (same)                                ← unretuned
+docs/tranches/H/audit/a-historical-dock.md:153: [dock] - The **`--spring-dock` token is still `0.10932…`** = the OLD **(0.5, 0.5) ~+18.5% overshoot
+docs/tranches/H/audit/a-historical-dock.md:236: [dock] installed 3.4.0 predates the AW.W2 `--spring-dock` retune (measured `0.10932…` = the
+docs/tranches/H/audit/a-historical-dock.md:279: [dock] | H-dock-2 | dock motion bouncy/laggy — installed `--spring-dock` is the pre-AW.W2 +18.5% register | live `--spring-dock: …0.10932…`; glass-ui `53c1b07` unpublished | **glass-ui-HANDOFF** — release `5
+docs/tranches/H/audit/a-perf-dock-lag.md:79: [dock] - `--dock-motion-resize` = `0.3s` × `--spring-dock` (overshoot `linear()`, peaks
+docs/tranches/H/audit/harden/hd-chronic-recap.md:239: [dock] `--spring-dock` live = `linear(0, 0.10932 …)` peak **1.16292 (+16.3% overshoot)** — the
+docs/tranches/H/audit/harden/hd-feasibility.md:82: [dock] | **W8** | the dock-lag HANDOFF (glass-ui `53c1b07` unpublished) + `proof:dock-morph-settled` born-RED | glass-ui (cross-repo) | **EXISTS (HANDOFF)** | installed glass-ui 3.4.0 ships the pre-AW.W2 `--
+docs/tranches/H/audit/harden/hd-final-verify.md:23: [dock] | **BLK-5** (stale "unpublished `53c1b07`") | **RESOLVED** | `H.md:463,543`, `PROGRESS.md:217-218,261-262,297`, `handoff:116,119,122` — reclassified to a kf SHIP-in-H consume-leg BUMP `^3.4.0 → ^3.5.1
+docs/tranches/H/audit/harden/hd-fix-handoff-synthesis.md:11: [dock] Installed `--spring-dock` ramp peak = `1.16292` (**+16.3%**, not +18.5%; +18.5% is the
+docs/tranches/H/audit/harden/hd-gate-redteam.md:14: [dock] `--spring-dock`, Card `surface` prop, DockDropdownTrigger/useDockState/dockContext).
+docs/tranches/H/audit/harden/hd-gate-redteam.md:94: [dock] confirmed `--spring-dock: linear(0, 0.10932 2.041%…)` = the +18.5% pre-AW.W2 register).
+docs/tranches/H/audit/harden/hd-gate-redteam.md:315: [dock] `--spring-dock` = `linear(0, 0.10932…)` (live, the +18.5% pre-AW.W2 register, exactly the
+docs/tranches/H/audit/harden/hd-gate-redteam.md:322: [dock] mobile 390×844 crushes the cube to 14×446px (D10 confirmed); `--spring-dock` is the bouncy
+docs/tranches/H/audit/harden/hd-gate-redteam.md:345: [dock] `--spring-dock: linear(0, 0.10932…)`; cube 14×446px @ 390×844; 7 specular tracks + 1
+docs/tranches/H/audit/harden/hd-gate-redteam.md:348: [dock] `--spring-dock`/`cartoon-surface`/`keepOpen` PRESENT; `H/FINAL.md` ABSENT.
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:42: [dock] - `53c1b07` "feat(dock): retune --spring-dock to the iOS-control settled band (AW.W2 part 1)"
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:57: [dock] "^3.4.0"`; installed `tokens.css` `--spring-dock: linear(0, 0.10932 …` (OLD register, grep count
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:58: [dock] 1 for `0.10932`, 0 for `0.10282`). LIVE at `:5173`: `getComputedStyle(:root)['--spring-dock']`
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:75: [dock] `--spring-dock` is still the +18.5% register (live-verified `:5173`).** The fix is published; the
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:177: [dock] `dock.css` — `--dock-motion-resize: var(--duration-normal) var(--dock-resize-spring)` (:26),
+docs/tranches/H/audit/harden/hd-handoff-soundness.md:178: [dock] `--dock-resize-spring` resolves to `var(--spring-dock)`, and `.dock-layers { transition: width
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:4: [dock] `--spring-dock` value, settle), confirm the lag is REAL + characterize it (the pre-AW.W2
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:20: [dock] `--spring-dock` (live peak **1.16292 @ 14.286%**, the (0.5,0.5) ~+16–18% register). The
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:52: [dock] --spring-dock peak = 1.16292 @ 14.286%        ← the pre-retune (+16.3% measured) register
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:53: [dock] --dock-resize-spring === --spring-dock         ← token cascade intact (true)
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:100: [dock] - `git show v3.5.0:src/styles/tokens.css` → `--spring-dock: linear(0, 0.10282 …, 1.02452
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:108: [dock] `dist/styles/tokens.css` carries `--spring-dock: linear(0, 0.10282 …, 1.02452 14.286%,
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:149: [dock] `--spring-dock` peak 1.04501 / +4.5%); **kf consume-leg = bump `^3.4.0 → ^3.5.1`,
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:192: [dock] actual fix: assert the resolved `--spring-dock` peak ≤ +6% (parse the live `linear()` ramp,
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:244: [dock] "the live `--spring-dock` ramp peaks at +16.3% (analytic spring overshoot ~+18.5%)" so the
+docs/tranches/H/audit/harden/hd-live-dock-perf.md:271: [dock] The D5-lag diagnosis is live-correct (installed `--spring-dock` peak +16.3% confirmed at
+docs/tranches/H/audit/harden/hd-live-icons-popover.md:241: [dock] as the glass-ui handoff (the `--spring-dock` `0.10932…` retune in unpublished
+docs/tranches/H/audit/harden/hd-live-icons-popover.md:248: [dock] - D5 (dock lag) genuinely IS glass-ui-owned: `--spring-dock` is a glass-ui token
+docs/tranches/H/audit/harden/hd-live-icons-popover.md:321: [dock] - **D5 (dock lag):** genuinely glass-ui-owned (`--spring-dock` token retune) — the HANDOFF
+docs/tranches/H/audit/harden/hd-live-icons-popover.md:343: [dock] - `dist/styles/tokens.css:163` — `--spring-dock: linear(0, 0.10932 …)` (D5 owner, glass-ui).
+docs/tranches/H/audit/harden/hd-precepts.md:36: [dock] | `--spring-dock` is the bouncy pre-AW.W2 register (W5/W8 dock-HANDOFF) | `glass-ui/dist/styles/tokens.css` | **CONFIRMED** — peaks at **1.16292** (16.3% overshoot @14.286%), first stop `0.10932`; the
+docs/tranches/H/audit/harden/hd-w8.md:70: [dock] - **Evidence:** the wave says the budget is MEASURE-FIRST (`a-deferred-chronic §6 CH-4` "≤1 frame" is explicitly "MEASURE-FIRST — the gate must measure, not assert"). But the dock D5 lag is a LIVE def
+docs/tranches/H/audit/harden/impl-w8-bump.md:10: [dock] | | declared range | resolved (installed) | `--spring-dock` peak | overshoot |
+docs/tranches/H/audit/harden/impl-w8-bump.md:79: [dock] `--spring-dock: linear(…)`, parses the leading numeric of every `value percent` stop,
+docs/tranches/H/audit/harden/impl-w8-manifest-meta.md:124: [dock] `--spring-dock` token is installed — the kf-side WATCH; the meta-gate only asserts it
+docs/tranches/H/audit/harden/impl-w8-repin.md:30: [dock] | version | `--spring-dock` peak | dock-morph-settled | the 3.7.0 regression (no-orphan-specular hover ::before) |
+docs/tranches/H/audit/harden/impl-w8-repin.md:36: [dock] The dock retune (`53c1b07`, `--spring-dock` peak +16.3% → +4.5%) IS in 3.5.1 —
+docs/tranches/H/audit/harden/impl-w8-repin.md:60: [dock] | `proof:dock-morph-settled` | **PASS** | `--spring-dock` peak 1.04501 → +4.5% ≤ +6% · the dock retune IS in 3.5.1 (D5 closes) |
+docs/tranches/H/audit/harden/impl-w8-verify.md:20: [dock] (`--spring-dock` peak +4.5% ≤ +6%) WITHOUT the 3.6/3.7 Card-surface specular
+docs/tranches/H/audit/harden/impl-w8-verify.md:21: [dock] regression. `proof:dock-morph-settled` confirms `--spring-dock` peak = 1.04501 →
+docs/tranches/H/audit/harden/impl-w8-verify.md:86: [dock] | `proof:dock-morph-settled` | **PASS** | `--spring-dock` peak +4.5% ≤ +6% @ 3.5.1 (D5) |
+docs/tranches/H/audit/harden/impl-w8r-disposition.md:15: [dock] GREEN — installed `--spring-dock` peak **+4.5% ≤ +6%** (down from the 3.4.0 +16.3% born-RED
+docs/tranches/H/audit/harden/impl-w8r-verify.md:47: [dock] - `proof:dock-morph-settled` — PASS — **--spring-dock peak = 1.04501 → +4.5% ≤ +6% @ glass-ui 3.5.1**
+docs/tranches/H/audit/prompt-recap.md:68: [dock] | **D5** | DOCK animations broken/slow/LAGGY | **W8 (consume) + W2/W3** | the dock-spring retune (`53c1b07`) CONSUMED at glass-ui `~3.5.1` (installed 3.5.1); `--spring-dock` ramp peak +16.3% → +4.5%. 
+docs/tranches/H/glass-ui-AX-handoff.md:16: [dock] The pre-AW.W2 bouncy `--spring-dock` (the dock LAG chronic, ramp peak +16.3%) was retuned in
+docs/tranches/H/glass-ui-AX-handoff.md:19: [dock] `^3.4.0 → ^3.5.1` in H.W8, gated born-RED by `proof:dock-morph-settled` (the `--spring-dock`
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:116: [dock] ### GH-1 (= §4 row 1 / D5-b / CH-4 / H-dock-2) — the dock LAG: the pre-AW.W2 `--spring-dock` (the CHRONIC; now a **kf SHIP-in-H consume-leg BUMP** PAIRED with born-RED `proof:dock-morph-settled`)
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:141: [dock] token `--spring-dock` so the JS-driven and CSS curves cannot drift
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:151: [dock] `--spring-dock: linear(0, 0.10932 2.041%, 0.35412 4.082%, … 1.16292 14.286%, …)` = the
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:155: [dock] `tokens.css:1297` (*"`--spring-dock` ((0.5, 0.5), ~+18.5%) sits in the springy 15-30%
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:156: [dock] band — the user-felt iOS bounce"*) and `--dock-resize-spring: var(--spring-dock)`
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:175: [dock] TOKEN-PEAK form** — parse the installed `--spring-dock` `linear()` stops and assert ramp
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:189: [dock] `--spring-dock` ramp peak drops to ~+4.6% → `proof:dock-morph-settled` (token-peak form)
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:200: [dock] `--spring-dock` token, not a live morph) — which is precisely why it is the gate that
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:355: [dock] interruptible-spring contract), and pairs the JS `DOCK_SPRING` to the `--spring-dock` token
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:702: [dock] (`node_modules/@mkbabb/glass-ui/dist/styles/tokens.css:163` `--spring-dock: linear(0,
+docs/tranches/H/valuejs-parsethat-glassui-handoff.md:704: [dock] ~+18.5%, confirmed by the AU.W8 note `:1297` and `--dock-resize-spring: var(--spring-dock)`
+docs/tranches/H/waves/H.W8.md:33: [dock] - **S3 — I-3 (meta-gate): the chronic-closure discipline as a ledger gate (BLK-2 + BLK-3 RESOLVED).** Encode the binding rule: a chronic ledger row may exit ONLY with (a) a passing SYSTEM-property gat
+docs/tranches/H/waves/H.W8.md:48: [dock] - **`proof:dock-morph-settled` (S3, I-3 the HANDOFF born-RED gate · BLK-3 name + BLK-5 published + WV-W8-MED-5 token-peak) — BORN-RED today.** The dock-spring SETTLE half ONLY (D5 LAG) — D9 (the @mbab
+docs/tranches/H/waves/H.W8.md:56: [dock] **The §Mandate bar — MUST bite.** `proof:manifest-sourced` and `proof:dock-morph-settled` (BLK-3, NOT `proof:dock-live`) are BORN-RED on the live tree TODAY (the 3 unmanifested scenes; the +16.3% `--s
+docs/tranches/H/waves/H.W8.md:73: [dock] - **The dock HANDOFF gate is BORN-RED, kf-side, never a kf FORK — RESOLVED (inv-16 + M3 repair · BLK-3/BLK-5).** `proof:dock-morph-settled` (BLK-3: the D5 settle half ONLY; D9 popover → H.W1's `proof:
+docs/tranches/H/waves/H.W8.md:84: [dock] carrying the dock retune (`53c1b07`, `--spring-dock` peak +16.3% → +4.5%) while EXCLUDING the
+docs/tranches/I/PROGRESS.md:171: [dock] | **CH-4 dock (D5 lag + D9 popover)** | M3 — D5 column-migration to the source-shape `proof:dock-morph-settled` (a `--spring-dock` token-peak, NOT the felt frame budget) | **SYSTEM gate** — `proof:per
+docs/tranches/I/audit/investigate/b8-dock-glassui-perf.md:14: [dock] dock-originated `pageerror`s**, and the `--spring-dock` token is correctly tuned
+docs/tranches/I/audit/investigate/b8-dock-glassui-perf.md:137: [dock] `--spring-dock: linear(0, … peak 1.04501 @18.367% …)` → +4.5% overshoot.
+docs/tranches/I/audit/investigate/b8-dock-glassui-perf.md:138: [dock] `--dock-resize-spring: var(--spring-dock)` (`:1303`).
+docs/tranches/I/audit/investigate/b8-dock-glassui-perf.md:215: [dock] 5. **glass-ui version (B7-adjacent).** Pinned `~3.5.1`; the `--spring-dock` token
+docs/tranches/I/audit/investigate/probes/b8-dock-glassui-perf.mjs:15: [dock] *   - the dock's --spring-dock token + the effective transition timing
+docs/tranches/I/audit/investigate/probes/b8-dock-glassui-perf.mjs:163: [dock] springDock: root.getPropertyValue("--spring-dock").trim().slice(0, 80) + "…",
+docs/tranches/I/audit/investigate/probes/b8-dock-glassui-perf.mjs:164: [dock] dockResizeSpring: root.getPropertyValue("--dock-resize-spring").trim(),
+docs/tranches/I/audit/recap-deferred.md:239: [dock] | **GH-1 / D5 dock-spring** | the dock LAG / `--spring-dock` retune | RESOLVED — `53c1b07` retune published in 3.5.0+; kf consumed via the `~3.5.1` bump | **done (consume-leg landed).** `proof:dock-mo
+docs/tranches/I/audit/rootcause-rc-drag-perf.md:128: [dock] var(--duration-normal) var(--dock-resize-spring)` (`:26`), where
+docs/tranches/I/audit/rootcause-rc-drag-perf.md:129: [dock] `--dock-resize-spring` is the `--spring-dock` `linear()` easing token.
+docs/tranches/I/audit/rootcause-rc-drag-perf.md:185: [dock] are all GREEN** (b8 §H2) — they assert a token-peak shape (the `--spring-dock`
+docs/tranches/I/audit/rootcause-rc-gate-blindspot.md:170: [dock] `--spring-dock: linear(...)` token from glass-ui's `tokens.css` and asserts the ramp's **peak
+docs/tranches/I/audit/rootcause-rc-gate-blindspot.md:322: [dock] | **B8** dock broken/slow | dock layers oscillate `visibility:hidden`↔visible; trigger not hit-testable mid-transition; INP (`b8 §`, `b14 §6`) | `proof:dock-morph-settled` | SOURCE-SHAPE (parses the `
+docs/tranches/I/waves/I.W4.md:238: [dock] the measured 12.** **Supersedes** the token-peak `proof:dock-morph-settled` (a `--spring-dock`
+docs/tranches/I/waves/I.W7.md:82: [dock] - **`proof:dock-morph-settled`** (`:1-30`): parses the `--spring-dock: linear(...)` token, asserts
+docs/tranches/J/audit/frontier/view-transitions.md:26: [present] group recipe, `--vt-duration`/`--vt-ease` tokens (default `var(--spring-bouncy)`), the
+docs/tranches/J/audit/frontier/view-transitions.md:202: [present] `documentElement.animate(..., { pseudoElement })` call (or a `--vt-ease` custom property the
+docs/tranches/J/audit/frontier/view-transitions.md:203: [present] glass-ui group recipe already reads — `view-transition.css` `--vt-ease` default
+docs/tranches/J/audit/frontier/view-transitions.md:208: [present] **Effort: S** (recipe + example + one HANDOFF asking glass-ui to accept a `--vt-ease` spring
+docs/tranches/J/audit/frontier/view-transitions.md:209: [present] string — which `view-transition.css` ALREADY reads via `--vt-ease`). **Measure-first gate:** none
+docs/tranches/J/audit/frontier/view-transitions.md:214: [present] one-line `--vt-ease` change). If the overshoot reads as "wobbly/cheap" rather than "settled",
+docs/tranches/J/audit/recap-GH.md:107: [dock] | `proof:dock-morph-settled` | design-token-number proxy; parsed `--spring-dock` linear() stops but never measured felt interaction | **RETIRED** — absent from `package.json` |
+docs/tranches/N/audit/research-glass-vt-modernweb.md:43: [present] App.vue scene host is `<div ref=sceneHostEl class='scene-host' tabindex='-1' :style='sceneSwapStyle'>` carrying `view-transition-name: scene-subject` (App.vue:461) wrapping a keyed `<Suspense>` over t
+docs/tranches/N/audit/research-glass-vt-modernweb.md:115: [dock] Springs (CSS linear() stops, ready): `--spring-bouncy`(0.69s, the VT default + spin-to-front settle), `--spring-snappy`(0.34s, crisp press/arrow), `--spring-smooth`(0.36s, hover scale), `--spring-dock

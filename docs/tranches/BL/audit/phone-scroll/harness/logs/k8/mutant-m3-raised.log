@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/k8-bite
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (23 tests | 1 failed) 483ms
+     × keeps the dim when the host raises its lowest rung on the way in 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > keeps the dim when the host raises its lowest rung on the way in
+AssertionError: expected 0.27466666666666667 to be close to 0.3531428571428572, received difference is 0.07847619047619053, but expected 5e-10
+ ❯ tests/components/sheet/sheet-motion.test.ts:273:23
+    271|         await nextTick();
+    272|         await nextTick();
+    273|         expect(dim()).toBeCloseTo(before, 9);
+       |                       ^
+    274|         await at(0.35);
+    275|         expect(dim()).toBeCloseTo(LAW(0.35), 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  20:00:35
+   Duration  2.27s (transform 708ms, setup 77ms, import 1.13s, tests 483ms, environment 396ms)
+

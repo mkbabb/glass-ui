@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/c8-cure
+
+stdout | tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (bottom)
+[c8] bottom: dim at rest 0.225 (law 0.412), past-edge true
+
+stdout | tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (right)
+[c8] right: dim at rest 0.225 (law 0.412), past-edge true
+
+ ❯ tests/c8/c8-leave-lower.test.ts (2 tests | 2 failed) 3244ms
+     × rests at the law at its new lowest rung (bottom) 1708ms
+     × rests at the law at its new lowest rung (right) 1534ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (bottom)
+ FAIL  tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (right)
+AssertionError: expected 0.22472727272727272 to be close to 0.41200000000000003, received difference is 0.1872727272727273, but expected 0.0005
+ ❯ tests/c8/c8-leave-lower.test.ts:93:27
+     91|             await at(0.3);
+     92|             console.log(`[c8] ${side}: dim at rest ${dim().toFixed(3)}…
+     93|             expect(dim()).toBeCloseTo(LAW(0.3), 3);
+       |                           ^
+     94|             expect(past()).toBe(false);
+     95|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  22:25:26
+   Duration  5.97s (transform 1.52s, setup 140ms, import 2.04s, tests 3.24s, environment 339ms)
+

@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/q7-mut
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (20 tests | 3 failed) 174ms
+     × fades in from 0 and slides past the edge on the way in, until the lowest rung 48ms
+     × fades out from what it shows when a close starts below the lowest rung 17ms
+     × fades out from the lowest rung on a close from rest 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades in from 0 and slides past the edge on the way in, until the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:171:24
+    169|         open.value = true;
+    170|         await at(0);
+    171|         expect(past()).toBe(true);
+       |                        ^
+    172|         expect(dim()).toBe(0);
+    173|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from what it shows when a close starts below the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:201:24
+    199|         open.value = false;
+    200|         await at(0.2);
+    201|         expect(past()).toBe(true);
+       |                        ^
+    202|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+    203|         await at(0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from the lowest rung on a close from rest
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-motion.test.ts:216:24
+    214|         open.value = false;
+    215|         await at(0.6);
+    216|         expect(past()).toBe(true);
+       |                        ^
+    217|         expect(dim()).toBeCloseTo(LAW(0.6), 6);
+    218|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  19:05:11
+   Duration  1.41s (transform 461ms, setup 65ms, import 831ms, tests 174ms, environment 187ms)
+

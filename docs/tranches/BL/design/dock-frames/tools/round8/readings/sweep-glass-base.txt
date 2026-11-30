@@ -1,0 +1,298 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press, --vt-ease=present
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --lq-enter-duration=present, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --turn-dur=world, --viz-stagger=panel derived
+src/composables/motion/reveal/useStagger.ts:31: [clock panel derived] * `.viz-*` entrance register's `--viz-stagger`, so a JS-driven cascade and a
+src/composables/motion/spring/useLiquidPress.ts:14: [curve press] //     legs, on the SAME `--spring-press` clock — the row that owns the touch answer.
+src/composables/motion/spring/springPresets.ts:52: [curve press] * consumers that read `var(--spring-press)` etc. directly, so a rename is a
+src/styles/view-transition.css:40: [clock present] (`--spring-present-duration`) so the default view transition plays at its
+src/styles/view-transition.css:42: [clock present] animation-duration: var(--vt-duration, var(--spring-present-duration));
+src/styles/view-transition.css:43: [curve present] animation-timing-function: var(--vt-ease, var(--spring-present));
+src/styles/view-transition.css:98: [clock present] animation-duration: var(--route-route-clock);
+src/styles/view-transition.css:105: [clock world] animation-duration: var(--route-world-clock);
+src/styles/view-transition.css:119: [clock world] animation-duration: var(--route-world-clock), var(--route-world-clock);
+src/styles/view-transition.css:120: [curve world] animation-timing-function: linear, var(--route-world-spring);
+src/styles/view-transition.css:170: [clock panel] animation-duration: var(--route-zoom-clock);
+src/styles/view-transition.css:171: [curve panel] animation-timing-function: var(--route-zoom-spring);
+src/styles/view-transition.css:174: [clock dock] animation-duration: var(--route-lateral-clock);
+src/styles/view-transition.css:175: [curve dock] animation-timing-function: var(--route-lateral-spring);
+src/styles/view-transition.css:206: [clock dock] animation-duration: var(--route-lateral-clock);
+src/styles/view-transition.css:207: [curve dock] animation-timing-function: var(--route-lateral-spring);
+src/styles/view-transition.css:270: [clock world] animation-duration: var(--route-world-clock);
+src/styles/view-transition.css:276: [clock world] animation-duration: var(--route-world-clock);
+src/styles/scroll-choreography.css:44: [curve world] * The `--ease-scroll-spring` is the compositor spring-scrub the cascade rides
+src/styles/scroll-choreography.css:49: [curve world] /* The spring-shaped compositor cascade ease — `--spring-world`, the row that
+src/styles/scroll-choreography.css:54: [curve world] --ease-scroll-spring: var(--spring-world);
+src/styles/scroll-choreography.css:107: [curve world] `--ease-scroll-spring` (a `springLinearStops` `linear()` twin of
+src/styles/scroll-choreography.css:108: [curve world] `--spring-world`) — each card's scroll-scrubbed entrance reads with
+src/styles/scroll-choreography.css:113: [curve world] animation: gl-cascade-build auto var(--ease-scroll-spring, linear) both;
+src/styles/animations.css:305: [clock panel] grammar, no fourth recipe). It gains the register CLOCK (`--enter-overlay-clock`)
+src/styles/animations.css:306: [curve panel] + spring (`--enter-overlay-spring`) — the fired-deploy row, read by name;
+src/styles/animations.css:312: [clock panel] transition-duration: var(--enter-overlay-clock),
+src/styles/animations.css:313: [clock panel] var(--enter-overlay-clock), var(--enter-overlay-clock),
+src/styles/animations.css:314: [clock panel] var(--enter-overlay-clock), var(--enter-overlay-clock);
+src/styles/animations.css:315: [curve panel] transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
+src/styles/transitions.css:50: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present);
+src/styles/transitions.css:70: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present);
+src/styles/transitions.css:84: [clock dock derived] ONE keyframe, ONE row: this class and `--animate-dock-in` (theme/literals.css)
+src/styles/transitions.css:88: [clock dock; curve dock own] animation: dock-in var(--spring-dock-duration) var(--spring-dock) both;
+src/styles/transitions.css:98: [clock panel] * `--enter-overlay-clock`). It blooms FROM its own centre (law 18: an overlay
+src/styles/glass/ladder.css:50: [curve press] idiom is the PAIR — `--spring-press` is a `linear()` EASING, so it needs
+src/styles/glass/ladder.css:51: [clock press; curve press own] `--spring-press-duration` beside it; a bare `var(--spring-press)` in the
+src/styles/glass/ladder.css:66: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/styles/glass/ladder.css:67: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press);
+src/styles/glass/ladder.css:92: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/styles/glass/ladder.css:93: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press);
+src/styles/glass/ladder.css:108: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/styles/glass/ladder.css:109: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press);
+src/styles/glass/ladder.css:136: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/styles/glass/ladder.css:137: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press);
+src/styles/glass/ladder.css:155: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/styles/glass/ladder.css:156: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press);
+src/styles/glass/control-bit.css:347: [curve press] `--transition-liquid-spatial` spring vocabulary on the press register's own
+src/styles/glass/control-bit.css:357: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial),
+src/styles/glass/liquid-enter.css:57: [clock present] --lq-enter-duration: var(--spring-present-duration);
+src/styles/glass/liquid-enter.css:66: [clock present; curve present own] animation: gl-liquid-enter var(--lq-enter-duration) var(--spring-present)
+src/styles/glass/liquid-enter.css:74: [clock present] calc(var(--lq-enter-duration) * 0.618)
+src/styles/glass/liquid-enter.css:120: [clock present] animation: gl-cel-slam var(--lq-enter-duration)
+src/styles/glass/liquid-enter.css:121: [curve present] var(--ease-cartoon-punch, var(--spring-present)) both;
+src/styles/glass/liquid-enter.css:175: [clock present] animation: gl-cast-lag var(--lq-enter-duration)
+src/styles/glass/liquid-enter.css:176: [curve present] var(--ease-cartoon-punch, var(--spring-present)) both;
+src/styles/glass/viz-enter.css:6: [curve present] .viz-mark    a point, dot or glyph lands in place           --spring-present
+src/styles/glass/viz-enter.css:7: [curve panel] .viz-bar     a bar or area grows from its baseline           --spring-panel
+src/styles/glass/viz-enter.css:8: [curve bloom] .viz-ripple  a radial field or map pulse opens from a point  --spring-bloom
+src/styles/glass/viz-enter.css:33: [clock panel derived; clock panel] --viz-stagger: min(var(--motion-stagger-default), var(--spring-panel-duration) / var(--viz-n, 1));
+src/styles/glass/viz-enter.css:40: [clock present; curve present own] animation: gl-viz-land var(--spring-present-duration) var(--spring-present) both;
+src/styles/glass/viz-enter.css:41: [clock panel derived] animation-delay: calc(var(--viz-stagger) * var(--i, 0));
+src/styles/glass/viz-enter.css:45: [clock panel; curve panel own] animation: gl-viz-grow-up var(--spring-panel-duration) var(--spring-panel) backwards;
+src/styles/glass/viz-enter.css:46: [clock panel derived] animation-delay: calc(var(--viz-stagger) * var(--i, 0));
+src/styles/glass/viz-enter.css:59: [clock bloom; curve bloom own] animation: gl-viz-ripple var(--spring-bloom-duration) var(--spring-bloom) backwards;
+src/styles/glass/viz-enter.css:60: [clock panel derived] animation-delay: calc(var(--viz-stagger) * var(--i, 0));
+src/styles/glass/mark.css:113: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press);
+src/styles/glass/reveal.css:52: [curve panel] --reveal-spring: var(--enter-overlay-spring);
+src/styles/glass/reveal.css:53: [clock panel] --reveal-clock: var(--enter-overlay-clock);
+src/styles/glass/reveal.css:89: [clock panel] transition-duration: var(--reveal-clock), var(--reveal-clock),
+src/styles/glass/reveal.css:90: [clock panel] var(--reveal-clock), var(--reveal-clock),
+src/styles/glass/reveal.css:91: [clock panel] var(--reveal-clock), var(--reveal-clock);
+src/styles/glass/reveal.css:92: [curve panel] transition-timing-function: var(--reveal-spring), var(--reveal-spring),
+src/styles/glass/reveal.css:106: [curve panel] --reveal-spring: var(--enter-overlay-spring);
+src/styles/glass/reveal.css:107: [clock panel] --reveal-clock: var(--enter-overlay-clock);
+src/styles/glass/reveal.css:118: [curve panel; curve present] --reveal-spring: var(--enter-menu-spring);
+src/styles/glass/reveal.css:119: [clock panel; clock present] --reveal-clock: var(--enter-menu-clock);
+src/styles/glass/reveal.css:131: [curve panel] --reveal-spring: var(--enter-tooltip-spring);
+src/styles/glass/reveal.css:132: [clock panel] --reveal-clock: var(--enter-tooltip-clock);
+src/styles/glass/reveal.css:299: [clock bloom] var(--reveal-exit-clock), var(--reveal-exit-clock), var(--spring-bloom-duration),
+src/styles/glass/reveal.css:300: [clock panel] var(--reveal-clock), var(--reveal-clock);
+src/styles/glass/reveal.css:302: [curve bloom] var(--reveal-exit-curve), var(--reveal-exit-curve), var(--spring-bloom), linear,
+src/styles/glass/value-marks.css:92: [clock dock; curve dock own] transition: opacity var(--spring-dock-duration) var(--spring-dock);
+src/styles/glass/grasp.css:118: [curve press] the spring registers by name (`--spring-press`, the touch answer).
+src/styles/glass/grasp.css:202: [clock dock] transition: opacity var(--spring-dock-duration) var(--ease-standard);
+src/styles/glass/grasp.css:206: [clock dock] transition: --glass-veil-rung var(--spring-dock-duration) var(--ease-standard);
+src/styles/utilities/btn.css:18: [curve press] doctrine — the `scale` transform leg rides `--spring-press`
+src/styles/utilities/btn.css:22: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/styles/utilities/btn.css:79: [clock present] settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
+src/styles/utilities/btn.css:87: [clock present] transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
+src/styles/utilities/base.css:211: [curve press] spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
+src/styles/utilities/base.css:214: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/styles/utilities/base.css:238: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/styles/utilities/base.css:279: [curve press] register `--spring-press`, reached through `--transition-liquid-spatial`
+src/styles/utilities/base.css:325: [curve press] `--transition-liquid-spatial` vocabulary token (it resolves to
+src/styles/utilities/base.css:326: [curve press] `--spring-press`) on that row's OWN clock — the clock fence: a spring
+src/styles/utilities/base.css:329: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/styles/theme/literals.css:21: [clock present derived; clock present; curve present own] --animate-fade-in: fade-in var(--spring-present-duration) var(--spring-present);
+src/styles/theme/literals.css:22: [clock present derived; clock present; curve present own] --animate-scale-in: scale-in var(--spring-present-duration) var(--spring-present);
+src/styles/theme/literals.css:23: [clock present derived; clock present; curve present own] --animate-slide-up: slide-up var(--spring-present-duration) var(--spring-present);
+src/styles/theme/literals.css:24: [clock dock derived; clock dock; curve dock own] --animate-dock-in: dock-in var(--spring-dock-duration) var(--spring-dock) both;
+src/styles/theme/bridges.css:365: [curve press] the token directly (`ease-(--spring-press)`); a consumer that earns the
+src/styles/tokens/scroll-tokens.css:77: [curve present] to `--spring-present` — the anchored materialization — and the VT
+src/styles/tokens/scroll-tokens.css:81: [curve present] --vt-ease: var(--spring-present);
+src/styles/tokens/scroll-tokens.css:86: [curve dock] `--dock-motion-resize`), the native View-Transition group (its
+src/styles/tokens/scroll-tokens.css:88: [curve present] consume this same source curve. `--vt-ease` defaults the OTHER VT recipes
+src/styles/tokens/scroll-tokens.css:98: [curve dock] --dock-resize-spring: var(--spring-dock);
+src/styles/tokens/scroll-tokens.css:108: [curve press] The register is `--spring-press`, the touch answer: a press must settle, never
+src/styles/tokens/scroll-tokens.css:112: [curve press] consumer of `--dock-press-spring` inherits it.
+src/styles/tokens/scroll-tokens.css:115: [clock press] `--spring-press-duration` (the clock fence), so the press transform plays at its
+src/styles/tokens/scroll-tokens.css:117: [curve press own; clock press] --dock-press-spring: var(--spring-press-duration) var(--spring-press);
+src/styles/tokens/motion-registers.css:55: [curve press] · press   → `--spring-press` (the tap; useLiquidPress + --glass-btn-press-t)
+src/styles/tokens/motion-registers.css:56: [curve dock own; clock dock] · morph   → `--spring-dock` / `--spring-dock-duration` (the dock box morph)
+src/styles/tokens/motion-registers.css:63: [curve press; curve dock] `--spring-press`, the mid-settle on `--spring-dock`, the row that owns
+src/styles/tokens/motion-registers.css:69: [curve panel] --enter-overlay-spring: var(--spring-panel);
+src/styles/tokens/motion-registers.css:70: [clock panel] --enter-overlay-clock: var(--spring-panel-duration);
+src/styles/tokens/motion-registers.css:77: [curve present] --enter-menu-spring: var(--spring-present);
+src/styles/tokens/motion-registers.css:78: [clock present] --enter-menu-clock: var(--spring-present-duration);
+src/styles/tokens/motion-registers.css:95: [curve present] --route-route-spring: var(--spring-present);
+src/styles/tokens/motion-registers.css:96: [clock present] --route-route-clock: var(--spring-present-duration);
+src/styles/tokens/motion-registers.css:97: [curve panel] --route-zoom-spring: var(--spring-panel);
+src/styles/tokens/motion-registers.css:98: [clock panel] --route-zoom-clock: var(--spring-panel-duration);
+src/styles/tokens/motion-registers.css:99: [curve dock] --route-lateral-spring: var(--spring-dock);
+src/styles/tokens/motion-registers.css:100: [clock dock] --route-lateral-clock: var(--spring-dock-duration);
+src/styles/tokens/motion-registers.css:105: [curve world] --route-world-spring: var(--spring-world);
+src/styles/tokens/motion-registers.css:106: [clock world] --route-world-clock: var(--spring-world-duration);
+src/styles/tokens/scheme-motion.css:264: [curve press] (`--transition-liquid-spatial` = the `smooth` spring, generated in scheme-spring.css),
+src/styles/tokens/scheme-motion.css:272: [curve press] --transition-liquid-spatial: var(--ease-standard);
+src/styles/tokens/scheme-motion.css:296: [curve press] scheme-spring.css BESIDE its base `--transition-liquid-spatial: var(--spring-*)`
+src/styles/tokens/scheme-spring.css:59: [curve press] --spring-press: linear(0, 0.00284 2.041%, 0.01090 4.082%, 0.02354 6.122%, 0.04014 8.163%, 0.06017 10.204%, 0.08311 12.245%, 0.10850 14.286%, 0.13590 16.327%, 0.16495 18.367%, 0.19528 20.408%, 0.22657 22.449%, 0.25855 24.
+src/styles/tokens/scheme-spring.css:60: [curve present] --spring-present: linear(0, 0.00629 2.041%, 0.02330 4.082%, 0.04860 6.122%, 0.08016 8.163%, 0.11629 10.204%, 0.15561 12.245%, 0.19697 14.286%, 0.23945 16.327%, 0.28231 18.367%, 0.32495 20.408%, 0.36689 22.449%, 0.40777 2
+src/styles/tokens/scheme-spring.css:61: [curve dock] --spring-dock: linear(0, 0.00382 2.041%, 0.01450 4.082%, 0.03097 6.122%, 0.05224 8.163%, 0.07746 10.204%, 0.10587 12.245%, 0.13678 14.286%, 0.16961 16.327%, 0.20383 18.367%, 0.23897 20.408%, 0.27465 22.449%, 0.31051 24.4
+src/styles/tokens/scheme-spring.css:62: [curve panel] --spring-panel: linear(0, 0.00971 2.041%, 0.03623 4.082%, 0.07594 6.122%, 0.12565 8.163%, 0.18258 10.204%, 0.24431 12.245%, 0.30881 14.286%, 0.37435 16.327%, 0.43949 18.367%, 0.50310 20.408%, 0.56427 22.449%, 0.62228 24.
+src/styles/tokens/scheme-spring.css:63: [curve bloom] --spring-bloom: linear(0, 0.00596 2.041%, 0.02229 4.082%, 0.04690 6.122%, 0.07797 8.163%, 0.11396 10.204%, 0.15355 12.245%, 0.19561 14.286%, 0.23922 16.327%, 0.28358 18.367%, 0.32804 20.408%, 0.37207 22.449%, 0.41524 24.
+src/styles/tokens/scheme-spring.css:64: [curve world] --spring-world: linear(0, 0.01048 2.041%, 0.03795 4.082%, 0.07740 6.122%, 0.12490 8.163%, 0.17739 10.204%, 0.23251 12.245%, 0.28847 14.286%, 0.34393 16.327%, 0.39792 18.367%, 0.44975 20.408%, 0.49894 22.449%, 0.54522 24.
+src/styles/tokens/scheme-spring.css:75: [clock dock; curve dock] reads + the `--tab-indicator-duration` / `--dock-motion-resize` aliases)
+src/styles/tokens/scheme-spring.css:102: [clock press] --spring-press-settle: 0.12s;
+src/styles/tokens/scheme-spring.css:103: [clock present] --spring-present-settle: 0.2s;
+src/styles/tokens/scheme-spring.css:104: [clock dock] --spring-dock-settle: 0.21s;
+src/styles/tokens/scheme-spring.css:105: [clock panel] --spring-panel-settle: 0.45s;
+src/styles/tokens/scheme-spring.css:106: [clock bloom] --spring-bloom-settle: 0.37s;
+src/styles/tokens/scheme-spring.css:107: [clock world] --spring-world-settle: 0.57s;
+src/styles/tokens/scheme-spring.css:108: [clock press] --spring-press-duration: calc(var(--spring-press-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:109: [clock present] --spring-present-duration: calc(var(--spring-present-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:110: [clock dock] --spring-dock-duration: calc(var(--spring-dock-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:111: [clock panel] --spring-panel-duration: calc(var(--spring-panel-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:112: [clock bloom] --spring-bloom-duration: calc(var(--spring-bloom-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:113: [clock world] --spring-world-duration: calc(var(--spring-world-settle) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:114: [clock press] --spring-press-exit-duration: calc(clamp(0.12s, var(--spring-press-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:115: [clock present] --spring-present-exit-duration: calc(clamp(0.12s, var(--spring-present-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:116: [clock dock] --spring-dock-exit-duration: calc(clamp(0.12s, var(--spring-dock-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:117: [clock panel] --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:118: [clock bloom] --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:119: [clock world] --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.6, 0.25s) * var(--motion-tempo));
+src/styles/tokens/scheme-spring.css:142: [curve press] --transition-liquid-spatial: var(--spring-press);
+src/styles/tokens/scheme-spring.css:183: [curve press] `:root { --transition-liquid-spatial: var(--spring-press) }` (above) and this PRM
+src/styles/tokens/scheme-spring.css:194: [curve press] --transition-liquid-spatial: var(--ease-standard);
+src/styles/tokens/scale-paper.css:30: [clock dock] 90%-travel point — the "too slow" read) onto `--spring-dock-duration`, the
+src/styles/tokens/scale-paper.css:33: [clock dock] --tab-indicator-duration: var(--spring-dock-duration);
+src/styles/tokens/manifest.ts:45: [curve press; curve present; curve dock] "--spring-press", "--spring-present", "--spring-dock",
+src/styles/tokens/manifest.ts:46: [curve panel; curve bloom; curve world] "--spring-panel", "--spring-bloom", "--spring-world",
+src/components/tabs/SegmentedTabs.vue:5: [curve dock] // moves one object, the indicator, by translate/width/height on `--spring-dock`; it
+src/components/tabs/styles/segmented.css:29: [curve dock; clock dock] `width`/`height` on `--spring-dock` over `--tab-indicator-duration` (zero
+src/components/tabs/styles/segmented.css:168: [clock dock; curve dock own] translate var(--tab-indicator-duration) var(--spring-dock),
+src/components/tabs/styles/segmented.css:169: [clock dock; curve dock own] width var(--tab-indicator-duration) var(--spring-dock),
+src/components/tabs/styles/segmented.css:170: [clock dock; curve dock own] height var(--tab-indicator-duration) var(--spring-dock),
+src/components/sortable-list/styles.css:45: [clock dock; curve dock own] min-block-size var(--spring-dock-duration) var(--spring-dock),
+src/components/sortable-list/styles.css:46: [clock dock; curve dock own] padding-block-end var(--spring-dock-duration) var(--spring-dock),
+src/components/sortable-list/styles.css:47: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press);
+src/components/sortable-list/styles.css:73: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+src/components/sortable-list/styles.css:143: [clock dock; curve dock own] transform var(--spring-dock-duration) var(--spring-dock),
+src/components/sortable-list/styles.css:144: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press),
+src/components/sortable-list/styles.css:145: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press);
+src/components/sortable-list/styles.css:158: [clock press] transition-duration: var(--spring-press-duration);
+src/components/sortable-list/styles.css:159: [curve press] transition-timing-function: var(--spring-press);
+src/components/sortable-list/styles.css:176: [clock press; curve press own] color var(--spring-press-duration) var(--spring-press),
+src/components/sortable-list/styles.css:177: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press);
+src/components/sortable-list/styles.css:223: [clock press; curve press own] border-radius var(--spring-press-duration) var(--spring-press),
+src/components/sortable-list/styles.css:224: [clock press; curve press own] box-shadow var(--spring-press-duration) var(--spring-press),
+src/components/sortable-list/styles.css:225: [clock press; curve press own] backdrop-filter var(--spring-press-duration) var(--spring-press),
+src/components/sortable-list/styles.css:226: [curve press] opacity var(--spring-press-exit-duration) var(--spring-press);
+src/components/sortable-list/styles.css:242: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/components/sortable-list/motion.ts:6: [curve dock; curve press] *     (`--spring-dock` / `--spring-press` + their duration readers). They are
+src/components/easing/EasingPicker.vue:473: [curve press] `--scale-press` rung, the `--spring-press` clock and the
+src/components/card/styles.css:147: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/card/styles.css:182: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/progress/Progress.vue:188: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+src/components/progress/Progress.vue:205: [curve press] rides `--ease-standard` (canon: `--spring-press` on the SPATIAL leg,
+src/components/handmark/HandMark.vue:367: [clock press] const settle = parseFloat(style.getPropertyValue("--spring-press-settle"));
+src/components/handmark/HandMark.vue:369: [curve press] const easing = style.getPropertyValue("--spring-press").trim() || "linear";
+src/components/handmark/HandMark.vue:653: [clock world; curve world own] transition: translate var(--spring-world-duration) var(--spring-world);
+src/components/handmark/HandMark.vue:656: [curve present] /* A spring owns its own clock — the settle rides `--spring-present` and the
+src/components/handmark/HandMark.vue:659: [clock present; curve present own] animation: hm-settle var(--spring-present-duration) var(--spring-present) both;
+src/components/handmark/HandMark.vue:676: [clock present] animation-duration: var(--spring-present-duration);
+src/components/handmark/HandMark.vue:677: [curve present] animation-timing-function: var(--spring-present);
+src/components/handmark/HandMark.vue:678: [clock present] animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
+src/components/toast/Toast.vue:115: [clock panel] // (`data-reveal=overlay`: a fade on the `--enter-overlay-clock`, with no
+src/components/slider/styles.css:255: [clock press; curve press own] transition: transform var(--spring-press-duration) var(--spring-press);
+src/components/slider/styles.css:303: [clock press; curve press own] transition: transform var(--spring-press-duration) var(--spring-press);
+src/components/slider/styles.css:318: [clock dock] --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
+src/components/slider/styles.css:523: [clock present; curve present own] scale var(--spring-present-duration) var(--spring-present),
+src/components/slider/styles.css:524: [clock present] opacity var(--spring-present-duration) var(--ease-standard);
+src/components/carousel/styles.css:47: [clock dock; curve dock own] transition: opacity var(--spring-dock-duration) var(--spring-dock);
+src/components/dark-mode-toggle/dark-mode-toggle.css:78: [clock dock] transition-duration: var(--spring-dock-duration);
+src/components/dark-mode-toggle/dark-mode-toggle.css:79: [curve dock] transition-timing-function: var(--spring-dock);
+src/components/dialog/styles.css:123: [clock press; curve press own] background-color var(--spring-press-duration) var(--spring-press),
+src/components/dialog/styles.css:124: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press);
+src/components/dialog/styles.css:224: [clock press; curve press own] animation: glass-dialog-rebuff-a var(--spring-press-duration) var(--spring-press);
+src/components/dialog/styles.css:228: [clock press; curve press own] animation: glass-dialog-rebuff-b var(--spring-press-duration) var(--spring-press);
+src/components/dialog/styles.css:252: [clock press] animation: glass-dialog-rebuff-flash var(--spring-press-duration) linear;
+src/components/scroll-progress-rim/styles.css:5: [curve dock] * the progress fraction, its VISIBLE WIDTH sprung by --spring-dock (the
+src/components/scroll-progress-rim/styles.css:67: [curve dock] * --spring-dock; a growing reveal, never a translated fixed-width thumb */
+src/components/scroll-progress-rim/styles.css:69: [clock dock; curve dock own] transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+src/components/scroll-progress-rim/styles.css:126: [clock dock; curve dock own] transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+src/components/music-staff/styles.css:155: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+src/components/music-staff/styles.css:223: [clock present; curve present own] music-staff-clef-settle var(--spring-present-duration) var(--spring-present)
+src/components/music-staff/styles.css:231: [clock panel; curve panel own] animation: music-staff-note-land var(--spring-panel-duration) var(--spring-panel)
+src/components/music-staff/styles.css:248: [clock dock; curve dock own] animation: music-staff-grow-y var(--spring-dock-duration) var(--spring-dock)
+src/components/music-staff/styles.css:257: [clock dock; curve dock own] animation: music-staff-grow-x var(--spring-dock-duration) var(--spring-dock)
+src/components/music-staff/styles.css:288: [clock panel; curve panel own] animation: music-staff-settle var(--spring-panel-duration) var(--spring-panel) both;
+src/components/button/styles.css:105: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/pager-dots/PagerDots.vue:480: [clock dock; curve dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/components/pager-dots/PagerDots.vue:497: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press);
+src/components/switch/styles.css:49: [clock dock; curve dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/components/_shared/disclosure/disclosure.css:110: [clock present] animation-duration: var(--spring-present-duration);
+src/components/_shared/disclosure/disclosure.css:111: [curve present] animation-timing-function: var(--spring-present);
+src/components/_shared/field/control.css:86: [curve press] Liquid weight on every channel the field can change. `--spring-press`
+src/components/_shared/field/control.css:93: [curve press] --field-control-ease: var(--spring-press);
+src/components/_shared/field/control.css:137: [curve press] var(--field-control-ease),
+src/components/_shared/field/control.css:138: [curve press] border-color var(--field-control-duration) var(--field-control-ease),
+src/components/_shared/field/control.css:139: [curve press] box-shadow var(--field-control-duration) var(--field-control-ease),
+src/components/_shared/field/control.css:140: [curve press] outline-color var(--field-control-duration) var(--field-control-ease),
+src/components/_shared/field/control.css:142: [curve press] var(--field-control-ease);
+src/components/_shared/field/control.css:241: [curve press] --field-control-ease: var(--ease-out);
+src/components/_shared/feedback/dot-ring.css:61: [clock dock] · FISSION/FUSION rides `dock`, TRAVEL's row: `--spring-dock-duration` in on the
+src/components/_shared/feedback/dot-ring.css:62: [curve dock] `--spring-dock` curve, `--spring-dock-exit-duration` out on `--exit-curve`.
+src/components/_shared/feedback/dot-ring.css:112: [clock dock; curve dock own] transition: --dot-ring-extent var(--spring-dock-duration) var(--spring-dock);
+src/components/_shared/menu/menu.css:35: [clock dock; curve dock own] translate var(--spring-dock-duration) var(--spring-dock),
+src/components/_shared/menu/menu.css:36: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/_shared/menu/menu.css:53: [clock dock; curve dock own] translate var(--spring-dock-duration) var(--spring-dock),
+src/components/_shared/menu/menu.css:54: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/_shared/menu/menu.css:84: [clock dock; curve dock own] translate var(--spring-dock-duration) var(--spring-dock),
+src/components/_shared/menu/menu.css:85: [clock press; curve press own] scale var(--spring-press-duration) var(--transition-liquid-spatial);
+src/components/_shared/overlay/content.ts:27: [curve panel] * IS the panel row (`--enter-overlay-*`, the `--spring-panel` arrival); the name
+src/components/configurator/ConfiguratorLayer.vue:163: [clock present] `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
+src/components/configurator/ConfiguratorLayer.vue:229: [curve dock own; clock dock] * `--spring-dock` on its OWN `--spring-dock-duration` clock (the clock fence: a
+src/components/configurator/ConfiguratorLayer.vue:239: [clock dock; curve dock own] transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
+src/components/select/SelectTrigger.vue:72: [clock present] `--spring-present-duration` + the weighty `--ease-cartoon-punch`
+src/components/sheet/styles.css:265: [curve dock] * it. The lerp rides `--spring-dock` rather than an ease — a ladder read-out that snaps
+src/components/sheet/styles.css:294: [clock dock; curve dock own] opacity var(--spring-dock-duration) var(--spring-dock),
+src/components/sheet/styles.css:295: [clock dock; curve dock own] inline-size var(--spring-dock-duration) var(--spring-dock);
+src/components/timeline/Timeline.vue:648: [clock dock; curve dock own] animation: tl-check var(--spring-dock-duration) var(--spring-dock) both;
+src/components/timeline/Timeline.vue:685: [clock dock; curve dock own] animation: tl-detail var(--spring-dock-duration) var(--spring-dock) both;
+src/components/expandable-container/styles.css:17: [clock dock] transition: background-color var(--spring-dock-duration) var(--ease-out);
+src/components/expandable-container/styles.css:25: [curve dock] * 0.78 → 1 on `--spring-dock`, transform and opacity ONLY, never an animated box, as the
+src/components/expandable-container/styles.css:57: [clock dock; curve dock own] scale var(--spring-dock-duration) var(--spring-dock),
+src/components/expandable-container/styles.css:58: [clock dock] opacity var(--spring-dock-duration) var(--ease-out);
+src/components/deck/styles/turn.css:12: [clock world] --turn-dur               travel + lift duration; a GOVERNED spring clock
+src/components/deck/styles/turn.css:51: [clock world] --turn-dur: var(--spring-world-duration);
+src/components/deck/styles/turn.css:99: [clock world] visibility 0s linear var(--turn-dur),
+src/components/deck/styles/turn.css:100: [clock world; curve world own] transform var(--turn-dur) var(--spring-world);
+src/components/deck/styles/turn.css:126: [clock world; curve world own] transform var(--turn-dur) var(--spring-world);
+src/components/deck/styles/turn.css:174: [clock world; clock panel] --turn-dur: var(--spring-panel-duration);
+src/components/deck/styles/stage.css:73: [clock world; curve world own] transition: opacity var(--spring-world-duration) var(--spring-world);
+src/components/dock/constants.ts:68: [curve dock] * click) — it is swallowed. The window is the `--spring-dock` settle ENVELOPE; it is
+src/components/dock/composables/useDockRunMark.ts:24: [curve dock] // the volume transfer on `--spring-dock`), so the arriving seat's final box does not exist
+src/components/dock/composables/useDockShellProps.ts:64: [curve dock] *                 morphs on the `--dock-motion-resize` spring. The
+src/components/dock/styles/index.css:219: [curve dock] /* The FLIP-fallback timing. `--dock-resize-spring` (the
+src/components/dock/styles/index.css:220: [curve dock] `--spring-dock` linear()) is the single source curve the native
+src/components/dock/styles/index.css:223: [clock dock] `--duration-normal` onto `--spring-dock-duration`, the row's OWN settle
+src/components/dock/styles/index.css:225: [curve dock own; clock dock] --dock-motion-resize: var(--spring-dock-duration) var(--dock-resize-spring);
+src/components/dock/styles/shell.css:426: [curve dock] var(--dock-motion-resize)`~~ and the `[data-morphing]` rule that held it off
+src/components/dock/styles/shell.css:436: [curve dock] transform var(--dock-motion-resize);
+src/components/dock/styles/shell.css:508: [curve dock] reliance on the deleted `border-radius var(--dock-motion-resize)` transition
+src/components/dock/styles/controls.css:78: [curve press] The per-surface re-point of `--dock-press-spring` is DELETED here: the ROOT
+src/components/dock/styles/morph.css:323: [curve dock] The `scale var(--dock-motion-resize)` arm was added to the `.glass-dock`
+src/components/dock/styles/run.css:534: [curve dock own; clock dock] rung is constant lit mass. `--spring-dock` / `--spring-dock-duration` are the
+src/components/dock/styles/run.css:563: [clock dock; curve dock own] transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+src/components/dock/styles/run.css:566: [clock dock; curve dock own] transition: block-size var(--spring-dock-duration) var(--spring-dock);
+src/components/dock/styles/cta-seat.css:65: [clock present] var(--cta-seat-reveal-duration, var(--spring-present-duration))
+src/components/dock/styles/cta-seat.css:75: [clock present] var(--cta-seat-reveal-duration, var(--spring-present-duration))
+src/components/dock/styles/layer-group.css:341: [curve dock] `--spring-dock` register (the SAME curve `SegmentedTabs`' indicator rides),
+src/components/dock/styles/layer-group.css:342: [curve dock] never a fixed-linear `--dock-motion-resize` timer. */
+src/components/dock/styles/layer-group.css:357: [clock dock; curve dock own] width var(--spring-dock-duration) var(--spring-dock),
+src/components/dock/styles/layer-group.css:358: [clock dock; curve dock own] height var(--spring-dock-duration) var(--spring-dock),
+src/components/dock/styles/layer-group.css:359: [clock dock; curve dock own] translate var(--spring-dock-duration) var(--spring-dock);
+src/components/dock/styles/controls/triggers.css:66: [curve press] var(--dock-press-spring),
+src/components/dock/styles/controls/triggers.css:129: [curve press] scale var(--dock-press-spring),
+src/components/dock/styles/controls/triggers.css:170: [curve press] transition: rotate var(--dock-press-spring);
+src/components/dock/styles/controls/icon-button.css:72: [curve press] scale var(--dock-press-spring),
+src/components/dock/styles/controls/icon-button.css:81: [clock dock; curve dock own] inline-size var(--spring-dock-duration) var(--spring-dock),
+src/components/dock/styles/controls/icon-button.css:82: [clock dock; curve dock own] block-size var(--spring-dock-duration) var(--spring-dock);
+src/components/dock/styles/controls/tab-button.css:66: [curve press] var(--dock-press-spring),
+src/components/dock/styles/controls/tab-button.css:69: [clock dock; curve dock own] inline-size var(--spring-dock-duration) var(--spring-dock),
+src/components/dock/styles/controls/tab-button.css:70: [clock dock; curve dock own] block-size var(--spring-dock-duration) var(--spring-dock);
+demo/chassis/code/hljs-house-theme.css:123: [clock present; curve present own] animation: story-code-ink calc(2 * var(--spring-present-duration)) var(--spring-present) var(--duration-instant) backwards;

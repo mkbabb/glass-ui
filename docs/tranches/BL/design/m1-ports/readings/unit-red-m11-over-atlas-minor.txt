@@ -1,0 +1,13 @@
+ × tests/components/expandable-container/origin.test.ts > the shared origin rule > reads a connected element and a rect of at least a pixel, and nothing else 7ms
+ × tests/components/expandable-container/origin.test.ts > the shared origin rule > lays the resting box over the origin at 1 and leaves it at 0 1ms
+ × tests/components/expandable-container/origin.test.ts > ExpandableContainer's phase and settle > walks collapsed, opening, open, closing, collapsed and settles once per edge 19ms
+ × tests/components/expandable-container/origin.test.ts > ExpandableContainer's phase and settle > emits only closed for an open turned round by a close 10ms
+ × tests/components/expandable-container/origin.test.ts > ExpandableContainer's phase and settle > starts open when mounted open 4ms
+ × tests/components/expandable-container/origin.test.ts > ExpandableContainer's origin > grows from an origin and marks the layer 4ms
+ ✓ tests/components/expandable-container/origin.test.ts > ExpandableContainer's origin > grows in place with no origin, or an origin that has left the page 3ms
+ ✓ tests/components/expandable-container/origin.test.ts > ExpandableContainer's origin > sets the origin aside under reduced motion 3ms
+ × tests/components/expandable-container/origin.test.ts > ExpandableContainer's moved hook > holds the panel until the hook's promise settles and a frame is shown 4ms
+ ✓ tests/components/expandable-container/origin.test.ts > ExpandableContainer's moved hook > holds nothing without a hook 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)

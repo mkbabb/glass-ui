@@ -386,17 +386,15 @@ index 22b1c54..93af44b 100644
  
          /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
 diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
-index 6e1401c..628c070 100644
+index 6e1401c..2fcbba7 100644
 --- a/src/components/deck/styles/turn.css
 +++ b/src/components/deck/styles/turn.css
-@@ -171,7 +171,9 @@
+@@ -171,7 +171,7 @@
              --turn-lift: 0deg;
              --turn-perspective: none;
              --turn-travel: 88cqi;
 -            --turn-dur: var(--spring-panel-duration);
-+            /* The world curve on a shorter clock than its own: 0.45 s, the `panel` row's
-+               seen settle, scaled by `--motion-tempo`, not the panel curve's horizon. */
-+            --turn-dur: calc(var(--duration-slow) * var(--motion-tempo));
++            /* The push keeps the turn's clock: the world spring, whole, on its own. */
              --turn-fade: var(--duration-fast);
              --turn-dip-scale: 1;
              --turn-gutter-width: 9cqi;
@@ -1897,6 +1895,57 @@ index b9d95f7..4f7bc9b 100644
      opacity: 0;
      overflow: hidden;
      border-radius: var(--radius-pill);
+diff --git a/src/components/sortable-list/drag.ts b/src/components/sortable-list/drag.ts
+index 9ce10ad..91fa141 100644
+--- a/src/components/sortable-list/drag.ts
++++ b/src/components/sortable-list/drag.ts
+@@ -365,11 +365,18 @@ export function createDragController(deps: DragControllerDeps): DragController {
+             (t) => plate.follow(from.x + dx * t, from.y + dy * t),
+             () => {
+                 plate.plate.dataset.done = "";
+-                // Removal is the dissolve clock's END, never a synchronous destroy. The
+-                // timeout is a LEAK FENCE, not a fallback path: both routes run the same
+-                // `retire`, and the class that needs it is an element detached before
+-                // its transition can fire.
+-                plate.plate.addEventListener("transitionend", retire, { once: true });
++                // Removal is the dissolve clock's END, never a synchronous destroy: the
++                // plate's own opacity, since the lift's legs that `land()` started end on
++                // the same press clock and can end while the fade still runs. The timeout
++                // is a LEAK FENCE, not a fallback path: both routes run the same `retire`,
++                // and the class that needs it is an element detached before its
++                // transition can fire.
++                const faded = (event: TransitionEvent): void => {
++                    if (event.target !== plate.plate || event.propertyName !== "opacity") return;
++                    plate.plate.removeEventListener("transitionend", faded);
++                    retire();
++                };
++                plate.plate.addEventListener("transitionend", faded);
+                 setTimeout(retire, 400);
+             },
+         );
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index 2afda4a..2acc974 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -223,14 +223,16 @@
+             border-radius var(--spring-press-duration) var(--spring-press),
+             box-shadow var(--spring-press-duration) var(--spring-press),
+             backdrop-filter var(--spring-press-duration) var(--spring-press),
+-            opacity var(--spring-press-exit-duration) var(--spring-press);
++            opacity var(--spring-press-duration) var(--spring-press);
+     }
+ 
+     .sortable-ghost[data-lift] {
+         border-radius: var(--radius-card);
+     }
+ 
+-    /* The landing cross-fade: the row is already home underneath. */
++    /* The landing cross-fade: the row is already home underneath. The fade is the press
++       spring on its own clock. The curve runs to its spring's 0.1 % horizon, so over the
++       shorter exit clock it would play that spring more than twice as fast. */
+     .sortable-ghost[data-done] {
+         opacity: 0;
+     }
 diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
 index d078e9f..59ab18e 100644
 --- a/src/components/tooltip/TooltipContent.vue
@@ -2343,6 +2392,28 @@ index 04747c8..7097f40 100644
      }
  
      @media (prefers-reduced-motion: no-preference) {
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index e045bc0..e4fe35e 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -112,7 +112,7 @@
+                    Safari-degrade-to-cel-slam arm lives in the entrance-reveal scope. */
+                 animation: gl-cascade-build auto var(--ease-scroll-spring, linear) both;
+                 animation-timeline: view(block);
+-                animation-range: entry 0% entry var(--scroll-cascade-range-end, 45%);
++                animation-range: entry 0% entry var(--scroll-cascade-range-end, 57%);
+             }
+ 
+             /* The horizontal-scroller variant — a `view(inline)` axis. */
+@@ -150,7 +150,7 @@
+                 animation-range: entry 0%
+                     entry
+                     calc(
+-                        var(--scroll-cascade-range-end, 45%) +
++                        var(--scroll-cascade-range-end, 57%) +
+                             var(--scroll-cascade-column-stagger, 6%) * var(--col, 0)
+                     );
+             }
 diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
 index f784870..9298877 100644
 --- a/src/styles/tokens/motion-registers.css
@@ -2536,6 +2607,55 @@ index 1f65518..0872d00 100644
 +        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
      }
  }
+diff --git a/src/styles/tokens/scroll-tokens.css b/src/styles/tokens/scroll-tokens.css
+index f0dd43e..501760b 100644
+--- a/src/styles/tokens/scroll-tokens.css
++++ b/src/styles/tokens/scroll-tokens.css
+@@ -38,13 +38,17 @@
+        timeline, the spring-clocked coupled build). The rise lifts the bare
+        --scroll-reveal-rise 6px to a perceptible SOTA build; the range-end is the
+        reveal window (a touch tighter than the bare reveal so each section lands
+-       crisply rather than dragging a long fade tail). The column-stagger delay is
++       crisply rather than dragging a long fade tail). The build rides the world
++       curve over that range, and the curve runs to its spring's 0.1 % horizon, so the
++       range is the curve's whole length: the build is seen to land at 45 % of the
++       entry, as before, and its last half percent runs on to 57 %. The
++       column-stagger delay is
+        the opt-in.scroll-cascade--columns grid-variant knob (
+        D14 — a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
+        scaled by the per-child `--col` index, so a `60ms` time would make the calc
+        invalid `% + ms`). */
+     --scroll-cascade-rise: 1.25rem;
+-    --scroll-cascade-range-end: 45%;
++    --scroll-cascade-range-end: 57%;
+     --scroll-cascade-column-stagger: 6%;
+     /* TOP-LAYER (animations.css §TOP-LAYER). The `@starting-style` entry/exit
+        grammar for native `<dialog>` / `[popover]` glass surfaces. The backdrop dim
+@@ -70,15 +74,15 @@
+        + the `--vt-*` axes the `useViewTransition` substrate consumers (dock layer
+        swap, a list verdict re-rank) tune their swap against. */
+     --vt-duration: var(--duration-normal);
+-    /* ONE iOS-spring vocabulary: every spring-flavored transition reads
+-       a governed `--spring-*` register. The legacy apple-spring cubic-bezier
+-       (+27.5% overshoot) was a SECOND authority beside the regen `--spring-*`
+-       cohort; it is EXCISED. The default view transition is an ARRIVAL, so it maps
+-       to `--spring-present` — the anchored materialization — and the VT
+-       default + the cards/top-layer transitions share one spring primitive
+-       (CPU + GPU sample the same curve). No cubic-bezier fallback seed survives —
+-       the `linear()` spring degrades to `ease` where `linear()` is unsupported. */
+-    --vt-ease: var(--spring-present);
++    /* The default view transition keeps its 0.3 s, now on the platform
++       bezier `--ease-apple`, which moves within a few hundredths of the present
++       spring as it played over those 0.3 s. The present curve runs to its spring's
++       0.1 % horizon, so over 0.3 s it would play that spring 1.65 times as fast; a
++       page that wants the spring sets the pair on its own clock,
++       `--vt-duration: var(--spring-present-duration)` and
++       `--vt-ease: var(--spring-present)`. The legacy apple-spring bezier
++       (+27.5% overshoot) stays excised: this one has none. */
++    --vt-ease: var(--ease-apple);
+     --vt-rise: 8px;
+ 
+     /* The dock layer-swap morph timing, minted ONCE so
 diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
 index 6d13705..7932ee7 100644
 --- a/src/styles/utilities/base.css
@@ -2593,9 +2713,22 @@ index 8d866b6..2d6275e 100644
  
  /* ── The sheet slide-out animation grammar ──
 diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
-index f0e625d..5df043c 100644
+index f0e625d..3d638e7 100644
 --- a/src/styles/view-transition.css
 +++ b/src/styles/view-transition.css
+@@ -36,9 +36,9 @@
+     /* Shared group class — consumers add `view-transition-class: gl-list-item` on
+      * each tracked element plus a unique `view-transition-name` per element. */
+     ::view-transition-group(.gl-list-item) {
+-        /* The duration fallback rides the arrival row's OWN settle clock
+-           (`--spring-present-duration`) so the default view transition plays at its
+-           physical settle; a consumer still overrides via `--vt-duration`. */
++        /* The root sets the pair (`--vt-duration`, `--vt-ease`: 0.3 s on
++           `--ease-apple`, scroll-tokens.css); a page that unsets both gets the
++           present spring on its own clock. */
+         animation-duration: var(--vt-duration, var(--spring-present-duration));
+         animation-timing-function: var(--vt-ease, var(--spring-present));
+     }
 @@ -95,14 +95,16 @@
         no window in front of it for a world to sit behind. */
      html:active-view-transition-type(route)::view-transition-old(root),
@@ -3497,3 +3630,44 @@ index 7c9e395..ad654bf 100644
      });
  });
  
+diff --git a/tests/styles/spring-authority.test.ts b/tests/styles/spring-authority.test.ts
+index 187bb1a..afc1fa4 100644
+--- a/tests/styles/spring-authority.test.ts
++++ b/tests/styles/spring-authority.test.ts
+@@ -251,7 +251,7 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
+         const map = new Map<string, SpringPresetName>();
+         for (const { text } of sources) {
+             for (const m of text.matchAll(
+-                /(--[a-z0-9-]+):\s*var\(--spring-([a-z]+)-(?:exit-)?duration\)\s*;/g,
++                /(--[a-z0-9-]+):\s*var\(--spring-([a-z]+)-duration\)\s*;/g,
+             )) {
+                 map.set(m[1], m[2] as SpringPresetName);
+             }
+@@ -274,7 +274,9 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
+                     if (!TIMEISH.test(leg)) continue;
+                     // The indirection resolves to the interactive-spatial default row.
+                     const row = direct ? direct[1] : "press";
+-                    const own = new RegExp(`var\\(--spring-${row}-(?:exit-)?duration\\)`);
++                    // An exit clock is not the curve's own: the curve runs to its spring's
++                    // horizon, so over the shorter exit clock it plays the spring faster.
++                    const own = new RegExp(`var\\(--spring-${row}-duration\\)`);
+                     const viaAlias = [...leg.matchAll(/var\((--[a-z0-9-]+)\)/g)].some(
+                         (m) => alias.get(m[1]) === row,
+                     );
+@@ -302,6 +304,16 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
+         expect(fenceViolations(planted)).toHaveLength(1);
+     });
+ 
++    it("bite: a row's exit clock beside its own curve is caught", () => {
++        const planted = [
++            {
++                path: "planted.css",
++                text: ".x { transition: opacity var(--spring-press-exit-duration) var(--spring-press); }",
++            },
++        ];
++        expect(fenceViolations(planted)).toHaveLength(1);
++    });
++
+     it("bite: the indirection is not a hiding place", () => {
+         const planted = [
+             {

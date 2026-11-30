@@ -1,0 +1,75 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: 
+site clock aliases: --transition-control=press derived
+CHANGELOG.md:982: [curve present; curve dock] re-point to `--spring-present` / `--spring-dock`. `StoryCard` padding reads the glass space series.
+MIGRATION.md:531: [curve press own; clock press] | `--ease-engrave`, `--ease-overshoot`, `--ease-morph` | deleted; use glass's `--ease-out-expo` and the glass spring rows (`--spring-press` on `--spring-press-duration`) | read the glass token |
+src/charts/frame/PlateDock.vue:592: [clock press derived] transition: background-color var(--transition-control);
+src/charts/frame/PlateReadingTable.vue:125: [clock press derived] transition: background-color var(--transition-control, 150ms);
+src/charts/frame/VizPlate.css:53: [curve present] `--spring-present` (the scheme-spring table's position-movement register — a ~3% overshoot that
+src/charts/frame/VizPlate.css:65: [curve present] left var(--duration-normal, 0.3s) var(--spring-present),
+src/charts/frame/VizPlate.css:66: [curve present] top var(--duration-normal, 0.3s) var(--spring-present);
+src/charts/frame/VizPlate.css:130: [clock present] transition: opacity var(--spring-present-duration) var(--ease-out);
+src/charts/frame/VizPlate.css:136: [clock present] transition-duration: var(--spring-present-duration);
+src/charts/geo/GeoChoropleth.css:18: [clock bloom] fill var(--spring-bloom-duration) var(--ease-standard),
+src/charts/geo/GeoChoropleth.css:19: [clock bloom] opacity var(--spring-bloom-duration) var(--ease-standard),
+src/charts/glyph/EntityIcon.vue:366: [clock present] opacity var(--spring-present-duration) var(--ease-out),
+src/charts/glyph/EntityIcon.vue:367: [clock press] stroke-width var(--spring-press-duration) ease;
+src/charts/glyph/Glyph.vue:394: [clock present] opacity var(--spring-present-duration) var(--ease-out),
+src/charts/glyph/Glyph.vue:395: [clock press] stroke-width var(--spring-press-duration) ease;
+src/charts/legend/ChartLegend.vue:665: [clock press derived] transition: text-decoration-color var(--transition-control);
+src/charts/scene/ScrollTimeline.vue:308: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/charts/scene/ScrollTimeline.vue:350: [clock press; curve press own] scale var(--spring-press-duration) var(--spring-press),
+src/charts/scene/ScrollTimeline.vue:351: [clock press derived] background var(--transition-control),
+src/charts/scene/ScrollTimeline.vue:352: [clock press derived] border-color var(--transition-control);
+src/charts/scene/ScrollTimeline.vue:384: [clock press] background var(--spring-press-duration) ease,
+src/charts/scene/ScrollTimeline.vue:385: [clock press] border-color var(--spring-press-duration) ease;
+src/design/recipes/affordance.css:59: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/design/tokens/motion.css:17: [curve panel] `.glass-reveal[data-reveal]` register (the panel row reads `--enter-overlay-spring`, the
+src/design/tokens/motion.css:18: [curve panel] `--spring-panel` arrival), so the popover bloom is the library's and atlas re-points nothing. */
+src/design/tokens/motion.css:46: [curve press own; clock press] (`--spring-press` on `--spring-press-duration`, the release on `--spring-press-exit-duration`), and
+src/design/tokens/motion.css:56: [clock press derived] as `transition: color var(--transition-control), background var(--transition-control), …` so
+src/design/tokens/motion.css:58: [clock press derived; clock press] --transition-control: var(--spring-press-duration) var(--ease-standard);
+src/design/tokens/motion.css:92: [curve present] lands these alias FALLBACK-FIRST off the SHIPPED glass-ui register (`--spring-present`, the rung
+src/design/tokens/motion.css:98: [curve present] --spring-present
+src/editorial/AnimatedRule.vue:185: [clock panel; curve panel own] transition: transform var(--spring-panel-duration) var(--spring-panel);
+src/editorial/StoryGround.vue:179: [clock present] transition: opacity var(--spring-present-duration) var(--ease-out);
+src/filter/ui/components/YearScrubber.vue:414: [clock press derived] transition: color var(--transition-control);
+src/filter/ui/components/YearScrubber.vue:428: [clock press derived] background-color var(--transition-control),
+src/filter/ui/components/YearScrubber.vue:429: [clock press derived] border-color var(--transition-control),
+src/filter/ui/components/YearScrubber.vue:430: [clock press derived] scale var(--transition-control);
+src/interaction/FigureNote.vue:103: [clock press derived] transition: background-color var(--transition-control);
+src/interaction/FigureNote.vue:153: [clock press derived] transition: translate var(--transition-control);
+src/interaction/GlossaryDialog.vue:257: [clock press derived] border-color var(--transition-control),
+src/interaction/GlossaryDialog.vue:258: [clock press derived] font-weight var(--transition-control);
+src/interaction/HoverCard.vue:942: [clock dock; curve dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/interaction/Term.vue:180: [clock press derived] background-color var(--transition-control),
+src/interaction/Term.vue:181: [clock press derived] text-decoration-color var(--transition-control);
+src/motion/lean-catalog.ts:131: [curve press] const OVERSHOOT = "--spring-press";
+src/platform/chrome/background/AuroraVeilStage.vue:120: [clock present] transition: border-color var(--spring-present-duration) var(--ease-out);
+src/platform/chrome/dock/Dock.css:314: [clock dock] animation: usf-dock-swap-in var(--spring-dock-duration) var(--ease-out) both;
+src/platform/chrome/dock/Dock.css:357: [clock dock; curve dock own] transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:5: [clock dock] //          its clip on glass's dock spring (`--spring-dock-duration`, 210 ms at tempo 1, so not the
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:126: [clock dock] // glass's dock spring (`--spring-dock-duration`, 210 ms at tempo 1), within two frames.
+src/platform/chrome/dock/MembraneTitleLozenge.vue:85: [clock dock; curve dock own] clip-path var(--spring-dock-duration) var(--spring-dock),
+src/platform/chrome/dock/components/DockNavItem.vue:98: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/dock/components/DockNavItem.vue:134: [curve dock] /* The rung rise rides the library spring register (`--spring-dock` + its duration). No
+src/platform/chrome/dock/components/DockNavItem.vue:137: [clock dock] animation: usf-dock-rung-rise var(--spring-dock-duration)
+src/platform/chrome/dock/components/DockNavItem.vue:138: [curve dock] var(--spring-dock) both;
+src/platform/chrome/dock/components/DockNavItem.vue:139: [clock press] animation-delay: calc(min(var(--rivet-i, 0), 4) * var(--spring-press-duration) / 3);
+src/platform/chrome/dock/components/DockNumeral.vue:43: [clock press derived] color var(--transition-control),
+src/platform/chrome/dock/components/DockNumeral.vue:44: [clock press derived] background var(--transition-control),
+src/platform/chrome/dock/components/DockNumeral.vue:45: [clock press derived] border-color var(--transition-control);
+src/platform/chrome/dock/components/DockProgressRim.vue:27: [clock present] transition: opacity var(--spring-present-duration) var(--ease-out);
+src/platform/chrome/dock/components/DockRoster.vue:76: [clock press] transition: background-color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockRoster.vue:90: [clock press] transition: color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockSavedViews.vue:70: [clock press] transition: color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockSearch.vue:161: [clock press] transition: background-color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/masthead/BrandMark.vue:149: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/masthead/SiteColophon.vue:257: [clock press derived] transition: text-decoration-color var(--transition-control);
+src/platform/chrome/shell/SiteShell.vue:195: [clock dock] animation-duration: var(--spring-dock-duration);
+src/platform/chrome/shell/SiteShell.vue:201: [clock dock; curve dock own] animation: site-arrive var(--spring-dock-duration) var(--spring-dock) both;
+tests/unit/dp3-dock-motion.spec.ts:15: [clock press] expect(sfc).toMatch(/animation-delay:\s*calc\(min\(var\(--rivet-i, 0\), 4\) \* var\(--spring-press-duration\) \/ 3\)/);
+tests/unit/dp5-motion-root.spec.ts:43: [curve press] expect(css).toMatch(/\[data-afd="click"\]:active \{[^}]*var\(--spring-press\)/);
+tests/unit/spring-clock.spec.ts:16: [curve dock] expect(shell).not.toMatch(/var\(--spring-dock,\s*ease\)/);
+tests/unit/spring-clock.spec.ts:17: [clock dock; curve dock own] expect(shell).toMatch(/var\(--spring-dock-duration\) var\(--spring-dock\)/);

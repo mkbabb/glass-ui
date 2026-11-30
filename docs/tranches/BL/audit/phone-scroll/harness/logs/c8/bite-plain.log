@@ -1,0 +1,195 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/c8-plain
+
+ ❯ tests/c8/exit-clock.test.ts (2 tests | 2 failed) 8ms
+     × calls done on the frame after the one that reached the end 6ms
+     × never calls done once stopped on its last frame 1ms
+ ❯ tests/c8/sheet-motion.test.ts (23 tests | 8 failed) 203ms
+     × travels the box and its gap to the edge, so a sheet set in from it leaves wholly 5ms
+     × scales the law to 0 below its floor 1ms
+     × is the law at and above its floor, and wherever the floor is 0 0ms
+     × fades in from 0 and slides past the edge on the way in, until the lowest rung 47ms
+     × fades out from what it shows when a close starts below the lowest rung 16ms
+     × fades out from the lowest rung on a close from rest 13ms
+     × opens again from 0 after a close that started below the lowest rung 17ms
+     × carries the dim on when the host lowers its lowest rung on the way in 12ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c8/exit-clock.test.ts > runExitClock > calls done on the frame after the one that reached the end
+AssertionError: expected [ 'frame 0.67', 'tick', …(2) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+  [
++   "frame 0.67",
+    "tick",
+    "frame 1.00",
+-   "tick",
+    "done",
+  ]
+
+ ❯ tests/c8/exit-clock.test.ts:38:31
+     36|         expect(seen[seen.length - 1]).toBe(1);
+     37|         // The end is a frame of its own; done follows it on the next,…
+     38|         expect(log.slice(-4)).toEqual(["tick", "frame 1.00", "tick", "…
+       |                               ^
+     39|         expect(log.filter((l) => l === "done")).toHaveLength(1);
+     40|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/c8/exit-clock.test.ts > runExitClock > never calls done once stopped on its last frame
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/c8/exit-clock.test.ts:66:22
+     64|         }
+     65|         expect(ended).toBe(true);
+     66|         expect(done).toBe(0);
+       |                      ^
+     67|     });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > sheetSlideTransform — a translate LONGHAND, never a transform fn > travels the box and its gap to the edge, so a sheet set in from it leaves wholly
+AssertionError: expected '100% 0' to be 'calc(1 * (100% + 20px)) 0' // Object.is equality
+
+Expected: "calc(1 * (100% + 20px)) 0"
+Received: "100% 0"
+
+ ❯ tests/c8/sheet-motion.test.ts:69:53
+     67|
+     68|     it("travels the box and its gap to the edge, so a sheet set in fro…
+     69|         expect(sheetSlideTransform("right", 1, 20)).toBe("calc(1 * (10…
+       |                                                     ^
+     70|         expect(sheetSlideTransform("left", 1, 20)).toBe("calc(-1 * (10…
+     71|         expect(sheetSlideTransform("bottom", 0.5, 12)).toBe("0 calc(0.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > scrimDetentRamp (the law on the way in and out) > scales the law to 0 below its floor
+TypeError: scrimDetentRamp is not a function
+ ❯ tests/c8/sheet-motion.test.ts:101:16
+     99| describe("scrimDetentRamp (the law on the way in and out)", () => {
+    100|     it("scales the law to 0 below its floor", () => {
+    101|         expect(scrimDetentRamp(0, 0.4)).toBe(0);
+       |                ^
+    102|         expect(scrimDetentRamp(-0.02, 0.4)).toBe(0);
+    103|         expect(scrimDetentRamp(0.2, 0.4)).toBeCloseTo((0.28 + 0.44 * 0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > scrimDetentRamp (the law on the way in and out) > is the law at and above its floor, and wherever the floor is 0
+TypeError: scrimDetentRamp is not a function
+ ❯ tests/c8/sheet-motion.test.ts:108:47
+    106|
+    107|     it("is the law at and above its floor, and wherever the floor is 0…
+    108|         for (const t of [0.4, 0.7, 1]) expect(scrimDetentRamp(t, 0.4))…
+       |                                               ^
+    109|         expect(scrimDetentRamp(0, 0)).toBe(0.28);
+    110|         expect(scrimDetentRamp(0.1, 0)).toBeCloseTo(0.28 + 0.44 * 0.1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > a detented sheet's way in and way out > fades in from 0 and slides past the edge on the way in, until the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/c8/sheet-motion.test.ts:172:24
+    170|         open.value = true;
+    171|         await at(0);
+    172|         expect(past()).toBe(true);
+       |                        ^
+    173|         expect(dim()).toBe(0);
+    174|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from what it shows when a close starts below the lowest rung
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/c8/sheet-motion.test.ts:202:24
+    200|         open.value = false;
+    201|         await at(0.2);
+    202|         expect(past()).toBe(true);
+       |                        ^
+    203|         expect(dim()).toBeCloseTo(LAW(0.2), 6);
+    204|         await at(0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > a detented sheet's way in and way out > fades out from the lowest rung on a close from rest
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/c8/sheet-motion.test.ts:217:24
+    215|         open.value = false;
+    216|         await at(0.6);
+    217|         expect(past()).toBe(true);
+       |                        ^
+    218|         expect(dim()).toBeCloseTo(LAW(0.6), 6);
+    219|         await at(0.2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > a detented sheet's way in and way out > opens again from 0 after a close that started below the lowest rung
+AssertionError: expected 0.28 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.28
+
+ ❯ tests/c8/sheet-motion.test.ts:234:23
+    232|         open.value = true;
+    233|         await at(0);
+    234|         expect(dim()).toBe(0);
+       |                       ^
+    235|         await at(0.1);
+    236|         expect(dim()).toBeCloseTo(LAW(0.1) / 4, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/c8/sheet-motion.test.ts > a detented sheet's way in and way out > carries the dim on when the host lowers its lowest rung on the way in
+AssertionError: expected 0.41200000000000003 to be close to 0.22472727272727272, received difference is 0.1872727272727273, but expected 5e-7
+ ❯ tests/c8/sheet-motion.test.ts:247:24
+    245|         await at(0.3);
+    246|         const before = dim();
+    247|         expect(before).toBeCloseTo((LAW(0.3) * 0.3) / 0.55, 6);
+       |                        ^
+    248|         lowest.value = 0.3;
+    249|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 15 passed (25)
+   Start at  22:26:32
+   Duration  1.76s (transform 785ms, setup 142ms, import 1.14s, tests 211ms, environment 414ms)
+

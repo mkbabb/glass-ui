@@ -1,0 +1,9 @@
+row 52a (52a-no-overshoot-past-panel.patch)
+ red (base + the row's tests):
+  tests/styles/no-overshoot-past-panel.test.ts: exit 1; Tests 2 failed (2)
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the press spring over its own clock
+      AssertionError: expected 'transition: rotate var(--spring-prese…' to be 'transition: rotate var(--spring-press…' // Object.is equality
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+      AssertionError: expected 'linear(\n        0,\n        -0.012,\…' to be 'var(--spring-panel)' // Object.is equality
+error: patch failed: src/components/select/SelectTrigger.vue:76
+error: src/components/select/SelectTrigger.vue: patch does not apply

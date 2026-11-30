@@ -1,0 +1,11 @@
+row 48 (48-disclosure-armed.patch)
+ red (base + the row's tests):
+  tests/components/collapsible.contract.test.ts: exit 1; Tests 2 failed | 7 passed (9)
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+      AssertionError: expected false to be true // Object.is equality
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+      AssertionError: expected [] to have a length of 1 but got +0
+ alone (base + 48):
+  tests/components/collapsible.contract.test.ts: exit 0; Tests 9 passed (9)
+ chain:
+  tests/components/collapsible.contract.test.ts: exit 0; Tests 9 passed (9)
