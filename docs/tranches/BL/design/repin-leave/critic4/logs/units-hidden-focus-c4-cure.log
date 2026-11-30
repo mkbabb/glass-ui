@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c4-cure
+
+ ❯ tests/components/_shared/critic4-hidden-focus.test.ts (2 tests | 2 failed) 91ms
+     × Select 65ms
+     × modal DropdownMenu 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic4-hidden-focus.test.ts > a leaving Select or modal menu: focus against reka's page hide > Select
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/_shared/critic4-hidden-focus.test.ts:67:68
+     65|         wrapper.unmount();
+     66|         expect(during.mounted).toBe(true);
+     67|         expect(during.focus === "trigger" && during.triggerHidden).toB…
+       |                                                                    ^
+     68|     });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/_shared/critic4-hidden-focus.test.ts > a leaving Select or modal menu: focus against reka's page hide > modal DropdownMenu
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/_shared/critic4-hidden-focus.test.ts:92:68
+     90|         wrapper.unmount();
+     91|         expect(during.mounted).toBe(true);
+     92|         expect(during.focus === "trigger" && during.triggerHidden).toB…
+       |                                                                    ^
+     93|     });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:42:36
+   Duration  782ms (transform 297ms, setup 35ms, import 464ms, tests 91ms, environment 97ms)
+

@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c4-cure
+
+ ❯ tests/components/_shared/critic4-relay-scroll.test.ts (1 test | 1 failed) 18ms
+     × holds the box through a re-lay that a later scroll does not carry 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic4-relay-scroll.test.ts > useLeavingPopper latch, a re-lay then a scroll > holds the box through a re-lay that a later scroll does not carry
+AssertionError: expected DOMRect{ [Symbol(x)]: 16, …(3) } to match object { x: 16, y: 700 }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
++   "bottom": 774,
++   "height": 44,
++   "left": 16,
++   "right": 136,
++   "top": 730,
++   "width": 120,
+    "x": 16,
+-   "y": 700,
++   "y": 730,
+  }
+
+ ❯ tests/components/_shared/critic4-relay-scroll.test.ts:41:24
+     39|         // route change; the trigger is in a fixed dock).
+     40|         other.dispatchEvent(new Event("scroll"));
+     41|         expect(held()).toMatchObject({ x: 16, y: 700 });
+       |                        ^
+     42|         wrapper.unmount();
+     43|         [trigger, content, other].forEach((el) => el.remove());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 23 passed (24)
+   Start at  19:38:10
+   Duration  2.43s (transform 973ms, setup 261ms, import 2.20s, tests 328ms, environment 1.01s)
+

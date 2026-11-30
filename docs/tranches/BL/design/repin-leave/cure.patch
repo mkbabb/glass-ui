@@ -1,25 +1,21 @@
 diff --git a/src/components/_shared/overlay/held-leave.ts b/src/components/_shared/overlay/held-leave.ts
 new file mode 100644
-index 0000000..935599a
+index 0000000..e255fa5
 --- /dev/null
 +++ b/src/components/_shared/overlay/held-leave.ts
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,38 @@
 +import { onBeforeUnmount, watch } from "vue";
 +import type { LeaveFinishedDetail, LeaveKind } from "./leave-finished";
 +
 +/**
 + * The end of a leave a spring carries (a Dialog, a Sheet), announced as
 + * `useLeaveFinished` announces every other surface's: once per close, as the Vue emit and
-+ * as a `leave-finished` event from the content element, bubbling and composed, with the
-+ * surface's kind in `detail`.
++ * as a bubbling, composed `leave-finished` event from the content, kind in `detail`.
 + *
-+ * The spring keeps the content mounted past reka's logical close, so reka's `Presence`
-+ * does not know when this leave ends: from reka-ui 2.11 it reports the end at the close,
-+ * with the plate still at full light. The leave ends when the content stops being
-+ * present: the spring lets it go in the frame its exit reaches its end, and with motion
-+ * off the close itself lets it go. That is before the render that removes it, so the
-+ * event still bubbles from it. A close reversed by a reopen keeps the content present
-+ * and announces nothing; an exit cut short by an unmount announces at the unmount.
++ * reka's `Presence` does not know when a spring's leave ends (from reka-ui 2.11 it reports
++ * the close, at full light). It ends when the content stops being present: in the frame
++ * the exit reaches its end, or at the close with motion off, before the render that
++ * removes it. A reopen announces nothing; an unmount mid-exit announces at the unmount.
 + */
 +export function useHeldLeaveFinished(o: {
 +    kind: LeaveKind;
@@ -48,11 +44,11 @@ index 0000000..935599a
 +}
 diff --git a/src/components/_shared/overlay/leaving-popper.ts b/src/components/_shared/overlay/leaving-popper.ts
 new file mode 100644
-index 0000000..447b519
+index 0000000..a1a1504
 --- /dev/null
 +++ b/src/components/_shared/overlay/leaving-popper.ts
-@@ -0,0 +1,123 @@
-+import { computed, onBeforeUnmount, onMounted, shallowRef, watch, type ComputedRef } from "vue";
+@@ -0,0 +1,126 @@
++import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
 +
 +type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
 +
@@ -63,23 +59,21 @@ index 0000000..447b519
 +}
 +
 +/**
-+ * A leaving popper holds where it is and takes nothing, as a leaving Sheet and Dialog
-+ * take nothing. reka keeps a closed list, menu or popover mounted through its exit and
-+ * places it against its anchor all the while, so a trigger re-laid while the plate fades
-+ * (a pick that navigates re-lays a dock) carried the leaving plate with it, and its rows
-+ * still took presses and keys.
++ * A leaving popper holds where it is and takes nothing, as a leaving Sheet and Dialog do.
++ * reka keeps a closed list, menu or popover mounted through its exit, placed against its
++ * live anchor, so a trigger re-laid during the fade carried the plate, and its rows still
++ * took presses and keys.
 + *
-+ * - `reference`: the live anchor while open (it is set from the mount: reka hands a prop
-+ *   down its layers only if it was set then); from the close until a reopen, the anchor's
-+ *   box at the close, moved only by the scrolling since (`latch`).
-+ * - `inert` while closed: no key, no Tab, no press, nothing for assistive tech.
-+ * - A close made from the keyboard hands focus in the content to the trigger once the
-+ *   close has rendered (reka's focus trap holds it until then), so a key pressed during
-+ *   the leave reopens the surface, and a reopen hands focus back. A close a press made
-+ *   leaves focus where the press puts it, as reka does.
-+ * - `closeAutoFocus`, in the content's close-auto-focus at the unmount: a focus the reader
-+ *   moved during the leave stays where it is; the surface's own return runs only while
-+ *   focus is still in the content or on `body`.
++ * - `reference`: the live anchor while open (set from the mount: reka hands a prop down
++ *   its layers only if it was set then); from the close, the anchor's box at the close,
++ *   moved only as far as the anchor travels on a scroll (`latch`).
++ * - `inert` while closed.
++ * - Glass returns focus, not reka. The close hands focus in the content to the trigger
++ *   once it has rendered, so a key pressed during the leave reopens the surface, and a
++ *   reopen hands it back. At the unmount `closeAutoFocus` prevents reka's return and sends
++ *   focus left in the content or on `body` to the trigger. A press or a focus outside a
++ *   surface that leaves the page live (`outside`) leaves focus where it lands, as reka's
++ *   own return does.
 + */
 +export function useLeavingPopper(o: {
 +    open: () => boolean;
@@ -89,30 +83,36 @@ index 0000000..447b519
 +}): {
 +    reference: ComputedRef<Element | AnchorBox | undefined>;
 +    inert: ComputedRef<"" | undefined>;
++    outside: (event: Event) => void;
 +    closeAutoFocus: (event: Event) => void;
 +} {
-+    const held = shallowRef<AnchorBox | null>(null);
++    const held = shallowRef<Latch | null>(null);
 +    let focused: HTMLElement | null = null;
-+    let pointer = false;
-+    const note = (event: Event) => (pointer = event.type === "pointerdown");
-+    const INPUT = ["pointerdown", "keydown"];
-+    onMounted(() => INPUT.forEach((type) => document.addEventListener(type, note, true)));
-+    onBeforeUnmount(() =>
-+        INPUT.forEach((type) => document.removeEventListener(type, note, true)),
-+    );
++    let kept = false;
++    // The held box follows the anchor's scrolls until the content has gone.
++    const follow = () => (o.content() ? held.value?.follow() : unlatch());
++    const unlatch = () => {
++        held.value = null;
++        removeEventListener("scroll", follow, { capture: true });
++    };
++    const lost = () => {
++        const active = document.activeElement;
++        return active === document.body || !!(active && o.content()?.contains(active));
++    };
 +
 +    watch(
 +        o.open,
-+        (open, was) => {
++        (open) => {
++            unlatch();
 +            if (open) {
-+                held.value = null;
++                kept = false;
 +                return;
 +            }
-+            if (!was) return;
 +            held.value = latch(o.anchor());
++            if (held.value) addEventListener("scroll", follow, { capture: true, passive: true });
 +            const active = document.activeElement;
 +            focused =
-+                !pointer && active instanceof HTMLElement && o.content()?.contains(active)
++                !kept && active instanceof HTMLElement && o.content()?.contains(active)
 +                    ? active
 +                    : null;
 +        },
@@ -122,56 +122,55 @@ index 0000000..447b519
 +        o.open,
 +        (open) => {
 +            const trigger = o.trigger();
-+            const active = document.activeElement;
 +            if (open) {
-+                if (focused?.isConnected && active === trigger)
++                if (focused?.isConnected && document.activeElement === trigger)
 +                    focused.focus({ preventScroll: true });
 +                focused = null;
-+            } else if (
-+                focused &&
-+                (active === document.body || (active && o.content()?.contains(active)))
-+            )
-+                trigger?.focus({ preventScroll: true });
++            } else if (focused && lost()) trigger?.focus({ preventScroll: true });
 +        },
 +        { flush: "post" },
 +    );
++    onBeforeUnmount(unlatch);
 +    return {
 +        reference: computed(() => held.value ?? o.anchor() ?? undefined),
 +        inert: computed(() => (o.open() ? undefined : "")),
++        outside: (event) => {
++            if (!event.defaultPrevented) kept = true;
++        },
 +        closeAutoFocus: (event) => {
-+            const active = document.activeElement;
-+            const plate = event.target;
-+            const moved = active && active !== document.body;
-+            if (moved && !(plate instanceof Node && plate.contains(active))) event.preventDefault();
++            const trigger = o.trigger();
++            if (event.defaultPrevented || !trigger) return;
++            event.preventDefault();
++            if (!kept && lost()) trigger.focus({ preventScroll: true });
 +        },
 +    };
 +}
 +
++interface Latch extends AnchorBox {
++    follow(): void;
++}
++
 +/**
-+ * The anchor's box at the close, moved by the scrolling of everything that carries it
-+ * since: its scroll containers up to the first fixed box, the page's own among them.
-+ * A re-lay moves nothing, a scroll moves the box with its trigger, and the box names the
-+ * anchor as its context, so floating-ui still re-places on those scrolls.
++ * The anchor's box at the close, moved only as far as the anchor travels on a scroll: a
++ * sticky bar or a fixed dock holds it, a scroll that carries the trigger carries it, and
++ * a re-lay moves nothing. Its context is the anchor, so floating-ui re-places on those
++ * scrolls.
 + */
-+function latch(anchor: Element | AnchorBox | null | undefined): AnchorBox | null {
++function latch(anchor: Element | AnchorBox | null | undefined): Latch | null {
 +    if (!anchor) return null;
-+    const box = anchor.getBoundingClientRect();
 +    const el = anchor instanceof Element ? anchor : anchor.contextElement;
-+    const scrolls: [Element, number, number][] = [];
-+    for (let node: Element | null | undefined = el; node; node = node.parentElement) {
-+        if (node !== el) scrolls.push([node, node.scrollLeft, node.scrollTop]);
-+        if (getComputedStyle(node).position === "fixed") break;
-+    }
++    const start = anchor.getBoundingClientRect();
++    const box = new DOMRect(start.x, start.y, start.width, start.height);
++    let at = el?.getBoundingClientRect();
 +    return {
 +        contextElement: el,
-+        getBoundingClientRect: () => {
-+            let x = box.x;
-+            let y = box.y;
-+            for (const [node, left, top] of scrolls) {
-+                x += left - node.scrollLeft;
-+                y += top - node.scrollTop;
-+            }
-+            return new DOMRect(x, y, box.width, box.height);
++        getBoundingClientRect: () => box,
++        follow: () => {
++            if (!el || !at) return;
++            const now = el.getBoundingClientRect();
++            box.x += now.x - at.x;
++            box.y += now.y - at.y;
++            at = now;
 +        },
 +    };
 +}
@@ -215,7 +214,7 @@ index a432afc..ff0aeaf 100644
              :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
              :force-mount="contentForceMount"
 diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
-index 1bdf86d..9c88c6a 100644
+index 1bdf86d..5171928 100644
 --- a/src/components/menu/DropdownMenuContent.vue
 +++ b/src/components/menu/DropdownMenuContent.vue
 @@ -1,5 +1,7 @@
@@ -226,34 +225,31 @@ index 1bdf86d..9c88c6a 100644
  import type {
      FocusOutsideEvent,
      PointerDownOutsideEvent,
-@@ -61,6 +63,7 @@ const placementProps = computed(() =>
-               alignOffset: props.alignOffset,
-               avoidCollisions: true,
-               collisionPadding: 16,
-+              reference: leaving.reference.value,
-           },
- );
- /* The root overhead publishes `open` and `modal`; the family reads its own reka root
-@@ -97,6 +100,18 @@ const leave = useLeaveFinished({
+@@ -97,6 +99,18 @@ const leave = useLeaveFinished({
      open: () => menuRoot?.open.value ?? false,
      emit: () => emit("leaveFinished"),
  });
-+/* A leaving menu holds where it is and takes no press or key; focus goes back to the
-+   trigger, and stays where the reader moves it (`_shared/overlay/leaving-popper.ts`). A
-+   pick that re-lays the trigger moves no part of it. It places against its trigger, as
-+   reka's own anchor does; a context menu stands at a point already, and has no trigger
-+   to hand focus to. */
++/* A leaving menu holds where it is and takes no press or key, and glass returns its
++   focus (`_shared/overlay/leaving-popper.ts`). A pick that re-lays the trigger moves no
++   part of it. It places against the consumer's `reference` or its trigger, as reka's own
++   anchor does; a context menu stands at a point already, and has no trigger to hand
++   focus to. */
 +const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRootContext(null);
 +const leaving = useLeavingPopper({
 +    open: () => menuRoot?.open.value ?? false,
-+    anchor: () => dropdownRoot?.triggerElement.value,
++    anchor: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
 +    trigger: () => dropdownRoot?.triggerElement.value,
 +    content: () => document.getElementById(dropdownRoot?.contentId ?? ""),
 +});
  const contentAttrs = computed(() =>
      overlayContentAttrs({
          role: "menu",
-@@ -118,11 +133,12 @@ const contentAttrs = computed(() =>
+@@ -114,15 +128,19 @@ const contentAttrs = computed(() =>
+             v-bind="{
+                 ...placementProps,
+                 ...forwardedAttrs,
++                reference: leaving.reference.value,
+                 ...contentAttrs,
                  ...leave.attrs,
              }"
              :data-plate="firm ? 'firm' : undefined"
@@ -261,8 +257,11 @@ index 1bdf86d..9c88c6a 100644
              @escape-key-down="emit('escapeKeyDown', $event)"
              @pointer-down-outside="emit('pointerDownOutside', $event)"
              @focus-outside="emit('focusOutside', $event)"
-             @interact-outside="emit('interactOutside', $event)"
+-            @interact-outside="emit('interactOutside', $event)"
 -            @close-auto-focus="emit('closeAutoFocus', $event)"
++            @interact-outside="
++                emit('interactOutside', $event), menuRoot?.modal.value || leaving.outside($event)
++            "
 +            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
          >
              <slot />
@@ -306,7 +305,7 @@ index 7a0e60e..2780ec5 100644
      >
          <slot />
 diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
-index 399aa41..1c0c907 100644
+index 399aa41..cfabeb7 100644
 --- a/src/components/popover/PopoverContent.vue
 +++ b/src/components/popover/PopoverContent.vue
 @@ -1,5 +1,6 @@
@@ -317,7 +316,7 @@ index 399aa41..1c0c907 100644
  import {
      HoverCardContent as RekaHoverCardContent,
      HoverCardPortal as RekaHoverCardPortal,
-@@ -8,14 +9,21 @@ import {
+@@ -8,14 +9,20 @@ import {
      injectHoverCardRootContext,
      injectPopoverRootContext,
  } from "reka-ui";
@@ -328,7 +327,6 @@ index 399aa41..1c0c907 100644
 +} from "../_shared/interaction";
  import {
      overlayContentAttrs,
-+    returnFocusQuietly,
      useDockParticipation,
 +    useExitPress,
      useLeaveFinished,
@@ -340,26 +338,22 @@ index 399aa41..1c0c907 100644
  import { usePopoverUnion } from "./popoverContext";
  
  /**
-@@ -176,25 +184,146 @@ const contentAttrs = computed(() =>
+@@ -176,25 +183,141 @@ const contentAttrs = computed(() =>
          class: props.class,
      }),
  );
 +
 +/* A MODAL POPOVER HOLDS THE PAGE WHILE IT IS OPEN, AND ONLY THEN. reka's modal arm turns
-+   `body`'s pointer events off until its content unmounts, its leave included, and takes
-+   no setting that lifts it sooner, so a leaving modal popover did not reopen from its
-+   trigger and the page took no press until it had gone. The root renders reka's
-+   non-modal arm for both (`Popover.vue`), and a modal popover holds the page itself:
++   `body`'s pointer events off until its content unmounts, so a leaving modal popover did
++   not reopen from its trigger and the page took no press until it had gone. The root
++   renders reka's non-modal arm for both (`Popover.vue`), and a modal popover holds the
++   page itself:
 +   - a clear layer under the plate takes a press beside it, which closes the popover and
-+     presses nothing; WebKit sends a tap's click only to an element that answers one,
-+     and reka's touch dismissal waits for that click, so the layer answers it. It carries
-+     reka's layer mark: a press on a layer authored before a surface is outside it, and
-+     inside any surface it was opened from;
-+   - the root lock holds the page's scroll;
-+   - the rest of the page is inert, as a modal `<dialog>` makes it: it takes no focus and
-+     assistive tech skips it, while Tab stays in the plate (reka's loop at its ends, and
-+     reka's guards in WebKit, below);
-+   - the close hands focus back to the trigger.
++     presses nothing. It answers a click (WebKit sends a tap's click only to an element
++     that answers one, and reka's touch dismissal waits for it) and carries reka's layer
++     mark, so it is outside the popover and inside any surface it was opened from;
++   - the root lock holds the page's scroll, and the rest of the page is inert, as a modal
++     `<dialog>` makes it (below).
 +   The hold lifts at the close through `useExitPress`, as the Select's, the Sheet's and
 +   the Dialog's outside block does, so the trigger reopens the popover while it leaves
 +   and the page takes presses through its leave. */
@@ -372,19 +366,14 @@ index 399aa41..1c0c907 100644
 +    if (!usesHoverRoot.value) exitPress.letThrough(event);
 +    emit("pointerDownOutside", event);
 +}
-+const returnToTrigger = returnFocusQuietly(() => popoverRoot?.triggerElement.value);
-+function onCloseAutoFocus(event: Event): void {
-+    emit("closeAutoFocus", event);
-+    leaving.closeAutoFocus(event);
-+    if (isModal.value) returnToTrigger(event);
-+}
-+/* Every node beside the plate's line to `body` goes inert, but for a node inert already,
-+   a clear layer, a live region, whose news still reads, and reka's focus guards. A surface
-+   opened from the plate (a list, a menu) comes later and is not touched. WebKit's Tab
-+   skips buttons, so a Tab in the plate goes to a guard, the one stop left outside it, and
-+   from there back where it came from: focus stays in the plate, and reka, which closes the
-+   popover on a focus outside it, sees none. */
-+const LIVE = '[data-slot="overlay-outside"], [aria-live], [data-reka-focus-guard]';
++/* Every node beside the plate's line to `body` goes inert, but a node inert already, a
++   clear layer, a live region (its news still reads) and reka's focus guards; a surface
++   opened from the plate comes later and is not touched. WebKit's Tab skips buttons, so a
++   Tab in the plate reaches a guard, and goes back where it came from before reka, which
++   closes the popover on a focus outside it, sees it. */
++const LIVE =
++    '[data-slot="overlay-outside"], [aria-live], [role="status"], [role="alert"], ' +
++    '[role="log"], [data-reka-focus-guard]';
 +function holdPage(plate: Element): () => void {
 +    const skip = new Set([plate, ...document.querySelectorAll(LIVE)]);
 +    const line = new Set<Element>();
@@ -433,12 +422,11 @@ index 399aa41..1c0c907 100644
 +);
 +onBeforeUnmount(release);
 +
-+/* A leaving panel holds where it is and takes no press or key; focus goes back to the
-+   trigger, and stays where the reader moves it (`_shared/overlay/leaving-popper.ts`). It
-+   places against `reference` or its own trigger, as reka's anchor does; a panel placed
-+   against a `PopoverAnchor` follows it, since the root keeps that anchor out of reach. A
-+   hover card keeps its pointer, so a pointer that comes back over it while it leaves
-+   turns it back. */
++/* A leaving panel holds where it is and takes no press or key, and glass returns its
++   focus (`_shared/overlay/leaving-popper.ts`). It places against `reference` or its own
++   trigger, as reka's anchor does; a panel placed against a `PopoverAnchor` follows it,
++   since the root keeps that anchor out of reach. A hover card keeps its pointer, so a
++   pointer that comes back over it while it leaves turns it back. */
 +const leaving = useLeavingPopper({
 +    open: () =>
 +        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
@@ -450,8 +438,11 @@ index 399aa41..1c0c907 100644
 +        return popoverRoot?.triggerElement.value;
 +    },
 +    trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
-+    content: () =>
-+        usesHoverRoot.value ? null : document.getElementById(popoverRoot?.contentId ?? ""),
++    content: () => {
++        if (!usesHoverRoot.value) return document.getElementById(popoverRoot?.contentId ?? "");
++        const el = unrefElement(contentRef);
++        return el instanceof Element ? el : null;
++    },
 +});
  </script>
  
@@ -482,15 +473,18 @@ index 399aa41..1c0c907 100644
 -            @pointer-down-outside="emit('pointerDownOutside', $event)"
 +            @pointer-down-outside="onPointerDownOutside"
              @focus-outside="emit('focusOutside', $event)"
-             @interact-outside="emit('interactOutside', $event)"
+-            @interact-outside="emit('interactOutside', $event)"
++            @interact-outside="
++                emit('interactOutside', $event), isModal || leaving.outside($event)
++            "
              @open-auto-focus="emit('openAutoFocus', $event)"
 -            @close-auto-focus="emit('closeAutoFocus', $event)"
-+            @close-auto-focus="onCloseAutoFocus"
++            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
          >
              <slot />
          </component>
 diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
-index 639f3ef..3adbc29 100644
+index 639f3ef..df789dc 100644
 --- a/src/components/select/SelectContent.vue
 +++ b/src/components/select/SelectContent.vue
 @@ -2,6 +2,7 @@
@@ -518,7 +512,7 @@ index 639f3ef..3adbc29 100644
  }));
  /* The stamp comes from the ONE module now, not from a hand-copied attribute
     pair. The listbox PLATE stays #81's (`[data-slot="select-content"]`,
-@@ -127,6 +129,14 @@ function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+@@ -127,6 +129,17 @@ function onPointerDownOutside(event: PointerDownOutsideEvent): void {
      exitPress.letThrough(event);
      emit("pointerDownOutside", event);
  }
@@ -526,14 +520,17 @@ index 639f3ef..3adbc29 100644
 +   trigger, and stays where the reader moves it (`_shared/overlay/leaving-popper.ts`). */
 +const leaving = useLeavingPopper({
 +    open: () => selectRoot?.open.value ?? false,
-+    anchor: () => (sheet.value ? viewportFoot : selectRoot?.triggerElement.value),
++    anchor: () =>
++        sheet.value
++            ? viewportFoot
++            : ((attrs.reference as Element | undefined) ?? selectRoot?.triggerElement.value),
 +    trigger: () => selectRoot?.triggerElement.value,
 +    content: () => document.getElementById(selectRoot?.contentId ?? ""),
 +});
  
  const dock = useDockParticipation({
      close: () => {
-@@ -169,7 +179,7 @@ const dock = useDockParticipation({
+@@ -169,7 +182,7 @@ const dock = useDockParticipation({
                      props.class,
                  )
              "
@@ -543,7 +540,7 @@ index 639f3ef..3adbc29 100644
              @pointer-down-outside="onPointerDownOutside"
              @keydown="openInput?.mark('keyboard')"
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index e9d657d..d93f293 100644
+index e9d657d..3a47194 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
 @@ -17,9 +17,9 @@ import { surfaceClass } from "../_shared/surface/resolve";
@@ -622,7 +619,7 @@ index e9d657d..d93f293 100644
      emit: () => emits("leaveFinished"),
  });
  // The forwarded emits carry the leave emit as a listener; on reka's content it would
-@@ -361,121 +366,126 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -361,121 +366,125 @@ const contentStyle = computed<CSSProperties>(() => ({
               the viewport centre, and a sheet is anchored at an edge: the pool would
               frost the middle of the page with nothing engaged inside it. -->
          <ModalOverlay :opacity="scrimAlpha" :force-mount="scrimForceMount" />
@@ -658,10 +655,9 @@ index e9d657d..d93f293 100644
 -                 capsule, the hover/press split and the focus ring are authored once in
 -                 `dialog/styles.css` on an UNSCOPED `[data-slot="dialog-close"]`, so the
 -                 sheet composes that rule and adds only its own gutter reservation.
-+        <!-- THE SHEET'S ROOT holds the plate and its frost sampler and lays out no box,
-+             so it is no backdrop root and no stacking context. A site that fades the
-+             sheet on its own clock animates `--sheet-fade` here, on the plate's parent,
-+             and the frost goes with the plate. -->
++        <!-- THE SHEET'S ROOT holds the plate and its frost sampler and lays out no box (no
++             backdrop root, no stacking context). A site's fade of `--sheet-fade` here
++             takes the frost with the plate. -->
 +        <div v-if="present" data-slot="sheet" style="display: contents">
 +            <RekaDialogContent
 +                v-bind="{
@@ -862,7 +858,7 @@ index e9d657d..d93f293 100644
      </RekaDialogPortal>
  </template>
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index a517a60..881b28c 100644
+index a517a60..001f888 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
 @@ -76,6 +76,9 @@ export interface UseSheetDetentsReturn {
@@ -875,31 +871,29 @@ index a517a60..881b28c 100644
  /** Controls own their gestures; a drag never starts on one. */
  const INTERACTIVE = "button, a[href], input, select, textarea, [contenteditable=true]";
  /** The two surfaces that drag unconditionally: the grip, and the header above it. */
-@@ -187,7 +190,11 @@ export function useSheetDetents(
+@@ -187,7 +190,10 @@ export function useSheetDetents(
      function onFrame(value: number) {
          t.value = value;
          if (rising.value !== null && spring?.settled) rising.value = null;
 -        if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
-+        // A closing sheet lets go once it is past its edge, not when its spring settles:
-+        // the travel spring rings below 0, out of sight, for about as long again as the
-+        // sheet took to leave.
++        // A closing sheet lets go past its edge, not when its spring settles: the spring
++        // rings below 0, out of sight, about as long again as the sheet took to leave.
 +        const past = spring?.settled || value <= EXIT_EDGE;
 +        if (!open.value && spring?.target === 0 && past) present.value = false;
      }
  
      /**
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 24f3859..902520a 100644
+index 24f3859..6b1a771 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
-@@ -73,6 +73,16 @@
+@@ -73,6 +73,15 @@
      initial-value: 0;
  }
  
 +/* THE SITE'S FADE OF THE SHEET. A site that fades a sheet on its own clock animates this
-+ * on the sheet's root (`[data-slot="sheet"]`, the plate's parent), and the plate and its
-+ * frost sampler both paint at it (the rule beside the sampler, below). It is registered so
-+ * a Web Animation interpolates it; the initial is `1`, a sheet no site fades. */
++ * on the sheet's root (`[data-slot="sheet"]`, the plate's parent); the plate and its frost
++ * sampler both paint at it (below). Registered, so a Web Animation interpolates it. */
 +@property --sheet-fade {
 +    syntax: "<number>";
 +    inherits: true;
@@ -909,14 +903,12 @@ index 24f3859..902520a 100644
  /* THE DETENTED ROOT IS TWO ROWS, and it has to be: the grip's 44px target, then whatever
   * the rung leaves. A region given `block-size: 100%` resolves that percentage against the
   * WHOLE content box while sitting BELOW the handle, so the flow ran exactly one handle
-@@ -358,6 +368,14 @@
+@@ -358,6 +367,12 @@
          anchor-name: --glass-sheet-edge;
      }
  
-+    /* ONE OPACITY FOR THE PLATE AND ITS SAMPLER. The sampler cannot sit in the plate, so it
-+     * cannot take the plate's opacity; both read the site's fade from the sheet's root
-+     * instead. Under reduced motion each writes glass's own fade times this one inline
-+     * (`SheetContent.vue`). */
++    /* ONE OPACITY FOR THE PLATE AND ITS SAMPLER, which cannot sit in the plate: both read
++     * the site's fade from the sheet's root, times glass's own reduced fade inline. */
 +    :where([data-slot="sheet-content"], [data-slot="glass-graded-halo"]) {
 +        opacity: var(--sheet-fade);
 +    }
@@ -925,22 +917,19 @@ index 24f3859..902520a 100644
          backdrop-filter: none;
      }
 diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
-index b539c15..95fbb8a 100644
+index b539c15..68c4714 100644
 --- a/src/styles/glass/reveal.css
 +++ b/src/styles/glass/reveal.css
-@@ -207,6 +207,22 @@
+@@ -207,6 +207,19 @@
          animation: glass-reveal-hold var(--reveal-exit-clock) linear both;
      }
  
-+    /* A LEAVING SURFACE TAKES NO PRESS. Once closed, a list, a menu, a click popover, a
-+       hint and a toast let every press through while they leave, as a leaving Sheet and
-+       Dialog do: a press at the trigger's place reaches the trigger and reopens the
-+       surface, and a row sliding past under the finger is never picked. reka's popper
-+       wrapper keeps the plate's laid-out box while the plate slides out of it, so it lets
-+       the press through too. The rule is `!important` because reka writes
-+       `pointer-events: auto` inline on a layer that stands above another layer still
-+       holding the page (a list leaving inside a modal Dialog). A hover card keeps its
-+       pointer: one that comes back over it while it leaves turns it back. */
++    /* A LEAVING SURFACE TAKES NO PRESS. A closed list, menu, click popover, hint or toast
++       lets every press through while it leaves, as a leaving Sheet and Dialog do, and so
++       does reka's popper wrapper, which keeps the plate's box: a press at the trigger's
++       place reopens the surface, and no row is picked. `!important` beats the inline
++       `pointer-events: auto` reka writes on a layer above one that holds the page (a list
++       leaving inside a modal Dialog). A hover card keeps its pointer, to turn back. */
 +    .glass-reveal[data-state="closed"]:not([role="group"]),
 +    [data-reka-popper-content-wrapper]:has(
 +            > .glass-reveal[data-state="closed"]:not([role="group"])
@@ -1041,30 +1030,30 @@ index 0000000..684d8bb
 +});
 diff --git a/tests/components/_shared/leaving-popper.test.ts b/tests/components/_shared/leaving-popper.test.ts
 new file mode 100644
-index 0000000..277d8e4
+index 0000000..304fdff
 --- /dev/null
 +++ b/tests/components/_shared/leaving-popper.test.ts
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,151 @@
 +import { mount } from "@vue/test-utils";
 +import { describe, expect, it } from "vitest";
 +import { defineComponent, h, nextTick, ref } from "vue";
 +
 +import { useLeavingPopper } from "@glass/components/_shared/overlay/leaving-popper";
++import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
++import { Select, SelectContent, SelectItem, SelectTrigger } from "@glass/components/select";
 +
-+// A leaving popper holds the anchor's box from the close, moved only by the page's
-+// scrolling, is inert while it leaves, and hands focus to the trigger.
++// A leaving popper holds the anchor's box from the close, moved only as far as the anchor
++// travels on a scroll, is inert while it leaves, and returns focus itself.
 +function mountPopper() {
 +    const open = ref(true);
-+    const scroller = document.createElement("div");
-+    const trigger = document.createElement("button");
-+    const content = document.createElement("div");
-+    const row = document.createElement("button");
++    const [scroller, content] = [document.createElement("div"), document.createElement("div")];
++    const [trigger, row] = [document.createElement("button"), document.createElement("button")];
 +    const field = document.createElement("input");
 +    scroller.append(trigger);
 +    content.append(row);
 +    document.body.append(scroller, content, field);
-+    let x = 16;
-+    trigger.getBoundingClientRect = () => new DOMRect(x, 700, 120, 44);
++    let at = { x: 16, y: 700 };
++    trigger.getBoundingClientRect = () => new DOMRect(at.x, at.y, 120, 44);
 +    let leaving: ReturnType<typeof useLeavingPopper> | undefined;
 +    const Host = defineComponent({
 +        setup() {
@@ -1072,40 +1061,33 @@ index 0000000..277d8e4
 +                open: () => open.value,
 +                anchor: () => trigger,
 +                trigger: () => trigger,
-+                content: () => content,
++                content: () => (content.isConnected ? content : null),
 +            });
 +            return () => h("div");
 +        },
 +    });
 +    const wrapper = mount(Host, { attachTo: document.body });
-+    const unmountEvent = () => {
-+        const event = new CustomEvent("unmount", { cancelable: true });
-+        content.addEventListener("unmount", (e) => leaving!.closeAutoFocus(e), { once: true });
-+        content.dispatchEvent(event);
-+        return event;
-+    };
 +    return {
-+        open,
-+        leaving: leaving!,
-+        scroller,
-+        trigger,
-+        row,
-+        field,
-+        unmountEvent,
-+        relay: (to: number) => (x = to),
-+        key: () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })),
-+        press: () => document.body.dispatchEvent(new Event("pointerdown", { bubbles: true })),
++        ...{ open, leaving: leaving!, trigger, row, field, content },
++        // reka's close-auto-focus at the unmount; `prevented` as a consumer's listener.
++        unmount: (prevented = false) => {
++            const event = new Event("unmount", { cancelable: true });
++            if (prevented) event.preventDefault();
++            leaving!.closeAutoFocus(event);
++            return event;
++        },
++        place: (x: number, y: number) => (at = { x, y }),
++        scroll: () => scroller.dispatchEvent(new Event("scroll")),
++        held: () => leaving!.reference.value!.getBoundingClientRect(),
 +        done: () => {
 +            wrapper.unmount();
-+            scroller.remove();
-+            content.remove();
-+            field.remove();
++            [scroller, content, field].forEach((el) => el.remove());
 +        },
 +    };
 +}
 +
 +describe("useLeavingPopper", () => {
-+    it("holds the anchor's box from the close, moved only by the page's scroll", async () => {
++    it("holds the anchor's box from the close, moved by the anchor's travel on a scroll", async () => {
 +        const p = mountPopper();
 +        expect(p.leaving.reference.value).toBe(p.trigger);
 +        expect(p.leaving.inert.value).toBeUndefined();
@@ -1113,23 +1095,28 @@ index 0000000..277d8e4
 +        p.open.value = false;
 +        await nextTick();
 +        expect(p.leaving.inert.value).toBe("");
-+        p.relay(46);
-+        p.scroller.scrollTop = 120;
 +        const held = p.leaving.reference.value!;
-+        expect(held).not.toBe(p.trigger);
 +        expect("contextElement" in held && held.contextElement).toBe(p.trigger);
-+        expect(held.getBoundingClientRect()).toMatchObject({ x: 16, y: 580 });
-+
-+        p.open.value = true;
-+        await nextTick();
++        // A scroll that leaves the trigger where it is (a sticky bar, a fixed dock).
++        p.scroll();
++        expect(p.held()).toMatchObject({ x: 16, y: 700 });
++        // A scroll that carries it.
++        p.place(16, 580);
++        p.scroll();
++        expect(p.held()).toMatchObject({ x: 16, y: 580 });
++        // A re-lay.
++        p.place(46, 580);
++        expect(p.held()).toMatchObject({ x: 16, y: 580 });
++        // Once the content has gone, a scroll lets the box go.
++        p.content.remove();
++        p.scroll();
 +        expect(p.leaving.reference.value).toBe(p.trigger);
 +        p.done();
 +    });
 +
-+    it("hands focus to the trigger at a keyboard close and back on a reopen", async () => {
++    it("hands focus to the trigger at the close and back on a reopen", async () => {
 +        const p = mountPopper();
 +        p.row.focus();
-+        p.key();
 +        p.open.value = false;
 +        await nextTick();
 +        expect(document.activeElement).toBe(p.trigger);
@@ -1140,35 +1127,66 @@ index 0000000..277d8e4
 +        p.done();
 +    });
 +
-+    it("leaves focus where a press puts it", async () => {
++    it("leaves focus where a press outside a live page puts it, for that close", async () => {
 +        const p = mountPopper();
 +        p.row.focus();
-+        p.press();
++        p.leaving.outside(new Event("interact-outside"));
 +        p.open.value = false;
 +        await nextTick();
++        expect(p.unmount().defaultPrevented).toBe(true);
 +        expect(document.activeElement).toBe(p.row);
++
++        p.open.value = true;
++        await nextTick();
++        p.open.value = false;
++        await nextTick();
++        expect(document.activeElement).toBe(p.trigger);
 +        p.done();
 +    });
 +
-+    it("keeps, at the unmount, a focus the reader moved during the leave", async () => {
++    it("returns focus left nowhere at the unmount, and keeps focus the reader moved", async () => {
 +        const p = mountPopper();
-+        p.row.focus();
-+        p.key();
 +        p.open.value = false;
 +        await nextTick();
 +        p.field.focus();
-+        expect(p.unmountEvent().defaultPrevented).toBe(true);
++        expect(p.unmount().defaultPrevented).toBe(true);
++        expect(document.activeElement).toBe(p.field);
 +
-+        // Focus left nowhere: the surface's own return runs.
 +        p.field.blur();
-+        expect(p.unmountEvent().defaultPrevented).toBe(false);
-+        p.row.focus();
-+        expect(p.unmountEvent().defaultPrevented).toBe(false);
++        p.unmount();
++        expect(document.activeElement).toBe(p.trigger);
++
++        // A consumer that prevents the event first keeps its say.
++        p.trigger.blur();
++        p.unmount(true);
++        expect(document.activeElement).toBe(document.body);
 +        p.done();
++    });
++
++    it("places the open Select list and menu against a consumer's reference", async () => {
++        const [reference, open] = [document.createElement("div"), ref(false)];
++        const wrapper = mount(
++            defineComponent(() => () => [
++                h(Select, { open: open.value }, () => [
++                    h(SelectTrigger),
++                    h(SelectContent, { reference }, () => h(SelectItem, { value: "a" })),
++                ]),
++                h(DropdownMenu, { open: open.value }, () => [
++                    h(DropdownMenuTrigger),
++                    h(DropdownMenuContent, { reference }, () => h(DropdownMenuItem)),
++                ]),
++            ]),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        open.value = true;
++        for (let i = 0; i < 4; i++) await nextTick();
++        const placed = wrapper.findAllComponents({ name: "PopperContent" });
++        expect(placed.map((popper) => popper.props("reference") === reference)).toEqual([true, true]);
++        wrapper.unmount();
 +    });
 +});
 diff --git a/tests/components/popover.contract.test.ts b/tests/components/popover.contract.test.ts
-index c91de6c..fd50f7e 100644
+index c91de6c..fff8a57 100644
 --- a/tests/components/popover.contract.test.ts
 +++ b/tests/components/popover.contract.test.ts
 @@ -199,10 +199,10 @@ describe("Popover trigger contract", () => {
@@ -1186,7 +1204,7 @@ index c91de6c..fd50f7e 100644
          expect(trigger.element.tagName).toBe("BUTTON");
          expect(trigger.attributes("type")).toBe("button");
          // …and the content states the modality the root now enforces. A caller's raw
-@@ -218,6 +218,75 @@ describe("Popover trigger contract", () => {
+@@ -218,6 +218,77 @@ describe("Popover trigger contract", () => {
              collisionPadding: 99,
              sticky: "always",
          });
@@ -1209,6 +1227,7 @@ index c91de6c..fd50f7e 100644
 +                <div>
 +                    <p data-page>The page</p>
 +                    <p data-live aria-live="polite"><span>12 results</span></p>
++                    <p data-status role="status"><span>3 kinds</span></p>
 +                    <Popover v-model:open="open" modal>
 +                        <PopoverTrigger>Filters</PopoverTrigger>
 +                        <PopoverContent :portal="false"><button type="button">Kind</button></PopoverContent>
@@ -1227,6 +1246,7 @@ index c91de6c..fd50f7e 100644
 +        expect(inert("[data-page]")).toBe("");
 +        expect(inert("[data-live]")).toBeUndefined();
 +        expect(inert("[data-live] span")).toBeUndefined();
++        expect(inert("[data-status] span")).toBeUndefined();
 +        const guards = [...document.querySelectorAll("[data-reka-focus-guard]")];
 +        expect(guards.length).toBeGreaterThan(0);
 +        expect(guards.some((guard) => guard.hasAttribute("inert"))).toBe(false);
