@@ -1,0 +1,20 @@
+{
+ "pseudoHover": [
+  ".glass-specular-track:before,.glass-wash:hover:before,.glass-wash:active:before,.glass-quiet:hover:before,.glass-quiet:active:before,.glass-resting:hover:before,.glass-resting:active:before,.glass-flo { transition:--specular-x var(--duration-fast,.15s) var(--ease-standard,ease-out), --specular-y var(--duration-fast,.15s) var(--ease-standard,ease-out), opacity v }",
+  ".glass-wash:hover:before,.glass-quiet:hover:before,.glass-resting:hover:before,.glass-floating:hover:before,.glass-overlay:hover:before,.glass-card:hover:before,.glass-specular-track:hover:before,.doc { --specular-intensity:var(--glass-specular-intensity-hover,.1) }",
+  ".glass-wash:active:before,.glass-quiet:active:before,.glass-resting:active:before,.glass-floating:active:before,.glass-overlay:active:before,.glass-card:active:before,.glass-specular-track:active:befo { --specular-intensity:var(--glass-specular-intensity-active,.16) }",
+  ".button.glass-specular-track:active:before { --specular-intensity:calc(var(--glass-specular-intensity-hover) + ( var(--glass-specular-intensity-active) - var(--glass-specular-intensity-hover) ) * var(--gla }",
+  ":where([data-slot=dialog-close]):hover:before { background:var(--foreground) }",
+  ":where([data-slot=dialog-close]):hover:before { background:color-mix(in oklab, var(--foreground) 5%, transparent) }",
+  ":where([data-slot=dialog-close]):hover:before { scale:var(--scale-hover) }",
+  ":where([data-slot=dialog-close]):active:before { background:var(--foreground) }",
+  ":where([data-slot=dialog-close]):active:before { background:color-mix(in oklab, var(--foreground) 12%, transparent) }",
+  ":where([data-slot=dialog-close]):active:before { scale:var(--scale-press) }",
+  ":where([data-slot=dialog-close]):is(:hover,:active):before { scale:1 }"
+ ],
+ "mouseReads": [
+  ".glass-wash:before,.glass-quiet:before,.glass-resting:before,.glass-floating:before,.glass-overlay:before,.glass-card:before,.glass-specular-track:before,.dock-icon-button:before,.dock-tab-button:befo",
+  ".glass-wash:before,.glass-quiet:before,.glass-resting:before,.glass-floating:before,.glass-overlay:before,.glass-card:before,.glass-specular-track:before,.dock-icon-button:before,.dock-tab-button:befo"
+ ],
+ "hoverRadial": []
+}

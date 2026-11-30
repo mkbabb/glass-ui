@@ -1,0 +1,54 @@
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index cdacda7..1586cfe 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -194,8 +194,11 @@
+             black 60%,
+             transparent 100%
+         );
+-        opacity: 0;
+-        transition: opacity var(--duration-fast, 0.2s) var(--ease-standard, ease-out);
++        /* Trial (round-4 critic): the light rides the registered intensity (initial 0),
++           so a box made on a live host starts from 0 in WebKit, not from opacity 1. */
++        --specular-intensity: 0;
++        opacity: var(--specular-intensity);
++        transition: --specular-intensity var(--duration-fast, 0.2s) var(--ease-standard, ease-out);
+     }
+ 
+     .glass-specular-track::before {
+@@ -352,7 +355,7 @@
+             [aria-expanded="true"],
+             [aria-current="page"]
+         )::before {
+-        opacity: var(--glass-specular-intensity-active, 0.16);
++        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+     }
+     /* Hover needs a pointer that hovers: on touch, `:hover` sticks to the last tapped
+        element, so an unfenced arm would hold the seat just tapped dark. The press
+@@ -370,7 +373,7 @@
+                 .dock-dropdown-trigger,
+                 :where(.button.glass-capsule)
+             ):not(.glass-specular-track):hover::before {
+-            opacity: 0;
++            --specular-intensity: 0;
+         }
+     }
+     :is(
+@@ -385,7 +388,7 @@
+             .dock-dropdown-trigger,
+             :where(.button.glass-capsule)
+         ):not(.glass-specular-track):active::before {
+-        opacity: 0;
++        --specular-intensity: 0;
+     }
+     :is(
+             .glass-wash,
+@@ -399,7 +402,7 @@
+             .dock-dropdown-trigger,
+             :where(.button.glass-capsule)
+         ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+-        opacity: 0;
++        --specular-intensity: 0;
+         transition: none;
+     }
+ }

@@ -1,0 +1,19 @@
+{
+ "pseudoHover": [
+  ".glass-specular-track:hover:before { --specular-intensity:var(--glass-specular-intensity-hover,.1) }",
+  ".glass-specular-track:active:before,.glass-specular-track:is(.is-active,.active,[data-active],[data-dragging],[data-state=checked],[data-state=on],[aria-pressed=true],[aria-selected=true],[aria-expand { --specular-intensity:var(--glass-specular-intensity-active,.16) }",
+  ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger,:where(.button.glass-capsule)):not(.glass-spec { opacity:0 }",
+  ":is(.glass-wash,.glass-quiet,.glass-resting,.glass-floating,.glass-overlay,.dock-icon-button,.dock-tab-button,.dock-select-trigger,.dock-dropdown-trigger,:where(.button.glass-capsule)):not(.glass-spec { opacity:0 }",
+  ":where([data-slot=dialog-close]):hover:before { background:var(--foreground) }",
+  ":where([data-slot=dialog-close]):hover:before { background:color-mix(in oklab, var(--foreground) 5%, transparent) }",
+  ":where([data-slot=dialog-close]):hover:before { scale:var(--scale-hover) }",
+  ":where([data-slot=dialog-close]):active:before { background:var(--foreground) }",
+  ":where([data-slot=dialog-close]):active:before { background:color-mix(in oklab, var(--foreground) 12%, transparent) }",
+  ":where([data-slot=dialog-close]):active:before { scale:var(--scale-press) }",
+  ":where([data-slot=dialog-close]):is(:hover,:active):before { scale:1 }"
+ ],
+ "mouseReads": [
+  ".glass-specular-track:before"
+ ],
+ "hoverRadial": []
+}

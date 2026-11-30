@@ -1,0 +1,63 @@
+diff --git a/src/components/tabs/styles/drag.css b/src/components/tabs/styles/drag.css
+index 38b4829..5b56cc6 100644
+--- a/src/components/tabs/styles/drag.css
++++ b/src/components/tabs/styles/drag.css
+@@ -8,16 +8,16 @@
+    The `useDragMorph` consumer adds this class to the morph element while
+    `dragging` is true (the SegmentedTabs indicator or DockLayerGroup travelling
+    indicator). It is the visual "this is grabbable + grabbed"
+-   affordance — the GRAB cursor + a sub-perceptual `--glass-specular` catch-light
+-   lift + the `will-change: transform` compositor hint that promotes the lozenge
+-   to its own layer for the 1:1 follow. It carries NO transform itself (the
++   affordance — the GRAB cursor + the `will-change: transform` compositor hint
++   that promotes the lozenge to its own layer for the 1:1 follow. No light rides
++   it (the block below). It carries NO transform itself (the
+    offset + squish are the primitive's own `transform`/`--stretch` writes, the
+    §6 compositor channels); this class only paints the affordance + the hint.
+ 
+    The grab cursor sits on the morph element AT REST too (a draggable indicator
+    reads grabbable before the grab), so `.glass-drag-grabbable` marks the rest
+    affordance and `.glass-drag-lift` adds the grabbing state. PRM does not gate
+-   the cursor/hint (they are not motion); the lift is a static specular nudge. */
++   the cursor/hint (they are not motion). */
+ @layer components {
+     .glass-drag-grabbable {
+         cursor: grab;
+diff --git a/src/composables/motion/spring/useLiquidPress.ts b/src/composables/motion/spring/useLiquidPress.ts
+index 02221c1..23405ba 100644
+--- a/src/composables/motion/spring/useLiquidPress.ts
++++ b/src/composables/motion/spring/useLiquidPress.ts
+@@ -63,8 +63,9 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
+     /**
+      * The custom-property NAME the live press value (0..1) is written under, for the
+      * surface CSS to read for the coupled brightness/specular leg. Default
+-     * `"--press-t"`. Button passes `"--glass-btn-press-t"` (the drive
+-     * the gleam already reads); the dock control passes `"--dock-press-t"`.
++     * `"--press-t"`. Button passes `"--glass-btn-press-t"`, which only a surface
++     * armed with `.glass-specular-track` reads (glass/material.css); the dock
++     * control passes `"--dock-press-t"`.
+      */
+     pressVar?: string;
+     /**
+diff --git a/src/styles/tokens/glass-fx.css b/src/styles/tokens/glass-fx.css
+index faec038..f6e2fe3 100644
+--- a/src/styles/tokens/glass-fx.css
++++ b/src/styles/tokens/glass-fx.css
+@@ -150,10 +150,13 @@
+        the field's own chroma through the plate, so a painted fringe is a second,
+        fictional source. */
+ 
+-    /* The moving-specular gleam radius (glass/material.css `::before`). The ONE knob
+-       BOUNDING the gleam geometry as a percentage of the plate so it can NEVER become a
+-       whole-surface disc — an unbounded implicit `circle at …` runs its stops to 55–75%
+-       of the half-diagonal, a wash on a small tile. 36% reads as a tracked edge glint. */
++    /* The `::before` light's radius (glass/material.css): the moving light on a surface
++       armed with `.glass-specular-track`, and the still state light on a rung or glass
++       Button that holds a state (the dock family sets its own, dock/styles/controls.css).
++       The ONE knob BOUNDING its geometry as a percentage of the plate so it can NEVER
++       become a whole-surface disc — an unbounded implicit `circle at …` runs its stops
++       to 55–75% of the half-diagonal, a wash on a small tile. 36% reads as a tracked
++       edge glint. */
+     --glass-specular-size: 36%;
+ 
+     /* Chassis curvature illusion — a subtle radial gradient at a plate's top centre that

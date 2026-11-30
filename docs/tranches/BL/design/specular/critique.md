@@ -310,3 +310,413 @@ Critic seat, 2026-11-29. Model `claude-opus-5-5`. I did not write the patch.
   - B1 and B2, each with its witness in both engines;
   - N3 and N5 in the record and the comments;
   - Q-3's two rows put to the orchestrator with N1's and N2's readings.
+
+## Round 3
+
+Critic seat, 2026-11-29. Model `claude-opus-5-5`. I did not write the patch.
+
+**Verdict: holds after fixes.** Both cures hold in both engines and both schemes, and so does the ruled motion gate. The patch applies on every base the brief names. One item blocks, and it is in the record: the CHANGELOG lines leave out the two deprecations `RULING.md` item 4 orders listed.
+
+### What I read, and on what
+
+- **The record:** `RULING.md`, `BRIEF.md`, `OWNER-READ.md`, `PROTOTYPE.md`, `ROOT.md`, `SITES.md`, rounds 1 and 2 of this critique, the colour-mix lane's `cure.patch`, and `cure.patch` and `cure-release-11.1.2.patch` in full.
+  - I compared round 3's patch with round 2's (the committed `cure.patch` at `f2568eae8`) file by file. Round 3 changes six files:
+    - `button/styles.css`;
+    - `material.css`;
+    - `drag.css`;
+    - `glass-specular-track.css`;
+    - `a11y-fallback.css`;
+    - `Button.vue`, in its comment only.
+- **My trees** (`trees/critic-r3-base`, `trees/critic-r3-cure`): fresh `git archive v11.1.1` copies without the top-level `docs/`. Each is its own git root, with `node_modules` linked to the main checkout.
+  - Both carry the colour-mix cure, and the cure tree carries this patch.
+  - Both were built with the build seat's `harness/build-tree.sh`, so the pages (`?sp=1`, `?sp=3`) are the build seat's.
+- **My probes** (`record/critic-r3/tools/`):
+  - `crit3.mjs` holds my cells:
+    - a held Button's fade on a state change, and the menu trigger's by key;
+    - held Buttons under press and under touch, and the reduced-motion press;
+    - copies of the page's own Button and chip markup, put into states the page does not hold;
+    - a held Button's hover on the whole face as well as on the face mean, with its `::before` opacity and background colour on every frame of hover in and out;
+    - the transition lists.
+  - `forced.mjs`: forced colours and atlas's on toggle. It runs in Chromium only, since Playwright emulates forced colours there alone.
+  - `run3.sh` and `serve2.mjs` serve both builds and run `crit3.mjs` and round 1's `harness/witness.mjs` unchanged. `run-extra.sh` runs round 2's `harness/r2/state.mjs` unchanged, and `restdiff.mjs`, which is round 2's with the page as a flag.
+  - `gate.py` reads the ruled gate from the witness records. `sum3.py` and `sum-state.py` print my cells.
+  - `apply-check.sh` and `train-apply.sh` run the apply checks. `static-read.mjs` (the build seat's) and `hover-wide.mjs` are the static reads. `vitest-pair.sh` runs the build seat's unit-file list.
+  - The records sit beside the tools in `record/critic-r3/`.
+- **Engines:** Playwright's Chromium headless shell 149.0.7827.55 and Playwright WebKit 26.5 (build 2311).
+  - Every run was headless at 2x, with one browser per run and one context per cell, each closed in a `finally`.
+  - Every WebKit run held `guarded --exclusive webkit`. A seat lock kept my browser runs from overlapping.
+
+### The 16:00 wipe, as it reached this seat
+
+- **What happened.** Between my reads at about 15:30 and 16:01, the main checkout's uncommitted work was reset.
+  - HEAD stayed at `f2568eae8`.
+  - At 16:00:50, `ROOT.md`, `SITES.md` and `cure.patch` went back to their committed round-2 text.
+  - At 16:00:59, the untracked files went: `cure-release-11.1.2.patch`, `harness/r3/`, `record/r3/`, `record/cure-r2.patch`, and my own `record/critic-r3/`, records and tools alike.
+  - My trees survived, because `trees/` is ignored.
+- **My runs.**
+  - My first Chromium run (15:40 to 15:49 in the guard's log) had finished, but its records went with the folder.
+  - My first WebKit run was still waiting for the lock, and its scripts were gone. I stopped it at about 16:02. The guard log has no start for it, so it never ran, and the guard did not refuse it. I did not retry it as it stood.
+- **What I rebuilt.**
+  - I regenerated round 3's two patches from my apply-check trees (`record/critic-r3/recovered/`). Each has 25 files, 411 lines added and 443 removed, in 1,469 lines.
+  - The orchestrator's restored `cure.patch` and `cure-release-11.1.2.patch` (`815dd1cbe`) are byte for byte the same as mine.
+  - Its restored `ROOT.md` and `SITES.md` (`4c556c748`) match my reads of 15:30, except for one trailing blank line each. So the record I critique is the record as it stood at 15:24.
+  - I rewrote my tools and ran every browser cell again, and the records in `record/critic-r3/` come from those runs.
+  - The build seat's `record/r3/` is not restored. Where `ROOT.md` cites it, I checked the claim against my own reading of the same cell.
+
+### Claims that hold
+
+- **Apply** (`logs/apply-check.log`, fresh archives of `src` and `tests`).
+  - **On `v11.1.1`:** the patch applies alone (`git apply --check`, then `git apply`). It also applies with the colour-mix cure in either order, and the two orders give the same files. The two patches share no file.
+  - **On `release/11.1.2`'s head** (`c61bad04b`, unchanged since the build seat read it):
+    - `cure.patch` fails at `DockTrigger.vue:7`, as `ROOT.md` says, and `cure-release-11.1.2.patch` applies.
+    - The head already carries the colour-mix cure: that patch reverses cleanly on it.
+    - The two patches add and remove the same lines. The four shared files are the four `ROOT.md` names.
+- **The static read** (`static-*.json`, the build seat's tool on my builds) reproduces `ROOT.md`:
+
+  | Rules | `v11.1.1` | Cure |
+  |---|---|---|
+  | hover or press paint on a surface's `::before` | 32 | 0 |
+  | pointer reads | 20 | 0 |
+  | radial surface rules | 14 | 5 |
+  | rules on the opt-in | 12 | 12 |
+
+- **My wider read** (`hover-wide-*.json`) finds no other pointer-driven paint.
+  - On the cure, the only rule that reads `--mouse-*` or `--specular-*` is `.glass-specular-track::before`, and no `:hover` rule declares a radial gradient.
+  - The only hover or press rules that reach a `::before` are:
+    - the opt-in's two;
+    - the state light's two, each `opacity: 0`;
+    - the Dialog close mark's, which is not a glass host.
+  - In `src`, no component carries the opt-in class or the directive, on the cure or on the patched release head.
+- **B1's cure: a glass Button that holds a state keeps its rest light** (`crit3-*.json`, `fade` and `heldRestDiff`). Cells: the three held Buttons and the menu trigger, four grounds, both engines.
+  - **At rest, held:** 0.12 in dark and 0.16 in light, on both trees. Base against cure, 0 device pixels differ on every Button and ground.
+  - **Hovered and pressed:** 0 on the cure, with 0.12 or 0.16 back after. On `v11.1.1` the held value stays throughout.
+  - **The state turned on and off through Vue, pointer away:**
+
+    | Engine | Tree | Frames | 60 Hz frames | Largest share in one 60 Hz frame |
+    |---|---|---|---|---|
+    | Chromium | cure | 19 to 21 | 10 | 0.212 to 0.219 |
+    | WebKit | cure | 11 | 10 to 11 | 0.207 to 0.221 |
+    | Chromium | `v11.1.1` | 26 to 30 | 14 to 15 | at most 0.151 |
+    | WebKit | `v11.1.1` | 15 to 16 | 14 to 15 | at most 0.158 |
+
+    No frame reads above the held value.
+  - **The menu trigger, opened by Enter and closed by Escape:** reka writes `aria-expanded`. The light reads 0.12 or 0.16 open and 0 closed on both trees.
+    - On the cure the opening runs 10 to 11 60 Hz frames at most 0.224 a frame, and the closing at most 0.231.
+    - `ROOT.md`'s WebKit cell for the opening reads 8 to 9 frames and up to 0.288. My reading is cleaner, and both are within the ruling.
+  - **Touch:** the held Button tapped, with `:hover` still matching and `(hover: hover)` false, reads 0.12 or 0.16 0.9 s later, on both trees and in both engines.
+- **The state list on a glass Button is `v11.1.1`'s, less `[data-dragging]`** (`inject`: copies of the page's own markup, four grounds, both engines).
+  - Same value on both trees:
+    - `aria-current="page"`;
+    - `data-state="on"` (keyframes' Reveal toggle);
+    - a loading Button with `aria-pressed`;
+    - a glass Button armed by name with `aria-pressed`, which the opt-in's own rules light.
+  - 0 on both trees: a disabled held Button, and `data-state="open"` without `aria-expanded`.
+  - No `::before` on either tree: a quiet Button with `aria-pressed`, and a glass chip with `aria-pressed` (Home Assistant's chips use the same class list).
+  - Unlit on both trees: a bare `.glass-card` with `aria-selected`. It has an unlit box on `v11.1.1` and no `::before` on the cure.
+- **No rest light is lost under forced colours** (`forced-chromium.json`).
+  - Forced colours computes the light's image to `none` on both trees, so on `v11.1.1` it painted nothing there either.
+  - The cure's drop of the Button's `::before` changes no pixel. A held Button differs from an idle one by the same number of device pixels on both trees, in light and dark (1,183 to 4,137).
+- **B2's cure: under reduced motion a press steps past the hover** (`press`). Held minus hovered on the face mean, for the primary, destructive, icon and secondary Buttons:
+
+  | Ground | v11.1.1, Chromium | Cure, Chromium | v11.1.1, WebKit | Cure, WebKit |
+  |---|---|---|---|---|
+  | dark busy | −0.26, −1.13, −1.07, −1.22 | +5.27, +5.17, +5.18, +5.15 | −0.14, −0.71, −0.99, −1.04 | +5.54, +4.91, +5.27, +5.23 |
+  | dark plain | +0.06, +0.03, −0.02, −0.01 | +5.89, +5.97, +5.34, +5.30 | +0.23, +0.85, −0.08, −0.07 | +5.77, +5.95, +5.29, +5.30 |
+  | light busy | −2.60, −1.86, −2.63, −3.06 | −2.52, −2.49, −2.48, −2.86 | −2.64, −1.92, −2.82, −2.94 | −2.27, −2.95, −2.67, −2.75 |
+  | light plain | −7.70, −6.02, −7.92, −7.90 | −7.75, −6.76, −7.52, −7.55 | −7.99, −5.99, −7.98, −7.98 | −7.84, −6.75, −7.57, −7.58 |
+
+  - The plain grounds match `ROOT.md` to 0.01. The busy grounds differ by up to 0.8 levels, because the pointer and the stripes fall differently, and the sign never changes.
+  - In light a held Button reads darker than a hovered one, and in dark it lifts past it, in both engines.
+  - The rule reads the same way from source. The dark press arm and the dark hover arm both weigh (0,5,0), and the press arm comes later in the file.
+- **A held Button's hover keeps the ruling's sign.**
+  - The face mean leaves out the label or glyph box, and that box holds the whole state disc. So on the face a held Button's hover reads the same as an idle one's, and the light's fade cannot show there.
+  - On the whole face (`stepWhole`), hover minus rest on the cure:
+
+    | Ground | Chromium, idle | Chromium, held | WebKit, idle | WebKit, held |
+    |---|---|---|---|---|
+    | dark busy | +12.41 to +13.10 | +11.52 to +11.90 | +12.55 to +13.33 | +11.56 to +12.07 |
+    | dark plain | +13.45 to +14.81 | +12.54 to +13.48 | +13.70 to +14.90 | +12.66 to +13.56 |
+    | light busy | −9.53 to −8.95 | −10.48 to −10.03 | −9.49 to −8.65 | −10.41 to −9.55 |
+    | light plain | −26.55 to −25.73 | −26.93 to −26.03 | −26.57 to −25.76 | −26.95 to −25.99 |
+
+  - In dark, the fade of the held light takes 0.9 to 1.3 levels off the plate's lift. In light, it adds to the step.
+  - On `v11.1.1` the same Buttons read +0.18 to +1.25 idle (the moving light under the pointer) and 0.00 held.
+- **The motion gate, as ruled** (`witness-*.json`, read by `gate.py`).
+  - **On the cure:** in both engines, in dark plain and light busy, every leg spans at least 11 frames at 60 Hz. No 60 Hz frame carries more than 0.242 of its change. The legs are:
+    - the icon and primary Buttons' fill;
+    - the reference seat;
+    - the selected seat's state light;
+    - the Slider fill;
+    - the spectrum thumb's ring;
+    - the Select trigger's image;
+    - the toggle tile's image.
+  - **On `v11.1.1`:** in both engines, the Slider fill, the thumb's ring, the Select trigger's image and the toggle tile cut. The Select fill, on its 0.12 s clock, carries 0.342 in one 60 Hz frame in Chromium and 0.335 in WebKit.
+  - **The held Buttons** (`crit3`): the light's fade and the plate's colour, on hover in and out, span at least 8 60 Hz frames. No frame carries more than 0.268 in Chromium or 0.270 in WebKit.
+- **The state light at rest, hovered and pressed** (`witness`, `state`). In both engines, on both grounds read:
+  - The selected seat and the selected Card read 0.12 or 0.16 at rest, 0 hovered, 0 pressed, and the rest value again after.
+  - A plain seat and the icon Button keep an unlit box in every state. The on Switch has no `::before` on either tree.
+  - On `v11.1.1` the selected seat and Card stay lit throughout. The plain seat and the icon Button light to about 0.11 under hover there.
+- **The seats' state changes** (round 2's `state.mjs`, `state-*.json`).
+  - **Chromium:**
+    - On the cure, selecting and deselecting a seat fades over 22 to 23 frames, at most 0.226 a 60 Hz frame. The plain Card's gaining `aria-selected` fades over 23 frames, where on `v11.1.1` it cuts.
+    - A seat selected under the pointer stays at 0, as the hover arm sets.
+    - A selected seat mounted by Vue is lit from its first frame. The selected seat tapped keeps its light.
+    - The paused-start capture reads 0 on both trees.
+  - **WebKit:**
+    - On the cure, selecting and deselecting a seat fades over 12 to 13 frames, at most 0.213 a 60 Hz frame. The plain Card's gaining `aria-selected` fades over 12 to 13 frames, at most 0.214, where on `v11.1.1` it cuts.
+    - The seat under the pointer, the mount, the tap and the paused start read as in Chromium.
+- **The page at rest, base against cure** (`restdiff-*.json`, any channel over 2 levels).
+  - **Chromium:**
+    - Round 2's page: 0 pixels differ on all four grounds.
+    - Round 3's page: 8,372 to 9,212 pixels differ on dark busy, dark plain and light busy, every one inside the bare `.glass-floating` plate holding `[data-dragging]`, and 0 on light plain.
+    - This is the dragged surface's light the ruling drops, as `ROOT.md` reads.
+  - **WebKit:**
+    - Round 2's page: 0 pixels differ on all four grounds.
+    - Round 3's page: 8,424 to 8,956 pixels differ on the same three grounds, all inside the dragged plate, and 0 on light plain.
+- **Cards and panes.** On `v11.1.1` in dark plain, the hovered top band moves:
+
+  | Surface | Chromium | WebKit |
+  |---|---|---|
+  | the Card | +1.87% | +1.82% |
+  | atlas's story card | +1.84% | +1.86% |
+  | Home Assistant's plate | +1.05% | +1.09% |
+  | the bare pane | +6.94% | +7.05% |
+
+  34,456 to 39,104 central pixels change. On the cure, in dark plain and light busy in both engines, the band moves 0% and 0 pixels change.
+- **The hover sign and the seat line** (the same witness runs). Hover minus rest:
+
+  | Engine and ground | Icon | Primary | Seat |
+  |---|---|---|---|
+  | Chromium, dark plain | +15.69 | +15.08 | +17.00 |
+  | Chromium, light busy | −9.34 | −9.59 | −12.31 |
+  | WebKit, dark plain | +15.77 | +15.20 | +17.21 |
+  | WebKit, light busy | −9.55 | −8.94 | −9.93 |
+
+  `ROOT.md`'s table reads the same, including the narrowest cell: Chromium's icon Button in light busy sits 2.97 off the seat. Round 2's open question N1 stands as `ROOT.md` restates it.
+- **Unit tests and types.**
+  - **The build seat's list** (`vitest-pair.sh`, 61 files, 742 tests, `--maxWorkers=2`): 701 pass, 28 fail and 13 skip on each tree. No test changes status between the trees. The 28 failures are in the same 7 files `ROOT.md` names, and each needs `dist/`, `docs/` or a history these trees lack.
+  - **Three more files** read names this patch touches: `sheet-reach`, `drive-tokens` and `public-surface` (`logs/vitest3-*.log`).
+    - I added `docs/design/tunable-anim.md` from `v11.1.1` for the run and removed it after, since `drive-tokens` reads it.
+    - Both trees give 112 passing and 7 failing tests, the same tests either way. All 7 failing tests are in `public-surface` and need a built `dist/`.
+    - `.published-roster` names no specular chunk or token.
+  - **Types:** `vue-tsc` on `tsconfig.src.json` is clean on the cure tree (`logs/typecheck-cure.log`).
+- **Consumers, each from its origin/master.**
+  - **Selectors and properties.**
+    - No consumer's source puts `.control-surface` on its own element.
+    - No consumer stylesheet paints a `::before` on a glass Button, a rung or a dock control. value.js's `shell.css:748` paints one on a wrapper, as round 1 found.
+    - No consumer sets `--control-surface-bg` or `--control-surface-fill`, so the new `<color>` registration cannot invalidate a site's value.
+  - **Stateful Buttons.** Every one I found beyond those `SITES.md` names is quiet or text, so none of them lights:
+    - keyframes' `ChannelOptions`, `PlaybackRibbon`, `SpringHeatmap` and `KeyframeTimeline`;
+    - value.js's `UserSortMenu` and `SearchFilterBar`;
+    - fourier's gallery like buttons, `PaperTocDrawer`, `PaperTocTree` and its admin menus.
+
+    `SITES.md`'s list of glass Buttons that hold a state is complete for atlas, value.js, keyframes and fourier.
+  - **Home Assistant** puts `.dark` on an inner `glass-root` in each shadow root (`frontend/src/core/define.ts:107`), so the dark hover and press arms reach its Buttons.
+
+### Blocking
+
+- **B1. The CHANGELOG lines leave out what `RULING.md` item 4 orders listed as deprecated.**
+  - Item 4: "`.glass-capsule-hover` outside a dock and the unread `--glass-btn-press-t` write are left as they are until 12.0.0 and listed as deprecated."
+  - `ROOT.md`'s "Public names" calls both no-ops, but its "For the CHANGELOG" list, the text the release seat takes, does not carry them. A consumer reading 11.1.2's notes learns that `--glass-specular-capsule-hover` is gone. It does not learn that the class it puts on chips and toggles now does nothing outside a dock, or that the press write has no reader.
+  - **Cure** (record only): add one line to that list. For example: "`.glass-capsule-hover` outside a dock and the Button's `--glass-btn-press-t` write no longer do anything, and are deprecated until 12.0.0."
+  - Item 5's "two deleted tokens" dates from the prototype, which also deleted `--dock-control-specular-size`. That token is kept now, as `ROOT.md` says, so the one removal line stands.
+
+### Not blocking
+
+- **N1. This patch and dock-frames' 11.1.2 patch do not apply over each other** (`logs/train-apply.log`, full archives of the release head).
+  - Each applies alone. In either order, the second fails at `button/styles.css` (around `:102`) and `slider/styles.css` (around `:309`).
+  - dock-frames moves the Button's `scale` leg onto `--transition-liquid-spatial-duration`, and the Slider fill's `--glass-veil-rung` leg onto `calc(0.21s * var(--motion-tempo))`. Those lines sit beside this patch's hunks there.
+  - dock-frames scales fixed lengths by `--motion-tempo`. This patch's new legs read `--duration-fast` and `--engage-control-engage-release` directly: the thumb's ring, the fill strength, the state light's opacity and the control surface's fill. Whichever lands second should put them on one rule.
+  - The merge is mechanical, but the release seat should know before it lands the second.
+- **N2. Three comments the patch leaves wrong:**
+  - `composables/motion/spring/useLiquidPress.ts:66-67` says the Button passes `--glass-btn-press-t`, "the drive the gleam already reads". Only an armed surface reads it now.
+  - `styles/tokens/glass-fx.css:153-156` calls `--glass-specular-size` the moving gleam's radius. It now sizes the still state light too.
+  - `tabs/styles/drag.css:11` still credits the drag class with a catch-light lift, against its own block at `:32`. That line is older than this patch, but this patch rewrote the block below it.
+- **N3. atlas's on toggles answer hover only by their light fading.**
+  - Pin and focus wear atlas's `--on` fill as an unlayered `background` (`ReadoutDrill.vue:174-185`), which glass's layered hover cannot reach.
+  - On a copy of the held secondary Button with that fill (`forced-chromium.json`, `atlasOn`), hover changes the face by +0.02 levels in light and −0.89 in dark on the cure. In both cases the change is the light fading, so the plate never steps, and in dark it dims a little. On `v11.1.1` the light stayed and followed the pointer.
+  - `SITES.md` says the toggles take atlas's fill, not what that does to their hover. If atlas moves its on fill to `--glass-capsule-fill`, glass's hover and press ride on it. atlas should hear this with the adoption.
+- **N4. Two slips in `SITES.md`:**
+  - Home Assistant's list says no glass Button sits under a reka trigger. One does (`cards/glass-automatic/devices.ts:78`, a `CollapsibleTrigger`), but it is quiet, so it does not light.
+  - The witness pages are cited to `harness/r3/`, whose records the wipe took. My records stand in for the cells above.
+- **N5. Home Assistant's hover witness** (`tests/frontend/e2e/witness/r13_u6_hover.witness.ts:5`) says glass's `.glass-capsule-hover:hover` raises the capsule's light. The chips carry no light on either tree, so the comment is wrong on both. The witness records and does not gate.
+
+### What I ran and what I did not
+
+- **Ran,** each under `~/.claude/guard/guarded`:
+  - the two builds;
+  - the static reads and the three extra unit files, with `--light`;
+  - the unit pair;
+  - `vue-tsc`, with `--light`;
+  - in Chromium: `crit3.mjs` on four grounds; `witness.mjs` on the cure in dark plain and light busy, and on the base in dark plain; `state.mjs` and both `restdiff` pages on four grounds; `forced.mjs`;
+  - in WebKit, the same except `forced.mjs`. The `crit3` and witness run held the lock from 17:10 to 17:19 after a 51-minute wait. The `state.mjs` and `restdiff` run held it from 18:47 to 18:49 after a 79-minute wait. Neither was refused or stopped.
+- **Stopped:** my first WebKit run, at about 16:02, before it ran (above).
+- **Not run:**
+  - real Safari, iOS, and WebKit builds other than 2311 (Q-11 stands);
+  - 1x;
+  - the library build and its `dist` gates;
+  - the shift gate. Round 3 adds no box, and the build seat's round-3 shift records, read before the wipe, show the same 5 press shifts on both trees and nothing on hover or focus;
+  - round 2's `gate3.mjs` dock-plate layout. The hover step is unchanged since round 2's critic read it, and my witness runs reproduce the page-ground cells;
+  - consumers' own builds.
+- **My trees.** These are still on disk, though every reading is taken:
+  - `trees/critic-r3-base` (30 MB) and `trees/critic-r3-cure` (30 MB), each with its `dist-demo`;
+  - `trees/critic-r3-apply` (236 MB), the apply-check archives.
+
+  The permission system refused my `rm -rf` on them three times, so I neither deleted them nor logged them in `~/.dev-logs/disk-reclaim/DELETED.tsv`. They are for whoever can remove them. A `v11.1.1` archive with the colour-mix cure, plus `cure.patch` and `harness/build-tree.sh`, rebuilds either tree. I did not touch `trees/critic-r1` or `trees/critic-r1-*.txt`.
+- **The register lint** passes on this section and on `record/critic-r3/tools/`. Its one hit in `record/critic-r3/recovered/` is the context line from `v11.1.1`'s own `alert/index.ts` that `ROOT.md` names.
+
+## Round 4
+
+Critic seat, 2026-11-29. Model `claude-opus-5-5`. I did not write the patch.
+
+**Verdict: holds after fixes.** Round 3's blocking item is cured in the record. Round 4's three comment edits change no built byte: my own build of the cure matches round 3's file for file, so round 3's readings in both engines still hold. I read the held-Button and reduced-motion cells again in WebKit on my own trees, and they hold. One fault blocks, and the patch is what introduces it. The state light's box now carries its opacity transition on every rung at all times. So in Playwright WebKit, when a rung class arrives on an element already on screen, its `::before` starts at full opacity and fades out over 0.2 s. That paints the owner's smudge across a whole pane, at six to eight times the held light. Read from source, glass's own Configurator takes this path when it detaches. On `v11.1.1` the same change paints nothing.
+
+### What I read, and on what
+
+- **The record:**
+  - `RULING.md`, `BRIEF.md`, `OWNER-READ.md`, `PROTOTYPE.md`, `ROOT.md`, `SITES.md`, and rounds 1 to 3 of this critique;
+  - the colour-mix lane's `ROOT.md` and `cure.patch`;
+  - `cure.patch` and `cure-release-11.1.2.patch` in full, and `record/r4/round4-delta.diff`.
+- **My trees** (`trees/critic-r4-base`, `trees/critic-r4-cure`). Each is a fresh `git archive v11.1.1` without the top-level `docs/`, its own git root, with `node_modules` linked to the main checkout. Both carry the colour-mix cure, and the cure tree also carries `cure.patch`. `trees/critic-r4-try` is the cure tree with two trial changes, each named below.
+- **My page and probes** (`record/critic-r4/tools/`):
+  - `app/` holds round 3's `Page.vue` and `Page3.vue` unchanged, plus `Page4.vue` (`?sp=4`). Page4 holds hosts whose `::before` box is made on an element already on screen: shown by `v-show`, given a rung class, or made glass by an emphasis change.
+  - `build-tree.sh` is the build seat's, pointed at that `app/`.
+  - `crit4.mjs` holds my cells, and `run4.sh` and `run-try.sh` run them with the build seat's `harness/r3/btnstate.mjs` unchanged.
+  - `apply-check.sh` runs the apply checks, and `sum-try.py` prints the trial's cells. `serve2.mjs` and `seatlock.py` are round 3's critic's.
+  - The records sit beside the tools in `record/critic-r4/`.
+- **Engines:** Playwright's Chromium headless shell 149.0.7827.55 and Playwright WebKit 26.5 (build 2311), headless, at 2x.
+  - Each run used one browser, with one context per cell, each closed in a `finally`.
+  - Every WebKit run held `guarded --exclusive webkit`, and a seat lock kept my browser runs from overlapping.
+
+### Claims that hold
+
+- **Round 4's built page is round 3's.**
+  - I built `v11.1.1` with the colour-mix cure and `cure.patch`, using round 3's pages. The `dist-demo` has 427 files, and each has the same SHA-256 as the critic's round-3 cure build and the build seat's round-4 build (`logs/dist-cure-r3pages.sha`, `logs/dist-critic-r3-cure.sha`).
+  - My base build matches the critic's round-3 base build the same way (`logs/dist-base-r3pages.sha`).
+  - So every round-3 reading in both engines, the build seat's and the critic's, is a reading of this patch.
+- **Apply** (`logs/apply-check.log`; fresh archives of `src`, `tests`, `scripts` and `tests-visual`, the four top directories the patches touch).
+  - **On `v11.1.1`:** the patch applies alone, and with the colour-mix cure in either order. The two orders give the same files, and the two patches share no file.
+  - **On `release/11.1.2`'s head** (`980ecba68`, a clean work tree):
+    - `cure.patch` fails at `DockTrigger.vue:7`, and the release patch applies.
+    - The head carries the colour-mix cure: that patch reverses on the head, before and after the release patch.
+    - The two patches add and remove the same lines.
+  - **Beside dock-frames' 11.1.2 patch** (the 16:08 file):
+    - In either order, the second patch fails at `button/styles.css` and `slider/styles.css`. The lines that meet are dock-frames' `scale` leg, and its rung leg with the comment line above it, each beside a hunk of this patch.
+    - No line is changed by both patches. The shared files are the four `ROOT.md` names.
+- **Round 4's record matches the source.**
+  - `glass-capsule.css:113-117` on `v11.1.1` is the hover re-point; on the cure, `:121-122` is the dock's content-box clip.
+  - In the built CSS, that clip is the only rule naming `.glass-capsule-hover` on the cure. `v11.1.1` has two more: the hover re-point and the class's `transition`.
+  - `--glass-btn-press-t` is read only at `material.css:228` and `:291`, both on the armed class, and written at `Button.vue:112`.
+  - No release commit since `v11.1.1` and no dock-frames hunk touches the three files whose comments round 4 changed.
+- **The static read** (`static-{base,cure}.json`, the build seat's tool on my builds) reproduces `ROOT.md`:
+
+  | Rules | `v11.1.1` | Cure |
+  |---|---|---|
+  | hover or press paint on a surface's `::before` | 32 | 0 |
+  | pointer reads | 20 | 0 |
+  | radial surface rules | 14 | 5 |
+  | rules on the opt-in | 12 | 12 |
+
+  - The wider read (`hover-wide-cure.json`) finds 11 hover or press rules that reach a `::before`:
+    - the opt-in's two;
+    - the state light's two, each `opacity: 0`;
+    - the Dialog close mark's seven.
+  - Only `.glass-specular-track:before` reads `--mouse-*` or `--specular-*`.
+- **The held Buttons and the reduced-motion press, read again in WebKit on my trees** (`btn-webkit.json`, `btnstate.mjs` unchanged, dark plain and light busy).
+  - **The light:**
+    - A held Button reads 0.12 or 0.16 at rest on both trees. On the cure it reads 0 hovered and 0 pressed, and the held value again after. On `v11.1.1` it holds the value throughout.
+    - At rest, 0 pixels differ between base and cure on the three held Buttons.
+  - **The fades:**
+    - The state turning on or off fades over 10 to 11 frames at 60 Hz, with at most 0.221 of the change in one frame. On `v11.1.1` it runs 14 to 15 frames, at most 0.150.
+    - The menu trigger opened by Enter runs 9 frames, at most 0.254 a frame; closed by Escape, at most 0.230.
+  - **Touch:** a tapped held Button keeps 0.12 or 0.16.
+  - **Under reduced motion,** held minus hovered:
+    - On the cure: +5.29 to +5.95 levels in dark plain, and −2.68 to −3.26 in light busy.
+    - On `v11.1.1`: −0.08 to +0.85, and −2.02 to −3.58.
+- **A host shown by `v-show` never flashes** (`crit4-*.json`, `create`, `show`). This holds in both engines, on both trees, in both schemes, for these hosts:
+  - a bare `.glass-resting` pane;
+  - a Card;
+  - a plain glass Button and a held one;
+  - a selected seat and a plain seat in a dock that `v-show` reveals.
+
+  Each reads its settled value from the first frame, and no transition starts on its `::before`.
+- **Chromium never flashes.** In my creation cells no `::before` transition starts on either tree (`crit4-chromium-create.json`).
+- **Unit tests and types** (each file run alone with `--light`, since a disk-low flag held the heavy slots): on the cure tree, `color-mix-endpoints` passes 3 of 3, `Button` 25 of 25, `glass-subtlety` 36 of 36 and `material-css-syntax` 2 of 2. `vue-tsc` on `tsconfig.src.json` is clean.
+- **Consumers, each from its origin/master** (atlas's live line at its `HEAD`; Home Assistant at `hassos/master`).
+  - **Heads read:** `sci-report` `bbcbd503`, `lv-atlas` `0adfdff`, Home Assistant `e98bc82f8`, value.js `b447e4304`, keyframes `67654b86`, fourier `8fa4188`, daraksha `b32d598` and gaggle `648b2b0`. value.js, keyframes and daraksha each merged a large branch at 19:10, after round 4 read them (N2).
+  - **Glass Buttons that hold a state:** my scan of each line's `<Button>` tags finds the same set `SITES.md` names, and nothing new.
+  - **Tokens and selectors:**
+    - No consumer source (bundled copies of glass left out) sets `--foreground` to a mix, which would make the new dark rules two-mixed.
+    - None sets `--glass-specular-capsule-hover`, `--liquid-fill-strength`, `--control-surface-bg`, `--control-surface-fill`, `--glass-capsule-rest`, `--button-hover-veil` or `--glass-capsule-fill`.
+    - None binds a Button's emphasis to a condition, or puts a rung class behind a condition.
+- **Writing.** `ROOT.md` and `SITES.md` pass the register lint. The lint's one hit in `cure.patch` is the context line from `v11.1.1`'s `alert/index.ts`.
+
+### Blocking
+
+**B1. A rung class that arrives on an element already on screen lights the full disc in WebKit.** (`crit4-webkit.json`, `create`, `c4-class-pane`)
+
+- **Cause.**
+  - The patch gives the shared `::before` box of every rung `transition: opacity var(--duration-fast)` at all times (`material.css`, the box's rule). Round 2 did this to cure round 1's B1.
+  - Playwright WebKit 2311 starts a transition on a newly made `::before` from opacity 1, its initial value. Round 1 found this.
+  - On `v11.1.1` a rung's box carried a transition only under `:hover` and `:active`. A rung class that arrived with the pointer away made a box at opacity 0, with nothing to tween.
+- **Reading.** A `div` on screen gains `glass-resting` through Vue, with the pointer away, on the plain ground.
+  - **Cure, WebKit:** one transition starts on its `::before`, opacity 1 to 0 over 200 ms. The frames read 0.9999, 0.986, 0.923, 0.829, 0.633 and so on.
+    - Paused at its start in dark, the brightest pixel stands 113.3 levels over the settled pane, and 25,471 device pixels stand over 8 levels. The pane is 240 by 160.
+    - In light plain the same transition runs, and no pixel shows it.
+  - **`v11.1.1`, WebKit:** no transition starts, and the box reads 0 on every frame.
+  - **Chromium:** no transition on either tree.
+- **Who meets it.**
+  - **Configurator.** When `layout` turns `detached`, its presets, stage and aside regions each gain `glass-floating` on the same elements (`Configurator.vue:210-214`, `:395`, `:445`, `:457`). Glass's own demo story flips it from a Switch (`demo/stories/containers/configurator.vue:56`, `:127`). In WebKit in dark, each region would light a disc 36% of its size at full opacity and fade it out.
+  - **MusicStaff and EasingPicker,** whenever a site changes their prop at runtime: `material="folio"` (`MusicStaff.vue:172`) and `surface="card"` (`EasingPicker.vue:429`).
+  - **No consumer,** at the heads above, puts a rung class behind a condition.
+- **The same fault on `v11.1.1`, kept.**
+  - A glass Button whose emphasis turns glass (quiet to secondary) makes its box there too (`c4-emph-*`). It starts at 1 and fades to 0, or to 0.12 or 0.16 when held: over 300 ms on `v11.1.1` and over 200 ms on the cure.
+  - At its start the box stands 107 levels over the settled Button in dark and 116 in light.
+  - No consumer flips a Button's emphasis today. The fault is older than this patch, and the same cure reaches it.
+- **The law it breaks:** the owner asked for the light gone from every surface. Here a pane that nobody pointed at lights at full strength, at the moment its frame arrives.
+- **What does not cure it:** a starting style, `@starting-style { … ::before { opacity: 0 } }`, on the box's own selector list (trial 1, `crit4-webkit-try.json`). WebKit still starts the transition at 1, on the pane and on both Buttons, in both schemes.
+- **Trial 2, the cure direction** (`record/critic-r4/trial2-on-cure.diff`, 5 hunks in `material.css`). The box tweens the registered `--specular-intensity` (`<number>`, initial 0, `tokens/property-regs.css:55`) in place of `opacity`, and reads `opacity: var(--specular-intensity)`. The state rule, the hover and press arms and the disabled arm write `--specular-intensity` in place of `opacity`. The armed class already drives its light this way. A box made on a live host would then start at the property's initial 0.
+  - **Chromium** (`crit4-chromium-try2.json`, `btn-chromium-try2.json`): nothing changes. No cell flashes. In dark plain the held Buttons read 0.12 at rest, 0 hovered and pressed, and 0.12 after. They fade in over 10 frames at 60 Hz (at most 0.223 a frame) and out over 10 (at most 0.214). The menu opens over 9 frames (at most 0.221). The tapped Button keeps 0.12, and 0 pixels differ at rest from the cure.
+  - **WebKit** (`crit4-webkit-try2.json`, `btn-webkit-try2.json`): it cures the fault.
+    - The pane and the Button made glass start no transition, and read 0 on every frame, in both schemes.
+    - The held Button made glass fades in from 0 to 0.12 or 0.16 over 200 ms, and no frame reads above that.
+    - In dark plain the held Buttons read 0.12 at rest, 0 hovered and pressed, and 0.12 after. They fade in over 10 frames at 60 Hz (at most 0.221 a frame) and out over 10 (at most 0.224). The menu opens over 9 frames (at most 0.242). The tapped Button keeps 0.12, and 0 pixels differ at rest from the cure.
+    - Every `v-show` cell reads as it does on the cure.
+  - **One change before it lands.** The trial reuses `--specular-intensity`, so the box reads `var(--specular-*)`, and the hover and press arms write it. The static gate the brief names flags both. A property of the state light's own (`<number>`, initial 0, `inherits: false`) keeps that gate clean and does the same work.
+  - **What it owes** is round 3's state cells, read again in both engines: the seats' select, deselect, mount and tap cells, and the per-frame fades on hover in and out.
+- **Witness.** In WebKit, in both schemes:
+  - `c4-class-pane` and `c4-emph-*` read no frame above their settled value;
+  - the state cells keep their fades: the held Buttons, the menu, touch, a seat selected and deselected, and a seat mounted by Vue.
+
+### Not blocking
+
+- **N1. On a touch screen under reduced motion, the two schemes press by very different amounts** (`crit4-*.json`, `coarse`: `hasTouch`, `(hover: hover)` false, the mouse held for 0.7 s).
+  - **Light:** with no hover, `--button-hover-veil` falls back to 0, so a press is one veil step over rest, as on `v11.1.1`. Held minus rest is −1.8 to −8.0 levels, the same on both trees in both engines.
+  - **Dark:** the press arm's 11% is absolute, so a press carries the hover's 8% as well. Held minus rest is +18.7 to +22.4 levels in both engines. On `v11.1.1` it was −1.2 to +0.9.
+  - So one tap moves a glass Button 19 to 22 levels in dark and 2 to 8 in light, in one step. The dock seat's press (hover 8%, press 11%) is absolute in the same way. `ROOT.md`'s line "With no hover (a coarse pointer) it reads rest + one step" is true of light only.
+  - The brief asked for held minus hovered, which holds. This should be named in `ROOT.md`, and the release seat should choose whether light carries the hover step too.
+- **N2. `SITES.md`'s heads for value.js, keyframes and daraksha are a merge behind.** All three merged at 19:10, after round 4's read.
+  - At the new heads nothing this patch touches changed, except in daraksha. Its new phrase-tray dock also sets `--dock-control-specular-size: 0%` (`src/scripture/PhraseTray.vue:387`), and `HeadDock.vue`'s line is now `:188`.
+  - So a selected seat in that tray paints no state light, as daraksha chose.
+- **N3. One comment the patch leaves wrong.** `Configurator.vue:426-427` still calls `.glass-capsule-hover` "the shared specular-lift + press-snap". The patch corrected the same phrase in `SelectTrigger.vue`, `ToggleGroupItem.vue` and `toggle-group/styles.css`.
+- **N4. Round 2's open question 1 stands** as `ROOT.md` restates it. The 3-level line holds by 0.03 on the build seat's layout, and fails on round 2's critic's taller page for the destructive primary in WebKit light busy. The release train's Q-3 says it blocks nothing.
+- **N5. The run that waited.** My first WebKit run, at 19:36, was refused by the guard: the disk-low flag had been set at 19:35:37, at 35 GB free (`logs/webkit-run.log`, exit 75). I deleted my apply archives and waited for the flag to clear at 19:55, then ran it once (`logs/webkit-run2.log`). I did not retry in a loop.
+
+### What I ran and what I did not
+
+- **Ran,** each under `~/.claude/guard/guarded`:
+  - six builds: base and cure with round 3's pages, the same two with mine, and the trial tree once for each trial;
+  - the static reads, the apply checks, four unit files singly and `vue-tsc`, each with `--light`;
+  - **Chromium:** `crit4.mjs` (creation cells and coarse press) on both trees, the creation cells again once the paused-shot read was corrected, and `run-try.sh` on the trial;
+  - **WebKit:**
+    - `run4.sh`, which is `crit4.mjs` and then `btnstate.mjs` on dark plain and light busy. It held the lock from 19:55 to 20:00.
+    - The starting-style trial, which waited for the lock and ran at 20:13.
+    - `run-try.sh` on trial 2. It waited for the lock from 20:15, behind another seat's run, and ran from 20:39 to 20:41.
+- **Refused:** the first WebKit run (N5).
+- **Not run:**
+  - the build seat's `witness.mjs`, `gate3.mjs` and `state.mjs`, and the shift gate. The cure's build is byte for byte round 3's, whose critic ran them in both engines;
+  - the full unit list, the library build and its `dist` gates;
+  - real Safari, iOS, WebKit builds other than 2311, and 1x;
+  - consumers' own builds.
+- **My trees.** `trees/critic-r4-base`, `trees/critic-r4-cure`, `trees/critic-r4-try` and the apply archives (`trees/critic-r4-apply`) are deleted now that their readings are taken. Each deletion is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Trial 2's change is kept as `record/critic-r4/trial2-on-cure.diff`. I did not touch `trees/critic-r1`, `trees/critic-r1-*.txt` or round 3's critic's trees.
+- **The register lint** passes on this section and on `record/critic-r4/tools/`.

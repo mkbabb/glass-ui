@@ -1,0 +1,15 @@
+patch sha 86eee5963224; release patch bf67e5b88f6f; colour-mix bbcb24609e91; dock-frames 3536bc14698c
+v11.1.1, this patch alone: ok
+v11.1.1, this then colour-mix: ok, ok
+v11.1.1, colour-mix then this: ok, ok
+the two orders give the same files
+files in common with colour-mix: 0
+release head: 980ecba68; worktree clean: 0 changed paths
+release head, cure.patch: FAIL: error: patch failed: src/components/dock/DockTrigger.vue:7 error: src/components/dock/DockTrigger.vue: patch does not apply 
+release head, cure-release-11.1.2.patch: ok
+release head carries the colour-mix cure (it reverses)
+release head with the release patch, colour-mix reverses: ok
+the two patches add and remove the same lines
+files in common with dock-frames: src/components/button/styles.css src/components/slider/styles.css src/styles/utilities/btn.css tests/components/button/Button.test.ts 
+train-df-sp: df ok sp FAIL [error: while searching for: error: patch failed: src/components/button/styles.css:105 error: while searching for: error: patch failed: src/components/slider/styles.css:316 Rejected hunk #2. Rejected hunk #3. ]
+train-sp-df: sp ok df FAIL [error: while searching for: error: patch failed: src/components/button/styles.css:102 error: while searching for: error: patch failed: src/components/slider/styles.css:309 Rejected hunk #1. Rejected hunk #1. ]

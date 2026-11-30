@@ -1,28 +1,62 @@
 # The specular row for 11.1.2: the build
 
-Build seat, round 3, 2026-11-29. Model `claude-opus-5-5`. This round cures round 2's two blocking items (`critique.md`, "Round 2", B1 and B2), reads the motion gate as the orchestrator ruled it, and corrects the record and the comments round 2's critic named (N3, N5). What rounds 1 and 2 built and still holds is kept, and summarised under "What the patch does".
+Build seat, round 4, 2026-11-29. Model `claude-opus-5-5`. Round 3's critic found the patch holds after fixes, with one blocking item, in the record (`critique.md`, "Round 3", B1). This round cures it, and takes up the critic's five items that do not block: the dock-frames overlap (N1), three comments the patch left wrong (N2), and in `SITES.md` atlas's on toggles (N3), two slips (N4) and Home Assistant's witness comment (N5). Round 3's work is kept as it was, under "What changed in round 3" and "Readings".
 
 - **Base:** the tag `v11.1.1` (commit `82d8691c8`).
-- **Cure:** `cure.patch`, 25 files, 411 lines added and 443 removed. Of those, 376 added and 383 removed are CSS. Round 2's patch is kept as `record/cure-r2.patch`, since the critique cites its lines.
+- **Cure:** `cure.patch`, 27 files, 425 lines added and 453 removed. Of those, 387 added and 391 removed are CSS. Round 2's patch is the one committed in `37a7f07e2`, and round 3's the one committed in `815dd1cbe`; round 4's change from round 3 is `record/r4/round4-delta.diff`.
 - **Release variant:** `cure-release-11.1.2.patch`, the same patch with its context cut against `release/11.1.2`'s head (see "Applying it"). Its added and removed lines are the same as `cure.patch`'s, line for line.
-- **Trees.** Each is a `git archive` of `v11.1.1` without the top-level `docs/`, its own git root, with `node_modules` linked to the main checkout.
-  - `trees/r3-base`: `v11.1.1` with the colour-mix cure (`design/colormix-crash/cure.patch`).
-  - `trees/r3-cure`: the same with this patch.
-
-  The base carries the colour-mix cure because Playwright WebKit build 2311 aborts the page on a Select or toggle-tile hover without it (that lane's finding), and because 11.1.2 ships both. In Chromium the colour-mix cure moves one token by a ΔE OK of 8.0e-5, so the base reads as `v11.1.1` in every reading below.
+- **Round 4's trees** (deleted once read; see "Trees"). Each is a `git archive` without the top-level `docs/`, its own git root, with `node_modules` linked to the main checkout.
+  - `trees/r4-cure`: `v11.1.1`, then the colour-mix cure, then round 3's patch, each a commit, with round 4's change in the working tree. `git diff` there reproduces round 3's `cure.patch` byte for byte, so `cure.patch` is that same diff taken after the change.
+  - `trees/r4-rel`: `release/11.1.2`'s head (`src` and `tests`), where the release variant was cut.
+  - `trees/r4-apply`: the apply checks' archives.
+- **Round 3's trees** were built the same way: `trees/r3-base` (`v11.1.1` with the colour-mix cure, `design/colormix-crash/cure.patch`) and `trees/r3-cure` (the same with this patch). The base carries the colour-mix cure because Playwright WebKit build 2311 aborts the page on a Select or toggle-tile hover without it (that lane's finding), and because 11.1.2 ships both. In Chromium the colour-mix cure moves one token by a ΔE OK of 8.0e-5, so the base reads as `v11.1.1` in every reading below.
 - **Harness:** `harness/r3/`.
-  - `app/`: round 2's page unchanged (`Page.vue`, `?sp=1`), and round 3's (`Page3.vue`, `?sp=3`): round 2's critic's page with a row of glass Buttons that hold a state. Vue moves their `aria-pressed` (`window.__spBtn`); the menu trigger's `aria-expanded` is reka's own.
-  - `btnstate.mjs`: the B1 and B2 cells. `restdiff.mjs`: the page at rest, base against cure, on either page. `cands.mjs`: the shift gate's element list on both trees.
-  - `run.mjs` serves both trees and runs each probe in turn, with round 2's `state.mjs` and `gate3.mjs` and round 1's `witness.mjs` unchanged. `seatlock.py` keeps this seat's browser runs one at a time. `vitest-pair.sh` runs the unit files and the typecheck. `summarize.py` prints every table below from the records.
-- **Records:** `record/r3/`. Earlier rounds' records are kept as they were.
+  - `app/`: round 2's page unchanged (`Page.vue`, `?sp=1`), and round 3's (`Page3.vue`, `?sp=3`): round 2's critic's page with a row of glass Buttons that hold a state. Vue moves their `aria-pressed` (`window.__spBtn`); the menu trigger's `aria-expanded` is reka's own. `build-tree.sh` copies them into a tree and builds its demo.
+  - `btnstate.mjs`: the B1 and B2 cells. `seatlock.py` keeps this seat's browser runs one at a time. `tables.py` prints the tables below from the records.
+  - The 16:00 wipe took the folder. The orchestrator restored `btnstate.mjs`, `seatlock.py` and `tables.py` (`b6d206642`). Round 4 restored `app/` and `build-tree.sh` from the critic's round-3 cure tree (`trees/critic-r3-cure/demo/__spec/`), which holds the pages round 3's trees were built with. Round 3's `restdiff.mjs`, `cands.mjs`, `run.mjs`, `vitest-pair.sh` and `summarize.py` are not restored; the critic's `record/critic-r3/tools/` holds its own versions of the same cells.
+- **Records.** Round 3's (`record/r3/`) went in the wipe and are not restored. The critic's round-3 records (`record/critic-r3/`) reproduce every table under "Readings" (`critique.md`, "Round 3", "Claims that hold"), and stand in for them. Round 4's are in `record/r4/`.
+
+## What changed in round 4
+
+### B1: the CHANGELOG lists the two deprecations
+
+**Cause.** `RULING.md` item 4 orders `.glass-capsule-hover` outside a dock and the Button's `--glass-btn-press-t` write left in place until 12.0.0 and listed as deprecated. "Public names" named both, but the list for the release seat did not, so 11.1.2's notes would have told a site only that `--glass-specular-capsule-hover` is gone.
+
+**Cure** (record only). "For the CHANGELOG" carries a line for both, worded from the cure's source:
+
+- On `v11.1.1`, `.glass-capsule-hover:hover` raised the moving light's hover intensity (`glass-capsule.css:113-117`). On the cure the class matches no rule outside a dock; inside one it joins the content-box clip (`glass-capsule.css:121-122`).
+- The Button still writes `--glass-btn-press-t` (`Button.vue:112`, registered `inherits: true`). On the cure the only rules that read it are the armed class's two (`material.css:228` and `:291`, on `.glass-specular-track::before`). So the write does nothing on a Button no site arms by name, and still drives the armed light on one that is.
+
+"Public names" now says the same, in place of "no-ops". Item 5's one removal line stands: the prototype also deleted `--dock-control-specular-size`, and the cure keeps it.
+
+### N2: three comments the patch left wrong
+
+Comment-only edits, in `record/r4/round4-delta.diff` (14 lines added, 10 removed):
+
+- `composables/motion/spring/useLiquidPress.ts:64-68`: the Button's `--glass-btn-press-t` is read only by a surface armed with `.glass-specular-track`, not "the drive the gleam already reads".
+- `styles/tokens/glass-fx.css:153-159`: `--glass-specular-size` sizes the moving light on an armed surface and the still state light on a rung or glass Button; the dock family sets its own (`dock/styles/controls.css:82`).
+- `components/tabs/styles/drag.css:8-20`: the header no longer credits `.glass-drag-lift` with a catch-light lift or calls the lift "a static specular nudge". It now agrees with its own block below (`:32-37`), which this patch rewrote.
+
+No release commit since `v11.1.1` and no hunk of dock-frames' 11.1.2 patch touches these three files, so the edits add no shared hunk.
+
+**The built page is unchanged.** Round 4's cure tree, built with `harness/r3/build-tree.sh`, gives a `dist-demo` byte for byte the same as the critic's round-3 cure build (`trees/critic-r3-cure/dist-demo`): 427 files, the same SHA-256 for each (`record/r4/logs/dist-cure-r{3,4}.sha`). The two trees differ only in these three files' comments, which the build strips. So every browser reading of round 3, the build seat's and the critic's, is a reading of round 4's built page, and round 4 ran no browser.
+
+### N1, N3, N4 and N5
+
+- **N1** is under "Applying it", with the hunks dock-frames shares named, and as open question 2.
+- **N3** (`SITES.md`, atlas): pin and focus, while on, answer hover only by their light fading, since atlas's unlayered on fill sits above glass's hover. Moving that fill into `--glass-capsule-fill` brings glass's dark hover and press onto it. The light hover follows only if the fill is mixed from `var(--glass-veil)`, which narrows the critic's reading.
+- **N4** (`SITES.md`): Home Assistant's floor-row Button sits under a `CollapsibleTrigger` and is quiet, so it is unlit; the witness pages' records are the critic's, since round 3's went in the wipe. `harness/r3/app/` is back, so the page citations hold again.
+- **N5** (`SITES.md`, Home Assistant): its hover witness's comment credits glass with a light the chips never carry, on either tree.
+- **Every site's head** was read again: each is where round 3 read it, except Home Assistant's deploy line (`e98bc82f8`), which changed nothing under `frontend/`.
 
 ## Applying it
 
-On plain archives (`src` and `tests`), each its own git root:
+Round 4 ran every check again on its own patches (`record/r4/tools/apply-check.sh`, `record/r4/logs/apply-check.log`), on fresh archives (`src` and `tests`), each its own git root:
 
 - **On `v11.1.1`:** `git apply --check` and `git apply` pass for this patch alone. This patch then the colour-mix cure passes, and the colour-mix cure then this patch passes. The two results are byte-identical, and the two patches touch no file in common.
-- **On `release/11.1.2`'s head** (`c61bad04b`, read in `~/Programming/.glass-release-1112` and not changed):
-  - The head already carries the colour-mix cure (`c282eb821`). Its three files are byte-identical to `v11.1.1` with the lane's `cure.patch`.
+- **On `release/11.1.2`'s head** (`980ecba68`, read in `~/Programming/.glass-release-1112` and not changed):
+  - Since round 3 read it at `c61bad04b`, the head took one commit, `980ecba68` (the carousel). It changes nine files, none of them one this patch touches, so every shared hunk below reads as it did.
+  - The head already carries the colour-mix cure (`c282eb821`). Its three files are byte-identical to `v11.1.1` with the lane's `cure.patch`, and that patch reverses cleanly on the head with this row's release patch applied.
   - Four files this patch touches were changed on the release branch since `v11.1.1`. These are the shared hunks:
 
     | File | Release commit | This patch's hunks there |
@@ -33,8 +67,22 @@ On plain archives (`src` and `tests`), each its own git root:
     | `src/components/toggle-group/styles.css` | `45843612b` (no glass part runs wider than its box) | its comment hunk applies unchanged |
 
   - So `cure.patch` does not apply to the release head as it stands: one hunk, the `vSpecular` import line in `DockTrigger.vue`, meets the release's changed import block.
-  - `cure-release-11.1.2.patch` is the same change with that hunk's context taken from the release head. It passes `git apply --check` and `git apply` on a fresh archive of the head. Its added and removed lines are identical to `cure.patch`'s; only the context differs.
+  - `cure-release-11.1.2.patch` is the same change with that hunk's context taken from the release head. It passes `git apply --check` and `git apply` on a fresh archive of the head. Its added and removed lines are identical to `cure.patch`'s; only the context differs. Round 4 cut it as round 3's release patch plus round 4's change, on the head (`trees/r4-rel`), and the round-4 change reads the same in both patches.
   - The readings below are on `v11.1.1` with the colour-mix cure, as the brief sets. The release head was read for applying only.
+- **Beside dock-frames' 11.1.2 patch** (`design/dock-frames/cure-11.1.2.patch`, as it stood at 16:08; that lane is still under critique), on full archives of the head without `docs/`:
+  - Each patch applies alone. In either order the second fails, at one hunk in each of two files. The patches share four files (`button/styles.css`, `slider/styles.css`, `utilities/btn.css`, `Button.test.ts`); the last two merge clean.
+  - Both failures are adjacency: one patch rewrites a line the other's hunk holds as context. No line is changed by both, so the merge is mechanical.
+
+    | File | dock-frames' line | This patch's hunk beside it |
+    |---|---|---|
+    | `src/components/button/styles.css` (around `:102-105`) | the Button's `scale` leg moves from `--spring-press-duration` to `--transition-liquid-spatial-duration` | the new `.button.glass-capsule { position: relative }` block, just below the transition list |
+    | `src/components/slider/styles.css` (around `:309-322`) | the fill's `--glass-veil-rung` leg moves from `--spring-dock-duration` to `calc(0.21s * var(--motion-tempo))`, and the comment above it names that clock | the new `--liquid-fill-strength var(--duration-fast) var(--ease-standard)` leg, the line after it |
+
+  - Whichever lands second keeps the other's line and adds its own: the `scale` leg on dock-frames' clock with the `position: relative` block below it, and both of the fill's legs.
+  - **The tempo** (the critic's second point). dock-frames scales its fixed lengths by `--motion-tempo`. This patch's new legs read tokens that do not: the thumb's ring, the fill strength and the state light's opacity read `--duration-fast` (0.2 s), and the control surface's fill reads `--engage-control-engage-release` (180 ms).
+    - Three of the four keep the clock of the change they join, with or without dock-frames, which moves none of those clocks. The state light's fade keeps the dock seat fill's `--duration-fast` (dock-frames changes no transition in the dock controls). The control surface's fill keeps the Button's `--engage-control-engage-release`. The thumb's ring is a leg of its own.
+    - The fourth, the fill strength, joins the Slider fill's hover densify, whose other leg is the rung on `0.21s × --motion-tempo`. That split is this patch's, not the merge's: on `v11.1.1` the rung leg reads `--spring-dock-duration`, which is already `calc(0.21s * var(--motion-tempo))` (`scheme-spring.css:104`, `:110`). dock-frames writes the same clock out as a literal.
+    - At the default tempo of 1 the two legs run 0.20 s and 0.21 s. No site sets another tempo. value.js and keyframes read it in script. The only declarations in the seven sites' source are glass's own `--motion-tempo:1`, inside value.js's bench copies of built sheets (`bench/paired/sheets/`). Open question 2 holds the choice.
 
 ## What changed in round 3
 
@@ -82,6 +130,8 @@ The orchestrator's ruling (binding): the law is "nothing changes in one frame", 
 - **The glass Button's hover.** In light the rung steps by the seat's tint × 1.1 (round 2's B3 a); in dark the fill mixes 8% toward the foreground from `--glass-capsule-rest`, the capsule's resolved fill named once. The Button stays a positioned box.
 
 ## Readings
+
+These are round 3's readings. Round 4's built page is byte for byte round 3's ("What changed in round 4"), so they stand for round 4 unchanged. The `record/r3/` files they cite went in the 16:00 wipe; the critic's round-3 records (`record/critic-r3/`) reproduce each table, and are named in `critique.md`, "Round 3".
 
 Engines: Playwright's Chromium headless shell 149.0.7827.55 and Playwright WebKit 26.5 (build 2311), headless, at 2x, one browser per run, each context closed in a `finally`. Every WebKit run held `guarded --exclusive webkit`. Grounds: dark and light, busy (the warm stripes) and plain. Levels are of 255.
 
@@ -250,6 +300,15 @@ The 1% line bites on `v11.1.1` in dark only; in light the central pixel count is
 
 ## Unit tests and typecheck
 
+**Round 4** (`record/r4/tools/vitest-r4.sh`, under the guard, `--maxWorkers=2`):
+
+- **The same 61 files, 742 tests, on round 4's cure tree** (`record/r4/vitest-cure.json`): 701 pass, 28 fail, 13 skipped. Compared test by test with the critic's round-3 cure run (`record/critic-r3/vitest-cure.json`), no test changes status. The 28 fail in the same 7 files as below.
+- **The two files that read what round 4 rewords** (`record/r4/vitest-extra.json`): `press.test.ts` (`useLiquidPress`) and `drive-tokens.test.ts` (it reads `--glass-btn-press-t`, and counts registrations, declarations and `var()` reads, not comments). 12 of 12 pass. `drive-tokens` reads `docs/design/tunable-anim.md`, which the tree lacks, so `v11.1.1`'s copy was added for the run and removed after, as the critic did.
+- The other files that reach the three rewritten files by path or glob (`overfit-structure`, `slider-cursor-affordance`, `glass-subtlety`, `contrast-computed`, `material-css-syntax`, `orphan-css-partial`, `type-hygiene`) are among the 61.
+- **`vue-tsc` on `src`** (`tsconfig.src.json`), round 4's cure tree, `guarded --light`: clean (`record/r4/logs/typecheck-cure.log`).
+
+**Round 3** (its `record/r3/` files went in the wipe; the critic's `record/critic-r3/vitest-{base,cure}.json` and `logs/typecheck-cure.log` reproduce these counts):
+
 - **`vue-tsc` on `src`** (`tsconfig.src.json`), cure tree: clean (`record/r3/logs/typecheck-cure.log`).
 - **vitest**, `--maxWorkers=2` (`harness/r3/vitest-pair.sh`; `record/r3/vitest-{base,cure}.json`): round 2's 61 files, 742 tests on each tree.
   - Base: 701 pass, 28 fail, 13 skipped. Cure: the same 701, the same 28, the same 13. Compared test by test, no test changes status between the trees, and none changes against round 2's base.
@@ -261,7 +320,7 @@ The 1% line bites on `v11.1.1` in dark only; in light the central pixel count is
 
 - **Kept:** `vSpecular`, `useSpecularTracking`, `createSpecularWriter` and their types; `.glass-specular-track`, `--glass-specular-size`; the three `--glass-specular-intensity-*` tokens (`-active` also drives the state light); `--dock-control-specular-size`.
 - **Deleted:** `--glass-specular-capsule-hover` (a `:root` token, not in the manifest; no consumer source sets it).
-- **Left as no-ops, as the ruling lists:** `.glass-capsule-hover` outside a dock, and the Button's `--glass-btn-press-t` write.
+- **Kept and deprecated until 12.0.0, as the ruling lists:** `.glass-capsule-hover` outside a dock, which matches no rule there on the cure; and the Button's `--glass-btn-press-t` write, which only the armed class reads (`material.css:228`, `:291`), so it does nothing on a Button no site arms by name.
 - **Added:** `--glass-capsule-rest` (the capsule's resolved fill); the registration of `--liquid-fill-strength` (`<percentage>`, inherits, 88%); `--control-surface-fill` (`<color>`, does not inherit, `transparent`). `--button-hover-veil` is the Button's own local step, read only by its press rule.
 
 **For the CHANGELOG** (the release seat's):
@@ -271,13 +330,15 @@ The 1% line bites on `v11.1.1` in dark only; in light the central pixel count is
 - The glass Button and icon button answer hover with their plate. Under reduced motion a press steps past the hover: one tint deeper in light, a further lift toward the foreground in dark.
 - The Slider fill, the Slider thumb's ring, the Select trigger and the toggle tile fade on hover instead of cutting; the Select trigger's and toggle tile's fill fades on the control family's 180 ms release clock.
 - `--glass-specular-capsule-hover` is removed.
+- `.glass-capsule-hover` no longer changes anything outside a dock, and the Button's `--glass-btn-press-t` write now drives nothing but the moving light of a Button that also carries `.glass-specular-track`. Both are deprecated, and stay until 12.0.0.
 
 ## Not run
 
+- **Round 4 ran no browser.** Its built page is byte for byte round 3's (above), so round 3's browser readings, and the critic's of the same cells, read it. Nothing was refused or stopped this round. Its two guarded runs, the demo build and the unit lists, each waited for a heavy slot and then ran to their end.
 - **Real Safari, Safari Technology Preview and iOS.** The scope's Safari read of the dark Button rule stays with the owner.
 - **WebKit builds other than 2311** (2287, 2370, 2388).
 - **1x.** Every reading is at 2x.
-- **The library build and its `dist` gates, the demo site, the browser test project, and the full unit suite.** The static read is over the demo bundle's built CSS, which compiles the same `src` styles through the same Tailwind pipeline. The critic built the library for round 1's cure (no `vSpecular-*` chunk); rounds 2 and 3 change no import.
+- **The library build and its `dist` gates, the demo site, the browser test project, and the full unit suite.** The static read is over the demo bundle's built CSS, which compiles the same `src` styles through the same Tailwind pipeline. The critic built the library for round 1's cure (no `vSpecular-*` chunk); rounds 2 to 4 change no import.
 - **The release head's readings.** `release/11.1.2` was read for applying only (above), and the browser readings are on `v11.1.1` with the colour-mix cure. Its commits since `v11.1.1` change 15 style files, none of them one this patch touches. Two sit near these cells: the reduced-motion layer (`a11y-overrides.css`) gains fades for tw-animate's enter and exit and for the disclosure chevron, and `toggle-group/styles.css` caps an item's width. Read from source, neither changes a rule these cells measure.
 - **Consumers' own builds.** atlas's live line pins glass 10.1.0 and the others 11.1.0, so none can mount this cure without an adoption. Their cards and stateful Buttons were read as glass parts built with their configuration on the witness pages (`SITES.md`).
 - **The GPU lane.** Every reading here is a computed value per frame, a pixel read or a layout read, none a frame cost, so the default lane stands.
@@ -285,16 +346,30 @@ The 1% line bites on `v11.1.1` in dark only; in light the central pixel count is
 - **A disabled held state still cuts** (`transition: none`), as on `v11.1.1`.
 - **A Button held under touch** was read for the light (it keeps it, above), not for the press fill.
 - **The open menu trigger hovered or pressed.** The trigger was read at rest and through its fades; hover and press were read on the `aria-pressed` Buttons. The hover and press arms do not name a state, so both read the same rules.
-- **The register lint** (`driver/register-lint.pattern`) passes on `ROOT.md`, `SITES.md` and `harness/r3/`. Its one hit in `cure.patch` is a context line from `v11.1.1`'s own `alert/index.ts` (line 16 of the patch), which the patch does not change. No line the patch adds carries an id.
+- **The register lint** (`driver/register-lint.pattern`) passes on `ROOT.md`, `SITES.md`, `harness/r3/` (with the restored `app/` and `build-tree.sh`), `record/r4/tools/` and `record/r4/round4-delta.diff`. Its one hit in each patch is a context line from `v11.1.1`'s own `alert/index.ts` (line 16 of the patch), which the patch does not change. No line the patch adds carries an id.
 
 ## Trees
 
-- Deleted at the end of the round, readings taken, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`: `trees/r3-base` and `trees/r3-cure`, each with its `dist-demo`, and the apply-check archives under `trees/r3-apply`. `cure.patch` on a `v11.1.1` archive rebuilds the cure, and `harness/r3/build-tree.sh` its pages.
-- `trees/critic-r1` and `trees/critic-r1-*.txt` are not this seat's (they predate round 1's critic, who also left them), and are left as they are.
+- **Round 4:** `trees/r4-cure` (30 MB, with its `dist-demo`), `trees/r4-rel` (15 MB) and `trees/r4-apply` (89 MB). Deleted once their readings were taken, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `cure.patch` on a `v11.1.1` archive with the colour-mix cure rebuilds the cure, `harness/r3/build-tree.sh` its pages, and `record/r4/tools/apply-check.sh` the apply checks.
+- **Round 3:** `trees/r3-base` and `trees/r3-cure`, each with its `dist-demo`, and the apply-check archives under `trees/r3-apply`. Deleted at the end of round 3, each logged the same way.
+- **Not this seat's, left as they are:** `trees/critic-r1` and `trees/critic-r1-*.txt` (they predate round 1's critic, who also left them), and the critic's round-3 trees, `trees/critic-r3-base`, `trees/critic-r3-cure` and `trees/critic-r3-apply`. The permission system refused the critic's own removal of them. Round 4 read `trees/critic-r3-cure` (its `dist-demo` and its pages) and changed nothing in it.
 
 ## Open questions
 
-Round 2's open question (the fifth at 60 Hz) is ruled. One stands from round 2's critique (N1), unchanged by this round:
+Round 2's open question (the fifth at 60 Hz) is ruled. One stands from round 2's critique (N1), unchanged by rounds 3 and 4, and round 3's critique adds a second (N1, its tempo point):
 
 1. **The 3-level line rests on the build seat's page.** It holds on both of that page's layouts in both engines, by 0.03 at the narrowest cell. On round 2's critic's page, 200 px taller, the warm stripes fall elsewhere: the seat's own light-busy step there reads −8.69 in Chromium and −12.32 in WebKit, and the destructive primary stood +6.35 off it in WebKit. On the plain ground every Button passes on every layout read. The release train's Q-3 row predates round 2's ×1.1 step. Default: the line is read on the build seat's two layouts, as `RULING.md` names grounds and not layouts, and the step stays ×1.1.
+2. **The Slider fill's two hover legs run on two clocks.** The fill strength rides `--duration-fast` (0.2 s), and the rung `0.21s × --motion-tempo`, on `v11.1.1` as through dock-frames ("Applying it"). At the default tempo of 1 they differ by 10 ms, and no site sets another tempo. Under a tempo of 0.85 the rung would take 0.18 s and the strength would stay at 0.2 s.
+   - Moving the strength onto the rung's clock (`--spring-dock-duration` here, dock-frames' literal once it lands) would put the densify on one rule. It changes the built CSS, so the fill's per-frame cell would be read again in both engines.
+   - Default: the leg stays on `--duration-fast`, as witnessed. The release seat lands it as it stands, and the merge with dock-frames keeps both lines.
 
+
+## The close, on release/11.1.2
+
+Round 4's critic held the row after one fix (B1 in `critique.md`, "## Round 4"). A rung class arriving on an element already on screen lit the full disc in WebKit, because the box's opacity transition started a new `::before` from opacity 1. Its trial 2 (`record/critic-r4/trial2-on-cure.diff`) carries the light on the registered `--specular-intensity` (`<number>`, initial 0) in place of opacity. The critic read it in both engines, and every state cell held.
+
+11.1.2 takes `cure-release-11.1.2.patch`, trial 2 with its comment reworded, and N3's Configurator comment. Two tests the seats could not run (they need `dist/`) changed with the cure:
+- the duration gate now reads a list of house clocks, the engage envelope's release included, since `transition-control` clocks the control surface's fill on it;
+- the EasingPicker contract's last line now expects the shared reduced-motion listener to be released at unmount, since no Button's `v-specular` holds it any more.
+
+It landed as 697e7b750 on release/11.1.2, after vue-tsc, the build, the demo build and the whole suite: 285 files, 2,562 passed and 5 expected fails. `landed-release-11.1.2.patch` is the landed diff. Dock-frames' 11.1.2 patch meets this one in `button/styles.css` and `slider/styles.css` (adjacency only, "Applying it"), and is cut over it at its landing.

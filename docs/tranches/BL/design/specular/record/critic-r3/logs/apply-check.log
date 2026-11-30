@@ -1,0 +1,10 @@
+v11.1.1, alone: ok
+v11.1.1, this then colour-mix: ok, ok
+v11.1.1, colour-mix then this: ok, ok
+the two orders give the same files
+files in common with colour-mix: 0
+release head: c61bad04b
+release head, cure.patch: FAIL: error: patch failed: src/components/dock/DockTrigger.vue:7 error: src/components/dock/DockTrigger.vue: patch does not apply 
+release head, cure-release-11.1.2.patch: ok
+release head carries the colour-mix cure (it reverses)
+the two patches add and remove the same lines
