@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r7-work
+
+ ❯ tests/components/dialog/dialog-spring.test.ts (7 tests | 1 failed) 172ms
+     × holds a plate laid out late at its opener, and grows it from there once it has a box 37ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > holds a plate laid out late at its opener, and grows it from there once it has a box
+AssertionError: expected 'translate(25.21466252515172px, 15.145…' to be 'translate(-616px, -370px) scale(0.25,…' // Object.is equality
+
+Expected: "translate(-616px, -370px) scale(0.25, 0.1)"
+Received: "translate(25.21466252515172px, 15.145170672574897px) scale(1.0306996702822464, 1.0368396043386956)"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:251:51
+    249|                     await nextTick();
+    250|                     await nextTick();
+    251|                     expect(plate.style.transform).toBe("translate(-616…
+       |                                                   ^
+    252|                     expect(plate.style.opacity).toBe("0");
+    253|                     frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  16:29:41
+   Duration  1.79s (transform 826ms, setup 66ms, import 1.14s, tests 172ms, environment 226ms)
+

@@ -1,5 +1,5 @@
 diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
-index bce4ce5..5943af0 100644
+index bce4ce5..03f68de 100644
 --- a/src/components/data-table/DataTable.vue
 +++ b/src/components/data-table/DataTable.vue
 @@ -4,6 +4,7 @@ import {
@@ -82,7 +82,7 @@ index bce4ce5..5943af0 100644
  }
  
 +/** A card cell's role, the one its column takes in the table. */
-+function cardCellRole(col?: DataTableColumn<T>): string {
++function cardCellRole(): string {
 +    return tableRole.value === "grid" ? "gridcell" : "cell";
 +}
 +
@@ -214,7 +214,7 @@ index bce4ce5..5943af0 100644
 +                        role="row"
 +                        class="data-table-card glass-quiet"
 +                    >
-+                        <div :role="cardCellRole(headerColumn)" class="data-table-card-title">
++                        <div :role="cardCellRole()" class="data-table-card-title">
                              <component
                                  v-if="headerColumn?.component"
                                  :is="headerColumn.component"
@@ -227,7 +227,7 @@ index bce4ce5..5943af0 100644
 +                            <div
 +                                v-for="col in bodyColumns"
 +                                :key="col.key"
-+                                :role="cardCellRole(col)"
++                                :role="cardCellRole()"
 +                                class="data-table-card-field"
 +                            >
 +                                <span class="data-table-card-label" aria-hidden="true">{{

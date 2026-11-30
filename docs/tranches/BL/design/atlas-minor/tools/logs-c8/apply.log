@@ -1,0 +1,146 @@
+6bc97806 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/cure.patch
+f2b57944 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/slide.patch
+ed2e5cf3 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/cure-11.1.2.patch
+2da5a406 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/cure-release-11.1.2.patch
+bf67e5b8 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/specular/cure-release-11.1.2.patch
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+head-rows: applies
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/6-M-2.patch
+table-chain: applies
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+m6-m3-m1-alone: applies
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/6-M-2.patch
+m2-without-frameStep: applies
+  ok   phone-scroll/cure.patch
+  ok   dock-frames/cure-11.1.2.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.over-phone.patch
+  ok   rows/6-M-2.patch
+phone-df-rows: applies
+  ok   phone-scroll/cure.patch
+  ok   dock-frames/cure-11.1.2.patch
+  ok   phone-scroll/slide.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.over-slide.patch
+  ok   rows/5-M-4.over-phone.patch
+  ok   rows/6-M-2.patch
+phone-df-slide-rows: applies
+  ok   phone-scroll/cure.patch
+  FAIL repin-leave/cure-release-11.1.2.patch: error: patch failed: src/components/dialog/DialogContent.vue:19;error: src/components/dialog/DialogContent.vue: patch does not apply;error: patch failed: src/components/popover/Popover.vue:28;error: src/components/popover/Popover.vue: patch does not apply;error: patch failed: src/components/popover/PopoverContent.vue:8;error: src/components/popover/PopoverContent.vue: patch does not apply;
+phone-then-repin: stops
+  ok   repin-leave/cure-release-11.1.2.patch
+  FAIL phone-scroll/cure.patch: error: patch failed: src/components/dialog/DialogContent.vue:20;error: src/components/dialog/DialogContent.vue: patch does not apply;error: patch failed: src/components/popover/Popover.vue:27;error: src/components/popover/Popover.vue: patch does not apply;error: patch failed: src/components/popover/PopoverContent.vue:10;error: src/components/popover/PopoverContent.vue: patch does not apply;
+repin-then-phone: stops
+  ok   repin-leave/cure-release-11.1.2.patch
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.over-repin.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+repin-rows: applies
+  ok   repin-leave/cure-release-11.1.2.patch
+  ok   dock-frames/cure-11.1.2.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.over-repin.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+repin-df-rows: applies
+  ok   dock-frames/cure-11.1.2.patch
+  ok   repin-leave/cure-release-11.1.2.patch
+df-repin: applies
+  ok   phone-scroll/cure.patch
+  ok   dock-frames/cure-11.1.2.patch
+  FAIL repin-leave/cure-release-11.1.2.patch: error: patch failed: src/components/dialog/DialogContent.vue:19;error: src/components/dialog/DialogContent.vue: patch does not apply;error: patch failed: src/components/popover/Popover.vue:28;error: src/components/popover/Popover.vue: patch does not apply;error: patch failed: src/components/popover/PopoverContent.vue:8;error: src/components/popover/PopoverContent.vue: patch does not apply;
+phone-df-repin: stops
+  ok   specular/cure-release-11.1.2.patch
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+specular-rows: applies
+  ok   specular/cure-release-11.1.2.patch
+  FAIL dock-frames/cure-11.1.2.patch: error: patch failed: src/components/button/styles.css:102;error: src/components/button/styles.css: patch does not apply;error: patch failed: src/components/slider/styles.css:309;error: src/components/slider/styles.css: patch does not apply;
+specular-df: stops
+  ok   dock-frames/cure-11.1.2.patch
+  FAIL specular/cure-release-11.1.2.patch: error: patch failed: src/components/button/styles.css:105;error: src/components/button/styles.css: patch does not apply;error: patch failed: src/components/slider/styles.css:316;error: src/components/slider/styles.css: patch does not apply;
+df-specular: stops
+  ok   phone-scroll/cure.patch
+  ok   dock-frames/cure-11.1.2.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.over-phone.patch
+  ok   rows/6-M-2.patch
+  FAIL specular/cure-release-11.1.2.patch: error: patch failed: src/components/button/styles.css:105;error: src/components/button/styles.css: patch does not apply;error: patch failed: src/components/slider/styles.css:316;error: src/components/slider/styles.css: patch does not apply;
+phone-df-rows-specular: stops
+  ok   atlas-minor/cure.patch
+cure-patch: applies
+  ok   c8-apply/spec-landed.diff
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+new-rows: applies
+  ok   c8-apply/spec-landed.diff
+  ok   atlas-minor/cure.patch
+new-cure: applies
+  ok   c8-apply/spec-landed.diff
+  FAIL dock-frames/cure-11.1.2.patch: error: patch failed: src/components/button/styles.css:102;error: src/components/button/styles.css: patch does not apply;error: patch failed: src/components/slider/styles.css:309;error: src/components/slider/styles.css: patch does not apply;
+new-df: stops
+  ok   c8-apply/spec-landed.diff
+  ok   phone-scroll/cure.patch
+new-phone: applies
+  ok   c8-apply/spec-landed.diff
+  ok   repin-leave/cure-release-11.1.2.patch
+new-repin: applies
+  ok   c8-apply/spec-landed.diff
+  ok   phone-scroll/cure.patch
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.patch
+  ok   rows/5-M-4.over-phone.patch
+  ok   rows/6-M-2.patch
+new-phone-rows: applies
+  ok   c8-apply/spec-landed.diff
+  ok   repin-leave/cure-release-11.1.2.patch
+  ok   rows/0-stand-in.patch
+  ok   rows/1-M-6.patch
+  ok   rows/2-M-3.patch
+  ok   rows/3-M-1.patch
+  ok   rows/4-M-5.over-repin.patch
+  ok   rows/5-M-4.patch
+  ok   rows/6-M-2.patch
+new-repin-rows: applies

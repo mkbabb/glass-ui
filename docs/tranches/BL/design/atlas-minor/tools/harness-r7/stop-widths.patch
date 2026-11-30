@@ -1,0 +1,86 @@
+From 7056dd0090de63ada23d680d8d24dc7dd4c195e0 Mon Sep 17 00:00:00 2001
+From: s <s@l>
+Date: Sun, 29 Nov 2026 14:33:23 -0500
+Subject: [PATCH] harness switch: stopped widths under reduced motion (not in
+ the rows)
+
+---
+ .../data-table/composables/useDataTableFit.ts | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/data-table/composables/useDataTableFit.ts b/src/components/data-table/composables/useDataTableFit.ts
+index 199b6b7..1111aa7 100644
+--- a/src/components/data-table/composables/useDataTableFit.ts
++++ b/src/components/data-table/composables/useDataTableFit.ts
+@@ -23,6 +23,11 @@ import {
+ import { springPreset } from "../../../composables/motion/spring/springPresets";
+ import type { DataTableColumn } from "../types";
+ 
++// The harness switch (atlas-minor round 6, not in the rows): under reduced motion the widths
++// stop. A column that folds fades at its width and then leaves, so the others take its width
++// in one frame; one that returns takes its width in one frame and fades in. No clip.
++const stopWidths = (): boolean => (globalThis as { __amFoldStop?: boolean }).__amFoldStop === true;
++
+ export interface UseDataTableFitOptions<T> {
+     /** Whether the table folds the columns that do not fit. */
+     enabled: MaybeRefOrGetter<boolean>;
+@@ -86,6 +91,8 @@ interface Fold {
+     from?: number;
+     /** It reached its end on the last frame, so that end has painted; it leaves on this one. */
+     ended?: boolean;
++    /** The harness switch: its width stops, only its opacity moves. */
++    stopped?: boolean;
+ }
+ 
+ const inlineSize = (entry: ResizeObserverEntry, box: "border" | "content"): number =>
+@@ -323,7 +330,7 @@ export function useDataTableFit<T>(
+                 return;
+             }
+             const basis = fold.basis ?? width;
+-            const size = Math.max(0, Math.min(basis * k, room.value - used));
++            const size = Math.max(0, Math.min(fold.stopped ? basis : basis * k, room.value - used));
+             used += size;
+             write(el, fold, { size, r: basis > 0 ? size / basis : 0, o: k });
+         });
+@@ -448,8 +455,10 @@ export function useDataTableFit<T>(
+             if (clock) {
+                 fold.spring = null;
+                 fold.clock = { ...clock, from: fold.k, elapsed: 0 };
++                fold.stopped = stopWidths();
+             } else {
+                 fold.clock = null;
++                fold.stopped = false;
+                 fold.spring ??= dockSpring(fold.k);
+                 fold.spring.target = target;
+             }
+@@ -477,6 +486,11 @@ export function useDataTableFit<T>(
+         const reduced = readReducedMotion();
+         const clock = reduced ? readReducedClock(toValue(options.ruler)) : null;
+         if (reduced && !clock) return;
++        if (clock && stopWidths()) {
++            for (const key of changed.keys()) if (moving.get(key)?.from !== undefined) release(key);
++            publish();
++            return;
++        }
+         for (const [key, old] of changed) {
+             const current = moving.get(key);
+             if (current && current.from === undefined) continue;
+@@ -575,13 +589,13 @@ export function useDataTableFit<T>(
+             latest.get(fold.slot) ??
+             (fold.from !== undefined
+                 ? { size: fold.from + (width - fold.from) * k, r: 1, o: 1 }
+-                : { size: (fold.basis ?? width) * k, r: k, o: k });
++                : { size: (fold.basis ?? width) * (fold.stopped ? 1 : k), r: fold.stopped ? 1 : k, o: k });
+         return frameStyle(fold, part, at);
+     }
+ 
+     function foldContent(col: DataTableColumn<T>, part: DataTableFoldPart): string | undefined {
+         const fold = folds.value.get(col.key);
+-        if (!fold || fold.from !== undefined) return undefined;
++        if (!fold || fold.from !== undefined || fold.stopped) return undefined;
+         return `${fold.insets?.[part]?.content ?? fold.basis ?? widths.value.get(col.key) ?? 0}px`;
+     }
+ 
+-- 
+2.50.1 (Apple Git-155)
+

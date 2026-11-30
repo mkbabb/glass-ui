@@ -1,0 +1,802 @@
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index bce4ce5..5943af0 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -4,6 +4,7 @@ import {
+     mergeProps,
+     nextTick,
+     onBeforeUpdate,
++    onMounted,
+     onUpdated,
+     ref,
+     useSlots,
+@@ -11,7 +12,6 @@ import {
+ } from "vue";
+ import { useResizeObserver } from "../../composables/dom";
+ import {
+-    Table,
+     TableBody,
+     TableCell,
+     TableHead,
+@@ -52,12 +52,6 @@ const tableRole = computed(
+         props.role ??
+         (props.selectable || props.tabbableRowId !== undefined ? "grid" : undefined),
+ );
+-const logicalColumnCount = computed(
+-    () => props.ariaColCount ?? props.columns.length + (hasRowActions.value ? 1 : 0),
+-);
+-const logicalRowCount = computed(
+-    () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
+-);
+ const renderedState = computed(() => {
+     if (props.status === "error") return "error";
+     if (props.status === "loading" && props.rows.length === 0) return "loading";
+@@ -88,21 +82,40 @@ const { isCard, cardAt, headerColumn, bodyColumns } = useDataTableResponsive<T>(
+     containerWidth: rootWidth,
+ });
+ 
++/** The root's content-box width, as the observer reports it (`clientWidth` is
++ *  untransformed and excludes border and scrollbar). */
++function contentWidth(el: HTMLElement): number {
++    const cs = getComputedStyle(el);
++    return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
++}
++
+ watch(
+     isCard,
+     (card) => {
+         const el = rootRef.value;
+         if (!el) return;
+-        // The content-box width, as the observer reports it (`clientWidth` is
+-        // untransformed and excludes border and scrollbar).
+-        const cs = getComputedStyle(el);
+-        const width =
+-            el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
++        const width = contentWidth(el);
+         heldWidth = cardAt(width) === card ? Number.NaN : width;
+     },
+     { flush: "post" },
+ );
+ 
++// The projection is taken from the root's width as it mounts, before its first paint;
++// the observer, which reports from the next frame, then follows the root's changes.
++onMounted(() => {
++    if (props.responsive && rootRef.value) rootWidth.value = contentWidth(rootRef.value);
++});
++
++/** The cards hold rows: the card viewport then carries the table's role. */
++const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
++
++const logicalColumnCount = computed(
++    () => props.ariaColCount ?? props.columns.length + (hasRowActions.value ? 1 : 0),
++);
++const logicalRowCount = computed(
++    () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
++);
++
+ // Stable identity validation stays separate from rendering and interaction.
+ const { rowEntries } = useDataTableRowIdentity<T>({
+     rows: () => props.rows,
+@@ -146,6 +159,11 @@ function getCellValue(row: T, col: DataTableColumn<T>): string {
+     return raw == null ? "—" : String(raw);
+ }
+ 
++/** A card cell's role, the one its column takes in the table. */
++function cardCellRole(col?: DataTableColumn<T>): string {
++    return tableRole.value === "grid" ? "gridcell" : "cell";
++}
++
+ function toggleSort(col: DataTableColumn<T>) {
+     if (!col.sortable) return;
+     const current = props.sort;
+@@ -237,29 +255,22 @@ const tabbableKey = computed<PropertyKey | null>(() => {
+     return selected?.key ?? rowEntries.value[0]?.key ?? null;
+ });
+ 
+-function rowInteraction(entry: RowEntry<T>, card = false): Record<string, unknown> {
++function rowInteraction(entry: RowEntry<T>): Record<string, unknown> {
+     if (!props.selectable) return {};
+     const selected = isSelected(entry);
+     return {
+         class: "data-table-row-interactive",
+-        role: card ? "option" : undefined,
+         "aria-selected": selected,
+         "data-state": selected ? "selected" : undefined,
+         onClick: (event: MouseEvent) => onRowClick(event, entry),
+     };
+ }
+ 
+-function rowBindings(
+-    entry: RowEntry<T>,
+-    index: number,
+-    card = false,
+-): Record<string, unknown> {
++function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown> {
+     const attrs = {
+         ...props.getRowAttrs?.(entry.row, index),
+     } as Record<string, unknown>;
+-    if (card) delete attrs["aria-rowindex"];
+-    else if (props.getRowIndex)
+-        attrs["aria-rowindex"] = props.getRowIndex(entry.row, index);
++    if (props.getRowIndex) attrs["aria-rowindex"] = props.getRowIndex(entry.row, index);
+     const focusable = props.selectable || props.tabbableRowId !== undefined;
+     const roving = focusable
+         ? {
+@@ -269,7 +280,7 @@ function rowBindings(
+               onKeydown: (event: KeyboardEvent) => onRowKeydown(event, entry),
+           }
+         : {};
+-    return mergeProps(attrs, rowInteraction(entry, card), roving);
++    return mergeProps(attrs, rowInteraction(entry), roving);
+ }
+ </script>
+ 
+@@ -282,8 +293,16 @@ function rowBindings(
+         :aria-busy="status === 'loading' || undefined"
+     >
+         <!-- ── Card projection (responsive, narrow container) ────────── -->
+-        <template v-if="isCard">
+-            <!-- Loading skeleton -->
++        <!-- One viewport in every state, as the table's container is: each projection
++             scrolls its rows in one element that fills the root's block size. -->
++        <div
++            v-if="isCard"
++            class="data-table-cards data-table-viewport"
++            :role="cardRows ? (tableRole ?? 'table') : undefined"
++            :aria-label="cardRows ? ariaLabel : undefined"
++            :aria-colcount="cardRows ? logicalColumnCount : undefined"
++            :aria-rowcount="cardRows ? logicalRowCount : undefined"
++        >
+             <div
+                 v-if="status === 'error'"
+                 class="data-table-state glass-quiet"
+@@ -292,10 +311,8 @@ function rowBindings(
+                 <slot name="error">Unable to load data</slot>
+             </div>
+ 
+-            <div
+-                v-else-if="status === 'loading' && rows.length === 0"
+-                class="data-table-cards"
+-            >
++            <!-- Loading skeleton -->
++            <template v-else-if="status === 'loading' && rows.length === 0">
+                 <div
+                     v-for="i in skeletonRows"
+                     :key="'skel-card-' + i"
+@@ -304,24 +321,36 @@ function rowBindings(
+                     <Skeleton class="data-table-card-skeleton-title" />
+                     <Skeleton class="h-3 w-3/4" />
+                 </div>
+-            </div>
+-
+-            <!-- Data cards -->
+-            <div
+-                v-else-if="rows.length > 0"
+-                class="data-table-cards"
+-                :role="selectable ? 'listbox' : undefined"
+-                :aria-label="selectable ? (ariaLabel ?? 'Rows') : undefined"
+-            >
+-                <div
+-                    v-for="(entry, index) in rowEntries"
+-                    :key="entry.key"
+-                    :ref="(el) => setRowEl(entry, index, el)"
+-                    v-bind="rowBindings(entry, index, true)"
+-                    class="data-table-card glass-quiet"
+-                >
+-                    <div class="data-table-card-header">
+-                        <div class="data-table-card-title">
++            </template>
++
++            <!-- Data cards. They keep the table's semantics: the same role, a header row
++                 for assistive technology, one row per card and one cell per field. A
++                 field's visible label is hidden from that tree, where its column header
++                 already names it. -->
++            <template v-else-if="rows.length > 0">
++                <div role="rowgroup" class="sr-only">
++                    <div role="row" :aria-rowindex="tableRole === 'grid' ? 1 : undefined">
++                        <div
++                            v-for="col in columns"
++                            :key="col.key"
++                            role="columnheader"
++                            :aria-sort="ariaSort(col)"
++                        >
++                            {{ col.label }}
++                        </div>
++                        <div v-if="hasRowActions" role="columnheader" />
++                    </div>
++                </div>
++                <div role="rowgroup" class="data-table-card-list">
++                    <div
++                        v-for="(entry, index) in rowEntries"
++                        :key="entry.key"
++                        :ref="(el) => setRowEl(entry, index, el)"
++                        v-bind="rowBindings(entry, index)"
++                        role="row"
++                        class="data-table-card glass-quiet"
++                    >
++                        <div :role="cardCellRole(headerColumn)" class="data-table-card-title">
+                             <component
+                                 v-if="headerColumn?.component"
+                                 :is="headerColumn.component"
+@@ -332,155 +361,171 @@ function rowBindings(
+                                 {{ getCellValue(entry.row, headerColumn) }}
+                             </template>
+                         </div>
++
++                        <div v-if="bodyColumns.length > 0" class="data-table-card-fields">
++                            <div
++                                v-for="col in bodyColumns"
++                                :key="col.key"
++                                :role="cardCellRole(col)"
++                                class="data-table-card-field"
++                            >
++                                <span class="data-table-card-label" aria-hidden="true">{{
++                                    col.label
++                                }}</span>
++                                <span
++                                    :class="cn('data-table-card-value', col.class)"
++                                    :data-align="col.align ?? 'left'"
++                                >
++                                    <component
++                                        v-if="col.component"
++                                        :is="col.component"
++                                        :value="getNestedValue(entry.row, col.key)"
++                                        :row="entry.row"
++                                    />
++                                    <template v-else>{{
++                                        getCellValue(entry.row, col)
++                                    }}</template>
++                                </span>
++                            </div>
++                        </div>
++
+                         <div
+                             v-if="hasRowActions"
++                            :role="cardCellRole()"
+                             class="data-table-actions"
+                             @click.stop
+                         >
+                             <slot name="row-actions" :row="entry.row" />
+                         </div>
+                     </div>
+-
+-                    <dl v-if="bodyColumns.length > 0" class="data-table-card-fields">
+-                        <template v-for="col in bodyColumns" :key="col.key">
+-                            <dt class="data-table-card-label">{{ col.label }}</dt>
+-                            <dd
+-                                :class="cn('data-table-card-value', col.class)"
+-                                :data-align="col.align ?? 'left'"
+-                            >
+-                                <component
+-                                    v-if="col.component"
+-                                    :is="col.component"
+-                                    :value="getNestedValue(entry.row, col.key)"
+-                                    :row="entry.row"
+-                                />
+-                                <template v-else>{{
+-                                    getCellValue(entry.row, col)
+-                                }}</template>
+-                            </dd>
+-                        </template>
+-                    </dl>
+                 </div>
+-            </div>
++            </template>
+ 
+             <!-- Empty state -->
+             <div v-else class="data-table-state glass-quiet">
+                 <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
+                 <slot v-else name="empty">No rows yet</slot>
+             </div>
+-        </template>
++            <slot name="sentinel" />
++        </div>
+ 
+         <!-- ── Tabular layout (default + wide container) ─────────────── -->
+-        <Table
++        <div
+             v-else
+-            :role="tableRole"
+-            :aria-label="ariaLabel"
+-            :aria-col-count="logicalColumnCount"
+-            :aria-row-count="logicalRowCount"
++            data-slot="table-container"
++            class="table-container data-table-viewport"
+         >
+-            <TableHeader>
+-                <TableRow
+-                    class="data-table-header-row"
+-                    :aria-rowindex="tableRole === 'grid' ? 1 : undefined"
+-                >
+-                    <TableHead
+-                        v-for="col in columns"
+-                        :key="col.key"
+-                        :class="col.headerClass"
+-                        :data-align="col.align ?? 'left'"
+-                        :aria-sort="ariaSort(col)"
+-                    >
+-                        <button
+-                            v-if="col.sortable"
+-                            type="button"
+-                            class="data-table-sort focus-ring"
+-                            :data-align="col.align ?? 'left'"
+-                            @click="toggleSort(col)"
+-                        >
+-                            <span>{{ col.label }}</span>
+-                            <span aria-hidden="true">{{ sortIndicator(col) }}</span>
+-                        </button>
+-                        <template v-else>{{ col.label }}</template>
+-                    </TableHead>
+-                    <!-- Trailing actions column header (auto when row-actions slot is provided) -->
+-                    <TableHead v-if="hasRowActions" class="data-table-actions-cell" />
+-                </TableRow>
+-            </TableHeader>
+-
+-            <TableBody>
+-                <!-- Loading skeleton -->
+-                <TableEmpty
+-                    v-if="status === 'error'"
+-                    :colspan="columns.length + (hasRowActions ? 1 : 0)"
+-                    :role="tableRole === 'grid' ? 'presentation' : undefined"
+-                >
+-                    <span role="alert"
+-                        ><slot name="error">Unable to load data</slot></span
++            <table
++                data-slot="table"
++                class="w-full text-small"
++                :role="tableRole"
++                :aria-label="ariaLabel"
++                :aria-colcount="logicalColumnCount"
++                :aria-rowcount="logicalRowCount"
++            >
++                <TableHeader>
++                    <TableRow
++                        class="data-table-header-row"
++                        :aria-rowindex="tableRole === 'grid' ? 1 : undefined"
+                     >
+-                </TableEmpty>
+-
+-                <template v-else-if="status === 'loading' && rows.length === 0">
+-                    <TableRow v-for="i in skeletonRows" :key="'skel-' + i">
+-                        <TableCell
++                        <TableHead
+                             v-for="col in columns"
+                             :key="col.key"
++                            :class="col.headerClass"
+                             :data-align="col.align ?? 'left'"
++                            :aria-sort="ariaSort(col)"
+                         >
+-                            <Skeleton class="data-table-cell-skeleton" />
+-                        </TableCell>
+-                        <TableCell v-if="hasRowActions" class="data-table-actions-cell">
+-                            <Skeleton class="data-table-action-skeleton" />
+-                        </TableCell>
++                            <button
++                                v-if="col.sortable"
++                                type="button"
++                                class="data-table-sort focus-ring"
++                                :data-align="col.align ?? 'left'"
++                                @click="toggleSort(col)"
++                            >
++                                <span>{{ col.label }}</span>
++                                <span aria-hidden="true">{{ sortIndicator(col) }}</span>
++                            </button>
++                            <template v-else>{{ col.label }}</template>
++                        </TableHead>
++                        <!-- Trailing actions column header (auto when row-actions slot is provided) -->
++                        <TableHead v-if="hasRowActions" class="data-table-actions-cell" />
+                     </TableRow>
+-                </template>
++                </TableHeader>
+ 
+-                <!-- Data rows -->
+-                <template v-else-if="rows.length > 0">
+-                    <TableRow
+-                        v-for="(entry, index) in rowEntries"
+-                        :key="entry.key"
+-                        :ref="(el) => setRowEl(entry, index, el)"
+-                        v-bind="rowBindings(entry, index)"
++                <TableBody>
++                    <TableEmpty
++                        v-if="status === 'error'"
++                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
++                        :role="tableRole === 'grid' ? 'presentation' : undefined"
+                     >
+-                        <TableCell
+-                            v-for="col in columns"
+-                            :key="col.key"
+-                            :class="col.class"
+-                            :data-align="col.align ?? 'left'"
++                        <span role="alert"
++                            ><slot name="error">Unable to load data</slot></span
+                         >
+-                            <component
+-                                v-if="col.component"
+-                                :is="col.component"
+-                                :value="getNestedValue(entry.row, col.key)"
+-                                :row="entry.row"
+-                            />
+-                            <template v-else>{{
+-                                getCellValue(entry.row, col)
+-                            }}</template>
+-                        </TableCell>
+-                        <TableCell
+-                            v-if="hasRowActions"
+-                            class="data-table-actions-cell"
+-                            @click.stop
++                    </TableEmpty>
++
++                    <!-- Loading skeleton -->
++                    <template v-else-if="status === 'loading' && rows.length === 0">
++                        <TableRow v-for="i in skeletonRows" :key="'skel-' + i">
++                            <TableCell
++                                v-for="col in columns"
++                                :key="col.key"
++                                :data-align="col.align ?? 'left'"
++                            >
++                                <Skeleton class="data-table-cell-skeleton" />
++                            </TableCell>
++                            <TableCell v-if="hasRowActions" class="data-table-actions-cell">
++                                <Skeleton class="data-table-action-skeleton" />
++                            </TableCell>
++                        </TableRow>
++                    </template>
++
++                    <!-- Data rows -->
++                    <template v-else-if="rows.length > 0">
++                        <TableRow
++                            v-for="(entry, index) in rowEntries"
++                            :key="entry.key"
++                            :ref="(el) => setRowEl(entry, index, el)"
++                            v-bind="rowBindings(entry, index)"
+                         >
+-                            <slot name="row-actions" :row="entry.row" />
+-                        </TableCell>
+-                    </TableRow>
+-                </template>
+-
+-                <!-- Empty state -->
+-                <TableEmpty
+-                    v-else
+-                    :colspan="columns.length + (hasRowActions ? 1 : 0)"
+-                    :role="tableRole === 'grid' ? 'presentation' : undefined"
+-                >
+-                    <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
+-                    <slot v-else name="empty">No rows yet</slot>
+-                </TableEmpty>
+-            </TableBody>
+-        </Table>
+-
+-        <slot name="sentinel" />
++                            <TableCell
++                                v-for="col in columns"
++                                :key="col.key"
++                                :class="col.class"
++                                :data-align="col.align ?? 'left'"
++                            >
++                                <component
++                                    v-if="col.component"
++                                    :is="col.component"
++                                    :value="getNestedValue(entry.row, col.key)"
++                                    :row="entry.row"
++                                />
++                                <template v-else>{{
++                                    getCellValue(entry.row, col)
++                                }}</template>
++                            </TableCell>
++                            <TableCell
++                                v-if="hasRowActions"
++                                class="data-table-actions-cell"
++                                @click.stop
++                            >
++                                <slot name="row-actions" :row="entry.row" />
++                            </TableCell>
++                        </TableRow>
++                    </template>
++
++                    <!-- Empty state -->
++                    <TableEmpty
++                        v-else
++                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
++                        :role="tableRole === 'grid' ? 'presentation' : undefined"
++                    >
++                        <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
++                        <slot v-else name="empty">No rows yet</slot>
++                    </TableEmpty>
++                </TableBody>
++            </table>
++            <slot name="sentinel" />
++        </div>
+     </div>
+ </template>
+ 
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 28094da..2ec0ef6 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -1,10 +1,45 @@
+ @layer components {
++    /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
++       short) and hands it to one viewport, the element that scrolls the rows: the table
++       container in the table, the card list in the cards. A host that gives no block
++       size gets a table as tall as its rows, as before. Its least inline size is 0, so a
++       grid or flex track never widens to the table: the viewport scrolls it instead, and
++       the root's width at mount is its host's, which picks the projection. */
++    .data-table {
++        display: flex;
++        flex-direction: column;
++        max-block-size: 100%;
++        min-block-size: 0;
++        min-inline-size: 0;
++    }
++
++    .data-table-viewport {
++        flex: 1 1 auto;
++        min-block-size: 0;
++    }
++
+     .data-table-cards {
+         display: flex;
+         flex-direction: column;
+         gap: 0.5rem;
+     }
+ 
++    /* The card list scrolls inside the root as the table does. Its inset keeps a selected
++       card's ring inside the scroller's clip. */
++    .data-table-cards.data-table-viewport {
++        overflow-y: auto;
++        padding: 0.25rem;
++    }
++
++    /* The list is the viewport's content, so it never shrinks to the viewport: a host that
++       virtualizes the cards sizes it to every row's total, and that is the scroll range. */
++    .data-table-card-list {
++        display: flex;
++        flex: none;
++        flex-direction: column;
++        gap: 0.5rem;
++    }
++
+     .data-table-card,
+     .data-table-state {
+         border: 1px solid var(--border);
+@@ -34,11 +69,21 @@
+         height: 1rem;
+     }
+ 
+-    .data-table-card-header {
+-        display: flex;
+-        align-items: flex-start;
+-        justify-content: space-between;
+-        gap: 0.5rem;
++    /* A card is one row: its title and its actions share the first line, and its fields
++       follow. The cells sit in column order in the document, so the grid places them. */
++    .data-table-card[role="row"] {
++        display: grid;
++        grid-template-columns: minmax(0, 1fr) auto;
++        column-gap: 0.5rem;
++        align-items: start;
++    }
++
++    .data-table-card > .data-table-card-title {
++        grid-area: 1 / 1;
++    }
++
++    .data-table-card > .data-table-actions {
++        grid-area: 1 / 2;
+     }
+ 
+     .data-table-card-title,
+@@ -52,12 +97,21 @@
+     }
+ 
+     .data-table-card-fields {
++        grid-column: 1 / -1;
+         display: grid;
+         grid-template-columns: auto minmax(0, 1fr);
+         gap: 0.25rem 0.75rem;
+         margin-block-start: 0.5rem;
+     }
+ 
++    /* Each field is one cell spanning the two tracks, so its label and value still align
++       with every other field's. */
++    .data-table-card-field {
++        grid-column: 1 / -1;
++        display: grid;
++        grid-template-columns: subgrid;
++    }
++
+     .data-table-card-label,
+     .data-table-header-row {
+         color: var(--muted-foreground);
+diff --git a/src/components/data-table/types.ts b/src/components/data-table/types.ts
+index 375b4df..2ccf968 100644
+--- a/src/components/data-table/types.ts
++++ b/src/components/data-table/types.ts
+@@ -84,7 +84,8 @@ export interface DataTableProps<T = any> {
+      * When true, the table collapses to a stacked card-per-row
+      * projection once its container measures below `cardBreakpoint` —
+      * the responsive story for a dense multi-column table at narrow
+-     * widths. At/above the breakpoint the tabular layout renders.
++     * widths. At/above the breakpoint the tabular layout renders. The
++     * cards keep the table's role, rows and cells.
+      */
+     responsive?: boolean;
+     /** Container-width (CSS px) below which `responsive` swaps to cards. Defaults to 640. */
+diff --git a/tests/components/ui/data-table/DataTable.test.ts b/tests/components/ui/data-table/DataTable.test.ts
+index 82ed676..ca90cad 100644
+--- a/tests/components/ui/data-table/DataTable.test.ts
++++ b/tests/components/ui/data-table/DataTable.test.ts
+@@ -1,5 +1,5 @@
+ import { mount, type VueWrapper } from "@vue/test-utils";
+-import { defineComponent, h, markRaw, type Component, type PropType } from "vue";
++import { defineComponent, h, markRaw, nextTick, type Component, type PropType } from "vue";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import DataTable from "@glass/components/data-table/DataTable.vue";
+ import type { DataTableColumn } from "@glass/components/data-table/types";
+@@ -284,7 +284,7 @@ describe("DataTable interaction semantics", () => {
+         }
+     });
+ 
+-    it("projects the same controlled selection contract onto responsive cards", async () => {
++    it("projects the same controlled selection contract onto responsive cards, as a grid", async () => {
+         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+         const wrapper = mountTable(
+             [
+@@ -294,16 +294,53 @@ describe("DataTable interaction semantics", () => {
+             { responsive: true, selectable: true, selectedRowId: "2" },
+         );
+ 
+-        await vi.waitFor(() => expect(wrapper.find('[role="listbox"]').exists()).toBe(true));
+-        const cards = wrapper.findAll('[role="option"]');
++        await vi.waitFor(() =>
++            expect(wrapper.find('.data-table-cards[role="grid"]').exists()).toBe(true),
++        );
++        const cards = wrapper.findAll('.data-table-card[role="row"]');
+         expect(cards).toHaveLength(2);
+         expect(cards[1].attributes("aria-selected")).toBe("true");
++        expect(cards[0].find('[role="gridcell"]').exists()).toBe(true);
+ 
+         await cards[0].trigger("keydown", { key: " " });
+         expect(wrapper.emitted("update:selectedRowId")?.at(-1)?.[0]).toBe("1");
+     });
+ 
+-    it("keeps native-table row indices out of responsive cards", async () => {
++    it("keeps the table's role, header row, rows and cells in the card projection", async () => {
++        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        const wrapper = mount(DataTable as Component, {
++            attachTo: document.body,
++            props: {
++                columns: [
++                    { key: "name", label: "Name" },
++                    { key: "slug", label: "Slug" },
++                ],
++                rows: [
++                    { _id: "1", name: "Ada", slug: "ada" },
++                    { _id: "2", name: "Grace", slug: "grace" },
++                ],
++                responsive: true,
++                ariaLabel: "Pioneers",
++            },
++        });
++
++        await vi.waitFor(() => expect(wrapper.find(".data-table-cards").exists()).toBe(true));
++        const table = wrapper.get('.data-table-cards[role="table"]');
++        expect(table.attributes("aria-label")).toBe("Pioneers");
++        expect(table.attributes("aria-colcount")).toBe("2");
++        expect(
++            table.findAll('[role="columnheader"]').map((head) => head.text()),
++        ).toEqual(["Name", "Slug"]);
++        const rows = table.findAll('.data-table-card[role="row"]');
++        expect(rows).toHaveLength(2);
++        expect(rows[0].get('.data-table-card-title[role="cell"]').text()).toBe("Ada");
++        const cell = rows[0].get('.data-table-card-field[role="cell"]');
++        expect(cell.text()).toContain("ada");
++        expect(cell.get(".data-table-card-label").attributes("aria-hidden")).toBe("true");
++        wrapper.unmount();
++    });
++
++    it("keeps caller-windowed row indices and counts in responsive cards", async () => {
+         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+         const wrapper = mountTable(
+             [
+@@ -322,13 +359,15 @@ describe("DataTable interaction semantics", () => {
+             },
+         );
+ 
+-        await vi.waitFor(() => expect(wrapper.find('[role="listbox"]').exists()).toBe(true));
++        await vi.waitFor(() =>
++            expect(wrapper.find('.data-table-cards[role="grid"]').exists()).toBe(true),
++        );
+         const cards = wrapper.findAll("[data-absolute-index]");
+         expect(wrapper.find("table").exists()).toBe(false);
+-        expect(wrapper.find('[aria-rowcount="101"]').exists()).toBe(false);
++        expect(wrapper.get('.data-table-cards[role="grid"]').attributes("aria-rowcount")).toBe("101");
+         expect(cards.map((card) => card.attributes("aria-rowindex"))).toEqual([
+-            undefined,
+-            undefined,
++            "42",
++            "43",
+         ]);
+         expect(cards.map((card) => card.attributes("data-absolute-index"))).toEqual([
+             "42",
+@@ -414,6 +453,79 @@ describe("DataTable interaction semantics", () => {
+     });
+ });
+ 
++describe("DataTable viewport", () => {
++    it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
++        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
++            const wrapper = mount(DataTable as Component, {
++                attachTo: document.body,
++                props: { columns, rows: [], responsive: true, ...props },
++                slots: { sentinel: '<div data-sentinel></div>' },
++            });
++            await vi.waitFor(() => expect(wrapper.find(".data-table-card, .data-table-state").exists()).toBe(true));
++            const sentinel = wrapper.get("[data-sentinel]").element;
++            expect(sentinel.parentElement?.matches(".data-table-cards.data-table-viewport")).toBe(true);
++            wrapper.unmount();
++        }
++    });
++
++    it("gives the cards a viewport in every state, so a host can read it before any row exists", async () => {
++        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        const wrapper = mount(DataTable as Component, {
++            attachTo: document.body,
++            props: { columns, rows: [], responsive: true },
++        });
++        await vi.waitFor(() => expect(wrapper.find(".data-table-state").exists()).toBe(true));
++        const viewport = wrapper.get(".data-table-cards.data-table-viewport").element;
++        expect(viewport.contains(wrapper.get(".data-table-state").element)).toBe(true);
++        expect(viewport.getAttribute("role")).toBeNull();
++
++        // The rows arrive in the same viewport, which then carries the table's role.
++        await wrapper.setProps({ rows: [{ _id: "1", name: "Ada" }] });
++        expect(wrapper.get(".data-table-cards").element).toBe(viewport);
++        expect(viewport.getAttribute("role")).toBe("table");
++        expect(wrapper.findAll('.data-table-card[role="row"]')).toHaveLength(1);
++        wrapper.unmount();
++    });
++
++    it("takes its projection from the root's width as it mounts, before any report", async () => {
++        class SilentResizeObserver {
++            observe() {}
++            unobserve() {}
++            disconnect() {}
++        }
++        vi.stubGlobal("ResizeObserver", SilentResizeObserver);
++        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
++            this: HTMLElement,
++        ) {
++            return this.classList.contains("data-table") ? 320 : 0;
++        });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { responsive: true });
++        await nextTick();
++        expect(wrapper.find(".data-table-cards").exists()).toBe(true);
++        expect(wrapper.find("table").exists()).toBe(false);
++        wrapper.unmount();
++
++        // Without `responsive` the root is not read, and the table stands.
++        const table = mountTable([{ _id: "1", name: "Ada" }]);
++        await nextTick();
++        expect(table.find("table").exists()).toBe(true);
++        table.unmount();
++    });
++
++    it("puts the sentinel inside the viewport, after the rows", () => {
++        const wrapper = mount(DataTable as Component, {
++            attachTo: document.body,
++            props: { columns, rows: [{ _id: "1", name: "Ada" }] },
++            slots: { sentinel: '<div data-sentinel></div>' },
++        });
++        const sentinel = wrapper.get("[data-sentinel]").element;
++        expect(sentinel.parentElement?.matches('[data-slot="table-container"]')).toBe(true);
++        wrapper.unmount();
++    });
++
++});
++
+ describe("DataTable row identity", () => {
+     it("rejects rows with missing identity", () => {
+         expect(() => mountTable([{ name: "Ada" }])).toThrow(

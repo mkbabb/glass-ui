@@ -1,0 +1,280 @@
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index 9da4a14..3bc5d0f 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -3,6 +3,7 @@ import {
+     computed,
+     mergeProps,
+     nextTick,
++    onBeforeUnmount,
+     onBeforeUpdate,
+     onMounted,
+     onUpdated,
+@@ -110,6 +111,11 @@ onMounted(() => {
+     if (props.responsive && rootRef.value) rootWidth.value = contentWidth(rootRef.value);
+ });
+ 
++// THE VIEWPORT. Each projection scrolls its rows in one element, which fills the
++// root's block size; a host reads it through `viewportRef` (a virtualizer, a scroll
++// restorer). The sticky header and first column hold against it.
++const viewportEl = ref<HTMLElement | null>(null);
++
+ /** The cards hold rows: the card viewport then carries the table's role. */
+ const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
+ 
+@@ -120,6 +126,24 @@ const logicalRowCount = computed(
+     () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
+ );
+ 
++watch(viewportEl, (el) => props.viewportRef?.(el), { flush: "post", immediate: true });
++onBeforeUnmount(() => props.viewportRef?.(null));
++
++// The sticky parts take their ground only once rows pass beneath them, so a table at rest
++// paints exactly as it does unscrolled.
++function markScrolled(el: HTMLElement): void {
++    el.toggleAttribute("data-scrolled-block", el.scrollTop > 0);
++    el.toggleAttribute("data-scrolled-inline", Math.abs(el.scrollLeft) > 0);
++}
++const onViewportScroll = (event: Event): void =>
++    markScrolled(event.currentTarget as HTMLElement);
++watch(viewportEl, (el, previous) => {
++    previous?.removeEventListener("scroll", onViewportScroll);
++    if (!el) return;
++    el.addEventListener("scroll", onViewportScroll, { passive: true });
++    markScrolled(el);
++});
++
+ // Stable identity validation stays separate from rendering and interaction.
+ const { rowEntries } = useDataTableRowIdentity<T>({
+     rows: () => props.rows,
+@@ -301,10 +325,11 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+         :aria-busy="status === 'loading' || undefined"
+     >
+         <!-- ── Card projection (responsive, narrow container) ────────── -->
+-        <!-- One viewport in every state, as the table's container is: each projection
+-             scrolls its rows in one element that fills the root's block size. -->
++        <!-- One viewport in every state, as the table's container is, so a host that reads
++             it (a virtualizer that waits for its scroller) has it before any row exists. -->
+         <div
+             v-if="isCard"
++            ref="viewportEl"
+             class="data-table-cards data-table-viewport"
+             :role="cardRows ? (tableRole ?? 'table') : undefined"
+             :aria-label="cardRows ? ariaLabel : undefined"
+@@ -429,6 +454,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+         <!-- ── Tabular layout (default + wide container) ─────────────── -->
+         <div
+             v-else
++            ref="viewportEl"
+             data-slot="table-container"
+             class="table-container data-table-viewport"
+         >
+diff --git a/src/components/data-table/index.ts b/src/components/data-table/index.ts
+index 9e9a8ed..fcde416 100644
+--- a/src/components/data-table/index.ts
++++ b/src/components/data-table/index.ts
+@@ -7,4 +7,5 @@ export type {
+     DataTableRowIndex,
+     DataTableRowRef,
+     DataTableStatus,
++    DataTableViewportRef,
+ } from "./types";
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index c601a52..ccd5060 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -18,6 +18,93 @@
+         min-block-size: 0;
+     }
+ 
++    /* THE STICKY HEADER AND FIRST COLUMN. Both hold against the viewport, which scrolls
++       both axes. They take the opaque ground of the plate (`--card`, its opaque escape)
++       only while rows pass beneath them, so a table at rest paints as it always has. */
++    .data-table-viewport > table > thead th {
++        position: sticky;
++        inset-block-start: 0;
++        z-index: 2;
++    }
++
++    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
++        position: sticky;
++        inset-inline-start: 0;
++        z-index: 1;
++    }
++
++    .data-table-viewport > table > thead > tr > th:first-child {
++        z-index: 3;
++    }
++
++    .data-table-viewport > table > thead th,
++    .data-table-viewport > table > tbody > tr > :first-child {
++        transition:
++            background-color var(--duration-fast) var(--ease-standard),
++            box-shadow var(--duration-fast) var(--ease-standard);
++    }
++
++    /* The rules draw as inset shadows: a collapsed border stays with the row it belongs
++       to, not with the cell that sticks. Each stuck cell keeps one list of layers in every
++       state, transparent at rest, and only their colours change, so every rule, ground and
++       tint eases on the cell's own transition, on the clock of the row's tint beside it: a
++       header cell carries its foot rule; a body row's first cell its side rule and a fill
++       as large as the cell for the row's tint over its ground; the corner both rules. The
++       side rule sits on the edge the rows pass. A hover or a selection reaches the cell
++       that sticks as it reaches the rest of the row, and a ground that comes or goes
++       carries the tint with it. */
++    .data-table-viewport > table > thead th {
++        --data-table-head-rule: transparent;
++        box-shadow: inset 0 -1px var(--data-table-head-rule);
++    }
++
++    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
++        --data-table-stuck-rule: transparent;
++        --data-table-stuck-tint: transparent;
++    }
++
++    .data-table-viewport > table > thead > tr > th:first-child {
++        box-shadow:
++            inset 0 -1px var(--data-table-head-rule),
++            inset -1px 0 var(--data-table-stuck-rule);
++    }
++
++    .data-table-viewport:dir(rtl) > table > thead > tr > th:first-child {
++        box-shadow:
++            inset 0 -1px var(--data-table-head-rule),
++            inset 1px 0 var(--data-table-stuck-rule);
++    }
++
++    .data-table-viewport > table > tbody > tr > :first-child {
++        box-shadow:
++            inset -1px 0 var(--data-table-stuck-rule),
++            inset 0 0 0 100vmax var(--data-table-stuck-tint);
++    }
++
++    .data-table-viewport:dir(rtl) > table > tbody > tr > :first-child {
++        box-shadow:
++            inset 1px 0 var(--data-table-stuck-rule),
++            inset 0 0 0 100vmax var(--data-table-stuck-tint);
++    }
++
++    .data-table-viewport[data-scrolled-block] > table > thead th {
++        --data-table-head-rule: var(--border);
++        background-color: var(--card);
++    }
++
++    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
++        --data-table-stuck-rule: var(--border);
++        background-color: var(--card);
++    }
++
++    .data-table-viewport[data-scrolled-inline]
++        > table
++        > tbody
++        > .data-table-row-interactive:is(:hover, [data-state="selected"])
++        > :first-child {
++        --data-table-stuck-tint: var(--surface-tint-8);
++    }
++
+     /* A row header reads as the cell it is; only its semantics change. */
+     .data-table-row-header {
+         font-weight: inherit;
+diff --git a/src/components/data-table/types.ts b/src/components/data-table/types.ts
+index 289c838..76e4a91 100644
+--- a/src/components/data-table/types.ts
++++ b/src/components/data-table/types.ts
+@@ -49,6 +49,9 @@ export type DataTableRowRef<T> = (
+     index: number,
+ ) => void;
+ 
++/** Receives the table's viewport, the element that scrolls its rows, and `null` when it leaves. */
++export type DataTableViewportRef = (element: HTMLElement | null) => void;
++
+ /** One-based absolute row index, including the header row at index 1. */
+ export type DataTableRowIndex<T> = (row: T, mountedIndex: number) => number;
+ 
+@@ -90,6 +93,8 @@ export interface DataTableProps<T = any> {
+     selectable?: boolean;
+     /** Stable identity of the selected row when selection is enabled. */
+     selectedRowId?: PropertyKey | null;
++    /** Called with the viewport (the element that scrolls the rows) as each projection mounts it, and with `null` as the table unmounts. */
++    viewportRef?: DataTableViewportRef;
+     /**
+      * When true, the table collapses to a stacked card-per-row
+      * projection once its container measures below `cardBreakpoint` —
+diff --git a/tests/components/ui/data-table/DataTable.test.ts b/tests/components/ui/data-table/DataTable.test.ts
+index 24d4226..72523a2 100644
+--- a/tests/components/ui/data-table/DataTable.test.ts
++++ b/tests/components/ui/data-table/DataTable.test.ts
+@@ -492,6 +492,34 @@ describe("DataTable viewport, caption, row headers and widths", () => {
+         wrapper.unmount();
+     });
+ 
++    it("hands its viewport to the host, and the cards' when it projects them", async () => {
++        const viewportRef = vi.fn();
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { viewportRef });
++        await nextTick();
++        const container = wrapper.get('[data-slot="table-container"]').element;
++        expect(viewportRef).toHaveBeenLastCalledWith(container);
++        expect(container.classList).toContain("data-table-viewport");
++
++        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        const cards = mountTable([{ _id: "1", name: "Ada" }], {
++            responsive: true,
++            viewportRef,
++        });
++        await vi.waitFor(() =>
++            expect(viewportRef).toHaveBeenLastCalledWith(cards.get(".data-table-cards").element),
++        );
++        wrapper.unmount();
++        cards.unmount();
++    });
++
++    it("tells the host when its viewport leaves", async () => {
++        const viewportRef = vi.fn();
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { viewportRef });
++        await nextTick();
++        wrapper.unmount();
++        expect(viewportRef).toHaveBeenLastCalledWith(null);
++    });
++
+     it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
+         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+         for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
+@@ -509,12 +537,14 @@ describe("DataTable viewport, caption, row headers and widths", () => {
+ 
+     it("gives the cards a viewport in every state, so a host can read it before any row exists", async () => {
+         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
++        const viewportRef = vi.fn();
+         const wrapper = mount(DataTable as Component, {
+             attachTo: document.body,
+-            props: { columns, rows: [], responsive: true },
++            props: { columns, rows: [], responsive: true, viewportRef },
+         });
+         await vi.waitFor(() => expect(wrapper.find(".data-table-state").exists()).toBe(true));
+         const viewport = wrapper.get(".data-table-cards.data-table-viewport").element;
++        expect(viewportRef).toHaveBeenLastCalledWith(viewport);
+         expect(viewport.contains(wrapper.get(".data-table-state").element)).toBe(true);
+         expect(viewport.getAttribute("role")).toBeNull();
+ 
+@@ -562,6 +592,22 @@ describe("DataTable viewport, caption, row headers and widths", () => {
+         wrapper.unmount();
+     });
+ 
++    it("marks each scrolled axis, so the sticky parts take a ground only then", async () => {
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }]);
++        await nextTick();
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        expect(viewport.hasAttribute("data-scrolled-block")).toBe(false);
++        viewport.scrollTop = 40;
++        viewport.dispatchEvent(new Event("scroll"));
++        expect(viewport.hasAttribute("data-scrolled-block")).toBe(true);
++        expect(viewport.hasAttribute("data-scrolled-inline")).toBe(false);
++        viewport.scrollTop = 0;
++        viewport.scrollLeft = 24;
++        viewport.dispatchEvent(new Event("scroll"));
++        expect(viewport.hasAttribute("data-scrolled-block")).toBe(false);
++        expect(viewport.hasAttribute("data-scrolled-inline")).toBe(true);
++        wrapper.unmount();
++    });
+ });
+ 
+ describe("DataTable row identity", () => {

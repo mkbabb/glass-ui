@@ -1,0 +1,1244 @@
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index 3bc5d0f..f578a11 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts" generic="T extends Record<string, any>">
+ import {
+     computed,
++    h,
+     mergeProps,
+     nextTick,
+     onBeforeUnmount,
+@@ -11,6 +12,7 @@ import {
+     useId,
+     useSlots,
+     watch,
++    type FunctionalComponent,
+ } from "vue";
+ import { useResizeObserver } from "../../composables/dom";
+ import {
+@@ -29,6 +31,7 @@ import {
+     type RowEntry,
+ } from "./composables/useDataTableRowIdentity";
+ import { useDataTableResponsive } from "./composables/useDataTableResponsive";
++import { useDataTableFit } from "./composables/useDataTableFit";
+ import { cn } from "../_shared/class-names";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+ 
+@@ -39,6 +42,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
+     selectable: false,
+     responsive: false,
+     cardBreakpoint: 640,
++    fit: false,
+ });
+ 
+ const emit = defineEmits<{
+@@ -46,6 +50,7 @@ const emit = defineEmits<{
+     "update:selectedRowId": [id: PropertyKey];
+     "update:tabbableRowId": [id: PropertyKey];
+     select: [row: T];
++    fold: [columns: DataTableColumn<T>[]];
+ }>();
+ 
+ const slots = useSlots();
+@@ -116,11 +121,41 @@ onMounted(() => {
+ // restorer). The sticky header and first column hold against it.
+ const viewportEl = ref<HTMLElement | null>(null);
+ 
++// The fit runs on the table only: the cards stack every column.
++const rulerRef = ref<HTMLElement | null>(null);
++const {
++    shown: shownColumns,
++    folded: foldedColumns,
++    foldStyle,
++    foldContent,
++    foldSlot,
++} = useDataTableFit<T>({
++    enabled: () => props.fit && !isCard.value,
++    columns: () => props.columns,
++    ruler: rulerRef,
++    viewport: viewportEl,
++});
++
++/** A moving column's content, clipped at the cell's edge and kept at its own width, so it
++ *  never rewraps or holds the column open; any other cell's content, as it is. */
++const FoldClip: FunctionalComponent<{ size?: string }> = ({ size }, { slots }) => {
++    const content = slots.default?.() ?? [];
++    if (size === undefined) return content.length === 1 ? content[0] : content;
++    return h("div", { class: "data-table-fold" }, [
++        h("div", { class: "data-table-fold-content", style: { inlineSize: size } }, content),
++    ]);
++};
++const tableColumns = computed(() => (isCard.value ? props.columns : shownColumns.value));
++watch(
++    () => foldedColumns.value.map((col) => col.key).join("\u0000"),
++    () => emit("fold", foldedColumns.value),
++);
++
+ /** The cards hold rows: the card viewport then carries the table's role. */
+ const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
+ 
+ const logicalColumnCount = computed(
+-    () => props.ariaColCount ?? props.columns.length + (hasRowActions.value ? 1 : 0),
++    () => props.ariaColCount ?? tableColumns.value.length + (hasRowActions.value ? 1 : 0),
+ );
+ const logicalRowCount = computed(
+     () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
+@@ -322,6 +357,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+         ref="rootRef"
+         :class="cn('data-table', props.class)"
+         :data-state="renderedState"
++        :data-fit="fit && !isCard ? '' : undefined"
+         :aria-busy="status === 'loading' || undefined"
+     >
+         <!-- ── Card projection (responsive, narrow container) ────────── -->
+@@ -475,24 +511,27 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                         :aria-rowindex="tableRole === 'grid' ? 1 : undefined"
+                     >
+                         <TableHead
+-                            v-for="col in columns"
++                            v-for="col in tableColumns"
+                             :key="col.key"
+                             :class="col.headerClass"
+-                            :style="cellWidth(col)"
++                            :style="foldStyle(col, 'head') ?? cellWidth(col)"
++                            :data-fold="foldSlot(col)"
+                             :data-align="col.align ?? 'left'"
+                             :aria-sort="ariaSort(col)"
+                         >
+-                            <button
+-                                v-if="col.sortable"
+-                                type="button"
+-                                class="data-table-sort focus-ring"
+-                                :data-align="col.align ?? 'left'"
+-                                @click="toggleSort(col)"
+-                            >
+-                                <span>{{ col.label }}</span>
+-                                <span aria-hidden="true">{{ sortIndicator(col) }}</span>
+-                            </button>
+-                            <template v-else>{{ col.label }}</template>
++                            <FoldClip :size="foldContent(col, 'head')">
++                                <button
++                                    v-if="col.sortable"
++                                    type="button"
++                                    class="data-table-sort focus-ring"
++                                    :data-align="col.align ?? 'left'"
++                                    @click="toggleSort(col)"
++                                >
++                                    <span>{{ col.label }}</span>
++                                    <span aria-hidden="true">{{ sortIndicator(col) }}</span>
++                                </button>
++                                <template v-else>{{ col.label }}</template>
++                            </FoldClip>
+                         </TableHead>
+                         <!-- Trailing actions column header (auto when row-actions slot is provided) -->
+                         <TableHead v-if="hasRowActions" class="data-table-actions-cell" />
+@@ -502,7 +541,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                 <TableBody>
+                     <TableEmpty
+                         v-if="status === 'error'"
+-                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
++                        :colspan="tableColumns.length + (hasRowActions ? 1 : 0)"
+                         :role="tableRole === 'grid' ? 'presentation' : undefined"
+                     >
+                         <span role="alert"
+@@ -514,7 +553,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                     <template v-else-if="status === 'loading' && rows.length === 0">
+                         <TableRow v-for="i in skeletonRows" :key="'skel-' + i">
+                             <TableCell
+-                                v-for="col in columns"
++                                v-for="col in tableColumns"
+                                 :key="col.key"
+                                 :data-align="col.align ?? 'left'"
+                             >
+@@ -536,7 +575,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                         >
+                             <component
+                                 :is="col.rowHeader ? 'th' : TableCell"
+-                                v-for="col in columns"
++                                v-for="col in tableColumns"
+                                 :key="col.key"
+                                 :scope="col.rowHeader ? 'row' : undefined"
+                                 :class="
+@@ -544,18 +583,21 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                                         ? cn('table-cell align-middle data-table-row-header', col.class)
+                                         : col.class
+                                 "
+-                                :style="cellWidth(col)"
++                                :style="foldStyle(col, 'body') ?? cellWidth(col)"
++                                :data-fold="foldSlot(col)"
+                                 :data-align="col.align ?? 'left'"
+                             >
+-                                <component
+-                                    v-if="col.component"
+-                                    :is="col.component"
+-                                    :value="getNestedValue(entry.row, col.key)"
+-                                    :row="entry.row"
+-                                />
+-                                <template v-else>{{
+-                                    getCellValue(entry.row, col)
+-                                }}</template>
++                                <FoldClip :size="foldContent(col, 'body')">
++                                    <component
++                                        v-if="col.component"
++                                        :is="col.component"
++                                        :value="getNestedValue(entry.row, col.key)"
++                                        :row="entry.row"
++                                    />
++                                    <template v-else>{{
++                                        getCellValue(entry.row, col)
++                                    }}</template>
++                                </FoldClip>
+                             </component>
+                             <TableCell
+                                 v-if="hasRowActions"
+@@ -570,7 +612,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                     <!-- Empty state -->
+                     <TableEmpty
+                         v-else
+-                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
++                        :colspan="tableColumns.length + (hasRowActions ? 1 : 0)"
+                         :role="tableRole === 'grid' ? 'presentation' : undefined"
+                     >
+                         <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
+@@ -579,6 +621,24 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                 </TableBody>
+             </table>
+             <slot name="sentinel" />
++            <!-- The ruler `fit` measures: every column at its own width, shown or folded,
++                 on a track as wide as the viewport. -->
++            <div
++                v-if="fit"
++                ref="rulerRef"
++                class="data-table-ruler text-small font-medium"
++                aria-hidden="true"
++            >
++                <span
++                    v-for="col in columns"
++                    :key="col.key"
++                    class="table-head"
++                    :data-column="col.key"
++                    :style="cellWidth(col)"
++                    >{{ col.label }}{{ sortIndicator(col) }}</span
++                >
++                <span v-if="hasRowActions" class="data-table-actions-cell" data-actions />
++            </div>
+         </div>
+     </div>
+ </template>
+diff --git a/src/components/data-table/composables/useDataTableFit.ts b/src/components/data-table/composables/useDataTableFit.ts
+new file mode 100644
+index 0000000..199b6b7
+--- /dev/null
++++ b/src/components/data-table/composables/useDataTableFit.ts
+@@ -0,0 +1,602 @@
++// Which leading columns fit the table's viewport, measured off a hidden ruler, and the
++// motion that folds a column away and brings it back.
++import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
++import {
++    computed,
++    nextTick,
++    onScopeDispose,
++    shallowRef,
++    toValue,
++    watch,
++    type ComputedRef,
++    type CSSProperties,
++    type MaybeRefOrGetter,
++    type Ref,
++} from "vue";
++import { motionTempo } from "../../../composables/motion/core/motionTempo";
++import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
++import {
++    frameStep,
++    readReducedClock,
++    type ExitClock,
++} from "../../../composables/motion/spring/exitClock";
++import { springPreset } from "../../../composables/motion/spring/springPresets";
++import type { DataTableColumn } from "../types";
++
++export interface UseDataTableFitOptions<T> {
++    /** Whether the table folds the columns that do not fit. */
++    enabled: MaybeRefOrGetter<boolean>;
++    /** Every column, in order, shown or folded. */
++    columns: MaybeRefOrGetter<DataTableColumn<T>[]>;
++    /**
++     * The ruler: out of flow inside the viewport, so its own inline size is the
++     * viewport's. Each child with `data-column` carries one column's width; a child with
++     * `data-actions` carries the row-actions column.
++     */
++    ruler: Readonly<Ref<HTMLElement | null>>;
++    /** The viewport: the table whose moving columns' cells take each frame. */
++    viewport: Readonly<Ref<HTMLElement | null>>;
++}
++
++/** Which row a cell sits in: the header's or a body row. */
++export type DataTableFoldPart = "head" | "body";
++
++export interface UseDataTableFitReturn<T> {
++    /** The columns the table renders: the leading ones that fit, and any column on its way out or in. */
++    shown: ComputedRef<DataTableColumn<T>[]>;
++    /** The columns that do not fit, in order, reported as their fold starts. */
++    folded: ComputedRef<DataTableColumn<T>[]>;
++    /** The cell style of a column folding or returning; undefined for a column at rest. */
++    foldStyle: (col: DataTableColumn<T>, part: DataTableFoldPart) => CSSProperties | undefined;
++    /** The inline size a moving column's content keeps, so it never rewraps; undefined at rest. */
++    foldContent: (col: DataTableColumn<T>, part: DataTableFoldPart) => string | undefined;
++    /** The `data-fold` a moving column's cells carry, which marks the cells each frame is
++     *  written on; undefined at rest. */
++    foldSlot: (col: DataTableColumn<T>) => number | undefined;
++}
++
++/** A moving column's frame: its width, the share of its insets it keeps, its opacity. */
++interface Frame {
++    size: number;
++    r: number;
++    o: number;
++}
++
++/** A cell's inline padding and borders, and the inline size its content keeps. */
++interface Inset {
++    start: number;
++    end: number;
++    borderStart: number;
++    borderEnd: number;
++    content: number;
++}
++
++/** A column on its way out (`to` 0) or in (`to` 1), or one easing to a new declared width. */
++interface Fold {
++    slot: number;
++    to: 0 | 1;
++    /** Its share of its width and its opacity, 0 to 1; for a width, the share of the way. */
++    k: number;
++    spring: SpringProgress | null;
++    clock: (ExitClock & { from: number; elapsed: number }) | null;
++    insets: Record<DataTableFoldPart, Inset | null> | null;
++    /** The width a column folds from when its declared width changed as it began to. */
++    basis?: number;
++    /** The width a column eases from to its new declared width. */
++    from?: number;
++    /** It reached its end on the last frame, so that end has painted; it leaves on this one. */
++    ended?: boolean;
++}
++
++const inlineSize = (entry: ResizeObserverEntry, box: "border" | "content"): number =>
++    (box === "border" ? entry.borderBoxSize : entry.contentBoxSize)?.[0]?.inlineSize ??
++    entry.contentRect.width;
++
++const INSET_PROPERTIES = [
++    "padding-inline-start",
++    "padding-inline-end",
++    "border-inline-start-width",
++    "border-inline-end-width",
++] as const;
++
++/** A cell's own inset, read with the fold's inline insets set aside. */
++function readInset(cell: Element | undefined, width: number): Inset | null {
++    if (!(cell instanceof HTMLElement)) return null;
++    const rendered = cell.getBoundingClientRect().width;
++    const written = cell.style.cssText;
++    for (const property of INSET_PROPERTIES) cell.style.removeProperty(property);
++    const cs = getComputedStyle(cell);
++    const px = (value: string) => parseFloat(value) || 0;
++    const inset = {
++        start: px(cs.paddingInlineStart),
++        end: px(cs.paddingInlineEnd),
++        borderStart: px(cs.borderInlineStartWidth),
++        borderEnd: px(cs.borderInlineEndWidth),
++    };
++    cell.style.cssText = written;
++    const sides = inset.start + inset.end + inset.borderStart + inset.borderEnd;
++    return { ...inset, content: Math.max(rendered, width) - sides };
++}
++
++/**
++ * The ruler measures every column whether or not the table shows it, so hiding a column
++ * never changes the measure that hid it. The observer takes sizes from its entries only,
++ * and the fold resizes nothing it observes: the ruler is out of flow and as wide as the
++ * viewport, whose inline size the fold leaves alone.
++ *
++ * THE FOLD. A column that stops fitting does not leave in one frame: its width goes to 0
++ * and its cells fade on the `dock` spring while the columns before it take the freed
++ * width in the same motion, and a column that fits again opens the same way. Its width
++ * is at most the room the columns before it leave, so the table never overflows the
++ * viewport on the way. Only the change of count moves on the spring; a viewport that
++ * resizes moves every width with it, frame for frame. Under reduced motion the same
++ * change eases over `--duration-control`, the width with the fade, so nothing cuts.
++ * Each frame writes the moving column's width, scaled insets and opacity onto that column's
++ * own cells, which carry `data-fold`, as properties no descendant inherits. So a frame
++ * renders nothing and restyles only those cells; the rest of the table keeps its style and
++ * is laid out again.
++ *
++ * A shown column whose declared `width` changes eases to the new width on the same clock,
++ * and a column that folds as it changes folds from the width it had, so a host that
++ * re-declares its widths moves the table as a fold does. The column holds its width from
++ * the flush that re-declares it, before that render paints; the ruler's report then gives
++ * only the width it eases to and the count, whenever the browser delivers it.
++ *
++ * While a column moves the viewport carries `data-folding`.
++ */
++export function useDataTableFit<T>(
++    options: UseDataTableFitOptions<T>,
++): UseDataTableFitReturn<T> {
++    const room = shallowRef(0);
++    const actions = shallowRef(0);
++    const widths = shallowRef<ReadonlyMap<string, number>>(new Map());
++    let observer: ResizeObserver | null = null;
++    // Each column's declared width at its last measure, and, while a measure is applied,
++    // the width each shown column had before its declared width changed.
++    const declaredAt = new Map<string, string | undefined>();
++    let declaredFrom: ReadonlyMap<string, number> = new Map();
++
++    function onResize(entries: ResizeObserverEntry[]): void {
++        const columns = toValue(options.columns);
++        const before = widths.value;
++        const rendered = new Set(shown.value.map((col) => col.key));
++        const changed = new Map<string, number>();
++        const reported = new Set<string>();
++        let next: Map<string, number> | null = null;
++        for (const entry of entries) {
++            const el = entry.target as HTMLElement;
++            const key = el.dataset.column;
++            if (key !== undefined) {
++                next ??= new Map(before);
++                const width = inlineSize(entry, "border");
++                const declared = columns.find((col) => col.key === key)?.width;
++                const old = before.get(key);
++                if (
++                    count.value !== null &&
++                    old !== undefined &&
++                    rendered.has(key) &&
++                    declaredAt.get(key) !== declared &&
++                    Math.abs(width - old) > 0.5
++                ) {
++                    changed.set(key, old);
++                }
++                declaredAt.set(key, declared);
++                next.set(key, width);
++                reported.add(key);
++            } else if (el.dataset.actions !== undefined) {
++                actions.value = inlineSize(entry, "border");
++            } else {
++                room.value = inlineSize(entry, "content");
++            }
++        }
++        declaredFrom = changed;
++        if (next) widths.value = next;
++        if (changed.size) ease(changed);
++        declaredFrom = new Map();
++        // A column held at its re-declaration that the report does not move lets go.
++        let freed = false;
++        for (const [key, fold] of Array.from(moving)) {
++            if (!isHeld(fold) || !reported.has(key) || changed.has(key)) continue;
++            release(key);
++            freed = true;
++        }
++        if (freed) publish();
++    }
++
++    function disconnect(): void {
++        observer?.disconnect();
++        observer = null;
++    }
++
++    watch(
++        [
++            () => toValue(options.enabled),
++            options.ruler,
++            () => toValue(options.columns).map((col) => `${col.key}\u0000${col.width ?? ""}`).join("\u0001"),
++        ],
++        ([enabled, ruler]) => {
++            disconnect();
++            if (!enabled || !ruler || typeof ResizeObserver === "undefined") return;
++            observer = new ResizeObserver(onResize);
++            observer.observe(ruler);
++            for (const child of Array.from(ruler.children)) {
++                observer.observe(child, { box: "border-box" });
++            }
++        },
++        { flush: "post", immediate: true },
++    );
++
++    /** How many leading columns fit, or null while the fit is off or a column unmeasured. */
++    const fits = computed<number | null>(() => {
++        const columns = toValue(options.columns);
++        if (!toValue(options.enabled) || room.value <= 0) return null;
++        let used = actions.value;
++        let n = 0;
++        for (const col of columns) {
++            const width = widths.value.get(col.key);
++            if (width === undefined) return null;
++            if (n > 0 && used + width > room.value + 0.5) break;
++            used += width;
++            n += 1;
++        }
++        return Math.max(Math.min(1, columns.length), n);
++    });
++
++    // The count the table shows. Null until the ruler first reports, when every column
++    // shows; it then takes the fit at once, since a first measure folds nothing that was
++    // seen. It holds through a frame in which a new column is still unmeasured.
++    const count = shallowRef<number | null>(null);
++    const moving = new Map<string, Fold>();
++    const folds = shallowRef<ReadonlyMap<string, Fold>>(new Map());
++    const frames = new RAFPlayback();
++    let last = 0;
++
++    const cellsOf = (el: HTMLElement, slot: number, part: DataTableFoldPart) =>
++        el.querySelectorAll<HTMLElement>(
++            `:scope > table > ${part === "head" ? "thead" : "tbody"} > tr > [data-fold="${slot}"]`,
++        );
++    // Each moving column's last frame. A render takes it, so a cell rendered between two
++    // frames (the fold's first, a row a host mounts) carries the frame the others do.
++    const latest = new Map<number, Frame>();
++
++    /** A moving column's cell style for one part at a frame. */
++    function frameStyle(fold: Fold, part: DataTableFoldPart, at: Frame): Record<string, string> {
++        const size = `${at.size}px`;
++        if (fold.from !== undefined) return { "inline-size": size, "min-inline-size": "0px", "max-inline-size": size };
++        const inset = fold.insets?.[part];
++        const scaled = (px: number | undefined) => `${(px ?? 0) * at.r}px`;
++        return {
++            "inline-size": size,
++            "min-inline-size": "0px",
++            "max-inline-size": size,
++            "padding-inline-start": scaled(inset?.start),
++            "padding-inline-end": scaled(inset?.end),
++            "border-inline-start-width": scaled(inset?.borderStart),
++            "border-inline-end-width": scaled(inset?.borderEnd),
++            opacity: String(at.o),
++        };
++    }
++
++    /** Writes one column's frame onto each of its cells. */
++    function write(el: HTMLElement, fold: Fold, at: Frame): void {
++        latest.set(fold.slot, at);
++        for (const part of ["head", "body"] as const) {
++            const style = Object.entries(frameStyle(fold, part, at));
++            for (const cell of Array.from(cellsOf(el, fold.slot, part))) {
++                for (const [name, value] of style) cell.style.setProperty(name, value);
++            }
++        }
++    }
++    const publish = () => {
++        folds.value = new Map(moving);
++        toValue(options.viewport)?.toggleAttribute("data-folding", moving.size > 0);
++    };
++    /** A column held at its width since its declared width changed, its ease not yet begun. */
++    const isHeld = (fold: Fold) => fold.from !== undefined && !fold.spring && !fold.clock;
++
++    function freeSlot(): number {
++        const taken = new Set(Array.from(moving.values(), (fold) => fold.slot));
++        let slot = 0;
++        while (taken.has(slot)) slot += 1;
++        return slot;
++    }
++
++    /** Writes each moving column's width, scaled insets and opacity onto its cells. */
++    function paint(): void {
++        const el = toValue(options.viewport);
++        if (!el) return;
++        const columns = toValue(options.columns);
++        const n = count.value ?? columns.length;
++        let used = actions.value;
++        columns.forEach((col, index) => {
++            const width = widths.value.get(col.key) ?? 0;
++            const fold = moving.get(col.key);
++            if (!fold) {
++                if (index < n) used += width;
++                return;
++            }
++            const k = Math.min(1, Math.max(0, fold.k));
++            if (fold.from !== undefined) {
++                const size = fold.from + (width - fold.from) * k;
++                used += size;
++                write(el, fold, { size, r: 1, o: 1 });
++                return;
++            }
++            const basis = fold.basis ?? width;
++            const size = Math.max(0, Math.min(basis * k, room.value - used));
++            used += size;
++            write(el, fold, { size, r: basis > 0 ? size / basis : 0, o: k });
++        });
++    }
++
++    function release(key: string): void {
++        const fold = moving.get(key);
++        if (!fold) return;
++        moving.delete(key);
++        latest.delete(fold.slot);
++    }
++
++    function stop(): void {
++        frames.stop();
++        for (const key of Array.from(moving.keys())) release(key);
++        publish();
++    }
++
++    function drive(): void {
++        paint();
++        if (frames.running || moving.size === 0) return;
++        last = performance.now();
++        frames.loop((now) => {
++            // A column whose motion ended on the last frame leaves now, once that frame (the
++            // column at 0, or at its full width) has painted.
++            const ended = Array.from(moving).filter(([, fold]) => fold.ended);
++            if (ended.length) {
++                for (const [key] of ended) release(key);
++                publish();
++            }
++            const dt = frameStep(now, last);
++            last = Math.max(now, last);
++            for (const fold of moving.values()) {
++                if (fold.spring) {
++                    fold.k = fold.spring.tickDt(dt);
++                    fold.ended = fold.spring.settled;
++                } else if (fold.clock) {
++                    const clock = fold.clock;
++                    clock.elapsed += dt;
++                    const p = Math.min(1, clock.elapsed / clock.ms);
++                    fold.k = clock.from + (fold.to - clock.from) * clock.ease(p);
++                    fold.ended = p >= 1;
++                }
++            }
++            paint();
++            return moving.size > 0;
++        });
++    }
++
++    /** The cells of the column the table renders at `index`: its header and its first body row's. */
++    function cellsAt(index: number): Record<DataTableFoldPart, Element | undefined> {
++        const el = toValue(options.viewport);
++        return {
++            head: el?.querySelector(":scope > table > thead > tr")?.children[index],
++            body: el?.querySelector(":scope > table > tbody > tr")?.children[index],
++        };
++    }
++
++    function readInsets(col: DataTableColumn<T>, index: number, width: number): Fold["insets"] {
++        const cells = cellsAt(index);
++        return { head: readInset(cells.head, width), body: readInset(cells.body, width) };
++    }
++
++    function dockSpring(initial: number): SpringProgress {
++        const row = springPreset("dock");
++        return new SpringProgress({
++            response: row.response * motionTempo(),
++            dampingFraction: row.dampingFraction,
++            initial,
++            initialVelocity: 0,
++            settleThreshold: 1e-3,
++            velocitySettleThreshold: 1e-3,
++            respectReducedMotion: false,
++        });
++    }
++
++    /** Moves the columns between two counts, out past `to` when it falls and in when it
++     *  rises; `rendered` is what the table renders as the count changes. */
++    function move(from: number, to: number, rendered: DataTableColumn<T>[]): void {
++        const columns = toValue(options.columns);
++        const reduced = readReducedMotion();
++        const clock = reduced ? readReducedClock(toValue(options.ruler)) : null;
++        if (reduced && !clock) return;
++        const lo = Math.min(from, to);
++        const hi = Math.min(Math.max(from, to), columns.length);
++        const target: 0 | 1 = to > from ? 1 : 0;
++        for (let index = lo; index < hi; index++) {
++            const col = columns[index];
++            let fold = moving.get(col.key);
++            if (fold?.from !== undefined) {
++                // A column easing to a new width that now folds: it folds from where it stands.
++                const to = declaredFrom.get(col.key) ?? widths.value.get(col.key) ?? 0;
++                const present = fold.from + (to - fold.from) * fold.k;
++                release(col.key);
++                fold = undefined;
++                declaredFrom = new Map(declaredFrom).set(col.key, present);
++            }
++            if (!fold) {
++                const at = rendered.indexOf(col);
++                if (target === 0 && at < 0) continue;
++                // A column whose declared width changed as it began to fold folds from the
++                // width it had.
++                const basis = target === 0 ? declaredFrom.get(col.key) : undefined;
++                fold = {
++                    slot: freeSlot(),
++                    to: target,
++                    k: 1 - target,
++                    spring: null,
++                    clock: null,
++                    // A column on its way out is read where it stands; one coming in is
++                    // read once its cells render.
++                    insets:
++                        target === 0
++                            ? readInsets(col, at, basis ?? widths.value.get(col.key) ?? 0)
++                            : null,
++                    basis,
++                };
++                moving.set(col.key, fold);
++            }
++            fold.to = target;
++            fold.ended = false;
++            if (clock) {
++                fold.spring = null;
++                fold.clock = { ...clock, from: fold.k, elapsed: 0 };
++            } else {
++                fold.clock = null;
++                fold.spring ??= dockSpring(fold.k);
++                fold.spring.target = target;
++            }
++        }
++        publish();
++        drive();
++        if (target === 1) void nextTick(readArrivals);
++    }
++
++    /** Reads the insets of columns that came in, once their cells are in the table. */
++    function readArrivals(): void {
++        let read = false;
++        shown.value.forEach((col, index) => {
++            const fold = moving.get(col.key);
++            if (!fold || fold.insets || fold.from !== undefined) return;
++            fold.insets = readInsets(col, index, widths.value.get(col.key) ?? 0);
++            read = true;
++        });
++        if (read) publish();
++    }
++
++    /** Eases each shown column whose declared width changed from the width it had, on
++     *  the fold's clock; a column that folds or returns with the change moves as a fold. */
++    function ease(changed: ReadonlyMap<string, number>): void {
++        const reduced = readReducedMotion();
++        const clock = reduced ? readReducedClock(toValue(options.ruler)) : null;
++        if (reduced && !clock) return;
++        for (const [key, old] of changed) {
++            const current = moving.get(key);
++            if (current && current.from === undefined) continue;
++            // From where it stands: a column already easing continues from its present width.
++            const from = current?.from !== undefined ? current.from + (old - current.from) * current.k : old;
++            const motion: Fold = current ?? { slot: freeSlot(), to: 1, k: 0, spring: null, clock: null, insets: null };
++            motion.from = from;
++            motion.k = 0;
++            motion.to = 1;
++            motion.ended = false;
++            if (clock) {
++                motion.spring = null;
++                motion.clock = { ...clock, from: 0, elapsed: 0 };
++            } else {
++                motion.clock = null;
++                motion.spring = dockSpring(0);
++                motion.spring.target = 1;
++            }
++            moving.set(key, motion);
++        }
++        publish();
++        drive();
++    }
++
++    watch(
++        fits,
++        (next) => {
++            if (!toValue(options.enabled)) {
++                count.value = null;
++                stop();
++                return;
++            }
++            if (next === null) return;
++            const previous = count.value;
++            const rendered = shown.value;
++            count.value = next;
++            if (previous !== null && previous !== next) move(previous, next, rendered);
++        },
++        { flush: "sync" },
++    );
++
++    // A shown column whose declared width changes holds the width it has, in the flush that
++    // re-declares it, so the render that applies the new width paints the old one. The
++    // ruler's report then starts the ease from there, or lets the column go.
++    watch(
++        () => toValue(options.columns).map((col) => `${col.key}\u0000${col.width ?? ""}`).join("\u0001"),
++        () => {
++            if (count.value === null || !toValue(options.enabled)) return;
++            const rendered = new Set(shown.value.map((col) => col.key));
++            let held = false;
++            for (const col of toValue(options.columns)) {
++                const old = widths.value.get(col.key);
++                if (old === undefined || !rendered.has(col.key) || declaredAt.get(col.key) === col.width) continue;
++                const current = moving.get(col.key);
++                if (current && current.from === undefined) continue;
++                const from = current?.from !== undefined ? current.from + (old - current.from) * current.k : old;
++                moving.set(col.key, { slot: current?.slot ?? freeSlot(), to: 1, k: 0, spring: null, clock: null, insets: null, from });
++                held = true;
++            }
++            if (!held) return;
++            publish();
++            paint();
++        },
++        { flush: "pre" },
++    );
++
++    // A column that leaves the set stops moving with it.
++    watch(
++        () => toValue(options.columns).map((col) => col.key),
++        (keys) => {
++            const present = new Set(keys);
++            const gone = Array.from(moving.keys()).filter((key) => !present.has(key));
++            if (gone.length === 0) return;
++            for (const key of gone) release(key);
++            publish();
++        },
++    );
++
++    onScopeDispose(() => {
++        disconnect();
++        frames.stop();
++    });
++
++    const shown = computed(() => {
++        const columns = toValue(options.columns);
++        const n = count.value ?? columns.length;
++        return columns.filter((col, index) => index < n || folds.value.has(col.key));
++    });
++
++    function foldStyle(col: DataTableColumn<T>, part: DataTableFoldPart): CSSProperties | undefined {
++        const fold = folds.value.get(col.key);
++        if (!fold) return undefined;
++        const width = widths.value.get(col.key) ?? 0;
++        const k = Math.min(1, Math.max(0, fold.k));
++        const at =
++            latest.get(fold.slot) ??
++            (fold.from !== undefined
++                ? { size: fold.from + (width - fold.from) * k, r: 1, o: 1 }
++                : { size: (fold.basis ?? width) * k, r: k, o: k });
++        return frameStyle(fold, part, at);
++    }
++
++    function foldContent(col: DataTableColumn<T>, part: DataTableFoldPart): string | undefined {
++        const fold = folds.value.get(col.key);
++        if (!fold || fold.from !== undefined) return undefined;
++        return `${fold.insets?.[part]?.content ?? fold.basis ?? widths.value.get(col.key) ?? 0}px`;
++    }
++
++    function foldSlot(col: DataTableColumn<T>): number | undefined {
++        return folds.value.get(col.key)?.slot;
++    }
++
++    return {
++        shown,
++        folded: computed(() => {
++            const columns = toValue(options.columns);
++            return count.value === null ? [] : columns.slice(count.value);
++        }),
++        foldStyle,
++        foldContent,
++        foldSlot,
++    };
++}
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index ccd5060..42d64fc 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -18,6 +18,12 @@
+         min-block-size: 0;
+     }
+ 
++    /* A folding table keeps its gutter, so a scrollbar that comes and goes never changes
++       the width the fold measured. */
++    .data-table[data-fit] .data-table-viewport {
++        scrollbar-gutter: stable;
++    }
++
+     /* THE STICKY HEADER AND FIRST COLUMN. Both hold against the viewport, which scrolls
+        both axes. They take the opaque ground of the plate (`--card`, its opaque escape)
+        only while rows pass beneath them, so a table at rest paints as it always has. */
+@@ -222,6 +228,45 @@
+         flex: none;
+     }
+ 
++    /* The ruler `fit` reads: out of flow, unpainted, as wide as the viewport. */
++    .data-table-ruler {
++        position: absolute;
++        inset-block-start: 0;
++        inset-inline: 0;
++        display: flex;
++        block-size: 0;
++        overflow: hidden;
++        visibility: hidden;
++        pointer-events: none;
++        white-space: nowrap;
++    }
++
++    .data-table-ruler > * {
++        flex: none;
++    }
++
++    /* A column folding or returning: its cells' content keeps its own width and is clipped
++       at the cell's edge, held to the side it aligns to. The clip adds nothing to the
++       column's least width, so the column can close to nothing. */
++    .data-table-fold {
++        display: flex;
++        inline-size: 0;
++        min-inline-size: 100%;
++        overflow: hidden;
++    }
++
++    [data-align="right"] > .data-table-fold {
++        justify-content: flex-end;
++    }
++
++    [data-align="center"] > .data-table-fold {
++        justify-content: center;
++    }
++
++    .data-table-fold-content {
++        flex: none;
++    }
++
+     /* The sort button is the header's target: the control height on a fine pointer and
+        the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
+        focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
+diff --git a/src/components/data-table/types.ts b/src/components/data-table/types.ts
+index 76e4a91..0679977 100644
+--- a/src/components/data-table/types.ts
++++ b/src/components/data-table/types.ts
+@@ -105,5 +105,21 @@ export interface DataTableProps<T = any> {
+     responsive?: boolean;
+     /** Container-width (CSS px) below which `responsive` swaps to cards. Defaults to 640. */
+     cardBreakpoint?: number;
++    /**
++     * The table shows the leading columns whose widths fit its viewport's inline size and
++     * folds the rest. `fold` reports the folded columns. The first column always shows.
++     * It counts each column at its `width` (a column with none at its header), so the
++     * table stays inside the viewport while every cell stays within its column's width.
++     * A column that folds closes and fades on a spring while the others take its width,
++     * one that returns opens the same way, and a shown column whose `width` changes eases
++     * to it; under reduced motion each eases briefly.
++     * While a column folds or returns, its cells' content sits in a clip, so a component
++     * in those cells mounts again as the motion starts and as a return ends: focus inside
++     * it falls to the page and its state is rebuilt. Keep stateful controls in columns
++     * that cannot fold (the first) or in the row actions.
++     * `fold` fires as the folded keys change, with the columns as they were then: a host
++     * that re-declares its columns under the same keys maps the keys to its current ones.
++     */
++    fit?: boolean;
+     class?: HTMLAttributes["class"];
+ }
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index f69a567..0b9752d 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -47,6 +47,26 @@ function bezierOf(timing: string): ((k: number) => number) | null {
+ const msOf = (duration: string): number =>
+     duration.endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
+ 
++/** The clock a change of size rides under reduced motion: `--duration-control` on
++ *  `--ease-standard`, as `host` resolves them. A box that grows or shrinks then eases there
++ *  instead of cutting, while its fade keeps a short clock. The probe is read inside `host`,
++ *  so only `host`'s own subtree takes its style; a probe in the page's body can restyle the
++ *  whole page. Null where no stylesheet resolves them. */
++export function readReducedClock(host?: Element | null): ExitClock | null {
++    if (typeof document === "undefined") return null;
++    const parent = host ?? document.body;
++    if (!parent) return null;
++    const probe = document.createElement("div");
++    probe.style.cssText =
++        "position:absolute;visibility:hidden;transition-duration:var(--duration-control);transition-timing-function:var(--ease-standard)";
++    parent.appendChild(probe);
++    const cs = getComputedStyle(probe);
++    const ms = msOf(cs.transitionDuration.trim());
++    const ease = bezierOf(cs.transitionTimingFunction);
++    probe.remove();
++    return ms > 0 && ease ? { ms, ease } : null;
++}
++
+ /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
+  *  stylesheet. Under reduced motion the clock is held to at most `--duration-fast`. Null
+  *  where no stylesheet resolves them. */
+diff --git a/tests/components/ui/data-table/DataTable.test.ts b/tests/components/ui/data-table/DataTable.test.ts
+index 72523a2..aa0568b 100644
+--- a/tests/components/ui/data-table/DataTable.test.ts
++++ b/tests/components/ui/data-table/DataTable.test.ts
+@@ -610,6 +610,282 @@ describe("DataTable viewport, caption, row headers and widths", () => {
+     });
+ });
+ 
++describe("DataTable fit", () => {
++    /** A moving column's frame, as its header cell carries it: its width or opacity; "" once
++     *  the column rests. */
++    function foldOf(viewport: HTMLElement, slot: string | undefined, property = "inline-size"): string {
++        const cell = viewport.querySelector<HTMLElement>(`thead th[data-fold="${slot}"]`);
++        return cell?.style.getPropertyValue(property) ?? "";
++    }
++
++    // The ruler's own entry carries the viewport's inline size, each column's span its
++    // width; the root reads wide, so the table projection stands.
++    function fitObserver(room: { value: number }, widths: Record<string, number>) {
++        const observers: { cb: ResizeObserverCallback; targets: Element[] }[] = [];
++        class FitResizeObserver {
++            private readonly record: { cb: ResizeObserverCallback; targets: Element[] };
++            constructor(cb: ResizeObserverCallback) {
++                this.record = { cb, targets: [] };
++                observers.push(this.record);
++            }
++            observe(target: Element) {
++                this.record.targets.push(target);
++            }
++            unobserve() {}
++            disconnect() {
++                this.record.targets = [];
++            }
++        }
++        const sizeOf = (target: Element): number => {
++            const el = target as HTMLElement;
++            if (el.dataset.column !== undefined) return widths[el.dataset.column] ?? 0;
++            if (el.classList.contains("data-table-ruler")) return room.value;
++            return 1200;
++        };
++        const deliver = () => {
++            for (const { cb, targets } of observers) {
++                if (targets.length === 0) continue;
++                cb(
++                    targets.map((target) => {
++                        const size = sizeOf(target);
++                        const box = [{ inlineSize: size, blockSize: 0 }];
++                        return {
++                            target,
++                            contentRect: { width: size, height: 0 },
++                            borderBoxSize: box,
++                            contentBoxSize: box,
++                        } as unknown as ResizeObserverEntry;
++                    }),
++                    {} as ResizeObserver,
++                );
++            }
++        };
++        vi.stubGlobal("ResizeObserver", FitResizeObserver);
++        return deliver;
++    }
++
++    const fitColumns: DataTableColumn[] = ["a", "b", "c", "d"].map((key) => ({
++        key,
++        label: key.toUpperCase(),
++        width: "200px",
++    }));
++
++    it("shows the leading columns that fit the viewport and reports the rest", async () => {
++        const room = { value: 640 };
++        const deliver = fitObserver(room, { a: 200, b: 200, c: 200, d: 200 });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        expect(wrapper.attributes("data-fit")).toBe("");
++        expect(wrapper.findAll(".data-table-ruler [data-column]")).toHaveLength(4);
++
++        deliver();
++        await nextTick();
++        // The first measure folds at once: nothing it folds was ever seen.
++        expect(wrapper.findAll("thead th").map((th) => th.text())).toEqual(["A", "B", "C"]);
++        expect(wrapper.find(".data-table-fold").exists()).toBe(false);
++        expect(
++            (wrapper.emitted("fold")?.at(-1)?.[0] as DataTableColumn[]).map((col) => col.key),
++        ).toEqual(["d"]);
++
++        // A narrower viewport keeps the first column however little room there is. The
++        // report is made as the fold starts; the folding columns leave once they close.
++        room.value = 150;
++        deliver();
++        await nextTick();
++        expect(
++            (wrapper.emitted("fold")?.at(-1)?.[0] as DataTableColumn[]).map((col) => col.key),
++        ).toEqual(["b", "c", "d"]);
++        await vi.waitFor(() =>
++            expect(wrapper.findAll("thead th").map((th) => th.text())).toEqual(["A"]),
++        );
++
++        // The ruler still measures the folded columns, so a wider viewport brings them back.
++        expect(wrapper.findAll(".data-table-ruler [data-column]")).toHaveLength(4);
++        room.value = 900;
++        deliver();
++        await nextTick();
++        expect(wrapper.findAll("thead th")).toHaveLength(4);
++        expect(wrapper.emitted("fold")?.at(-1)?.[0]).toEqual([]);
++        await vi.waitFor(() => expect(wrapper.find(".data-table-fold").exists()).toBe(false));
++        wrapper.unmount();
++    });
++
++    it("closes a folding column on a spring, and opens a returning one the same way", async () => {
++        const room = { value: 640 };
++        const deliver = fitObserver(room, { a: 200, b: 200, c: 200, d: 200 });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const width = () => foldOf(viewport, "0");
++        // Each sample: the moving column's width and opacity, one per frame, while it moves.
++        const sample = async (frames: number) => {
++            const out: { px: number; o: number }[] = [];
++            for (let i = 0; i < frames && width() !== ""; i++) {
++                out.push({
++                    px: parseFloat(width()),
++                    o: parseFloat(foldOf(viewport, "0", "opacity")),
++                });
++                await new Promise((resolve) => setTimeout(resolve, 0));
++            }
++            return out;
++        };
++
++        // 590 px holds two columns: C folds, from the 190 px the first two leave it.
++        room.value = 590;
++        deliver();
++        await nextTick();
++        const head = wrapper.findAll("thead th")[2];
++        expect(head.text()).toBe("C");
++        expect(head.attributes("data-fold")).toBe("0");
++        expect(head.attributes("style")).toMatch(/inline-size: 190px/);
++        expect(head.find(".data-table-fold .data-table-fold-content").exists()).toBe(true);
++        // The frame is the moving column's own: its cells carry it, as properties no
++        // descendant inherits; the viewport and the other columns' cells carry nothing.
++        const cells = wrapper.findAll("tbody td").map((td) => td.element as HTMLElement);
++        expect(viewport.getAttribute("style") ?? "").not.toMatch(/--data-table-fold/);
++        expect(cells[2].style.opacity).not.toBe("");
++        expect(cells[2].style.getPropertyValue("inline-size")).toBe("190px");
++        expect(cells[1].style.opacity).toBe("");
++        const out = await sample(400);
++        expect(out.length).toBeGreaterThan(5);
++        expect(out[0].px).toBeLessThanOrEqual(190);
++        for (let i = 1; i < out.length; i++) {
++            expect(out[i].px).toBeLessThanOrEqual(out[i - 1].px + 1e-9);
++            expect(out[i].o).toBeLessThanOrEqual(out[i - 1].o + 1e-9);
++        }
++        expect(out.at(-1)!.px).toBeLessThan(1);
++        await vi.waitFor(() => expect(wrapper.findAll("thead th")).toHaveLength(2));
++
++        // 640 px holds three again: C opens from nothing to its 200 px.
++        room.value = 640;
++        deliver();
++        await nextTick();
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        const back = await sample(400);
++        expect(back[0].px).toBe(0);
++        for (let i = 1; i < back.length; i++) expect(back[i].px).toBeGreaterThanOrEqual(back[i - 1].px - 1e-9);
++        expect(back.at(-1)!.px).toBeGreaterThan(199);
++        await vi.waitFor(() => expect(wrapper.find(".data-table-fold").exists()).toBe(false));
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        expect(viewport.querySelector("[data-fold]")).toBeNull();
++        for (const cell of wrapper.findAll("th, td")) {
++            expect((cell.element as HTMLElement).style.opacity).toBe("");
++            expect((cell.element as HTMLElement).style.getPropertyValue("padding-inline-start")).toBe("");
++        }
++        wrapper.unmount();
++    });
++
++    it("eases columns to a new declared width, and folds a column from the width it had", async () => {
++        const room = { value: 640 };
++        const widths = { a: 200, b: 200, c: 200, d: 200 };
++        const deliver = fitObserver(room, widths);
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const slotOf = (index: number) => wrapper.findAll("thead th")[index].attributes("data-fold");
++
++        // Every column re-declared at 220 px: two fit. A and B ease from 200 to 220; C folds
++        // from its 200 px, never from the 220 it was given.
++        Object.assign(widths, { a: 220, b: 220, c: 220, d: 220 });
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "220px" })) });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const b = slotOf(1);
++        const c = slotOf(2);
++        expect(b).toBeDefined();
++        expect(c).toBeDefined();
++        expect(wrapper.findAll("thead th")[1].find(".data-table-fold").exists()).toBe(false);
++        const px = (slot: string | undefined) => parseFloat(foldOf(viewport, slot));
++        const out: { b: number; c: number }[] = [];
++        for (let i = 0; i < 400 && foldOf(viewport, b) !== ""; i++) {
++            out.push({ b: px(b), c: px(c) });
++            await new Promise((resolve) => setTimeout(resolve, 0));
++        }
++        expect(out.length).toBeGreaterThan(5);
++        expect(out[0].b).toBeLessThan(205);
++        expect(out[0].c).toBeLessThanOrEqual(200);
++        for (let i = 1; i < out.length; i++) {
++            expect(out[i].b).toBeGreaterThanOrEqual(out[i - 1].b - 1e-9);
++            if (!Number.isNaN(out[i].c)) expect(out[i].c).toBeLessThanOrEqual(out[i - 1].c + 1e-9);
++        }
++        expect(out.at(-1)!.b).toBeGreaterThan(219);
++        await vi.waitFor(() => expect(wrapper.findAll("thead th")).toHaveLength(2));
++        await vi.waitFor(() => expect(wrapper.find("thead th[data-fold]").exists()).toBe(false));
++        wrapper.unmount();
++    });
++
++    it("holds a re-declared column at the width it had until the ruler reports", async () => {
++        const room = { value: 640 };
++        const widths = { a: 200, b: 200, c: 200, d: 200 };
++        const deliver = fitObserver(room, widths);
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: fitColumns,
++            fit: true,
++        });
++        await nextTick();
++        deliver();
++        await nextTick();
++        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
++        const held = () =>
++            wrapper.findAll("thead th").map((th) => {
++                const slot = th.attributes("data-fold");
++                return slot === undefined ? null : foldOf(viewport, slot);
++            });
++
++        // The render that applies 210 px paints every shown column at its 200 px, however
++        // late the ruler's report comes.
++        Object.assign(widths, { a: 210, b: 210, c: 210, d: 210 });
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "210px" })) });
++        expect(held()).toEqual(["200px", "200px", "200px"]);
++        expect(viewport.hasAttribute("data-folding")).toBe(true);
++        await new Promise((resolve) => setTimeout(resolve, 0));
++        expect(held()).toEqual(["200px", "200px", "200px"]);
++
++        // The report starts the ease from there, to the 210 px it measures.
++        deliver();
++        await nextTick();
++        await vi.waitFor(() => expect(held()).toEqual([null, null, null]));
++        expect(wrapper.findAll("thead th")).toHaveLength(3);
++        expect(viewport.hasAttribute("data-folding")).toBe(false);
++
++        // A declaration the ruler measures at the same width holds until the report, then
++        // lets go without moving.
++        await wrapper.setProps({ columns: fitColumns.map((col) => ({ ...col, width: "calc(200px + 10px)" })) });
++        expect(held()).toEqual(["210px", "210px", "210px"]);
++        deliver();
++        await nextTick();
++        expect(held()).toEqual([null, null, null]);
++        expect(viewport.hasAttribute("data-folding")).toBe(false);
++        wrapper.unmount();
++    });
++
++    it("measures nothing and folds nothing without fit", async () => {
++        const deliver = fitObserver({ value: 100 }, { a: 200, b: 200, c: 200, d: 200 });
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { columns: fitColumns });
++        deliver();
++        await nextTick();
++        expect(wrapper.find(".data-table-ruler").exists()).toBe(false);
++        expect(wrapper.findAll("thead th")).toHaveLength(4);
++        expect(wrapper.emitted("fold")).toBeUndefined();
++        wrapper.unmount();
++    });
++});
++
+ describe("DataTable row identity", () => {
+     it("rejects rows with missing identity", () => {
+         expect(() => mountTable([{ name: "Ada" }])).toThrow(

@@ -1,0 +1,71 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c7-r6-tests
+
+ ❯ tests/composables/useSpringMount.test.ts (17 tests | 2 failed) 138ms
+     × waits at the dismissed end while held, and enters from there once the hold lets go 8ms
+     × lets a held open go when it closes before the hold does, never leaving the dismissed end 7ms
+ ❯ tests/components/dialog/dialog-spring.test.ts (7 tests | 1 failed) 157ms
+     × holds a plate laid out late at its opener, and grows it from there once it has a box 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > waits at the dismissed end while held, and enters from there once the hold lets go
+AssertionError: expected -0.0012846225500653726 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ -0.0012846225500653726
+
+ ❯ tests/composables/useSpringMount.test.ts:456:35
+    454|         expect(sm.present.value).toBe(true);
+    455|         for (let i = 0; i < 30; i++) await vi.advanceTimersByTimeAsync…
+    456|         expect(sm.position.value).toBe(1);
+       |                                   ^
+    457|
+    458|         hold.value = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > lets a held open go when it closes before the hold does, never leaving the dismissed end
+AssertionError: expected 0.10812985990056323 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0.10812985990056323
+
+ ❯ tests/composables/useSpringMount.test.ts:491:35
+    489|             seen.push(sm.position.value);
+    490|         }
+    491|         expect(Math.min(...seen)).toBe(1);
+       |                                   ^
+    492|         expect(sm.present.value).toBe(false);
+    493|         // The hold letting go after the close starts nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > holds a plate laid out late at its opener, and grows it from there once it has a box
+AssertionError: expected 'translate(25.21466252515172px, 15.145…' to be 'translate(-616px, -370px) scale(0.25,…' // Object.is equality
+
+Expected: "translate(-616px, -370px) scale(0.25, 0.1)"
+Received: "translate(25.21466252515172px, 15.145170672574897px) scale(1.0306996702822464, 1.0368396043386956)"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:251:51
+    249|                     await nextTick();
+    250|                     await nextTick();
+    251|                     expect(plate.style.transform).toBe("translate(-616…
+       |                                                   ^
+    252|                     expect(plate.style.opacity).toBe("0");
+    253|                     frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 78 passed (81)
+   Start at  18:22:08
+   Duration  8.12s (transform 1.20s, setup 324ms, import 1.99s, tests 11.38s, environment 1.23s)
+

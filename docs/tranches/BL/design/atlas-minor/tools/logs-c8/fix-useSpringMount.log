@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c8-fix
+
+ ❯ tests/composables/useSpringMount.test.ts (20 tests | 1 failed) 162ms
+     × comes in while the open is held, stays where it stood when the hold lets go, and goes to the surface once the surface passes it 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in while the open is held, stays where it stood when the hold lets go, and goes to the surface once the surface passes it
+AssertionError: expected 0.4666666666666679 to be 0.600000000000001 // Object.is equality
+
+- Expected
++ Received
+
+- 0.600000000000001
++ 0.4666666666666679
+
+ ❯ tests/composables/useSpringMount.test.ts:568:35
+    566|             const p = sm.position.value;
+    567|             // Never ahead of where it stood, and never behind the sur…
+    568|             expect(sm.lead.value).toBe(Math.min(stood, p));
+       |                                   ^
+    569|             passed ||= p <= stood;
+    570|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  21:47:57
+   Duration  921ms (transform 140ms, setup 58ms, import 151ms, tests 162ms, environment 391ms)
+

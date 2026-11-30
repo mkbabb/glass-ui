@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r8-work
+
+ ❯ tests/components/dialog/dialog-spring.test.ts (10 tests | 1 failed) 354ms
+     × brings the scrim in from the open while the plate waits, and keeps it as the plate grows 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > brings the scrim in from the open while the plate waits, and keeps it as the plate grows
+AssertionError: expected 0.9998446290350069 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0.9998446290350069
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:395:31
+    393|         for (let i = 0; i < 60; i++) {
+    394|             await frame();
+    395|             expect(scrimAt()).toBe(1);
+       |                               ^
+    396|         }
+    397|         expect(Number(plate()!.style.opacity)).toBeCloseTo(1, 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 55 passed (56)
+   Start at  19:35:39
+   Duration  8.38s (transform 826ms, setup 257ms, import 2.18s, tests 7.45s, environment 1.33s)
+

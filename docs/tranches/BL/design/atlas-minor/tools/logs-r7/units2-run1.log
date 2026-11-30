@@ -1,0 +1,36 @@
+types stage-M-6 rc=0
+suites stage-M-6 rc=0  Tests 57 passed (57)
+fatal: empty string is not a valid pathspec. please use . instead if you meant to match all paths
+types stage-M-3 rc=0
+suites stage-M-3 rc=0  Tests 57 passed (57)
+fatal: empty string is not a valid pathspec. please use . instead if you meant to match all paths
+types stage-M-4 rc=0
+suites stage-M-4 rc=0  Tests 57 passed (57)
+fatal: empty string is not a valid pathspec. please use . instead if you meant to match all paths
+types stage-M-2 rc=0
+suites stage-M-2 rc=0  Tests 57 passed (57)
+r7-work back on master at 5206dfb
+cure.patch applies on c61bad04b
+same src and tests: cure.patch on c61bad04b against r7-work
+applied 1-M-6 alone
+types m6 rc=2
+suites m6 rc=0  Tests 36 passed (36)
+applied 2-M-3 over 1-M-6
+types m6m3 rc=2
+suites m6m3 rc=0  Tests 39 passed (39)
+applied 3-M-1
+types m6m3m1 rc=2
+suites m6m3m1 rc=0  Tests 42 passed (42)
+every row applies over r7-pbase: yes
+same src and tests: r7-pbase with the rows against r7-phone
+every row applies over r7-sbase: yes
+same src and tests: r7-sbase with the rows against r7-slide
+suites r7-phone rc=0  Tests 203 passed (203)
+suites r7-slide rc=0  Tests 210 passed (210)
+specular's patch: 604f505c
+specular's patch applies on c61bad04b
+error: src/components/data-table/composables/useDataTableFit.ts: already exists in working directory
+error: src/components/dialog/origin.ts: already exists in working directory
+error: tests/components/dialog/dialog-held-close.test.ts: already exists in working directory
+error: tests/components/sheet/sheet-detent-clock.test.ts: already exists in working directory
+types specular rc=2

@@ -1,0 +1,156 @@
+7a11849e /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/cure.patch
+dacdf50b /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/slide.patch
+3536bc14 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/cure-11.1.2.patch
+7bb2c062 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/cure-release-11.1.2.patch
+becc700e /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/cure.patch
+604f505c /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/specular/cure-release-11.1.2.patch
+== o_head
+  apply  stand-in
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  apply  5-M-4
+  apply  6-M-2
+== o_dock
+  apply  dock-frames
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  apply  5-M-4
+  apply  6-M-2
+== o_phone_dock
+  apply  phone
+  apply  dock-frames
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  apply  5-M-4.over-phone
+  apply  6-M-2
+== o_dock_phone
+  apply  dock-frames
+  apply  phone
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  apply  5-M-4.over-phone
+  apply  6-M-2
+== o_slide
+  apply  phone
+  apply  dock-frames
+  apply  slide
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5.over-slide
+  apply  5-M-4.over-phone
+  apply  6-M-2
+== o_phone_m4plain
+  apply  phone
+  apply  dock-frames
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  FAIL   5-M-4:
+           error: patch failed: src/components/dialog/DialogContent.vue:83
+           error: src/components/dialog/DialogContent.vue: patch does not apply
+  (stops)
+== o_spec
+  apply  specular
+  apply  stand-in
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  4-M-5
+  apply  5-M-4
+  apply  6-M-2
+== o_spec_dock
+  apply  specular
+  FAIL   dock-frames:
+           error: patch failed: src/components/button/styles.css:102
+           error: src/components/button/styles.css: patch does not apply
+           error: patch failed: src/components/slider/styles.css:309
+           error: src/components/slider/styles.css: patch does not apply
+  (stops)
+== o_rl_head
+  FAIL   repin-leave-release:
+           error: patch failed: src/components/sheet/detents/use.ts:76
+           error: src/components/sheet/detents/use.ts: patch does not apply
+  (stops)
+== o_rlc_head
+  FAIL   repin-leave-cure:
+           error: patch failed: src/components/sheet/SheetContent.vue:199
+           error: src/components/sheet/SheetContent.vue: patch does not apply
+           error: patch failed: src/components/sheet/detents/use.ts:76
+           error: src/components/sheet/detents/use.ts: patch does not apply
+  (stops)
+== o_phone_rl
+  apply  phone
+  FAIL   repin-leave-release:
+           error: patch failed: src/components/dialog/DialogContent.vue:19
+           error: src/components/dialog/DialogContent.vue: patch does not apply
+           error: patch failed: src/components/popover/Popover.vue:28
+           error: src/components/popover/Popover.vue: patch does not apply
+           error: patch failed: src/components/popover/PopoverContent.vue:8
+           error: src/components/popover/PopoverContent.vue: patch does not apply
+           error: patch failed: src/components/sheet/SheetContent.vue:17
+           error: src/components/sheet/SheetContent.vue: patch does not apply
+           error: patch failed: src/components/sheet/detents/use.ts:76
+           error: src/components/sheet/detents/use.ts: patch does not apply
+  (stops)
+== o_m6only
+  apply  1-M-6
+  apply  2-M-3
+== o_m3_nom6
+  FAIL   2-M-3-alone:
+           error: patch failed: src/components/data-table/DataTable.vue:7
+           error: src/components/data-table/DataTable.vue: patch does not apply
+           error: patch failed: src/components/data-table/styles.css:18
+           error: src/components/data-table/styles.css: patch does not apply
+           error: patch failed: tests/components/ui/data-table/DataTable.test.ts:312
+           error: tests/components/ui/data-table/DataTable.test.ts: patch does not apply
+  (stops)
+== o_m1_nom3
+  apply  1-M-6
+  FAIL   3-M-1-without-M-3:
+           error: patch failed: src/components/data-table/styles.css:18
+           error: src/components/data-table/styles.css: patch does not apply
+           error: patch failed: tests/components/ui/data-table/DataTable.test.ts:492
+           error: tests/components/ui/data-table/DataTable.test.ts: patch does not apply
+  (stops)
+== o_m5_alone
+  apply  stand-in
+  apply  4-M-5-alone
+  apply  5-M-4
+== o_m2_tablechain
+  apply  stand-in
+  apply  1-M-6
+  apply  2-M-3
+  apply  3-M-1
+  apply  6-M-2
+== o_m2_nom1
+  apply  stand-in
+  apply  1-M-6
+  apply  2-M-3
+  FAIL   6-M-2:
+           error: patch failed: src/components/data-table/DataTable.vue:1
+           error: src/components/data-table/DataTable.vue: patch does not apply
+           error: patch failed: src/components/data-table/styles.css:18
+           error: src/components/data-table/styles.css: patch does not apply
+           error: patch failed: tests/components/ui/data-table/DataTable.test.ts:610
+           error: tests/components/ui/data-table/DataTable.test.ts: patch does not apply
+  (stops)
+== o_m4_nom5
+  apply  stand-in
+  FAIL   5-M-4-without-M-5:
+           error: patch failed: src/composables/motion/spring/useSpringMount.ts:80
+           error: src/composables/motion/spring/useSpringMount.ts: patch does not apply
+  (stops)
+== o_m5_dock
+  apply  dock-frames
+  apply  4-M-5
+  apply  5-M-4

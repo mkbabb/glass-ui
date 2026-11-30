@@ -1,5 +1,5 @@
-DataTable and Dialog for atlas: the stand-in and the six rows with code together (M-7 has none), against release/11.1.2 at c61bad04b.
-Apply with git apply from the repository's root. Each row is also its own patch in rows/:
+DataTable and Dialog for atlas: the stand-in and the six rows with code together (M-7 has none), against release/11.1.2 at 980ecba68.
+Apply with git apply from the repository's root. Each row is also its own patch in rows/, in this order:
 
   rows/0-stand-in.patch: 2 files changed, 26 insertions(+), 3 deletions(-)
       src/composables/motion/spring/exitClock.ts
@@ -9,14 +9,14 @@ Apply with git apply from the repository's root. Each row is also its own patch 
       src/components/data-table/styles.css
       src/components/data-table/types.ts
       tests/components/ui/data-table/DataTable.test.ts
-  rows/2-M-1.patch: 5 files changed, 174 insertions(+), 4 deletions(-)
+  rows/2-M-3.patch: 4 files changed, 100 insertions(+), 12 deletions(-)
       src/components/data-table/DataTable.vue
-      src/components/data-table/index.ts
       src/components/data-table/styles.css
       src/components/data-table/types.ts
       tests/components/ui/data-table/DataTable.test.ts
-  rows/3-M-3.patch: 4 files changed, 97 insertions(+), 9 deletions(-)
+  rows/3-M-1.patch: 5 files changed, 168 insertions(+), 3 deletions(-)
       src/components/data-table/DataTable.vue
+      src/components/data-table/index.ts
       src/components/data-table/styles.css
       src/components/data-table/types.ts
       tests/components/ui/data-table/DataTable.test.ts
@@ -28,14 +28,16 @@ Apply with git apply from the repository's root. Each row is also its own patch 
       tests/components/sheet/sheet-detent-clock.test.ts
       tests/composables/useSpring.test.ts
       tests/composables/useSpringMount.test.ts
-  rows/5-M-4.patch: 7 files changed, 391 insertions(+), 46 deletions(-)
+  rows/5-M-4.patch: 9 files changed, 969 insertions(+), 71 deletions(-)
       src/components/dialog/Dialog.vue
       src/components/dialog/DialogContent.vue
       src/components/dialog/index.ts
       src/components/dialog/origin.ts
+      src/composables/motion/spring/useSpringMount.ts
       tests/components/dialog/dialog-attrs.test.ts
       tests/components/dialog/dialog-held-close.test.ts
       tests/components/dialog/dialog-spring.test.ts
+      tests/composables/useSpringMount.test.ts
   rows/6-M-2.patch: 6 files changed, 1047 insertions(+), 28 deletions(-)
       src/components/data-table/DataTable.vue
       src/components/data-table/composables/useDataTableFit.ts
@@ -44,7 +46,7 @@ Apply with git apply from the repository's root. Each row is also its own patch 
       src/composables/motion/spring/exitClock.ts
       tests/components/ui/data-table/DataTable.test.ts
 
-rows/0-stand-in.patch is dock-frames' frame step, which dock-frames lands; LANDING.md says how the rest stack, and names the two rows cut over other lanes (4-M-5.over-slide.patch, 5-M-4.over-phone.patch).
+rows/0-stand-in.patch is dock-frames' frame step, which dock-frames lands; LANDING.md says how the rest stack, and names the rows cut over other lanes (4-M-5.over-slide.patch, 4-M-5.over-repin.patch, 5-M-4.over-phone.patch).
 
 diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
 index e573928..1342e8d 100644
@@ -1331,10 +1333,10 @@ index 9e9a8ed..fcde416 100644
 +    DataTableViewportRef,
  } from "./types";
 diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
-index 28094da..181f6b0 100644
+index 28094da..42d64fc 100644
 --- a/src/components/data-table/styles.css
 +++ b/src/components/data-table/styles.css
-@@ -1,10 +1,155 @@
+@@ -1,10 +1,150 @@
  @layer components {
 +    /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
 +       short) and hands it to one viewport, the element that scrolls the rows: the table
@@ -1388,48 +1390,37 @@ index 28094da..181f6b0 100644
 +    }
 +
 +    /* The rules draw as inset shadows: a collapsed border stays with the row it belongs
-+       to, not with the cell that sticks. */
-+    .data-table-viewport[data-scrolled-block] > table > thead th {
-+        background-color: var(--card);
-+        box-shadow: inset 0 -1px var(--border);
++       to, not with the cell that sticks. Each stuck cell keeps one list of layers in every
++       state, transparent at rest, and only their colours change, so every rule, ground and
++       tint eases on the cell's own transition, on the clock of the row's tint beside it: a
++       header cell carries its foot rule; a body row's first cell its side rule and a fill
++       as large as the cell for the row's tint over its ground; the corner both rules. The
++       side rule sits on the edge the rows pass. A hover or a selection reaches the cell
++       that sticks as it reaches the rest of the row, and a ground that comes or goes
++       carries the tint with it. */
++    .data-table-viewport > table > thead th {
++        --data-table-head-rule: transparent;
++        box-shadow: inset 0 -1px var(--data-table-head-rule);
 +    }
 +
-+    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
-+        background-color: var(--card);
-+    }
-+
-+    .data-table-viewport[data-scrolled-inline] > table > thead > tr > :first-child {
-+        box-shadow: inset -1px 0 var(--border);
-+    }
-+
-+    .data-table-viewport[data-scrolled-inline]:dir(rtl) > table > thead > tr > :first-child {
-+        box-shadow: inset 1px 0 var(--border);
-+    }
-+
-+    .data-table-viewport[data-scrolled-block][data-scrolled-inline] > table > thead th:first-child {
-+        box-shadow:
-+            inset 0 -1px var(--border),
-+            inset -1px 0 var(--border);
-+    }
-+
-+    .data-table-viewport[data-scrolled-block][data-scrolled-inline]:dir(rtl)
-+        > table
-+        > thead
-+        > tr
-+        > th:first-child {
-+        box-shadow:
-+            inset 0 -1px var(--border),
-+            inset 1px 0 var(--border);
-+    }
-+
-+    /* A body row's first cell keeps the same two layers in every state: its rule, and the
-+       row's tint over its ground. Only their colours change, so both ease on the cell's
-+       own transition, on the clock of the row's tint beside it. A hover or a selection
-+       reaches the cell that sticks as it reaches the rest of the row, and a ground that
-+       comes or goes carries the tint with it. */
-+    .data-table-viewport > table > tbody > tr > :first-child {
++    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
 +        --data-table-stuck-rule: transparent;
 +        --data-table-stuck-tint: transparent;
++    }
++
++    .data-table-viewport > table > thead > tr > th:first-child {
++        box-shadow:
++            inset 0 -1px var(--data-table-head-rule),
++            inset -1px 0 var(--data-table-stuck-rule);
++    }
++
++    .data-table-viewport:dir(rtl) > table > thead > tr > th:first-child {
++        box-shadow:
++            inset 0 -1px var(--data-table-head-rule),
++            inset 1px 0 var(--data-table-stuck-rule);
++    }
++
++    .data-table-viewport > table > tbody > tr > :first-child {
 +        box-shadow:
 +            inset -1px 0 var(--data-table-stuck-rule),
 +            inset 0 0 0 100vmax var(--data-table-stuck-tint);
@@ -1441,8 +1432,14 @@ index 28094da..181f6b0 100644
 +            inset 0 0 0 100vmax var(--data-table-stuck-tint);
 +    }
 +
-+    .data-table-viewport[data-scrolled-inline] > table > tbody > tr > :first-child {
++    .data-table-viewport[data-scrolled-block] > table > thead th {
++        --data-table-head-rule: var(--border);
++        background-color: var(--card);
++    }
++
++    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
 +        --data-table-stuck-rule: var(--border);
++        background-color: var(--card);
 +    }
 +
 +    .data-table-viewport[data-scrolled-inline]
@@ -1490,7 +1487,7 @@ index 28094da..181f6b0 100644
      .data-table-card,
      .data-table-state {
          border: 1px solid var(--border);
-@@ -34,11 +179,21 @@
+@@ -34,11 +174,21 @@
          height: 1rem;
      }
  
@@ -1517,7 +1514,7 @@ index 28094da..181f6b0 100644
      }
  
      .data-table-card-title,
-@@ -52,12 +207,21 @@
+@@ -52,12 +202,21 @@
      }
  
      .data-table-card-fields {
@@ -1539,7 +1536,7 @@ index 28094da..181f6b0 100644
      .data-table-card-label,
      .data-table-header-row {
          color: var(--muted-foreground);
-@@ -69,6 +233,45 @@
+@@ -69,6 +228,45 @@
          flex: none;
      }
  
@@ -1706,7 +1703,7 @@ index fd986a8..c3ecab2 100644
  const forwarded = useForwardPropsEmits(rootProps, emits);
  </script>
 diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index 0571b63..9623e31 100644
+index 0571b63..326ebf3 100644
 --- a/src/components/dialog/DialogContent.vue
 +++ b/src/components/dialog/DialogContent.vue
 @@ -1,5 +1,13 @@
@@ -1733,7 +1730,7 @@ index 0571b63..9623e31 100644
  import type { Motion, Surface } from "../_shared/axes";
  import { useMotionAxis } from "../_shared/useMotionAxis";
  import { surfaceClass } from "../_shared/surface/resolve";
-@@ -83,18 +93,53 @@ const dialogRoot = injectDialogRootContext();
+@@ -83,18 +93,78 @@ const dialogRoot = injectDialogRootContext();
  // keyboard with it. Raised here, in setup, ahead of anything the slot registers.
  useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
  
@@ -1744,9 +1741,9 @@ index 0571b63..9623e31 100644
 -const springMount = useSpringMount({ open: dialogRoot.open, preset: "present" });
 +// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
 +// frame lerps the plate's centre and size between that rect and its own resting box on the
-+// one position scalar the scrim also reads. Both rects are read at each edge, the opener's
-+// at the open and again at the close (it keeps the open's rect if it has left the page),
-+// the plate's own once it is laid out. Without one, the plate blooms in place.
++// mount position. Both rects are read at each edge, the opener's at the open and again at
++// the close (it keeps the open's rect if it has left the page), the plate's own once it is
++// laid out. Without one, the plate blooms in place.
 +type Box = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
 +const origin = inject(DIALOG_ORIGIN, () => null);
 +const from = shallowRef<Box | null>(null);
@@ -1773,13 +1770,38 @@ index 0571b63..9623e31 100644
 +    return rect.width >= 1 && rect.height >= 1 ? rect : null;
 +}
 +
++const contentAnchorEl = ref<HTMLElement | null>(null);
++const resolveContentEl = (): HTMLElement | null =>
++    (contentAnchorEl.value?.closest(
++        '[data-slot="dialog-content"]',
++    ) as HTMLElement | null) ?? null;
++
++// Each edge is read in the flush the open changes in, before anything renders and before
++// the mount spring sees the open: the opener while the page under the plate is as it was,
++// the plate (on a close or a reopen) where its last frame stands.
++watch(
++    () => dialogRoot.open.value,
++    (open, was) => {
++        if (!open && was === undefined) return;
++        const el = resolveContentEl();
++        const opener = readOrigin();
++        if (open || opener) from.value = opener;
++        rest.value = from.value && el ? restRect(el) : null;
++    },
++    { flush: "pre", immediate: true },
++);
++
 +// ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
 +// presents in place; grown from an origin it is the fired deploy, the panel row, whose
 +// one rebound lands the bloom. The row is read at each open, from the rect the plate will
 +// grow from (an opener that has left the page gives none), never chosen by a consumer.
++// Grown from an origin, the entrance waits at the opener until the plate has a box to grow
++// into, so a plate whose body lays out late still grows from its opener; the scrim comes in
++// meanwhile (the mount's lead), so the page shows that the press took.
 +const springMount = useSpringMount({
 +    open: dialogRoot.open,
 +    preset: () => (readOrigin() ? "panel" : "present"),
++    hold: () => from.value !== null && rest.value === null,
 +});
  const reducedMotion = useReducedMotion();
  
@@ -1797,7 +1819,7 @@ index 0571b63..9623e31 100644
  //
  // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
  // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
-@@ -102,10 +147,31 @@ const reducedMotion = useReducedMotion();
+@@ -102,10 +172,31 @@ const reducedMotion = useReducedMotion();
  const springStyle = computed<CSSProperties | undefined>(() => {
      if (!live.value) return undefined;
      const p = springMount.position.value; // 0 = mounted, 1 = dismissed
@@ -1831,32 +1853,39 @@ index 0571b63..9623e31 100644
          opacity: String(1 - p),
          transition: "none",
      };
-@@ -148,6 +214,7 @@ const resolveContentEl = (): HTMLElement | null =>
-     (contentAnchorEl.value?.closest(
-         '[data-slot="dialog-content"]',
-     ) as HTMLElement | null) ?? null;
-+
+@@ -120,11 +211,12 @@ const contentForceMount = computed(() =>
+ const closingInert = computed(() =>
+     live.value && !dialogRoot.open.value ? "" : undefined,
+ );
+-// CO-TERMINATION, not a re-timed exit. Scrim and plate read the SAME live scalar, so
+-// they cannot desync through an interrupt and they land together; the exit stays
+-// fade-led at 150ms, which is already correct, and the plate mints no literal.
++// CO-TERMINATION, not a re-timed exit. The scrim reads the mount's lead, which is the
++// plate's own position except while a plate with no box yet waits at its opener: then the
++// scrim comes in by itself, and the plate takes it back once it has grown past it. A close
++// carries both on one exit clock, so they land together, and the plate mints no literal.
+ const scrimAlpha = computed(() =>
+-    live.value ? scrimOpacity(springMount.position.value) : null,
++    live.value ? scrimOpacity(springMount.lead.value) : null,
+ );
+ const scrimForceMount = computed(() =>
+     live.value ? springMount.present.value || dialogRoot.open.value : undefined,
+@@ -143,11 +235,6 @@ const layer = useModalLayer(
+ // then reka's focus trap still holds the plate and pulls a focus moved out of it straight
+ // back in. By then focus is still in the plate, or on `<body>` if the inert plate has
+ // already dropped it.
+-const contentAnchorEl = ref<HTMLElement | null>(null);
+-const resolveContentEl = (): HTMLElement | null =>
+-    (contentAnchorEl.value?.closest(
+-        '[data-slot="dialog-content"]',
+-    ) as HTMLElement | null) ?? null;
  watch(
      () => dialogRoot.open.value,
      (open) => {
-@@ -160,6 +227,58 @@ watch(
+@@ -160,6 +247,49 @@ watch(
  );
  const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
  
-+// Each edge is read in the flush the open changes in, before anything renders: the
-+// opener while the page under the plate is as it was, the plate (on a close or a reopen)
-+// where its last frame stands.
-+watch(
-+    () => dialogRoot.open.value,
-+    (open, was) => {
-+        if (!open && was === undefined) return;
-+        const el = resolveContentEl();
-+        const opener = readOrigin();
-+        if (open || opener) from.value = opener;
-+        rest.value = from.value && el ? restRect(el) : null;
-+    },
-+    { flush: "pre", immediate: true },
-+);
 +// A plate mounted by the open is measured once it is laid out, before it first paints.
 +watch(
 +    [() => dialogRoot.open.value, contentAnchorEl],
@@ -1870,7 +1899,8 @@ index 0571b63..9623e31 100644
 +// Content that arrives after the open (an async body) grows the plate. It stays centred,
 +// so its resting box keeps its centre and takes the new size from the observer's entry.
 +// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
-+// here once it has a size, so its grow plays from there instead of never showing.
++// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
++// a plate whose body goes (a loading state swapped in) holds again at its opener.
 +const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
 +useResizeObserver(
 +    contentEl,
@@ -1878,6 +1908,10 @@ index 0571b63..9623e31 100644
 +        const box = rest.value;
 +        const size = entry.borderBoxSize?.[0];
 +        if (!size) return;
++        if (size.inlineSize < 1 || size.blockSize < 1) {
++            if (box) rest.value = null;
++            return;
++        }
 +        if (!box) {
 +            const el = contentEl.value;
 +            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
@@ -2207,10 +2241,10 @@ index 6048ad1..e533c6c 100644
              syncRefs();
          },
 diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
-index 3ddecf8..b086f83 100644
+index 3ddecf8..bdbc231 100644
 --- a/src/composables/motion/spring/useSpringMount.ts
 +++ b/src/composables/motion/spring/useSpringMount.ts
-@@ -27,15 +27,24 @@
+@@ -27,15 +27,30 @@
  // popup and sooner than they arrived. A reopen during the exit hands the position back
  // to the spring, which turns from where the surface is. Where the stylesheet resolves no
  // exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
@@ -2219,6 +2253,12 @@ index 3ddecf8..b086f83 100644
 +// interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
 +// reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
 +// entrance's spring steps on the same cap (`useSpring`).
++//
++// A HELD OPEN (`hold`): a surface with no box to grow into yet waits at the dismissed end.
++// What comes in with it and needs no box of its own (a scrim) reads `lead`, which comes in
++// by itself meanwhile, on the row's exit clock, so the page shows that the open took. When
++// the hold lets go the surface enters from the dismissed end, and the lead stays where it
++// stands until the surface passes it. A close carries the two on one clock.
  
  import {
      computed,
@@ -2235,7 +2275,7 @@ index 3ddecf8..b086f83 100644
      type Ref,
  } from "vue";
  import { useSpring, type SpringRef } from "./useSpring";
-@@ -69,8 +78,8 @@ export interface UseSpringMountOptions {
+@@ -69,8 +84,15 @@ export interface UseSpringMountOptions {
       * `.value` is read-only here, so the Readonly satisfies the contract.
       */
      open: Readonly<Ref<boolean>>;
@@ -2243,10 +2283,31 @@ index 3ddecf8..b086f83 100644
 -    preset?: SpringPreset;
 +    /** The row the entrance rides, or a getter read at each open (default `panel`). */
 +    preset?: MaybeRefOrGetter<SpringPreset>;
++    /**
++     * While true, an open waits at the dismissed end and its entrance starts from there
++     * once this turns false: a surface that has no box to grow into yet. A hold that comes
++     * back while open (the box has gone) sends the surface back to the dismissed end.
++     * Meanwhile `lead` comes in on its own. Default false.
++     */
++    hold?: MaybeRefOrGetter<boolean>;
      /** Honor `prefers-reduced-motion`. Default true. */
      respectReducedMotion?: boolean;
      /**
-@@ -128,8 +137,8 @@ const EXIT_EDGE = 1e-3;
+@@ -86,6 +108,13 @@ export interface UseSpringMountOptions {
+ export interface SpringMountRef {
+     /** Position 0 (mounted) → 1 (dismissed). Bind to `transform: translateY` or scale. */
+     position: SpringRef["value"];
++    /**
++     * The position of what comes in with the surface and needs no box (its scrim): the
++     * surface's own, except while an open is held, when it comes in by itself on the row's
++     * exit clock, and after that until the surface passes it. It leaves on the surface's
++     * exit clock, so the two land together.
++     */
++    lead: SpringRef["value"];
+     /**
+      * Mount-hold: true while the surface must stay rendered — logically open, OR
+      * exiting (the spring still riding toward the dismissed endpoint). Bind to
+@@ -128,8 +157,8 @@ const EXIT_EDGE = 1e-3;
  const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
  
  export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
@@ -2257,7 +2318,7 @@ index 3ddecf8..b086f83 100644
      // Always seat the spring AT the off-screen position (1) and let the
      // mount watch drive the target → 0 transition on the first frame. This
      // makes the entrance read consistently — without this, an already-open
-@@ -151,14 +160,34 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+@@ -151,18 +180,45 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
      // re-fire a no-op. The flag is the cleanest single-source signal.
      let pendingDismiss = false;
  
@@ -2300,46 +2361,130 @@ index 3ddecf8..b086f83 100644
  
      // The exit tween's position while it runs; null when the spring owns the position.
      const exitPosition = ref<number | null>(null);
-@@ -176,7 +205,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     let stopExit = () => {};
++    const position = computed(() => exitPosition.value ?? springRef.value.value.value);
++    // The lead's own position while it is ahead of the surface; null when it is the surface's.
++    const leadPosition = ref<number | null>(null);
++    let stopLead = () => {};
++    const lead = computed(() =>
++        leadPosition.value === null ? position.value : Math.min(leadPosition.value, position.value),
++    );
+     const reducedMotion = () =>
+         options.respectReducedMotion !== false &&
+         typeof window !== "undefined" &&
+@@ -176,28 +232,60 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
          const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
          if (!exit || typeof requestAnimationFrame !== "function") return false;
          stopExit();
 -        const from = exitPosition.value ?? spring.value.value;
 +        const from = exitPosition.value ?? springRef.value.value.value;
          exitPosition.value = from;
++        // A lead still ahead of the surface leaves on the same clock.
++        const leadFrom = to === 1 && leadPosition.value !== null ? lead.value : null;
          // The spring heads for the same end underneath, so a reversal retargets it.
          target.value = to;
-@@ -184,7 +213,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         stopExit = runExitClock(
              exit,
-             (k) => (exitPosition.value = from + (to - from) * k),
+-            (k) => (exitPosition.value = from + (to - from) * k),
++            (k) => {
++                exitPosition.value = from + (to - from) * k;
++                if (leadFrom !== null) leadPosition.value = leadFrom + (1 - leadFrom) * k;
++            },
              () => {
 -                spring.reset(to, 0);
 +                springRef.value.reset(to, 0);
                  exitPosition.value = null;
++                if (leadFrom !== null) leadPosition.value = null;
              },
          );
-@@ -196,6 +225,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         return true;
+     }
+ 
++    /** The entrance: from where the surface stands to 0, on the row read now. */
++    function enter(): void {
++        ride(presetOf());
++        if (tween(0)) return;
++        if (exitPosition.value !== null) {
++            stopExit();
++            springRef.value.reset(exitPosition.value, 0);
++            exitPosition.value = null;
++        }
++        target.value = 0;
++    }
++    const held = (): boolean => toValue(options.hold) === true;
++    /** A held open: the surface waits at the dismissed end, and the lead comes in from
++     *  where it stands, alone, on the row's exit clock. */
++    function wait(): void {
++        const from = Math.min(1, Math.max(0, lead.value));
++        stopExit();
++        exitPosition.value = null;
++        ride(presetOf());
++        target.value = 1;
++        springRef.value.reset(1, 0);
++        stopLead();
++        leadPosition.value = from;
++        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
++        if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
++        stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
++    }
++
+     // Arm the entrance on mount: if `open` is already true, drive target to
+     // 0 across the next tick (the spring integrates from 1 → 0).
      onMounted(() => {
          if (options.open.value) {
-             void nextTick(() => {
-+                ride(presetOf());
-                 if (!tween(0)) target.value = 0;
-             });
+-            void nextTick(() => {
+-                if (!tween(0)) target.value = 0;
+-            });
++            void nextTick(() => (held() ? wait() : enter()));
          }
-@@ -210,10 +240,11 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     });
+ 
+@@ -210,23 +298,44 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
              if (next) present.value = true; // mount before anything else can early-return
              if (isDragging.value) return; // drag owns the target while active
              if (next) {
-+                ride(presetOf());
-                 if (tween(0)) return;
-                 if (exitPosition.value !== null) {
-                     stopExit();
+-                if (tween(0)) return;
+-                if (exitPosition.value !== null) {
+-                    stopExit();
 -                    spring.reset(exitPosition.value, 0);
-+                    springRef.value.reset(exitPosition.value, 0);
-                     exitPosition.value = null;
-                 }
-                 target.value = 0;
-@@ -226,7 +257,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+-                    exitPosition.value = null;
+-                }
+-                target.value = 0;
++                if (held()) wait();
++                else enter();
+                 return;
+             }
+-            if (pendingDismiss || !tween(1)) target.value = 1;
++            stopLead();
++            if (pendingDismiss || !tween(1)) {
++                leadPosition.value = null;
++                target.value = 1;
++            }
+         },
+         { immediate: false },
+     );
++    // A held open enters when the hold lets go, from the dismissed end; the lead stops where
++    // it stands. A hold that comes back while open waits again.
++    const stopHoldWatch = watch(held, (now) => {
++        if (!options.open.value || isDragging.value) return;
++        if (now) {
++            wait();
++            return;
++        }
++        stopLead();
++        enter();
++    });
++    // The surface takes the lead back once its position has passed it.
++    const stopHandoverWatch = watch(
++        () =>
++            leadPosition.value !== null &&
++            options.open.value &&
++            !held() &&
++            position.value <= leadPosition.value,
++        (passed) => {
++            if (passed) leadPosition.value = null;
++        },
++    );
  
      // On-settle dismiss hook: consumes the one-shot `pendingDismiss` flag.
      const stopSettleWatch = watch(
@@ -2348,7 +2493,7 @@ index 3ddecf8..b086f83 100644
          (settled) => {
              if (settled && pendingDismiss && target.value >= 1) {
                  pendingDismiss = false;
-@@ -243,7 +274,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+@@ -243,7 +352,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
      // sheet kept its scrim mounted and the body scroll-locked, and the page ate the reader's
      // next scroll or tap (U/B7b M1, repair round 1). At the edge the surface is under a pixel
      // from fully off and its scrim alpha is ~0, so nothing visible is cut short.
@@ -2357,7 +2502,7 @@ index 3ddecf8..b086f83 100644
      //     ref: `target` flips synchronously on close while the position is still 0, so
      //     the guard only holds once the exit has actually arrived.
      //   • watched as a CONDITION, not an edge: under PRM the snap lands the position at 1
-@@ -251,7 +282,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+@@ -251,7 +360,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
      //   • independent of the `pendingDismiss` drag branch (that one still waits the settle).
      // `!open` keeps a re-open-mid-exit mounted.
      const stopPresentWatch = watch(
@@ -2366,20 +2511,24 @@ index 3ddecf8..b086f83 100644
          (dismissed) => {
              if (dismissed) present.value = false;
          },
-@@ -294,6 +325,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+@@ -294,14 +403,19 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
      }
  
      onScopeDispose(() => {
 +        springScope.stop();
          stopExit();
++        stopLead();
          stopOpenWatch();
++        stopHoldWatch();
++        stopHandoverWatch();
          stopSettleWatch();
-@@ -301,7 +333,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         stopPresentWatch();
      });
  
      return {
 -        position: computed(() => exitPosition.value ?? spring.value.value),
-+        position: computed(() => exitPosition.value ?? springRef.value.value.value),
++        position,
++        lead,
          present: readonly(present),
          isDragging: computed(() => isDragging.value),
          dragHandlers: {
@@ -2562,23 +2711,27 @@ index 0000000..16d0704
 +    );
 +});
 diff --git a/tests/components/dialog/dialog-spring.test.ts b/tests/components/dialog/dialog-spring.test.ts
-index 43ef110..e53a591 100644
+index 43ef110..6bb6026 100644
 --- a/tests/components/dialog/dialog-spring.test.ts
 +++ b/tests/components/dialog/dialog-spring.test.ts
-@@ -11,8 +11,8 @@
+@@ -11,9 +11,9 @@
  // centring rides `translate:` — authored in `dialog/styles.css` so it holds at
  // `motion="off"`, where no spring style is written at all.
  
 -import { mount } from "@vue/test-utils";
 -import { defineComponent, h, nextTick } from "vue";
+-import { describe, expect, it, vi } from "vitest";
 +import { mount, type VueWrapper } from "@vue/test-utils";
-+import { defineComponent, h, nextTick, toValue } from "vue";
- import { describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref, toValue, type Ref } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  
  import {
-@@ -24,11 +24,11 @@ import {
+     Dialog,
+@@ -23,12 +23,13 @@ import {
+     DialogTrigger,
  } from "@glass/components/dialog";
  import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
++import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
  
 -function mountDialog(props: Record<string, unknown> = {}) {
 +function mountDialog(props: Record<string, unknown> = {}, root: Record<string, unknown> = {}) {
@@ -2590,7 +2743,7 @@ index 43ef110..e53a591 100644
                      h(DialogTrigger, () => "open"),
                      h(DialogContent, { ...props, class: "test-dialog" }, () => [
                          h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
-@@ -54,16 +54,19 @@ const findDialog = (): HTMLElement | null =>
+@@ -54,16 +55,19 @@ const findDialog = (): HTMLElement | null =>
      document.querySelector(".test-dialog") as HTMLElement | null;
  
  describe("DialogContent — spring entrance", () => {
@@ -2617,7 +2770,7 @@ index 43ef110..e53a591 100644
              spy.mockRestore();
          }
      });
-@@ -97,6 +100,79 @@ describe("DialogContent — spring entrance", () => {
+@@ -97,6 +101,178 @@ describe("DialogContent — spring entrance", () => {
          wrapper.unmount();
      });
  
@@ -2694,9 +2847,271 @@ index 43ef110..e53a591 100644
 +        }
 +    });
 +
++    it("holds a plate laid out late at its opener, and grows it from there once it has a box", async () => {
++        // Frames run by hand at 30 Hz: the plate has no box for `late` ms, then its body lays
++        // out. Until then nothing moves, so the first frame with a box is the opener's, at
++        // opacity 0, and the next is one 30 Hz frame of the spring from there.
++        let now = 1000;
++        let queue: FrameRequestCallback[] = [];
++        const request = (cb: FrameRequestCallback): number => queue.push(cb);
++        const frame = () => {
++            now += 1000 / 30;
++            const run = queue;
++            queue = [];
++            for (const cb of run) cb(now);
++        };
++        const observers: ResizeObserverCallback[] = [];
++        let rest = { x: 720, y: 450, width: 0, height: 0 };
++        let wrapper: VueWrapper | undefined;
++        const spy = vi
++            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
++            .mockImplementation(function (this: HTMLElement) {
++                const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
++                return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
++            });
++        vi.spyOn(performance, "now").mockImplementation(() => now);
++        vi.stubGlobal("requestAnimationFrame", request);
++        vi.stubGlobal(
++            "ResizeObserver",
++            class {
++                constructor(callback: ResizeObserverCallback) {
++                    observers.push(callback);
++                }
++                observe() {}
++                unobserve() {}
++                disconnect() {}
++            },
++        );
++        try {
++            for (const late of [300, 1200]) {
++                for (const openedLater of [false, true]) {
++                    rest = { x: 720, y: 450, width: 0, height: 0 };
++                    observers.length = 0;
++                    queue = [];
++                    const open = ref(!openedLater);
++                    wrapper = mount(
++                        defineComponent({
++                            setup: () => () =>
++                                h(Dialog, { open: open.value, origin: new DOMRect(40, 60, 128, 40) }, () => [
++                                    h(DialogContent, { class: "test-dialog" }, () => [
++                                        h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
++                                        h(DialogDescription, { class: "sr-only" }, () => "Late body."),
++                                    ]),
++                                ]),
++                        }),
++                        { attachTo: document.body, global: { stubs: { teleport: false } } },
++                    );
++                    await nextTick();
++                    if (openedLater) {
++                        open.value = true;
++                        await nextTick();
++                    }
++                    await nextTick();
++                    const plate = findDialog()!;
++                    for (let t = 0; t < late; t += 1000 / 30) {
++                        frame();
++                        await nextTick();
++                        expect(plate.style.opacity).toBe("0");
++                    }
++                    rest = { x: 464, y: 250, width: 512, height: 400 };
++                    const entry = {
++                        target: plate,
++                        contentRect: new DOMRect(464, 250, 512, 400),
++                        borderBoxSize: [{ inlineSize: 512, blockSize: 400 }],
++                    } as unknown as ResizeObserverEntry;
++                    for (const callback of observers) callback([entry], {} as ResizeObserver);
++                    await nextTick();
++                    await nextTick();
++                    expect(plate.style.transform).toBe("translate(-616px, -370px) scale(0.25, 0.1)");
++                    expect(plate.style.opacity).toBe("0");
++                    frame();
++                    await nextTick();
++                    const first = Number(plate.style.opacity);
++                    expect(first).toBeGreaterThan(0);
++                    expect(first).toBeLessThan(0.25);
++                    for (let i = 0; i < 60; i++) {
++                        frame();
++                        await nextTick();
++                    }
++                    expect(Number(plate.style.opacity)).toBeCloseTo(1, 2);
++                    wrapper.unmount();
++                    wrapper = undefined;
++                }
++            }
++        } finally {
++            wrapper?.unmount();
++            spy.mockRestore();
++            vi.restoreAllMocks();
++            vi.unstubAllGlobals();
++        }
++    });
++
      it("writes no spring style at all when motion is off", async () => {
          const wrapper = mountDialog({ motion: "off" });
          await nextTick();
+@@ -108,3 +284,162 @@ describe("DialogContent — spring entrance", () => {
+         wrapper.unmount();
+     });
+ });
++
++describe("DialogContent — while a plate waits for its body", () => {
++    // Frames run by hand at 30 Hz, and the row's exit clock is 250 ms on a linear curve. The
++    // plate has no box until the test gives it one through its ResizeObserver.
++    const NONE = { x: 720, y: 450, width: 0, height: 0 };
++    const BOX = { x: 464, y: 250, width: 512, height: 400 };
++    const OPENER = "translate(-616px, -370px) scale(0.25, 0.1)";
++    let now = 1000;
++    let queue = new Map<number, FrameRequestCallback>();
++    let id = 0;
++    let rest = NONE;
++    const observers: ResizeObserverCallback[] = [];
++    let wrapper: VueWrapper | undefined;
++    const frame = async () => {
++        now += 1000 / 30;
++        const run = [...queue.values()];
++        queue = new Map();
++        for (const cb of run) cb(now);
++        await nextTick();
++    };
++    const plate = () => findDialog();
++    const scrim = () => document.querySelector(".bg-overlay-scrim") as HTMLElement | null;
++    const scrimAt = () => Number(scrim()?.style.opacity ?? NaN);
++    async function lay(box: typeof BOX) {
++        rest = box;
++        const entry = {
++            target: plate(),
++            contentRect: new DOMRect(box.x, box.y, box.width, box.height),
++            borderBoxSize: [{ inlineSize: box.width, blockSize: box.height }],
++        } as unknown as ResizeObserverEntry;
++        for (const callback of observers) callback([entry], {} as ResizeObserver);
++        await nextTick();
++        await nextTick();
++    }
++    async function openLate(): Promise<Ref<boolean>> {
++        const open = ref(false);
++        wrapper = mount(
++            defineComponent({
++                setup: () => () =>
++                    h(Dialog, { open: open.value, origin: new DOMRect(40, 60, 128, 40) }, () => [
++                        h(DialogContent, { class: "test-dialog" }, () => [
++                            h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
++                            h(DialogDescription, { class: "sr-only" }, () => "Late body."),
++                        ]),
++                    ]),
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await nextTick();
++        open.value = true;
++        await nextTick();
++        await nextTick();
++        return open;
++    }
++
++    beforeEach(() => {
++        now = 1000;
++        queue = new Map();
++        rest = NONE;
++        observers.length = 0;
++        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
++            const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
++            return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
++        });
++        vi.spyOn(performance, "now").mockImplementation(() => now);
++        vi.spyOn(exitClockModule, "readExitClock").mockReturnValue({ ms: 250, ease: (k) => k });
++        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
++            queue.set(++id, cb);
++            return id;
++        });
++        vi.stubGlobal("cancelAnimationFrame", (n: number) => queue.delete(n));
++        vi.stubGlobal(
++            "ResizeObserver",
++            class {
++                constructor(callback: ResizeObserverCallback) {
++                    observers.push(callback);
++                }
++                observe() {}
++                unobserve() {}
++                disconnect() {}
++            },
++        );
++    });
++    afterEach(() => {
++        wrapper?.unmount();
++        wrapper = undefined;
++        vi.restoreAllMocks();
++        vi.unstubAllGlobals();
++    });
++
++    it("brings the scrim in from the open while the plate waits, and keeps it as the plate grows", async () => {
++        await openLate();
++        const seen: number[] = [];
++        for (let i = 0; i < 9; i++) {
++            await frame();
++            expect(plate()!.style.opacity).toBe("0");
++            seen.push(scrimAt());
++        }
++        expect(seen[0]).toBeGreaterThan(0);
++        expect(seen[0]).toBeLessThan(0.2);
++        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGreaterThan(seen[i - 1] - 1e-9);
++        expect(seen.at(-1)).toBe(1);
++
++        await lay(BOX);
++        expect(plate()!.style.transform).toBe(OPENER);
++        expect(plate()!.style.opacity).toBe("0");
++        // The scrim stays in. Once the plate has grown past it, it reads the plate's position,
++        // whose second ring goes about 0.2 % of the way back out, as on any grown plate.
++        for (let i = 0; i < 60; i++) {
++            await frame();
++            expect(scrimAt()).toBeGreaterThan(0.995);
++        }
++        expect(Number(plate()!.style.opacity)).toBeCloseTo(1, 2);
++    });
++
++    it("fades the scrim out on the exit clock when the dialog closes before its body, and never shows the plate", async () => {
++        const open = await openLate();
++        for (let i = 0; i < 4; i++) await frame();
++        const before = scrimAt();
++        expect(before).toBeGreaterThan(0.4);
++        expect(before).toBeLessThan(0.6);
++
++        open.value = false;
++        await nextTick();
++        const seen = [before];
++        for (let i = 0; i < 12 && scrim(); i++) {
++            await frame();
++            if (plate()) expect(plate()!.style.opacity).toBe("0");
++            if (scrim()) seen.push(scrimAt());
++        }
++        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeLessThanOrEqual(seen[i - 1]);
++        expect(seen.at(-1)).toBeLessThan(0.15);
++        expect(scrim()).toBeNull();
++        expect(plate()).toBeNull();
++    });
++
++    it("holds again at its opener when its body goes, and grows from there when it comes back", async () => {
++        await openLate();
++        await lay(BOX);
++        for (let i = 0; i < 60; i++) await frame();
++        expect(Number(plate()!.style.opacity)).toBeCloseTo(1, 2);
++
++        await lay(NONE);
++        for (let i = 0; i < 5; i++) {
++            await frame();
++            expect(plate()!.style.opacity).toBe("0");
++            expect(plate()!.style.transform).toBe("none");
++            expect(scrimAt()).toBe(1);
++        }
++
++        await lay(BOX);
++        expect(plate()!.style.transform).toBe(OPENER);
++        expect(plate()!.style.opacity).toBe("0");
++        await frame();
++        expect(Number(plate()!.style.opacity)).toBeGreaterThan(0);
++        expect(Number(plate()!.style.opacity)).toBeLessThan(0.25);
++        expect(scrimAt()).toBe(1);
++    });
++});
 diff --git a/tests/components/sheet/sheet-detent-clock.test.ts b/tests/components/sheet/sheet-detent-clock.test.ts
 new file mode 100644
 index 0000000..3cb275f
@@ -3386,19 +3801,20 @@ index 57c48bf..4a1e3e3 100644
          const target = ref<number | null>(null);
          const spring = useSpring(target, { initial: 5 });
 diff --git a/tests/composables/useSpringMount.test.ts b/tests/composables/useSpringMount.test.ts
-index b8864f4..6301fbf 100644
+index b8864f4..d967c5b 100644
 --- a/tests/composables/useSpringMount.test.ts
 +++ b/tests/composables/useSpringMount.test.ts
-@@ -11,6 +11,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
+@@ -11,6 +11,9 @@ import { defineComponent, h, nextTick, ref } from "vue";
  import { mount as vueMount } from "@vue/test-utils";
  import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  import { useSpringMount, type SpringMountRef } from "@glass/composables/motion";
 +import * as useSpringModule from "@glass/composables/motion/spring/useSpring";
++import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
 +import { springPreset } from "@glass/composables/motion/spring/springPresets";
  
  function mountHost(opts: {
      initialOpen?: boolean;
-@@ -379,3 +381,48 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
+@@ -379,3 +382,248 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
          wrapper.unmount();
      });
  });
@@ -3444,6 +3860,206 @@ index b8864f4..6301fbf 100644
 +        open.value = true;
 +        await nextTick();
 +        expect(spy).toHaveBeenCalledTimes(2);
++        wrapper.unmount();
++    });
++});
++
++describe("useSpringMount — a held open", () => {
++    beforeEach(() => {
++        vi.useFakeTimers();
++    });
++
++    afterEach(() => {
++        vi.useRealTimers();
++        vi.restoreAllMocks();
++    });
++
++    it("waits at the dismissed end while held, and enters from there once the hold lets go", async () => {
++        const open = ref(false);
++        const hold = ref(true);
++        const captured: { value: SpringMountRef | null } = { value: null };
++        const Host = defineComponent({
++            setup() {
++                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
++                return () => h("div");
++            },
++        });
++        const wrapper = vueMount(Host, { attachTo: document.body });
++        const sm = captured.value!;
++        open.value = true;
++        await nextTick();
++        expect(sm.present.value).toBe(true);
++        for (let i = 0; i < 30; i++) await vi.advanceTimersByTimeAsync(16);
++        expect(sm.position.value).toBe(1);
++
++        hold.value = false;
++        await nextTick();
++        await vi.advanceTimersByTimeAsync(16);
++        const first = sm.position.value;
++        expect(first).toBeLessThan(1);
++        expect(first).toBeGreaterThan(0.8);
++        for (let i = 0; i < 90; i++) await vi.advanceTimersByTimeAsync(16);
++        expect(sm.position.value).toBeLessThan(0.01);
++        wrapper.unmount();
++    });
++
++    it("lets a held open go when it closes before the hold does, never leaving the dismissed end", async () => {
++        const open = ref(false);
++        const hold = ref(true);
++        const captured: { value: SpringMountRef | null } = { value: null };
++        const Host = defineComponent({
++            setup() {
++                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
++                return () => h("div");
++            },
++        });
++        const wrapper = vueMount(Host, { attachTo: document.body });
++        const sm = captured.value!;
++        open.value = true;
++        await nextTick();
++        for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(16);
++        open.value = false;
++        await nextTick();
++        const seen: number[] = [];
++        for (let i = 0; i < 60; i++) {
++            await vi.advanceTimersByTimeAsync(16);
++            seen.push(sm.position.value);
++        }
++        expect(Math.min(...seen)).toBe(1);
++        expect(sm.present.value).toBe(false);
++        // The hold letting go after the close starts nothing.
++        hold.value = false;
++        await nextTick();
++        await vi.advanceTimersByTimeAsync(16);
++        expect(sm.position.value).toBe(1);
++        expect(sm.present.value).toBe(false);
++        wrapper.unmount();
++    });
++});
++
++describe("useSpringMount — a held open's lead", () => {
++    // Frames run by hand at 30 Hz on a clock that advances, and the row's exit clock is 250 ms
++    // on a linear curve, so each frame moves a clock by 2/15.
++    let now = 1000;
++    let queue = new Map<number, FrameRequestCallback>();
++    let id = 0;
++    const frame = async () => {
++        now += 1000 / 30;
++        const run = [...queue.values()];
++        queue = new Map();
++        for (const cb of run) cb(now);
++        await nextTick();
++    };
++    beforeEach(() => {
++        now = 1000;
++        queue = new Map();
++        vi.spyOn(performance, "now").mockImplementation(() => now);
++        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
++            queue.set(++id, cb);
++            return id;
++        });
++        vi.stubGlobal("cancelAnimationFrame", (n: number) => queue.delete(n));
++        vi.spyOn(exitClockModule, "readExitClock").mockReturnValue({ ms: 250, ease: (k) => k });
++    });
++    afterEach(() => {
++        vi.restoreAllMocks();
++        vi.unstubAllGlobals();
++    });
++
++    function held() {
++        const open = ref(false);
++        const hold = ref(true);
++        const captured: { value: SpringMountRef | null } = { value: null };
++        const Host = defineComponent({
++            setup() {
++                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
++                return () => h("div");
++            },
++        });
++        const wrapper = vueMount(Host, { attachTo: document.body });
++        return { wrapper, open, hold, sm: captured.value! };
++    }
++
++    it("comes in while the open is held, stays where it stood when the hold lets go, and goes to the surface once the surface passes it", async () => {
++        const { wrapper, open, hold, sm } = held();
++        open.value = true;
++        await nextTick();
++        const waiting: number[] = [];
++        for (let i = 0; i < 3; i++) {
++            await frame();
++            waiting.push(sm.lead.value);
++            expect(sm.position.value).toBe(1);
++        }
++        expect(waiting[0]).toBeCloseTo(13 / 15, 6);
++        expect(waiting[2]).toBeCloseTo(0.6, 6);
++
++        hold.value = false;
++        await nextTick();
++        const stood = sm.lead.value;
++        let passed = false;
++        for (let i = 0; i < 60; i++) {
++            await frame();
++            const p = sm.position.value;
++            // Never ahead of where it stood, and never behind the surface: no frame cuts.
++            expect(sm.lead.value).toBe(Math.min(stood, p));
++            passed ||= p <= stood;
++        }
++        expect(passed).toBe(true);
++        expect(sm.lead.value).toBe(sm.position.value);
++        expect(sm.lead.value).toBeLessThan(0.01);
++        wrapper.unmount();
++    });
++
++    it("leaves with the surface on one exit clock when the open closes while held", async () => {
++        const { wrapper, open, sm } = held();
++        open.value = true;
++        await nextTick();
++        for (let i = 0; i < 6; i++) await frame();
++        expect(sm.lead.value).toBeCloseTo(0.2, 6);
++
++        open.value = false;
++        await nextTick();
++        const seen: number[] = [sm.lead.value];
++        let landed = -1;
++        for (let i = 0; i < 20 && landed < 0; i++) {
++            await frame();
++            seen.push(sm.lead.value);
++            expect(sm.position.value).toBe(1);
++            if (!sm.present.value) landed = i;
++        }
++        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGreaterThanOrEqual(seen[i - 1]);
++        // 250 ms at 30 Hz is eight frames: the lead reaches the dismissed end on the eighth,
++        // and the surface lets go when the exit clock ends, with the lead there.
++        expect(seen.indexOf(1)).toBe(8);
++        expect(landed).toBeGreaterThanOrEqual(7);
++        expect(seen.at(-1)).toBe(1);
++        wrapper.unmount();
++    });
++
++    it("waits again when the hold comes back while open, with the lead where it stands", async () => {
++        const { wrapper, open, hold, sm } = held();
++        hold.value = false;
++        open.value = true;
++        await nextTick();
++        for (let i = 0; i < 90; i++) await frame();
++        expect(sm.position.value).toBeLessThan(0.01);
++
++        hold.value = true;
++        await nextTick();
++        expect(sm.position.value).toBe(1);
++        for (let i = 0; i < 5; i++) {
++            await frame();
++            expect(sm.position.value).toBe(1);
++            expect(sm.lead.value).toBeLessThan(0.01);
++        }
++
++        hold.value = false;
++        await nextTick();
++        await frame();
++        const first = sm.position.value;
++        expect(first).toBeLessThan(1);
++        expect(first).toBeGreaterThan(0.8);
++        expect(sm.lead.value).toBeLessThan(0.01);
 +        wrapper.unmount();
 +    });
 +});

@@ -1,0 +1,56 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c8-r7t
+
+ ❯ tests/components/dialog/dialog-spring.test.ts (10 tests | 3 failed) 397ms
+     × brings the scrim in from the open while the plate waits, and keeps it as the plate grows 19ms
+     × fades the scrim out on the exit clock when the dialog closes before its body, and never shows the plate 22ms
+     × holds again at its opener when its body goes, and grows from there when it comes back 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > brings the scrim in from the open while the plate waits, and keeps it as the plate grows
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/dialog/dialog-spring.test.ts:385:25
+    383|             seen.push(scrimAt());
+    384|         }
+    385|         expect(seen[0]).toBeGreaterThan(0);
+       |                         ^
+    386|         expect(seen[0]).toBeLessThan(0.2);
+    387|         for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGrea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > fades the scrim out on the exit clock when the dialog closes before its body, and never shows the plate
+AssertionError: expected 0 to be greater than 0.4
+ ❯ tests/components/dialog/dialog-spring.test.ts:406:24
+    404|         for (let i = 0; i < 4; i++) await frame();
+    405|         const before = scrimAt();
+    406|         expect(before).toBeGreaterThan(0.4);
+       |                        ^
+    407|         expect(before).toBeLessThan(0.6);
+    408|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > holds again at its opener when its body goes, and grows from there when it comes back
+AssertionError: expected '1' to be '0' // Object.is equality
+
+Expected: "0"
+Received: "1"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:432:44
+    430|         for (let i = 0; i < 5; i++) {
+    431|             await frame();
+    432|             expect(plate()!.style.opacity).toBe("0");
+       |                                            ^
+    433|             expect(plate()!.style.transform).toBe("none");
+    434|             expect(scrimAt()).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+   Start at  21:33:13
+   Duration  1.85s (transform 650ms, setup 68ms, import 990ms, tests 397ms, environment 222ms)
+

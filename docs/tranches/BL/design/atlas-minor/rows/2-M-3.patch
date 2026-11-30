@@ -1,0 +1,260 @@
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index 03f68de..9da4a14 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -7,12 +7,14 @@ import {
+     onMounted,
+     onUpdated,
+     ref,
++    useId,
+     useSlots,
+     watch,
+ } from "vue";
+ import { useResizeObserver } from "../../composables/dom";
+ import {
+     TableBody,
++    TableCaption,
+     TableCell,
+     TableHead,
+     TableHeader,
+@@ -47,6 +49,8 @@ const emit = defineEmits<{
+ 
+ const slots = useSlots();
+ const hasRowActions = computed(() => !!slots["row-actions"]);
++const hasCaption = computed(() => !!slots.caption);
++const captionId = `${useId()}-caption`;
+ const tableRole = computed(
+     () =>
+         props.role ??
+@@ -159,8 +163,12 @@ function getCellValue(row: T, col: DataTableColumn<T>): string {
+     return raw == null ? "—" : String(raw);
+ }
+ 
++const cellWidth = (col: DataTableColumn<T>) =>
++    col.width ? { inlineSize: col.width } : undefined;
++
+ /** A card cell's role, the one its column takes in the table. */
+-function cardCellRole(): string {
++function cardCellRole(col?: DataTableColumn<T>): string {
++    if (col?.rowHeader) return "rowheader";
+     return tableRole.value === "grid" ? "gridcell" : "cell";
+ }
+ 
+@@ -300,6 +308,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+             class="data-table-cards data-table-viewport"
+             :role="cardRows ? (tableRole ?? 'table') : undefined"
+             :aria-label="cardRows ? ariaLabel : undefined"
++            :aria-labelledby="cardRows && !ariaLabel && hasCaption ? captionId : undefined"
+             :aria-colcount="cardRows ? logicalColumnCount : undefined"
+             :aria-rowcount="cardRows ? logicalRowCount : undefined"
+         >
+@@ -328,6 +337,14 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                  field's visible label is hidden from that tree, where its column header
+                  already names it. -->
+             <template v-else-if="rows.length > 0">
++                <div
++                    v-if="hasCaption"
++                    :id="captionId"
++                    role="caption"
++                    class="data-table-caption text-small text-muted-foreground"
++                >
++                    <slot name="caption" />
++                </div>
+                 <div role="rowgroup" class="sr-only">
+                     <div role="row" :aria-rowindex="tableRole === 'grid' ? 1 : undefined">
+                         <div
+@@ -350,7 +367,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                         role="row"
+                         class="data-table-card glass-quiet"
+                     >
+-                        <div :role="cardCellRole()" class="data-table-card-title">
++                        <div :role="cardCellRole(headerColumn)" class="data-table-card-title">
+                             <component
+                                 v-if="headerColumn?.component"
+                                 :is="headerColumn.component"
+@@ -366,7 +383,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                             <div
+                                 v-for="col in bodyColumns"
+                                 :key="col.key"
+-                                :role="cardCellRole()"
++                                :role="cardCellRole(col)"
+                                 class="data-table-card-field"
+                             >
+                                 <span class="data-table-card-label" aria-hidden="true">{{
+@@ -423,6 +440,9 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                 :aria-colcount="logicalColumnCount"
+                 :aria-rowcount="logicalRowCount"
+             >
++                <TableCaption v-if="hasCaption" class="data-table-caption mt-0">
++                    <slot name="caption" />
++                </TableCaption>
+                 <TableHeader>
+                     <TableRow
+                         class="data-table-header-row"
+@@ -432,6 +452,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                             v-for="col in columns"
+                             :key="col.key"
+                             :class="col.headerClass"
++                            :style="cellWidth(col)"
+                             :data-align="col.align ?? 'left'"
+                             :aria-sort="ariaSort(col)"
+                         >
+@@ -487,10 +508,17 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                             :ref="(el) => setRowEl(entry, index, el)"
+                             v-bind="rowBindings(entry, index)"
+                         >
+-                            <TableCell
++                            <component
++                                :is="col.rowHeader ? 'th' : TableCell"
+                                 v-for="col in columns"
+                                 :key="col.key"
+-                                :class="col.class"
++                                :scope="col.rowHeader ? 'row' : undefined"
++                                :class="
++                                    col.rowHeader
++                                        ? cn('table-cell align-middle data-table-row-header', col.class)
++                                        : col.class
++                                "
++                                :style="cellWidth(col)"
+                                 :data-align="col.align ?? 'left'"
+                             >
+                                 <component
+@@ -502,7 +530,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                                 <template v-else>{{
+                                     getCellValue(entry.row, col)
+                                 }}</template>
+-                            </TableCell>
++                            </component>
+                             <TableCell
+                                 v-if="hasRowActions"
+                                 class="data-table-actions-cell"
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 2ec0ef6..c601a52 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -18,6 +18,18 @@
+         min-block-size: 0;
+     }
+ 
++    /* A row header reads as the cell it is; only its semantics change. */
++    .data-table-row-header {
++        font-weight: inherit;
++        text-align: start;
++    }
++
++    /* The caption names the table above its header, and scrolls with it. */
++    .data-table-caption {
++        padding: 0.75rem var(--table-head-px, 1rem) 0.25rem;
++        text-align: start;
++    }
++
+     .data-table-cards {
+         display: flex;
+         flex-direction: column;
+diff --git a/src/components/data-table/types.ts b/src/components/data-table/types.ts
+index 2ccf968..289c838 100644
+--- a/src/components/data-table/types.ts
++++ b/src/components/data-table/types.ts
+@@ -17,6 +17,16 @@ export interface DataTableColumn<T = any> {
+     class?: string;
+     /** Additional CSS classes for the header cell */
+     headerClass?: string;
++    /**
++     * The column's inline size, as any CSS length (`"16rem"`, `"max(9rem, 12ch)"`). Its
++     * header and body cells take it, and `fit` counts the column at it.
++     */
++    width?: string;
++    /**
++     * Its cells head their rows: `<th scope="row">` in the table, `role="rowheader"` in
++     * the card projection.
++     */
++    rowHeader?: boolean;
+ }
+ 
+ export interface DataTableSort {
+diff --git a/tests/components/ui/data-table/DataTable.test.ts b/tests/components/ui/data-table/DataTable.test.ts
+index ca90cad..24d4226 100644
+--- a/tests/components/ui/data-table/DataTable.test.ts
++++ b/tests/components/ui/data-table/DataTable.test.ts
+@@ -312,7 +312,7 @@ describe("DataTable interaction semantics", () => {
+             attachTo: document.body,
+             props: {
+                 columns: [
+-                    { key: "name", label: "Name" },
++                    { key: "name", label: "Name", rowHeader: true },
+                     { key: "slug", label: "Slug" },
+                 ],
+                 rows: [
+@@ -320,21 +320,23 @@ describe("DataTable interaction semantics", () => {
+                     { _id: "2", name: "Grace", slug: "grace" },
+                 ],
+                 responsive: true,
+-                ariaLabel: "Pioneers",
+             },
++            slots: { caption: "Pioneers" },
+         });
+ 
+         await vi.waitFor(() => expect(wrapper.find(".data-table-cards").exists()).toBe(true));
+         const table = wrapper.get('.data-table-cards[role="table"]');
+-        expect(table.attributes("aria-label")).toBe("Pioneers");
++        const caption = table.get('[role="caption"]');
++        expect(caption.text()).toBe("Pioneers");
++        expect(table.attributes("aria-labelledby")).toBe(caption.attributes("id"));
+         expect(table.attributes("aria-colcount")).toBe("2");
+         expect(
+             table.findAll('[role="columnheader"]').map((head) => head.text()),
+         ).toEqual(["Name", "Slug"]);
+         const rows = table.findAll('.data-table-card[role="row"]');
+         expect(rows).toHaveLength(2);
+-        expect(rows[0].get('.data-table-card-title[role="cell"]').text()).toBe("Ada");
+-        const cell = rows[0].get('.data-table-card-field[role="cell"]');
++        expect(rows[0].get('[role="rowheader"]').text()).toBe("Ada");
++        const cell = rows[0].get('[role="cell"]');
+         expect(cell.text()).toContain("ada");
+         expect(cell.get(".data-table-card-label").attributes("aria-hidden")).toBe("true");
+         wrapper.unmount();
+@@ -453,7 +455,43 @@ describe("DataTable interaction semantics", () => {
+     });
+ });
+ 
+-describe("DataTable viewport", () => {
++describe("DataTable viewport, caption, row headers and widths", () => {
++    it("names the table with its caption slot, above the header", () => {
++        const wrapper = mount(DataTable as Component, {
++            attachTo: document.body,
++            props: { columns, rows: [{ _id: "1", name: "Ada" }] },
++            slots: { caption: "Pioneers" },
++        });
++        const table = wrapper.get("table");
++        expect(table.element.firstElementChild?.tagName).toBe("CAPTION");
++        expect(table.get("caption").text()).toBe("Pioneers");
++        wrapper.unmount();
++    });
++
++    it("renders a row-header column as th scope=row", () => {
++        const wrapper = mountTable([{ _id: "1", name: "Ada", slug: "ada" }], {
++            columns: [
++                { key: "name", label: "Name", rowHeader: true },
++                { key: "slug", label: "Slug" },
++            ],
++        });
++        const cells = wrapper.get("tbody tr").element.children;
++        expect(cells[0].tagName).toBe("TH");
++        expect(cells[0].getAttribute("scope")).toBe("row");
++        expect(cells[0].textContent).toBe("Ada");
++        expect(cells[1].tagName).toBe("TD");
++        wrapper.unmount();
++    });
++
++    it("gives a column's cells its width", () => {
++        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
++            columns: [{ key: "name", label: "Name", width: "16rem" }],
++        });
++        expect((wrapper.get("thead th").element as HTMLElement).style.inlineSize).toBe("16rem");
++        expect((wrapper.get("tbody td").element as HTMLElement).style.inlineSize).toBe("16rem");
++        wrapper.unmount();
++    });
++
+     it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
+         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+         for (const props of [{ status: "loading" }, {}, { status: "error" }]) {

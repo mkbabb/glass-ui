@@ -1,0 +1,51 @@
+types cure rc=0
+suites cure-all rc=1  Test Files 12 failed | 271 passed | 4 skipped (287); Tests 39 failed | 2507 passed | 5 expected fail | 14 skipped (2565);
+suites base-all rc=1  Test Files 12 failed | 269 passed | 4 skipped (285); Tests 39 failed | 2473 passed | 5 expected fail | 14 skipped (2531);
+suites cure-tests-on-c7-r6 rc=1  Test Files 2 failed | 4 passed (6); Tests 3 failed | 78 passed (81);
+     × waits at the dismissed end while held, and enters from there once the hold lets go 8ms
+     × lets a held open go when it closes before the hold does, never leaving the dismissed end 7ms
+     × holds a plate laid out late at its opener, and grows it from there once it has a box 36ms
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > waits at the dismissed end while held, and enters from there once the hold lets go
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > lets a held open go when it closes before the hold does, never leaving the dismissed end
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > holds a plate laid out late at its opener, and grows it from there once it has a box
+suites cure-tests-on-c7-base rc=1  Test Files 5 failed | 1 passed (6); Tests 27 failed | 54 passed (81);
+     × rides the row its preset getter names at the open, from where the surface stands 6ms
+     × waits at the dismissed end while held, and enters from there once the hold lets go 8ms
+     × lets a held open go when it closes before the hold does, never leaving the dismissed end 9ms
+     × presents in place and deploys from an origin, with no consumer choice 59ms
+     × starts the plate on its origin's rect, centre and size, invisible 11ms
+     × measures a plate first laid out at under a pixel once it has a size 10ms
+     × holds a plate laid out late at its opener, and grows it from there once it has a box 12ms
+     × projects the same controlled selection contract onto responsive cards, as a grid 1009ms
+     × keeps the table's role, header row, rows and cells in the card projection 64ms
+     × keeps caller-windowed row indices and counts in responsive cards 1005ms
+     × names the table with its caption slot, above the header 5ms
+     × renders a row-header column as th scope=row 4ms
+     × gives a column's cells its width 2ms
+     × hands its viewport to the host, and the cards' when it projects them 5ms
+     × tells the host when its viewport leaves 3ms
+     × keeps the sentinel inside the cards' viewport in the loading, empty and error states 58ms
+     × gives the cards a viewport in every state, so a host can read it before any row exists 56ms
+     × takes its projection from the root's width as it mounts, before any report 3ms
+     × puts the sentinel inside the viewport, after the rows 4ms
+     × marks each scrolled axis, so the sticky parts take a ground only then 3ms
+     × shows the leading columns that fit the viewport and reports the rest 4ms
+     × closes a folding column on a spring, and opens a returning one the same way 5ms
+     × eases columns to a new declared width, and folds a column from the width it had 5ms
+     × holds a re-declared column at the width it had until the ruler reports 5ms
+       × keeps the wall clock on a page painting at 30 or 45 Hz 5ms
+       × covers at most one 30 Hz frame across a long frame 1ms
+     × covers at most one 30 Hz frame across a long frame, and keeps the clock at 30 Hz 12ms
+ FAIL  tests/composables/useSpring.test.ts > useSpring > the frame clock > keeps the wall clock on a page painting at 30 or 45 Hz
+ FAIL  tests/composables/useSpring.test.ts > useSpring > the frame clock > covers at most one 30 Hz frame across a long frame
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — the row is read at each open > rides the row its preset getter names at the open, from where the surface stands
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > waits at the dismissed end while held, and enters from there once the hold lets go
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open > lets a held open go when it closes before the hold does, never leaving the dismissed end
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > presents in place and deploys from an origin, with no consumer choice
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > starts the plate on its origin's rect, centre and size, invisible
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > measures a plate first laid out at under a pixel once it has a size
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > holds a plate laid out late at its opener, and grows it from there once it has a box
+ FAIL  tests/components/sheet/sheet-detent-clock.test.ts > the detent engine's frame clock > covers at most one 30 Hz frame across a long frame, and keeps the clock at 30 Hz
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable interaction semantics > projects the same controlled selection contract onto responsive cards, as a grid
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable interaction semantics > keeps the table's role, header row, rows and cells in the card projection
+ FAIL  tests/components/ui/data-table/DataTable.test.ts > DataTable interaction semantics > keeps caller-windowed row indices and counts in responsive cards
