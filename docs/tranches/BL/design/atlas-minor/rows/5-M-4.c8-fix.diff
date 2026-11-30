@@ -1,0 +1,22 @@
+diff -ru --exclude=node_modules --exclude=dist --exclude=dist-demo --exclude=.git c8-cure/src/composables/motion/spring/useSpringMount.ts c8-fix/src/composables/motion/spring/useSpringMount.ts
+--- c8-cure/src/composables/motion/spring/useSpringMount.ts	2026-11-29 20:51:43
++++ c8-fix/src/composables/motion/spring/useSpringMount.ts	2026-11-29 21:47:49
+@@ -318,7 +318,6 @@
+             wait();
+             return;
+         }
+-        stopLead();
+         enter();
+     });
+     // The surface takes the lead back once its position has passed it.
+@@ -329,7 +328,9 @@
+             !held() &&
+             position.value <= leadPosition.value,
+         (passed) => {
+-            if (passed) leadPosition.value = null;
++            if (!passed) return;
++            stopLead();
++            leadPosition.value = null;
+         },
+     );
+ 
