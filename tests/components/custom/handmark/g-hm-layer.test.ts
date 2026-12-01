@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import HandMark from "@glass/components/handmark/HandMark.vue";
 import {
     BAND_HEIGHT,
@@ -345,7 +345,7 @@ describe("G-HM-LAYER 2 · CONTAINMENT, geometric — extent is geometry, never i
 describe("G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are π-BAND", () => {
     it("the band is one law on two papers — light-dark() over one hue, the focal ink's unless given", () => {
         expect(styleBlock()).toMatch(
-            /--hm-band:\s*light-dark\(\s*oklch\(from var\(--primary\) 0\.86\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*,\s*oklch\(from var\(--primary\) 0\.44\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*\)/s,
+            /--hm-band:\s*light-dark\(\s*oklch\(from var\(--hm-ink,\s*var\(--primary\)\) 0\.86\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*,\s*oklch\(from var\(--hm-ink,\s*var\(--primary\)\) 0\.44\s+0\.16\s+var\(--hm-h,\s*h\)\)\s*\)/s,
         );
         // No fixed hue: the host declares none, so an absent `color` falls to the focal ink.
         expect(styleBlock()).not.toMatch(/--hm-h:\s*\d/);
@@ -375,14 +375,11 @@ describe("G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are
     });
 });
 
-describe("G-HM-LAYER 4 · TRACKING — the mark hears the scroller that moves its word", () => {
-    it("an ordinary element's scroll reaches the ink-lag listener and the mark settles", async () => {
-        // Scroll events DO NOT BUBBLE. A listener on `window` therefore hears the
-        // document's own scroller and nothing else, so a mark inside any scrolling
-        // pane — a demo shell, an app frame, a dialog — has an ink-lag mechanism that
-        // is inert rather than absent, and an amplitude arm reads 0.00px and calls it
-        // a pass. The event below is dispatched exactly as an engine dispatches one:
-        // on the scroller, `bubbles: false`.
+describe("G-HM-LAYER 4 · STILL — the mark holds still with its word", () => {
+    // A mark that trails its word on a scroll is a parallax, and one that redraws on a
+    // hover, a press or a focus moves when the reader has not asked it to. Once drawn,
+    // the mark is carried by the text it marks and nothing else moves it.
+    it("a scroll, on the document or on a pane, moves nothing and reads no layout", async () => {
         installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
         const scroller = document.createElement("div");
         document.body.appendChild(scroller);
@@ -392,62 +389,79 @@ describe("G-HM-LAYER 4 · TRACKING — the mark hears the scroller that moves it
             attachTo: scroller,
         });
         await nextTick();
-        expect(w.find(".hm-mark").exists(), "no mark to track").toBe(true);
-        expect(w.find(".hm-mark").classes()).not.toContain("hm-mark--settling");
-
-        scroller.dispatchEvent(new Event("scroll"));
-        await new Promise((resolve) => setTimeout(resolve, 160));
-        await nextTick();
-
-        expect(
-            w.find(".hm-mark").classes(),
-            "the scroller's event never reached the mark: a non-bubbling scroll is heard on the document in the CAPTURE phase, not on window",
-        ).toContain("hm-mark--settling");
-
-        w.unmount();
-        scroller.remove();
-    });
-
-    // U/B7d M1 · O-7. Every mark read its own rect on every scroll event, on screen or
-    // not: on sci's /demand phone scroll walk the marks' reads were 28 ms of forced
-    // layout. A mark off screen has no lag to show, so it does not listen.
-    it("a mark outside the viewport reads no layout on scroll, and reads again in view", async () => {
-        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
-        let report: ((isIntersecting: boolean) => void) | null = null;
-        class ManualIntersectionObserver {
-            constructor(private readonly callback: IntersectionObserverCallback) {}
-            observe(target: Element) {
-                report = (isIntersecting) =>
-                    this.callback(
-                        [{ target, isIntersecting, intersectionRatio: isIntersecting ? 1 : 0 } as IntersectionObserverEntry],
-                        this as unknown as IntersectionObserver,
-                    );
-            }
-            unobserve() {}
-            disconnect() {}
-        }
-        vi.stubGlobal("IntersectionObserver", ManualIntersectionObserver);
-        const w = mount(HandMark, {
-            props: { shape: "underline", seed: 5 } as Record<string, unknown>,
-            slots: { default: "Hpqjy" },
-            attachTo: document.body,
-        });
-        await nextTick();
+        const frame = w.find(".hm-mark");
+        expect(frame.exists(), "no mark to read").toBe(true);
         const el = w.element as HTMLElement;
         let reads = 0;
         const own = el.getBoundingClientRect.bind(el);
         el.getBoundingClientRect = () => (reads++, own());
 
-        report!(false);
+        scroller.dispatchEvent(new Event("scroll"));
         document.dispatchEvent(new Event("scroll"));
-        expect(reads, "an off-screen mark measured itself on scroll").toBe(0);
+        await new Promise((resolve) => setTimeout(resolve, 160));
+        await nextTick();
 
-        report!(true);
-        reads = 0;
-        document.dispatchEvent(new Event("scroll"));
-        expect(reads, "a mark in view keeps its ink-lag").toBeGreaterThan(0);
+        expect(reads, "the mark measured itself on a scroll").toBe(0);
+        expect(frame.attributes("style") ?? "", "the frame trails its word").not.toMatch(/translate/);
+        expect(frame.classes()).not.toContain("hm-mark--settling");
+        expect(styleBlock()).not.toMatch(/(?:^|[;{\s])translate\s*:/);
 
         w.unmount();
-        vi.unstubAllGlobals();
+        scroller.remove();
+    });
+
+    it("a hover, a press and a focus leave the drawn mark as it is", async () => {
+        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
+        const calls: string[] = [];
+        const proto = Element.prototype;
+        const had = Object.getOwnPropertyDescriptor(proto, "animate");
+        Object.defineProperty(proto, "animate", {
+            configurable: true,
+            writable: true,
+            value: function (this: Element) {
+                calls.push(this.getAttribute("class") ?? "");
+                return { finished: Promise.resolve(), cancel() {} } as unknown as Animation;
+            },
+        });
+        try {
+            const w = mount(HandMark, {
+                props: { shape: "underline", seed: 5 } as Record<string, unknown>,
+                slots: { default: "Hpqjy" },
+                attachTo: document.body,
+            });
+            await nextTick();
+            const before = w.find("path.hm-ink").attributes("d");
+            for (const type of ["pointerenter", "pointerdown", "focusin"]) {
+                w.element.dispatchEvent(new Event(type, { bubbles: true }));
+            }
+            await new Promise((resolve) => setTimeout(resolve, 60));
+            await nextTick();
+            expect(calls, "an interaction started an animation on the mark").toEqual([]);
+            expect(w.find("path.hm-ink").attributes("d"), "the nib changed on an interaction").toBe(before);
+            w.unmount();
+        } finally {
+            if (had) Object.defineProperty(proto, "animate", had);
+            else delete (proto as unknown as { animate?: unknown }).animate;
+        }
+    });
+
+    it("with no colour the ink is a host's --hm-ink, else --primary; a colour wins", async () => {
+        installMeasure([{ x: 40, y: 60, w: 240, h: 40 }]);
+        const plain = mount(HandMark, {
+            props: { shape: "underline", seed: 5 } as Record<string, unknown>,
+            slots: { default: "Hpqjy" },
+            attachTo: document.body,
+        });
+        await nextTick();
+        expect(plain.find("path.hm-ink").attributes("fill")).toBe("var(--hm-ink, var(--primary))");
+        plain.unmount();
+        const given = mount(HandMark, {
+            props: { shape: "underline", seed: 5, color: "rebeccapurple" } as Record<string, unknown>,
+            slots: { default: "Hpqjy" },
+            attachTo: document.body,
+        });
+        await nextTick();
+        expect(given.find("path.hm-ink").attributes("fill")).toBe("rebeccapurple");
+        given.unmount();
     });
 });
