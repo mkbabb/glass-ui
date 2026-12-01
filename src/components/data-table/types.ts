@@ -84,7 +84,8 @@ export interface DataTableProps<T = any> {
      * When true, the table collapses to a stacked card-per-row
      * projection once its container measures below `cardBreakpoint` —
      * the responsive story for a dense multi-column table at narrow
-     * widths. At/above the breakpoint the tabular layout renders.
+     * widths. At/above the breakpoint the tabular layout renders. The
+     * cards keep the table's role, rows and cells.
      */
     responsive?: boolean;
     /** Container-width (CSS px) below which `responsive` swaps to cards. Defaults to 640. */

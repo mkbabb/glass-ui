@@ -1,6 +1,41 @@
 @layer components {
+    /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
+       short) and hands it to one viewport, the element that scrolls the rows: the table
+       container in the table, the card list in the cards. A host that gives no block
+       size gets a table as tall as its rows, as before. Its least inline size is 0, so a
+       grid or flex track never widens to the table: the viewport scrolls it instead, and
+       the root's width at mount is its host's, which picks the projection. */
+    .data-table {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 100%;
+        min-block-size: 0;
+        min-inline-size: 0;
+    }
+
+    .data-table-viewport {
+        flex: 1 1 auto;
+        min-block-size: 0;
+    }
+
     .data-table-cards {
         display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* The card list scrolls inside the root as the table does. Its inset keeps a selected
+       card's ring inside the scroller's clip. */
+    .data-table-cards.data-table-viewport {
+        overflow-y: auto;
+        padding: 0.25rem;
+    }
+
+    /* The list is the viewport's content, so it never shrinks to the viewport: a host that
+       virtualizes the cards sizes it to every row's total, and that is the scroll range. */
+    .data-table-card-list {
+        display: flex;
+        flex: none;
         flex-direction: column;
         gap: 0.5rem;
     }
@@ -34,11 +69,21 @@
         height: 1rem;
     }
 
-    .data-table-card-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.5rem;
+    /* A card is one row: its title and its actions share the first line, and its fields
+       follow. The cells sit in column order in the document, so the grid places them. */
+    .data-table-card[role="row"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.5rem;
+        align-items: start;
+    }
+
+    .data-table-card > .data-table-card-title {
+        grid-area: 1 / 1;
+    }
+
+    .data-table-card > .data-table-actions {
+        grid-area: 1 / 2;
     }
 
     .data-table-card-title,
@@ -52,10 +97,19 @@
     }
 
     .data-table-card-fields {
+        grid-column: 1 / -1;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
         gap: 0.25rem 0.75rem;
         margin-block-start: 0.5rem;
+    }
+
+    /* Each field is one cell spanning the two tracks, so its label and value still align
+       with every other field's. */
+    .data-table-card-field {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
     }
 
     .data-table-card-label,

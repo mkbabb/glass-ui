@@ -1,5 +1,5 @@
 import { mount, type VueWrapper } from "@vue/test-utils";
-import { defineComponent, h, markRaw, type Component, type PropType } from "vue";
+import { defineComponent, h, markRaw, nextTick, type Component, type PropType } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import DataTable from "@glass/components/data-table/DataTable.vue";
 import type { DataTableColumn } from "@glass/components/data-table/types";
@@ -284,7 +284,7 @@ describe("DataTable interaction semantics", () => {
         }
     });
 
-    it("projects the same controlled selection contract onto responsive cards", async () => {
+    it("projects the same controlled selection contract onto responsive cards, as a grid", async () => {
         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
         const wrapper = mountTable(
             [
@@ -294,16 +294,53 @@ describe("DataTable interaction semantics", () => {
             { responsive: true, selectable: true, selectedRowId: "2" },
         );
 
-        await vi.waitFor(() => expect(wrapper.find('[role="listbox"]').exists()).toBe(true));
-        const cards = wrapper.findAll('[role="option"]');
+        await vi.waitFor(() =>
+            expect(wrapper.find('.data-table-cards[role="grid"]').exists()).toBe(true),
+        );
+        const cards = wrapper.findAll('.data-table-card[role="row"]');
         expect(cards).toHaveLength(2);
         expect(cards[1].attributes("aria-selected")).toBe("true");
+        expect(cards[0].find('[role="gridcell"]').exists()).toBe(true);
 
         await cards[0].trigger("keydown", { key: " " });
         expect(wrapper.emitted("update:selectedRowId")?.at(-1)?.[0]).toBe("1");
     });
 
-    it("keeps native-table row indices out of responsive cards", async () => {
+    it("keeps the table's role, header row, rows and cells in the card projection", async () => {
+        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+        const wrapper = mount(DataTable as Component, {
+            attachTo: document.body,
+            props: {
+                columns: [
+                    { key: "name", label: "Name" },
+                    { key: "slug", label: "Slug" },
+                ],
+                rows: [
+                    { _id: "1", name: "Ada", slug: "ada" },
+                    { _id: "2", name: "Grace", slug: "grace" },
+                ],
+                responsive: true,
+                ariaLabel: "Pioneers",
+            },
+        });
+
+        await vi.waitFor(() => expect(wrapper.find(".data-table-cards").exists()).toBe(true));
+        const table = wrapper.get('.data-table-cards[role="table"]');
+        expect(table.attributes("aria-label")).toBe("Pioneers");
+        expect(table.attributes("aria-colcount")).toBe("2");
+        expect(
+            table.findAll('[role="columnheader"]').map((head) => head.text()),
+        ).toEqual(["Name", "Slug"]);
+        const rows = table.findAll('.data-table-card[role="row"]');
+        expect(rows).toHaveLength(2);
+        expect(rows[0].get('.data-table-card-title[role="cell"]').text()).toBe("Ada");
+        const cell = rows[0].get('.data-table-card-field[role="cell"]');
+        expect(cell.text()).toContain("ada");
+        expect(cell.get(".data-table-card-label").attributes("aria-hidden")).toBe("true");
+        wrapper.unmount();
+    });
+
+    it("keeps caller-windowed row indices and counts in responsive cards", async () => {
         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
         const wrapper = mountTable(
             [
@@ -322,13 +359,15 @@ describe("DataTable interaction semantics", () => {
             },
         );
 
-        await vi.waitFor(() => expect(wrapper.find('[role="listbox"]').exists()).toBe(true));
+        await vi.waitFor(() =>
+            expect(wrapper.find('.data-table-cards[role="grid"]').exists()).toBe(true),
+        );
         const cards = wrapper.findAll("[data-absolute-index]");
         expect(wrapper.find("table").exists()).toBe(false);
-        expect(wrapper.find('[aria-rowcount="101"]').exists()).toBe(false);
+        expect(wrapper.get('.data-table-cards[role="grid"]').attributes("aria-rowcount")).toBe("101");
         expect(cards.map((card) => card.attributes("aria-rowindex"))).toEqual([
-            undefined,
-            undefined,
+            "42",
+            "43",
         ]);
         expect(cards.map((card) => card.attributes("data-absolute-index"))).toEqual([
             "42",
@@ -412,6 +451,79 @@ describe("DataTable interaction semantics", () => {
         expect(wrapper.attributes("data-state")).toBe("error");
         expect(wrapper.find('[role="alert"]').text()).toContain("Unable to load data");
     });
+});
+
+describe("DataTable viewport", () => {
+    it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
+        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+        for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
+            const wrapper = mount(DataTable as Component, {
+                attachTo: document.body,
+                props: { columns, rows: [], responsive: true, ...props },
+                slots: { sentinel: '<div data-sentinel></div>' },
+            });
+            await vi.waitFor(() => expect(wrapper.find(".data-table-card, .data-table-state").exists()).toBe(true));
+            const sentinel = wrapper.get("[data-sentinel]").element;
+            expect(sentinel.parentElement?.matches(".data-table-cards.data-table-viewport")).toBe(true);
+            wrapper.unmount();
+        }
+    });
+
+    it("gives the cards a viewport in every state, so a host can read it before any row exists", async () => {
+        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+        const wrapper = mount(DataTable as Component, {
+            attachTo: document.body,
+            props: { columns, rows: [], responsive: true },
+        });
+        await vi.waitFor(() => expect(wrapper.find(".data-table-state").exists()).toBe(true));
+        const viewport = wrapper.get(".data-table-cards.data-table-viewport").element;
+        expect(viewport.contains(wrapper.get(".data-table-state").element)).toBe(true);
+        expect(viewport.getAttribute("role")).toBeNull();
+
+        // The rows arrive in the same viewport, which then carries the table's role.
+        await wrapper.setProps({ rows: [{ _id: "1", name: "Ada" }] });
+        expect(wrapper.get(".data-table-cards").element).toBe(viewport);
+        expect(viewport.getAttribute("role")).toBe("table");
+        expect(wrapper.findAll('.data-table-card[role="row"]')).toHaveLength(1);
+        wrapper.unmount();
+    });
+
+    it("takes its projection from the root's width as it mounts, before any report", async () => {
+        class SilentResizeObserver {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        }
+        vi.stubGlobal("ResizeObserver", SilentResizeObserver);
+        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
+            this: HTMLElement,
+        ) {
+            return this.classList.contains("data-table") ? 320 : 0;
+        });
+        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { responsive: true });
+        await nextTick();
+        expect(wrapper.find(".data-table-cards").exists()).toBe(true);
+        expect(wrapper.find("table").exists()).toBe(false);
+        wrapper.unmount();
+
+        // Without `responsive` the root is not read, and the table stands.
+        const table = mountTable([{ _id: "1", name: "Ada" }]);
+        await nextTick();
+        expect(table.find("table").exists()).toBe(true);
+        table.unmount();
+    });
+
+    it("puts the sentinel inside the viewport, after the rows", () => {
+        const wrapper = mount(DataTable as Component, {
+            attachTo: document.body,
+            props: { columns, rows: [{ _id: "1", name: "Ada" }] },
+            slots: { sentinel: '<div data-sentinel></div>' },
+        });
+        const sentinel = wrapper.get("[data-sentinel]").element;
+        expect(sentinel.parentElement?.matches('[data-slot="table-container"]')).toBe(true);
+        wrapper.unmount();
+    });
+
 });
 
 describe("DataTable row identity", () => {
