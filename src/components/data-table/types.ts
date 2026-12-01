@@ -17,6 +17,16 @@ export interface DataTableColumn<T = any> {
     class?: string;
     /** Additional CSS classes for the header cell */
     headerClass?: string;
+    /**
+     * The column's inline size, as any CSS length (`"16rem"`, `"max(9rem, 12ch)"`). Its
+     * header and body cells take it, and `fit` counts the column at it.
+     */
+    width?: string;
+    /**
+     * Its cells head their rows: `<th scope="row">` in the table, `role="rowheader"` in
+     * the card projection.
+     */
+    rowHeader?: boolean;
 }
 
 export interface DataTableSort {

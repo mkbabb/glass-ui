@@ -18,6 +18,18 @@
         min-block-size: 0;
     }
 
+    /* A row header reads as the cell it is; only its semantics change. */
+    .data-table-row-header {
+        font-weight: inherit;
+        text-align: start;
+    }
+
+    /* The caption names the table above its header, and scrolls with it. */
+    .data-table-caption {
+        padding: 0.75rem var(--table-head-px, 1rem) 0.25rem;
+        text-align: start;
+    }
+
     .data-table-cards {
         display: flex;
         flex-direction: column;

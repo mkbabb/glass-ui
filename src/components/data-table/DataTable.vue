@@ -7,12 +7,14 @@ import {
     onMounted,
     onUpdated,
     ref,
+    useId,
     useSlots,
     watch,
 } from "vue";
 import { useResizeObserver } from "../../composables/dom";
 import {
     TableBody,
+    TableCaption,
     TableCell,
     TableHead,
     TableHeader,
@@ -47,6 +49,8 @@ const emit = defineEmits<{
 
 const slots = useSlots();
 const hasRowActions = computed(() => !!slots["row-actions"]);
+const hasCaption = computed(() => !!slots.caption);
+const captionId = `${useId()}-caption`;
 const tableRole = computed(
     () =>
         props.role ??
@@ -159,8 +163,12 @@ function getCellValue(row: T, col: DataTableColumn<T>): string {
     return raw == null ? "—" : String(raw);
 }
 
+const cellWidth = (col: DataTableColumn<T>) =>
+    col.width ? { inlineSize: col.width } : undefined;
+
 /** A card cell's role, the one its column takes in the table. */
-function cardCellRole(): string {
+function cardCellRole(col?: DataTableColumn<T>): string {
+    if (col?.rowHeader) return "rowheader";
     return tableRole.value === "grid" ? "gridcell" : "cell";
 }
 
@@ -300,6 +308,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
             class="data-table-cards data-table-viewport"
             :role="cardRows ? (tableRole ?? 'table') : undefined"
             :aria-label="cardRows ? ariaLabel : undefined"
+            :aria-labelledby="cardRows && !ariaLabel && hasCaption ? captionId : undefined"
             :aria-colcount="cardRows ? logicalColumnCount : undefined"
             :aria-rowcount="cardRows ? logicalRowCount : undefined"
         >
@@ -328,6 +337,14 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                  field's visible label is hidden from that tree, where its column header
                  already names it. -->
             <template v-else-if="rows.length > 0">
+                <div
+                    v-if="hasCaption"
+                    :id="captionId"
+                    role="caption"
+                    class="data-table-caption text-small text-muted-foreground"
+                >
+                    <slot name="caption" />
+                </div>
                 <div role="rowgroup" class="sr-only">
                     <div role="row" :aria-rowindex="tableRole === 'grid' ? 1 : undefined">
                         <div
@@ -350,7 +367,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                         role="row"
                         class="data-table-card glass-quiet"
                     >
-                        <div :role="cardCellRole()" class="data-table-card-title">
+                        <div :role="cardCellRole(headerColumn)" class="data-table-card-title">
                             <component
                                 v-if="headerColumn?.component"
                                 :is="headerColumn.component"
@@ -366,7 +383,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                             <div
                                 v-for="col in bodyColumns"
                                 :key="col.key"
-                                :role="cardCellRole()"
+                                :role="cardCellRole(col)"
                                 class="data-table-card-field"
                             >
                                 <span class="data-table-card-label" aria-hidden="true">{{
@@ -423,6 +440,9 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                 :aria-colcount="logicalColumnCount"
                 :aria-rowcount="logicalRowCount"
             >
+                <TableCaption v-if="hasCaption" class="data-table-caption mt-0">
+                    <slot name="caption" />
+                </TableCaption>
                 <TableHeader>
                     <TableRow
                         class="data-table-header-row"
@@ -432,6 +452,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                             v-for="col in columns"
                             :key="col.key"
                             :class="col.headerClass"
+                            :style="cellWidth(col)"
                             :data-align="col.align ?? 'left'"
                             :aria-sort="ariaSort(col)"
                         >
@@ -487,10 +508,17 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                             :ref="(el) => setRowEl(entry, index, el)"
                             v-bind="rowBindings(entry, index)"
                         >
-                            <TableCell
+                            <component
+                                :is="col.rowHeader ? 'th' : TableCell"
                                 v-for="col in columns"
                                 :key="col.key"
-                                :class="col.class"
+                                :scope="col.rowHeader ? 'row' : undefined"
+                                :class="
+                                    col.rowHeader
+                                        ? cn('table-cell align-middle data-table-row-header', col.class)
+                                        : col.class
+                                "
+                                :style="cellWidth(col)"
                                 :data-align="col.align ?? 'left'"
                             >
                                 <component
@@ -502,7 +530,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                                 <template v-else>{{
                                     getCellValue(entry.row, col)
                                 }}</template>
-                            </TableCell>
+                            </component>
                             <TableCell
                                 v-if="hasRowActions"
                                 class="data-table-actions-cell"

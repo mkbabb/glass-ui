@@ -312,7 +312,7 @@ describe("DataTable interaction semantics", () => {
             attachTo: document.body,
             props: {
                 columns: [
-                    { key: "name", label: "Name" },
+                    { key: "name", label: "Name", rowHeader: true },
                     { key: "slug", label: "Slug" },
                 ],
                 rows: [
@@ -320,21 +320,23 @@ describe("DataTable interaction semantics", () => {
                     { _id: "2", name: "Grace", slug: "grace" },
                 ],
                 responsive: true,
-                ariaLabel: "Pioneers",
             },
+            slots: { caption: "Pioneers" },
         });
 
         await vi.waitFor(() => expect(wrapper.find(".data-table-cards").exists()).toBe(true));
         const table = wrapper.get('.data-table-cards[role="table"]');
-        expect(table.attributes("aria-label")).toBe("Pioneers");
+        const caption = table.get('[role="caption"]');
+        expect(caption.text()).toBe("Pioneers");
+        expect(table.attributes("aria-labelledby")).toBe(caption.attributes("id"));
         expect(table.attributes("aria-colcount")).toBe("2");
         expect(
             table.findAll('[role="columnheader"]').map((head) => head.text()),
         ).toEqual(["Name", "Slug"]);
         const rows = table.findAll('.data-table-card[role="row"]');
         expect(rows).toHaveLength(2);
-        expect(rows[0].get('.data-table-card-title[role="cell"]').text()).toBe("Ada");
-        const cell = rows[0].get('.data-table-card-field[role="cell"]');
+        expect(rows[0].get('[role="rowheader"]').text()).toBe("Ada");
+        const cell = rows[0].get('[role="cell"]');
         expect(cell.text()).toContain("ada");
         expect(cell.get(".data-table-card-label").attributes("aria-hidden")).toBe("true");
         wrapper.unmount();
@@ -453,7 +455,43 @@ describe("DataTable interaction semantics", () => {
     });
 });
 
-describe("DataTable viewport", () => {
+describe("DataTable viewport, caption, row headers and widths", () => {
+    it("names the table with its caption slot, above the header", () => {
+        const wrapper = mount(DataTable as Component, {
+            attachTo: document.body,
+            props: { columns, rows: [{ _id: "1", name: "Ada" }] },
+            slots: { caption: "Pioneers" },
+        });
+        const table = wrapper.get("table");
+        expect(table.element.firstElementChild?.tagName).toBe("CAPTION");
+        expect(table.get("caption").text()).toBe("Pioneers");
+        wrapper.unmount();
+    });
+
+    it("renders a row-header column as th scope=row", () => {
+        const wrapper = mountTable([{ _id: "1", name: "Ada", slug: "ada" }], {
+            columns: [
+                { key: "name", label: "Name", rowHeader: true },
+                { key: "slug", label: "Slug" },
+            ],
+        });
+        const cells = wrapper.get("tbody tr").element.children;
+        expect(cells[0].tagName).toBe("TH");
+        expect(cells[0].getAttribute("scope")).toBe("row");
+        expect(cells[0].textContent).toBe("Ada");
+        expect(cells[1].tagName).toBe("TD");
+        wrapper.unmount();
+    });
+
+    it("gives a column's cells its width", () => {
+        const wrapper = mountTable([{ _id: "1", name: "Ada" }], {
+            columns: [{ key: "name", label: "Name", width: "16rem" }],
+        });
+        expect((wrapper.get("thead th").element as HTMLElement).style.inlineSize).toBe("16rem");
+        expect((wrapper.get("tbody td").element as HTMLElement).style.inlineSize).toBe("16rem");
+        wrapper.unmount();
+    });
+
     it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
         for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
