@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "vue";
+import {
+    type HTMLAttributes,
+    computed,
+    type CSSProperties,
+    onScopeDispose,
+    ref,
+    watch,
+} from "vue";
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
@@ -7,8 +14,11 @@ import {
     injectDialogRootContext,
     useForwardPropsEmits,
 } from "reka-ui";
+import { SpringProgress } from "@mkbabb/keyframes.js";
 import { cn } from "../_shared/class-names";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+import { springPreset } from "../../composables/motion/spring/springPresets";
+import { motionTempo } from "../../composables/motion/core/motionTempo";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { Motion, Surface } from "../_shared/axes";
@@ -19,10 +29,12 @@ import {
     useExitPress,
     useLeaveFinished,
     useModalShortcutBarrier,
+    useOverlayOutside,
 } from "../_shared/overlay";
 import {
-    scrimDetentOpacity,
+    scrimDetentRamp,
     scrimOpacity,
+    sheetEdgeGap,
     sheetEntryShear,
     sheetSlideTransform,
     type SidePlacement,
@@ -126,6 +138,13 @@ const dialogRoot = injectDialogRootContext();
 // does: while reka is enforcing modality, the app's accelerators are barriered off
 // and only what this sheet registers after this line answers a keystroke.
 useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
+// A modal sheet holds the page through its scrim. On touch a `modal={false}` sheet
+// holds the page's scroll too, and the page beside it stays live to a tap
+// (`useOverlayOutside`).
+useOverlayOutside(
+    () => dialogRoot.open.value,
+    () => dialogRoot.modal.value,
+);
 
 // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
 // panel spring is seated only on the SLIDING arm: a detented sheet is driven end to end
@@ -158,6 +177,65 @@ const sheetDetents = useSheetDetents({
     requestClose: () => dialogRoot.onOpenChange(false),
 });
 
+// THE WAY IN AND THE WAY OUT. Below the floor named here a detented sheet's scrim fades
+// to 0 and a side plate slides past its edge (`data-past-edge`), so neither is cut in as
+// the sheet mounts nor cut out as it unmounts. On the way in the floor is the lowest
+// rung as the open starts, until the sheet first reaches it. On the way out it is the
+// lower of that rung and where the box stood when the close began, so the scrim fades on
+// from what it shows. Between the two it is 0: a sheet that has been up and is brought
+// down while it stays open (a drag, a release its host keeps open) keeps the law's dim
+// and its side plate's floor on screen, the reader's handle on it.
+//
+// A host can set a new ladder while the sheet comes in (a body that lays out late sets
+// the lowest rung to its own height). The floor never takes a new rung in one frame, or
+// the dim would step: a lower one it travels to on the spring the box itself travels a
+// rung on, and a higher one it leaves, since the law already holds above the floor.
+const lowestRung = computed(() => Math.min(1, ...ladder.value.filter((rung) => rung > 0)));
+const edgeFloor = ref(lowestRung.value);
+let edgeComing = true;
+let floorSpring: SpringProgress | null = null;
+function seatFloor(value: number) {
+    floorSpring?.dispose();
+    floorSpring = null;
+    edgeFloor.value = value;
+}
+watch(
+    () => dialogRoot.open.value,
+    (isOpen) => {
+        const t = Math.max(0, sheetDetents.t.value);
+        edgeComing = isOpen;
+        if (isOpen) {
+            if (t <= 1e-4) seatFloor(lowestRung.value);
+            else lowerFloor(lowestRung.value);
+        } else if (edgeFloor.value === 0) seatFloor(Math.min(lowestRung.value, t));
+    },
+    { flush: "sync" },
+);
+function lowerFloor(rung: number) {
+    if (!edgeComing || edgeFloor.value <= 0) return;
+    if (rung >= (floorSpring?.target ?? edgeFloor.value)) return;
+    if (!floorSpring) {
+        const row = springPreset("dock");
+        floorSpring = new SpringProgress({
+            response: row.response * motionTempo(),
+            dampingFraction: row.dampingFraction,
+            initial: edgeFloor.value,
+            respectReducedMotion: true,
+        });
+    }
+    floorSpring.target = rung;
+    floorSpring.play((value) => (edgeFloor.value = value));
+}
+watch(lowestRung, lowerFloor);
+watch(
+    [() => sheetDetents.t.value, edgeFloor, lowestRung],
+    ([t, floor, rung]) => {
+        if (dialogRoot.open.value && floor > 0 && t >= Math.max(floor, rung) - 1e-3)
+            seatFloor(0);
+    },
+);
+onScopeDispose(() => floorSpring?.dispose());
+
 // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
 // which the plate and its frost sampler both take, so the two leave as one. A detented
 // sheet's engine runs the fade; a sliding sheet's position is the fade's clock, and a
@@ -184,13 +262,15 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         };
     }
     // The slide rides the `translate` LONGHAND: an unclamped position drives a
-    // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle.
+    // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle. The offset is
+    // the box and its gap to the edge it leaves by (`edgeGap`), so a sheet a site sets in
+    // from its edge is wholly past it at 1.
     // `animation/transition: none` make the inline values the sole source. `transform`
     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
     const p = springMount.position.value;
     return {
-        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0),
+        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0, edgeGap.value),
         opacity,
         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
         animation: "none",
@@ -235,7 +315,8 @@ const closingInert = computed(() =>
 const scrimAlpha = computed(() => {
     if (!live.value) return null;
     return detented.value
-        ? scrimDetentOpacity(sheetDetents.t.value) * (sheetDetents.opacity.value ?? 1)
+        ? scrimDetentRamp(sheetDetents.t.value, edgeFloor.value) *
+              (sheetDetents.opacity.value ?? 1)
         : scrimOpacity(springMount.position.value);
 });
 const scrimForceMount = computed(() =>
@@ -345,6 +426,21 @@ const exitPress = useExitPress(
             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
 );
 
+// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
+// drawer, a card inset by its family space); sliding it by its own size would stop it
+// that gap short, still on screen. The gap is read as each slide starts, once the open
+// or the close has rendered, before the frame is painted.
+const edgeGap = ref(0);
+watch(
+    () => dialogRoot.open.value,
+    () => {
+        if (detented.value || !live.value) return;
+        const el = resolveContentEl();
+        if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+    },
+    { flush: "post", immediate: true },
+);
+
 // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
 // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
 // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
@@ -398,6 +494,7 @@ const contentStyle = computed<CSSProperties>(() => ({
             :data-side="props.side"
             :data-modal="dialogRoot.modal.value ? undefined : 'false'"
             :data-detents="detented ? '' : undefined"
+            :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
             :data-dragging="sheetDetents.dragging.value ? '' : undefined"
             :data-scroll="props.scroll ? '' : undefined"
             :data-motion="motionAxis.dataMotion.value"

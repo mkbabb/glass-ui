@@ -26,10 +26,11 @@ import {
 import SelectScrollButton from "./SelectScrollButton.vue";
 import { cn } from "../_shared/class-names";
 import {
+    outsideAttrs,
     useDockParticipation,
     useExitPress,
     useLeaveFinished,
-    useSheetWidth,
+    useOverlayOutside,
 } from "../_shared/overlay";
 import { injectSelectOpenInput } from "./openInput";
 
@@ -62,20 +63,23 @@ const selectRoot = injectSelectRootContext(null);
  * trigger has no width to grow into and covers what the reader was choosing for, so
  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
  * opening upward, at full width, on the firm plate; the anchored form keeps the
- * floating plate.
+ * floating plate. On touch, at any width, its outside takes the touch and the page
+ * behind it holds still (`useOverlayOutside`).
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
-const sheet = useSheetWidth(() => selectRoot?.open.value ?? false);
+const { sheet, layer: outsideLayer } = useOverlayOutside(
+    () => selectRoot?.open.value ?? false,
+);
 const viewportFoot = {
     getBoundingClientRect: () =>
         new DOMRect(0, window.innerHeight, document.documentElement.clientWidth, 0),
 };
 
-/* Body scroll stays free (U/B7 D-2). reka's lock writes `overflow: hidden` onto
- * `body`; under a root whose overflow is not `visible` that turns `body` into the
- * scroll container and drops every sticky ancestor, and the listbox with it, to
- * its in-flow position. The viewport inside the plate holds its own scroll and
- * contains overscroll, so the page behind it does not move. */
+/* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
+ * whose overflow is not `visible` that turns `body` into the scroll container and drops
+ * every sticky ancestor, and the listbox with it, to its in-flow position. On touch the
+ * root lock holds the page instead (`useOverlayOutside`); a list a mouse opened leaves
+ * the page free. */
 const rootAttrs = computed(() => ({
     ...attrs,
     position: "popper" as const,
@@ -156,6 +160,7 @@ const dock = useDockParticipation({
 
 <template>
     <RekaSelectPortal>
+        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
         <!--
       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
       listbox looks and how tall it may grow — the collision bound, the overlay

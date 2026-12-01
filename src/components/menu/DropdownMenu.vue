@@ -4,8 +4,10 @@ import type { Direction } from "../_shared/primitive";
 export interface DropdownMenuProps {
     /** Logical reading direction for roving focus and submenu keys. */
     dir?: Direction;
-    /** Whether opening the menu makes outside content inert (and locks page scroll).
-     *  Default `false`. */
+    /** Whether opening the menu makes outside content inert (and locks page scroll
+     *  through reka's lock). Default `false`: with a mouse the page stays operable and
+     *  scrolls; on touch the open menu holds the page still. Either way, on touch a tap
+     *  beside the menu closes it without pressing the page. */
     modal?: boolean;
     /** Controlled open state. */
     open?: boolean;
@@ -31,7 +33,8 @@ withDefaults(defineProps<DropdownMenuProps>(), {
        writes `overflow: hidden` onto `body`; under a root whose overflow is not
        `visible` that makes `body` the scroll container, every sticky ancestor drops
        to its in-flow position and the menu follows its trigger off screen. An action
-       menu needs neither the lock nor the inert page. Pass `modal` for a menu that
+       menu needs neither that lock nor the inert page; on touch it holds the page
+       through the root lock instead (`useOverlayOutside`). Pass `modal` for a menu that
        must make the page inert. */
     modal: false,
     open: undefined,

@@ -70,7 +70,9 @@ export function readExitClock(
 /** Runs the clock, calling `frame` with its eased progress on every animation frame and
  *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
  *  frame (a pick that navigates, a list that re-renders) slows the run rather than
- *  skipping a stretch of it; on steady frames it keeps the clock. Returns its stop. */
+ *  skipping a stretch of it; on steady frames it keeps the clock. `done` runs on the
+ *  frame after the last, once the last is painted: a surface that leaves shows its end,
+ *  wholly off the screen or wholly faded, before it is removed. Returns its stop. */
 export function runExitClock(
     clock: ExitClock,
     frame: (eased: number) => void,
@@ -94,8 +96,10 @@ export function runExitClock(
             id = requestAnimationFrame(step);
             return;
         }
-        id = 0;
-        done();
+        id = requestAnimationFrame(() => {
+            id = 0;
+            done();
+        });
     };
     id = requestAnimationFrame(step);
     return () => {

@@ -5,11 +5,12 @@ import type {
     PointerDownOutsideEvent,
 } from "../_shared/interaction";
 import {
+    outsideAttrs,
     overlayContentAttrs,
     useDockParticipation,
     useLeaveFinished,
     useModalShortcutBarrier,
-    useSheetWidth,
+    useOverlayOutside,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
 import { useMenuFamily } from "./context";
@@ -65,7 +66,7 @@ const placementProps = computed(() =>
 );
 /* The root overhead publishes `open` and `modal`; the family reads its own reka root
    context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
-   leaves the page operable and keeps its accelerators. */
+   leaves the page's keyboard live and keeps its accelerators. */
 const menuRoot = family.injectRoot();
 useModalShortcutBarrier(
     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
@@ -82,8 +83,13 @@ const dock = useDockParticipation({
    page it sits over, as the Select's sheet form does, so it wears the firm plate. The
    register decides from two facts it already holds (the dock stamp and the viewport);
    the content carries no material prop (BK #66). An anchored menu outside a dock, or
-   any menu above 30rem, keeps the floating plate. */
-const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+   any menu above 30rem, keeps the floating plate. On touch, at any width, every open
+   menu, a context menu included, takes the touch beside it and holds the page
+   (`useOverlayOutside`); a modal menu holds it through reka's own lock. */
+const { sheet: sheetWidth, layer: outsideLayer } = useOverlayOutside(
+    () => menuRoot?.open.value ?? false,
+    () => menuRoot?.modal.value ?? false,
+);
 const firm = computed(
     () => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value,
 );
@@ -109,6 +115,7 @@ const contentAttrs = computed(() =>
 
 <template>
     <component :is="PortalComp">
+        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
         <component
             :is="ContentComp"
             v-bind="{
