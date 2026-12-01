@@ -1,5 +1,34 @@
 # Changelog
 
+## 11.2.0-rc.1 — 2026-12-01
+
+The first candidate for 11.2.0, a minor on 11.1.2 that carries everything in 11.1.2 and
+the additions below. Nothing is removed or renamed.
+
+- **A DataTable fits its viewport.** With `fit`, a `DataTable` shows the leading columns
+  that fit its width and folds the rest; the first column always shows. A folding column
+  eases its width to nothing on the dock spring while its cells fade, clipped so its text
+  never rewraps on the way, and a returning column eases back. `@fold` names the folded
+  columns each time the set changes, so a host can offer them in a row disclosure or a
+  column picker. Under reduced motion the widths ease on a short clock instead of
+  stopping. The fit is off below the card breakpoint, where the cards stack every column.
+
+- **A DataTable's header and first column stay put.** While the table scrolls, the header
+  and the first column hold against its viewport. They take an opaque ground only once
+  rows pass beneath them, and a hovered or selected row's tint reaches the stuck first
+  cell. `viewportRef` hands a host the element that scrolls the rows.
+
+- **A DataTable names its parts.** A `caption` slot gives the table its caption, a column
+  with `rowHeader` heads each row for assistive tech, and a column's `width` sets its
+  inline size. The cards a narrow table becomes keep the table's rows, cells, row headers
+  and selection, and the table reads its projection from its own viewport from the
+  first frame.
+
+- **HandMark holds still.** A mark no longer lags behind its word while the page scrolls,
+  and no longer re-inks on hover, press or focus. Its draw and its fade stay. The stroke
+  and the band take a host's `--hm-ink`, else `--primary`, and a mark's own `color`
+  still wins.
+
 ## 11.1.2 — 2026-12-01
 
 A patch on 11.1.1: fixes for phones, for the dock's motion, for the Carousel and for the
