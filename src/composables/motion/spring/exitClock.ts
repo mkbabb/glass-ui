@@ -47,6 +47,26 @@ function bezierOf(timing: string): ((k: number) => number) | null {
 const msOf = (duration: string): number =>
     duration.endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
 
+/** The clock a change of size rides under reduced motion: `--duration-control` on
+ *  `--ease-standard`, as `host` resolves them. A box that grows or shrinks then eases there
+ *  instead of cutting, while its fade keeps a short clock. The probe is read inside `host`,
+ *  so only `host`'s own subtree takes its style; a probe in the page's body can restyle the
+ *  whole page. Null where no stylesheet resolves them. */
+export function readReducedClock(host?: Element | null): ExitClock | null {
+    if (typeof document === "undefined") return null;
+    const parent = host ?? document.body;
+    if (!parent) return null;
+    const probe = document.createElement("div");
+    probe.style.cssText =
+        "position:absolute;visibility:hidden;transition-duration:var(--duration-control);transition-timing-function:var(--ease-standard)";
+    parent.appendChild(probe);
+    const cs = getComputedStyle(probe);
+    const ms = msOf(cs.transitionDuration.trim());
+    const ease = bezierOf(cs.transitionTimingFunction);
+    probe.remove();
+    return ms > 0 && ease ? { ms, ease } : null;
+}
+
 /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
  *  stylesheet. Under reduced motion the clock is held to at most `--duration-fast`. Null
  *  where no stylesheet resolves them. */

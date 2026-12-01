@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
 import {
     computed,
+    h,
     mergeProps,
     nextTick,
     onBeforeUnmount,
@@ -11,6 +12,7 @@ import {
     useId,
     useSlots,
     watch,
+    type FunctionalComponent,
 } from "vue";
 import { useResizeObserver } from "../../composables/dom";
 import {
@@ -29,6 +31,7 @@ import {
     type RowEntry,
 } from "./composables/useDataTableRowIdentity";
 import { useDataTableResponsive } from "./composables/useDataTableResponsive";
+import { useDataTableFit } from "./composables/useDataTableFit";
 import { cn } from "../_shared/class-names";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 
@@ -39,6 +42,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
     selectable: false,
     responsive: false,
     cardBreakpoint: 640,
+    fit: false,
 });
 
 const emit = defineEmits<{
@@ -46,6 +50,7 @@ const emit = defineEmits<{
     "update:selectedRowId": [id: PropertyKey];
     "update:tabbableRowId": [id: PropertyKey];
     select: [row: T];
+    fold: [columns: DataTableColumn<T>[]];
 }>();
 
 const slots = useSlots();
@@ -116,11 +121,41 @@ onMounted(() => {
 // restorer). The sticky header and first column hold against it.
 const viewportEl = ref<HTMLElement | null>(null);
 
+// The fit runs on the table only: the cards stack every column.
+const rulerRef = ref<HTMLElement | null>(null);
+const {
+    shown: shownColumns,
+    folded: foldedColumns,
+    foldStyle,
+    foldContent,
+    foldSlot,
+} = useDataTableFit<T>({
+    enabled: () => props.fit && !isCard.value,
+    columns: () => props.columns,
+    ruler: rulerRef,
+    viewport: viewportEl,
+});
+
+/** A moving column's content, clipped at the cell's edge and kept at its own width, so it
+ *  never rewraps or holds the column open; any other cell's content, as it is. */
+const FoldClip: FunctionalComponent<{ size?: string }> = ({ size }, { slots }) => {
+    const content = slots.default?.() ?? [];
+    if (size === undefined) return content.length === 1 ? content[0] : content;
+    return h("div", { class: "data-table-fold" }, [
+        h("div", { class: "data-table-fold-content", style: { inlineSize: size } }, content),
+    ]);
+};
+const tableColumns = computed(() => (isCard.value ? props.columns : shownColumns.value));
+watch(
+    () => foldedColumns.value.map((col) => col.key).join("\u0000"),
+    () => emit("fold", foldedColumns.value),
+);
+
 /** The cards hold rows: the card viewport then carries the table's role. */
 const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
 
 const logicalColumnCount = computed(
-    () => props.ariaColCount ?? props.columns.length + (hasRowActions.value ? 1 : 0),
+    () => props.ariaColCount ?? tableColumns.value.length + (hasRowActions.value ? 1 : 0),
 );
 const logicalRowCount = computed(
     () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
@@ -322,6 +357,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
         ref="rootRef"
         :class="cn('data-table', props.class)"
         :data-state="renderedState"
+        :data-fit="fit && !isCard ? '' : undefined"
         :aria-busy="status === 'loading' || undefined"
     >
         <!-- ── Card projection (responsive, narrow container) ────────── -->
@@ -475,24 +511,27 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                         :aria-rowindex="tableRole === 'grid' ? 1 : undefined"
                     >
                         <TableHead
-                            v-for="col in columns"
+                            v-for="col in tableColumns"
                             :key="col.key"
                             :class="col.headerClass"
-                            :style="cellWidth(col)"
+                            :style="foldStyle(col, 'head') ?? cellWidth(col)"
+                            :data-fold="foldSlot(col)"
                             :data-align="col.align ?? 'left'"
                             :aria-sort="ariaSort(col)"
                         >
-                            <button
-                                v-if="col.sortable"
-                                type="button"
-                                class="data-table-sort focus-ring"
-                                :data-align="col.align ?? 'left'"
-                                @click="toggleSort(col)"
-                            >
-                                <span>{{ col.label }}</span>
-                                <span aria-hidden="true">{{ sortIndicator(col) }}</span>
-                            </button>
-                            <template v-else>{{ col.label }}</template>
+                            <FoldClip :size="foldContent(col, 'head')">
+                                <button
+                                    v-if="col.sortable"
+                                    type="button"
+                                    class="data-table-sort focus-ring"
+                                    :data-align="col.align ?? 'left'"
+                                    @click="toggleSort(col)"
+                                >
+                                    <span>{{ col.label }}</span>
+                                    <span aria-hidden="true">{{ sortIndicator(col) }}</span>
+                                </button>
+                                <template v-else>{{ col.label }}</template>
+                            </FoldClip>
                         </TableHead>
                         <!-- Trailing actions column header (auto when row-actions slot is provided) -->
                         <TableHead v-if="hasRowActions" class="data-table-actions-cell" />
@@ -502,7 +541,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                 <TableBody>
                     <TableEmpty
                         v-if="status === 'error'"
-                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
+                        :colspan="tableColumns.length + (hasRowActions ? 1 : 0)"
                         :role="tableRole === 'grid' ? 'presentation' : undefined"
                     >
                         <span role="alert"
@@ -514,7 +553,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                     <template v-else-if="status === 'loading' && rows.length === 0">
                         <TableRow v-for="i in skeletonRows" :key="'skel-' + i">
                             <TableCell
-                                v-for="col in columns"
+                                v-for="col in tableColumns"
                                 :key="col.key"
                                 :data-align="col.align ?? 'left'"
                             >
@@ -536,7 +575,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                         >
                             <component
                                 :is="col.rowHeader ? 'th' : TableCell"
-                                v-for="col in columns"
+                                v-for="col in tableColumns"
                                 :key="col.key"
                                 :scope="col.rowHeader ? 'row' : undefined"
                                 :class="
@@ -544,18 +583,21 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                                         ? cn('table-cell align-middle data-table-row-header', col.class)
                                         : col.class
                                 "
-                                :style="cellWidth(col)"
+                                :style="foldStyle(col, 'body') ?? cellWidth(col)"
+                                :data-fold="foldSlot(col)"
                                 :data-align="col.align ?? 'left'"
                             >
-                                <component
-                                    v-if="col.component"
-                                    :is="col.component"
-                                    :value="getNestedValue(entry.row, col.key)"
-                                    :row="entry.row"
-                                />
-                                <template v-else>{{
-                                    getCellValue(entry.row, col)
-                                }}</template>
+                                <FoldClip :size="foldContent(col, 'body')">
+                                    <component
+                                        v-if="col.component"
+                                        :is="col.component"
+                                        :value="getNestedValue(entry.row, col.key)"
+                                        :row="entry.row"
+                                    />
+                                    <template v-else>{{
+                                        getCellValue(entry.row, col)
+                                    }}</template>
+                                </FoldClip>
                             </component>
                             <TableCell
                                 v-if="hasRowActions"
@@ -570,7 +612,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                     <!-- Empty state -->
                     <TableEmpty
                         v-else
-                        :colspan="columns.length + (hasRowActions ? 1 : 0)"
+                        :colspan="tableColumns.length + (hasRowActions ? 1 : 0)"
                         :role="tableRole === 'grid' ? 'presentation' : undefined"
                     >
                         <slot v-if="filtered" name="filtered-empty">No matching rows</slot>
@@ -579,6 +621,24 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                 </TableBody>
             </table>
             <slot name="sentinel" />
+            <!-- The ruler `fit` measures: every column at its own width, shown or folded,
+                 on a track as wide as the viewport. -->
+            <div
+                v-if="fit"
+                ref="rulerRef"
+                class="data-table-ruler text-small font-medium"
+                aria-hidden="true"
+            >
+                <span
+                    v-for="col in columns"
+                    :key="col.key"
+                    class="table-head"
+                    :data-column="col.key"
+                    :style="cellWidth(col)"
+                    >{{ col.label }}{{ sortIndicator(col) }}</span
+                >
+                <span v-if="hasRowActions" class="data-table-actions-cell" data-actions />
+            </div>
         </div>
     </div>
 </template>

@@ -18,6 +18,12 @@
         min-block-size: 0;
     }
 
+    /* A folding table keeps its gutter, so a scrollbar that comes and goes never changes
+       the width the fold measured. */
+    .data-table[data-fit] .data-table-viewport {
+        scrollbar-gutter: stable;
+    }
+
     /* THE STICKY HEADER AND FIRST COLUMN. Both hold against the viewport, which scrolls
        both axes. They take the opaque ground of the plate (`--card`, its opaque escape)
        only while rows pass beneath them, so a table at rest paints as it always has. */
@@ -219,6 +225,45 @@
     .data-table-actions,
     .data-table-actions-cell {
         width: 2.5rem;
+        flex: none;
+    }
+
+    /* The ruler `fit` reads: out of flow, unpainted, as wide as the viewport. */
+    .data-table-ruler {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        display: flex;
+        block-size: 0;
+        overflow: hidden;
+        visibility: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .data-table-ruler > * {
+        flex: none;
+    }
+
+    /* A column folding or returning: its cells' content keeps its own width and is clipped
+       at the cell's edge, held to the side it aligns to. The clip adds nothing to the
+       column's least width, so the column can close to nothing. */
+    .data-table-fold {
+        display: flex;
+        inline-size: 0;
+        min-inline-size: 100%;
+        overflow: hidden;
+    }
+
+    [data-align="right"] > .data-table-fold {
+        justify-content: flex-end;
+    }
+
+    [data-align="center"] > .data-table-fold {
+        justify-content: center;
+    }
+
+    .data-table-fold-content {
         flex: none;
     }
 
