@@ -29,10 +29,11 @@ step() { # <label> <patch>: git apply --check held to the copy, then patch -p1 -
   chk=$(cd "$X" && git apply --check "$2" 2>&1 | head -2 | tr '\n' ';')
   out=$(cd "$X" && patch -p1 --verbose --no-backup-if-mismatch < "$2" 2>&1)
   notes=$(echo "$out" | grep -iE 'fuzz|offset|failed' | sed -E 's/^Hunk //' | head -8 | tr '\n' ';')
-  local nfuzz nfail; nfuzz=$(echo "$out" | grep -ci 'fuzz'); nfail=$(echo "$out" | grep -ci 'failed')
+  local nfuzz nfail nign; nfuzz=$(echo "$out" | grep -ci 'fuzz'); nfail=$(echo "$out" | grep -ci 'failed')
+  nign=$(echo "$out" | grep -ciE 'ignored|reversed')
   local gitv="git apply --check clean"; [ -n "$chk" ] && gitv="git apply --check FAILS ($chk)"
   local pv="patch -p1 clean"; [ -n "$notes" ] && pv="patch -p1: $notes"
-  echo "  $1: $gitv; $pv [whole output: $nfuzz fuzz, $nfail failed]"
+  echo "  $1: $gitv; $pv [whole output: $nfuzz fuzz, $nfail failed, $nign ignored or reversed]"
   find "$X" -name '*.rej' -delete
   echo "$out" | grep -qi 'failed' && return 1 || return 0
 }
@@ -69,7 +70,8 @@ chain "phone-scroll, repin-leave's release variant, then cure" "phone-scroll:$PS
 chain "lanes alone: phone-scroll then repin-leave's release variant" "phone-scroll:$PS" "repin-leave-rel:$RLR"
 force() { # <label> <patch>: patch -p1 applying what it can; the hunks it rejects are listed, not kept
   local out; out=$(cd "$X" && patch -p1 --verbose --no-backup-if-mismatch -f < "$2" 2>&1)
-  echo "  $1 (applied as far as it goes): $(echo "$out" | grep -iE 'failed' | tr '\n' ';')"
+  echo "$out" > "$HERE/readings/stack-force-$1.log"
+  echo "  $1 (applied as far as it goes; whole output in readings/stack-force-$1.log): $(echo "$out" | grep -iE 'failed|ignored|reversed' | tr '\n' ';')"
   find "$X" -name '*.rej' -delete
 }
 echo "== the landing order over the head, repin-leave's release variant with its rejected hunk set aside"

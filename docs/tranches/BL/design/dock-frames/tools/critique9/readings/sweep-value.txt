@@ -1,0 +1,62 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: 
+site clock aliases: --overture-plate-land=panel
+demo/app/composables/boot/overture.css:14: [curve panel] /* B1 · the plate-land family (--spring-panel on ITS OWN clock — glass's
+demo/app/composables/boot/overture.css:15: [clock panel] * `--spring-panel-duration`, 0.45s × tempo; X.W12.b retired the local
+demo/app/composables/boot/overture.css:18: [clock panel] --overture-plate-land: var(--spring-panel-duration);
+demo/app/composables/boot/overture.css:25: [clock panel] var(--overture-left-delay) + var(--overture-plate-land)
+demo/app/composables/boot/overture.css:96: [clock panel] animation: overture-plate-settle var(--overture-plate-land)
+demo/app/composables/boot/overture.css:97: [curve panel] var(--spring-panel) var(--overture-appear-delay, 0ms) backwards;
+demo/app/composables/boot/overture.css:128: [clock panel] animation: overture-shell-settle var(--overture-plate-land)
+demo/app/composables/boot/overture.css:129: [curve panel] var(--spring-panel) var(--overture-appear-delay, 0ms) backwards;
+demo/app/composables/boot/overture.css:160: [clock panel] animation: overture-plate-land var(--overture-plate-land)
+demo/app/composables/boot/overture.css:161: [curve dock] var(--spring-dock) var(--overture-dock-delay) backwards;
+demo/app/composables/boot/overture.css:191: [clock panel] animation: plate-land var(--overture-plate-land, 440ms)
+demo/app/composables/boot/overture.css:192: [curve present] var(--spring-present) var(--overture-appear-delay, 0ms) backwards;
+demo/picker/ColorPicker.vue:462: [clock panel] // plate-land (`--overture-plate-land` = `--spring-panel-duration`, the cartoon
+demo/picker/ColorPicker.vue:578: [curve press] `--transition-liquid-spatial` at the spring's OWN clock
+demo/picker/ColorPicker.vue:579: [clock present] (`--spring-present-duration`), never a bezier on a generic clock; the
+demo/picker/ColorPicker.vue:589: [clock present; curve press] transition: transform var(--spring-present-duration) var(--transition-liquid-spatial);
+demo/picker/controls/ComponentSliders/ComponentSliders.vue:394: [clock press; curve press own] transition: transform var(--spring-press-duration) var(--spring-press),
+demo/picker/controls/ComponentSliders/ConsoleRail.vue:394: [curve press] * scale — a SPATIAL press leg, so it rides `--spring-press` at the
+demo/picker/controls/ComponentSliders/ConsoleRail.vue:397: [clock press; curve press own] transform var(--spring-press-duration) var(--spring-press);
+demo/picker/controls/SpectrumCanvas/SpectrumCanvas.vue:339: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+demo/shell/dock/ActionBarToggle.vue:147: [curve press] scale var(--dock-press-spring);
+demo/shell/dock/DockViewSelect.vue:264: [curve press] scale var(--dock-press-spring),
+demo/shell/dock/DockViewSelect.vue:275: [curve press] scale var(--dock-press-spring),
+demo/shell/flipRegions.ts:27: [clock panel] // (`--spring-panel-settle`) on a symmetric ease: it starts and lands at rest
+demo/shell/flipRegions.ts:47: [clock panel] const settle = parseFloat(style.getPropertyValue("--spring-panel-settle"));
+demo/styles/animations.css:91: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present);
+demo/styles/animations.css:105: [clock present; curve present own] transition: transform var(--spring-present-duration) var(--spring-present);
+demo/styles/animations.css:112: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present),
+demo/styles/animations.css:201: [clock present; curve present own] transition: transform var(--spring-present-duration) var(--spring-present);
+demo/styles/animations.css:208: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present),
+demo/styles/animations.css:400: [curve panel] * page"). The track list was interpolated on `--spring-panel` so Home's
+demo/workbenches/extract/ImageEyedropper/ImageEyedropper.vue:548: [clock press; curve press] scale var(--spring-press-duration, 120ms) var(--spring-press, ease-out);
+demo/workbenches/extract/ImageEyedropper/ImageEyedropper.vue:555: [clock press; curve press] scale var(--spring-press-duration, 120ms) var(--spring-press, ease-out);
+demo/workbenches/gradient/GradientVisualizer/GradientStopRail.vue:688: [curve present] `--spring-present` (T.W5 R9; X.W6.e — e2). */
+demo/workbenches/gradient/GradientVisualizer/GradientStopRail.vue:957: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present);
+demo/workbenches/mix/MixSourceSelector.vue:433: [clock present; curve present own] transition: translate var(--spring-present-duration) var(--spring-present);
+e2e/smoke/oracles/cold-nav-scene-enter.spec.ts:62: [curve panel] * cover the enter itself (`--spring-panel`, 0.45 s) plus the software-GL frame
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:95: [curve panel] *   R2  pane-swap ENTER  — transform `--spring-panel` @ the RESOLVED
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:96: [clock panel] *       `--spring-panel-duration` (own clock)
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:110: [curve press] *       The live rail-item press leg — transform `--spring-press` @ the
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:111: [clock press] *       RESOLVED `--spring-press-duration` (the rule reads that token).
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:113: [clock present] *       RESOLVED `--spring-present-duration`)
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:114: [curve press] *   R11 .pane-shell nudge — transform `--transition-liquid-spatial` @ the
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:115: [clock present] *       RESOLVED `--spring-present-duration` (the rule reads that token)
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:246: [clock press; curve press own] // The rail rule reads `--spring-press-duration` / `--spring-press`.
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:248: [clock press; curve press] ? resolve(railItem, "--spring-press-duration", "--spring-press")
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:259: [clock present] // The .pane-shell rule reads `--spring-present-duration` /
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:260: [curve press] // `--transition-liquid-spatial`.
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:262: [clock present; curve press] ? resolve(shell, "--spring-present-duration", "--transition-liquid-spatial")
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:415: [curve press] // The live rail-item press leg: `--spring-press` @ the RESOLVED
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:416: [clock press] // `--spring-press-duration` — the tokens its rule reads (§0az).
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:425: [clock present] // resolved `--spring-present-duration` (0.44s at glass 7.0.0).
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:427: [clock present] // ESC-W5c2-1 (COHESION §0ay): equal to the RESOLVED `--spring-present-duration`,
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:435: [clock present] el.style.setProperty("animation-duration", "var(--spring-present-duration)");
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:443: [curve press] // R11 — the shell nudge: `--transition-liquid-spatial` @ the RESOLVED
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:444: [clock present] // `--spring-present-duration` — the tokens its rule reads (§0az).
+e2e/smoke/oracles/o16-computed-cascade.spec.ts:457: [curve present own; clock present] : "HANDED-ACROSS → W6-2 (T-46); target --spring-present @ --spring-present-duration; census owns the row at merge",
+e2e/smoke/ss8-z2-picker-cohort.spec.ts:102: [clock panel] probe.style.transitionDuration = "var(--overture-plate-land)";

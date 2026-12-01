@@ -1,0 +1,66 @@
+2396c2396
+< index e045bc0..e4fe35e 100644
+---
+> index e045bc0..373b6c3 100644
+2408c2408,2422
+< @@ -150,7 +150,7 @@
+---
+> @@ -140,18 +140,20 @@
+>          /* The per-column stagger. The stagger is a
+>             range PERCENTAGE (view()-timeline units), NOT a time: a `ms` value like
+>             `60ms` for `--scroll-cascade-column-stagger` makes
+> -           `calc(45% + 60ms * 0)` mix `%` with `ms` (an INVALID calc — the whole
+> +           `calc(57% + 60ms * 0)` mix `%` with `ms` (an INVALID calc — the whole
+>             animation-range drops) AND multiply by a literal `0` (every column
+>             reads the SAME range end, zero stagger). The offset is a `%` scaled by the
+>             consumer-set `--col` index, so column N ends its build `N × stagger` later —
+> -           the even/odd column cascade the Codrops nuance intends. */
+> +           the even/odd column cascade the Codrops nuance intends. The stagger grows
+> +           with the range end, by the same factor, so each column is seen to land
+> +           where it did (scroll-tokens.css). */
+>          @layer components {
+>              .scroll-cascade.scroll-cascade--columns > * {
+2412a2427
+> -                            var(--scroll-cascade-column-stagger, 6%) * var(--col, 0)
+2414c2429
+<                              var(--scroll-cascade-column-stagger, 6%) * var(--col, 0)
+---
+> +                            var(--scroll-cascade-column-stagger, 7.6%) * var(--col, 0)
+2416a2432
+>              .scroll-cascade.scroll-cascade--columns > *:nth-child(even) {
+2611c2627
+< index f0dd43e..501760b 100644
+---
+> index f0dd43e..8391ebf 100644
+2614c2630
+< @@ -38,13 +38,17 @@
+---
+> @@ -38,14 +38,19 @@
+2618a2635,2636
+> -       the opt-in.scroll-cascade--columns grid-variant knob (
+> -       D14 — a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
+2623,2625c2641,2642
+< +       column-stagger delay is
+<         the opt-in.scroll-cascade--columns grid-variant knob (
+<         D14 — a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
+---
+> +       column-stagger delay is the opt-in .scroll-cascade--columns grid-variant
+> +       knob, a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
+2627c2644,2647
+<         invalid `% + ms`). */
+---
+> -       invalid `% + ms`). */
+> +       invalid `% + ms`. It grows by the range's own factor, from 6 % to 7.6 %, so
+> +       column N plays its curve as it did and is seen to land where it did, at
+> +       45 % plus 6 % a column. */
+2629a2650
+> -    --scroll-cascade-column-stagger: 6%;
+2631c2652
+<      --scroll-cascade-column-stagger: 6%;
+---
+> +    --scroll-cascade-column-stagger: 7.6%;
+2634c2655,2656
+< @@ -70,15 +74,15 @@
+---
+>         uses the house alpha-derivative `color-mix(in srgb, var(--background) Npct,
+> @@ -70,15 +75,15 @@

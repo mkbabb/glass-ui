@@ -1,0 +1,790 @@
+CHANGELOG.md:159:  hover and the figure's table. The `.geo-magnitude-ring` layer, its entrance hold and the label
+CHANGELOG.md:273:- **One entrance law (U/B8 A9 · P-G4).** `motion/useFirstView.ts`: `observeFirstView`,
+CHANGELOG.md:274:  `useFirstViewTarget` (over a live target, re-armed when it changes) and `useEntrance`. An entrance plays once, after 130 ms in view (a tall element counts at half the
+CHANGELOG.md:280:  `AnimatedRule.browser.spec.ts` "the entrance law (A9)", red before.
+CHANGELOG.md:297:  the origin is missing. See MIGRATION §5k. Witness: `tests/component/geo-entrance.spec.ts` "puts no
+CHANGELOG.md:518:- **A map entrance from an origin (U/B8 A1).** `originRank(origin, centroids, fallback?)`
+CHANGELOG.md:521:  fallback rank. `GeoChoropleth` takes an opt-in `entrance` (`GeoEntrance`, `{ origin, kind }`). On
+CHANGELOG.md:523:  from the origin to every valued feature (`entranceThreads`), lands each feature as its thread
+CHANGELOG.md:524:  reaches it, then fades the thread. Until it plays the map is held unpainted (`data-entrance-pending`,
+CHANGELOG.md:530:  flight. Without an IntersectionObserver the entrance plays after the mount renders, so the threads
+CHANGELOG.md:532:  and a switch to it mid-entrance cuts every flight to rest. An `entrance` set after mount still plays
+CHANGELOG.md:533:  once on first view. Without `entrance` the map renders as before. Witnesses:
+CHANGELOG.md:534:  `tests/component/geo-entrance.spec.ts`, `tests/component/geo-entrance-hold.spec.ts`,
+CHANGELOG.md:535:  `GeoChoropleth.entrance.browser.spec.ts`, red before.
+CHANGELOG.md:542:  `{x, y, w, h, rank, group}` typed arrays plus a hit index. Each mark flies on a keyframes.js spring
+CHANGELOG.md:552:  `createUnitLayout` for authored ones. The engine (`UnitMorph`, `UnitCanvas`, `sampleSpring`) is
+CHANGELOG.md:926:  the `--motion-glyph-spring` token are deleted. `MarkClock` is `"load" | "static"`: the `scroll`
+CHANGELOG.md:1021:  `--paper-grain-tooth`); atlas's `paper-aged-surface` utility is removed. Retired spring tokens
+CHANGELOG.md:1073:- The dead shared instrument-timing surface is removed: `INSTRUMENT_SPRING`,
+CHANGELOG.md:1074:  `InstrumentSpringStyle`, `instrumentSpringStyle`, and `DOCK_COLLAPSE_SPRING` no longer ship.
+MIGRATION.md:121:| `SiteShell` (new, `./chrome`) owns the dock and the router outlet; the dock is mounted once and is the same node on every route. It resolves the active dashboard from the route named `dashboardRoute` (default `"dashboard"`, `params.slug`) th
+MIGRATION.md:122:| `PlatformShell` no longer mounts the dock (its `dock` slot and `<header role="banner">` are deleted), binds no `--route-*` style, provides no dock-portal registry and carries no skip link: all four moved to SiteShell | a route that rendered 
+MIGRATION.md:197:| `TypewriterTitle`, `ScrollLetteringHeading`, `useScrollLettering`, `useSectionReveal`, `TITLE_LETTERING_REGISTER`, `titleRevealProgress`, `storyRevealTiming`, `TITLE_COMPLETE_AT`, `--motion-glyph-spring` deleted | delete the import; render t
+MIGRATION.md:242:## 5k · U/B8: the map draws through its entrance
+MIGRATION.md:246:| `GeoChoropleth` no longer marks a ranked map: no `.geo-shape--draw` class and no `--rank` style on its shapes (the `map-draw.css` keyframe that read them is gone) | to animate a map, pass `entrance: { origin, kind: "ripple" }`; `rank` alone 
+MIGRATION.md:443:## The figure's table view and the entrance law (U/B8 lane DV)
+MIGRATION.md:455:- An entrance plays through `useEntrance`, `useFirstViewTarget` or `observeFirstView` from
+MIGRATION.md:458:  `settleNarrativeRestore`, or entrances on a deep-linked page hold.
+MIGRATION.md:462:  its own reading band (the old `-40%` bottom `rootMargin`): like every entrance, it counts the
+PROVENANCE.md:70:  exported but otherwise dead `INSTRUMENT_SPRING`, `InstrumentSpringStyle`,
+PROVENANCE.md:71:  `instrumentSpringStyle`, and `DOCK_COLLAPSE_SPRING` symbols. That clean break changes the public
+scripts/box-identity/hover-boxes.mjs:148:            const settle = async () => { // wait until two reads 250 ms apart agree (mounts, entrances)
+src/charts/composables/useEChart.browser.spec.ts:459:import { springSettleMs } from "../../motion/springClock";
+src/charts/composables/useEChart.browser.spec.ts:628:        expect(t.update).toBeGreaterThanOrEqual(springSettleMs("world") * 0.6);
+src/charts/composables/useEChart.entrance.browser.spec.ts:1:// P3-motion-5: a chart that comes up below the fold plays one entrance on its first view (the bars
+src/charts/composables/useEChart.entrance.browser.spec.ts:63:describe("a plate's entrance", () => {
+src/charts/composables/useEChart.held.browser.spec.ts:1:// P4-filters-1 / P3-crit-1: a chart held off screen for its entrance has an instance but no option.
+src/charts/composables/useEChart.held.browser.spec.ts:5:// the /ecf treemap "getSeriesByIndex" throw). The gate opens only after the entrance push lands.
+src/charts/composables/useEChart.held.browser.spec.ts:35:describe("a chart held off screen for its entrance", () => {
+src/charts/composables/useEChart.held.browser.spec.ts:36:    it("keeps the gate shut until the entrance push lands, and the gate always finds a model", async () => {
+src/charts/composables/useEChart.held.browser.spec.ts:78:        expect(api!.settled.value, "after the entrance: open").toBe(true);
+src/charts/composables/useEChart.ts:83:import { atFirstPaint, entrancePlayed, markEntrance, observeFirstView } from "../../motion/useFirstView.js";
+src/charts/composables/useEChart.ts:85:import { springClock, springSettleMs } from "../../motion/springClock.js";
+src/charts/composables/useEChart.ts:134:    /** The figure's id in the entrance ledger (U/OW): once its entrance has played on this page visit,
+src/charts/composables/useEChart.ts:136:    entranceKey?: string;
+src/charts/composables/useEChart.ts:295:/** P3-motion-5 — the plate entrance: one ECharts first-render animation (bars grow from the baseline,
+src/charts/composables/useEChart.ts:298:export const ENTRANCE_STAGGER_MS = 24;
+src/charts/composables/useEChart.ts:299:/** The longest a plate entrance runs: one Panel clock of flight after a stagger of at most one more
+src/charts/composables/useEChart.ts:300:    (`entranceOption`). A figure's settle bound covers it, since its first paint may be the entrance. */
+src/charts/composables/useEChart.ts:301:export function entranceSpanMs(): number {
+src/charts/composables/useEChart.ts:302:    return 2 * springSettleMs("panel");
+src/charts/composables/useEChart.ts:304:export function entranceOption(option: EChartsOption): EChartsOption {
+src/charts/composables/useEChart.ts:305:    const panel = springClock("panel");
+src/charts/composables/useEChart.ts:311:        animationDelay: (idx: number) => Math.min(idx * ENTRANCE_STAGGER_MS, panel.ms),
+src/charts/composables/useEChart.ts:340:    // no lazy mount and no entrance held for the first view.
+src/charts/composables/useEChart.ts:395:    // U/OW — the value tween (`tweenValues`): the option read as a phase, one spring per chart.
+src/charts/composables/useEChart.ts:407:            // change (the option's `animation` serves the entrance only).
+src/charts/composables/useEChart.ts:479:     * P3-motion-5 — THE PLATE ENTRANCE (the one entrance law, motion/useFirstView.ts). A chart whose
+src/charts/composables/useEChart.ts:481:     * on its first view (130 ms in view) it paints once with the entrance animation, so the reader
+src/charts/composables/useEChart.ts:489:        // U/OW — the entrance plays once per figure per page visit: a remounted figure paints at rest.
+src/charts/composables/useEChart.ts:490:        if (entrancePlayed(opts.entranceKey)) return false;
+src/charts/composables/useEChart.ts:496:        // (a jump to its beat, a lazy mount at the fold) plays its entrance.
+src/charts/composables/useEChart.ts:498:            markEntrance(opts.entranceKey);
+src/charts/composables/useEChart.ts:508:                push(entranceOption(opts.option()));
+src/charts/composables/useEChart.ts:511:                key: opts.entranceKey,
+src/charts/composables/useEChart.ts:534:     * screen holds its first paint for the entrance, P3-motion-5, `holdForView`). A chart mounts eagerly at route mount, or lazily up to
+src/charts/composables/useEChart.ts:536:     * draw) ran off the reader's screen or half-seen, and the entrance was spent. Under the one
+src/charts/composables/useEChart.ts:537:     * entrance law (motion/useFirstView.ts) the first frame a reader sees is the final one; the
+src/charts/composables/useEChart.ts:584:        // P4-filters-1: an instance with no option yet (one held off screen for its entrance) still
+src/charts/composables/useTimeSeriesOption.ts:21:import { springClock } from "../../motion/springClock.js";
+src/charts/composables/useTimeSeriesOption.ts:418:    const panel = springClock("panel");
+src/charts/composables/useTimeSeriesOption.ts:431:        // a change it cannot tween is pushed at rest. Only the entrance animates, on glass's Panel row.
+src/charts/composables/useVizPalette.ts:67:     * colour, theme- AND route-aware (it resolves `--route-accent`, the receiver-teal diverging
+src/charts/composables/useVizPalette.ts:221:        // resolves `--route-accent` (the receiver-teal high pole by default, re-led per route),
+src/charts/composables/useVizPalette.ts:223:        { expr: "var(--route-accent)", fallback: "#3f6fb0" },
+src/charts/frame/PlateDock.vue:608:    background: var(--route-accent, currentColor);
+src/charts/frame/VizPlate.css:50:   viewport-projected). It TRAVELS on the glass-ui SPATIAL spring and repositions INSTANTLY under PRM
+src/charts/frame/VizPlate.css:54:   settles by a third of the beat), so each arrow-step ARRIVES with a felt spring, never a float. */
+src/charts/frame/VizPlate.css:60:    border: 2.5px solid var(--focus-ring-color, var(--route-accent));
+src/charts/frame/VizPlate.css:84:/* U/LT LT-A09 — the two cross on the `present` row: the arriving view on its entrance clock, the leaving
+src/charts/frame/VizPlate.css:91:    transition: opacity var(--spring-present-exit-duration) var(--ease-out);
+src/charts/frame/VizPlate.css:97:    transition-duration: var(--spring-present-exit-duration);
+src/charts/frame/VizPlate.vue:416:                :entrance-key="contract.id"
+src/charts/frame/VizPlate.vue:506:                        :entrance-key="`${contract.id}:enlarged`"
+src/charts/geo/GeoChoropleth.css:16:    /* A discrete select is springy (S3 §7) — the frame stroke cross-fades, compositor-safe
+src/charts/geo/GeoChoropleth.css:250:/* U/B8 A1 · THE ENTRANCE FROM AN ORIGIN. A landing mark springs up about its own box, so a shape
+src/charts/geo/GeoChoropleth.css:251:   grows where it sits rather than from the viewBox corner. Static geometry until the entrance runs
+src/charts/geo/GeoChoropleth.css:252:   (no transform at rest); only a map that declares `entrance` carries it. */
+src/charts/geo/GeoChoropleth.css:253:[data-entrance] .geo-shape,
+src/charts/geo/GeoChoropleth.css:254:[data-entrance] .geo-texture,
+src/charts/geo/GeoChoropleth.css:255:[data-entrance] .geo-dim-hatch {
+src/charts/geo/GeoChoropleth.css:259:/* The hold: until the entrance plays, the marks it lands are not painted, so a map scrolled into
+src/charts/geo/GeoChoropleth.css:260:   view does not show final and then snap back to its first frame. The entrance starts its flights
+src/charts/geo/GeoChoropleth.css:265:    [data-entrance-pending] .geo-shape,
+src/charts/geo/GeoChoropleth.css:266:    [data-entrance-pending] .geo-texture,
+src/charts/geo/GeoChoropleth.css:267:    [data-entrance-pending] .geo-dim-hatch,
+src/charts/geo/GeoChoropleth.css:268:    [data-entrance-pending] .geo-value-labels,
+src/charts/geo/GeoChoropleth.css:269:    [data-entrance-pending] .geo-place-labels {
+src/charts/geo/GeoChoropleth.css:274:   the same `pathLength="1"` dash the hover trace rides). The entrance draws it, then fades it;
+src/charts/geo/GeoChoropleth.css:276:.geo-entrance-thread {
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:1:// The opt-in map entrance in a real engine (U/B8 A1 review). Three witnesses the node suite cannot
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:2:// give: the shape's 200 ms opacity transition must not race the entrance's `fill: backwards` hold (a
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:64:                entrance: { origin: "01", kind: "ripple" },
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:79:/** Sample every frame until the entrance's flights have finished (and a few frames past). */
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:80:async function sampleEntrance(svg: SVGSVGElement): Promise<Sample[]> {
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:96:        if (out.length > 5 && !svg.hasAttribute("data-entrance-pending") && live.length === 0) break;
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:101:describe("the map entrance in an engine", () => {
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:103:        const samples = await sampleEntrance(mount());
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:108:        const samples = await sampleEntrance(mount());
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:111:        // The soft spring overshoots its rest a little (about 8% of the run); it never climbs to 1
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:112:        // and it never drops from one frame to the next by more than the spring settles.
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:124:        const samples = await sampleEntrance(svg);
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:131:        // The markup as served: still held (the entrance has not played), with its stylesheet.
+src/charts/geo/GeoChoropleth.entrance.browser.spec.ts:132:        const html = svg.outerHTML.replace(/data-entrance-pending="[^"]*"/, 'data-entrance-pending="true"');
+src/charts/geo/GeoChoropleth.vue:38:import { useGeoEntrance } from "./useGeoEntrance.js";
+src/charts/geo/GeoChoropleth.vue:82:        entrance: undefined,
+src/charts/geo/GeoChoropleth.vue:150:// U/B8 A1 — the opt-in entrance from an origin (ripple or threads), played once on first view.
+src/charts/geo/GeoChoropleth.vue:151:const { threads: entranceThreads, pending: entrancePending } = useGeoEntrance(field, shapes, props);
+src/charts/geo/GeoChoropleth.vue:358:            :data-entrance="entrance?.kind"
+src/charts/geo/GeoChoropleth.vue:359:            :data-entrance-pending="entrancePending || undefined"
+src/charts/geo/GeoChoropleth.vue:504:            <!-- U/B8 A1 · THE ENTRANCE THREADS — slack threads from the origin to each valued
+src/charts/geo/GeoChoropleth.vue:505:                 feature, undrawn at rest; the entrance draws each, lands its feature and fades it,
+src/charts/geo/GeoChoropleth.vue:506:                 then unmounts the layer. Mounted only for an opted-in `threads` entrance, never
+src/charts/geo/GeoChoropleth.vue:509:                v-if="entranceThreads.length"
+src/charts/geo/GeoChoropleth.vue:510:                class="geo-entrance-threads"
+src/charts/geo/GeoChoropleth.vue:512:                data-testid="geo-entrance-threads"
+src/charts/geo/GeoChoropleth.vue:515:                    v-for="t in entranceThreads"
+src/charts/geo/GeoChoropleth.vue:520:                    class="geo-entrance-thread"
+src/charts/geo/geo-entrance.ts:1:// charts/geo/geo-entrance.ts — THE MAP ENTRANCE FROM AN ORIGIN (U/B8 A1). Two pure derivations over
+src/charts/geo/geo-entrance.ts:3:// origin first, then every feature by distance from it), and `entranceThreads` lays the slack
+src/charts/geo/geo-entrance.ts:4:// quadratic threads the `threads` entrance draws from the origin to each valued feature. The SFC's
+src/charts/geo/geo-entrance.ts:5:// `useGeoEntrance` plays them; these hold no DOM and no clock.
+src/charts/geo/geo-entrance.ts:8:export interface EntrancePoint {
+src/charts/geo/geo-entrance.ts:14:/** The entrance a map opts into: the shapes `ripple` out from `origin` in distance order, or
+src/charts/geo/geo-entrance.ts:17:export interface GeoEntrance {
+src/charts/geo/geo-entrance.ts:18:    /** The feature key every entrance starts from (a FIPS, an LEA number). */
+src/charts/geo/geo-entrance.ts:21:    /** The figure's id in the entrance ledger: once played on this page visit, a remounted map
+src/charts/geo/geo-entrance.ts:26:/** One entrance thread: the feature it lands on and its path from the origin. */
+src/charts/geo/geo-entrance.ts:27:export interface EntranceThread {
+src/charts/geo/geo-entrance.ts:37:function orderFrom(origin: string, points: readonly EntrancePoint[]): string[] | null {
+src/charts/geo/geo-entrance.ts:54:    points: readonly EntrancePoint[],
+src/charts/geo/geo-entrance.ts:65:export function entranceThreads(
+src/charts/geo/geo-entrance.ts:67:    shapes: readonly (EntrancePoint & { hasValue: boolean })[],
+src/charts/geo/geo-entrance.ts:68:): EntranceThread[] {
+src/charts/geo/index.ts:6:// U/B8 A1 — the entrance from an origin: `originRank` (the distance-ordered `rank` input),
+src/charts/geo/index.ts:7:// `entranceThreads` and the `GeoEntrance` prop type.
+src/charts/geo/index.ts:8:export * from "./geo-entrance.js";
+src/charts/geo/useChoroplethShapes.ts:31:import type { GeoEntrance } from "./geo-entrance.js";
+src/charts/geo/useChoroplethShapes.ts:118:     * The per-feature landing order the `ripple` entrance falls back to when its origin is missing
+src/charts/geo/useChoroplethShapes.ts:159:     * U/B8 A1 — THE ENTRANCE FROM AN ORIGIN (opt-in). On first view the shapes ripple out from
+src/charts/geo/useChoroplethShapes.ts:164:    entrance?: GeoEntrance;
+src/charts/geo/useChoroplethShapes.ts:510:            // entrance measures its distances and threads from here (`entrance`) OR the A10 rail
+src/charts/geo/useChoroplethShapes.ts:513:                wordOf || props.placeLabel || props.entrance || props.labelRail
+src/charts/geo/useGeoEntrance.ts:1:// charts/geo/useGeoEntrance.ts — THE ENTRANCE PLAYER (U/B8 A1). Plays a choropleth's opt-in
+src/charts/geo/useGeoEntrance.ts:2:// `entrance` once, on first view: `ripple` fades each shape in `originRank` order, `threads` draws a
+src/charts/geo/useGeoEntrance.ts:6:// shapes the SFC already draws, timed by the keyframes.js `stagger`. It plays under the atlas entrance
+src/charts/geo/useGeoEntrance.ts:10:// mid-entrance cancels the flight to the final frame. A map without `entrance` observes nothing.
+src/charts/geo/useGeoEntrance.ts:16:import { entrancePlayed, useFirstViewTarget } from "../../motion/useFirstView.js";
+src/charts/geo/useGeoEntrance.ts:18:import { springClock, type SpringClock } from "../../motion/springClock.js";
+src/charts/geo/useGeoEntrance.ts:19:import { entranceThreads, originRank, type EntranceThread } from "./geo-entrance.js";
+src/charts/geo/useGeoEntrance.ts:22:/** The thread cadence's whole spread (the opt-in threads entrance). */
+src/charts/geo/useGeoEntrance.ts:43:export interface UseGeoEntrance {
+src/charts/geo/useGeoEntrance.ts:44:    /** The threads to mount: non-empty only for an opted-in `threads` entrance that has not landed,
+src/charts/geo/useGeoEntrance.ts:46:    threads: ComputedRef<EntranceThread[]>;
+src/charts/geo/useGeoEntrance.ts:47:    /** True while an opted-in entrance waits for its first view: the CSS holds the marks hidden
+src/charts/geo/useGeoEntrance.ts:53:export function useGeoEntrance(
+src/charts/geo/useGeoEntrance.ts:57:): UseGeoEntrance {
+src/charts/geo/useGeoEntrance.ts:60:    /** The entrance has started (once per mount); `landed` once its threads have flown. */
+src/charts/geo/useGeoEntrance.ts:64:    /** The fade clock, glass's Dock row, read when the entrance plays. */
+src/charts/geo/useGeoEntrance.ts:65:    let dock: SpringClock = springClock("dock");
+src/charts/geo/useGeoEntrance.ts:81:    const pending = computed(() => !!props.entrance && !played.value);
+src/charts/geo/useGeoEntrance.ts:82:    const threads = computed<EntranceThread[]>(() => {
+src/charts/geo/useGeoEntrance.ts:83:        const e = props.entrance;
+src/charts/geo/useGeoEntrance.ts:85:        return entranceThreads(e.origin, shapes.value);
+src/charts/geo/useGeoEntrance.ts:141:        const flights = [...root.querySelectorAll<SVGPathElement>(".geo-entrance-thread")].map(
+src/charts/geo/useGeoEntrance.ts:178:        const e = props.entrance;
+src/charts/geo/useGeoEntrance.ts:180:            dock = springClock("dock");
+src/charts/geo/useGeoEntrance.ts:188:    // The first view is the atlas entrance law (U/B8 A9, motion/useFirstView.ts): 130 ms in view,
+src/charts/geo/useGeoEntrance.ts:189:    // after any deep link has landed, so a jump past the map does not spend its entrance. The target
+src/charts/geo/useGeoEntrance.ts:190:    // clears once played, and arms when `entrance` turns on after mount, so a live opt-in still plays
+src/charts/geo/useGeoEntrance.ts:193:        computed(() => (props.entrance && !played.value && !reduced.value ? field.value : null)),
+src/charts/geo/useGeoEntrance.ts:198:        { threshold: MAP_FIRST_VIEW, key: props.entrance?.key, onPass: () => rest() },
+src/charts/geo/useGeoEntrance.ts:200:    // Reduced motion, at mount or switched on mid-entrance: every mark at rest, nothing replays.
+src/charts/geo/useGeoEntrance.ts:210:        if (reduced.value || entrancePlayed(props.entrance?.key)) rest();
+src/charts/geo/useGeoEntrance.ts:211:        else if (props.entrance && !isSupported.value)
+src/charts/glyph/StatFigure.vue:9:// entrance is the numeral's (StoryNumeral drives `data-entered`).
+src/charts/legend/ChartLegend.vue:1049:       touched: G6's "--route-* never on a data fill" holds). The 1px engraved RIM is CHROME — it
+src/charts/legend/ChartLegend.vue:1051:       chip-set without re-coloring the data. The rim mixes --route-accent ~70% into transparent
+src/charts/legend/ChartLegend.vue:1053:       theme/route flip retunes it from the cascade. `--route-accent` falls through to the platform
+src/charts/legend/ChartLegend.vue:1056:        color-mix(in oklab, var(--route-accent), transparent 70%);
+src/charts/legend/VizTextOverlay.vue:88:    // begun while the chart is held for its entrance (a `?scene=` landing, a fast scroll) is live on
+src/charts/marks/BarRows.vue:52:import { springClock } from "../../motion/springClock.js";
+src/charts/marks/BarRows.vue:197:            const world = springClock("world");
+src/charts/marks/BarRows.vue:290:                    :color="isKey(r) ? 'var(--route-accent, var(--foreground))' : 'var(--muted-foreground)'"
+src/charts/marks/DiscreteColumns.vue:2:import { springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/DiscreteColumns.vue:17:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/DiscreteColumns.vue:36:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("bloom"), entranceSpanMs());
+src/charts/marks/DiscreteColumns.vue:59:import { entranceOption, useEChart } from "../composables/useEChart.js";
+src/charts/marks/DiscreteColumns.vue:108:        // P6-motion-11: the columns rise on the plate entrance every plate shares (useEChart's
+src/charts/marks/DiscreteColumns.vue:109:        // entranceOption, glass's Panel clock). A filter re-feed is a phase tween of the values
+src/charts/marks/DiscreteColumns.vue:111:        ...entranceOption({}),
+src/charts/marks/RankedBar.vue:2:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/RankedBar.vue:3:import { springClock, springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/RankedBar.vue:9:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/RankedBar.vue:266:        animationDurationUpdate: springClock("world").ms,
+src/charts/marks/RankedBar.vue:267:        animationEasingUpdate: springClock("world").fn,
+src/charts/marks/ScatterPlate.vue:2:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/ScatterPlate.vue:3:import { springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/ScatterPlate.vue:8:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/ScatterPlate.vue:168:    entranceKey: props.contract.id,
+src/charts/marks/ScatterPlate.vue:176:// ── U/OW — THE PHASE TWEEN. One spring per plate; each frame is merged into the canvas by series id
+src/charts/marks/StackedBar.vue:2:import { springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/StackedBar.vue:3:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/StackedBar.vue:8:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("bloom"), entranceSpanMs());
+src/charts/marks/StackedBar.vue:86:            entrance reads as a zoom. Omit ⇒ the auto domain (a share stack closes on 1). */
+src/charts/marks/TimeSeries.vue:2:import { springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/TimeSeries.vue:120:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/TimeSeries.vue:125:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/Treemap.vue:2:import { SETTLE_FRAME_MS, entranceSpanMs } from "../composables/useEChart.js";
+src/charts/marks/Treemap.vue:3:import { springClock, springSettleMs } from "../../motion/springClock.js";
+src/charts/marks/Treemap.vue:9:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/Treemap.vue:363:        animationDurationUpdate: springClock("world").ms,
+src/charts/marks/Treemap.vue:364:        animationEasingUpdate: springClock("world").fn,
+src/charts/marks/trajectory-marks.ts:28:// string (the `useVizPalette` bridge / a `--route-accent`-resolved teal), NEVER a raw `var(--…)`
+src/charts/marks/trajectory-marks.ts:49:    `--route-accent` teal signal, the "one signal, one clock"); the symbol is a filled pin
+src/charts/marks/unit-engine.ts:7://     leaves from wherever the marks are. The keyframes.js spring is sampled ONCE into a lookup table,
+src/charts/marks/unit-engine.ts:17:import { springTimingFunction, stagger } from "@mkbabb/keyframes.js";
+src/charts/marks/unit-engine.ts:18:import { springPreset } from "@mkbabb/glass-ui/motion";
+src/charts/marks/unit-engine.ts:22:export interface UnitSpring {
+src/charts/marks/unit-engine.ts:27:/** A keyframes.js spring sampled into `samples + 1` entries over t ∈ [0, 1]: read by index per frame. */
+src/charts/marks/unit-engine.ts:28:export function sampleSpring(spring: UnitSpring & { maxDuration?: number }, samples = 256): Float32Array {
+src/charts/marks/unit-engine.ts:29:    const { fn } = springTimingFunction({ ...spring, sampleCount: 128 });
+src/charts/marks/unit-engine.ts:48:    spring?: UnitSpring;
+src/charts/marks/unit-engine.ts:53:const DEFAULT_SPRING: UnitSpring = {
+src/charts/marks/unit-engine.ts:54:    response: springPreset("panel").response,
+src/charts/marks/unit-engine.ts:55:    dampingFraction: springPreset("panel").dampingFraction,
+src/charts/marks/unit-engine.ts:57:// Shared by every morph on the default spring: sampled lazily, when the first `UnitMorph` without a
+src/charts/marks/unit-engine.ts:58:// `spring` option is constructed, and reused by every later one.
+src/charts/marks/unit-engine.ts:98:        this.lut = options.spring ? sampleSpring(options.spring) : (defaultLut ??= sampleSpring(DEFAULT_SPRING));
+src/charts/scale/ColorScale.ts:399:// `veilHue` falls through to `--route-accent` — the aurora's pole, never a hand-picked hex.
+src/charts/scale/ColorScale.ts:404: * dashboard's native grain / not in its current frame (so the veil falls through to `--route-accent`).
+src/charts/scale/ColorScale.ts:432: * fall-through to `--route-accent`). It NEVER returns a hand-picked hex — every colour comes off the
+src/charts/scene/ScrollTimeline.vue:55:    "var(--route-accent)",
+src/charts/scene/ScrollTimeline.vue:56:    "var(--route-accent-warm, var(--route-accent))",
+src/charts/scene/ScrollTimeline.vue:57:    "var(--route-accent-cool, var(--route-accent))",
+src/charts/scene/ScrollTimeline.vue:297:   It SCALES UP while the rail is grabbed (the tactile feedback), springs back on release. */
+src/charts/scene/ScrollTimeline.vue:378:/* PRM — the raised scale + thumb spring become instant state changes (the raised + filled
+src/charts/scene/ScrollTimeline.vue:379:   reads, no bounce); the terminal rail still operates (keyboard/drag), it just doesn't spring. */
+src/contract/theme.ts:4:// sheets) with TWO `--route-*` writers disagreeing on the same token (T-1). This module gathers
+src/contract/theme.ts:46:    /** The chrome legs — the `--route-*` group the ONE binder writes. Values stay
+src/contract/theme.ts:115:/** THE ONE BINDER — the `--route-*` custom-property group, bound on the route subtree by the
+src/contract/theme.ts:118:    one author. The OUTPUT contract is unchanged: every `--route-*` consumer (the dock rivets, the
+src/contract/theme.ts:122:    const style: Record<string, string> = { "--route-accent": chrome.accent };
+src/contract/theme.ts:123:    if (chrome.accentWarm) style["--route-accent-warm"] = chrome.accentWarm;
+src/contract/theme.ts:124:    if (chrome.accentCool) style["--route-accent-cool"] = chrome.accentCool;
+src/contract/theme.ts:125:    if (chrome.eyebrowHue) style["--route-eyebrow-hue"] = chrome.eyebrowHue;
+src/contract/theme.ts:141:    law: `--rainbow-tier-*` (the stops ARE the data), `--route-*` (JS-bound — one writer),
+src/contract/types.ts:222:        platform binds as the `--route-*` group, the atmosphere poles, the dock spectrum, the pole
+src/contract/types.ts:334:    as the `--route-*` custom-property GROUP on the route subtree (`themeCssVars`, the ONE binder),
+src/contract/types.ts:339:    neutral defaults (`--route-accent: var(--viz-diverging-high)` …) are the fallthrough outside a
+src/contract/types.ts:343:    /** The route's primary chrome accent (`--route-accent`) — the dock active-adjacent hue, the
+src/contract/types.ts:346:    /** The warm leg (`--route-accent-warm`) — the second dock-rivet hue. Omit ⇒ the accent. */
+src/contract/types.ts:348:    /** The cool leg (`--route-accent-cool`) — the third dock-rivet hue. Omit ⇒ the accent. */
+src/contract/types.ts:350:    /** The section-eyebrow icon tint (`--route-eyebrow-hue`). Omit ⇒ the accent. */
+src/design/overlays/scroll-driven.css:4:   U/B7 · PLAN §4.2 and §5.1 S-4: the per-beat fade and lift (`reveal-beat`), the title entrance
+src/design/recipes/affordance.css:52:   carries the press leg (glass's press spring), so the scale runs both ways. */
+src/design/recipes/affordance.css:55:        transition: scale var(--spring-press-exit-duration) var(--ease-out);
+src/design/tokens/color.css:491:    --route-accent: var(--viz-diverging-high);
+src/design/tokens/color.css:492:    --route-accent-warm: var(--route-accent);
+src/design/tokens/color.css:493:    --route-accent-cool: var(--route-accent);
+src/design/tokens/color.css:494:    --route-eyebrow-hue: var(--route-accent);
+src/design/tokens/color.css:495:    --route-flag-tint: var(--route-accent);
+src/design/tokens/color.css:499:       ONLY through --route-accent/--route-eyebrow-hue chrome consumers (the dock rivet, eyebrow
+src/design/tokens/color.css:628:   diverging. `--route-accent` is bound on the route subtree (`themeCssVars` on `.site-shell`), not
+src/design/tokens/color.css:633:        oklch(from var(--route-accent) min(l, 0.60) min(c, 0.17) h),
+src/design/tokens/color.css:634:        oklch(from var(--route-accent) max(l, 0.66) min(c, 0.15) h)
+src/design/tokens/color.css:651:        oklch(from var(--route-accent) min(l, 0.47) min(c, 0.17) h),
+src/design/tokens/color.css:652:        oklch(from var(--route-accent) max(l, 0.75) min(c, 0.15) h)
+src/design/tokens/motion.css:2:   at O-B2. Holds the popover spring re-point, the corridor recede register, the §MOTION ease/duration
+src/design/tokens/motion.css:45:   strong-decelerate settle is glass's `--ease-out-expo`, a press rides glass's press spring row
+src/design/tokens/motion.css:47:   every other spatial move rides a glass spring row on its own clock. `--ease-expo` stays only as the
+src/design/tokens/motion.css:93:   glass 8.0.0 folded `--spring-smooth` into, + `--duration-fast`), so I7 re-points the
+src/editorial/AnimatedRule.browser.spec.ts:131:// U/B8 A9 — the entrance law. Before, the rule drew on its first intersection: a scroll that passed
+src/editorial/AnimatedRule.browser.spec.ts:133:describe("AnimatedRule · the entrance law (A9)", () => {
+src/editorial/AnimatedRule.vue:37:// only). The first view is the entrance law's (U/B8 A9): 130 ms in view, after any deep link has
+src/editorial/AnimatedRule.vue:41:import { useEntrance } from "../motion/useFirstView.js";
+src/editorial/AnimatedRule.vue:50:        /** The rule's id in the entrance ledger: a remounted rule paints at rest (U/OW). */
+src/editorial/AnimatedRule.vue:51:        entranceKey?: string;
+src/editorial/AnimatedRule.vue:58:    not yet seen · `drawn` — seen once under the entrance law (130 ms in view, after any deep link
+src/editorial/AnimatedRule.vue:60:const { phase } = useEntrance(host, { restInViewAtMount: true, key: props.entranceKey });
+src/editorial/DashboardEssay.vue:591:   no entrance. */
+src/editorial/DashboardEssay.vue:676:    color: var(--route-accent);
+src/editorial/DashboardHero.vue:32:// up once on its first view under the entrance law (motion/useCountUp.ts, at most 500 ms, the final
+src/editorial/DashboardHero.vue:208:    visit (the entrance ledger, keyed; a Back resumes the visit and nothing replays) and rolls on the
+src/editorial/EasterEgg.vue:35:// glass (a popover IS floating chrome — lawful glass). PRM: the popover snaps open (no spring);
+src/editorial/StoryCard.vue:178:                            :entrance-key="id"
+src/editorial/StoryNumeral.vue:13:// Entrance, once per beat per visit on the entrance law (first view, scroll still, its turn in the
+src/editorial/StoryNumeral.vue:27:import { markEntrance, useEntrance } from "../motion/useFirstView.js";
+src/editorial/StoryNumeral.vue:43:        /** The entrance ledger key (the beat's id). */
+src/editorial/StoryNumeral.vue:44:        entranceKey?: string;
+src/editorial/StoryNumeral.vue:45:        /** LT-A12 — paint final from the first frame: no entrance and no count (the enlarged head
+src/editorial/StoryNumeral.vue:46:            carries the plate's numbers as they stand). Needs `entranceKey`. */
+src/editorial/StoryNumeral.vue:49:    { stats: () => [], ordinal: 0, rank: "standard", figure: undefined, entranceKey: undefined, atRest: false },
+src/editorial/StoryNumeral.vue:52:if (props.atRest && props.entranceKey) {
+src/editorial/StoryNumeral.vue:53:    for (const k of ["numeral", "numeral-a", "numeral-b"]) markEntrance(`${k}:${props.entranceKey}`);
+src/editorial/StoryNumeral.vue:58:const { phase } = useEntrance(root, {
+src/editorial/StoryNumeral.vue:59:    key: props.entranceKey ? `numeral:${props.entranceKey}` : undefined,
+src/editorial/StoryNumeral.vue:67:const keyed = (slot: string): string | undefined => (props.entranceKey ? `numeral-${slot}:${props.entranceKey}` : undefined);
+src/editorial/StoryNumeral.vue:86:// The entrance: transform and opacity through WAAPI, once.
+src/editorial/StoryNumeral.vue:261:       and the beat grew by the numeral's height when its entrance played). */
+src/filter/ui/FilterPanel.drawer.browser.spec.ts:3:// slides in on glass's sheet spring from wholly off screen and out the same way, with its whole body
+src/filter/ui/FilterPanel.drawer.browser.spec.ts:574:            // The next opening mounts the sheet afresh, and it rises from the foot on glass's spring.
+src/filter/ui/FilterPanel.vue:6:// outside closes it. It slides in on glass's own sheet spring (panel) from fully off screen and out the
+src/filter/ui/FilterPanel.vue:114:    floored box has stood still for the rest of glass's spring (G-HS-1; hotfix REPAIR-1.md). */
+src/filter/ui/SelectionSetPane.vue:109:        const fill = markColorFor(sel.key) ?? "var(--route-accent)";
+src/filter/ui/SelectionSetPane.vue:417:    outline: 2px solid color-mix(in oklab, var(--route-accent), transparent 40%);
+src/interaction/EntityDetail.browser.spec.ts:28:    name: "Pine Springs Preparatory Academy",
+src/interaction/EntityDetail.browser.spec.ts:146:        hover.readout = { origin: "sci-map", title: "Pine Springs Preparatory Academy", facts: [], anchor: { x: 300, y: 300 }, density: "compact" };
+src/interaction/EntityDetail.browser.spec.ts:155:        expect(heading.textContent?.trim()).toBe("Pine Springs Preparatory Academy");
+src/interaction/EntityDetail.browser.spec.ts:200:        expect(sheet.querySelector(".entity-detail__name")?.textContent?.trim()).toBe("Pine Springs Preparatory Academy");
+src/interaction/EntityDetail.browser.spec.ts:212:        // The sheet rises on a spring; measure its detent, not a frame of the rise.
+src/interaction/EntityDetail.exit.browser.spec.ts:111:            // The next opening mounts the sheet afresh, and it rises (or slides) in on glass's spring.
+src/interaction/EntityDetail.vue:183:    floored box has stood still for the rest of glass's spring (G-HS-1; hotfix REPAIR-1.md). */
+src/interaction/EntityDetail.vue:500:                                :style="{ background: origin.swatch ?? 'var(--route-accent, var(--foreground))' }"
+src/interaction/EntityDetail.vue:514:                        <span class="entity-detail__dot" :style="{ insetInlineStart: `${leadTrack.unit}%`, background: origin.swatch ?? 'var(--route-accent, var(--foreground))' }" />
+src/interaction/EntityDetail.vue:894:    stroke: var(--route-accent, currentColor);
+src/interaction/HoverCard.layout.browser.spec.ts:3:// entity is the S1/S2 one (Pine Springs Preparatory Academy, LEA 93N). The breakdown at the /usf state
+src/interaction/HoverCard.layout.browser.spec.ts:170:            title: "Pine Springs Preparatory Academy",
+src/interaction/HoverCard.vue:537:    card to its new seat (the old one out on the exit clock, the new one in on the entrance clock) and a
+src/interaction/HoverCard.vue:609:// ── LT-A06 — ONE ENTRANCE, ONE EXIT, ON ONE CLOCK (the `present` row). The card blooms from the corner
+src/interaction/HoverCard.vue:610:// nearest its mark: opacity 0 to 1 and scale 0.96 to 1 on the row's entrance clock; it leaves by
+src/interaction/HoverCard.vue:847:        <!-- LT-A06 — one entrance and one exit on the present row (onCardEnter, onCardLeave). -->
+src/interaction/ReadoutDrill.vue:33:// (it is a static rung — no entrance motion of its own beyond the card's). The labels are FACTUAL
+src/interaction/SelectionDrilldownPanel.vue:152:        fill: markColorFor(item.key) ?? "var(--route-accent)",
+src/interaction/SelectionDrilldownPanel.vue:703:    outline: 2px solid color-mix(in oklab, var(--route-accent), transparent 40%);
+src/interaction/SelectionDrilldownPanel.vue:728:    background: color-mix(in oklab, var(--route-accent), transparent 86%);
+src/interaction/SelectionDrilldownPanel.vue:731:    outline: 2px solid color-mix(in oklab, var(--route-accent), transparent 40%);
+src/interaction/SelectionDrilldownPanel.vue:789:    outline: 2px solid color-mix(in oklab, var(--route-accent), transparent 40%);
+src/interaction/SelectionDrilldownPanel.vue:821:    outline: 2px solid color-mix(in oklab, var(--route-accent), transparent 40%);
+src/interaction/useAffordanceHint.browser.spec.ts:1:// U/B8 DV repair 1: the first-viz affordance lift obeys the atlas entrance law (motion/useFirstView).
+src/interaction/useAffordanceHint.browser.spec.ts:55:describe("the affordance lift under the entrance law", () => {
+src/interaction/useAffordanceHint.ts:12:// that marker — the interactive plate host) is handed to the atlas entrance law (`observeFirstView`,
+src/interaction/useAffordanceHint.ts:71: * (the entrance law) + the session latch + the PRM fence; the caller mounts it ONCE (HoverCard) and
+src/interaction/useAffordanceHint.ts:123:        // The entrance law owns when "arrived" is: in view for the dwell, after any deep link landed.
+src/motion/Presence.vue:42:    // Opacity on the present row's clock with glass's ease-out; the scale on the present spring.
+src/motion/compileSegment.ts:13://     "director-spring" if trigger ∈ {select, hover, active, filter, load}
+src/motion/compileSegment.ts:18:// spring. (The `scroll` trigger was retired in U/B7c; the reveal register owns scroll-scrubbed reveals.)
+src/motion/compileSegment.ts:26:    `director-scalar` = the plate re-renders off `MotionDirector.scalarFor` (no spring, no rAF);
+src/motion/compileSegment.ts:27:    `director-spring` = one shared impulse spring on the director's self-suspending loop. */
+src/motion/compileSegment.ts:32:    | "director-spring";
+src/motion/compileSegment.ts:67:            return position ? "compositor" : "director-spring";
+src/motion/compileSegment.ts:73:            // On a position trigger these read the ONE cached scalar (no spring, no rAF); on an
+src/motion/compileSegment.ts:74:            // impulse trigger they ride the director's shared, self-suspending spring.
+src/motion/compileSegment.ts:75:            return position ? "director-scalar" : "director-spring";
+src/motion/index.ts:49:// U/B8 A9 · P-G4 — the one entrance law (130 ms first view, the deep-link landing hold).
+src/motion/index.ts:51:// U/OW — the phase tween: tween the data, not the pixels (one spring per plate on a glass row).
+src/motion/index.ts:54:export { springClock, springProgress, type SpringClock, type PhaseClockName } from "./springClock.js";
+src/motion/lean-catalog.ts:40:    | "emphasis" // select/hover/active tint → CSS-var treatment + SpringProgress pulse
+src/motion/lean-catalog.ts:130:/** The press-back: glass's press spring curve (P4-crit-47). */
+src/motion/lean-catalog.ts:172:        // select)` = director-spring — the persistent annotated read). Its scroll trace and the
+src/motion/lean-catalog.ts:227:    // ── EMPHASIS (CSS-var treatment + SpringProgress pulse — select/hover/active, the interaction tier)
+src/motion/lean-catalog.ts:244:        // ActiveRim's mechanism is `emphasis` (a settle-once spring on the `active` edge — NOT a loop).
+src/motion/motion-director.ts:20:import { SpringProgress, NumericAnimation } from "@mkbabb/keyframes.js";
+src/motion/motion-director.ts:23:import { springPreset } from "@mkbabb/glass-ui/motion";
+src/motion/motion-director.ts:41:    `pin` (position IS the value; reverses on scroll-up); a spring/one-shot output for the impulse
+src/motion/motion-director.ts:51:        (no spring, no rAF); 1 off a stage (the un-pinned terminal). */
+src/motion/motion-director.ts:62:        INTERACTION edges to their live driver state (a discrete on/off, no spring); see `scalarFor`. */
+src/motion/motion-director.ts:153:        `pin`; the live spring/one-shot value for impulse triggers. The CANVAS plate reads this and
+src/motion/motion-director.ts:162:    /** True once every live impulse spring has settled + every one-shot completed (the e2e wait handle).
+src/motion/motion-director.ts:165:    /** Tear down the rAF loop + springs (onScopeDispose / onUnmounted). */
+src/motion/motion-director.ts:295:/** One shared `SpringProgress` per impulse trigger (the §4.3 one-engine law — shared across every
+src/motion/motion-director.ts:296:    segment that rides it). Each reads a glass spring row (U-B9 MOTION-PRESETS): nothing is bouncier
+src/motion/motion-director.ts:298:const row = (name: Parameters<typeof springPreset>[0]) => {
+src/motion/motion-director.ts:299:    const { response, dampingFraction } = springPreset(name);
+src/motion/motion-director.ts:316:    /** Advance every live impulse spring one frame (dt in ms). No-op under reduced motion. */
+src/motion/motion-director.ts:318:    /** The resolved scalar for a trigger — `pin` scrubbed, impulse the live spring value, `load` the
+src/motion/motion-director.ts:323:    /** Every live impulse spring settled + the one-shot complete (or reduced motion). */
+src/motion/motion-director.ts:328:    active impulse springs are polled for `idle`; a plate with only `pin` segments is idle immediately
+src/motion/motion-director.ts:334:    const impulse: Record<ImpulseTrigger, SpringProgress> = {
+src/motion/motion-director.ts:335:        select: new SpringProgress(IMPULSE_CONFIGS.select),
+src/motion/motion-director.ts:336:        hover: new SpringProgress(IMPULSE_CONFIGS.hover),
+src/motion/motion-director.ts:337:        active: new SpringProgress(IMPULSE_CONFIGS.active),
+src/motion/motion-director.ts:338:        filter: new SpringProgress(IMPULSE_CONFIGS.filter),
+src/motion/motion-director.ts:457: * segments. `drivers` are the six injected edges. The impulse springs advance on a plain-rAF loop that
+src/motion/motion-director.ts:475:    // `pin` is POSITION-derived (reactive off its clock) — it opens no spring, so a declaration made
+src/motion/motion-director.ts:500:        // Re-arm the loop whenever an impulse edge changes (the spring then chases + settles + stops).
+src/motion/narrative-restore.ts:22:// every element above the anchor sits in view at the top of the page; an entrance that played there
+src/motion/narrative-restore.ts:23:// would be used up off the reader's screen. So entrances wait for the landing: `whenNarrativeLanded`
+src/motion/narrative-restore.ts:72:/** The restorer has an anchor and is driving to it: entrances hold until its settle. */
+src/motion/narrative-restore.ts:77:/** The restorer found no anchor to restore: nothing is owed, entrances go live. */
+src/motion/phase-tween.browser.spec.ts:15:import { springSettleMs } from "./springClock";
+src/motion/phase-tween.browser.spec.ts:187:        const trace = await record(read, springSettleMs("bloom") + 300);
+src/motion/phase-tween.browser.spec.ts:208:        const widths = await record(() => nodes().map((n) => n.querySelector<HTMLElement>(".bar-row__segment")!.getBoundingClientRect().width), springSettleMs("bloom") + 300);
+src/motion/phase-tween.browser.spec.ts:215:        const tops = await record(() => [...before.values()].map((n) => n.getBoundingClientRect().top), springSettleMs("world") + 400);
+src/motion/phase-tween.browser.spec.ts:236:        const heights = await record(() => [ol()], springSettleMs("bloom") + 300);
+src/motion/rankMotionBand.ts:3:// The ONE pure authority for the two geometry consumptions A5 owns: ORDER (the entrance beat) + DURATION
+src/motion/rankMotionBand.ts:14:    /** The entrance ORDER as a reveal-BEAT delay (lede 0, support 1, ancillary 2) — shifts the band
+src/motion/rankMotionBand.ts:48:/** THE BAND RESHAPER (pure) — shift `from` forward by the entrance-order beats, scale the span by
+src/motion/rule.ts:4:// One table, read by every atlas tween. It carries no millisecond for a spring: each clock is a glass
+src/motion/rule.ts:5:// spring row, read live from its tokens through springClock (`--spring-<row>-duration` in,
+src/motion/rule.ts:6:// `--spring-<row>-exit-duration` out). The one literal is the reduced-motion fade, which is not a
+src/motion/rule.ts:7:// spring. CSS reads the same rows by their tokens; the reduced fade is `--motion-reduced-fade`.
+src/motion/rule.ts:8:import type { SpringPresetName } from "@mkbabb/glass-ui/motion";
+src/motion/rule.ts:9:import { springClock, type SpringClock } from "./springClock.js";
+src/motion/rule.ts:26:export const MOTION_RULE: Readonly<Record<MotionKind, SpringPresetName>> = Object.freeze({
+src/motion/rule.ts:73:    /** A chart's entrance. */
+src/motion/rule.ts:74:    chartEntrance: "bloom",
+src/motion/rule.ts:107:export function motionClock(kind: MotionKind): SpringClock {
+src/motion/rule.ts:108:    return springClock(MOTION_RULE[kind]);
+src/motion/rule.ts:114:    /** The entrance, in ms. */
+src/motion/rule.ts:118:    /** The row's spring curve, for anything that moves. */
+src/motion/springClock.ts:1:// motion/springClock.ts — a glass spring row's clock and curve, read from its own tokens (P4-motion-6).
+src/motion/springClock.ts:3:// Glass emits each row as `--spring-<row>` (a CSS linear() curve) and `--spring-<row>-duration` (its
+src/motion/springClock.ts:7:import { SpringProgress, springTimingFunction } from "@mkbabb/keyframes.js";
+src/motion/springClock.ts:8:import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+src/motion/springClock.ts:10:export interface SpringClock {
+src/motion/springClock.ts:14:        times the motion tempo), read from `--spring-<row>-exit-duration`. */
+src/motion/springClock.ts:35:const frameMemo = new Map<SpringPresetName, SpringClock>();
+src/motion/springClock.ts:38:/** The clock and curve of a glass spring row, read live from its tokens (once per frame). */
+src/motion/springClock.ts:39:export function springClock(name: SpringPresetName): SpringClock {
+src/motion/springClock.ts:42:    const clock = readSpringClock(name);
+src/motion/springClock.ts:54:function readSpringClock(name: SpringPresetName): SpringClock {
+src/motion/springClock.ts:55:    const { response, dampingFraction } = springPreset(name);
+src/motion/springClock.ts:65:        probe.style.transition = `opacity var(--spring-${name}-duration) var(--spring-${name})`;
+src/motion/springClock.ts:69:        probe.style.transition = `opacity var(--spring-${name}-exit-duration) linear`;
+src/motion/springClock.ts:71:        // A page without glass's spring tokens (a bare test page) still clocks the row: its analytic
+src/motion/springClock.ts:73:        if (ms <= 0) ms = springSettleMs(name);
+src/motion/springClock.ts:74:        if (exitMs <= 0) exitMs = springExitMs(name);
+src/motion/springClock.ts:76:    const fn = ms > 0 ? springTimingFunction({ response, dampingFraction, maxDuration: ms / 1000 }).fn : (t: number) => t;
+src/motion/springClock.ts:81:export function springExitMs(name: SpringPresetName): number {
+src/motion/springClock.ts:82:    return Math.min(250, Math.max(120, springSettleMs(name) * 0.6));
+src/motion/springClock.ts:90:/** A keyframes.js SpringProgress on a glass row, run from 0 toward 1. It settles inside the row's own
+src/motion/springClock.ts:92:    it starts a spring. No atlas constant stands in for the row. */
+src/motion/springClock.ts:93:export function springProgress(name: SpringPresetName): SpringProgress {
+src/motion/springClock.ts:94:    const { response, dampingFraction, settleBand } = springPreset(name);
+src/motion/springClock.ts:95:    return new SpringProgress({
+src/motion/springClock.ts:106:    read it. Not the CSS clock: that is this times the motion tempo, read live by `springClock`. */
+src/motion/springClock.ts:107:export function springSettleMs(name: SpringPresetName): number {
+src/motion/springClock.ts:108:    const { response, dampingFraction: zeta, settleBand } = springPreset(name);
+src/motion/triggers.ts:11://   select → a discrete selection-store edge (an impulse spring)   ← useSelection
+src/motion/triggers.ts:12://   hover  → a pointer enter/leave edge (an impulse spring)        ← emphasis-policy
+src/motion/triggers.ts:13://   active → a viewport-centre argmin edge (an impulse spring)     ← activeViz
+src/motion/triggers.ts:22:    spring, no rAF, no second poll), composed by
+src/motion/useCountUp.ts:2:// (P3-motion-7; U/ST A-01; reference: gregg's `count` register, a critically damped spring of
+src/motion/useCountUp.ts:5:// It obeys the entrance law (motion/useFirstView.ts): the count plays once, the first time the element
+src/motion/useCountUp.ts:18:import type { SpringProgress } from "@mkbabb/keyframes.js";
+src/motion/useCountUp.ts:19:import { useEntrance } from "./useFirstView.js";
+src/motion/useCountUp.ts:22:import { springProgress } from "./springClock.js";
+src/motion/useCountUp.ts:27:/** The spring's angular frequency for a 0.36 s response, critically damped. */
+src/motion/useCountUp.ts:30:/** The settle of a critically damped spring from 0 to 1 at `ms`, landing exactly at the cap. */
+src/motion/useCountUp.ts:121:    const { phase } = useEntrance(el, { key, restInViewAtMount });
+src/motion/useCountUp.ts:126:    let spring: SpringProgress | null = null;
+src/motion/useCountUp.ts:154:        const velocity = cancel && spring ? spring.velocity : 0;
+src/motion/useCountUp.ts:162:        spring ??= springProgress(MOTION_RULE.dock);
+src/motion/useCountUp.ts:163:        spring.reset(0, Math.max(0, velocity));
+src/motion/useCountUp.ts:164:        spring.target = 1;
+src/motion/useCountUp.ts:167:            const s = spring!;
+src/motion/useCountUp.ts:222:        spring?.dispose();
+src/motion/useFirstView.settle.browser.spec.ts:1:// P3-motion-3: an entrance waits for its element to settle. If content lands above it during the
+src/motion/useFirstView.settle.browser.spec.ts:35:        expect(viewedAt, "no entrance while the element was moving").toBe(0);
+src/motion/useFirstView.ts:1:// motion/useFirstView.ts — THE ONE ENTRANCE LAW (U/B8 A9 and P-G4; reference: gregg src/lib/motion.ts).
+src/motion/useFirstView.ts:3:// Every atlas entrance (a rule that draws in, a map that lands its shapes) obeys one law:
+src/motion/useFirstView.ts:7://      half the viewport, so nothing tall is stranded before its entrance.
+src/motion/useFirstView.ts:19://      still page lasts at most ENTRANCE_STILL_WAIT_MS, so a figure the reader watches while the page
+src/motion/useFirstView.ts:21://   6. (H11) A figure the reader saw and scrolled past before its entrance played is painted at rest
+src/motion/useFirstView.ts:24:// A chart's entrance rides this law too (P3-motion-5): `useEChart` holds the first paint of a chart
+src/motion/useFirstView.ts:25:// that comes up off screen and plays it with the entrance animation on the first view; a chart in
+src/motion/useFirstView.ts:31:/** How long an element must stay in view before its entrance plays. */
+src/motion/useFirstView.ts:36:/** How long the scroll must be still before an entrance may start. */
+src/motion/useFirstView.ts:40:/** The gap between two entrances released from the page queue. */
+src/motion/useFirstView.ts:41:export const ENTRANCE_QUEUE_GAP_MS = 90;
+src/motion/useFirstView.ts:42:/** H11 — the longest an entrance waits in the queue for a still page: past it, it plays while the
+src/motion/useFirstView.ts:44:export const ENTRANCE_STILL_WAIT_MS = 200;
+src/motion/useFirstView.ts:86:/** Run one entrance. One that throws is reported on its own task and never stalls the queue: every
+src/motion/useFirstView.ts:103:    // H11 — an entrance that has waited ENTRANCE_STILL_WAIT_MS plays now, page moving or not, with
+src/motion/useFirstView.ts:105:    const due = waiting.filter((q) => now - q.at >= ENTRANCE_STILL_WAIT_MS).sort(byTop);
+src/motion/useFirstView.ts:110:    } else if (scrollStill() && now - lastRelease >= ENTRANCE_QUEUE_GAP_MS) {
+src/motion/useFirstView.ts:117:    const untilDue = Math.min(...waiting.map((q) => q.at + ENTRANCE_STILL_WAIT_MS)) - t;
+src/motion/useFirstView.ts:119:        ? ENTRANCE_QUEUE_GAP_MS - (t - lastRelease)
+src/motion/useFirstView.ts:124:/** Queue an entrance: it runs when the scroll is still and the figures above it have entered, or
+src/motion/useFirstView.ts:125:    once it has waited ENTRANCE_STILL_WAIT_MS. Returns a cancel. */
+src/motion/useFirstView.ts:126:export function queueEntrance(el: Element, run: () => void): () => void {
+src/motion/useFirstView.ts:128:    // Nothing ahead of it, the page still and the last entrance a gap ago: it runs now.
+src/motion/useFirstView.ts:129:    if (waiting.length === 0 && draining === undefined && scrollStill() && nowMs() - lastRelease >= ENTRANCE_QUEUE_GAP_MS) {
+src/motion/useFirstView.ts:144:export function clearEntranceQueue(): void {
+src/motion/useFirstView.ts:158:    /** The figure's id in the entrance ledger: once its entrance has played on this page visit, a
+src/motion/useFirstView.ts:161:    /** H11 — the element was in view (as the first view counts it) and left before its entrance
+src/motion/useFirstView.ts:163:        comes back. The entrance counts as spent. Without it a pass changes nothing. */
+src/motion/useFirstView.ts:167:// ── THE ENTRANCE LEDGER (U/OW) ───────────────────────────────────────────────────────────────
+src/motion/useFirstView.ts:168:// An entrance plays once per figure per page visit. The ledger is route-scoped: it belongs to the
+src/motion/useFirstView.ts:193:export function beginEntranceVisit(path: string, traversal: boolean): void {
+src/motion/useFirstView.ts:196:/** Has this figure's entrance played on this page visit? */
+src/motion/useFirstView.ts:197:export function entrancePlayed(key: string | undefined): boolean {
+src/motion/useFirstView.ts:200:/** Record that this figure's entrance has played (or that it painted at rest in view). */
+src/motion/useFirstView.ts:201:export function markEntrance(key: string | undefined): void {
+src/motion/useFirstView.ts:207:    first paint": it plays its entrance like any other, so a reader who jumps to a beat sees it enter. */
+src/motion/useFirstView.ts:227:export function clearEntranceLedger(): void {
+src/motion/useFirstView.ts:237:    an entrance held until then never plays. An element clipped by nothing reads the same as its
+src/motion/useFirstView.ts:253:    if (entrancePlayed(key)) return () => {};
+src/motion/useFirstView.ts:272:    // entrance never plays while the element is being pushed down the page.
+src/motion/useFirstView.ts:297:            unqueue = queueEntrance(el, () => {
+src/motion/useFirstView.ts:301:                markEntrance(key);
+src/motion/useFirstView.ts:329:                        markEntrance(key);
+src/motion/useFirstView.ts:349: * nothing), re-arming when it changes, so an entrance turned on after mount still plays once on its
+src/motion/useFirstView.ts:373:export type EntrancePhase = "rest" | "pending" | "play";
+src/motion/useFirstView.ts:375:export interface EntranceOptions extends FirstViewOptions {
+src/motion/useFirstView.ts:382: * The entrance phase of one element under the entrance law. Server render and first client render
+src/motion/useFirstView.ts:385:export function useEntrance(
+src/motion/useFirstView.ts:387:    { restInViewAtMount = false, ...view }: EntranceOptions = {},
+src/motion/useFirstView.ts:388:): { phase: Readonly<Ref<EntrancePhase>> } {
+src/motion/useFirstView.ts:390:    const phase = ref<EntrancePhase>("rest");
+src/motion/useFirstView.ts:400:        // A marked figure (its entrance already played on this visit) paints at rest.
+src/motion/useFirstView.ts:401:        if (entrancePlayed(view.key)) return;
+src/motion/useFirstView.ts:415:                if (entry?.isIntersecting) markEntrance(view.key);
+src/motion/usePhaseTween.ts:1:// motion/usePhaseTween.ts — THE PHASE TWEEN: one spring per plate carries a chart from one phase to
+src/motion/usePhaseTween.ts:4:// The clock is a keyframes.js SpringProgress on a glass row (`springProgress`, from glass
+src/motion/usePhaseTween.ts:5:// `springPreset()` through springClock.ts): `bloom` when both axes keep their quantity, `world` when an
+src/motion/usePhaseTween.ts:9:// A new phase mid-tween retargets the same spring from the frame on screen, keeping its velocity.
+src/motion/usePhaseTween.ts:17:// This file carries no duration and no spring constant: the glass row is the clock.
+src/motion/usePhaseTween.ts:19:import type { SpringProgress } from "@mkbabb/keyframes.js";
+src/motion/usePhaseTween.ts:20:import { springProgress, type PhaseClockName } from "./springClock.js";
+src/motion/usePhaseTween.ts:83:    const springs = new Map<PhaseClockName, SpringProgress>();
+src/motion/usePhaseTween.ts:88:    let spring: SpringProgress | null = null;
+src/motion/usePhaseTween.ts:94:    const springFor = (name: PhaseClockName): SpringProgress => {
+src/motion/usePhaseTween.ts:95:        let s = springs.get(name);
+src/motion/usePhaseTween.ts:96:        if (!s) springs.set(name, (s = springProgress(name)));
+src/motion/usePhaseTween.ts:117:        spring?.reset(1, 0);
+src/motion/usePhaseTween.ts:129:        if (!running || !spring || disposed) return;
+src/motion/usePhaseTween.ts:130:        const value = spring.tickDt(dt);
+src/motion/usePhaseTween.ts:132:        const last = spring.settled;
+src/motion/usePhaseTween.ts:152:            // The first phase paints at rest; its entrance is the caller's.
+src/motion/usePhaseTween.ts:158:        const velocity = running && spring ? spring.velocity : 0;
+src/motion/usePhaseTween.ts:175:        spring = springFor(clock);
+src/motion/usePhaseTween.ts:176:        spring.reset(0, Math.max(0, velocity));
+src/motion/usePhaseTween.ts:177:        spring.target = 1;
+src/motion/usePhaseTween.ts:188:        spring?.reset(1, 0);
+src/motion/usePhaseTween.ts:210:            for (const s of springs.values()) s.dispose();
+src/motion/usePhaseTween.ts:211:            springs.clear();
+src/motion/usePhaseTween.ts:232: * Tween a chart's phase. Every change of `phase` runs one change on the plate's spring; the frame on
+src/motion/useScrollTimeline.ts:90:    /** Per-facet easing for the local `t` (default `smoothStep3`). A spring/overshoot lives
+src/motion/useScrollTimeline.ts:131:        NEVER a spring here (it would ring the whole story off the scroll). */
+src/motion/useScrollTimeline.ts:261:    // is acceptable, a ringing spring is NOT (it would oscillate the whole story off scroll).
+src/motion/variant-registers.ts:5:// from ONE source. Mints NO new curve authority — it CONSUMES tokens.css:951-995 + keyframes.js springs +
+src/motion/variant-registers.ts:10:    springTimingFunction,
+src/motion/variant-registers.ts:11:    springLinearStops,
+src/motion/variant-registers.ts:15:import { springPreset } from "@mkbabb/glass-ui/motion";
+src/motion/variant-registers.ts:42:// ── §3.2 EASE — the bezier tokens + the spring presets, ONE source, two tiers ───────────────────
+src/motion/variant-registers.ts:46:        `linear(...)` string for the springs. The T1 tier reads this. */
+src/motion/variant-registers.ts:53:// same as `expo`; `overshoot` (the press-back) is glass's press spring row. Both tiers read the glass
+src/motion/variant-registers.ts:55:// The 3 spring registers, each a glass spring row (U-B9 MOTION-PRESETS): nothing is bouncier than
+src/motion/variant-registers.ts:57:const row = (name: Parameters<typeof springPreset>[0]) => {
+src/motion/variant-registers.ts:58:    const { response, dampingFraction } = springPreset(name);
+src/motion/variant-registers.ts:61:const SPRING = {
+src/motion/variant-registers.ts:73:    overshoot: { css: springLinearStops(SPRING.press), fn: springTimingFunction(SPRING.press).fn },
+src/motion/variant-registers.ts:74:    soft: { css: springLinearStops(SPRING.soft), fn: springTimingFunction(SPRING.soft).fn },
+src/motion/variant-registers.ts:75:    crisp: { css: springLinearStops(SPRING.crisp), fn: springTimingFunction(SPRING.crisp).fn },
+src/motion/variant-registers.ts:76:    bouncy: { css: springLinearStops(SPRING.bouncy), fn: springTimingFunction(SPRING.bouncy).fn },
+src/motion/variant-spec.ts:15:    spring presets (`soft`/`crisp`/`bouncy`). NEVER a raw cubic-bezier (the SM-10 token law). */
+src/platform/chrome/background/AuroraVeilStage.vue:28:// grammar (BB.W-LIQUID-REVEAL — the spring-present clock + the no-overshoot ease the library DEFINES),
+src/platform/chrome/background/AuroraVeilStage.vue:117:    /* the rim eases on the PUBLISHED reveal clock — the spring-present settle duration + the
+src/platform/chrome/background/composables/atmosphere.ts:274:    palette hue. A chrome-only register token (`--route-accent`, an eyebrow hue) is NOT a data pole. */
+src/platform/chrome/background/composables/useAuroraVeil.ts:39:    /** The COMPLETE staged hue (a full CSS colour string off the live scale, or a `var(--route-accent)`
+src/platform/chrome/dock/Dock.css:305:   content fades in on its entrance clock (`--ease-out`): opacity only, on the run's seats, the site layer and the foot. The
+src/platform/chrome/dock/Dock.css:310:    transition: opacity var(--spring-dock-exit-duration) linear;
+src/platform/chrome/dock/Dock.css:332:   slides out (translate only, on the panel spring) and back; the content reserve under it is fixed
+src/platform/chrome/dock/Dock.home.browser.spec.ts:271:    it("/ to /sci and back: the plate passes through its sizes on the dock spring, one content at a time", async () => {
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:102:    it("opens by its clip on the dock spring, and closes in --duration-fast", async () => {
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:127:        const spring = Number.parseFloat(getComputedStyle(el).transitionDuration.split(",")[0]) * 1000;
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:128:        expect(spring).toBeGreaterThan(150);
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:129:        expect(Math.abs(open - spring), `open ${open.toFixed(0)} ms vs the spring's ${spring} ms`).toBeLessThanOrEqual(40);
+src/platform/chrome/dock/Dock.vue:17:// morph: one scalar on the dock spring, width and height together, the content clipped to the
+src/platform/chrome/dock/Dock.vue:337:// entrance clock (`--ease-out`; LT-A01),
+src/platform/chrome/dock/Dock.vue:385:    swap waits for the plate to land (a frame-by-frame wait, held to the dock spring's length). */
+src/platform/chrome/dock/Dock.vue:517:    // The window is the bar's slide clock (Dock.css: `translate` on the dock spring).
+src/platform/chrome/dock/Dock.zrung.browser.spec.ts:51:        // The rail opens on glass's spring; once it has settled, every rung takes the hit.
+src/platform/chrome/dock/Dock.zrung.browser.spec.ts:109:        ".site-shell{--route-accent:var(--rainbow-signature-1)!important}" +
+src/platform/chrome/dock/MembraneTitleLozenge.vue:12:// heading below the shell's head reserve. It opens by a clip from the disc's cap on the dock spring
+src/platform/chrome/dock/MembraneTitleLozenge.vue:80:   grown from the cap on the dock spring. */
+src/platform/chrome/dock/components/DockNavItem.vue:9:// scale, the WCAG tap floor, and the liquid rung-rise entrance staggered by its `--rivet-i` index.
+src/platform/chrome/dock/components/DockNavItem.vue:156:/* PRM — the raised scale is a spring ease; under reduced motion the rung takes it at once while the
+src/platform/chrome/dock/composables/useDockStepper.browser.spec.ts:130:// U/B8 A9 (DV repair 1): the stepper is the one restorer, so it owns the landing hold every entrance
+src/platform/chrome/dock/composables/useDockStepper.browser.spec.ts:135:// entrances live over the restore, and a link with nothing to restore held them for the page's life.
+src/platform/chrome/dock/composables/useDockStepper.browser.spec.ts:136:describe("the stepper owns the entrance landing hold (A9)", () => {
+src/platform/chrome/dock/composables/useDockStepper.browser.spec.ts:139:    it("an anchor the document did not open on holds entrances until the restore settles", async () => {
+src/platform/chrome/dock/site-transition.ts:13://   its entrance clock while sliding 24 px from the inline end (from the inline start on Back), and the
+src/platform/chrome/masthead/BrandMark.vue:210:/* PRM — the lift is a spring ease; under reduced-motion they become
+src/platform/chrome/masthead/SiteColophon.vue:16:// route's ONE accent authority `var(--route-accent)` (N.WG1 arm F — the retired `ctx.accent`
+src/platform/chrome/masthead/SiteColophon.vue:18:// `--route-*` group on, so the token resolves). This guards the register breach where a
+src/platform/chrome/masthead/SiteColophon.vue:21:// override) → `var(--route-accent)` on a providing route → the brand teal fallback (the
+src/platform/chrome/masthead/SiteColophon.vue:91:    the ONE route accent authority `var(--route-accent)` (N.WG1 arm F — the retired `ctx.accent`
+src/platform/chrome/masthead/SiteColophon.vue:92:    dock-local pole is gone; the colophon lives inside the route subtree where `--route-accent`
+src/platform/chrome/masthead/SiteColophon.vue:96:    props.accent ?? (ctx ? "var(--route-accent)" : "var(--brand, #4996b2)"),
+src/platform/chrome/shell/PlatformShell.vue:30:// The route's `--route-*` theme cascade and the dock-portal registry are bound by `SiteShell`, the
+src/platform/chrome/shell/PlatformShell.vue:134:       slides an off-screen beat in from ±`--reveal-shift` (6vw) — a DECORATIVE, opacity-0 translate the
+src/platform/chrome/shell/SiteShell.vue:13:// It is also the one binder of the active route's `--route-*` theme cascade (the dock and the route
+src/platform/chrome/shell/SiteShell.vue:187:     on the row's exit clock; the arriving page fades in on its entrance clock while sliding 24 px from
+src/platform/chrome/shell/SiteShell.vue:198:    animation: site-leave var(--spring-dock-exit-duration) var(--ease-out) both;
+src/platform/chrome/shell/site-scroll.ts:19:import { beginEntranceVisit } from "../../../motion/useFirstView.js";
+src/platform/chrome/shell/site-scroll.ts:137:    // A traversal resumes the page's entrance ledger: no count-up or entrance replays.
+src/platform/chrome/shell/site-scroll.ts:138:    beginEntranceVisit(to.path, isPop);
+src/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:42:    name: "Pine Springs Preparatory Academy",
+src/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:77:                            h("button", { type: "button", "data-testid": "mark", onClick: () => selection.select("district:93N") }, "Pine Springs"),
+src/platform/chrome/surfaces/surface-seat.browser.spec.ts:46:    name: "Pine Springs Preparatory Academy",
+src/platform/chrome/surfaces/surface-seat.browser.spec.ts:84:                            h("button", { type: "button", "data-testid": "mark", onClick: () => selection.select("district:93N") }, "Pine Springs"),
+src/platform/chrome/surfaces/useSheetExitAtFloor.ts:4:// Glass's detented sheet closes by running its rung to 0 on the detent spring and unmounts when that
+src/platform/chrome/surfaces/useSheetExitAtFloor.ts:5:// spring settles (`detents/use.ts`). Its box has a floor at its chrome (`sheet/styles.css`, 203 px at
+src/platform/chrome/surfaces/useSheetExitAtFloor.ts:6:// 390 × 844), so below the floor the box stops moving while the spring's tail runs. On dist-hf-1 the
+src/platform/chrome/surfaces/view-wheel.browser.spec.ts:35:    name: "Pine Springs Preparatory Academy",
+src/platform/chrome/surfaces/view-wheel.browser.spec.ts:70:                            h("button", { type: "button", "data-testid": "mark", onClick: () => selection.select("district:93N") }, "Pine Springs"),
+src/platform/context/hub.ts:272:    const accent = computed<string>(() => theme?.chrome.accent ?? "var(--route-accent)");
+src/platform/context/hub.ts:276:        warm: theme?.chrome.accentWarm ?? theme?.chrome.accent ?? "var(--route-accent-warm)",
+src/platform/context/hub.ts:277:        cool: theme?.chrome.accentCool ?? theme?.chrome.accent ?? "var(--route-accent-cool)",
+src/platform/provenance/DataViewerRoute.vue:413:    background: color-mix(in srgb, var(--route-accent, var(--primary)) 14%, transparent);
+src/platform/provenance/ProvenanceAppendix.vue:188:        color-mix(in oklab, var(--route-accent), var(--foreground) 50%),
+src/platform/provenance/ProvenanceAppendix.vue:189:        color-mix(in oklab, var(--route-accent), var(--foreground) 22%)
+src/platform/provenance/ProvenanceBar.vue:297:        color-mix(in oklab, var(--route-accent), var(--foreground) 50%),
+src/platform/provenance/ProvenanceBar.vue:298:        color-mix(in oklab, var(--route-accent), var(--foreground) 22%)
+src/platform/provenance/ProvenanceBar.vue:363:        color-mix(in oklab, var(--route-accent), var(--foreground) 50%),
+src/platform/provenance/ProvenanceBar.vue:364:        color-mix(in oklab, var(--route-accent), var(--foreground) 22%)
+src/platform/provenance/SourceLink.vue:36:        color-mix(in oklab, var(--route-accent), var(--foreground) 50%),
+src/platform/provenance/SourceLink.vue:37:        color-mix(in oklab, var(--route-accent), var(--foreground) 22%)
+src/platform/stores/useSelection.ts:131:    // feel instant — S3 §7 "touch is springy, sub-100ms") but close LAZILY (a <~120ms gap-
+src/platform/stores/useSelection.ts:353:    //   • a multi / heterogeneous selection ⇒ `var(--route-accent)` — the route's own pole (already
+src/platform/stores/useSelection.ts:359:    // `var(--route-accent)` expression) — never a raw `--viz-*` token the consumer must re-resolve.
+src/platform/stores/useSelection.ts:365:        return selectedKeys.value.size ? "var(--route-accent)" : null;
+src/skin/brand.ts:77: * gets its `--route-*` group from `themeCssVars` — a category home's chrome and its field then read
+src/skin/category.ts:6:// an atmosphere, or a ramp, and no longer writes `--route-*` (the T-1 double-writer is dead — one
+tests/browser/at-rest.spec.ts:48:    it("waits out a detent spring the box's floor hides", async () => {
+tests/browser/at-rest.ts:2:// rises on a spring, so a fixed number of frames is too few under load: the 390 detail measured
+tests/browser/at-rest.ts:7:// A detented glass sheet is driven by a JS spring, not an animation: it publishes the rung scalar
+tests/browser/at-rest.ts:9:// box holds still as the spring runs. The 390 detail held 171 px from t = 0 to t = 0.19 (about
+tests/browser/at-rest.ts:23:    const spring = (el as HTMLElement).style?.getPropertyValue("--detent-t") ?? "";
+tests/browser/at-rest.ts:24:    return `${r.left},${r.top},${r.width},${r.height},${spring}`;
+tests/browser/engine-setup.ts:14:// a figure in view at the page's first paint rests; one that mounts in view later plays its entrance)
+tests/component/fold-a1.spec.ts:34:        expect(rule(color, ".site-shell {")).toMatch(/--hero-ink: light-dark\(\s*oklch\(from var\(--route-accent\)/);
+tests/component/fold-a1.spec.ts:45:        expect(hero).not.toMatch(/--route-accent|ink-rainbow-signature-1-lg/);
+tests/component/geo-entrance-hold.spec.ts:7:// U/B8 A1 (review) — the entrance HOLD. A map that opts into an entrance keeps its marks unpainted
+tests/component/geo-entrance-hold.spec.ts:8:// until the entrance plays, so a map scrolled into view does not paint final, then snap back to the
+tests/component/geo-entrance-hold.spec.ts:9:// first frame and pop in. Reduced motion never holds and never plays, a switch to it mid-entrance
+tests/component/geo-entrance-hold.spec.ts:10:// cuts every flight to rest, and an entrance turned on after mount still plays once on first view.
+tests/component/geo-entrance-hold.spec.ts:25:// The first view is the atlas entrance law's (`useFirstViewTarget`); its dwell and landing hold are
+tests/component/geo-entrance-hold.spec.ts:30:        // U/OW: the entrance ledger; this file plays each entrance as a first visit.
+tests/component/geo-entrance-hold.spec.ts:31:        entrancePlayed: () => false,
+tests/component/geo-entrance-hold.spec.ts:45:const { useGeoEntrance } = await import("../../src/charts/geo/useGeoEntrance.js");
+tests/component/geo-entrance-hold.spec.ts:85:function setup(entrance: ChoroplethProps["entrance"], reduce = false) {
+tests/component/geo-entrance-hold.spec.ts:98:            sel.includes("data-key") ? els : sel === ".geo-entrance-thread" ? threadEls : [],
+tests/component/geo-entrance-hold.spec.ts:101:    const props = reactive({ entrance }) as unknown as ChoroplethProps;
+tests/component/geo-entrance-hold.spec.ts:105:        const api = useGeoEntrance(field, shapes, props);
+tests/component/geo-entrance-hold.spec.ts:121:describe("useGeoEntrance — the marks are held until the entrance plays", () => {
+tests/component/geo-entrance-hold.spec.ts:141:    it("cuts every flight to rest when reduced motion turns on mid-entrance", async () => {
+tests/component/geo-entrance-hold.spec.ts:152:    it("holds and plays an entrance turned on after mount", async () => {
+tests/component/geo-entrance-hold.spec.ts:156:        props.entrance = { origin: "01", kind: "ripple" };
+tests/component/geo-entrance-hold.spec.ts:185:        const props = reactive({ entrance: { origin: "01", kind: "threads" } }) as unknown as ChoroplethProps;
+tests/component/geo-entrance-hold.spec.ts:186:        const api = effectScope().run(() => useGeoEntrance(ref(null), shapes, props))!;
+tests/component/geo-entrance-hold.spec.ts:193:describe("useGeoEntrance — the flights", () => {
+tests/component/geo-entrance-hold.spec.ts:246:    it("hides the marks and late layers under [data-entrance-pending], only for no-preference with script", () => {
+tests/component/geo-entrance-hold.spec.ts:258:            expect(block![1]).toContain(`[data-entrance-pending] .${cls}`);
+tests/component/geo-entrance.spec.ts:6:import { entranceThreads, originRank } from "../../src/charts/geo/geo-entrance.js";
+tests/component/geo-entrance.spec.ts:8:// U/B8 A1 — the map entrance from an origin. `originRank` turns an origin key and the feature
+tests/component/geo-entrance.spec.ts:9:// centroids into the choropleth's `rank` input (distance order); the `entrance` prop opts a map
+tests/component/geo-entrance.spec.ts:46:describe("entranceThreads — slack threads from the origin to each valued feature", () => {
+tests/component/geo-entrance.spec.ts:55:        expect(entranceThreads("o", shapes).map((t) => t.key)).toEqual(["near", "far"]);
+tests/component/geo-entrance.spec.ts:59:        const [near] = entranceThreads("o", shapes);
+tests/component/geo-entrance.spec.ts:65:        expect(entranceThreads("nowhere", shapes)).toEqual([]);
+tests/component/geo-entrance.spec.ts:105:describe("GeoChoropleth — the opt-in entrance overlay", () => {
+tests/component/geo-entrance.spec.ts:106:    it("renders no thread overlay and no entrance marker unless opted in", async () => {
+tests/component/geo-entrance.spec.ts:108:        expect(html).not.toContain("geo-entrance-threads");
+tests/component/geo-entrance.spec.ts:109:        expect(html).not.toContain("data-entrance");
+tests/component/geo-entrance.spec.ts:113:        const html = await render({ entrance: { origin: "01", kind: "ripple" } });
+tests/component/geo-entrance.spec.ts:114:        expect(html).toContain('data-entrance="ripple"');
+tests/component/geo-entrance.spec.ts:115:        expect(html).not.toContain("geo-entrance-threads");
+tests/component/geo-entrance.spec.ts:118:    it("serves the threads entrance held, with no thread layer (it mounts on the client)", async () => {
+tests/component/geo-entrance.spec.ts:121:        const html = await render({ entrance: { origin: "01", kind: "threads" } });
+tests/component/geo-entrance.spec.ts:122:        expect(html).toContain('data-entrance="threads"');
+tests/component/geo-entrance.spec.ts:123:        expect(html).toContain("data-entrance-pending");
+tests/component/geo-entrance.spec.ts:124:        expect(html).not.toContain("geo-entrance-threads");
+tests/component/geo-entrance.spec.ts:128:        expect(await render({})).not.toContain("data-entrance-pending");
+tests/component/geo-entrance.spec.ts:138:        for (const props of [{ rank }, { rank, entrance: { origin: "01", kind: "ripple" } }]) {
+tests/component/geo-entrance.spec.ts:151:            { rank, redundantChannel: "pattern", entrance: { origin: "01", kind: "ripple" } },
+tests/component/n30-r1-overlay-no-model.spec.ts:4:// phase tween starts while the chart is held for its entrance, so the text overlay is `live` on a chart
+tests/component/o1123-10-numerals.spec.ts:29:        expect(decl.slice(0, 200)).toMatch(/oklch\(from var\(--route-accent\) min\(l, 0\.47\) min\(c, 0\.17\) h\)/);
+tests/component/o1123-10-numerals.spec.ts:30:        expect(decl.slice(0, 200)).toMatch(/oklch\(from var\(--route-accent\) max\(l, 0\.75\) min\(c, 0\.15\) h\)/);
+tests/unit/b8-first-view.spec.ts:1:// U/B8 A9 — the entrance law's first view. An entrance plays after 130 ms of real visibility, a
+tests/unit/b8-first-view.spec.ts:8:    ENTRANCE_QUEUE_GAP_MS,
+tests/unit/b8-first-view.spec.ts:9:    ENTRANCE_STILL_WAIT_MS,
+tests/unit/b8-first-view.spec.ts:12:    clearEntranceQueue,
+tests/unit/b8-first-view.spec.ts:15:    queueEntrance,
+tests/unit/b8-first-view.spec.ts:50:    clearEntranceQueue();
+tests/unit/b8-first-view.spec.ts:94:    it("a pass-through shorter than the dwell does not use the entrance up", () => {
+tests/unit/b8-first-view.spec.ts:199:        queueEntrance(at(0), () => order.push("first"));
+tests/unit/b8-first-view.spec.ts:201:        queueEntrance(at(400), () => order.push("low"));
+tests/unit/b8-first-view.spec.ts:202:        queueEntrance(at(200), () => order.push("high"));
+tests/unit/b8-first-view.spec.ts:203:        vi.advanceTimersByTime(ENTRANCE_QUEUE_GAP_MS);
+tests/unit/b8-first-view.spec.ts:205:        vi.advanceTimersByTime(ENTRANCE_QUEUE_GAP_MS);
+tests/unit/b8-first-view.spec.ts:209:    it("starts no entrance while the page scrolls, for at most ENTRANCE_STILL_WAIT_MS", () => {
+tests/unit/b8-first-view.spec.ts:224:        queueEntrance(at(0), run);
+tests/unit/b8-first-view.spec.ts:225:        for (let t = 40; t < ENTRANCE_STILL_WAIT_MS; t += 40) {
+tests/unit/b8-first-view.spec.ts:229:        expect(run, "no entrance while the page moves, inside the wait").not.toHaveBeenCalled();
+tests/unit/b8-first-view.spec.ts:237:    it("an entrance that throws does not hold the figures behind it", () => {
+tests/unit/b8-first-view.spec.ts:239:        queueEntrance(at(0), () => {});
+tests/unit/b8-first-view.spec.ts:240:        queueEntrance(at(100), () => {
+tests/unit/b8-first-view.spec.ts:241:            throw new Error("a broken entrance");
+tests/unit/b8-first-view.spec.ts:243:        queueEntrance(at(200), run);
+tests/unit/b8-first-view.spec.ts:244:        vi.advanceTimersByTime(ENTRANCE_QUEUE_GAP_MS);
+tests/unit/b8-first-view.spec.ts:245:        expect(() => vi.advanceTimersByTime(1)).toThrow("a broken entrance");
+tests/unit/b8-first-view.spec.ts:246:        vi.advanceTimersByTime(ENTRANCE_QUEUE_GAP_MS);
+tests/unit/b8-first-view.spec.ts:266:        vi.advanceTimersByTime(ENTRANCE_STILL_WAIT_MS + ENTRANCE_QUEUE_GAP_MS);
+tests/unit/b8-first-view.spec.ts:296:        // The entrance is spent: a remount observes nothing.
+tests/unit/b8-first-view.spec.ts:328:        vi.advanceTimersByTime(FIRST_VIEW_DWELL_MS + ENTRANCE_QUEUE_GAP_MS + SCROLL_STILL_MS + 50);
+tests/unit/b8-geo-entrance-law.spec.ts:1:// U/B8 DV · the A1 chase: the choropleth entrance plays under the one atlas entrance law. The a1
+tests/unit/b8-geo-entrance-law.spec.ts:3:// no dwell and no deep-link hold. Fails before (b5f417d): useGeoEntrance imported
+tests/unit/b8-geo-entrance-law.spec.ts:9:describe("the geo entrance obeys the entrance law", () => {
+tests/unit/b8-geo-entrance-law.spec.ts:11:        const src = readFileSync(join(__dirname, "../../src/charts/geo/useGeoEntrance.ts"), "utf8");
+tests/unit/b8-geo-entrance-law.spec.ts:12:        expect(src).toMatch(/import \{ entrancePlayed, useFirstViewTarget \} from "\.\.\/\.\.\/motion\/useFirstView\.js"/);
+tests/unit/b8-unit-chart.spec.ts:15:import { UnitCanvas, UnitMorph, sampleSpring } from "../../src/charts/marks/unit-engine";
+tests/unit/b8-unit-chart.spec.ts:280:    it("samples the keyframes.js spring once, pinned at both ends", () => {
+tests/unit/b8-unit-chart.spec.ts:281:        const lut = sampleSpring({ response: 0.5, dampingFraction: 0.68 }, 256);
+tests/unit/b8-unit-chart.spec.ts:286:        // An underdamped spring overshoots somewhere mid-curve.
+tests/unit/category-skin.spec.ts:32:        // The skin is frozen presentation: no chrome legs, no atmosphere, no ramp, no `--route-*`
+tests/unit/dp1-discrete-columns.spec.ts:23:// morph's clock and sampled spring; the rise is the shared plate entrance.
+tests/unit/dp1-discrete-columns.spec.ts:28:        expect(sfc).toMatch(/\.\.\.entranceOption\(\{\}\)/);
+tests/unit/dp1-ub9-pins.spec.ts:2:// and A2(b) (the morph push eases on the keyframes.js sampled spring).
+tests/unit/dp1-ub9-pins.spec.ts:3:import { springPreset } from "@mkbabb/glass-ui/motion";
+tests/unit/dp1-ub9-pins.spec.ts:6:import { springProgress, springSettleMs } from "../../src/motion/springClock";
+tests/unit/dp1-ub9-pins.spec.ts:36:describe("U/OW · the phase clock is a keyframes.js spring on a glass row", () => {
+tests/unit/dp1-ub9-pins.spec.ts:37:    it("builds bloom and world from glass springPreset, settling inside the row's band", () => {
+tests/unit/dp1-ub9-pins.spec.ts:39:            const row = springPreset(name);
+tests/unit/dp1-ub9-pins.spec.ts:40:            const s = springProgress(name);
+tests/unit/dp1-ub9-pins.spec.ts:50:            expect(Math.abs(t - springSettleMs(name))).toBeLessThan(80);
+tests/unit/dp1-ub9-pins.spec.ts:51:            expect(row.dampingFraction).toBeGreaterThanOrEqual(springPreset("panel").dampingFraction);
+tests/unit/dp5-motion-root.spec.ts:42:        expect(css).toMatch(/\[data-afd="click"\] \{\s*transition: scale var\(--spring-press-exit-duration\)/);
+tests/unit/entrance-ledger.spec.ts:1:// U/OW AV-02 — an entrance plays once per figure per page visit (the route-scoped ledger).
+tests/unit/entrance-ledger.spec.ts:3:import { clearEntranceLedger, entrancePlayed, markEntrance, observeFirstView } from "../../src/motion/useFirstView";
+tests/unit/entrance-ledger.spec.ts:5:describe("the entrance ledger", () => {
+tests/unit/entrance-ledger.spec.ts:8:        clearEntranceLedger();
+tests/unit/entrance-ledger.spec.ts:14:        expect(entrancePlayed("figure-sci-scatter")).toBe(false);
+tests/unit/entrance-ledger.spec.ts:15:        markEntrance("figure-sci-scatter");
+tests/unit/entrance-ledger.spec.ts:16:        expect(entrancePlayed("figure-sci-scatter")).toBe(true);
+tests/unit/entrance-ledger.spec.ts:17:        expect(entrancePlayed(undefined)).toBe(false);
+tests/unit/entrance-ledger.spec.ts:19:        expect(entrancePlayed("figure-sci-scatter")).toBe(false);
+tests/unit/entrance-ledger.spec.ts:26:        markEntrance("map");
+tests/unit/geo-first-view.spec.ts:7:describe("the map entrance", () => {
+tests/unit/geo-first-view.spec.ts:9:        const { MAP_FIRST_VIEW } = await import("../../src/charts/geo/useGeoEntrance");
+tests/unit/geo-no-circle.spec.ts:4:// mount (value words, place words, the tier texture, the entrance) and finds no `<circle>` outside
+tests/unit/geo-no-circle.spec.ts:42:                entrance: { origin: "01", kind: "ripple" },
+tests/unit/glass-contract.spec.ts:267:    // theme. glass 8 removed `--z-index-hovercard` and the `--ease-spring-*` family, so a class like
+tests/unit/lt-a01-timing-table.spec.ts:6:import { springExitMs, springSettleMs } from "../../src/motion/springClock.js";
+tests/unit/lt-a01-timing-table.spec.ts:24:            chartEntrance: "bloom",
+tests/unit/lt-a01-timing-table.spec.ts:33:            const exit = springExitMs(row);
+tests/unit/lt-a01-timing-table.spec.ts:36:            expect(exit).toBeCloseTo(Math.min(250, Math.max(120, springSettleMs(row) * 0.6)), 6);
+tests/unit/motion-presets-census.spec.ts:1:// U-B9 MOTION-PRESETS: every atlas spring reads a glass spring row through springPreset(); no local
+tests/unit/motion-presets-census.spec.ts:6:import { springPreset } from "@mkbabb/glass-ui/motion";
+tests/unit/motion-presets-census.spec.ts:17:/** A spring literal: a dampingFraction (or ζ) bound to a number. */
+tests/unit/motion-presets-census.spec.ts:20:describe("the spring census", () => {
+tests/unit/motion-presets-census.spec.ts:21:    it("finds no local spring literal in src", () => {
+tests/unit/motion-presets-census.spec.ts:31:        const panel = springPreset("panel").dampingFraction;
+tests/unit/motion-presets-census.spec.ts:35:            const name = new RegExp(`${trigger}: row\\("(\\w+)"\\)`).exec(director)![1] as Parameters<typeof springPreset>[0];
+tests/unit/motion-presets-census.spec.ts:36:            expect(springPreset(name).dampingFraction, trigger).toBeGreaterThanOrEqual(panel);
+tests/unit/oklch-stop-bridge.spec.ts:77:        // `--route-accent` is declared `oklch(68% .14 245)`; percent L is a fraction, and percent
+tests/unit/phase-tween.spec.ts:133:    it("runs 0..1 on the spring, clamped, and a second phase at 0.5 starts from the frame on screen", () => {
+tests/unit/phase-tween.spec.ts:139:        // Advance until the spring passes half way.
+tests/unit/spring-clock.spec.ts:1:// P4-motion-6: the plate entrance, the time-series update, the map ripple and the route hand-off read
+tests/unit/spring-clock.spec.ts:2:// glass spring rows (their own clock and curve), not atlas millisecond constants or a masking `ease`.
+tests/unit/spring-clock.spec.ts:12:        expect(read("charts/composables/useEChart.ts")).not.toMatch(/ENTRANCE_MS\s*=|"cubicOut"/);
+tests/unit/spring-clock.spec.ts:14:        expect(read("charts/geo/useGeoEntrance.ts")).not.toMatch(/\b(LAND_MS|FADE_MS|RIPPLE_SPREAD_MS)\s*=/);
+tests/unit/spring-clock.spec.ts:20:    it("clocks the plate entrance on the Panel row", async () => {
+tests/unit/spring-clock.spec.ts:21:        const { entranceOption } = await import("../../src/charts/composables/useEChart");
+tests/unit/spring-clock.spec.ts:22:        const clock = await import("../../src/motion/springClock");
+tests/unit/spring-clock.spec.ts:23:        const spy = vi.spyOn(clock, "springClock");
+tests/unit/spring-clock.spec.ts:24:        const opt = entranceOption({}) as Record<string, unknown>;
+tests/unit/theme-facility.spec.ts:56:    it("binds the SAME --route-* map the retired route-identity writer bound", () => {
+tests/unit/theme-facility.spec.ts:60:            "--route-accent": "var(--viz-diverging-low)",
+tests/unit/theme-facility.spec.ts:61:            "--route-accent-warm":
+tests/unit/theme-facility.spec.ts:63:            "--route-accent-cool": "var(--viz-diverging-high)",
+tests/unit/theme-facility.spec.ts:64:            "--route-eyebrow-hue": "var(--viz-diverging-low)",
+tests/unit/theme-facility.spec.ts:68:            "--route-accent": "teal",
+tests/unit/theme-facility.spec.ts:95:            --route-accent: var(--sci-green);
+tests/unit/theme-facility.spec.ts:99:            "--route-accent",
+tests/unit/title-register-static.spec.ts:40:            // `useCountUp` is the hero's one count-up under the entrance law (P3-motion-7), not the
+tests/unit/u-st-motion-foundation.spec.ts:2:// from value to value without a cut, the rule maps every kind to a glass clock, and no spring
+tests/unit/u-st-motion-foundation.spec.ts:133:    it("the new motion files carry no spring constant", () => {
+tests/unit/w-motion-core-catalog-union.spec.ts:112:        // than the raw `on` roster. The director consults that set only for the impulse springs and
+tests/unit/w-motion-core-catalog-union.spec.ts:126:    it("CurvePersist is the W-64 latch: a director spring on select", () => {
+tests/unit/w-motion-core-catalog-union.spec.ts:128:        expect(compileSegment(seg("CurvePersist", "select")).target).toBe("director-spring");
+tests/unit/w-motion-core-compile-segment.spec.ts:42:            "director-spring",
+tests/unit/w-motion-core-compile-segment.spec.ts:59:                    mechanism === "breath" ? "compositor-idle" : "director-spring",
+tests/unit/w-motion-core-compile-segment.spec.ts:63:    it("THE INVARIANT — no pin reveal or draw ever takes the director-spring path", () => {
+tests/unit/w-motion-core-compile-segment.spec.ts:66:                expect(compileTarget(mechanism, trigger)).not.toBe("director-spring");
+tests/unit/w-motion-core-compile-segment.spec.ts:96:        expect(compiled).toEqual({ target: "director-spring", directorBind: "select" });
+tests/unit/w-motion-core-compile-segment.spec.ts:100:    it("the stage jack: SeriesMorph on `pin` resolves to the cached scalar, never a spring", () => {

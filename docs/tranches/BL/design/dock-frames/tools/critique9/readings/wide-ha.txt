@@ -1,0 +1,204 @@
+custom_components/engine/core/domains/plants.py:136:            spans += [(start, end)] if start < end else []  # a spring gap empties it
+frontend/scripts/codegen-theme.ts:134:/** glass-ui's motion manifest plus each spring's settle time, as `--l-motion-*`. */
+frontend/scripts/codegen-theme.ts:137:    ...MANIFEST_MOTION.filter((name) => name.startsWith("spring-")).map((name) => `${name}-settle`)
+frontend/scripts/gates/library_reach_rows.ts:157:        why: "under a finger the fill is where the finger is, with no spring to catch up",
+frontend/scripts/gates/library_reach_rows.ts:190:        selector: ".glass-capsule, .field-control, .control-surface",
+frontend/scripts/gates/motion_literal.ts:5: * `var(--spring…, fallback)` form, which hides a missing token behind a guess.
+frontend/scripts/gates/motion_literal.ts:8: * moves on a glass-ui spring's curve and clock (`--spring-<x>`, `--spring-<x>-duration` or
+frontend/scripts/gates/motion_literal.ts:10: * glass-ui's `--duration-*` clocks, a spring's raw `-settle` time and any other `--ease-*`
+frontend/scripts/gates/motion_literal.ts:28:        String.raw`var\(\s*--(?:spring|duration|ease|motion|l-motion)[\w-]*\s*,`,
+frontend/scripts/gates/motion_literal.ts:31:        String.raw`(?<![\w-])--spring-[a-z]+-settle(?![\w-])`,
+frontend/scripts/gates/named_colour.ts:30:mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose
+frontend/scripts/gates/named_colour.ts:35:snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white
+frontend/src/cards/glass-automatic/rule_sheet.ts:9: * row busy until the engine reports; a refusal springs the switch back and the row says it in the
+frontend/src/cards/glass-automatic/state.ts:12: * for as long as the house keeps any refusal's mark (`MARK_MS`), and the thumb springs back to the
+frontend/src/cards/glass-day/goodnight.ts:27: * - The Goodnight call itself refused: the thumb springs back and the alarm ink flashes once, and
+frontend/src/cards/glass-house/Resident.ts:63:// The home ring: blooms in from inside the hairline on arrival, on the bloom spring. Its ink
+frontend/src/core/arrive_view.ts:5: * show clock and glass-ui's present spring, on the compositor alone. Under reduced motion it
+frontend/src/core/intent.ts:7: * says the same, when the press ends (confirmed, late or refused, so a refused rail springs
+frontend/src/core/sheet.css:101:@source "../../node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js";
+frontend/src/core/sheet.css:118:@source "../../node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js";
+frontend/src/core/sheet.css:138:@source "../../node_modules/@mkbabb/glass-ui/dist/useSpring-Cj4KZXYG.js";
+frontend/src/core/sheet.css:139:@source "../../node_modules/@mkbabb/glass-ui/dist/useSpringMount-BN0cGqos.js";
+frontend/src/features/glass-exception/tier.ts:11: *   spring when its datum begins after the tile is on screen, reversed on the fast
+frontend/src/features/glass-exception/tier.ts:39:        "animate-[scale-in_var(--spring-present-exit-duration)_var(--ease-out)_reverse]"
+frontend/src/styles/motion/tokens.css:7: * file a part moves on a glass-ui spring, its curve and its own clock together
+frontend/src/styles/motion/tokens.css:17: * Under reduced motion the springs stop (their clocks are 0s) and the fades stay: what moved
+frontend/src/styles/scale.css:9:    --enter-overlay-slide: 8px;
+frontend/src/styles/tokens.css:81:.field-control,
+frontend/src/tiles/choices.ts:6: * lets go when the house says the same or the press ends, so a refused choice springs back.
+frontend/src/tiles/css/bubble.css:144:/* Done: the thing's own report answered the press. The bubble blooms once, on the bloom spring. */
+frontend/src/tiles/css/day.css:75:   which moves to the other's on glass's present spring as they cross (a cut under reduced motion,
+frontend/src/tiles/css/device.css:228:    animation: by-height var(--spring-present-exit-duration) var(--ease-out) reverse;
+frontend/src/tiles/css/rooms.css:113:/* Under a finger the fill is exactly where the finger is, with no spring to catch up. */
+frontend/src/tiles/css/slide.css:252:/* Refused or lapsed: the thumb springs back on its own spring, and the alarm ink flashes once
+frontend/src/tiles/css/tabs.css:131:    animation: dock-bloom var(--spring-bloom-exit-duration) var(--ease-out) reverse both;
+frontend/src/tiles/house_people.ts:24: * a refusal springs back, and under that row's name the alert, "Didn't work" and HA's reason
+frontend/src/tiles/rails.ts:27: * position with the asked level as one mark ahead; a refusal springs it back to the house's value;
+frontend/src/tiles/schedule/figure.ts:9: * Between the forms: the furl (`furl.ts`), one spring moving every line into its ring, while
+frontend/src/tiles/schedule/figure.ts:41:import { FURL, furlSpring, ramp } from "./furl.ts";
+frontend/src/tiles/schedule/figure.ts:128:        let spring: ReturnType<typeof furlSpring> | undefined;
+frontend/src/tiles/schedule/figure.ts:140:            spring?.stop();
+frontend/src/tiles/schedule/figure.ts:151:                spring ??= furlSpring(p.value, (value) => {
+frontend/src/tiles/schedule/figure.ts:154:                spring.toward(target());
+frontend/src/tiles/schedule/figure.ts:214:         * takes the shown form's height and moves to the other's on a spring as they cross, as the
+frontend/src/tiles/schedule/furl.ts:18: * The spring that moves p is keyframes.js's `SpringProgress`. The furl ships behind `FURL` by
+frontend/src/tiles/schedule/furl.ts:23:import { SpringProgress } from "@mkbabb/keyframes.js";
+frontend/src/tiles/schedule/furl.ts:123: * The furl's progress, moved by one spring: `toward(1)` furls the lines into rings, `toward(0)`
+frontend/src/tiles/schedule/furl.ts:126:export function furlSpring(start: number, onFrame: (p: number) => void) {
+frontend/src/tiles/schedule/furl.ts:127:    const spring = new SpringProgress({ response: 0.55, dampingFraction: 1, initial: start });
+frontend/src/tiles/schedule/furl.ts:128:    spring.play((value) => onFrame(Math.min(1, Math.max(0, value))));
+frontend/src/tiles/schedule/furl.ts:131:            spring.target = target;
+frontend/src/tiles/schedule/furl.ts:134:            spring.stop();
+frontend/src/tiles/slide.ts:7: * thumb travels to. A finger takes the thumb to the other end to ask; short of the end it springs
+frontend/src/tiles/slide.ts:20: * instead. Under reduced motion both are still. A refused or lapsed ask springs the thumb back and
+frontend/src/tiles/slide.ts:78:        /** The ask was refused or lapsed: the thumb springs back, the alarm ink flashes once. */
+frontend/src/tiles/stages.ts:5: * breath), the designed item changes only on the report, and a failure springs back with HA's
+frontend/src/tiles/stages.ts:74: * `mine` says the press on its way is this one's. A refusal springs it back; HA's reason is the
+tests/engine_core/test_phase.py:395:SPRING_FORWARD = [  # 23:19 EST; 13:30 EDT, 23 h on; 23:19 EDT; 13:30 EDT
+tests/engine_core/test_phase.py:403:    [(at(2026, 10, 31, 14), FALL_BACK), (at(2027, 3, 13, 14), SPRING_FORWARD)],
+tests/engine_core/test_plants.py:119:def test_block_edges_keep_local_time_across_the_spring_change() -> None:
+tests/engine_core/test_plants.py:132:def test_a_block_the_spring_gap_empties_has_no_span_and_no_edge() -> None:
+tests/frontend/cards/glass-space/controls.component.ts:388:    test("a refused set point springs the ring back to the house's at once", async () => {
+tests/frontend/component/core/blur_block.component.ts:108:            ".field-control",
+tests/frontend/component/core/blur_block.component.ts:112:        await userEvent.hover(one(root, ".field-control"));
+tests/frontend/component/core/blur_block.component.ts:113:        expect(one(root, ".field-control").matches(":hover")).toBe(true);
+tests/frontend/component/core/blur_block.component.ts:212:    // The rise settles (the spring), so the plate's filter is read at rest.
+tests/frontend/component/core/people_blur.component.ts:117:/** The live lenses once the open sheet has risen (glass-ui's spring), each root and filter. */
+tests/frontend/e2e/gates/stage.ts:356:/** Waits until every finite animation in the page has finished (a view's entrance included). */
+tests/frontend/e2e/witness/last_ten/measure.ts:173:                    `${a.target} ${a.props.join("+")} ${Math.round(a.duration)}ms ${a.easing.startsWith("linear(") ? "spring" : a.easing}${a.delay ? ` +${Math.round(a.delay)}` : ""}`
+tests/frontend/e2e/witness/r11/u7/dock_app.ts:110:            // The seat springs to its open width, so it is brought in again once that ends.
+tests/frontend/e2e/witness/r12/board/u3_rows.ts:378:        stage: "Failed (springs back)",
+tests/frontend/e2e/witness/r12/board/u7_rows.ts:6: * engine reports; a refusal springs the switch back and says why under the row. Turning one off
+tests/frontend/e2e/witness/r12_u2.witness.ts:105:    // Rising: a few frames into glass-ui's own entrance, then at rest.
+tests/frontend/e2e/witness/r12_u3.witness.ts:18: *    sim, put back after), the thumb at the far end once the spring has settled. None asks:
+tests/frontend/e2e/witness/r12_u3.witness.ts:217:    // waits at the far end once its spring has settled; then the lock is put back as it was.
+tests/frontend/e2e/witness/r14/u7_webkit.ts:27:/** How long a move's frames are read from its tap: the furl's spring settles inside it. */
+tests/frontend/e2e/witness/u10_parts.ts:278:    // Targets are measured at rest: a dock seat still on its spring is drawn under its size.
+tests/frontend/e2e/witness/u12.witness.ts:137:        // No seat springs across a tab change: each page's dock is drawn still.
+tests/frontend/e2e/witness/u12.witness.ts:138:        const springs = await p.evaluate(() =>
+tests/frontend/e2e/witness/u12.witness.ts:153:            `S3 a tab change moves and resizes nothing, and springs no seat (${width} ${scheme})`,
+tests/frontend/e2e/witness/u12.witness.ts:158:                springs.length === 0 &&
+tests/frontend/e2e/witness/u12.witness.ts:160:            { ...moved, springs }
+tests/frontend/unit/core/intent.test.ts:291:    test("held while on its way, let go when the press ends, so a refused rail springs back", async () => {
+tests/frontend/unit/gates/fixtures/motion_literal/seeded-fallback.css:1:/* UM-13: the var(--spring, ...) fallback form hides a missing token. */
+tests/frontend/unit/gates/static_gates.test.ts:72:    test("is RED on the var(--spring, ...) fallback form", () => {
+tests/frontend/unit/theme/theme.test.ts:200:        // Under reduced motion the springs stop and the fades stay (the last-ten audit): every
+tests/frontend/unit/theme/theme.test.ts:201:        // spring's clock is 0s, no fade's clock is.
+tests/frontend/unit/theme/theme.test.ts:202:        const springs = MOTION_TOKENS.filter((n) => n.endsWith("-settle"));
+tests/frontend/unit/theme/theme.test.ts:203:        expect(springs.length).toBeGreaterThan(0);
+tests/frontend/unit/theme/theme.test.ts:204:        for (const name of springs) expect(reduced, name).toContain(`--${name}: 0s;`);
+tests/frontend/unit/tiles/house_sheet.test.ts:303:    test("a refusal springs back: the ring as it was, and under Mike's name the alert and why", async () => {
+themes/glass/glass.yaml:9:  l-motion-spring-press: "linear(0,0.00284 2.041%,0.01090 4.082%,0.02354 6.122%,0.04014 8.163%,0.06017 10.204%,0.08311 12.245%,0.10850 14.286%,0.13590 16.327%,0.16495 18.367%,0.19528 20.408%,0.22657 22.449%,0.25855 24.490%,0.29095 26.
+themes/glass/glass.yaml:10:  l-motion-spring-present: "linear(0,0.00629 2.041%,0.02330 4.082%,0.04860 6.122%,0.08016 8.163%,0.11629 10.204%,0.15561 12.245%,0.19697 14.286%,0.23945 16.327%,0.28231 18.367%,0.32495 20.408%,0.36689 22.449%,0.40777 24.490%,0.44732 
+themes/glass/glass.yaml:11:  l-motion-spring-dock: "linear(0,0.00382 2.041%,0.01450 4.082%,0.03097 6.122%,0.05224 8.163%,0.07746 10.204%,0.10587 12.245%,0.13678 14.286%,0.16961 16.327%,0.20383 18.367%,0.23897 20.408%,0.27465 22.449%,0.31051 24.490%,0.34627 26.
+themes/glass/glass.yaml:12:  l-motion-spring-panel: "linear(0,0.00971 2.041%,0.03623 4.082%,0.07594 6.122%,0.12565 8.163%,0.18258 10.204%,0.24431 12.245%,0.30881 14.286%,0.37435 16.327%,0.43949 18.367%,0.50310 20.408%,0.56427 22.449%,0.62228 24.490%,0.67665 26
+themes/glass/glass.yaml:13:  l-motion-spring-bloom: "linear(0,0.00596 2.041%,0.02229 4.082%,0.04690 6.122%,0.07797 8.163%,0.11396 10.204%,0.15355 12.245%,0.19561 14.286%,0.23922 16.327%,0.28358 18.367%,0.32804 20.408%,0.37207 22.449%,0.41524 24.490%,0.45721 26
+themes/glass/glass.yaml:14:  l-motion-spring-world: "linear(0,0.01048 2.041%,0.03795 4.082%,0.07740 6.122%,0.12490 8.163%,0.17739 10.204%,0.23251 12.245%,0.28847 14.286%,0.34393 16.327%,0.39792 18.367%,0.44975 20.408%,0.49894 22.449%,0.54522 24.490%,0.58842 26
+themes/glass/glass.yaml:17:  l-motion-spring-press-settle: "0.12s"
+themes/glass/glass.yaml:18:  l-motion-spring-present-settle: "0.2s"
+themes/glass/glass.yaml:19:  l-motion-spring-dock-settle: "0.21s"
+themes/glass/glass.yaml:20:  l-motion-spring-panel-settle: "0.45s"
+themes/glass/glass.yaml:21:  l-motion-spring-bloom-settle: "0.37s"
+themes/glass/glass.yaml:22:  l-motion-spring-world-settle: "0.57s"
+themes/glass/glass.yaml:293:  l-motion-spring-press: "linear(0,0.00284 2.041%,0.01090 4.082%,0.02354 6.122%,0.04014 8.163%,0.06017 10.204%,0.08311 12.245%,0.10850 14.286%,0.13590 16.327%,0.16495 18.367%,0.19528 20.408%,0.22657 22.449%,0.25855 24.490%,0.29095 2
+themes/glass/glass.yaml:294:  l-motion-spring-present: "linear(0,0.00629 2.041%,0.02330 4.082%,0.04860 6.122%,0.08016 8.163%,0.11629 10.204%,0.15561 12.245%,0.19697 14.286%,0.23945 16.327%,0.28231 18.367%,0.32495 20.408%,0.36689 22.449%,0.40777 24.490%,0.44732
+themes/glass/glass.yaml:295:  l-motion-spring-dock: "linear(0,0.00382 2.041%,0.01450 4.082%,0.03097 6.122%,0.05224 8.163%,0.07746 10.204%,0.10587 12.245%,0.13678 14.286%,0.16961 16.327%,0.20383 18.367%,0.23897 20.408%,0.27465 22.449%,0.31051 24.490%,0.34627 26
+themes/glass/glass.yaml:296:  l-motion-spring-panel: "linear(0,0.00971 2.041%,0.03623 4.082%,0.07594 6.122%,0.12565 8.163%,0.18258 10.204%,0.24431 12.245%,0.30881 14.286%,0.37435 16.327%,0.43949 18.367%,0.50310 20.408%,0.56427 22.449%,0.62228 24.490%,0.67665 2
+themes/glass/glass.yaml:297:  l-motion-spring-bloom: "linear(0,0.00596 2.041%,0.02229 4.082%,0.04690 6.122%,0.07797 8.163%,0.11396 10.204%,0.15355 12.245%,0.19561 14.286%,0.23922 16.327%,0.28358 18.367%,0.32804 20.408%,0.37207 22.449%,0.41524 24.490%,0.45721 2
+themes/glass/glass.yaml:298:  l-motion-spring-world: "linear(0,0.01048 2.041%,0.03795 4.082%,0.07740 6.122%,0.12490 8.163%,0.17739 10.204%,0.23251 12.245%,0.28847 14.286%,0.34393 16.327%,0.39792 18.367%,0.44975 20.408%,0.49894 22.449%,0.54522 24.490%,0.58842 2
+themes/glass/glass.yaml:301:  l-motion-spring-press-settle: "0.12s"
+themes/glass/glass.yaml:302:  l-motion-spring-present-settle: "0.2s"
+themes/glass/glass.yaml:303:  l-motion-spring-dock-settle: "0.21s"
+themes/glass/glass.yaml:304:  l-motion-spring-panel-settle: "0.45s"
+themes/glass/glass.yaml:305:  l-motion-spring-bloom-settle: "0.37s"
+themes/glass/glass.yaml:306:  l-motion-spring-world-settle: "0.57s"
+www/glass/chunks/GlassSchedule.85pwKeyp.js:116:	mediumspringgreen: "#00fa9a",
+www/glass/chunks/GlassSchedule.85pwKeyp.js:158:	springgreen: "#00ff7f",
+www/glass/chunks/GlassSchedule.C7mql76a.js:1592:	spring;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1603:	springUnsub;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1608:		this.axis = e?.axis ?? "x", this.transform = e?.transform ?? ((e) => e), this.velocityWindow = e?.velocityWindow ?? Gn, this.bounds = e?.bounds, this.rubberBand = e?.rubberBand ?? Kn, this.snap = e?.snap !== vo
+www/glass/chunks/GlassSchedule.C7mql76a.js:1614:		return this.spring.value;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1617:		return this.spring.velocity;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1620:		return this.spring.settled;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1630:		return this.subscribers.add(e), this.springUnsub ||= this.spring.subscribe((e, t) => this.emit(e, t)), () => {
+www/glass/chunks/GlassSchedule.C7mql76a.js:1631:			this.subscribers.delete(e), this.subscribers.size === 0 && (this.springUnsub?.(), this.springUnsub = void 0);
+www/glass/chunks/GlassSchedule.C7mql76a.js:1638:		this.detach(), this.springUnsub?.(), this.springUnsub = void 0, this.subscribers.clear(), this.spring.dispose();
+www/glass/chunks/GlassSchedule.C7mql76a.js:1648:		this.spring.reset(n, 0), this.samples = [{
+www/glass/chunks/GlassSchedule.C7mql76a.js:1656:		this.spring.target = this.applyBounds(t), this.pushSample(t, e.timeStamp);
+www/glass/chunks/GlassSchedule.C7mql76a.js:1673:			this.bounds && (t = $e(t, this.bounds.min, this.bounds.max)), this.spring.reset(n, r), this.spring.target = t;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1674:		} else if (this.spring.reset(n, r), this.bounds) {
+www/glass/chunks/GlassSchedule.C7mql76a.js:1675:			let e = this.spring.value;
+www/glass/chunks/GlassSchedule.C7mql76a.js:1676:			(e < this.bounds.min || e > this.bounds.max) && (this.spring.target = $e(e, this.bounds.min, this.bounds.max));
+www/glass/chunks/GlassSchedule.C7mql76a.js:2480:			spring: f(),
+www/glass/chunks/GlassTabs.F95MQy4c.js:3800:		h?.removeAttribute("data-dock-press-origin"), h = null;
+www/glass/chunks/GlassTabs.F95MQy4c.js:3807:			h = n, n.setAttribute("data-dock-press-origin", ""), s.value = "full";
+www/glass/chunks/GlassTabs.F95MQy4c.js:4328:			pressVar: "--dock-press-t",
+www/glass/chunks/GlassTabs.rqe2QKP-.js:3800:		h?.removeAttribute("data-dock-press-origin"), h = null;
+www/glass/chunks/GlassTabs.rqe2QKP-.js:3807:			h = n, n.setAttribute("data-dock-press-origin", ""), s.value = "full";
+www/glass/chunks/GlassTabs.rqe2QKP-.js:4328:			pressVar: "--dock-press-t",
+www/glass/chunks/doors_sheet.DIAYRwoV.js:451:], Ie = { class: "labeled-field-copy" }, Le = { class: "labeled-field-control" }, Re = ["aria-live"], ze = /*#__PURE__*/ s(/* @__PURE__ */ T({
+www/glass/chunks/glyphs.C-Wiz8pP.js:356://#region node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js
+www/glass/chunks/glyphs.C-Wiz8pP.js:654:		else if (this.vecTarget.length !== t) throw RangeError(`setTargets length ${t} does not match the armed lane count ${this.vecTarget.length}; the lane buffers are stable references — construct a new SpringProgress for a
+www/glass/chunks/glyphs.C-Wiz8pP.js:918:	if (t === Infinity) throw RangeError(e.dampingFraction === 0 ? "maxDuration \"settle\": an undamped spring never settles; pass a finite maxDuration." : "maxDuration \"settle\": this spring never settles in floating-poin
+www/glass/chunks/glyphs.C-Wiz8pP.js:919:	if (!(t > 0)) throw RangeError("maxDuration \"settle\": the spring starts at rest inside settleThreshold, so there is no span to take; pass a finite maxDuration.");
+www/glass/chunks/glyphs.C-Wiz8pP.js:990://#region node_modules/@mkbabb/glass-ui/dist/useSpring-Cj4KZXYG.js
+www/glass/chunks/glyphs.C-Wiz8pP.js:1027://#region node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js
+www/glass/chunks/glyphs.C-Wiz8pP.js:1074:	if (!t) throw Error(`Unknown spring preset: ${e}`);
+www/glass/chunks/hours_form.DpUUZGKW.js:801:			class: M(V)("number-field__input field-control glass-control-edge")
+www/glass/chunks/hours_form.DtIeFuaB.js:799:			class: D(l)("number-field__input field-control glass-control-edge")
+www/glass/chunks/labeled-field.BDK91sKy.js:27:], C = { class: "labeled-field-copy" }, w = { class: "labeled-field-control" }, T = ["aria-live"], E = /*#__PURE__*/ t(/* @__PURE__ */ m({
+www/glass/chunks/sheet.CZQUIcgD.js:4:	":host{--ink:var(--l-color-foreground);--ink-soft:color-mix(in oklab, var(--l-color-foreground) 68%, transparent);--chrome-room:calc(var(--header-height,56px) + env(safe-area-inset-top) + 76px);color:var(--ink);font-family
+www/glass/chunks/sheet.CZQUIcgD.js:7:	".glyph{fill:none;stroke:currentColor;stroke-width:var(--glyph-stroke);stroke-linecap:round;stroke-linejoin:round;overflow:visible}:not(.button)>.glyph{inline-size:var(--icon-lg);block-size:var(--icon-lg)}.bubble>.glyph{in
+www/glass/chunks/sheet.CZQUIcgD.js:8:	".schedule{container:schedule/inline-size}.schedule-body{flex-direction:column;align-items:center;gap:24px;display:flex}.schedule-column{flex-direction:column;gap:8px;inline-size:min(100%,440px);display:flex}.schedule-sky{
+www/glass/chunks/sheet.CZQUIcgD.js:9:	".row.goodnight-row{display:flex}.row.goodnight-row>.goodnight-name{font-size:var(--type-body);font-weight:600}.goodnight-wait{inline-size:100%;block-size:var(--row-h)}.coming-paused{min-height:var(--touch-target);font-siz
+www/glass/chunks/sheet.CZQUIcgD.js:11:	".dial{aspect-ratio:1;width:100%;color:inherit;font:inherit;touch-action:pan-y;background:0 0;border:0;padding:0;display:block;position:relative;container:dial/inline-size}button.dial{border-radius:var(--radius-circle);cu
+www/glass/chunks/sheet.CZQUIcgD.js:13:	".home-top{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 0 0;display:flex}.home-headline{font-size:var(--type-display-2);letter-spacing:-.03em;text-wrap:balance;color:var(--foreground);margin:0;font-we
+www/glass/chunks/sheet.CZQUIcgD.js:14:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:none}[data-slot=dialog-content]
+www/glass/chunks/sheet.CZQUIcgD.js:16:	".dock-spacer{display:block}.dock-pin{box-sizing:border-box;display:flex;position:relative}.dock-pin[data-pinned]{position:fixed;inset-block-start:calc(var(--header-height) + var(--safe-area-inset-top) + 8px)}.dock-pin:no
+www/glass/chunks/sheet.CZQUIcgD.js:18:	".detail,.sheet-controls,.light-body{flex-direction:column;gap:16px;display:flex}.sheet-controls[data-gone]{opacity:var(--opacity-disabled)}.sheet-head-block{flex-direction:column;align-items:center;gap:8px;display:flex}.
+www/glass/chunks/sheet.CZQUIcgD.js:21:	".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-from);--slide-text:var(--foreground);block-size:var(--slide-h);border-radius:var(--radius-st
+www/glass/chunks/sheet.CZQUIcgD.js:23:	".auto{gap:16px;max-inline-size:560px;margin-inline:auto;display:grid;container:auto/inline-size}.auto-section{gap:12px;display:grid}.auto-words-focal{font-size:var(--type-display-2);text-wrap:balance;margin:0;padding-inl
+www/glass/chunks/sheet.CZQUIcgD.js:24:	".bubble,.slide{--fill-secured:color-mix(in oklab, var(--l-color-success) var(--l-secured-strength), transparent);--fill-open:color-mix(in oklab, var(--l-color-alarm-bright) var(--l-open-strength), transparent);--fill-ala
+www/glass/chunks/sheet.PoF74Pm2.js:4:	":host{--ink:var(--l-color-foreground);--ink-soft:color-mix(in oklab, var(--l-color-foreground) 68%, transparent);--chrome-room:calc(var(--header-height,56px) + env(safe-area-inset-top) + 76px);color:var(--ink);font-family
+www/glass/chunks/sheet.PoF74Pm2.js:7:	".glyph{fill:none;stroke:currentColor;stroke-width:var(--glyph-stroke);stroke-linecap:round;stroke-linejoin:round;overflow:visible}:not(.button)>.glyph{inline-size:var(--icon-lg);block-size:var(--icon-lg)}.bubble>.glyph{in
+www/glass/chunks/sheet.PoF74Pm2.js:8:	".schedule{container:schedule/inline-size}.schedule-frame{flex-direction:column;display:flex}.schedule-body{flex-direction:column;gap:24px;display:flex}.schedule-sky{inline-size:100%}.schedule-column{flex-direction:column;
+www/glass/chunks/sheet.PoF74Pm2.js:9:	".row.goodnight-row{display:flex}.row.goodnight-row>.goodnight-name{font-size:var(--type-body);font-weight:600}.goodnight-wait{inline-size:100%;block-size:var(--row-h)}.coming-paused{margin:8px 0 0}.coming{margin-block-sta
+www/glass/chunks/sheet.PoF74Pm2.js:11:	".dial{aspect-ratio:1;width:100%;color:inherit;font:inherit;touch-action:pan-y;background:0 0;border:0;padding:0;display:block;position:relative;container:dial/inline-size}button.dial{border-radius:var(--radius-circle);cu
+www/glass/chunks/sheet.PoF74Pm2.js:14:	".home-top{justify-items:start;margin-block-end:0}.home-words-enter-active,.home-words-leave-active{transition:opacity var(--l-motion-show) var(--ease-out)}.home-words-leave-active{transition-duration:var(--l-motion-hide)
+www/glass/chunks/sheet.PoF74Pm2.js:15:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:none}[data-slot=dialog-content]
+www/glass/chunks/sheet.PoF74Pm2.js:17:	".dock-spacer{display:block}:host(glass-shell-dock){z-index:3;position:fixed;inset-block-start:calc(var(--header-height) + var(--safe-area-inset-top) + 8px)}:host(glass-shell-dock[data-raised]){z-index:var(--z-index-modal
+www/glass/chunks/sheet.PoF74Pm2.js:19:	".detail,.sheet-controls,.light-body{flex-direction:column;gap:16px;display:flex}.sheet-controls[data-gone]{opacity:var(--opacity-disabled)}.sheet-head-block{flex-direction:column;align-items:center;gap:8px;display:flex}.
+www/glass/chunks/sheet.PoF74Pm2.js:22:	".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-from);--slide-text:var(--foreground);block-size:var(--slide-h);border-radius:var(--radius-st
+www/glass/chunks/sheet.PoF74Pm2.js:25:	".bubble,.slide{--fill-secured:color-mix(in oklab, var(--l-color-success) var(--l-secured-strength), transparent);--fill-open:color-mix(in oklab, var(--l-color-alarm-bright) var(--l-open-strength), transparent);--fill-ala
+www/glass/chunks/shell_dock.R7145szo.js:1209:		h?.removeAttribute("data-dock-press-origin"), h = null;
+www/glass/chunks/shell_dock.R7145szo.js:1216:			h = n, n.setAttribute("data-dock-press-origin", ""), s.value = "full";
+www/glass/chunks/shell_dock.R7145szo.js:1734:			pressVar: "--dock-press-t",
+www/glass/chunks/things.B66tl0RL.js:2256://#region node_modules/@mkbabb/glass-ui/dist/useSpringMount-BN0cGqos.js
+www/glass/chunks/things.B66tl0RL.js:2275:	r.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${e}-exit-duration);transition-timing-function:var(--exit-curve);animation-duration:var(--duration-fast)`, document.body.appendChi
+www/glass/chunks/tier.Z0I6lYtU.js:12:	enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+www/glass/chunks/tier.Z0I6lYtU.js:13:	leaveActiveClass: "animate-[scale-in_var(--spring-present-exit-duration)_var(--ease-out)_reverse]"
+www/glass/chunks/tier.ibSYy25-.js:12:	enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+www/glass/chunks/tier.ibSYy25-.js:13:	leaveActiveClass: "animate-[scale-in_var(--spring-present-exit-duration)_var(--ease-out)_reverse]"
+www/glass/chunks/timesheet.B-KLT_d4.js:71:			class: h(b)("field-control glass-control-edge", t.class)
+www/glass/chunks/timesheet.DjKAQy1-.js:71:			class: d(r)("field-control glass-control-edge", n.class)
+www/glass/chunks/tip.Cz5VKR-V.js:4475://#region node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js
+www/glass/chunks/tip.Cz5VKR-V.js:4739:		else if (this.vecTarget.length !== t) throw RangeError(`setTargets length ${t} does not match the armed lane count ${this.vecTarget.length}; the lane buffers are stable references — construct a new SpringProgress for a n
+www/glass/chunks/tip.Cz5VKR-V.js:4890://#region node_modules/@mkbabb/glass-ui/dist/useSpring-Cj4KZXYG.js
+www/glass/chunks/tip.Cz5VKR-V.js:4927://#region node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js
+www/glass/chunks/tip.Cz5VKR-V.js:4974:	if (!t) throw Error(`Unknown spring preset: ${e}`);
+www/glass/glass-ha.DBpL9GPG.js:73:		easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.DBpL9GPG.js:120:var rt = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press);--spring-present:var(--
+www/glass/glass-ha.DBpL9GPG.js:588:}), $t = "glass-people", en = "fill", tn = Symbol("glass-house opens"), nn = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foreground select-none focus-vi
+www/glass/glass-ha.DBpL9GPG.js:633:				class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+www/glass/glass-ha.DBpL9GPG.js:1092:}), $ = "glass-hold", Vn = "hold", Hn = "animate-[shake_var(--spring-panel-duration)_var(--ease-out)]", Un = S({
+www/glass/glass-ha.De8yQbdI.js:74:		easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.De8yQbdI.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press);--spring-present:var(--
+www/glass/glass-ha.De8yQbdI.js:596:}), tn = "glass-people", nn = "fill", rn = Symbol("glass-house opens"), an = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foreground select-none focus-vi
+www/glass/glass-ha.De8yQbdI.js:641:				class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+www/glass/glass-ha.De8yQbdI.js:1102:}), $ = "glass-hold", Wn = "hold", Gn = "animate-[shake_var(--spring-panel-duration)_var(--ease-out)]", Kn = g({
+www/glass/glass-ha.SR60u8kx.js:73:		easing: t.getPropertyValue("--spring-present").trim()
+www/glass/glass-ha.SR60u8kx.js:120:var rt = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-press);--spring-present:var(--
+www/glass/glass-ha.SR60u8kx.js:588:}), $t = "glass-people", en = "fill", tn = Symbol("glass-house opens"), nn = "resident group flex min-h-11 min-w-11 cursor-pointer flex-col items-center gap-1.5 rounded-card px-1 py-1 text-card-foreground select-none focus-vi
+www/glass/glass-ha.SR60u8kx.js:633:				class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+www/glass/glass-ha.SR60u8kx.js:1092:}), $ = "glass-hold", Vn = "hold", Hn = "animate-[shake_var(--spring-panel-duration)_var(--ease-out)]", Un = S({

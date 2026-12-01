@@ -1,0 +1,37 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: --page-ease=world, --turn-ease=world
+site clock aliases: 
+src/App.vue:68: [curve world] opacity var(--page-clock) var(--page-ease) var(--page-exit-clock),
+src/App.vue:69: [curve world] translate var(--page-clock) var(--page-ease) var(--page-exit-clock);
+src/App.vue:78: [curve world] opacity var(--page-exit-clock) var(--page-ease),
+src/App.vue:79: [curve world] translate var(--page-exit-clock) var(--page-ease);
+src/App.vue:99: [curve world] animation-timing-function: var(--page-ease);
+src/pages/PortraitsPage.vue:188: [curve world] ease: tokenOf(el, "--page-ease") || SPRINGS.settle.css,
+src/pages/PortraitsPage.vue:993: [clock dock; curve dock] translate var(--spring-dock-duration, 382ms) var(--spring-dock, ease-out),
+src/pages/PortraitsPage.vue:994: [clock dock; curve dock] opacity var(--spring-dock-duration, 382ms) var(--spring-dock, ease-out);
+src/pages/ScripturePage.vue:1692: [curve world] transition: padding-block-end var(--page-clock) var(--page-ease);
+src/pages/ScripturePage.vue:1729: [curve world] transition: margin-block-end var(--page-clock) var(--page-ease);
+src/scripture/Folio.vue:535: [clock dock; curve dock] grid-template-columns var(--spring-dock-duration, 210ms) var(--spring-dock, ease-out) 89ms;
+src/scripture/Folio.vue:543: [clock dock; curve dock] grid-template-columns var(--spring-dock-duration, 210ms) var(--spring-dock, ease-out),
+src/scripture/Folio.vue:544: [clock dock] opacity 144ms ease-out var(--spring-dock-duration, 210ms);
+src/scripture/Folio.vue:683: [clock panel; curve panel] left var(--spring-panel-duration, 0.45s) var(--spring-panel, ease-out);
+src/scripture/Folio.vue:700: [clock panel; curve panel] transition: translate var(--spring-panel-duration, 0.45s) var(--spring-panel, ease-out);
+src/scripture/Folio.vue:837: [clock dock] color var(--spring-dock-duration, 210ms) ease-out,
+src/scripture/Folio.vue:838: [clock dock] box-shadow var(--spring-dock-duration, 210ms) ease-out;
+src/scripture/PhraseTray.vue:272: [curve world] transition: block-size var(--page-clock) var(--page-ease);
+src/scripture/reader.css:526: [curve world] transition: opacity calc(var(--page-clock) / 2) var(--page-ease);
+src/scripture/reader.css:547: [curve world] --turn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+src/scripture/reader.css:552: [curve world] --turn-ease: var(--page-ease);
+src/scripture/turn.ts:10: [curve world] * the new page's words arrive from the other side in the same order, each in half the page clock on `--page-ease`.
+src/scripture/turn.ts:191: [curve world] const ease = r ? "ease-in-out" : getComputedStyle(leaf0).getPropertyValue("--turn-ease").trim();
+src/shell/Gloss.vue:185: [curve panel] --reveal-spring: var(--ease-out);
+src/shell/Gloss.vue:186: [clock panel] --reveal-clock: 220ms;
+src/shell/PagesMark.vue:46: [clock dock] transition: fill var(--spring-dock-duration, 210ms) var(--ease-out, ease-out);
+src/shell/lateral.ts:5: [curve world] * `--page-clock` / `--page-ease`. Under reduced motion it is a 144 ms fade only.
+src/shell/lateral.ts:29: [curve world] return el.animate(keys, { duration, easing: look?.ease ?? (css!.getPropertyValue("--page-ease").trim() || "ease-out") });
+src/styles.css:52: [curve world] --page-ease: var(--route-world-spring);
+src/styles.css:236: [curve world] animation: dk-page-out var(--page-exit-clock) var(--page-ease) both;
+src/styles.css:240: [curve world] animation: dk-page-in var(--page-clock) var(--page-ease) var(--page-exit-clock) both;
+src/styles/phi.css:31: [clock present] --route-route-clock: 382ms;
+test/lateral.test.ts:12: [curve world] d.style.setProperty("--page-ease", "linear(0, 0.5, 1)");

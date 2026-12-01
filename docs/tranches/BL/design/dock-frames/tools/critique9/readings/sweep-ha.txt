@@ -1,0 +1,62 @@
+glass curve aliases: --dock-motion-resize=dock fallback, --dock-press-spring=press fallback, --dock-resize-spring=dock, --ease-scroll-spring=world, --enter-menu-spring=present, --enter-overlay-spring=panel, --field-control-ease=press, --reveal-spring=panel, --route-lateral-spring=dock, --route-route-spring=present, --route-world-spring=world, --route-zoom-spring=panel, --transition-liquid-spatial=press
+glass clock aliases: --animate-dock-in=dock derived, --animate-fade-in=present derived, --animate-scale-in=present derived, --animate-slide-up=present derived, --dock-motion-resize=dock derived, --dock-press-spring=press derived, --enter-menu-clock=present, --enter-overlay-clock=panel, --field-control-duration=press, --reveal-clock=panel, --route-lateral-clock=dock, --route-route-clock=present, --route-world-clock=world, --route-zoom-clock=panel, --tab-indicator-duration=dock, --transition-liquid-spatial-duration=press, --turn-dur=world
+site curve aliases: 
+site clock aliases: 
+frontend/src/cards/glass-house/Resident.ts:71: [clock bloom; curve bloom own] "transition-[opacity,transform] duration-(--spring-bloom-duration) ease-(--spring-bloom) " +
+frontend/src/cards/glass-house/Resident.ts:134: [curve present] class: "transition-opacity duration-(--l-motion-show) ease-(--spring-present) group-data-[presence=away]:opacity-55"
+frontend/src/core/arrive_view.ts:66: [curve present] easing: style.getPropertyValue("--spring-present").trim()
+frontend/src/features/glass-exception/tier.ts:37: [clock present; curve present own] enterActiveClass: "animate-[scale-in_var(--spring-present-duration)_var(--spring-present)]",
+frontend/src/features/glass-hold/GlassHold.ts:13: [clock panel] const SHAKE = "animate-[shake_var(--spring-panel-duration)_var(--ease-out)]";
+frontend/src/styles/motion/tokens.css:8: [clock dock; curve dock own] * (`var(--spring-dock-duration) var(--spring-dock)`; a leaving part on `--spring-<x>-exit-duration`),
+frontend/src/styles/motion/tokens.css:24: [curve press] --spring-press: var(--l-motion-spring-press);
+frontend/src/styles/motion/tokens.css:25: [curve present] --spring-present: var(--l-motion-spring-present);
+frontend/src/styles/motion/tokens.css:26: [curve dock] --spring-dock: var(--l-motion-spring-dock);
+frontend/src/styles/motion/tokens.css:27: [curve panel] --spring-panel: var(--l-motion-spring-panel);
+frontend/src/styles/motion/tokens.css:28: [curve bloom] --spring-bloom: var(--l-motion-spring-bloom);
+frontend/src/styles/motion/tokens.css:29: [curve world] --spring-world: var(--l-motion-spring-world);
+frontend/src/styles/motion/tokens.css:32: [clock press] --spring-press-settle: var(--l-motion-spring-press-settle);
+frontend/src/styles/motion/tokens.css:33: [clock present] --spring-present-settle: var(--l-motion-spring-present-settle);
+frontend/src/styles/motion/tokens.css:34: [clock dock] --spring-dock-settle: var(--l-motion-spring-dock-settle);
+frontend/src/styles/motion/tokens.css:35: [clock panel] --spring-panel-settle: var(--l-motion-spring-panel-settle);
+frontend/src/styles/motion/tokens.css:36: [clock bloom] --spring-bloom-settle: var(--l-motion-spring-bloom-settle);
+frontend/src/styles/motion/tokens.css:37: [clock world] --spring-world-settle: var(--l-motion-spring-world-settle);
+frontend/src/styles/motion/tokens.css:54: [clock press] --spring-press-settle: 0s;
+frontend/src/styles/motion/tokens.css:55: [clock present] --spring-present-settle: 0s;
+frontend/src/styles/motion/tokens.css:56: [clock dock] --spring-dock-settle: 0s;
+frontend/src/styles/motion/tokens.css:57: [clock panel] --spring-panel-settle: 0s;
+frontend/src/styles/motion/tokens.css:58: [clock bloom] --spring-bloom-settle: 0s;
+frontend/src/styles/motion/tokens.css:59: [clock world] --spring-world-settle: 0s;
+frontend/src/tiles/arrive.ts:4: [curve present] * 10). It arrives by height on `--spring-present` and leaves by height on the shorter exit clock,
+frontend/src/tiles/css/bubble.css:146: [clock bloom; curve bloom own] animation: bubble-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/day.css:81: [clock present; curve present own] transition: height var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/day_lines.css:169: [clock bloom; curve bloom own] animation: phase-pose var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/device.css:137: [clock bloom; curve bloom own] animation: stop-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/device.css:178: [clock present; curve present own] transition: rotate var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/device.css:208: [curve present] * speed, an off light's preview. By height on `--spring-present`, out on the shorter exit clock;
+frontend/src/tiles/css/device.css:224: [clock present; curve present own] animation: by-height var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/dial.css:199: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+frontend/src/tiles/css/dial.css:277: [clock bloom; curve bloom own] transition: scale var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/home.css:86: [clock press; curve press own] transition: translate var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/marks.css:37: [clock bloom; curve bloom own] transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:81: [clock bloom; curve bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:98: [clock present; curve present own] transition: transform var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/marks.css:110: [clock bloom; curve bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:166: [clock bloom; curve bloom own] transition: transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/marks.css:178: [clock bloom; curve bloom own] transform var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/rooms.css:265: [clock dock; curve dock own] transition: transform var(--spring-dock-duration) var(--spring-dock);
+frontend/src/tiles/css/rooms.css:271: [clock present; curve present own] transform var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/sheet.css:167: [clock present; curve present own] transition: grid-template-rows var(--spring-present-duration) var(--spring-present);
+frontend/src/tiles/css/slide.css:155: [clock press; curve press own] clip-path var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:199: [clock press; curve press own] transition: transform var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:205: [clock press; curve press own] transition: scale var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:237: [clock press; curve press own] animation: slide-nudge var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:242: [clock press; curve press own] animation: slide-nudge var(--spring-press-duration) var(--spring-press);
+frontend/src/tiles/css/slide.css:276: [clock bloom; curve bloom own] animation: slide-bloom var(--spring-bloom-duration) var(--spring-bloom);
+frontend/src/tiles/css/tabs.css:127: [clock bloom; curve bloom own] animation: dock-bloom var(--spring-bloom-duration) var(--spring-bloom) both;
+tests/frontend/cards/glass-space/u13_fix2.component.ts:143: [curve present] test("arrive and leave as one block by height, on --spring-present", async () => {
+tests/frontend/unit/core/arrive_view.test.ts:13: [curve present] element.style.setProperty("--spring-present", "ease-in-out");
+tests/frontend/unit/gates/fixtures/motion_literal/clean.css:5: [clock press; curve press own] transform var(--spring-press-duration) var(--spring-press);
+tests/frontend/unit/gates/fixtures/motion_literal/seeded-fallback.css:3: [curve press] transition-timing-function: var(--spring-press, ease-out);
+tests/frontend/unit/gates/fixtures/motion_literal/seeded-offset.css:4: [clock press] rotate: var(--spring-press-settle);
+tests/frontend/unit/gates/static_gates.test.ts:74: [curve press] expect(found.map(({ match }) => match)).toEqual(["var(--spring-press,"]);
+tests/frontend/unit/gates/static_gates.test.ts:82: [clock press] [4, "--spring-press-settle"]

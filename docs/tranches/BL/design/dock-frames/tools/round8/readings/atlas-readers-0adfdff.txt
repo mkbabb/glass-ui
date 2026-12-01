@@ -1,0 +1,45 @@
+src/charts/composables/useEChart.ts:302:    return 2 * springSettleMs("panel");
+src/charts/composables/useEChart.ts:305:    const panel = springClock("panel");
+src/charts/composables/useTimeSeriesOption.ts:418:    const panel = springClock("panel");
+src/charts/frame/PlateDial.vue:70:    pending = { value: v, timer: setTimeout(flush, surfaceClock("popover", reduced.value).outMs) };
+src/charts/frame/reading-export.ts:76:        await wait(surfaceClock("chartChange").inMs);
+src/charts/geo/useGeoEntrance.ts:65:    let dock: SpringClock = springClock("dock");
+src/charts/geo/useGeoEntrance.ts:180:            dock = springClock("dock");
+src/charts/marks/BarRows.vue:197:            const world = springClock("world");
+src/charts/marks/DiscreteColumns.vue:36:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("bloom"), entranceSpanMs());
+src/charts/marks/RankedBar.vue:9:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/RankedBar.vue:266:        animationDurationUpdate: springClock("world").ms,
+src/charts/marks/RankedBar.vue:267:        animationEasingUpdate: springClock("world").fn,
+src/charts/marks/ScatterPlate.vue:8:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/StackedBar.vue:8:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("bloom"), entranceSpanMs());
+src/charts/marks/TimeSeries.vue:125:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/Treemap.vue:9:export const SETTLE_BOUND_MS = SETTLE_FRAME_MS + Math.max(springSettleMs("world"), entranceSpanMs());
+src/charts/marks/Treemap.vue:363:        animationDurationUpdate: springClock("world").ms,
+src/charts/marks/Treemap.vue:364:        animationEasingUpdate: springClock("world").fn,
+src/charts/scene/PeriodControl.vue:89:        timer = setTimeout(tick, surfaceClock("periodStep").inMs);
+src/charts/scene/PeriodControl.vue:98:    cap = setTimeout(next, surfaceClock("chartChange").inMs);
+src/charts/scene/PeriodControl.vue:142:    timer = setTimeout(tick, surfaceClock("periodStep").inMs);
+src/editorial/CrownFigure.vue:118:        const clock = surfaceClock("heroArrival", reduced.value);
+src/editorial/DashboardHero.vue:228:        const clock = surfaceClock("heroArrival", reduced.value);
+src/editorial/StoryNumeral.vue:90:    const dock = motionClock("dock");
+src/editorial/StoryNumeral.vue:91:    const present = motionClock("present");
+src/interaction/HoverCard.vue:621:    const clock = surfaceClock("hoverCard", reduced.value);
+src/interaction/HoverCard.vue:642:    const clock = surfaceClock("hoverCard", reduced.value);
+src/interaction/HoverCard.vue:693:        const clock = surfaceClock("legendDim", reduced.value);
+src/interaction/HoverCard.vue:700:        const glide = surfaceClock("hoverGlide", reduced.value);
+src/motion/Presence.vue:41:    const clock = surfaceClock("popover");
+src/motion/Presence.vue:51:    const clock = surfaceClock("popover", reduced.value);
+src/motion/rule.ts:106:    return springClock(MOTION_RULE[kind]);
+src/motion/rule.ts:126:    const clock = motionClock(row);
+src/motion/rule.ts:132:    return motionClock("present").ms;
+src/motion/rule.ts:137:    return motionClock("present").exitMs;
+src/motion/springClock.ts:73:        if (ms <= 0) ms = springSettleMs(name);
+src/motion/springClock.ts:82:    return Math.min(250, Math.max(120, springSettleMs(name) * 0.6));
+src/motion/useCountUp.ts:162:        spring ??= springProgress(MOTION_RULE.dock);
+src/motion/usePhaseTween.ts:96:        if (!s) springs.set(name, (s = springProgress(name)));
+src/platform/chrome/dock/Dock.vue:361:            }, surfaceClock("dockSwap").inMs);
+src/platform/chrome/dock/Dock.vue:375:        swapTimer = setTimeout(enterOnceLanded(enter), surfaceClock("dockSwap").outMs);
+src/platform/chrome/dock/Dock.vue:384:        const until = performance.now() + surfaceClock("dockSwap").inMs * 3;
+src/platform/chrome/dock/Dock.vue:500:    if (barOut.value && performance.now() - outAt < surfaceClock("dockSwap").inMs) barOut.value = false;
+src/platform/chrome/dock/components/DockSearchPalette.vue:37:        if (!open) clearTimer = setTimeout(() => (query.value = ""), surfaceClock("popover").outMs + 16);
+src/platform/provenance/VizAppendixDock.vue:117:        const clock = surfaceClock("sourceMethod", reduced());
