@@ -281,6 +281,17 @@
         --dock-control-glyph-size: var(--dock-icon-glyph);
     }
 
+    /* THE ENDS MATCH THE SIDES. A vertical dock's ends are round, half its cross
+       extent, so the end seat's selection disc is concentric with the end only when the
+       end pad equals the side pad. A vertical dock's block pad is therefore its inline
+       pad, in every density and preset, unless the page sets its own.
+       [2026-11-28 · 11.1.2] The rung's block pad (8 px) against its inline pad (12 px)
+       set the end seat's disc 4 px short of the end's centre (the demo's vertical
+       category dock, both engines). */
+    .glass-dock.vertical {
+        --dock-padding-block: var(--dock-padding-inline);
+    }
+
     /* ~~Density-audacious narrow-box carve — when the dock's OWN box is narrow the
        audacious-dock label glyphs compress so the chrome doesn't overflow its host
        (≤14px below 30rem, 15px 30–45rem). Keyed off the dock's `dock` inline-size

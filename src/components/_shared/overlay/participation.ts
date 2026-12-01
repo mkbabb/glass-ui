@@ -9,7 +9,7 @@ import {
     type Ref,
 } from "vue";
 import {
-    useInDockFace,
+    useDockFace,
     useOptionalDockContext,
     type DockHoldKind,
 } from "../../dock/composables/dockContext";
@@ -110,22 +110,24 @@ export function useDockParticipation(o?: {
     hold?: MaybeRefOrGetter<boolean>;
     kind?: DockHoldKind;
     /**
-     * Close this overlay. Called on the dock's COLLAPSE edge, so a dropdown or
-     * popover a seat of the FACE opened never outlives the posture it was opened
-     * from. The collapse owns the close: the overlay states how it closes, the dock
-     * says when. Outside the face (a `#persistent` control, whose trigger stays
-     * painted and live when collapsed) and outside a dock it is never called.
+     * Close this overlay. Called on the posture edge that hides its trigger: the
+     * COLLAPSE for an overlay a seat of the FACE opened, the EXPAND for one opened
+     * from `#collapsed`. So an overlay never outlives the posture it was opened from.
+     * The dock owns the close: the overlay states how it closes, the dock says when.
+     * Outside both faces (a `#persistent` control, whose trigger stays painted and
+     * live in both postures) and outside a dock it is never called.
      */
     close?: () => void;
 }): DockParticipation {
     const dock = useOptionalDockContext();
     const token = useHoldToken(() => dock, o?.kind);
 
-    const inFace = !!dock && useInDockFace();
+    const face = dock ? useDockFace() : null;
+    const inFace = face === "expanded";
     const close = o?.close;
-    if (dock && inFace && close) {
+    if (dock && face && close) {
         watch(dock.expanded, (expanded, was) => {
-            if (was && !expanded) close();
+            if (face === "expanded" ? was && !expanded : !was && expanded) close();
         });
     }
 

@@ -394,10 +394,19 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     }
 
     /* A press anywhere outside the persistent seats ends the seat's claim (the dock's
-       own capture listener has already set it for a press on a seat). */
+       own capture listener has already set it for a press on a seat). Inside or outside
+       is read from the press's composed path: on `window` a press inside a shadow root
+       is retargeted to its outermost host, which a dock mounted in that root does not
+       contain. */
     function onAnyPressStart(e: PointerEvent) {
         if (longPressFired) disarmSwallow();
-        if (!rootEl.value?.contains(e.target as Node)) seatAct = false;
+        if (!pressIsInside(e)) seatAct = false;
+    }
+
+    /** Whether a document-level press landed inside the dock, through shadow roots. */
+    function pressIsInside(e: Event): boolean {
+        const root = rootEl.value;
+        return !!root && e.composedPath().includes(root);
     }
 
     watch(
@@ -648,9 +657,11 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // During transitions, pointer-events:none on dock-layers causes clicks
         // to target the parent element — suppress click-away entirely.
         if (isTransitioning?.value) return;
-        const root = rootEl.value;
-        if (!root || root.contains(e.target as Node)) return;
-        if (isTeleportedTarget(e.target, dockId)) return;
+        // The composed path, never `e.target`: on `document` a press inside a shadow
+        // root reads as its outermost host, so a dock mounted in one folded on its own
+        // seat's press and lost the press.
+        if (!rootEl.value || pressIsInside(e)) return;
+        if (isTeleportedTarget(e, dockId)) return;
 
         collapse();
     }

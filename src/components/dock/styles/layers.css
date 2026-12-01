@@ -8,7 +8,7 @@
  * `--dock-collapsed-px`, BOUNDED by construction off the ONE `--dock-morph-t`
  * scalar; NO per-swap `from/to` ratio, NO per-frame layout-axis lerp), the unified
  * `.is-active` / `.is-leaving` 3-state crossfade + hit-test contract (the
- * a11y-006 anchor), and the per-child reveal stagger (the `--dock-stagger-*` ramp).
+ * a11y-006 anchor), and the two faces' fade (`--dock-fade-window`).
  * The `.dock-layer-group` / switcher / stack live in dock/layer-group.css.
  *
  * ~~and the `layout="grid"` 2D tile-grid arrangement~~ — [2026-08-12 · BK #47 W1
@@ -148,20 +148,23 @@
         transition: visibility 0s linear var(--duration-normal);
     }
 
-    /* Under reduced motion a posture or face change cross-fades. The box lands at once
-       (the spring lands in one frame); the leaving pane fades out over `--duration-fast`
-       on `--exit-curve` and then hides, and the entering pane fades in on the same clock
-       and shows at once. `!important`, as the reduced-motion fallback is a later layer. */
+    /* Under reduced motion a posture or face change cross-fades in place. The box lands
+       at once (the spring lands in one frame) and nothing travels; the leaving pane
+       fades out over `--dock-fade-reduced` (shell.css) on `--exit-curve` and then hides,
+       and the entering pane fades in on the same clock and shows at once. `!important`,
+       as the reduced-motion fallback is a later layer.
+       [2026-11-28 · 11.1.2] ~~over `--duration-fast`~~ (200 ms): a reduced-motion fade
+       keeps a clock of 150 ms or less. */
     @media (prefers-reduced-motion: reduce) {
         :where(.glass-dock, .dock-layer-group) .dock-layer {
             transition:
-                opacity var(--duration-fast) var(--exit-curve),
-                visibility 0s linear var(--duration-fast) !important;
+                opacity var(--dock-fade-reduced, 0.14s) var(--exit-curve),
+                visibility 0s linear var(--dock-fade-reduced, 0.14s) !important;
         }
 
         :where(.glass-dock, .dock-layer-group) .dock-layer.is-active {
             transition:
-                opacity var(--duration-fast) var(--exit-curve),
+                opacity var(--dock-fade-reduced, 0.14s) var(--exit-curve),
                 visibility 0s !important;
         }
     }
@@ -176,31 +179,47 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        /* The active pane is STATICALLY opacity:1, REVEALED by the clip
-           aperture (the box is the reveal mechanism), never faded. There is ZERO
-           opacity authority on the active pane — the aperture uncovers a layout
-           that is laid out ONCE at natural size behind it. Only `visibility 0s`
-           survives (the active layer must paint at once, no fade-in delay — the
-           governing rule). The leaving pane fades on the scalar below. */
+        /* At rest the active pane is opaque. While the dock morphs it is the
+           entering face and fades in on the morph's scalar (THE TWO FACES, below).
+           ~~The active pane is STATICALLY opacity:1, REVEALED by the clip aperture,
+           never faded. There is ZERO opacity authority on the active pane~~
+           [2026-11-23 · 11.1.2] the pane is the one box every entering seat is
+           in, so it carries the entering fade. Only `visibility 0s` survives here: the
+           active layer paints at once, and its opacity is the scalar's, never a
+           transition's. */
         transition: visibility 0s;
     }
 
-    /* The leaving pane fades on the ONE `--dock-morph-t` scalar (the
-       single clock the box rides), gated on `[data-morphing]`. At rest (no morph)
-       the leaving class is already gone, so the scalar-fade is only authored DURING
-       the morph. `opacity: calc(1 - var(--dock-morph-t))` runs 1→0 as the box
-       morphs, in perfect lockstep — no ghost, no flash, no second timer. The pane
-       stays painted (visibility:visible) + untouchable (pointer-events:none) through
-       the fade; the base-rule `visibility 0s linear var(--duration-normal)` hold
-       flips it hidden once the morph state clears on spring-settle. */
+    /* The leaving pane is painted and untouchable through the morph
+       (visibility:visible, pointer-events:none); the base-rule `visibility 0s linear
+       var(--duration-normal)` hold flips it hidden once the morph state clears at the
+       settle. At rest the leaving class is already gone. */
     :where(.glass-dock, .dock-layer-group) .dock-layer.is-leaving {
         opacity: 0;
         visibility: visible;
         pointer-events: none;
     }
 
+    /* THE TWO FACES, OUT THEN IN, on the ONE `--dock-morph-t` scalar `p` (0 → 1 in
+       both directions) and one window `w = --dock-fade-window`: the leaving face reads
+       `clamp(0, 1 − p / w, 1)` and the entering face `clamp(0, 1 − (1 − p) / w, 1)`.
+       With w 0.55 the leaving face is gone by 55 % of the travel and the entering face
+       starts at 45 %, so the two are never at strength together (each 0.09 at the
+       middle), and on the dock spring each fade lasts about 80 ms or more with no 60 Hz
+       step above 0.25. The entering face is the pane, the one box every seat it brings
+       is in, whatever the host authored inside it. At rest neither rule applies, so a
+       settle changes no opacity. Under reduced motion the scalar lands in one frame and
+       the panes' own fade (above) carries the change.
+       [2026-11-23 · 11.1.2] ~~`opacity: calc(1 - var(--dock-morph-t))` on the
+       leaving pane~~ and ~~the per-child reveal~~ (below): the leaving face held 0.7
+       while the entering face reached 0.6 in the same frame, and the entering seats went
+       from 0 to 1 in about 55 ms. */
     .glass-dock[data-morphing] .dock-layer.is-leaving {
-        opacity: calc(1 - var(--dock-morph-t));
+        opacity: clamp(0, calc(1 - var(--dock-morph-t) / var(--dock-fade-window)), 1);
+    }
+
+    .glass-dock[data-morphing] > .dock-controls > .dock-layers > .dock-layer.is-active {
+        opacity: clamp(0, calc(1 - (1 - var(--dock-morph-t)) / var(--dock-fade-window)), 1);
     }
 
     /* Each pane paints the box it holds (O-110): `anchor` writes the shift from where
@@ -234,9 +253,8 @@
         pointer-events: auto;
     }
 
-    /* Opacity now has ONE owner: the `--dock-morph-t` scalar (the leaving
-       pane via `calc(1 - t)`, the entering pane revealed by the clip aperture +
-       child stagger off the SAME scalar). Visibility keeps ONE owner: the delayed
+    /* Opacity now has ONE owner: the `--dock-morph-t` scalar, read by the two
+       panes through one window (THE TWO FACES, above). Visibility keeps ONE owner: the delayed
        `visibility 0s linear var(--duration-normal)` hold of the 3-state fork above
        (the a11y-006 hit-test anchor, LOAD-BEARING) released on spring-settle. ONE
        clock, every axis — the single-scalar thesis FINISHED for opacity. */
@@ -274,106 +292,17 @@
         inset: 0;
     }
 
-    /* The spring-keyed child stagger, now off the SINGLE morph scalar.
-       The driver writes `--dock-morph-t` to the `.glass-dock` root and arms
-       `[data-morphing]` while the spring runs; `--dock-expand-t` (the inheriting
-       directional expanded-ness derived above — 0 collapsed, 1 expanded) cascades
-       to the active pane's children. Each direct child reveals when `--dock-expand-t`
-       crosses its per-child onset, so the controls cascade IN ON the physical morph
-       — symmetric in both directions (expand fades them in outer→in, collapse fades
-       them back out) and an interrupted morph carries the cascade with it (no
-       orphaned timers). The active PANE stays statically opacity:1 (revealed by the
-       clip aperture); only its CHILDREN ride this per-child onset (the
-       clip-reveal contract is NOT regressed).
-
-       The reveal is a pure `calc` ramp: `opacity = clamp(0, (expand-t − onset) /
-       window, 1)`. Gated on the root `[data-morphing]` so at REST the children
-       carry no opacity authority (default cascade → 1). Under PRM the spring's
-       `respectReducedMotion` jumps `--dock-morph-t` 0→1 in one frame → `--dock-expand-t`
-       lands at the endpoint → the cascade collapses to 0 stagger frames; the
-       global PRM gate strips `translate` so the rise snaps too. */
-    .glass-dock[data-morphing] .dock-layer.is-active > :not(.dock-run-mark) {
-        --dock-stagger-window: var(--dock-stagger-window-size, 0.55);
-        --dock-stagger-onset: 0;
-        /* Factor the reveal ramp into ONE named var so opacity AND
-           the center-coupled scale read the SAME clamp (fade coupled to
-           transform). */
-        --child-reveal: clamp(
-            0,
-            calc(
-                (var(--dock-expand-t) - var(--dock-stagger-onset)) /
-                    var(--dock-stagger-window)
-            ),
-            1
-        );
-        opacity: var(--child-reveal);
-        /* The rise is a center-coupled SCALE pop (0.82 → 1 on the
-           reveal ramp, transform-origin center), NOT an independent `translate: 0
-           4px` vertical hop. The children inherit the SAME center-anchored read as the box
-           — a small inertial pop FROM the center, coupled to opacity. The global PRM gate
-           strips `scale` → snap. */
-        scale: calc(0.82 + 0.18 * var(--child-reveal));
-        transform-origin: center;
-        /* The morph writes this opacity and scale every frame. A seat keeps its own
-           transition list at rest (run.css), and a list that tweens `opacity` or
-           `scale` would trail each frame's value by its own duration, so the seat
-           would hold full strength into the first frames of an unfold. While the
-           dock morphs, its seats run on the morph's clock alone. */
-        transition: none;
-    }
-
-    /* Per-child onsets off the ONE `--dock-stagger-step` token. The hand-typed
-       0.08/0.16/0.24/0.32/0.4 ladder is RETIRED — the onsets derive from the single
-       token, so retuning the cascade beat is a one-token override.
-       ~~Each successive control starts `step` later than the one before it (`onset =
-       step × (childIndex − 1)`) … capped at the 6th child (`nth-child(n + 6)` holds
-       at `step × 5`).~~ — [2026-09-22 · O-32 §4.3 L-23] no rule on disk has matched
-       that description; the ladder below is what paints.
-       ~~The SYMMETRIC center-out stagger … center pair = onset 0 via the base rule,
-       then ±1, ±2 … the reveal radiates center-out~~ — [2026-09-22 · O-32 §4.3 L-23]
-       the paint was always edge-in, and edge-in is the intent: the controls reveal
-       OUTER→IN (the edge pair at onset 0, the middle last), as the reveal note above
-       says; collapse rewinds the same ramp, so the middle fades first and the edges last.
-
-       THE LADDER. A control's onset is `step × min(distance from the nearer edge, 3)`,
-       counted over CONTROLS ONLY: `nth-child(… of :not(.dock-separator, .dock-run-mark))`. A
-       DockSeparator is a sibling child of the layer, so counting `of *` gave each
-       hairline a rung and shifted every control past it (O-32 L-23, fourier's
-       CanvasControlsDock). Each rung is bounded from BOTH ends — ±1 is 2nd from one
-       edge and at least 2nd from the other, ±2 likewise at 3rd, the deep middle at
-       least 4th from both — so the rungs are disjoint and the ladder is symmetric at
-       every length (3 controls → 0 1 0, 5 → 0 1 2 1 0, 10 → 0 1 2 3 3 3 3 2 1 0).
-       Separators take no rung: they hold the base onset 0. The run's mark
-       (`.dock-run-mark`, run.css) is no control and no seat: it takes no rung and no
-       reveal. A long row finishes
-       within the morph window because the deep middle holds at `step × 3`.
-       (`sibling-index()` would collapse this to one declaration, but it is not yet
-       Baseline across Safari/Firefox; `nth-child(… of S)` is Safari 16.4+ /
-       Chrome 111+ / Firefox 113+.) */
-    /* ring ±1 — 2nd control from the nearer edge */
-    .glass-dock[data-morphing]
-        .dock-layer.is-active
-        > *:nth-child(2 of :not(.dock-separator, .dock-run-mark)):nth-last-child(n + 2 of :not(.dock-separator, .dock-run-mark)),
-    .glass-dock[data-morphing]
-        .dock-layer.is-active
-        > *:nth-last-child(2 of :not(.dock-separator, .dock-run-mark)):nth-child(n + 2 of :not(.dock-separator, .dock-run-mark)) {
-        --dock-stagger-onset: calc(var(--dock-stagger-step) * 1);
-    }
-    /* ring ±2 — 3rd control from the nearer edge */
-    .glass-dock[data-morphing]
-        .dock-layer.is-active
-        > *:nth-child(3 of :not(.dock-separator, .dock-run-mark)):nth-last-child(n + 3 of :not(.dock-separator, .dock-run-mark)),
-    .glass-dock[data-morphing]
-        .dock-layer.is-active
-        > *:nth-last-child(3 of :not(.dock-separator, .dock-run-mark)):nth-child(n + 3 of :not(.dock-separator, .dock-run-mark)) {
-        --dock-stagger-onset: calc(var(--dock-stagger-step) * 2);
-    }
-    /* ring ±3 — the deep middle, 4th or further from BOTH edges (a long row finishes in-window) */
-    .glass-dock[data-morphing]
-        .dock-layer.is-active
-        > *:nth-child(n + 4 of :not(.dock-separator, .dock-run-mark)):nth-last-child(n + 4 of :not(.dock-separator, .dock-run-mark)) {
-        --dock-stagger-onset: calc(var(--dock-stagger-step) * 3);
-    }
+    /* [2026-11-23 · 11.1.2] ~~The spring-keyed child stagger: each direct child
+       of the active pane revealed on its own onset, edge-in, with a 0.82 → 1 scale pop
+       about its centre~~ DELETED, with its knobs `--dock-stagger-window-size` and
+       `--dock-stagger-step`. A pane's direct child is whatever the host authored. A
+       `display: contents` group (fourier's account seat, glass's bottom dock) has no box,
+       so its opacity and scale paint nothing: its seats stood at full strength from the
+       first frame of an open while every other seat was at 0. A group with a box was one
+       rung, and the pop scaled it about its own centre, sliding its end seats along the
+       dock (31.6 px on color's dock, 49.6 px on glass's bottom dock, 8 px on fourier's
+       page seats). The entering face now fades as the pane (THE TWO FACES, above), and
+       the seats stand where they rest while the plate's edge uncovers them. */
 
     /* The at-rest clip-lift moved to `.expanded:not([data-morphing])` /
        `.always-expanded:not([data-morphing])` (the clip-shell block at the top).

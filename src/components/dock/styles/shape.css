@@ -143,6 +143,17 @@
         will-change: transform;
     }
 
+    /* A collapse from rest starts unscaled, where no origin moves a region, and each
+       posture lays its own pad out (morph.css), so the region's laid box is not the box
+       it painted. `anchor` writes that difference, and the region carries it out along
+       the scalar: the box it painted at the first frame, its rest at the end. */
+    .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-persistent {
+        translate: calc(var(--dock-region-shift) * (1 - var(--dock-morph-t))) 0;
+    }
+    .glass-dock[data-morphing].vertical > .dock-controls > .dock-persistent {
+        translate: 0 calc(var(--dock-region-shift) * (1 - var(--dock-morph-t)));
+    }
+
     /* ── The dock is a LOUD MOTION DRIVER (design §L4) ──────────────────────────
        The dock pins `--motion-weight: 1` on its own scope so the descendant control
        motion (the glass-atom / btn cartoon-press punch recipes, which read
