@@ -129,6 +129,17 @@
     initial-value: 0px;
 }
 
+/* A persistent region's shift on the morph axis, written by `anchor` for a morph that
+   starts unscaled (a collapse from rest): from where the new posture lays the region out
+   to the box it painted, as a percentage of its own box. The region carries it scaled by
+   `1 - --dock-morph-t`, so it paints that box at the first frame and its rest at the
+   end. Non-inheriting, `0px` where none is written. */
+@property --dock-region-shift {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+}
+
 /* The plate scalar the `clip-path` visible-extent morph reads. `inherits: false` is
    LOAD-BEARING (the opposite of `--dock-morph-t`, which MUST inherit to its descendant
    readers): the plate scalar has NO descendant reader, so un-inherited is correct.
@@ -257,6 +268,26 @@
            it lives HERE, with the terms it is computed from, because a reserve that
            drifts from the ring it reserves for is worse than none. */
         --dock-ring-reserve: calc(var(--dock-ring-width) + var(--dock-ring-offset));
+    }
+
+    /* THE INK TAKES THE PLATE'S CLOCK ON A SCHEME FLIP. The page's ground and the dock's
+       plate change in the frame the scheme flips; a seat's words, glyph and hover fill
+       ran their own `--dock-motion-fast` cross-fade after them, and for about 100 ms the
+       words were faint on the new plate. The flip is marked on `<html>` for the frame it
+       paints in (`data-glass-scheme-flip`, `useGlobalDark`), and in that frame the
+       seats' surface legs take no time, so they change with the plate. A hover or a
+       press still tweens. */
+    :root[data-glass-scheme-flip]
+        :where(
+            .glass-dock,
+            .dock-layer-tab,
+            .dock-icon-button,
+            .dark-mode-toggle-button,
+            .dock-tab-button,
+            .dock-select-trigger,
+            .dock-dropdown-trigger
+        ) {
+        --dock-motion-fast: 0s linear;
     }
 
     /* Shared four-state contract — the focus-visible ring + disabled paint are

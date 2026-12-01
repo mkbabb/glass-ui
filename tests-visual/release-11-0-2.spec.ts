@@ -1444,8 +1444,8 @@ test("transition · a control slotted into a dock's run keeps its own transition
 // where those clip, against the plate's painted box; and each item's effective opacity
 // (the product of its own and its ancestors'). No visible item stands outside the plate,
 // and between two frames no item's opacity moves faster than the morph itself: by more
-// than the reveal ramp's slope (one over the dock's `--dock-stagger-window-size`) times
-// the change in `--dock-expand-t`, plus 0.05. A frame the engine drops moves t further and allows a larger step; a drop from
+// than the faces' fade slope (one over the dock's `--dock-fade-window`, layers.css THE TWO
+// FACES) times the change in `--dock-expand-t`, plus 0.05. A frame the engine drops moves t further and allows a larger step; a drop from
 // 1 to 0 while t barely moves does not pass.
 async function foldFrames(page: Page, dir: "expand" | "collapse") {
     await page.evaluate(() => {
@@ -1463,7 +1463,7 @@ async function foldFrames(page: Page, dir: "expand" | "collapse") {
             const d = dock.getBoundingClientRect();
             const raw = cs.getPropertyValue("--dock-expand-t").trim();
             const n = parseFloat(raw.replace(/^calc\(1 - /, ""));
-            const ramp = parseFloat(cs.getPropertyValue("--dock-stagger-window-size")) || 0.55;
+            const ramp = parseFloat(cs.getPropertyValue("--dock-fade-window")) || 0.55;
             const f: F = { morphing: dock.hasAttribute("data-morphing"), t: raw.startsWith("calc(1 - ") ? 1 - n : n, window: ramp, items: [] };
             for (const el of items) {
                 let o = getComputedStyle(el).visibility === "hidden" ? 0 : 1;

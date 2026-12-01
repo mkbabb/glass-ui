@@ -186,10 +186,10 @@
        √(1 + 1.625²)/1.625 = 1.174× the grasp radius and decaying monotonically to the
        rung — under the 1.25× bound at every rung, by the arithmetic above.
 
-       The clock is the EFFECTS register's own: `--ease-standard` over the dock
-       spring's settle. (The prototype measured 177.9ms; that is recorded as what it
-       used, not as a requirement — a raw literal here would mint a clock beside the
-       register table.) The ink lerps across the same envelope and lands on
+       The clock is the EFFECTS register's own: `--ease-standard` over 0.21 s, the dock
+       spring's seen settle, scaled by `--motion-tempo`. A bezier does not read a
+       spring's clock: that clock is the spring curve's horizon, which runs until the
+       spring is within 0.1 %, and a fade on it would last twice as long. The ink lerps across the same envelope and lands on
        `--glass-veil-rest` — the SAME value the plate resolves once the carriers
        unmount, so the unmount is value-identical and there is no step at the end. */
     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
@@ -199,11 +199,11 @@
     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
         > .glass-grasp-carrier[data-grasp="grasp"] {
         opacity: 0;
-        transition: opacity var(--spring-dock-duration) var(--ease-standard);
+        transition: opacity calc(0.21s * var(--motion-tempo)) var(--ease-standard);
     }
     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
         --glass-veil-rung: var(--glass-veil-rest);
-        transition: --glass-veil-rung var(--spring-dock-duration) var(--ease-standard);
+        transition: --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard);
     }
 
     /* NO `prefers-reduced-motion` arm, and the omission is the ruling. The release is

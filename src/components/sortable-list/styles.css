@@ -223,14 +223,16 @@
             border-radius var(--spring-press-duration) var(--spring-press),
             box-shadow var(--spring-press-duration) var(--spring-press),
             backdrop-filter var(--spring-press-duration) var(--spring-press),
-            opacity var(--spring-press-exit-duration) var(--spring-press);
+            opacity var(--spring-press-duration) var(--spring-press);
     }
 
     .sortable-ghost[data-lift] {
         border-radius: var(--radius-card);
     }
 
-    /* The landing cross-fade: the row is already home underneath. */
+    /* The landing cross-fade: the row is already home underneath. The fade is the press
+       spring on its own clock. The curve runs to its spring's 0.1 % horizon, so over the
+       shorter exit clock it would play that spring more than twice as fast. */
     .sortable-ghost[data-done] {
         opacity: 0;
     }

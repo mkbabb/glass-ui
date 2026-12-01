@@ -377,7 +377,7 @@ describe("useDockExpandedSize", () => {
         unmount();
     });
 
-    // The collapsed posture's own rules (`.collapsed:has(.dock-layer--summary:empty)`
+    // The collapsed posture's own rules (`.collapsed[data-summary="empty"]`
     // and the interpolated padding) are chrome the expanded endpoint must not carry,
     // read while the dock is collapsed. A host-bound root does not take the correction.
     it("reads the expanded endpoint with the expanded posture's chrome while collapsed", () => {

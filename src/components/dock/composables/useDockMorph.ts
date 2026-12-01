@@ -95,6 +95,14 @@ export function useDockMorphOrchestrator(
             inheritVelocityScale: reversing ? -1 : 1,
             onFrame: (value) => {
                 root()?.style.setProperty("--dock-morph-t", `${value}`);
+                // THE MORPH LANDS WHERE IT IS SEEN TO LAND. Every channel the scalar
+                // drives is clamped at 1 (the size blend and both faces' fades), so
+                // nothing moves after the spring first reaches its target. Its own settle
+                // waits for |v| < 1e-3/s and came 280 to 300 ms later, with the reserved
+                // box and the scale held through that pause, then stepped. A live spring
+                // only: under reduced motion it has settled already and `onSettle` lands
+                // it.
+                if (value >= 1 && dockSpring.live) settle();
             },
             onSettle: settle,
         });

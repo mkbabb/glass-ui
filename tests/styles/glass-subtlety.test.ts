@@ -739,11 +739,13 @@ describe("grasp register — the material answers the hand", () => {
         expect(graspRule![1]).toContain("transition");
     });
 
-    it("rides the register table's clock — no minted literal", () => {
-        // The prototype measured 177.9ms; a raw literal here would mint a clock beside
-        // the register table instead of reading it.
-        expect(grasp).toContain("var(--spring-dock-duration)");
+    it("fades on the dock row's seen settle, a bezier off the spring's clock", () => {
+        // A bezier does not read a spring's clock: `--spring-dock-duration` is the dock
+        // curve's horizon (the spring within 0.1 %), twice the time the job is seen to
+        // take. The fade keeps the 0.21 s it ran before that horizon, tempo-scaled.
+        expect(graspCss).toContain("calc(0.21s * var(--motion-tempo))");
         expect(grasp).toContain("var(--ease-standard)");
+        expect(graspCss).not.toContain("var(--spring-dock-duration)");
         expect(graspCss).not.toMatch(/transition:[^;]*\d+ms/);
     });
 
@@ -1076,8 +1078,8 @@ describe("grasp register — the material answers the hand", () => {
         expect(rule![1], "the scoped shorthand drops the register's ink channel").toContain(
             "--glass-veil-rung",
         );
-        expect(rule![1], "the exception re-types a clock instead of reading one").toContain(
-            "var(--spring-dock-duration)",
+        expect(rule![1], "the exception's ink rides the register's own clock").toContain(
+            "calc(0.21s * var(--motion-tempo))",
         );
         expect(rule![1]).toContain("var(--ease-standard)");
         expect(rule![1], "a literal duration would mint a second clock").not.toMatch(/\d+ms/);

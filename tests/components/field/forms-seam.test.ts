@@ -115,7 +115,8 @@ describe("W-FIELD — the forms-seam lane battery", () => {
 
         expect(register).toMatch(/transition:/);
         expect(register).toMatch(/--field-control-ease:\s*var\(--spring-press\)/);
-        expect(register).toMatch(/--field-control-duration:\s*var\(--duration-control\)/);
+        // The press curve rides its own clock: replayed on another, it is another curve.
+        expect(register).toMatch(/--field-control-duration:\s*var\(--spring-press-duration\)/);
 
         // Hover is fenced behind a real pointer; the PRM arm exists AND the live
         // arm above it does, so the reduce arm cannot pass on a dead tree.

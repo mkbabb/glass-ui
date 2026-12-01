@@ -91,8 +91,7 @@ const placementProps = computed(() => ({
     sideOffset: props.sideOffset,
     align: props.align,
     alignOffset: props.alignOffset,
-    // reka's own door: PopperContent places against `reference ?? the trigger`.
-    reference: props.reference,
+    reference: props.reference ?? ownTrigger.value,
     avoidCollisions: true,
     collisionPadding: 16,
 }));
@@ -165,6 +164,18 @@ const leave = useLeaveFinished({
         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
         false,
     emit: () => emit("leaveFinished"),
+});
+
+/* THE CONTENT PLACES AGAINST ITS OWN TRIGGER. reka's trigger registers itself as the
+   anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
+   a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
+   its content never positioned. The popover's root knows its trigger, so the content
+   reads it from there, unless a `PopoverAnchor` or a `reference` names another. */
+const ownTrigger = computed<Element | undefined>(() => {
+    if (props.reference) return undefined;
+    if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
+    if (!popoverRoot || popoverRoot.hasCustomAnchor.value) return undefined;
+    return popoverRoot.triggerElement.value ?? undefined;
 });
 
 const dock = useDockParticipation();

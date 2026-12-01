@@ -51,8 +51,12 @@
            the full settle clock. */
         --reveal-spring: var(--enter-overlay-spring);
         --reveal-clock: var(--enter-overlay-clock);
-        /* The fade's curve on the way in. */
+        /* The fade's curve on the way in, and its clock: the register row's seen settle
+           (the overlay's `panel` row, 0.45 s, scaled by `--motion-tempo`). The fade and
+           the blur are beziers, so they do not read the spring's clock, which is that
+           spring curve's horizon and runs until it is within 0.1 %. */
         --reveal-fade: var(--ease-out);
+        --reveal-fade-clock: calc(var(--duration-slow) * var(--motion-tempo));
         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a
            legible band by the generator's clamp), derived from the entering row's own
            settle, on `--exit-curve`. It owns a token instead of retuning
@@ -87,7 +91,7 @@
            clobber the resting glass-floating plate blur). */
         transition-property: scale, translate, opacity, filter, display, overlay;
         transition-duration: var(--reveal-clock), var(--reveal-clock),
-            var(--reveal-clock), var(--reveal-clock),
+            var(--reveal-fade-clock), var(--reveal-fade-clock),
             var(--reveal-clock), var(--reveal-clock);
         transition-timing-function: var(--reveal-spring), var(--reveal-spring),
             var(--reveal-fade), var(--ease-out), linear, linear;
@@ -117,6 +121,7 @@
     .glass-reveal[data-reveal="menu"] {
         --reveal-spring: var(--enter-menu-spring);
         --reveal-clock: var(--enter-menu-clock);
+        --reveal-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
         /* The exit reader of the row this register ENTERS on: the menu's clip grows on
            the `bloom` row (the menu rules below), so it recedes on bloom's exit. */
         --reveal-exit-clock: var(--spring-bloom-exit-duration);
@@ -130,6 +135,7 @@
     .glass-reveal[data-reveal="tooltip"] {
         --reveal-spring: var(--enter-tooltip-spring);
         --reveal-clock: var(--enter-tooltip-clock);
+        --reveal-fade-clock: var(--enter-tooltip-clock);
         /* The hint enters on a BEZIER, so it owns no row of its own to derive from;
            it borrows the anchored-entrance row's exit reader, which is the shortest
            the table ships and stays inside the hint's own arrival. */

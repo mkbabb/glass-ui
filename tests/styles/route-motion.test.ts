@@ -142,13 +142,16 @@ function settleSeconds(token: string): number {
     // as dead code.
     const literal = raw.match(/^\s*(-?[\d.]+)s\s*$/);
     if (literal) return Number(literal[1]);
-    // A `-duration` / `-exit-duration` reader is a calc over its own `-settle`; resolve
-    // it through the same arithmetic the generator emits rather than restating a figure.
-    const settle = token.replace(/-(?:exit-)?duration$/, "-settle");
-    const base = settleSeconds(settle);
-    return token.endsWith("-exit-duration")
-        ? Math.min(0.25, Math.max(0.12, base * 0.6))
-        : base;
+    // A `-duration` / `-exit-duration` reader is a calc over its own `-settle` (an exit a
+    // clamp over it, with its row's factor); resolve it through the same arithmetic the
+    // generator emits rather than restating a figure.
+    const base = settleSeconds(token.replace(/-(?:exit-)?duration$/, "-settle"));
+    const exit = raw.match(/clamp\(([\d.]+)s,\s*var\(--spring-[a-z]+-settle\)\s*\*\s*([\d.]+),\s*([\d.]+)s\)/);
+    if (exit) {
+        const [lo, factor, hi] = exit.slice(1).map(Number);
+        return Math.min(hi!, Math.max(lo!, base * factor!));
+    }
+    return base;
 }
 
 const foregroundEnd = (row: RouteNavRow): number =>
@@ -471,14 +474,15 @@ describe("the route grammar — the world outlives the foreground", () => {
         // EXEMPLARS-CODEX I4 measures 1.7-2x on Apple's clocks. Ours are table-fixed by
         // BK #26 and no row may own a second job, so the multiple is whatever the two
         // named rows produce — recorded here, never tuned to fit. `collapse` lands inside
-        // the band; `zoom` sits below it. `lateral` has no world.
+        // the band; `zoom` sits below it. `lateral` has no world. Each entry clock is its
+        // curve's horizon (the spring within 0.1 %), so `zoom` reads 0.72 s over 0.67 s.
         const measured = Object.fromEntries(
             ROUTE_GRAMMAR.filter((r) => r.world).map((r) => [
                 r.nav,
                 Number((worldEnd(r) / foregroundEnd(r)).toFixed(3)),
             ]),
         );
-        expect(measured).toEqual({ zoom: 1.267, collapse: 2 });
+        expect(measured).toEqual({ zoom: 1.075, collapse: 2 });
     });
 });
 

@@ -47,11 +47,15 @@ const placementProps = computed(() => ({
    dock-anchored icon's own tooltip read as "the pointer left the dock" and
    collapsed the thing the pointer was still pointing at. The hint takes no HOLD
    — a hint is not a hand and must not pin the dock open — only the stamp, so
-   click-away and pointer-out can tell a dock's own overlay from the page. */
-const dock = useDockParticipation();
+   click-away and pointer-out can tell a dock's own overlay from the page, and the
+   close: the posture edge that hides its trigger closes it through reka's root.
+   [2026-11-23 · 11.1.2] A hint passed no close, so one opened from the
+   collapsed seal stayed open through a hover open and followed the hidden seal along
+   the open dock (Playwright WebKit). */
+const tooltipRoot = injectTooltipRootContext();
+const dock = useDockParticipation({ close: () => tooltipRoot.onClose() });
 
 /* Once the exit has finished, the hint says so (`_shared/overlay/leave-finished.ts`). */
-const tooltipRoot = injectTooltipRootContext();
 const leave = useLeaveFinished({
     kind: "tooltip",
     open: () => tooltipRoot.open.value,

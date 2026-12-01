@@ -20,32 +20,41 @@
        `linear()` stops; this is the single source of truth tying each
        (response, ζ) pair to its serialized curve.
 
-       LAW 0 — a row's first peak `M = exp(-ζπ/√(1-ζ²))` ships iff `M > settleBand`,
-       because the emitted curve is normalized over that band's settle horizon. So a
-       row either bounces visibly or lands dead; between the two lies a peak arriving
-       in the last fifth of the clock — a late tick, the worst read. A register text
-       promising a rebound its own band cannot ship is a text to DELETE, never a
+       LAW 0 — a row's first peak `M = exp(-ζπ/√(1-ζ²))` is VISIBLE iff `M > settleBand`;
+       a peak inside the row's band is below what its amplitude shows. So a row either
+       bounces visibly or lands dead; between the two lies a visible peak arriving in
+       the last fifth of the clock — a late tick, the worst read. A register text
+       promising a rebound its own band cannot show is a text to DELETE, never a
        damping to lower. Exactly one row rebounds, and it is the fired deploy.
 
        LAW 0b — the band is a property of the job's AMPLITUDE, not a constant: two
        percent of a press's scale delta is invisible, two percent of a long stroke is
-       plainly visible. Each row carries its own `settleBand`, fed to BOTH the curve
-       horizon and the clock, so curve/clock parity survives the split.
+       plainly visible. Each row carries its own `settleBand`: the time it takes to come
+       within it is when the job is seen to end, and the exit clock is a ratio of it.
+
+       THE CURVE ENDS WITHOUT A STEP. Each curve is sampled until its spring is within
+       0.1 % of its target (`--spring-<name>-settle`, the clock `-duration` reads), so
+       its last step into 1 is no larger than that, and it carries the spring's
+       physical peak (inside the band for every row but panel).
+       [2026-11-28 · 11.1.2] ~~"fed to BOTH the curve horizon and the clock"~~ — a
+       curve cut at the band ended up to 2.7 % short of 1 and stepped there (dock
+       0.97317 at 97.959 %, 4 to 5 px on a 157 px glide).
 
        ── The job table ──
        The rows below are GENERATED from the `SPRING_PRESETS` table in springPresets.ts
        (the no-second-authority root): response and ζ are the row's own, `settle` is the
-       numeric band clock, `overshoot` is the PEAK the emitted `linear()` curve actually
-       reaches across its own settle horizon (so a monotone curve documents +0.0%), and
+       numeric band settle, `clock` is the curve's horizon (`--spring-<name>-settle`),
+       `overshoot` is the PEAK the emitted `linear()` curve actually reaches across that
+       horizon (so a monotone curve documents +0.0%), and
        the register text is the row's `comment` — its ONE job. This IS the which-easing-
        fits-which-job table: six rows, six jobs, no prose roster beside it to drift.
        Do not hand-edit a figure here:
-         press:   (0.20s, ζ=0.80, settle 0.12s, overshoot +0.0%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
-         present: (0.22s, ζ=1.00, settle 0.20s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
-         dock:    (0.30s, ζ=0.88, settle 0.21s, overshoot +0.0%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
-         panel:   (0.40s, ζ=0.71, settle 0.45s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
-         bloom:   (0.42s, ζ=0.90, settle 0.37s, overshoot +0.0%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
-         world:   (0.48s, ζ=1.00, settle 0.57s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
+         press:   (0.20s, ζ=0.80, settle 0.12s, clock 0.28s, overshoot +1.5%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
+         present: (0.22s, ζ=1.00, settle 0.20s, clock 0.33s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
+         dock:    (0.30s, ζ=0.88, settle 0.21s, clock 0.43s, overshoot +0.3%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
+         panel:   (0.40s, ζ=0.71, settle 0.45s, clock 0.67s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
+         bloom:   (0.42s, ζ=0.90, settle 0.37s, clock 0.58s, overshoot +0.2%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
+         world:   (0.48s, ζ=1.00, settle 0.57s, clock 0.72s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
 
        The SPATIAL/EFFECTS split is the one rule the table does not state for itself: a
        SPATIAL channel (the box MOVES or RESHAPES — position, size, rotation, corners)
@@ -56,17 +65,17 @@
        why `--spring-<name>-exit-duration` re-times an exit without re-curving it.
        `--ease-apple` remains the platform-native bezier in the public catalogue.
        ═══════════════════════════════════════════════ */
-    --spring-press: linear(0, 0.00284 2.041%, 0.01090 4.082%, 0.02354 6.122%, 0.04014 8.163%, 0.06017 10.204%, 0.08311 12.245%, 0.10850 14.286%, 0.13590 16.327%, 0.16495 18.367%, 0.19528 20.408%, 0.22657 22.449%, 0.25855 24.490%, 0.29095 26.531%, 0.32354 28.571%, 0.35613 30.612%, 0.38852 32.653%, 0.42057 34.694%, 0.45213 36.735%, 0.48309 38.776%, 0.51333 40.816%, 0.54279 42.857%, 0.57137 44.898%, 0.59903 46.939%, 0.62572 48.980%, 0.65141 51.020%, 0.67605 53.061%, 0.69965 55.102%, 0.72219 57.143%, 0.74366 59.184%, 0.76407 61.224%, 0.78343 63.265%, 0.80175 65.306%, 0.81906 67.347%, 0.83537 69.388%, 0.85070 71.429%, 0.86509 73.469%, 0.87857 75.510%, 0.89116 77.551%, 0.90290 79.592%, 0.91382 81.633%, 0.92395 83.673%, 0.93333 85.714%, 0.94200 87.755%, 0.94999 89.796%, 0.95733 91.837%, 0.96406 93.878%, 0.97020 95.918%, 0.97581 97.959%, 1);
-    --spring-present: linear(0, 0.00629 2.041%, 0.02330 4.082%, 0.04860 6.122%, 0.08016 8.163%, 0.11629 10.204%, 0.15561 12.245%, 0.19697 14.286%, 0.23945 16.327%, 0.28231 18.367%, 0.32495 20.408%, 0.36689 22.449%, 0.40777 24.490%, 0.44732 26.531%, 0.48534 28.571%, 0.52169 30.612%, 0.55626 32.653%, 0.58902 34.694%, 0.61994 36.735%, 0.64904 38.776%, 0.67633 40.816%, 0.70186 42.857%, 0.72570 44.898%, 0.74790 46.939%, 0.76853 48.980%, 0.78768 51.020%, 0.80541 53.061%, 0.82182 55.102%, 0.83696 57.143%, 0.85094 59.184%, 0.86381 61.224%, 0.87565 63.265%, 0.88654 65.306%, 0.89653 67.347%, 0.90570 69.388%, 0.91411 71.429%, 0.92181 73.469%, 0.92885 75.510%, 0.93529 77.551%, 0.94117 79.592%, 0.94655 81.633%, 0.95145 83.673%, 0.95592 85.714%, 0.95999 87.755%, 0.96371 89.796%, 0.96708 91.837%, 0.97016 93.878%, 0.97296 95.918%, 0.97550 97.959%, 1);
-    --spring-dock: linear(0, 0.00382 2.041%, 0.01450 4.082%, 0.03097 6.122%, 0.05224 8.163%, 0.07746 10.204%, 0.10587 12.245%, 0.13678 14.286%, 0.16961 16.327%, 0.20383 18.367%, 0.23897 20.408%, 0.27465 22.449%, 0.31051 24.490%, 0.34627 26.531%, 0.38167 28.571%, 0.41651 30.612%, 0.45060 32.653%, 0.48380 34.694%, 0.51599 36.735%, 0.54708 38.776%, 0.57700 40.816%, 0.60570 42.857%, 0.63315 44.898%, 0.65931 46.939%, 0.68419 48.980%, 0.70779 51.020%, 0.73011 53.061%, 0.75118 55.102%, 0.77103 57.143%, 0.78968 59.184%, 0.80717 61.224%, 0.82354 63.265%, 0.83883 65.306%, 0.85309 67.347%, 0.86636 69.388%, 0.87869 71.429%, 0.89012 73.469%, 0.90069 75.510%, 0.91046 77.551%, 0.91947 79.592%, 0.92776 81.633%, 0.93538 83.673%, 0.94237 85.714%, 0.94877 87.755%, 0.95461 89.796%, 0.95993 91.837%, 0.96478 93.878%, 0.96918 95.918%, 0.97317 97.959%, 1);
-    --spring-panel: linear(0, 0.00971 2.041%, 0.03623 4.082%, 0.07594 6.122%, 0.12565 8.163%, 0.18258 10.204%, 0.24431 12.245%, 0.30881 14.286%, 0.37435 16.327%, 0.43949 18.367%, 0.50310 20.408%, 0.56427 22.449%, 0.62228 24.490%, 0.67665 26.531%, 0.72702 28.571%, 0.77319 30.612%, 0.81507 32.653%, 0.85266 34.694%, 0.88606 36.735%, 0.91541 38.776%, 0.94092 40.816%, 0.96281 42.857%, 0.98134 44.898%, 0.99679 46.939%, 1.00944 48.980%, 1.01957 51.020%, 1.02746 53.061%, 1.03337 55.102%, 1.03756 57.143%, 1.04026 59.184%, 1.04171 61.224%, 1.04211 63.265%, 1.04164 65.306%, 1.04048 67.347%, 1.03877 69.388%, 1.03665 71.429%, 1.03423 73.469%, 1.03162 75.510%, 1.02890 77.551%, 1.02614 79.592%, 1.02340 81.633%, 1.02073 83.673%, 1.01816 85.714%, 1.01573 87.755%, 1.01345 89.796%, 1.01134 91.837%, 1.00941 93.878%, 1.00766 95.918%, 1.00609 97.959%, 1);
-    --spring-bloom: linear(0, 0.00596 2.041%, 0.02229 4.082%, 0.04690 6.122%, 0.07797 8.163%, 0.11396 10.204%, 0.15355 12.245%, 0.19561 14.286%, 0.23922 16.327%, 0.28358 18.367%, 0.32804 20.408%, 0.37207 22.449%, 0.41524 24.490%, 0.45721 26.531%, 0.49773 28.571%, 0.53658 30.612%, 0.57362 32.653%, 0.60877 34.694%, 0.64197 36.735%, 0.67319 38.776%, 0.70243 40.816%, 0.72973 42.857%, 0.75512 44.898%, 0.77866 46.939%, 0.80042 48.980%, 0.82049 51.020%, 0.83893 53.061%, 0.85583 55.102%, 0.87129 57.143%, 0.88539 59.184%, 0.89822 61.224%, 0.90986 63.265%, 0.92040 65.306%, 0.92991 67.347%, 0.93849 69.388%, 0.94620 71.429%, 0.95311 73.469%, 0.95928 75.510%, 0.96480 77.551%, 0.96970 79.592%, 0.97405 81.633%, 0.97790 83.673%, 0.98130 85.714%, 0.98428 87.755%, 0.98690 89.796%, 0.98919 91.837%, 0.99118 93.878%, 0.99291 95.918%, 0.99440 97.959%, 1);
-    --spring-world: linear(0, 0.01048 2.041%, 0.03795 4.082%, 0.07740 6.122%, 0.12490 8.163%, 0.17739 10.204%, 0.23251 12.245%, 0.28847 14.286%, 0.34393 16.327%, 0.39792 18.367%, 0.44975 20.408%, 0.49894 22.449%, 0.54522 24.490%, 0.58842 26.531%, 0.62849 28.571%, 0.66545 30.612%, 0.69939 32.653%, 0.73041 34.694%, 0.75866 36.735%, 0.78431 38.776%, 0.80753 40.816%, 0.82850 42.857%, 0.84738 44.898%, 0.86435 46.939%, 0.87957 48.980%, 0.89319 51.020%, 0.90538 53.061%, 0.91625 55.102%, 0.92593 57.143%, 0.93455 59.184%, 0.94222 61.224%, 0.94902 63.265%, 0.95506 65.306%, 0.96040 67.347%, 0.96514 69.388%, 0.96932 71.429%, 0.97302 73.469%, 0.97629 75.510%, 0.97917 77.551%, 0.98171 79.592%, 0.98395 81.633%, 0.98592 83.673%, 0.98766 85.714%, 0.98918 87.755%, 0.99052 89.796%, 0.99170 91.837%, 0.99273 93.878%, 0.99364 95.918%, 0.99444 97.959%, 1);
+    --spring-press: linear(0, 0.01464 2.041%, 0.05315 4.082%, 0.10850 6.122%, 0.17493 8.163%, 0.24783 10.204%, 0.32354 12.245%, 0.39925 14.286%, 0.47284 16.327%, 0.54279 18.367%, 0.60804 20.408%, 0.66795 22.449%, 0.72219 24.490%, 0.77064 26.531%, 0.81340 28.571%, 0.85070 30.612%, 0.88286 32.653%, 0.91027 34.694%, 0.93333 36.735%, 0.95250 38.776%, 0.96822 40.816%, 0.98089 42.857%, 0.99094 44.898%, 0.99873 46.939%, 1.00461 48.980%, 1.00890 51.020%, 1.01186 53.061%, 1.01376 55.102%, 1.01479 57.143%, 1.01516 59.184%, 1.01501 61.224%, 1.01448 63.265%, 1.01367 65.306%, 1.01269 67.347%, 1.01159 69.388%, 1.01045 71.429%, 1.00930 73.469%, 1.00818 75.510%, 1.00711 77.551%, 1.00610 79.592%, 1.00518 81.633%, 1.00434 83.673%, 1.00359 85.714%, 1.00293 87.755%, 1.00235 89.796%, 1.00185 91.837%, 1.00143 93.878%, 1.00106 95.918%, 1.00076 97.959%, 1);
+    --spring-present: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
+    --spring-dock: linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+    --spring-panel: linear(0, 0.02081 2.041%, 0.07493 4.082%, 0.15147 6.122%, 0.24150 8.163%, 0.33790 10.204%, 0.43519 12.245%, 0.52927 14.286%, 0.61727 16.327%, 0.69729 18.367%, 0.76827 20.408%, 0.82977 22.449%, 0.88184 24.490%, 0.92491 26.531%, 0.95963 28.571%, 0.98682 30.612%, 1.00739 32.653%, 1.02225 34.694%, 1.03233 36.735%, 1.03848 38.776%, 1.04149 40.816%, 1.04206 42.857%, 1.04082 44.898%, 1.03828 46.939%, 1.03490 48.980%, 1.03102 51.020%, 1.02694 53.061%, 1.02286 55.102%, 1.01895 57.143%, 1.01531 59.184%, 1.01203 61.224%, 1.00913 63.265%, 1.00663 65.306%, 1.00453 67.347%, 1.00280 69.388%, 1.00141 71.429%, 1.00033 73.469%, 0.99953 75.510%, 0.99895 77.551%, 0.99857 79.592%, 0.99834 81.633%, 0.99824 83.673%, 0.99823 85.714%, 0.99830 87.755%, 0.99842 89.796%, 0.99857 91.837%, 0.99873 93.878%, 0.99891 95.918%, 0.99908 97.959%, 1);
+    --spring-bloom: linear(0, 0.01410 2.041%, 0.05076 4.082%, 0.10283 6.122%, 0.16471 8.163%, 0.23208 10.204%, 0.30162 12.245%, 0.37089 14.286%, 0.43810 16.327%, 0.50201 18.367%, 0.56181 20.408%, 0.61703 22.449%, 0.66743 24.490%, 0.71299 26.531%, 0.75379 28.571%, 0.79005 30.612%, 0.82204 32.653%, 0.85006 34.694%, 0.87445 36.735%, 0.89555 38.776%, 0.91368 40.816%, 0.92918 42.857%, 0.94234 44.898%, 0.95346 46.939%, 0.96279 48.980%, 0.97056 51.020%, 0.97701 53.061%, 0.98231 55.102%, 0.98664 57.143%, 0.99014 59.184%, 0.99295 61.224%, 0.99519 63.265%, 0.99694 65.306%, 0.99830 67.347%, 0.99933 69.388%, 1.00009 71.429%, 1.00065 73.469%, 1.00104 75.510%, 1.00129 77.551%, 1.00144 79.592%, 1.00151 81.633%, 1.00152 83.673%, 1.00149 85.714%, 1.00142 87.755%, 1.00134 89.796%, 1.00124 91.837%, 1.00114 93.878%, 1.00103 95.918%, 1.00093 97.959%, 1);
+    --spring-world: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
 
     /* ── Per-spring duration clock ───────────────────────────────────────────────
        Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
 
-       The `-settle`/reader split: the raw analytic 2%-settle is
+       The `-settle`/reader split: the curve's horizon is
        emitted under the INTERNAL token `--spring-<name>-settle`; the PUBLIC name
        `--spring-<name>-duration` is a generated READER that co-scales it by the ONE
        global `--motion-tempo` axis (property-regs.css, initial 1.0 identity):
@@ -79,11 +88,17 @@
        rest). The JS spring engines read the SAME `--motion-tempo` (motionTempo.ts)
        and scale `response *= tempo`, so CSS_t90 == JS_t90 at any tempo.
 
-       Each `--spring-<name>-settle` is the spring's OWN settle time over its OWN
-       `settleBand` (LAW 0b) — the TRUE NUMERIC settle (tick the `SpringProgress` step
-       response until |1−x| last exits the band), derived from the SAME (response, ζ)
-       PRESETS table the `--spring-*` `linear()` curves above derive from — never a hand
-       value. It supersedes the analytic underdamped-envelope approximation, which
+       Each `--spring-<name>-settle` is the time the spring takes to come within 0.1 %
+       of its target, stretched by 49/48 so the curve's last sample (at 48/49 of the
+       horizon) lands inside it, rounded up to 10 ms: the TRUE NUMERIC settle (tick the
+       `SpringProgress` step response until |1−x| last exits the band), derived from
+       the SAME (response, ζ) PRESETS table the `--spring-*` `linear()` curves above
+       derive from, never a hand value. [2026-11-28 · 11.1.2] ~~"over its OWN
+       `settleBand`"~~: over the band settle a curve ended up to 2.7 % short of 1 and
+       stepped there. The band settle stays the time the job is seen to take; each
+       `-exit-duration` is its ratio (0.6 × band ÷ horizon over `-settle`, so a page that
+       re-declares `-settle` still shortens its exits). The numeric settle
+       supersedes the analytic underdamped-envelope approximation, which
        under-estimates near-critical ζ: the pure exponential misses the polynomial tail,
        and sampling a curve over the short analytic span leaves its penultimate stop
        visibly short of 1 — an endpoint snap.
@@ -99,24 +114,24 @@
        UNDER each register to its own settle without changing which spring fits which
        job: a `transition` pairs `--spring-<name>` with `--spring-<name>-duration`, and
        its EXIT pairs the same curve with `--spring-<name>-exit-duration`. */
-    --spring-press-settle: 0.12s;
-    --spring-present-settle: 0.2s;
-    --spring-dock-settle: 0.21s;
-    --spring-panel-settle: 0.45s;
-    --spring-bloom-settle: 0.37s;
-    --spring-world-settle: 0.57s;
+    --spring-press-settle: 0.28s;
+    --spring-present-settle: 0.33s;
+    --spring-dock-settle: 0.43s;
+    --spring-panel-settle: 0.67s;
+    --spring-bloom-settle: 0.58s;
+    --spring-world-settle: 0.72s;
     --spring-press-duration: calc(var(--spring-press-settle) * var(--motion-tempo));
     --spring-present-duration: calc(var(--spring-present-settle) * var(--motion-tempo));
     --spring-dock-duration: calc(var(--spring-dock-settle) * var(--motion-tempo));
     --spring-panel-duration: calc(var(--spring-panel-settle) * var(--motion-tempo));
     --spring-bloom-duration: calc(var(--spring-bloom-settle) * var(--motion-tempo));
     --spring-world-duration: calc(var(--spring-world-settle) * var(--motion-tempo));
-    --spring-press-exit-duration: calc(clamp(0.12s, var(--spring-press-settle) * 0.6, 0.25s) * var(--motion-tempo));
-    --spring-present-exit-duration: calc(clamp(0.12s, var(--spring-present-settle) * 0.6, 0.25s) * var(--motion-tempo));
-    --spring-dock-exit-duration: calc(clamp(0.12s, var(--spring-dock-settle) * 0.6, 0.25s) * var(--motion-tempo));
-    --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.6, 0.25s) * var(--motion-tempo));
-    --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.6, 0.25s) * var(--motion-tempo));
-    --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.6, 0.25s) * var(--motion-tempo));
+    --spring-press-exit-duration: calc(clamp(0.12s, var(--spring-press-settle) * 0.2571, 0.25s) * var(--motion-tempo));
+    --spring-present-exit-duration: calc(clamp(0.12s, var(--spring-present-settle) * 0.3636, 0.25s) * var(--motion-tempo));
+    --spring-dock-exit-duration: calc(clamp(0.12s, var(--spring-dock-settle) * 0.293, 0.25s) * var(--motion-tempo));
+    --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.403, 0.25s) * var(--motion-tempo));
+    --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.3828, 0.25s) * var(--motion-tempo));
+    --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.475, 0.25s) * var(--motion-tempo));
 
     /* ── Interactive-spatial transition default ─────────────────────────────────
        Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
@@ -138,8 +153,10 @@
        (the spatial/effects split: a colour cross-fade on a spring reads
        as a wobble); this token is SPATIAL-only. `.motion-calm` (scheme-motion.css) is
        the EXPLICIT opt-out (→ var(--ease-standard)); the PRM carve re-aliases it the
-       same way (no overshoot under reduce — the vestibular floor). */
+       same way (no overshoot under reduce — the vestibular floor). Each swaps the clock
+       with the curve: the bezier runs the press row's 0.12 s, not the spring's horizon. */
     --transition-liquid-spatial: var(--spring-press);
+    --transition-liquid-spatial-duration: var(--spring-press-duration);
 
     /* --pager-worm-max-stretch: the dot-worm velocity-swell cap,
        read LITERALLY by the two-edge worm's `useLiquidFlex` squish (usePagerWorm.ts). The
@@ -192,5 +209,6 @@
 @media (prefers-reduced-motion: reduce) {
     :root {
         --transition-liquid-spatial: var(--ease-standard);
+        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
     }
 }

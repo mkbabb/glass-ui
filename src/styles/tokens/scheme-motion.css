@@ -270,6 +270,7 @@
        their `--ease-standard` bezier either way (the motion-canon P1 split). */
     .motion-calm {
         --transition-liquid-spatial: var(--ease-standard);
+        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
     }
 }
 

@@ -312,13 +312,13 @@
    release window on the element the register releases on, and an unlayered rule
    outranks the register's own `transition: --glass-veil-rung`. A shorthand that
    omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
-   fading. The clock is READ from the register, never re-typed.
+   fading. The clock is the register's (grasp.css): 0.21 s on `--ease-standard`.
    `background` is deliberately NOT in this list: the fill's background is a function
    of that same rung, so transitioning both would chase one change down two clocks. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
         transform var(--duration-normal) var(--ease-cartoon-punch),
-        --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
+        --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
 }
@@ -525,7 +525,7 @@
     transform-origin: 50% 100%;
     transition:
         scale var(--spring-present-duration) var(--spring-present),
-        opacity var(--spring-present-duration) var(--ease-standard);
+        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
     opacity: 0;
     overflow: hidden;
     border-radius: var(--radius-pill);

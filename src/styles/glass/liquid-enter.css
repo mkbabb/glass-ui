@@ -51,10 +51,12 @@
            1 1. A consumer driving useLiquidFlex writes --lq-stretch-x/-y live. */
         --lq-stretch-x: 1.06;
         --lq-stretch-y: 0.945;
-        /* The register's OWN clock — the 1/φ overlap stagger keys off THIS so the
-           "launch beat N+1 as beat N hits 62%" holds on the CEL register's clock too
-           rather than being hardcoded to any one duration token. */
-        --lq-enter-duration: var(--spring-present-duration);
+        /* The register's beat: the `present` spring's seen settle, scaled by
+           `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
+           that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
+           N hits 62%" holds on each of them. The base spring reads its own clock (below),
+           which is the curve's horizon and runs until the spring is within 0.1 %. */
+        --lq-enter-duration: calc(var(--duration-fast) * var(--motion-tempo));
     }
 
     /* ── Base register (the graceful floor, on the anchored-entrance spring) ──
@@ -63,11 +65,11 @@
        longhand (the rise) — NO `transform:` shorthand. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter {
-            animation: gl-liquid-enter var(--lq-enter-duration) var(--spring-present)
+            animation: gl-liquid-enter var(--spring-present-duration) var(--spring-present)
                 both;
-            /* The 1/φ overlap — the per-beat delay is the spring settle × 1/φ ≈ 0.618,
-               so beat N+1 launches as beat N reaches ~62% (Disney follow-through /
-               overlap; the golden proportion). Keyed off THIS register's own clock. */
+            /* The 1/φ overlap — the per-beat delay is the beat × 1/φ ≈ 0.618, so beat
+               N+1 launches as beat N reaches ~62% (Disney follow-through / overlap; the
+               golden proportion). Keyed off THIS register's beat. */
             animation-delay: calc(
                 var(
                     --lq-enter-step,
@@ -80,6 +82,7 @@
         /* Display type arrives with gravity and no bounce because a heading must not
            overshoot. The fade and decongest channels still ride the recipe. */
         .liquid-enter.is-display {
+            animation-duration: var(--lq-enter-duration);
             animation-timing-function: var(--ease-out);
         }
 

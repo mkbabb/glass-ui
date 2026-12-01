@@ -101,18 +101,28 @@ export const useOptionalDockContext = ctx.useOptional;
  * from them is not the collapse's to close (O-102 (3) names the expanded UI's
  * dropdowns). Where a control was authored is a fact of the component tree, so it is
  * read by injection, the way the dock context itself is, and never off the DOM.
+ *
+ * THE COLLAPSED FACE. `#collapsed` is the face the expand takes away: `<GlassDock>`
+ * renders it inside `<DockFace collapsed>`. An overlay opened from it closes on the
+ * expand, as one opened from the face closes on the collapse.
+ * [2026-11-23 · 11.1.2] keyframes' collapsed seal kept its tooltip open through
+ * a hover open, and the tooltip then followed the hidden seal 142 to 145 px along the
+ * open dock (Playwright WebKit).
  */
-const DOCK_FACE_KEY: InjectionKey<boolean> = Symbol("glass-dock-face");
+export type DockFaceName = "expanded" | "collapsed";
+
+const DOCK_FACE_KEY: InjectionKey<DockFaceName> = Symbol("glass-dock-face");
 
 export const DockFace = defineComponent({
     name: "DockFace",
-    setup(_, { slots }) {
-        provide(DOCK_FACE_KEY, true);
+    props: { collapsed: { type: Boolean, default: false } },
+    setup(props, { slots }) {
+        provide(DOCK_FACE_KEY, props.collapsed ? "collapsed" : "expanded");
         return () => slots.default?.();
     },
 });
 
-/** `true` for a descendant of the dock's face, the region the collapse takes away. */
-export function useInDockFace(): boolean {
-    return inject(DOCK_FACE_KEY, false);
+/** The face a descendant was authored in, or null outside both. */
+export function useDockFace(): DockFaceName | null {
+    return inject(DOCK_FACE_KEY, null);
 }

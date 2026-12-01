@@ -27,6 +27,11 @@
 // popup and sooner than they arrived. A reopen during the exit hands the position back
 // to the spring, which turns from where the surface is. Where the stylesheet resolves no
 // exit clock (no library CSS loaded), the spring rides the exit as it rides the entrance.
+//
+// THE EXIT CLOCK IS CAPPED AT ONE 30 HZ FRAME: it advances each frame by the frame's
+// interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
+// reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
+// entrance's spring runs on keyframes.js's own loop, which that cap does not reach.
 
 import {
     computed,

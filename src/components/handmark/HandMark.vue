@@ -247,7 +247,7 @@ function measure(): void {
     // display's own beat, not a minted millisecond. `FRAME_MS` is the shared token and
     // 4 is this family's rank — the same grammar the timeline reads, so the library
     // owns one lead/lag idea rather than two coincidentally-similar numbers. Within the
-    // mark, line `i` waits `i` draws of the `present` clock (the style block).
+    // mark, line `i` waits `i` times the `present` spring's seen settle (the style block).
     lead.value = Math.round(line * 4 * FRAME_MS * 100) / 100;
     const next: Mark[] = [];
     for (const r of rects) {
@@ -669,13 +669,14 @@ defineExpose({ play });
        reduced motion and in print, every mark stands at its final state from frame 0,
        with nothing to undo. */
     @media screen and (prefers-reduced-motion: no-preference) {
-        /* Each line opens on the same `present` clock, line `i` after the `i` before it,
-           the whole mark after its line rank's lead. The window and the frame share the
+        /* Each line opens on the same `present` spring, line `i` `--duration-fast` (the
+           spring's seen settle, scaled by `--motion-tempo`) after the `i` before it, the
+           whole mark after its line rank's lead. The window and the frame share the
            clock, so their two transforms cancel at every frame. */
         .hm[data-ink="draw"] :is(.hm-reveal, .hm-mark, .hm-guide) {
             animation-duration: var(--spring-present-duration);
             animation-timing-function: var(--spring-present);
-            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
+            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--duration-fast) * var(--motion-tempo));
             animation-fill-mode: both;
         }
         .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-reveal {

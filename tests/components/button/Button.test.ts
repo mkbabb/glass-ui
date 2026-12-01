@@ -289,7 +289,7 @@ describe("Button §5 STATE — three states that differ", () => {
         expect(prm[0]).toMatch(/--glass-veil-rung:/);
         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
         expect(base![1]).toMatch(/transition:[\s\S]*background-color/);
-        expect(base![1]).toMatch(/scale var\(--spring-press-duration\)/);
+        expect(base![1]).toMatch(/scale var\(--transition-liquid-spatial-duration\)/);
     });
 });
 

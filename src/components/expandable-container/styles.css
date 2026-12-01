@@ -14,7 +14,7 @@
          * and a blurred ancestor is fatal to a live stage inside the panel. */
         background-color: var(--overlay-scrim);
         backdrop-filter: none;
-        transition: background-color var(--spring-dock-duration) var(--ease-out);
+        transition: background-color calc(0.21s * var(--motion-tempo)) var(--ease-out);
         @starting-style {
             background-color: transparent;
         }
@@ -55,7 +55,7 @@
         scale: 1;
         transition:
             scale var(--spring-dock-duration) var(--spring-dock),
-            opacity var(--spring-dock-duration) var(--ease-out);
+            opacity calc(0.21s * var(--motion-tempo)) var(--ease-out);
         @starting-style {
             opacity: 0;
             scale: 0.78;

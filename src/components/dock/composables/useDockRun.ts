@@ -189,6 +189,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return [start, start + (vertical() ? seat.offsetHeight : seat.offsetWidth)];
     }
 
+    /** Whether the run clips and scrolls on its scroll axis (run.css). */
+    function isPort(run: HTMLElement): boolean {
+        const style = getComputedStyle(run);
+        return (vertical() ? style.overflowY : style.overflowX) !== "visible";
+    }
+
     /** The run's reserve: its leading padding on the scroll axis (run.css `--dock-run-reserve-*`). */
     function reserveOf(run: HTMLElement): number {
         const style = getComputedStyle(run);
@@ -213,11 +219,21 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * RESERVE on the scroll axis: the reserve is room for a seat's ink (its ring), never
      * room for the seat. The layout box, never the transformed rect: a seat's own press
      * scale is not reach.
+     *
+     * THE RESERVE COUNTS ONLY WHERE A RING PAINTS (`ring`). A seat pressed by pointer or
+     * touch draws no ring, so it is occluded only when its own box is cut. A press on
+     * fourier's theme seat, whole in the port but with its ring's room cut by the run's
+     * end, reached for the ring and moved every seat in the dock.
+     *
+     * `pos` is the scroll offset to read the seat against: now, or where a running
+     * glide lands.
      */
-    function occluded(run: HTMLElement, seat: HTMLElement): boolean {
-        const pos = scrollPos(run);
+    function occluded(run: HTMLElement, seat: HTMLElement, ring = true, pos = scrollPos(run)): boolean {
+        // A run that is no scroll port cuts no seat: a horizontal run whose seats all
+        // show (run.css, A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT).
+        if (!isPort(run)) return false;
         const port = vertical() ? run.clientHeight : run.clientWidth;
-        const reserve = reserveOf(run);
+        const reserve = ring ? reserveOf(run) : 0;
         const [start, end] = extentOf(run, seat);
         // Sub-pixel tolerance: the scroll offset can be fractional while `offset*` rounds
         // to whole pixels, and reaching for a seat that is flush within that would glide
@@ -245,23 +261,53 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (name) status.textContent = name;
     }
 
-    function reach(seat: HTMLElement): void {
+    /**
+     * The glide owns the scroll offset while it runs. The run is a `mandatory` snap
+     * container, and the engine snaps every scroll offset written into one, so a glide
+     * written frame by frame landed as one jump to the next snap position, the frame it
+     * passed the midpoint (fourier's theme seat: 4 px at 1440, 12 to 14 px at 390, in one
+     * frame, both engines). Snapping is lifted for the glide and handed back where
+     * it ends, on the snap position `anchorFor` read, so the hand-back moves nothing.
+     */
+    function holdSnap(run: HTMLElement | null, on: boolean): void {
+        if (!run) return;
+        if (on) run.style.setProperty("scroll-snap-type", "none");
+        else run.style.removeProperty("scroll-snap-type");
+    }
+
+    /** Where the running glide lands, or null when none runs. */
+    let glideTo: number | null = null;
+
+    function stopGlide(): void {
+        glide.dispose();
+        glideTo = null;
+        holdSnap(runEl.value, false);
+    }
+
+    function reach(seat: HTMLElement, ring = true): void {
         const run = runEl.value;
         if (!run) return;
         announce(seat);
-        // The latest reach owns the travel. A seat already in view (the engine's own
-        // focus scroll can bring it there before `focusin`) stops a glide still running
-        // toward an earlier seat, which would otherwise carry this one back out of view.
-        if (!occluded(run, seat)) {
-            glide.dispose();
+        // The latest reach owns the travel, and a reach that needs none leaves it alone. A
+        // glide still running keeps its course when it lands with this seat in view, so it
+        // ends on the snap position it set out for and hands the snap back there; with no
+        // glide, a seat in view needs no travel. A glide that would leave this seat out of
+        // view (the engine's own focus scroll can bring it into view before `focusin`) is
+        // taken over by this reach.
+        // [2026-11-23 · 11.1.2] ~~A seat in view stops a running glide~~: with the
+        // snap held for the glide, a glide stopped mid-way handed the snap back off a snap
+        // position, and the engine re-snapped in one frame.
+        if (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring)) {
             return;
         }
         const from = scrollPos(run);
         const to = anchorFor(run, seat);
         if (Math.abs(to - from) < 1) {
-            glide.dispose();
+            stopGlide();
             return;
         }
+        glideTo = to;
+        holdSnap(run, true);
         // The spring writes a 0→1 progress; the position is the lerp. `useDockSpring` is
         // armed `respectReducedMotion: true`, so under `reduce` this JUMPS in one frame
         // — the destination is identical, only the travel is removed.
@@ -269,6 +315,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             onFrame: (t) => {
                 const el = runEl.value;
                 if (el) writeScroll(el, from + (to - from) * t);
+            },
+            onSettle: () => {
+                glideTo = null;
+                holdSnap(runEl.value, false);
             },
         });
     }
@@ -403,7 +453,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         const seat = seatHolding(run, event.target as Node);
-        if (seat) reach(seat);
+        // A ring paints only for a focus the engine marks visible (a key's); a click,
+        // a tap and a pointer's focus draw none.
+        const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
+        if (seat) reach(seat, ring);
     }
 
     /**
@@ -476,7 +529,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
         mo?.disconnect();
-        glide.dispose();
+        stopGlide();
     });
 
     // A vertical dock and a horizontal one take different arrow pairs and different

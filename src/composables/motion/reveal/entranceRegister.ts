@@ -28,11 +28,12 @@ export type VizEntrance = keyof typeof VIZ_ENTRANCE;
 export const STAGGER_DEFAULT_MS = 80;
 
 /**
- * The settle of a row, in ms, from the closed-form step response of the row's
- * (response, ζ) pair (ωₙ = 2π / response) over the row's own band, rounded to 10 ms
- * as the `--spring-<row>-settle` tokens are. This module ships on the engine-free
- * `/motion-core` surface, so it solves the response itself; a test holds it to the
- * engine's settle for every row.
+ * The seen settle of a row, in ms, from the closed-form step response of the row's
+ * (response, ζ) pair (ωₙ = 2π / response) over the row's own band, rounded to 10 ms:
+ * the time the job is seen to take. A cascade's cap is a delay, so it reads this and
+ * not the `--spring-<row>-settle` token, which is the curve's horizon (the spring
+ * within 0.1 %). This module ships on the engine-free `/motion-core` surface, so it
+ * solves the response itself; a test holds it to the engine's band settle.
  */
 function settleMs(name: SpringPresetName): number {
     const { response, dampingFraction: z, settleBand } = springPreset(name);

@@ -58,11 +58,11 @@
         opacity: var(--cta-seat-ghost-opacity, 0.35);
 
         /* The FLIP reveal register — a PLAIN opacity transition on --ease-out
-           (no-overshoot). Its default duration tracks the anchored-entrance row's own
-           settle so the reveal reads as the same family as the morph that lands the
-           CTA. */
+           (no-overshoot). Its default duration is the anchored-entrance row's seen settle,
+           `--duration-fast` scaled by `--motion-tempo`, so the reveal reads as the same
+           family as the morph that lands the CTA. */
         transition: opacity
-            var(--cta-seat-reveal-duration, var(--spring-present-duration))
+            var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))
             var(--ease-out);
     }
 
@@ -72,7 +72,7 @@
     [data-cta-pending] > * {
         opacity: var(--cta-seat-ghost-opacity, 0.35);
         transition: opacity
-            var(--cta-seat-reveal-duration, var(--spring-present-duration))
+            var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))
             var(--ease-out);
     }
 

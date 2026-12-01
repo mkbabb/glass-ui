@@ -100,8 +100,12 @@ describe("the run's active mark", () => {
         expect(mark).not.toMatch(/translate:|\bleft:/);
         expect(mark).toMatch(/background:\s*var\(--dock-control-active-bg\)/);
         expect(RUN_CSS).toMatch(
-            /\.dock-run:has\(> \.dock-run-mark\) \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
+            /\.dock-run\[data-marked\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
         );
+        // The run says it is marked on its own element (GlassDock), so no rule asks a
+        // `:has()` about the mark: a `> *` subject part after one restyled the run's
+        // seats on every insertion in a page that marks its root as a `:has()` subject.
+        expect(RUN_CSS).not.toMatch(/:has\(> \.dock-run-mark\)/);
         // No pseudo-element of the run is the mark: `::before` and `::after` are the
         // horizontal run's reserve boxes, gated on a seat, never on the mark.
         expect(RUN_CSS).not.toMatch(/data-run-mark/);

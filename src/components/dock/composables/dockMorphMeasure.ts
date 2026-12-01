@@ -7,7 +7,19 @@ type Axis = "horizontal" | "vertical";
 function getSize(el: HTMLElement, axis: Axis): number {
     // Endpoints are layout border boxes. `getBoundingClientRect()` includes the dock's
     // live scale and can expose one stale transformed frame as the morph flag clears.
-    return axis === "vertical" ? el.offsetHeight : el.offsetWidth;
+    // The box is read to the fraction, from the used size: `offset*` rounds to a whole
+    // pixel, so an endpoint landed up to half a pixel off its rest at the settle, and a
+    // pane's shift, a percentage of its size, missed by the rounding times the travel
+    // (fourier's seal, 40.69 px read as 41: 2.5 px at the settle).
+    const cs = getComputedStyle(el);
+    const vertical = axis === "vertical";
+    const size = Number.parseFloat(vertical ? cs.height : cs.width);
+    if (!Number.isFinite(size)) return vertical ? el.offsetHeight : el.offsetWidth;
+    if (cs.boxSizing === "border-box") return size;
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    return vertical
+        ? size + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth)
+        : size + px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
 }
 
 type Override = readonly [el: HTMLElement, property: string, value: string];
@@ -148,6 +160,7 @@ type FirstBoxes = Map<Element, Span>;
 
 const ORIGIN = "--dock-morph-origin";
 const PANE_SHIFT = "--dock-pane-shift";
+const REGION_SHIFT = "--dock-region-shift";
 /** Two whole-pixel reads of one box under an ancestor `zoom` differ by up to 2 px. */
 const ENDPOINT_BAND_PX = 2;
 
@@ -624,6 +637,7 @@ export function useDockExpandedSize(
         const root = rootEl.value;
         if (!root) return;
         for (const el of [root, ...rigidRegions(root), contentEl.value]) el?.style.removeProperty(ORIGIN);
+        for (const region of rigidRegions(root)) region.style.removeProperty(REGION_SHIFT);
         for (const pane of panes()) pane.style.removeProperty(PANE_SHIFT);
         // At a settle (the morph flag already cleared) the run is at rest again.
         if (expandedEl.value) publishYield(root, expandedEl.value);
@@ -734,6 +748,14 @@ export function useDockExpandedSize(
                 ORIGIN,
                 percent((held === null ? origin : origin - held) - toLocal(now.start), size),
             );
+            // An unscaled start holds the rest, and at scale 1 no origin moves the region,
+            // so the first frame would paint the new posture's layout, a pad's difference
+            // from the box it painted. The shift carries that difference out along the
+            // scalar (shape.css).
+            const was = boxes.get(region);
+            if (target === end && was && was.size > 0) {
+                region.style.setProperty(REGION_SHIFT, percent((was.start - now.start) / k, size));
+            }
         }
 
         const layersSize = getSize(layers, a);
