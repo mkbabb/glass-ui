@@ -1,0 +1,24 @@
+== g4-snap2 19:15:04 (load { 31.70 31.07 26.05 })
+applied g4-snap2 - G-4 (the open seat changes in a scrolling run): the rest 9 px off its snap position
+build rc=0
+reverted g4-snap2
+== p3-seat-coarse chromium 19:15:12
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":340,"firstChange":126.5,"lastChange":2057.8,"screencast":null,"consoleErrors":0}
+== p3-seat-long-coarse chromium 19:15:16
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":427,"firstChange":76.7,"lastChange":2732.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p3-seat-coarse webkit 19:15:28
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":247,"firstChange":73,"lastChange":2015,"screencast":null,"consoleErrors":0}
+== p3-seat-long-coarse webkit 19:15:33
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":321,"firstChange":71,"lastChange":2788,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":5,"largestPx":13,"plateMovePx":0,"viol":["seat#0 from rest 30.9% > 1.5%","seat#0 step 30.9% > 7.8%","seat#1 from rest 30.9% > 1.5%","seat#1 step 30.9% > 7.8%","seat#2 from rest 30.9% > 1.5%","seat#2 step 30.9% > 7.8%"]}]
+p3-seat-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":5,"largestPx":8.1,"plateMovePx":0,"viol":["seat#0 from rest 49.2% > 2.2%","seat#0 step 49.2% > 9.6%","seat#1 from rest 49.2% > 2.2%","seat#1 step 49.2% > 9.6%","seat#2 from rest 49.2% > 2.2%","seat#2 step 49.2% > 9.6%"]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":10,"largestPx":8.7,"plateMovePx":0,"viol":["seat#0 step 100.0% > 6.5%","seat#0 last 8.71 px","seat#1 step 100.0% > 6.5%","seat#1 last 8.71 px","seat#2 step 100.0% > 6.5%","seat#2 last 8.71 px"]},{"mark":"far","seatsMoved":10,"largestPx":208.5,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":199,"plateMovePx":0,"viol":["seat#0 step 7.6% > 6.9%","seat#0 last 15.22 px","seat#1 step 7.6% > 6.9%","seat#1 last 15.22 px","seat#2 step 7.6% > 6.9%","seat#2 last 15.22 px"]}]
+p3-seat-long-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":10,"largestPx":8.7,"plateMovePx":0,"viol":["seat#0 step 100.0% > 11.5%","seat#0 last 8.70 px","seat#1 step 100.0% > 11.5%","seat#1 last 8.70 px","seat#2 step 100.0% > 11.5%","seat#2 last 8.70 px"]},{"mark":"far","seatsMoved":10,"largestPx":208.4,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":199,"plateMovePx":0,"viol":["seat#0 last 3.22 px","seat#1 last 3.22 px","seat#2 last 3.22 px","seat#3 last 3.22 px","seat#4 last 3.22 px","seat#5 last 3.22 px"]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":339,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":351,"over":4,"room":374} | touch true | openSeat 0 | FAIL: at open rest: row 339: a run that fits shows 5 of 5 seats whole (partial []), 4.0 px of its content outside its region
+p3-seat-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":246,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":351,"over":4,"room":374} | touch true | openSeat 0 | FAIL: at open rest: row 246: a run that fits shows 5 of 5 seats whole (partial []), 4.0 px of its content outside its region
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":426,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":374,"over":162,"room":374} | touch true | openSeat 0 | pass
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":320,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":374,"over":162,"room":374} | touch true | openSeat 0 | pass
+== done 19:15:46

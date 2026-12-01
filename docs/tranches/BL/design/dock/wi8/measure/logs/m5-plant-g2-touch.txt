@@ -1,0 +1,14 @@
+== g2-touch 18:12:02 (load { 20.85 17.74 20.96 })
+applied g2-touch - G-2 (no folded face under touch): the rule removed
+build rc=0
+reverted g2-touch
+== p3-fold-transport-coarse chromium 18:13:06
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":202,"firstChange":84.1,"lastChange":1278.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p3-fold-transport-coarse webkit 18:13:16
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":599,"firstChange":null,"lastChange":null,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-fold-transport-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":107,"fits":true,"whole":2,"of":2,"partial":[],"absent":0,"ext":174,"over":0,"room":374} | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed)
+p3-fold-transport-coarse | webkit | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed)
+== done 18:13:29

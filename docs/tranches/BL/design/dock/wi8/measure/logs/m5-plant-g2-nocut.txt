@@ -1,0 +1,33 @@
+== g2-nocut 19:53:40 (load { 23.93 21.72 21.66 })
+applied g2-nocut - G-2 (RU-25): the neighbour cut removed (each lane is the plate's whole box)
+build rc=0
+reverted g2-nocut
+== p3-fold-outlet-fine chromium 19:55:35
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":240,"firstChange":265,"lastChange":1490.2,"screencast":null,"consoleErrors":0}
+== p3-region-fine chromium 19:55:38
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":573,"firstChange":236.8,"lastChange":4155.4,"screencast":null,"consoleErrors":0}
+chromium rc=0
+[guarded] waiting for the 'webkit' lock
+== p3-fold-outlet-fine webkit 19:56:20
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":201,"firstChange":234,"lastChange":1642,"screencast":null,"consoleErrors":0}
+== p3-region-fine webkit 19:56:24
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":455,"firstChange":214,"lastChange":4220,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | f29-f77 384ms | L 80px first 1.5% max 7.2% last 0.02px; R 80px first 1.5% max 7.2% last 0.01px | op60 0.24 | out 0px | FAIL: a region's clip is off its lane in 141 region-rows, up to 250.05 px (persistent f64); regions overlap in 17 unit-rows, up to 38.7 px (pend×seat#3 f44)
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | f138-f188 383ms | L 80px first 1.4% max 8.2% last 0.08px; R 80px first 1.4% max 8.2% last 0.08px | op60 0.23 | out 0px | FAIL: a region's clip is off its lane in 147 region-rows, up to 250.00 px (persistent f139); regions overlap in 13 unit-rows, up to 30.1 px (pend×seat#3 f148)
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | f21-f59 388ms | L 80px first 1.3% max 9% last 0.05px; R 80px first 1.3% max 9% last 0.04px | op60 0.16 | out 0px | FAIL: a region's clip is off its lane in 111 region-rows, up to 250.11 px (persistent f49); regions overlap in 15 unit-rows, up to 39.4 px (pend×seat#3 f33)
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | f122-f160 389ms | L 80px first 1.9% max 9.2% last 0.09px; R 80px first 1.9% max 9.2% last 0.1px | op60 0.17 | out 0px | FAIL: a region's clip is off its lane in 111 region-rows, up to 250.00 px (persistent f123); regions overlap in 11 unit-rows, up to 31.7 px (pend×seat#3 f130)
+p3-region-fine | wi8 | chromium | 1440-fine-light | f27-f75 386ms | L 78px first 1.3% max 8.2% last 0.08px; R 78px first 1.3% max 8.2% last 0.08px | op60 0.24 | out 0px | FAIL: a region's clip is off its lane in 94 region-rows, up to 200.18 px (pend f62); regions overlap in 17 unit-rows, up to 38.3 px (pend×seat#3 f41)
+p3-region-fine | wi8 | chromium | 1440-fine-light | f128-f158 247ms | L 22px first 1% max 8.1% last 0.2px; R 22px first 1% max 8.1% last 0.21px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | f211-f241 248ms | L 22px first 1.5% max 8% last 0.19px; R 22px first 1.6% max 8% last 0.18px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 58 region-rows, up to 199.81 px (pend f240); regions overlap in 15 unit-rows, up to 18.0 px (pend×seat#3 f212)
+p3-region-fine | wi8 | chromium | 1440-fine-light | f294-f341 383ms | L 78px first 2.5% max 8.3% last 0.03px; R 78px first 2.5% max 8.3% last 0.03px | op60 0.26 | out 0px | FAIL: a region's clip is off its lane in 92 region-rows, up to 200.00 px (pend f295); regions overlap in 7 unit-rows, up to 30.5 px (pend×seat#3 f303)
+p3-region-fine | wi8 | chromium | 1440-fine-light | f406-f437 246ms | L 20px first 0.8% max 7.3% last 0.22px; R 20px first 0.9% max 7.2% last 0.22px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | f488-f518 245ms | L 20px first 1.3% max 8.8% last 0.22px; R 20px first 1.3% max 8.8% last 0.22px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 58 region-rows, up to 47.78 px (layers f517)
+p3-region-fine | wi8 | webkit | 1440-fine-light | f19-f57 388ms | L 78px first 1.3% max 9.7% last 0.06px; R 78px first 1.3% max 9.7% last 0.07px | op60 0.18 | out 0px | FAIL: a region's clip is off its lane in 74 region-rows, up to 200.13 px (pend f47); regions overlap in 15 unit-rows, up to 39.4 px (pend×seat#3 f31)
+p3-region-fine | wi8 | webkit | 1440-fine-light | f103-f128 256ms | L 22px first 2% max 9.4% last 0.2px; R 22px first 2% max 9.4% last 0.21px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | f168-f193 255ms | L 22px first 2.8% max 10% last 0.17px; R 22px first 2.8% max 10% last 0.17px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 48 region-rows, up to 199.82 px (pend f192); regions overlap in 13 unit-rows, up to 18.0 px (pend×seat#3 f169)
+p3-region-fine | wi8 | webkit | 1440-fine-light | f234-f272 388ms | L 78px first 1.6% max 9.6% last 0.06px; R 78px first 1.6% max 9.6% last 0.06px | op60 0.18 | out 0px | FAIL: a region's clip is off its lane in 74 region-rows, up to 200.00 px (pend f235); regions overlap in 5 unit-rows, up to 30.2 px (pend×seat#3 f242)
+p3-region-fine | wi8 | webkit | 1440-fine-light | f323-f348 255ms | L 20px first 2.7% max 9.6% last 0.16px; R 20px first 2.7% max 9.6% last 0.15px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | f388-f413 254ms | L 20px first 2.7% max 9.2% last 0.16px; R 20px first 2.7% max 9.2% last 0.15px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 48 region-rows, up to 47.84 px (pend f412)
+== done 19:56:36

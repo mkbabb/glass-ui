@@ -1,0 +1,32 @@
+== g6-flow 19:29:04 (load { 38.76 32.04 31.76 })
+applied g6-flow - G-6: a name put in flow on hover (the hovered seat 24 px wider)
+build rc=0
+reverted g6-flow
+== p3-hover-fine chromium 19:30:34
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":1352,"firstChange":227.3,"lastChange":9389.4,"screencast":null,"consoleErrors":0}
+== p4-hover-390 chromium 19:30:47
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.chromium.390-fine-light.rows.json","strips":[],"frames":1333,"firstChange":237.5,"lastChange":9388,"screencast":null,"consoleErrors":0}
+== p4-hover-key chromium 19:31:00
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":439,"firstChange":85.6,"lastChange":459.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p3-hover-fine webkit 19:31:10
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":972,"firstChange":214,"lastChange":9214,"screencast":null,"consoleErrors":0}
+== p4-hover-390 webkit 19:31:23
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":970,"firstChange":213,"lastChange":9202,"screencast":null,"consoleErrors":0}
+== p4-hover-key webkit 19:31:35
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":323,"firstChange":76,"lastChange":3099,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1182, root moves 24.00 px, plate 24.00 px, folded rows 0
+FAIL p3-hover-fine.wi8.webkit.1440-fine-light.rows.json: rows 866, root moves 24.00 px, plate 24.00 px, folded rows 0
+FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1169, root moves 24.00 px, plate 24.00 px, folded rows 0
+FAIL p4-hover-390.wi8.webkit.390-fine-light.rows.json: rows 865, root moves 24.00 px, plate 24.00 px, folded rows 0
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 326, root moves 0.00 px, plate 0.00 px, folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 239, root moves 0.00 px, plate 0.00 px, folded rows 0
+p3-hover-fine | chromium | 1440-fine-light | curve 0 | held 24 | whole {"row":1351,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":0,"room":1424} | still 24 | FAIL: a unit moves 24.00 px in the window's first row (seat#1 row 171); the root or plate moves 24.00 px under a hover
+p3-hover-fine | webkit | 1440-fine-light | curve 0.01 | held 24 | whole {"row":971,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":0,"room":1424} | still 24 | FAIL: a unit moves 24.00 px in the window's first row (seat#2 row 106); the root or plate moves 24.00 px under a hover
+p4-hover-390 | chromium | 390-fine-light | curve 0.01 | held 24 | whole {"row":1332,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":0,"room":374} | still 24 | FAIL: a unit moves 24.00 px in the window's first row (seat#1 row 164); the root or plate moves 24.00 px under a hover
+p4-hover-390 | webkit | 390-fine-light | curve 0 | held 24 | whole {"row":969,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":0,"room":374} | still 24 | FAIL: a unit moves 24.00 px in the window's first row (seat#2 row 105); the root or plate moves 24.00 px under a hover
+p4-hover-key | chromium | 1440-fine-light | curve 0.01 | held 0 | whole {"row":438,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":0,"room":1424} | still 225.28 | FAIL: the root or plate moves 225.28 px under a hover
+p4-hover-key | webkit | 1440-fine-light | curve 0 | held 0 | whole {"row":322,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":327,"over":4,"room":1424} | still 225.66 | FAIL: at open rest: row 322: a run that fits shows 5 of 5 seats whole (partial []), 4.0 px of its content outside its region; the root or plate moves 225.66 px under a hover
+== done 19:31:49

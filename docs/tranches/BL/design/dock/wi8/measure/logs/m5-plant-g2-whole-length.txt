@@ -1,0 +1,14 @@
+== g2-whole-length 19:52:19 (load { 19.41 20.57 21.29 })
+applied g2-whole-length - G-2 (RU-27): a length written in place of the percentage (the carrier caps the run at n pitches in px)
+build rc=0
+reverted g2-whole-length
+== p5-many-lift-fine chromium 19:52:26
+{"cell":"1440-fine-light","rows":"p5-many-lift-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":236,"firstChange":57,"lastChange":1857.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p5-many-lift-fine webkit 19:52:35
+{"cell":"1440-fine-light","rows":"p5-many-lift-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":204,"firstChange":53,"lastChange":1684,"screencast":null,"consoleErrors":1}
+webkit rc=0
+-- judge
+p5-many-lift-fine | chromium | 1440-fine-light | curve 0 | held 0 | whole {"row":235,"fits":false,"whole":1,"of":7,"partial":[],"absent":6,"ext":64,"over":290,"room":304} | lift null | FAIL: at open rest: row 235: a run that does not fit rests 64.0 px wide in a room of 304; the host's cap lifted: every seat shows never after the change (bound 2)
+p5-many-lift-fine | webkit | 1440-fine-light | curve 0 | held 0 | whole {"row":203,"fits":false,"whole":1,"of":7,"partial":[],"absent":6,"ext":64,"over":290,"room":304} | lift null | FAIL: at open rest: row 203: a run that does not fit rests 64.0 px wide in a room of 304; the host's cap lifted: every seat shows never after the change (bound 2)
+== done 19:52:45

@@ -1,0 +1,15 @@
+== g2-rim 18:13:29 (load { 20.60 18.36 20.88 })
+applied g2-rim - G-2 (the rim): the rim drawn on the root, not the plate
+build rc=0
+reverted g2-rim
+== p3-fold-rim-fine chromium 18:13:37
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":218,"firstChange":262.5,"lastChange":1420,"screencast":null,"consoleErrors":0}
+chromium rc=0
+[guarded] waiting for the 'webkit' lock
+== p3-fold-rim-fine webkit 18:35:44
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":197,"firstChange":232,"lastChange":1601,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-fold-rim-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | rim {"dev":76,"fill":"40..40%"} | whole {"row":123,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":208,"over":0,"room":1424} | FAIL: rim 76.00 px off the plate's edge
+p3-fold-rim-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | rim {"dev":76,"fill":"40..40%"} | whole {"row":119,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":208,"over":0,"room":1424} | FAIL: rim 76.00 px off the plate's edge
+== done 18:35:52

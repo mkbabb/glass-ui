@@ -1,0 +1,14 @@
+== g4-join 19:00:03 (load { 26.68 21.48 20.53 })
+applied g4-join - G-4 (a control joins or leaves): the records ignored
+build rc=0
+reverted g4-join
+== p3-seatset-fine chromium 19:14:44
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":397,"firstChange":236.1,"lastChange":2618.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p3-seatset-fine webkit 19:14:54
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":321,"firstChange":231,"lastChange":2850,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-seatset-fine | chromium | 1440-fine-light | curve 0 | held 0 | join {"step":1,"cuts":2,"fades":"in 7ms out 8ms"} | whole {"row":396,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424} | FAIL: joining seat steps 1.00 in 16.7 ms; joining seat cut in 2 rows; joining seat fade in 7ms (bound 75 ms); joining seat fade out 8ms (bound 75 ms)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | join {"step":1,"cuts":2,"fades":"in 10ms out 11ms"} | whole {"row":320,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424} | FAIL: joining seat steps 1.00 in 16.7 ms; joining seat cut in 2 rows; joining seat fade in 10ms (bound 75 ms); joining seat fade out 11ms (bound 75 ms)
+== done 19:15:04

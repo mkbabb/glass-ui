@@ -1,0 +1,40 @@
+/* The audit page frame: a quiet coloured field so glass has something to bend,
+   static (no animation of its own), and nothing else on the page moves. */
+.anim-root {
+    min-height: 100vh;
+    padding: 32px 24px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(60% 50% at 20% 20%, oklch(0.86 0.09 250), transparent),
+        radial-gradient(50% 60% at 80% 70%, oklch(0.88 0.08 40), transparent),
+        oklch(0.96 0.01 80);
+}
+.dark .anim-root {
+    background:
+        radial-gradient(60% 50% at 20% 20%, oklch(0.34 0.09 250), transparent),
+        radial-gradient(50% 60% at 80% 70%, oklch(0.32 0.08 40), transparent),
+        oklch(0.18 0.01 80);
+}
+.anim-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: color-mix(in oklch, white 22%, transparent);
+}
+.dark .anim-cell {
+    background: color-mix(in oklch, black 22%, transparent);
+}
+.anim-cell > .anim-label {
+    font: 12px/1.2 ui-monospace, monospace;
+    opacity: 0.65;
+}
+.anim-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}

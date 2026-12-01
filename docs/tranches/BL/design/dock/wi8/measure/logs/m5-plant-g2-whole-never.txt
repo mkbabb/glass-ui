@@ -1,0 +1,20 @@
+== g2-whole-never 19:51:46 (load { 22.39 21.12 21.50 })
+applied g2-whole-never - G-2 (RU-27): the whole-seat flag never set
+build rc=0
+reverted g2-whole-never
+== p3-fold-many-coarse chromium 19:51:55
+{"cell":"390-coarse-light","rows":"p3-fold-many-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":218,"firstChange":75.9,"lastChange":1303.6,"screencast":null,"consoleErrors":0}
+== p3-fold-many-c360 chromium 19:51:58
+{"cell":"360-coarse-light","rows":"p3-fold-many-c360.wi8.chromium.360-coarse-light.rows.json","strips":[],"frames":205,"firstChange":74.7,"lastChange":1278.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+== p3-fold-many-coarse webkit 19:52:07
+{"cell":"390-coarse-light","rows":"p3-fold-many-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":168,"firstChange":65,"lastChange":1286,"screencast":null,"consoleErrors":0}
+== p3-fold-many-c360 webkit 19:52:10
+{"cell":"360-coarse-light","rows":"p3-fold-many-c360.wi8.webkit.360-coarse-light.rows.json","strips":[],"frames":166,"firstChange":63,"lastChange":1269,"screencast":null,"consoleErrors":0}
+webkit rc=0
+-- judge
+p3-fold-many-c360 | chromium | 360-coarse-light | curve 0.02 | held 0 | whole {"row":108,"fits":false,"whole":6,"of":7,"partial":[8],"absent":0,"ext":344,"over":36,"room":344} | touch true | FAIL: at open rest: row 108: a run that does not fit has a partial seat [8]
+p3-fold-many-c360 | webkit | 360-coarse-light | curve 0.02 | held 0 | whole {"row":85,"fits":false,"whole":6,"of":7,"partial":[8],"absent":0,"ext":344,"over":36,"room":344} | touch true | FAIL: at open rest: row 85: a run that does not fit has a partial seat [8]
+p3-fold-many-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | whole {"row":114,"fits":false,"whole":6,"of":7,"partial":[38],"absent":0,"ext":374,"over":6,"room":374} | touch true | FAIL: at open rest: row 114: a run that does not fit has a partial seat [38]
+p3-fold-many-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | whole {"row":85,"fits":false,"whole":6,"of":7,"partial":[38],"absent":0,"ext":374,"over":6,"room":374} | touch true | FAIL: at open rest: row 85: a run that does not fit has a partial seat [38]
+== done 19:52:19

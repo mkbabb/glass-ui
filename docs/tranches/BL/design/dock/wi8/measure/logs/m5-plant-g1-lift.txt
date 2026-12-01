@@ -1,0 +1,14 @@
+== g1-lift 19:15:46 (load { 30.48 30.82 26.21 })
+applied g1-lift - G-1 (f): the linger scheduled in the touch pointerup, before the tap's focus
+build rc=0
+reverted g1-lift
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"events":[[760,"pointerdown","touch"],[761,"pointerup","touch"],[761,"touchend",""],[761,"focusin",""],[761,"click","touch"],[1684,"pointerdown","touch"],[10690,"pointerup","touch"],[10690,"touchend",""],[10691,"focusin",""],[10692,"click","touch"]],"tDown":1680,"tUp":10689}}
+{"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6007},"hOutside":{"opened":true,"foldAfterTapOutsideMs":4.4}}}
+chromium rc=0
+[guarded] waiting for headroom (load 144 > 36)
+{"finger":{"how":"dispatched pointerdown/pointerup, pointerType touch (WebKit has no held-touch input)","opened":true,"foldedWhileHeld":false,"foldAfterLiftMs":6005}}
+{"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6010},"hOutside":{"opened":true,"foldAfterTapOutsideMs":3}}}
+webkit rc=0
+== done 19:20:32
