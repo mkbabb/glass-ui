@@ -18,6 +18,93 @@
         min-block-size: 0;
     }
 
+    /* THE STICKY HEADER AND FIRST COLUMN. Both hold against the viewport, which scrolls
+       both axes. They take the opaque ground of the plate (`--card`, its opaque escape)
+       only while rows pass beneath them, so a table at rest paints as it always has. */
+    .data-table-viewport > table > thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        z-index: 3;
+    }
+
+    .data-table-viewport > table > thead th,
+    .data-table-viewport > table > tbody > tr > :first-child {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    /* The rules draw as inset shadows: a collapsed border stays with the row it belongs
+       to, not with the cell that sticks. Each stuck cell keeps one list of layers in every
+       state, transparent at rest, and only their colours change, so every rule, ground and
+       tint eases on the cell's own transition, on the clock of the row's tint beside it: a
+       header cell carries its foot rule; a body row's first cell its side rule and a fill
+       as large as the cell for the row's tint over its ground; the corner both rules. The
+       side rule sits on the edge the rows pass. A hover or a selection reaches the cell
+       that sticks as it reaches the rest of the row, and a ground that comes or goes
+       carries the tint with it. */
+    .data-table-viewport > table > thead th {
+        --data-table-head-rule: transparent;
+        box-shadow: inset 0 -1px var(--data-table-head-rule);
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: transparent;
+        --data-table-stuck-tint: transparent;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset -1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport:dir(rtl) > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset 1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport > table > tbody > tr > :first-child {
+        box-shadow:
+            inset -1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport:dir(rtl) > table > tbody > tr > :first-child {
+        box-shadow:
+            inset 1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport[data-scrolled-block] > table > thead th {
+        --data-table-head-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline]
+        > table
+        > tbody
+        > .data-table-row-interactive:is(:hover, [data-state="selected"])
+        > :first-child {
+        --data-table-stuck-tint: var(--surface-tint-8);
+    }
+
     /* A row header reads as the cell it is; only its semantics change. */
     .data-table-row-header {
         font-weight: inherit;

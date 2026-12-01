@@ -3,6 +3,7 @@ import {
     computed,
     mergeProps,
     nextTick,
+    onBeforeUnmount,
     onBeforeUpdate,
     onMounted,
     onUpdated,
@@ -110,6 +111,11 @@ onMounted(() => {
     if (props.responsive && rootRef.value) rootWidth.value = contentWidth(rootRef.value);
 });
 
+// THE VIEWPORT. Each projection scrolls its rows in one element, which fills the
+// root's block size; a host reads it through `viewportRef` (a virtualizer, a scroll
+// restorer). The sticky header and first column hold against it.
+const viewportEl = ref<HTMLElement | null>(null);
+
 /** The cards hold rows: the card viewport then carries the table's role. */
 const cardRows = computed(() => props.status !== "error" && props.rows.length > 0);
 
@@ -119,6 +125,24 @@ const logicalColumnCount = computed(
 const logicalRowCount = computed(
     () => props.ariaRowCount ?? (tableRole.value ? props.rows.length + 1 : undefined),
 );
+
+watch(viewportEl, (el) => props.viewportRef?.(el), { flush: "post", immediate: true });
+onBeforeUnmount(() => props.viewportRef?.(null));
+
+// The sticky parts take their ground only once rows pass beneath them, so a table at rest
+// paints exactly as it does unscrolled.
+function markScrolled(el: HTMLElement): void {
+    el.toggleAttribute("data-scrolled-block", el.scrollTop > 0);
+    el.toggleAttribute("data-scrolled-inline", Math.abs(el.scrollLeft) > 0);
+}
+const onViewportScroll = (event: Event): void =>
+    markScrolled(event.currentTarget as HTMLElement);
+watch(viewportEl, (el, previous) => {
+    previous?.removeEventListener("scroll", onViewportScroll);
+    if (!el) return;
+    el.addEventListener("scroll", onViewportScroll, { passive: true });
+    markScrolled(el);
+});
 
 // Stable identity validation stays separate from rendering and interaction.
 const { rowEntries } = useDataTableRowIdentity<T>({
@@ -301,10 +325,11 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
         :aria-busy="status === 'loading' || undefined"
     >
         <!-- ── Card projection (responsive, narrow container) ────────── -->
-        <!-- One viewport in every state, as the table's container is: each projection
-             scrolls its rows in one element that fills the root's block size. -->
+        <!-- One viewport in every state, as the table's container is, so a host that reads
+             it (a virtualizer that waits for its scroller) has it before any row exists. -->
         <div
             v-if="isCard"
+            ref="viewportEl"
             class="data-table-cards data-table-viewport"
             :role="cardRows ? (tableRole ?? 'table') : undefined"
             :aria-label="cardRows ? ariaLabel : undefined"
@@ -429,6 +454,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
         <!-- ── Tabular layout (default + wide container) ─────────────── -->
         <div
             v-else
+            ref="viewportEl"
             data-slot="table-container"
             class="table-container data-table-viewport"
         >

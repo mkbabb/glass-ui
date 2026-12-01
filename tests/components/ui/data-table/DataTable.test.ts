@@ -492,6 +492,34 @@ describe("DataTable viewport, caption, row headers and widths", () => {
         wrapper.unmount();
     });
 
+    it("hands its viewport to the host, and the cards' when it projects them", async () => {
+        const viewportRef = vi.fn();
+        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { viewportRef });
+        await nextTick();
+        const container = wrapper.get('[data-slot="table-container"]').element;
+        expect(viewportRef).toHaveBeenLastCalledWith(container);
+        expect(container.classList).toContain("data-table-viewport");
+
+        vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+        const cards = mountTable([{ _id: "1", name: "Ada" }], {
+            responsive: true,
+            viewportRef,
+        });
+        await vi.waitFor(() =>
+            expect(viewportRef).toHaveBeenLastCalledWith(cards.get(".data-table-cards").element),
+        );
+        wrapper.unmount();
+        cards.unmount();
+    });
+
+    it("tells the host when its viewport leaves", async () => {
+        const viewportRef = vi.fn();
+        const wrapper = mountTable([{ _id: "1", name: "Ada" }], { viewportRef });
+        await nextTick();
+        wrapper.unmount();
+        expect(viewportRef).toHaveBeenLastCalledWith(null);
+    });
+
     it("keeps the sentinel inside the cards' viewport in the loading, empty and error states", async () => {
         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
         for (const props of [{ status: "loading" }, {}, { status: "error" }]) {
@@ -509,12 +537,14 @@ describe("DataTable viewport, caption, row headers and widths", () => {
 
     it("gives the cards a viewport in every state, so a host can read it before any row exists", async () => {
         vi.stubGlobal("ResizeObserver", NarrowResizeObserver);
+        const viewportRef = vi.fn();
         const wrapper = mount(DataTable as Component, {
             attachTo: document.body,
-            props: { columns, rows: [], responsive: true },
+            props: { columns, rows: [], responsive: true, viewportRef },
         });
         await vi.waitFor(() => expect(wrapper.find(".data-table-state").exists()).toBe(true));
         const viewport = wrapper.get(".data-table-cards.data-table-viewport").element;
+        expect(viewportRef).toHaveBeenLastCalledWith(viewport);
         expect(viewport.contains(wrapper.get(".data-table-state").element)).toBe(true);
         expect(viewport.getAttribute("role")).toBeNull();
 
@@ -562,6 +592,22 @@ describe("DataTable viewport, caption, row headers and widths", () => {
         wrapper.unmount();
     });
 
+    it("marks each scrolled axis, so the sticky parts take a ground only then", async () => {
+        const wrapper = mountTable([{ _id: "1", name: "Ada" }]);
+        await nextTick();
+        const viewport = wrapper.get('[data-slot="table-container"]').element as HTMLElement;
+        expect(viewport.hasAttribute("data-scrolled-block")).toBe(false);
+        viewport.scrollTop = 40;
+        viewport.dispatchEvent(new Event("scroll"));
+        expect(viewport.hasAttribute("data-scrolled-block")).toBe(true);
+        expect(viewport.hasAttribute("data-scrolled-inline")).toBe(false);
+        viewport.scrollTop = 0;
+        viewport.scrollLeft = 24;
+        viewport.dispatchEvent(new Event("scroll"));
+        expect(viewport.hasAttribute("data-scrolled-block")).toBe(false);
+        expect(viewport.hasAttribute("data-scrolled-inline")).toBe(true);
+        wrapper.unmount();
+    });
 });
 
 describe("DataTable row identity", () => {

@@ -49,6 +49,9 @@ export type DataTableRowRef<T> = (
     index: number,
 ) => void;
 
+/** Receives the table's viewport, the element that scrolls its rows, and `null` when it leaves. */
+export type DataTableViewportRef = (element: HTMLElement | null) => void;
+
 /** One-based absolute row index, including the header row at index 1. */
 export type DataTableRowIndex<T> = (row: T, mountedIndex: number) => number;
 
@@ -90,6 +93,8 @@ export interface DataTableProps<T = any> {
     selectable?: boolean;
     /** Stable identity of the selected row when selection is enabled. */
     selectedRowId?: PropertyKey | null;
+    /** Called with the viewport (the element that scrolls the rows) as each projection mounts it, and with `null` as the table unmounts. */
+    viewportRef?: DataTableViewportRef;
     /**
      * When true, the table collapses to a stacked card-per-row
      * projection once its container measures below `cardBreakpoint` —
