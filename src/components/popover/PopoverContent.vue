@@ -10,10 +10,12 @@ import {
 } from "reka-ui";
 import type { DismissableContentEmits } from "../_shared/interaction";
 import {
+    outsideAttrs,
     overlayContentAttrs,
     useDockParticipation,
     useLeaveFinished,
     useModalShortcutBarrier,
+    useOverlayOutside,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
 import { usePopoverUnion } from "./popoverContext";
@@ -148,12 +150,20 @@ const a11yAttrs = computed(() => ({
 }));
 
 /* The keyboard follows the SAME axis, and only it. A non-modal popover leaves the
-   page operable, so the page keeps its accelerators; a modal one has the page inert
+   page's keyboard live, so the page keeps its accelerators; a modal one has the page inert
    behind it and the accelerators go with it. The root context is injected with a
    `null` fallback because the hover arm is under a HoverCardRoot instead — and a
    hover preview is never modal, so the barrier is dead on that arm by construction. */
 const popoverRoot = injectPopoverRootContext(null);
 useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
+/* On touch an open click popover takes the touch beside it and holds the page
+   (`useOverlayOutside`); a modal one holds it through reka's own lock. The hover arm is
+   a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
+   card's, never a popover's. */
+const { layer: outsideLayer } = useOverlayOutside(
+    () => !usesHoverRoot.value && (popoverRoot?.open.value ?? false),
+    () => isModal.value,
+);
 
 /* Once the exit has finished, the panel says so (`_shared/overlay/leave-finished.ts`);
    on the hover arm it is a hover card. */
@@ -191,6 +201,7 @@ const contentAttrs = computed(() =>
 
 <template>
     <component :is="PortalComp">
+        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
         <component
             :is="ContentComp"
             v-bind="{

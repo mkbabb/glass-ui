@@ -15,6 +15,7 @@ export {
 } from "./leave-finished";
 export { returnFocusQuietly } from "./focus-return";
 export { isTeleportedTarget } from "./isTeleportedTarget";
+export { answerTap, outsideAttrs, useOverlayOutside } from "./outside";
 export {
     useDockParticipation,
     useHoldToken,

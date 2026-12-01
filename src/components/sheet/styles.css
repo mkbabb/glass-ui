@@ -84,6 +84,10 @@
  * the chrome whole is the sheet's own floor (below), not this track. */
 @layer components {
     :where([data-slot="sheet-content"][data-detents]) {
+        /* How far a focus ring reaches past its control: its width and the recipe's 2px
+           offset (`.focus-ring`). The region and its body clip their inline overflow, so
+           each stands this far out and pads itself by as much (below). */
+        --_sheet-ring-reach: calc(var(--focus-ring-width) + 2px);
         /* The hairline the plate's inner edge and the region's two seams all draw. Named once
            because the FLOOR below has to count it, and a floor with a bare `2px` in it is a
            magic number that stops being true the moment the seam moves. */
@@ -101,7 +105,9 @@
      * and the one thing the library owes it is a band: a sheet sharing the page's
      * interactive layer must never cover persistent dock chrome. There is no second mode
      * enum for this, and the previous family's `mode="live-behind"` (which bundled
-     * `modal:false` with a stage and a ladder default) is not replaced by another name. */
+     * `modal:false` with a stage and a ladder default) is not replaced by another name.
+     * On touch the page's scroll holds still while such a sheet is open, and its pointer
+     * events stay the page's (`useOverlayOutside`). */
     :where([data-slot="sheet-content"][data-modal="false"]) {
         z-index: calc(var(--z-dock) - 1);
     }
@@ -152,6 +158,10 @@
         min-block-size: 0;
         max-block-size: calc(100dvh - 2 * var(--space-family));
         overflow-y: auto;
+        /* A wheel or a swipe that reaches the end of the scrolled region stops there and
+           leaves the page, which no lock holds under a `modal={false}` sheet a mouse
+           opened. */
+        overscroll-behavior: contain;
     }
 
     :where(
@@ -208,16 +218,39 @@
         align-content: end;
         min-block-size: 0;
         gap: var(--space-body);
+        /* The region stands the ring's reach into the plate's padding and pads itself by
+           as much: every row keeps its place, and the body's own reach (below) stays inside
+           the region's padding box, so nothing overflows the region. */
+        padding-inline: var(--_sheet-ring-reach);
+        margin-inline: calc(-1 * var(--_sheet-ring-reach));
     }
 
+    /* With `scroll` the region is a scroller too, and the same block-axis law holds for it. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-scroll] > [data-slot="sheet-content-region"]
+    ) {
+        overflow-x: hidden;
+    }
+
+    /* The body scrolls on the block axis only. Beside `overflow-y: auto` an unset
+     * `overflow-x` computes to `auto`, so a body a few pixels wider than the region
+     * scrolled sideways; `hidden` clips it and gives the reader nothing to scroll. The
+     * clip would cut a focus ring at the body's inline edge, so the body stands the ring's
+     * reach into the region's padding and pads itself by as much: the content keeps its
+     * place and the ring stays inside the clip. A body that sets its own inline padding
+     * keeps this margin, so it sets `margin-inline` beside it to keep its content where
+     * its padding puts it. */
     :where(
         [data-slot="sheet-content"][data-detents]
             > [data-slot="sheet-content-region"]
             > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])
     ) {
         min-block-size: 0;
+        overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
+        padding-inline: var(--_sheet-ring-reach);
+        margin-inline: calc(-1 * var(--_sheet-ring-reach));
     }
 
     /* THE SEAM. A pinned row over a scrolling one needs its bound drawn, or the content
@@ -619,6 +652,19 @@
         width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
         max-width: 100dvw;
         height: 100%;
+        /* The padding and the inner edge are a width the box cannot narrow past. On the way
+         * in and the way out (`data-past-edge`, written by the sheet) the box stays that
+         * wide near 0 and the plate slides past its edge by the difference: what shows is
+         * the scalar's share of the viewport, and at 0 none of it is on screen as it
+         * mounts or unmounts. A sheet brought down while it stays open keeps that width on
+         * screen as its handle. `100%` in `translate` is the box's own width. */
+        --_sheet-past-edge: max(0px, 100% - clamp(0, var(--detent-t), 1) * 100dvw);
+    }
+    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="right"]) {
+        translate: var(--_sheet-past-edge) 0;
+    }
+    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="left"]) {
+        translate: calc(-1 * var(--_sheet-past-edge)) 0;
     }
 
     /* The sheet plate's own proportion — the space rungs, so the mobile transposition

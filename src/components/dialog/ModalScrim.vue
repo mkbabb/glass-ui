@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { injectDialogRootContext } from "reka-ui";
-import { useRootScrollLock } from "../_shared/overlay";
+import { answerTap, useRootScrollLock } from "../_shared/overlay";
 
 /**
  * The scrim element under `ModalOverlay`'s presence. It is reka's `DialogOverlayImpl`
- * less one line: reka's overlay takes `useBodyScrollLock`, which writes
+ * without its body lock: reka's overlay takes `useBodyScrollLock`, which writes
  * `overflow: hidden` (and a padding compensation) onto `body`. Under a consumer root
  * whose overflow is not `visible`, that turns `body` into the page's scroller while a
  * modal is open, so sticky elements drop out of place and the page can jump when it
@@ -13,6 +13,13 @@ import { useRootScrollLock } from "../_shared/overlay";
  * long as reka's lock held it: while the scrim is present. It takes presses only while
  * the dialog is open: through the exit a press reaches the page, or the trigger that
  * reopens the dialog.
+ *
+ * A tap on it closes the dialog in WebKit too. reka closes on the click that ends a
+ * touch (a mouse or a pen closes it on its `pointerdown`). reka's overlay prevents every
+ * `pointerdown`, and Playwright WebKit sends no click for a tap whose `pointerdown` was
+ * prevented. This scrim prevents its `mousedown` instead, which keeps focus where it was
+ * (a field in the dialog keeps it) and leaves the tap's click, and it listens for that
+ * click (`answerTap`).
  */
 const props = defineProps<{ present: boolean }>();
 
@@ -24,7 +31,8 @@ useRootScrollLock(() => props.present);
     <div
         :data-state="root.open.value ? 'open' : 'closed'"
         :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
-        @pointerdown.left.self.prevent
+        @mousedown.left.self.prevent
+        @click="answerTap"
     >
         <slot />
     </div>

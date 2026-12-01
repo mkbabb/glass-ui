@@ -21,6 +21,7 @@ import {
     useExitPress,
     useLeaveFinished,
     useModalShortcutBarrier,
+    useOverlayOutside,
 } from "../_shared/overlay";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
@@ -82,6 +83,13 @@ const dialogRoot = injectDialogRootContext();
 // page behind inert; a `modal={false}` dialog leaves the page operable and its
 // keyboard with it. Raised here, in setup, ahead of anything the slot registers.
 useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
+// A modal plate holds the page through its scrim. On touch a `modal={false}` one holds
+// the page's scroll too, and the page beside it stays live to a tap
+// (`useOverlayOutside`).
+useOverlayOutside(
+    () => dialogRoot.open.value,
+    () => dialogRoot.modal.value,
+);
 
 // ONE mount spring, ONE curve. MOTION-CANON gives the MODAL a single row, so the curve
 // is named here once and the consumer chooses nothing — and the knob that used to offer
