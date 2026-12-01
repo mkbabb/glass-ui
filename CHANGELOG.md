@@ -1,5 +1,88 @@
 # Changelog
 
+## 11.1.2 — 2026-12-01
+
+A patch on 11.1.1: fixes for phones, for the dock's motion, for the Carousel and for the
+light on glass surfaces. One token is removed (`--glass-specular-capsule-hover`, under
+**No light follows the pointer**).
+
+- **The page holds still behind a surface opened by touch.** A `Select`, a menu, a
+  popover or a `Sheet` with `:modal="false"` opened by touch, or on a device whose main
+  pointer is a finger, now holds the page behind it until it closes. They relied on
+  `overscroll-behavior: contain` on their own lists, which Safari ignores on a list short
+  enough to fit, so a swipe there moved the page. Two cases stay open: while the iOS
+  keyboard is up, and on iOS before 26.4 once Safari's toolbar has shrunk, the page can
+  still scroll.
+
+- **A Sheet leaves whole.** A side `Sheet` with detents and an inset sheet open from
+  past the edge and close until they are fully gone, where a strip of the sheet showed on
+  the open's first frame and the close's last. No close cuts the dim behind it. The dim
+  under a modal `Sheet` with detents follows its height smoothly, also when the host
+  changes its rungs while it opens, closes or opens again. The body of a `Sheet` with
+  detents scrolls up and down only and leaves room for a focus ring at its edges, and a
+  bottom `Sheet` with detents stops below the safe area at the top of the screen.
+
+- **Inside a Sheet with detents** a `Slider` keeps its drag, a tap on an option row picks
+  it under a mouse or pen, and the close button takes a press anywhere on its face.
+
+- **The dock's first and last frames.** An open or a close now moves both faces on one
+  window, out then in, so two faces never show at strength together. Each frame moves the
+  dock's spring by the time since the frame before, held to one 30 Hz frame, so a long
+  frame as a motion starts no longer turns into one large step. The close lands without
+  a jump in its last frames, the content no longer drifts sideways while the dock moves,
+  and a press or a key on the theme seat no longer moves the run. A tooltip or popover
+  opened from the collapsed dock closes when the dock opens.
+
+- **Spring easings run to their end.** Every spring easing now runs until it is within
+  0.1 % of its end, so none steps in its last frame, and each spring's clock grows to that
+  point: `--spring-<name>-duration` becomes press 0.28 s, present 0.33 s, dock 0.43 s,
+  panel 0.67 s, bloom 0.58 s and world 0.72 s (from 0.12, 0.20, 0.21, 0.45, 0.37 and
+  0.57). A transition that plays a spring on its own clock moves as it did. A transition
+  that plays a spring easing over any other length now plays that spring faster, over a
+  fixed length by its spring's growth (press 2.33 times, present 1.65, dock 2.05, panel
+  1.49, bloom 1.57, world 1.26). Such a line has two cures: its spring's own clock, which
+  keeps the motion and lengthens it, or a bezier at the line's old length, which keeps the
+  length. The exit clocks keep their lengths.
+
+- **The Carousel's strip and its active card agree.** A press goes where it was aimed and
+  the strip's own report never scrolls it again. A swipe commits where the strip comes to
+  rest, a finger held still commits nothing until it lifts, and under reduced motion a
+  press seats at once. `v-model:active` moves the strip from its first value on.
+
+- **No light follows the pointer.** No control, card or pane carries a light that tracks
+  the pointer; a site arms a large surface for one by name, with `v-specular` and
+  `.glass-specular-track`. A selected, checked, pressed or expanded surface keeps a still
+  light at rest, which fades out under hover and press. The glass `Button` and icon button
+  answer hover with their plate, and the `Slider`, the `Select` trigger and the toggle
+  tile fade on hover instead of cutting. `--glass-specular-capsule-hover` is removed.
+  `.glass-capsule-hover` no longer changes anything outside a dock, and a `Button`'s
+  `--glass-btn-press-t` drives only an armed `Button`'s moving light; both are deprecated
+  and go in 12.0.0.
+
+- **Command leaves your search term alone.** It no longer rewrites the term after a pick,
+  seeds it at mount or resets it on blur.
+
+- **Print.** Under print every surface prints as its solid card, with no grain, blur,
+  shadow, transition or dim.
+
+- **A Dialog over another surface stands above it.** Modal `Dialog`s and `Sheet`s stack
+  in the order they opened, each scrim dimming every surface opened before it, and a
+  layer gives its place back only once its scrim has gone. Escape on an
+  `ExpandableContainer` yields to any surface open above it.
+
+- **Smaller fixes.** The dark-mode toggle is named "Dark mode" and states `aria-pressed`.
+  A `PopoverTrigger` names its open panel in `aria-controls`. A scroll inside a `Dialog`
+  no longer runs on to the page. A `Select` hands focus back to its trigger as it closes,
+  without scrolling the page. A selection group reveals its focused item in its nearest
+  scroller and nothing past it. The sort buttons are 36 px tall on a fine pointer and
+  44 px on a coarse one, with the focus ring drawn inside. A range `Slider` names its ends
+  "from" and "to" for assistive tech. The narrow firm plate holds every ink at 4.5:1.
+  Under reduced motion nothing cuts or travels: fades from tw-animate are capped at
+  150 ms, chevrons cross-fade and Configurator layers fade at their new height. No glass
+  part runs wider than its box (toggle items, `LabeledField`, long words, strips, the
+  dock's run, Configurator layers). No colour token mixes a mixed colour in both arms,
+  which Playwright's WebKit 26.5 aborted the page on.
+
 ## 11.1.1 — 2026-11-28
 
 A patch on 11.1.0 about how surfaces leave. Nothing is removed or renamed.
