@@ -456,3 +456,10 @@ Source: `sci-report/atlas/docs/tranches/U/design/glass-rc1-1201/GLASS.md` (atlas
 Notes, no ask: glass 11 holds a vertical dock's cross axis at each posture's own width, so a 44 to 72 px rail steps in one frame unless the host carries its own width on `--dock-expand-t`; a host translate on `--dock-expand-t` fails on the close, because glass measures its endpoints with the open translate still applied. Both belong in dock-frames' SITES.md when the dock lanes resume.
 
 Disposition: the narrow resume (m1-ports' critic 2 plus one build seat for G-RC1-7, then rc.3; G-RC1-8 belongs to the dock redesign minor) is put to the owner through glass-ui-47; no lane is resumed without his word.
+
+## The owner's dock asks and the tracker's Popover finding (2026-12-02, 00:40 to 00:43, verbatim via glass-ui-47)
+
+- (A) "if you go to hover over the dock's darkmode toggle when collapsed, it should stay collapsed and allow you to toggle--if you hover elsewhere, it should expand--communicate with glass-ui" (the tracker's folded dock). Glass's: any mouseenter of the root starts the hover wait (`useDockState.ts` onMouseEnter), the persistent end included. Lane: `design/dock-hover/` (wf_e10ef50b-51e, driver `driver/bl-1114-dock-hover.js`), for 11.1.4.
+- (B) "the dock shifts down on hover, too, communicate with glass-ui;" (the invitation's dock, `~/Programming/wedding/src/dock/Dock.vue`, 11.1.3, `:collapse="false"`). Unread whose; no dock style moves it on hover. Same lane; the wedding session's frames, if glass's, go to `design/dock-hover/FROM-WEDDING.md`.
+- The invitation: "sections should have icons; dock should have a collapse mode" and "lets' ahve the dock expanded by default, too, and the sections have colour rather than be white". The consumer's, with 11.1.3's `collapse="open"` (mounts expanded, can fold).
+- The tracker's second check: on a coarse pointer an open Popover's first outside tap only closes it (by design: `Popover.vue`, "a tap beside the popover closes it without pressing the page, as beside an iPhone's popover"). Ask: a mode where that tap also reaches the control under it. A new public option, so a minor: booked for 11.2.0.
