@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { computed, createApp, defineComponent, h, nextTick, ref } from "vue";
 import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorphMeasure";
 import { useDockMorphOrchestrator } from "@glass/components/dock/composables/useDockMorph";
@@ -132,6 +132,19 @@ function mountMeasure(dock: ReturnType<typeof dockModel>, axis: Axis = "horizont
 const mutationsSettle = () =>
     new Promise<void>((resolve) => setTimeout(resolve, 0)).then(() => TestResizeObserver.deliverInitial());
 
+/** The window resized, as a host or a phone's toolbar resizes it, and its resize event. */
+const viewport = window as unknown as { innerWidth: number; innerHeight: number };
+const windowAtLoad = { width: viewport.innerWidth, height: viewport.innerHeight };
+function resizeWindow(size: { width?: number; height?: number }): void {
+    if (size.width !== undefined) viewport.innerWidth = size.width;
+    if (size.height !== undefined) viewport.innerHeight = size.height;
+    window.dispatchEvent(new Event("resize"));
+}
+afterEach(() => {
+    viewport.innerWidth = windowAtLoad.width;
+    viewport.innerHeight = windowAtLoad.height;
+});
+
 /**
  * A dock whose posture follows `expanded` through the morph orchestrator: the render
  * patches the DOM (the model's posture, and the pane `wide` selects), and the arm
@@ -240,10 +253,11 @@ describe("useDockExpandedSize", () => {
         const { unmount } = mountMeasure(dock);
         expect(dock.px("expanded")).toBe("592px");
 
-        // Mid-collapse the root is held at a reserved box that is neither endpoint.
+        // Mid-collapse the root is held at a reserved box that is neither endpoint, and the
+        // window's width changes, which captures through the morph.
         dock.morph(400);
         dock.root.getBoundingClientRect = () => ({ width: 400 * 0.4 }) as DOMRect;
-        window.dispatchEvent(new Event("resize"));
+        resizeWindow({ width: 800 });
 
         expect(dock.px("expanded")).toBe("592px");
         expect(dock.px("collapsed")).toBe("56px");
@@ -353,7 +367,10 @@ describe("useDockExpandedSize", () => {
     // O-101a, 10.1.2 critique b2 D-2. The pane is constant and wider than a narrow host,
     // so the run scrolls there. The host narrows while a morph runs: no observed box but
     // the host moves (the root is held at its reservation), and the endpoint must follow
-    // the host. RED on the round-1 cure, whose per-posture frame encoded the old host.
+    // the host. RED on the round-1 cure, whose per-posture frame encoded the old host. The
+    // reading is taken in the resize event, with no frame between, so the frame the
+    // change lands in lays out on the new reservation: RED on a cure that left the window
+    // to the observers, whose capture through a morph waits a frame.
     it.each([
         ["expanding", "expanded"],
         ["collapsing", "collapsed"],
@@ -367,13 +384,63 @@ describe("useDockExpandedSize", () => {
         dock.morph(976);
         dock.model.chromeNow = 20;
         dock.model.available = 390;
-        window.dispatchEvent(new Event("resize"));
+        resizeWindow({ width: 390 });
         expect(dock.px("expanded")).toBe("390px");
 
         // And back: the host widens past the pane's span.
         dock.model.available = 1440;
-        window.dispatchEvent(new Event("resize"));
+        resizeWindow({ width: 1440 });
         expect(dock.px("expanded")).toBe("976px");
+        unmount();
+    });
+
+    // A vertical dock's axis is the window's height: a change of it through a morph is
+    // taken in the resize event, as a width change is for a horizontal dock.
+    it("a vertical dock follows the window's height while it morphs", () => {
+        const dock = dockModel("vertical");
+        dock.model.span = 560;
+        const { result, unmount } = mountMeasure(dock, "vertical");
+        expect(dock.px("expanded")).toBe("584px");
+
+        dock.posture("collapsed");
+        dock.morph(584);
+        result.anchor();
+        dock.model.chromeNow = 20;
+        dock.model.available = 500;
+        resizeWindow({ height: 520 });
+        expect(dock.px("expanded")).toBe("500px");
+        unmount();
+    });
+
+    // A phone's toolbar resizes the viewport on every frame of its animation, under a dock
+    // laid along the screen's bottom edge: the window's height changes and no box an
+    // endpoint depends on moves. At rest a resize reads nothing on either axis, since a
+    // host the window moves resizes an observed box. RED on 11.1.2, whose resize listener
+    // laid the dock out again, the other posture under overrides, on every one of those
+    // frames.
+    it.each([
+        ["horizontal", "at rest open", "height", "expanded", false],
+        ["horizontal", "at rest folded", "height", "collapsed", false],
+        ["horizontal", "opening", "height", "expanded", true],
+        ["horizontal", "folding", "height", "collapsed", true],
+        ["horizontal", "at rest folded", "width", "collapsed", false],
+        ["vertical", "folding", "width", "collapsed", true],
+    ] as const)("a %s dock %s reads nothing when the window's %s changes", (a, _, length, posture, morphing) => {
+        const dock = dockModel(a);
+        dock.posture(posture);
+        const { result, unmount } = mountMeasure(dock, a);
+        if (morphing) {
+            dock.morph(592);
+            result.anchor();
+        }
+        const reads = vi.spyOn(window, "getComputedStyle");
+        const writes = vi.spyOn(dock.root.style, "setProperty");
+        const from = length === "height" ? window.innerHeight : window.innerWidth;
+        for (let frame = 1; frame <= 18; frame++) resizeWindow({ [length]: from - (50 * frame) / 18 });
+        expect(reads).not.toHaveBeenCalled();
+        expect(writes).not.toHaveBeenCalled();
+        reads.mockRestore();
+        writes.mockRestore();
         unmount();
     });
 
@@ -385,11 +452,12 @@ describe("useDockExpandedSize", () => {
         const { unmount } = mountMeasure(dock);
         dock.posture("collapsed");
         dock.model.chrome.collapsed = 10;
-        window.dispatchEvent(new Event("resize"));
+        TestResizeObserver.deliverInitial();
         expect(dock.px("expanded")).toBe("592px");
 
+        // At rest a host's change reaches the measure as an observed box's entry.
         dock.model.available = 390;
-        window.dispatchEvent(new Event("resize"));
+        TestResizeObserver.deliverInitial();
         expect(dock.px("expanded")).toBe("390px");
         unmount();
     });

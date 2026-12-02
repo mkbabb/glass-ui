@@ -292,6 +292,16 @@
         inset: 0;
     }
 
+    /* The folded face out of flow sits where it sat in flow, centred on the cross axis.
+       Its block size is fixed, so with `inset: 0` alone it took the block start of its
+       containing block: the layers while a morph scales them, which is its own row, but
+       the root at rest, whose padding box is taller. Under reduced motion nothing morphs,
+       and the face an open leaves was drawn at the top of the root for the length of its
+       fade, half the difference above its rest (8 px on a 60 px dock). */
+    .glass-dock:not(.vertical) > .dock-controls > .dock-layers > .dock-layer--summary:not(.is-active) {
+        margin-block: auto;
+    }
+
     /* [2026-11-23 · 11.1.2] ~~The spring-keyed child stagger: each direct child
        of the active pane revealed on its own onset, edge-in, with a 0.82 → 1 scale pop
        about its centre~~ DELETED, with its knobs `--dock-stagger-window-size` and
