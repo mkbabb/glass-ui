@@ -447,7 +447,7 @@ Source: `sci-report/atlas/docs/tranches/U/design/glass-rc1-1201/GLASS.md` (atlas
 | G-RC1-2 (M-9, M-10): GlassDock has no `run` or `hoverIntent` | blocking a contract test | m1-ports `M-9.patch`, `M-10.patch` (same) |
 | G-RC1-3 (M-11): ExpandableContainer has no `origin`, `settle` or `data-phase` | blocking | m1-ports `M-11.patch` (same) |
 | G-RC1-7: the liquid fill's tint (`--liquid-fill-tint` from `--slider-range-bg`) changes in one frame | motion law; read from source | new; no lane |
-| G-RC1-8: an open dock's content change grows it in one frame (10.1.2's `data-morphing="resize"` with `--dock-resize-from-px` is gone in 11) | motion law; whether 11 dropped it on purpose is unread | new; no lane |
+| G-RC1-8: an open dock's content change grows it in one frame (`data-morphing="resize"` with `--dock-resize-from-px`) | motion law. No published glass carried it: the npm 10.1.2 bundle and every tag's source lack it. It is atlas's planted line's GS-03 (`89f1df7c1`, 2026-11-11, on u/sp-integ-glass), which `audit/sp-integ/CLASSIFY.md` row 64 booked as PORT DM, an input to the dock redesign minor, not a port as written. So 11 dropped nothing, and the row is the dock minor's, not 11.2.0's | dock redesign minor (paused) |
 | G-RC1-4: CommandDialog does not re-emit or declare leave-finished | 11.2.x | new |
 | G-RC1-5: LeaveFinishedDetail and LeaveKind reach no package entry | 11.2.x | new |
 | G-RC1-6: two translucent `color-mix()` inputs in dock.css abort Playwright WebKit 26.5 | 11.2.x | new |
@@ -455,4 +455,4 @@ Source: `sci-report/atlas/docs/tranches/U/design/glass-rc1-1201/GLASS.md` (atlas
 
 Notes, no ask: glass 11 holds a vertical dock's cross axis at each posture's own width, so a 44 to 72 px rail steps in one frame unless the host carries its own width on `--dock-expand-t`; a host translate on `--dock-expand-t` fails on the close, because glass measures its endpoints with the open translate still applied. Both belong in dock-frames' SITES.md when the dock lanes resume.
 
-Disposition: the narrow resume (m1-ports' critic 2 plus one build seat for G-RC1-7 and -8, then rc.3) is put to the owner through glass-ui-47; no lane is resumed without his word.
+Disposition: the narrow resume (m1-ports' critic 2 plus one build seat for G-RC1-7, then rc.3; G-RC1-8 belongs to the dock redesign minor) is put to the owner through glass-ui-47; no lane is resumed without his word.
