@@ -463,3 +463,9 @@ Disposition: the narrow resume (m1-ports' critic 2 plus one build seat for G-RC1
 - (B) "the dock shifts down on hover, too, communicate with glass-ui;" (the invitation's dock, `~/Programming/wedding/src/dock/Dock.vue`, 11.1.3, `:collapse="false"`). Unread whose; no dock style moves it on hover. Same lane; the wedding session's frames, if glass's, go to `design/dock-hover/FROM-WEDDING.md`.
 - The invitation: "sections should have icons; dock should have a collapse mode" and "lets' ahve the dock expanded by default, too, and the sections have colour rather than be white". The consumer's, with 11.1.3's `collapse="open"` (mounts expanded, can fold).
 - The tracker's second check: on a coarse pointer an open Popover's first outside tap only closes it (by design: `Popover.vue`, "a tap beside the popover closes it without pressing the page, as beside an iPhone's popover"). Ask: a mode where that tap also reaches the control under it. A new public option, so a minor: booked for 11.2.0.
+
+## atlas's phone hotfix rows (2026-12-02, sci-report-93)
+
+From atlas's /data Dictionary sheet fix (u/hc-c3-atlas eeb6f1d; the cause was atlas's own non-modal Dialog around a bottom SheetContent). Spec: `tests/browser/platform/provenance/DataViewerRoute.dictionary.coarse.browser.spec.ts` on u/hc-c3-atlas.
+- G-MB128-1 (restates R-131): a modal sheet has no fade under reduced motion; it cuts in and out. The owner's law (nothing changes instantly). Queue: with the sheet rows.
+- G-MB128-2 (new): in Playwright WebKit at 390, a finger tap on a modal's scrim does not close it; a mouse press and the close button do. Every glass modal shares the scrim. Unread in glass; real Safari has inverted Playwright WebKit before, so the owner's iPhone settles it. Queue: read in glass first (Chromium touch and WebKit touch on the demo's modal sheet and Dialog), then route: a fix for the next patch release if glass's and real.
