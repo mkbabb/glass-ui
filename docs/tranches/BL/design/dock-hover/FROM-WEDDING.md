@@ -1,0 +1,3 @@
+# From the wedding session: the invitation's hover shift (2026-12-02, ~03:25)
+
+The owner's "the dock shifts down on hover" on the invitation (`~/Programming/wedding`, glass-ui 11.1.3, `:collapse="false"`) is the invitation's, not glass's. The wedding session measured no movement in any dock element: 0.00 px over 477 Chromium frames and 389 WebKit frames, the plate held at 498.36, 826, 443.28 x 58. What moves is the invitation's Home mark: on hover it redraws from three terms as a low, left blob and grows back over 900 ms (`mark/WeddingMark.vue` lines 34, 55, 69 and 70), which reads as the dock dropping. The invitation's builder is fixing it. Item (B) is off 11.1.4; item (A), the folded dock's switch, is still wanted.
