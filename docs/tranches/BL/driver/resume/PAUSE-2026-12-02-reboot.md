@@ -1,0 +1,47 @@
+# Paused for a reboot, 2026-12-02 18:45
+
+The owner, relayed by sci-report-93 at 18:36: "Pause all runs--we're going to reboot. Communicate to all sessions." The cause is the kernel zone (14.09M raw at 18:27, rising about 1.1M an hour against the guard's 16M refusal). Resume on the owner's word after the reboot (through glass-ui-47 or directly).
+
+## What is saved
+
+- Published: 11.1.3 (`latest`, 330a187a5) and 11.2.0-rc.2 (`next`, 2ffa97b9e). Both release worktrees are clean at those heads and pushed.
+- Ready to land, not on any branch:
+  - `design/slider-tint/G-RC1-7.patch` (3252ce2a): atlas's slider tint tween for rc.3, witnessed RED on rc.2's source and GREEN on the cure in Chromium, and read in WebKit (`design/slider-tint/ROOT.md`).
+  - `design/dock-hover/press-idle.patch` (5d5173cf): under `expand-on="press"` a dock mounted open no longer folds after the idle window (2 of 4 cases RED on 11.1.3, all GREEN on the fix, the dock suites 270 pass). For 11.1.4, after the hover cure.
+- Records are committed on master; `refs/snapshots/records` is current.
+
+## The stopped runs
+
+Resume each with `Workflow({scriptPath, resumeFromRunId, args})`, passing the args below verbatim so the finished seats replay from cache. Only the stopped seat runs again, reading the partial files in its folder.
+
+| run | scriptPath (under `docs/tranches/BL/driver/`) | stopped in | for |
+| --- | --- | --- | --- |
+| wf_9d5b5df7-c33 | `bl-m1-ports.js` | m1-ports-critic-2 | rc.3 (atlas's build waits on M-8 to M-11) |
+| wf_e10ef50b-51e | `bl-1114-dock-hover.js` | dock-hover-critic-2 | 11.1.4 (the owner's dock hover ask) |
+| wf_552a71db-ae8 | `bl-repin-leave-r5.js` | repin-leave-critic-6 | the next patch and 11.2.0 (atlas's row 10) |
+
+Args:
+- wf_9d5b5df7-c33: `{"resume": {"m1-ports-critic-2": "<the 18:00 note>"}}`. The note's text is in this session's transcript and below.
+- wf_e10ef50b-51e: `{"resume": {}}`.
+- wf_552a71db-ae8: `{"resume": {"repin-leave-critic-6": "<the 18:00 note>"}, "records": "the records folder named in PAUSE-2026-12-01.md's table"}`.
+
+The m1-ports critic's 18:00 note: "RESUMED 2026-12-02 after the owner's pause (Dec 1 13:40 to Dec 2 17:51). Published since: 11.1.2 (0a1b23b31), 11.2.0-rc.1 (4202b5b64: atlas-minor's M-6, M-3, M-1 and M-2, and m1-asks' M-14), 11.1.3 (330a187a5: the dock's resize gate and the reduced-motion folded face) and 11.2.0-rc.2 (2ffa97b9e: rc.1 with 11.1.3 merged). release/11.2.0 stands at 2ffa97b9e, and on it M-8, M-9.over-dock-frames, M-10.over-dock-frames, M-11, M-12 and M-25 each pass git apply --check (2026-12-02 18:00). Read the round against that head. These rows are wanted in 11.2.0-rc.3 now: atlas cannot build its sci site on 11.x without M-8 to M-11 (its relay, read-only: /Users/mkbabb/Programming/sci-report/atlas/docs/tranches/U/design/o45-1201/GLASS-RELAY.md, group 1; and the two atlas sections at the end of audit/INBOUND.md). Two pending dock patches change useDockState.ts: design/dock-hover/cure.patch (for 11.1.4, in its second critic) and design/dock-hover/press-idle.patch; the hover lane read that M-10.over-dock-frames fails over its cure on one hunk (design/dock-hover/ROOT.md). Say what rc.3's landing order needs."
+
+The repin-leave critic's 18:00 note: "RESUMED 2026-12-02 after the owner's pause (Dec 1 13:40 to Dec 2 17:51). 11.1.2 shipped without this lane (0a1b23b31); since then 11.1.3 (330a187a5) landed on release/11.1.2, and 11.2.0-rc.1 and rc.2 (2ffa97b9e) on release/11.2.0. The freeze this lane was required for has passed: the fix now lands in the next patch release (11.1.4 or 11.1.5) and in 11.2.0. Read whether the release variant applies over release/11.1.2 at 330a187a5 and over release/11.2.0 at 2ffa97b9e, and name any shared hunk with design/dock-hover/cure.patch (11.1.4, in critique). atlas waits on this fix: its row 10, the leave-finished lag, keeps a 400 ms cap until it is filmed on a glass that carries it (audit/INBOUND.md, G-RC1-9 and the O45-W0 relay's leave-fix row)."
+
+At the stop, the leave-fix critic had a detached WebKit cell running (`critic6/wk6.sh`, a vite preview on port 7197 and a probe); it was stopped by PID. Its seat reads its partial files on resume.
+
+## Queued, not started (held for the zone at 18:27)
+
+In order, as seats allow (glass-ui-47 freed three at 18:27): dock-rail (wf_60816c68-a4e, `bl-1120-dock-rail.js`, `{"resume": {}}`, build 2), phone-register (wf_be1eb365-562, `bl-1120-phone-register.js`, `{"resume": {}}`, build 1; it now carries the owner's ruling that the 14 px small step stands), ports-r2 (wf_f8a38f68-9d6, `bl-1112-ports-r2.js`, `{"resume": {}}`, build 2), then LIVE's queue (B25, B4, B5, B7).
+
+## After the reboot, in order
+
+1. Check the zone, the disk flag and both release worktrees' `git status`.
+2. Resume the three stopped runs above, then the queue as seats allow.
+3. When m1-ports closes: land its rows and G-RC1-7.patch on release/11.2.0, run the tag steps, cut 11.2.0-rc.3, and send its tag and integrity to atlas (sci-report-93) and glass-ui-47.
+4. When the hover lane closes: land its cure and press-idle.patch on release/11.1.2, cut 11.1.4, merge into release/11.2.0, and send the version and NOTE-wedding.md to glass-ui-47.
+
+## Crons and loops
+
+None.
