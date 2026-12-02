@@ -203,8 +203,19 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
  * The capture runs when the morph arms (`measure`), on a ResizeObserver hit on the root,
  * its parent (the host constraint), the layers, both panes or any pane's direct child
  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
- * frame and captures nothing), on a MutationObserver record in either pane, on a window resize (in the resize step,
- * before the frame's layout), and once fonts are ready.
+ * frame and captures nothing), on a MutationObserver record in either pane, through a
+ * morph on a window resize that changes the window's length on the morph axis (in the
+ * resize step, before the frame's layout), and once fonts are ready.
+ *
+ * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
+ * posture's endpoint is the root's own box, which is observed, as is the parent a host
+ * the window moves resizes, and a morph reads both endpoints again as it arms. Through a
+ * morph an observer's capture waits for the next frame, so a host the window resizes
+ * would paint a frame on the old reservation; the resize step captures first, before the
+ * frame's layout. The window's other length moves no endpoint. A phone's toolbar changes
+ * the viewport's height on every frame of its animation, under a dock laid along the
+ * screen's bottom edge, and a capture on each of those frames laid the dock out again,
+ * the other posture included, while the toolbar moved.
  *
  * THROUGH A MORPH NO CAPTURE RUNS INSIDE AN OBSERVER DELIVERY. A morph capture writes
  * `--dock-expanded-px`, which `[data-morphing]` sizes the root by, and so the root's
@@ -546,7 +557,17 @@ export function useDockExpandedSize(
         immediate: true,
     });
 
-    const onResize = () => capture();
+    /* The window's length on the morph axis when the morph started (`anchor`), or at the
+       last capture a resize took. At rest a resize reads nothing. */
+    const windowLength = () => (axis.value === "vertical" ? window.innerHeight : window.innerWidth);
+    let windowSeen: number | null = null;
+    const onResize = () => {
+        if (!rootEl.value?.hasAttribute("data-morphing")) return;
+        const now = windowLength();
+        if (now === windowSeen) return;
+        windowSeen = now;
+        capture();
+    };
     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
 
     const fonts = typeof document !== "undefined" ? document.fonts : undefined;
@@ -662,6 +683,7 @@ export function useDockExpandedSize(
         // the morph compare against. A reversal keeps the one its first morph noted.
         const root = rootEl.value;
         if (root && !restConstraint) restConstraint = constraintOf(root, axis.value);
+        windowSeen = windowLength();
     }
 
     function anchorPanes(): void {
