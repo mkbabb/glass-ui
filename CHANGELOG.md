@@ -1,5 +1,11 @@
 # Changelog
 
+## 11.2.0-rc.2 — 2026-12-01
+
+The second candidate for 11.2.0: 11.2.0-rc.1 with 11.1.3's dock fixes, so a dock holds
+steady while the browser's toolbar resizes the window, and under reduced motion the
+folded face stays in its row. Nothing else changes.
+
 ## 11.2.0-rc.1 — 2026-12-01
 
 The first candidate for 11.2.0, a minor on 11.1.2 that carries everything in 11.1.2 and
