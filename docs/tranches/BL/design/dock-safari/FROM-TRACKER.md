@@ -9,3 +9,7 @@
   - The only transforms are glass's: `.glass-dock` scales on the inline axis through each morph (down to 0.19 on the fold) while `.dock-layers` and `.dock-persistent-end` are counter-scaled (up to 5.2 times), with `.dock-plate`'s backdrop-filter constant. Counter-scaled layers repaint every frame, which the tracker takes as the likely source of the blur.
   - The up-and-down shift did not reproduce headless; it may need a real browser with a toolbar, or the owner's desktop Safari or Chrome.
   - On the tracker's side the folded face is now centred (22 px each side), and the dock sits 24 px higher on touch screens.
+- 21:05: the tracker is live on 11.1.3 (deployment 7a18b8be) and is applying the note's lift. Two readings of its own on 11.1.3, for 11.2.0, neither blocking it:
+  1. In the open's last two frames at 1440 the switch's glyph in the persistent end still crosses the last seat's label ("Checklist"); on 11.1.2 frames 9 to 11 showed it over "Messages" and "Checklist". Strip: `~/Documents/wedding-venue-scout/dashboard/shots/pass7/dock-film/strip-1440-open.png`.
+  2. Under reduced motion the tracker fades the dock's two faces itself (about 220 ms), but the shell's size still changes in one frame; a cross-fade or eased size of the shell would be glass's.
+  The blur while the dock moves reads as on 11.1.2, as the note said.
