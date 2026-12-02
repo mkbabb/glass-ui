@@ -1,0 +1,166 @@
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 4ca6634fb..a86dbc781 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -303,7 +303,10 @@
+         calc(0.94 - 0.06 * var(--smear))
+     );
+     transform-origin: var(--slider-range-origin);
+-    transition: transform var(--spring-press-duration) var(--spring-press);
++    /* The tint rides along: a range that leaves its bound under the hand changes ink. */
++    transition:
++        transform var(--spring-press-duration) var(--spring-press),
++        --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+ }
+ 
+ /* FOLLOW-THROUGH. The punch curve carries the >1.0 overshoot-and-settle knot home; a
+@@ -320,6 +323,7 @@
+         transform var(--duration-normal) var(--ease-cartoon-punch),
+         --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
+         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
++        --liquid-fill-paint var(--duration-fast) var(--ease-standard),
+         box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
+diff --git a/src/styles/glass/liquid-fill.css b/src/styles/glass/liquid-fill.css
+index 0f83c8c28..464f6f252 100644
+--- a/src/styles/glass/liquid-fill.css
++++ b/src/styles/glass/liquid-fill.css
+@@ -46,6 +46,16 @@
+     initial-value: 88%;
+ }
+ 
++/* The tint the fill paints, registered so a change to the `--liquid-fill-tint` knob (a
++   host's range colour, a theme) tweens on the fast clock. The knob stays unregistered,
++   so its fallback and an ancestor's value still reach it; this does not inherit: each
++   fill resolves its own from the knob. */
++@property --liquid-fill-paint {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
++
+ @layer components {
+     .glass-liquid-fill {
+         border-radius: var(--radius-pill);
+@@ -74,9 +84,10 @@
+            The mix % is the strength SCALED BY THE RUNG: at rest the rung is 1 and the
+            value is byte-identical to the pinned form; held it is 0.6× and the warm
+            cylinder thins so the field behind it comes forward with the blur. */
++        --liquid-fill-paint: var(--liquid-fill-tint, var(--glass-capsule-warm));
+         background: color-mix(
+             in oklab,
+-            var(--liquid-fill-tint, var(--glass-capsule-warm))
++            var(--liquid-fill-paint)
+                 calc(var(--liquid-fill-strength, 88%) * var(--glass-veil-rung)),
+             oklch(0.9 0.05 75 / 0)
+         );
+@@ -100,7 +111,11 @@
+            the register's own clock (glass/grasp.css), with the color-mix above
+            recomputing from it each frame. A `transition: background` here would make
+            the engage shed EASE in the `[data-held]`-without-`:active` window (the
+-           passive touchstart acquire suppresses activation) — the two-clock defect. */
+-        transition: box-shadow var(--duration-fast) var(--ease-standard);
++           passive touchstart acquire suppresses activation) — the two-clock defect.
++           The tint has its own channel: `--liquid-fill-paint` eases on the fast clock
++           and the mix recomputes from it, the rung untouched. */
++        transition:
++            box-shadow var(--duration-fast) var(--ease-standard),
++            --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+     }
+ }
+diff --git a/tests/components/liquid-fill.tint-tween.browser.test.ts b/tests/components/liquid-fill.tint-tween.browser.test.ts
+new file mode 100644
+index 000000000..bb779f4ab
+--- /dev/null
++++ b/tests/components/liquid-fill.tint-tween.browser.test.ts
+@@ -0,0 +1,89 @@
++// A host's range colour reaches the liquid fill through `--liquid-fill-tint`, and a
++// change to it tweens on the fast clock. The fill's background is a `color-mix()` over
++// the tint, and the fill transitions only its box-shadow (a `transition: background`
++// would ease the grasp register's 0 ms shed), so an unregistered tint swapped the
++// fill's colour in one frame. The tint the fill paints is now a registered `<color>`
++// set from the knob and transitioned, and the mix recomputes from it each frame.
++//
++// A REAL ENGINE, because the witness is a registered property's transition: happy-dom
++// computes neither. The page is the bundled Chromium Playwright installs; the CSS is
++// the source bytes of the two files.
++
++import { readFileSync } from "node:fs";
++import { chromium, type Browser, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const FILL = readFileSync("src/styles/glass/liquid-fill.css", "utf8");
++const SLIDER = readFileSync("src/components/slider/styles.css", "utf8");
++
++// A linear clock long enough to sample: the tween's shape is not under test, only that
++// the fill passes through colours between its two ends. The slider's transition lists
++// read the other motion tokens too, and one unset token voids a whole list.
++const CLOCK = `:root {
++    --duration-fast: 400ms; --duration-normal: 300ms; --ease-standard: linear;
++    --ease-cartoon-punch: linear; --motion-tempo: 1;
++    --spring-press-duration: 200ms; --spring-press: linear;
++}`;
++
++const BODY = `<div class="glass-slider" id="host" style="--slider-range-bg: oklch(0.6 0.2 25)">
++    <span class="slider-range glass-liquid-fill" id="fill" style="display:block;width:200px;height:12px"></span>
++</div>`;
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    browser = await chromium.launch();
++    page = await browser.newPage();
++    await page.setContent(`<style>${CLOCK}</style><style>${FILL}</style><style>${SLIDER}</style>${BODY}`);
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** The fill's computed background on each frame for `frames` frames after the host's
++ *  range colour changes to `to`. */
++async function film(to: string, frames: number) {
++    return page.evaluate(
++        async ({ to, frames }) => {
++            const host = document.getElementById("host")!;
++            const fill = document.getElementById("fill")!;
++            const read = () => getComputedStyle(fill).backgroundColor;
++            const out = [read()];
++            host.style.setProperty("--slider-range-bg", to);
++            for (let i = 0; i < frames; i++) {
++                await new Promise((r) => requestAnimationFrame(() => r(null)));
++                out.push(read());
++            }
++            return out;
++        },
++        { to, frames },
++    );
++}
++
++describe("the liquid fill's tint", () => {
++    it("a host's range colour change passes through colours between its ends", async () => {
++        const seen = await film("oklch(0.7 0.15 250)", 40);
++        const first = seen[0];
++        const last = seen[seen.length - 1];
++        expect(last).not.toBe(first);
++        const between = seen.filter((c) => c !== first && c !== last);
++        expect(between.length).toBeGreaterThan(5);
++    });
++
++    it("tweens under the hand too, where a range leaves its bound mid-drag", async () => {
++        await page.evaluate(() => document.getElementById("host")!.setAttribute("data-held", ""));
++        const seen = await film("oklch(0.65 0.18 60)", 40);
++        await page.evaluate(() => document.getElementById("host")!.removeAttribute("data-held"));
++        const first = seen[0];
++        const last = seen[seen.length - 1];
++        expect(seen.filter((c) => c !== first && c !== last).length).toBeGreaterThan(5);
++    });
++
++    it("settles on the new colour", async () => {
++        const settled = await film("oklch(0.5 0.1 140)", 60);
++        const again = await film("oklch(0.5 0.1 140)", 2);
++        expect(again[0]).toBe(settled[settled.length - 1]);
++    });
++});
