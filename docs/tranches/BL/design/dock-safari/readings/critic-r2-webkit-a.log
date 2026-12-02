@@ -1,0 +1,20 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[00:43:50] webkit 26.5
+[00:43:53] onset base tracker 390: first frame of the open {"plate":0.02,"toggle":0.02,"pane":0.03}, of the fold {"plate":0,"toggle":0,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":0.6,"lastMotion":3.52}, fold {"step":-0.52,"lastMotion":3.7}
+[00:43:55] onset base tracker 390 scrolled 100: first frame of the open {"plate":0.18,"toggle":0.17,"pane":0.03}, of the fold {"plate":0,"toggle":0,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":0.38,"lastMotion":3.22}, fold {"step":-0.26,"lastMotion":3.16}
+[00:43:57] onset base tracker 430: first frame of the open {"plate":0.57,"toggle":0.55,"pane":0.04}, of the fold {"plate":0,"toggle":0,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":0.46,"lastMotion":4.34}, fold {"step":-0.38,"lastMotion":3.94}
+[00:44:00] onset base demo 390: first frame of the open {"plate":0.08,"toggle":0.08,"pane":0.04}, of the fold {"plate":0,"toggle":0,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":0.58,"lastMotion":3.26}, fold {"step":-0.36,"lastMotion":3.54}
+[00:44:02] onset base tracker 1440: first frame of the open {"plate":1.74,"toggle":1.7,"pane":-0.65}, of the fold {"plate":0.12,"toggle":-0.11,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":2.18,"lastMotion":19.32}, fold {"step":-2.67,"lastMotion":21.1}
+[00:44:04] onset base demo 1440: first frame of the open {"plate":4.16,"toggle":4.12,"pane":-0.53}, of the fold {"plate":0.09,"toggle":-0.09,"pane":0} (plate edge, toggle, leaving pane, inline px); handover open {"step":1.78,"lastMotion":14}, fold {"step":-0.02,"lastMotion":11.94}
+node:internal/process/promises:332
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at plateAt (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/tools/critic-r2/probe.mjs:210:10)
+    at freshAt (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/tools/critic-r2/probe.mjs:292:20)
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/tools/critic-r2/probe.mjs:607:30 {
+  log: []
+}
+
+Node.js v26.0.0

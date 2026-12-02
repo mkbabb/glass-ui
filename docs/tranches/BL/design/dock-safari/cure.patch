@@ -1,0 +1,252 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index b7d52ec..f8bccbd 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -203,8 +203,19 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+  * The capture runs when the morph arms (`measure`), on a ResizeObserver hit on the root,
+  * its parent (the host constraint), the layers, both panes or any pane's direct child
+  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
+- * frame and captures nothing), on a MutationObserver record in either pane, on a window resize (in the resize step,
+- * before the frame's layout), and once fonts are ready.
++ * frame and captures nothing), on a MutationObserver record in either pane, through a
++ * morph on a window resize that changes the window's length on the morph axis (in the
++ * resize step, before the frame's layout), and once fonts are ready.
++ *
++ * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
++ * posture's endpoint is the root's own box, which is observed, as is the parent a host
++ * the window moves resizes, and a morph reads both endpoints again as it arms. Through a
++ * morph an observer's capture waits for the next frame, so a host the window resizes
++ * would paint a frame on the old reservation; the resize step captures first, before the
++ * frame's layout. The window's other length moves no endpoint. A phone's toolbar changes
++ * the viewport's height on every frame of its animation, under a dock laid along the
++ * screen's bottom edge, and a capture on each of those frames laid the dock out again,
++ * the other posture included, while the toolbar moved.
+  *
+  * THROUGH A MORPH NO CAPTURE RUNS INSIDE AN OBSERVER DELIVERY. A morph capture writes
+  * `--dock-expanded-px`, which `[data-morphing]` sizes the root by, and so the root's
+@@ -546,7 +557,17 @@ export function useDockExpandedSize(
+         immediate: true,
+     });
+ 
+-    const onResize = () => capture();
++    /* The window's length on the morph axis when the morph started (`anchor`), or at the
++       last capture a resize took. At rest a resize reads nothing. */
++    const windowLength = () => (axis.value === "vertical" ? window.innerHeight : window.innerWidth);
++    let windowSeen: number | null = null;
++    const onResize = () => {
++        if (!rootEl.value?.hasAttribute("data-morphing")) return;
++        const now = windowLength();
++        if (now === windowSeen) return;
++        windowSeen = now;
++        capture();
++    };
+     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
+ 
+     const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+@@ -662,6 +683,7 @@ export function useDockExpandedSize(
+         // the morph compare against. A reversal keeps the one its first morph noted.
+         const root = rootEl.value;
+         if (root && !restConstraint) restConstraint = constraintOf(root, axis.value);
++        windowSeen = windowLength();
+     }
+ 
+     function anchorPanes(): void {
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index 5dc9283..320b3ab 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -103,7 +103,6 @@
+             calc(var(--dock-live) / max(var(--dock-expanded-px, 1px), 1px)),
+             1
+         );
+-        will-change: transform;
+     }
+ 
+     /* [2026-10-28 · 10.1.3 · O-110] ~~`transform-origin: center center`~~ — the scale
+@@ -292,6 +291,16 @@
+         inset: 0;
+     }
+ 
++    /* The folded face out of flow sits where it sat in flow, centred on the cross axis.
++       Its block size is fixed, so with `inset: 0` alone it took the block start of its
++       containing block: the layers while a morph scales them, which is its own row, but
++       the root at rest, whose padding box is taller. Under reduced motion nothing morphs,
++       and the face an open leaves was drawn at the top of the root for the length of its
++       fade, half the difference above its rest (8 px on a 60 px dock). */
++    .glass-dock:not(.vertical) > .dock-controls > .dock-layers > .dock-layer--summary:not(.is-active) {
++        margin-block: auto;
++    }
++
+     /* [2026-11-23 · 11.1.2] ~~The spring-keyed child stagger: each direct child
+        of the active pane revealed on its own onset, edge-in, with a 0.82 → 1 scale pop
+        about its centre~~ DELETED, with its knobs `--dock-stagger-window-size` and
+diff --git a/src/components/dock/styles/shape.css b/src/components/dock/styles/shape.css
+index 94d6888..1d6b7a3 100644
+--- a/src/components/dock/styles/shape.css
++++ b/src/components/dock/styles/shape.css
+@@ -129,18 +129,22 @@
+        point that holds the box it painted before the morph. SCOPED to
+        `[data-morphing]` (the residual transform lives ONLY mid-morph); at settle the
+        attr clears → both rules drop to `scale: none` over the TRUE box, content
+-       byte-rigid, ZERO compositing cost at rest (`proof:no-layout-animation` holds). */
++       byte-rigid, ZERO compositing cost at rest (`proof:no-layout-animation` holds).
++
++       Neither these rules nor the root's carries `will-change: transform`. Chromium
++       draws a layer promoted that way from a raster it keeps while the scale changes,
++       so the glyphs these rules hold at 1:1 read soft on every frame of the morph and
++       sharp again at rest. Without the promotion each frame paints them at the size
++       they show. */
+     .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-persistent,
+     .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-layers {
+         scale: calc(1 / max(var(--dock-size-scale, 1), 0.06)) 1;
+         transform-origin: var(--dock-morph-origin) center;
+-        will-change: transform;
+     }
+     .glass-dock[data-morphing].vertical > .dock-controls > .dock-persistent,
+     .glass-dock[data-morphing].vertical > .dock-controls > .dock-layers {
+         scale: 1 calc(1 / max(var(--dock-size-scale, 1), 0.06));
+         transform-origin: center var(--dock-morph-origin);
+-        will-change: transform;
+     }
+ 
+     /* A collapse from rest starts unscaled, where no origin moves a region, and each
+diff --git a/tests/components/custom/dock/dockMorphMeasure.test.ts b/tests/components/custom/dock/dockMorphMeasure.test.ts
+index d4f4708..177a441 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.test.ts
+@@ -1,4 +1,4 @@
+-import { describe, expect, it, vi } from "vitest";
++import { afterEach, describe, expect, it, vi } from "vitest";
+ import { computed, createApp, defineComponent, h, nextTick, ref } from "vue";
+ import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorphMeasure";
+ import { useDockMorphOrchestrator } from "@glass/components/dock/composables/useDockMorph";
+@@ -132,6 +132,19 @@ function mountMeasure(dock: ReturnType<typeof dockModel>, axis: Axis = "horizont
+ const mutationsSettle = () =>
+     new Promise<void>((resolve) => setTimeout(resolve, 0)).then(() => TestResizeObserver.deliverInitial());
+ 
++/** The window resized, as a host or a phone's toolbar resizes it, and its resize event. */
++const viewport = window as unknown as { innerWidth: number; innerHeight: number };
++const windowAtLoad = { width: viewport.innerWidth, height: viewport.innerHeight };
++function resizeWindow(size: { width?: number; height?: number }): void {
++    if (size.width !== undefined) viewport.innerWidth = size.width;
++    if (size.height !== undefined) viewport.innerHeight = size.height;
++    window.dispatchEvent(new Event("resize"));
++}
++afterEach(() => {
++    viewport.innerWidth = windowAtLoad.width;
++    viewport.innerHeight = windowAtLoad.height;
++});
++
+ /**
+  * A dock whose posture follows `expanded` through the morph orchestrator: the render
+  * patches the DOM (the model's posture, and the pane `wide` selects), and the arm
+@@ -240,10 +253,11 @@ describe("useDockExpandedSize", () => {
+         const { unmount } = mountMeasure(dock);
+         expect(dock.px("expanded")).toBe("592px");
+ 
+-        // Mid-collapse the root is held at a reserved box that is neither endpoint.
++        // Mid-collapse the root is held at a reserved box that is neither endpoint, and the
++        // window's width changes, which captures through the morph.
+         dock.morph(400);
+         dock.root.getBoundingClientRect = () => ({ width: 400 * 0.4 }) as DOMRect;
+-        window.dispatchEvent(new Event("resize"));
++        resizeWindow({ width: 800 });
+ 
+         expect(dock.px("expanded")).toBe("592px");
+         expect(dock.px("collapsed")).toBe("56px");
+@@ -353,7 +367,10 @@ describe("useDockExpandedSize", () => {
+     // O-101a, 10.1.2 critique b2 D-2. The pane is constant and wider than a narrow host,
+     // so the run scrolls there. The host narrows while a morph runs: no observed box but
+     // the host moves (the root is held at its reservation), and the endpoint must follow
+-    // the host. RED on the round-1 cure, whose per-posture frame encoded the old host.
++    // the host. RED on the round-1 cure, whose per-posture frame encoded the old host. The
++    // reading is taken in the resize event, with no frame between, so the frame the
++    // change lands in lays out on the new reservation: RED on a cure that left the window
++    // to the observers, whose capture through a morph waits a frame.
+     it.each([
+         ["expanding", "expanded"],
+         ["collapsing", "collapsed"],
+@@ -367,16 +384,66 @@ describe("useDockExpandedSize", () => {
+         dock.morph(976);
+         dock.model.chromeNow = 20;
+         dock.model.available = 390;
+-        window.dispatchEvent(new Event("resize"));
++        resizeWindow({ width: 390 });
+         expect(dock.px("expanded")).toBe("390px");
+ 
+         // And back: the host widens past the pane's span.
+         dock.model.available = 1440;
+-        window.dispatchEvent(new Event("resize"));
++        resizeWindow({ width: 1440 });
+         expect(dock.px("expanded")).toBe("976px");
+         unmount();
+     });
+ 
++    // A vertical dock's axis is the window's height: a change of it through a morph is
++    // taken in the resize event, as a width change is for a horizontal dock.
++    it("a vertical dock follows the window's height while it morphs", () => {
++        const dock = dockModel("vertical");
++        dock.model.span = 560;
++        const { result, unmount } = mountMeasure(dock, "vertical");
++        expect(dock.px("expanded")).toBe("584px");
++
++        dock.posture("collapsed");
++        dock.morph(584);
++        result.anchor();
++        dock.model.chromeNow = 20;
++        dock.model.available = 500;
++        resizeWindow({ height: 520 });
++        expect(dock.px("expanded")).toBe("500px");
++        unmount();
++    });
++
++    // A phone's toolbar resizes the viewport on every frame of its animation, under a dock
++    // laid along the screen's bottom edge: the window's height changes and no box an
++    // endpoint depends on moves. At rest a resize reads nothing on either axis, since a
++    // host the window moves resizes an observed box. RED on 11.1.2, whose resize listener
++    // laid the dock out again, the other posture under overrides, on every one of those
++    // frames.
++    it.each([
++        ["horizontal", "at rest open", "height", "expanded", false],
++        ["horizontal", "at rest folded", "height", "collapsed", false],
++        ["horizontal", "opening", "height", "expanded", true],
++        ["horizontal", "folding", "height", "collapsed", true],
++        ["horizontal", "at rest folded", "width", "collapsed", false],
++        ["vertical", "folding", "width", "collapsed", true],
++    ] as const)("a %s dock %s reads nothing when the window's %s changes", (a, _, length, posture, morphing) => {
++        const dock = dockModel(a);
++        dock.posture(posture);
++        const { result, unmount } = mountMeasure(dock, a);
++        if (morphing) {
++            dock.morph(592);
++            result.anchor();
++        }
++        const reads = vi.spyOn(window, "getComputedStyle");
++        const writes = vi.spyOn(dock.root.style, "setProperty");
++        const from = length === "height" ? window.innerHeight : window.innerWidth;
++        for (let frame = 1; frame <= 18; frame++) resizeWindow({ [length]: from - (50 * frame) / 18 });
++        expect(reads).not.toHaveBeenCalled();
++        expect(writes).not.toHaveBeenCalled();
++        reads.mockRestore();
++        writes.mockRestore();
++        unmount();
++    });
++
+     // The collapsed posture's own rules (`.collapsed[data-summary="empty"]`
+     // and the interpolated padding) are chrome the expanded endpoint must not carry,
+     // read while the dock is collapsed. A host-bound root does not take the correction.
+@@ -385,11 +452,12 @@ describe("useDockExpandedSize", () => {
+         const { unmount } = mountMeasure(dock);
+         dock.posture("collapsed");
+         dock.model.chrome.collapsed = 10;
+-        window.dispatchEvent(new Event("resize"));
++        TestResizeObserver.deliverInitial();
+         expect(dock.px("expanded")).toBe("592px");
+ 
++        // At rest a host's change reaches the measure as an observed box's entry.
+         dock.model.available = 390;
+-        window.dispatchEvent(new Event("resize"));
++        TestResizeObserver.deliverInitial();
+         expect(dock.px("expanded")).toBe("390px");
+         unmount();
+     });

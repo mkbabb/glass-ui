@@ -1,0 +1,74 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 24 tests using 1 worker
+
+  ✓   1 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · pinned · the expanded endpoint follows the pane (1440->390) (1.8s)
+  ✓   2 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · collapsed · the expanded endpoint follows the pane (1440->390) (1.9s)
+  ✓   3 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · reversal · the expanded endpoint follows the pane (1440->390) (1.3s)
+  ✓   4 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · mid-expand · the expanded endpoint follows the pane (1440->390) (794ms)
+  ✓   5 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · pinned · the expanded endpoint follows the pane (390->1440) (1.7s)
+  ✓   6 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · collapsed · the expanded endpoint follows the pane (390->1440) (1.9s)
+  ✓   7 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · reversal · the expanded endpoint follows the pane (390->1440) (1.3s)
+  ✓   8 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · horizontal · mid-expand · the expanded endpoint follows the pane (390->1440) (760ms)
+  ✓   9 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · pinned · the expanded endpoint follows the pane (1440->390) (1.7s)
+  ✓  10 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · collapsed · the expanded endpoint follows the pane (1440->390) (1.9s)
+  ✓  11 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · reversal · the expanded endpoint follows the pane (1440->390) (1.3s)
+  ✓  12 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · mid-expand · the expanded endpoint follows the pane (1440->390) (778ms)
+  ✓  13 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · pinned · the expanded endpoint follows the pane (390->1440) (1.7s)
+  ✓  14 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · collapsed · the expanded endpoint follows the pane (390->1440) (1.9s)
+  ✓  15 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · reversal · the expanded endpoint follows the pane (390->1440) (1.3s)
+  ✓  16 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:453:13 › O-101 · vertical · mid-expand · the expanded endpoint follows the pane (390->1440) (773ms)
+  ✓  17 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · collapsed (1440->390) (2.0s)
+  ✓  18 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (1440->390) (1.3s)
+  ✘  19 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) (810ms)
+  ✓  20 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · collapsed (390->1440) (2.1s)
+  ✓  21 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (390->1440) (1.3s)
+  ✘  22 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (390->1440) (832ms)
+  ✓  23 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓  24 [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+
+
+  1) [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) 
+
+    Error: morphing frames after the change reserving other than the settled 390px (976)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      514 |                 stale.length,
+      515 |                 `morphing frames after the change reserving other than the settled ${rest.size}px (${[...new Set(stale.map((f) => f.reserved))].join(", ")})`,
+    > 516 |             ).toBe(0);
+          |               ^
+      517 |             const over = seq.filter((f) => f.scroll > f.client);
+      518 |             expect
+      519 |                 .soft(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/trees/critic-r1/tests-visual/release-10-1-2.spec.ts:516:15
+
+    Error Context: ../../trees/critic-r1-pw/cure-webkit/release-10-1-2-O-101a-·-a--2462a-rph-·-mid-expand-1440--390--webkit/error-context.md
+
+  2) [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (390->1440) 
+
+    Error: morphing frames after the change reserving other than the settled 976px (390)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      514 |                 stale.length,
+      515 |                 `morphing frames after the change reserving other than the settled ${rest.size}px (${[...new Set(stale.map((f) => f.reserved))].join(", ")})`,
+    > 516 |             ).toBe(0);
+          |               ^
+      517 |             const over = seq.filter((f) => f.scroll > f.client);
+      518 |             expect
+      519 |                 .soft(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/trees/critic-r1/tests-visual/release-10-1-2.spec.ts:516:15
+
+    Error Context: ../../trees/critic-r1-pw/cure-webkit/release-10-1-2-O-101a-·-a--542d0-rph-·-mid-expand-390--1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) 
+    [webkit] › ../../trees/critic-r1/tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (390->1440) 
+  22 passed (37.0s)

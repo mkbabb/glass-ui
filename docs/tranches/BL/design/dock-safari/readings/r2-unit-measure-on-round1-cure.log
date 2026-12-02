@@ -1,0 +1,84 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-safari/trees/cure
+
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > reads both endpoints from the root laid out in each posture 9ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > an expanded dock publishes the expanded endpoint and reads the collapsed one when it collapses 3ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > does not impose the coarse target floor on non-interactive geometry 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > does not take an endpoint from the reserved, transformed mid-morph root 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > recaptures the settled layout box on a vertical dock 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > the morph reserves the expanded box of the pane patched in with the expand 7ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > re-reads the expanded endpoint when the pane changes while collapsed 2ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > retargets the reserved endpoint when the pane changes mid-morph 2ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a reversed morph reserves the expanded box of the pane it opens onto 3ms
+ × tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > follows a host that narrows while the dock is expanding 6ms
+   → expected '976px' to be '390px' // Object.is equality
+ × tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > follows a host that narrows while the dock is collapsing 1ms
+   → expected '976px' to be '390px' // Object.is equality
+ × tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a vertical dock follows the window's height while it morphs 1ms
+   → expected '584px' to be '500px' // Object.is equality
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a horizontal dock at rest open reads nothing when the window's height changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a horizontal dock at rest folded reads nothing when the window's height changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a horizontal dock opening reads nothing when the window's height changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a horizontal dock folding reads nothing when the window's height changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a horizontal dock at rest folded reads nothing when the window's width changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a vertical dock folding reads nothing when the window's width changes 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > reads the expanded endpoint with the expanded posture's chrome while collapsed 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a capture keeps the run's scroll position 5ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize — a capture at rest > reads the expanded endpoint of an expanded dock without an override 2ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize — a capture at rest > reads the collapsed endpoint of a collapsed dock without moving its summary pane 5ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize — the first expand of a vertical dock > reserves the run's content span, clamped at the root's max-block-size 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize — the first expand of a vertical dock > reserves chrome plus the content span when it fits under the cap 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > G-M1-6 — the attach capture rides the observer's first delivery (U/B8 PF) > publishes nothing in the mount flush and both endpoints on the first delivery 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > G-M1-6 — the attach capture rides the observer's first delivery (U/B8 PF) > without an observer the capture runs at attach 0ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > a pane mutation captures on the observer's delivery, not in the microtask (U/B8 PF) > re-observes in the microtask and publishes on the next delivery 2ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the morph's origins (O-110) > a right-anchored dock scales from its right edge and its anchored seat holds 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the morph's origins (O-110) > a left-anchored dock scales from its left edge 0ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the morph's origins (O-110) > a centred dock scales from its centre 0ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the morph's origins (O-110) > a right-anchored collapse shrinks toward its right edge and holds its rest 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the morph's origins (O-110) > a right-anchored collapse that reverses an expand shifts the entering summary to its rest 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the start-anchored rail > a collapse arm keeps the expanded box it is leaving 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the start-anchored rail > a region that differs between postures holds its anchored edge 1ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.r2.test.ts > the start-anchored rail > a region that painted nothing in the first frame rests where it lays out 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > follows a host that narrows while the dock is expanding
+ FAIL  tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > follows a host that narrows while the dock is collapsing
+AssertionError: expected '976px' to be '390px' // Object.is equality
+
+Expected: "390px"
+Received: "976px"
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.r2.test.ts:388:37
+    386|         dock.model.available = 390;
+    387|         resizeWindow({ width: 390 });
+    388|         expect(dock.px("expanded")).toBe("390px");
+       |                                     ^
+    389|
+    390|         // And back: the host widens past the pane's span.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.r2.test.ts > useDockExpandedSize > a vertical dock follows the window's height while it morphs
+AssertionError: expected '584px' to be '500px' // Object.is equality
+
+Expected: "500px"
+Received: "584px"
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.r2.test.ts:411:37
+    409|         dock.model.available = 500;
+    410|         resizeWindow({ height: 520 });
+    411|         expect(dock.px("expanded")).toBe("500px");
+       |                                     ^
+    412|         unmount();
+    413|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 32 passed (35)
+   Start at  18:58:27
+   Duration  447ms (transform 65ms, setup 46ms, import 68ms, tests 68ms, environment 136ms)
+

@@ -1,0 +1,110 @@
+/* The witness page's styles: the library cascade (as the demo imports it) and the two
+   placements. The tracker's own rules are copied from NavDock.vue (16:05); the demo's from
+   demo/shell/dock-nav.css. @TREE@ is the tree's absolute path, written by
+   build-witness.sh. */
+@import "tailwindcss" source(".");
+@source "@TREE@/src/components/**/*.vue";
+@source "@TREE@/src/components/_shared/**/*.ts";
+@source "@TREE@/src/components/**/*Variants.ts";
+@source "@TREE@/src/components/**/index.ts";
+@import "tw-animate-css";
+@import "@TREE@/src/styles/index.css";
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+    margin: 0;
+    background: var(--background, #fff);
+    color: var(--foreground, #000);
+}
+.sh-title {
+    font-size: 1.5rem;
+    margin: 1rem;
+}
+.sh-para {
+    margin: 0.75rem 1rem;
+    line-height: 1.5;
+}
+.sh-page {
+    padding-bottom: 6rem;
+}
+
+/* The tracker: NavDock.vue's .hq-dock and .hq-dock__shell. */
+.sh-tracker-dock {
+    position: fixed;
+    z-index: 40;
+    inset-inline: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: center;
+    padding-inline: 12px;
+    pointer-events: none;
+}
+@media (pointer: coarse) {
+    .sh-tracker-dock {
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+}
+.sh-tracker-dock .sh-shell-dock {
+    pointer-events: auto;
+    max-inline-size: 100%;
+}
+@media (max-width: 379.98px) {
+    .sh-tracker-dock {
+        padding-inline: 8px;
+    }
+}
+/* NavDock.vue: on a phone the current seat keeps one seat's width. */
+.sh-shell-dock[data-sill] {
+    --dock-open-pitches: 1;
+}
+
+/* glass's demo: the pager dock over the end of `main`'s cell in a 100dvh grid. */
+.sh-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main";
+    block-size: 100dvh;
+    overflow: clip;
+}
+.sh-scroller {
+    grid-area: main;
+    overflow-y: auto;
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+.sh-demo-dock {
+    grid-area: main;
+    align-self: end;
+    position: relative;
+    min-width: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding: 0 0.5rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+}
+.sh-demo-dock .sh-shell-dock {
+    pointer-events: auto;
+    max-width: min(100%, 64rem);
+}
+
+.sh-face,
+.sh-summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+/* NavDock.vue's folded face: 14px before the icon, 10px after the name. */
+.sh-summary {
+    padding-inline: var(--sh-summary-pad, 0.875rem 0.625rem);
+}
+.sh-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex: none;
+}

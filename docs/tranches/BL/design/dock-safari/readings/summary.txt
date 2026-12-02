@@ -1,0 +1,311 @@
+== chromium 149.0.7827.55 (steps 18, drop 50 px, tolerance 0.5 px)
+
+-- resize: per phase and tree, summed over 390/430 x light/dark x the two placements
+   cells | frames whose window resize ran a layout read | those reads | reversals | steps over the frame's share | largest vertical step
+   fold          no-preference base    8 |  144 |   992 |  0 |  0 | 3
+   fold          no-preference cure    8 |    0 |     0 |  0 |  0 | 3
+   fold          reduce        base    8 |  144 |   768 |  0 |  0 | 3
+   fold          reduce        cure    8 |    0 |     0 |  0 |  0 | 3
+   fold-control  no-preference base    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  no-preference cure    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  reduce        base    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  reduce        cure    8 |    0 |     0 |  0 |  0 | 0.0
+   open          no-preference base    8 |  144 |   544 |  0 |  0 | 3
+   open          no-preference cure    8 |    0 |     0 |  0 |  0 | 3
+   open          reduce        base    8 |  144 |   432 |  0 | 16 | 8
+   open          reduce        cure    8 |    0 |     0 |  0 |  0 | 3
+   open-control  no-preference base    8 |    0 |     0 |  0 |  0 | 0.0
+   open-control  no-preference cure    8 |    0 |     0 |  0 |  0 | 0.0
+   open-control  reduce        base    8 |    0 |     0 |  0 | 16 | 8
+   open-control  reduce        cure    8 |    0 |     0 |  0 |  0 | 0.0
+   rest-folded   no-preference base    8 |  144 |   432 |  0 |  0 | 3
+   rest-folded   no-preference cure    8 |    0 |     0 |  0 |  0 | 3
+   rest-folded   reduce        base    8 |  144 |   432 |  0 |  0 | 3
+   rest-folded   reduce        cure    8 |    0 |     0 |  0 |  0 | 3
+   rest-open     no-preference base    8 |  144 |   432 |  0 |  0 | 3
+   rest-open     no-preference cure    8 |    0 |     0 |  0 |  0 | 3
+   rest-open     reduce        base    8 |  144 |   432 |  0 |  0 | 3
+   rest-open     reduce        cure    8 |    0 |     0 |  0 |  0 | 3
+
+-- tap: the first touch on a fresh page, on the folded dock's dark-mode toggle
+   base  demo/closed      8/8 toggled, dock still folded
+   base  tracker/closed   8/8 toggled, dock still folded
+   base  tracker/open     8/8 toggled, dock still folded
+   cure  demo/closed      8/8 toggled, dock still folded
+   cure  tracker/closed   8/8 toggled, dock still folded
+   cure  tracker/open     8/8 toggled, dock still folded
+
+-- end: the whole open and fold, and their last 12 frames (motion on; under Reduce Motion the posture lands in one frame)
+   tree  w    scheme | kind frames ms | largest top/bottom travel | largest size change of a seat, face or toggle | both faces | faults in the last frames
+   base   390 dark  | open  32  266.2 | 0 | 0 | 0.09 | 0
+   base   390 dark  | fold  32  269.2 | 0 | 0 | 0.07 | 0
+   base   390 light | open  32  266.3 | 0 | 0 | 0.09 | 0
+   base   390 light | fold  32  269.2 | 0 | 0 | 0.05 | 0
+   base   430 dark  | open  32  266.5 | 0 | 0 | 0.08 | 0
+   base   430 dark  | fold  32  267.3 | 0 | 0 | 0.05 | 0
+   base   430 light | open  33  274.9 | 0 | 0 | 0.08 | 0
+   base   430 light | fold  32  268.4 | 0 | 0 | 0.06 | 0
+   base  1440 dark  | open  32  266.2 | 0 | 0 | 0.08 | 0
+   base  1440 dark  | fold  32  268.3 | 0 | 0 | 0.09 | 0
+   base  1440 light | open  33  267.1 | 0 | 0 | 0.08 | 0
+   base  1440 light | fold  33  276.0 | 0 | 0 | 0.08 | 0
+   cure   390 dark  | open  32  267.3 | 0 | 0 | 0.08 | 0
+   cure   390 dark  | fold  32  268.7 | 0 | 0 | 0.05 | 0
+   cure   390 light | open  33  271.8 | 0 | 0 | 0.04 | 0
+   cure   390 light | fold  32  268.6 | 0 | 0 | 0.06 | 0
+   cure   430 dark  | open  32  266.9 | 0 | 0 | 0.09 | 0
+   cure   430 dark  | fold  32  268.6 | 0 | 0 | 0.05 | 0
+   cure   430 light | open  32  266.3 | 0 | 0 | 0.06 | 0
+   cure   430 light | fold  32  265.2 | 0 | 0 | 0.06 | 0
+   cure  1440 dark  | open  32  266.1 | 0 | 0 | 0.08 | 0
+   cure  1440 dark  | fold  32  269.0 | 0 | 0 | 0.09 | 0
+   cure  1440 light | open  32  265.7 | 0 | 0 | 0.08 | 0
+   cure  1440 light | fold  33  269.2 | 0 | 0 | 0.08 | 0
+
+-- the folded face at rest (px; negative is left of centre)
+   base   390 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.51, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   base   430 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.51, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   base  1440 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -42.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 61.0}
+   cure   390 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.51, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   cure   430 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.51, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   cure  1440 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -42.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 61.0}
+
+-- run: the seven sections as icon seats, no More menu
+   base  390 pitches sill: port 277 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 87 (cdp touch drag) | toggle [322, 366] -> [322, 366] | current seat 44 px | whole seats 5/7, cut 1 | toggle after the pan toggled
+   base  390 pitches 3   : port 277 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 191 (cdp touch drag) | toggle [322, 366] -> [322, 366] | current seat 148 px | whole seats 3/7, cut 1 | toggle after the pan toggled
+   cure  390 pitches sill: port 277 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 87 (cdp touch drag) | toggle [322, 366] -> [322, 366] | current seat 44 px | whole seats 5/7, cut 1 | toggle after the pan toggled
+   cure  390 pitches 3   : port 277 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 191 (cdp touch drag) | toggle [322, 366] -> [322, 366] | current seat 148 px | whole seats 3/7, cut 1 | toggle after the pan toggled
+   base  430 pitches sill: port 317 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 47 (cdp touch drag) | toggle [362, 406] -> [362, 406] | current seat 44 px | whole seats 6/7, cut 1 | toggle after the pan toggled
+   base  430 pitches 3   : port 317 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 151 (cdp touch drag) | toggle [362, 406] -> [362, 406] | current seat 148 px | whole seats 4/7, cut 1 | toggle after the pan toggled
+   cure  430 pitches sill: port 317 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 47 (cdp touch drag) | toggle [362, 406] -> [362, 406] | current seat 44 px | whole seats 6/7, cut 1 | toggle after the pan toggled
+   cure  430 pitches 3   : port 317 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 151 (cdp touch drag) | toggle [362, 406] -> [362, 406] | current seat 148 px | whole seats 4/7, cut 1 | toggle after the pan toggled
+
+== webkit 26.5 (steps 18, drop 50 px, tolerance 0.5 px)
+
+-- resize: per phase and tree, summed over 390/430 x light/dark x the two placements
+   cells | frames whose window resize ran a layout read | those reads | reversals | steps over the frame's share | largest vertical step
+   fold          no-preference base    8 |  144 |   978 |  0 |  0 | 3.02
+   fold          no-preference cure    8 |    0 |     0 |  0 |  0 | 3.02
+   fold          reduce        base    8 |  144 |   792 |  0 |  0 | 3.02
+   fold          reduce        cure    8 |    0 |     0 |  0 |  0 | 3.02
+   fold-control  no-preference base    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  no-preference cure    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  reduce        base    8 |    0 |     0 |  0 |  0 | 0.0
+   fold-control  reduce        cure    8 |    0 |     0 |  0 |  0 | 0.0
+   open          no-preference base    8 |  144 |   528 |  0 |  0 | 3.02
+   open          no-preference cure    8 |    0 |     0 |  0 |  0 | 3.02
+   open          reduce        base    8 |  144 |   432 |  0 | 16 | 11
+   open          reduce        cure    8 |    0 |     0 |  0 |  0 | 3.02
+   open-control  no-preference base    8 |    0 |     0 |  0 |  0 | 0.0
+   open-control  no-preference cure    8 |    0 |     0 |  0 |  0 | 0.0
+   open-control  reduce        base    8 |    0 |     0 |  0 | 16 | 8
+   open-control  reduce        cure    8 |    0 |     0 |  0 |  0 | 0.0
+   rest-folded   no-preference base    8 |  144 |   432 |  0 |  0 | 3.02
+   rest-folded   no-preference cure    8 |    0 |     0 |  0 |  0 | 3.02
+   rest-folded   reduce        base    8 |  144 |   432 |  0 |  0 | 3.02
+   rest-folded   reduce        cure    8 |    0 |     0 |  0 |  0 | 3.02
+   rest-open     no-preference base    8 |  144 |   432 |  0 |  0 | 3.02
+   rest-open     no-preference cure    8 |    0 |     0 |  0 |  0 | 3.02
+   rest-open     reduce        base    8 |  144 |   432 |  0 |  0 | 3.02
+   rest-open     reduce        cure    8 |    0 |     0 |  0 |  0 | 3.02
+
+-- tap: the first touch on a fresh page, on the folded dock's dark-mode toggle
+   base  demo/closed      8/8 toggled, dock still folded
+   base  tracker/closed   8/8 toggled, dock still folded
+   base  tracker/open     8/8 toggled, dock still folded
+   cure  demo/closed      8/8 toggled, dock still folded
+   cure  tracker/closed   8/8 toggled, dock still folded
+   cure  tracker/open     8/8 toggled, dock still folded
+
+-- end: the whole open and fold, and their last 12 frames (motion on; under Reduce Motion the posture lands in one frame)
+   tree  w    scheme | kind frames ms | largest top/bottom travel | largest size change of a seat, face or toggle | both faces | faults in the last frames
+   base   390 dark  | open  16  266.0 | 0 | 0.01 | 0.05 | 0
+   base   390 dark  | fold  17  280.0 | 0 | 0 | 0.02 | 0
+   base   390 light | open  16  262.0 | 0 | 0.01 | 0.06 | 0
+   base   390 light | fold  18  291.0 | 0 | 0 | 0.01 | 0
+   base   430 dark  | open   8  260.0 | 0 | 0.01 | 0 | 0
+   base   430 dark  | fold   9  306.0 | 0 | 0 | 0 | 0
+   base   430 light | open   8  265.0 | 0 | 0.01 | 0.03 | 0
+   base   430 light | fold   9  311.0 | 0 | 0 | 0 | 0
+   base  1440 dark  | open  17  283.0 | 0 | 0.01 | 0 | 0
+   base  1440 dark  | fold  16  274.0 | 0 | 0.01 | 0.01 | 2
+   base  1440 light | open  17  281.0 | 0 | 0.01 | 0.02 | 0
+   base  1440 light | fold  17  288.0 | 0 | 0.01 | 0 | 2
+   cure   390 dark  | open  16  264.0 | 0 | 0.01 | 0.01 | 0
+   cure   390 dark  | fold  17  280.0 | 0 | 0 | 0.01 | 0
+   cure   390 light | open  16  265.0 | 0 | 0.01 | 0.05 | 0
+   cure   390 light | fold  17  276.0 | 0 | 0 | 0 | 0
+   cure   430 dark  | open  16  265.0 | 0 | 0.01 | 0.05 | 0
+   cure   430 dark  | fold  17  282.0 | 0 | 0 | 0.01 | 0
+   cure   430 light | open   8  265.0 | 0 | 0.01 | 0 | 0
+   cure   430 light | fold   8  276.0 | 0 | 0 | 0.04 | 0
+   cure  1440 dark  | open  17  281.0 | 0 | 0.01 | 0.04 | 0
+   cure  1440 dark  | fold  16  274.0 | 0 | 0.01 | 0 | 2
+   cure  1440 light | open  17  281.0 | 0 | 0.01 | 0.02 | 0
+   cure  1440 light | fold  16  275.0 | 0 | 0.01 | 0.01 | 2
+
+-- the folded face at rest (px; negative is left of centre)
+   base   390 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   base   430 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   base  1440 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -42.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 61.0}
+   cure   390 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   cure   430 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -44.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 65.0}
+   cure  1440 {'pads': (8.0, 8.0), 'face padding': ('13.6px', '9.6px'), 'icon+label vs pill centre': -42.5, 'icon+label vs region centre': -12.0, 'face vs region centre': -2.0, 'chevron + gap': 24.0, 'persistent end': 61.0}
+
+-- run: the seven sections as icon seats, no More menu
+   base  390 pitches sill: port 277 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 87 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [322, 366] -> [322, 366] | current seat 44 px | whole seats 5/7, cut 1 | toggle after the pan toggled
+   base  390 pitches 3   : port 277 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 191 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [322, 366] -> [322, 366] | current seat 148 px | whole seats 3/7, cut 1 | toggle after the pan toggled
+   cure  390 pitches sill: port 277 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 87 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [322, 366] -> [322, 366] | current seat 44 px | whole seats 5/7, cut 1 | toggle after the pan toggled
+   cure  390 pitches 3   : port 277 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 191 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [322, 366] -> [322, 366] | current seat 148 px | whole seats 3/7, cut 1 | toggle after the pan toggled
+   base  430 pitches sill: port 317 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 47 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [362, 406] -> [362, 406] | current seat 44 px | whole seats 6/7, cut 1 | toggle after the pan toggled
+   base  430 pitches 3   : port 317 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 151 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [362, 406] -> [362, 406] | current seat 148 px | whole seats 4/7, cut 1 | toggle after the pan toggled
+   cure  430 pitches sill: port 317 span 364 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 47 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [362, 406] -> [362, 406] | current seat 44 px | whole seats 6/7, cut 1 | toggle after the pan toggled
+   cure  430 pitches 3   : port 317 span 468 overflow auto snap x mandatory touch-action pan-x fits False | scrolled 0 -> 151 (scrollBy from script (no touch drag in Playwright WebKit)) | toggle [362, 406] -> [362, 406] | current seat 148 px | whole seats 4/7, cut 1 | toggle after the pan toggled
+
+== live tracker, chromium, glass 11.1.1, deployment 5da6aca4, mounted open (https://tracker.wedding.babb.dev/#/today, read-only)
+   1440 light: stagger window .4 fade window - pitches 3
+      open  51f  559.8 ms  | last frames: none
+      fold  52f  544.4 ms  | last frames: toggle.left handover -0.71; face.left handover -0.87
+      open whole morph: a seat's height 6.84 px, its top 3.42 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   1440 dark: stagger window .4 fade window - pitches 3
+      open  49f  565.5 ms  | last frames: none
+      fold  46f  549.7 ms  | last frames: toggle.left handover -0.71; face.left handover -0.87
+      open whole morph: a seat's height 6.84 px, its top 3.42 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   390 light: stagger window .4 fade window - pitches 1
+      open  66f  549.2 ms  | last frames: none
+      fold  65f  543.2 ms  | last frames: toggle.left handover -2.29
+      open whole morph: a seat's height 7.92 px, its top 3.96 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   390 dark: stagger window .4 fade window - pitches 1
+      open  65f  541.1 ms  | last frames: none
+      fold  65f  543.9 ms  | last frames: toggle.left handover -2.29
+      open whole morph: a seat's height 7.92 px, its top 3.96 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+
+== live tracker, webkit, glass 11.1.1, deployment 5da6aca4, mounted open (https://tracker.wedding.babb.dev/#/today, read-only)
+   1440 light: stagger window .4 fade window - pitches 3
+      open  33f  546.0 ms  | last frames: none
+      fold  33f  552.0 ms  | last frames: toggle.left handover -0.71; face.left handover -1.56
+      open whole morph: a seat's height 6.84 px, its top 3.42 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   1440 dark: stagger window .4 fade window - pitches 3
+      open  33f  546.0 ms  | last frames: none
+      fold  33f  556.0 ms  | last frames: toggle.left handover -0.71; face.left handover -1.56
+      open whole morph: a seat's height 6.84 px, its top 3.42 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   390 light: stagger window .4 fade window - pitches 1
+      open  33f  549.0 ms  | last frames: none
+      fold  33f  555.0 ms  | last frames: toggle.left handover -2.29
+      open whole morph: a seat's height 7.92 px, its top 3.96 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+   390 dark: stagger window .4 fade window - pitches 1
+      open  33f  550.0 ms  | last frames: none
+      fold  34f  563.0 ms  | last frames: toggle.left handover -2.29
+      open whole morph: a seat's height 7.92 px, its top 3.96 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 3.46 px, its top 1.73 px
+
+== live tracker, chromium, glass 11.1.2, deployment e4b49e42 (https://tracker.wedding.babb.dev/#/today, read-only)
+   1440 light: stagger window - fade window .55 pitches 3
+      open  28f  275.9 ms travel 0 size 0 faces 0.08 | last frames: none
+      fold  28f  280.2 ms travel 0 size 0 faces 0.07 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -30.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 61.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   1440 dark: stagger window - fade window .55 pitches 3
+      open  27f  272.4 ms travel 0 size 0 faces 0.08 | last frames: none
+      fold  28f  290.1 ms travel 0 size 0 faces 0.09 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -30.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 61.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   390 light: stagger window - fade window .55 pitches 1
+      open  32f  266.3 ms travel 0 size 0 faces 0.08 | last frames: none
+      fold  32f  268.5 ms travel 0 size 0 faces 0.07 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -32.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 65.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   390 dark: stagger window - fade window .55 pitches 1
+      open  32f  266.4 ms travel 0 size 0 faces 0.07 | last frames: none
+      fold  32f  268.3 ms travel 0 size 0 faces 0.07 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -32.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 65.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+
+== live tracker, webkit, glass 11.1.2, deployment e4b49e42 (https://tracker.wedding.babb.dev/#/today, read-only)
+   1440 light: stagger window - fade window .55 pitches 3
+      open  17f  283.0 ms travel 0 size 0.01 faces 0 | last frames: none
+      fold  16f  274.0 ms travel 0 size 0.01 faces 0.01 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -30.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 61.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   1440 dark: stagger window - fade window .55 pitches 3
+      open  17f  283.0 ms travel 0 size 0.01 faces 0.01 | last frames: none
+      fold  16f  274.0 ms travel 0 size 0.01 faces 0.02 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -30.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 61.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   390 light: stagger window - fade window .55 pitches 1
+      open  16f  265.0 ms travel 0 size 0.01 faces 0.04 | last frames: none
+      fold  17f  277.0 ms travel 0 size 0.01 faces 0 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -32.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 65.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+   390 dark: stagger window - fade window .55 pitches 1
+      open  16f  264.0 ms travel 0 size 0.01 faces 0.04 | last frames: none
+      fold  18f  292.0 ms travel 0 size 0.01 faces 0 | last frames: none
+      folded: {'pads': (8.0, 8.0), 'face padding': ('14px', '10px'), 'icon+label vs pill centre': -32.5, 'icon+label vs region centre': 0.0, 'face vs region centre': -2.0, 'chevron + gap': 0, 'persistent end': 65.0}
+      open whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+      fold whole morph: a seat's height 0 px, its top 0 px; the folded face's height 0 px, its top 0 px
+
+== blur, chromium: the dark-mode toggle photographed in every frame of an open and a fold (clock paused), sharpness as a ratio to its rest folded
+   tree   w    scheme | morph frames | glyph: lowest, median, highest | the toggle's box: lowest, median, highest | at rest open, box | at rest moved 0.1 to 1 px, glyph
+   base  1440 light |  34 | 0.778 0.865 0.952 | 0.784 0.885 1.44 | 0.92 | 0.995 to 1.009
+   base  1440 dark  |  34 | 0.855 0.91 1.099 | 0.855 0.913 1.798 | 0.993 | 0.993 to 1.011
+   base   390 light |  33 | 0.786 0.853 0.988 | 0.79 0.859 0.999 | 0.919 | 0.999 to 1.03
+   base   390 dark  |  34 | 0.852 0.893 0.979 | 0.857 0.897 0.99 | 0.99 | 0.998 to 1.034
+   cure  1440 light |  34 | 0.778 0.865 0.952 | 0.785 0.885 1.44 | 0.92 | 0.995 to 1.009
+   cure  1440 dark  |  34 | 0.849 0.909 1.123 | 0.847 0.912 1.892 | 0.993 | 0.993 to 1.011
+   cure   390 light |  33 | 0.786 0.849 0.977 | 0.79 0.851 0.988 | 0.919 | 0.999 to 1.03
+   cure   390 dark  |  33 | 0.852 0.9 0.985 | 0.857 0.909 0.998 | 0.99 | 0.998 to 1.034
+   live  1440 light |  34 | 0.326 0.721 1.361 | 0.417 0.849 2.693 | 0.999 | 0.522 to 0.589
+   live  1440 dark  |  34 | 0.689 0.804 1.661 | 0.793 0.889 2.281 | 0.987 | 0.834 to 0.887
+   live   390 light |  33 | 0.819 0.959 1.111 | 0.727 0.863 1.124 | 0.783 | 0.96 to 0.999
+   live   390 dark  |  33 | 0.832 0.898 1.042 | 1.056 1.209 1.57 | 1.211 | 1.037 to 1.051
+
+== blur, webkit: the dark-mode toggle photographed in every frame of an open and a fold (clock paused), sharpness as a ratio to its rest folded
+   tree   w    scheme | morph frames | glyph: lowest, median, highest | the toggle's box: lowest, median, highest | at rest open, box | at rest moved 0.1 to 1 px, glyph
+   base  1440 light |  35 | 0.889 0.969 1.021 | 0.922 0.989 1.445 | 0.919 | 0.999 to 1.021
+   base  1440 dark  |  34 | 0.951 1.007 1.108 | 0.959 1.003 1.695 | 0.992 | 0.998 to 1.027
+   base   390 light |  33 | 0.926 0.979 1.069 | 0.921 0.973 1.049 | 0.919 | 0.999 to 1.041
+   base   390 dark  |  33 | 0.99 1.02 1.054 | 0.989 1.009 1.033 | 0.99 | 1 to 1.053
+   cure  1440 light |  34 | 0.83 0.958 1.027 | 0.924 0.991 1.415 | 0.92 | 0.999 to 1.021
+   cure  1440 dark  |  33 | 0.932 1.011 1.155 | 0.954 1.001 1.841 | 0.991 | 0.998 to 1.027
+   cure   390 light |  34 | 0.931 0.984 1.068 | 0.923 0.975 1.048 | 0.918 | 0.999 to 1.041
+   cure   390 dark  |  33 | 0.99 1.02 1.054 | 0.989 1.009 1.033 | 0.99 | 1 to 1.053
+   live  1440 light |  34 | 0.727 1.459 2.966 | 0.749 1.346 3.872 | 1.414 | 0.98 to 1.101
+   live  1440 dark  |  33 | 0.982 1.098 1.904 | 0.926 1.015 2.441 | 1.014 | 0.958 to 1.005
+   live   390 light |  33 | 0.383 0.449 1.025 | 0.725 0.828 1.135 | 0.739 | 0.966 to 1
+   live   390 dark  |  33 | 0.968 1.028 1.058 | 1.206 1.309 1.568 | 1.216 | 0.997 to 1.056
+
+== blur, chromium, the morph's three will-change: transform rules set to auto: the dark-mode toggle photographed in every frame of an open and a fold (clock paused), sharpness as a ratio to its rest folded
+   tree   w    scheme | morph frames | glyph: lowest, median, highest | the toggle's box: lowest, median, highest | at rest open, box | at rest moved 0.1 to 1 px, glyph
+   cure  1440 light |  34 | 0.844 0.956 1.005 | 0.918 0.987 1.44 | 0.92 | 0.995 to 1.009
+   cure  1440 dark  |  34 | 0.884 0.998 1.197 | 0.98 1.001 2.043 | 0.993 | 0.993 to 1.011
+   cure   390 light |  33 | 0.795 0.958 1.023 | 0.798 0.961 1.031 | 0.919 | 0.999 to 1.03
+   cure   390 dark  |  33 | 0.852 0.987 1.031 | 0.857 0.995 1.039 | 0.99 | 0.998 to 1.034
+
+== blur, chromium, will-change: auto on the persistent end and the layers only: the dark-mode toggle photographed in every frame of an open and a fold (clock paused), sharpness as a ratio to its rest folded
+   tree   w    scheme | morph frames | glyph: lowest, median, highest | the toggle's box: lowest, median, highest | at rest open, box | at rest moved 0.1 to 1 px, glyph
+   cure  1440 light |  34 | 0.619 0.919 1.079 | 0.618 0.996 1.433 | 0.92 | 0.995 to 1.009
+   cure  1440 dark  |  34 | 0.697 0.986 1.107 | 0.696 1.016 1.856 | 0.993 | 0.993 to 1.011
+   cure   390 light |  34 | 0.707 0.861 1.019 | 0.709 0.866 1.027 | 0.919 | 0.999 to 1.03
+   cure   390 dark  |  33 | 0.781 0.915 1.025 | 0.785 0.918 1.033 | 0.99 | 0.998 to 1.034
+
+== blur, chromium, will-change: auto on the root only: the dark-mode toggle photographed in every frame of an open and a fold (clock paused), sharpness as a ratio to its rest folded
+   tree   w    scheme | morph frames | glyph: lowest, median, highest | the toggle's box: lowest, median, highest | at rest open, box | at rest moved 0.1 to 1 px, glyph
+   cure  1440 light |  34 | 0.802 0.869 0.948 | 0.802 0.879 1.47 | 0.92 | 0.995 to 1.009
+   cure  1440 dark  |  34 | 0.757 0.899 1.181 | 0.85 0.911 1.85 | 0.993 | 0.993 to 1.011
+   cure   390 light |  33 | 0.786 0.854 0.988 | 0.79 0.859 0.999 | 0.919 | 0.999 to 1.03
+   cure   390 dark  |  33 | 0.851 0.886 0.978 | 0.856 0.89 0.99 | 0.99 | 0.998 to 1.034
+

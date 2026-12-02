@@ -1,0 +1,153 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index b7d52ec..1e47f0a 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -166,10 +166,13 @@ const ENDPOINT_BAND_PX = 2;
+ 
+ /**
+  * What the host constrains the dock's endpoint with, on the morph axis: the parent's
+- * content box, the root's own min and max size, and the viewport. Through a morph the
+- * root is held at its reserved size, so none of them moves, a parent sized by the dock
+- * included; a host that resizes the dock moves at least one. It is compared between
+- * morph frames only: at rest a parent sized by the dock is the posture's size.
++ * content box and the root's own min and max size. Through a morph the root is held at
++ * its reserved size, so none of them moves, a parent sized by the dock included; a host
++ * that resizes the dock moves at least one. It is compared between morph frames only: at
++ * rest a parent sized by the dock is the posture's size. The window is not read: a min or
++ * max relative to the viewport computes to its length here, and the window's other
++ * dimension (a phone's toolbar changes the height under a horizontal dock) constrains
++ * nothing.
+  */
+ function constraintOf(root: HTMLElement, axis: Axis): string {
+     const cs = getComputedStyle(root);
+@@ -179,8 +182,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+     // padding moves the constraint too.
+     const pcs = getComputedStyle(parent);
+     return axis === "vertical"
+-        ? `${parent.clientHeight - parseFloat(pcs.paddingTop) - parseFloat(pcs.paddingBottom)} ${cs.minHeight} ${cs.maxHeight} ${window.innerHeight}`
+-        : `${parent.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight)} ${cs.minWidth} ${cs.maxWidth} ${window.innerWidth}`;
++        ? `${parent.clientHeight - parseFloat(pcs.paddingTop) - parseFloat(pcs.paddingBottom)} ${cs.minHeight} ${cs.maxHeight}`
++        : `${parent.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight)} ${cs.minWidth} ${cs.maxWidth}`;
+ }
+ 
+ /**
+@@ -202,9 +205,18 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+  *
+  * The capture runs when the morph arms (`measure`), on a ResizeObserver hit on the root,
+  * its parent (the host constraint), the layers, both panes or any pane's direct child
+- * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
+- * frame and captures nothing), on a MutationObserver record in either pane, on a window resize (in the resize step,
+- * before the frame's layout), and once fonts are ready.
++ * (through a morph, a hit on the layers or the panes alone, or on the root at the size it
++ * reserves, is the morph's own frame and captures nothing), on a MutationObserver record
++ * in either pane, and once fonts are ready.
++ *
++ * A RESIZE OF THE WINDOW IS NOT A CAPTURE. What the endpoints depend on is a box: the
++ * root, its parent, the panes and their seats, all observed. A window resize that moves
++ * none of them (a phone's toolbar expanding under a dock laid along its bottom edge
++ * changes the viewport's height on every frame of its animation) moves no endpoint, and a
++ * capture there laid the dock out again on each of those frames. One that moves a host
++ * resizes the parent, or the root itself: at rest the root's entry captures, and through
++ * a morph so does a root entry at any size but the one it reserves (a constraint relative
++ * to the viewport clamping the reserved box).
+  *
+  * THROUGH A MORPH NO CAPTURE RUNS INSIDE AN OBSERVER DELIVERY. A morph capture writes
+  * `--dock-expanded-px`, which `[data-morphing]` sizes the root by, and so the root's
+@@ -233,6 +245,8 @@ export function useDockExpandedSize(
+        the last capture was in that posture. A collapse arm starts from it. */
+     let lastExpandedPx: number | null = null;
+     let lastPostureExpanded = false;
++    /* The box `[data-morphing]` holds the root at: the expanded endpoint last written. */
++    let reservedPx: number | null = null;
+     let disposed = false;
+ 
+     /** `arming`: the posture morph's own read as it arms (`measure`). */
+@@ -325,10 +339,8 @@ export function useDockExpandedSize(
+         if (collapsedPx !== null && collapsedPx > 0) {
+             root.style.setProperty("--dock-collapsed-px", `${collapsedPx}px`);
+         }
+-        root.style.setProperty(
+-            "--dock-expanded-px",
+-            `${Math.max(expandedPx, collapsedPx ?? 0)}px`,
+-        );
++        reservedPx = Math.max(expandedPx, collapsedPx ?? 0);
++        root.style.setProperty("--dock-expanded-px", `${reservedPx}px`);
+     }
+ 
+     /*
+@@ -444,6 +456,18 @@ export function useDockExpandedSize(
+         crossObserver.observe(plate);
+     }
+ 
++    /**
++     * A root entry through a morph at the size the morph reserves: the morph's own frame.
++     * At any other size something outside the dock clamped the reserved box, which no
++     * other observed box shows.
++     */
++    function holdsReserve(entry: ResizeObserverEntry): boolean {
++        const box = entry.borderBoxSize?.[0];
++        if (!box || reservedPx === null) return true;
++        const size = axis.value === "vertical" ? box.blockSize : box.inlineSize;
++        return Math.abs(size - reservedPx) <= ENDPOINT_BAND_PX;
++    }
++
+     /* The capture a morph's observer delivery owes, taken at the next animation frame. */
+     let owedFrame = 0;
+ 
+@@ -475,22 +499,26 @@ export function useDockExpandedSize(
+         hostMoved = false;
+         lastExpandedPx = null;
+         lastPostureExpanded = false;
++        reservedPx = null;
+         const root = rootEl.value;
+         if (!root) return;
+         if (typeof ResizeObserver !== "undefined") {
+-            // Through a morph the root, the layers and the panes resize on every frame
+-            // because the morph sizes them, and none of those boxes moves an endpoint: a
+-            // host change arrives as the parent's entry (or the resize step, or `hostStyle`),
+-            // and a pane's content as its children's entries or a `mutations` record. A
+-            // delivery of the morph's own boxes alone therefore captures nothing, and
+-            // skipping it keeps the capture's measuring layouts out of every morph frame.
++            // Through a morph the root, the layers and the panes resize when the morph sizes
++            // them, and none of those boxes moves an endpoint: a host change arrives as the
++            // parent's entry, the root's at a size it does not reserve, or `hostStyle`, and
++            // a pane's content as its children's entries or a `mutations` record. A delivery
++            // of the morph's own boxes alone therefore captures nothing, and skipping it
++            // keeps the capture's measuring layouts out of every morph frame.
+             observer = new ResizeObserver((entries) => {
+-                if (!rootEl.value?.hasAttribute("data-morphing")) {
++                const root = rootEl.value;
++                if (!root?.hasAttribute("data-morphing")) {
+                     capture();
+                     return;
+                 }
+-                const own = [rootEl.value, contentEl.value, expandedEl.value, collapsedEl.value];
+-                if (entries.every((entry) => own.includes(entry.target as HTMLElement))) return;
++                const own = [contentEl.value, expandedEl.value, collapsedEl.value];
++                const morphs = (entry: ResizeObserverEntry) =>
++                    entry.target === root ? holdsReserve(entry) : own.includes(entry.target as HTMLElement);
++                if (entries.every(morphs)) return;
+                 owe();
+             });
+             observe();
+@@ -546,7 +574,19 @@ export function useDockExpandedSize(
+         immediate: true,
+     });
+ 
+-    const onResize = () => capture();
++    /* Through a morph an observer's capture waits for the next frame, so a host the
++       window resizes would paint one frame on the old reservation. A resize that changes
++       the window's length on the morph axis captures in the resize step instead, before
++       the frame's layout; at rest, or on the other axis (a phone's toolbar under a
++       horizontal dock), it reads nothing. */
++    const windowLength = () => (axis.value === "vertical" ? window.innerHeight : window.innerWidth);
++    let windowSeen = typeof window !== "undefined" ? windowLength() : 0;
++    const onResize = () => {
++        const now = windowLength();
++        if (now === windowSeen) return;
++        windowSeen = now;
++        if (rootEl.value?.hasAttribute("data-morphing")) capture();
++    };
+     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
+ 
+     const fonts = typeof document !== "undefined" ? document.fonts : undefined;

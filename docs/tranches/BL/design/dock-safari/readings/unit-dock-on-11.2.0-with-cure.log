@@ -1,0 +1,5 @@
+# release/11.2.0 at 4202b5b64 (git archive of src and tests, plus vitest.config.ts, package.json and the tsconfigs; no scripts/), cure.patch applied with git apply; vitest --maxWorkers=2 tests/components/custom/dock
+ FAIL  tests/components/custom/dock/dock-trigger-subpath.test.ts [ tests/components/custom/dock/dock-trigger-subpath.test.ts ]
+Error: Failed to resolve import "../../../../scripts/lib/subpath-policy.mjs" from "tests/components/custom/dock/dock-trigger-subpath.test.ts". Does the file exist?
+ Test Files  1 failed | 29 passed (30)
+      Tests  261 passed | 1 expected fail (262)
