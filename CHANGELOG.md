@@ -1,5 +1,22 @@
 # Changelog
 
+## 11.1.3 — 2026-12-01
+
+A patch on 11.1.2 for a dock fixed to the foot of a phone's screen. Nothing is removed or
+renamed.
+
+- **A dock holds steady while the browser's toolbar moves.** A dock measured itself
+  again on every window resize, so as Safari's bottom bar grew or shrank under a dock
+  fixed to the foot of the screen, every frame of the bar's motion ran a fresh measure
+  and the dock shook. A resize now reads nothing while the dock rests, and during a fold
+  or an open the dock measures again only when the window's length on its own axis has
+  changed since the motion began.
+
+- **Under reduced motion the folded face stays in its row.** With reduced motion on, the
+  face an open leaves behind was drawn at the top of the dock for the length of its
+  fade, 8 px above its rest on a 60 px dock. It now stays centred on the dock's cross
+  axis.
+
 ## 11.1.2 — 2026-12-01
 
 A patch on 11.1.1: fixes for phones, for the dock's motion, for the Carousel and for the
