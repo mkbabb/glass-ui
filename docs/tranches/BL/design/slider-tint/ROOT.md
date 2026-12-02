@@ -18,4 +18,4 @@ The owner's law: nothing changes instantly. Atlas's quiet range (`RangeFacet.vue
 | settles on the new colour | GREEN | GREEN |
 | the slider size-token browser test | GREEN | GREEN |
 
-A first run read RED on both trees for the page's own fault: it left the motion tokens the slider's lists read undefined, so each list was void at computed time (`transition: all`, 0 s). The page now defines them. Playwright WebKit: read by a one-off probe, see below.
+A first run read RED on both trees for the page's own fault: it left the motion tokens the slider's lists read undefined, so each list was void at computed time (`transition: all`, 0 s). The page now defines them. Playwright WebKit 26.5, by a one-off probe of the same page on the cure (`guarded --exclusive webkit`): the rest list computes with `--liquid-fill-paint 0.4s linear` in it, and over 30 frames (20 to 503 ms) the fill paints 24 distinct colours, settling on the new one. The release tree is left clean; the patch lands with rc.3.
