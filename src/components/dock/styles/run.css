@@ -865,19 +865,33 @@
         scroll-timeline: --dock-run inline;
         --dock-run-corner-rest: max(0px, var(--dock-cap-rest) - var(--dock-run-inset));
         --dock-run-corner-cut: max(0px, var(--dock-cap-cut) - var(--dock-run-inset));
-        animation:
-            gl-dock-clip-inline-start linear both,
-            gl-dock-clip-inline-end linear both;
-        animation-timeline: --dock-run, --dock-run;
-        animation-range:
-            0 var(--dock-pitch),
-            calc(100% - var(--dock-pitch)) 100%;
-        animation-direction: normal, reverse;
     }
 
     .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
         scroll-timeline: --dock-run block;
-        animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+    }
+
+    /* ONLY WHERE A SCROLL TIMELINE EXISTS. An engine without `animation-timeline`
+       (Firefox today) drops that declaration and runs the two arms on the document
+       clock at zero duration, filled both ways: the leading arm holds its CUT and the
+       trailing one its rest, whatever the scroll position. Gated on the very
+       declaration the arms make, the clip (and the plate's cap, below) is absent there,
+       and the run takes the still rest corner the reduced-motion arm gives it. */
+    @supports (animation-timeline: --dock-run) {
+        .glass-dock :where(.dock-layers) > .dock-run.is-active {
+            animation:
+                gl-dock-clip-inline-start linear both,
+                gl-dock-clip-inline-end linear both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+            animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+        }
     }
 
     /* The stadium's resting corner is the same length the cap keyframes rest at, on
@@ -926,26 +940,28 @@
        overflow. The run's clip follows the plate, which now rests: it holds the
        plate's rest corner, still, with no scroll-driven animation either. */
     @media (prefers-reduced-motion: no-preference) {
-        .glass-dock .dock-plate {
-            animation:
-                gl-dock-cap-inline-start linear both,
-                gl-dock-cap-inline-end linear both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
-        }
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock .dock-plate {
+                animation:
+                    gl-dock-cap-inline-start linear both,
+                    gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
 
-        .glass-dock.vertical .dock-plate {
-            animation:
-                gl-dock-cap-block-start linear both,
-                gl-dock-cap-block-end linear both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
+            .glass-dock.vertical .dock-plate {
+                animation:
+                    gl-dock-cap-block-start linear both,
+                    gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
         }
     }
 
@@ -959,6 +975,24 @@
         }
 
         .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    /* The same still corner where there is no scroll timeline to drive the clip (the
+       gate above): the run's clip follows the plate, which rests there too. */
+    @supports not (animation-timeline: --dock-run) {
+        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
             border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
             border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
             border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
