@@ -1,5 +1,20 @@
 # Changelog
 
+## 11.1.4 — 2026-12-02
+
+A patch on 11.1.3 for a folded dock under a mouse. Nothing is removed or renamed.
+
+- **A folded dock stays folded while the pointer rests on its persistent end.** A
+  pointer that came to rest on a folded dock's switch opened the dock after the hover
+  wait, and the open carried the switch away, so the click landed on whatever seat
+  slid under the pointer. Now, while the dock is folded, a pointer on a persistent
+  region (its seats, the gaps between them, and the plate around them out to the
+  dock's edge) leaves it folded, and the seat takes the first click where it stands.
+  A hover anywhere else opens the dock after the usual wait. Moving from the persistent
+  end onto the face starts the wait at that move; reaching the persistent end before
+  the wait ends drops it. Keyboard focus, touch and an open dock behave as before. A
+  dock whose folded face is its persistent seats keeps opening on any hover.
+
 ## 11.1.3 — 2026-12-01
 
 A patch on 11.1.2 for a dock fixed to the foot of a phone's screen. Nothing is removed or
