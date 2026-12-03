@@ -1,0 +1,38 @@
+base: e3c8564 88bb811f3 fix(demo): the dep scan starts from index.html, an, docs/ left out
+GM-5.patch 0b05682d
+GM-12.patch 5a13215a
+GM-4b.patch dae84744
+GM-8.patch 08ac83a6
+cure.patch eaccfb28
+GM-5.patch alone: applies -> tree b9c9e3f3
+GM-5.patch over phone-register: applies -> tree 7c658be3
+phone-register over GM-5.patch: applies -> tree 7c658be3
+GM-12.patch alone: applies -> tree 1da2b046
+GM-12.patch over phone-register: applies -> tree d013d6f9
+phone-register over GM-12.patch: applies -> tree d013d6f9
+GM-4b.patch alone: applies -> tree 9cd11d4e
+GM-4b.patch over phone-register: applies -> tree e25f0d86
+phone-register over GM-4b.patch: applies -> tree e25f0d86
+GM-8.patch alone: applies -> tree 51bd709f
+GM-8.patch over phone-register: applies -> tree 2a3499d1
+phone-register over GM-8.patch: applies -> tree 2a3499d1
+cure.patch alone: applies -> tree 2e431b6e
+cure.patch over phone-register: applies -> tree 0dd726d3
+phone-register over cure.patch: applies -> tree 0dd726d3
+rows in turn: applies -> tree 2e431b6e
+rows in reverse order: applies -> tree 2e431b6e
+cure.patch: applies -> tree 2e431b6e
+phone-register, then the rows: applies -> tree 0dd726d3
+repin-leave landing.patch: reverse-applies (in the base)
+repin-leave cure.patch: applies neither way
+dock-frames cure-11.1.2.patch: applies neither way
+dock-frames cure-release-11.1.2.patch: applies neither way
+phone-register cure.patch: applies forward (not in the base)
+dock-hover cure.patch: applies neither way
+dock-hover press-idle.patch: applies neither way
+cure.patch then r85.patch: applies -> tree 3e557014
+r85.patch then cure.patch: applies -> tree 3e557014
+cure.patch then r203.patch: applies -> tree c3acaedb
+r203.patch then cure.patch: applies -> tree c3acaedb
+cure.patch then r68.patch: applies -> tree b9dda67a
+r68.patch then cure.patch: applies -> tree b9dda67a

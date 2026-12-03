@@ -1,0 +1,268 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/surf.config.ts",
+      "--project=webkit-phone",
+      "--workers=1",
+      "-g",
+      "shadow modal"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual/surf.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/readings/r85-r85-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 57420",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85/",
+      "url": "http://localhost:57420",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "surfaces/shadow-modal.spec.ts",
+      "file": "surfaces/shadow-modal.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shadow modal · dialog 1 deep hides only what lies outside it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4986,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ shadow {\"project\":\"webkit-phone\",\"depth\":1,\"kind\":\"dialog\",\"rounds\":[{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1}],\"logged\":[]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:44:52.546Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "649b9f5dba0862455c3b-7279f447a4fd9e97c200",
+          "file": "surfaces/shadow-modal.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "shadow modal · sheet 1 deep hides only what lies outside it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3354,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ shadow {\"project\":\"webkit-phone\",\"depth\":1,\"kind\":\"sheet\",\"rounds\":[{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1}],\"logged\":[]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:44:57.764Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "649b9f5dba0862455c3b-316d5099220ad4ea1149",
+          "file": "surfaces/shadow-modal.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "shadow modal · dialog 2 deep hides only what lies outside it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4804,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ shadow {\"project\":\"webkit-phone\",\"depth\":2,\"kind\":\"dialog\",\"rounds\":[{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1}],\"logged\":[]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:45:01.127Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "649b9f5dba0862455c3b-b3dc4cc333eb424b4628",
+          "file": "surfaces/shadow-modal.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "shadow modal · sheet 2 deep hides only what lies outside it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3198,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ shadow {\"project\":\"webkit-phone\",\"depth\":2,\"kind\":\"sheet\",\"rounds\":[{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1},{\"dialog\":1,\"done\":1,\"pageBehind\":0,\"cardBehind\":0,\"pageAfter\":1,\"cardAfter\":1}],\"logged\":[]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:45:05.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "649b9f5dba0862455c3b-75f812048cf8411ea2e0",
+          "file": "surfaces/shadow-modal.spec.ts",
+          "line": 7,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T18:44:50.881Z",
+    "duration": 18316.056,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

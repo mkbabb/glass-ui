@@ -1,0 +1,56 @@
+== base: trees/sr base c1a4863 = d515ec44b + landing.patch (4e1fb13f2041) + phone-register cure.patch (ae79b66d2487); release/11.2.0 now at 88bb811f3
+ok    cure.patch (cf3e1a3c1033) alone
+ok    g-hs-3.patch (6a84707a1ea4) alone
+ok    g-hf-scroll-1.patch (146a0be26474) alone
+ok    mb-08.patch (5ada1380272e) alone
+== pairs, both orders
+ok    g-hs-3.patch then g-hf-scroll-1.patch
+FAIL  g-hs-3.patch then mb-08.patch: error: patch failed: src/components/sheet/detents/use.ts:271 error: src/components/sheet/detents/use.ts: patch does not apply 
+ok    g-hf-scroll-1.patch then g-hs-3.patch
+ok    g-hf-scroll-1.patch then mb-08.patch
+FAIL  mb-08.patch then g-hs-3.patch: error: patch failed: src/components/sheet/detents/use.ts:268 error: src/components/sheet/detents/use.ts: patch does not apply 
+ok    mb-08.patch then g-hf-scroll-1.patch
+== the rows in three orders (three-way where they share a hunk) give cure.patch's tree
+cure.patch a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537; cure3 branch a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537
+order g-hs-3.patch g-hf-scroll-1.patch mb-08.patch : a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537 same
+order mb-08.patch g-hf-scroll-1.patch g-hs-3.patch : a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537 same
+order g-hf-scroll-1.patch mb-08.patch g-hs-3.patch : a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537 same
+== ports rows 49, 55 and 56 (sheet files) landed on 11.1.2 and are in rc.3, as commits
+in    a91a0fcfa fix(sheet): a Slider inside a detented Sheet keeps its drag
+in    07b6dbe3f fix(sheet): a tap on an option row inside a detented Sheet picks it under a mouse or pen
+in    fded56da7 fix(sheet): the Sheet's close button takes a press anywhere on its face
+== on dock-hover's merge of 11.1.4 (953beac7) with the phone-register cure.patch
+ok    phone-register cure.patch on 953beac7
+ok    cure.patch on 953beac7 + phone-register
+ok    g-hs-3.patch on 953beac7 + phone-register
+ok    g-hf-scroll-1.patch on 953beac7 + phone-register
+ok    mb-08.patch on 953beac7 + phone-register
+== without the landing form: rc.3 (e3c7e04, the archive) with the phone-register cure.patch, and rc.3 alone
+FAIL  cure.patch on rc.3 + phone-register: error: patch failed: src/components/sheet/SheetContent.vue:254 error: src/components/sheet/SheetContent.vue: patch does not apply 
+ok    g-hs-3.patch on rc.3 + phone-register
+FAIL  g-hf-scroll-1.patch on rc.3 + phone-register: error: patch failed: src/components/sheet/SheetContent.vue:496 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  mb-08.patch on rc.3 + phone-register: error: patch failed: src/components/sheet/SheetContent.vue:254 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  cure.patch on rc.3 alone: error: patch failed: src/components/sheet/SheetContent.vue:254 error: src/components/sheet/SheetContent.vue: patch does not apply 
+ok    g-hs-3.patch on rc.3 alone
+FAIL  g-hf-scroll-1.patch on rc.3 alone: error: patch failed: src/components/sheet/SheetContent.vue:496 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  mb-08.patch on rc.3 alone: error: patch failed: src/components/sheet/SheetContent.vue:254 error: src/components/sheet/SheetContent.vue: patch does not apply 
+== without phone-register's cure.patch: rc.3 with the landing form (4c507cd)
+ok    cure.patch on rc.3 + landing
+ok    g-hs-3.patch on rc.3 + landing
+ok    g-hf-scroll-1.patch on rc.3 + landing
+ok    mb-08.patch on rc.3 + landing
+== the other order: rc.3 with the landing form (4c507cd), cure.patch, then phone-register's cure.patch
+ok    phone-register cure.patch after cure.patch
+the tree a4e2d9109c4128f27bccaa8a7bb8ba8139cbd537 same as cure.patch on the base
+== the other lanes' patches that touch the files these rows touch
+shares  ports-1112/patches/49-sheet-slider-keeps-drag.over-repin-leave.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/49-sheet-slider-keeps-drag.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/55-sheet-close-whole-face.patch: src/components/sheet/styles.css 
+shares  ports-1112/patches/56-sheet-option-tap-picks.over-repin-leave.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/56-sheet-option-tap-picks.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+(any patch of dock-rail or ports-1112 not listed shares no file)
+== hunks
+cure.patch: src/components/dialog/ModalScrim.vue -29,6; src/components/sheet/SheetContent.vue -1,12; src/components/sheet/SheetContent.vue -14,11; src/components/sheet/SheetContent.vue -167,6; src/components/sheet/SheetContent.vue -175,66; src/components/sheet/SheetContent.vue -254,8; src/components/sheet/SheetContent.vue -312,11; src/components/sheet/SheetContent.vue -429,6; src/components/sheet/SheetContent.vue -496,11; src/components/sheet/detents/travel.ts -0,0; src/components/sheet/detents/use.ts -8,9; src/components/sheet/detents/use.ts -20,21; src/components/sheet/detents/use.ts -52,21; src/components/sheet/detents/use.ts -76,19; src/components/sheet/detents/use.ts -135,11; src/components/sheet/detents/use.ts -195,22; src/components/sheet/detents/use.ts -220,27; src/components/sheet/detents/use.ts -263,16; src/components/sheet/detents/use.ts -313,13; src/components/sheet/detents/use.ts -343,21; src/components/sheet/detents/use.ts -372,15; src/components/sheet/styles.css -59,10; src/components/sheet/styles.css -711,9; src/components/sheet/styles.css -756,22; tests/components/sheet/sheet-detents.test.ts -166,6; tests/components/sheet/sheet-floor-reopen.test.ts -1,7; tests/components/sheet/sheet-floor-reopen.test.ts -12,7; tests/components/sheet/sheet-floor-reopen.test.ts -27,6; tests/components/sheet/sheet-floor-reopen.test.ts -53,24; tests/components/sheet/sheet-floor-reopen.test.ts -84,17; tests/components/sheet/sheet-motion.test.ts -17,8; tests/components/sheet/sheet-motion.test.ts -27,7; tests/components/sheet/sheet-motion.test.ts -111,174; tests/components/sheet/sheet-reach.test.ts -85,26; tests/components/sheet/sheet-travel.test.ts -0,0; tests/components/sheet/sheet-wheel.test.ts -0,0; tests/setup.ts -141,6; 
+g-hs-3.patch: src/components/sheet/detents/use.ts -84,11; src/components/sheet/detents/use.ts -268,7; tests/components/sheet/sheet-detents.test.ts -166,6; 
+g-hf-scroll-1.patch: src/components/sheet/SheetContent.vue -429,6; src/components/sheet/SheetContent.vue -496,6; tests/components/sheet/sheet-wheel.test.ts -0,0; 
+mb-08.patch: src/components/dialog/ModalScrim.vue -29,6; src/components/sheet/SheetContent.vue -1,12; src/components/sheet/SheetContent.vue -14,11; src/components/sheet/SheetContent.vue -167,6; src/components/sheet/SheetContent.vue -175,66; src/components/sheet/SheetContent.vue -254,8; src/components/sheet/SheetContent.vue -312,11; src/components/sheet/SheetContent.vue -500,7; src/components/sheet/detents/travel.ts -0,0; src/components/sheet/detents/use.ts -8,9; src/components/sheet/detents/use.ts -20,21; src/components/sheet/detents/use.ts -52,21; src/components/sheet/detents/use.ts -76,9; src/components/sheet/detents/use.ts -135,11; src/components/sheet/detents/use.ts -195,22; src/components/sheet/detents/use.ts -220,27; src/components/sheet/detents/use.ts -263,6; src/components/sheet/detents/use.ts -271,8; src/components/sheet/detents/use.ts -313,13; src/components/sheet/detents/use.ts -343,21; src/components/sheet/detents/use.ts -372,15; src/components/sheet/styles.css -59,10; src/components/sheet/styles.css -711,9; src/components/sheet/styles.css -756,22; tests/components/sheet/sheet-floor-reopen.test.ts -1,7; tests/components/sheet/sheet-floor-reopen.test.ts -12,7; tests/components/sheet/sheet-floor-reopen.test.ts -27,6; tests/components/sheet/sheet-floor-reopen.test.ts -53,24; tests/components/sheet/sheet-floor-reopen.test.ts -84,17; tests/components/sheet/sheet-motion.test.ts -17,8; tests/components/sheet/sheet-motion.test.ts -27,7; tests/components/sheet/sheet-motion.test.ts -111,174; tests/components/sheet/sheet-reach.test.ts -85,26; tests/components/sheet/sheet-travel.test.ts -0,0; tests/setup.ts -141,6; 

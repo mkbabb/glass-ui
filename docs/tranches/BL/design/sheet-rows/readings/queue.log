@@ -1,0 +1,79 @@
+06:48:44 start sr-webkit
+06:52:56	stopped	close chain, bytes and unit jobs queued as guarded -> seat.sh: they held guarded slots while waiting on the seat lock; requeued with the lock outside the guard
+06:53:11 start close-chromium
+06:54:01 end close-chromium: exit 0
+06:54:01 start close-webkit
+06:58:33 end sr-webkit: exit 0
+06:58:33 start build-rl
+06:59:30 end build-rl: exit 0
+06:59:30 start rl-base-chromium
+07:04:44 end rl-base-chromium: exit 0
+07:04:44 start rl-cure-chromium
+07:05:06 end close-webkit: exit 0
+07:05:06 start bytes
+07:05:42	stopped	chain2 bytes and units steps, waiting on the seat lock (no guard slot held), stopped before they ran: the wheel row changes (the walk follows the composed path) and they are requeued after it
+07:06:43 start amend-wheel
+07:10:10 end amend-wheel: exit 0
+07:10:10 start unit-wheel
+07:10:11 end rl-cure-chromium: exit 0
+07:10:11 start rl-base-webkit
+07:10:22 end unit-wheel: exit 0
+07:10:23 start build-sr2
+07:11:10 end build-sr2: exit 0
+07:11:10 start wheel2-chromium
+07:11:13 start amend-slot
+07:14:34 end wheel2-chromium: exit 0
+07:14:34 start wheel2-webkit
+07:14:36 end amend-slot: exit 0
+07:14:36 start unit-wheel2
+07:14:49 end unit-wheel2: exit 0
+07:15:41 start amend-inroot
+07:15:42 end amend-inroot: exit 0
+07:15:42 start unit-wheel3
+07:15:53 end unit-wheel3: exit 0
+07:15:53 start shadow-chromium
+07:16:48 end shadow-chromium: exit 0
+07:16:48 start shadow-webkit
+07:17:24	stopped	queue.sh (at rl-base-webkit), chain3, chain4 (at wheel2-webkit) and run-amend3 (at shadow-webkit), all waiting on the machine-wide WebKit lock with no run going: the Chromium steps were stuck behind them. Requeued as chain5.sh: the Chromium steps first, then every WebKit step in one hold of the WebKit lock; shadow-webkit folds into the wheel2 WebKit read
+07:17:48 start gate-t1-base-chromium
+07:19:47 end gate-t1-base-chromium: exit 1
+07:19:47 start gate-t1-cure-chromium
+07:21:59 end gate-t1-cure-chromium: exit 0
+07:21:59 start bytes
+07:22:12 start gate-t2-base-chromium
+07:22:47 start tsc
+07:30:08 end bytes: exit 0
+07:30:08 start units
+07:33:13 end units: exit 0
+07:33:13 start letgo-chromium
+07:34:02 end letgo-chromium: exit 0
+07:34:02 start webkit-all
+07:34:19 end tsc: exit 0
+07:36:13 end gate-t2-base-chromium: exit 0
+07:36:13 start gate-t2-cure-chromium
+07:38:30 end gate-t2-cure-chromium: exit 0
+07:38:30 start gate-t3-base-chromium
+07:40:21 end gate-t3-base-chromium: exit 0
+07:40:21 start gate-t3-cure-chromium
+07:42:42 end gate-t3-cure-chromium: exit 0
+07:42:42 chain6 done
+07:49:26 start wk-rl-base
+07:54:40 end wk-rl-base: exit 0
+07:54:40 start wk-rl-cure
+07:59:51 end wk-rl-cure: exit 0
+07:59:51 start wk-gate-base
+08:01:22 end wk-gate-base: exit 0
+08:01:22 start wk-gate-cure
+08:02:58 end wk-gate-cure: exit 1
+08:02:58 start wk-wheel2
+08:06:18 end wk-wheel2: exit 0
+08:06:18 start wk-letgo
+08:06:41 end wk-letgo: exit 0
+08:06:44 end webkit-all: exit 0
+08:06:44 chain5 done
+08:06:47 start wk-gate-turns
+08:15:05 end wk-gate-t2-base: exit 0
+08:16:43 end wk-gate-t2-cure: exit 0
+08:18:16 end wk-gate-t3-base: exit 0
+08:20:04 end wk-gate-t3-cure: exit 0
+08:20:09 end wk-gate-turns: exit 0

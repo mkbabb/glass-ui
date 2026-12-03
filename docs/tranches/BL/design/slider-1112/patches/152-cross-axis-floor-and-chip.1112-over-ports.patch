@@ -1,0 +1,150 @@
+152: the slider floor on its short axis; a selected Chip keeps its size
+
+For release/11.1.2 at 7d760cd54 with the ports lane's 11.1.x order applied before it (its 52a shares this row's hunks). Apply with git apply from the repo root.
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 01dcfd3..dea0e8b 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -518,7 +518,6 @@ onMounted(() => {
+         data-slot="slider"
+         ref="sliderRootRef"
+         class="glass-slider"
+-        data-control-target
+         :class="props.class"
+         :data-variant="v"
+         :data-size="s"
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 0e971f7..9e8128f 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -126,15 +126,22 @@
+    the ROOT's own box: the root paints nothing and centres its children, the track keeps
+    its authored 12/20/28px, and the acquired region is the element reka binds its
+    pointer handler to. `max()` is self-limiting, so it can never shrink a target.
+-   BOTH AXES, because the narrow one swaps with the orientation: a horizontal slider's
+-   short axis is BLOCK, a vertical one's is INLINE. */
++   The floor sets the SHORT axis only, the block size of a horizontal slider and the
++   inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
++   holds. */
+ @media (pointer: coarse) {
+     .glass-slider {
+         --slider-target-floor: max(
+             var(--slider-track-height, 0.375rem),
+             var(--slider-touch-target, 1.5rem)
+         );
++    }
++
++    .glass-slider:not([data-orientation="vertical"]) {
+         min-block-size: var(--slider-target-floor);
++    }
++
++    .glass-slider[data-orientation="vertical"] {
+         min-inline-size: var(--slider-target-floor);
+     }
+ }
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index 0bdcf54..fb3e6e4 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -24,17 +24,8 @@
+         --chip-tint-floor: 15%;
+     }
+ 
+-    /* The pop rides the loud register on the panel spring's own clock: a spring curve
+-       played over a shorter length runs faster than its spring. */
+-    .glass-chip--interactive {
+-        scale: calc(1 + 0.12 * var(--chip-flood-t) * var(--motion-weight, 0.618));
+-        transition:
+-            scale var(--spring-panel-duration) var(--ease-cartoon-punch),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            border-color var(--duration-fast) var(--ease-standard),
+-            color var(--duration-fast) var(--ease-standard);
+-    }
+-
++    /* A selected Chip keeps its size: the fill, the border and the flood below carry
++       the selection, so a full-width Chip never runs wider than its box. */
+     .glass-chip[data-mode="selectable"][data-state="on"] {
+         --chip-flood-t: 1;
+         background-color: var(--accent-band);
+@@ -90,12 +81,6 @@
+         opacity: var(--opacity-disabled);
+     }
+ 
+-    @media (prefers-reduced-motion: reduce) {
+-        .glass-chip--interactive {
+-            --motion-weight: 0;
+-        }
+-    }
+-
+     @media (pointer: coarse) {
+         .glass-chip--interactive {
+             min-inline-size: var(--touch-target, 2.75rem);
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index 4f3f784..5fb4e86 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -93,20 +93,22 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         expect(declaration).toMatch(/var\(--slider-touch-target,\s*1\.5rem\)/);
+     });
+ 
+-    it("BOTH axes are floored — the narrow one swaps with the orientation", () => {
++    it("the SHORT axis is floored, and only it — the narrow one swaps with the orientation", () => {
+         // `[data-orientation="vertical"]` puts the 12/20/28px rung on the INLINE
+-        // axis (`width: var(--slider-track-height)`) and 12rem on the block axis, so
+-        // a block-only floor would leave the vertical slider exactly as thin as the
+-        // finding forbids. Asserted against the vertical rule that creates the swap,
+-        // so this reds if that geometry ever changes underneath the floor.
++        // axis (`width: var(--slider-track-height)`), so the floor follows it there. The
++        // length is the site's: a floor on it replaced a site's `min-w-*` and ran a
++        // Filters body wider than the phone.
+         expect(live).toMatch(
+             /\.glass-slider\[data-orientation="vertical"\]\s*\{[^}]*width:\s*var\(--slider-track-height/,
+         );
+-        const rule = live.match(
+-            /@media \(pointer: coarse\)[\s\S]*?\.glass-slider\s*\{([\s\S]*?)\}/,
+-        )![1];
+-        expect(rule).toMatch(/min-block-size:\s*var\(--slider-target-floor\)/);
+-        expect(rule).toMatch(/min-inline-size:\s*var\(--slider-target-floor\)/);
++        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
++        expect(media).toMatch(
++            /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/,
++        );
++        expect(media).toMatch(
++            /\.glass-slider\[data-orientation="vertical"\]\s*\{\s*min-inline-size:\s*var\(--slider-target-floor\);\s*\}/,
++        );
++        expect(media.match(/min-(block|inline)-size/g)).toHaveLength(2);
+     });
+ 
+     it("the floor token defaults to the measured 24px, not to the overruled 44px", () => {
+diff --git a/tests/components/slider.contract.test.ts b/tests/components/slider.contract.test.ts
+index 7b2ef0a..7af5949 100644
+--- a/tests/components/slider.contract.test.ts
++++ b/tests/components/slider.contract.test.ts
+@@ -24,8 +24,10 @@ describe("Slider", () => {
+         expect(wrapper.attributes()).toMatchObject({
+             "data-variant": "spectrum",
+             "data-size": "lg",
+-            "data-control-target": "",
+         });
++        // The slider's coarse floor is its own, on its short axis (styles.css): the
++        // shared control floor would also set its length.
++        expect(wrapper.attributes("data-control-target")).toBeUndefined();
+     });
+ 
+     it("links label, invalid state, and description to every semantic thumb", () => {
+diff --git a/tests/styles/no-overshoot-past-panel.test.ts b/tests/styles/no-overshoot-past-panel.test.ts
+index 7a2dbcf..5a2c7f6 100644
+--- a/tests/styles/no-overshoot-past-panel.test.ts
++++ b/tests/styles/no-overshoot-past-panel.test.ts
+@@ -68,8 +68,8 @@ describe("no overshoot past panel", () => {
+ 
+     it("every line that plays the loud register takes the panel's own clock", () => {
+         const loud = motionItems().filter(({ item }) => item.includes("var(--ease-cartoon-punch"));
+-        // the chip's pop, the cast's travel and spread, and the slider's release
+-        expect(loud.length).toBeGreaterThanOrEqual(4);
++        // the cast's travel and spread, and the slider's release
++        expect(loud.length).toBeGreaterThanOrEqual(3);
+         for (const { file, item } of loud) expect(`${file}: ${item}`).toContain("var(--spring-panel-duration)");
+     });
+ 

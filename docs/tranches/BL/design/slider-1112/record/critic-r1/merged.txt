@@ -1,0 +1,23 @@
+release/11.2.0 at 8c2edbd54
+--- this head vs ports3 (leave + ports' order at 13:06), files differing:
+ CHANGELOG.md                                       |  43 +++
+ src/components/dock/README.md                      |  24 +-
+ .../dock/composables/useDockShellProps.ts          |  21 +-
+ src/components/dock/composables/useDockState.ts    | 142 ++++++--
+ tests-visual/release-10-1-3.spec.ts                |  97 +++++-
+ .../custom/dock/GlassDock.persistent-hover.test.ts | 375 +++++++++++++++++++++
+ 6 files changed, 636 insertions(+), 66 deletions(-)
+applies: 149-touch-intent.1120
+applies: 152-cross-axis-floor-and-chip.1120
+applies: 148-thumb-first-frame.1120
+applies: 150-held-fill-shape.1120
+applies: 219-no-carriers-disabled-press.1120
+applies: M-15-touch-target.1120
+--- c-8c2edbd54 vs cure3, files differing:
+ CHANGELOG.md                                       |  43 +++
+ src/components/dock/README.md                      |  24 +-
+ .../dock/composables/useDockShellProps.ts          |  21 +-
+ src/components/dock/composables/useDockState.ts    | 142 ++++++--
+ tests-visual/release-10-1-3.spec.ts                |  97 +++++-
+ .../custom/dock/GlassDock.persistent-hover.test.ts | 375 +++++++++++++++++++++
+ 6 files changed, 636 insertions(+), 66 deletions(-)

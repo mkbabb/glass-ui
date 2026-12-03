@@ -1,0 +1,123 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 6c6abe0..014a822 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -84,11 +84,28 @@ const EXIT_EDGE = 1e-3;
+  *  the pointer on them), so a press anywhere on it belongs to the slider: without these
+  *  the sheet took pointer capture from it and a handle could not be dragged. An option
+  *  is picked by its click, and capture retargets the pointerup and the click to the
+- *  sheet, so an option row inside the sheet selected nothing under a pointer. */
++ *  sheet, so an option row inside the sheet selected nothing under a pointer. A control in
++ *  the header is the control's too: a button there (a Clear, a close) pressed nothing. */
+ const INTERACTIVE =
+     'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"], [role="option"]';
+-/** The two surfaces that drag unconditionally: the grip, and the header above it. */
+-const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
++/** The grip: a slider, and the one control a press on which drags the sheet. */
++const GRIP = '[data-slot="sheet-detent-handle"]';
++/** The two surfaces that drag at any scroll: the grip, and the header off its controls. */
++const DRAG_HANDLES = `${GRIP}, [data-slot="dialog-header"]`;
++
++/** Whether a press is on a control other than the grip, looked for along the event's
++ *  composed path up to the sheet: at the sheet, a press on a control inside a component's
++ *  open shadow root has the component for its target, not the control. */
++function onControl(event: Event, sheet: EventTarget): boolean {
++    let control = false;
++    for (const node of event.composedPath()) {
++        if (node === sheet) break;
++        if (!(node instanceof Element)) continue;
++        if (node.matches(GRIP)) return false;
++        if (node.matches(INTERACTIVE)) control = true;
++    }
++    return control;
++}
+ 
+ /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
+ function axisCoord(side: SidePlacement, event: PointerEvent): number {
+@@ -268,7 +285,7 @@ export function useSheetDetents(
+         if (!host) return;
+         const from = event.target instanceof Element ? event.target : null;
+         if (!from) return;
+-        if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
++        if (onControl(event, host)) return;
+         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
+ 
+         spring?.stop();
+diff --git a/tests/components/sheet/sheet-detents.test.ts b/tests/components/sheet/sheet-detents.test.ts
+index 34ed5e3..7a9fbbb 100644
+--- a/tests/components/sheet/sheet-detents.test.ts
++++ b/tests/components/sheet/sheet-detents.test.ts
+@@ -166,6 +166,73 @@ describe("SheetContent detents — anatomy", () => {
+         }
+     });
+ 
++    it("leaves a press on a control in the header to the control", async () => {
++        // The header drags the sheet, and a press on a button in it started the drag too:
++        // the capture sent the press's pointerup and its click to the sheet, so a Clear in
++        // the header pressed nothing. The header's bare surface and the grip still drag.
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogHeader, DialogTitle },
++            template: `
++                <Dialog :open="true">
++                    <SheetContent side="bottom" :detents="[0.5, 1]" data-sheet-test>
++                        <DialogHeader>
++                            <DialogTitle data-test-title>Filters</DialogTitle>
++                            <button type="button" data-test-clear><span>Clear 2</span></button>
++                            <span data-test-host />
++                        </DialogHeader>
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        try {
++            await nextTick();
++            await nextTick();
++            const sheet = sheetEl();
++            let captured = 0;
++            sheet.setPointerCapture = () => {
++                captured += 1;
++            };
++            sheet.releasePointerCapture = () => {};
++            const press = (target: Element, pointerId: number) =>
++                target.dispatchEvent(
++                    new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId }),
++                );
++            const lift = (pointerId: number) =>
++                sheet.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId }));
++
++            press(sheet.querySelector("[data-test-clear] span")!, 11);
++            press(sheet.querySelector("[data-test-clear]")!, 12);
++            // A button inside a component's open shadow root.
++            const root = sheet.querySelector("[data-test-host]")!.attachShadow({ mode: "open" });
++            root.innerHTML = '<button type="button">Shadow</button>';
++            root.querySelector("button")!.dispatchEvent(
++                new PointerEvent("pointerdown", { bubbles: true, composed: true, button: 0, pointerId: 15 }),
++            );
++            await nextTick();
++            expect(captured).toBe(0);
++            expect(sheet.hasAttribute("data-dragging")).toBe(false);
++
++            press(sheet.querySelector("[data-test-title]")!, 13);
++            await nextTick();
++            expect(captured).toBe(1);
++            expect(sheet.hasAttribute("data-dragging")).toBe(true);
++            lift(13);
++            await nextTick();
++            expect(sheet.hasAttribute("data-dragging")).toBe(false);
++
++            press(sheet.querySelector('[data-slot="sheet-detent-grip"]')!, 14);
++            await nextTick();
++            expect(captured).toBe(2);
++            lift(14);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
+     it("publishes the rung scalar the stylesheet sizes from", async () => {
+         const wrapper = await mountSheet(':detents="[0.25, 1]" :detent="0.25"');
+         // The scalar is bound through the render, so it is on the element the moment the

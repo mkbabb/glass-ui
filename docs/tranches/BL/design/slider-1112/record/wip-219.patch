@@ -1,0 +1,412 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 7acc1a1..04e100d 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -367,24 +367,6 @@ useDragVelocity({
+     axis: () => (props.orientation === "vertical" ? "y" : "x"),
+ });
+ 
+-// ── The GRASP mount (glass/grasp.css) ────────────────────────────────────────────
+-// The carriers exist exactly as long as the gesture's optic does: mounted the frame
+-// the hold begins, unmounted on the release fade's OWN `transitionend` — never a
+-// timer, which drifts against the paint. The register reads their presence, so
+-// "releasing" needs no flag.
+-//
+-// NOT ON THE SPECTRUM VARIANT. That recipe de-glasses its range on purpose, so
+-// mounting the carriers there would frost a surface deliberately made not-glass. The
+-// spectrum's held read is its thumb halo, which it already carries.
+-const graspable = computed(() => v.value !== "spectrum");
+-const grasping = ref(false);
+-watch(isHeld, (held) => {
+-    if (held && graspable.value) grasping.value = true;
+-});
+-function onGraspReleaseEnd(event: TransitionEvent): void {
+-    if (event.propertyName === "opacity" && !isHeld.value) grasping.value = false;
+-}
+-
+ // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
+ // With `loupe` set, while this slider is held the world behind it frosts and the
+ // slider stays crisp. Without it nothing outside the control changes on a grasp. The
+@@ -395,8 +377,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
+ // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
+ // not bubble from a scroller, capture still reaches it, so one listener covers every
+ // scroller.
++//
++// The veil and the lens open with the hold and stay through their own release fades,
++// closing when those end (at once where motion is reduced and no fade runs). NOT ON
++// THE SPECTRUM VARIANT: that recipe de-glasses its range on purpose, and its held read
++// is its thumb halo.
+ const focusVeilRef = useTemplateRef<HTMLElement>("focusVeilRef");
+-const veiled = computed(() => grasping.value && graspable.value && props.loupe);
++const veiled = ref(false);
++watch(isHeld, async (held) => {
++    if (held) {
++        if (props.loupe && v.value !== "spectrum") veiled.value = true;
++        return;
++    }
++    if (!veiled.value) return;
++    await nextTick();
++    const fades = [focusVeilRef.value, loupeRef.value].flatMap(
++        (el) => el?.getAnimations?.() ?? [],
++    );
++    await Promise.allSettled(fades.map((fade) => fade.finished));
++    if (!isHeld.value) veiled.value = false;
++});
+ 
+ function writeVeilCentre(): void {
+     const host = getRootEl();
+@@ -426,9 +426,9 @@ function writeVeilCentre(): void {
+ // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
+ // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
+ // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
+-// free, because `veiled` reads `grasping`, which opens only for a graspable variant, so
+-// the spectrum is excluded here and nowhere else; horizontal-only is the stated
+-// occlusion rule. Nothing downstream re-tests either.
++// free, because `veiled` opens only for the scrubber, so the spectrum is excluded there
++// and nowhere else; horizontal-only is the stated occlusion rule. Nothing downstream
++// re-tests either.
+ const loupeTrackW = ref(0);
+ let loupeThumbD = 0;
+ const loupeShown = computed(
+@@ -488,7 +488,7 @@ function onViewportMove(): void {
+     writeLoupeGeometry();
+ }
+ 
+-watch(grasping, async (open) => {
++watch(veiled, async (open) => {
+     if (!open) {
+         trackViewport(false);
+         return;
+@@ -502,7 +502,7 @@ watch(grasping, async (open) => {
+ watch(
+     own,
+     () => {
+-        if (grasping.value) writeLoupeValue();
++        if (veiled.value) writeLoupeValue();
+     },
+     { deep: true },
+ );
+@@ -616,9 +616,8 @@ onMounted(() => {
+             the lens sits outside every glass stack. The clone is a SECOND RENDER of the
+             track at `--s: 3`, laid out once; only its transform moves per value.
+             Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
+-            which opens only for a graspable variant, so neither a variant hook nor a
+-            `graspable` guard on the fill can discriminate anything here — both would be
+-            branches that never take. The one place that decides is `loupeShown`.
++            which opens only for the scrubber, so a variant hook here would be a branch
++            that never takes. The one place that decides is `loupeShown`.
+         -->
+         <Teleport to="body">
+             <span
+@@ -657,9 +656,6 @@ onMounted(() => {
+                 />
+             </span>
+             <!--
+-                The range is the GRASP register's host (glass/grasp.css): `data-held`
+-                and the two filter-only carriers ride the FILL — the surface that
+-                actually carries the glass — not the root.
+                 THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
+                 all rather than carrying it and cancelling it: the cancel was a
+                 `backdrop-filter: none` pair whose unprefixed half the build dropped,
+@@ -680,17 +676,7 @@ onMounted(() => {
+                 <SliderRange
+                     class="slider-range"
+                     :class="v !== 'spectrum' && 'glass-liquid-fill'"
+-                    :data-held="isHeld || undefined"
+-                >
+-                    <template v-if="grasping && graspable">
+-                        <span class="glass-grasp-carrier" data-grasp="rest"></span>
+-                        <span
+-                            class="glass-grasp-carrier"
+-                            data-grasp="grasp"
+-                            @transitionend="onGraspReleaseEnd"
+-                        ></span>
+-                    </template>
+-                </SliderRange>
++                />
+             </span>
+         </SliderTrack>
+         <!--
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index a510fad..b2a460f 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -382,16 +382,9 @@
+     transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+ }
+ 
+-/* THE RELEASE CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
+-   release window on the element the register releases on, and an unlayered rule
+-   outranks the register's own `transition: --glass-veil-rung`. A shorthand that
+-   omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
+-   fading. The clock is the register's (grasp.css): 0.21 s on `--ease-standard`.
+-   `background` is deliberately NOT in this list: the fill's background is a function
+-   of that same rung, so transitioning both would chase one change down two clocks. */
++/* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
+ .glass-slider:not(:active):not([data-held]) .slider-range {
+     transition:
+-        --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
+         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
+         --liquid-fill-paint var(--duration-fast) var(--ease-standard),
+         box-shadow var(--duration-fast) var(--ease-standard);
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 4a2d761..3197470 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -8,7 +8,7 @@
+ 
+    THE HAND IS A POINTER HOLD, AND ONLY THAT. `[data-held]` on a graspable surface is
+    written from a live pointer/touch acquire on the host (`useDockHold`'s
+-   `keepOpen("grasp")` → the dock's `graspHeld`; the slider's own returned edge). It is
++   `keepOpen("grasp")` → the dock's `graspHeld`). It is
+    NOT the dock's posture count: an armed search field or an open popover holds the
+    dock OPEN, which is a state, and a register that answered it would sit at 0.6× ink
+    and 1.625× blur for minutes at a time with nobody touching anything. Direct
+@@ -18,8 +18,8 @@
+    carriers as DIRECT CHILDREN of the plate it wants graspable and flips `[data-held]`
+    on that same plate. Every rule below is gated on `:has(> .glass-grasp-carrier[data-
+    grasp="grasp"])`, so it needs no rung class to reach a surface — which is why it can
+-   reach the two SHIPPED consumers at all, the dock's `.dock-plate` and the slider's
+-   `.slider-range`, both composed plates carrying no rung class. It is INERT on a
++   reach the SHIPPED consumer at all, the dock's `.dock-plate`, a composed plate
++   carrying no rung class. It is INERT on a
+    surface that has not mounted the carriers: the host's filter is suppressed only
+    where a carrier is actually there to carry it, so a bare `[data-held]` cannot
+    flatten a naive binding.
+@@ -44,25 +44,14 @@
+    is ≥ (0,2,0) — the `:has()` argument alone is (0,2,0) — so it beats the single-class
+    rest rule of every plate in the library from any position in the cascade. Import
+    order cannot be the mechanism: the register's real consumers are component partials
+-   (`dock/styles/dock.css`, `glass/liquid-fill.css`) imported AFTER this file, so a
++   (`dock/styles/dock.css`) imported AFTER this file, so a
+    tied (0,1,0) engage rule would lose to them wherever it sat. State outranks rest,
+    said once, in the selector.
+ 
+-   THE EXCEPTIONS, STATED (two): an SFC-scoped block is UNLAYERED, and unlayered author
+-   declarations beat every `@layer` rule at any specificity. So a consumer that declares
+-   `transition` on the graspable element from its own scoped block outranks THIS file's
+-   release transition and would strand the ink mid-lerp. [2026-08-08 · BK #35 W-SLIDER:
+-   ~~`Slider.vue`~~ → `components/slider/styles.css`. The slider's paint left the SFC for
+-   THE ONE SLIDER LANE, a partial that is UNLAYERED ON PURPOSE (its own header states
+-   the reason), so the outranking mechanism is unchanged and the census below still
+-   reads two — only the file that carries them moved.] That file carries exactly
+-   two such shorthands on the graspable element: the release-window rule
+-   (`.glass-slider:not(:active):not([data-held]) .slider-range`), which COMPOSES the
+-   register's ink channel into its own shorthand off the register's clock rather than
+-   re-typing one — that composition is armed — and the engage-window rule
+-   (`.glass-slider:active .slider-range`, `transition: transform`), which names the
+-   transform channel only and so never touches the ink clock: behaviorally correct for
+-   engage, stated here so the census of unlayered outranking shorthands is two, not one.
++   THE EXCEPTION, STATED: an SFC-scoped block or an UNLAYERED partial beats every
++   `@layer` rule at any specificity. So a consumer that declares `transition` on the
++   graspable element from one outranks THIS file's release transition and would strand
++   the ink mid-lerp: such a shorthand must compose the register's ink channel itself.
+ 
+    THE CONSTANTS ARE DERIVED, NOT PINNED. The calibration was measured on a 16px host
+    at 26px held, so the ratio is 26/16 = 1.625 and the ink ratio is 0.6 — and every
+@@ -106,7 +95,7 @@
+        `dock/styles/shell.css`'s vertical-dock arm hints `will-change: transform` on the dock
+        BOX under `:hover`/`:active`/`[data-held]`, so on a vertical dock it is armed for
+        the whole grasp. Nothing in the register depends on the answer; the horizontal
+-       dock and the slider carry no such hint. */
++       dock carries no such hint. */
+     :has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         backdrop-filter: none;
+     }
+@@ -124,11 +113,9 @@
+        reads; it does not brighten, and it does not change hue.
+ 
+        THE PAIR IS A RATIO, NOT AN ALPHA, so the band holds on a host that is not a
+-       plate. `@utility glass-plate` composes both names as the veil's alpha (the clamp
+-       in glass/veil.css); `glass/liquid-fill.css` — the slider's host, which paints a
+-       tinted MIX and no veil — declares `--glass-veil-rest: 1` and scales its tint
+-       strength by the rung, so `rung ÷ rest` runs the same 1 → 0.6 there and "sheds 40%
+-       of its ink" is a paint fact on BOTH shipped consumers rather than prose on one. */
++       plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
++       in glass/veil.css), and a host that paints a tinted mix instead declares
++       `--glass-veil-rest: 1` and scales its strength by the rung. */
+     [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         --glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);
+     }
+diff --git a/src/styles/glass/liquid-fill.css b/src/styles/glass/liquid-fill.css
+index 464f6f2..d31f9a1 100644
+--- a/src/styles/glass/liquid-fill.css
++++ b/src/styles/glass/liquid-fill.css
+@@ -20,8 +20,7 @@
+    under-shadow. The register owns every glass mechanic; the surface owns only the
+    colour. The four knobs (all optional, warm-glass defaults):
+      · --liquid-fill-tint      — the fill hue (default the warm-cream capsule amber).
+-     · --liquid-fill-strength  — the tint mix % against the warm 0-alpha leg (88%),
+-           scaled at paint by the grasp register's `--glass-veil-rung` (below).
++     · --liquid-fill-strength  — the tint mix % against the warm 0-alpha leg (88%).
+      · --liquid-fill-blur      — the backdrop blur rung (the quiet ~2px-equiv radius).
+      · --liquid-fill-shadow    — the under-shadow leg (the glass-thickness floor).
+ 
+@@ -59,61 +58,27 @@
+ @layer components {
+     .glass-liquid-fill {
+         border-radius: var(--radius-pill);
+-        /* ── THE GRASP REGISTER'S INK HALF, LIVE ON THIS HOST ──────────────────────
+-           The register moves ONE scalar, `--glass-veil-rung`, between the host's rest
+-           endpoint and 0.6× it (glass/grasp.css). On a PLATE that scalar is the veil's
+-           alpha and `@utility glass-plate` composes both names; this fill is not a
+-           plate — it paints a tinted MIX, not a veil — so it declares the pair itself
+-           and reads the RATIO. `--glass-veil-rest: 1` is that: the fill's rest ink is
+-           its full `--liquid-fill-strength`, so `rung ÷ rest ≡ rung` and the strength
+-           below scales by it directly, with no division to resolve.
+-
+-           Without this the register's ink half was a structural no-op here — the fill
+-           never read the rung, so "sheds 40% of its ink" moved nothing on the slider
+-           and §5.4's band `[0.6·ink, ink]` was unfalsifiable on the host it was
+-           written for. Now held really does shed 40% of the fill's tint in paint, and
+-           the release lerps it back along the register's own registered-property
+-           envelope (`--glass-veil-rung` is `@property`-registered `<number>`,
+-           tokens/glass.css). */
+-        --glass-veil-rest: 1;
+-        --glass-veil-rung: var(--glass-veil-rest);
+         /* The warm tinted glass fill — the tint mixes against a warm 0-alpha leg so
+            the cylinder is a warm tinted `.glass-atom` over the field, not a flat bar.
+            `--liquid-fill-tint` is the ONE phase-colour knob (default the warm-cream
+-           capsule amber — the lib identity; the brand/phase hue is the consumer's).
+-           The mix % is the strength SCALED BY THE RUNG: at rest the rung is 1 and the
+-           value is byte-identical to the pinned form; held it is 0.6× and the warm
+-           cylinder thins so the field behind it comes forward with the blur. */
++           capsule amber — the lib identity; the brand/phase hue is the consumer's). */
+         --liquid-fill-paint: var(--liquid-fill-tint, var(--glass-capsule-warm));
+         background: color-mix(
+             in oklab,
+-            var(--liquid-fill-paint)
+-                calc(var(--liquid-fill-strength, 88%) * var(--glass-veil-rung)),
++            var(--liquid-fill-paint) var(--liquid-fill-strength, 88%),
+             oklch(0.9 0.05 75 / 0)
+         );
+         /* The blur routes the `--glass-blur-quiet` rung (the 14px radius that SCALES by
+            `--glass-level`), not a literal blur off the level knob. */
+         backdrop-filter: var(--liquid-fill-blur, var(--glass-blur-quiet));
+-        /* The grasp register's host inputs (glass/grasp.css). The fill IS the quiet
+-           rung, so the held optic derives 1.625× from the quiet radius and the rest
+-           carrier restores this surface's OWN resting filter — a consumer that
+-           re-points `--liquid-fill-blur` moves both, because the rest carrier reads the
+-           same knob. */
+-        --glass-grasp-rest-filter: var(--liquid-fill-blur, var(--glass-blur-quiet));
+-        --glass-grasp-radius: var(--glass-blur-quiet-radius);
+         /* The unified edge rim reads the cylinder's curvature; the under-shadow
+            lays the glass-thickness floor at the leading edge. */
+         box-shadow:
+             var(--glass-material-rim),
+             var(--liquid-fill-shadow, var(--glass-under-shadow-quiet));
+-        /* NO background channel in this shorthand. The ink rides `--glass-veil-rung`
+-           alone: engage is the register's true 0ms step and release lerps the RUNG on
+-           the register's own clock (glass/grasp.css), with the color-mix above
+-           recomputing from it each frame. A `transition: background` here would make
+-           the engage shed EASE in the `[data-held]`-without-`:active` window (the
+-           passive touchstart acquire suppresses activation) — the two-clock defect.
+-           The tint has its own channel: `--liquid-fill-paint` eases on the fast clock
+-           and the mix recomputes from it, the rung untouched. */
++        /* NO background channel in this shorthand: the tint has its own channel,
++           `--liquid-fill-paint`, which eases on the fast clock while the mix above
++           recomputes from it. */
+         transition:
+             box-shadow var(--duration-fast) var(--ease-standard),
+             --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+diff --git a/tests/components/ui/slider/Slider.loupe.test.ts b/tests/components/ui/slider/Slider.loupe.test.ts
+index f178194..698a132 100644
+--- a/tests/components/ui/slider/Slider.loupe.test.ts
++++ b/tests/components/ui/slider/Slider.loupe.test.ts
+@@ -50,6 +50,17 @@ describe("Slider · loupe", () => {
+         expect(count(".glass-loupe")).toBe(0);
+     });
+ 
++    it("closes the lens and the frost once the hold ends and their fades are done", async () => {
++        const { wrapper } = await grasp({ loupe: true });
++        expect(count(".glass-focus-veil")).toBe(1);
++        window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 }));
++        for (let i = 0; i < 4; i++) await nextTick();
++        await new Promise((r) => setTimeout(r, 0));
++        expect(count(".glass-loupe")).toBe(0);
++        expect(count(".glass-focus-veil")).toBe(0);
++        wrapper.unmount();
++    });
++
+     it("with loupe a vertical scrubber mounts the frost and no lens", async () => {
+         const { wrapper } = await grasp({ loupe: true, orientation: "vertical" });
+         expect(count(".glass-loupe")).toBe(0);
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index 0f23b5a..4521092 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -802,14 +802,13 @@ describe("grasp register — the material answers the hand", () => {
+         );
+     });
+ 
+-    it("is MOUNTED by both named consumers, on the plate that carries the hold", () => {
++    it("is MOUNTED by its named consumer, on the plate that carries the hold", () => {
+         // §5.1's E-3 naming duty, checked instead of asserted. Both consumers put
+         // `data-held` on a ROOT that carries no plate while the glass sat on a
+         // descendant, so the register was structurally unmatchable and the gate could
+         // not see it: the arms only ever read grasp.css.
+         const consumers = [
+             ["src/components/dock/GlassDock.vue", "dock-plate"],
+-            ["src/components/slider/Slider.vue", "slider-range"],
+         ] as const;
+         for (const [file, plateClass] of consumers) {
+             const source = read(file);
+@@ -1034,11 +1033,9 @@ describe("grasp register — the material answers the hand", () => {
+         }
+     });
+ 
+-    it("moves REAL INK on every mounted host — §5.4's band is falsifiable on BOTH", () => {
+-        // The band `[0.6·α_rest, α_rest]` was written for a plate, and on the slider it
+-        // was a structural no-op: the fill never read `--glass-veil-rung`, so "sheds 40%
+-        // of its ink" moved nothing in paint and the falsifier could not fail on the
+-        // host it was written for. A host now has to earn the claim one of two ways —
++    it("moves REAL INK on every mounted host — §5.4's band is falsifiable on each", () => {
++        // The band `[0.6·α_rest, α_rest]` was written for a plate. A host has to earn
++        // "sheds 40% of its ink" one of two ways —
+         // compose the plate utility (whose veil resolves the rung, glass/veil.css), or
+         // declare the rest endpoint itself AND scale a painted value by the rung.
+         expect(read("src/styles/glass/veil.css")).toMatch(
+@@ -1059,43 +1056,5 @@ describe("grasp register — the material answers the hand", () => {
+             ).toBe(true);
+         }
+     });
+-
+-    it("keeps the ONE unlayered scoped exception COMPOSING the register's ink", () => {
+-        // An SFC-scoped block is unlayered, and unlayered author declarations beat every
+-        // `@layer` rule at any specificity — the one hole in the outrank-by-specificity
+-        // doctrine, stated in grasp.css. The Slider's release-window rule is exactly
+-        // that case: it declares `transition` on the very element the register releases
+-        // on, so the register's own `--glass-veil-rung` transition loses there. It must
+-        // therefore carry the channel itself, off the REGISTER's clock — a shorthand
+-        // that dropped it would step the ink 0.6 → 1 in one frame under a blur still
+-        // fading over the dock spring's settle.
+-        const slider = stripComments(read("src/components/slider/styles.css"));
+-        const rule =
+-            /\.glass-slider:not\(:active\):not\(\[data-held\]\)\s+\.slider-range\s*\{([^}]*)\}/.exec(
+-                slider,
+-            );
+-        expect(rule, "the Slider's release-window rule is gone or renamed").not.toBeNull();
+-        expect(rule![1], "the scoped shorthand drops the register's ink channel").toContain(
+-            "--glass-veil-rung",
+-        );
+-        expect(rule![1], "the exception's ink rides the register's own clock").toContain(
+-            "calc(0.21s * var(--motion-tempo))",
+-        );
+-        expect(rule![1]).toContain("var(--ease-standard)");
+-        expect(rule![1], "a literal duration would mint a second clock").not.toMatch(/\d+ms/);
+-        // …and it does NOT also transition the dependent `background`: the fill's
+-        // background is a function of the rung, so animating both chases one change down
+-        // two clocks and lands the ink behind its own blur.
+-        expect(rule![1], "the dependent background channel is back on a second clock")
+-            .not.toContain("background");
+-        // The exception is STATED where the doctrine is, not only where it is used.
+-        expect(grasp).toContain("UNLAYERED");
+-        expect(grasp).toContain("Slider.vue");
+-        // …and it names the file that ACTUALLY carries the two shorthands. The slider's
+-        // paint left the SFC for THE ONE SLIDER LANE (BK #35); the `Slider.vue` above
+-        // now survives only inside a strike-in-place bracket, so a check that stopped
+-        // there would be reading struck text and calling it doctrine.
+-        expect(grasp).toContain("slider/styles.css");
+-    });
+ });
+ 

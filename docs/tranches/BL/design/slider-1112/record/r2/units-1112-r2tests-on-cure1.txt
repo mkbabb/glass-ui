@@ -1,0 +1,37 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-12
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (8 tests | 1 failed) 120ms
+     × takes a press a page's own lock hands on in a release, and leaves no hold 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold
+AssertionError: expected [] to deeply equal [ [ 25 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     25,
+-   ],
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:213:32
+    211|             pointer(root, "pointerup", 50, 10);
+    212|             await frame();
+    213|             expect(log.update).toEqual([[25]]);
+       |                                ^
+    214|             expect([log.grab, log.release]).toEqual([1, 1]);
+    215|             // The page's lock goes; the next tap is the slider's own,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 20 passed (21)
+   Start at  14:04:50
+   Duration  1.10s (transform 423ms, setup 102ms, import 654ms, tests 128ms, environment 338ms)
+

@@ -1,0 +1,10 @@
+release/11.2.0 d515ec44b, release/11.1.2 7d760cd54
+merge-tree: d9338c70428e494a0db14877ce93a2bc6018cb99; conflicts: .bundle-ratchet CHANGELOG.md package-lock.json package.json src/components/dock/composables/useDockState.ts  
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+  rows/GM-8.over-leave.patch: applies
+  cure.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+  GM-5, GM-12, GM-4b, GM-8.over-leave in turn: all apply
+  press-idle.patch over the merge: applies

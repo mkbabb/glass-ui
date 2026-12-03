@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/bare12
+
+ ❯ tests/components/slider.stream.test.ts (6 tests | 1 failed) 46ms
+     × follows the model again after the release 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.stream.test.ts > Slider hand and model > follows the model again after the release
+AssertionError: expected [ 40 ] to deeply equal [ 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
++   40,
+  ]
+
+ ❯ tests/components/slider.stream.test.ts:112:42
+    110|         expect(root.props("modelValue")).toEqual([40]);
+    111|         await wrapper.setProps({ modelValue: [41] });
+    112|         expect(root.props("modelValue")).toEqual([41]);
+       |                                          ^
+    113|         wrapper.unmount();
+    114|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:58:27
+   Duration  694ms (transform 298ms, setup 37ms, import 430ms, tests 46ms, environment 91ms)
+

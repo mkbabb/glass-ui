@@ -1,0 +1,255 @@
+diff --git a/src/components/_shared/overlay/anchor.ts b/src/components/_shared/overlay/anchor.ts
+new file mode 100644
+index 0000000..bf9143f
+--- /dev/null
++++ b/src/components/_shared/overlay/anchor.ts
+@@ -0,0 +1,48 @@
++/**
++ * A trigger's box at rest, for the overlay it opens to be placed against.
++ *
++ * A press shrinks a dock trigger about its centre (`scale`, controls/triggers.css), and a
++ * Select, a menu or a popover opens on that press. Placed against the trigger's painted
++ * box, the overlay moved with the press and again when it let go. The box at rest is the
++ * painted box with the trigger's own `scale` undone about its `transform-origin`, so the
++ * overlay holds still through the press and the trigger keeps its squish. A trigger with
++ * no scale is read as it paints. One object per trigger, so the overlay is not re-placed
++ * for a new reference on every render.
++ */
++export interface RestingAnchor {
++    readonly contextElement: Element;
++    getBoundingClientRect(): DOMRect;
++}
++
++const anchors = new WeakMap<Element, RestingAnchor>();
++
++export function restingAnchor(trigger: Element | null | undefined): RestingAnchor | undefined {
++    if (!trigger) return undefined;
++    let anchor = anchors.get(trigger);
++    if (!anchor) {
++        anchor = { contextElement: trigger, getBoundingClientRect: () => restBox(trigger) };
++        anchors.set(trigger, anchor);
++    }
++    return anchor;
++}
++
++function restBox(el: Element): DOMRect {
++    const box = el.getBoundingClientRect();
++    const style = getComputedStyle(el);
++    const [sx = 1, sy = sx] = (style.scale ?? "none").split(" ").map(Number);
++    if (!(sx > 0 && sy > 0) || (sx === 1 && sy === 1)) return box;
++    // The origin as a share of the border box, which `transform-origin` is measured in.
++    const [ox, oy] = style.transformOrigin.split(" ").map(Number.parseFloat);
++    const width = Number.parseFloat(style.width) || box.width / sx;
++    const height = Number.parseFloat(style.height) || box.height / sy;
++    const fx = style.boxSizing === "border-box" && width > 0 ? ox / width : 0.5;
++    const fy = style.boxSizing === "border-box" && height > 0 ? oy / height : 0.5;
++    const restWidth = box.width / sx;
++    const restHeight = box.height / sy;
++    return new DOMRect(
++        box.left - (restWidth - box.width) * fx,
++        box.top - (restHeight - box.height) * fy,
++        restWidth,
++        restHeight,
++    );
++}
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index 514bf69..3f260e1 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -6,6 +6,7 @@
+  * denylist module. Nothing here is new machinery; it is the same three
+  * contracts, stated once, beside each other, with their readers.
+  */
++export { restingAnchor, type RestingAnchor } from "./anchor";
+ export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
+ export { useExitPress } from "./exit-press";
+ export {
+diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
+index 11547e8..3931eb7 100644
+--- a/src/components/dock/styles/controls/triggers.css
++++ b/src/components/dock/styles/controls/triggers.css
+@@ -84,16 +84,16 @@
+         }
+     }
+ 
+-    /* The iOS press darken-plus-shrink (see the icon-button). */
++    /* The iOS press darken-plus-shrink (see the icon-button). The list, menu or popover
++       that opens on the press is placed against the trigger at rest, not the shrunken box
++       (`restingAnchor`, _shared/overlay/anchor.ts), so it holds still through the press. */
+     .dock-trigger:active:not([aria-disabled="true"]) {
+         background: var(--dock-control-press-bg);
+         scale: var(--scale-press-dock);
+     }
+ 
+     /* Under reduced motion a press darkens the trigger and does not shrink it, as
+-       `.tap-squish` does. There the scale would land at once, and the list, menu or
+-       popover that opens on the press would be placed against the pressed box and then
+-       move to the trigger at rest when the press lets go. */
++       `.tap-squish` does: there the scale would land at once. */
+     @media (prefers-reduced-motion: reduce) {
+         .dock-trigger:active:not([aria-disabled="true"]) {
+             scale: 1;
+diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
+index e715db1..8f241f6 100644
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -7,6 +7,7 @@ import type {
+ import {
+     outsideAttrs,
+     overlayContentAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+@@ -48,6 +49,10 @@ const forwardedAttrs = computed(() => {
+ const family = useMenuFamily();
+ const ContentComp = family.parts.Content;
+ const PortalComp = family.parts.Portal;
++/* The root overhead publishes `open` and `modal`; the family reads its own reka root
++   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
++   leaves the page's keyboard live and keeps its accelerators. */
++const menuRoot = family.injectRoot();
+ const placementProps = computed(() =>
+     family.trigger === "context"
+         ? {
+@@ -62,12 +67,10 @@ const placementProps = computed(() =>
+               alignOffset: props.alignOffset,
+               avoidCollisions: true,
+               collisionPadding: 16,
++              // Against the trigger at rest, so a press does not move the menu.
++              reference: restingAnchor(menuRoot?.triggerElement?.value),
+           },
+ );
+-/* The root overhead publishes `open` and `modal`; the family reads its own reka root
+-   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
+-   leaves the page's keyboard live and keeps its accelerators. */
+-const menuRoot = family.injectRoot();
+ useModalShortcutBarrier(
+     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
+ );
+diff --git a/src/components/menu/context.ts b/src/components/menu/context.ts
+index bcb3afe..6bc7a83 100644
+--- a/src/components/menu/context.ts
++++ b/src/components/menu/context.ts
+@@ -28,10 +28,12 @@ export type MenuPart =
+     | "SubContent"
+     | "ItemIndicator";
+ 
+-/** The live root state a part needs: open, modal, and the root's own close channel. */
++/** The live root state a part needs: open, modal, the root's own close channel, and the
++ *  trigger a dropdown places against (a context menu has none). */
+ export interface MenuRootState {
+     readonly open: Readonly<Ref<boolean>>;
+     readonly modal: Readonly<Ref<boolean>>;
++    readonly triggerElement?: Readonly<Ref<HTMLElement | undefined>>;
+     onOpenChange: (open: boolean) => void;
+ }
+ 
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index ce5fe62..06fb2a0 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -12,6 +12,7 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+ import {
+     outsideAttrs,
+     overlayContentAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+@@ -93,7 +94,7 @@ const placementProps = computed(() => ({
+     sideOffset: props.sideOffset,
+     align: props.align,
+     alignOffset: props.alignOffset,
+-    reference: props.reference ?? ownTrigger.value,
++    reference: props.reference ?? restingAnchor(ownTrigger.value),
+     avoidCollisions: true,
+     collisionPadding: 16,
+ }));
+@@ -180,7 +181,8 @@ const leave = useLeaveFinished({
+    anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
+    a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
+    its content never positioned. The popover's root knows its trigger, so the content
+-   reads it from there, unless a `PopoverAnchor` or a `reference` names another. */
++   reads it from there, at rest (`restingAnchor`: a press does not move it), unless a
++   `PopoverAnchor` or a `reference` names another. */
+ const ownTrigger = computed<Element | undefined>(() => {
+     if (props.reference) return undefined;
+     if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 817c445..a929282 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -27,6 +27,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
+ import { cn } from "../_shared/class-names";
+ import {
+     outsideAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useExitPress,
+     useLeaveFinished,
+@@ -100,6 +101,8 @@ const rootAttrs = computed(() => ({
+               align: props.align,
+               alignOffset: props.alignOffset,
+               avoidCollisions: true,
++              // Against the trigger at rest, so a press does not move the list.
++              reference: restingAnchor(selectRoot?.triggerElement.value),
+           }),
+ }));
+ /* The stamp comes from the ONE module now, not from a hand-copied attribute
+diff --git a/tests/components/custom/overlay/restingAnchor.test.ts b/tests/components/custom/overlay/restingAnchor.test.ts
+new file mode 100644
+index 0000000..c846733
+--- /dev/null
++++ b/tests/components/custom/overlay/restingAnchor.test.ts
+@@ -0,0 +1,50 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import { restingAnchor } from "@glass/components/_shared/overlay";
++
++/* A dock trigger shrinks to 0.96 about its centre on a press. The overlay it opens is
++   placed against the box the trigger rests in, so the overlay holds still through the
++   press. */
++describe("restingAnchor", () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    const trigger = (scale: string, origin = "50px 22px") => {
++        const el = document.createElement("button");
++        const painted = scale === "none" ? new DOMRect(100, 50, 100, 44) : new DOMRect(102, 50.88, 96, 42.24);
++        vi.spyOn(el, "getBoundingClientRect").mockReturnValue(painted);
++        const real = window.getComputedStyle;
++        vi.spyOn(window, "getComputedStyle").mockImplementation((node, pseudo) =>
++            node === el
++                ? ({ scale, transformOrigin: origin, width: "100px", height: "44px", boxSizing: "border-box" } as CSSStyleDeclaration)
++                : real(node, pseudo),
++        );
++        return el;
++    };
++
++    it("undoes the trigger's own press scale about its origin", () => {
++        const rest = restingAnchor(trigger("0.96"))!.getBoundingClientRect();
++        expect(rest.x).toBeCloseTo(100);
++        expect(rest.y).toBeCloseTo(50);
++        expect(rest.width).toBeCloseTo(100);
++        expect(rest.height).toBeCloseTo(44);
++    });
++
++    it("undoes it about an origin off the centre", () => {
++        // Scaled about the top-left corner, the painted box keeps that corner.
++        const el = trigger("0.96", "0px 0px");
++        vi.mocked(el.getBoundingClientRect).mockReturnValue(new DOMRect(100, 50, 96, 42.24));
++        const rest = restingAnchor(el)!.getBoundingClientRect();
++        expect(rest.x).toBeCloseTo(100);
++        expect(rest.y).toBeCloseTo(50);
++        expect(rest.width).toBeCloseTo(100);
++    });
++
++    it("reads a trigger with no scale as it paints, and gives one anchor per trigger", () => {
++        const el = trigger("none");
++        const anchor = restingAnchor(el)!;
++        expect(anchor.getBoundingClientRect()).toEqual(new DOMRect(100, 50, 100, 44));
++        expect(anchor.contextElement).toBe(el);
++        expect(restingAnchor(el)).toBe(anchor);
++        expect(restingAnchor(null)).toBeUndefined();
++    });
++});

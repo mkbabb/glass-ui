@@ -1,0 +1,103 @@
+148-thumb-first-frame.1112.patch
+148-thumb-first-frame.1120.patch
+149-touch-intent.1112.patch
+149-touch-intent.1120.patch
+150-held-fill-shape.1112-over-ports.patch
+150-held-fill-shape.1112.patch
+150-held-fill-shape.1120.patch
+152-cross-axis-floor-and-chip.1112-over-ports.patch
+152-cross-axis-floor-and-chip.1112.patch
+152-cross-axis-floor-and-chip.1120.patch
+219-no-carriers-disabled-press.1112.patch
+219-no-carriers-disabled-press.1120.patch
+M-15-touch-target.1120.patch
+== 1120-over-ports: on ceef97d, ports: 44-select-chevron-own-trigger 45-select-coarse-floor.over-rc3 47-indicator-layout-pixels 48-disclosure-armed 51-dock-cap-scroll-timeline 52a-no-overshoot-past-panel 52b-selected-chip-fill-and-rim 53-static-dock-hairline 54-pager-never-run-destination 60-dock-compact-slop 61-aurora-fallback-ellipse 62-paper-grid-knob 64a-dock-holds-under-resting-pointer 146-range-end-and-command-field-rings.over-M-12
+  149-touch-intent.1120: applies
+  152-cross-axis-floor-and-chip.1120: applies
+  148-thumb-first-frame.1120: applies
+  150-held-fill-shape.1120: applies
+  219-no-carriers-disabled-press.1120: applies
+  M-15-touch-target.1120: applies
+== 1120-bare: on ceef97d, ports: none
+  149-touch-intent.1120: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:157
+      error: src/components/slider/Slider.vue: patch does not apply
+  152-cross-axis-floor-and-chip.1120: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:562
+      error: src/components/slider/Slider.vue: patch does not apply
+      error: patch failed: src/styles/glass/glass-chip.css:24
+      error: src/styles/glass/glass-chip.css: patch does not apply
+  148-thumb-first-frame.1120: applies
+  150-held-fill-shape.1120: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:341
+      error: src/components/slider/styles.css: patch does not apply
+      error: tests/styles/no-overshoot-past-panel.test.ts: does not exist in index
+  219-no-carriers-disabled-press.1120: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:282
+      error: src/components/slider/Slider.vue: patch does not apply
+      error: patch failed: src/components/slider/styles.css:340
+      error: src/components/slider/styles.css: patch does not apply
+  M-15-touch-target.1120: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:118
+      error: src/components/slider/styles.css: patch does not apply
+      error: patch failed: tests/components/a11y/coarse-target.test.ts:90
+      error: tests/components/a11y/coarse-target.test.ts: patch does not apply
+== 1120-alone-over-ports: each alone on 9bcc4e5
+  149-touch-intent.1120: applies alone
+  152-cross-axis-floor-and-chip.1120: applies alone
+  148-thumb-first-frame.1120: applies alone
+  150-held-fill-shape.1120: needs an earlier row or a ports row
+  219-no-carriers-disabled-press.1120: needs an earlier row or a ports row
+  M-15-touch-target.1120: needs an earlier row or a ports row
+== 1112-bare: on 07e9585, ports: none
+  149-touch-intent.1112: applies
+  152-cross-axis-floor-and-chip.1112: applies
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112: applies
+  219-no-carriers-disabled-press.1112: applies
+== 1112-over-ports: on 07e9585, ports: 44-select-chevron-own-trigger 45-select-command-coarse-floor 47-indicator-layout-pixels 48-disclosure-armed 51-dock-cap-scroll-timeline 52a-no-overshoot-past-panel 53-static-dock-hairline 54-pager-never-run-destination 60-dock-compact-slop 61-aurora-fallback-ellipse 62-paper-grid-knob 64a-dock-holds-under-resting-pointer
+  149-touch-intent.1112: applies
+  152-cross-axis-floor-and-chip.1112: DOES NOT APPLY
+      error: patch failed: src/styles/glass/glass-chip.css:24
+      error: src/styles/glass/glass-chip.css: patch does not apply
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:331
+      error: src/components/slider/styles.css: patch does not apply
+  219-no-carriers-disabled-press.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:324
+      error: src/components/slider/styles.css: patch does not apply
+== 1112-over-ports, with the over-ports cuts of 152 and 150
+  149-touch-intent.1112: applies
+  152-cross-axis-floor-and-chip.1112-over-ports: applies
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112-over-ports: applies
+  219-no-carriers-disabled-press.1112: applies
+  the result is the tree the over-ports units ran on (cure12p)
+== 1112-over-ports-and-146: on 07e9585, ports: 44-select-chevron-own-trigger 45-select-command-coarse-floor 47-indicator-layout-pixels 48-disclosure-armed 51-dock-cap-scroll-timeline 52a-no-overshoot-past-panel 53-static-dock-hairline 54-pager-never-run-destination 60-dock-compact-slop 61-aurora-fallback-ellipse 62-paper-grid-knob 64a-dock-holds-under-resting-pointer 146-range-end-and-command-field-rings
+  149-touch-intent.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:157
+      error: src/components/slider/Slider.vue: patch does not apply
+  152-cross-axis-floor-and-chip.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:518
+      error: src/components/slider/Slider.vue: patch does not apply
+      error: patch failed: src/styles/glass/glass-chip.css:24
+      error: src/styles/glass/glass-chip.css: patch does not apply
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:331
+      error: src/components/slider/styles.css: patch does not apply
+  219-no-carriers-disabled-press.1112: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:282
+      error: src/components/slider/Slider.vue: patch does not apply
+      error: patch failed: src/components/slider/styles.css:324
+      error: src/components/slider/styles.css: patch does not apply
+== 1112-alone: each alone on 07e9585
+  149-touch-intent.1112: applies alone
+  152-cross-axis-floor-and-chip.1112: applies alone
+  148-thumb-first-frame.1112: applies alone
+  150-held-fill-shape.1112: applies alone
+  219-no-carriers-disabled-press.1112: needs an earlier row or a ports row
+== 11.2.0 (ports' order as it stands, then this lane's six): DIFFERS from cure
+== 11.1.2 bare (this lane's five): the patches in order give the read tree (bare12)
+   The difference is ports' 52b as revised at 08:21 (toggle-group/styles.css, control-surfaces.css, defined.css, ToggleGroup.test.ts), after the read tree took its 52b. No file of this lane's is in it.

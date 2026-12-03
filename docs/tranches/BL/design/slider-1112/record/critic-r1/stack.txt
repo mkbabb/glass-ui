@@ -1,0 +1,49 @@
+== 11.2.0: slider then phone-register, sheet-rows (on cure)
+  ok   cure.patch
+  FAIL cure.patch: error: patch failed: src/components/sheet/detents/use.ts:76 error: src/components/sheet/detents/use.ts: patch does not apply 
+== 11.2.0: phone-register, sheet-rows, then the slider six (on portsL)
+  ok   cure.patch
+  ok   cure.patch
+  FAIL 149-touch-intent.1120.patch: error: patch failed: src/components/sheet/detents/use.ts:80 error: src/components/sheet/detents/use.ts: patch does not apply 
+  ok   152-cross-axis-floor-and-chip.1120.patch
+  ok   148-thumb-first-frame.1120.patch
+  ok   150-held-fill-shape.1120.patch
+  FAIL 219-no-carriers-disabled-press.1120.patch: error: patch failed: src/components/slider/Slider.vue:282 error: src/components/slider/Slider.vue: patch does not apply 
+  ok   M-15-touch-target.1120.patch
+== 11.2.0 without 11.1.4's leave: the slider six over ports (on ports)
+  FAIL 149-touch-intent.1120.patch: error: patch failed: src/components/sheet/detents/use.ts:80 error: src/components/sheet/detents/use.ts: patch does not apply 
+  ok   152-cross-axis-floor-and-chip.1120.patch
+  ok   148-thumb-first-frame.1120.patch
+  ok   150-held-fill-shape.1120.patch
+  FAIL 219-no-carriers-disabled-press.1120.patch: error: patch failed: src/components/slider/Slider.vue:282 error: src/components/slider/Slider.vue: patch does not apply 
+  ok   M-15-touch-target.1120.patch
+== 11.2.0 with leave, no ports: the slider six (on leave)
+  FAIL 149-touch-intent.1120.patch: error: patch failed: src/components/slider/Slider.vue:157 error: src/components/slider/Slider.vue: patch does not apply 
+  FAIL 152-cross-axis-floor-and-chip.1120.patch: error: patch failed: src/components/slider/Slider.vue:562 error: src/components/slider/Slider.vue: patch does not apply error: patch failed: src/styles/glass/glass-chip.css:24 
+  ok   148-thumb-first-frame.1120.patch
+  FAIL 150-held-fill-shape.1120.patch: error: patch failed: src/components/slider/styles.css:341 error: src/components/slider/styles.css: patch does not apply error: tests/styles/no-overshoot-past-panel.test.ts: does not exist in index 
+  FAIL 219-no-carriers-disabled-press.1120.patch: error: patch failed: src/components/slider/Slider.vue:282 error: src/components/slider/Slider.vue: patch does not apply error: patch failed: src/components/slider/styles.css:340 
+  FAIL M-15-touch-target.1120.patch: error: patch failed: src/components/slider/styles.css:118 error: src/components/slider/styles.css: patch does not apply error: patch failed: tests/components/a11y/coarse-target.test.ts:90 
+== 11.2.0 bare rc.3: 148 alone (on base)
+  ok   148-thumb-first-frame.1120.patch
+== 11.1.2: dock-rail/dock-hover over the slider five (on cure)
+  FAIL cure.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply error: patch failed: src/components/select/SelectContent.vue:100 
+dock-rail: 
+dock-hover: 
+phone-register: 
+sheet-rows: 
+== sheet-rows cure.patch over the slider six, -3:
+Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'tests/setup.ts' cleanly.
+== the 149 hunk in use.ts, line view of the conflict region on sheet-rows' side:
+115:/** Controls own their gestures; a drag never starts on one. A slider is a control
+116- *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+117- *  the pointer on them), so a press anywhere on it belongs to the slider: without these
+118- *  the sheet took pointer capture from it and a handle could not be dragged. An option
+119- *  is picked by its click, and capture retargets the pointerup and the click to the
+== 149 with -3 over phone-register and sheet-rows:
+Applied patch to 'src/components/slider/Slider.vue' cleanly.
+Applied patch to 'src/components/slider/styles.css' cleanly.
+Falling back to direct application...

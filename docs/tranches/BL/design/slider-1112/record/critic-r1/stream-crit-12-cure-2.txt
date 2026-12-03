@@ -1,0 +1,39 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit-12
+
+ ❯ tests/components/slider.stream.test.ts (6 tests | 1 failed) 66ms
+     × delivers the pending value before valueCommit, and release last 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.stream.test.ts > Slider drag stream > delivers the pending value before valueCommit, and release last
+AssertionError: expected undefined to deeply equal [ [ [ 70 ] ] ]
+
+- Expected:
+[
+  [
+    [
+      70,
+    ],
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ tests/components/slider.stream.test.ts:72:44
+     70|         expect(wrapper.emitted("valueCommit")).toEqual([[[70]]]);
+     71|         expect(wrapper.emitted("grab")).toHaveLength(1);
+     72|         expect(wrapper.emitted("release")).toEqual([[[70]]]);
+       |                                            ^
+     73|         expect(frames).toHaveLength(0);
+     74|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:58:14
+   Duration  923ms (transform 375ms, setup 57ms, import 580ms, tests 66ms, environment 114ms)
+

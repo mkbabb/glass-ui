@@ -1,0 +1,37 @@
+== base: d515ec44b (base d515ec44b); release/11.2.0 now at d515ec44b
+ok    cure.patch (ae79b66d2487)
+ok    g-hf-scroll-2.patch (02b23ef8db6e)
+ok    g-hover-1-g-hf-map-1.patch (fb4b83d3ffa8)
+ok    g-hs-2.patch (3d887dea2571)
+== the three rows together equal cure.patch's tree, and round 4's committed tree
+rows e35189a1b01e6763f277e8eaad9f6a5745747140 cure e35189a1b01e6763f277e8eaad9f6a5745747140 r4 e35189a1b01e6763f277e8eaad9f6a5745747140 same
+== stacked with repin-leave's landing form, the leave fix as it landed, and the slide's styles hunks
+ok    repin-leave/landing.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then repin-leave/landing.patch
+ok    repin-leave/landing.patch then rows/g-hf-scroll-2.patch
+ok    repin-leave/landing.patch then rows/g-hover-1-g-hf-map-1.patch
+ok    repin-leave/landing.patch then rows/g-hs-2.patch
+ok    .idx-eVtv/leave-c55b2add5.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then .idx-eVtv/leave-c55b2add5.patch
+ok    .idx-eVtv/leave-c55b2add5.patch then rows/g-hf-scroll-2.patch
+ok    .idx-eVtv/leave-c55b2add5.patch then rows/g-hover-1-g-hf-map-1.patch
+ok    .idx-eVtv/leave-c55b2add5.patch then rows/g-hs-2.patch
+ok    slide.patch styles hunks then cure.patch
+ok    cure.patch then slide.patch styles hunks
+== on dock-hover's merge of 11.1.4 into release/11.2.0 (tree 953beac7)
+ok    cure.patch on 953beac7
+ok    g-hf-scroll-2.patch on 953beac7
+ok    g-hover-1-g-hf-map-1.patch on 953beac7
+ok    g-hs-2.patch on 953beac7
+    Checking patch src/components/sheet/styles.css...
+    Hunk #1 succeeded at 89 (offset 8 lines).
+    Hunk #2 succeeded at 312 (offset 8 lines).
+    Hunk #3 succeeded at 323 (offset 8 lines).
+    Hunk #4 succeeded at 400 (offset 8 lines).
+    Hunk #5 succeeded at 725 (offset 13 lines).
+    Checking patch tests/components/sheet/sheet-close-rung.test.ts...
+== hunks in src/components/sheet/styles.css
+phone-register/cure.patch: -81,7 -302,7 -312,12 -389,6 -619,7 
+round3/g-hs-2.patch: -81,7 -302,7 -312,12 -389,6 -619,7 
+repin-leave/landing.patch: -73,6 -422,6 
+.idx-eVtv/leave-c55b2add5.patch: -73,6 -422,6 

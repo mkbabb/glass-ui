@@ -1,5 +1,5 @@
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 379819d..377d0e9 100644
+index 379819d..97ca327 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
 @@ -81,7 +81,9 @@
@@ -42,7 +42,7 @@ index 379819d..377d0e9 100644
          z-index: 2;
      }
  
-@@ -389,6 +392,91 @@
+@@ -389,6 +392,96 @@
          }
      }
  
@@ -54,24 +54,26 @@ index 379819d..377d0e9 100644
 +     * leaves the grid for the plate's top padding, the region starts at the content's top
 +     * where the ✕ does, and the header reserves the ✕'s gutter as a sheet with no grip
 +     * does. A title that leads the header sits centred on the ✕'s 44px row. The header
-+     * drags as the grip does, so the two are one drag surface from the edge down, and a
-+     * control in the header lies outside the handle and keeps its press.
++     * drags as the grip does, so the two are one drag surface from the edge down.
 +     *
-+     * Only for the header the region pins, its first child, and only while it shows. A
-+     * header inside a block of the site's own scrolls with that block, and the block's rows
-+     * would pass under the ✕, so that sheet keeps the grip's row, as a sheet with no header
-+     * does. A selector cannot see whether a box renders, so "shows" is read from the markup:
-+     * not `sr-only`, not `[hidden]`, and not an inline `display: none` (`v-show`). A header
-+     * a site hides with a class of its own still takes the row.
++     * Only for the header the region pins, its first child, only while it shows, and only
++     * while the region does not scroll. A header inside a block of the site's own scrolls
++     * with that block, and a header in a region that scrolls (`scroll`) scrolls with the
++     * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
++     * row, as a sheet with no header does. A selector cannot see whether a box renders, so
++     * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
++     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
++     * hides with a class of its own still takes the row.
 +     *
 +     * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
 +     * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
 +     * row, which is the ✕'s row here. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
 +            > [data-slot="sheet-content-region"]
 +                > [data-slot="dialog-header"]:first-child:not(
 +                        .sr-only,
++                        .hidden,
 +                        [hidden],
 +                        [style*="display: none"]
 +                    )
@@ -81,10 +83,11 @@ index 379819d..377d0e9 100644
 +    }
 +
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
 +            > [data-slot="sheet-content-region"]
 +                > [data-slot="dialog-header"]:first-child:not(
 +                        .sr-only,
++                        .hidden,
 +                        [hidden],
 +                        [style*="display: none"]
 +                    )
@@ -100,10 +103,11 @@ index 379819d..377d0e9 100644
 +
 +    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
 +            > [data-slot="sheet-content-region"]
 +                > [data-slot="dialog-header"]:first-child:not(
 +                        .sr-only,
++                        .hidden,
 +                        [hidden],
 +                        [style*="display: none"]
 +                    )
@@ -116,10 +120,11 @@ index 379819d..377d0e9 100644
 +
 +    /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
 +            > [data-slot="sheet-content-region"]
 +                > [data-slot="dialog-header"]:first-child:not(
 +                        .sr-only,
++                        .hidden,
 +                        [hidden],
 +                        [style*="display: none"]
 +                    )
@@ -134,7 +139,7 @@ index 379819d..377d0e9 100644
      /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
       *
       * One fixed 34px backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
-@@ -619,7 +707,8 @@
+@@ -619,7 +712,8 @@
          --_sheet-floor: calc(
              /* the plate: its own padding, and the one inner edge it draws */ 2 *
                  var(--space-family) + var(--sheet-seam-width) +

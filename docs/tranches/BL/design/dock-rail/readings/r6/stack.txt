@@ -1,0 +1,38 @@
+base: 7886e03 8c2edbd54 feat(slider): a two-value range rings its focused , docs/ left
+89d20ea86351162f  design/dock-frames/cure-11.1.2.patch
+b4e78f6fbdeaba77  design/dock-frames/cure-release-11.1.2.patch
+cb71ba28bf3cfe6f  design/repin-leave/cure.patch
+4e1fb13f2041653a  design/repin-leave/landing.patch
+6bc97806d45bd2e8  audit/phone-scroll/cure.patch
+15da229802d153b4  audit/phone-scroll/landing-1112.patch
+ae79b66d2487f891  design/phone-register/cure.patch
+5d5173cf511cd2b6  design/dock-hover/press-idle.patch
+eaccfb283794c68e  design/dock-rail/cure.patch
+0b05682d96c8929b  design/dock-rail/rows/GM-5.patch
+5a13215a3f24453b  design/dock-rail/rows/GM-12.patch
+dae84744542e49c5  design/dock-rail/rows/GM-4b.patch
+08ac83a66dd64315  design/dock-rail/rows/GM-8.patch
+== in the release? (reverse-applies)
+  design/dock-frames/cure-11.1.2.patch: neither way
+  design/dock-frames/cure-release-11.1.2.patch: neither way
+  audit/phone-scroll/landing-1112.patch: neither way
+  design/repin-leave/landing.patch: in it
+  design/repin-leave/cure.patch: neither way
+  audit/phone-scroll/cure.patch: neither way
+  design/phone-register/cure.patch: not in it (applies forward)
+  design/dock-hover/press-idle.patch: neither way
+== each of mine alone, then over and under each other lane's patch that applies forward
+  cure.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-5.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-12.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-4b.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-8.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+== one order: the release, then each other lane's patch that applies forward, then the four rows in turn
+  all apply
+== the four rows in turn give cure.patch's tree
+  rows: d5e934eb06a65b063aeac4fda074be0ad7801cb0; cure.patch: d5e934eb06a65b063aeac4fda074be0ad7801cb0

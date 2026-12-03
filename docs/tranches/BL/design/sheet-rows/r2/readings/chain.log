@@ -1,0 +1,56 @@
+12:27:29 start build
+12:36:07 end build: exit 0
+12:36:07 start c-film
+12:40:05 end c-film: exit 0
+12:40:05 start rl-build
+12:46:28 end rl-build: exit 0
+12:46:28 start webkit
+12:47:09 end webkit: exit 143
+12:47:09 start c-head
+12:47:12 stopped wk (guard pid 48786) while it waited for the WebKit lock, before it ran anything, so the Chromium steps run first; the WebKit block runs after the chain
+12:49:52 end c-head: exit 0
+12:49:52 start c-gate-t1-base
+12:52:04 end c-gate-t1-base: exit 0
+12:52:04 start c-gate-t1-cure2
+12:54:11 end c-gate-t1-cure2: exit 1
+12:54:11 start c-gate-t2-base
+12:56:07 end c-gate-t2-base: exit 0
+12:56:07 start c-gate-t2-cure2
+12:58:13 end c-gate-t2-cure2: exit 1
+12:58:13 start c-gate-t3-base
+13:00:12 end c-gate-t3-base: exit 0
+13:00:12 start c-gate-t3-cure2
+13:00:41 stopped chain2 (it was waiting for chain.sh to end, nothing run): the Chromium gate's rise cell is read first on round 1's cure and cure2 in turns (r2/diag.sh)
+13:02:49 end c-gate-t3-cure2: exit 1
+13:02:49 start c-rl-base
+13:11:29 end c-rl-base: exit 0
+13:11:29 start c-rl-cure2
+13:17:10 end c-rl-cure2: exit 0
+13:17:10 chain done
+13:17:12 start diag-d1-cure
+13:19:10 end diag-d1-cure: exit 1
+13:19:10 start diag-d1-cure2
+13:21:07 end diag-d1-cure2: exit 1
+13:21:07 start diag-d2-cure
+13:26:38 end diag-d2-cure: exit 1
+13:26:38 start diag-d2-cure2
+13:28:35 end diag-d2-cure2: exit 1
+13:28:35 start diag-d1-base
+13:31:50 end diag-d1-base: exit 0
+13:31:50 chain3 done
+13:33:53 start unit-cure3
+13:34:18 end unit-cure3: exit 0
+13:34:18 start build-cure3
+13:39:24 end build-cure3: exit 0
+13:39:24 start c-tap
+13:45:06 end c-tap: exit 0
+13:45:06 start diag-d1-cure3
+13:49:38 end diag-d1-cure3: exit 1
+13:49:38 start diag-d2-cure3
+13:52:07 end diag-d2-cure3: exit 1
+13:52:07 chain4 done
+13:54:43 start build4
+13:58:23 end build4: exit 0
+13:58:23 start c-film4
+14:00:57 end c-film4: exit 0
+14:00:57 start c-tap4

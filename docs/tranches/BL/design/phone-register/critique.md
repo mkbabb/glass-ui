@@ -783,3 +783,62 @@ no internal ids, and the patches' added lines carry none.
   `trees/critic3-dist` (6.4 MB, the page builds) are removed. Their two `node_modules` links went
   first, and all five removals are logged in `DELETED.tsv`.
 - The page, scripts and readings are in `critic3/`.
+
+## Round 4 (2026-12-03, independent critic: the sheet-rows lane's round 1 critic)
+
+Model: claude-opus-5-5 (Opus). Round 4 was cut by the sheet-rows lane's build seat, which built its
+own rows over this lane's `cure.patch` as it stands. I read it as part of that lane's round 1
+(`../sheet-rows/critique.md`).
+
+**Verdict: holds after fixes, none blocking.** S1 to S3 are cured as round 3 asked; one line of
+the atlas letter lost its paragraph break.
+
+### How it was read
+
+- `cure.patch` (sha256 `ae79b66d2487…5cdf`) against `cure-round3.patch`, line by line: the four
+  rules gain `:not([data-scroll])` on the sheet and `.hidden` in the header's `:not()` list, the
+  rule's comment says both, and "a control in the header lies outside the handle and keeps its
+  press" is gone. Nothing else moves.
+- The patch applied to my archive of `release/11.2.0` at `d515ec44b` over repin-leave's
+  `landing.patch`; the sheet-rows patches stack on it in either order, and it applies on
+  `953beac7` with the stylesheet's hunks 8 and 13 lines on.
+- My sheet-rows page (`../sheet-rows/critic1/`), built over this patch, has a detented bottom
+  sheet whose `DialogHeader` is the region's first child, so its head shares the ✕'s row. At 320
+  and 390, in Chromium 149 and WebKit 26.5, light and dark: the ✕ closed the sheet, a drag from the
+  grip and from the title moved it from 0.6 to 0.9, and each press landed on the element aimed at.
+- The build seat's round 4 readings (`../sheet-rows/readings/pr4-*.json`, `pr4-moved.txt`): 45
+  cells a tree in each engine, the ten that moved from round 3 equal to the base, none in error.
+  I did not run the `twhidden`, `scrollvis` and `scroll` cells myself.
+- atlas's drawer spec at `ed1c6ea`: lines 419, 508, 519, 520, 524 and 531 are the checks the
+  letter names.
+
+### Should fix
+
+**S1. SITES, atlas: one paragraph run into a bullet.** The bullet for "the chrome above the body"
+(520) runs on into "I read the phone sheet only. On the side sheet glass's header rules are the
+same either way, … please look at it after the move." That is its own paragraph. Round 3's note
+read the side sheet after the lift (the head at 21, its gutter 52 px, the title within 0.6 px of
+the ✕'s middle, the foot 21 px from the plate's end, the ✕ taking its press), so the request can
+become that reading.
+
+### What holds
+
+- **S1 (`scroll`).** `data-scroll` is written on the same element the four rules key on, so a
+  sheet whose region scrolls keeps the grip's row; no consumer's sheet has `scroll` with a leading
+  header (keyframes.js's controls sheet has no header; atlas's dictionary sheet no detents), and
+  atlas's one rule on the region (`FilterPanel.vue` 599) sets no overflow.
+- **S2 (`hidden`).** `.hidden` stands beside `.sr-only`, and the comment, SITES and the
+  changelog line now say "the `hidden` attribute" and "the class `hidden`". A responsive form
+  such as `max-sm:hidden` is a class of the site's own and still takes the row; the comment
+  covers it.
+- **S3.** The letter names the describe at 508 to 535 and its three checks with their readings
+  (53 against 24 at 519 and 524, a 4 px gap against 8 at 531, 66 against 100 at 520), which match
+  the spec's lines.
+- **The removed clause.** With the header a drag handle on the base, a control in it did not keep
+  its press under a mouse; the sheet-rows lane's G-HS-3 is what makes it true, and the comment no
+  longer claims it.
+
+### Not read
+
+- Firefox, the lock's and the type row's cells (round 3's bytes), the public surface spec.
+- The `twhidden`, `scrollvis` and `scroll` cells in my own run.

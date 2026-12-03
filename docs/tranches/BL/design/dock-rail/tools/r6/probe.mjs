@@ -1,0 +1,377 @@
+// probe.mjs <engine> <out.json> <cells> <trees>: the round-5 critic's probe, with round 6's
+// kfade cell (keyframes' shape, open then close, every faded part's painted strength). Each tree's page is
+// served from <tree>/slim-dist-r6 under http://<tree>.test/slim/. 1440 x 900 at scale 2.
+//   chev  reduced motion: a Select on the dock's trigger, in an unmarked and in a marked run,
+//         opened by a click and closed by Escape. Every frame: each chevron face's opacity. The
+//         computed transition on the faces; the largest one-frame share of the turn.
+//   rimx  motion allowed, 3000 px page, no wheel or touch:
+//         jj1   a jump 20 % to 50 %, then the next frame a write on to 65 % (jj2: two frames on);
+//         gap   the page writes +3 % a frame for 15 frames, skipping the 6th;
+//         half  the page writes +3 % every other frame, 15 writes (a 30 Hz writer);
+//         jump  one jump 20 % to 80 % (control).
+//         Every frame: the value given and the fraction the stroke draws.
+//   fold  reduced motion: fourier's dock shape (pdock, fold=1) opened, then a wheel notch that
+//         folds it. Every frame: its time, the trailing seat's opacity and box, and the copies.
+//   trig  motion allowed, light and dark: a Select and a DropdownMenu on the dock's trigger, a
+//         mouse press held 160 ms, then Escape. The list's largest move; the smallest scale.
+// One browser per run, a context per tree and cell; each page, context and the browser closed
+// in finally.
+import { createRequire } from "node:module";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { join, dirname, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const TREES = join(HERE, "../../trees");
+const [engine = "chromium", outPath, cellArg = "chev", treeArg = "cr4-base,cr4-cure"] = process.argv.slice(2);
+const cells = cellArg.split(",");
+const trees = treeArg.split(",");
+const req = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
+const pw = req("playwright");
+const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function route(ctx, tree) {
+    const dist = join(TREES, tree, "slim-dist-r6");
+    return ctx.route(`http://${tree}.test/**`, (rt) => {
+        let p = new URL(rt.request().url()).pathname.replace(/^\/slim\/?/, "");
+        if (!p || p.endsWith("/")) p += "index.html";
+        const f = join(dist, p);
+        if (!existsSync(f)) return rt.fulfill({ status: 404, body: "" });
+        return rt.fulfill({ status: 200, body: readFileSync(f), headers: { "content-type": TYPES[extname(f)] ?? "application/octet-stream" } });
+    });
+}
+
+const SAMPLER = `(src) => {
+    const read = Function('return (' + src + ')')();
+    const S = (window.__S = { rows: [], marks: [], on: true, t0: performance.now() });
+    S.mark = (n) => S.marks.push({ n, t: +(performance.now() - S.t0).toFixed(1) });
+    const tick = () => {
+        if (!S.on) return;
+        try { S.rows.push({ t: +(performance.now() - S.t0).toFixed(1), ...read() }); } catch (e) { S.rows.push({ t: +(performance.now() - S.t0).toFixed(1), err: String(e) }); }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}`;
+const sample = (page, src) => page.evaluate(([f, r]) => (0, eval)(f)(r), [SAMPLER, src]);
+const stop = (page) => page.evaluate(() => { window.__S.on = false; return { rows: window.__S.rows, marks: window.__S.marks }; });
+const mark = (page, n) => page.evaluate((x) => window.__S.mark(x), n);
+
+async function open(browser, tree, query, rm, scheme) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: rm, colorScheme: scheme ?? "light" });
+    await route(ctx, tree);
+    const page = await ctx.newPage();
+    await page.goto(`http://${tree}.test/slim/?${query}`);
+    await page.waitForFunction(() => window.__ready === true, null, { timeout: 20000 });
+    const err = await page.evaluate(() => window.__error ?? null);
+    if (err) throw new Error(err);
+    return { ctx, page };
+}
+
+// ── chev ───────────────────────────────────────────────────────────────────────────────
+async function chevCell(page, id) {
+    const sel = `[data-testid=${id}]`;
+    const tr = await page.evaluate((s) => {
+        const f = document.querySelector(`${s} [data-face="turned"]`);
+        const cs = getComputedStyle(f);
+        return { property: cs.transitionProperty, duration: cs.transitionDuration, rotate: getComputedStyle(f.closest("svg")).rotate };
+    }, sel);
+    await sample(page, `() => { const r = document.querySelector('${sel} [data-face="rest"]'); const u = document.querySelector('${sel} [data-face="turned"]'); return { rest: +getComputedStyle(r).opacity, turned: +getComputedStyle(u).opacity, rot: getComputedStyle(u.closest('svg')).rotate, open: !!document.querySelector('[role=listbox]') }; }`);
+    await sleep(150);
+    await mark(page, "open");
+    await page.click(sel);
+    await sleep(500);
+    await mark(page, "close");
+    await page.keyboard.press("Escape");
+    await sleep(500);
+    const { rows, marks } = await stop(page);
+    const phase = (from, to) => rows.filter((r) => r.t >= from && r.t < to);
+    const share = (rs) => {
+        let most = 0, frames = 0;
+        for (let i = 1; i < rs.length; i++) { const d = Math.abs(rs[i].turned - rs[i - 1].turned); if (d > 1e-3) frames++; most = Math.max(most, d); }
+        return { most: +most.toFixed(3), framesMoving: frames, end: rs.at(-1)?.turned };
+    };
+    const o = marks.find((m) => m.n === "open").t, c = marks.find((m) => m.n === "close").t;
+    return { transition: tr, open: share(phase(o - 30, c)), close: share(phase(c - 30, Infinity)), listOpened: rows.some((r) => r.open) };
+}
+
+// ── rimx ───────────────────────────────────────────────────────────────────────────────
+const RIM_READ = `() => {
+    const drawn = (el) => {
+        const cp = getComputedStyle(el).clipPath;
+        const m = /^inset\\((.*)\\)$/.exec(cp);
+        if (!m) return null;
+        let body = m[1];
+        const ri = body.indexOf(' round ');
+        if (ri >= 0) body = body.slice(0, ri);
+        const toks = []; let depth = 0, cur = '';
+        for (const ch of body) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ' ' && depth === 0) { if (cur) toks.push(cur); cur = ''; } else cur += ch; }
+        if (cur) toks.push(cur);
+        const right = toks.length === 1 ? toks[0] : toks[1];
+        const w = el.getBoundingClientRect().width;
+        const expr = right.replace(/calc\\(/g, '(').replace(/(-?[\\d.]+(?:e-?\\d+)?)%/g, '($1*' + w + '/100)').replace(/(-?[\\d.]+(?:e-?\\d+)?)px/g, '($1)');
+        return +(1 - Function('return ' + expr)() / w).toFixed(5);
+    };
+    const border = document.querySelector('[data-testid=rim-border]');
+    return { y: scrollY, given: +border.getAttribute('aria-valuenow'), stroke: drawn(border.querySelector('.scroll-progress-rim__stroke')) };
+}`;
+async function rimxCase(page, name) {
+    const M = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const at = (f) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.round(f * M));
+    await at(0.2);
+    await sleep(900);
+    await sample(page, RIM_READ);
+    await sleep(120);
+    await mark(page, "go");
+    const run = (src) => page.evaluate(([s, m]) => (0, eval)(s)(m), [src, M]);
+    if (name === "jj1") {
+        // The first write's scroll event comes in the next frame's update, before its rAF
+        // callbacks: a write from that rAF scrolls again in the frame after.
+        await run(`(M) => new Promise((done) => { window.scrollTo({ top: Math.round(0.5 * M), behavior: "instant" }); requestAnimationFrame(() => { window.scrollTo({ top: Math.round(0.65 * M), behavior: "instant" }); done(); }); })`);
+    } else if (name === "jj2") {
+        await run(`(M) => new Promise((done) => { window.scrollTo({ top: Math.round(0.5 * M), behavior: "instant" }); requestAnimationFrame(() => requestAnimationFrame(() => { window.scrollTo({ top: Math.round(0.65 * M), behavior: "instant" }); done(); })); })`);
+    } else if (name === "jump") {
+        await at(0.8);
+    } else if (name === "gap" || name === "half") {
+        await run(`(M) => new Promise((done) => { let n = 0, f = 0, y = 0.2 * M; const step = () => { f++; const write = ${name === "gap" ? "f !== 6" : "f % 2 === 1"}; if (write) { y += 0.03 * M; n++; window.scrollTo({ top: Math.round(y), behavior: "instant" }); } if (n < 15) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); })`);
+    }
+    await sleep(900);
+    return stop(page);
+}
+function rimxFigures(raw, name) {
+    const go = raw.marks.find((m) => m.n === "go").t;
+    const rows = raw.rows.filter((r) => r.stroke != null);
+    const before = rows.filter((r) => r.t < go).at(-1);
+    const after = rows.filter((r) => r.t >= go);
+    const series = [before, ...after];
+    const from = before.given, to = after.at(-1).given;
+    const change = Math.abs(to - from);
+    let most = 0, mostAt = 0, lastGivenChange = go, lastDrawnMove = go, behind = 0, behindAfterFirst = 0, firstChange = null;
+    for (let i = 1; i < series.length; i++) {
+        const d = Math.abs(series[i].stroke - series[i - 1].stroke);
+        if (d > most) { most = d; mostAt = series[i].t - go; }
+        if (Math.abs(series[i].given - series[i - 1].given) > 1e-6) { lastGivenChange = series[i].t; if (firstChange == null) firstChange = series[i].t; }
+        if (d > 5e-4) lastDrawnMove = series[i].t;
+    }
+    for (const r of after) {
+        if (r.t > lastGivenChange) break;
+        const b = Math.abs(r.given - r.stroke);
+        behind = Math.max(behind, b);
+        if (firstChange != null && r.t > firstChange + 1) behindAfterFirst = Math.max(behindAfterFirst, b);
+    }
+    return {
+        change: +(change * 100).toFixed(2),
+        largestFrameShare: +(most / change).toFixed(3),
+        largestFrameMove: +(most * 100).toFixed(2),
+        at: +mostAt.toFixed(1),
+        behind: +(behind * 100).toFixed(2),
+        behindAfterFirst: +(behindAfterFirst * 100).toFixed(2),
+        runsOn: +Math.max(0, lastDrawnMove - lastGivenChange).toFixed(1),
+        trace: series.filter((r) => r.t >= go - 20).slice(0, 40).map((r) => [+(r.t - go).toFixed(1), +r.given.toFixed(4), r.stroke]),
+    };
+}
+
+// ── fold ───────────────────────────────────────────────────────────────────────────────
+async function foldCell(page) {
+    if (process.env.BUSY === "1") {
+        // The round-5 critic's busy page: 1600 painted tiles behind the dock, 16 ms of script in
+        // every scroll event and 6 ms in every animation frame.
+        await page.evaluate(() => {
+            const wall = document.createElement("div");
+            wall.style.cssText = "position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:repeat(40,1fr);pointer-events:none";
+            for (let i = 0; i < 1600; i++) { const t = document.createElement("i"); t.style.cssText = `display:block;margin:2px;border-radius:6px;background:hsl(${(i * 37) % 360} 60% 70%);box-shadow:0 1px 3px #0003`; wall.appendChild(t); }
+            document.body.prepend(wall);
+            const burn = (ms) => { const e = performance.now() + ms; while (performance.now() < e); };
+            addEventListener("scroll", () => burn(16), { passive: true });
+            const spin = () => { burn(6); requestAnimationFrame(spin); };
+            requestAnimationFrame(spin);
+        });
+        await sleep(300);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.evaluate(() => window.__pd.expand());
+    await sleep(700);
+    await sample(page, `() => {
+        const root = document.querySelector('[data-testid=pd]');
+        const end = root.querySelector(':scope > .dock-controls > .dock-persistent-end:not([data-copy])');
+        const ghost = root.querySelector(':scope > .dock-controls > .dock-persistent-end[data-copy]');
+        const enter = [...root.querySelectorAll(':scope > .dock-plate[data-copy="glass"]')];
+        const r = end.getBoundingClientRect();
+        const op = (e) => (e ? +getComputedStyle(e).opacity : null);
+        const rim = root.querySelector(':scope > .scroll-progress-rim:not([data-copy])');
+        const rimGhost = root.querySelector(':scope > .scroll-progress-rim[data-copy]');
+        const leave = root.querySelectorAll(':scope > .dock-plate[data-copy="glass"]');
+        const hold = root.querySelector(':scope > .dock-plate[data-copy="hold"]');
+        const plate = root.querySelector(':scope > .dock-plate:not([data-copy])');
+        const layers = [...root.querySelectorAll(':scope > .dock-controls > .dock-layers > .dock-layer')];
+        const edges = [...root.querySelectorAll(':scope > .dock-plate[data-copy="edge"]')];
+        return { x: Math.round(r.x * 10) / 10, op: op(end), gop: op(ghost), glass: enter.map((e) => +getComputedStyle(e).opacity), edge: edges.map(op), hold: op(hold), plate: op(plate), rim: op(rim), rimg: op(rimGhost), faces: layers.map((e) => (getComputedStyle(e).visibility === 'hidden' ? 0 : op(e))), vis: layers.map((e) => getComputedStyle(e).visibility[0]), copies: root.querySelectorAll('[data-copy]').length, collapsed: root.classList.contains('collapsed') };
+    }`);
+    await sleep(200);
+    if (process.env.LONG) {
+        // One long frame: the first animation frame after the fold burns LONG ms of script.
+        await page.evaluate((ms) => {
+            const root = document.querySelector('[data-testid=pd]');
+            const mo = new MutationObserver(() => {
+                if (!root.classList.contains('collapsed')) return;
+                mo.disconnect();
+                requestAnimationFrame(() => requestAnimationFrame(() => { const e = performance.now() + ms; while (performance.now() < e); }));
+            });
+            mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+        }, Number(process.env.LONG));
+    }
+    await mark(page, "wheel");
+    await page.mouse.move(720, 600);
+    await page.mouse.wheel(0, 120);
+    await sleep(700);
+    const { rows, marks } = await stop(page);
+    const w = marks[0].t;
+    const ci = rows.findIndex((r) => r.collapsed);
+    if (ci < 0) return { error: "did not fold", frames: rows.length };
+    const win = rows.slice(Math.max(1, ci - 1), ci + 25);
+    const gaps = [];
+    for (let i = Math.max(1, ci - 3); i < Math.min(rows.length, ci + 12); i++) gaps.push(+(rows[i].t - rows[i - 1].t).toFixed(1));
+    let opMost = 0, opMostGap = 0, xMoveShown = 0;
+    for (let i = 1; i < win.length; i++) {
+        const d = Math.abs(win[i].op - win[i - 1].op);
+        if (d > opMost) { opMost = d; opMostGap = win[i].t - win[i - 1].t; }
+        if (win[i].op > 0.5 && win[i - 1].op > 0.5) xMoveShown = Math.max(xMoveShown, Math.abs(win[i].x - win[i - 1].x));
+    }
+    const xJump = Math.max(...win.slice(1).map((r, i) => Math.abs(r.x - win[i].x)));
+    // every faded part: the largest step between two frames where both read a value
+    const parts = {};
+    const put = (k, a, b, gap) => { if (a == null || b == null) return; const d = Math.abs(a - b); if (!parts[k] || d > parts[k][0]) parts[k] = [+d.toFixed(3), +gap.toFixed(1)]; };
+    for (let i = 1; i < win.length; i++) {
+        const a = win[i - 1], b = win[i], gap = b.t - a.t;
+        put("seat", a.op, b.op, gap); put("seatCopy", a.gop, b.gop, gap); put("rim", a.rim, b.rim, gap); put("rimCopy", a.rimg, b.rimg, gap); put("plate", a.plate, b.plate, gap); put("hold", a.hold, b.hold, gap);
+        (b.glass ?? []).forEach((v, j) => put("glass" + j, a.glass?.[j], v, gap));
+        (b.edge ?? []).forEach((v, j) => put("edge" + j, a.edge?.[j], v, gap));
+        (b.faces ?? []).forEach((v, j) => put("face" + j, a.faces?.[j], v, gap));
+    }
+    const first = rows[ci];
+    return { foldFrameAfterWheel: +(rows[ci].t - w).toFixed(1), frameGapsAroundFold: gaps, seatOpacityLargestFrameShare: +opMost.toFixed(3), inFrameOf: +opMostGap.toFixed(1), seatLargestOneFrameMove: +xJump.toFixed(1), seatMoveWhileShown: +xMoveShown.toFixed(1), copiesMost: Math.max(...rows.map((r) => r.copies)), parts, firstFrame: { seat: first.op, seatCopy: first.gop, glass: first.glass, edge: first.edge, hold: first.hold, plate: first.plate, rim: first.rim, rimCopy: first.rimg, faces: first.faces }, trace: win.slice(0, 16).map((r) => [+(r.t - w).toFixed(1), r.x, r.op, r.gop, r.glass, r.rim, r.rimg, r.faces, r.vis, r.hold]) };
+}
+
+// ── kfade (round 6) ────────────────────────────────────────────────────────────────────
+// keyframes' shape (kdock), Reduce Motion: open, then close. Every frame each face's painted
+// strength (0 when hidden, else its opacity), each persistent seat and its copy, each plate copy
+// and the plate. Per change: the largest one-frame step of each part, the first frame.
+const KREAD = `() => {
+    const root = document.querySelector('[data-testid=kd]');
+    const op = (e) => (e ? +getComputedStyle(e).opacity : null);
+    const painted = (e) => (getComputedStyle(e).visibility === 'hidden' ? 0 : +getComputedStyle(e).opacity);
+    const q = (s) => [...root.querySelectorAll(s)];
+    return {
+        faces: q(':scope > .dock-controls > .dock-layers > .dock-layer').map(painted),
+        seat: q(':scope > .dock-controls > :is(.dock-persistent-start, .dock-persistent-end):not([data-copy])').map(op),
+        seatCopy: q(':scope > .dock-controls > [data-copy]').map(op),
+        glass: q(':scope > .dock-plate[data-copy=glass]').map(op),
+        edge: q(':scope > .dock-plate[data-copy=edge]').map(op),
+        hold: op(root.querySelector(':scope > .dock-plate[data-copy=hold]')),
+        plate: op(root.querySelector(':scope > .dock-plate:not([data-copy])')),
+        w: Math.round(root.getBoundingClientRect().width * 10) / 10,
+        copies: root.querySelectorAll('[data-copy]').length,
+    };
+}`;
+function kfigures({ rows, marks }) {
+    const t = marks[0].t;
+    let i0 = rows.findIndex((r) => r.t >= t);
+    if (i0 < 0) return { error: "no frame after the change" };
+    const win = rows.slice(Math.max(0, i0 - 1), i0 + 30);
+    const parts = {};
+    const put = (k, a, b, gap) => { if (a == null || b == null) return; const d = Math.abs(a - b); if (!parts[k] || d > parts[k][0]) parts[k] = [+d.toFixed(3), +gap.toFixed(1)]; };
+    for (let i = 1; i < win.length; i++) {
+        const a = win[i - 1], b = win[i], gap = b.t - a.t;
+        put("hold", a.hold, b.hold, gap); put("plate", a.plate, b.plate, gap);
+        for (const k of ["faces", "seat", "seatCopy", "glass", "edge"]) (b[k] ?? []).forEach((v, j) => put(k + j, a[k]?.[j], v, gap));
+    }
+    const first = win[1] ?? {};
+    // the plate stands down while its copies carry it, and a real seat is 0 at its new place from
+    // the first frame while its copy is 1 at the old, so those two are not counted in `worst`
+    const worst = Math.max(0, ...Object.entries(parts).filter(([k]) => k !== "plate" && !/^seat\d/.test(k)).map(([, [d]]) => d));
+    let widthMost = 0;
+    for (let i = 1; i < win.length; i++) widthMost = Math.max(widthMost, Math.abs(win[i].w - win[i - 1].w));
+    return { worst, parts, widthOneFrame: +widthMost.toFixed(1), widthChange: +(win[win.length - 1].w - win[0].w).toFixed(1), holdLowest: Math.min(...win.map((r) => r.hold ?? 1)), copiesMost: Math.max(...win.map((r) => r.copies)), first: { faces: first.faces, seat: first.seat, seatCopy: first.seatCopy, glass: first.glass, edge: first.edge, hold: first.hold }, gaps: win.slice(1, 10).map((r, i) => +(r.t - win[i].t).toFixed(1)), trace: win.slice(0, 14).map((r) => [+(r.t - t).toFixed(1), r.faces, r.seat, r.seatCopy, r.glass, r.edge, r.hold, r.w]) };
+}
+async function kfadeCell(page) {
+    const res = {};
+    await page.evaluate(() => window.__kd.collapse());
+    await sleep(500);
+    for (const [name, act] of [["open", () => window.__kd.expand()], ["close", () => window.__kd.collapse()]]) {
+        await sample(page, KREAD);
+        await sleep(150);
+        await mark(page, name);
+        await page.evaluate(act);
+        await sleep(600);
+        res[name] = kfigures(await stop(page));
+    }
+    return res;
+}
+
+// ── trig ───────────────────────────────────────────────────────────────────────────────
+async function trigCell(page) {
+    const out = {};
+    for (const [name, sel, list] of [["select", "[data-testid=trig-select]", "[role=listbox]"], ["dropdown", "[data-testid=trig-dropdown]", "[role=menu]"]]) {
+        await sample(page, `() => { const l = document.querySelector('${list}'); const t = document.querySelector('${sel}'); const r = l ? l.getBoundingClientRect() : null; return { l: r ? [r.x, r.y, r.width, r.height].map((v) => Math.round(v * 100) / 100) : null, s: +getComputedStyle(t).scale.split(' ')[0] || 1 }; }`);
+        const b = await page.locator(sel).boundingBox();
+        await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+        await page.mouse.down();
+        await sleep(160);
+        await page.mouse.up();
+        await sleep(400);
+        await page.keyboard.press("Escape");
+        await sleep(500);
+        const { rows } = await stop(page);
+        const shown = rows.filter((r) => r.l && r.l[2] > 0);
+        let moves = 0;
+        if (shown.length) { const [x0, y0] = shown[0].l; for (const r of shown) moves = Math.max(moves, Math.hypot(r.l[0] - x0, r.l[1] - y0)); }
+        out[name] = { frames: shown.length, moves: +moves.toFixed(2), minScale: Math.min(...rows.map((r) => r.s)) };
+        await page.mouse.move(5, 5);
+        await sleep(300);
+    }
+    return out;
+}
+
+const browser = await pw[engine].launch({ headless: true });
+const result = { engine, version: browser.version(), when: new Date().toISOString(), cells: {} };
+const REPS = Number(process.env.REPS ?? 1);
+try {
+    for (const tree of trees) {
+        const cellRun = async (key, query, rm, fn, scheme) => {
+            let h = null;
+            try {
+                h = await open(browser, tree, query, rm, scheme);
+                await new Promise((r) => setTimeout(r, 300));
+                result.cells[key] = await fn(h.page);
+                await h.page.close();
+            } catch (e) {
+                result.cells[key] = { error: String(e) };
+            } finally {
+                if (h) await h.ctx.close();
+            }
+        };
+        if (cells.includes("chev")) {
+            for (const rm of ["reduce", "no-preference"]) for (const id of ["chev-u", "chev-m"]) await cellRun(`${tree}/chev/${id}/${rm}`, "c=chev", rm, (p) => chevCell(p, id));
+        }
+        if (cells.includes("rimx")) {
+            for (const name of (process.env.RIMX ?? "jj1,jj2,gap,half,jump").split(",")) await cellRun(`${tree}/rimx/${name}`, "c=crim&h=3000", "no-preference", async (p) => {
+                const M = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+                for (const f of [0.25, 0.5, 0.75, 1, 0]) { await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.round(f * M)); await sleep(150); }
+                return rimxFigures(await rimxCase(p, name), name);
+            });
+        }
+        if (cells.includes("fold")) {
+            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/fold${process.env.BUSY === "1" ? "-busy" : process.env.LONG ? "-long" : ""}/${i}`, "c=pdock&fold=1", "reduce", foldCell);
+        }
+        if (cells.includes("kfade")) {
+            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/kfade/${i}`, "c=kdock", "reduce", kfadeCell);
+        }
+        if (cells.includes("trig")) {
+            for (const scheme of ["light", "dark"]) await cellRun(`${tree}/trig/${scheme}`, `c=trig${scheme === "dark" ? "&scheme=dark" : ""}`, "no-preference", trigCell, scheme);
+        }
+    }
+} finally {
+    await browser.close();
+}
+writeFileSync(outPath, JSON.stringify(result, null, 1));
+console.log("wrote", outPath);

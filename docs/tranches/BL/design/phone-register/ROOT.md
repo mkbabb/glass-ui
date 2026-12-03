@@ -6,6 +6,82 @@ round 2's critic found the lane holds after fixes, with four to fix (S1 to S4, `
 Round 3 cures them, built and read on 2026-12-03 from 04:45. Round 2's record is at
 `84753bce2` (`git show 84753bce2:docs/tranches/BL/design/phone-register/ROOT.md`).
 
+## Round 4 (cured by the sheet-rows seat)
+
+Model: claude-opus-5-5 (Opus), the sheet-rows lane's build seat, on 2026-12-03 from 06:00, at the
+orchestrator's brief of 05:58. Round 3's critic found the lane holding after fixes, with three
+to fix (`critique.md`, round 3, S1 to S3). Round 4 cures them here, since the sheet-rows lane
+builds on this lane's `cure.patch`. Only `src/components/sheet/styles.css` and SITES change;
+the lock row and the type row are round 3's bytes.
+
+**Base.** `release/11.2.0` at `d515ec44b`, its log read at 06:00: unchanged, and the merge of
+11.1.4 has not landed. The tree is `sheet-rows/trees/pr`: the archive (`ac77721`), round 3's
+`cure.patch` (`79aca46`), round 4 (`b26a7e1`). Round 3's patches are kept as `rows/round3/` and
+`cure-round3.patch`; from that tree they reproduce byte for byte.
+
+**S1. A sheet whose region scrolls keeps the grip's row.** The one condition the four rules
+key on gains `:not([data-scroll])`. With `scroll` the region is the scroller and the leading
+header scrolls with it, so a body whose overflow a site sets visible passed its rows under the
+✕. Such a sheet now keeps the grip's row, as a sheet whose header sits in a site's block does.
+The rule's comment says so. What it costs: a `scroll` sheet with a leading header keeps its
+title a row below the ✕ (37 px off its middle at 390, the base's). No consumer has that shape:
+keyframes' controls sheet has `scroll` and no header, atlas's dictionary sheet has no detents.
+
+**S2. Tailwind's `hidden` class.** The `:not()` list reads `.sr-only, .hidden, [hidden],
+[style*="display: none"]`. The rule's comment, SITES (both places) and LANDING's changelog line
+now say "the `hidden` attribute" where they mean it, and name the class beside it.
+
+**S3. SITES, atlas.** The atlas letter names the phone-head describe in
+`FilterPanel.drawer.browser.spec.ts` (508 to 535), which the phone block exists for: after the
+lift and the deletion, "the head's row" (519) and "Clear N does not grow the row" (524) read 53
+against 24, "Clear N's target is clear of the ✕" (531) reads a 4 px gap against 8, and "the
+chrome above the body" (520) reads 66 against 100 and passes.
+
+**One more line.** Round 3's comment said "a control in the header lies outside the handle and
+keeps its press". On rc.3 it does not: the header is a drag handle, and a press on a control in
+it starts the drag (atlas's G-HS-3, the sheet-rows lane's row). The clause is gone; the header
+"drags as the grip does".
+
+**Readings** (`sheet-rows/readings/pr4-chromium.json` and `pr4-webkit.json`, round 3's critic's
+page and probe (`critic3/`) built at the three commits, 45 cells a tree, none in error;
+Chromium 149 and WebKit 26.5; distances from the sheet's top):
+
+| cell | base | round 3 | round 4 |
+| --- | --- | --- | --- |
+| `twhidden`, a leading header with Tailwind's `hidden` class, 390: grid, first body line | 44 px + region, 58 (WebKit 58.92) | one row, 14 (14.92) | 44 px + region, 58 (58.92) |
+| `scrollvis`, `scroll` with a body set visible, 390 and 320: region's top, controls under the ✕ scrolled 300 px | 57, none | 13, rows 6 and 7 | 57, none |
+| `scroll` (three sections in the region), `scrollbody`, at 390, 320, 390 dark and 1440: region's top | 57 (65 at 1440) | 13 (21) | 57 (65) |
+| `scrollbody` sheet cell, 390: title to the ✕, first body line | 37, 105.53 (WebKit 37.26, 106.44) | -0.27, 68.27 | 37, 105.53 (37.26, 106.44) |
+| `nospace`, `display:none` set without the space | 58 | 14 | 14 (the stated limit) |
+
+In both engines the cells that moved from round 3 to round 4 are exactly these, and each now
+reads as the base (`readings/pr4-moved.txt`). The other 35 of 45 read round 3's figures to the
+hundredth: the title at 320, 390, 430 and 1440, light, dark, Reduce Motion and right to left,
+the site's row, the low detent, Home Assistant's head, atlas's entity sheet and Filters (as it
+stands, with and without its phone block, and lifted), `none`, `sr`, `deep`, `v-show`, `v-if`
+and the `hidden` attribute, the wrapper and the form, and five shapes without `:has()` (40 rules
+dropped on rounds 3 and 4, 37 on the base). The ✕ takes its press at five points on every
+cell. atlas's drawer spec's measures on the lifted copy read 53, 66, 4 and 4.5 (the close's
+middle against the head's 53 px box, line 419) at 320 and 390 on rounds 3 and 4.
+
+**Units** (`readings/pr4-unit.log`, two workers): `tests/components/sheet`, the token graph and
+the proportion register, 12 files and 96 tests, pass on round 4.
+
+**Bytes** (`readings/pr4-lib-bytes.log`, the library build at `b26a7e1`): 3,136,920 B packed,
++108 over round 3 and +4,973 over the ratchet's 3,131,947. The verifier fails the committed
+ratchet and is CLEAN at 3,136,920; the file was put back. The sheet's stylesheet is 11,214 B raw
+and 2,118 gzip (round 3: 11,106 and 2,113).
+
+**Apply** (`readings/pr4-apply-check.log`, a throwaway index): `rows/g-hs-2.patch` (sha256
+`3d887dea2571…`) and `cure.patch` (`ae79b66d2487…`) apply on `d515ec44b`, and the three rows
+give `cure.patch`'s tree, which is `b26a7e1`'s. Each stacks in both orders with repin-leave's
+`landing.patch` and with the leave fix as it landed (`c55b2add5`), and with the slide's
+stylesheet hunks. On dock-hover's merge tree `953beac7` every patch applies, the stylesheet's
+hunks 8 lines later (1 to 4) and 13 (5), as in round 3.
+
+**Not run in round 4:** Firefox, the lock's and the type row's cells (their bytes are round
+3's), and the public surface against the build (round 4 changes no export).
+
 ## The base
 
 - `release/11.2.0` at `d515ec44b` (11.2.0-rc.3), its log read at the round's start and again

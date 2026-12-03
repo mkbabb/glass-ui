@@ -1,0 +1,59 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/critic1
+
+···························stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > turns the grip's orientation with the anchored axis
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+···stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > never starts a sheet drag on a slider inside it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > never starts a sheet drag on an option inside it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+··stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > keeps a live-behind sheet under the dock band and paints no scrim
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — the slider keyboard contract > emits the settled rung so `v-model:detent` round-trips
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+·············x·············xx············x··················································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal sheet blocks outside pointers on body and restores the consumer value
+Error: Test timed out in 10000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/components/dialog/modal-root-lock.test.ts:88:42
+     86|     // (modal semantics: the page behind is not clickable). It must be…
+     87|     // alone, so the consumer's own inline value comes back on close, …
+     88|     it.each(["dialog", "sheet"] as const)(
+       |                                          ^
+     89|         "a modal %s blocks outside pointers on body and restores the c…
+     90|         async (kind) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal sheet blocks outside pointers on body and restores the consumer value
+ FAIL  tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > composes with ExpandableContainer closed out of order (U-F04)
+ FAIL  tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a site's hold and a modal sheet's scrim hold the root as one lock, site first released
+ FAIL  tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a site's hold and a modal sheet's scrim hold the root as one lock, scrim first released
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  4 failed | 120 passed (124)
+   Start at  09:04:14
+   Duration  31.64s (transform 1.19s, setup 1.43s, import 20.95s, tests 33.61s, environment 4.22s)
+

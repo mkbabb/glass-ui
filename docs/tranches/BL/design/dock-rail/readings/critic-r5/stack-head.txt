@@ -1,0 +1,53 @@
+4e1fb13f2041653a 12-02 21:05 design/repin-leave/landing.patch
+cb71ba28bf3cfe6f 12-02 21:08 design/repin-leave/cure.patch
+ae79b66d2487f891 12-03 06:21 design/phone-register/cure.patch
+6bc97806d45bd2e8 11-29 20:18 audit/phone-scroll/cure.patch
+15da229802d153b4 12-01 13:37 audit/phone-scroll/landing-1112.patch
+5d5173cf511cd2b6 12-02 17:52 design/dock-hover/press-idle.patch
+89d20ea86351162f 12-01 11:33 design/dock-frames/cure-11.1.2.patch
+0d62166cb5932e11 12-03 12:26 design/dock-rail/cure.patch
+ac394743595ad2e1 12-03 12:26 design/dock-rail/rows/GM-12.patch
+dae84744542e49c5 12-03 12:26 design/dock-rail/rows/GM-4b.patch
+0b05682d96c8929b 12-03 12:26 design/dock-rail/rows/GM-5.patch
+08ac83a66dd64315 12-03 03:50 design/dock-rail/rows/GM-8.over-leave.patch
+2abc2f5e1d1c2d87 12-03 12:26 design/dock-rail/rows/GM-8.patch
+8fd076aa05374c8c 12-03 12:26 design/dock-rail/o29/GM-5.patch
+26f03bc1faa72dc9 12-03 12:26 design/dock-rail/o29/GM-6.patch
+phone landing-1112 reverse: error: patch failed: src/components/sheet/SheetContent.vue:29
+not-in-rc3
+dock-frames cure-11.1.2 forward: error: patch failed: scripts/regen-spring-tokens.mjs:22
+no reverse: error: patch failed: src/styles/utilities/btn.css:75
+no
+GM-5 alone: applies
+GM-5 over phone-register: applies
+phone-register over GM-5: applies
+GM-5 over press-idle: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+press-idle over GM-5: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+GM-5 over phone cure: FAILS at phone-scroll/cure.patch: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+GM-12 alone: applies
+GM-12 over phone-register: applies
+phone-register over GM-12: applies
+GM-12 over press-idle: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+press-idle over GM-12: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+GM-12 over phone cure: FAILS at phone-scroll/cure.patch: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+GM-4b alone: applies
+GM-4b over phone-register: applies
+phone-register over GM-4b: applies
+GM-4b over press-idle: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+press-idle over GM-4b: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+GM-4b over phone cure: FAILS at phone-scroll/cure.patch: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+GM-8 alone: FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+landing over GM-8: FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+GM-8 over phone-register: FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+phone-register over GM-8: FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+GM-8 over press-idle: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+press-idle over GM-8: FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+GM-8 over phone cure: FAILS at phone-scroll/cure.patch: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+GM-8.over-leave alone: applies
+GM-8.over-leave over phone-register: applies
+phone-register over GM-8.over-leave: applies
+GM-8.over-leave over press-idle: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+press-idle over GM-8.over-leave: FAILS at dock-hover/press-idle.patch: error: patch failed: src/components/dock/composables/useDockState.ts:454 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+GM-8.over-leave over phone cure: FAILS at phone-scroll/cure.patch: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+cure alone: FAILS at dock-rail/cure.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 
+rows in turn (5,12,4b,8): FAILS at rows/GM-8.patch: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply 

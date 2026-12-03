@@ -1,0 +1,252 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/r1check
+
+stderr | tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > lowers the floor to a lower rung written while the sheet slides in, with no step in the dim
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > turns a box already past a lower rung written while it slides in back to it, with the dim where it was
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > keeps the dim a finger catches the sheet at while it slides in
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > holds the open under a press on a control, and runs it on from there, from rest
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > closes from where it holds when the press is the close's
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where the finger let go when the host closes in its answer
+[Vue warn]: Unhandled error during execution of component update 
+  at <SheetContent side="bottom" detents= [ 0.3, 0.6, 0.9 ] detent=0.6  ... > 
+  at <DialogRoot data-slot="dialog" open=false onUpdate:open=fn > 
+  at <Dialog open=false onUpdate:open=fn<onUpdate:open> > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where the finger let go when the host closes in its answer
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <Presence key=0 present=false force-mount=false > 
+  at <ModalOverlay opacity=0.28 force-mount=false layer=0 > 
+  at <Teleport disabled=false defer=false forceMount=false  ... > 
+  at <DialogPortal force-mount=false > 
+  at <SheetContent side="bottom" detents= [ 0.3, 0.6, 0.9 ] detent=0.6  ... > 
+  at <DialogRoot data-slot="dialog" open=false onUpdate:open=fn > 
+  at <Dialog open=false onUpdate:open=fn<onUpdate:open> > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > takes the size its path peaks at and rises to it with no frame held at rest
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (16 tests | 10 failed) 1096ms
+     × lowers the floor to a lower rung written while the sheet slides in, with no step in the dim 64ms
+     × turns a box already past a lower rung written while it slides in back to it, with the dim where it was 57ms
+     × keeps the dim a finger catches the sheet at while it slides in 58ms
+     × holds the open under a press on a control, and runs it on from there, from rest 58ms
+     × closes from where it holds when the press is the close's 59ms
+     × stays where the finger let it go while the host keeps the sheet open 345ms
+     × leaves from where it was let go, toward the edge, when the host closes later 93ms
+     × leaves from where the finger let go when the host closes in its answer 88ms
+     × peaks where the spring turns, and only when it is growing 1ms
+     × takes the size its path peaks at and rises to it with no frame held at rest 91ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > lowers the floor to a lower rung written while the sheet slides in, with no step in the dim
+AssertionError: expected 0.1153368901436059 to be less than 0.005
+ ❯ tests/components/sheet/sheet-travel.test.ts:354:66
+    352|         // The dim the re-aimed slide starts at is the one the first s…
+    353|         // climbs to the law at the new rung with no sample steeper th…
+    354|         expect(Math.abs(Number(dim.frames[0]!.opacity) - shown)).toBeL…
+       |                                                                  ^
+    355|         expect(steepest(dim.frames)).toBeLessThanOrEqual(steepest(firs…
+    356|         slides().at(-1)!.finish();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > lowers the floor to a lower rung written while the sheet slides in, with no step in the dim
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > turns a box already past a lower rung written while it slides in back to it, with the dim where it was
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > keeps the dim a finger catches the sheet at while it slides in
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > holds the open under a press on a control, and runs it on from there, from rest
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > closes from where it holds when the press is the close's
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > stays where the finger let it go while the host keeps the sheet open
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where it was let go, toward the edge, when the host closes later
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where the finger let go when the host closes in its answer
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > peaks where the spring turns, and only when it is growing
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a close while the box still grows > takes the size its path peaks at and rises to it with no frame held at rest
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > turns a box already past a lower rung written while it slides in back to it, with the dim where it was
+AssertionError: expected [ { …(8) }, { …(8) } ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:380:30
+    378|             // No slide is aimed past the box: the script takes it whe…
+    379|             // size it shows, and the dim it showed.
+    380|             expect(slides()).toHaveLength(1);
+       |                              ^
+    381|             expect(first.cancelled).toBe(true);
+    382|             const t = Number(el.style.getPropertyValue("--detent-t"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the scrim's floor rides the slide and the script after it > keeps the dim a finger catches the sheet at while it slides in
+AssertionError: expected 0.2098711513718806 to be less than 0.01
+ ❯ tests/components/sheet/sheet-travel.test.ts:410:46
+    408|         expect(el.hasAttribute("data-dragging")).toBe(true);
+    409|         // The script's dim is the slide's, not the law's floor.
+    410|         expect(Math.abs(shownDim() - shown)).toBeLessThan(0.01);
+       |                                              ^
+    411|         el.dispatchEvent(new PointerEvent("pointerup", { pointerId: 3,…
+    412|         await flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > holds the open under a press on a control, and runs it on from there, from rest
+AssertionError: expected [ false, true ] to deeply equal [ true, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    true,
+  ]
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:450:93
+    448|         const legs = played.filter((p) => !p.cancelled);
+    449|         expect(legs.length).toBeGreaterThan(0);
+    450|         for (const p of legs) expect([p.paused, Math.abs(p.currentTime…
+       |                                                                                             ^
+    451|         expect(el.hasAttribute("data-dragging")).toBe(false);
+    452|         await new Promise((r) => setTimeout(r, 60));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press on the sheet that is not a drag holds the slide > closes from where it holds when the press is the close's
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:481:30
+    479|         const close = plate()!.querySelector<HTMLElement>('[data-slot=…
+    480|         close.dispatchEvent(new PointerEvent("pointerdown", { pointerI…
+    481|         expect(first.paused).toBe(true);
+       |                              ^
+    482|         close.dispatchEvent(new PointerEvent("pointerup", { pointerId:…
+    483|         close.click();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > stays where the finger let it go while the host keeps the sheet open
+AssertionError: expected [ { …(8) }, …(1) ] to have a length of +0 but got 2
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:558:26
+    556|         // go: 12 px of 800 (pressed 10 px below its top, let go 2 px …
+    557|         await new Promise((r) => setTimeout(r, 300));
+    558|         expect(closes()).toHaveLength(0);
+       |                          ^
+    559|         expect(api.present.value).toBe(true);
+    560|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where it was let go, toward the edge, when the host closes later
+AssertionError: expected [ { …(8) }, …(1) ] to have a length of +0 but got 2
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:573:26
+    571|         // history or a timer does.
+    572|         await new Promise((r) => setTimeout(r, 50));
+    573|         expect(closes()).toHaveLength(0);
+       |                          ^
+    574|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+    575|         open.ref!.value = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where the finger let go when the host closes in its answer
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:608:35
+    606|         await new Promise((r) => setTimeout(r, 40));
+    607|         await flush();
+    608|         expect(api.present.value).toBe(false);
+       |                                   ^
+    609|         done();
+    610|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of null (reading 'insertBefore')
+ ❯ insert ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:31:12
+ ❯ processCommentNode ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5557:7
+ ❯ patch ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5458:9
+ ❯ patchBlockChildren ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5872:7
+ ❯ processFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5950:9
+ ❯ patch ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5468:9
+ ❯ patchBlockChildren ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5872:7
+ ❯ processFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5950:9
+ ❯ patch ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5468:9
+ ❯ patchBlockChildren ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5872:7
+
+This error originated in "tests/components/sheet/sheet-travel.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "leaves from where the finger let go when the host closes in its answer". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  10 failed | 18 passed (28)
+     Errors  1 error
+   Start at  12:28:00
+   Duration  4.08s (transform 538ms, setup 155ms, import 1.28s, tests 4.41s, environment 646ms)
+

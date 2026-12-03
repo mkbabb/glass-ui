@@ -1,0 +1,134 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-20
+
+ ❯ tests/components/a11y/coarse-target.test.ts (14 tests | 2 failed) 12ms
+     × each end of a range is the thumb's own target, and it paints nothing 3ms
+     × neither end's target covers the other's thumb: each reaches outward only 1ms
+ ❯ tests/components/ui/slider/touch-intent.test.ts (8 tests | 1 failed) 122ms
+     × takes a press a page's own lock hands on in a release, and leaves no hold 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > each end of a range is the thumb's own target, and it paints nothing
+AssertionError: expected '\n    .glass-slider {\n        --slid…' to match /--slider-end-back:\s*calc\(-1 \* var\…/
+
+- Expected:
+/--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/
+
++ Received:
+"
+    .glass-slider {
+        --slider-target-floor: max(
+            var(--slider-track-height, 0.375rem),
+            var(--slider-touch-target, 2.75rem)
+        );
+        --slider-end-slop: calc(
+            var(--slider-target-floor) - var(--slider-track-height, 0.375rem)
+        );
+    }
+
+    .glass-slider:not([data-orientation=\"vertical\"]) {
+        min-block-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-orientation=\"vertical\"] {
+        min-inline-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-range] .slider-thumb::after {
+        --slider-end-at: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
+        content: \"\";
+        position: absolute;
+    }
+
+    .glass-slider[data-range]:not([data-orientation=\"vertical\"]) .slider-thumb::after {
+        inset-block: calc(-0.5 * var(--slider-end-slop));
+        inline-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-range]:not([data-orientation=\"vertical\"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider[data-range]:not([data-orientation=\"vertical\"])[data-inverted]:dir(rtl) .slider-thumb::after {
+        left: var(--slider-end-at);
+    }
+
+    .glass-slider[data-range]:not([data-orientation=\"vertical\"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider[data-range]:not([data-orientation=\"vertical\"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+        right: var(--slider-end-at);
+    }
+
+    .glass-slider[data-range][data-orientation=\"vertical\"] .slider-thumb::after {
+        inset-inline: calc(-0.5 * var(--slider-end-slop));
+        block-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-range][data-orientation=\"vertical\"]:not([data-inverted]) .slider-thumb::after {
+        bottom: var(--slider-end-at);
+    }
+
+    .glass-slider[data-range][data-orientation=\"vertical\"][data-inverted] .slider-thumb::after {
+        top: var(--slider-end-at);
+    }
+}"
+
+ ❯ tests/components/a11y/coarse-target.test.ts:151:23
+    149|             expect(body).not.toMatch(/background|box-shadow|border|out…
+    150|         }
+    151|         expect(media).toMatch(
+       |                       ^
+    152|             /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* …
+    153|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > neither end's target covers the other's thumb: each reaches outward only
+AssertionError: expected '\n        --slider-end-at: calc(-1 * …' to match /--slider-end-on:\s*0px;/
+
+- Expected:
+/--slider-end-on:\s*0px;/
+
++ Received:
+"
+        --slider-end-at: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
+        content: \"\";
+        position: absolute;
+    "
+
+ ❯ tests/components/a11y/coarse-target.test.ts:166:27
+    164|             /\.glass-slider\[data-range\] \.slider-thumb ~ \.slider-th…
+    165|         );
+    166|         expect(lower![1]).toMatch(/--slider-end-on:\s*0px;/);
+       |                           ^
+    167|         expect(upper![1]).toMatch(/--slider-end-back:\s*0px;/);
+    168|         expect(upper![1]).toMatch(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold
+AssertionError: expected [] to deeply equal [ [ 25 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     25,
+-   ],
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:213:32
+    211|             pointer(root, "pointerup", 50, 10);
+    212|             await frame();
+    213|             expect(log.update).toEqual([[25]]);
+       |                                ^
+    214|             expect([log.grab, log.release]).toEqual([1, 1]);
+    215|             // The page's lock goes; the next tap is the slider's own,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 19 passed (22)
+   Start at  14:02:28
+   Duration  1.20s (transform 514ms, setup 115ms, import 722ms, tests 134ms, environment 342ms)
+

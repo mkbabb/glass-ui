@@ -605,3 +605,156 @@ The long frame is the fold's own work, not the fade's. On rc.3 the fold's frame 
 ### Trees
 
 `trees/cr4-base` (29 MB), `trees/cr4-cure` (28 MB), `trees/cr4-o29` (25 MB) and `trees/cr4-merge.git` (660 KB, a bare clone sharing the release checkout's objects): the permission check refused their removal, once by variable and once by literal path, and I did not try another way. Each refusal is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Their `node_modules` are links (to the main checkout's, and to the port line's install). They hold archives with the patches applied and my witness builds (`slim-cr4`, `slim-dist-cr4`), nothing of any branch, and can be removed with no loss. My tools are in `tools/critic-r4/` and my readings in `readings/critic-r4/`.
+
+## Round 5
+
+Written 2026-12-03 (12:46 to 13:30) by an adversarial critic seat (claude-opus-5-5). It judges round 5's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch`, the five row patches and the two ports against the brief, round 4's critique, the six items the orchestrator set at 12:08, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` was at `d515ec44b` (`v11.2.0-rc.3`) when this round began at 12:47. I worked on an archive of it, docs/ left out, made its own git root (`trees/cr5-base`), with `cure.patch` applied and committed in a second archive (`trees/cr5-cure`). At 13:14 the release moved to `8c2edbd54`: `release/11.1.2` (11.1.4) merged in at `8a6228b55`, then 14 fixes. I archived that head as well (`trees/cr5-head`) and ran the stacks on it (below). The move leaves `a11y-overrides.css`, `dockMorphMeasure.ts`, `useDockMorph.ts`, `layers.css`, the rim's files, the spring tokens and their generator byte-identical. It changes `run.css` outside this lane's reduced-motion block, and the Select trigger's chevron class (`data-[turned]`), not the chevron's reduced-motion rule. So my browser reads on `d515ec44b` stand for these mechanisms. I did not run a browser on `8c2edbd54`.
+
+- Patch hashes this round: `cure.patch` `0d62166c…`, `rows/GM-5.patch` `0b05682d…`, `rows/GM-12.patch` `ac394743…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `2abc2f5e…`, `rows/GM-8.over-leave.patch` `08ac83a6…`, `o29/GM-5.patch` `8fd076aa…`, `o29/GM-6.patch` `26f03bc1…`. These are the files LANDING.md names.
+- The four rows applied in turn give the same tree as `cure.patch` (`c3527dd0…` both ways).
+
+**Browser runs.** Every run went through the guard, and every WebKit run through its `webkit` lock, which admitted mine at 13:11 after 21 minutes behind other sessions. Each engine's reads were chained in one run (`tools/critic-r5/engine.sh`): one browser at a time, a context per tree and read, all closed in `finally`. Frames and figures are in `readings/critic-r5/` (`<engine>-sums.txt`).
+
+- Chromium: Playwright's headless shell 149.0.7827.55;
+- WebKit: Playwright's WebKit 26.5;
+- 1440 × 900 at device scale 2.
+
+The witness page is the round-4 critic's slim page (`tools/critic-r5/slim`), built from each tree's own source. The probe (`tools/critic-r5/probe.mjs`) is round 4's, with three changes:
+
+- the fold now reads every part it fades each frame: the seat and its copy, the rim and its copy, each glass and edge copy, the held overlap and each face. A face reads as its painted strength: 0 when its `visibility` is `hidden`, else its opacity;
+- `BUSY=1` puts 1,600 painted tiles behind the dock, with 16 ms of script in every scroll event and 6 ms in every animation frame;
+- `LONG=80` burns 80 ms of script once, in the second frame after the fold.
+
+Round 4's seat cells (`tools/r4/probe-c.mjs`: `kfocus`, `focus`, `veil`, `run`) ran on my cure's own build of their page. No run was refused or stopped. Playwright's WebKit is not Safari.
+
+**What I ran:**
+
+- **Stack on rc.3** (`tools/critic-r5/stack.sh`, `readings/critic-r5/stack.txt`), each check `git apply --cached` into a scratch index. The other lanes' patches are unchanged since round 4's critic read them: repin-leave `landing.patch` `4e1fb13f…` and `cure.patch` `cb71ba28…`; phone-register `cure.patch` `ae79b66d…`; the phone lane's `cure.patch` `6bc97806…` and `landing-1112.patch` `15da2298…`; `press-idle.patch` `5d5173cf…`; dock-frames `cure-11.1.2.patch` `89d20ea8…`. Every result is LANDING's:
+  - GM-5, GM-12 and GM-4b apply alone, over and under `landing.patch`, the phone-register cure and `press-idle.patch`;
+  - `rows/GM-8.patch` and `cure.patch` fail over and under `landing.patch` at `PopoverContent.vue`;
+  - `landing.patch` with `press-idle.patch`, then GM-5, GM-12, GM-4b and `GM-8.over-leave.patch`, all apply.
+- **Stack on `8c2edbd54`** (`readings/critic-r5/stack-head.txt`):
+  - `landing.patch` reverse-applies (the 11.1.4 merge brought it);
+  - GM-5, GM-12, GM-4b and `GM-8.over-leave.patch` apply alone and in turn, and with the phone-register cure;
+  - `rows/GM-8.patch` and `cure.patch` fail at `PopoverContent.vue:12`, as LANDING says they would over the 11.1.4 merge;
+  - `press-idle.patch` no longer applies on the new head by itself (`useDockState.ts:454`). That is the hover lane's patch, not this lane's.
+- **Type-check and unit tests.** On the cure the src type-check is clean, and the lane's four test files pass 57 of 57 (`green.txt`). The new fallback test fails on round 4's rim and passes on this one (`bite-s5.txt`). I did not run the whole suite; the seat's run stands for it.
+- **Tokens.** On the cure, `regen-spring-tokens.mjs` writes nothing (`scheme-spring.css` `f93e233f…` before and after; `regen.txt`).
+- **Ports.** Atlas's `u/sp-integ-glass-o29` is still at `c51ee18a6`. I archived it (`trees/cr5-o29`) on the line's own install. Both ports apply. With both applied, the src type-check is clean and the rim's, the seam's and the run mark's test files pass 52 of 52 (`o29-green.txt`). The seat's whole-suite runs on the line (`readings/suites/o29-base` and `b5-o29-ports`) show no failing name on the ports that does not fail on the line's own run.
+
+## The verdict
+
+GM-4b, GM-5 and GM-8 hold, and each can land on its own: GM-5 with its two named cases, and GM-8 as `GM-8.over-leave.patch` on the release as it now stands. The stacks hold on rc.3 and on `8c2edbd54`. Round 4's two blocks are cleared in both engines:
+
+- the dock Select's chevron cross-fades in a marked and an unmarked run;
+- in 22 reads of the fold per engine, the change's first frame never shows a seat or the glass at full strength at both places.
+
+The frame clock holds every part it steps to at most 0.21 of a fade per frame, and 0.26 after an 80 ms frame.
+
+GM-12 does not hold. One thing blocks: the face that leaves is hidden on the page's clock while its fade runs on the frame clock. In WebKit's fold on scroll, the leaving face is cut from 0.34 to 0.49 in one frame in 12 of 18 reads, plain and busy. After one long frame it is cut whole, in WebKit from 1.0 and in Chromium from 0.41 to 0.48. That is over the brief's third, and fails the orchestrator's item 2 in WebKit.
+
+`o29/GM-5.patch` is sound to port, with the two named cases told to atlas. `o29/GM-6.patch` is unchanged and still sound as code.
+
+## Blocking
+
+### B1. GM-12: the leaving face hides on the page's clock, not the fade's, and is cut in WebKit
+
+`fade()` adopts the faces' running CSS transitions into its clock: `pane.getAnimations()`, paused and stepped by `frameStep`. They are the transitions that exist when `fade()` runs. But the morph's arm runs post-flush and calls `settle()` and then `fade()` in the same task. `settle()` sets `leavingLayer = null`, and the patch that removes `is-leaving` from the leaving face comes after `fade()` returns. That patch takes the face to `:not(.is-active):not(.is-leaving)`: `visibility: hidden` under the reduced-motion rule `visibility 0s linear var(--dock-fade-reduced)` (`layers.css`). This starts a new `visibility` transition, a 140 ms hold on the document's clock, which `fade()` never sees. So the face is hidden 140 ms after the change by the wall clock, whatever its opacity on the fade's clock then stands at. A frame longer than the 33 ms cap leaves the fade's clock behind the wall clock by the excess, and the face is cut from where its fade then stands.
+
+The reading: `fold`, fourier's shape, opened, then one 120 px wheel notch folds it, Reduce Motion. The largest one-frame step of the leaving face's painted strength (0 when hidden), and of every other part the fade carries:
+
+| engine, page | reads | leaving face: largest step, each read | every other part, largest step | first frame: seat new / old, glass new / old |
+| --- | --- | --- | --- | --- |
+| Chromium, plain | 10 | 0.139 to 0.158 | 0.138 to 0.158 | 0 / 1, 0 / 1 in all 10 |
+| Chromium, busy | 8 | 0.254, 0.21, 0.21, 0.21, 0.21, 0.267, 0.252, 0.21 | 0.21 | 0 / 1, 0 / 1 in all 8 |
+| Chromium, one 80 ms frame | 4 | **0.406, 0.471, 0.465, 0.482** | 0.253 to 0.255 | 0 / 1, 0 / 1 in all 4 |
+| WebKit, plain | 10 | 0.32, 0.258, 0.21, 0.227, 0.312, 0.265, **0.384, 0.384, 0.336, 0.4** | 0.21 | 0 / 1, 0 / 1 in all 10 |
+| WebKit, busy | 8 | **0.489, 0.375, 0.432, 0.489, 0.489, 0.481, 0.489, 0.473** | 0.21 | 0 / 1, 0 / 1 in all 8 |
+| WebKit, one 80 ms frame | 4 | **1, 1, 1, 1** | 0.263 | 0 / 1, 0 / 1 in all 4 |
+| WebKit, rc.3 | 3 | 0.557, 0.686, 0.598 (both faces; the seats jump 139 px) | - | 1 / -, - |
+
+In every read the step is the frame in which the face's `visibility` turns `hidden`, and its opacity is the fade clock's value the frame before. The traces show it (`webkit-fold*.json`, the `faces` and `vis` columns):
+
+- WebKit, plain, read 10: the face reads 0.399 at 164 ms and is hidden at 176 ms;
+- WebKit, busy, read 1: 0.489 at 165 ms, hidden at 175 ms;
+- WebKit, one long frame, read 1: the face reads 1 at 96 ms and is hidden at 189 ms, one 93 ms frame later, when the fade's clock had moved 33 ms; it never shows a step of its fade.
+
+In WebKit the fold's own frames run 28 to 48 ms twice over, so this happens on a plain page with no script of mine. Every other part steps together on the clock, as ROOT says.
+
+What it is: the leaving face is the run of seats the fold takes away (fourier's tools), held at its painted box. In WebKit, in 4 of 10 plain folds and in every busy one, those seats vanish from a third to a half strength in one frame. After one long frame, the case the clock was built for, they vanish whole. That is a cut under Reduce Motion, which the row exists to remove, and it fails the brief's bar and item 2 in WebKit.
+
+Round 4's fade ran both on the page's clock, so the two ended together. The fault comes with this round's clock, which takes the opacity onto it and leaves the hide on the page's. The seat's reader, and round 4's, read each face's opacity alone, and `visibility` does not change opacity. So the seat's eight Chromium folds read clean, and nobody had read WebKit.
+
+**To clear it:** put the face's hide on the fade's clock:
+
+- adopt the pane transitions that start in the change's own patch on the clock's first tick, not only those alive when `fade()` runs;
+- or, under reduced motion, hold `is-leaving` until the clock's end and let `done()` hide the face.
+
+Read the face's painted strength (`visibility` as well as opacity). Witness the fold in WebKit, plain, busy and after one long frame, at least 8 reads each, beside Chromium's.
+
+## Should fix
+
+- **S1. The record claims the faces step on the clock.**
+  - ROOT: "Every copy and both faces step together", and "the faces' own reduced fades … are taken onto the same clock".
+  - SITES: "a frame that comes late … moves it on by no more than a 30-a-second frame, so no single frame carries more than about a quarter of it".
+  - Neither holds for the leaving face's hide (B1).
+- **S2. SITES to atlas, stale since round 3.** "the one test that newly fails reads a doc file that my copy of your line leaves out". ROOT and the readings say no failing name is new on the ports against the line's own run (`readings/suites/o29-base` and `b5-o29-ports`; I read the two name sets the same way).
+- **S3. LANDING is cut for rc.3, and the release has moved.** On `8c2edbd54`:
+  - `rows/GM-8.patch` and `cure.patch` no longer apply. GM-8 lands there only as `GM-8.over-leave.patch`, which applies;
+  - `landing.patch` is in the release;
+  - the "on rc.3 without `landing.patch`" column describes a base the release has left.
+  
+  Re-cut `cure.patch` over the new head, or name `GM-8.over-leave.patch` as GM-8's landing form.
+- **S4. GM-5's two named cases, read again.** `jj1` (a jump, then the next frame on the same way) is drawn in one frame in both engines on the cure (a share of 1); rc.3 glides it (0.079 Chromium, 0.094 WebKit). `half` (3 % every other frame) trails by:
+
+  | | rc.3 | cure |
+  | --- | --- | --- |
+  | Chromium | 32.08 % / 266 ms | 16.7 % / 208 ms |
+  | WebKit | 28.01 % / 264 ms | 14.11 % / 216 ms |
+
+  SITES' "9 % in WebKit" is the round-4 critic's read; mine is 14 %. "About half of today's" holds in both engines.
+- **S5. Parsimony.** GM-12 is +529 −30 lines, 425 of them in `dockMorphMeasure.ts`, for a fade that a reduced-motion user sees for 140 ms. B1's cure should not add another mechanism beside the clock. It should finish the one there.
+
+## Notes
+
+- **Item 1, the chevron (round 4's B1): cleared in both engines.** The faces' transition reads `opacity 0.12s` on the cure in an unmarked and a marked run. Largest one-frame share, open / close:
+
+  | run | Chromium rc.3 | Chromium cure | WebKit rc.3 | WebKit cure |
+  | --- | --- | --- | --- | --- |
+  | unmarked | 0.194 / 0.201 | 0.193 / 0.226 over 14 frames | 0.219 / 0.212 | 0.218 / 0.237 over 12 |
+  | marked | **1 / 1** | 0.191 / 0.166 over 14 | **1 / 1** | 0.254 / 0.233 over 13 |
+
+  In source, `reduced-motion` holds three rule groups in `a11y-overrides.css`: the zero clock (no weight), the `animate-in` caps (no `transition`), and the chevron's rules. The seat rule's one attribute loses only to the chevron's two, as ROOT says.
+- **Item 2, the first frame (round 4's B2): cleared in both engines.** The seat at 0 at its new place and its copy at 1 at the old, the glass 0 new and 1 old, the overlap held at 1: in all 22 cure reads per engine, plain, busy and long. The held overlap's opacity never moves. The rest of item 2 fails on the leaving face (B1).
+- **Item 3, `linear()`: cleared.** The rim tries the curve, then `ease-out`, then draws the change; the unit test bites round 4's rim. In the engines here the first curve is taken: a jump glides 0.083 / 275 ms in Chromium and 0.094 / 430 ms in WebKit, against rc.3's 0.081 / 275 and 0.095 / 428. GM-12's fade hands `Element.animate` `--exit-curve`, a `cubic-bezier`, so it cannot throw there either. Safari 16.4 to 17.1 are unread.
+- **Items 4 and 5.**
+  - S1 and S2 (round 4's) are named in ROOT, SITES and the note to atlas.
+  - S3 (the outline at the fade's ends) is named, not re-read.
+  - S4 (deep clones): a copy now drops `name` before it is connected, so a radio's copy joins no group. The README and SITES name a canvas, an iframe or video, and a custom element.
+- **Item 6, the record.** LANDING names the phone-register cure as `ae79b66d…`, which is the file. SITES' GM-8 line on WebKit is corrected. The ROOT and SITES fold lines are rewritten, but they claim the faces' clock (S1).
+- **Round 4's seat cells on this cure, both engines** (`<engine>-c.json`):
+  - a keyboard collapse hands focus to Play (keyframes' shape) and Tools (fourier's), never to a copy;
+  - daraksha's veil keeps the plate, every copy and every region at 0;
+  - a run that gains, moves and loses its current seat eases, the dock's width with it: largest frame 0.075, 0.072, 0.069 in Chromium and 0.09, 0.089, 0.093 in WebKit.
+- **GM-4b holds**, byte-identical to rounds 2 to 4: generated, idempotent, its tests pass.
+- **GM-8 holds**, byte-identical to rounds 3 and 4, its tests pass. I did not re-read it in a browser; round 4's critic read it in both engines, light and dark.
+- **The ports.** `o29/GM-5.patch` is the release row with the line's `0s` clock under Reduce Motion and this round's fallback. Its `.vue` is byte-identical to the row's. Sound to port with S1 and S2 named; not re-read in a browser (the rule is round 4's, which round 4 read on the line). `o29/GM-6.patch` is round 1's, sound as code, unread in a browser on the line.
+- No internal ids in any src comment of the patches. ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`.
+- Per row, for LANDING's column:
+  - GM-4b can land on its own, and first;
+  - GM-5 on its own, with its two cases named;
+  - GM-8 on its own, as `GM-8.over-leave.patch` on the release as it now stands;
+  - GM-12 should be held (B1).
+
+### Trees
+
+`trees/cr5-base` (28 MB), `trees/cr5-cure` (29 MB), `trees/cr5-o29` (25 MB) and `trees/cr5-head` (28 MB):
+
+- the permission check refused the removal of `cr5-base`, and I did not try the others or another way;
+- each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted;
+- their `node_modules` are links, to the main checkout's and to the port line's install;
+- they hold archives with the patches applied and my witness builds, nothing of any branch, and can be removed with no loss.
+
+My tools are in `tools/critic-r5/` and my readings in `readings/critic-r5/`.

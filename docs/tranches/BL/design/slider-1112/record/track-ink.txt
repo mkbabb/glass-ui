@@ -1,0 +1,17 @@
+The empty track's contrast on the light warm ground, Chromium 1000 x 600 at 2x, light
+scheme, the 11.2.0 base build, read by tools/dbg/track-ink.mjs (the track's ink set
+through the slider's own --glass-slider-track-background as foreground mixed at f %).
+Pixels: the track at 80 % of its length, the ground 6 px above it.
+
+f      track (sRGB)       ground (sRGB)      ratio
+head   247 242 233        249 241 227        1.01   (record/c-final.json, cell track)
+16 %   214 206 194        249 241 227        1.39
+30 %   182 176 165        249 241 227        1.92
+40 %   160 154 145        249 241 227        2.49
+45 %   150 143 135        249 241 227        2.85
+50 %   138 133 125        249 241 227        3.27
+55 %   127 123 115        249 241 227        3.76
+60 %   117 111 105        249 241 227        4.42
+
+The script's dark rows read the same light ground (its page did not take the dark
+scheme), so they are not counted.

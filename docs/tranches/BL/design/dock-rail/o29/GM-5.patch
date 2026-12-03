@@ -1,5 +1,5 @@
 diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
-index 8f7c8ce..eea0880 100644
+index 8f7c8ce..481bf46 100644
 --- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
 +++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
 @@ -1,5 +1,39 @@
@@ -43,7 +43,7 @@ index 8f7c8ce..eea0880 100644
  import type { ScrollProgressRimProps } from "./types";
  
  defineOptions({ name: "ScrollProgressRim" });
-@@ -71,6 +105,63 @@ const marks = computed(() => {
+@@ -71,6 +105,69 @@ const marks = computed(() => {
  
  const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
  
@@ -70,7 +70,9 @@ index 8f7c8ce..eea0880 100644
 +};
 +onMounted(listenForTheReader);
 +
-+/** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. */
++/** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. An
++ *  engine that cannot read the stylesheet's curve (`linear()` came in Safari 17.2) glides
++ *  on `ease-out`; one that refuses the glide draws the change in its frame. */
 +function glide(by: number): Animation | null {
 +    const el = rim.value;
 +    if (!el || typeof el.animate !== "function") return null;
@@ -78,14 +80,18 @@ index 8f7c8ce..eea0880 100644
 +    const clock = style.getPropertyValue("--_scroll-progress-rim-glide").trim();
 +    const duration = Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000);
 +    if (!(duration > 0)) return null;
-+    return el.animate(
-+        { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
-+        {
-+            duration,
-+            easing: style.getPropertyValue("--_scroll-progress-rim-ease").trim() || "ease-out",
-+            composite: "add",
-+        },
-+    );
++    const curve = style.getPropertyValue("--_scroll-progress-rim-ease").trim();
++    for (const easing of [curve || "ease-out", "ease-out"]) {
++        try {
++            return el.animate(
++                { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
++                { duration, easing, composite: "add" },
++            );
++        } catch {
++            // The next curve, else none.
++        }
++    }
++    return null;
 +}
 +
 +watch(
@@ -107,7 +113,7 @@ index 8f7c8ce..eea0880 100644
  const style = computed<CSSProperties>(() =>
      props.edge === "border"
          ? {}
-@@ -96,6 +187,7 @@ const strokeStyle = computed<CSSProperties>(
+@@ -96,6 +193,7 @@ const strokeStyle = computed<CSSProperties>(
  
  <template>
      <div
@@ -266,7 +272,7 @@ index 76ebf95..51b4a2b 100644
      }
  }
 diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
-index b63dcba..3837643 100644
+index b63dcba..4e4dbac 100644
 --- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 +++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 @@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
@@ -278,7 +284,7 @@ index b63dcba..3837643 100644
  
  import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
  
-@@ -151,13 +151,126 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+@@ -151,13 +151,164 @@ describe("ScrollProgressRim edge=\"border\"", () => {
          expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
      });
  
@@ -403,6 +409,44 @@ index b63dcba..3837643 100644
 +        } finally {
 +            HTMLElement.prototype.animate = had;
 +            vi.unstubAllGlobals();
++            style.mockRestore();
++            clock.mockRestore();
++        }
++    });
++
++    it("glides a jump on ease-out where the engine cannot read the curve, and never throws", async () => {
++        await new Promise((done) => setTimeout(done, 150));
++        // Far from any wheel an earlier test turned, so each change below is a jump.
++        const clock = vi.spyOn(performance, "now").mockImplementation(() => 1e9);
++        const style = vi.spyOn(window, "getComputedStyle").mockImplementation(
++            () =>
++                ({
++                    getPropertyValue: (name: string) =>
++                        ({ "--_scroll-progress-rim-glide": "0.43s", "--_scroll-progress-rim-ease": "linear(0, 0.6 30%, 1)" })[name] ?? "",
++                }) as CSSStyleDeclaration,
++        );
++        // Safari 16.4 to 17.1 throw a TypeError on a `linear()` easing; `refuse` throws on any.
++        let refuse = false;
++        const easings: string[] = [];
++        const animate = vi.fn(function (_keyframes: PropertyIndexedKeyframes, timing: KeyframeAnimationOptions) {
++            const easing = String(timing.easing);
++            if (refuse || easing.startsWith("linear(")) throw new TypeError(`easing: ${easing}`);
++            easings.push(easing);
++            return { cancel: () => undefined } as unknown as Animation;
++        });
++        const had = HTMLElement.prototype.animate;
++        HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
++        try {
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0.2, edge: "border" }, attachTo: document.body });
++            await wrapper.setProps({ value: 0.8 });
++            expect(easings).toEqual(["ease-out"]);
++            refuse = true;
++            await expect(wrapper.setProps({ value: 0.1 })).resolves.toBeUndefined();
++            expect(easings).toEqual(["ease-out"]);
++            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("10.000%");
++            wrapper.unmount();
++        } finally {
++            HTMLElement.prototype.animate = had;
 +            style.mockRestore();
 +            clock.mockRestore();
 +        }

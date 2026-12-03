@@ -4,16 +4,18 @@ Three changes land in 11.2.0, a minor: nothing is renamed or removed.
 
 1. **The sheet's head.** A bottom sheet with detents puts its `DialogHeader` on the close
    button's row when the header is the first element of the sheet's content (the head glass pins
-   above the scrolling body) and shows. "Shows" is read from the markup: not `sr-only`, not
-   `hidden`, and not hidden by `v-show`; a header under a false `v-if` is not there at all.
+   above the scrolling body) and shows. "Shows" is read from the markup: not the class `sr-only`
+   or `hidden`, not the `hidden` attribute, and not hidden by `v-show`; a header under a false
+   `v-if` is not there at all.
    - The grip moves into the plate's top padding (a 12 px band on a phone).
    - The header keeps the button's gutter at its end, as a side sheet does.
    - A title that is the header's first child is centred on the button's 44 px row.
 
    Every other bottom sheet keeps the grip's row: one with no header, one whose header sits
-   inside a block of the site's own, and every sheet in a browser without `:has()` (Firefox 114
-   to 120). A header hidden by a class of the site's own still takes the row, so hide a leading
-   header with `v-show`, `v-if` or `hidden`.
+   inside a block of the site's own, one whose content scrolls as a whole (`scroll`), and every
+   sheet in a browser without `:has()` (Firefox 114 to 120). A header hidden by a class of the
+   site's own still takes the row, so hide a leading header with `v-show`, `v-if`, the `hidden`
+   attribute or the class `hidden`.
 2. **The page lock.** `useRootScrollLock(active)` ships on `@mkbabb/glass-ui/dom` and on the root
    barrel. It is the one counted lock that glass's modal scrim, `ExpandableContainer`, and, opened
    by touch, menus, selects, popovers and non-modal sheets and dialogs already take. When the last
@@ -78,7 +80,18 @@ hairline under it, so its box is 53 px tall. Your drawer spec's "close centred o
 (`FilterPanel.drawer.browser.spec.ts` line 419) compares that box's middle with the button's and
 would read 4.5 px. Measuring the row's own 44 px (`row.top + 22`), or the title's line as the
 "one row" check above it does, keeps the test on the row. The head's inset check reads 13 px
-against its 12 and passes. I read the phone sheet only. On the side sheet glass's header rules
+against its 12 and passes.
+
+The phone block is there for the describe "the phone Filters head is its title's line" in the
+same spec (lines 508 to 535), so that describe changes with it. On the copy at 320 and 390,
+after the lift and the deletion:
+- "the head's row" (line 519) and "Clear N does not grow the row" (524) read 53 px against their
+  24, since the head is now the close button's 44 px row with glass's pinned-head padding and
+  hairline;
+- "Clear N's target is clear of the ✕" (531) reads a 4 px gap against its 8. Glass's gutter on a
+  phone is the 44 px button and 4 px (8 at a desk), so the check can take 4, or Clear N can
+  stand further from the button;
+- "the chrome above the body" (520) reads 66 px against its 100 and passes. I read the phone sheet only. On the side sheet glass's header rules
 are the same either way, and your region's column holds the head and the div where it held the
 div; please look at it after the move.
 

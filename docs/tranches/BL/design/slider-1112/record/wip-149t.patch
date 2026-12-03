@@ -1,0 +1,14 @@
+diff --git a/tests/components/ui/slider/touch-intent.test.ts b/tests/components/ui/slider/touch-intent.test.ts
+index 5c77d6e..35cc36d 100644
+--- a/tests/components/ui/slider/touch-intent.test.ts
++++ b/tests/components/ui/slider/touch-intent.test.ts
+@@ -44,7 +44,8 @@ async function mountSlider(orientation: "horizontal" | "vertical" = "horizontal"
+                     modelValue: value.value,
+                     orientation,
+                     "aria-label": "Volume",
+-                    "onUpdate:modelValue": (v: number[]) => {
++                    "onUpdate:modelValue": (v: number[] | undefined) => {
++                        if (!v) return;
+                         value.value = v;
+                         log.update.push([...v]);
+                     },

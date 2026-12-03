@@ -1,0 +1,160 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/surf.config.ts",
+      "--project=webkit-phone",
+      "--workers=1",
+      "-g",
+      "corners"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual/surf.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/readings/r68-ha-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 57415",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68/",
+      "url": "http://localhost:57415",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "surfaces/ha-sheet.spec.ts",
+      "file": "surfaces/ha-sheet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ha sheet · opens at its rung, its anchored corners and its pad",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2843,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ open {\"project\":\"webkit-phone\",\"vh\":844,\"read\":{\"top\":379.8,\"bottom\":844,\"corners\":{\"tl\":\"24px\",\"tr\":\"24px\",\"bl\":\"0px\",\"br\":\"0px\"},\"padBottom\":\"12px\",\"safeBottomRule\":true,\"background\":\"color(srgb 0.994 0.96 0.926)\",\"surface\":\"opaque\",\"bodyScrolls\":true},\"rest\":{\"t\":1567,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"errors\":[],\"frames\":[{\"t\":0,\"y\":null,\"o\":null,\"state\":null},{\"t\":14,\"y\":null,\"o\":null,\"state\":null},{\"t\":24,\"y\":null,\"o\":null,\"state\":null},{\"t\":26,\"y\":null,\"o\":null,\"state\":null},{\"t\":70,\"y\":844,\"o\":1,\"state\":\"open\"},{\"t\":91,\"y\":831.6,\"o\":1,\"state\":\"open\"},{\"t\":104,\"y\":791.3,\"o\":1,\"state\":\"open\"},{\"t\":110,\"y\":759,\"o\":1,\"state\":\"open\"},{\"t\":118,\"y\":743.1,\"o\":1,\"state\":\"open\"},{\"t\":127,\"y\":721.4,\"o\":1,\"state\":\"open\"},{\"t\":139,\"y\":696.8,\"o\":1,\"state\":\"open\"},{\"t\":149,\"y\":664.3,\"o\":1,\"state\":\"open\"},{\"t\":157,\"y\":638.1,\"o\":1,\"state\":\"open\"},{\"t\":167,\"y\":618,\"o\":1,\"state\":\"open\"},{\"t\":179,\"y\":594,\"o\":1,\"state\":\"open\"},{\"t\":189,\"y\":567.2,\"o\":1,\"state\":\"open\"},{\"t\":199,\"y\":546.5,\"o\":1,\"state\":\"open\"},{\"t\":209,\"y\":527.5,\"o\":1,\"state\":\"open\"},{\"t\":218,\"y\":510,\"o\":1,\"state\":\"open\"},{\"t\":230,\"y\":495.7,\"o\":1,\"state\":\"open\"},{\"t\":239,\"y\":478.5,\"o\":1,\"state\":\"open\"},{\"t\":251,\"y\":466.9,\"o\":1,\"state\":\"open\"},{\"t\":260,\"y\":453.1,\"o\":1,\"state\":\"open\"},{\"t\":271,\"y\":444,\"o\":1,\"state\":\"open\"},{\"t\":281,\"y\":434.1,\"o\":1,\"state\":\"open\"},{\"t\":291,\"y\":426.2,\"o\":1,\"state\":\"open\"},{\"t\":301,\"y\":419.3,\"o\":1,\"state\":\"open\"},{\"t\":310,\"y\":413.2,\"o\":1,\"state\":\"open\"},{\"t\":321,\"y\":408.4,\"o\":1,\"state\":\"open\"},{\"t\":332,\"y\":403.3,\"o\":1,\"state\":\"open\"},{\"t\":341,\"y\":399,\"o\":1,\"state\":\"open\"},{\"t\":352,\"y\":395.9,\"o\":1,\"state\":\"open\"},{\"t\":364,\"y\":392.7,\"o\":1,\"state\":\"open\"},{\"t\":373,\"y\":389.8,\"o\":1,\"state\":\"open\"},{\"t\":383,\"y\":388,\"o\":1,\"state\":\"open\"},{\"t\":393,\"y\":386.3,\"o\":1,\"state\":\"open\"},{\"t\":402,\"y\":384.8,\"o\":1,\"state\":\"open\"},{\"t\":414,\"y\":383.8,\"o\":1,\"state\":\"open\"},{\"t\":424,\"y\":382.6,\"o\":1,\"state\":\"open\"},{\"t\":434,\"y\":381.8,\"o\":1,\"state\":\"open\"},{\"t\":443,\"y\":381.1,\"o\":1,\"state\":\"open\"},{\"t\":455,\"y\":380.6,\"o\":1,\"state\":\"open\"},{\"t\":465,\"y\":380.2,\"o\":1,\"state\":\"open\"},{\"t\":475,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":485,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":495,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":505,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":516,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":526,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":535,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:40:48.694Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "open",
+                      "contentType": "application/json",
+                      "body": "eyJwcm9qZWN0Ijoid2Via2l0LXBob25lIiwidmgiOjg0NCwicmVhZCI6eyJ0b3AiOjM3OS44LCJib3R0b20iOjg0NCwiY29ybmVycyI6eyJ0bCI6IjI0cHgiLCJ0ciI6IjI0cHgiLCJibCI6IjBweCIsImJyIjoiMHB4In0sInBhZEJvdHRvbSI6IjEycHgiLCJzYWZlQm90dG9tUnVsZSI6dHJ1ZSwiYmFja2dyb3VuZCI6ImNvbG9yKHNyZ2IgMC45OTQgMC45NiAwLjkyNikiLCJzdXJmYWNlIjoib3BhcXVlIiwiYm9keVNjcm9sbHMiOnRydWV9LCJyZXN0Ijp7InQiOjE1NjcsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSwiZXJyb3JzIjpbXSwiZnJhbWVzIjpbeyJ0IjowLCJ5IjpudWxsLCJvIjpudWxsLCJzdGF0ZSI6bnVsbH0seyJ0IjoxNCwieSI6bnVsbCwibyI6bnVsbCwic3RhdGUiOm51bGx9LHsidCI6MjQsInkiOm51bGwsIm8iOm51bGwsInN0YXRlIjpudWxsfSx7InQiOjI2LCJ5IjpudWxsLCJvIjpudWxsLCJzdGF0ZSI6bnVsbH0seyJ0Ijo3MCwieSI6ODQ0LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjkxLCJ5Ijo4MzEuNiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMDQsInkiOjc5MS4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjExMCwieSI6NzU5LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjExOCwieSI6NzQzLjEsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTI3LCJ5Ijo3MjEuNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMzksInkiOjY5Ni44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE0OSwieSI6NjY0LjMsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTU3LCJ5Ijo2MzguMSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNjcsInkiOjYxOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNzksInkiOjU5NCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxODksInkiOjU2Ny4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE5OSwieSI6NTQ2LjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjA5LCJ5Ijo1MjcuNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyMTgsInkiOjUxMCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyMzAsInkiOjQ5NS43LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIzOSwieSI6NDc4LjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjUxLCJ5Ijo0NjYuOSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyNjAsInkiOjQ1My4xLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI3MSwieSI6NDQ0LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI4MSwieSI6NDM0LjEsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjkxLCJ5Ijo0MjYuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozMDEsInkiOjQxOS4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjMxMCwieSI6NDEzLjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzIxLCJ5Ijo0MDguNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozMzIsInkiOjQwMy4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM0MSwieSI6Mzk5LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM1MiwieSI6Mzk1LjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzY0LCJ5IjozOTIuNywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozNzMsInkiOjM4OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM4MywieSI6Mzg4LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM5MywieSI6Mzg2LjMsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDAyLCJ5IjozODQuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0MTQsInkiOjM4My44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQyNCwieSI6MzgyLjYsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDM0LCJ5IjozODEuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0NDMsInkiOjM4MS4xLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ1NSwieSI6MzgwLjYsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDY1LCJ5IjozODAuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0NzUsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ4NSwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDk1LCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1MDUsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjUxNiwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NTI2LCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1MzUsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b470e836d4d487bc1fd-2302b368f7a9fd9c5850",
+          "file": "surfaces/ha-sheet.spec.ts",
+          "line": 70,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T18:40:47.043Z",
+    "duration": 4979.5689999999995,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

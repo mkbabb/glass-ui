@@ -1,0 +1,41 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr
+
+stderr | tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel — a sliding side sheet > leaves a wheel to a list inside a component's shadow root, to its end
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel — a detented bottom sheet > leaves a wheel to a list inside a component's shadow root, to its end
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-wheel.test.ts (8 tests | 2 failed) 114ms
+     × leaves a wheel to a list inside a component's shadow root, to its end 12ms
+     × leaves a wheel to a list inside a component's shadow root, to its end 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel — a sliding side sheet > leaves a wheel to a list inside a component's shadow root, to its end
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel — a detented bottom sheet > leaves a wheel to a list inside a component's shadow root, to its end
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-wheel.test.ts:105:58
+    103|             const list = root.firstElementChild!;
+    104|             size(list, 200, 600, 0);
+    105|             expect(wheel(q("[data-test-slotted]"), 120)).toBe(false);
+       |                                                          ^
+    106|             size(list, 200, 600, 400);
+    107|             expect(wheel(q("[data-test-slotted]"), 120)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 84 passed (86)
+   Start at  07:14:38
+   Duration  6.63s (transform 662ms, setup 581ms, import 3.57s, tests 4.80s, environment 2.27s)
+

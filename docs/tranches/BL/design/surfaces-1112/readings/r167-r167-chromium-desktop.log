@@ -1,0 +1,63 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:
+[WebServer]   /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167/index.html
+[WebServer] 
+[WebServer]   Build failed with 2 errors:
+[WebServer] 
+[WebServer] [plugin vite:dep-scan:resolve]
+[WebServer] Error: "./alert" is not exported under the conditions ["module", "browser", "development", "import"] from package /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167 (see exports field in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167/package.json)
+[WebServer]     at async EnvironmentPluginContainer.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30117:19)
+[WebServer]     at async resolve (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30814:16)
+[WebServer]     at async PluginContextImpl.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30945:23)
+[WebServer]     at async plugin (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1418:16)
+[WebServer]     at async plugin.<computed> (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)
+[WebServer] [plugin vite:dep-scan:resolve]
+[WebServer] Error: "./skeleton" is not exported under the conditions ["module", "browser", "development", "import"] from package /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167 (see exports field in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167/package.json)
+[WebServer]     at async EnvironmentPluginContainer.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30117:19)
+[WebServer]     at async resolve (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30814:16)
+[WebServer]     at async PluginContextImpl.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30945:23)
+[WebServer]     at async plugin (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1418:16)
+[WebServer]     at async plugin.<computed> (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)
+[WebServer]     at aggregateBindingErrorsIntoJsError (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+[WebServer]     at unwrapBindingResult (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+[WebServer]     at scan (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/experimental-index.mjs:187:3)
+[WebServer]     at async Object.build (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30762:3)
+[WebServer]     at async scan (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30701:4)
+[WebServer]     at async file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 3 tests using 1 worker
+
+[WebServer] 1:50:24 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ tap {"project":"chromium-desktop","det":"1","res":{"checked":true,"rowClicks":1,"rungs":[]},"top0":90,"top1":90}
+  ✓  1 [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet (4.9s)
+[WebServer] 1:50:28 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ tap {"project":"chromium-desktop","det":"0","res":{"checked":true,"rowClicks":1,"rungs":[]},"top0":612.5,"top1":612.5}
+  ✓  2 [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet (3.4s)
+[WebServer] 1:50:31 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✘  3 [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:38:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to (1.0m)
+
+
+  1) [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:38:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="s-content"]')
+
+
+      47 |     await press(page, phone, '[data-k="text"]');
+      48 |     await page.waitForTimeout(1500);
+    > 49 |     const end = (await page.locator(SHEET).boundingBox())!.y;
+         |                                            ^
+      50 |     const res = await page.evaluate(() => (window as unknown as { __tap: { rungs: number[] } }).__tap);
+      51 |     const at = JSON.stringify({ project: info.project.name, midRung: +((vh - mid) / vh).toFixed(3), endRung: +((vh - end) / vh).toFixed(3), rungs: res.rungs });
+      52 |     console.log("READ rise", at);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r167/tests-visual/surfaces/sheet-tap.spec.ts:49:44
+
+    Error Context: tests-visual/test-results/surfaces-sheet-tap-sheet-t-a3bfb-leaves-the-rung-it-rises-to-chromium-desktop/error-context.md
+
+  1 failed
+    [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:38:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to 
+  2 passed (1.2m)
+exit 1

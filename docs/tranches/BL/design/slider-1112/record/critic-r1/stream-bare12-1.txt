@@ -1,0 +1,61 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/bare12
+
+ ❯ tests/components/slider.stream.test.ts (6 tests | 2 failed) 41ms
+     × delivers the pending value before valueCommit, and release last 7ms
+     × follows the model again after the release 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.stream.test.ts > Slider drag stream > delivers the pending value before valueCommit, and release last
+AssertionError: expected undefined to deeply equal [ [ [ 70 ] ] ]
+
+- Expected:
+[
+  [
+    [
+      70,
+    ],
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ tests/components/slider.stream.test.ts:72:44
+     70|         expect(wrapper.emitted("valueCommit")).toEqual([[[70]]]);
+     71|         expect(wrapper.emitted("grab")).toHaveLength(1);
+     72|         expect(wrapper.emitted("release")).toEqual([[[70]]]);
+       |                                            ^
+     73|         expect(frames).toHaveLength(0);
+     74|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/slider.stream.test.ts > Slider hand and model > follows the model again after the release
+AssertionError: expected [ 40 ] to deeply equal [ 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
++   40,
+  ]
+
+ ❯ tests/components/slider.stream.test.ts:112:42
+    110|         expect(root.props("modelValue")).toEqual([40]);
+    111|         await wrapper.setProps({ modelValue: [41] });
+    112|         expect(root.props("modelValue")).toEqual([41]);
+       |                                          ^
+    113|         wrapper.unmount();
+    114|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  12:58:26
+   Duration  814ms (transform 284ms, setup 54ms, import 422ms, tests 41ms, environment 156ms)
+

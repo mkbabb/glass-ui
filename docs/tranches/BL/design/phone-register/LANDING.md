@@ -2,18 +2,26 @@
 
 Every patch applies with `git apply` from the repo root on `release/11.2.0` at `d515ec44b`
 (11.2.0-rc.3): source, tests and README only. The readings behind each state are in ROOT.md, and
-every apply check is in `readings/r3/apply-check.log`.
+every apply check is in `readings/r3/apply-check.log`, and round 4's in
+`../sheet-rows/readings/pr4-apply-check.log`.
+
+## Round 4 (cured by the sheet-rows seat)
+
+Round 3's critic's S1 to S3, cured on 2026-12-03 by the sheet-rows lane's build seat (ROOT.md,
+"Round 4"). `rows/g-hs-2.patch` and `cure.patch` change; the other two rows are round 3's bytes.
+Round 3's patches are kept as `rows/round3/` (G-HS-2 `32cbafb56d49…`) and `cure-round3.patch`
+(`1538beb4e3d3…`).
 
 | row | patch | sha256 | state |
 | --- | --- | --- | --- |
-| G-HS-2 | `rows/g-hs-2.patch` (9,850 B) | `32cbafb56d49…` | round 3. The pinned header alone, one `:has()` for the four rules, hidden headers keep the grip's row (S1, S3, S4). Chromium GREEN at 320, 390, 430 and 1440, RED on the base; the wrapper, `v-show`, `v-if` and `hidden` keep the base's row; without `:has()` the sheet is the base's in Chromium, WebKit 26.5 and Firefox 151. WebKit 26.5 GREEN on every sheet cell, RED on the base. |
+| G-HS-2 | `rows/g-hs-2.patch` (10,156 B) | `3d887dea2571…` | round 4. Round 3's rule, and a sheet whose region scrolls (`scroll`) and a header with Tailwind's `hidden` class keep the grip's row (round 3's critic's S1, S2). Chromium 149 and WebKit 26.5 GREEN at 320, 390, 430 and 1440, RED on the base; the wrapper, the form, `scroll`, `v-show`, `v-if`, the `hidden` attribute and the `hidden` class keep the base's row; without `:has()` the sheet is the base's. |
 | G-HF-SCROLL-2 | `rows/g-hf-scroll-2.patch` (26,776 B) | `02b23ef8db6e…` | round 3. A press whose start is unheard counts no finger; a lost lift ends at the next touch (S2). Chromium GREEN (touch, script order, taps; the closed root as the base, the backdrop and open root waiting), RED on the base. Units GREEN; two new cases RED on round 2's lock. WebKit 26.5 the same in script order and taps (no touch swipe in Playwright WebKit). |
 | G-SCROLL-1 | none | | already on the base: every text field reads 16 px under a coarse pointer. |
 | G-hover-1, G-HF-MAP-1 | `rows/g-hover-1-g-hf-map-1.patch` (4,084 B) | `fb4b83d3ffa8…` | round 2's, unchanged. Chromium and WebKit 26.5 GREEN at 320 and 390, desktop unchanged, RED on the base. |
-| all | `cure.patch` (40,710 B) | `1538beb4e3d3…` | the three row patches together: 12 files, 585 insertions, 52 deletions |
+| all | `cure.patch` (41,016 B) | `ae79b66d2487…` | the three row patches together: 12 files |
 
 The rows touch disjoint files, so they land in any order and each one alone; applied together
-they give `cure.patch`'s tree (`0401e63f`). Full hashes: `shasum -a 256 rows/*.patch cure.patch`.
+they give `cure.patch`'s tree (`e35189a1`). Full hashes: `shasum -a 256 rows/*.patch cure.patch`.
 Round 2's patches are kept as `rows/round2/` (G-HS-2 `698f008c1051…`, G-HF-SCROLL-2
 `687fd82442ba…`, the type row `fb4b83d3ffa8…`) and `cure-round2.patch` (`54a0ac1f2042…`); round
 1's as `rows/round1/` and `cure-round1.patch`.
@@ -43,11 +51,12 @@ there are at 81, 302, 312, 389 and 619 on the base.
 
 ## The bundle ratchet
 
-This lane moves the packed bytes from 3,131,947 to 3,136,812 (+4,865), measured by `npm pack`
-after the library build of the cure. `.bundle-ratchet` needs its rebind at landing, to 3,136,812
-for this lane alone, or to the figure measured after whatever else lands beside it. The patch
-leaves the file alone. With the file at 3,136,812 the package verifier is CLEAN on the built cure,
-and `tests/public-surface.spec.ts` passes all 100.
+This lane moves the packed bytes from 3,131,947 to 3,136,920 (+4,973; round 3 read 3,136,812),
+measured by the package verifier after the library build of the cure. `.bundle-ratchet` needs
+its rebind at landing, to 3,136,920 for this lane alone, or to the figure measured after
+whatever else lands beside it. The patch leaves the file alone. With the file at 3,136,920 the
+package verifier is CLEAN on the built cure; `tests/public-surface.spec.ts` passed all 100 on
+round 3's build, and round 4 changes no export.
 
 ## Semver
 
@@ -66,7 +75,8 @@ These are for the 11.2.0 entry. `CHANGELOG.md` is left alone so the rows do not 
 other lanes' entries at its head.
 
 - **A bottom sheet's leading header shares the close button's row.** On a bottom sheet with
-  detents whose first child is a `DialogHeader` that shows (not `sr-only`, `hidden` or hidden by
+  detents whose region does not scroll (no `scroll`) and whose first child is a `DialogHeader`
+  that shows (not the class `sr-only` or `hidden`, not the `hidden` attribute, not hidden by
   `v-show`):
   - the grip moves into the plate's top padding;
   - the header keeps the close button's gutter at its end;

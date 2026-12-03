@@ -1,0 +1,231 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/surf.config.ts",
+      "--project=chromium-phone",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surf.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/readings/r203-ha-chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 57414",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/",
+      "url": "http://localhost:57414",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "surfaces/ha-sheet.spec.ts",
+      "file": "surfaces/ha-sheet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ha sheet · opens at its rung, its anchored corners and its pad",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2744,
+                  "error": {
+                    "message": "Error: the anchored bottom-left corner is square {\"project\":\"chromium-phone\",\"vh\":844,\"read\":{\"top\":379.8,\"bottom\":844,\"corners\":{\"tl\":\"24px\",\"tr\":\"24px\",\"bl\":\"24px\",\"br\":\"24px\"},\"padBottom\":\"12px\",\"safeBottomRule\":false,\"background\":\"color(srgb 0.994 0.96 0.926)\",\"surface\":\"opaque\",\"bodyScrolls\":true},\"rest\":{\"t\":1558,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"errors\":[],\"frames\":[{\"t\":0,\"y\":null,\"o\":null,\"state\":null},{\"t\":7,\"y\":null,\"o\":null,\"state\":null},{\"t\":16,\"y\":null,\"o\":null,\"state\":null},{\"t\":24,\"y\":844,\"o\":1,\"state\":\"open\"},{\"t\":50,\"y\":831.6,\"o\":1,\"state\":\"open\"},{\"t\":66,\"y\":780.5,\"o\":1,\"state\":\"open\"},{\"t\":74,\"y\":737.4,\"o\":1,\"state\":\"open\"},{\"t\":83,\"y\":715.1,\"o\":1,\"state\":\"open\"},{\"t\":91,\"y\":691.9,\"o\":1,\"state\":\"open\"},{\"t\":100,\"y\":669.4,\"o\":1,\"state\":\"open\"},{\"t\":107,\"y\":647.2,\"o\":1,\"state\":\"open\"},{\"t\":116,\"y\":628.2,\"o\":1,\"state\":\"open\"},{\"t\":124,\"y\":605.1,\"o\":1,\"state\":\"open\"},{\"t\":133,\"y\":588.2,\"o\":1,\"state\":\"open\"},{\"t\":141,\"y\":567.2,\"o\":1,\"state\":\"open\"},{\"t\":150,\"y\":550.3,\"o\":1,\"state\":\"open\"},{\"t\":158,\"y\":534,\"o\":1,\"state\":\"open\"},{\"t\":166,\"y\":519.3,\"o\":1,\"state\":\"open\"},{\"t\":175,\"y\":504.8,\"o\":1,\"state\":\"open\"},{\"t\":183,\"y\":491.9,\"o\":1,\"state\":\"open\"},{\"t\":191,\"y\":480.1,\"o\":1,\"state\":\"open\"},{\"t\":200,\"y\":469.5,\"o\":1,\"state\":\"open\"},{\"t\":207,\"y\":459.2,\"o\":1,\"state\":\"open\"},{\"t\":216,\"y\":451.1,\"o\":1,\"state\":\"open\"},{\"t\":225,\"y\":442,\"o\":1,\"state\":\"open\"},{\"t\":233,\"y\":434.5,\"o\":1,\"state\":\"open\"},{\"t\":241,\"y\":427.9,\"o\":1,\"state\":\"open\"},{\"t\":250,\"y\":421.9,\"o\":1,\"state\":\"open\"},{\"t\":258,\"y\":416.4,\"o\":1,\"state\":\"open\"},{\"t\":265,\"y\":411.6,\"o\":1,\"state\":\"open\"},{\"t\":273,\"y\":408,\"o\":1,\"state\":\"open\"},{\"t\":283,\"y\":404.3,\"o\":1,\"state\":\"open\"},{\"t\":291,\"y\":400.2,\"o\":1,\"state\":\"open\"},{\"t\":300,\"y\":397.2,\"o\":1,\"state\":\"open\"},{\"t\":308,\"y\":394.5,\"o\":1,\"state\":\"open\"},{\"t\":316,\"y\":392.3,\"o\":1,\"state\":\"open\"},{\"t\":325,\"y\":390.3,\"o\":1,\"state\":\"open\"},{\"t\":333,\"y\":388.5,\"o\":1,\"state\":\"open\"},{\"t\":340,\"y\":387,\"o\":1,\"state\":\"open\"},{\"t\":350,\"y\":385.8,\"o\":1,\"state\":\"open\"},{\"t\":358,\"y\":384.5,\"o\":1,\"state\":\"open\"},{\"t\":366,\"y\":383.6,\"o\":1,\"state\":\"open\"},{\"t\":373,\"y\":382.7,\"o\":1,\"state\":\"open\"},{\"t\":383,\"y\":382.1,\"o\":1,\"state\":\"open\"},{\"t\":391,\"y\":381.4,\"o\":1,\"state\":\"open\"},{\"t\":400,\"y\":380.9,\"o\":1,\"state\":\"open\"},{\"t\":408,\"y\":380.5,\"o\":1,\"state\":\"open\"},{\"t\":416,\"y\":380.2,\"o\":1,\"state\":\"open\"},{\"t\":425,\"y\":379.9,\"o\":1,\"state\":\"open\"},{\"t\":433,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m24\u001b[27mpx\"\u001b[39m",
+                    "stack": "Error: the anchored bottom-left corner is square {\"project\":\"chromium-phone\",\"vh\":844,\"read\":{\"top\":379.8,\"bottom\":844,\"corners\":{\"tl\":\"24px\",\"tr\":\"24px\",\"bl\":\"24px\",\"br\":\"24px\"},\"padBottom\":\"12px\",\"safeBottomRule\":false,\"background\":\"color(srgb 0.994 0.96 0.926)\",\"surface\":\"opaque\",\"bodyScrolls\":true},\"rest\":{\"t\":1558,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"errors\":[],\"frames\":[{\"t\":0,\"y\":null,\"o\":null,\"state\":null},{\"t\":7,\"y\":null,\"o\":null,\"state\":null},{\"t\":16,\"y\":null,\"o\":null,\"state\":null},{\"t\":24,\"y\":844,\"o\":1,\"state\":\"open\"},{\"t\":50,\"y\":831.6,\"o\":1,\"state\":\"open\"},{\"t\":66,\"y\":780.5,\"o\":1,\"state\":\"open\"},{\"t\":74,\"y\":737.4,\"o\":1,\"state\":\"open\"},{\"t\":83,\"y\":715.1,\"o\":1,\"state\":\"open\"},{\"t\":91,\"y\":691.9,\"o\":1,\"state\":\"open\"},{\"t\":100,\"y\":669.4,\"o\":1,\"state\":\"open\"},{\"t\":107,\"y\":647.2,\"o\":1,\"state\":\"open\"},{\"t\":116,\"y\":628.2,\"o\":1,\"state\":\"open\"},{\"t\":124,\"y\":605.1,\"o\":1,\"state\":\"open\"},{\"t\":133,\"y\":588.2,\"o\":1,\"state\":\"open\"},{\"t\":141,\"y\":567.2,\"o\":1,\"state\":\"open\"},{\"t\":150,\"y\":550.3,\"o\":1,\"state\":\"open\"},{\"t\":158,\"y\":534,\"o\":1,\"state\":\"open\"},{\"t\":166,\"y\":519.3,\"o\":1,\"state\":\"open\"},{\"t\":175,\"y\":504.8,\"o\":1,\"state\":\"open\"},{\"t\":183,\"y\":491.9,\"o\":1,\"state\":\"open\"},{\"t\":191,\"y\":480.1,\"o\":1,\"state\":\"open\"},{\"t\":200,\"y\":469.5,\"o\":1,\"state\":\"open\"},{\"t\":207,\"y\":459.2,\"o\":1,\"state\":\"open\"},{\"t\":216,\"y\":451.1,\"o\":1,\"state\":\"open\"},{\"t\":225,\"y\":442,\"o\":1,\"state\":\"open\"},{\"t\":233,\"y\":434.5,\"o\":1,\"state\":\"open\"},{\"t\":241,\"y\":427.9,\"o\":1,\"state\":\"open\"},{\"t\":250,\"y\":421.9,\"o\":1,\"state\":\"open\"},{\"t\":258,\"y\":416.4,\"o\":1,\"state\":\"open\"},{\"t\":265,\"y\":411.6,\"o\":1,\"state\":\"open\"},{\"t\":273,\"y\":408,\"o\":1,\"state\":\"open\"},{\"t\":283,\"y\":404.3,\"o\":1,\"state\":\"open\"},{\"t\":291,\"y\":400.2,\"o\":1,\"state\":\"open\"},{\"t\":300,\"y\":397.2,\"o\":1,\"state\":\"open\"},{\"t\":308,\"y\":394.5,\"o\":1,\"state\":\"open\"},{\"t\":316,\"y\":392.3,\"o\":1,\"state\":\"open\"},{\"t\":325,\"y\":390.3,\"o\":1,\"state\":\"open\"},{\"t\":333,\"y\":388.5,\"o\":1,\"state\":\"open\"},{\"t\":340,\"y\":387,\"o\":1,\"state\":\"open\"},{\"t\":350,\"y\":385.8,\"o\":1,\"state\":\"open\"},{\"t\":358,\"y\":384.5,\"o\":1,\"state\":\"open\"},{\"t\":366,\"y\":383.6,\"o\":1,\"state\":\"open\"},{\"t\":373,\"y\":382.7,\"o\":1,\"state\":\"open\"},{\"t\":383,\"y\":382.1,\"o\":1,\"state\":\"open\"},{\"t\":391,\"y\":381.4,\"o\":1,\"state\":\"open\"},{\"t\":400,\"y\":380.9,\"o\":1,\"state\":\"open\"},{\"t\":408,\"y\":380.5,\"o\":1,\"state\":\"open\"},{\"t\":416,\"y\":380.2,\"o\":1,\"state\":\"open\"},{\"t\":425,\"y\":379.9,\"o\":1,\"state\":\"open\"},{\"t\":433,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surfaces/ha-sheet.spec.ts:114:80",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surfaces/ha-sheet.spec.ts",
+                      "column": 80,
+                      "line": 114
+                    },
+                    "snippet": "  112 |     console.log(\"READ open\", at);\n  113 |     expect(Math.abs((vh - read.top) / vh - 0.55), `rests at its 0.55 rung ${at}`).toBeLessThanOrEqual(0.01);\n> 114 |     expect(read.corners.bl, `the anchored bottom-left corner is square ${at}`).toBe(\"0px\");\n      |                                                                                ^\n  115 |     expect(read.corners.br, `the anchored bottom-right corner is square ${at}`).toBe(\"0px\");\n  116 |     expect(read.safeBottomRule, `the bottom sheet pads for the home bar ${at}`).toBe(true);\n  117 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surfaces/ha-sheet.spec.ts",
+                        "column": 80,
+                        "line": 114
+                      },
+                      "message": "Error: the anchored bottom-left corner is square {\"project\":\"chromium-phone\",\"vh\":844,\"read\":{\"top\":379.8,\"bottom\":844,\"corners\":{\"tl\":\"24px\",\"tr\":\"24px\",\"bl\":\"24px\",\"br\":\"24px\"},\"padBottom\":\"12px\",\"safeBottomRule\":false,\"background\":\"color(srgb 0.994 0.96 0.926)\",\"surface\":\"opaque\",\"bodyScrolls\":true},\"rest\":{\"t\":1558,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"errors\":[],\"frames\":[{\"t\":0,\"y\":null,\"o\":null,\"state\":null},{\"t\":7,\"y\":null,\"o\":null,\"state\":null},{\"t\":16,\"y\":null,\"o\":null,\"state\":null},{\"t\":24,\"y\":844,\"o\":1,\"state\":\"open\"},{\"t\":50,\"y\":831.6,\"o\":1,\"state\":\"open\"},{\"t\":66,\"y\":780.5,\"o\":1,\"state\":\"open\"},{\"t\":74,\"y\":737.4,\"o\":1,\"state\":\"open\"},{\"t\":83,\"y\":715.1,\"o\":1,\"state\":\"open\"},{\"t\":91,\"y\":691.9,\"o\":1,\"state\":\"open\"},{\"t\":100,\"y\":669.4,\"o\":1,\"state\":\"open\"},{\"t\":107,\"y\":647.2,\"o\":1,\"state\":\"open\"},{\"t\":116,\"y\":628.2,\"o\":1,\"state\":\"open\"},{\"t\":124,\"y\":605.1,\"o\":1,\"state\":\"open\"},{\"t\":133,\"y\":588.2,\"o\":1,\"state\":\"open\"},{\"t\":141,\"y\":567.2,\"o\":1,\"state\":\"open\"},{\"t\":150,\"y\":550.3,\"o\":1,\"state\":\"open\"},{\"t\":158,\"y\":534,\"o\":1,\"state\":\"open\"},{\"t\":166,\"y\":519.3,\"o\":1,\"state\":\"open\"},{\"t\":175,\"y\":504.8,\"o\":1,\"state\":\"open\"},{\"t\":183,\"y\":491.9,\"o\":1,\"state\":\"open\"},{\"t\":191,\"y\":480.1,\"o\":1,\"state\":\"open\"},{\"t\":200,\"y\":469.5,\"o\":1,\"state\":\"open\"},{\"t\":207,\"y\":459.2,\"o\":1,\"state\":\"open\"},{\"t\":216,\"y\":451.1,\"o\":1,\"state\":\"open\"},{\"t\":225,\"y\":442,\"o\":1,\"state\":\"open\"},{\"t\":233,\"y\":434.5,\"o\":1,\"state\":\"open\"},{\"t\":241,\"y\":427.9,\"o\":1,\"state\":\"open\"},{\"t\":250,\"y\":421.9,\"o\":1,\"state\":\"open\"},{\"t\":258,\"y\":416.4,\"o\":1,\"state\":\"open\"},{\"t\":265,\"y\":411.6,\"o\":1,\"state\":\"open\"},{\"t\":273,\"y\":408,\"o\":1,\"state\":\"open\"},{\"t\":283,\"y\":404.3,\"o\":1,\"state\":\"open\"},{\"t\":291,\"y\":400.2,\"o\":1,\"state\":\"open\"},{\"t\":300,\"y\":397.2,\"o\":1,\"state\":\"open\"},{\"t\":308,\"y\":394.5,\"o\":1,\"state\":\"open\"},{\"t\":316,\"y\":392.3,\"o\":1,\"state\":\"open\"},{\"t\":325,\"y\":390.3,\"o\":1,\"state\":\"open\"},{\"t\":333,\"y\":388.5,\"o\":1,\"state\":\"open\"},{\"t\":340,\"y\":387,\"o\":1,\"state\":\"open\"},{\"t\":350,\"y\":385.8,\"o\":1,\"state\":\"open\"},{\"t\":358,\"y\":384.5,\"o\":1,\"state\":\"open\"},{\"t\":366,\"y\":383.6,\"o\":1,\"state\":\"open\"},{\"t\":373,\"y\":382.7,\"o\":1,\"state\":\"open\"},{\"t\":383,\"y\":382.1,\"o\":1,\"state\":\"open\"},{\"t\":391,\"y\":381.4,\"o\":1,\"state\":\"open\"},{\"t\":400,\"y\":380.9,\"o\":1,\"state\":\"open\"},{\"t\":408,\"y\":380.5,\"o\":1,\"state\":\"open\"},{\"t\":416,\"y\":380.2,\"o\":1,\"state\":\"open\"},{\"t\":425,\"y\":379.9,\"o\":1,\"state\":\"open\"},{\"t\":433,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\n\n  112 |     console.log(\"READ open\", at);\n  113 |     expect(Math.abs((vh - read.top) / vh - 0.55), `rests at its 0.55 rung ${at}`).toBeLessThanOrEqual(0.01);\n> 114 |     expect(read.corners.bl, `the anchored bottom-left corner is square ${at}`).toBe(\"0px\");\n      |                                                                                ^\n  115 |     expect(read.corners.br, `the anchored bottom-right corner is square ${at}`).toBe(\"0px\");\n  116 |     expect(read.safeBottomRule, `the bottom sheet pads for the home bar ${at}`).toBe(true);\n  117 | });\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surfaces/ha-sheet.spec.ts:114:80"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ open {\"project\":\"chromium-phone\",\"vh\":844,\"read\":{\"top\":379.8,\"bottom\":844,\"corners\":{\"tl\":\"24px\",\"tr\":\"24px\",\"bl\":\"24px\",\"br\":\"24px\"},\"padBottom\":\"12px\",\"safeBottomRule\":false,\"background\":\"color(srgb 0.994 0.96 0.926)\",\"surface\":\"opaque\",\"bodyScrolls\":true},\"rest\":{\"t\":1558,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"errors\":[],\"frames\":[{\"t\":0,\"y\":null,\"o\":null,\"state\":null},{\"t\":7,\"y\":null,\"o\":null,\"state\":null},{\"t\":16,\"y\":null,\"o\":null,\"state\":null},{\"t\":24,\"y\":844,\"o\":1,\"state\":\"open\"},{\"t\":50,\"y\":831.6,\"o\":1,\"state\":\"open\"},{\"t\":66,\"y\":780.5,\"o\":1,\"state\":\"open\"},{\"t\":74,\"y\":737.4,\"o\":1,\"state\":\"open\"},{\"t\":83,\"y\":715.1,\"o\":1,\"state\":\"open\"},{\"t\":91,\"y\":691.9,\"o\":1,\"state\":\"open\"},{\"t\":100,\"y\":669.4,\"o\":1,\"state\":\"open\"},{\"t\":107,\"y\":647.2,\"o\":1,\"state\":\"open\"},{\"t\":116,\"y\":628.2,\"o\":1,\"state\":\"open\"},{\"t\":124,\"y\":605.1,\"o\":1,\"state\":\"open\"},{\"t\":133,\"y\":588.2,\"o\":1,\"state\":\"open\"},{\"t\":141,\"y\":567.2,\"o\":1,\"state\":\"open\"},{\"t\":150,\"y\":550.3,\"o\":1,\"state\":\"open\"},{\"t\":158,\"y\":534,\"o\":1,\"state\":\"open\"},{\"t\":166,\"y\":519.3,\"o\":1,\"state\":\"open\"},{\"t\":175,\"y\":504.8,\"o\":1,\"state\":\"open\"},{\"t\":183,\"y\":491.9,\"o\":1,\"state\":\"open\"},{\"t\":191,\"y\":480.1,\"o\":1,\"state\":\"open\"},{\"t\":200,\"y\":469.5,\"o\":1,\"state\":\"open\"},{\"t\":207,\"y\":459.2,\"o\":1,\"state\":\"open\"},{\"t\":216,\"y\":451.1,\"o\":1,\"state\":\"open\"},{\"t\":225,\"y\":442,\"o\":1,\"state\":\"open\"},{\"t\":233,\"y\":434.5,\"o\":1,\"state\":\"open\"},{\"t\":241,\"y\":427.9,\"o\":1,\"state\":\"open\"},{\"t\":250,\"y\":421.9,\"o\":1,\"state\":\"open\"},{\"t\":258,\"y\":416.4,\"o\":1,\"state\":\"open\"},{\"t\":265,\"y\":411.6,\"o\":1,\"state\":\"open\"},{\"t\":273,\"y\":408,\"o\":1,\"state\":\"open\"},{\"t\":283,\"y\":404.3,\"o\":1,\"state\":\"open\"},{\"t\":291,\"y\":400.2,\"o\":1,\"state\":\"open\"},{\"t\":300,\"y\":397.2,\"o\":1,\"state\":\"open\"},{\"t\":308,\"y\":394.5,\"o\":1,\"state\":\"open\"},{\"t\":316,\"y\":392.3,\"o\":1,\"state\":\"open\"},{\"t\":325,\"y\":390.3,\"o\":1,\"state\":\"open\"},{\"t\":333,\"y\":388.5,\"o\":1,\"state\":\"open\"},{\"t\":340,\"y\":387,\"o\":1,\"state\":\"open\"},{\"t\":350,\"y\":385.8,\"o\":1,\"state\":\"open\"},{\"t\":358,\"y\":384.5,\"o\":1,\"state\":\"open\"},{\"t\":366,\"y\":383.6,\"o\":1,\"state\":\"open\"},{\"t\":373,\"y\":382.7,\"o\":1,\"state\":\"open\"},{\"t\":383,\"y\":382.1,\"o\":1,\"state\":\"open\"},{\"t\":391,\"y\":381.4,\"o\":1,\"state\":\"open\"},{\"t\":400,\"y\":380.9,\"o\":1,\"state\":\"open\"},{\"t\":408,\"y\":380.5,\"o\":1,\"state\":\"open\"},{\"t\":416,\"y\":380.2,\"o\":1,\"state\":\"open\"},{\"t\":425,\"y\":379.9,\"o\":1,\"state\":\"open\"},{\"t\":433,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:33:56.674Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "open",
+                      "contentType": "application/json",
+                      "body": "eyJwcm9qZWN0IjoiY2hyb21pdW0tcGhvbmUiLCJ2aCI6ODQ0LCJyZWFkIjp7InRvcCI6Mzc5LjgsImJvdHRvbSI6ODQ0LCJjb3JuZXJzIjp7InRsIjoiMjRweCIsInRyIjoiMjRweCIsImJsIjoiMjRweCIsImJyIjoiMjRweCJ9LCJwYWRCb3R0b20iOiIxMnB4Iiwic2FmZUJvdHRvbVJ1bGUiOmZhbHNlLCJiYWNrZ3JvdW5kIjoiY29sb3Ioc3JnYiAwLjk5NCAwLjk2IDAuOTI2KSIsInN1cmZhY2UiOiJvcGFxdWUiLCJib2R5U2Nyb2xscyI6dHJ1ZX0sInJlc3QiOnsidCI6MTU1OCwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LCJlcnJvcnMiOltdLCJmcmFtZXMiOlt7InQiOjAsInkiOm51bGwsIm8iOm51bGwsInN0YXRlIjpudWxsfSx7InQiOjcsInkiOm51bGwsIm8iOm51bGwsInN0YXRlIjpudWxsfSx7InQiOjE2LCJ5IjpudWxsLCJvIjpudWxsLCJzdGF0ZSI6bnVsbH0seyJ0IjoyNCwieSI6ODQ0LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjUwLCJ5Ijo4MzEuNiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo2NiwieSI6NzgwLjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NzQsInkiOjczNy40LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjgzLCJ5Ijo3MTUuMSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo5MSwieSI6NjkxLjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTAwLCJ5Ijo2NjkuNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMDcsInkiOjY0Ny4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjExNiwieSI6NjI4LjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTI0LCJ5Ijo2MDUuMSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMzMsInkiOjU4OC4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE0MSwieSI6NTY3LjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTUwLCJ5Ijo1NTAuMywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNTgsInkiOjUzNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNjYsInkiOjUxOS4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE3NSwieSI6NTA0LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTgzLCJ5Ijo0OTEuOSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxOTEsInkiOjQ4MC4xLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIwMCwieSI6NDY5LjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjA3LCJ5Ijo0NTkuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyMTYsInkiOjQ1MS4xLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIyNSwieSI6NDQyLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIzMywieSI6NDM0LjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjQxLCJ5Ijo0MjcuOSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyNTAsInkiOjQyMS45LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI1OCwieSI6NDE2LjQsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjY1LCJ5Ijo0MTEuNiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyNzMsInkiOjQwOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyODMsInkiOjQwNC4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI5MSwieSI6NDAwLjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzAwLCJ5IjozOTcuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozMDgsInkiOjM5NC41LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjMxNiwieSI6MzkyLjMsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzI1LCJ5IjozOTAuMywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozMzMsInkiOjM4OC41LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM0MCwieSI6Mzg3LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM1MCwieSI6Mzg1LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzU4LCJ5IjozODQuNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozNjYsInkiOjM4My42LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM3MywieSI6MzgyLjcsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzgzLCJ5IjozODIuMSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozOTEsInkiOjM4MS40LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQwMCwieSI6MzgwLjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDA4LCJ5IjozODAuNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0MTYsInkiOjM4MC4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQyNSwieSI6Mzc5LjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDMzLCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn1dfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/test-results/surfaces-ha-sheet-ha-sheet-c6f68-nchored-corners-and-its-pad-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r203/tests-visual/surfaces/ha-sheet.spec.ts",
+                    "column": 80,
+                    "line": 114
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b470e836d4d487bc1fd-8d25184e03ad44527dce",
+          "file": "surfaces/ha-sheet.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "ha sheet · a fling to 0 the host refuses springs back to its rung",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3769,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ fling {\"project\":\"chromium-phone\",\"vh\":844,\"before\":379.8125,\"last\":{\"t\":1979,\"y\":379.8,\"o\":1,\"state\":\"open\"},\"maxY\":749.4,\"asks\":[true,false],\"frames\":[{\"t\":-4,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":12,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":20,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":29,\"y\":439.8,\"o\":1,\"state\":\"open\"},{\"t\":37,\"y\":439.8,\"o\":1,\"state\":\"open\"},{\"t\":45,\"y\":439.8,\"o\":1,\"state\":\"open\"},{\"t\":54,\"y\":439.8,\"o\":1,\"state\":\"open\"},{\"t\":62,\"y\":499.8,\"o\":1,\"state\":\"open\"},{\"t\":70,\"y\":499.8,\"o\":1,\"state\":\"open\"},{\"t\":79,\"y\":499.8,\"o\":1,\"state\":\"open\"},{\"t\":87,\"y\":559.8,\"o\":1,\"state\":\"open\"},{\"t\":95,\"y\":559.8,\"o\":1,\"state\":\"open\"},{\"t\":104,\"y\":559.8,\"o\":1,\"state\":\"open\"},{\"t\":112,\"y\":619.8,\"o\":1,\"state\":\"open\"},{\"t\":120,\"y\":619.8,\"o\":1,\"state\":\"open\"},{\"t\":129,\"y\":619.8,\"o\":1,\"state\":\"open\"},{\"t\":136,\"y\":679.8,\"o\":1,\"state\":\"open\"},{\"t\":144,\"y\":679.8,\"o\":1,\"state\":\"open\"},{\"t\":154,\"y\":679.8,\"o\":1,\"state\":\"open\"},{\"t\":162,\"y\":739.8,\"o\":1,\"state\":\"open\"},{\"t\":170,\"y\":739.8,\"o\":1,\"state\":\"open\"},{\"t\":179,\"y\":739.8,\"o\":1,\"state\":\"open\"},{\"t\":187,\"y\":739.8,\"o\":1,\"state\":\"open\"},{\"t\":195,\"y\":749.4,\"o\":1,\"state\":\"open\"},{\"t\":204,\"y\":738.7,\"o\":1,\"state\":\"open\"},{\"t\":211,\"y\":721.3,\"o\":1,\"state\":\"open\"},{\"t\":221,\"y\":701.6,\"o\":1,\"state\":\"open\"},{\"t\":229,\"y\":675.2,\"o\":1,\"state\":\"open\"},{\"t\":237,\"y\":650,\"o\":1,\"state\":\"open\"},{\"t\":245,\"y\":623.9,\"o\":1,\"state\":\"open\"},{\"t\":254,\"y\":598.5,\"o\":1,\"state\":\"open\"},{\"t\":262,\"y\":574.2,\"o\":1,\"state\":\"open\"},{\"t\":271,\"y\":551,\"o\":1,\"state\":\"open\"},{\"t\":279,\"y\":529.4,\"o\":1,\"state\":\"open\"},{\"t\":287,\"y\":510,\"o\":1,\"state\":\"open\"},{\"t\":295,\"y\":492,\"o\":1,\"state\":\"open\"},{\"t\":304,\"y\":476,\"o\":1,\"state\":\"open\"},{\"t\":312,\"y\":461.7,\"o\":1,\"state\":\"open\"},{\"t\":320,\"y\":448.9,\"o\":1,\"state\":\"open\"},{\"t\":328,\"y\":437.8,\"o\":1,\"state\":\"open\"},{\"t\":337,\"y\":428.5,\"o\":1,\"state\":\"open\"},{\"t\":345,\"y\":419.6,\"o\":1,\"state\":\"open\"},{\"t\":354,\"y\":412.4,\"o\":1,\"state\":\"open\"},{\"t\":362,\"y\":406.2,\"o\":1,\"state\":\"open\"},{\"t\":370,\"y\":401,\"o\":1,\"state\":\"open\"},{\"t\":378,\"y\":396.6,\"o\":1,\"state\":\"open\"},{\"t\":387,\"y\":393.2,\"o\":1,\"state\":\"open\"},{\"t\":395,\"y\":389.8,\"o\":1,\"state\":\"open\"},{\"t\":402,\"y\":387.5,\"o\":1,\"state\":\"open\"},{\"t\":411,\"y\":385.7,\"o\":1,\"state\":\"open\"},{\"t\":421,\"y\":384,\"o\":1,\"state\":\"open\"},{\"t\":429,\"y\":382.4,\"o\":1,\"state\":\"open\"},{\"t\":437,\"y\":381.3,\"o\":1,\"state\":\"open\"},{\"t\":445,\"y\":380.6,\"o\":1,\"state\":\"open\"},{\"t\":454,\"y\":380,\"o\":1,\"state\":\"open\"},{\"t\":461,\"y\":379.5,\"o\":1,\"state\":\"open\"},{\"t\":470,\"y\":379.2,\"o\":1,\"state\":\"open\"},{\"t\":479,\"y\":379,\"o\":1,\"state\":\"open\"},{\"t\":487,\"y\":378.8,\"o\":1,\"state\":\"open\"},{\"t\":495,\"y\":378.7,\"o\":1,\"state\":\"open\"},{\"t\":504,\"y\":378.7,\"o\":1,\"state\":\"open\"},{\"t\":512,\"y\":378.7,\"o\":1,\"state\":\"open\"},{\"t\":520,\"y\":378.8,\"o\":1,\"state\":\"open\"},{\"t\":529,\"y\":378.8,\"o\":1,\"state\":\"open\"},{\"t\":537,\"y\":378.9,\"o\":1,\"state\":\"open\"},{\"t\":545,\"y\":378.9,\"o\":1,\"state\":\"open\"},{\"t\":554,\"y\":379,\"o\":1,\"state\":\"open\"},{\"t\":562,\"y\":379.1,\"o\":1,\"state\":\"open\"},{\"t\":570,\"y\":379.2,\"o\":1,\"state\":\"open\"},{\"t\":577,\"y\":379.2,\"o\":1,\"state\":\"open\"},{\"t\":586,\"y\":379.3,\"o\":1,\"state\":\"open\"},{\"t\":595,\"y\":379.4,\"o\":1,\"state\":\"open\"},{\"t\":604,\"y\":379.4,\"o\":1,\"state\":\"open\"},{\"t\":611,\"y\":379.5,\"o\":1,\"state\":\"open\"},{\"t\":620,\"y\":379.5,\"o\":1,\"state\":\"open\"},{\"t\":629,\"y\":379.6,\"o\":1,\"state\":\"open\"},{\"t\":637,\"y\":379.6,\"o\":1,\"state\":\"open\"},{\"t\":645,\"y\":379.6,\"o\":1,\"state\":\"open\"},{\"t\":654,\"y\":379.7,\"o\":1,\"state\":\"open\"},{\"t\":662,\"y\":379.7,\"o\":1,\"state\":\"open\"},{\"t\":670,\"y\":379.7,\"o\":1,\"state\":\"open\"},{\"t\":679,\"y\":379.7,\"o\":1,\"state\":\"open\"},{\"t\":687,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":695,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":704,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":712,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":719,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":729,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":737,\"y\":379.8,\"o\":1,\"state\":\"open\"},{\"t\":745,\"y\":379.8,\"o\":1,\"state\":\"open\"}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T18:33:59.892Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fling",
+                      "contentType": "application/json",
+                      "body": "eyJwcm9qZWN0IjoiY2hyb21pdW0tcGhvbmUiLCJ2aCI6ODQ0LCJiZWZvcmUiOjM3OS44MTI1LCJsYXN0Ijp7InQiOjE5NzksInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSwibWF4WSI6NzQ5LjQsImFza3MiOlt0cnVlLGZhbHNlXSwiZnJhbWVzIjpbeyJ0IjotNCwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTIsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIwLCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyOSwieSI6NDM5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzcsInkiOjQzOS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ1LCJ5Ijo0MzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1NCwieSI6NDM5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NjIsInkiOjQ5OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjcwLCJ5Ijo0OTkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo3OSwieSI6NDk5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6ODcsInkiOjU1OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjk1LCJ5Ijo1NTkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMDQsInkiOjU1OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjExMiwieSI6NjE5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTIwLCJ5Ijo2MTkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxMjksInkiOjYxOS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjEzNiwieSI6Njc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTQ0LCJ5Ijo2NzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNTQsInkiOjY3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE2MiwieSI6NzM5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTcwLCJ5Ijo3MzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoxNzksInkiOjczOS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjE4NywieSI6NzM5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MTk1LCJ5Ijo3NDkuNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyMDQsInkiOjczOC43LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIxMSwieSI6NzIxLjMsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjIxLCJ5Ijo3MDEuNiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyMjksInkiOjY3NS4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjIzNywieSI6NjUwLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI0NSwieSI6NjIzLjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MjU0LCJ5Ijo1OTguNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjoyNjIsInkiOjU3NC4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI3MSwieSI6NTUxLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjI3OSwieSI6NTI5LjQsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6Mjg3LCJ5Ijo1MTAsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6Mjk1LCJ5Ijo0OTIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzA0LCJ5Ijo0NzYsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzEyLCJ5Ijo0NjEuNywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozMjAsInkiOjQ0OC45LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjMyOCwieSI6NDM3LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzM3LCJ5Ijo0MjguNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozNDUsInkiOjQxOS42LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM1NCwieSI6NDEyLjQsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6MzYyLCJ5Ijo0MDYuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozNzAsInkiOjQwMSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0IjozNzgsInkiOjM5Ni42LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjM4NywieSI6MzkzLjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6Mzk1LCJ5IjozODkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0MDIsInkiOjM4Ny41LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQxMSwieSI6Mzg1LjcsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDIxLCJ5IjozODQsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDI5LCJ5IjozODIuNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0MzcsInkiOjM4MS4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ0NSwieSI6MzgwLjYsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDU0LCJ5IjozODAsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDYxLCJ5IjozNzkuNSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo0NzAsInkiOjM3OS4yLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ3OSwieSI6Mzc5LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjQ4NywieSI6Mzc4LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NDk1LCJ5IjozNzguNywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1MDQsInkiOjM3OC43LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjUxMiwieSI6Mzc4LjcsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NTIwLCJ5IjozNzguOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1MjksInkiOjM3OC44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjUzNywieSI6Mzc4LjksIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NTQ1LCJ5IjozNzguOSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1NTQsInkiOjM3OSwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1NjIsInkiOjM3OS4xLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjU3MCwieSI6Mzc5LjIsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NTc3LCJ5IjozNzkuMiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo1ODYsInkiOjM3OS4zLCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjU5NSwieSI6Mzc5LjQsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NjA0LCJ5IjozNzkuNCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo2MTEsInkiOjM3OS41LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjYyMCwieSI6Mzc5LjUsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NjI5LCJ5IjozNzkuNiwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo2MzcsInkiOjM3OS42LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjY0NSwieSI6Mzc5LjYsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NjU0LCJ5IjozNzkuNywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo2NjIsInkiOjM3OS43LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjY3MCwieSI6Mzc5LjcsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6Njc5LCJ5IjozNzkuNywibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo2ODcsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjY5NSwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NzA0LCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo3MTIsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjcxOSwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9LHsidCI6NzI5LCJ5IjozNzkuOCwibyI6MSwic3RhdGUiOiJvcGVuIn0seyJ0Ijo3MzcsInkiOjM3OS44LCJvIjoxLCJzdGF0ZSI6Im9wZW4ifSx7InQiOjc0NSwieSI6Mzc5LjgsIm8iOjEsInN0YXRlIjoib3BlbiJ9XX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b470e836d4d487bc1fd-a37beb90ac5b8c6ee6d4",
+          "file": "surfaces/ha-sheet.spec.ts",
+          "line": 119,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T18:33:54.922Z",
+    "duration": 8980.359,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

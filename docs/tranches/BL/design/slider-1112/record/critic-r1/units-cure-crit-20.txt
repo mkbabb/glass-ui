@@ -1,0 +1,37 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit-20
+
+ ❯ tests/components/slider.stream.test.ts (6 tests | 1 failed) 71ms
+     × follows the model again after the release 10ms
+(node:74544) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.stream.test.ts > Slider hand and model > follows the model again after the release
+AssertionError: expected [ 40 ] to deeply equal [ 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
++   40,
+  ]
+
+ ❯ tests/components/slider.stream.test.ts:112:42
+    110|         expect(root.props("modelValue")).toEqual([40]);
+    111|         await wrapper.setProps({ modelValue: [41] });
+    112|         expect(root.props("modelValue")).toEqual([41]);
+       |                                          ^
+    113|         wrapper.unmount();
+    114|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 57 passed (58)
+      Tests  1 failed | 487 passed | 1 expected fail | 1 skipped (490)
+   Start at  12:52:50
+   Duration  22.23s (transform 1.68s, setup 2.09s, import 10.82s, tests 14.61s, environment 9.28s)
+

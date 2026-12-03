@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/trees/c8-1112
+
+stdout | tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (bottom)
+[c8] bottom: dim at rest 0.225 (law 0.412), past-edge true; brought to 0 while open: dim 0.000, past-edge true
+
+stdout | tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (right)
+[c8] right: dim at rest 0.225 (law 0.412), past-edge true; brought to 0 while open: dim 0.000, past-edge true
+
+ ❯ tests/c8/c8-leave-lower.test.ts (2 tests | 2 failed) 3117ms
+     × rests at the law at its new lowest rung (bottom) 1581ms
+     × rests at the law at its new lowest rung (right) 1535ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (bottom)
+ FAIL  tests/c8/c8-leave-lower.test.ts > a lowest rung lowered while the sheet leaves, then opened again mid-exit > rests at the law at its new lowest rung (right)
+AssertionError: expected 0.22472727272727272 to be close to 0.41200000000000003, received difference is 0.1872727272727273, but expected 0.0005
+ ❯ tests/c8/c8-leave-lower.test.ts:102:30
+    100|                     `brought to 0 while open: dim ${down.dim.toFixed(3…
+    101|             );
+    102|             expect(rest.dim).toBeCloseTo(LAW(0.3), 3);
+       |                              ^
+    103|             expect(rest.past).toBe(false);
+    104|             expect(down.dim).toBeCloseTo(0.28, 3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:36:38
+   Duration  4.21s (transform 404ms, setup 45ms, import 672ms, tests 3.12s, environment 219ms)
+

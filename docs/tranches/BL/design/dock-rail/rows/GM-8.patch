@@ -90,10 +90,10 @@ index 11547e8..3931eb7 100644
          .dock-trigger:active:not([aria-disabled="true"]) {
              scale: 1;
 diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
-index e715db1..8f241f6 100644
+index 1e8916a..978b4ea 100644
 --- a/src/components/menu/DropdownMenuContent.vue
 +++ b/src/components/menu/DropdownMenuContent.vue
-@@ -7,6 +7,7 @@ import type {
+@@ -10,6 +10,7 @@ import type {
  import {
      outsideAttrs,
      overlayContentAttrs,
@@ -101,72 +101,30 @@ index e715db1..8f241f6 100644
      useDockParticipation,
      useLeaveFinished,
      useModalShortcutBarrier,
-@@ -48,6 +49,10 @@ const forwardedAttrs = computed(() => {
- const family = useMenuFamily();
- const ContentComp = family.parts.Content;
- const PortalComp = family.parts.Portal;
-+/* The root overhead publishes `open` and `modal`; the family reads its own reka root
-+   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
-+   leaves the page's keyboard live and keeps its accelerators. */
-+const menuRoot = family.injectRoot();
- const placementProps = computed(() =>
-     family.trigger === "context"
-         ? {
-@@ -62,12 +67,10 @@ const placementProps = computed(() =>
-               alignOffset: props.alignOffset,
-               avoidCollisions: true,
-               collisionPadding: 16,
-+              // Against the trigger at rest, so a press does not move the menu.
-+              reference: restingAnchor(menuRoot?.triggerElement?.value),
-           },
- );
--/* The root overhead publishes `open` and `modal`; the family reads its own reka root
--   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
--   leaves the page's keyboard live and keeps its accelerators. */
--const menuRoot = family.injectRoot();
- useModalShortcutBarrier(
-     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
- );
-diff --git a/src/components/menu/context.ts b/src/components/menu/context.ts
-index bcb3afe..6bc7a83 100644
---- a/src/components/menu/context.ts
-+++ b/src/components/menu/context.ts
-@@ -28,10 +28,12 @@ export type MenuPart =
-     | "SubContent"
-     | "ItemIndicator";
- 
--/** The live root state a part needs: open, modal, and the root's own close channel. */
-+/** The live root state a part needs: open, modal, the root's own close channel, and the
-+ *  trigger a dropdown places against (a context menu has none). */
- export interface MenuRootState {
-     readonly open: Readonly<Ref<boolean>>;
-     readonly modal: Readonly<Ref<boolean>>;
-+    readonly triggerElement?: Readonly<Ref<HTMLElement | undefined>>;
-     onOpenChange: (open: boolean) => void;
- }
- 
+@@ -112,7 +113,9 @@ const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRoo
+ const contentRef = ref();
+ const leaving = useLeavingPopper({
+     open: () => menuRoot?.open.value ?? false,
+-    anchor: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
++    // Against the trigger at rest, so a press does not move the menu.
++    anchor: () =>
++        (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
+     trigger: () => dropdownRoot?.triggerElement.value,
+     content: () => unrefElement(contentRef),
+ });
 diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
-index ce5fe62..06fb2a0 100644
+index f703194..dad565e 100644
 --- a/src/components/popover/PopoverContent.vue
 +++ b/src/components/popover/PopoverContent.vue
-@@ -12,6 +12,7 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+@@ -16,6 +16,7 @@ import type {
  import {
      outsideAttrs,
      overlayContentAttrs,
 +    restingAnchor,
      useDockParticipation,
+     useExitPress,
      useLeaveFinished,
-     useModalShortcutBarrier,
-@@ -93,7 +94,7 @@ const placementProps = computed(() => ({
-     sideOffset: props.sideOffset,
-     align: props.align,
-     alignOffset: props.alignOffset,
--    reference: props.reference ?? ownTrigger.value,
-+    reference: props.reference ?? restingAnchor(ownTrigger.value),
-     avoidCollisions: true,
-     collisionPadding: 16,
- }));
-@@ -180,7 +181,8 @@ const leave = useLeaveFinished({
+@@ -187,7 +188,8 @@ const leave = useLeaveFinished({
     anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
     a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
     its content never positioned. The popover's root knows its trigger, so the content
@@ -176,11 +134,20 @@ index ce5fe62..06fb2a0 100644
  const ownTrigger = computed<Element | undefined>(() => {
      if (props.reference) return undefined;
      if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
+@@ -281,7 +283,7 @@ const leaving = useLeavingPopper({
+     open: () =>
+         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+         false,
+-    anchor: () => props.reference ?? ownTrigger.value,
++    anchor: () => props.reference ?? restingAnchor(ownTrigger.value),
+     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
+     content: () => unrefElement(contentRef),
+ });
 diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
-index 817c445..a929282 100644
+index 6430c25..43811e6 100644
 --- a/src/components/select/SelectContent.vue
 +++ b/src/components/select/SelectContent.vue
-@@ -27,6 +27,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
+@@ -28,6 +28,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
  import { cn } from "../_shared/class-names";
  import {
      outsideAttrs,
@@ -188,15 +155,17 @@ index 817c445..a929282 100644
      useDockParticipation,
      useExitPress,
      useLeaveFinished,
-@@ -100,6 +101,8 @@ const rootAttrs = computed(() => ({
-               align: props.align,
-               alignOffset: props.alignOffset,
-               avoidCollisions: true,
+@@ -139,7 +140,9 @@ const leaving = useLeavingPopper({
+     anchor: () =>
+         sheet.value
+             ? viewportFoot
+-            : ((attrs.reference as Element | undefined) ?? selectRoot?.triggerElement.value),
++            : ((attrs.reference as Element | undefined) ??
 +              // Against the trigger at rest, so a press does not move the list.
-+              reference: restingAnchor(selectRoot?.triggerElement.value),
-           }),
- }));
- /* The stamp comes from the ONE module now, not from a hand-copied attribute
++              restingAnchor(selectRoot?.triggerElement.value)),
+     trigger: () => selectRoot?.triggerElement.value,
+     content: () => document.getElementById(selectRoot?.contentId ?? ""),
+ });
 diff --git a/tests/components/custom/overlay/restingAnchor.test.ts b/tests/components/custom/overlay/restingAnchor.test.ts
 new file mode 100644
 index 0000000..c846733
