@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== cure @ cb93b4a
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/trees/critic3-cure
+
+
+ Test Files  36 passed (36)
+      Tests  280 passed (280)
+   Start at  05:43:40
+   Duration  24.67s (transform 1.52s, setup 1.84s, import 9.37s, tests 23.38s, environment 8.25s)
+
+== round 2's lock row on the base, the cure's lock test against it
+ ❯ tests/components/_shared/root-scroll-lock.test.ts (19 tests | 3 failed) 92ms
+     × counts no finger for a press whose touch's start it never hears 26ms
+     × still waits when the touch's start comes in the press's task 22ms
+     × lets go when a touch begins and no finger from before is on the screen 23ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > counts no finger for a press whose touch's start it never hears
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > still waits when the touch's start comes in the press's task
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > lets go when a touch begins and no finger from before is on the screen
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+== the base's own lock, the cure's lock test against it
+ ❯ tests/components/_shared/root-scroll-lock.test.ts (19 tests | 10 failed) 74ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected undefined to be [Function useRootScrollLock] // Object.is equality
+TypeError: useRootScrollLock is not a function
+TypeError: useRootScrollLock is not a function
+AssertionError: expected '' to be 'hidden' // Object.is equality
+AssertionError: expected '' to be 'hidden' // Object.is equality
+AssertionError: expected '' to be 'hidden' // Object.is equality

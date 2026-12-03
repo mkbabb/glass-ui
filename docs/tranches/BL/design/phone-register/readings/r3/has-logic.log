@@ -1,0 +1,126 @@
+== base: 6 rules name a detented bottom sheet, 0 key on :has()
+   plain --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   plain height: 100dvh; bottom: auto
+   plain left: 0; right: 0; bottom: 0
+   plain --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                 var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        )
+   plain translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px))
+   plain border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   without :has(), kept: --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl) | height: 100dvh; bottom: auto | left: 0; right: 0; bottom: 0 | --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                 var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        ) | translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px)) | border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+== r2: 10 rules name a detented bottom sheet, 2 key on :has()
+   has   grid-template-rows: minmax(0, 1fr)
+   has   position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 0; block-size: var(--space-family)
+   plain padding-inline-end: calc(var(--touch-target) + var(--space-atom))
+   plain margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2)
+   plain --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   plain height: 100dvh; bottom: auto
+   plain left: 0; right: 0; bottom: 0
+   plain --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                
+                var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        )
+   plain translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px))
+   plain border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   without :has(), kept: padding-inline-end: calc(var(--touch-target) + var(--space-atom)) | margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2) | --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl) | height: 100dvh; bottom: auto | left: 0; right: 0; bottom: 0 | --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                
+                var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        ) | translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px)) | border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+== cure: 10 rules name a detented bottom sheet, 4 key on :has()
+   has   grid-template-rows: minmax(0, 1fr)
+   has   position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 0; block-size: var(--space-family)
+   has   padding-inline-end: calc(var(--touch-target) + var(--space-atom))
+   has   margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2)
+   plain --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   plain height: 100dvh; bottom: auto
+   plain left: 0; right: 0; bottom: 0
+   plain --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                
+                var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        )
+   plain translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px))
+   plain border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)
+   without :has(), kept: --sheet-edge-direction: to bottom; border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl) | height: 100dvh; bottom: auto | left: 0; right: 0; bottom: 0 | --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        ); block-size: var(--_sheet-size); --_sheet-floor: calc(
+             2 *
+                var(--space-family) + var(--sheet-seam-width) +
+                
+                var(--touch-target) +
+                 2 * var(--space-body) +
+                
+                var(--space-body) + var(--sheet-seam-width) + 
+                1lh + 
+                var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
+        ); min-block-size: var(--_sheet-floor); max-block-size: 100dvh; --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        ) | translate: 0 var(--_sheet-below-floor); max-block-size: calc(100dvh - env(safe-area-inset-top, 0px)) | border-start-start-radius: var(--radius-3xl); border-start-end-radius: var(--radius-3xl)

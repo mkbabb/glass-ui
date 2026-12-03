@@ -1,0 +1,77 @@
+== base release/11.2.0 d515ec44b; release/11.2.0 now at d515ec44b
+ok    cure.patch
+ok    g-hf-scroll-2.patch
+ok    g-hover-1-g-hf-map-1.patch
+ok    g-hs-2.patch
+== the three rows together equal cure.patch's tree
+rows 0401e63fbab7478ad419ea7191f48d3e7d1a8971 cure 0401e63fbab7478ad419ea7191f48d3e7d1a8971 same
+FAIL  forward phone-scroll/cure.patch (6bc97806d45b): error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+FAIL  reverse phone-scroll/cure.patch: error: patch failed: src/components/sheet/SheetContent.vue:176 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  forward phone-scroll/landing-1112.patch (15da229802d1): error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+ok    reverse phone-scroll/landing-1112.patch
+FAIL  forward phone-scroll/slide.patch (f2b57944cfdc): error: patch failed: src/components/sheet/SheetContent.vue:174 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  reverse phone-scroll/slide.patch: error: patch failed: tests/setup.ts:141 error: tests/setup.ts: patch does not apply 
+FAIL  forward dock-frames/cure-11.1.2.patch (89d20ea86351): error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+FAIL  reverse dock-frames/cure-11.1.2.patch: error: patch failed: src/components/slider/styles.css:309 error: src/components/slider/styles.css: patch does not apply 
+FAIL  forward dock-frames/cure-release-11.1.2.patch (b4e78f6fbdea): error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+FAIL  reverse dock-frames/cure-release-11.1.2.patch: error: patch failed: src/components/slider/styles.css:312 error: src/components/slider/styles.css: patch does not apply 
+ok    forward repin-leave/landing.patch (4e1fb13f2041)
+FAIL  reverse repin-leave/landing.patch: error: tests/components/sheet/sheet-root.test.ts: does not exist in index error: patch failed: tests/components/popover.contract.test.ts:199 
+FAIL  forward repin-leave/cure.patch (cb71ba28bf3c): error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+FAIL  reverse repin-leave/cure.patch: error: tests/components/sheet/sheet-root.test.ts: does not exist in index error: patch failed: tests/components/popover.contract.test.ts:199 
+== stacked
+n/a   slide.patch does not apply first: error: patch failed: src/components/sheet/SheetContent.vue:174
+FAIL  phone-register/cure.patch then phone-scroll/slide.patch: error: patch failed: src/components/sheet/SheetContent.vue:174 error: src/components/sheet/SheetContent.vue: patch does not apply 
+ok    repin-leave/landing.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then repin-leave/landing.patch
+n/a   cure.patch does not apply first: error: patch failed: src/components/dialog/DialogContent.vue:18
+FAIL  phone-register/cure.patch then repin-leave/cure.patch: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+n/a   cure-11.1.2.patch does not apply first: error: patch failed: scripts/regen-spring-tokens.mjs:22
+FAIL  phone-register/cure.patch then dock-frames/cure-11.1.2.patch: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+n/a   cure-release-11.1.2.patch does not apply first: error: patch failed: scripts/regen-spring-tokens.mjs:22
+FAIL  phone-register/cure.patch then dock-frames/cure-release-11.1.2.patch: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+== the leave fix as it landed on release/11.1.2 (c55b2add5, 11.1.4)
+ok    .idx-kcs3/leave-c55b2add5.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then .idx-kcs3/leave-c55b2add5.patch
+ok    .idx-kcs3/leave-c55b2add5.patch then rows/g-hf-scroll-2.patch
+ok    .idx-kcs3/leave-c55b2add5.patch then rows/g-hover-1-g-hf-map-1.patch
+ok    .idx-kcs3/leave-c55b2add5.patch then rows/g-hs-2.patch
+== slide.patch's sheet/styles.css hunks alone
+ok    slide.patch styles hunks then cure.patch
+ok    cure.patch then slide.patch styles hunks
+== on dock-hover's merge of 11.1.4 into release/11.2.0 (tree 953beac7, dock-hover merge tree 953beac7 (src, tests, README))
+ok    cure.patch on 953beac7
+ok    g-hf-scroll-2.patch on 953beac7
+ok    g-hover-1-g-hf-map-1.patch on 953beac7
+ok    g-hs-2.patch on 953beac7
+    Checking patch README.md...
+    Checking patch src/components/_shared/overlay/root-scroll-lock.ts...
+    Checking patch src/components/sheet/styles.css...
+    Hunk #1 succeeded at 89 (offset 8 lines).
+    Hunk #2 succeeded at 312 (offset 8 lines).
+    Hunk #3 succeeded at 323 (offset 8 lines).
+    Hunk #4 succeeded at 400 (offset 8 lines).
+    Hunk #5 succeeded at 720 (offset 13 lines).
+    Checking patch src/composables/dom/index.ts...
+    Checking patch src/index.ts...
+    Checking patch src/styles/tokens/light-dark.css...
+    Checking patch src/styles/tokens/sizing.css...
+    Checking patch src/styles/typography/scale.css...
+    Checking patch tests/components/_shared/root-scroll-lock.test.ts...
+    Checking patch tests/components/dialog/modal-root-lock.test.ts...
+    Checking patch tests/components/sheet/sheet-close-rung.test.ts...
+    Checking patch tests/public-surface.spec.ts...
+ok    slide.patch styles hunks then cure.patch, on 953beac7
+== shared files
+phone-scroll/slide.patch: b/src/components/sheet/styles.css 
+repin-leave/landing.patch: b/src/components/sheet/styles.css 
+.idx-kcs3/leave-c55b2add5.patch: b/src/components/sheet/styles.css 
+dock-frames/cure-11.1.2.patch: 
+dock-frames/cure-release-11.1.2.patch: 
+dock-hover's merge (d515ec44b to 953beac7) and this lane: b/src/components/sheet/styles.css 
+== hunks in the shared file, src/components/sheet/styles.css
+phone-register/cure.patch: -81,7 -302,7 -312,12 -389,6 -619,7 
+phone-scroll/slide.patch: -59,10 -573,9 -613,23 
+repin-leave/landing.patch: -73,6 -422,6 
+.idx-kcs3/leave-c55b2add5.patch: -73,6 -422,6 
+exit=0

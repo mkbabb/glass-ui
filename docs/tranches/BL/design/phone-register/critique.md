@@ -501,3 +501,285 @@ ids. The six letters are signed and carry no internal ids.
 - The permission check refused `rm -rf` on the trees, so they stay for the owner to remove,
   with round 1's and the build's.
 - The page, scripts and readings are in `critic2/`.
+
+## Round 3 (2026-12-03, independent critic)
+
+Model: claude-opus-5-5 (Opus).
+
+**Verdict: holds after fixes, none blocking.** Every figure the record gives reads the same in
+Chromium 149 and WebKit 26.5, and in Firefox 151 where it bears: 320, 390, 430 and 1440, light and
+dark, Reduce Motion and RTL. S1 to S3 are cured for the shapes the brief names, and S4 is folded.
+Three to fix and a set of notes. None of them is in a consumer's shape as it stands at 11.2.0:
+- the sheet's own `scroll`, over a body whose overflow a site sets visible, scrolls the leading
+  header away and passes rows under the ✕ (S1's class);
+- a leading header hidden with Tailwind's `hidden` class takes the shared row, and the outward
+  wording names `hidden` beside the class `sr-only`;
+- SITES leaves out the atlas spec that fails once atlas lifts its head and deletes its phone block.
+
+### How it was read
+
+- **Base.** `release/11.2.0` at `d515ec44b` (11.2.0-rc.3), its log read at 05:25 and again at
+  05:55: unchanged, and the merge of 11.1.4 has not landed. Two archive trees without `docs/`,
+  each its own git root, `node_modules` linked to the main checkout:
+  - `trees/critic3-base`;
+  - `trees/critic3-cure`, with `cure.patch` (sha256 `1538beb4e3d3…`) applied clean. Its `src`,
+    `tests` and README equal the build's `trees/cure`.
+- **Patches** (`critic3/apply-check.sh`, `critic3/apply-merge.sh`, through a throwaway index):
+  - each row patch and `cure.patch` apply on the base. The three rows together give
+    `cure.patch`'s tree diff, and they apply in every order of pairs;
+  - repin-leave's `landing.patch` (`4e1fb13f2041…`) and the leave fix as it landed
+    (`c55b2add5`'s `src`, `tests` and README) each stack with `cure.patch` in both orders, and
+    under each row;
+  - the phone lane's `slide.patch` (`f2b57944cfdc…`) fails on the base at `SheetContent.vue:174`.
+    Its `sheet/styles.css` hunks stack with `cure.patch` in both orders, and the leave fix, those
+    hunks and `cure.patch` apply together;
+  - on dock-hover's merge tree `953beac7` (read from `merge-r3`'s objects into a throwaway index)
+    every patch applies. The sheet stylesheet's hunks land 8 lines later (1 to 4) and 13 (5),
+    and `slide.patch`'s styles hunks then `cure.patch` apply. That tree keeps the sheet's
+    children (✕, grip, region) where the four rules look for them.
+- **Witness.** `critic3/` holds a page, a build script and a probe written for this round. The
+  page is round 2's critic page with the build's round 3 shapes, plus:
+  - a `<form>` holding the header and 30 field rows, each with a trailing 44 px button;
+  - the sheet's `scroll` with a leading header and three sections straight in the region, and
+    with one body whose overflow the site sets visible;
+  - a leading header hidden by Tailwind's `hidden` class, and one whose style attribute is set
+    to `display:none` after mount (as markup written outside Vue spells it);
+  - atlas's Filters as a desk sees it (a right sheet, no detents, atlas's rules at 768 px and
+    up), its head in the wrapper and lifted out of it;
+  - atlas's drawer spec's measures (`FilterPanel.drawer.browser.spec.ts` 419, and 508 to 535) on
+    the phone copies;
+  - the lock's touch, tap and script cells, the script ones in the press's own task and a task
+    later, with every pointer and touch event that reaches `window` and the order of the press's
+    microtask, a posted message and a timer.
+
+  One browser per run, a context per cell:
+  - Chromium 149: `critic3/readings/chromium.json` (70 cells a tree), `chromium-side.json` and
+    `chromium-vis.json`;
+  - WebKit 26.5: `critic3/readings/webkit.json` (61 cells a tree), through
+    `guarded --exclusive webkit`;
+  - Firefox 151: `critic3/readings/firefox.json` (30 cells a tree; a mouse at the phone's width,
+    as Playwright's Firefox has no mobile viewport) and `title-box-firefox.json`.
+- **Units** (`critic3/readings/unit.log`, two workers):
+  - on the cure, the lane's set with round 1's critic's backdrop unit: 36 files, 280 tests, all
+    passed. The public surface spec reads 100 of 100 against my library build, and
+    `vue-tsc --noEmit` exits 0 (`surface-typecheck.log`);
+  - the cure's lock file against round 2's lock row: 3 of 19 fail, the three new cases;
+  - the same file against the base's lock: 10 fail.
+- **Bytes** (`critic3/readings/lib-bytes-cure.log`). My library build of the cure: the verifier
+  reads 3,136,812 unpacked bytes, fails the committed 3,131,947 and is CLEAN with the ratchet at
+  3,136,812. The lock's chunk is 2,296 B raw and 1,028 gzip, the sheet's stylesheet 11,106 and
+  2,113, README 21,406. Every figure is the record's.
+- **Consumers**, read from git only:
+  - atlas at `u/o45-atlas`, which has moved to `ed1c6ea` (04:58). The record cites `9ccb920`,
+    now `u/o45-w0-l1-atlas`; every atlas file SITES names reads the same at both;
+  - Home Assistant at its local `master` (`802bc318a`); its `origin/master` is July's and has no
+    phone sheet;
+  - value.js, keyframes, fourier and daraksha at `origin/master`.
+
+### Blocking
+
+None.
+
+### Should fix
+
+**S1. G-HS-2: the sheet's own `scroll` makes the region a scroller, and the pinned header scrolls
+under the ✕ with it.** The shared row trusts that the region's first child is pinned. With
+`scroll`, glass gives the region `overflow-y: auto`. Glass's own rule keeps each body child a
+scroller, so the region does not overflow, but a site that sets a body's overflow visible (atlas
+does this to its Filters wrapper) lets it. Then the header scrolls off with the region, and the
+rows pass under the ✕, which takes their press.
+
+`scrollvis`: a detented bottom sheet with `scroll`, a leading `DialogHeader`, then one body of 30
+rows with trailing 44 px buttons, its overflow set visible. Chromium, 0.9 rung
+(`chromium-vis.json`):
+
+| cell | base | cure |
+| --- | --- | --- |
+| the region's top, from the sheet's top | 57, below the ✕'s row | 13, the ✕'s top |
+| at rest: a row's control under the ✕ | none | none |
+| the region scrolled 300 px | none | rows 6 and 7 (44 x 18 and 44 x 26 px); the press goes to the ✕ |
+
+The same at 320 and 390. With the region's children left as glass makes them (`scroll`, three
+sections straight in the region, and `scrollbody`), the region does not scroll and no control
+reaches the ✕, in both engines.
+
+No consumer has the shape. keyframes' controls sheet has `scroll` and detents but no header, and
+atlas's dictionary sheet has `scroll` and no detents. Cure: add `:not([data-scroll])` to the one
+condition, so a sheet whose region scrolls keeps the grip's row, and say so in the rule's
+comment. Or keep it, and state in the comment and README that `scroll` with a body that does not
+scroll lets the head scroll under the ✕.
+
+**S2. G-HS-2: Tailwind's `hidden` class takes the shared row, and the wording invites it.** The
+condition reads `:not(.sr-only, [hidden], [style*="display: none"])`: the class `sr-only` and the
+attribute `hidden`. The outward text lists them side by side as if alike:
+- LANDING's changelog line: "(not `sr-only`, `hidden` or hidden by `v-show`)";
+- SITES: "not `sr-only`, not `hidden`", and "hide a leading header with `v-show`, `v-if` or
+  `hidden`".
+
+Every consumer writes Tailwind, where `hidden` is the class that hides an element. A leading
+header with `class="hidden"` (`twhidden`):
+
+| engine | base: grid, body's first line | cure |
+| --- | --- | --- |
+| Chromium 149 | 44 px + region, 58 | one row, 14, on the ✕'s row |
+| WebKit 26.5 | 58.92 | 14.92 |
+| Firefox 151 | 58.5 | 14.5 |
+
+A style attribute set to `display:none` outside Vue (`nospace`) reads the same, which the record
+states. Vue's own `v-show` writes `display: none;` and is caught in all three engines.
+
+Cure: add `.hidden` to the `:not()` list beside `.sr-only` (both Tailwind's hiding classes, four
+selectors, a few bytes). Whether or not it is added, say "the `hidden` attribute" where the
+attribute is meant, in the rule's comment, SITES (both places) and the changelog line.
+
+The brief asked for a sturdier form than an inline style string if one exists. ROOT names one (a
+`ResizeObserver` in `SheetContent.vue`) and declines it, because that file is rewritten by the
+leave fix and by `slide.patch`. No CSS form reads whether a box renders, and the observer would
+add script and bytes to a CSS-only row, so I take the markup read as the parsimonious choice. The
+cost is the list above.
+
+**S3. SITES, atlas: the spec the phone block exists for.** SITES asks atlas to lift its
+`DialogHeader` and delete the phone block (`FilterPanel.vue` 666 to 688). That block is there to
+pass the HF-8 describe in `FilterPanel.drawer.browser.spec.ts` (508 to 535), which then fails at
+320 and 390. On the lifted copy, Chromium and WebKit alike:
+
+| check (line) | asks | reads after the lift and the deletion |
+| --- | --- | --- |
+| "the head's row" (519) | at most 24 px | 53 |
+| "Clear N does not grow the row" (524) | at most 24 px | 53 |
+| "Clear N's target is clear of the ✕" (531) | 8 px between them | 4: glass's phone gutter is the 44 px ✕ and 4 px |
+| "the chrome above the body" (520) | at most 100 | 66, passes |
+
+SITES names only line 419 ("close centred on the head", 4.5 against 1). It should name the HF-8
+describe beside the block's deletion: the head is now the ✕'s 44 px row with glass's pinned-head
+padding and hairline, and Clear N stands 4 px from the ✕ on a phone (8 px at a desk). The 4 px
+is glass's gutter on every phone sheet that reserves one, so atlas either relaxes that check to
+4 or keeps Clear N further from the ✕.
+
+### Notes
+
+- **atlas's year strip.** In the Filters drawer, atlas prints the strip's buttons at its own
+  `--type-control` (`FilterPanel.vue` 734, `.cp-drawer__body :deep(:is(button, [role="radio"],
+  …))`; `type.css` 86 to 91: 16 px under a finger). That rule is unlayered and beats glass's
+  layered `.segmented-tab`, so 11.2.0 does not change that strip. SITES' 229 and 256 px are
+  glass's default strip. Its conclusion (the strip fits) stands; the figures are not atlas's.
+- **atlas's side sheet after the lift**, read (`chromium-side.json`, 820 and 1440, a mouse): the
+  same with the head in the wrapper and lifted. The head is at 21, its gutter 52 px, the title
+  0.59 and 0.12 px off the ✕'s middle, the body at 77, the foot 21 px from the plate's end, and
+  the ✕ takes its press. SITES can say so instead of "please look at it after the move".
+- **A second new name.** `--type-caption-floor` is a `:root` property a consumer can read, and
+  Home Assistant's `codegen-scale` copies it. It mirrors `--field-text-floor`, is not in
+  `.published-roster`, and the verifier is CLEAN; LANDING names it, and rounds 1 and 2 passed it.
+  The brief's "no new public name past the one export" reads against it, so it is the owner's
+  call.
+- **A tap on a closed root that closes on the touch's start** leaves the page held after the tap
+  until the next touch begins, in Chromium and WebKit (`tap:shadowcs`). The README's limit
+  covers it. On a phone nothing shows. On a laptop with a touch screen, the wheel and the keys
+  cannot scroll the page until the screen is touched again.
+- **One frame.** A leading header that mounts, unmounts or toggles `v-show` while the sheet is
+  open moves the grip between its band and its row, and the body by 44 px, in one frame. On the
+  base the header's own arrival moves the body in one frame too, so this is not new in kind.
+- **Firefox's title rect.** In Firefox the first client rect of a range over the title is a
+  zero-height rect, so a reading that takes it puts the title 22 px low. On the cure the title's
+  own box reads 19.73 px down the sheet, its middle on the ✕'s middle, in both Chromium and
+  Firefox (`title-box-*.json`). ROOT reads Firefox's title 8.77 px below Chromium's; the boxes
+  agree, so that offset is the reading's, as ROOT says, and its deltas stand.
+
+### What holds
+
+**G-HS-2.** Chromium and WebKit read the record's tables to the hundredth:
+- the title at 320, 390, 430 and 1440, and the site's row;
+- the description shape, the low detent, Home Assistant's head and atlas's entity sheet;
+- atlas's Filters as it stands, with and without its phone block (78 / 102 on both trees), and
+  lifted (title 0.5 px above the ✕'s middle, first body line 67; WebKit 0 and 67.92).
+
+Firefox 151 moves by the record's deltas: the title and first line 37.26 to 37.27 px, the site's
+row 44, atlas's lifted Filters 44.
+
+The edges:
+- **S1 holds for a site's wrapper and a form.** `wrap` and `form` at 320 and 390, in both
+  engines, read as the base: the scroller's top at 57, no control under the ✕ at rest or
+  scrolled 300 px.
+- **S3 holds for glass's own hiding forms.** `v-show` (light and dark), `v-if`, the `hidden`
+  attribute, `sr-only` and a deep header keep the grid `44px` and the region, with the first
+  line at 58 (58.92 in WebKit, 58.5 in Firefox).
+- **Without `:has()`.** Deleting every `:has(` rule drops 37 on the base and 40 on the cure. The
+  cure then reads as the base for the title, the row, `v-show`, the lifted Filters and Home
+  Assistant's head, in Chromium, WebKit and Firefox. The built library keeps each of the four
+  rules' `:has()` inside its `:where()`, so an engine without `:has()` matches none of them.
+- **The ✕** is 44 x 44 and takes its press at five points on every sheet cell. In RTL it stands
+  at the left, with the 48 px gutter.
+- **Reduce Motion and dark** read the same geometry.
+
+**G-HF-SCROLL-2.** Chromium, CDP touch at 390, a 250 px swipe, then a fresh swipe:
+
+| cell | base | cure |
+| --- | --- | --- |
+| a press beside the view (`hold`) | let go on the press; page 235 | held, 0; let go at the lift; next 235 |
+| the `v-if` backdrop, also Reduce Motion | let go on the press; 235 | held, 0; let go at the lift; next 235 |
+| an open root's backdrop | let go on the press; 235 | held, 0; let go at the lift; next 235 |
+| a closed root's backdrop, closed on the press (also Reduce Motion, dark) | let go on the press; 235 | the same as the base |
+| a closed root's backdrop, closed on the touch's start | let go on the press; 235 | held, 0; held at the lift and 800 ms after; next 235 |
+| glass's modal scrim pressed and swiped | held, not closed | the same |
+
+- In every touch cell, the first `touchstart` that reached `window` came after its press's
+  microtask and before the posted message and the timer.
+- **Script order, the press's own task**, in both engines: the hold, the backdrop and the open
+  root wait under the finger and let go at the lift. The closed root lets go on the press, as
+  the base. The closed root closed on the touch's start waits, stays held after the lift, and
+  lets go as the next touch starts.
+- **A task later:** Chromium lets go under the finger, as the base. WebKit waits.
+- **Taps** (Playwright's touchscreen) give the order pointerdown, microtask, touchstart,
+  pointerup, touchend, then the posted message, in both engines. The message runs after the
+  whole tap there.
+- **One count:** a site's hold and a modal Dialog's scrim make one count in either order, in
+  both engines.
+
+**G-SCROLL-1.** `Input` (`md` and `sm`), `Textarea`, `NumberFieldInput` and `CommandInput` read
+16 px under touch at 320 and 390 on both trees and in both engines, and 16.4 at 1440.
+
+**G-hover-1 and G-HF-MAP-1.**
+- Under touch at 320 and 390, the nine caption readers read 14 px (12.03 and 12.18 on the base).
+  `sm` and `xs` Buttons and the `sm` ToggleGroup read 14 (13.71 on the base).
+- Chip `xs` stays 11 px. An `sm` Button is 44 px tall on touch and 36 at 1440.
+- At 1440 under a mouse every reader is 14.38 on both trees.
+- `--type-caption-floor` computes `.875rem` under touch and `.75rem` under a mouse.
+- The four-option strip in a 288 px column needs 309 px and runs 18 past it on the base at 320,
+  and 346 and 55 on the cure (312 and 21 to 346 and 55 at 390). No label clips.
+
+**Semver.** One new export, `useRootScrollLock`, on `/dom` and the root barrel, and declared in
+both `index.d.ts` files. Nothing is renamed or removed. The token is in the notes.
+
+**Consumers.** The line numbers SITES gives read true at atlas's `ed1c6ea`:
+- `FilterPanel.vue` 270 to 290, 488, 493 to 507, 621 to 624 and 666 to 688;
+- `FilterPanel.drawer.browser.spec.ts` 419, `page-hold.coarse.browser.spec.ts` 105;
+- `useVizPalette.ts` 115, 121 and 335 to 342, `useTimeSeriesOption.ts` 207 and 417;
+- `YearScrubber.vue` 213, `EntityDetail.vue` 469, `usePageHold.ts` 1 to 65 and 67 to 93,
+  `base.css` 40 to 48;
+- `SelectionDrilldownPanel.vue` 161 and `useSurfaceSeat.ts` 21, atlas's only two `usePageHold`
+  callers.
+
+So do the strips: value.js's `AdminNamesPanel.vue` 28, `MixSourceSelector.vue` 147 and
+`GradientVisualizer.vue` 298, keyframes' `EasingCatalogue.vue` 64, fourier's `GalleryView.vue`
+479, and Home Assistant's `figure.ts` 228. The one other strip in the consumers is fourier's
+`EquationModeToggle.vue` 59, which SITES names (its glyphs keep their own size).
+Home Assistant's phone sheet leads its region with `DialogHeader` and has no `scroll`.
+
+**Writing.** ROOT, SITES and LANDING pass the register lint. The six letters are signed and carry
+no internal ids, and the patches' added lines carry none.
+
+### Not read
+
+- Touch moves in WebKit (Playwright WebKit has none), Safari and a real phone.
+- Firefox 114 to 120 themselves (read by deleting every `:has(` rule, in three engines).
+- The consumers' own suites, and daraksha's per-route totals on 11.2.0.
+- The listener-order limit, and an engine that sends the touch's start a task late.
+- `scrollvis`, the Tailwind and attribute-string shapes, and the desk side sheet in WebKit: read
+  in Chromium (and the hiding shapes in Firefox), where every other cell agreed with WebKit.
+
+### The critic's trees
+
+- `trees/critic3-base` (27 MB), `trees/critic3-cure` (32 MB, its `dist/` the library build) and
+  `trees/critic3-dist` (6.4 MB, the page builds) are removed. Their two `node_modules` links went
+  first, and all five removals are logged in `DELETED.tsv`.
+- The page, scripts and readings are in `critic3/`.

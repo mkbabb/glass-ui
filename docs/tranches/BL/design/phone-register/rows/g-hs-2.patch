@@ -1,28 +1,29 @@
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 379819d..cf53ae0 100644
+index 379819d..377d0e9 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
-@@ -81,7 +81,8 @@
+@@ -81,7 +81,9 @@
   * remainder, which is what the region always meant — and the `0` is deliberate: an
   * intrinsic minimum here would make the region's own natural height a hard floor on the
   * track, and the rung would overflow the sheet it is supposed to fit inside. What keeps
 - * the chrome whole is the sheet's own floor (below), not this track. */
-+ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet with
-+ * a header is one row: its grip takes the plate's top padding (THE SHARED ROW, below). */
++ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
++ * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
++ * below). */
  @layer components {
      :where([data-slot="sheet-content"][data-detents]) {
          /* How far a focus ring reaches past its control: its width and the recipe's 2px
-@@ -302,7 +303,8 @@
+@@ -302,7 +304,8 @@
       * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
       * button that is not there is dead inline space. On a detented sheet the ✕ shares its
       * row with the 44px grip handle above the region, so it never reaches the header at all;
 -     * reserving 52px there would be dead space on every rung. */
-+     * reserving 52px there would be dead space on every rung. A bottom sheet's header shares
-+     * the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
++     * reserving 52px there would be dead space on every rung. A bottom sheet's leading header
++     * shares the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
      :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
          :where([data-slot="dialog-header"]) {
          /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
-@@ -312,12 +314,12 @@
+@@ -312,12 +315,12 @@
          padding-inline-end: calc(var(--touch-target) + var(--space-atom));
      }
  
@@ -41,7 +42,7 @@ index 379819d..cf53ae0 100644
          z-index: 2;
      }
  
-@@ -389,6 +391,79 @@
+@@ -389,6 +392,91 @@
          }
      }
  
@@ -56,33 +57,40 @@ index 379819d..cf53ae0 100644
 +     * drags as the grip does, so the two are one drag surface from the edge down, and a
 +     * control in the header lies outside the handle and keeps its press.
 +     *
-+     * Only with a header that leads the sheet and shows: the region's first child, or the
-+     * first child of its first child (a site's block that wraps its head and body). A sheet
-+     * with none, an `sr-only` header or a header further down the body keeps the grip's
-+     * row, or the ✕ would stand over the first line of its body. The floor (below) still
-+     * counts the 44px row, which is the ✕'s row here. */
++     * Only for the header the region pins, its first child, and only while it shows. A
++     * header inside a block of the site's own scrolls with that block, and the block's rows
++     * would pass under the ✕, so that sheet keeps the grip's row, as a sheet with no header
++     * does. A selector cannot see whether a box renders, so "shows" is read from the markup:
++     * not `sr-only`, not `[hidden]`, and not an inline `display: none` (`v-show`). A header
++     * a site hides with a class of its own still takes the row.
++     *
++     * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
++     * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
++     * row, which is the ✕'s row here. */
 +    :where(
 +        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
-+                > [data-slot="sheet-content-region"]
-+                    > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+                > [data-slot="sheet-content-region"]
-+                    > :first-child
-+                    > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+            )
++            > [data-slot="sheet-content-region"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +    ) {
 +        grid-template-rows: minmax(0, 1fr);
 +    }
 +
 +    :where(
-+            [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
-+                    > [data-slot="sheet-content-region"]
-+                        > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+                    > [data-slot="sheet-content-region"]
-+                        > :first-child
-+                        > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+                )
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++            > [data-slot="sheet-content-region"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
 +        )
-+        > :where([data-slot="sheet-detent-handle"]) {
++            > [data-slot="sheet-detent-handle"]
++    ) {
 +        position: absolute;
 +        inset-block-start: 0;
 +        inset-inline: 0;
@@ -92,27 +100,32 @@ index 379819d..cf53ae0 100644
 +
 +    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
 +            > [data-slot="sheet-content-region"]
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +            > [data-slot="sheet-content-region"]
-+            > :first-child
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
++            > [data-slot="dialog-header"]:first-child
 +    ) {
 +        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
 +    }
 +
 +    /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
 +            > [data-slot="sheet-content-region"]
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+            > [data-slot="dialog-title"]:first-child,
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +            > [data-slot="sheet-content-region"]
-+            > :first-child
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
++            > [data-slot="dialog-header"]:first-child
 +            > [data-slot="dialog-title"]:first-child
 +    ) {
 +        margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2);
@@ -121,7 +134,7 @@ index 379819d..cf53ae0 100644
      /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
       *
       * One fixed 34px backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
-@@ -619,7 +694,8 @@
+@@ -619,7 +707,8 @@
          --_sheet-floor: calc(
              /* the plate: its own padding, and the one inner edge it draws */ 2 *
                  var(--space-family) + var(--sheet-seam-width) +

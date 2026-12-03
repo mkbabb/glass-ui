@@ -1,0 +1,42 @@
+== base: archive release/11.2.0 at d515ec44b96cab8ef59556fd3d5ffbd3148f6e67
+ok    cure.patch 1538beb4e3d3
+ok    g-hf-scroll-2.patch 02b23ef8db6e
+ok    g-hover-1-g-hf-map-1.patch fb4b83d3ffa8
+ok    g-hs-2.patch 32cbafb56d49
+== rows together vs cure.patch
+ok    rows together = cure.patch (tree diff)
+== rows pairwise
+ok    g-hf-scroll-2.patch then g-hover-1-g-hf-map-1.patch
+ok    g-hf-scroll-2.patch then g-hs-2.patch
+ok    g-hover-1-g-hf-map-1.patch then g-hf-scroll-2.patch
+ok    g-hover-1-g-hf-map-1.patch then g-hs-2.patch
+ok    g-hs-2.patch then g-hf-scroll-2.patch
+ok    g-hs-2.patch then g-hover-1-g-hf-map-1.patch
+== siblings
+ok    fwd landing.patch 4e1fb13f2041
+ok    fwd leave-c55b2add5.patch 434a7891ec94
+FAIL  fwd slide.patch f2b57944cfdc: error: patch failed: src/components/sheet/SheetContent.vue:174 error: src/components/sheet/SheetContent.vue: patch does not apply 
+ok    landing.patch then cure.patch
+ok    cure.patch then landing.patch
+ok    landing.patch then g-hf-scroll-2.patch
+ok    landing.patch then g-hover-1-g-hf-map-1.patch
+ok    landing.patch then g-hs-2.patch
+ok    leave-c55b2add5.patch then cure.patch
+ok    cure.patch then leave-c55b2add5.patch
+ok    leave-c55b2add5.patch then g-hf-scroll-2.patch
+ok    leave-c55b2add5.patch then g-hover-1-g-hf-map-1.patch
+ok    leave-c55b2add5.patch then g-hs-2.patch
+== slide.patch styles hunks
+ok    slide styles then cure
+ok    cure then slide styles
+== slide.patch, leave fix and cure, three together
+ok    leave + slide styles then cure
+== hunks in sheet/styles.css
+cure.patch: -81,7 +81,9 -302,7 +304,8 -312,12 +315,12 -389,6 +392,91 -619,7 +707,8 
+slide.patch: -59,10 +59,12 -573,9 +575,10 -613,23 +616,10 
+landing.patch: -73,6 +73,14 -422,6 +430,11 
+leave-c55b2add5.patch: -73,6 +73,14 -422,6 +430,11 
+== files of cure.patch shared
+slide.patch: b/src/components/sheet/styles.css 
+landing.patch: b/src/components/sheet/styles.css 
+leave-c55b2add5.patch: b/src/components/sheet/styles.css 

@@ -1,18 +1,26 @@
 diff --git a/README.md b/README.md
-index 34f2e62..ba129d1 100644
+index 34f2e62..a814123 100644
 --- a/README.md
 +++ b/README.md
-@@ -181,6 +181,20 @@ the root barrel; `useClipboard` returns `{ status, copy, invalidate }`, where `s
+@@ -181,6 +181,28 @@ the root barrel; `useClipboard` returns `{ status, copy, invalidate }`, where `s
  `ComputedRef<ClipboardStatus>` — the `copied` boolean was removed at 7.0.0, and the
  equivalent is `status.value === "success"`.
  
 +`useRootScrollLock(active)` also ships on `/dom` and on the root barrel. It holds the page
-+still while `active()` is true, through the one counted lock glass's modal scrim,
-+`ExpandableContainer` and touch-opened menus, selects and popovers take, so a site's hold and
-+glass's never undo each other: the page moves again once the last hold lets go. If a finger
-+is on the screen then, the page waits for it to lift, so a press that closes a view
-+mid-swipe does not scroll the page under it. Inside a component the hold also ends when the
-+component unmounts.
++still while `active()` is true, through the one counted lock glass's own holders take: the
++modal scrim, `ExpandableContainer`, and, opened by touch, a menu, a select, a popover or a
++non-modal Sheet or Dialog. So a site's hold and glass's never undo each other: the page moves
++again once the last hold lets go. If a finger is on the screen then, the page waits for it to
++lift, so a press that closes a view mid-swipe does not scroll the page under it. Inside a
++component the hold also ends when the component unmounts.
++
++Two presses do not wait, and the page lets go under the finger as it did before:
++- a press the lock hears too late. A site's own `pointerdown` listener on `window`, in the
++  capture phase and put on before the page's hold began, runs before the lock's, so a view
++  it closes lets go before the lock knows of the finger;
++- a press inside a closed shadow root whose pressed element leaves the page on the press.
++  The lock cannot follow an element inside a closed root. If that element leaves once the
++  touch has begun, the page stays held after the lift until the next touch begins.
 +
 +```ts
 +import { useRootScrollLock } from "@mkbabb/glass-ui/dom";
@@ -24,7 +32,7 @@ index 34f2e62..ba129d1 100644
  `.../composables/keyboard` were flattened to `/dark` and `/keyboard` at v1.0.
  The demo-only `/pagination` and `/virtual` subpaths are retired. The 5.0.0 export
 diff --git a/src/components/_shared/overlay/root-scroll-lock.ts b/src/components/_shared/overlay/root-scroll-lock.ts
-index af3b4f2..210c372 100644
+index af3b4f2..9d479b0 100644
 --- a/src/components/_shared/overlay/root-scroll-lock.ts
 +++ b/src/components/_shared/overlay/root-scroll-lock.ts
 @@ -1,4 +1,4 @@
@@ -33,7 +41,7 @@ index af3b4f2..210c372 100644
  
  /* THE ONE SCROLL LOCK RIDES THE ROOT, NOT `body` (U/B7 D-2, U/B7c C3-1).
   *
-@@ -21,17 +21,87 @@ import { onScopeDispose, watch } from "vue";
+@@ -21,17 +21,126 @@ import { onScopeDispose, watch } from "vue";
   *
   * Every glass surface that holds the page still (a modal scrim, ExpandableContainer)
   * takes this one counted lock, so surfaces that close out of order can never restore
@@ -59,12 +67,27 @@ index af3b4f2..210c372 100644
 + * they no longer reach `window`. A view that closes on the press can take the pressed
 + * element with it (its own backdrop) before the touch's start, so from the press on the
 + * lock also listens on the pressed element itself. The listeners on `window` stand only
-+ * while the root is held, and one left on an element does nothing once the root is let go. */
++ * while the root is held, and one left on an element does nothing once the root is let go.
++ *
++ * THE LOCK COUNTS ONLY A FINGER IT CAN HEAR TO ITS END. A closed shadow root hides its
++ * elements from the lock, which can follow only its host, and an element that leaves the
++ * page from inside one takes its touch's events with it. Two reads cover that:
++ * - a touch's start comes in its press's own task, after the press's microtasks, so a
++ *   press whose start the lock has not heard by the next task counts no finger, and the
++ *   root lets go as it did before the wait;
++ * - a touch that begins while the root waits at zero, when every finger on the screen is
++ *   that touch's own, shows that the finger the root waited for has lifted unheard (its
++ *   element left a closed root after its start), so the root lets go before the new
++ *   touch can pan. */
  let depth = 0;
 -let rootOverflowBefore: string | null = null;
 -let rootPaddingBefore: { left: string; right: string } | null = null;
 +let held = false;
 +let fingerDown = false;
++// The last press's touch has begun: its `touchstart` reached the lock.
++let started = false;
++// The root waited at zero when the last press came, for a finger from before it.
++let waitedBefore = false;
 +let rootOverflowBefore = "";
 +let rootPaddingBefore = { left: "", right: "" };
 +
@@ -79,19 +102,42 @@ index af3b4f2..210c372 100644
 +    for (const type of types)
 +        pressed?.addEventListener(type, onTouch as EventListener, { passive: true, once: true });
 +}
- 
++
 +function onTouch(event: TouchEvent): void {
 +    if (!held) return;
++    if (event.type === "touchstart") {
++        started = true;
++        follow(event, ENDS);
++        const lost =
++            waitedBefore && depth === 0 && event.touches.length === event.changedTouches.length;
++        waitedBefore = false;
++        if (lost) return letGo();
++    }
 +    fingerDown = event.touches.length > 0;
-+    if (event.type === "touchstart") follow(event, ENDS);
 +    if (!fingerDown && depth === 0) letGo();
 +}
 +
 +// Only where the page has touch events, whose end clears it again.
 +function onPress(event: PointerEvent): void {
 +    if (event.pointerType !== "touch" || !("ontouchstart" in window)) return;
++    waitedBefore = depth === 0;
 +    fingerDown = true;
++    started = false;
 +    follow(event, TOUCH);
++    // The press's next task. A posted message runs as the press's task ends, where a timer
++    // can wait for the gesture to begin: Chromium holds timers back under a new touch.
++    const next = new MessageChannel();
++    next.port1.onmessage = () => {
++        next.port1.close();
++        unheard();
++    };
++    next.port2.postMessage(null);
++}
+ 
++function unheard(): void {
++    if (started || !held) return;
++    fingerDown = false;
++    if (depth === 0) letGo();
 +}
 +
 +function listen(on: boolean): void {
@@ -107,6 +153,7 @@ index af3b4f2..210c372 100644
 +    if (!held) return;
 +    held = false;
 +    fingerDown = false;
++    waitedBefore = false;
 +    listen(false);
 +    const root = document.documentElement;
 +    root.style.overflow = rootOverflowBefore;
@@ -128,7 +175,7 @@ index af3b4f2..210c372 100644
          rootOverflowBefore = root.style.overflow;
          rootPaddingBefore = { left: root.style.paddingLeft, right: root.style.paddingRight };
          const before = root.getBoundingClientRect();
-@@ -42,33 +112,40 @@ export function acquireRootScrollLock(): boolean {
+@@ -42,33 +151,40 @@ export function acquireRootScrollLock(): boolean {
          const gainedLeft = before.left - after.left;
          if (gainedRight > 0.5) root.style.paddingRight = `calc(${padded.paddingRight} + ${gainedRight}px)`;
          if (gainedLeft > 0.5) root.style.paddingLeft = `calc(${padded.paddingLeft} + ${gainedLeft}px)`;
@@ -183,30 +230,31 @@ index af3b4f2..210c372 100644
 +    if (getCurrentScope()) onScopeDispose(() => set(false));
  }
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 379819d..cf53ae0 100644
+index 379819d..377d0e9 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
-@@ -81,7 +81,8 @@
+@@ -81,7 +81,9 @@
   * remainder, which is what the region always meant — and the `0` is deliberate: an
   * intrinsic minimum here would make the region's own natural height a hard floor on the
   * track, and the rung would overflow the sheet it is supposed to fit inside. What keeps
 - * the chrome whole is the sheet's own floor (below), not this track. */
-+ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet with
-+ * a header is one row: its grip takes the plate's top padding (THE SHARED ROW, below). */
++ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
++ * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
++ * below). */
  @layer components {
      :where([data-slot="sheet-content"][data-detents]) {
          /* How far a focus ring reaches past its control: its width and the recipe's 2px
-@@ -302,7 +303,8 @@
+@@ -302,7 +304,8 @@
       * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
       * button that is not there is dead inline space. On a detented sheet the ✕ shares its
       * row with the 44px grip handle above the region, so it never reaches the header at all;
 -     * reserving 52px there would be dead space on every rung. */
-+     * reserving 52px there would be dead space on every rung. A bottom sheet's header shares
-+     * the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
++     * reserving 52px there would be dead space on every rung. A bottom sheet's leading header
++     * shares the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
      :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
          :where([data-slot="dialog-header"]) {
          /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
-@@ -312,12 +314,12 @@
+@@ -312,12 +315,12 @@
          padding-inline-end: calc(var(--touch-target) + var(--space-atom));
      }
  
@@ -225,7 +273,7 @@ index 379819d..cf53ae0 100644
          z-index: 2;
      }
  
-@@ -389,6 +391,79 @@
+@@ -389,6 +392,91 @@
          }
      }
  
@@ -240,33 +288,40 @@ index 379819d..cf53ae0 100644
 +     * drags as the grip does, so the two are one drag surface from the edge down, and a
 +     * control in the header lies outside the handle and keeps its press.
 +     *
-+     * Only with a header that leads the sheet and shows: the region's first child, or the
-+     * first child of its first child (a site's block that wraps its head and body). A sheet
-+     * with none, an `sr-only` header or a header further down the body keeps the grip's
-+     * row, or the ✕ would stand over the first line of its body. The floor (below) still
-+     * counts the 44px row, which is the ✕'s row here. */
++     * Only for the header the region pins, its first child, and only while it shows. A
++     * header inside a block of the site's own scrolls with that block, and the block's rows
++     * would pass under the ✕, so that sheet keeps the grip's row, as a sheet with no header
++     * does. A selector cannot see whether a box renders, so "shows" is read from the markup:
++     * not `sr-only`, not `[hidden]`, and not an inline `display: none` (`v-show`). A header
++     * a site hides with a class of its own still takes the row.
++     *
++     * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
++     * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
++     * row, which is the ✕'s row here. */
 +    :where(
 +        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
-+                > [data-slot="sheet-content-region"]
-+                    > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+                > [data-slot="sheet-content-region"]
-+                    > :first-child
-+                    > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+            )
++            > [data-slot="sheet-content-region"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +    ) {
 +        grid-template-rows: minmax(0, 1fr);
 +    }
 +
 +    :where(
-+            [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
-+                    > [data-slot="sheet-content-region"]
-+                        > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+                    > [data-slot="sheet-content-region"]
-+                        > :first-child
-+                        > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+                )
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
++            > [data-slot="sheet-content-region"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
 +        )
-+        > :where([data-slot="sheet-detent-handle"]) {
++            > [data-slot="sheet-detent-handle"]
++    ) {
 +        position: absolute;
 +        inset-block-start: 0;
 +        inset-inline: 0;
@@ -276,27 +331,32 @@ index 379819d..cf53ae0 100644
 +
 +    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
 +            > [data-slot="sheet-content-region"]
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only),
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +            > [data-slot="sheet-content-region"]
-+            > :first-child
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
++            > [data-slot="dialog-header"]:first-child
 +    ) {
 +        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
 +    }
 +
 +    /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
 +    :where(
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++        [data-slot="sheet-content"][data-detents][data-side="bottom"]:has(
 +            > [data-slot="sheet-content-region"]
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
-+            > [data-slot="dialog-title"]:first-child,
-+        [data-slot="sheet-content"][data-detents][data-side="bottom"]
++                > [data-slot="dialog-header"]:first-child:not(
++                        .sr-only,
++                        [hidden],
++                        [style*="display: none"]
++                    )
++        )
 +            > [data-slot="sheet-content-region"]
-+            > :first-child
-+            > [data-slot="dialog-header"]:first-child:not(.sr-only)
++            > [data-slot="dialog-header"]:first-child
 +            > [data-slot="dialog-title"]:first-child
 +    ) {
 +        margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2);
@@ -305,7 +365,7 @@ index 379819d..cf53ae0 100644
      /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
       *
       * One fixed 34px backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
-@@ -619,7 +694,8 @@
+@@ -619,7 +707,8 @@
          --_sheet-floor: calc(
              /* the plate: its own padding, and the one inner edge it draws */ 2 *
                  var(--space-family) + var(--sheet-seam-width) +
@@ -408,7 +468,7 @@ index 7062592..e2bbb15 100644
          0.875rem,
          0.8rem + 0.25vw,
 diff --git a/tests/components/_shared/root-scroll-lock.test.ts b/tests/components/_shared/root-scroll-lock.test.ts
-index 515c7dd..8f352e6 100644
+index 515c7dd..904d814 100644
 --- a/tests/components/_shared/root-scroll-lock.test.ts
 +++ b/tests/components/_shared/root-scroll-lock.test.ts
 @@ -3,13 +3,19 @@
@@ -432,22 +492,27 @@ index 515c7dd..8f352e6 100644
  
  const root = document.documentElement;
  
-@@ -89,3 +95,183 @@ describe("the root lock and the page's width", () => {
+@@ -89,3 +95,255 @@ describe("the root lock and the page's width", () => {
          expect(root.style.overflow).toBe("");
      });
  });
 +
-+/** A touch event as the lock reads it: its type, the fingers left on the screen, and the
-+ *  element the finger pressed. */
++/** A touch event as the lock reads it: its type, the fingers left on the screen, the
++ *  element the finger pressed, and how many fingers the event itself starts or ends. */
 +function touch(
 +    type: "touchstart" | "touchend" | "touchcancel",
 +    fingers: number,
 +    target: EventTarget = document.body,
++    changed = 1,
 +): void {
 +    const event = new Event(type, { bubbles: true });
 +    Object.defineProperty(event, "touches", { value: { length: fingers } });
++    Object.defineProperty(event, "changedTouches", { value: { length: changed } });
 +    target.dispatchEvent(event);
 +}
++
++/** Past the press's next task, when the lock reads whether the touch's start came. */
++const nextTask = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 20));
 +
 +/** A press as the lock reads it: `pointerdown`, of a touch, a pen or a mouse. */
 +function press(pointerType: "touch" | "pen" | "mouse", target: EventTarget = document.body): void {
@@ -601,6 +666,73 @@ index 515c7dd..8f352e6 100644
 +            acquireRootScrollLock();
 +            releaseRootScrollLock();
 +            expect(root.style.overflow, "a listener left on the element").toBe("");
++        } finally {
++            if (!had) delete (window as { ontouchstart?: unknown }).ontouchstart;
++        }
++    });
++
++    it("counts no finger for a press whose touch's start it never hears", async () => {
++        // A closed shadow root shows the lock its host alone. The element pressed inside
++        // it leaves the page on the press, and the touch's events go to that element.
++        const had = "ontouchstart" in window;
++        if (!had) Object.defineProperty(window, "ontouchstart", { value: null, configurable: true });
++        try {
++            const host = document.createElement("div");
++            const inner = document.createElement("div");
++            document.body.append(host);
++            acquireRootScrollLock();
++            press("touch", host);
++            releaseRootScrollLock();
++            expect(root.style.overflow, "held through the press's own task").toBe("hidden");
++            touch("touchstart", 1, inner);
++            await nextTask();
++            expect(root.style.overflow, "let go once the start is not heard").toBe("");
++            touch("touchend", 0, inner);
++            host.remove();
++        } finally {
++            if (!had) delete (window as { ontouchstart?: unknown }).ontouchstart;
++        }
++    });
++
++    it("still waits when the touch's start comes in the press's task", async () => {
++        const had = "ontouchstart" in window;
++        if (!had) Object.defineProperty(window, "ontouchstart", { value: null, configurable: true });
++        try {
++            acquireRootScrollLock();
++            press("touch");
++            releaseRootScrollLock();
++            touch("touchstart", 1);
++            await nextTask();
++            expect(root.style.overflow).toBe("hidden");
++            touch("touchend", 0);
++            expect(root.style.overflow).toBe("");
++        } finally {
++            if (!had) delete (window as { ontouchstart?: unknown }).ontouchstart;
++        }
++    });
++
++    it("lets go when a touch begins and no finger from before is on the screen", async () => {
++        // The finger it waited for lifted where the lock could not hear it (an element that
++        // left a closed shadow root after the touch began).
++        const had = "ontouchstart" in window;
++        if (!had) Object.defineProperty(window, "ontouchstart", { value: null, configurable: true });
++        try {
++            acquireRootScrollLock();
++            press("touch");
++            touch("touchstart", 1);
++            releaseRootScrollLock();
++            await nextTask();
++            expect(root.style.overflow, "waits for the first finger").toBe("hidden");
++            press("touch");
++            touch("touchstart", 2);
++            expect(root.style.overflow, "a second finger beside the first").toBe("hidden");
++            touch("touchend", 1);
++            expect(root.style.overflow).toBe("hidden");
++            // The last end never reaches the lock. The next touch is the only finger down.
++            press("touch");
++            touch("touchstart", 1);
++            expect(root.style.overflow, "let go as the next touch begins").toBe("");
++            touch("touchend", 0);
 +        } finally {
 +            if (!had) delete (window as { ontouchstart?: unknown }).ontouchstart;
 +        }
