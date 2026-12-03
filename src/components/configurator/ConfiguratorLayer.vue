@@ -161,7 +161,7 @@ const showActions = computed(
             </div>
             <!-- The chevron rides the shared
                  `transition-disclosure` register (btn.css): the `rotate` longhand on
-                 `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
+                 the present spring on its own settle clock, which never swings past rest.
                  A scoped `transition: transform …` would transition the WRONG property
                  (Tailwind's `rotate-180` writes `rotate`, not `transform`, so it would SNAP);
                  the chevron shares the register the Accordion + Select carets use.

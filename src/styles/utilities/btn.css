@@ -81,16 +81,14 @@
    by substitution, never a per-caret re-declaration. Three constraints hold it:
    the animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*`
    writes `rotate`, which a `transition: transform` never covers — a caret timed on
-   `transform` flips with zero frames); the clock is `--duration-fast` scaled by
-   `--motion-tempo`, the arrival row's seen settle (a bezier does not read a spring's
-   clock, which is that spring curve's horizon); and the arrival is the weighty `--ease-cartoon-punch`
-   (the liquid-weight "morph more on move" register — a small quick control that
-   still carries inertia). PRM:
-   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
-   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
-   flips its state with zero overshoot frames — the vestibular floor. */
+   `transform` flips with zero frames); the curve is the present spring on its OWN
+   settle clock `--spring-present-duration` (a transition pairs `--spring-<name>`
+   with `--spring-<name>-duration`, and this is the arrival row's clock the caret
+   always had); and that spring lands with no dip and no overshoot, so a caret turns
+   with weight and stops at its rest. Under reduced motion the caret does not turn at
+   all: its two faces cross-fade (utilities/a11y-overrides.css). */
 @utility transition-disclosure {
-    transition: rotate calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-cartoon-punch);
+    transition: rotate var(--spring-present-duration) var(--spring-present);
 }
 
 /* ── The sheet slide-out animation grammar ──

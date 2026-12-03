@@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
 
 The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the patient-settle variant for scroll-driven choreography and ambient transitions; it is the smooth-bouncy bridge for cases where `smooth` reads as too inert. See §Easing → Spring curves for the full `linear()` interpolation values.
 
-**The Cartoon punch curve — `--ease-cartoon-punch` (§Easing).** The four springs are the calm Liquid-Glass vocabulary; their overshoot is bounded to ≤10% by invariant (a tighter, "pointed" spring is the too-springy defect). The **Cartoon register** (§L4 → universal exaggeration; §Shadows → the moving cast) reaches _past_ that ceiling for its deliberate exaggeration via a **shaped `linear()` keyframe**, not a spring: `--ease-cartoon-punch` anticipates (a real ~4% dip _below_ origin — the §L4 anticipation principle made a curve, which no damped spring can express, since a single damped spring approaches its target monotonically from one side), then overshoots ~22%, then settles. It ships only as a plain CSS easing token in §Easing — NOT a `SPRING_PRESETS` row and without a JavaScript mirror. It is loud by design and opt-in; the workhorse remains `snappy`. PRM collapses it to `--ease-standard` like every spring (§L5).
+**The Cartoon punch — `--ease-cartoon-punch` (§Easing).** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) names its loud arrival `--ease-cartoon-punch`, which is the panel spring itself. Its exaggeration lives in a surface's keyframe stops (the cel slam's anticipation and punch) and in `--motion-weight`, not in a curve past the spring fence. A line that plays the token takes the panel's own clock, `--spring-panel-duration`. PRM collapses it to `--ease-standard` (§L5).
 
 **Two cubic-bezier fallbacks** coexist as the substrate-cheap path for micro-interactions and the iOS-native decelerate register:
 
@@ -119,12 +119,12 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
 | #   | Principle                    | iOS-27 embodiment                                                                          | Glass-ui substrate (live)                                                                                                      |
 | --- | ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | 1   | **Squash & stretch**         | press → scale 0.96, bounce back; vol-preserving X·Y squish on move                         | `--scale-press` + `--spring-snappy` (§L3); `useLiquidFlex` (X·Y≈1)                                                             |
-| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | `--ease-cartoon-punch` pre-dip (§L2 / §Easing); `--motion-weight`                                                              |
+| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
 | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
 | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
 | 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useLiquidReveal` source-rect FLIP path — a real curve, not a line |
 | 9   | **Timing**                   | tap < 250ms; transition 400–600ms; modal 500–800ms                                         | `--duration-fast` / `-base` / `-slow` (§Duration)                                                                              |
-| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2) → the cartoon `--ease-cartoon-punch` ceiling                                                           |
+| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2), capped at the panel spring, which `--ease-cartoon-punch` names                                        |
 | 11  | **Solid drawing**            | glass depth conveys z; the cartoon layered-offset shadow gives a 2.5-D pop                 | the §L1 seven-tier ladder + `--z-*`; the §Shadows Cartoon register                                                             |
 | 12  | **Appeal**                   | distinctive personality — refraction, blob/meatball morph, technicolor punch               | `<Aurora>` + the meatball goo (§L7) + the Cartoon register                                                                     |
 
@@ -310,15 +310,11 @@ Generated from damped spring physics. Use `easing-function: var(--spring-*)` or 
            1.0008, 1.0004, 1.0002, 1.0001, 1, 1, 1, 1)
     ```
 
-### Cartoon punch (`linear()`—shaped keyframe, NOT a spring)
+### Cartoon punch (the panel spring)
 
-The Cartoon register's motion half (§L2, §Shadows). A shaped `linear()` with an explicit negative anticipation leg: it dips below origin (anticipation — a thing no damped spring can express), crosses 1.0, peaks ~1.22 (the punch overshoot, deliberately past the spring ≤10% fence — which is why it is a _register_, not a spring), then settles. Compositor-safe (drives `transform` only). Opt-in, loud by design. PRM → `--ease-standard`. Not a `SPRING_PRESETS` row and intentionally without a JavaScript mirror — a raw CSS easing token.
+The Cartoon register's motion half (§L2, §Shadows). `--ease-cartoon-punch` is `var(--spring-panel)`: it overshoots about 4% and never dips below origin. A transition pairs it with `--spring-panel-duration`; over a shorter length the curve plays faster than its spring. PRM → `--ease-standard`. Not a `SPRING_PRESETS` row of its own.
 
-- **`--ease-cartoon-punch`**:
-    ```
-    linear(0, -0.012, -0.038 33%, 0 42%, 0.62, 0.93, 1.12, 1.22 66%, 1.18,
-           1.09, 1.02, 0.985, 0.98, 0.99, 0.997, 1)
-    ```
+- **`--ease-cartoon-punch`**: `var(--spring-panel)`
 
 ### Cubic-bezier (fallback, exits, non-spring)
 

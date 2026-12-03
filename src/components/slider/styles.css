@@ -309,8 +309,8 @@
         --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
-/* FOLLOW-THROUGH. The punch curve carries the >1.0 overshoot-and-settle knot home; a
-   monotone settle would be a dead spring.
+/* FOLLOW-THROUGH. The loud register carries the overshoot-and-settle knot home, on the
+   panel spring's own clock; a monotone settle would be a dead spring.
    IT ALSO CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
    release window on the element the register releases on, and an unlayered rule
    outranks the register's own `transition: --glass-veil-rung`. A shorthand that
@@ -320,7 +320,7 @@
    of that same rung, so transitioning both would chase one change down two clocks. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
-        transform var(--duration-normal) var(--ease-cartoon-punch),
+        transform var(--spring-panel-duration) var(--ease-cartoon-punch),
         --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
         --liquid-fill-paint var(--duration-fast) var(--ease-standard),

@@ -76,9 +76,8 @@ const forwardedAttrs = computed(() => {
         <slot />
         <RekaSelectIcon as-child>
             <!-- The chevron rides the ONE `transition-disclosure` register (btn.css):
-               the `rotate` longhand on the spring's own settle clock
-               `--spring-present-duration` + the weighty `--ease-cartoon-punch`
-               arrival, PRM re-aliased to non-overshoot. One register, so the
+               the `rotate` longhand on the present spring's own settle clock, so it
+               never swings past its rest. One register, so the
                Accordion and Configurator carets settle on the SAME clock and curve.
                Under reduced motion it turns no more: its two faces cross-fade.
                The turn keys on the chevron's own `data-turned`, which this trigger's

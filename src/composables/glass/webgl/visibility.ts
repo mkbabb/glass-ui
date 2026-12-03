@@ -241,9 +241,9 @@ export function createCanvasVisibility(
     // ── One-shot cold-first-visible entrance bloom ────────────────────
     // A ONE-SHOT `data-substrate-reveal` ATTRIBUTE the CANVAS-targeted CSS
     // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to ramp
-    // `filter: brightness()/saturate()` from a dim floor, OVERSHOOT past 1.0 on the
-    // `--ease-cartoon-punch` linear() curve (opacity clamps at 1.0 — only filter:
-    // brightness CAN overshoot), then settle to the canvas's own no-resting-filter
+    // `filter: brightness()/saturate()` up to the keyframe's lit peak (its 55% stop,
+    // on a monotone `--ease-out`; opacity clamps at 1.0 — only filter: brightness CAN
+    // rise past 1), then settle to the canvas's own no-resting-filter
     // rest (FIELD bloom, the canvas rect stays scale(1) — no box-zoom gutter).
     // Compositor-only (EFFECTS-channel,  P1). Fires at FIRST-VISIBLE (a
     // dedicated one-shot IntersectionObserver), NEVER at arm() — a viz arming while

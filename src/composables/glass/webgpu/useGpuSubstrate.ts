@@ -75,8 +75,8 @@ export interface GpuSubstrateOptions {
     /**
      * fire the one-shot cold-first-VISIBLE entrance bloom (a
      * one-shot `data-substrate-reveal` attr on the canvas the CSS `@keyframes
-     * substrate-reveal-bloom` reads to ramp `filter: brightness()` from a dim floor,
-     * overshoot past 1.0 on `--ease-cartoon-punch`, then settle). Fires at first-visible,
+     * substrate-reveal-bloom` reads to lift `filter: brightness()` to the keyframe's
+     * lit peak on a monotone `--ease-out`, then settle). Fires at first-visible,
      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
      */
     revealBloom?: boolean;

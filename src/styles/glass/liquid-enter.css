@@ -109,10 +109,10 @@
 
     /* ── CEL register (`.is-cel`, the audacious cartoon-technicolor upgrade) ──
        The cel-slam punch cannot come from
-       ease-overshoot across the narrow `scale: 0.94→1` span (a 0.06 span × a 1.22
-       ease-peak yields only ~1.3% absolute punch). The punch MUST live in EXPLICIT
-       keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the shipped loud
-       `linear()`) adds the anticipation dip + extra overshoot ON TOP. Same
+       ease-overshoot across the narrow `scale: 0.94→1` span. The punch MUST live in
+       EXPLICIT keyframe STOPS (a 3-stop arc), and `--ease-out` times each leg between
+       them on the entrance's own short clock. A spring curve would play once per leg,
+       far faster than its spring. Same
        `scale:`/`translate:` LONGHAND discipline — NO `transform:` shorthand.
 
        The arc: ANTICIPATION (sink + squish DOWN) → PUNCH (lift + stretch UP) →
@@ -120,8 +120,7 @@
        (weight 0) flattens the whole arc to the fade in ONE assignment. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter.is-cel {
-            animation: gl-cel-slam var(--lq-enter-duration)
-                var(--ease-cartoon-punch, var(--spring-present)) both;
+            animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;
         }
 
         @keyframes gl-cel-slam {
@@ -175,8 +174,7 @@
     }
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter.is-cel > .cartoon-cast {
-            animation: gl-cast-lag var(--lq-enter-duration)
-                var(--ease-cartoon-punch, var(--spring-present)) both;
+            animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;
             /* the LATE arrival — the shadow trails the cel a beat behind */
             animation-delay: calc(0.006s + 0.06s * var(--motion-weight, 0.618));
         }
@@ -210,10 +208,9 @@
    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
    vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
-   `.glass-reveal` PRM precedent. The shipped `--ease-cartoon-punch`
-   already re-aliases to `--ease-standard` under reduce (scheme-motion.css) and
-   `--motion-weight → 0` zeroes the arc — this carve is the belt-and-suspenders floor
-   that also drops the keyframe channels outright. */
+   `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+   carve is the belt-and-suspenders floor that also drops the keyframe channels
+   outright. */
 @layer components {
     @media (prefers-reduced-motion: reduce) {
         .liquid-enter,
