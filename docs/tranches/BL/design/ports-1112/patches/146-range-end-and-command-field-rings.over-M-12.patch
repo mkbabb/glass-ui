@@ -198,7 +198,7 @@ index 0000000..bd6612b
 +});
 diff --git a/tests/components/slider.range-end-ring.test.ts b/tests/components/slider.range-end-ring.test.ts
 new file mode 100644
-index 0000000..2532dae
+index 0000000..0802205
 --- /dev/null
 +++ b/tests/components/slider.range-end-ring.test.ts
 @@ -0,0 +1,94 @@
@@ -255,7 +255,7 @@ index 0000000..2532dae
 +            props: { modelValue: [20, 80], "aria-label": "Enrollment" },
 +            attachTo: document.body,
 +        });
-+        const thumbs = [...w.element.querySelectorAll<HTMLElement>(".slider-thumb")];
++        const thumbs = [...(w.element as HTMLElement).querySelectorAll<HTMLElement>(".slider-thumb")];
 +        expect(thumbs).toHaveLength(2);
 +        const ringed = new Set<HTMLElement>();
 +        for (const thumb of thumbs) {
@@ -269,10 +269,10 @@ index 0000000..2532dae
 +                if (options?.focusVisible === false) ringed.delete(thumb);
 +                else ringed.add(thumb);
 +            };
-+            thumb.matches = (selector: string) =>
++            thumb.matches = ((selector: string) =>
 +                selector === ":focus-visible"
 +                    ? document.activeElement === thumb && ringed.has(thumb)
-+                    : matches(selector);
++                    : matches(selector)) as HTMLElement["matches"];
 +        }
 +        const press = (el: HTMLElement, pointerId: number) => {
 +            el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId }));

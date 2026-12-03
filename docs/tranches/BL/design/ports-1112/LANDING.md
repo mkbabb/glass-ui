@@ -78,3 +78,15 @@ These are kept for the trail and are not to be landed:
 - This round's first attempt cut 146 with a `data-press-focus` attribute that kept the rings off a pressed thumb while it stayed `:focus-visible`. It was replaced before any file here took it.
 - `44-select-chevron-own-trigger.over-stack.patch`, `45-select-command-coarse-floor.over-stack.patch` and `52-no-overshoot-past-panel.over-stack.patch` were cut over sibling lanes that have since landed.
 - `49-…over-repin-leave.patch` and `56-…over-repin-leave.patch` were alternative cuts for two of the early five, which have landed.
+
+## After round 3 (2026-12-03 13:15)
+
+Round 3's critic held the lane after fixes with one blocking item: row 146's test file failed `npm run typecheck` (TS2347 at 54:28, then TS2322 at 68 once the element was typed), which CI and the release workflow both run. Its three-line test fix (`record/critic-r3/tsfix.diff`) is folded into both 146 cuts; only the test file changes, so every browser reading stands. The new file's blob is `0802205`, the critic's.
+
+- `146-range-end-and-command-field-rings.patch`: sha256 `609c832359efc5d1…`
+- `146-range-end-and-command-field-rings.over-M-12.patch`: sha256 `db88445594e45a3d…`
+- The cuts before the fix are `superseded/146-range-end-and-command-field-rings.r3-before-typecheck.patch` and `.over-M-12.r3-before-typecheck.patch`.
+
+Read on an archive of release/11.2.0 at `d515ec44b`: the 11.2.0 order above applies in turn; `npm run typecheck` prints only the base's two errors (`@mkbabb/glass-ui/fourier-math` in FourierField.smoke.test.ts, which needs a built dist); `slider.range-end-ring.test.ts` passes 4 of 4. The tree was removed after the read.
+
+Owed at landing, from the round 3 critique's notes: a CHANGELOG line for 52a (the token's value, the caret's turn of about a third of a second, the lines on the panel clock); SITES' 52b line qualified for Reduce Motion, where the rim, the fill and the label change in one frame on the house's reduced clock; SITES' slider lines agreed with the slider lane's 150 and 152 if both land together; gaggle's freshness sheet (Lamp.vue, side bottom at every width) corrected.
