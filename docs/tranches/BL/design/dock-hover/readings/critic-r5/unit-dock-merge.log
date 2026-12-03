@@ -1,0 +1,92 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a; changed: 22 files
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts (11 tests | 1 failed) 92ms
+     × a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move 9ms
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts (17 tests | 1 failed) 112ms
+     × a press dock opened by expand(), with no hold taken: folded after three idle windows 8ms
+(node:40902) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts (14 tests | 2 failed) 91ms
+     × touch: a tap on the seat, then the tap's own mouse events: folded, one press 6ms
+     × a press on the plate after the seat's ends the claim: the next move opens it a wait later 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the README's press line > a press dock opened by expand(), with no hold taken: folded after three idle windows
+AssertionError: still open three idle windows after expand(): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:386:76
+    384|         wait(DOCK_COLLAPSE_DELAY_MS * 3);
+    385|         await nextTick();
+    386|         expect(open(root), "still open three idle windows after expand…
+       |                                                                            ^
+    387|     });
+    388|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > the face carried under a still pointer after a moved enter on the end (a reading) > a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move
+AssertionError: opened with no move, on the boundary over: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:368:73
+    366|         wait(HOVER_INTENT_MS * 6);
+    367|         await nextTick();
+    368|         expect(open(root), "opened with no move, on the boundary over"…
+       |                                                                         ^
+    369|     });
+    370| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > touch: a tap on the seat, then the tap's own mouse events: folded, one press
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:295:26
+    293|         wait(HOVER_INTENT_MS * 6);
+    294|         await nextTick();
+    295|         expect(onToggle).toHaveBeenCalledTimes(1);
+       |                          ^
+    296|         expect(open(root), "opened by a tap on the seat").toBe(false);
+    297|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a press on the plate after the seat's ends the claim: the next move opens it a wait later
+AssertionError: open before the wait: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:320:52
+    318|         wait(HOVER_INTENT_MS - 20);
+    319|         await nextTick();
+    320|         expect(open(root), "open before the wait").toBe(false);
+       |                                                    ^
+    321|         wait(60);
+    322|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 35 passed (38)
+      Tests  4 failed | 360 passed | 1 expected fail | 1 skipped (366)
+   Start at  09:21:09
+   Duration  12.31s (transform 1.41s, setup 1.24s, import 5.80s, tests 7.61s, environment 5.44s)
+

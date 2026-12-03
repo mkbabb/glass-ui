@@ -1,0 +1,208 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-1114 (7d760cd54 chore(build): bundle-ratchet rebind 3092856 -> 310); index 7e4935296f73f51f7c3a5fdbfc7ed60b96ed8be7; changed: 0 files
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-1114
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts (14 tests | 10 failed) 83ms
+     × two seats: a still enter on the end seat, its press, a move onto the leading seat: folded 32ms
+     × two seats: the same, then onto the plate between the regions: folded 6ms
+     × a column: a still enter on its seat, the press, a small move along it: folded 6ms
+     × WebKit's order: a moved enter, a press inside the wait, a small move: folded 4ms
+     × hoverIntent 300: a moved enter, a press at 200 ms, a small move: folded 4ms
+     × a press that focuses the seat, then a small move: folded, the seat focused 4ms
+     × touch: a tap on the seat, then the tap's own mouse events: folded, one press 3ms
+     × a press on the plate after the seat's ends the claim: the next move opens it a wait later 5ms
+     × a scroll carries the plate under the still pointer after the seat's press, then a move: folded 3ms
+     × pressed while empty; once a face is there, a move onto it opens it a wait later 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > two seats: a still enter on the end seat, its press, a move onto the leading seat: folded
+AssertionError: opened after the seat's press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:223:61
+    221|         await nextTick();
+    222|         expect(onToggle).toHaveBeenCalledTimes(1);
+    223|         expect(open(root), "opened after the seat's press").toBe(false…
+       |                                                             ^
+    224|     });
+    225|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > two seats: the same, then onto the plate between the regions: folded
+AssertionError: opened between the regions after the seat's press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:235:81
+    233|         wait(HOVER_INTENT_MS * 6);
+    234|         await nextTick();
+    235|         expect(open(root), "opened between the regions after the seat'…
+       |                                                                                 ^
+    236|     });
+    237|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a column: a still enter on its seat, the press, a small move along it: folded
+AssertionError: opened under the pointer on the column's seat: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:247:77
+    245|         wait(HOVER_INTENT_MS * 6);
+    246|         await nextTick();
+    247|         expect(open(root), "opened under the pointer on the column's s…
+       |                                                                             ^
+    248|     });
+    249|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > WebKit's order: a moved enter, a press inside the wait, a small move: folded
+AssertionError: opened on the 60 ms path in WebKit's order: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:259:74
+    257|         wait(HOVER_INTENT_MS * 6);
+    258|         await nextTick();
+    259|         expect(open(root), "opened on the 60 ms path in WebKit's order…
+       |                                                                          ^
+    260|     });
+    261|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > hoverIntent 300: a moved enter, a press at 200 ms, a small move: folded
+AssertionError: open inside the 300 ms wait: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:267:59
+    265|         wait(200);
+    266|         await nextTick();
+    267|         expect(open(root), "open inside the 300 ms wait").toBe(false);
+       |                                                           ^
+    268|         press(sw, SWITCH);
+    269|         wait(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a press that focuses the seat, then a small move: folded, the seat focused
+AssertionError: opened after a focusing press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:286:61
+    284|         await nextTick();
+    285|         expect(document.activeElement).toBe(sw);
+    286|         expect(open(root), "opened after a focusing press").toBe(false…
+       |                                                             ^
+    287|     });
+    288|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > touch: a tap on the seat, then the tap's own mouse events: folded, one press
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:295:26
+    293|         wait(HOVER_INTENT_MS * 6);
+    294|         await nextTick();
+    295|         expect(onToggle).toHaveBeenCalledTimes(1);
+       |                          ^
+    296|         expect(open(root), "opened by a tap on the seat").toBe(false);
+    297|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a press on the plate after the seat's ends the claim: the next move opens it a wait later
+AssertionError: open before the wait: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:320:52
+    318|         wait(HOVER_INTENT_MS - 20);
+    319|         await nextTick();
+    320|         expect(open(root), "open before the wait").toBe(false);
+       |                                                    ^
+    321|         wait(60);
+    322|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a scroll carries the plate under the still pointer after the seat's press, then a move: folded
+AssertionError: opened by the scroll: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:347:52
+    345|         wait(HOVER_INTENT_MS * 3);
+    346|         await nextTick();
+    347|         expect(open(root), "opened by the scroll").toBe(false);
+       |                                                    ^
+    348|         moveTo(root, SWITCH2, SWITCH);
+    349|         wait(HOVER_INTENT_MS * 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > a summary that fills while the claim holds > pressed while empty; once a face is there, a move onto it opens it a wait later
+AssertionError: open before the wait: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:383:52
+    381|         wait(HOVER_INTENT_MS - 20);
+    382|         await nextTick();
+    383|         expect(open(root), "open before the wait").toBe(false);
+       |                                                    ^
+    384|         wait(60);
+    385|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 4 passed (14)
+   Start at  09:04:55
+   Duration  807ms (transform 312ms, setup 62ms, import 332ms, tests 83ms, environment 172ms)
+

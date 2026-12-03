@@ -27,12 +27,13 @@ src/components/dock/README.md 00ff61b0ecf2730d6e2d42a1d39c92e2ad0cbb42 db17f12c9
 tests/components/custom/dock/GlassDock.persistent-hover.test.ts - cb5dc66f55b6bda1219f663435e9756d2145f9d1
 "
 OURS_FILES="package.json package-lock.json CHANGELOG.md .bundle-ratchet"
-# The merged trees MERGE.md gives, on release/11.2.0 at d515ec44b, by release/11.1.2's head (MERGE_HEAD): before the
-# leave fix (f47c6a164, dc0b47007), and with it (7d760cd54, from 01:45 on 2026-12-03).
+# The merged trees MERGE.md gives (round 5), on release/11.2.0 at d515ec44b, by release/11.1.2's head (MERGE_HEAD):
+# with the overlay's leave fix (7d760cd54, release/11.1.2's head since 01:55 on 2026-12-03), and before it
+# (f47c6a164, dc0b47007).
 want() {
     case "$1" in
-        f47c6a164* | dc0b47007*) echo 61ef5f245379087c7c06745fcdd9f6a8e13cd37b ;;
-        7d760cd54*) echo 953beac7020e8813d7ccd4ec979a44ed8806a9d9 ;;
+        7d760cd54*) echo 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a ;;
+        f47c6a164* | dc0b47007*) echo c1984c0964c19bdcd71a2f37861dca8e6c1c8784 ;;
         *) echo "none for this head" ;;
     esac
 }

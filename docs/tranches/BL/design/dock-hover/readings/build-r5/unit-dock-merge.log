@@ -1,0 +1,58 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a; changed: A  src/components/_shared/overlay/held-leave.ts A  src/components/_shared/overlay/leaving-popper.ts M  src/components/_shared/overlay/outside.ts M  src/components/dialog/DialogContent.vue M  src/components/dock/README.md M  src/components/dock/composables/useDockShellProps.ts M  src/components/dock/composables/useDockState.ts M  src/components/menu/DropdownMenuContent.vue M  src/components/menu/DropdownMenuSubContent.vue M  src/components/popover/Popover.vue M  src/components/popover/PopoverContent.vue M  src/components/select/SelectContent.vue M  src/components/sheet/SheetContent.vue M  src/components/sheet/detents/use.ts M  src/components/sheet/styles.css M  src/styles/glass/reveal.css M  tests-visual/release-10-1-3.spec.ts A  tests/components/_shared/held-leave.test.ts A  tests/components/_shared/leaving-popper.test.ts A  tests/components/custom/dock/GlassDock.persistent-hover.test.ts M  tests/components/popover.contract.test.ts A  tests/components/sheet/sheet-root.test.ts 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts (11 tests | 1 failed) 113ms
+     × a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move 9ms
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts (17 tests | 1 failed) 153ms
+     × a press dock opened by expand(), with no hold taken: folded after three idle windows 13ms
+(node:16393) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the README's press line > a press dock opened by expand(), with no hold taken: folded after three idle windows
+AssertionError: still open three idle windows after expand(): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:386:76
+    384|         wait(DOCK_COLLAPSE_DELAY_MS * 3);
+    385|         await nextTick();
+    386|         expect(open(root), "still open three idle windows after expand…
+       |                                                                            ^
+    387|     });
+    388|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > the face carried under a still pointer after a moved enter on the end (a reading) > a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move
+AssertionError: opened with no move, on the boundary over: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:368:73
+    366|         wait(HOVER_INTENT_MS * 6);
+    367|         await nextTick();
+    368|         expect(open(root), "opened with no move, on the boundary over"…
+       |                                                                         ^
+    369|     });
+    370| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 34 passed (36)
+      Tests  2 failed | 342 passed | 1 expected fail | 1 skipped (346)
+   Start at  05:36:09
+   Duration  17.25s (transform 1.82s, setup 1.85s, import 9.00s, tests 8.58s, environment 8.52s)
+

@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 4eb9cdf25e4a663bf6d9383773ba3e5e41da6dfe; changed: 0 files
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts (6 tests | 1 failed) 62ms
+     × a still enter on the switch, a press, a move onto the face: open a wait after it 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > a summary with a face: the claim still ends on the face > a still enter on the switch, a press, a move onto the face: open a wait after it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:286:28
+    284|         await nextTick();
+    285|         expect(onToggle).toHaveBeenCalledTimes(1);
+    286|         expect(open(root)).toBe(true);
+       |                            ^
+    287|     });
+    288| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:21:28
+   Duration  740ms (transform 303ms, setup 49ms, import 317ms, tests 62ms, environment 209ms)
+

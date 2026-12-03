@@ -1,0 +1,88 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 4eb9cdf25e4a663bf6d9383773ba3e5e41da6dfe; changed: 0 files
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts (14 tests | 4 failed) 52ms
+     × touch: a tap on the seat, then the tap's own mouse events: folded, one press 3ms
+     × a press on the plate after the seat's ends the claim: the next move opens it a wait later 3ms
+     × pressed while empty; once a face is there, a move onto it opens it a wait later 2ms
+     × the switch pressed, then onto the end pad: folded; then the plate before the face: open a wait later 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > touch: a tap on the seat, then the tap's own mouse events: folded, one press
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:295:26
+    293|         wait(HOVER_INTENT_MS * 6);
+    294|         await nextTick();
+    295|         expect(onToggle).toHaveBeenCalledTimes(1);
+       |                          ^
+    296|         expect(open(root), "opened by a tap on the seat").toBe(false);
+    297|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a press on the plate after the seat's ends the claim: the next move opens it a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:323:28
+    321|         wait(60);
+    322|         await nextTick();
+    323|         expect(open(root)).toBe(true);
+       |                            ^
+    324|     });
+    325|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > a summary that fills while the claim holds > pressed while empty; once a face is there, a move onto it opens it a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:386:28
+    384|         wait(60);
+    385|         await nextTick();
+    386|         expect(open(root)).toBe(true);
+       |                            ^
+    387|     });
+    388| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > a summary with a face: the claim on the plate > the switch pressed, then onto the end pad: folded; then the plate before the face: open a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:407:28
+    405|         wait(60);
+    406|         await nextTick();
+    407|         expect(open(root)).toBe(true);
+       |                            ^
+    408|     });
+    409| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed (14)
+   Start at  09:04:50
+   Duration  596ms (transform 234ms, setup 41ms, import 253ms, tests 52ms, environment 128ms)
+

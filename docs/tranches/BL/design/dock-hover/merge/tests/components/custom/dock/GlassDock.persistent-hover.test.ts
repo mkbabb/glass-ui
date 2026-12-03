@@ -352,4 +352,24 @@ describe("behind the move that starts the hover", () => {
         await nextTick();
         expect(expanded(root), "still folded a wait after the move onto the face").toBe(true);
     });
+
+    it("an empty summary come under a still pointer: its seat pressed, then a move on it, stays folded", async () => {
+        const onToggle = vi.fn();
+        const { root, sw } = mountDock({ collapsed: false, onToggle });
+        pastMount();
+        const still = { clientX: 270, clientY: 526, screenX: 270, screenY: 526 };
+        document.body.dispatchEvent(new MouseEvent("pointermove", still));
+        root.dispatchEvent(new MouseEvent("pointerenter", still));
+        hit(root, POINT.switch).dispatchEvent(new MouseEvent("mouseover", { ...still, bubbles: true }));
+        root.dispatchEvent(new MouseEvent("mouseenter", still));
+        wait(HOVER_INTENT_MS * 3);
+        press(sw);
+        const moved = { ...still, clientX: 274, screenX: 274, bubbles: true };
+        hit(root, [274, 526]).dispatchEvent(new MouseEvent("pointermove", moved));
+        hit(root, [274, 526]).dispatchEvent(new MouseEvent("mousemove", moved));
+        wait(HOVER_INTENT_MS * 6);
+        await nextTick();
+        expect(onToggle).toHaveBeenCalledTimes(1);
+        expect(expanded(root), "opened under the pointer on the seat it pressed").toBe(false);
+    });
 });

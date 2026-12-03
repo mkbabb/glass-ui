@@ -1,0 +1,75 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 4eb9cdf25e4a663bf6d9383773ba3e5e41da6dfe; changed: 0 files
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r5-rc3
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts (14 tests | 3 failed) 74ms
+     × a press on the plate after the seat's ends the claim: the next move opens it a wait later 6ms
+     × pressed while empty; once a face is there, a move onto it opens it a wait later 3ms
+     × the switch pressed, then onto the end pad: folded; then the plate before the face: open a wait later 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > an empty summary: the seat's claim at the line's edges > a press on the plate after the seat's ends the claim: the next move opens it a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:329:28
+    327|         wait(60);
+    328|         await nextTick();
+    329|         expect(open(root)).toBe(true);
+       |                            ^
+    330|     });
+    331|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > a summary that fills while the claim holds > pressed while empty; once a face is there, a move onto it opens it a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:392:28
+    390|         wait(60);
+    391|         await nextTick();
+    392|         expect(open(root)).toBe(true);
+       |                            ^
+    393|     });
+    394| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r5.test.ts > a summary with a face: the claim on the plate > the switch pressed, then onto the end pad: folded; then the plate before the face: open a wait later
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r5.test.ts:413:28
+    411|         wait(60);
+    412|         await nextTick();
+    413|         expect(open(root)).toBe(true);
+       |                            ^
+    414|     });
+    415| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  11:01:18
+   Duration  669ms (transform 234ms, setup 41ms, import 252ms, tests 74ms, environment 202ms)
+

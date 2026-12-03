@@ -1,0 +1,29 @@
+# 2026-12-03 08:46:38 tree-check.sh
+dc0b47007: conflicted: .bundle-ratchet CHANGELOG.md package-lock.json package.json src/components/dock/composables/useDockState.ts 
+dc0b47007: resolved c1984c0964c19bdcd71a2f37861dca8e6c1c8784; against d515ec44b:  5 files changed, 593 insertions(+), 66 deletions(-)
+f47c6a164: conflicted: CHANGELOG.md package-lock.json package.json src/components/dock/composables/useDockState.ts 
+f47c6a164: resolved c1984c0964c19bdcd71a2f37861dca8e6c1c8784; against d515ec44b:  5 files changed, 593 insertions(+), 66 deletions(-)
+7d760cd54: conflicted: .bundle-ratchet CHANGELOG.md package-lock.json package.json src/components/dock/composables/useDockState.ts 
+7d760cd54: resolved 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a; against d515ec44b:  22 files changed, 1710 insertions(+), 258 deletions(-)
+== counts on the replayed index 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a
+useDockState.ts vs rc.3: 112	30	src/components/dock/composables/useDockState.ts
+useDockState.ts vs 11.1.4: 179	35	src/components/dock/composables/useDockState.ts
+useDockShellProps.ts vs rc.3: 12	9	src/components/dock/composables/useDockShellProps.ts
+README.md vs rc.3: 14	10	src/components/dock/README.md
+hover file vs 11.1.4: 124	33	tests/components/custom/dock/GlassDock.persistent-hover.test.ts
+hover file cases: 16
+== against round 4's 953beac7 (the files that differ)
+fatal: bad object 953beac7020e8813d7ccd4ec979a44ed8806a9d9
+(953beac7 not in this object store)
+== the resolved files beside resolve.sh equal the index's blobs
+src/components/dock/composables/useDockState.ts: same
+src/components/dock/composables/useDockShellProps.ts: same
+src/components/dock/README.md: same
+tests/components/custom/dock/GlassDock.persistent-hover.test.ts: same
+# 2026-12-03 08:46:56 tree-r4.sh (round 4's files from the main checkout's HEAD d394fd679)
+round 4's files, 7d760cd54: 953beac7020e8813d7ccd4ec979a44ed8806a9d9
+against the replayed tree:
+ src/components/dock/composables/useDockShellProps.ts |  8 ++++----
+ src/components/dock/composables/useDockState.ts      | 14 ++++++--------
+ .../custom/dock/GlassDock.persistent-hover.test.ts   | 20 ++++++++++++++++++++
+ 3 files changed, 30 insertions(+), 12 deletions(-)

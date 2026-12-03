@@ -1,0 +1,41 @@
+# 2026-12-03 05:33:43 setup.sh
+r5-merge: d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 3131947 (+18854 B: rc.3's StillConstellation, GlassDock run and hoverIntent, ExpandableContainer origin, the command field, named PagerDots, the hover intent's move gate and the slider's tint tween; measured by npm pack after the committed-tree build at e595e20db)
+Auto-merging .bundle-ratchet
+CONFLICT (content): Merge conflict in .bundle-ratchet
+Auto-merging CHANGELOG.md
+CONFLICT (content): Merge conflict in CHANGELOG.md
+Auto-merging package-lock.json
+CONFLICT (content): Merge conflict in package-lock.json
+Auto-merging package.json
+CONFLICT (content): Merge conflict in package.json
+Auto-merging src/components/dialog/DialogContent.vue
+Auto-merging src/components/dock/README.md
+Auto-merging src/components/dock/composables/useDockState.ts
+CONFLICT (content): Merge conflict in src/components/dock/composables/useDockState.ts
+Automatic merge failed; fix conflicts and then commit the result.
+merge exit 1; unmerged: .bundle-ratchet CHANGELOG.md package-lock.json package.json src/components/dock/composables/useDockState.ts 
+resolved; nothing left unmerged. Staged against HEAD:
+ src/components/_shared/overlay/held-leave.ts       |  32 ++
+ src/components/_shared/overlay/leaving-popper.ts   | 155 +++++++++
+ src/components/_shared/overlay/outside.ts          |  33 +-
+ src/components/dialog/DialogContent.vue            |   8 +-
+ src/components/dock/README.md                      |  24 +-
+ .../dock/composables/useDockShellProps.ts          |  21 +-
+ src/components/dock/composables/useDockState.ts    | 142 ++++++--
+ src/components/menu/DropdownMenuContent.vue        |  24 +-
+ src/components/menu/DropdownMenuSubContent.vue     |   5 +-
+ src/components/popover/Popover.vue                 |  18 +-
+ src/components/popover/PopoverContent.vue          | 110 +++++-
+ src/components/select/SelectContent.vue            |  38 +--
+ src/components/sheet/SheetContent.vue              | 257 +++++++-------
+ src/components/sheet/detents/use.ts                |   7 +-
+ src/components/sheet/styles.css                    |  13 +
+ src/styles/glass/reveal.css                        |  10 +
+ tests-visual/release-10-1-3.spec.ts                |  97 +++++-
+ tests/components/_shared/held-leave.test.ts        | 114 +++++++
+ tests/components/_shared/leaving-popper.test.ts    | 312 +++++++++++++++++
+ .../custom/dock/GlassDock.persistent-hover.test.ts | 375 +++++++++++++++++++++
+ tests/components/popover.contract.test.ts          |  79 ++++-
+ tests/components/sheet/sheet-root.test.ts          |  94 ++++++
+ 22 files changed, 1710 insertions(+), 258 deletions(-)
+tree 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a (MERGE.md gives TREE_7D760 for d515ec44b96cab8ef59556fd3d5ffbd3148f6e67 7d760cd5441553f46b6e227be7e5dde9fc4edc2a)

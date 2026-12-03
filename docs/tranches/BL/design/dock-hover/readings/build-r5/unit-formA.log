@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a; changed: A  src/components/_shared/overlay/held-leave.ts A  src/components/_shared/overlay/leaving-popper.ts M  src/components/_shared/overlay/outside.ts M  src/components/dialog/DialogContent.vue M  src/components/dock/README.md M  src/components/dock/composables/useDockShellProps.ts MM src/components/dock/composables/useDockState.ts M  src/components/menu/DropdownMenuContent.vue M  src/components/menu/DropdownMenuSubContent.vue M  src/components/popover/Popover.vue M  src/components/popover/PopoverContent.vue M  src/components/select/SelectContent.vue M  src/components/sheet/SheetContent.vue M  src/components/sheet/detents/use.ts M  src/components/sheet/styles.css M  src/styles/glass/reveal.css M  tests-visual/release-10-1-3.spec.ts A  tests/components/_shared/held-leave.test.ts A  tests/components/_shared/leaving-popper.test.ts A  tests/components/custom/dock/GlassDock.persistent-hover.test.ts M  tests/components/popover.contract.test.ts A  tests/components/sheet/sheet-root.test.ts 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts (6 tests | 1 failed) 85ms
+     × a still enter, a press on the seat, a move onto the plate off the seat's part: folded 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a still enter, a press on the seat, a move onto the plate off the seat's part: folded
+AssertionError: opened on the plate after the seat's press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:238:74
+    236|         wait(HOVER_INTENT_MS * 6);
+    237|         await nextTick();
+    238|         expect(open(root), "opened on the plate after the seat's press…
+       |                                                                          ^
+    239|     });
+    240|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed (22)
+   Start at  05:37:08
+   Duration  1.04s (transform 611ms, setup 127ms, import 913ms, tests 226ms, environment 407ms)
+

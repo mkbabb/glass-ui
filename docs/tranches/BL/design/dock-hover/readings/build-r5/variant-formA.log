@@ -1,0 +1,56 @@
+ src/components/dock/composables/useDockState.ts | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 488e102af..7de62e407 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -502,9 +502,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+             window.addEventListener(type, listener, true);
+         }
+         seatAct = onSeat(e.target);
+-        // A seat's press drops a running wait. No wait runs while the intent is armed,
+-        // so the arm stays: a move onto the face after it is a hover.
+-        if (seatAct && hoverIntentTimer) clearHoverIntent();
++        // A seat's press drops a running wait and keeps the intent's arm: a move onto the
++        // face after it is a hover.
++        if (seatAct && hoverIntentTimer) {
++            clearTimeout(hoverIntentTimer);
++            hoverIntentTimer = null;
++        }
+         if (seatAct && e.pointerType !== "mouse" && state.value === "collapsed") armLongPress(e);
+     }
+ 
+@@ -656,15 +659,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        then moves onto the face is hovering the dock, and the seat's claim ends there. A
+        dock folded under the pointer is not reopened by its moves, as before. A dock
+        whose folded face is its persistent seats (an empty summary) has nowhere else to
+-       hover, so a hover anywhere on it opens it, and a seat's press holds it folded
+-       until the pointer leaves or presses elsewhere, as before. */
++       hover, so a hover anywhere on it opens it, as before. */
+     let hoverArmed = false;
+     let pointerAt: { x: number; y: number } | null = null;
+ 
+     /** Whether a point lies on a persistent region's part of the folded pill. */
+     function onPersistentPart(at: { x: number; y: number }): boolean {
+         const root = rootEl.value;
+-        if (!root || root.getAttribute("data-summary") === "empty") return false;
++        if (!root) return false;
+         const vertical = root.classList.contains("vertical");
+         const box = root.getBoundingClientRect();
+         const along = vertical ? at.y : at.x;
+@@ -706,12 +708,13 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     function followHover() {
+         if (!hoverArmed || isQuiet() || pressOnly()) return;
+         if (state.value !== "collapsed") return;
+-        if (pointerAt && onPersistentPart(pointerAt)) {
++        const onEnd = !!pointerAt && onPersistentPart(pointerAt);
++        if (onEnd && rootEl.value?.getAttribute("data-summary") !== "empty") {
+             clearHoverIntent();
+             if (expandOnPressEnd === "hover") expandOnPressEnd = null;
+             return;
+         }
+-        if (pointerAt && !press && rootEl.value?.dataset.summary !== "empty") seatAct = false;
++        if (!onEnd && !press) seatAct = false;
+         if (!hoverIntentTimer) startHoverIntent();
+     }
+ 

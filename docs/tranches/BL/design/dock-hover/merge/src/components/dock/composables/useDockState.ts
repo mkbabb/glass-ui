@@ -502,12 +502,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             window.addEventListener(type, listener, true);
         }
         seatAct = onSeat(e.target);
-        // A seat's press drops a running wait and keeps the intent's arm: a move onto the
-        // face after it is a hover.
-        if (seatAct && hoverIntentTimer) {
-            clearTimeout(hoverIntentTimer);
-            hoverIntentTimer = null;
-        }
+        // A seat's press drops a running wait. No wait runs while the intent is armed,
+        // so the arm stays: a move onto the face after it is a hover.
+        if (seatAct && hoverIntentTimer) clearHoverIntent();
         if (seatAct && e.pointerType !== "mouse" && state.value === "collapsed") armLongPress(e);
     }
 
@@ -659,7 +656,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        then moves onto the face is hovering the dock, and the seat's claim ends there. A
        dock folded under the pointer is not reopened by its moves, as before. A dock
        whose folded face is its persistent seats (an empty summary) has nowhere else to
-       hover, so a hover anywhere on it opens it, as before. */
+       hover, so a hover anywhere on it opens it, and a seat's press holds it folded
+       until the pointer leaves or presses elsewhere, as before. */
     let hoverArmed = false;
     let pointerAt: { x: number; y: number } | null = null;
 
@@ -713,7 +711,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             if (expandOnPressEnd === "hover") expandOnPressEnd = null;
             return;
         }
-        if (pointerAt && !press) seatAct = false;
+        if (pointerAt && !press && rootEl.value?.dataset.summary !== "empty") seatAct = false;
         if (!hoverIntentTimer) startHoverIntent();
     }
 

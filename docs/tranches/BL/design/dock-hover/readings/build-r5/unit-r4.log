@@ -1,0 +1,96 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 8d0b0c16b2cf2dc03487ced2f5aaa632b13c809a; changed: A  src/components/_shared/overlay/held-leave.ts A  src/components/_shared/overlay/leaving-popper.ts M  src/components/_shared/overlay/outside.ts M  src/components/dialog/DialogContent.vue M  src/components/dock/README.md M  src/components/dock/composables/useDockShellProps.ts MM src/components/dock/composables/useDockState.ts M  src/components/menu/DropdownMenuContent.vue M  src/components/menu/DropdownMenuSubContent.vue M  src/components/popover/Popover.vue M  src/components/popover/PopoverContent.vue M  src/components/select/SelectContent.vue M  src/components/sheet/SheetContent.vue M  src/components/sheet/detents/use.ts M  src/components/sheet/styles.css M  src/styles/glass/reveal.css M  tests-visual/release-10-1-3.spec.ts A  tests/components/_shared/held-leave.test.ts A  tests/components/_shared/leaving-popper.test.ts A  tests/components/custom/dock/GlassDock.persistent-hover.test.ts M  tests/components/popover.contract.test.ts A  tests/components/sheet/sheet-root.test.ts 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-merge
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts (6 tests | 3 failed) 103ms
+     × a still enter, a press on the seat, a small move on it: folded 59ms
+     × a moved enter, a press on the seat inside the wait, a small move on it: folded 11ms
+     × a still enter, a press on the seat, a move onto the plate off the seat's part: folded 9ms
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts (16 tests | 1 failed) 153ms
+     × an empty summary come under a still pointer: its seat pressed, then a move on it, stays folded 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a still enter, a press on the seat, a small move on it: folded
+AssertionError: opened under the pointer on the seat it pressed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:212:79
+    210|         await nextTick();
+    211|         expect(onToggle).toHaveBeenCalledTimes(1);
+    212|         expect(open(root), "opened under the pointer on the seat it pr…
+       |                                                                               ^
+    213|     });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a moved enter, a press on the seat inside the wait, a small move on it: folded
+AssertionError: opened under the pointer on the seat it pressed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:226:79
+    224|         await nextTick();
+    225|         expect(onToggle).toHaveBeenCalledTimes(1);
+    226|         expect(open(root), "opened under the pointer on the seat it pr…
+       |                                                                               ^
+    227|     });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a still enter, a press on the seat, a move onto the plate off the seat's part: folded
+AssertionError: opened on the plate after the seat's press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:238:74
+    236|         wait(HOVER_INTENT_MS * 6);
+    237|         await nextTick();
+    238|         expect(open(root), "opened on the plate after the seat's press…
+       |                                                                          ^
+    239|     });
+    240|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > behind the move that starts the hover > an empty summary come under a still pointer: its seat pressed, then a move on it, stays folded
+AssertionError: opened under the pointer on the seat it pressed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:373:83
+    371|         await nextTick();
+    372|         expect(onToggle).toHaveBeenCalledTimes(1);
+    373|         expect(expanded(root), "opened under the pointer on the seat i…
+       |                                                                                   ^
+    374|     });
+    375| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 18 passed (22)
+   Start at  05:37:00
+   Duration  1.33s (transform 1.17s, setup 162ms, import 1.26s, tests 256ms, environment 494ms)
+

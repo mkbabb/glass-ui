@@ -1,0 +1,95 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-1114 (7d760cd54 chore(build): bundle-ratchet rebind 3092856 -> 310); index 7e4935296f73f51f7c3a5fdbfc7ed60b96ed8be7; changed: 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r5-1114
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts (6 tests | 4 failed) 93ms
+     × a still enter, a press on the seat, a small move on it: folded 49ms
+     × a moved enter, a press on the seat inside the wait, a small move on it: folded 10ms
+     × a still enter, a press on the seat, a move onto the plate off the seat's part: folded 8ms
+     × control: with no press, the first small move on its seat opens it a wait later 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a still enter, a press on the seat, a small move on it: folded
+AssertionError: opened under the pointer on the seat it pressed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:212:79
+    210|         await nextTick();
+    211|         expect(onToggle).toHaveBeenCalledTimes(1);
+    212|         expect(open(root), "opened under the pointer on the seat it pr…
+       |                                                                               ^
+    213|     });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a moved enter, a press on the seat inside the wait, a small move on it: folded
+AssertionError: opened under the pointer on the seat it pressed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:226:79
+    224|         await nextTick();
+    225|         expect(onToggle).toHaveBeenCalledTimes(1);
+    226|         expect(open(root), "opened under the pointer on the seat it pr…
+       |                                                                               ^
+    227|     });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > a still enter, a press on the seat, a move onto the plate off the seat's part: folded
+AssertionError: opened on the plate after the seat's press: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:238:74
+    236|         wait(HOVER_INTENT_MS * 6);
+    237|         await nextTick();
+    238|         expect(open(root), "opened on the plate after the seat's press…
+       |                                                                          ^
+    239|     });
+    240|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts > an empty summary: where its seat's claim ends > control: with no press, the first small move on its seat opens it a wait later
+AssertionError: opened with no move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.empty-claim.r5.test.ts:263:51
+    261|         wait(2000);
+    262|         await nextTick();
+    263|         expect(open(root), "opened with no move").toBe(false);
+       |                                                   ^
+    264|         moveTo(root, SWITCH2, SWITCH);
+    265|         wait(HOVER_INTENT_MS + 40);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  05:36:46
+   Duration  1.17s (transform 478ms, setup 84ms, import 511ms, tests 93ms, environment 266ms)
+
