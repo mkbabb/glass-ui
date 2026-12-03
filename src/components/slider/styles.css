@@ -303,7 +303,10 @@
         calc(0.94 - 0.06 * var(--smear))
     );
     transform-origin: var(--slider-range-origin);
-    transition: transform var(--spring-press-duration) var(--spring-press);
+    /* The tint rides along: a range that leaves its bound under the hand changes ink. */
+    transition:
+        transform var(--spring-press-duration) var(--spring-press),
+        --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
 /* FOLLOW-THROUGH. The punch curve carries the >1.0 overshoot-and-settle knot home; a
@@ -320,6 +323,7 @@
         transform var(--duration-normal) var(--ease-cartoon-punch),
         --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
+        --liquid-fill-paint var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
 }
 

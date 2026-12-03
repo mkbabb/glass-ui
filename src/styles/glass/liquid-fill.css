@@ -46,6 +46,16 @@
     initial-value: 88%;
 }
 
+/* The tint the fill paints, registered so a change to the `--liquid-fill-tint` knob (a
+   host's range colour, a theme) tweens on the fast clock. The knob stays unregistered,
+   so its fallback and an ancestor's value still reach it; this does not inherit: each
+   fill resolves its own from the knob. */
+@property --liquid-fill-paint {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+
 @layer components {
     .glass-liquid-fill {
         border-radius: var(--radius-pill);
@@ -74,9 +84,10 @@
            The mix % is the strength SCALED BY THE RUNG: at rest the rung is 1 and the
            value is byte-identical to the pinned form; held it is 0.6× and the warm
            cylinder thins so the field behind it comes forward with the blur. */
+        --liquid-fill-paint: var(--liquid-fill-tint, var(--glass-capsule-warm));
         background: color-mix(
             in oklab,
-            var(--liquid-fill-tint, var(--glass-capsule-warm))
+            var(--liquid-fill-paint)
                 calc(var(--liquid-fill-strength, 88%) * var(--glass-veil-rung)),
             oklch(0.9 0.05 75 / 0)
         );
@@ -100,7 +111,11 @@
            the register's own clock (glass/grasp.css), with the color-mix above
            recomputing from it each frame. A `transition: background` here would make
            the engage shed EASE in the `[data-held]`-without-`:active` window (the
-           passive touchstart acquire suppresses activation) — the two-clock defect. */
-        transition: box-shadow var(--duration-fast) var(--ease-standard);
+           passive touchstart acquire suppresses activation) — the two-clock defect.
+           The tint has its own channel: `--liquid-fill-paint` eases on the fast clock
+           and the mix recomputes from it, the rung untouched. */
+        transition:
+            box-shadow var(--duration-fast) var(--ease-standard),
+            --liquid-fill-paint var(--duration-fast) var(--ease-standard);
     }
 }
