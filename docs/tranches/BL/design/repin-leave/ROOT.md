@@ -1,4 +1,406 @@
-# Repin-leave, round 5: the build
+# Repin-leave, round 6: the build
+
+Model: claude-opus-5-5 (Opus). Base: `v11.1.1`, a git archive without `docs/`, in plain
+directories under `trees/`, each its own git root, with `node_modules` linked to the main
+checkout. The cure is `cure.patch` (sha256 `638b220f…`): 16 files, 1,069 lines in and 148
+out (960 and 39 with `git diff -w`).
+
+| round | in | out | source in | source out | tests in |
+|---|---|---|---|---|---|
+| 2 | 897 | 146 | 509 | 142 | 388 |
+| 3 | 886 | 147 | 515 | 143 | 371 |
+| 4 | 909 | 149 | 507 | 145 | 402 |
+| 5 | 974 | 147 | 504 | 143 | 470 |
+| 6 | 1,069 | 148 | 506 | 144 | 563 |
+
+The source is 506 lines in and 144 out: 2 and 1 over round 5's, and 1 and 1 under round
+4's 507 and 145. This round's new hunk is in `DropdownMenuSubContent.vue`, 4 lines in and
+1 out (the import, the menu root, the binding, a comment). Room was made for the rest:
+- `leaving-popper.ts` stays 155 lines, 19 of them comments. The sub-menu reading (`own`,
+  4 lines and a comment where `inside` was 1) and the scroll mark (5 lines and the latch's
+  first read on one line with it) came in. The content getter (4 lines to 1), the latch's
+  read (4 to 1), the frame lag's `next` (2 lines) and a line of the doc comment went out;
+- `held-leave.ts`'s doc comment and the menu's comment are a line shorter each.
+
+The tests are 93 lines over round 5's: the sub-menu's plate (a unit case, and glass's
+DropdownMenu with a sub-menu whose leave reka's `Presence` holds), the scroll order, and
+the re-lay case read one frame sooner. 102 of the patch's added lines run past prettier's
+88 columns, the longest 115 (round 5: 92 and 115); CI runs no formatter.
+
+The release variant against `release/11.1.2`'s head is `cure-release-11.1.2.patch` (sha256
+`5917a549…`; 1,065 in, 169 out). The head moved during the round:
+`~/Programming/.glass-release-1112`'s log reads 0f76cef5b (dock-frames, 12:23 today) over
+the pointer-light 697e7b750, over the carousel's 980ecba68. The variant is cut against
+0f76cef5b and takes dock-frames' `ownTrigger` as the popover's anchor (Beside the other
+lanes). Round 5's patch, variant and record are in git at 7522f955f. Nothing on any branch
+was touched.
+
+## What round 6 changes
+
+### B1. A pick in a sub-menu
+
+**Where it started.** The leaving popper counted focus "in the content" as
+`content().contains(el)`. A sub-menu's plate is portaled on its own, so its rows were not in
+the menu's plate. For a pick in a sub-menu the close handed nothing to the trigger; at the
+unmount glass prevented reka's return while the row still held focus; and focus fell to
+`body` when the plates had gone (the critic's `sub` cells, 24/24 in each engine). The
+sub-menu's plate was also live through its leave, so an Enter 60 ms after the pick picked
+the row again, on v11.1.1 as well.
+
+**The cure.**
+- `own(el)` reads the node in the content that holds `el`: `el` itself, or, for a node in a
+  sub-menu's plate (`[data-slot="menu-sub-content"]`), the row that opened that plate, which
+  reka names in its `aria-labelledby`, read again for a sub-menu opened from a sub-menu.
+  The close hands focus to the trigger when it is in the content or in such a plate, and
+  the unmount counts focus left there as lost. A reopen puts focus on the row that opened
+  the sub-menu (Export), since the sub-menu stays closed.
+- `DropdownMenuSubContent.vue` binds `inert` while its menu is closed, read from the menu
+  root the family already provides, so a key or a press in the leave reaches none of its
+  rows.
+
+A ContextMenu's sub-menu is the same part. With no trigger, focus goes back to where it was
+at the open, as round 5's ContextMenu does: the button when the ContextMenu key opened it,
+and in WebKit `body` when a right click did, since a click there does not focus a button.
+
+**What it leaves.**
+- A sub-menu closed on its own (ArrowLeft, or the pointer leaving it) takes presses through
+  its own leave, as on 11.1.1: reka keeps the sub-menu's open state to itself.
+- If the menu reopens while its sub-menu still leaves, that plate is live again for the
+  rest of its leave, beside the menu's plate rather than under the trigger.
+- The selector names the menu's sub-menu plate in a helper the Select and the popover
+  share; neither of them has one.
+
+### The should-fix items
+
+- **A scroll in the frame after a re-lay.** Round 5's latch took each frame's read in a
+  frame later unless a scroll came between, so a scroll set one frame after a re-lay
+  carried the re-lay for the menu and the Select (the critic's `SCROLL_N=3` cells, 30 px).
+  Now the latch keeps the scroll offsets of every box that holds the anchor's element, the
+  document's root included, as they stood at the last scroll event it took. A frame's read
+  is taken in at once unless those offsets have moved since: a scroll moves its box before
+  its event reports, so that read waits for the event, which carries the travel. In either
+  order of the frame callbacks a re-lay is taken in at the next frame, and a scroll a frame
+  later carries only itself (32/32 in Chromium, 24/24 in WebKit). What is left: a re-lay
+  and a carrying scroll set in the same frame still mix; the guard refused the cell that
+  would have read it (`SCROLL_N=2`, Readings).
+- **The glide under reduced motion.** Not changed, and now said in SITES.md. A reopen while
+  the plate leaves glides it to its trigger at either motion, a third of the way each frame:
+  about 13 frames for 30 px, some 200 ms at 60 Hz and 100 ms at 120 Hz, since it counts
+  frames. Under reduced motion that is travel, which the scope's reduced-motion rows rule
+  out. The reduced form is not built: a fade at the trigger's place is the candidate, and
+  it waits on the owner's answer to those rows. Until then this is a known gap.
+
+### The notes
+
+- **A force-mounted popper's loop.** Not changed. The loop ends when the content unmounts,
+  so a consumer's `force-mount` on `PopoverContent` or `DropdownMenuContent` keeps it reading
+  the anchor's box every frame while the page lives, and a reopen glides from the box held
+  since the close. No consumer and no glass part force-mounts either.
+- **colour's reka in WebKit.** The Dialog's and the Sheet's `leave-finished` code is round
+  2's but for comments (`held-leave.ts`, the Dialog's and the Sheet's calls, the detent
+  engine's edge; compared hunk by hunk with the patch at 461ea638f). So round 2's WebKit
+  read on colour's reka 2.11 stands for it: the dialog 199 to 214 ms after the close, the
+  right-side drawer 270 to 275 ms and 223 to 226 ms reduced, one frame after the last
+  painted frame but for two cells at two (`harness/r2/logs/cure211-webkit-lf-*`). SITES.md
+  gives colour those, and Chromium's from the same build.
+
+### What did not change
+
+`held-leave.ts`'s code, the Dialog's and the Sheet's `leave-finished`, the sheet's root and
+`--sheet-fade`, the detent engine's edge, the reveal rule, both popover files, the modal
+Popover's hold and SelectContent are round 5's. SelectContent's hunks stay 14 lines in and
+2 out.
+
+## Readings
+
+The harness is `harness/r6/`. `build.sh` is the round-5 critic's (`critic5/build.sh`) with
+round 6's page (`harness/r6/app`, at `?rl=1&c3=1`): the critic's page, whose `s=menusub` is
+a DropdownMenu with an Export sub-menu as colour's palette card cascades it, plus
+`s=ctxsub`, the same sub-menu on a ContextMenu over a button. `probe6s.mjs` is the critic's
+`probe5s.mjs` with the ContextMenu's cells: opened by a `contextmenu` event on the focused
+button (as the ContextMenu key does), ArrowDown twice to Export, ArrowRight, or by a right
+click for `mouse`. A ContextMenu cell is green when focus ends where it was at the open,
+with one pick. The relay cells run on the critic's `probe5r.mjs` (`SCROLL_N` sets the
+scroll's frame; the re-lay is in the leave's second frame callback), the rest on round 5's
+`probe5.mjs`, round 4's `probe-c3.mjs`, round 2's `probe.mjs` and the critic's
+`probe5c.mjs`, all through `run.sh`, against this round's builds. Every cell runs light and
+dark, normal and reduced motion. One browser per run and a context per cell, each closed in
+`finally`; the preview server is a child of the guarded run and stops on exit; one heavy
+run per seat (`seat.sh`). Verdicts: `sum6.py`, `harness/r5/sum5.py`, `harness/r4/sum-c3.py`
+and `harness/r2/sum2.py`.
+
+The demo builds are of 12:10, after the last source edit; only the tests' line wrapping
+changed after them. The units, the typecheck and the critic's two unit cells ran on the
+final trees.
+
+### Chromium
+
+| witness | v11.1.1 | round 5 | round 6 |
+|---|---|---|---|
+| `sub`, a pick in the Export sub-menu by Enter, a click, or Enter and Enter again 60 ms later; non-modal and modal | `key` and `mouse` 16/16 (focus on the row through the leave, the trigger 206 to 328 ms after the pick); `twin` 0/8 (picked twice) | 0/24 (`body`; the critic's logs) | 24/24 (focus on the trigger from the close, 5 to 10 ms after an Enter; `twin` reopens the menu on Export, one pick) |
+| `ctxsub`, the same on a ContextMenu | `key` and `mouse` 16/16; `twin` 0/8 (picked twice) | not read | 24/24 (focus on the button from the close; one pick) |
+| `relay`, a 30 px re-lay, then a 120 px page scroll one frame later (`SCROLL_N=3`); the trigger in a fixed bar and in the page; Select, menu, Popover, modal Popover | 0/32 (30 px) | 16/32 (the menu and the Select 30 px; the critic's logs) | 32/32 (0 px; the popovers' own exit 8) |
+| `relay`, the scroll two frames later | 0/32 (30 px; the round-4 critic's logs) | 32/32 | 32/32 (0 px; 8) |
+| `relay`, the re-lay and the scroll in the same frame (`SCROLL_N=2`) | | | not run: the guard refused the chunk at 13:04 (free disk under 40 GB) |
+| `ariahid`: Select at 1440 and at 390, modal menu by Escape and by a pick, modal Popover, non-modal menu | 24/24 green (focus in the plate) | 24/24 | 24/24 (0 frames) |
+| `ctx`, `vbox`, `dlgsel` | 0/4, 4/4, 4/4 | 4/4 each | 4/4 each |
+| `glide`: Select, both menus, both popovers | 0/20 (30 px) | 20/20 | 20/20 (10 to 10.3 px; ends on its trigger) |
+| `sticky`, `sbox`, `scroll`: Select, menu, Popover, modal Popover | 48/48 | 48/48 | 48/48 (0 px; the popovers' 8) |
+| `move` | 0/16 (30 px) | 16/16 | 16/16 |
+| `stale` | 16/16 (trigger) | 16/16 | 16/16 (trigger) |
+| `tab` | 0/20 | 20/20 | 20/20 (next) |
+| `steal2` | 8/20 | 20/20 | 20/20 (field) |
+| `sheetsteal`, 390 | 0/4 | 4/4 | 4/4 (field) |
+| `kbd`, a key at 60, 130, 180 ms | 0/48 | 48/48 | 48/48 |
+| `kbdpick`, Enter and Space | 25/25 read, 11 unread (round 2) | 24/24 | 24/24 |
+| `tap`: the Select's sheet form, the menus, the modal Popover, after Escape or a tap above, at 60, 130, 180 ms | 48/96 (round 1) | 96/96 | 96/96 |
+| `over`, where the leaving menu stood | 0/48 | 48/48 | 48/48 |
+| `press`, the page under the leaving modal Popover | 0/12 | 12/12 | 12/12 |
+| `halo`: a fade of `--sheet-fade` | 0/4 | 4/4 | 4/4 |
+| `halo`: a fade of the plate's `opacity` | 0/4 | 0/4 | 0/4 (the frost stays at 1; reduced, the arrival dips 0.16 to 0.19) |
+| lf, every surface, reka 2.10.1 | 76/84 (round 1) | 100/100 | 100/100: 80 one frame after the last painted frame, 8 two; motion off 12 |
+| `dlghide`: a modal menu, a non-modal menu and a ContextMenu whose pick opens a modal Dialog | 20/20 | 20/20 | 20/20 (the page hidden on every frame; the Select's variant opens no Dialog on any tree) |
+
+The v11.1.1 and round 5 columns are this round's reads on `trees/r6-base` where a cell is
+new, and otherwise the critic's logs (`critic5/logs`) and round 5's record.
+
+### WebKit
+
+Two guarded `--exclusive webkit` runs (`wk.sh a` and `b`), each taking the seat once it held
+the lock; not refused or stopped. Each cell is bounded at 30 s. The Select at 1440 opened by
+a mouse is skipped: the probe's click on its trigger times out in WebKit on every tree,
+rounds 1 to 6; opened from the keyboard it reads.
+
+| witness | v11.1.1 | round 6 |
+|---|---|---|
+| `sub`, non-modal and modal | `key` and `mouse` 16/16 (the trigger 221 to 379 ms after the pick); `twin` 0/8 (picked twice) | 24/24 (focus on the trigger from the close, 5 ms after an Enter; `twin` reopens the menu on Export) |
+| `ctxsub` | `key` and `mouse` 16/16 (`mouse` ends on `body`, where focus was at the open); `twin` 0/8 | 24/24 (`mouse` hands focus to `body` at the close, where it was at the open) |
+| `relay`, `SCROLL_N=3`: menu, Popover, modal Popover; fixed bar and page | 0/6 (29 to 30 px; read in part `b`, below) | 24/24 (0 px; the popovers' 8) |
+| `relay`, the scroll two frames later | 0/24 (the round-4 critic's logs) | 24/24 (0 px; 8) |
+| `ariahid`: Select at 1440 and at 390, modal menu by Escape and by a pick, modal Popover, non-modal menu | 24/24 green (focus in the plate) | 24/24 (0 frames) |
+| `ctx` | 0/4 (Enter picks the row) | 4/4 |
+| `stale` | 16/16 (trigger) | 16/16 (trigger) |
+| `tabopt`, Option-Tab 60 ms after Escape | 0/20 | 20/20 (next) |
+| `kbd`, a key 60 ms after Escape | 0/16 | 16/16 |
+| `kbdpick` | 24/24 | 24/24 |
+
+The v11.1.1 column below `sub` and `ctxsub` is round 5's record, but for the one-frame
+relay. In part `a`, v11.1.1's one-frame relay timed out waiting for the page to boot on all
+24 cells (the cure's, read just before in the same run, booted on every cell); part `b`
+read six of them again, and they booted and read 29 to 30 px. I did not find why the
+first run's pages did not boot.
+
+Part `a`'s script printed a syntax error after its last cell: I edited `wk.sh` while it
+ran, to add part `b`'s retry. Every cell of part `a` had been read and logged by then.
+
+## Units and checks
+
+On `trees/r6-cure`: the `_shared`, dialog, sheet, popover, select, menu, tooltip, toast,
+route-motion and motion suites pass, 51 files and 334 tests, and `vue-tsc -p
+tsconfig.src.json` passes (`logs/units-r6-cure.log`, `logs/tsc-r6-cure.log`). The
+round-4 critic's two unit cells, `relay-scroll.test.ts` and `hidden-focus.test.ts`, pass
+on the cure (`logs/units-r6-cure-critic4-cells.log`); they were copied in to run and
+removed after. The four new or changed cases in `leaving-popper.test.ts` fail on round 5's
+source and pass on this round's: the one-frame re-lay, the scroll order, the sub-menu's
+plate, and glass's DropdownMenu with a sub-menu.
+
+## Beside the other lanes
+
+`harness/r6/compose6.sh` is round 5's scratch-index check (no tree is touched): the patch
+on `v11.1.1` alone, then beside each lane's patch in both orders, with `git apply` (no
+fuzz). Read with the final patch (`harness/r6/logs/compose-v1111.txt`), against each patch
+as it stands now: phone-scroll's round 7 (`cure-round7.patch`, Nov 29 16:09, `7a11849e…`)
+and its `cure.patch` (Nov 29 20:18, `6bc97806…`), `scrim.patch` (Nov 23), colour-mix (Nov
+24), overflow v12 (Nov 28 18:29), dock-frames' `cure-11.1.2.patch` (Dec 1 11:33,
+`89d20ea8…`, new since round 5), carousel's `cure.patch` (Nov 29 16:03, `4bd87d2f…`),
+atlas-rows' `cure.patch` (Nov 28 16:32) and repin-ink's (Nov 29 03:51).
+
+| beside | applies | shared hunks |
+|---|---|---|
+| alone | yes | |
+| colour-mix | both orders | none |
+| phone-scroll cure, round 7 and Nov 29 20:18 | no, either order | `dialog/DialogContent.vue`, `popover/Popover.vue`, `popover/PopoverContent.vue`, `sheet/SheetContent.vue`, as in round 5 |
+| phone-scroll scrim | both orders | none |
+| overflow v12 | both orders | none |
+| dock-frames | both orders | none (it touches `PopoverContent.vue` and `reveal.css` in other hunks) |
+| carousel | both orders | none |
+| atlas-rows | no, either order | `sheet/SheetContent.vue`, as in round 5 |
+| repin-ink | both orders | none |
+
+This round's hunks are in `leaving-popper.ts`, `held-leave.ts` (both new files), the
+menu's two content files and the test, and no lane's patch touches those lines. No lane
+touches `DropdownMenuSubContent.vue`. SelectContent's hunks are round 5's.
+
+**The release variant.** I first cut it on 697e7b750, the head at noon: a fresh archive of
+the head (`trees/r6-rel`), round 5's variant (`2da5a406…`, which applies to it clean), then
+this round's change over round 5 (`harness/r6/delta-r5-r6.patch`), which applies clean too,
+since 697e7b750 touches none of the delta's files. That tree typechecks and passes the
+suites above with the command suites (56 files, 351 tests). That form is kept as
+`harness/r6/variant-r6-697e7b750.patch` (`0fa298bd…`); it applies to 697e7b750, 980ecba68
+and c61bad04b.
+
+The head then moved to 0f76cef5b, dock-frames' commit, which touches `PopoverContent.vue`
+and `reveal.css` in other hunks and gives the popover `ownTrigger`: its own trigger, read
+from the popover's root, or nothing under a `PopoverAnchor` or a `reference`, the same
+reading as this patch's anchor getter. `cure-release-11.1.2.patch` is cut on it
+(`trees/r6-rel2`): the 697e7b750 form, which applies clean, with the latch's anchor as
+`() => props.reference ?? ownTrigger.value`, one line where the getter was six, as round 5
+foresaw. It applies with `git apply --check` to a fresh archive of 0f76cef5b and to the
+release checkout (checked, not applied; `harness/r6/logs/apply-checks.txt`). It applies by
+text to 697e7b750 and 980ecba68 too, but `ownTrigger` exists only from 0f76cef5b, so those
+heads take the 697e7b750 form. `trees/r6-rel2` typechecks, and the popover contract and
+`leaving-popper.test.ts` pass (23 tests, under `--light`); the guard refused the full
+suites there (free disk under 40 GB). Its `leaving-popper.ts`, `held-leave.ts`, both menu
+content files, `Popover.vue` and `leaving-popper.test.ts` are the patch's, byte for byte;
+`PopoverContent.vue` differs by the anchor line and dock-frames' own lines, and
+`reveal.css` by dock-frames' lines only. Round 4's and round 5's resolutions stand:
+`haloStyle` keeps atlas-rows' `zIndex` and takes `fadeOf`, atlas-rows' Select block gives
+way to the leaving popper, and `detents/use.ts` takes `EXIT_EDGE` after the head's
+`INTERACTIVE` block.
+
+**Beside phone-scroll's round 7, merged** (`trees/r6-m7`,
+`harness/r6/merged-over-phone-scroll.patch`, `28f38197…`). A fresh archive of 697e7b750,
+phone-scroll's round 7 applied with `patch -p1 -F0`, round 5's merged patch (`d8d3ab6c…`,
+which applies to it clean), then the same delta, which applies clean. The merged tree
+typechecks and passes 59 files, 371 tests. The merged form applies over phone-scroll's
+round 7 and over its Nov 29 20:18 patch on fresh archives of 0f76cef5b
+(`apply-checks.txt`). It keeps the patch's anchor getter; on 0f76cef5b the variant's one
+line can take its place. `EXIT_EDGE` stays in `detents/use.ts`, in the variant and in the
+merged form. The delta touches none of the three files that conflict beside phone-scroll
+(Popover.vue, PopoverContent.vue, SheetContent.vue), so round 5's merge notes, below, hold
+as they were; the merged tree's menu content file differs from the patch's only by
+phone-scroll's own lines.
+
+## The sites
+
+### value.js's four sites, by their records' cells
+
+No site was built on the cure but daraksha, for its bytes. Each record's cell is rebuilt on
+the harness pages with the site's shape. This round adds:
+- **colour** (reka-ui 2.11.0 on origin/master b447e4304): the palette card's menu
+  (`PaletteCardMenu.vue`) at a desk cascades Export as a `DropdownMenuSub`, non-modal, with
+  no `close-auto-focus` of its own; its export rows close the menu when picked. That is
+  `sub`: a pick by Enter or a click leaves focus on the card's menu button from the close,
+  and an Enter in the leave reopens the menu instead of picking again. reka 2.11's sub-menu
+  names its opener the same way (`aria-labelledby` on the plate, the trigger's `id`; read
+  in its source), so colour's reka reads the same (not in a browser). The dialog's and the
+  drawer's `leave-finished` figures are now colour's reka in both engines (The notes).
+- **keyframes**: unchanged from round 5. The easing picker's own box (`EasingField.vue`,
+  pinned to the screen's top with the trigger as `contextElement`) holds through a scroll
+  of the pane (`vbox`, 4/4); its scroll mark reads the trigger's boxes.
+- **fourier**: the dock menus re-laid by a section pick, then `<main>` scrolling: `relay`
+  with the scroll one or two frames after the re-lay, 0 px.
+- **daraksha**: the bytes below; no sub-menu, no ContextMenu.
+
+I searched value.js (b447e4304), keyframes.js (64535530), fourier-analysis (8fa4188),
+daraksha (2ae018b) and sci-report (bbcbd503) at origin/master, and atlas's live line at its
+head, for `DropdownMenuSub` and `ContextMenu`: the palette card's menu is the one use.
+
+### atlas, by reading (live line `u/lv-atlas`, 13f7c6e, glass ^10.1.0)
+
+Rounds 2 to 5's readings stand. atlas uses no sub-menu and no ContextMenu, and gives no
+popper a box of its own.
+
+## Bytes
+
+The library build (`vite build`) of v11.1.1 and of the cure, each built file gzip -9
+(`tools/bytes.py`; `harness/r6/logs/budget/lib-bytes.txt`).
+
+| module | v11.1.1 | round 5 | round 6 |
+|---|---|---|---|
+| `popover.js` | 2,038 | 2,978 | 2,977 |
+| `leaving-popper.js` | | 1,138 | 1,255 |
+| `held-leave.js` | | 1,524 | 1,524 |
+| `motion.js` | 3,973 | 2,632 | 2,632 |
+| `menu.js` | 3,489 | 3,670 | 3,702 |
+| `select.js` | 3,507 | 3,619 | 3,619 |
+| `sheet.js` | 5,237 | 5,319 | 5,319 |
+| `DialogContent.js` | 2,271 | 2,269 | 2,269 |
+| all JS | 343,506 | 346,143 (+2,637) | 346,295 (+2,789) |
+| `styles/glass/reveal.css` | 995 | 1,054 | 1,054 |
+| `components/sheet/styles.css` | 1,794 | 1,818 | 1,818 |
+
+Round 6's JS is 152 B over round 5's: the leaving popper 117 B (the sub-menu reading and
+the scroll mark), the menu 32 B (the sub-menu's `inert`). The stylesheet keyframes embeds
+grows by 358 bytes, 66 gzipped, as in rounds 2 to 5.
+
+**daraksha** (origin/master b32d598, round 5's), built with `vite-ssg build` on a copy of
+the cure's glass package through its own `scripts/check-budget.mjs` (round 2's
+`harness/r2/daraksha/` scripts, run by `harness/r6/bytes6.sh`). Its tree's modules are
+links to those of the `daraksha-wt/deploy-cur` worktree (at b32d598, read only), one link
+per package, with glass seated as a copy in the tree's own `@mkbabb` folder. The v11.1.1
+build is round 5's: the same daraksha commit and the same glass base. daraksha's
+origin/master moved at 12:22 to 2ae018b, a palette colour (6 files, 8 lines, no dependency
+change); not built on it.
+
+| set | cap | v11.1.1 | round 5 | round 6 |
+|---|---|---|---|---|
+| Scripture (eager) | 133,120 (130 KB) | 129,875 | 129,905 | 129,895 (3,225 under) |
+| Total JS | 501,760 (490 KB) | 495,164 | 496,929 | 497,049 (4,711 under) |
+| `check-budget.mjs` | | pass | pass | pass |
+
+The eager entry does not grow: the static closure of `dock`, `tooltip` and `motion-core`
+is the same 39 modules and 52,663 B gzip, and every module in daraksha's entry chunk renders
+to the same size (671,061 B in all; `entry-diff.txt`). Script in all grows by 1,885 B over
+v11.1.1, most of it the popover chunk (+1,423 B).
+
+## Not run
+
+- **The sites themselves.** No value.js site was built on the cure; daraksha was built for
+  its bytes only. Each is read through the harness cells named under The sites, atlas by
+  reading.
+- **reka 2.11 in a browser.** Not built this round; its sub-menu's labelling, its
+  `useHideOthers` and its menus' close order were read in its source. colour's dialog and
+  drawer figures are round 2's build on reka 2.11, whose `leave-finished` code is this
+  round's.
+- **Refused by the guard** (free disk under 40 GB from 13:01; it clears above 60 GB): the
+  same-frame relay (`SCROLL_N=2`) in Chromium, and the full suites on `trees/r6-rel2`. Each
+  was stopped there and not tried again.
+- **WebKit, in part.** WebKit read `sub`, `ctxsub` and the one-frame relay on both trees,
+  and `ariahid`, `ctx`, the two-frame `relay`, `stale`, `tabopt`, `kbd` and `kbdpick` on
+  the cure. The Select at 1440 opened by a mouse times out in the probe in WebKit on every
+  tree, so its `relay` cells skip there. The rest of round 5's suites stand on round 5's
+  WebKit reads: none of this round's changes touches when a surface lets go, the
+  stylesheet, the hold or the Select.
+- **A screen reader, Safari, a device.** None. The hide is read as attributes, and in
+  Chromium as the focused node's accessibility record (`ariahid`).
+- **The merged tree and the release variant in a browser.** Their leaving popper and menu
+  parts are the patch's, byte for byte; their typechecks pass, and their units as above.
+- **No witness** for a sub-menu closed on its own, for a sub-menu of a sub-menu (the unit
+  case reads one level; the reading recurses), or for a force-mounted popper.
+
+## Trees and the harness
+
+`harness/r6/` holds this round's page (`app/`), its probe (`probe6s.mjs`) and reader
+(`sum6.py`), the scripts (`build.sh`, `builds.sh`, `run.sh`, `ch.sh`, `wk.sh`,
+`units.sh`, `compose6.sh`, `apply-checks6.sh`, `bytes6.sh`, `seat.sh`, `serve.sh`), the
+round's patch as cut (`cure-r6.patch`, the same as `cure.patch`), its change over round 5
+(`delta-r5-r6.patch`), the variant as cut (`variant-r6.patch`, the same as
+`cure-release-11.1.2.patch`) and its 697e7b750 form (`variant-r6-697e7b750.patch`), the
+merged form (`merged-over-phone-scroll.patch`) and every log (`logs/`, `logs/budget/`).
+The relay cells run on the round-5 critic's `critic5/probe5r.mjs` and the `dlghide` cells
+on its `probe5c.mjs`, through `run.sh`.
+
+The trees are plain directories under `trees/`, each its own git root: `r6-base`
+(v11.1.1), `r6-cure`, `r6-rel` (697e7b750 with the variant's first form), `r6-rel2`
+(0f76cef5b with the variant), `r6-m7` (697e7b750, phone-scroll's round 7, the merged form),
+each with `node_modules` linked to the main checkout, and `r6-daraksha` (b32d598, its
+modules linked as above). I deleted none of them: the session's permission check refused
+the removal of `r6-daraksha`, `r6-rel`, `r6-m7` and the two library builds at 13:08, and I
+did not try another way. They are left for the owner to delete, about 190 MB with their
+builds, and none is in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Their readings are all in
+`harness/r6/logs`. The round-3 critic's trees (`trees/c3-*`) and the round-5 critic's
+(`trees/c5-*`) are not this seat's and were left as they were. To read again: archive
+`v11.1.1` without `docs/` into `trees/r6-base` and `trees/r6-cure`, apply `cure.patch` to
+the second, and build each with `harness/r6/build.sh`.
+
+---
+
+## Round 5, as it stood
+
+Round 5's record as it stood when its critic read it, unchanged below but for its
+headings, one level down. Round 4's record, with round 3's and round 2's, is in git at
+b172bf7e3; round 5's patch, variant and record at 7522f955f.
 
 Model: claude-opus-5-5 (Opus). Base: `v11.1.1`, a git archive without `docs/`, in plain
 directories under `trees/`, each its own git root, with `node_modules` linked to the main
@@ -33,9 +435,9 @@ over the carousel's 980ecba68) is `cure-release-11.1.2.patch` (sha256 `2da5a406�
 168 out). Round 4's patch, variant and record are in git at b172bf7e3. Nothing on any branch
 was touched.
 
-## What round 5 changes
+### What round 5 changes
 
-### B1. A re-lay, then a scroll
+#### B1. A re-lay, then a scroll
 
 **Where it started.** On a scroll the latch moved the held box by the trigger's travel since
 the last read, and the last read was the close's, so a re-lay during the leave was carried
@@ -69,7 +471,7 @@ found does that; fourier's pick re-lays a dock that `<main>`'s scroll does not c
 the consumer pins (keyframes' easing picker in the short layout, pinned to the screen's
 top) moves only as that box moves, and on a scroll that is its own rule (`vbox`).
 
-### B2. The trigger leaves reka's hide as focus lands on it
+#### B2. The trigger leaves reka's hide as focus lands on it
 
 **Where it started.** reka's Select and modal menu hide the page beside the content
 (`useHideOthers`, `aria-hidden="true"` on every node off the content's line) until the
@@ -86,13 +488,13 @@ keeps the Dialog's hide of the page, which is on nodes off the trigger's line (`
 reka 2.11's `useHideOthers` is the same code over the same package (read in colour's
 worktree), so colour's Select reads the same (not in a browser).
 
-### B3. colour's figure
+#### B3. colour's figure
 
 SITES.md's colour line gives Chromium's figures for colour's reka 2.11 (rounds 1 and 3) and
 WebKit's on the release's reka 2.10.1 (round 4's merged tree): the dialog 209 to 225 ms and
 the drawer about 300 ms. This round changes no line of the code those figures read.
 
-### The should-fix items
+#### The should-fix items
 
 - **The reopen after a moved trigger glides.** A reopen while the plate leaves keeps the
   held box and moves it a third of the way to the anchor each frame, a new box each frame
@@ -106,14 +508,14 @@ the drawer about 300 ms. This round changes no line of the code those figures re
   context menu's resolves (it has no content id).
 - **ROOT's B1 text** is B1 above.
 
-### What did not change
+#### What did not change
 
 `held-leave.ts`, the Dialog's and the Sheet's leave-finished, the sheet's root and
 `--sheet-fade`, the detent engine's edge, the reveal rule, the modal Popover's hold and
 SelectContent's code are round 4's; only comments changed there. SelectContent's hunks are
 14 lines in and 2 out (round 4: 15 and 2).
 
-## Readings
+### Readings
 
 The harness is `harness/r5/`. `build.sh` builds each tree's demo with two pages: round 2's
 (`harness/r2/app`, at `?rl=1`) and round 5's (`harness/r5/app`, at `?rl=1&c3=1`: the round-4
@@ -150,7 +552,7 @@ the same as the 21:00 build's (`logs/final-chromium-*`). The unit suites and the
 ran again on the final trees (22:07), and the critic's two unit cells pass on the final
 cure (`logs/units-critic4-cells.log`).
 
-### Chromium
+#### Chromium
 
 | witness | v11.1.1 | round 4 | round 5 |
 |---|---|---|---|
@@ -201,7 +603,7 @@ scrolls again in the leave (400 of 400 px); the plates hold at 0 px when their t
 `reopen-menu-phone`, the menu reopened after its trigger moved, now steps at most 10 px a
 frame (round 4: 30), the glide.
 
-### WebKit
+#### WebKit
 
 One guarded `--exclusive webkit` run (`wk.sh`) took the lock at 21:09, waited for the seat
 until the Chromium chunk on it ended at 21:11, and read until 21:29; not refused or
@@ -231,7 +633,7 @@ the keyboard it reads.
 The v11.1.1 and round 4 columns of the rows below `vbox` are round 4's record (its own and
 the round-3 critic's logs).
 
-## Beside the other lanes
+### Beside the other lanes
 
 `harness/r5/compose5.sh` is the round-4 critic's scratch-index check (no tree is touched):
 the patch on `v11.1.1` alone, then beside each lane's patch in both orders, with `git apply`
@@ -323,9 +725,9 @@ paragraph):
   anchor. With both, the latch's anchor can be `() => props.reference ?? ownTrigger.value`,
   and the duplicate getter goes.
 
-## The sites
+### The sites
 
-### value.js's four sites, by their records' cells
+#### value.js's four sites, by their records' cells
 
 No site was built on the cure, but daraksha for its bytes. Each record's cell is rebuilt on
 the harness pages with the site's shape; this round adds the cells its sites meet through
@@ -353,14 +755,14 @@ B1, B2 and the should-fix items, and reads round 4's again:
 - **daraksha**: the bytes below; its records name no leave cell. Its Scripture page's
   `contextmenu` handler is its own, not glass's ContextMenu; no site found uses that.
 
-### atlas, by reading (live line `u/lv-atlas`, 0adfdff, glass ^10.1.0)
+#### atlas, by reading (live line `u/lv-atlas`, 0adfdff, glass ^10.1.0)
 
 atlas meets this when it takes 11.1.x. Rounds 2 to 4's readings stand. Its dock Selects and
 the plate dial (`PlateDial.vue`) pass their trigger's `$el` as `reference`, so the held box
 and the hide's lift act on that trigger. atlas gives no popper a box of its own and uses no
 ContextMenu.
 
-## Bytes
+### Bytes
 
 The library build (`vite build`) of v11.1.1 and of the cure, each built file gzip -9
 (`tools/bytes.py`, by module name with the hash dropped;
@@ -403,7 +805,7 @@ changed chunk names, a few bytes in each of its chunks. Script in all grows by 1
 most of it the popover chunk (+1,326 B; 4.2 to 5.5 KB as the budget prints it), where the
 leaving popper and the modal hold sit.
 
-## Not run
+### Not run
 
 - **The sites themselves.** No value.js site was built on the cure; daraksha was built for
   its bytes only. Each is read through the harness cells named under The sites, atlas by
@@ -429,7 +831,7 @@ leaving popper and the modal hold sit.
 - **No witness** for a modal Popover inside a Dialog, for a hover popover in a sticky bar,
   or for the mixes B1 leaves (a re-lay and a carrying scroll within one frame).
 
-## Trees and the harness
+### Trees and the harness
 
 `harness/r5/` holds this round's page (`app/`: the round-4 critic's page and three layouts),
 its probe (`probe5.mjs`: the critic's `probe4.mjs` with `glide`, `ctx`, `dlgsel` and
@@ -451,508 +853,3 @@ Each was deleted once its readings were taken, and each deletion is a line in
 this seat's and were left as they were. To read again: archive `v11.1.1` without `docs/`
 into `trees/r5-base` and `trees/r5-cure`, apply `cure.patch` to the second, and build each
 with `harness/r5/build.sh`.
-
----
-
-## Round 4, as it stood
-
-Round 4's record as it stood when its critic read it, unchanged below but for its
-headings, one level down. Round 3's record, with round 2's below it, is in git at
-b172bf7e3.
-
-Model: claude-opus-5-5 (Opus). Base: `v11.1.1`, a git archive without `docs/`, in plain
-directories under `trees/`, each its own git root, with `node_modules` linked to the main
-checkout. The cure is `cure.patch` (sha256 `5634d59c…`): 15 files, 909 lines in and 149
-out (800 and 40 with `git diff -w`).
-
-| round | in | out | source in | source out | tests in |
-|---|---|---|---|---|---|
-| 2 | 897 | 146 | 509 | 142 | 388 |
-| 3 | 886 | 147 | 515 | 143 | 371 |
-| 4 | 909 | 149 | 507 | 145 | 402 |
-
-The source is 2 lines under round 2's and 8 under round 3's; the patch is 12 lines over
-round 2's, all of it tests. Where a rule does a mechanism's job, it does:
-- **The kind of close comes from the close.** Round 3 put two document capture listeners
-  (`pointerdown`, `keydown`) on every mounted Select, menu and popover, open or not, for the
-  life of the page, to note the last input. They go. The one close that keeps focus where
-  it lands, a press or a focus outside a menu or popover that leaves the page live, is read
-  from the content's `interact-outside`, which each surface already forwards.
-- **One return for every popper.** The modal Popover's own `onCloseAutoFocus` and its
-  `returnToTrigger` go; the leaving popper's `closeAutoFocus` serves the Select, both menus
-  and both popovers, and reka's returns never run (B2).
-- **No ancestor walk.** Round 3's latch summed the scroll offsets of every ancestor up to
-  the first fixed box. In its place the held box moves by the trigger's own travel on a
-  scroll (B1): one capture listener per leaving surface, from the close until the content
-  has gone, and no style read.
-- The comments are trimmed throughout.
-
-`leaving-popper.ts` is 3 lines longer than round 3's (126); at run time it does less: no
-listener while a surface is closed or open, one while it leaves. The tests are 31 lines
-over round 3's and 14 over round 2's: the latch's sticky and lifetime cases, the outside
-rule, and a consumer's `reference` on the Select and the menu.
-
-The release variant against `release/11.1.2`'s head (c61bad04b, repin-ink in) is
-`cure-release-11.1.2.patch` (sha256 `f4a287ae…`; 910 in, 170 out). Round 3's patch and
-variant are in git at 815dd1cbe (`cure.patch` becc700e…, `cure-release-11.1.2.patch`
-7bb2c062…), and round 3's record as its critic read it, with round 2's below it, at
-4c556c748. Nothing on any branch was touched.
-
-### What round 4 changes
-
-#### B1. A trigger in a sticky bar holds the plate
-
-**Where it started.** `latch()` added the scroll change of every ancestor of the trigger up
-to the first fixed box. A stuck sticky bar does not move when the box it sticks in scrolls,
-so the held box moved 120 px and the trigger 0 (the critic's `sticky` and `sbox` cells).
-
-**The cure.** The held box moves by what the trigger does. At the close the latch stores the
-anchor's box and the trigger's box beside it; while the plate leaves, a passive capture
-`scroll` listener on the window reads the trigger's box and moves the held box by the
-trigger's travel since the last read. One rule covers a page scroll, a scroll box, a sticky
-bar stuck or not, a fixed dock and nested scrollers; a re-lay with no scroll moves nothing.
-The listener is laid at the close and lifted at a reopen, at the unmount, or at the first
-scroll after the content has gone. The held box still names the trigger as its
-`contextElement`, so floating-ui keeps re-placing on those scrollers.
-
-A re-lay and a later scroll in the same leave carry the plate by the re-lay at that scroll:
-the travel since the last read holds both. No cell and no site found reads it (fourier's
-contents bar does not re-lay its trigger on a pick); a cheaper split of the two needs the
-scroll's own delta per scroller, which the sticky case shows is not the trigger's.
-
-**Found while building it.** The first build laid the listener at the close and lifted it
-only at a reopen or the unmount, so every surface once closed read its trigger's box on
-every scroll of the page, for as long as it stayed mounted. The listener now also lets go at
-the first scroll after the content has gone. The readings below are the second build's;
-`logs/first/` keeps the first build's latch and `stale` cells and the part of `tab` it read
-before it was stopped (the same verdicts).
-
-#### B2. Glass owns every popper's return
-
-**Where it started.** At the unmount, round 3 prevented reka's return only when focus had
-moved, and let it run otherwise. reka's DropdownMenuContent returns on a prevented event
-before it clears its outside-press flag, so after a press outside closed a non-modal menu
-(glass's default), the menu's next close by a mouse pick left focus on `body` (`stale`).
-
-**The cure.** `useLeavingPopper` now owns the return for the Select, both menus and both
-popovers, and reka's flags never decide:
-- `outside` notes a press or a focus outside that closes a surface which leaves the page
-  live: the non-modal menu and the non-modal popover call it from the content's
-  `interact-outside`, unless a listener of the consumer's prevented it. The next open clears
-  it.
-- At the close, focus still in the content goes to the trigger once the close has
-  rendered, unless `outside` was noted. That is round 3's keyboard move, now for every close
-  that is not a press outside: a pick with the mouse or a tap hands focus to the trigger at
-  the close, where v11.1.1 handed it over at the unmount. A close a press outside made
-  leaves focus where the press put it, as reka does.
-- At the unmount, `closeAutoFocus` always prevents reka's return (a consumer that prevented
-  it first keeps its say), and sends focus left in the content or on `body` to the trigger
-  unless `outside` was noted; focus the reader moved during the leave stays.
-
-The ContextMenu has no trigger, so the leaving popper leaves its return to reka, as before.
-reka 2.11's DropdownMenuContent merges glass's listener ahead of its own handler, as 2.10.1
-does, so the order holds on colour's reka too (read in its source, not in a browser).
-
-#### B3. The release variant and the merge for phone-scroll's round 7
-
-- **The variant is cut against c61bad04b.** `cure-release-11.1.2.patch` is the difference
-  between that head and `trees/r4-rel` (the head with this patch merged by meaning: round
-  3's variant, its `EXIT_EDGE` hunk placed after the head's rewritten `INTERACTIVE` block,
-  then this round's changes). It applies with `git apply --check` to a fresh archive of the
-  head and to `~/Programming/.glass-release-1112`, whose head is now 980ecba68 (the
-  carousel landed on c61bad04b), checked, not applied. `trees/r4-rel` typechecks and passes
-  the suites below with the command suites (56 files, 345 tests).
-- **The merged tree is on round 7.** `trees/r4-m7` is a fresh archive of c61bad04b,
-  phone-scroll's `cure.patch` (round 7, 16:09, sha256 `7a11849e…`) applied with `patch -p1
-  -F0`, then the variant applied with `git apply --3way`. It typechecks and passes 59 files,
-  365 tests, phone-scroll's own suites among them. Its difference from phone-scroll's round
-  is `harness/r4/merged-over-phone-scroll.patch`. The notes are under Beside the other
-  lanes; the detented Sheet keeps `EXIT_EDGE` and its `onFrame` lines, and its
-  leave-finished is read on this tree (Readings).
-
-#### The should-fix items
-
-- **The evidence trail.** `harness/r3/` went at the 16:00 reset. This round reads every
-  cell it cites again, on its own trees, and keeps the scripts and logs in `harness/r4/`.
-  The v11.1.1 and round 3 columns are the round-3 critic's logs (`critic3/logs/`), read
-  with the same page and probe.
-- **daraksha's caps** (O-445): SITES.md says the release fits the new caps (below, Bytes).
-- **Parsimony**: above.
-- **A menu given its own `reference`** now latches on it. The menu's anchor is the
-  consumer's `reference` when there is one, else the trigger, and the held box binds after
-  the attributes. keyframes passes one on its two dock menus. Reading atlas showed the
-  Select had the same fault, worse: round 3's Select dropped a consumer's `reference` while
-  open too. Both are cured and read in a unit test, not in a browser (Found this round,
-  under The sites).
-- **Implicit live regions.** The modal Popover's inert walk skips `[aria-live]`,
-  `[role="status"]`, `[role="alert"]` and `[role="log"]`, in the one selector; the contract
-  test reads a `role="status"` region's child live.
-
-#### What did not change
-
-`held-leave.ts`, the Dialog's and the Sheet's leave-finished, the sheet's root and
-`--sheet-fade`, the detent engine's edge, the reveal rule and the modal Popover's hold are
-round 3's in code; only their comments are shorter. SelectContent's hunks are round 3's
-with the anchor taking the consumer's `reference`: 15 lines in and 2 out.
-
-### Readings
-
-The harness is `harness/r4/`. `build.sh` builds each tree's demo with two pages: round 2's
-(`harness/r2/app`, served at `?rl=1`) and the round-3 critic's (`critic3/app`, at
-`?rl=1&c3=1`). `probe-c3.mjs` is the critic's `probe3.mjs` pointed at that page, with one
-suite added, `tapout` (at 390 with touch: open by a tap, close by a tap on the page beside
-the surface at (200, 120); where focus is at the close and at the end). Round 2's suites run
-on `harness/r2/probe.mjs`. Every cell runs light and dark, normal and reduced motion. One
-browser per run and a context per cell, each closed in `finally`; the preview server is a
-child of the guarded run and stops on exit; one heavy run per seat (`seat.sh`). Verdicts:
-`sum-c3.py` for the critic's suites and `harness/r2/sum2.py` for round 2's.
-
-The v11.1.1 and round 3 columns are the critic's logs (`critic3/logs/c3-base-*`,
-`c3-cure-*`), read on the same page and probe. v11.1.1's `tapout` was read this round on the
-critic's v11.1.1 build (`trees/c3-base`, `harness/r4/logs/base-chromium-tapout.jsonl`); for
-round 2's suites, v11.1.1 is round 1's and round 2's logs (`harness/logs/base-*`,
-`harness/r2/logs/base-*`).
-
-The cure's cells ran on its build of 17:54 (the listener-lifetime fix in, the trims and the
-Select's `reference` fix not yet): the trims touch comments, which the build strips,
-and no cell gives a Select its own `reference`. The critic's `kbd` and `move` were read a
-second time at the end of the chain, because round 2's suites of the same names wrote over
-their logs; both runs agree.
-
-#### Chromium
-
-| witness | v11.1.1 | round 3 | round 4 |
-|---|---|---|---|
-| `sticky`, the page scrolls 120 px under a sticky bar in the leave: Select, menu, Popover, modal Popover | 16/16 (0 px; the popovers' own exit 8 px) | 0/16 (120 to 128 px) | 16/16 (0 px; the popovers' 8 px) |
-| `sbox`, a scroll box scrolls 120 px under a sticky bar | 16/16 (the same) | 0/16 (120 to 128 px) | 16/16 (the same) |
-| `scroll`, the page scrolls 120 px, trigger carried | 16/16 (0 px off the trigger; 8 px) | 16/16 | 16/16 |
-| `move`, the trigger re-laid 30 px in the leave | 0/16 (30 px) | 16/16 (0 px) | 16/16 (0 px; the popover's 8 px) |
-| `stale`, a press outside closes a non-modal menu or popover, then a pick or Escape closes it | 16/16 (trigger) | 12/16 (the menu's pick ends on `body`) | 16/16 (trigger) |
-| `tab`, Tab 60 ms after Escape | 0/20 (trigger; the non-modal menu `body`) | 20/20 (next) | 20/20 (next) |
-| `steal2`, a click into the field 100 ms after Escape: modal Popover, Select, modal menu | 0/12 (focus taken back to the trigger) | 12/12 | 12/12 |
-| `steal2`: non-modal Popover and menu | 8/8 | 8/8 | 8/8 |
-| `sheetsteal`, a tap into a field during the Select sheet's leave, 390 | 0/4 | 4/4 | 4/4 |
-| `kbd`, a key 60 ms after Escape | 0/16 | 16/16 | 16/16 |
-| `tapout`, 390: where focus ends | the Select and the modal Popover on the trigger, the non-modal pair on `body`, 16/16 | round 3's record: the same | the same, 16/16 |
-| `sheetpop`, a Popover inside a Sheet, closed by a click beside it and by Escape | the popover goes, the sheet stays, nothing pressed, focus to the trigger, 4/4 | 4/4 | 4/4, the same |
-| `mdlgk`, a menu item that opens a Dialog | focus in the Dialog, 4/4 | 4/4 | 4/4, the same |
-
-Round 2's suites on the cure:
-
-| witness | v11.1.1 | round 4 |
-|---|---|---|
-| `kbd`: Select, menus, modal Popover, a key at 60, 130, 180 ms | 0/48 | 48/48 |
-| `kbdpick`: Select and menus, Enter and Space | 25/25 read, 11 unread (round 2) | 24/24 |
-| `tap`: the Select's sheet form, the menus, the modal Popover, after Escape or a tap above, at 60, 130, 180 ms | 48/96 (round 1) | 96/96 |
-| `over`: where the leaving menu stood | 0/48 | 48/48 |
-| `press`: the page under the leaving modal Popover | 0/12 | 12/12 |
-| `move`: the menu's trigger re-laid 30 px | 0/12 (30 px) | 12/12 (0 px) |
-| `focus-pop`: the page held while open, live from the close | 0/4 | 4/4 (10 of 10 Tabs in the plate; focus on the trigger after) |
-| `inner-pop`: the Select inside the modal Popover | 4/4 | 4/4 |
-| `halo`: a fade of `--sheet-fade` | 0/4 | 4/4 (no step, no dip) |
-| `halo`: a fade of the plate's `opacity` | 0/4 | 0/4 (the frost stays at 1; reduced, the arrival dips 0.24 to 0.28) |
-| lf, every surface, reka 2.10.1 | 76/84 (round 1) | 100/100: 81 one frame after the last painted frame, 7 two; motion off 12, at 0 to 2 ms |
-
-On the cure also (the edge cells, read, not judged by `sum2.py`): a click beside the open
-modal Popover lands on the clear layer and presses nothing, at 1440 and 390; a non-modal
-Popover lets it through, as on v11.1.1. The page held while the modal Popover is open
-scrolls again in the leave (400 of 400 px). The Select's, the Popover's and the non-modal
-Popover's plates stay at 0 px when their trigger moves 30 px. The reopen after a moved
-trigger steps 30 px in its first frames (opacity 0.29 to 0.37), as in rounds 2 and 3. The
-frost's box is the plate's for the bottom and right sheets; the detented Sheet's frost is 84
-px taller than its plate, as in rounds 2 and 3.
-
-The merged tree (`trees/r4-m7`, release head with phone-scroll's round 7):
-
-| witness | Chromium |
-|---|---|
-| lf, the detented Sheet (Escape, a tap above, and the lazy twins) | 16/16: 372 to 405 ms at normal motion, one frame after the last painted frame; 258 to 366 ms reduced, two or three |
-| lf, Dialog, lazy Dialog, bottom and right Sheets, lazy Sheet, motion off | 28/28: the Dialogs 200 to 215 ms, the bottom Sheets 259 to 272 (208 to 218 reduced), the right Sheet 268 to 271 (252 to 281); motion off 0 to 2 ms |
-| `tap select-above`, 60, 130, 180 ms (with the menus and the Popover) | 12/12 |
-| `sticky` | 16/16 (0 px; the popovers' 8 px) |
-| `stale` | 16/16 (trigger) |
-| `tapout` | 16/16, as v11.1.1 |
-
-The critic read the detented Sheet at 377 to 406 ms in Chromium; this tree reads 372 to 405
-at normal motion.
-
-#### WebKit
-
-One guarded `--exclusive webkit` run (`wk.sh`), queued at 17:43 behind other seats, took
-the lock at 18:52 and read for 16 minutes; not refused or stopped. Each cell is bounded at
-30 s. The Select at 1440 is skipped (`SKIP`): the probe's click on its trigger times out in
-WebKit on every tree, as in rounds 1 to 3. Its sheet form at 390 reads.
-
-| witness | v11.1.1 | round 3 | round 4 |
-|---|---|---|---|
-| `sticky`: menu, Popover, modal Popover | 12/12 (0 px; the popovers' 8 px) | 0/12 (120 to 128 px) | 12/12 (0 px; the popovers' 8 px) |
-| `sbox` | 12/12 (the same) | 0/12 (120 to 128 px) | 12/12 (0 px; the popovers' 7 to 8 px) |
-| `scroll`, trigger carried | 12/12 | 12/12 | 12/12 |
-| `move`, the trigger re-laid 30 px | 0/12 (30 px) | 12/12 | 12/12 (0 px; the popover's 8 px) |
-| `stale` | 16/16 (trigger) | 12/16 (the menu's pick ends on `body`) | 16/16 (trigger) |
-| `tabopt`, Option-Tab 60 ms after Escape: every surface | 0/20 (trigger; the non-modal menu `body`) | 20/20 (next) | 20/20 (next) |
-| `steal2`: modal Popover, modal menu | 0/8 (trigger) | 8/8 | 8/8 |
-| `steal2`: non-modal Popover and menu | 8/8 | 8/8 | 8/8 |
-| `sheetsteal`, 390 | 0/4 | 4/4 | 4/4 |
-| `kbd`, a key 60 ms after Escape | 0/16 | 16/16 | 16/16 |
-| `kbdpick`, Enter and Space | 24/24 | 24/24 | 24/24 |
-| `focus-pop` | 0/4 | 4/4 (round 3's final build) | 4/4 (10 of 10 Tabs in the plate; the trigger after) |
-| `inner-pop` | 4/4 | 4/4 | 4/4 |
-| `sheetpop` | the popover goes, the sheet stays, nothing pressed, trigger, 4/4 | the same | the same |
-| `tap` after Escape: the Select's sheet form and the modal menu at 130 ms, the modal Popover at 60, 130, 180 ms | 0/8, 4 unread (round 3's set at 130 ms, with a tap above the Popover) | 12/12 (round 3's set) | 20/20 |
-| `press` at 130 ms | 0/12 (round 1) | 4/4 | 4/4 |
-| `tapout`, 390, a tap beside the surface | closes none of the four (focus stays in the plate), 16/16 read | not read | the Select, the menu and the Popover as v11.1.1; the modal Popover's clear layer takes the tap, closes it, and focus ends on the trigger, 4/4 |
-
-A touch tap on the page above an open surface closes nothing in Playwright's WebKit on a
-v11.1.1 tree, with or without this patch (`tapout`; `tap select-above`, `menu-above` and
-`mmenu-above` read "the close did not take", 12 cells unread on the cure). The release head
-with phone-scroll's round 7 closes on it, so the merged tree is where WebKit reads a tap
-above:
-
-| witness, merged tree | WebKit |
-|---|---|
-| `tap select-above` at 60, 130, 180 ms and `select-esc-130` (round 3's B3) | 16/16 (the list reopens, the value stays) |
-| lf, the detented Sheet (Escape, a tap above, the lazy twins) | 16/16: 388 to 409 ms at normal motion, one frame after the last painted frame; 232 to 249 ms reduced, two |
-| lf, the Dialogs, bottom and right Sheets, motion off | 28/28: the Dialogs 209 to 225 ms, the bottom Sheets 276 to 286 (227 to 259 reduced), the right Sheet 299 to 300 (242); motion off 0 to 3 ms |
-
-The critic read the detented Sheet at 388 to 401 ms in WebKit; this tree reads 388 to 409.
-
-### Beside the other lanes
-
-`harness/r4/compose.sh` applies the patch to a clean `v11.1.1` tree (`trees/r4-base`) alone,
-then beside each lane's patch in both orders, with `git apply` (no fuzz), and names each
-hunk that parts (`patch --dry-run -F0`). Read with the final patch at 18:48
-(`harness/r4/logs/compose.txt`), against each patch as it stands now: phone-scroll's
-`cure.patch` (round 7, 16:09, `7a11849e…`) and `scrim.patch` (Nov 23), colour-mix (Nov 24),
-overflow v12 (Nov 28 18:29), dock-frames' `cure-11.1.2.patch` (16:08, `3536bc14…`),
-carousel's `cure.patch` (16:03, `4bd87d2f…`), atlas-rows' `cure.patch` (Nov 28 16:32) and
-repin-ink's (03:51).
-
-| beside | applies | shared hunks |
-|---|---|---|
-| alone | yes | |
-| colour-mix | both orders | none |
-| phone-scroll cure (round 7) | no, either order | `dialog/DialogContent.vue` (the overlay import list); `popover/Popover.vue` (the `modal` prop's doc); `popover/PopoverContent.vue` (the import list; the hold, whose last lines meet the template's first, where phone-scroll lays its layer); `sheet/SheetContent.vue` (the import list; the template, which this patch moves into the sheet's root and in which phone-scroll adds `data-past-edge`) |
-| phone-scroll scrim | both orders | none |
-| overflow v12 | both orders | none (both touch `sheet/styles.css`, in other rules) |
-| dock-frames | both orders | none |
-| carousel | both orders | none |
-| atlas-rows | no, either order | `sheet/SheetContent.vue` (`haloStyle`; the template's first lines, where atlas-rows gives the scrim its layer) |
-| repin-ink | both orders | none |
-
-`detents/use.ts` no longer parts from phone-scroll: round 7 leaves it alone. The menus and
-SelectContent apply beside every lane. SelectContent's hunks are its import line, the two
-bindings at the end of `rootAttrs` (the sheet branch's `reference: viewportFoot` moves into
-the latch), the leaving popper after `onPointerDownOutside`, and the close-auto-focus line
-in the template: 15 lines in and 2 out (round 3's 12, and the anchor's `reference`). Round
-3's table named only `haloStyle` beside atlas-rows; the template hunk parts there too, on
-the same two patches.
-
-**The release variant.** `cure-release-11.1.2.patch` applies with `git apply --check` to a
-fresh archive of `release/11.1.2` at c61bad04b (colour-mix, atlas-rows, overflow and
-repin-ink in) and to the release checkout. Its resolutions are round 3's: `haloStyle` keeps
-atlas-rows' `zIndex` and takes `fadeOf` for the opacity, atlas-rows' Select block (the
-`closing` computed, the next-frame focus move and its `inert:` binding) gives way to the
-leaving popper, which does the same on every leaving list and now on every close, and
-`watch` leaves that import. `detents/use.ts` takes `EXIT_EDGE` after the head's
-`INTERACTIVE` block, which a91a0fcfa and 07b6dbe3f rewrote.
-
-**Beside phone-scroll's round 7, merged** (`trees/r4-m7`,
-`harness/r4/merged-over-phone-scroll.patch`). A fresh archive of c61bad04b, phone-scroll's
-`cure.patch` applied with `patch -p1 -F0`, then the variant with `git apply --3way`.
-DialogContent, both menus' content, SelectContent, `detents/use.ts`, `styles.css` and
-`reveal.css` merge by text; Popover.vue, PopoverContent.vue and SheetContent.vue conflict.
-The notes, for round 7:
-
-- **`detents/use.ts`.** No conflict. This patch's `EXIT_EDGE` and its `onFrame` lines stand:
-  without them the detented Sheet lets go when its spring settles, as on v11.1.1.
-- **`DialogContent.vue`.** On the release head the import lists merge by text:
-  phone-scroll's `useOverlayOutside` stays, `useLeaveFinished` goes, and
-  `useHeldLeaveFinished` comes from `../_shared/overlay/held-leave`. (On v11.1.1 the same
-  import list parts.)
-- **`Popover.vue`.** The `modal` doc keeps phone-scroll's touch sentences and takes this
-  patch's: "`true`: modal while open — focus held in the plate, outside pointers taken, the
-  page behind inert … The hold lifts at the close, so the page is live while it leaves."
-- **`PopoverContent.vue`.** The import lists take the union (`useOverlayOutside` and
-  `useRootScrollLock`). One clear layer, phone-scroll's, laid while either wants it:
-  `v-if="outsideLayer || exitPress.blockOutside.value"` bound to
-  `outsideAttrs('var(--z-popover)', dock.portalAttrs.value)`; this patch's inline layer
-  goes. phone-scroll's `useOverlayOutside(open, () => isModal.value)` still takes no root
-  lock for a modal popover, which holds its own. Two comments take a word: "a modal one
-  holds it through reka's own lock" becomes "a modal one holds it itself (below)", and the
-  hold's first point names `outsideAttrs` and says the layer is laid with a mouse as on
-  touch.
-- **`outside.ts`.** Two of phone-scroll's sentences: "reka's modal menu and popover hold the
-  page themselves" becomes "a modal menu holds the page through reka's lock and a modal
-  popover holds it itself", and the sentence on a modal menu or popover turning `body`'s
-  pointer events off names the menu, with one more: "A modal popover lays the layer with a
-  mouse too, while it is open."
-- **`SheetContent.vue`.** The import lists and the script merge by text (phone-scroll's
-  `edgeGap` in the slide's `translate`, `fadeOf` for its opacity). The template conflicts:
-  this patch's root (`data-slot="sheet"`) holds the plate and the halo, and round 7's
-  `:data-past-edge` binding goes into the plate's bindings inside it. Round 7 has no
-  `parts`, so round 3's note on the scrim's sibling is moot.
-- **atlas-rows, by meaning** (in the variant): as above.
-- **dock-frames, a note.** dock-frames gives the popover `reference: props.reference ??
-  ownTrigger.value`, because a trigger wrapped in a Tooltip registers as the Tooltip's
-  anchor. This patch's latch names the trigger as the anchor from the first render. With
-  both, the latch's anchor can be `() => props.reference ?? ownTrigger.value`, and the
-  duplicate getter goes.
-
-### The sites
-
-#### value.js's four sites, by their records' cells
-
-No site was built on the cure, as in rounds 2 and 3. Each record's cell is rebuilt on the
-harness pages with the site's shape, and this round adds the cells its sites meet through
-B1 and B2:
-
-- **colour** (reka-ui 2.11.0 on origin/master): the Report dialog and the Version history
-  drawer (round 3's reka 2.11 reads; the code is unchanged), the colour-space Select's sheet
-  at 390 (`tap select-*`, `kbd-select-*`, and on the merged tree `tap select-above`; in
-  WebKit on the merged tree 16/16; a v11.1.1 tree closes nothing on a
-  touch tap above in WebKit), a tap into a field during that leave (`sheetsteal`), and the
-  name gloss in `ColorPicker.vue`'s header, a hover popover in the header's sticky strip
-  (`sticky` reads click popovers; the hover arm's latch is the same code). Its three
-  overlays that listen to `close-auto-focus` are Dialogs, which this patch does not touch.
-- **keyframes**: the phone sheet faded by the site (`halo-*`); the detented sheet's
-  leave-finished, which `surfacesLeft.ts` waits on, on the merged tree. `ChromeDock.vue`'s
-  surface menu and `MbabbMenu.vue` pass the trigger's `$el` as the menu's `reference`
-  because the Tooltip around the trigger takes its anchor; the menu now latches on that
-  `reference` (the unit test). `MbabbMenu.vue` prevents its menu's `close-auto-focus` while
-  the share popover or a dialog takes over, and `SharePopover.vue` prevents always and
-  places against a `PopoverAnchor`, so it takes no latch; both keep their say.
-- **fourier**: the dock menus (`AppDock.vue`, `PlotToolsDock.vue`, non-modal), whose trigger
-  moves on a section pick (`move-*`) and which a press outside closes and a later pick
-  closes again (`stale`); the page scrolled under them (`scroll`); the leaving menu tapped
-  where it stood (`over-*`); the keyboard twins (`kbd-*`). The paper's contents popover
-  (`PaperTocBar.vue`, opened from the sticky bar at the phone width; a chosen row or Scroll
-  to top scrolls the paper while it leaves) and the admin audit log's filters popover
-  (`AdminAuditLog.vue`, in a `sticky` toolbar) are the `sticky` and `sbox` cells. The modal
-  Filters popover with the search field beside it is `tap pop-*`, `press`, `focus-pop`,
-  `inner-pop` (the tier Select inside it), `steal2` and `tab` (`tabopt` in WebKit).
-  `AnimationControls.vue`'s two menus prevent their own `close-auto-focus` for the sign-in
-  and strength hand-offs (`mdlgk` is the shape), and keep it.
-- **daraksha**: the bytes below; its records name no leave cell.
-
-#### atlas, by reading (live line `u/lv-atlas`, 0adfdff, glass ^10.1.0)
-
-atlas's live line is on glass 10.1.0, so it meets this when it takes 11.1.x. Rounds 2 and
-3's readings stand (its detented sheets, its plate rules, its non-modal popovers,
-`ChartFrame.css`'s wrapper rule). Round 4 adds:
-
-- **Its three dock Selects pass `reference`** (`DockSectionSelect.vue`,
-  `DockDashboardSelectLive.vue`, `DockSavedViewsLive.vue`, each its own trigger's `$el`).
-  Round 3's Select latched on reka's trigger and bound the latch after the attributes, so a
-  consumer's `reference` was dropped, open and leaving; for these three it is the same
-  button, so they placed the same, but any other `reference` would have been lost. The
-  Select's anchor is now the consumer's `reference`, else the trigger, as the menu's is
-  (Found this round, below).
-- Their `close-auto-focus` listeners prevent when another surface took focus
-  (`onCloseAutoFocus`: `if (!returnFocus) event.preventDefault()`), and keep that say; a
-  pick that opens another surface hands focus to the trigger at the close and then to the
-  new surface when it takes it, as `mdlgk` reads for a menu.
-- The dock is a fixed box, so a page scroll during a dock Select's or menu's leave moves
-  neither its trigger nor the held box (B1's rule); one opened from the page moves with its
-  trigger.
-- `PlateDock.vue`'s two popovers and `LegendTierSeat.vue`'s place against a
-  `PopoverAnchor`, so they take no latch, and their `interact-outside` listeners prevent a
-  press on their own control, which `outside` then does not note.
-
-#### Found this round: the Select dropped a consumer's `reference`
-
-Reading atlas's dock Selects showed it. Round 3's `SelectContent` latched on reka's trigger
-(or the viewport's foot in the sheet form) and put the latch last in `rootAttrs`, after
-`...attrs`, so a `reference` a consumer passed never reached reka. The anchor is now
-`sheet ? viewportFoot : attrs.reference ?? trigger`, one line in the existing hunk; the
-sheet form still takes the viewport's foot, as on v11.1.1. A case in
-`leaving-popper.test.ts` mounts an open Select and an open menu, each given a `reference`,
-and reads reka's `PopperContent` placed against it: it passes on v11.1.1 and on the cure,
-and fails for the Select on round 3's line. The browser cells ran before this change; none
-gives a Select its own `reference`, so none reads it.
-
-### Bytes
-
-The library build (`vite build`) of v11.1.1 and of the cure, each built file gzip -9
-(`tools/bytes.py`, by module name with the hash dropped; `harness/r4/logs/lib-bytes.txt`).
-
-| module | v11.1.1 | round 3 | round 4 |
-|---|---|---|---|
-| `popover.js` | 2,038 | 2,999 | 3,020 |
-| `leaving-popper.js` | | 842 | 792 |
-| `held-leave.js` | | 1,454, and `focus-return.js` 179 | 1,524, `focus-return` in it |
-| `motion.js` | 3,973 | 2,632 | 2,632 |
-| `menu.js` | 3,489 | 3,623 | 3,646 |
-| `select.js` | 3,507 | 3,612 | 3,619 |
-| `sheet.js` | 5,237 | 5,327 | 5,319 |
-| `DialogContent.js` | 2,271 | 2,284 | 2,269 |
-| all JS | 343,506 | 345,944 (+2,438) | 345,816 (+2,310) |
-| `styles/glass/reveal.css` | 995 | 1,054 | 1,054 |
-| `components/sheet/styles.css` | 1,794 | 1,818 | 1,818 |
-
-Round 4's JS is 128 B under round 3's in all. The leaving popper is 50 B lighter; the
-popover chunk is 21 B heavier, the menu 23 B and the Select 7 B (6 of them the `reference`
-fix, `lib-bytes-before-select-fix.txt`). The popover no longer imports `focus-return`, so
-its 179 B now ride in the Dialog's and the Sheet's `held-leave` chunk, which is 109 B under
-the two of round 3. The stylesheet keyframes embeds grows by 358 bytes, 66 gzipped, as in
-rounds 2 and 3; no rule changed.
-
-**daraksha** (origin/master c2d0bb8, unchanged since round 2) was not built this round. Its
-caps were raised (O-445) to 490 KB of script in all (501,760 B) and 130 KB on the Scripture
-route (133,120 B). Round 3's build of daraksha read 129,760 B on Scripture and 494,850 B in
-all, on a glass about 130 B under round 3's final. This round's glass is 128 B under round
-3's final, about the glass that build was made on, so daraksha should read near 494,850 B in
-all (6.9 KB under the new cap) and 129,760 B on Scripture (3.4 KB under). daraksha's own
-reading of the 11.1.2 cure (493,592 B and 129,773 B) fits as well. The eager entry does not
-grow (round 3's reading: the closure of `dock`, `tooltip` and `motion-core` is the same 39
-modules and 52,663 B gzip), and this round changes no module in it.
-
-### Not run
-
-- **The sites themselves.** No value.js site was built on the cure. Each is read through the
-  harness cells named under The sites, atlas by reading; the release candidate is the read.
-- **daraksha's build.** Not rebuilt this round; the figures above are round 3's build and
-  this round's library bytes.
-- **A screen reader.** The held page is read as attributes; no screen reader was run.
-- **Safari and iOS.** Playwright's WebKit only; no shipping Safari, no device.
-- **reka 2.11.** The reka 2.11 build was not made this round. `held-leave.ts`, the Dialog
-  and the Sheet are round 3's in code, and round 3 read them on reka 2.11 (104/104 in
-  Chromium); this round's changes are the leaving popper's focus and box, and reka 2.11's
-  DropdownMenuContent orders glass's listener as 2.10.1 does (read in its source).
-- **WebKit, in part.** On the cure: `over`, `halo`, `lf`, round 2's `kbd` at 130 and 180 ms
-  and its `move`, the edge cells other than `focus-pop` and `inner-pop`, `mdlgk`, plain
-  `tab`, and a tap above (WebKit's touch tap closes nothing on a v11.1.1 tree). Rounds 2 and
-  3's WebKit reads stand for them: none of this round's changes touches when a surface lets
-  go, the stylesheet, or the hold.
-- **The merged tree in a browser beyond** leave-finished on the Dialogs and Sheets, `tap
-  select-above`, `sticky`, `stale` and `tapout` (Chromium), and `tap select-above` and
-  leave-finished (WebKit). Its unit suites pass.
-- **The whole release train.** No tree carries every lane; the merged tree is the release
-  head with phone-scroll's round 7. dock-frames and carousel are not in it.
-- **The whole unit suite.** The overlay, dialog, sheet, popover, select, menu, tooltip,
-  toast, route-motion and motion suites pass on the cure (51 files, 328 tests), and with the
-  command suites on the release variant (56 files, 345 tests) and the merged tree (59 files,
-  365 tests); `vue-tsc -p tsconfig.src.json` passes on all three.
-- **No witness** in a browser for a modal Popover inside a Dialog, for the ContextMenu, for
-  a hover popover in a sticky bar, or for a re-lay and a scroll in the same leave (B1). The
-  reopen step after a moved trigger was read, not cured.
-
-### Trees and the harness
-
-`harness/r4/` holds this round's scripts (`units.sh`, `build.sh`, `serve.sh`, `seat.sh`,
-`run.sh`, `ch.sh`, `wk.sh`, `compose.sh`, `bytes.sh`, `tools/trim.py`), the critic's probe
-with `tapout` added (`probe-c3.mjs`) and its reader (`sum-c3.py`), and every log (`logs/`;
-`logs/first/` the first build's latch cells). `harness/r4/merged-over-phone-scroll.patch` is
-the merged tree's difference from the release head with phone-scroll's round 7. The pages
-are `harness/r2/app` and `critic3/app`, unchanged.
-
-The trees were plain directories under `trees/`, each its own git root, `node_modules`
-linked: `r4-base` (v11.1.1), `r4-cure`, `r4-rel` (c61bad04b with the variant), `r4-m7`
-(c61bad04b, phone-scroll's round 7, the variant), and a check worktree of `r4-rel`. Each was
-deleted once its readings were taken, and each deletion is a line in
-`~/.dev-logs/disk-reclaim/DELETED.tsv`. The critic's trees (`trees/c3-*`) are the critic's
-and were left as they were; this round read `c3-base`'s v11.1.1 build for `tapout`. To read
-again: archive `v11.1.1` without `docs/` into `trees/r4-base` and `trees/r4-cure`, apply
-`cure.patch` to the second, and build it with `harness/r4/build.sh`; `trees/r4-m7` is a
-c61bad04b archive with phone-scroll's `cure.patch` (round 7) and then
-`merged-over-phone-scroll.patch`.

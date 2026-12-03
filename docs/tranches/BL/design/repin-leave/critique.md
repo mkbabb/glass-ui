@@ -616,3 +616,330 @@ With B1 cured, the fourier dock line and the "Every site" fixed-dock line stand.
 ### Deleted
 
 `trees/c4-base` and `trees/c4-cure` were deleted once read, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `critic4/` keeps the page, the probe, the scripts, the unit cells and the logs. The round-3 critic's six trees (`trees/c3-*`) are still on disk; they are not this seat's.
+
+## Round 5 (2026-12-01, independent critic)
+
+Model: claude-opus-5-5 (Opus).
+
+**Verdict: holds after fixes, one blocking.** Round 4's three blocking items are cured as ROOT says, in Chromium and Playwright's WebKit, light and dark, normal and reduced motion:
+- a 30 px re-lay during the leave, then a page scroll two frames later, moves the plate 0 px (the popovers' own 8 px exit), with the trigger in a fixed bar or in the page;
+- the Select at 1440 and at 390, and the modal menu closed by Escape or by a pick, put focus on a trigger that is out of reka's hide on every frame of the leave;
+- SITES.md gives colour Chromium's figures on its reka and WebKit's on the release's reka, and the merged tree's log holds the WebKit ones.
+
+One thing stops the patch as it stands:
+- a pick in a sub-menu leaves focus on `body`. The root menu's leaving popper treats a row of its own sub-menu as focus outside its plate, so the close moves nothing. At the unmount glass prevents reka's return while that row still holds focus, and focus then falls to `body`. On v11.1.1 reka's return sent it to the trigger. colour's palette card menu cascades its Export formats this way at a desk.
+
+### How it was read
+
+- **Trees** (under `trees/`): `c5-base` and `c5-cure`, made at 22:23 on Nov 29 by this round's first seat, which the owner's pause stopped. Before using them I checked both:
+  - `c5-base` matches a fresh `git archive` of `v11.1.1` without `docs/`, file for file;
+  - `c5-cure`'s diff is `cure.patch` (sha256 `481f0d74…`), line for line.
+
+  Each is its own git root, with `node_modules` linked to the main checkout.
+- **Apply checks** ran in a scratch git index (`harness/r5/compose5.sh`), plus `git apply --check` on the release checkout. No tree was used.
+- **Builds.** Both trees' demos were built through the guard with `critic5/app`. That is the first seat's page: round 5's page, plus three layouts where a pick opens a modal Dialog. This round adds `s=menusub`, a menu with an Export sub-menu.
+- **Witness.** `critic5/` holds the page, the probes, the scripts and the logs:
+  - `probe5c.mjs` (the first seat's), suite `dlghide`: a modal menu, a non-modal menu, a ContextMenu and a Select, each with a pick that opens a modal Dialog. On every frame the Dialog is open, the cell reads whether the page's field is under `aria-hidden`;
+  - `probe5s.mjs`, suite `sub`: open the menu from its focused trigger, ArrowDown to Export, ArrowRight into the sub-menu, then pick its first row in one of three ways:
+    - `key`: Enter;
+    - `twin`: Enter, then Enter again 60 ms later;
+    - `mouse`: a click.
+
+    The cell reads where focus is on every frame and where it ends, and what was picked, for the non-modal and the modal menu;
+  - `probe5r.mjs`: the builder's `probe5.mjs` with the relay cell's scroll frame settable (`SCROLL_N`). By default the re-lay is set in the leave's first frame callback and the scroll two frames later;
+  - the builder's `probe5.mjs`, `harness/r4/probe-c3.mjs` and `harness/r2/probe.mjs`, through `run.sh`.
+
+  Every browser cell runs light and dark, normal and reduced motion. Each run uses one browser and a context per cell, each closed in `finally`. The preview server is a child of the guarded run and stops on exit, and `seat.sh` keeps one heavy run per seat. WebKit ran once under `--exclusive webkit`: queued at 11:23, it took the lock at 11:48 and read until 11:56. It was not refused or stopped. The Select at 1440 opened by a mouse is skipped in WebKit, as in rounds 1 to 5.
+- **Unit cells.** The round-4 critic's `relay-scroll.test.ts` and `hidden-focus.test.ts` ran under `--light`, copied into each tree's `tests/components/_shared/` and removed after.
+- **Read in full:**
+  - the patch, ROOT.md's round 5, SITES.md and rounds 1 to 4 of this critique;
+  - the scope's O-442 section (the overlay leave, and the reduced-motion rows beside it) and O-441's leave-finished row;
+  - reka 2.10.1's `useHideOthers.js`, and its difference from colour's reka 2.11.0 in `useHideOthers`, `MenuRootContentModal`, `SelectContentImpl` and `MenuSubContent` (the hide is the same code);
+  - glass's `DropdownMenuSubContent.vue`.
+- **Consumers, each from origin/master:**
+  - value.js (b447e4304): `PaletteCardMenu.vue`, `ProfileSection.vue`, `MobileMenuDropdown.vue` and the dock's slug edit;
+  - keyframes.js (67654b86): `EasingField.vue`;
+  - fourier-analysis (8fa4188), daraksha (b32d598), sci-report and atlas's live line, for every sub-menu, modal menu and force-mounted popper;
+  - gaggle (648b2b05) and Home Assistant (a820751bb), neither of which takes glass on origin/master, and gaggle-site's dashboard, which takes glass and has no sub-menu.
+
+### What holds
+
+v11.1.1 against the cure, light and dark, normal and reduced motion:
+
+| witness | engine | v11.1.1 | cure |
+|---|---|---|---|
+| `relay`, a 30 px re-lay, then a 120 px page scroll two frames later; the trigger in a fixed bar and in the page; Select, menu, Popover, modal Popover | Chromium | 0/32 (30 px) | 32/32 (0 px; the popovers' 8) |
+| | WebKit, no Select | 0/24 (the round-4 critic's logs) | 24/24 |
+| `ariahid`, frames of the leave with focus on a trigger under `aria-hidden`: Select at 1440 and at 390, modal menu by Escape and by a pick, modal Popover, non-modal menu | Chromium | 24/24 (focus in the plate) | 24/24 (0 frames; focus on the trigger) |
+| | WebKit | 24/24 (the round-4 critic's logs) | 24/24 |
+| `dlghide`, a modal menu, a non-modal menu and a ContextMenu whose pick opens a modal Dialog (Enter and a click) | Chromium | 20/20 (the page hidden on every frame) | 20/20 |
+| | WebKit | 20/20 | 20/20 |
+
+More, on the cure:
+
+- **The lift leaves a Dialog opened from the pick alone.** That was the first seat's question: whether the close lifts the hide from a node a modal Dialog, opened by the same pick, also hides. It does not. The Dialog takes focus in the same flush, before the close's handoff runs, so the handoff finds focus outside the plate and lifts nothing. The Select variant of the cell reads nothing on either tree: its Dialog never opens there.
+- **Chromium, the rest of round 5's and the earlier suites:**
+  - `glide`: 20/20, largest step 10 to 10.3 px;
+  - `ctx`, `vbox` and `dlgsel`: 4/4 each;
+  - `sticky`, `sbox`, `scroll` and `move`: 64/64;
+  - `stale` 16/16, `tab` 20/20, `steal2` 20/20, `sheetsteal` 4/4;
+  - `kbd` 48/48 and `kbdpick` 24/24.
+- **Unit cells.** `relay-scroll.test.ts` passes on the cure. `hidden-focus.test.ts` passes on both trees: on v11.1.1 focus stays in the plate, and on the cure the trigger is out of the hide.
+- **Checks.** `vue-tsc -p tsconfig.src.json` passes. The `_shared`, sheet, dialog, menu, select, popover, tooltip and toast suites and the popover contract pass: 34 files, 222 tests.
+- **Size.** As ROOT says: 974 in and 147 out, 865 and 38 with `-w`; the source is 504 and 143 against round 4's 507 and 145. The added source lines that are code went from 369 to 404, and those that are comments from 138 to 100. ROOT says so.
+- **Apply.** The patch applies alone to `v11.1.1`, and beside each lane's patch the results match ROOT's table (`critic5/logs/compose-d1.txt`). Every sibling patch is the one ROOT read.
+  - **The release variant.** It applies to `release/11.1.2` at 697e7b750, still `~/Programming/.glass-release-1112`'s head, and to 980ecba68 and c61bad04b. A `git apply --check` on the release checkout passes.
+  - **The merged form.** phone-scroll's round 7, then `harness/r5/merged-over-phone-scroll.patch` (`d8d3ab6c…`), applies on all three heads.
+  - Both keep `EXIT_EDGE`. The variant's `leaving-popper.ts`, `held-leave.ts`, menu, both popover files, `reveal.css` and tests are the patch's, byte for byte.
+- **B3, colour's figures.** The merged tree's WebKit log on reka 2.10.1 (`harness/r4/logs/m7-webkit-lf-*.jsonl`) reads:
+  - the dialog and the lazy dialog, by Escape: 209 to 225 ms;
+  - the right-side drawer: 299 to 300 ms, and 242 ms reduced.
+
+  SITES.md gives the same. In Chromium on reka 2.11.0 the newest log (round 2's, `harness/r2/logs/cure211-chromium-*`) reads the dialog at 188 to 208 ms and the drawer at 242 to 259. Round 1's logs reach 236, and 261 to 270 on taps under load, so "about 190 to 215" is narrow at its top.
+- **keyframes' easing picker.** `EasingField.vue` pins its box's `y` to the root font size and takes its `x` from the trigger, with the trigger as `contextElement`, as the `vbox` page does. The latch reads that box, so the box holds through a scroll of the pane.
+- **daraksha.** The builder's `check-budget.mjs` outputs read as SITES.md says, and both pass:
+  - Scripture: 126.8 KB on v11.1.1 and 126.9 KB on the cure, against 130;
+  - the total: 483.6 KB and 485.3 KB, against 490.
+- **Lint.** ROOT.md, SITES.md and this critique lint clean. The patch's source comments carry no ids.
+
+### Blocking
+
+**B1. A pick in a sub-menu leaves focus on `body`.** `useLeavingPopper` reads "in the plate" as `content().contains(el)`. A sub-menu's plate is portaled on its own (`DropdownMenuSubContent.vue`), so its rows are not in the root's plate. So, for a pick in a sub-menu:
+1. at the close, focus on the sub-menu's row is not "in the content", so `focused` is null and the handoff to the trigger does not run;
+2. at the root's unmount, `closeAutoFocus` prevents reka's return. The row still holds focus there, so `lost()` is false and glass sends focus nowhere;
+3. the sub-menu unmounts and focus falls to `body`.
+
+On v11.1.1 reka's root menu returns focus to its trigger after the unmount. The sub-menu's plate is also not inert while it leaves, so a key pressed in the leave still reaches its row, on both trees.
+
+`sub`: where focus ends, and what was picked:
+
+| cell | engine | v11.1.1 | cure |
+|---|---|---|---|
+| `key`, Enter on the sub-menu's row; non-modal and modal | Chromium | the trigger, 8/8 | **`body`, 8/8** |
+| | WebKit | the trigger, 8/8 | **`body`, 8/8** |
+| `mouse`, a click on the row | Chromium | the trigger, 8/8 | **`body`, 8/8** |
+| | WebKit | the trigger, 8/8 | **`body`, 8/8** |
+| `twin`, Enter, then Enter 60 ms later | Chromium | the row picked twice, 8/8 (then the trigger) | **the row picked twice, 8/8 (then `body`)** |
+| | WebKit | the same, 8/8 | **the same, 8/8 (then `body`)** |
+
+On v11.1.1, focus sits on the row through the leave, rests on `body` for about 5 ms once the plates have gone (202 to 322 ms after the pick), then lands on the trigger. On the cure it falls to `body` at the same moment and stays there (`critic5/logs/*-s5-sub.jsonl`).
+
+This goes against "one owner for the focus return", which round 3 asked for and round 4 built. It is a v11.1.1 behaviour the patch takes away.
+
+The site is colour's palette card menu (`PaletteCardMenu.vue`):
+- at a desk (a fine pointer, wider than 40rem), Export cascades as a sub-menu (`DropdownMenuSub`), and its five format rows close the menu when picked;
+- the menu is non-modal and has no `close-auto-focus` of its own.
+
+So after a keyboard reader exports a palette, focus is on `body`, where 11.1.1 put it back on the card's menu button. SITES.md's "Every site" lines on this ("no longer answers the keyboard"; focus "goes back to the trigger") do not hold for a sub-menu's row. No other consumer uses a sub-menu.
+
+- **Route.** Give the root's leaving popper its sub-menus:
+  - make a sub-menu's plate inert while its root menu is closed (one binding in `DropdownMenuSubContent.vue`), so a key in the leave reaches no row;
+  - count focus in the menu's own sub-menu plates as in its plate, at the close and at the unmount. For instance, the menu could pass its sub plates through `content`, or `inside()` could take an element in a `[data-slot="menu-sub-content"]`.
+
+  The close then hands focus to the trigger, as it does from the root's rows, and Enter reopens the root.
+- **Witness.** In both engines and both schemes, at both motions:
+  - `sub`: focus ends on the trigger after a pick by Enter or by the mouse, non-modal and modal;
+  - the Enter 60 ms after the pick reopens the root, with one pick;
+  - the same on a ContextMenu with a sub-menu;
+  - `kbd`, `kbdpick`, `tab`, `stale` and `ariahid` still green.
+
+### Should fix
+
+- **A scroll in the frame after a re-lay still takes the re-lay, for the menu and the Select.** `probe5r.mjs` with `SCROLL_N=3`: the same `relay` cell, with the scroll set one frame after the re-lay instead of two. In Chromium, light and dark, normal and reduced:
+
+  | surface | v11.1.1 | cure |
+  |---|---|---|
+  | Popover, modal Popover; fixed bar and page | 0/16 (30 px) | 16/16 (0 px; 8) |
+  | menu, Select; fixed bar and page | 0/16 (30 px) | **0/16 (30 px, in one frame)** |
+
+  The latch takes each frame's read in a frame later. A menu's and a Select's frame callback runs before the page's in each frame, because their close reaches glass in the same render as reka's. So a re-lay set in frame *n* is read in frame *n+1* and taken in at *n+2*. A scroll set in frame *n+1* reports at *n+2*, before that. ROOT's "set within one frame of each other" covers this only if one frame apart counts as within one frame. Its "Found while building it" names only the popover's order.
+
+  No site found does this: fourier's dock is re-laid and then `<main>` scrolls in the next frame, but `<main>` does not hold the dock. Two ways to close it:
+  - take a frame's read in at once unless a scroll of the trigger's boxes is pending, by comparing the window's and the trigger's scroll ancestors' offsets with those at the last scroll event. That drops the lag in both orders;
+  - or name the window per surface in ROOT.
+
+  WebKit was not read for this cell.
+- **The glide travels under reduced motion.** The scope's reduced-motion rows for 11.1.2 say "under reduced motion nothing cuts and nothing travels" (P6). The reopen's glide carries the plate up to the trigger's whole re-lay (30 px in the cells) over about 13 frames at either motion, and ROOT says so ("It runs under reduced motion too"). SITES.md's line ("it glides back to the trigger over about a dozen frames") does not say it runs under reduced motion too.
+
+  The glide also counts frames, not time: about 200 ms at 60 Hz and about 100 ms at 120 Hz. The reduced form (a fade at the trigger's place, or the owner's P6 answer) should be named in ROOT and SITES. Until then, the reduced-motion travel is a known gap.
+
+### Notes
+
+- **A force-mounted popper never ends its loop.** A consumer's `force-mount` on `PopoverContent` or `DropdownMenuContent` reaches reka through the attributes and keeps the plate mounted when closed. So the latch reads the anchor's box every frame for as long as the page lives, and a reopen glides from the box held since the close. No consumer and no glass part force-mounts these. Ending the loop at the leave's end rather than the unmount would close it.
+- **colour's reka in WebKit was read once,** on round 2's code: `harness/r2/logs/cure211-webkit-lf-dialog-esc+sheet-esc.jsonl` (the dialog 199 to 214 ms, the drawer 270 to 275 ms, and 223 to 226 ms reduced). If the Dialog's and the Sheet's leave-finished path is unchanged since round 2, SITES.md could give colour those figures.
+- **Two runs were disturbed by my own edits.** I edited `ch.sh` and `run.sh` while a chunk was reading them. That chunk ran the one-frame relay cell a second time, whose identical rerun overwrote the log, and printed a syntax error after its last spec. No cell was lost, and the figures above are the final files'.
+
+### SITES.md
+
+With B1 cured, the "Every site" keyboard and focus lines stand, and colour's section can name the palette card's Export cascade. The glide line should say that it runs under reduced motion, or what replaces it there. The colour, keyframes, fourier and daraksha figures read true against the logs above.
+
+### Not run
+
+- **WebKit, in part.** WebKit read `dlghide` and `sub` on both trees, and `relay` and `ariahid` on the cure. The builder's round-5 WebKit readings stand for the rest of round 5's suites. The one-frame relay cell was read in Chromium only.
+- **Unchanged paths.** leave-finished, the halo, `tap`, `over` and `press` were not read again: ROOT says their code is round 4's, and the patch's text bears that out.
+- **The merged tree and the release variant in a browser.** Their leaving popper is the patch's, byte for byte, so B1 holds there too, by reading.
+- **reka 2.11 in a browser.**
+- **No screen reader, no Safari, no device.**
+- **No site build and no library byte build.** daraksha's figures are the builder's `check-budget.mjs` outputs.
+
+No run was refused or stopped.
+
+### Trees
+
+`trees/c5-base` and `trees/c5-cure` (about 60 MB, with their `node_modules` links) are still on disk. The session's permission check refused their removal, and I did not try another way. So they are left for the owner to delete, and they are not in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Their readings are all in `critic5/logs`. The round-3 critic's trees (`trees/c3-*`) are not this seat's.
+
+## Round 6 (2026-12-02, independent critic)
+
+Model: claude-opus-5-5 (Opus).
+
+**Verdict: holds after fixes, three blocking.** Round 5's blocking item is cured as ROOT says, in Chromium and Playwright's WebKit, light and dark, normal and reduced motion. A pick in the Export sub-menu, by Enter or by a click, hands focus to the menu's trigger at the close, and an Enter 60 ms after the pick reopens the menu on Export with one pick. The same holds on a ContextMenu. Round 5's first should-fix is cured too: a scroll one frame after a re-lay moves the plate 0 px. The source is 506 lines in and 144 out, under round 4's 507 and 145.
+
+Since this round was built, 11.1.2 shipped without the lane (0a1b23b31, Dec 1 13:52), and 11.1.3 (330a187a5) and 11.2.0-rc.2 (2ffa97b9e) followed. Read against those heads, three things stop the patch as it stands:
+- **The Dialog and the Sheet lose `data-leave-key`.** atlas's route wait and keyframes' `surfacesLeft` find leaving surfaces by `[data-leave-key][data-state="closed"]`. With the patch they find no leaving Dialog or Sheet and resolve at once, so the page changes while the surface still paints. atlas's search palette and drawers are such surfaces, and atlas's 400 ms cap on that wait is the one row 10 is to lift.
+- **The release variant applies to neither head.** The merged form applies to both and is the form that lands. The record does not name it so.
+- **SITES.md is written for 11.1.2 on 11.1.1's bytes.** On the base daraksha will take, the lane leaves it 1,559 B under its total cap, where SITES says 4,711 B. Its keyframes line holds only once the first item is cured.
+
+### How it was read
+
+- **Resumed.** This seat first ran at 13:17 on Dec 1, then from 18:00 today until the 18:36 pause for the reboot, and again from 19:30. Its trees were made at 17:59 to 18:03 today. Before using them after the reboot I checked each with `git -C`:
+  - `k6-base` (`v11.1.1`) and `k6-r113` (330a187a5): the committed `src/` and `tests/` trees are the tags';
+  - `k6-cure`: the same `v11.1.1` commit, with `cure.patch` (sha256 `638b220f…`) staged, by patch id;
+  - `k6-r113c` (330a187a5) and `k6-r120c` (2ffa97b9e): the merged form, `harness/r6/merged-over-phone-scroll.patch` (`28f38197…`), staged over the tag, by patch id.
+
+  Each is its own git root with `node_modules` linked to the main checkout. The only unstaged change is the harness page's `demo/main.ts`, from the build. `k6-daraksha` is daraksha's origin/master (2ae018b) as files, its modules linked one by one from the `daraksha-wt/deploy-cur` worktree, which stands at the same commit.
+- **Apply checks** ran in a scratch git index, touching no tree: `critic6/compose6c.sh` (the builder's `compose6.sh` with dock-hover added) and `critic6/stack7.sh` (patches applied in order). Logs: `compose-v1111.txt`, `compose-release-heads.txt`, `compose-m1.txt`, `apply-release-heads.txt`, `stack7.txt`.
+- **Builds.** The four trees' demos with round 6's page (`harness/r6/build.sh`), at 18:04.
+- **Witness.** `critic6/` holds the scripts and logs, and one new probe:
+  - `probe7w.mjs`, suite `wait`: atlas's `whenSurfacesLeft`, copied as it stands on atlas's adoption line, run in a task after an Escape (atlas runs it a tick after a pick). A sampler reads on every frame whether the surface still paints and whether it carries `data-leave-key`. Seven surfaces: the Dialog, the Sheet, the detented Sheet and the right-side lazy Sheet at 390, and the Select, the menu and the Popover at 1440. Green when the wait resolves after the surface's last painted frame. `sum7w.py` tallies it;
+  - the builder's `probe6s.mjs` (`sub`, `ctxsub`), the round-5 critic's `probe5r.mjs` (`relay`, with `SCROLL_N`) and `probe5c.mjs`, and `harness/r5/probe5.mjs`, `harness/r4/probe-c3.mjs` and `harness/r2/probe.mjs`, through `run.sh` or `run7.sh`.
+
+  Every browser cell runs light and dark, normal and reduced motion. Each run uses one browser and a context per cell, each closed in `finally`. The preview server is a child of the guarded run and stops on exit, and `seat.sh` keeps one heavy run per seat. WebKit ran four times under `--exclusive webkit`: 18:09 to 18:23, 18:30 to 18:36, 19:33 to 19:41 and 20:00 to 20:05. The owner's pause stopped the second after 71 of its 100 `lf` cells (kept as `r113c-webkit-r2-lf.stopped-1836.jsonl`: 71 green, 29 unread), and the third read all 100 again. The Select at 1440 opened by a mouse is skipped in WebKit, as in rounds 1 to 6.
+- **Unit cells.** The round-4 critic's `relay-scroll.test.ts` and `hidden-focus.test.ts`, and this seat's `critic6/tests/sub-edges.test.ts`, four cases: Escape pressed in the sub-menu; a pick in a sub-menu of a sub-menu; a modal menu's page hide; a second menu whose sub-menu takes focus while the first menu leaves. Each was copied into a tree's `tests/components/_shared/` to run and removed after.
+- **Read in full:** the patch, and the merged form where it differs from it; ROOT.md's round 6; SITES.md; rounds 1 to 5 of this critique; INBOUND's G-RC1-9 row and its section on atlas's O45-W0 relay, with the relay's own row for this fix; `leave-finished.ts` and `held-leave.ts` on both heads.
+- **Consumers.** Each from origin/master: value.js (b447e4304), keyframes.js (64535530), fourier-analysis (8fa4188), daraksha (2ae018b), sci-report (bbcbd503), gaggle (648b2b05) and Home Assistant (a820751bb). Two more lines, since the readers of `leave-finished` live there:
+  - keyframes' repin branch `kf62g` (4519dce8, glass 11.1.1), with `demo/utils/surfacesLeft.ts`;
+  - atlas's adoption line `u/o45-atlas` (9ccb920, glass 11.2.0-rc.1) and its lanes `u/o45-w0-l2-atlas` and `u/o45-w0-l7-atlas`, which carry the same route wait. atlas's origin/master pins glass 6, and `u/lv-atlas` is still 13f7c6e of Nov 30.
+
+### What holds
+
+v11.1.1 or 11.1.3 against the cure and the landing form (11.1.3 with the merged form), light and dark, normal and reduced motion:
+
+| witness | engine | base | the cure on v11.1.1 | the landing form |
+|---|---|---|---|---|
+| `sub`: a pick in Export by Enter, a click, or Enter and Enter 60 ms later; non-modal and modal | Chromium | 11.1.3: `key` and `mouse` 16/16; `twin` 0/8, picked twice | 24/24 | 24/24 |
+| | WebKit | v11.1.1, the builder's: the same | 24/24 | 24/24 |
+| `ctxsub`: the same on a ContextMenu | Chromium | 11.1.3: 16/16; `twin` 0/8, picked twice | 24/24 | 24/24 |
+| | WebKit | v11.1.1, the builder's: the same | 24/24 | 24/24 |
+| `relay`: a 30 px re-lay, then a 120 px scroll one frame later (`SCROLL_N=3`); fixed bar and page | Chromium | v11.1.1, the builder's: 0/32 (30 px) | 32/32 (0 px; the popovers' 8) | 32/32 |
+| | WebKit, no Select | v11.1.1, the builder's: 0/6 read (29 to 30 px) | the builder's 24/24 | 24/24 |
+| `tap` at 390: the Select's sheet form, both menus, the modal Popover; Escape or a tap above; at 60, 130, 180 ms | Chromium | 11.1.3: 48/96 | the builder's 96/96 | 96/96 |
+| | WebKit | 11.1.3: 48/96 | | 96/96 |
+| `ariahid` | Chromium | | the builder's 24/24 | 24/24 (0 frames) |
+| | WebKit | | the builder's 24/24 | 24/24 (0 frames) |
+| `lf`, every surface | Chromium | 11.1.3: 92/100 | the builder's 100/100 | 100/100 |
+| | WebKit | | | 100/100 |
+
+So two of the faults the lane starts from still ship in 11.1.3:
+- a tap where the Select's or the modal Popover's trigger sits, 60 to 180 ms into the leave, lands on the leaving plate's wrapper and does nothing: no reopen, no pick (all 48 red cells, in both engines);
+- the detented Sheet's `leave-finished` comes when its spring settles, 743 to 772 ms after the close at normal motion, 43 frames after its last painted frame (Chromium, the 8 red cells). That is atlas's row 10.
+
+More:
+- **The landing form's leave-finished** comes one or two frames after the last painted frame on every surface, in both engines. The detented Sheet at normal motion: 363 to 403 ms after the close in Chromium and 394 to 409 ms in WebKit, its last painted frame at 356 to 394 ms.
+- **The sub-menu's own edges** (`sub-edges.test.ts`) pass 4/4 on the cure and on both landing trees:
+  - Escape pressed in the sub-menu closes both and hands focus to the trigger, the sub-menu inert;
+  - a pick in a sub-menu of a sub-menu hands focus to the trigger, both sub-menus inert, and a reopen puts focus on Export;
+  - in a modal menu, focus lands on a trigger that is out of reka's hide;
+  - a second menu's sub-menu keeps its focus when the first menu's leave ends.
+
+  On v11.1.1 the first three fail (focus stays on the sub-menu's row) and the fourth passes.
+- **Chromium, the rest of the suites on the landing form:** `ctx` and `vbox` 4/4 each; `glide` 20/20 (largest step 10 to 10.5 px); `sticky`, `sbox`, `scroll` and `move` 64/64; `stale` 16/16, `tab` 20/20, `steal2` 20/20, `sheetsteal` 4/4; `kbd` 48/48, `kbdpick` 24/24, `over` 48/48, `press` 12/12; `halo` 4/4 on `--sheet-fade` and 0/4 on the plate's `opacity`, as ROOT says; `dlghide` 20/20, the Select's variant opening no Dialog, as ROOT says.
+- **Checks.** The round-4 critic's two unit cells pass on the cure and on both landing trees. The builder's suites (`harness/r6/units.sh`) pass: 51 files and 334 tests on the cure, 56 files and 363 tests on each landing tree. The whole unit suite (`critic6/full6.sh`, two workers) runs 2,611 tests on 11.1.3 and 2,630 on the landing form, and the same 28 fail on both (most read `docs/`, which the archive leaves out); the landing form's 19 added tests pass. `vue-tsc -p tsconfig.src.json` passes on both landing trees.
+- **Size.** As ROOT says: 16 files, 1,069 lines in and 148 out; the source is 506 and 144.
+- **Apply.** The patch applies alone to `v11.1.1`, and beside each lane's patch the results match ROOT's table. dock-hover's `cure.patch` (`5545b990…`) applies beside it in both orders.
+- **The heads now.** Read in a scratch index:
+  - the merged form applies to 330a187a5 and to 2ffa97b9e;
+  - on 330a187a5 it applies before or after dock-hover's `cure.patch` and `press-idle.patch` (`5d5173cf…`), 11.1.4's rows. Those touch only `useDockState.ts`, the dock's README and dock tests, so they share no file or hunk with this lane;
+  - on 2ffa97b9e it applies before or after rc.3's rows in their landing order: M-8, M-9 and M-10 over dock-frames, M-11, M-12, M-25, G-RC1-7, then M-13 over M-10. M-12 shares `DialogContent.vue` and applies in either order. M-25 touches `TooltipContent.vue`, which the lane does not.
+- **The two heads hold the same overlay code.** Between 330a187a5 and 2ffa97b9e, the `_shared`, menu, Select, popover, Sheet, Dialog, tooltip, toast, command and motion sources and `reveal.css` differ only by `readReducedClock`, an export added to `exitClock.ts` that none of this lane's surfaces calls. So the browser reads on 11.1.3 stand for rc.2 by reading, beside rc.2's own units and typecheck.
+- **Bytes on 11.1.3.** The library build, gzip -9 (`critic6/logs/budget/lib-bytes.txt`): JS 350,573 to 353,004 B (+2,431), CSS +91. The eager closure of `dock`, `tooltip` and `motion-core` stays at 39 modules and 54,667 B.
+- **Lint.** ROOT.md, SITES.md and this critique lint clean.
+
+### Blocking
+
+**B1. The Dialog and the Sheet drop `data-leave-key`, and two consumers find leaving surfaces by it.** `useLeaveFinished` stamps `data-leave-key` on every content element that sends `leave-finished`. The patch moves the Dialog and the Sheet to `useHeldLeaveFinished` and removes `...leave.attrs` from both, so their content carries no key. The Select, the menu, the Popover, the Tooltip and the Toast still do. The cure on `v11.1.1` and the merged form drop the same two spreads. The key is not in glass's READMEs or CHANGELOG, but both consumers read it from glass's content as shipped.
+
+Two consumers select leaving surfaces by it:
+- **atlas**, `site-transition.ts` on its adoption line (`whenSurfacesLeft`, added Dec 1 19:15 for RC1-P4 and MB-09). Before a page change its router waits for each `[data-leave-key][data-state="closed"]` element to send `leave-finished`, capped at 400 ms. MB-09's case is a pick in a Select or in the search palette that closes it and navigates in the same tick. The search palette is a CommandDialog, so a Dialog, and the filters drawer and the entity detail are Sheets. atlas's relay row for this fix names the cap, W1-L4 (the drawer's leave) and W6-L1 (the search palette).
+- **keyframes**, `demo/utils/surfacesLeft.ts` on its repin branch. Its header says "Those content elements carry `data-leave-key`". The scene swap waits on `[role="listbox"], [role="menu"], [role="dialog"]`, a Sheet included, with no cap.
+
+`wait`: atlas's wait, run a task after an Escape, green when it resolves after the surface's last painted frame:
+
+| surface | engine | 11.1.3 | the landing form |
+|---|---|---|---|
+| Dialog | Chromium | 4/4 (by the event at 199 to 219 ms; last painted 169 to 177) | **0/4: nothing matched; resolved at 11 to 34 ms, painting until 168 to 186** |
+| | WebKit | 4/4 (206 to 235; 157 to 172) | **0/4: resolved at 5 to 16; painting until 170 to 179** |
+| Sheet | Chromium | 4/4 (215 to 272; 195 to 252) | **0/4: 13 to 22; painting until 196 to 253** |
+| | WebKit | 4/4 (243 to 287; 198 to 257) | **0/4: 7 to 25; painting until 200 to 268** |
+| detented Sheet | Chromium | 4/4 (by the event, or by the cap at up to 435) | **0/4: 12 to 62; painting until 222 to 384** |
+| | WebKit | 4/4 (by the event, or by the cap at up to 411) | **0/4: 4 to 21; painting until 198 to 378** |
+| right-side Sheet | both | 8/8 | **0/8** |
+| Select, menu, Popover | both | 24/24, by the event | 24/24, by the event |
+
+On the landing form none of the 515 sampled frames in which a leaving Dialog or Sheet was still in the page carried the key; on 11.1.3 all 734 did.
+
+So the fix that row 10 waits on stops atlas's wait from seeing the surfaces row 10 is about. A pick in the search palette changes the page while the palette still paints, which is what RC1-P4 was written against, and the same holds for a page change during a drawer's leave. On 11.1.3 the wait held the change until the surface had gone, by the event or at the cap. keyframes' swap likewise stops waiting for a leaving Sheet or Dialog once it takes a glass with the lane.
+- **Route.** Keep the key on the Dialog's and the Sheet's content: `useHeldLeaveFinished` returns `{ attrs: { "data-leave-key": useId() } }`, as `useLeaveFinished` does, and the two components spread `...leave.attrs` where the patch removed it. That is about three lines in, and two of the patch's removed lines stay. Every surface that sends the event then carries the key again. If glass rules the key internal instead, ROOT and a note to atlas and keyframes must say that their waits stop seeing the Dialog and the Sheet, and what to select in its place.
+- **Witness.** `wait` in both engines, light and dark, both motions: 28/28 on the landing form, each Dialog and Sheet `[data-leave-key][data-state="closed"]` through its leave and its wait resolved by the event one or two frames after its last painted frame.
+
+**B2. The release variant applies to neither head.** `cure-release-11.1.2.patch` (`5917a549…`) was cut on 0f76cef5b. On 330a187a5 and on 2ffa97b9e it fails in `DialogContent.vue`, `Popover.vue`, `PopoverContent.vue` and `SheetContent.vue`, since 11.1.2 shipped the phone's cure (cec95c8e5) in those files. `cure.patch` and the 697e7b750 form fail there too. The merged form (`harness/r6/merged-over-phone-scroll.patch`) applies to both heads, and it is the one that lands, in 11.1.4 or 11.1.5 and in 11.2.0. ROOT names it only as the form beside phone-scroll's round 7, and says it was not run in a browser; the reads above are on it.
+
+Over 11.1.3 it replaces the Select's close that 11.1.2 shipped for atlas (9cbb5a314: the leaving list inert, and focus sent back to the trigger in the next frame with `preventScroll`) with the leaving popper, as round 4's resolution says. The popper's returns use `preventScroll` too, and `kbdpick` reads the key's release.
+- **Route.** In ROOT:
+  - name the merged form as the landing form for `release/11.1.2` and `release/11.2.0`, cut against 330a187a5 (the two heads' overlay code is the same);
+  - give its apply order beside 11.1.4's dock rows and rc.3's rows, as read above;
+  - retire the 0f76cef5b variant, or keep it only as the record of that head;
+  - give the reads above as its browser reads, and carry B1's change in it.
+
+  atlas-minor's M-4 (`5-M-4.over-phone.patch`) shares `DialogContent.vue` with this lane, and rewires the Dialog's mount spring, which `useHeldLeaveFinished`'s `present` reads. It already fails on both heads, in `useSpringMount.ts` and its test, and M-11's Dialog half waits on it (`compose-m1.txt`). Whichever of M-4 and this lane lands second is re-cut on the other, and the Dialog's `lf` and `wait` read again. ROOT should say so.
+
+**B3. SITES.md is written for 11.1.2, on 11.1.1's figures.** Its title names 11.1.2. Its daraksha section reads v11.1.1 against the cure, but daraksha will take the fix on 11.1.4 or later, or on 11.2.0. Built on 11.1.3 from daraksha's origin/master (2ae018b) with its own `check-budget.mjs` (`critic6/logs/budget/`), both pass:
+
+| set | cap | 11.1.3 | the landing form | left under the cap |
+|---|---|---|---|---|
+| Scripture (eager) | 133,120 | 131,802 | 131,823 (+21) | 1,297 |
+| Total JS | 501,760 | 498,450 | 500,201 (+1,751) | 1,559 |
+
+SITES gives 3,225 B and 4,711 B of room: 11.1.2 and 11.1.3 used about 3.3 KB of the total before this lane. Its keyframes line also says `surfacesLeft.ts` "waits on `leave-finished`" on the detented sheet; with the patch as it stands it does not wait at all (B1).
+- **Route.** Name the next patch release and 11.2.0. Give daraksha's figures on the landing base: the lane adds 21 B to the Scripture route and 1,751 B in all, and leaves 1,297 B and 1,559 B under the caps. Read the keyframes line again once B1 is cured. Read the embed's 401,779 B against the 400,000 bound on the landing base, or say it was read on 11.1.2's merged head.
+
+### Should fix
+
+- **The merged form's anchor getter.** Both heads' `PopoverContent.vue` has dock-frames' `ownTrigger`, the same reading as the leaving popper's six-line `anchor` getter. The 0f76cef5b variant already took `() => props.reference ?? ownTrigger.value`. The landing form should take it too: five lines fewer.
+- **ROOT's atlas section** reads `u/lv-atlas` (13f7c6e, glass ^10.1.0). atlas's adoption line (11.2.0-rc.1) is the one that listens for `leave-finished`: PlateDial's Select, the palette's DOM listener and the route wait. Read it there.
+
+### Notes
+
+- **The same-frame re-lay and scroll,** unread in ROOT (the guard refused it), now read on the cure (`SCROLL_N=2`): 0/32 in Chromium and 0/24 in WebKit. The plate moves 30 px in one frame, with its trigger, as v11.1.1 does for an instant re-lay. fourier's section pick awaits `router.push` before the page scrolls (read in source, not timed), so it is not this case. ROOT's note stands with the figure.
+- **atlas's cap against the drawer.** With B1 cured, the detented drawer's event comes at 363 to 409 ms at normal motion, its last painted frame at 356 to 394 ms. atlas's 400 ms cap, counted from a tick after the pick, then ends some of those waits a few ms before the event and after the last painted frame. It does no harm on these reads, and the note to atlas can say the cap may stay as a ceiling.
+- **WebKit's ContextMenu opened by a right click.** At the close, focus stays on the inert sub-menu row for one sampled frame (8 to 17 ms) before WebKit moves it to `body`, where focus was at the open. It ends where 11.1.1 ends it. Chromium hands it to the button at the close.
+- **The glide under reduced motion** is named in ROOT and in SITES, as round 5 asked. It is still travel under reduced motion, and waits on the owner's answer.
+- **A force-mounted popper's loop** is unchanged and named.
+
+### SITES.md
+
+With B1 cured, the keyframes `surfacesLeft` line holds as written. With B3, the title and daraksha's figures change. The "Every site", colour and fourier lines read true against the logs above on both bases. An atlas note belongs beside the four sites: its route wait sees the Dialog and the Sheet once B1 is cured.
+
+### Not run
+
+- **WebKit for the rest of the suites on the landing form** (`ctx`, `stale`, `tabopt`, `kbd`, `kbdpick`, `glide`, the c3 suites). Its `leaving-popper.ts`, `held-leave.ts` and `DropdownMenuSubContent.vue` are the cure's byte for byte, so the builder's WebKit reads on the cure stand for it. The same-frame relay was read on the cure only, for the same reason.
+- **No screen reader, no Safari, no device.**
+- **No site build** but daraksha's, for its bytes. atlas is read from source, and its wait through its function copied into a probe. keyframes' `surfacesLeft` selects the same way, so `wait` stands for it by reading.
+- **reka 2.11 in a browser.** colour's figures stand on round 2's build, as round 5 read.
+- **The merged form on 2ffa97b9e in a browser.** Its overlay code is 11.1.3's, as above.
+- **WebKit `lf` on 11.1.3.** Chromium's 8 red cells stand for the base.
+
+No run was refused by the guard. The owner's 18:36 pause stopped one WebKit run, as above.
+
+### Trees
+
+This seat's trees (`trees/k6-base`, `k6-cure`, `k6-r113`, `k6-r113c`, `k6-r120c` and `k6-daraksha`, and the Dec 1 start's `c6-base`, `c6-cure` and `c6-rel`; about 290 MB) are still on disk. I unlinked each glass tree's `node_modules` link and logged that in `~/.dev-logs/disk-reclaim/DELETED.tsv`, but the session's permission check refused the trees' removal, and I did not try another way. They are left for the owner to delete; every reading is in `critic6/logs`. The other trees under `trees/` (`c3-*`, `c5-*`, `r6-*`) are not this seat's.

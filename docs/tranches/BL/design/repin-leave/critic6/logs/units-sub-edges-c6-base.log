@@ -1,0 +1,65 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c6-base
+
+ ❯ tests/components/_shared/c6-sub-edges.test.ts (4 tests | 3 failed) 184ms
+     × Escape pressed in the sub-menu closes both and hands focus to the trigger 70ms
+     × a pick in a sub-menu of a sub-menu hands focus to the trigger, both plates inert 39ms
+     × a modal menu: focus from the sub-menu lands on a trigger out of reka's hide 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/c6-sub-edges.test.ts > a leaving menu's sub-menu, edges > Escape pressed in the sub-menu closes both and hands focus to the trigger
+AssertionError: expected 'sub:PNG' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:PNG"
+
+ ❯ tests/components/_shared/c6-sub-edges.test.ts:97:30
+     95|         expect(during.open).toBe(false);
+     96|         expect(during.held).toBe(true);
+     97|         expect(during.focus).toBe("trigger");
+       |                              ^
+     98|         expect(during.inert).toBe(true);
+     99|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/_shared/c6-sub-edges.test.ts > a leaving menu's sub-menu, edges > a pick in a sub-menu of a sub-menu hands focus to the trigger, both plates inert
+AssertionError: expected 'sub:TIFF' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:TIFF"
+
+ ❯ tests/components/_shared/c6-sub-edges.test.ts:123:30
+    121|         w.unmount();
+    122|         expect(during.plates).toBe(2);
+    123|         expect(during.focus).toBe("trigger");
+       |                              ^
+    124|         expect(during.inert).toEqual([true, true]);
+    125|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/_shared/c6-sub-edges.test.ts > a leaving menu's sub-menu, edges > a modal menu: focus from the sub-menu lands on a trigger out of reka's hide
+AssertionError: expected 'sub:PNG' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:PNG"
+
+ ❯ tests/components/_shared/c6-sub-edges.test.ts:144:30
+    142|         w.unmount();
+    143|         expect(during.held).toBe(true);
+    144|         expect(during.focus).toBe("trigger");
+       |                              ^
+    145|         expect(during.triggerHidden).toBe(false);
+    146|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  13:25:44
+   Duration  1.51s (transform 520ms, setup 71ms, import 906ms, tests 184ms, environment 216ms)
+

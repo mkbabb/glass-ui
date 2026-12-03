@@ -5,10 +5,10 @@ Hi,
 Here is what the next glass release does on each of your four sites, from the work on how
 lists, menus, popovers and sheets leave. I measured each case on a test page that rebuilds
 the surface the site uses: the colour-space Select's sheet at 390, the dock menu whose
-trigger moves, a menu or popover whose trigger sits in a sticky bar over a page that
-scrolls, the modal Filters popover with a Select inside it and a search field beside it, the
-report dialog and the right-side versions drawer mounted as colour mounts them, and the
-detented sheet a site fades. Each ran in Chromium and in Playwright's WebKit, light and
+trigger moves, a menu with an Export sub-menu as on the palette card, a menu or popover
+whose trigger sits in a sticky bar over a page that scrolls, the modal Filters popover with
+a Select inside it and a search field beside it, the report dialog and the right-side
+versions drawer mounted as colour mounts them, and the detented sheet a site fades. Each ran in Chromium and in Playwright's WebKit, light and
 dark, with and without reduced motion, on 11.1.1 and on the fix. I haven't built the sites
 themselves on it yet, so read these as what each site should see; I'll check the sites once
 the release is cut.
@@ -20,7 +20,11 @@ the release is cut.
   Enter picked that row. Now the close sends focus back to the trigger as soon as it has
   painted, the leaving surface is inert, and the same Enter reopens it with the highlight
   where you left it. A row picked with Enter or Space still closes the list and leaves focus
-  on the trigger, with nothing reopened by the key's release.
+  on the trigger, with nothing reopened by the key's release. A row picked in a sub-menu
+  does the same: focus goes back to the menu's trigger as the pick closes both, and the
+  sub-menu takes no key or press while it fades. On 11.1.1 focus stayed on that row until
+  both had gone, so an Enter in that time picked it again; now the same Enter reopens the
+  menu with Export highlighted.
 - A Select or a modal menu hides the rest of the page from screen readers while it is open,
   and on 11.1.1 that hide stayed until the surface had gone. Now the trigger, and the part of
   the page it sits in, come out of the hide the moment focus lands on the trigger, so a
@@ -38,13 +42,15 @@ the release is cut.
   close of the same menu by a pick sends focus back to its trigger.
 - A leaving list, menu or click popover lets every tap and click through, as a leaving sheet
   or dialog already does. It keeps its place on the page while it fades: if its trigger is
-  re-laid under it, it stays put, also when the page or another box scrolls a moment later;
-  if the page or the box the trigger sits in scrolls, it moves with its trigger; if the
-  trigger sits in a sticky bar or a fixed dock that holds still while the page scrolls under
-  it, the surface holds still with it, as on 11.1.1; and one you place against a box of your
-  own keeps to that box. If it reopens after its trigger moved, it glides back to the
-  trigger over about a dozen frames (some 200 ms on a 60 Hz screen) instead of jumping
-  there.
+  re-laid under it, it stays put, also when the page or another box scrolls in the next
+  frame or later; if the page or the box the trigger sits in scrolls, it moves with its
+  trigger; if the trigger sits in a sticky bar or a fixed dock that holds still while the
+  page scrolls under it, the surface holds still with it, as on 11.1.1; and one you place
+  against a box of your own keeps to that box. If it reopens after its trigger moved, it glides back to the
+  trigger over about a dozen frames (some 200 ms on a 60 Hz screen, half that at 120 Hz)
+  instead of jumping there. It glides with reduced motion on too, for now. Whether reduced
+  motion should fade it in at the trigger instead is still open, and I'll tell you if that
+  changes.
 - If your own `close-auto-focus` listener prevents the event to send focus somewhere
   itself, that still wins, as before.
 
@@ -52,13 +58,19 @@ the release is cut.
 
 - The Report dialog and the Version history drawer now send `leave-finished` after their
   last painted frame. On the reka-ui 2.11 that colour runs, 11.1.1 sent it 3 to 8 ms after
-  the Escape, with the plate still at full light. With the fix each event lands just after
-  the overlay's last faded frame: about 190 to 215 ms after the close for the dialog, and
-  200 to 275 ms for the drawer, in Chromium on colour's reka. I read WebKit on the release's
-  own reka (2.10.1), not colour's: there the dialog's lands 209 to 225 ms after the close and
-  the drawer's about 300 ms (242 ms with reduced motion).
+  the Escape, with the plate still at full light. With the fix each event lands one frame,
+  now and then two, after the overlay's last faded frame. On colour's reka, in Chromium,
+  that is 188 to 208 ms after the close for the dialog (up to 236 ms on a busier run) and
+  242 to 259 ms for the drawer (up to 270 ms on taps); in WebKit, 199 to 214 ms for the
+  dialog and 270 to 275 ms for the drawer (223 to 226 ms with reduced motion). I read those
+  on an earlier build of the fix whose code for this event is the same as the release's.
   When colour takes the release, those three overlays can go back from `close-auto-focus`
   to `leave-finished`.
+- The palette card's menu, at a desk, cascades Export as a sub-menu. After an export picked
+  from the keyboard, focus goes back to the card's menu button as soon as the pick paints,
+  and the format rows take no key or click while they fade; a second Enter in that time
+  reopens the menu instead of exporting again. I read that on a menu built like the card's,
+  non-modal and modal, with Enter and with the mouse, and the same on a context menu.
 - The colour-space Select's sheet at 390 no longer takes a press while it leaves. A tap
   where the trigger sits, 60, 130 or 180 ms after Escape or after a tap above the list,
   reopens the list and the value stays where it was; on 11.1.1 it chose the row under it.
@@ -106,8 +118,9 @@ the release is cut.
 - A leaving dock menu holds where it is. When a section pick re-lays the dock during the
   menu's fade, and `<main>` then scrolls to the section's place, the menu stays put through
   both: 30 px of travel with its trigger on 11.1.1, 0 px with the fix, in Chromium and
-  WebKit (the re-lay alone at 390 and 1440, the re-lay and the scroll at 1440). A tap where
-  the leaving menu stood reaches the page; on 11.1.1 it chose the item under it.
+  WebKit (the re-lay alone at 390 and 1440, the re-lay and the scroll at 1440, with the
+  scroll one or two frames after the re-lay). A tap where the leaving menu stood reaches the
+  page; on 11.1.1 it chose the item under it.
 - The paper's contents popover on the phone opens from the sticky bar, and a chosen row or
   Scroll to top scrolls the paper while the popover leaves. The leaving panel stays under
   the bar with its trigger, as on 11.1.1, at both motions. The admin audit log's filters
@@ -130,18 +143,19 @@ the release is cut.
 
 - daraksha gets the same fixes on its menus, its popover and its sheets, and the release
   fits the caps you raised: 490 KB of script in all and 130 KB for the Scripture route. I
-  built today's master on 11.1.1 and on the fix and ran your `check-budget.mjs` on each;
-  both pass.
+  built master as it stood this morning, before the burgundy palette change, on 11.1.1 and
+  on the fix and ran your `check-budget.mjs` on each; both pass. That change swaps one
+  colour, a couple of bytes of script.
 - The eager entry doesn't grow. The dock, the tooltip and motion-core pull the same 39
   modules and the same bytes as on 11.1.1, and every module in the entry chunk renders to
-  the same size. The Scripture route reads 129,905 B against 129,875 B on 11.1.1, about
-  3.2 KB under its new cap; the 30 B are the new chunk names inside its chunks, a few
-  bytes each.
-- Script in all grows by about 1.8 KB gzipped, most of it in the popover's lazy chunk:
+  the same size. The Scripture route reads 129,895 B against 129,875 B on 11.1.1, 3,225 B
+  under its new cap of 133,120 B; the 20 B are the new chunk names inside its chunks, a
+  few bytes each.
+- Script in all grows by about 1.9 KB gzipped, most of it in the popover's lazy chunk:
   the code that holds the page for a modal popover ships with every popover, though
   daraksha's isn't modal, and the popover's chunk also carries what keeps a leaving list or
-  menu in place. The total reads 496,929 B against 495,164 B on 11.1.1, about 4.7 KB under
-  the new 501,760 B cap.
+  menu in place. The total reads 497,049 B against 495,164 B on 11.1.1, 4,711 B under the
+  new 501,760 B cap.
 
 Thanks,
 Mike

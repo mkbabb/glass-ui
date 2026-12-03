@@ -1,0 +1,89 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/k6-base
+
+ ❯ tests/components/_shared/sub-edges.test.ts (4 tests | 3 failed) 245ms
+     × Escape pressed in the sub-menu closes both and hands focus to the trigger 78ms
+     × a pick in a sub-menu of a sub-menu hands focus to the trigger, both plates inert 67ms
+     × a modal menu: focus from the sub-menu lands on a trigger out of reka's hide 35ms
+ ❯ tests/components/_shared/relay-scroll.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/relay-scroll.test.ts [ tests/components/_shared/relay-scroll.test.ts ]
+Error: Failed to resolve import "@glass/components/_shared/overlay/leaving-popper" from "tests/components/_shared/relay-scroll.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/k6-base/tests/components/_shared/relay-scroll.test.ts:8:33
+  5  |  import { describe, expect, it } from "vitest";
+  6  |  import { defineComponent, h, nextTick, ref } from "vue";
+  7  |  import { useLeavingPopper } from "@glass/components/_shared/overlay/leaving-popper";
+     |                                    ^
+  8  |  describe("useLeavingPopper latch, a re-lay then a scroll", () => {
+  9  |  	it("holds the box through a re-lay that a later scroll does not carry", async () => {
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/sub-edges.test.ts > a leaving menu's sub-menu, edges > Escape pressed in the sub-menu closes both and hands focus to the trigger
+AssertionError: expected 'sub:PNG' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:PNG"
+
+ ❯ tests/components/_shared/sub-edges.test.ts:97:30
+     95|         expect(during.open).toBe(false);
+     96|         expect(during.held).toBe(true);
+     97|         expect(during.focus).toBe("trigger");
+       |                              ^
+     98|         expect(during.inert).toBe(true);
+     99|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/_shared/sub-edges.test.ts > a leaving menu's sub-menu, edges > a pick in a sub-menu of a sub-menu hands focus to the trigger, both plates inert
+AssertionError: expected 'sub:TIFF' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:TIFF"
+
+ ❯ tests/components/_shared/sub-edges.test.ts:123:30
+    121|         w.unmount();
+    122|         expect(during.plates).toBe(2);
+    123|         expect(during.focus).toBe("trigger");
+       |                              ^
+    124|         expect(during.inert).toEqual([true, true]);
+    125|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/_shared/sub-edges.test.ts > a leaving menu's sub-menu, edges > a modal menu: focus from the sub-menu lands on a trigger out of reka's hide
+AssertionError: expected 'sub:PNG' to be 'trigger' // Object.is equality
+
+Expected: "trigger"
+Received: "sub:PNG"
+
+ ❯ tests/components/_shared/sub-edges.test.ts:144:30
+    142|         w.unmount();
+    143|         expect(during.held).toBe(true);
+    144|         expect(during.focus).toBe("trigger");
+       |                              ^
+    145|         expect(during.triggerHidden).toBe(false);
+    146|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 3 passed (6)
+   Start at  18:04:48
+   Duration  2.48s (transform 1.12s, setup 218ms, import 2.05s, tests 343ms, environment 1.17s)
+

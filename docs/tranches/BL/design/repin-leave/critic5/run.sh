@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run.sh (the round-5 critic) <tree> <engine> <tag> <spec>...: serves the tree's dist-demo
 # once, runs each spec, writes critic5/logs/<tag>-<engine>-<name>.jsonl, and stops the server
-# on exit. A spec is c5:<suite> (probe5c.mjs), r5:<suite> (the builder's probe5.mjs, the
+# on exit. A spec is c5:<suite> (probe5c.mjs), s5:sub (probe5s.mjs), r5:<suite> (the builder's probe5.mjs, the
 # round-4 critic's suites and round 5's), c3:<suite> (round 4's probe-c3.mjs) or
 # r2:<suite>[:<filter>] (round 2's probe.mjs). ONLY= and SKIP= narrow the r5, c3 and c5
 # suites. Run under the guard (--exclusive webkit for webkit), through seat.sh.
@@ -23,6 +23,8 @@ for SPEC in "$@"; do
   NAME="$KIND-$SUITE"; [ -n "$FILTER" ] && NAME="$NAME-$(echo "$FILTER" | tr ',' '+')"
   OUT="logs/$TAG-$ENGINE-$NAME"
   case "$KIND" in
+    r5r) node probe5r.mjs "$ENGINE" "$PORT" "$OUT.jsonl" "$SUITE" > "$OUT.out" 2>&1 || STATUS=$? ;;
+    s5) node probe5s.mjs "$ENGINE" "$PORT" "$OUT.jsonl" "$SUITE" > "$OUT.out" 2>&1 || STATUS=$? ;;
     c5) node probe5c.mjs "$ENGINE" "$PORT" "$OUT.jsonl" "$SUITE" > "$OUT.out" 2>&1 || STATUS=$? ;;
     r5) node $H/r5/probe5.mjs "$ENGINE" "$PORT" "$OUT.jsonl" "$SUITE" > "$OUT.out" 2>&1 || STATUS=$? ;;
     c3) node $H/r4/probe-c3.mjs "$ENGINE" "$PORT" "$OUT.jsonl" "$SUITE" > "$OUT.out" 2>&1 || STATUS=$? ;;

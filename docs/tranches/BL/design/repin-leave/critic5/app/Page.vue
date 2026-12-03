@@ -3,6 +3,8 @@
 //   s=menudialog&modal=0  the menu whose item opens a Dialog, non-modal (glass's default)
 //   s=ctxdialog  a ContextMenu whose first item opens a Dialog
 //   s=seldialog  a Select whose pick opens a Dialog (its change handler)
+//   s=menusub    a DropdownMenu with an Export sub-menu (modal=1 for a modal one), as
+//                colour's palette card menu cascades its export formats
 // Round 5's page (repin-leave harness/r5): the round-4 critic's page, with
 //   s=ctx       a ContextMenu over a button, opened by a contextmenu event while the
 //               button has focus (as the ContextMenu key does)
@@ -27,11 +29,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
 import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
-import { ContextMenu, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
+import { ContextMenu, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@glass/components/menu";
 
 const params = new URLSearchParams(window.location.search);
 const s = params.get("s") ?? "select";
 const modal = params.get("modal") === "1" || ((s === "menu" || s === "menudialog") && params.get("modal") !== "0");
+const SUBS = ["PNG", "SVG", "CSS"];
 const flow = params.get("flow") === "1";
 const sticky = params.get("sticky") === "1";
 const sbox = params.get("sbox") === "1";
@@ -88,6 +91,21 @@ function openDialog() {
                             <SelectItem v-for="e in EASINGS" :key="e" :value="e">{{ e }}</SelectItem>
                         </SelectContent>
                     </Select>
+                    <DropdownMenu v-else-if="s === 'menusub'" :modal="modal">
+                        <DropdownMenuTrigger as-child>
+                            <Button data-testid="trigger" class="c2-trigger">Palette</Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuItem @select="pick('Rename')">Rename</DropdownMenuItem>
+                            <DropdownMenuSub>
+                                <DropdownMenuSubTrigger data-testid="subtrigger">Export</DropdownMenuSubTrigger>
+                                <DropdownMenuSubContent>
+                                    <DropdownMenuItem v-for="e in SUBS" :key="e" :data-testid="'sub-' + e" @select="pick(e)">{{ e }}</DropdownMenuItem>
+                                </DropdownMenuSubContent>
+                            </DropdownMenuSub>
+                            <DropdownMenuItem @select="pick('Delete')">Delete</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                     <DropdownMenu v-else-if="s === 'menu' || s === 'menudialog'" :modal="modal">
                         <DropdownMenuTrigger as-child>
                             <Button data-testid="trigger" class="c2-trigger">Sections</Button>

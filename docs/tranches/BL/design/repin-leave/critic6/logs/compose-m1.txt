@@ -1,0 +1,38 @@
+base 2ffa97b9e (2ffa97b9e), mine 28f38197
+  M-11-dialog: 310d8f8d Dec 01 12:22
+  M-12: 25866ded Dec 01 12:22
+  M-12 over ports-45: 210f3859 Dec 01 12:23
+alone
+    mine: applies
+beside M-11-dialog
+    M-11-dialog first: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+    mine first: applies
+    then M-11-dialog: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+beside M-12
+    M-12 first: applies
+    then mine: applies
+    mine first: applies
+    then M-12: applies
+beside M-12 over ports-45
+    M-12 over ports-45 first: does not apply: src/components/command/CommandInput.vue 
+    mine first: applies
+    then M-12 over ports-45: does not apply: src/components/command/CommandInput.vue 
+base 330a187a5 (330a187a5), mine 28f38197
+  M-11-dialog: 310d8f8d Dec 01 12:22
+  M-12: 25866ded Dec 01 12:22
+  M-12 over ports-45: 210f3859 Dec 01 12:23
+alone
+    mine: applies
+beside M-11-dialog
+    M-11-dialog first: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+    mine first: applies
+    then M-11-dialog: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+beside M-12
+    M-12 first: applies
+    then mine: applies
+    mine first: applies
+    then M-12: applies
+beside M-12 over ports-45
+    M-12 over ports-45 first: does not apply: src/components/command/CommandInput.vue 
+    mine first: applies
+    then M-12 over ports-45: does not apply: src/components/command/CommandInput.vue 

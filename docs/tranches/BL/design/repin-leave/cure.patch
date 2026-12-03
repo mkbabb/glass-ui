@@ -1,17 +1,16 @@
 diff --git a/src/components/_shared/overlay/held-leave.ts b/src/components/_shared/overlay/held-leave.ts
 new file mode 100644
-index 0000000..84b53b0
+index 0000000..5bd187c
 --- /dev/null
 +++ b/src/components/_shared/overlay/held-leave.ts
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,33 @@
 +import { onBeforeUnmount, watch } from "vue";
 +import type { LeaveFinishedDetail, LeaveKind } from "./leave-finished";
 +
 +/**
-+ * The end of a leave a spring carries (a Dialog, a Sheet), announced as `useLeaveFinished`
-+ * announces every other surface's. reka's `Presence` does not know when a spring's leave
-+ * ends (reka-ui 2.11 reports the close); it ends when the content stops being present, in
-+ * the frame the exit ends, or at the close with motion off. An unmount mid-exit announces.
++ * The end of a leave a spring carries (a Dialog, a Sheet), which reka's `Presence` does not
++ * know (reka-ui 2.11 reports the close): when the content stops being present, in the frame
++ * the exit ends or at the close with motion off. An unmount mid-exit announces it too.
 + */
 +export function useHeldLeaveFinished(o: {
 +    kind: LeaveKind;
@@ -40,7 +39,7 @@ index 0000000..84b53b0
 +}
 diff --git a/src/components/_shared/overlay/leaving-popper.ts b/src/components/_shared/overlay/leaving-popper.ts
 new file mode 100644
-index 0000000..6774449
+index 0000000..c21db2f
 --- /dev/null
 +++ b/src/components/_shared/overlay/leaving-popper.ts
 @@ -0,0 +1,155 @@
@@ -58,12 +57,11 @@ index 0000000..6774449
 +/**
 + * A leaving popper holds where it is and takes nothing, as a leaving Sheet and Dialog do.
 + * `reference` is the live anchor while open (set from the mount: reka hands a prop down
-+ * only if it was set then), and the held box (`latch`) from the close; a reopen glides it
-+ * back. `inert` while closed. The close hands focus in the content to the trigger (with
-+ * none, to where it was at the open) and lifts reka's hide of the page from that node's
-+ * line, so a key in the leave reopens the surface; a reopen hands both back. At the
-+ * unmount `closeAutoFocus` prevents reka's return and sends focus left in the content or
-+ * on `body` there. A press or focus outside a live page (`outside`) leaves focus be.
++ * only if it was set then), the held box (`latch`) from the close; a reopen glides it back.
++ * `inert` while closed. The close hands focus in the content (or a sub-menu it opened) to
++ * the trigger, or with none to where it was at the open, and lifts reka's hide of the page
++ * from that node's line; a reopen hands both back. At the unmount, focus left there or on
++ * `body` goes to the trigger in place of reka's return, unless a press outside moved it.
 + */
 +export function useLeavingPopper(o: {
 +    open: () => boolean;
@@ -83,13 +81,14 @@ index 0000000..6774449
 +    let lifted: Element[] = [];
 +    let kept = false;
 +    let frame = 0;
-+    const content = () => {
-+        const el = o.content();
-+        return el instanceof Element && el.isConnected ? el : null;
++    const content = (el = o.content()) => (el instanceof Element && el.isConnected ? el : null);
++    // The node in the content holding `el`: itself, or the row its sub-menu opened from.
++    const own = (el: Element | null): Element | null => {
++        const sub = el?.closest('[data-slot="menu-sub-content"]')?.getAttribute("aria-labelledby");
++        return !el || content()?.contains(el) ? el : own(sub ? document.getElementById(sub) : null);
 +    };
-+    const inside = (el: Element | null) => !!el && !!content()?.contains(el);
 +    const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
-+    const lost = (active = document.activeElement) => active === document.body || inside(active);
++    const lost = (active = document.activeElement) => active === document.body || !!own(active);
 +    // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
 +    const tick = () => {
 +        const h = held.value;
@@ -123,7 +122,7 @@ index 0000000..6774449
 +                frame = requestAnimationFrame(tick);
 +                addEventListener("scroll", follow, { capture: true, passive: true });
 +            }
-+            focused = !kept && active instanceof HTMLElement && inside(active) ? active : null;
++            focused = kept ? null : (own(active) as HTMLElement | null);
 +        },
 +        { flush: "sync" },
 +    );
@@ -166,31 +165,31 @@ index 0000000..6774449
 +
 +/**
 + * The anchor's box at the close, moved only by a scroll of a box its element sits in, by
-+ * the anchor's travel since the last read taken in. A read is taken each frame and kept a
-+ * frame later unless a scroll came between (a scroll set in a frame reports in the next),
-+ * so a re-lay moves nothing, and a sticky bar, a fixed dock or a consumer's own box holds.
++ * the anchor's travel since the last read. A read is taken each frame unless such a box has
++ * scrolled since its last event (it reports a frame later), so a re-lay moves nothing, and
++ * a sticky bar, a fixed dock or a consumer's own box holds.
 + */
 +function latch(anchor: Anchor): Latch | null {
 +    if (!anchor) return null;
 +    const el = anchor instanceof Element ? anchor : anchor.contextElement;
-+    let at = anchor.getBoundingClientRect();
-+    let next: Box | null = null;
++    const scrolled = () => {
++        let s = "";
++        for (let n = el?.parentElement; n; n = n.parentElement) s += `${n.scrollTop} ${n.scrollLeft} `;
++        return s;
++    };
++    let [at, mark] = [anchor.getBoundingClientRect(), scrolled()];
 +    const box = new DOMRect(at.x, at.y, at.width, at.height);
 +    const keys = ["x", "y", "width", "height"] as const;
 +    return {
 +        contextElement: el,
 +        getBoundingClientRect: () => box,
-+        read: () => {
-+            at = next ?? at;
-+            next = anchor.getBoundingClientRect();
-+        },
++        read: () => (at = scrolled() === mark ? anchor.getBoundingClientRect() : at),
 +        follow: (event) => {
 +            if (!el || !(event.target as Node).contains(el)) return;
 +            const now = anchor.getBoundingClientRect();
 +            box.x += now.x - at.x;
 +            box.y += now.y - at.y;
-+            at = now;
-+            next = null;
++            [at, mark] = [now, scrolled()];
 +        },
 +        glide: (to) => {
 +            const end = to?.getBoundingClientRect() ?? box;
@@ -238,7 +237,7 @@ index a432afc..e039a76 100644
              :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
              :force-mount="contentForceMount"
 diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
-index 1bdf86d..8b7d61a 100644
+index 1bdf86d..10f2ab5 100644
 --- a/src/components/menu/DropdownMenuContent.vue
 +++ b/src/components/menu/DropdownMenuContent.vue
 @@ -1,5 +1,8 @@
@@ -251,13 +250,12 @@ index 1bdf86d..8b7d61a 100644
  import type {
      FocusOutsideEvent,
      PointerDownOutsideEvent,
-@@ -97,6 +100,17 @@ const leave = useLeaveFinished({
+@@ -97,6 +100,16 @@ const leave = useLeaveFinished({
      open: () => menuRoot?.open.value ?? false,
      emit: () => emit("leaveFinished"),
  });
-+/* A leaving menu holds where it is and takes no press or key, and glass returns its
-+   focus (`_shared/overlay/leaving-popper.ts`). It places against the consumer's
-+   `reference` or its trigger; a context menu stands at a point already. */
++/* A leaving menu holds where it is, takes nothing and returns focus itself
++   (`_shared/overlay/leaving-popper.ts`); a context menu stands at a point already. */
 +const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRootContext(null);
 +const contentRef = ref();
 +const leaving = useLeavingPopper({
@@ -269,7 +267,7 @@ index 1bdf86d..8b7d61a 100644
  const contentAttrs = computed(() =>
      overlayContentAttrs({
          role: "menu",
-@@ -114,15 +128,20 @@ const contentAttrs = computed(() =>
+@@ -114,15 +127,20 @@ const contentAttrs = computed(() =>
              v-bind="{
                  ...placementProps,
                  ...forwardedAttrs,
@@ -292,6 +290,36 @@ index 1bdf86d..8b7d61a 100644
          >
              <slot />
          </component>
+diff --git a/src/components/menu/DropdownMenuSubContent.vue b/src/components/menu/DropdownMenuSubContent.vue
+index e81aae5..fae4d93 100644
+--- a/src/components/menu/DropdownMenuSubContent.vue
++++ b/src/components/menu/DropdownMenuSubContent.vue
+@@ -2,7 +2,7 @@
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ import { overlayContentAttrs, useDockParticipation } from "../_shared/overlay";
+-import { useMenuPart } from "./context";
++import { useMenuFamily, useMenuPart } from "./context";
+ 
+ export interface DropdownMenuSubContentProps {
+     sideOffset?: number;
+@@ -35,6 +35,8 @@ const forwardedAttrs = computed(() => {
+ });
+ const SubContentComp = useMenuPart("SubContent");
+ const PortalComp = useMenuPart("Portal");
++// It leaves with its menu and takes nothing then (`_shared/overlay/leaving-popper.ts`).
++const menuRoot = useMenuFamily().injectRoot();
+ 
+ /* A SUBMENU IS A PORTALLED ROOT TOO, and it emitted no dock stamp at all — so
+    opening a submenu inside a dock-owned menu read as "the pointer left the
+@@ -59,6 +61,7 @@ const contentAttrs = computed(() =>
+             :side-offset="sideOffset"
+             :align-offset="alignOffset"
+             :avoid-collisions="true"
++            :inert="menuRoot?.open.value ? undefined : ''"
+             @escape-key-down="emit('escapeKeyDown', $event)"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+             @focus-outside="emit('focusOutside', $event)"
 diff --git a/src/components/popover/Popover.vue b/src/components/popover/Popover.vue
 index 7a0e60e..143576b 100644
 --- a/src/components/popover/Popover.vue
@@ -1025,16 +1053,24 @@ index 0000000..684d8bb
 +});
 diff --git a/tests/components/_shared/leaving-popper.test.ts b/tests/components/_shared/leaving-popper.test.ts
 new file mode 100644
-index 0000000..939721e
+index 0000000..e3adbf6
 --- /dev/null
 +++ b/tests/components/_shared/leaving-popper.test.ts
-@@ -0,0 +1,219 @@
+@@ -0,0 +1,312 @@
 +import { mount } from "@vue/test-utils";
-+import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
 +import { defineComponent, h, nextTick, ref } from "vue";
 +
 +import { useLeavingPopper } from "@glass/components/_shared/overlay/leaving-popper";
-+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
++import {
++    DropdownMenu,
++    DropdownMenuContent,
++    DropdownMenuItem,
++    DropdownMenuSub,
++    DropdownMenuSubContent,
++    DropdownMenuSubTrigger,
++    DropdownMenuTrigger,
++} from "@glass/components/menu";
 +import { Select, SelectContent, SelectItem, SelectTrigger } from "@glass/components/select";
 +
 +// A leaving popper holds the anchor's box from the close, moved only by what a scroll
@@ -1101,9 +1137,8 @@ index 0000000..939721e
 +        p.place(16, 580);
 +        p.scroll();
 +        expect(p.held()).toMatchObject({ x: 16, y: 580 });
-+        // A re-lay, taken in a frame after it is read; a later scroll carries only itself.
++        // A re-lay, taken in at the next frame; a later scroll carries only itself.
 +        p.place(46, 580);
-+        await frame();
 +        await frame();
 +        p.place(46, 460);
 +        p.scroll();
@@ -1116,6 +1151,27 @@ index 0000000..939721e
 +        p.content.remove();
 +        await frame();
 +        expect(p.leaving.reference.value).toBe(p.trigger);
++        p.done();
++    });
++
++    it("takes no re-lay in while a box holding the trigger has scrolled unreported", async () => {
++        const p = mountPopper();
++        p.open.value = false;
++        await nextTick();
++        // A re-lay, then a scroll in the next frame, either side of that frame's read.
++        p.place(46, 700);
++        await frame();
++        p.place(46, 580);
++        p.scroller.scrollTop = 120;
++        await frame();
++        p.scroll();
++        expect(p.held()).toMatchObject({ x: 16, y: 580 });
++        p.place(76, 580);
++        await frame();
++        p.place(76, 460);
++        p.scroller.scrollTop = 240;
++        p.scroll();
++        expect(p.held()).toMatchObject({ x: 16, y: 460 });
 +        p.done();
 +    });
 +
@@ -1149,6 +1205,31 @@ index 0000000..939721e
 +        p.open.value = true;
 +        await nextTick();
 +        expect(document.activeElement).toBe(p.row);
++        p.done();
++    });
++
++    it("counts focus in a sub-menu's plate opened from the content as in it", async () => {
++        const p = mountPopper();
++        const [plate, row] = [document.createElement("div"), document.createElement("button")];
++        plate.dataset.slot = "menu-sub-content";
++        plate.setAttribute("aria-labelledby", (p.row.id = "lp-export"));
++        plate.append(row);
++        document.body.append(plate);
++        row.focus();
++        p.open.value = false;
++        await nextTick();
++        expect(document.activeElement).toBe(p.trigger);
++        // A reopen puts focus on the row the sub-menu opened from.
++        p.open.value = true;
++        await nextTick();
++        expect(document.activeElement).toBe(p.row);
++        // At the unmount, focus left in the sub-menu goes to the trigger.
++        p.open.value = false;
++        await nextTick();
++        row.focus();
++        expect(p.unmount().defaultPrevented).toBe(true);
++        expect(document.activeElement).toBe(p.trigger);
++        plate.remove();
 +        p.done();
 +    });
 +
@@ -1246,6 +1327,46 @@ index 0000000..939721e
 +        const placed = wrapper.findAllComponents({ name: "PopperContent" });
 +        expect(placed.map((popper) => popper.props("reference") === reference)).toEqual([true, true]);
 +        wrapper.unmount();
++    });
++
++    it("hands focus from a sub-menu's row to the trigger as both leave, the sub-menu inert", async () => {
++        // reka's Presence holds a leave while the plate's animation changes at the close.
++        const real = window.getComputedStyle.bind(window);
++        vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
++            const style = real(el, pseudo);
++            const plate = /^menu-(sub-)?content$/.test(el.getAttribute("data-slot") ?? "");
++            const name = plate && el.getAttribute("data-state") === "closed" ? "lp-leave" : "none";
++            return new Proxy(style, {
++                get: (t, k) => (k === "animationName" ? name : Reflect.get(t, k)),
++            });
++        });
++        const open = ref(true);
++        const wrapper = mount(
++            defineComponent(() => () =>
++                h(DropdownMenu, { open: open.value }, () => [
++                    h(DropdownMenuTrigger, { "data-testid": "t" }, () => "Palette"),
++                    h(DropdownMenuContent, null, () =>
++                        h(DropdownMenuSub, { defaultOpen: true }, () => [
++                            h(DropdownMenuSubTrigger, null, () => "Export"),
++                            h(DropdownMenuSubContent, null, () =>
++                                h(DropdownMenuItem, null, () => "PNG"),
++                            ),
++                        ]),
++                    ),
++                ]),
++            ),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        for (let i = 0; i < 6; i++) await nextTick();
++        const plate = document.querySelector('[data-slot="menu-sub-content"]')!;
++        (plate.querySelector('[role="menuitem"]') as HTMLElement).focus();
++        open.value = false;
++        for (let i = 0; i < 6; i++) await nextTick();
++        expect(plate.isConnected).toBe(true);
++        expect(plate.hasAttribute("inert")).toBe(true);
++        expect(document.activeElement).toBe(document.querySelector('[data-testid="t"]'));
++        wrapper.unmount();
++        vi.restoreAllMocks();
 +    });
 +});
 diff --git a/tests/components/popover.contract.test.ts b/tests/components/popover.contract.test.ts
