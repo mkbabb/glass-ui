@@ -100,6 +100,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
   dock's own border, at the plate's border width and corner.
 - A press on a persistent seat is the seat's own act: it never expands the dock, by any
   pointer. A hover-opened dock the pointer leaves after a seat press collapses at once.
+  A pointer resting on a folded dock's persistent seats, or the plate around them,
+  leaves it folded, so the first click acts on the seat; a hover on the folded face or
+  the plate around it opens it after the usual wait. A dock whose folded face is its
+  persistent seats (no `collapsed` slot) opens on a hover anywhere on it.
   On a coarse pointer a long press (500 ms, held still) on a
   collapsed seat pins the dock open, and its release presses nothing; Tab onto a seat
   expands it from the keyboard.
