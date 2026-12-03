@@ -1,0 +1,165 @@
+# 2026-12-02 21:08:43
+## the patches read
+4e1fb13f Dec 02 21:05 design/repin-leave/landing.patch
+cb71ba28 Dec 02 21:08 design/repin-leave/cure.patch
+5545b990 Dec 02 09:51 design/dock-hover/cure.patch
+5d5173cf Dec 02 17:52 design/dock-hover/press-idle.patch
+f8a045aa Dec 02 20:39 design/m1-ports/M-8.patch
+306cee2f Dec 01 12:22 design/m1-ports/M-9.over-dock-frames.patch
+3c4c7bb1 Nov 29 21:46 design/m1-ports/M-10.over-dock-frames.patch
+0d7f6460 Dec 01 13:07 design/m1-ports/M-11.patch
+8e11a13e Dec 02 20:39 design/m1-ports/M-12.patch
+55ec73ce Dec 02 20:39 design/m1-ports/M-25.patch
+3252ce2a Dec 02 18:16 design/slider-tint/G-RC1-7.patch
+3b500563 Dec 01 12:09 design/m1-asks/M-13.over-M-10.patch
+3b751210 Nov 29 19:46 design/atlas-minor/rows/5-M-4.over-phone.patch
+## the landing form alone
+330a187a5: landing.patch ok,
+2ffa97b9e: landing.patch ok,
+## release/11.1.2 at 330a187a5: 11.1.4's dock rows, then the landing form; and the landing form first
+330a187a5: cure.patch ok, press-idle.patch ok, landing.patch ok,
+330a187a5: landing.patch ok, cure.patch ok, press-idle.patch ok,
+## release/11.2.0 at 2ffa97b9e: rc.3's rows in their landing order, then the landing form; and the landing form first
+2ffa97b9e: M-8.patch ok, M-9.over-dock-frames.patch ok, M-10.over-dock-frames.patch ok, M-11.patch ok, M-12.patch ok, M-25.patch ok, G-RC1-7.patch ok, M-13.over-M-10.patch ok, landing.patch ok,
+2ffa97b9e: landing.patch ok, M-8.patch ok, M-9.over-dock-frames.patch ok, M-10.over-dock-frames.patch ok, M-11.patch ok, M-12.patch ok, M-25.patch ok, G-RC1-7.patch ok, M-13.over-M-10.patch ok,
+## each of those beside the landing form, both orders, on its head
+base 330a187a5 (330a187a5), mine 4e1fb13f
+  dock-hover cure: 5545b990 Dec 02 09:51
+  dock-hover press-idle: 5d5173cf Dec 02 17:52
+alone
+    mine: applies
+beside dock-hover cure
+    dock-hover cure first: applies
+    then mine: applies
+    mine first: applies
+    then dock-hover cure: applies
+beside dock-hover press-idle
+    dock-hover press-idle first: applies
+    then mine: applies
+    mine first: applies
+    then dock-hover press-idle: applies
+base 2ffa97b9e (2ffa97b9e), mine 4e1fb13f
+  M-8: f8a045aa Dec 02 20:39
+  M-9.over-dock-frames: 306cee2f Dec 01 12:22
+  M-10.over-dock-frames: 3c4c7bb1 Nov 29 21:46
+  M-11: 0d7f6460 Dec 01 13:07
+  M-12: 8e11a13e Dec 02 20:39
+  M-25: 55ec73ce Dec 02 20:39
+  G-RC1-7: 3252ce2a Dec 02 18:16
+alone
+    mine: applies
+beside M-8
+    M-8 first: applies
+    then mine: applies
+    mine first: applies
+    then M-8: applies
+beside M-9.over-dock-frames
+    M-9.over-dock-frames first: applies
+    then mine: applies
+    mine first: applies
+    then M-9.over-dock-frames: applies
+beside M-10.over-dock-frames
+    M-10.over-dock-frames first: applies
+    then mine: applies
+    mine first: applies
+    then M-10.over-dock-frames: applies
+beside M-11
+    M-11 first: applies
+    then mine: applies
+    mine first: applies
+    then M-11: applies
+beside M-12
+    M-12 first: applies
+    then mine: applies
+    mine first: applies
+    then M-12: applies
+beside M-25
+    M-25 first: applies
+    then mine: applies
+    mine first: applies
+    then M-25: applies
+beside G-RC1-7
+    G-RC1-7 first: applies
+    then mine: applies
+    mine first: applies
+    then G-RC1-7: applies
+## the files the landing form shares with each
+cure.patch: 
+press-idle.patch: 
+M-8.patch: 
+M-9.over-dock-frames.patch: 
+M-10.over-dock-frames.patch: 
+M-11.patch: 
+M-12.patch: src/components/dialog/DialogContent.vue 
+M-25.patch: 
+G-RC1-7.patch: 
+M-13.over-M-10.patch: 
+5-M-4.over-phone.patch: src/components/dialog/DialogContent.vue 
+## atlas-minor's M-4 over the phone, on each head, alone and beside the landing form
+330a187a5: 5-M-4.over-phone.patch FAILS (patch failed: src/composables/motion/spring/useSpringMount.ts patch failed: tests/composables/useSpringMount.test.ts )
+2ffa97b9e: 5-M-4.over-phone.patch FAILS (patch failed: src/composables/motion/spring/useSpringMount.ts patch failed: tests/composables/useSpringMount.test.ts )
+2ffa97b9e: landing.patch ok, 5-M-4.over-phone.patch FAILS (patch failed: src/composables/motion/spring/useSpringMount.ts patch failed: tests/composables/useSpringMount.test.ts )
+## the cure on v11.1.1, alone and beside each lane's patch (critic6's list)
+base v11.1.1 (34909aa24), mine cb71ba28
+  colour-mix: bbcb2460 Nov 24 22:18
+  phone-scroll cure r7: 7a11849e Nov 29 16:09
+  phone-scroll cure now: 6bc97806 Nov 29 20:18
+  phone-scroll scrim: 839e802e Nov 23 22:37
+  overflow v12: 32e67d9e Nov 28 18:29
+  dock-frames: 89d20ea8 Dec 01 11:33
+  carousel: 4bd87d2f Nov 29 16:03
+  atlas-rows: b66d6735 Nov 28 16:32
+  repin-ink: 80f404b2 Nov 29 03:51
+  dock-hover: 5545b990 Dec 02 09:51
+alone
+    mine: applies
+beside colour-mix
+    colour-mix first: applies
+    then mine: applies
+    mine first: applies
+    then colour-mix: applies
+beside phone-scroll cure r7
+    phone-scroll cure r7 first: applies
+    then mine: does not apply: src/components/dialog/DialogContent.vue src/components/popover/Popover.vue src/components/popover/PopoverContent.vue src/components/sheet/SheetContent.vue 
+    mine first: applies
+    then phone-scroll cure r7: does not apply: src/components/dialog/DialogContent.vue src/components/popover/Popover.vue src/components/popover/PopoverContent.vue src/components/sheet/SheetContent.vue 
+beside phone-scroll cure now
+    phone-scroll cure now first: applies
+    then mine: does not apply: src/components/dialog/DialogContent.vue src/components/popover/Popover.vue src/components/popover/PopoverContent.vue src/components/sheet/SheetContent.vue 
+    mine first: applies
+    then phone-scroll cure now: does not apply: src/components/dialog/DialogContent.vue src/components/popover/Popover.vue src/components/popover/PopoverContent.vue src/components/sheet/SheetContent.vue 
+beside phone-scroll scrim
+    phone-scroll scrim first: applies
+    then mine: applies
+    mine first: applies
+    then phone-scroll scrim: applies
+beside overflow v12
+    overflow v12 first: applies
+    then mine: applies
+    mine first: applies
+    then overflow v12: applies
+beside dock-frames
+    dock-frames first: applies
+    then mine: applies
+    mine first: applies
+    then dock-frames: applies
+beside carousel
+    carousel first: applies
+    then mine: applies
+    mine first: applies
+    then carousel: applies
+beside atlas-rows
+    atlas-rows first: applies
+    then mine: does not apply: src/components/sheet/SheetContent.vue 
+    mine first: applies
+    then atlas-rows: does not apply: src/components/sheet/SheetContent.vue 
+beside repin-ink
+    repin-ink first: applies
+    then mine: applies
+    mine first: applies
+    then repin-ink: applies
+beside dock-hover
+    dock-hover first: applies
+    then mine: applies
+    mine first: applies
+    then dock-hover: applies

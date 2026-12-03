@@ -1,0 +1,119 @@
+diff --git a/src/components/_shared/overlay/held-leave.ts b/src/components/_shared/overlay/held-leave.ts
+index 5bd187c..c05e980 100644
+--- a/src/components/_shared/overlay/held-leave.ts
++++ b/src/components/_shared/overlay/held-leave.ts
+@@ -1,4 +1,4 @@
+-import { onBeforeUnmount, watch } from "vue";
++import { onBeforeUnmount, useId, watch } from "vue";
+ import type { LeaveFinishedDetail, LeaveKind } from "./leave-finished";
+ 
+ /**
+@@ -13,7 +13,7 @@ export function useHeldLeaveFinished(o: {
+     present: () => boolean;
+     element: () => Element | null;
+     emit: () => void;
+-}): void {
++}): { attrs: { "data-leave-key": string } } {
+     const finish = () => {
+         const el = o.element();
+         if (!el) return;
+@@ -27,7 +27,6 @@ export function useHeldLeaveFinished(o: {
+         );
+     };
+     watch(o.present, (present) => present || finish(), { flush: "sync" });
+-    onBeforeUnmount(() => {
+-        if (!o.open() && o.present()) finish();
+-    });
++    onBeforeUnmount(() => !o.open() && o.present() && finish());
++    return { attrs: { "data-leave-key": useId() } };
+ }
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e039a76..ad9b00c 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -171,7 +171,7 @@ function refuse(event: Event) {
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ 
+ // Once the exit has finished, the plate says so (`_shared/overlay/held-leave.ts`).
+-useHeldLeaveFinished({
++const leave = useHeldLeaveFinished({
+     kind: "dialog",
+     open: () => dialogRoot.open.value,
+     present: () => contentForceMount.value || dialogRoot.open.value,
+@@ -235,6 +235,7 @@ const contentClass = computed(() =>
+                 ...$attrs,
+                 inert: closingInert,
+                 disableOutsidePointerEvents: exitPress.blockOutside.value,
++                ...leave.attrs,
+             }"
+             :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
+             :force-mount="contentForceMount"
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index bfd1419..037fd6c 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -311,7 +311,7 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ 
+ // Once the exit has finished, the sheet says so (`_shared/overlay/held-leave.ts`).
+-useHeldLeaveFinished({
++const leave = useHeldLeaveFinished({
+     kind: "sheet",
+     open: () => dialogRoot.open.value,
+     present: () => present.value,
+@@ -373,6 +373,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                     ...$attrs,
+                     inert: closingInert,
+                     disableOutsidePointerEvents: exitPress.blockOutside.value,
++                    ...leave.attrs,
+                 }"
+                 :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
+                 :force-mount="contentForceMount"
+diff --git a/tests/components/_shared/held-leave.test.ts b/tests/components/_shared/held-leave.test.ts
+index 684d8bb..19d7c6c 100644
+--- a/tests/components/_shared/held-leave.test.ts
++++ b/tests/components/_shared/held-leave.test.ts
+@@ -3,6 +3,13 @@ import { describe, expect, it } from "vitest";
+ import { defineComponent, h, nextTick, ref, type Ref } from "vue";
+ 
+ import { useHeldLeaveFinished } from "@glass/components/_shared/overlay/held-leave";
++import {
++    Dialog,
++    DialogContent,
++    DialogDescription,
++    DialogTitle,
++} from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
+ 
+ // A surface whose leave a spring carries announces the end of its leave when the content
+ // stops being present, not when reka's Presence reports one: from reka-ui 2.11 Presence
+@@ -79,4 +86,29 @@ describe("useHeldLeaveFinished", () => {
+         expect(heard).toEqual(["emit", "event:sheet"]);
+         wrapper.unmount();
+     });
++
++    // A site finds a leaving surface by its key and its closed state, as atlas's route wait
++    // and keyframes' scene swap do, then waits for its `leave-finished`.
++    it.each(["dialog", "sheet"])("keys the %s's content through its leave", async (slot) => {
++        const open = ref(true);
++        const Content = slot === "dialog" ? DialogContent : SheetContent;
++        const Page = defineComponent({
++            setup: () => () =>
++                h(Dialog, { open: open.value }, () =>
++                    h(Content, () => [h(DialogTitle, () => "T"), h(DialogDescription, () => "D")]),
++                ),
++        });
++        const wrapper = mount(Page, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        // The entrance settles, so the spring holds the exit.
++        await new Promise((settled) => setTimeout(settled, 600));
++        open.value = false;
++        await nextTick();
++        const leaving = document.querySelector('[data-leave-key][data-state="closed"]');
++        expect(leaving?.getAttribute("data-slot")).toBe(`${slot}-content`);
++        await new Promise((left) => leaving!.addEventListener("leave-finished", left));
++        wrapper.unmount();
++    });
+ });

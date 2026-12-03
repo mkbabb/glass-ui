@@ -1,0 +1,24 @@
+start 00:12:53
+== 00:12:53 land chromium-desktop part 3: standing · 
+00:16:38 land chromium-desktop part 3:  1 failed; 43 passed (3.6m);
+== 00:16:38 land chromium-desktop part 4: (site|fade|fold|mark|press|still) · 
+00:18:02 land chromium-desktop part 4:  18 passed (1.2m);
+gate desktop exit 1 00:18:02
+== 00:18:02 land chromium-desktop x5: reverse · a Select closed while it opens
+00:20:39 land chromium-desktop:  1 failed; 4 passed (28.7s);
+== 00:20:40 base chromium-desktop x5: reverse · a Select closed while it opens
+00:21:38 base chromium-desktop:  4 failed; 1 passed (48.3s);
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+00:25:54 rc3b chromium r2-tap:       96 cells
+00:31:16 rc3b chromium r2-lf:      100 cells
+base probes exit 0 00:31:22
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for headroom (load 58 > 36)
+c8-r113 cells:  Tests 15 passed (15) suites:  Test Files 56 passed (56)  Tests 365 passed (365) 
+c8-r120 cells:  Tests 15 passed (15) suites:  Test Files 56 passed (56)  Tests 365 passed (365) 
+units exit 0 00:37:28
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for headroom (load 50 > 36)
+c8-rc3b full: ⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯  Test Files 12 failed | 282 passed | 4 skipped (298)  Tests 39 failed | 2607 passed | 5 expected fail | 14 skipped (2665) 
+c8-rc3 full: ⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯  Test Files 12 failed | 285 passed | 4 skipped (301)  Tests 38 failed | 2629 passed | 5 expected fail | 14 skipped (2686) 
+full exit 1 00:49:41

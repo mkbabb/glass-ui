@@ -1,4 +1,601 @@
-# Repin-leave, round 6: the build
+# Repin-leave, round 8: the build
+
+Model: claude-opus-5-5 (Opus). This round moves the record onto the release heads cut since
+round 7 was written, and changes no code. `landing.patch` (sha256 `4e1fb13f…`) and
+`cure.patch` (`cb71ba28…`) are round 7's byte for byte: `cure.patch`'s source is 506 lines in
+and 143 out, as in round 7 (round 6: 506 and 144), and the landing form's 522 and 188.
+
+The landing form lands on these two heads, read at 23:10 today:
+- **`release/11.1.2` at dc0b47007, 11.1.4.** dock-hover's `cure.patch` as da59e2d5d, the
+  version at f47c6a164 (21:21), then the bundle-ratchet rebind (21:30). In `src` it changes only
+  `dock/composables/useDockState.ts` and the dock's README over 330a187a5 (11.1.3).
+- **`release/11.2.0` at d515ec44b, 11.2.0-rc.3.** rc.3's rows, the version at e595e20db
+  (21:19), then the rebind (21:24). In the folders this lane touches it changes, over 2ffa97b9e
+  (rc.2), one line of `DialogContent.vue`'s class string with the dialog's stylesheet (the
+  plate's centring moves there) and `TooltipContent.vue` (its collision padding), and it adds
+  `_shared/overlay/origin.ts`, which only `ExpandableContainer` reads.
+
+Neither head is tagged in this checkout yet, and npm's `latest` and `next` are still 11.1.3
+and 11.2.0-rc.2. The landing form goes into the next 11.1 patch after 11.1.4 and into 11.2.0.
+
+## What round 8 changes
+
+### B1. The record on 11.1.4 and rc.3
+
+**Where it stood.** Round 7 was written at 22:03 on the heads as they stood before 21:18. Its
+landing section and apply table named 330a187a5 and 2ffa97b9e as the heads and listed
+11.1.4's two dock rows, `cure.patch` and `press-idle.patch`, as rows still to land. SITES said
+the fix goes into the next 11.1 patch after 11.1.3, and gave daraksha's room as measured on
+11.1.3: 1,307 B under the Scripture route's cap and 1,619 B under the total.
+
+**The fix,** in the record only:
+- this section and the apply table below name dc0b47007 and d515ec44b, with the readings on
+  them: the round-7 critic's browser, unit and typecheck reads, and this round's units and
+  typecheck on 11.1.4 with the landing form;
+- the apply table drops 11.1.4's rows. dock-hover's `cure.patch` is in 11.1.4 (da59e2d5d), and
+  `press-idle.patch` is retired (21:24, 210e6741f: the invitation keeps the idle fold, and the
+  dock README's press line is corrected in 11.2.0's merge instead). rc.3's rows are in rc.3.
+  The table lists the rows still named for 11.2.0 in their place;
+- SITES says "after 11.1.4". It gives daraksha's figures on 11.1.4 and on rc.3, each with and
+  without the landing form, from daraksha's own `check-budget.mjs`, the Portraits route's
+  among them, and keyframes' embed on both (Bytes).
+
+### The should-fix items and the note
+
+- **atlas's cap.** For a detented drawer closed while it is still opening, the 400 ms cap
+  can end atlas's wait about one frame before the drawer's last painted frame. The atlas
+  section below and SITES say so, with the ceiling the reads support.
+- **atlas's data dialog** is a `SheetContent` at every width (below).
+- **The B1 cell's 600 ms wait.** Round 7 gave its reason as "in the unit page the spring holds
+  the exit only once its entrance has settled". That is wider than what happens: the round-7
+  critic's `settle-wait.test.ts` shows the unit page holds a close 30 ms after the open too.
+  The wait lets the close start from a settled plate, so the leave runs well past the cell's
+  lookup. The cell is unchanged.
+
+## The landing form on the heads
+
+`harness/r8/apply8.sh`: a scratch git index, `git apply --cached`, no fuzz, no tree touched
+(`harness/r8/logs/apply8.txt`). Round 7's rows are read in the heads by a reverse check.
+
+| head | the landing form | rows |
+|---|---|---|
+| `release/11.1.2`, dc0b47007 (11.1.4) | applies | dock-hover's `cure.patch` (`5545b990…`) is in the head (it reverses clean); `press-idle.patch` is retired |
+| `release/11.2.0`, d515ec44b (rc.3) | applies | rc.3's rows are in the head: M-8, M-9 over dock-frames, M-11, M-12, M-25, G-RC1-7 and M-13 over M-10 each reverse clean; M-10 over dock-frames (c8740ebb0) does not, since M-13 rewrites its lines. The rows still named for 11.2.0 follow |
+
+The rows still named for 11.2.0, beside the landing form on d515ec44b, in both orders:
+
+| row | with the landing form | shared file |
+|---|---|---|
+| 11.1.4's merge into 11.2.0 (dock-hover's `merge/MERGE.md`, read, not applied) | | none: the merge resolves `useDockState.ts`, the dock's README and a dock test, and the version files |
+| atlas-minor's M-4, `5-M-4.over-phone.patch` (`3b751210…`) | fails on the head alone, before and after the landing form, in `useSpringMount.ts` and its test, as round 7 read on both heads | `dialog/DialogContent.vue` |
+| m1-ports' M-11-dialog (`310d8f8d…`) | waits for M-4: it patches M-4's `dialog-attrs.test.ts` | `dialog/DialogContent.vue` |
+| atlas-minor's M-5, `4-M-5.patch` (`569916d4…`) | applies alone; the landing form does not apply after it, nor it after the landing form | `sheet/detents/use.ts` |
+| M-5's cut over this lane, `4-M-5.over-repin.patch` (`c20f845d…`) | applies after the landing form; not on the head alone | `sheet/detents/use.ts` |
+
+On 11.2.0, then: the landing form, and M-5 after it as its over-repin cut, whose `+` and `-`
+lines are `4-M-5.patch`'s (atlas-minor's ROOT). M-4 needs a re-cut on rc.3 whatever the order.
+Whichever of M-4 and this lane lands second is re-cut on the other, and the Dialog's `lf` and
+`wait` cells are read again on that tree: M-4 rewires the Dialog's mount spring, which the
+hold's `present` reads (`contentForceMount`). M-11-dialog lands after M-4. The retired
+`press-idle.patch` (`5d5173cf…`) still applies beside the landing form in both orders, with no
+shared file (`apply8.txt`).
+
+## Readings on the heads
+
+The round-7 critic read the landing form on both heads (`critic7/logs`, `critique.md` round
+7); those figures are the record's for them. Light and dark, normal and reduced motion:
+
+| witness | engine | 11.1.4 with the landing form | rc.3 with the landing form |
+|---|---|---|---|
+| `wait`, atlas's route wait: Dialog, Sheet, detented Sheet, right-side lazy Sheet at 390; Select, menu, Popover at 1440 | Chromium | 28/28 by the event; 705/705 frames keyed | 28/28; 649/649 |
+| | WebKit | | 28/28; 417/417 |
+| `kwait`, keyframes' `surfacesLeft` | Chromium | 28/28; 718/718 | 28/28; 656/656 |
+| | WebKit | | 28/28; 410/410 |
+| `reopen`, `early`, `cut` (`critic7/probe7x.mjs`: a reopen in the leave, a close during the entrance, an unmount in the leave) | Chromium | 12/12; 10/12 (atlas's cap, under The sites); 12/12 | 12/12 each |
+| | WebKit | | 12/12 each |
+| `lf`, every surface | Chromium | | 100/100 |
+| | WebKit | | 100/100 |
+| `tap` at 390; `sub` and `ctxsub`; `relay` (`SCROLL_N=3`); `ariahid` | Chromium | | 96/96; 48/48; 32/32; 24/24 |
+
+On 11.1.4 without the landing form, the detented Sheet's second close in `reopen` sends its
+event at 742 to 772 ms, the plate painting until 381 to 408 ms.
+
+This round's units on 11.1.4 with the landing form (`harness/r8/bytes8.sh`, two workers;
+`harness/r8/logs/units-r8-r114*.log`, `tsc-r8-r114.log`), beside the critic's on rc.3:
+
+| tree | suites | the critics' cells | typecheck |
+|---|---|---|---|
+| `r8-r114`, 11.1.4 with the landing form (this round) | 56 files, 365 tests, pass | 7/7 | pass |
+| `c7-rc3`, rc.3 with the landing form (the round-7 critic) | 61 files, 381 tests, pass, with the command suite rc.3 changed | 7/7 | pass |
+
+The B1 cell is in `held-leave.test.ts`, which the suites run. It fails on 11.1.4 with round
+6's form (the critic's `cell-r114-r6.log`) and passes on both heads with the landing form.
+
+## Bytes
+
+`harness/r8/bytes8.sh` (one guarded run): each head archived into `trees/r8-r114` and
+`trees/r8-rc3`, its library built (`vite build`) before and after the landing form, the base
+build kept as a package in `trees/r8-*-pkg`. Logs in `harness/r8/logs/budget`.
+
+**The library** (each built file gzip -9, `tools/bytes.py`): the landing form adds the same
+on both heads as on 11.1.3. On 11.1.4, JS 350,844 to 353,293 (+2,449) and CSS +91; on rc.3,
+JS 357,000 to 359,457 (+2,457) and CSS +91. The eager closure of `dock`, `tooltip` and
+`motion-core` is 39 modules and the same bytes with and without the landing form: 54,938 B
+on 11.1.4 and 55,314 B on rc.3, against 54,667 on 11.1.3. That growth is the heads' own dock
+rows; the lane touches no module in it.
+
+**daraksha** (origin/master 2ae018b, `trees/r7-daraksha`, glass seated as a copy), built with
+`vite-ssg build` on each and read by its own `scripts/check-budget.mjs`; all four pass. Its caps
+are 130 KB (133,120 B) for the Scripture route, 125 KB (128,000 B) for every other route, and
+490 KB (501,760 B) in all. Portraits is the route nearest its cap.
+
+| set | cap | 11.1.4 | with the landing form | under the cap | rc.3 | with the landing form | under the cap |
+|---|---|---|---|---|---|---|---|
+| Scripture (eager) | 133,120 | 132,105 | 132,104 (−1) | 1,016 | 132,368 | 132,378 (+10) | 742 |
+| Portraits (eager) | 128,000 | 127,144 | 127,132 (−12) | 868 | 127,406 | 127,402 (−4) | 598 |
+| Total JS | 501,760 | 498,819 | 500,418 (+1,599) | 1,342 | 499,639 | 501,311 (+1,672) | 449 |
+| `check-budget.mjs` | | pass | pass | | pass | pass | |
+
+Against 11.1.3 (round 7's build: Scripture 131,817, Portraits 126,851, total 498,500), the
+heads' own rows add 288 and 551 B to Scripture, 293 and 555 to Portraits, and 319 and 1,139 to
+the total. The landing form's share is the same on each base: nothing eager, and 1.6 to 1.7 KB
+in all, most of it the popover's lazy chunk.
+
+The round-7 critic's builds of the same commits with the landing form read 132,117 and
+500,415 B on 11.1.4, and 132,367 and 501,253 B on rc.3 (Portraits 127,147 and 127,401); the
+few bytes between builds are chunk names.
+
+**keyframes' embed** (`kf62g`, 4519dce8, `trees/r7-kf`), built with `vite build --mode
+gh-pages-embed` and read as its `embed-weight.spec.mjs` reads it (`harness/r7/probe-embed.mjs`,
+one headless Chromium per read):
+
+| glass | the embed's stylesheet | under the 400,000 bound |
+|---|---|---|
+| 11.1.4 | 386,204 | 13,796 |
+| 11.1.4 with the landing form | 386,583 (+379) | 13,417 |
+| rc.3 | 386,747 | 13,253 |
+| rc.3 with the landing form | 387,126 (+379) | 12,874 |
+
+No font face is inlined on any. The round-7 critic read the same two figures with the
+landing form.
+
+## The sites
+
+### value.js's four sites
+
+As round 7 says (below), now on both heads through the reads above. SITES carries daraksha's
+and keyframes' figures on 11.1.4 and rc.3. `surfacesLeft` (keyframes' `kf62g`) reads 28/28 on
+both heads in Chromium and on rc.3 in WebKit (`kwait`). colour, fourier and daraksha read
+neither `data-leave-key` nor `leave-finished` at origin/master.
+
+### atlas, by reading (adoption line `u/o45-atlas`, 9ccb920, glass 11.2.0-rc.1)
+
+Round 7's reading stands (below), with two corrections:
+- **The data dialog.** `src/platform/provenance/DataViewerRoute.vue` mounts a `SheetContent`
+  at every width: from the bottom on a phone (`isBottom`) and from the right otherwise. The
+  route wait finds it as it finds any leaving Sheet; the right-side lazy Sheet is in `wait`.
+- **The cap.** `whenSurfacesLeft` takes `LEAVE_WAIT_CAP_MS`, 400 ms, counted from a tick after
+  the pick (`site-transition.ts`). For a detented drawer closed during its entrance (`early`),
+  on 11.1.4 with the landing form, at normal motion, the cap ended the wait at 409 ms in both
+  cells, with the drawer's last painted frame at 414 to 415 ms and its event at 421 to 422:
+  about one frame early. On rc.3 it fell at 410 to 415 ms, at or after the last painted frame
+  (406 to 411 in Chromium, 399 to 413 in WebKit). Every `leave-finished` in the critic's
+  `wait`, `kwait` and `probe7x` runs on both heads with the landing form came by 424 ms after
+  the close (`critic7/logs`), so a cap of about 450 ms ends none of those waits before its
+  event. In the critic's slower frame-by-frame run (`dump114-*`, frames 58 to 135 ms apart)
+  the reduced-motion event came at 595 and 614 ms, the plate's last painted frame at 338 and
+  388, so a cap that ends such a wait first ends it after the drawer has stopped painting.
+
+## Not run
+
+- **No overlay cell in a browser this round** (the one browser it launched read the embed).
+  The round-7 critic's reads on both heads stand (above), with its own "not run": WebKit on 11.1.4 with the landing form (its overlay code is 11.1.3's,
+  which round 7 read in WebKit); WebKit for `tap`, `sub`, `relay` and `ariahid` on rc.3
+  (round 7's and the round-6 critic's WebKit reads on 11.1.3 stand); rc.3 without the landing
+  form in a browser.
+- **rc.3's units** were not run again: the critic's run stands. This round ran 11.1.4's.
+- **The sites.** Only daraksha and keyframes' embed were built; atlas is read from source.
+- **reka 2.11 in a browser, a screen reader, Safari, a device.** None.
+- No run was refused or stopped by the guard.
+
+## Trees and the harness
+
+`harness/r8/` holds `apply8.sh` (the apply checks), `bytes8.sh` (the builds, the bytes and
+the units) and `logs/`. To read again: `harness/r8/apply8.sh` with `SCRATCH` set, and
+`harness/r8/bytes8.sh` under the guard.
+
+This round's trees, under `trees/`: `r8-r114` (dc0b47007, then the landing form) and `r8-rc3`
+(d515ec44b, then the landing form), each with `node_modules` linked to the main checkout, and
+`r8-r114-pkg` and `r8-rc3-pkg`, the base builds as packages. About 76 MB in all. The
+session's permission check refused `rm -rf` of `r8-r114-pkg` at 23:17, so I did not try the
+others or another way: the four are left for the owner, their `node_modules` links unlinked
+(two lines in `~/.dev-logs/disk-reclaim/DELETED.tsv`). The round-6 critic's nine trees
+(`k6-*`, `c6-*`, about 290 MB) are left too: the check refused `rm -rf` of `k6-base` at about
+23:10, as it did for round 7 and the round-7 critic. Round 7's trees (`r7-*`) and the round-7
+critic's (`c7-*`) stand as their records say; `r7-daraksha` and `r7-kf` now hold rc.3 with the
+landing form as their seated glass. Every reading is in `harness/r8/logs`.
+
+---
+
+## Round 7, as it stood
+
+Round 7's record as it stood at 22:03 on Dec 2, on 330a187a5 and 2ffa97b9e. 11.1.4 (dc0b47007)
+and rc.3 (d515ec44b) were cut before it was written; round 8 reads the landing form on them,
+and its apply table replaces this one.
+
+Model: claude-opus-5-5 (Opus). The lane lands from one form, `landing.patch` (sha256
+`4e1fb13f…`): cut against `release/11.1.2` at 330a187a5 (11.1.3), it applies unchanged to
+`release/11.2.0` at 2ffa97b9e (11.2.0-rc.2), for the next 11.1 patch and for 11.2.0. It is
+round 6's merged form (`harness/r6/merged-over-phone-scroll.patch`, `28f38197…`) with this
+round's change: 17 files, 1,117 lines in and 192 out. `cure.patch` (sha256 `cb71ba28…`)
+carries the same change against `v11.1.1`, the base of rounds 1 to 6's red cells: 16 files,
+1,101 lines in and 147 out. The trees are git archives without `docs/` in plain directories
+under `trees/`, each its own git root, with `node_modules` linked to the main checkout.
+
+| round | in | out | source in | source out | tests in |
+|---|---|---|---|---|---|
+| 2 | 897 | 146 | 509 | 142 | 388 |
+| 3 | 886 | 147 | 515 | 143 | 371 |
+| 4 | 909 | 149 | 507 | 145 | 402 |
+| 5 | 974 | 147 | 504 | 143 | 470 |
+| 6 | 1,069 | 148 | 506 | 144 | 563 |
+| 7 | 1,101 | 147 | 506 | 143 | 595 |
+
+`cure.patch`'s source is 506 lines in and 143 out, against round 6's 506 and 144. The key
+costs two lines in (its return in `held-leave.ts`, and the Sheet's spread, which sits in a
+block the patch re-indents), and the Dialog's spread is no longer removed (one out fewer);
+the unmount guard in `held-leave.ts`, folded to one line, gives the two back. The landing
+form's source is 522 in and 188 out, against round 6's merged form at 527 and 189: the same
+change, and the popover's anchor read from dock-frames' `ownTrigger` in one line where the
+getter took six. The tests grow by 32 lines, the unit cell below. 105 of `cure.patch`'s
+added lines run past prettier's 88 columns, the longest 115 (round 6: 102 and 115); CI runs
+no formatter.
+
+### What round 7 changes
+
+#### B1. The Dialog and the Sheet keep `data-leave-key`
+
+**Where it started.** Round 6 moved the Dialog and the Sheet from `useLeaveFinished` to
+`useHeldLeaveFinished` and dropped `...leave.attrs` from both, so their content carried no
+`data-leave-key`. atlas's route wait (`whenSurfacesLeft`) and keyframes' `surfacesLeft` find
+leaving surfaces by `[data-leave-key][data-state="closed"]`; on round 6 they found no leaving
+Dialog or Sheet and resolved at once, while the surface still painted (the round-6 critic's
+`wait` cells: 0/16 in each engine).
+
+**The cure.** `useHeldLeaveFinished` returns `{ attrs: { "data-leave-key": useId() } }`, as
+`useLeaveFinished` does, and the Dialog and the Sheet spread `...leave.attrs` on their content
+again, where 11.1.3 spreads it. Every surface that sends `leave-finished` carries the key
+through its leave again. Nothing in glass reads the key back for these two: the hold finds
+its content through `element`, as in round 6.
+
+**The witness.**
+- `wait`: the round-6 critic's `critic6/probe7w.mjs`, atlas's `whenSurfacesLeft` copied as it
+  stands on atlas's adoption line, run a task after an Escape. 28/28 on the landing form in
+  Chromium and in WebKit (Readings); round 6's landing form 0/16 in each engine on the
+  Dialog and the Sheets (the critic's logs, and this round's Chromium read on `trees/r7-r6`).
+- `kwait`: `harness/r7/probe7k.mjs`, the same probe with keyframes' `surfacesLeft` copied
+  as it stands on its repin branch (`kf62g`, 4519dce8), with the roles its scene swap passes
+  (`[role="listbox"], [role="menu"], [role="dialog"]`). Green when the wait matched the
+  surface and resolved after its last painted frame. 28/28 on the landing form in both
+  engines; round 6's landing form 12/28 in Chromium, the Dialog and the Sheets 0/16 (nothing
+  matched).
+- A unit cell in `held-leave.test.ts`, "keys the dialog's (the sheet's) content through its
+  leave": glass's Dialog with a `DialogContent`, and with a `SheetContent`, opened, settled
+  and closed; the content is the element `[data-leave-key][data-state="closed"]` finds, and
+  its `leave-finished` arrives on it. It fails on round 6's landing form (nothing matched;
+  `harness/r7/logs/cell-r7-r6.log`) and passes on the landing form and on the cure
+  (`cell-r7-land.log`, `cell-r7-cure.log`, and the suites below). The cell waits 600 ms after
+  the open: in the unit page the spring holds the exit only once its entrance has settled.
+
+#### B2. The landing form
+
+`landing.patch` is the form that lands, on both release heads. It was cut on
+`trees/r7-land`: an archive of 330a187a5, round 6's merged form applied (clean), then this
+round's change over it (`harness/r7/delta-r6-r7-landing.patch`). It applies with `git apply`
+(no fuzz) to 330a187a5 and to 2ffa97b9e (`harness/r7/logs/apply7.txt`), and
+`trees/r7-r120` is 2ffa97b9e with it applied, for the units and the typecheck. Between the
+two heads the overlay sources differ only by `readReducedClock`, an export none of this
+lane's surfaces calls (the round-6 critic's reading), so the browser reads on 11.1.3 stand
+for rc.2.
+
+**The apply order** (scratch git index, no tree touched; `apply7.txt`):
+
+| head | rows | the landing form |
+|---|---|---|
+| `release/11.1.2`, 330a187a5 | 11.1.4's two dock rows, dock-hover's `cure.patch` (`5545b990…`) and `press-idle.patch` (`5d5173cf…`) | applies before them and after them, and beside each in both orders; no shared file |
+| `release/11.2.0`, 2ffa97b9e | rc.3's rows in their landing order: M-8 (`f8a045aa…`), M-9 and M-10 over dock-frames (`306cee2f…`, `3c4c7bb1…`), M-11 (`0d7f6460…`), M-12 (`8e11a13e…`), M-25 (`55ec73ce…`), slider-tint's G-RC1-7 (`3252ce2a…`), then m1-asks' M-13 over M-10 (`3b500563…`) | applies before the stack and after it, and beside each row in both orders |
+
+The one shared file is `dialog/DialogContent.vue`, with M-12: M-12 changes the content's
+class string, and the landing form the imports and the hold's call (with the key kept, it no
+longer touches the content's bindings), in other hunks; they apply in either order. M-8,
+M-12 and M-25 were re-cut at 20:39 today; the reads above are on those cuts.
+
+**Retired.** The two release variants are deleted: `cure-release-11.1.2.patch`
+(`5917a549…`, cut on 0f76cef5b) with its harness copy `harness/r6/variant-r6.patch`, and
+`harness/r6/variant-r6-697e7b750.patch` (`0fa298bd…`). Neither applies to either head
+(11.1.2 shipped the phone's cure in `DialogContent.vue`, `Popover.vue`, `PopoverContent.vue`
+and `SheetContent.vue`). Both are in git at 5055b0124; each deletion is a line in
+`~/.dev-logs/disk-reclaim/DELETED.tsv`. Round 6's merged form stays in `harness/r6/` as the
+landing form's parent.
+
+**atlas-minor's M-4.** `5-M-4.over-phone.patch` (`3b751210…`) shares `DialogContent.vue`
+with the landing form and rewires the Dialog's mount spring, which the hold's `present`
+reads (`contentForceMount`). It fails on both heads as it stands, in `useSpringMount.ts`
+and its test, alone and after the landing form. Whichever of M-4 and this lane lands second
+is re-cut on the other, and the Dialog's `lf` and `wait` cells are read again on that tree.
+
+#### B3. SITES.md
+
+Written for the next 11.1 patch and 11.2.0, on the landing base: daraksha's figures from
+its own `check-budget.mjs` on 11.1.3 and on the landing form, keyframes' embed weight read
+on both, and the `surfacesLeft` line read against `kwait` (Bytes; The sites). An atlas
+section joins the four sites.
+
+#### The should-fix items
+
+- **The anchor.** The landing form's popover takes `anchor: () => props.reference ??
+  ownTrigger.value`, over dock-frames' `ownTrigger`, which both heads carry: one line where
+  the getter took six. It reads the same: a `reference` first, then the hover root's
+  trigger, nothing under a `PopoverAnchor`, else the popover root's trigger. `cure.patch`
+  keeps the six-line getter, since `v11.1.1` has no `ownTrigger`.
+- **atlas** is read on its adoption line `u/o45-atlas` (The sites).
+
+#### What did not change
+
+`leaving-popper.ts`, `outside.ts`, both menu content files, `DropdownMenuSubContent.vue`,
+`Popover.vue`, `SelectContent.vue`, the sheet's stylesheet, `reveal.css` and
+`detents/use.ts` are round 6's merged form's, byte for byte; `PopoverContent.vue` differs by
+the anchor line. SelectContent's hunks stay as round 5 left them. Two gaps round 6 named
+stand: a reopen while the plate leaves glides it to its trigger under reduced motion too,
+awaiting the owner's answer on the reduced-motion rows; and a re-lay and a carrying scroll
+set in the same frame still mix (the round-6 critic's `SCROLL_N=2` cells on the cure, 0/32
+in Chromium and 0/24 in WebKit: the plate moves 30 px with its trigger, as on 11.1.1).
+
+### Readings
+
+The harness is `harness/r7/`. The landing tree (`trees/r7-land`) is built with round 6's
+pages (`harness/r6/build.sh`: round 2's page at `?rl=1`, round 6's at `?rl=1&c3=1`), from
+the final source, at 21:07. `run.sh` is the round-6 critic's `run7.sh` writing to
+`harness/r7/logs`; it runs the critic's `probe7w.mjs` (`w7`), this round's `probe7k.mjs`
+(`k7`), round 6's `probe6s.mjs`, the round-5 critic's `probe5r.mjs` and `probe5c.mjs`, round
+5's `probe5.mjs`, round 4's `probe-c3.mjs` and round 2's `probe.mjs`. Every cell runs light
+and dark, normal and reduced motion. One browser per run and a context per cell, each closed
+in `finally`; the preview server is a child of the guarded run and stops on exit; one heavy
+run per seat (`seat.sh`). Verdicts: `critic6/sum7w.py` (both waits), `harness/r6/sum6.py`,
+`harness/r5/sum5.py`, `harness/r4/sum-c3.py` and `harness/r2/sum2.py`.
+
+#### Chromium
+
+| witness | 11.1.3 (the round-6 critic's logs) | round 6's landing form (the critic's logs) | the landing form |
+|---|---|---|---|
+| `wait`, atlas's route wait: Dialog, Sheet, detented Sheet, right-side lazy Sheet at 390; Select, menu, Popover at 1440 | 28/28 | 12/28: the Dialog and the Sheets 0/16 (nothing matched; resolved at 6 to 62 ms, the surface painting until 168 to 384 ms; the critic's logs and `trees/r7-r6`) | 28/28, by the event; the key on every leaving frame (727/727) |
+| `kwait`, keyframes' `surfacesLeft` | | 12/28 (this round's read on `trees/r7-r6`): the Dialog and the Sheets 0/16, nothing matched | 28/28, by the event; 677/677 frames keyed |
+| `lf`, every surface | 92/100 (the detented Sheet's 8 red) | 100/100 | 100/100: 34 one frame after the last painted frame, 50 two and 4 three with every frame between painting nothing; motion off 12 |
+| `tap` at 390: the Select's sheet form, both menus, the modal Popover; Escape or a tap above; 60, 130, 180 ms | 48/96 | 96/96 | 96/96 |
+| `sub`, `ctxsub` | `key` and `mouse` 32/32; `twin` 0/16 (picked twice) | 48/48 | 48/48 (focus on the trigger from the close; `twin` reopens on Export, one pick) |
+| `ariahid` | | 24/24 | 24/24 (0 frames) |
+| `relay`, `SCROLL_N=3`; fixed bar and page | | 32/32 | 32/32 (0 px; the popovers' own 8) |
+| `ctx`, `vbox`, `glide` | | 4/4, 4/4, 20/20 | 4/4, 4/4, 20/20 (steps of 10 to 10.4 px) |
+| `sticky`, `sbox`, `scroll`, `move` | | 64/64 | 64/64 (0 px; the popovers' 8) |
+| `stale`, `tab`, `steal2`, `sheetsteal` | | 16/16, 20/20, 20/20, 4/4 | 16/16 (trigger), 20/20 (next), 20/20 (field), 4/4 (field) |
+| `kbd`, `kbdpick`, `over`, `press` | | 48/48, 24/24, 48/48, 12/12 | 48/48, 24/24, 48/48, 12/12 |
+| `halo`: a fade of `--sheet-fade`; of the plate's `opacity` | | 4/4; 0/4 | 4/4; 0/4 (the frost stays at 1; reduced, the arrival dips 0.07 to 0.17), as round 6 named it |
+| `dlghide`: a pick in a modal menu, a menu or a ContextMenu that opens a modal Dialog | | 20/20 | 20/20 (the page hidden on every frame; the Select's variant opens no Dialog, as on every tree) |
+
+#### WebKit
+
+Two guarded `--exclusive webkit` runs on `trees/r7-land`, neither refused nor stopped; the
+first took the lock at once, the second after a short wait. Each cell is bounded at 30 s. The first (`wk.sh`, 20:51 to 21:05)
+ran on the build before the last source edit, which folded `held-leave.ts`'s unmount guard
+to one line; its `relay` and `tap` cells reach no code that edit touched, and they stand.
+The second (`wk2.sh`, 21:08 to 21:31, waiting on this seat's Chromium run) read both waits
+and every surface's `lf` again on the final build; the table gives its figures. The Select
+at 1440 opened by a mouse is skipped, as in rounds 1 to 6.
+
+| witness | 11.1.3 (the critic's logs) | round 6's landing form (the critic's logs) | the landing form |
+|---|---|---|---|
+| `wait` | 28/28 | 12/28: the Dialog and the Sheets 0/16 (nothing matched) | 28/28, by the event; 423/423 frames keyed |
+| `kwait` | | | 28/28, by the event; 417/417 frames keyed |
+| `lf`, every surface | | 100/100 | 100/100: 47 one frame after the last painted frame, 36 two and 5 three with every frame between painting nothing; motion off 12 |
+| `tap` at 390 | 48/96 | 96/96 | 96/96 (the first run) |
+| `relay`, `SCROLL_N=3`: menu, Popover, modal Popover; fixed bar and page | | 24/24 | 24/24 (0 px; the popovers' own 7 to 8; the first run) |
+
+The detented Sheet's `leave-finished` at normal motion comes 391 to 404 ms after the close in
+WebKit, its last painted frame at 371 to 388 ms, and at 221 to 234 ms reduced (last painted
+188 to 199); in Chromium 354 to 414 ms (last painted 344 to 405) and 225 to 344 ms reduced.
+
+`sub`, `ctxsub`, `ariahid` and the rest were not read again in WebKit: the code they reach
+(`leaving-popper.ts`, the menu files, `Popover.vue`, `SelectContent.vue`) is round 6's merged
+form's byte for byte, which the round-6 critic read in WebKit (`sub` and `ctxsub` 24/24
+each, `ariahid` 24/24), and `PopoverContent.vue`'s one changed line is read by `relay` and
+`tap` above.
+
+### Units and checks
+
+`harness/r7/units.sh` (two workers; `logs/units-*.log`, `logs/tsc-*.log`): the `_shared`,
+dialog, sheet, popover, select, menu, tooltip, toast, route-motion and motion suites, then
+`vue-tsc -p tsconfig.src.json`.
+
+| tree | suites | the critics' unit cells | typecheck |
+|---|---|---|---|
+| `r7-land` (11.1.3 with the landing form) | 56 files, 365 tests, pass | 7/7 | pass |
+| `r7-r120` (rc.2 with the landing form) | 56 files, 365 tests, pass | 7/7 | pass |
+| `r7-cure` (`v11.1.1` with `cure.patch`) | 51 files, 336 tests, pass | 7/7 | pass |
+
+The critics' cells are the round-4 critic's `relay-scroll.test.ts` and `hidden-focus.test.ts`
+and the round-6 critic's `sub-edges.test.ts`, each copied into the tree to run and removed
+after. The two new cases are the B1 cell; round 6's landing form fails them
+(`cell-r7-r6.log`). The whole unit suite on `r7-land` (`logs/full-r7-land.json`, two
+workers) runs 2,632 tests, and the same 28 fail as on 11.1.3 in the round-6 critic's run
+(`easing.contract`, `consumer-prose`, `boot-graph`, `ci-sparse-checkout`, `gate-register`
+and `dissolve`, most of them reading `docs/`, which the archive leaves out); none fails on
+the landing form alone.
+
+A first run of the unit cell, under `--light`, waited for this seat behind the WebKit run,
+and the guard stopped it at its 10-minute bound before it started (`KILLED: timeout after
+10 min`). The cell was then run as a light run outside the seat, a single file each time.
+
+### Beside the other lanes
+
+On the heads, as under B2. On `v11.1.1`, `cure.patch` against each lane's patch as it stands
+(the round-6 critic's `compose6c.sh` list; `apply7.txt`):
+
+| beside | applies | shared hunks |
+|---|---|---|
+| alone | yes | |
+| colour-mix | both orders | none |
+| phone-scroll's cure, round 7 (`7a11849e…`) and Nov 29 20:18 (`6bc97806…`) | no, either order | `DialogContent.vue`, `Popover.vue`, `PopoverContent.vue`, `SheetContent.vue`, as in rounds 5 and 6 |
+| phone-scroll's scrim | both orders | none |
+| overflow v12 | both orders | none |
+| dock-frames' `cure-11.1.2.patch` (`89d20ea8…`) | both orders | none |
+| carousel | both orders | none |
+| atlas-rows | no, either order | `SheetContent.vue`, as in rounds 5 and 6 |
+| repin-ink | both orders | none |
+| dock-hover's `cure.patch` | both orders | none |
+
+Those two conflicts are settled in the landing form, whose base already carries phone-scroll,
+dock-frames and atlas-rows: round 5's merge notes (Round 5, below) hold there, `EXIT_EDGE`
+kept in `detents/use.ts`. The phone-overlay lane's SelectContent rows are on both heads;
+this round adds no SelectContent line.
+
+### The sites
+
+#### value.js's four sites, by their records' cells
+
+No value.js site was built on the landing form but daraksha and keyframes' embed, for their
+bytes. Rounds 2 to 6's readings stand, now on the landing form for the cells above; this
+round adds:
+- **keyframes.** `surfacesLeft` (its repin branch `kf62g`, 4519dce8) is read as `kwait`:
+  its scene swap passes `[role="listbox"], [role="menu"], [role="dialog"]`, and its dock
+  menu `[role="menu"]`. On the landing form it matches every surface the probe closes and
+  resolves by the event, after the last painted frame, in both engines; on round 6's form it
+  found no Dialog or Sheet. The detented sheet's event: above. The embed's weight is under
+  Bytes.
+- **colour, fourier, daraksha.** None of the three reads `data-leave-key` or
+  `leave-finished` at origin/master (value.js b447e4304, fourier-analysis 8fa4188, daraksha
+  2ae018b; searched). colour's dialog and drawer figures stand on round 2's reka 2.11 build;
+  this round's change to `held-leave.ts` adds the key and folds the unmount guard, and moves
+  no event.
+
+#### atlas, by reading (adoption line `u/o45-atlas`, 9ccb920, glass 11.2.0-rc.1)
+
+The line is checked out at `~/Programming/.u-build/o45-atlas`, a worktree of
+`~/Programming/atlas` (not of sci-report, whose worktree list holds only the `-sci` lines).
+It has three readers of `leave-finished`:
+- **PlateDial's Select** (`src/charts/frame/PlateDial.vue`) writes a pick on the list's
+  `@leave-finished`. The Select's event comes one or two frames after its last painted frame
+  (`lf`), as on round 6.
+- **The search palette** (`DockSearchPalette.vue`) clears its query on a `leave-finished`
+  heard on the document from the content that holds its field. The palette is a
+  CommandDialog, glass's `DialogContent`, whose event bubbles from its content one or two
+  frames after its last painted frame, 193 to 230 ms after the close in the two engines (`lf`).
+- **The route wait** (`site-transition.ts`, `whenSurfacesLeft`, capped at 400 ms) holds a
+  page change for every `[data-leave-key][data-state="closed"]` element. With the key back,
+  it finds the palette, the filters drawer (`FilterPanel.vue`) and the entity detail
+  (`EntityDetail.vue`), Sheets with detents on the phone, and the data dialog (a Sheet on
+  the phone, a Dialog otherwise), and waits for their event (`wait`, 28/28 in both engines,
+  its function verbatim). At normal motion the detented drawer's event comes 354 to 414 ms
+  after the close; the cap, counted from a tick after the pick, can end such a wait a few ms
+  before the event and after the last painted frame (the round-6 critic's note). It does no
+  harm on these reads, so the cap may stay as a ceiling.
+
+atlas uses no sub-menu and no ContextMenu and gives no popper a box of its own, as before.
+
+### Bytes
+
+The library build (`vite build`) of 11.1.3 (`trees/r7-r113`) and of the landing form, each
+built file gzip -9 (`tools/bytes.py`; `harness/r7/logs/budget/lib-bytes.txt`): JS 350,573 to
+353,022 B (+2,449; round 6's merged form +2,431 on the critic's build, so 18 B more), CSS
++91. The modules it changes: `held-leave.js` +1,914 (new), `leaving-popper.js` +1,255 (new),
+`motion.js` −1,706, `popover.js` +719, `menu.js` +212, `sheet.js` +79, `reveal.css` +61,
+`select.js` −31, the sheet's stylesheet +30, `DialogContent.js` +8. The eager closure of
+`dock`, `tooltip` and `motion-core` stays 39 modules and 54,667 B on both. The stylesheet
+grows by 358 bytes, 63 gzipped.
+
+**daraksha** (origin/master 2ae018b, `trees/r7-daraksha`, its modules linked one by one from
+the `daraksha-wt/deploy-cur` worktree, which stands at the same commit; glass seated as a
+copy), built with `vite-ssg build` on each through its own `scripts/check-budget.mjs`
+(`harness/r2/daraksha/daraksha-budget.sh`, run by `harness/r7/bytes7.sh`):
+
+| set | cap | 11.1.3 | the landing form | under the cap |
+|---|---|---|---|---|
+| Scripture (eager) | 133,120 | 131,817 | 131,813 (−4) | 1,307 |
+| Total JS | 501,760 | 498,500 | 500,141 (+1,641) | 1,619 |
+| `check-budget.mjs` | | pass | pass | |
+
+The round-6 critic's build of the same commits read 131,802 and 498,450 on 11.1.3, and
+131,823 and 500,201 on round 6's merged form; the few bytes between builds are chunk-name
+noise. Script in all grows by 1,641 B, most of it the popover's lazy chunk (+1,301 B), then
+the menu's `film` chunk (+134), `sheet` (+92), `DialogContent` (+74) and `shortcuts` (+67).
+
+**keyframes' embed** (`kf62g`, 4519dce8, `trees/r7-kf`, its modules linked one by one from
+keyframes' `kf62g` worktree, glass seated as a copy), built with `vite build --mode
+gh-pages-embed` and read as `test/e2e/embed-weight.spec.mjs` reads it (`probe-embed.mjs`: the
+embed at 390, `#/cube?skin=daraksha`, the die drawn, then the decoded bytes of every
+stylesheet fetched; one headless Chromium):
+
+| glass | the embed's stylesheet | under the 400,000 bound |
+|---|---|---|
+| 11.1.1, as `kf62g` pins it | 380,103 | 19,897 |
+| 11.1.3 | 386,204 | 13,796 |
+| the landing form | 386,583 (+379) | 13,417 |
+
+No font face is inlined on any. The 401,779 B SITES gave in round 6 was the record's
+figure for keyframes' merged head on 11.1.1, before `kf62g`'s 55b207ec, which took about
+22 KB of unused utilities out of the site's and the embed's stylesheets.
+
+### Not run
+
+- **The sites themselves.** No value.js site was built on the landing form but daraksha
+  and keyframes' embed, for their bytes. Each is read through the harness cells named under
+  The sites, atlas by reading and its wait through its function copied into a probe.
+- **reka 2.11 in a browser.** colour's dialog and drawer figures stand on round 2's build,
+  whose `leave-finished` timing is this round's.
+- **The landing form on rc.2 in a browser.** Its overlay sources are 11.1.3's; rc.2 read
+  its units and typecheck.
+- **WebKit, in part.** WebKit read both waits, `lf`, `tap` and the one-frame `relay` on the
+  landing form. The rest of round 6's WebKit suites stand on the round-6 critic's WebKit
+  reads of round 6's merged form, whose code for them is the landing form's byte for byte.
+- **`cure.patch` in a browser.** It carries the same change on `v11.1.1`; its units, the
+  critics' cells and the typecheck pass. Rounds 1 to 6's browser reads on that base stand
+  for everything but the key, which the unit cell reads.
+- **A screen reader, Safari, a device.** None.
+- No run was refused by the guard. One was stopped, as above.
+
+### Trees and the harness
+
+`harness/r7/` holds this round's scripts: `mk-tree.sh` (a glass tree from an archive, each
+patch committed), `mk-site.sh` (a consumer's tree with its modules linked one by one),
+`b1-edit.py` (B1's edit), `run.sh`, `chain.sh` and `chain2.sh` (Chromium, the units, the
+full suite), `wk.sh` and `wk2.sh` (WebKit), `units.sh`, `apply7.sh` (the apply checks),
+`bytes7.sh` and `embed111.sh` (the bytes), `probe7k.mjs` (keyframes' wait), `probe-embed.mjs`
+(the embed's weight), `size.py` (the patch sizes), `seat.sh`; the change over round 6
+(`delta-r6-r7-landing.patch`, `delta-r6-r7-cure.patch`); and every log (`logs/`,
+`logs/budget/`). The `wait` cells run on the round-6 critic's `critic6/probe7w.mjs`.
+
+This round's trees, under `trees/`: `r7-land` (330a187a5, round 6's merged form, the
+change), `r7-cure` (`v11.1.1`, round 6's cure, the change), `r7-r6` (330a187a5, round 6's
+merged form), `r7-r113` (330a187a5), `r7-r120` (2ffa97b9e, the landing form), each with
+`node_modules` linked to the main checkout; `r7-daraksha` (daraksha 2ae018b) and `r7-kf`
+(keyframes 4519dce8, most of its 200 MB the repository's own `docs/`), their modules linked
+as above with glass seated as a copy. About 400 MB in all. The session's permission check
+refused the removal of `r7-cure` at 22:00, so I did not try the others or another way; they
+are left for the owner to delete, and none is in `DELETED.tsv`. Their readings are all in
+`harness/r7/logs`.
+
+The round-6 critic's nine trees (`k6-base`, `k6-cure`, `k6-r113`, `k6-r113c`, `k6-r120c`,
+`k6-daraksha`, `c6-base`, `c6-cure`, `c6-rel`; about 290 MB) are left too: the permission
+check refused `rm -rf` of `k6-base` at 20:47, and I did not try another way. The older trees
+(`c3-*`, `c5-*`, `r6-*`) are not this seat's.
+
+To read again: `harness/r7/mk-tree.sh 330a187a5 r7-land landing.patch`, then
+`harness/r6/build.sh` on it and `harness/r7/run.sh` with the specs above.
+
+---
+
+## Round 6, as it stood
+
+Round 6's record as it stood on Dec 1. The release variants it names were deleted in round 7.
 
 Model: claude-opus-5-5 (Opus). Base: `v11.1.1`, a git archive without `docs/`, in plain
 directories under `trees/`, each its own git root, with `node_modules` linked to the main
@@ -35,9 +632,9 @@ the pointer-light 697e7b750, over the carousel's 980ecba68. The variant is cut a
 lanes). Round 5's patch, variant and record are in git at 7522f955f. Nothing on any branch
 was touched.
 
-## What round 6 changes
+### What round 6 changes
 
-### B1. A pick in a sub-menu
+#### B1. A pick in a sub-menu
 
 **Where it started.** The leaving popper counted focus "in the content" as
 `content().contains(el)`. A sub-menu's plate is portaled on its own, so its rows were not in
@@ -70,7 +667,7 @@ and in WebKit `body` when a right click did, since a click there does not focus 
 - The selector names the menu's sub-menu plate in a helper the Select and the popover
   share; neither of them has one.
 
-### The should-fix items
+#### The should-fix items
 
 - **A scroll in the frame after a re-lay.** Round 5's latch took each frame's read in a
   frame later unless a scroll came between, so a scroll set one frame after a re-lay
@@ -90,7 +687,7 @@ and in WebKit `body` when a right click did, since a click there does not focus 
   out. The reduced form is not built: a fade at the trigger's place is the candidate, and
   it waits on the owner's answer to those rows. Until then this is a known gap.
 
-### The notes
+#### The notes
 
 - **A force-mounted popper's loop.** Not changed. The loop ends when the content unmounts,
   so a consumer's `force-mount` on `PopoverContent` or `DropdownMenuContent` keeps it reading
@@ -104,14 +701,14 @@ and in WebKit `body` when a right click did, since a click there does not focus 
   painted frame but for two cells at two (`harness/r2/logs/cure211-webkit-lf-*`). SITES.md
   gives colour those, and Chromium's from the same build.
 
-### What did not change
+#### What did not change
 
 `held-leave.ts`'s code, the Dialog's and the Sheet's `leave-finished`, the sheet's root and
 `--sheet-fade`, the detent engine's edge, the reveal rule, both popover files, the modal
 Popover's hold and SelectContent are round 5's. SelectContent's hunks stay 14 lines in and
 2 out.
 
-## Readings
+### Readings
 
 The harness is `harness/r6/`. `build.sh` is the round-5 critic's (`critic5/build.sh`) with
 round 6's page (`harness/r6/app`, at `?rl=1&c3=1`): the critic's page, whose `s=menusub` is
@@ -133,7 +730,7 @@ The demo builds are of 12:10, after the last source edit; only the tests' line w
 changed after them. The units, the typecheck and the critic's two unit cells ran on the
 final trees.
 
-### Chromium
+#### Chromium
 
 | witness | v11.1.1 | round 5 | round 6 |
 |---|---|---|---|
@@ -164,7 +761,7 @@ final trees.
 The v11.1.1 and round 5 columns are this round's reads on `trees/r6-base` where a cell is
 new, and otherwise the critic's logs (`critic5/logs`) and round 5's record.
 
-### WebKit
+#### WebKit
 
 Two guarded `--exclusive webkit` runs (`wk.sh a` and `b`), each taking the seat once it held
 the lock; not refused or stopped. Each cell is bounded at 30 s. The Select at 1440 opened by
@@ -193,7 +790,7 @@ first run's pages did not boot.
 Part `a`'s script printed a syntax error after its last cell: I edited `wk.sh` while it
 ran, to add part `b`'s retry. Every cell of part `a` had been read and logged by then.
 
-## Units and checks
+### Units and checks
 
 On `trees/r6-cure`: the `_shared`, dialog, sheet, popover, select, menu, tooltip, toast,
 route-motion and motion suites pass, 51 files and 334 tests, and `vue-tsc -p
@@ -204,7 +801,7 @@ removed after. The four new or changed cases in `leaving-popper.test.ts` fail on
 source and pass on this round's: the one-frame re-lay, the scroll order, the sub-menu's
 plate, and glass's DropdownMenu with a sub-menu.
 
-## Beside the other lanes
+### Beside the other lanes
 
 `harness/r6/compose6.sh` is round 5's scratch-index check (no tree is touched): the patch
 on `v11.1.1` alone, then beside each lane's patch in both orders, with `git apply` (no
@@ -271,9 +868,9 @@ merged form. The delta touches none of the three files that conflict beside phon
 as they were; the merged tree's menu content file differs from the patch's only by
 phone-scroll's own lines.
 
-## The sites
+### The sites
 
-### value.js's four sites, by their records' cells
+#### value.js's four sites, by their records' cells
 
 No site was built on the cure but daraksha, for its bytes. Each record's cell is rebuilt on
 the harness pages with the site's shape. This round adds:
@@ -296,12 +893,12 @@ I searched value.js (b447e4304), keyframes.js (64535530), fourier-analysis (8fa4
 daraksha (2ae018b) and sci-report (bbcbd503) at origin/master, and atlas's live line at its
 head, for `DropdownMenuSub` and `ContextMenu`: the palette card's menu is the one use.
 
-### atlas, by reading (live line `u/lv-atlas`, 13f7c6e, glass ^10.1.0)
+#### atlas, by reading (live line `u/lv-atlas`, 13f7c6e, glass ^10.1.0)
 
 Rounds 2 to 5's readings stand. atlas uses no sub-menu and no ContextMenu, and gives no
 popper a box of its own.
 
-## Bytes
+### Bytes
 
 The library build (`vite build`) of v11.1.1 and of the cure, each built file gzip -9
 (`tools/bytes.py`; `harness/r6/logs/budget/lib-bytes.txt`).
@@ -344,7 +941,7 @@ is the same 39 modules and 52,663 B gzip, and every module in daraksha's entry c
 to the same size (671,061 B in all; `entry-diff.txt`). Script in all grows by 1,885 B over
 v11.1.1, most of it the popover chunk (+1,423 B).
 
-## Not run
+### Not run
 
 - **The sites themselves.** No value.js site was built on the cure; daraksha was built for
   its bytes only. Each is read through the harness cells named under The sites, atlas by
@@ -369,7 +966,7 @@ v11.1.1, most of it the popover chunk (+1,423 B).
 - **No witness** for a sub-menu closed on its own, for a sub-menu of a sub-menu (the unit
   case reads one level; the reading recurses), or for a force-mounted popper.
 
-## Trees and the harness
+### Trees and the harness
 
 `harness/r6/` holds this round's page (`app/`), its probe (`probe6s.mjs`) and reader
 (`sum6.py`), the scripts (`build.sh`, `builds.sh`, `run.sh`, `ch.sh`, `wk.sh`,

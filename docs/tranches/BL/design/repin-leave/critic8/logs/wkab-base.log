@@ -1,0 +1,149 @@
+
+Running 10 tests using 1 worker
+
+  ✘   1 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (9.0s)
+  ✓   2 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is (9.2s)
+  ✘   3 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is (7.3s)
+  ✓   4 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (5.7s)
+  ✓   5 [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (9.1s)
+  ✘   6 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (7.5s)
+  ✘   7 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is (5.8s)
+  ✘   8 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is (6.7s)
+  ✓   9 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (4.8s)
+  ✘  10 [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (8.5s)
+
+
+  1) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.357,"turnedAt":0.562,"share":0.108,"end":0,"hole":60,"frames":[[0,0.357],[29,0.544],[49,0.562],[59,0.55],[68,0.538],[84,0.49],[101,0.415],[120,0.332],[134,0.261],[151,0.188],[167,0.12],[183,0.074],[201,0.033],[217,0.013],[234,0.003],[250,0],[269,0],[323,0],[334,0],[353,0],[367,0],[384,0],[401,0],[417,0],[435,0],[451,0],[467,0],[485,0],[497,0],[513,0],[529,0],[548,0],[560,0],[575,0],[592,0],[610,0],[629,0],[647,0],[661,0],[680,0],[695,0],[711,0],[729,0],[747,0],[761,0],[776,0],[792,0],[808,0],[823,0],[838,0],[857,0],[870,0],[886,0],[906,0],[921,0],[936,0],[952,0],[967,0],[985,0],[1000,0],[1016,0],[1035,0],[1055,0],[1068,0],[1084,0],[1099,0],[1118,0],[1134,0],[1152,0],[1169,0],[1185,0],[1199,0],[1217,0],[1230,0],[1247,0],[1261,0],[1277,0],[1289,0],[1308,0],[1321,0],[1340,0],[1355,0],[1373,0],[1388,0],[1404,0],[1420,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    60
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-ed757-pens-turns-from-where-it-is-webkit-phone/error-context.md
+
+  2) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.334,"turnedAt":0.334,"share":0.033,"end":0,"hole":49,"frames":[[0,0.334],[25,0.332],[39,0.309],[50,0.29],[67,0.26],[85,0.224],[100,0.194],[117,0.163],[133,0.134],[152,0.103],[167,0.081],[184,0.057],[199,0.039],[218,0.02],[235,0.006],[250,0],[266,0],[282,0],[301,0],[317,0],[333,0],[351,0],[370,0],[386,0],[401,0],[416,0],[434,0],[453,0],[467,0],[487,0],[502,0],[520,0],[536,0],[555,0],[567,0],[582,0],[602,0],[618,0],[634,0],[651,0],[666,0],[685,0],[700,0],[717,0],[734,0],[751,0],[767,0],[786,0],[800,0],[817,0],[836,0],[851,0],[866,0],[884,0],[901,0],[917,0],[934,0],[952,0],[967,0],[982,0],[1001,0],[1016,0],[1032,0],[1051,0],[1067,0],[1084,0],[1101,0],[1117,0],[1134,0],[1150,0],[1169,0],[1183,0],[1201,0],[1220,0],[1234,0],[1251,0],[1267,0],[1284,0],[1300,0],[1317,0],[1334,0],[1353,0],[1367,0],[1382,0],[1401,0],[1416,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    49
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-d35a7-pens-turns-from-where-it-is-webkit-phone/error-context.md
+
+  3) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.654,"turnedAt":0.845,"share":0.116,"end":0,"hole":71,"frames":[[0,0.654],[41,0.845],[65,0.756],[81,0.67],[92,0.614],[101,0.551],[117,0.44],[135,0.327],[151,0.24],[167,0.166],[186,0.1],[203,0.055],[218,0.026],[234,0.009],[250,0.001],[269,0],[324,0],[334,0],[352,0],[370,0],[385,0],[400,0],[419,0],[431,0],[446,0],[463,0],[480,0],[496,0],[513,0],[533,0],[551,0],[563,0],[579,0],[594,0],[610,0],[625,0],[641,0],[657,0],[676,0],[693,0],[709,0],[725,0],[741,0],[760,0],[775,0],[791,0],[810,0],[825,0],[840,0],[859,0],[875,0],[892,0],[909,0],[927,0],[943,0],[958,0],[976,0],[992,0],[1010,0],[1029,0],[1044,0],[1062,0],[1076,0],[1090,0],[1104,0],[1123,0],[1138,0],[1152,0],[1168,0],[1184,0],[1203,0],[1217,0],[1236,0],[1249,0],[1264,0],[1281,0],[1295,0],[1311,0],[1323,0],[1338,0],[1352,0],[1368,0],[1384,0],[1398,0],[1412,0],[1426,0],[1445,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    71
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-ed757-pens-turns-from-where-it-is-webkit-phone-repeat1/error-context.md
+
+  4) [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is 
+
+    Error: the second input lands mid-motion {"atTurn":0.018,"turnedAt":0.018,"share":0.126,"end":1,"hole":32,"frames":[[0,0.018],[31,0.02],[49,0.045],[53,0.052],[63,0.074],[82,0.129],[96,0.183],[111,0.254],[127,0.344],[144,0.453],[160,0.567],[178,0.703],[194,0.825],[211,0.94],[230,1],[248,1],[263,1],[282,1],[296,1],[311,1],[325,1],[340,1],[358,1],[373,1],[386,1],[403,1],[418,1],[435,1],[452,1],[469,1],[483,1],[499,1],[515,1],[531,1],[547,1],[566,1],[581,1],[598,1],[615,1],[631,1],[648,1],[663,1],[681,1],[699,1],[715,1]]}
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.04
+    Received:   0.018
+
+      1117 | function expectTurn(read: TurnRead, ends: "gone" | "open"): void {
+      1118 |     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
+    > 1119 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeGreaterThan(0.04);
+           |                                                                    ^
+      1120 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeLessThan(0.96);
+      1121 |     expect(read.share, `no frame after the turn moves more than a fifth ${at}`).toBeLessThanOrEqual(0.2);
+      1122 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeGreaterThan(0.02);
+        at expectTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1119:68)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1225:13
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-c9729-oses-turns-from-where-it-is-webkit-phone-repeat1/error-context.md
+
+  5) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.384,"turnedAt":0.384,"share":0.038,"end":0,"hole":36,"frames":[[0,0.384],[21,0.384],[30,0.365],[46,0.334],[62,0.297],[79,0.258],[94,0.224],[109,0.191],[124,0.16],[138,0.132],[154,0.103],[173,0.073],[186,0.055],[200,0.036],[214,0.022],[229,0.009],[248,0],[263,0],[279,0],[291,0],[308,0],[321,0],[338,0],[352,0],[367,0],[383,0],[401,0],[415,0],[429,0],[446,0],[460,0],[475,0],[494,0],[512,0],[528,0],[546,0],[561,0],[575,0],[591,0],[608,0],[627,0],[642,0],[658,0],[674,0],[688,0],[704,0],[723,0],[738,0],[754,0],[771,0],[788,0],[805,0],[821,0],[837,0],[853,0],[871,0],[887,0],[903,0],[922,0],[938,0],[954,0],[971,0],[991,0],[1004,0],[1021,0],[1039,0],[1055,0],[1071,0],[1087,0],[1106,0],[1121,0],[1136,0],[1155,0],[1173,0],[1188,0],[1204,0],[1221,0],[1239,0],[1254,0],[1270,0],[1288,0],[1304,0],[1321,0],[1337,0],[1356,0],[1370,0],[1387,0],[1406,0],[1421,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    36
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-d35a7-pens-turns-from-where-it-is-webkit-phone-repeat1/error-context.md
+
+  6) [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.536,"turnedAt":0.536,"share":0.145,"end":1,"hole":34,"frames":[[0,0.536],[23,0.551],[36,0.637],[50,0.762],[69,0.924],[83,1],[101,1],[116,1],[133,1],[152,1],[168,1],[180,1],[197,1],[214,1],[230,1],[246,1],[262,1],[281,1],[296,1],[312,1],[331,1],[345,1],[362,1],[376,1],[392,1],[407,1],[423,1],[441,1],[456,1],[472,1],[487,1],[503,1],[522,1],[538,1],[554,1],[570,1],[587,1],[604,1],[619,1],[636,1],[652,1],[671,1],[687,1],[706,1],[721,1],[737,1],[755,1],[771,1],[786,1],[805,1],[827,1],[838,1],[854,1],[872,1],[887,1],[904,1],[920,1],[939,1],[954,1],[970,1],[986,1],[1004,1],[1021,1],[1036,1],[1052,1],[1071,1],[1087,1],[1103,1],[1121,1],[1138,1],[1179,1],[1187,1],[1204,1],[1219,1],[1239,1],[1254,1],[1271,1],[1288,1],[1304,1],[1319,1],[1337,1],[1354,1],[1370,1],[1389,1],[1404,1],[1421,1],[1436,1]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    34
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3b/tests-visual/release-11-1-1.spec.ts:1273:22
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-dd297-reopens-it-from-where-it-is-webkit-phone-repeat1/error-context.md
+
+  6 failed
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is 
+  4 passed (1.8m)

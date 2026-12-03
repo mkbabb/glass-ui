@@ -1,0 +1,70 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c7-r114
+
+ ❯ tests/components/_shared/held-leave.test.ts (5 tests | 2 failed) 1269ms
+     × keys the dialog's content through its leave 638ms
+     × keys the sheet's content through its leave 614ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/held-leave.test.ts > useHeldLeaveFinished > keys the dialog's content through its leave
+AssertionError: expected undefined to be 'dialog-content' // Object.is equality
+
+- Expected:
+"dialog-content"
+
++ Received:
+undefined
+
+ ❯ tests/components/_shared/held-leave.test.ts:110:52
+    108|         await nextTick();
+    109|         const leaving = document.querySelector('[data-leave-key][data-…
+    110|         expect(leaving?.getAttribute("data-slot")).toBe(`${slot}-conte…
+       |                                                    ^
+    111|         await new Promise((left) => leaving!.addEventListener("leave-f…
+    112|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/_shared/held-leave.test.ts > useHeldLeaveFinished > keys the dialog's content through its leave
+ FAIL  tests/components/_shared/held-leave.test.ts > useHeldLeaveFinished > keys the sheet's content through its leave
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/_shared/held-leave.test.ts > useHeldLeaveFinished > keys the sheet's content through its leave
+AssertionError: expected undefined to be 'sheet-content' // Object.is equality
+
+- Expected:
+"sheet-content"
+
++ Received:
+undefined
+
+ ❯ tests/components/_shared/held-leave.test.ts:110:52
+    108|         await nextTick();
+    109|         const leaving = document.querySelector('[data-leave-key][data-…
+    110|         expect(leaving?.getAttribute("data-slot")).toBe(`${slot}-conte…
+       |                                                    ^
+    111|         await new Promise((left) => leaving!.addEventListener("leave-f…
+    112|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  22:11:08
+   Duration  3.35s (transform 730ms, setup 68ms, import 1.28s, tests 1.27s, environment 547ms)
+

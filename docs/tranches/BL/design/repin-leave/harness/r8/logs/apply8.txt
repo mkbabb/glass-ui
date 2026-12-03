@@ -1,0 +1,73 @@
+# 2026-12-02 23:10:25
+## the heads
+release/11.1.2: dc0b47007 2026-12-02 21:30:14 -0500 chore(build): bundle-ratchet rebind 3091673 -> 3092856
+release/11.2.0: d515ec44b 2026-12-02 21:24:47 -0500 chore(build): bundle-ratchet rebind 3113093 -> 3131947
+## the patches read
+4e1fb13f Dec 02 21:05 design/repin-leave/landing.patch
+5545b990 Dec 02 09:51 design/dock-hover/cure.patch
+f8a045aa Dec 02 20:39 design/m1-ports/M-8.patch
+306cee2f Dec 01 12:22 design/m1-ports/M-9.over-dock-frames.patch
+3c4c7bb1 Nov 29 21:46 design/m1-ports/M-10.over-dock-frames.patch
+0d7f6460 Dec 01 13:07 design/m1-ports/M-11.patch
+8e11a13e Dec 02 20:39 design/m1-ports/M-12.patch
+55ec73ce Dec 02 20:39 design/m1-ports/M-25.patch
+3252ce2a Dec 02 18:16 design/slider-tint/G-RC1-7.patch
+3b500563 Dec 01 12:09 design/m1-asks/M-13.over-M-10.patch
+5d5173cf Dec 02 17:52 design/dock-hover/press-idle.patch
+310d8f8d Dec 01 12:22 design/m1-ports/M-11-dialog.patch
+3b751210 Nov 29 19:46 design/atlas-minor/rows/5-M-4.over-phone.patch
+569916d4 Nov 29 19:46 design/atlas-minor/rows/4-M-5.patch
+c20f845d Nov 29 19:46 design/atlas-minor/rows/4-M-5.over-repin.patch
+## the landing form alone
+dc0b47007: landing.patch ok,
+d515ec44b: landing.patch ok,
+## round 7's rows, in the heads
+  cure.patch: in dc0b47007 (reverses clean)
+  M-8.patch: in d515ec44b (reverses clean)
+  M-9.over-dock-frames.patch: in d515ec44b (reverses clean)
+  M-10.over-dock-frames.patch: not in d515ec44b as cut
+  M-11.patch: in d515ec44b (reverses clean)
+  M-12.patch: in d515ec44b (reverses clean)
+  M-25.patch: in d515ec44b (reverses clean)
+  G-RC1-7.patch: in d515ec44b (reverses clean)
+  M-13.over-M-10.patch: in d515ec44b (reverses clean)
+## the rows still named for 11.2.0, beside the landing form on d515ec44b, both orders
+base d515ec44b (d515ec44b), mine 4e1fb13f
+  press-idle: 5d5173cf Dec 02 17:52
+  M-11-dialog: 310d8f8d Dec 01 12:22
+  M-4.over-phone: 3b751210 Nov 29 19:46
+  M-5: 569916d4 Nov 29 19:46
+  M-5.over-repin: c20f845d Nov 29 19:46
+alone
+    mine: applies
+beside press-idle
+    press-idle first: applies
+    then mine: applies
+    mine first: applies
+    then press-idle: applies
+beside M-11-dialog
+    M-11-dialog first: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+    mine first: applies
+    then M-11-dialog: does not apply: src/components/dialog/DialogContent.vue tests/components/dialog/dialog-attrs.test.ts does not exist in index 
+beside M-4.over-phone
+    M-4.over-phone first: does not apply: src/composables/motion/spring/useSpringMount.ts tests/composables/useSpringMount.test.ts 
+    mine first: applies
+    then M-4.over-phone: does not apply: src/composables/motion/spring/useSpringMount.ts tests/composables/useSpringMount.test.ts 
+beside M-5
+    M-5 first: applies
+    then mine: does not apply: src/components/sheet/detents/use.ts 
+    mine first: applies
+    then M-5: does not apply: src/components/sheet/detents/use.ts 
+beside M-5.over-repin
+    M-5.over-repin first: does not apply: src/components/sheet/detents/use.ts 
+    mine first: applies
+    then M-5.over-repin: applies
+## M-11-dialog after M-4 (its stated order), then the landing form; and the landing form first
+d515ec44b: 5-M-4.over-phone.patch FAILS (patch failed: src/composables/motion/spring/useSpringMount.ts patch failed: tests/composables/useSpringMount.test.ts )
+d515ec44b: landing.patch ok, 5-M-4.over-phone.patch FAILS (patch failed: src/composables/motion/spring/useSpringMount.ts patch failed: tests/composables/useSpringMount.test.ts )
+## the files the landing form shares with each
+press-idle: 
+M-11-dialog: src/components/dialog/DialogContent.vue 
+M-4.over-phone: src/components/dialog/DialogContent.vue 
+M-5: src/components/sheet/detents/use.ts 
+M-5.over-repin: src/components/sheet/detents/use.ts 

@@ -1,0 +1,37 @@
+== 00:18:02 land chromium-desktop x5: reverse · a Select closed while it opens
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for headroom (load 48 > 36)
+
+Running 5 tests using 1 worker
+
+  ✓  1 [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (4.3s)
+  ✓  2 [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (4.4s)
+  ✓  3 [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (4.4s)
+  ✓  4 [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (4.7s)
+  ✘  5 [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (5.0s)
+
+
+  1) [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.63,"turnedAt":0.63,"share":0.07,"end":0,"hole":41,"frames":[[0,0.63],[8,0.63],[25,0.63],[33,0.601],[42,0.569],[50,0.537],[58,0.501],[66,0.467],[75,0.431],[83,0.396],[92,0.361],[100,0.329],[108,0.295],[116,0.266],[125,0.233],[132,0.208],[142,0.178],[150,0.154],[158,0.13],[166,0.112],[175,0.091],[183,0.073],[192,0.058],[200,0.044],[208,0.033],[215,0.024],[225,0.014],[233,0.008],[242,0.003],[250,0],[258,0],[267,0],[275,0],[283,0],[291,0],[300,0],[308,0],[317,0],[325,0],[333,0],[342,0],[348,0],[358,0],[367,0],[375,0],[383,0],[392,0],[398,0],[408,0],[416,0],[425,0],[430,0],[440,0],[446,0],[455,0],[463,0],[470,0],[479,0],[487,0],[493,0],[502,0],[509,0],[517,0],[525,0],[533,0],[542,0],[550,0],[558,0],[566,0],[575,0],[583,0],[591,0],[600,0],[608,0],[616,0],[625,0],[633,0],[642,0],[650,0],[658,0],[666,0],[675,0],[683,0],[690,0],[700,0],[708,0],[717,0],[725,0],[733,0],[742,0],[750,0],[758,0],[767,0],[775,0],[782,0],[792,0],[798,0],[809,0],[816,0],[825,0],[831,0],[840,0],[846,0],[855,0],[862,0],[871,0],[879,0],[887,0],[893,0],[902,0],[909,0],[917,0],[925,0],[932,0],[942,0],[949,0],[958,0],[965,0],[975,0],[983,0],[990,0],[1000,0],[1007,0],[1017,0],[1025,0],[1033,0],[1042,0],[1050,0],[1058,0],[1064,0],[1073,0],[1079,0],[1088,0],[1095,0],[1104,0],[1112,0],[1121,0],[1126,0],[1134,0],[1142,0],[1150,0],[1158,0],[1166,0],[1175,0],[1183,0],[1192,0],[1200,0],[1208,0],[1216,0],[1225,0],[1233,0],[1241,0],[1250,0],[1257,0],[1267,0],[1275,0],[1283,0],[1290,0],[1300,0],[1308,0],[1315,0],[1325,0],[1333,0],[1341,0],[1349,0],[1358,0],[1366,0],[1375,0],[1381,0],[1391,0],[1400,0],[1407,0],[1417,0],[1425,0],[1433,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    41
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-ed757-pens-turns-from-where-it-is-chromium-desktop-repeat4/error-context.md
+
+  1 failed
+    [chromium-desktop] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+  4 passed (28.7s)

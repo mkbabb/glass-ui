@@ -1,0 +1,152 @@
+== 00:51:28 land webkit-phone part 2: (reverse|tooltip|expand|leave) · 
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+Running 44 tests using 1 worker
+
+  ✘   1 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (7.8s)
+  ✓   2 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is (5.2s)
+  ✘   3 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is (6.0s)
+  ✘   4 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (8.3s)
+  ✓   5 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Popover closed while it opens turns from where it is (4.0s)
+  ✓   6 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Popover reopened while it closes turns from where it is (4.7s)
+  ✓   7 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Toast closed while it opens turns from where it is (3.3s)
+  -   8 [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Tooltip closed while it opens turns from where it is
+  -   9 [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a Tooltip reopened while it closes turns from where it is
+  ✓  10 [webkit-phone] › release-11-1-1.spec.ts:1234:1 › reverse · a disclosure reopened while it closes finishes its reopen (6.4s)
+[WebServer] 1:03:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  11 [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is (4.6s)
+[WebServer] 1:03:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[WebServer] 1:03:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  12 [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is (7.9s)
+  ✘  13 [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (8.3s)
+[WebServer] 1:03:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  14 [webkit-phone] › release-11-1-1.spec.ts:1294:1 › reverse · a press on the page while a sheet leaves reaches the page (4.3s)
+  ✓  15 [webkit-phone] › release-11-1-1.spec.ts:1382:1 › tooltip · a hint keeps its size as it comes and goes (2.9s)
+  -  16 [webkit-phone] › release-11-1-1.spec.ts:1415:1 › tooltip · a Tooltip enters on a tween
+  -  17 [webkit-phone] › release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, incoming
+  -  18 [webkit-phone] › release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, outgoing
+  ✓  19 [webkit-phone] › release-11-1-1.spec.ts:1525:1 › expand · an ExpandableContainer enters on a tween (4.0s)
+  ✓  20 [webkit-phone] › release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by exit (5.0s)
+  ✓  21 [webkit-phone] › release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by escape (4.9s)
+  ✓  22 [webkit-phone] › release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by open (4.9s)
+  ✓  23 [webkit-phone] › release-11-1-1.spec.ts:1563:1 › expand · an ExpandableContainer closed while it enters turns from where it is (4.0s)
+  ✓  24 [webkit-phone] › release-11-1-1.spec.ts:1580:1 › expand · an ExpandableContainer reopened while it leaves turns from where it is (5.0s)
+  ✓  25 [webkit-phone] › release-11-1-1.spec.ts:1596:1 › expand · Escape is live from the entrance's first frame (1.7s)
+[WebServer] 1:04:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  26 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Dialog says once that its leave has finished, after its last seen frame (3.1s)
+[WebServer] 1:04:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  27 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Dialog closed and reopened mid-exit says nothing (3.0s)
+[WebServer] 1:04:28 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  28 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Sheet says once that its leave has finished, after its last seen frame (3.4s)
+[WebServer] 1:04:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  29 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Sheet closed and reopened mid-exit says nothing (3.8s)
+  ✓  30 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Popover says once that its leave has finished, after its last seen frame (3.9s)
+  ✓  31 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Popover closed and reopened mid-exit says nothing (3.7s)
+  ✓  32 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a DropdownMenu says once that its leave has finished, after its last seen frame (4.7s)
+  ✓  33 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a DropdownMenu closed and reopened mid-exit says nothing (4.1s)
+  ✓  34 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Select says once that its leave has finished, after its last seen frame (4.2s)
+  ✓  35 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Select closed and reopened mid-exit says nothing (4.0s)
+  -  36 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame
+  -  37 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Tooltip closed and reopened mid-exit says nothing
+  ✓  38 [webkit-phone] › release-11-1-1.spec.ts:1655:5 › leave · a Toast says once that its leave has finished, after its last seen frame (4.2s)
+  -  39 [webkit-phone] › release-11-1-1.spec.ts:1684:5 › leave · a Toast closed and reopened mid-exit says nothing
+  ✓  40 [webkit-phone] › release-11-1-1.spec.ts:1759:1 › leave · a Popover inside a shadow root says so to its host (4.6s)
+  -  41 [webkit-phone] › release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by escape
+  -  42 [webkit-phone] › release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by pick
+  -  43 [webkit-phone] › release-11-1-1.spec.ts:1801:1 › leave · a hover card says once that its leave has finished
+[WebServer] 1:05:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  44 [webkit-phone] › release-11-1-1.spec.ts:1819:1 › leave · a Dialog unmounted mid-exit says so once, at the unmount (4.2s)
+
+
+  1) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.76,"turnedAt":0.891,"share":0.121,"end":0,"hole":79,"frames":[[0,0.76],[36,0.891],[55,0.823],[65,0.773],[79,0.683],[93,0.579],[106,0.487],[121,0.388],[138,0.287],[152,0.215],[167,0.15],[182,0.097],[196,0.059],[212,0.029],[230,0.008],[246,0.001],[261,0],[327,0],[332,0],[345,0],[360,0],[375,0],[392,0],[408,0],[425,0],[442,0],[461,0],[475,0],[489,0],[503,0],[521,0],[538,0],[556,0],[571,0],[589,0],[604,0],[623,0],[637,0],[656,0],[672,0],[688,0],[704,0],[723,0],[736,0],[751,0],[767,0],[782,0],[797,0],[813,0],[830,0],[846,0],[863,0],[879,0],[896,0],[913,0],[929,0],[946,0],[963,0],[981,0],[995,0],[1009,0],[1025,0],[1042,0],[1061,0],[1074,0],[1088,0],[1107,0],[1120,0],[1136,0],[1151,0],[1167,0],[1186,0],[1201,0],[1216,0],[1230,0],[1245,0],[1263,0],[1279,0],[1297,0],[1313,0],[1330,0],[1346,0],[1365,0],[1379,0],[1396,0],[1413,0],[1431,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    79
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-ed757-pens-turns-from-where-it-is-webkit-phone/error-context.md
+
+  2) [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.391,"turnedAt":0.391,"share":0.039,"end":0,"hole":47,"frames":[[0,0.391],[25,0.388],[39,0.359],[50,0.336],[67,0.297],[84,0.259],[100,0.221],[117,0.184],[136,0.145],[151,0.116],[167,0.088],[183,0.062],[200,0.04],[217,0.022],[233,0.008],[250,0],[267,0],[280,0],[297,0],[313,0],[326,0],[343,0],[358,0],[374,0],[391,0],[410,0],[423,0],[442,0],[459,0],[475,0],[490,0],[509,0],[525,0],[542,0],[558,0],[573,0],[591,0],[609,0],[627,0],[642,0],[658,0],[676,0],[691,0],[709,0],[725,0],[742,0],[759,0],[775,0],[789,0],[805,0],[820,0],[839,0],[854,0],[870,0],[889,0],[905,0],[921,0],[938,0],[953,0],[972,0],[988,0],[1004,0],[1023,0],[1037,0],[1055,0],[1074,0],[1090,0],[1107,0],[1126,0],[1138,0],[1160,0],[1170,0],[1188,0],[1204,0],[1221,0],[1238,0],[1254,0],[1271,0],[1288,0],[1304,0],[1321,0],[1336,0],[1353,0],[1371,0],[1388,0],[1404,0],[1421,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    47
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-d35a7-pens-turns-from-where-it-is-webkit-phone/error-context.md
+
+  3) [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.382,"turnedAt":0.382,"share":0.141,"end":1,"hole":35,"frames":[[0,0.382],[27,0.389],[52,0.525],[61,0.601],[77,0.736],[92,0.837],[111,0.927],[125,0.983],[144,1],[160,1],[176,1],[195,1],[210,1],[227,1],[242,1],[260,1],[276,1],[294,1],[310,1],[327,1],[343,1],[360,1],[376,1],[396,1],[412,1],[425,1],[444,1],[459,1],[475,1],[494,1],[510,1],[529,1],[543,1],[559,1],[577,1],[593,1],[610,1],[628,1],[644,1],[659,1],[678,1],[696,1],[710,1],[729,1],[744,1],[760,1],[777,1],[792,1],[810,1],[826,1],[843,1],[858,1],[876,1],[891,1],[910,1],[926,1],[943,1],[962,1],[976,1],[993,1],[1010,1],[1026,1],[1043,1],[1062,1],[1077,1],[1092,1],[1109,1],[1125,1],[1143,1],[1160,1],[1177,1],[1193,1],[1210,1],[1227,1],[1243,1],[1259,1],[1276,1],[1294,1],[1310,1],[1327,1],[1343,1],[1358,1],[1379,1],[1398,1],[1411,1],[1432,1]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    35
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1217:26
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-7ca73-oses-turns-from-where-it-is-webkit-phone/error-context.md
+
+  4) [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.653,"turnedAt":0.653,"share":0.141,"end":1,"hole":40,"frames":[[0,0.653],[40,0.697],[68,0.934],[84,1],[98,1],[114,1],[128,1],[143,1],[158,1],[173,1],[189,1],[203,1],[217,1],[231,1],[247,1],[260,1],[276,1],[292,1],[310,1],[327,1],[339,1],[354,1],[369,1],[387,1],[401,1],[418,1],[434,1],[461,1],[463,1],[484,1],[496,1],[520,1],[533,1],[550,1],[568,1],[583,1],[600,1],[615,1],[632,1],[650,1],[670,1],[686,1],[702,1],[719,1],[733,1],[751,1],[767,1],[789,1],[801,1],[817,1],[833,1],[851,1],[866,1],[885,1],[899,1],[917,1],[936,1],[950,1],[966,1],[985,1],[1000,1],[1017,1],[1033,1],[1050,1],[1067,1],[1082,1],[1100,1],[1117,1],[1133,1],[1152,1],[1166,1],[1184,1],[1200,1],[1218,1],[1232,1],[1251,1],[1266,1],[1285,1],[1300,1],[1316,1],[1332,1],[1349,1],[1365,1],[1383,1],[1400,1],[1417,1],[1434,1]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    40
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/trees/c8-rc3/tests-visual/release-11-1-1.spec.ts:1273:22
+
+    Error Context: test-results/release-11-1-1-reverse-·-a-dd297-reopens-it-from-where-it-is-webkit-phone/error-context.md
+
+  4 failed
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is 
+    [webkit-phone] › release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is 
+  11 skipped
+  29 passed (2.9m)
