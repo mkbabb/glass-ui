@@ -26,3 +26,31 @@ overlay through a disabled/enabled Teleport.
 Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
 `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
 share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
+
+## The origin, the settle and the phase
+
+```vue
+<ExpandableContainer v-model:open="open" :origin="frameEl" :moved="redraw" @settle="onSettle">
+    …panel content…
+</ExpandableContainer>
+```
+
+- **`origin`** is where the panel grows from and returns to: an element, read at the open
+  and again at the close, or a rect in viewport coordinates. The rule and the frame are
+  the ones a Dialog's `origin` uses (`_shared/overlay/origin.ts`): the panel's resting box
+  is laid over the origin's rect and carried home, its centre and size each moving by a
+  fixed share of their travel, and its opacity is `1 − p` on the same `p`. The panel is
+  laid out at the layer's size, so on its origin it is that layout scaled down; it is
+  seen only as it nears its own size, and on the way back it is gone by the time it
+  reaches the origin. The close goes back to the element where it is then, or to the rect
+  read at the open if the element has left the page. Reduce Motion is read at the open and
+  again at the close: when it is on, the origin is set aside and the panel fades in place.
+  Without an origin the panel grows in place as before.
+- **`moved`** is called once the content is in the layer, before the panel comes in. When
+  it returns a promise, the panel holds unseen where its entrance starts (on its origin,
+  when it has one) until the promise settles and one frame has been shown, so a canvas or
+  a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
+  that throws or rejects still lets the panel in.
+- **`@settle`** fires once per transition, when its motion has finished, with `"open"` or
+  `"closed"`. An open turned round by a close emits only `"closed"`.
+- **`data-phase`** on the root reads `collapsed`, `opening`, `open` or `closing`.

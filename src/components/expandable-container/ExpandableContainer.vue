@@ -10,7 +10,10 @@
             <div
                 class="expandable-container"
                 :data-state="placed ? 'expanded' : 'collapsed'"
+                :data-phase="phase"
                 :data-leaving="placed && !open ? '' : undefined"
+                :data-origin="grown ? '' : undefined"
+                :data-hold="holding ? '' : undefined"
                 :data-surface="open ? surface : undefined"
                 :role="open ? 'dialog' : undefined"
                 :aria-label="open ? expandLabel : undefined"
@@ -59,7 +62,7 @@
                     </slot>
                 </div>
 
-                <div data-part="panel">
+                <div ref="panelEl" data-part="panel">
                     <slot :fullscreen="placed" />
                 </div>
             </div>
@@ -68,13 +71,15 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref, watch } from "vue";
+import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
 import { Maximize2, Minimize2 } from "@lucide/vue";
 import { FocusScope } from "reka-ui";
 import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
+import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
+import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 
 defineOptions({ inheritAttrs: false });
@@ -101,17 +106,37 @@ const props = withDefaults(
         expandLabel?: string;
         collapseLabel?: string;
         surface?: Surface;
+        /** Where the panel grows from and returns to: an element (read at the open and
+         *  again at the close) or a rect in viewport coordinates, by the rule and frame a
+         *  Dialog's origin uses, its opacity `1 − p` on the frame's `p`. Default `null`: the
+         *  panel grows in place. */
+        origin?: OriginSource;
+        /** Called once the content has moved into the layer, before the panel comes in.
+         *  When it returns a promise, the panel holds unseen where it starts (on its origin,
+         *  when it has one) until that settles and one frame has been shown, so content that
+         *  redraws at its new size (a canvas, a map) enters drawn. The scrim comes in
+         *  meanwhile. */
+        moved?: () => unknown;
     }>(),
     {
         buttonPosition: "right",
         expandLabel: "Fullscreen",
         collapseLabel: "Exit fullscreen",
         surface: "glass",
+        origin: null,
+        moved: undefined,
     },
 );
 
+const emit = defineEmits<{
+    /** Once per transition, when its motion has finished, with the state it reached. An
+     *  open turned round by a close emits only `"closed"`. */
+    settle: [state: "open" | "closed"];
+}>();
+
 const open = defineModel<boolean>("open", { default: false });
 const scope = ref<{ $el: HTMLElement } | null>(null);
+const panelEl = ref<HTMLElement | null>(null);
 
 function getContainer() {
     const element = scope.value?.$el;
@@ -191,6 +216,37 @@ function onScopeMountAutoFocus(event: Event) {
  */
 const placed = ref(open.value);
 let leave = 0;
+/* `data-phase`: where the transition stands, `collapsed`, `opening`, `open` or `closing`. */
+const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "open" : "collapsed");
+
+/* THE ORIGIN (`_shared/overlay/origin.ts`, the Dialog's rule and frame). With one, the
+   panel grows out of its origin's rect and returns to it, and its opacity is `1 − p` on
+   the same `p` as its frame, as the Dialog's plate's is: the panel is laid out at the
+   layer's size, so on the origin it is that layout scaled down, not the content as it sat
+   there, and it is seen only as it nears its own size. The opening reads the origin before
+   the content moves, and the panel's resting box once it is laid out in the layer; the
+   close reads the origin again and keeps the opening's rect if the origin has gone. Under
+   reduced motion, read at each edge, the origin is set aside and the panel fades in place.
+   Without an origin the panel comes in place as before. */
+const grown = ref(false);
+const holding = ref(false);
+const from = shallowRef<OriginBox | null>(null);
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
+/** The panel's resting box in the layer, its own transform set aside: the layer is fixed
+ *  and untransformed, and offsets ignore the panel's transform. */
+function restBox(panel: HTMLElement): OriginBox | null {
+    const layer = getContainer();
+    if (!layer) return null;
+    const box = layer.getBoundingClientRect();
+    const rect = {
+        x: box.x + layer.clientLeft + panel.offsetLeft,
+        y: box.y + layer.clientTop + panel.offsetTop,
+        width: panel.offsetWidth,
+        height: panel.offsetHeight,
+    };
+    return rect.width >= 1 && rect.height >= 1 ? rect : null;
+}
 /* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
    opened from inside it stands above it, and its Escape yields to any surface above it:
    a modal layer that covers it, an open layer that opened after it (a popover, a menu or
@@ -230,16 +286,76 @@ function overlayTransitions(): Animation[] {
         );
 }
 
+/** Runs `done` when the overlay's running transitions have finished, at once when none
+ *  runs. */
+function whenSettled(done: () => void): void {
+    const running = overlayTransitions();
+    if (running.length === 0) return done();
+    void Promise.allSettled(running.map((a) => a.finished)).then(done);
+}
+
+/** Lays the panel over its origin, `p` = 1: the frame and the opacity `1 − p`. */
+function layOver(panel: HTMLElement, to: OriginBox, rest: OriginBox): void {
+    panel.style.transform = originFrame(to, rest, 1);
+    panel.style.opacity = "0";
+}
+
+function clearFrame(panel: HTMLElement | null): void {
+    for (const key of ["transition", "transform", "opacity"]) panel?.style.removeProperty(key);
+}
+
 function settle(run: number) {
     if (run !== leave || open.value) return;
     placed.value = false;
+    phase.value = "collapsed";
+    grown.value = false;
+    from.value = null;
+    clearFrame(panelEl.value);
     syncRootOverflowLock(false);
     nextTick(restoreFocus);
+    emit("settle", "closed");
+}
+
+/* THE WAY IN, after the render that places the content in the layer. From an origin the
+   panel is laid over it, unseen, with no transition, the frame is resolved, and the
+   transitions the stylesheet names carry its frame and its opacity home on one clock; a
+   `moved` hook holds it there first. A reopen during the way out turns the running
+   transitions round from where they stand. */
+async function enter(run: number, reopen: boolean) {
+    const panel = panelEl.value;
+    if (grown.value && panel && !reopen) {
+        const rest = restBox(panel);
+        if (rest && from.value) {
+            panel.style.transition = "none";
+            layOver(panel, from.value, rest);
+            void getComputedStyle(panel).transform;
+        }
+    }
+    if (props.moved && !reopen) {
+        // A hook that throws or rejects still lets the panel in; its error stays its own.
+        await Promise.allSettled([Promise.resolve().then(props.moved)]);
+        await nextFrame();
+        if (run !== leave || !open.value) return;
+    }
+    holding.value = false;
+    clearFrame(panel);
+    await nextTick();
+    whenSettled(() => {
+        if (run !== leave || !open.value) return;
+        phase.value = "open";
+        emit("settle", "open");
+    });
 }
 
 watch(
     open,
     (isOpen, wasOpen) => {
+        if (isOpen && wasOpen === false && !placed.value) {
+            // Read before the render that moves the content, where the reader saw it.
+            from.value = readReducedMotion() ? null : readOrigin(props.origin);
+            grown.value = from.value !== null;
+            holding.value = !!props.moved;
+        }
         if (isOpen) {
             leave++;
             placed.value = true;
@@ -260,27 +376,44 @@ watch(
         } else if (!isOpen && wasOpen) {
             unregEsc?.();
             unregEsc = null;
+            // Reduce Motion turned on while the panel was open: it fades where it is.
+            if (grown.value && readReducedMotion()) grown.value = false;
         }
     },
     { immediate: true },
 );
 
-/* After the render that marks the exit, the overlay's transitions exist; the subtree
-   goes home when they have all finished, or at once when none runs (no channel
-   changes, or in a DOM without animations). */
+/* After the render that marks an edge, the overlay's transitions exist. The way in
+   settles open when they have all finished; on the way out the subtree goes home then,
+   or at once when none runs (no channel changes, or in a DOM without animations). */
 watch(
     open,
     (isOpen, wasOpen) => {
+        if (isOpen && !wasOpen) {
+            const reopen = phase.value === "closing";
+            phase.value = "opening";
+            void enter(leave, reopen);
+            return;
+        }
         if (isOpen || !wasOpen) return;
         const run = ++leave;
-        const running = overlayTransitions();
-        if (running.length === 0) return settle(run);
-        void Promise.allSettled(running.map((a) => a.finished)).then(() => settle(run));
+        phase.value = "closing";
+        holding.value = false;
+        const panel = panelEl.value;
+        if (grown.value && panel) {
+            // Back to the origin where it stands now, or to the rect read at the open.
+            const to = readOrigin(props.origin) ?? from.value;
+            const rest = restBox(panel);
+            panel.style.removeProperty("transition");
+            if (to && rest) layOver(panel, to, rest);
+        } else clearFrame(panel);
+        whenSettled(() => settle(run));
     },
     { flush: "post" },
 );
 
 onUnmounted(() => {
+    leave++;
     unregEsc?.();
     unregEsc = null;
     syncRootOverflowLock(false);

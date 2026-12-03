@@ -62,6 +62,31 @@
         }
     }
 
+    /* FROM AN ORIGIN the panel travels on the frame the component writes from the
+       origin's rect (`_shared/overlay/origin.ts`), and its opacity rides the same curve on
+       the same clock, so it is `1 − p` on every frame, the Dialog's rule: laid out at the
+       layer's size, the panel on its origin is that layout scaled down, and it is seen
+       only as it nears its own size. It comes home on the panel's clock above and returns
+       on the exit clock below. */
+    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"] {
+        transform-origin: 50% 50%;
+        transition:
+            transform var(--spring-dock-duration) var(--spring-dock),
+            opacity var(--spring-dock-duration) var(--spring-dock);
+        @starting-style {
+            opacity: 0;
+            scale: 1;
+        }
+    }
+
+    /* A panel held for its `moved` hook waits unseen where its entrance starts, so it comes
+       in drawn; from an origin it waits laid over the origin, unseen (the component's
+       frame). The scrim comes in meanwhile. */
+    .expandable-container[data-state="expanded"][data-hold]:not([data-origin]) > [data-part="panel"] {
+        opacity: 0;
+        scale: 0.78;
+    }
+
     /* A leaving overlay takes no press: one on the page beneath it, or on whatever
        reopens it, reaches its target. */
     .expandable-container[data-state="expanded"][data-leaving] {
@@ -75,6 +100,14 @@
         scale: 0.78;
         transition:
             scale var(--spring-dock-exit-duration) var(--exit-curve),
+            opacity var(--spring-dock-exit-duration) var(--exit-curve);
+    }
+
+    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
+        opacity: 0;
+        scale: 1;
+        transition:
+            transform var(--spring-dock-exit-duration) var(--exit-curve),
             opacity var(--spring-dock-exit-duration) var(--exit-curve);
     }
 
