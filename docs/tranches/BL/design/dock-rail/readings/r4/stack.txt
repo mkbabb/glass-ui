@@ -1,0 +1,76 @@
+base: 3e87713 d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313, docs/ left
+cb71ba28bf3cfe6f  design/repin-leave/cure.patch
+4e1fb13f2041653a  design/repin-leave/landing.patch
+6bc97806d45bd2e8  audit/phone-scroll/cure.patch
+15da229802d153b4  audit/phone-scroll/landing-1112.patch
+ae79b66d2487f891  design/phone-register/cure.patch
+5d5173cf511cd2b6  design/dock-hover/press-idle.patch
+89d20ea86351162f  design/dock-frames/cure-11.1.2.patch
+b4e78f6fbdeaba77  design/dock-frames/cure-release-11.1.2.patch
+fd120d33d89791b9  design/dock-rail/cure.patch
+5af556b96d45b007  design/dock-rail/rows/GM-5.patch
+afa5d2e947d53891  design/dock-rail/rows/GM-12.patch
+dae84744542e49c5  design/dock-rail/rows/GM-4b.patch
+2abc2f5e1d1c2d87  design/dock-rail/rows/GM-8.patch
+== in rc.3? (reverse-applies)
+  design/dock-frames/cure-11.1.2.patch: neither way
+  design/dock-frames/cure-release-11.1.2.patch: neither way
+  audit/phone-scroll/landing-1112.patch: in it
+  design/repin-leave/cure.patch: neither way
+  design/repin-leave/landing.patch: not in it (applies forward)
+  audit/phone-scroll/cure.patch: neither way
+  design/phone-register/cure.patch: not in it (applies forward)
+  design/dock-hover/press-idle.patch: not in it (applies forward)
+  cure.patch alone: applies
+    over design/repin-leave/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+    over design/repin-leave/landing.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply ; under it: theirs FAILS: error: patch failed: src/components/popover/PopoverContent.vue:8 error: src/components/popover/PopoverContent.vue: patch does not apply 
+    over audit/phone-scroll/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+    over design/dock-hover/press-idle.patch: applies; under it: theirs applies
+    over merge: applies; under it: -
+  rows/GM-5.patch alone: applies
+    over design/repin-leave/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+    over design/repin-leave/landing.patch: applies; under it: theirs applies
+    over audit/phone-scroll/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+    over design/dock-hover/press-idle.patch: applies; under it: theirs applies
+    over merge: applies; under it: -
+  rows/GM-12.patch alone: applies
+    over design/repin-leave/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+    over design/repin-leave/landing.patch: applies; under it: theirs applies
+    over audit/phone-scroll/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+    over design/dock-hover/press-idle.patch: applies; under it: theirs applies
+    over merge: applies; under it: -
+  rows/GM-4b.patch alone: applies
+    over design/repin-leave/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+    over design/repin-leave/landing.patch: applies; under it: theirs applies
+    over audit/phone-scroll/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+    over design/dock-hover/press-idle.patch: applies; under it: theirs applies
+    over merge: applies; under it: -
+  rows/GM-8.patch alone: applies
+    over design/repin-leave/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+    over design/repin-leave/landing.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply ; under it: theirs FAILS: error: patch failed: src/components/popover/PopoverContent.vue:8 error: src/components/popover/PopoverContent.vue: patch does not apply 
+    over audit/phone-scroll/cure.patch: (theirs does not apply on rc.3); under it: theirs FAILS: error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+    over design/dock-hover/press-idle.patch: applies; under it: theirs applies
+    over merge: applies; under it: -
+== one order: rc.3, repin-leave's landing.patch, the phone lane's cure.patch, the hover merge, press-idle.patch, then each of mine
+  cure.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply  (did not apply under it: phone)
+  rows/GM-5.patch: applies (did not apply under it: phone)
+  rows/GM-12.patch: applies (did not apply under it: phone)
+  rows/GM-4b.patch: applies (did not apply under it: phone)
+  rows/GM-8.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12 error: src/components/popover/PopoverContent.vue: patch does not apply  (did not apply under it: phone)
+== the same with repin-leave's cure.patch in place of landing.patch
+  cure.patch: applies (did not apply under it: leave phone)
+  rows/GM-5.patch: applies (did not apply under it: leave phone)
+  rows/GM-12.patch: applies (did not apply under it: leave phone)
+  rows/GM-4b.patch: applies (did not apply under it: leave phone)
+  rows/GM-8.patch: applies (did not apply under it: leave phone)
+== GM-8.over-leave.patch: over rc.3 and repin-leave's landing.patch, then with the rest
+08ac83a66dd64315  design/dock-rail/rows/GM-8.over-leave.patch
+  on rc.3 alone: does not apply (cut over landing.patch)
+  over landing.patch: applies
+  over landing.patch, the hover merge and press-idle.patch, the four in turn (GM-5, GM-12, GM-4b, GM-8.over-leave): all apply
+  the three rows first, then landing.patch, then GM-8.over-leave: all apply

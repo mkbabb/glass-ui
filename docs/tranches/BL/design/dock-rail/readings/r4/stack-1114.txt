@@ -1,0 +1,13 @@
+over release/11.2.0 with release/11.1.2 (11.1.4) merged in (merge-tree d9338c70), its useDockState.ts conflict and three more files taken from the hover lane's resolved merge (dock-hover/merge/):
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12
+error: src/components/popover/PopoverContent.vue: patch does not apply
+error: patch failed: sr
+  rows/GM-8.over-leave.patch: applies
+  cure.patch: FAILS: error: patch failed: src/components/popover/PopoverContent.vue:12
+error: src/components/popover/PopoverContent.vue: patch does not apply
+error: patch failed: sr
+  GM-5, GM-12, GM-4b, GM-8.over-leave in turn: all apply
+  press-idle.patch over the merge: applies

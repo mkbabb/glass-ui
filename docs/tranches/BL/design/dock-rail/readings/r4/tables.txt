@@ -1,0 +1,148 @@
+STREAMS (behind, % of the sweep (behind from the stream's second frame) / ms the ring moves after the page stops)
+| page | stream | Chromium rc.3 | Chromium cure | WebKit rc.3 | WebKit cure |
+| --- | --- | --- | --- | --- | --- |
+| 3000 px | twelve wheel notches | 12 % (12 %) / 221.5 ms | 0 % (0 %) / 0 ms | 12.41 % (12.41 %) / 250 ms | 0 % (0 %) / 0 ms |
+| 3000 px | the page's ease-out, 80 % to 10 % | 49.41 % (49.41 %) / 259.6 ms | 4.1 % (0 %) / 0 ms | 42.4 % (42.4 %) / 266 ms | 6.76 % (0 %) / 0 ms |
+| 3000 px | the page's +3 % a frame | 41.26 % (41.26 %) / 265.3 ms | 3 % (0 %) / 0 ms | 33.95 % (33.95 %) / 282 ms | 3 % (0 %) / 0 ms |
+| 3000 px | `scrollTo` smooth, 5 % to 70 % | 44.2 % (44.2 %) / 258.7 ms | 0 % (0 %) / 0 ms | 49.83 % (49.83 %) / 282 ms | 4.71 % (0 %) / 0 ms |
+| 3000 px | Page Down three times | 36.54 % (36.54 %) / 240.7 ms | 0 % (0 %) / 0 ms | 32.03 % (32.03 %) / 250 ms | 2.38 % (0 %) / 0 ms |
+| 3000 px | End from 20 % | 71.23 % (71.23 %) / 432.6 ms | 0 % (0 %) / 0 ms | 61.09 % (61.09 %) / 433 ms | 5.38 % (0 %) / 0 ms |
+| 3930 px | twelve wheel notches | 7.6 % (7.6 %) / 207.8 ms | 0 % (0 %) / 0 ms | 8.78 % (8.78 %) / 236 ms | 0 % (0 %) / 0 ms |
+| 3930 px | the page's ease-out, 80 % to 10 % | 49.57 % (49.57 %) / 261.1 ms | 2.08 % (0 %) / 0 ms | 43.04 % (43.04 %) / 282 ms | 5.45 % (0 %) / 0 ms |
+| 3930 px | the page's +3 % a frame | 41.23 % (41.23 %) / 263.7 ms | 3 % (0 %) / 0 ms | 33.51 % (33.51 %) / 277 ms | 3 % (0 %) / 0 ms |
+| 3930 px | `scrollTo` smooth, 5 % to 70 % | 42.12 % (42.12 %) / 250.7 ms | 0 % (0 %) / 0 ms | 49.85 % (49.85 %) / 278 ms | 4.19 % (0 %) / 0 ms |
+| 3930 px | Page Down three times | 25.34 % (25.34 %) / 253.4 ms | 0 % (0 %) / 0 ms | 22.2 % (22.2 %) / 266 ms | 0 % (0 %) / 0 ms |
+| 3930 px | End from 20 % | 71.25 % (71.25 %) / 281.4 ms | 0 % (0 %) / 0 ms | 61.37 % (61.37 %) / 296 ms | 4.09 % (0 %) / 0 ms |
+| 9000 px | twelve wheel notches | 3.05 % (3.05 %) / 162.1 ms | 0 % (0 %) / 0 ms | 3.21 % (3.21 %) / 192 ms | 0 % (0 %) / 0 ms |
+| 9000 px | the page's ease-out, 80 % to 10 % | 49.41 % (49.41 %) / 267.2 ms | 3.67 % (0 %) / 0 ms | 42.94 % (42.94 %) / 283 ms | 0 % (0 %) / 0 ms |
+| 9000 px | the page's +3 % a frame | 41.26 % (41.26 %) / 266.1 ms | 3 % (0 %) / 0 ms | 33.93 % (33.93 %) / 274 ms | 3 % (0 %) / 0 ms |
+| 9000 px | `scrollTo` smooth, 5 % to 70 % | 36.33 % (36.33 %) / 0 ms | 0 % (0 %) / 0 ms | 49.56 % (49.56 %) / 282 ms | 4.04 % (0 %) / 0 ms |
+| 9000 px | Page Down three times | 9.47 % (9.47 %) / 219.6 ms | 0 % (0 %) / 0 ms | 8.35 % (8.35 %) / 224 ms | 0 % (0 %) / 0 ms |
+| 9000 px | End from 20 % | 71.26 % (71.26 %) / 278.8 ms | 0 % (0 %) / 0 ms | 61.27 % (61.27 %) / 429 ms | 5.43 % (0 %) / 0 ms |
+
+FIRST STEPS (the first frame's step, % of the sweep, cure)
+  chromium: 3000/notch 4.76, 3000/eo 4.1, 3000/lin 3, 3000/smooth 0.1, 3000/pgdn 0.19, 3000/end 0.24, 3930/notch 3.3, 3930/eo 2.08, 3930/lin 3, 3930/smooth 0.07, 3930/pgdn 0.2, 3930/end 0.99, 9000/notch 1.23, 9000/eo 3.67, 9000/lin 3, 9000/smooth 0.01, 9000/pgdn 0.06, 9000/end 0.81
+  webkit: 3000/notch 4.76, 3000/eo 6.76, 3000/lin 3, 3000/smooth 4.71, 3000/pgdn 2.38, 3000/end 5.38, 3930/notch 3.3, 3930/eo 5.45, 3930/lin 3, 3930/smooth 4.19, 3930/pgdn 0.83, 3930/end 4.09, 9000/notch 1.23, 9000/eo 6.77, 9000/lin 3, 9000/smooth 4.04, 9000/pgdn 0.19, 9000/end 5.43
+
+STREAMS ON ATLAS'S LINE
+| page | stream | Chromium the line | Chromium with the port | WebKit the line | WebKit with the port |
+| --- | --- | --- | --- | --- | --- |
+| 3000 px | twelve wheel notches | 11 % (11 %) / 213.7 ms | 0 % (0 %) / 0 ms | 12.75 % (12.75 %) / 216 ms | 0 % (0 %) / 0 ms |
+| 3000 px | the page's ease-out, 80 % to 10 % | 50.41 % (50.41 %) / 212.8 ms | 3.57 % (0 %) / 0 ms | 43.32 % (43.32 %) / 211 ms | 8.05 % (0 %) / 0 ms |
+| 3000 px | the page's +3 % a frame | 41.46 % (41.46 %) / 213.8 ms | 3 % (0 %) / 0 ms | 33.73 % (33.73 %) / 223 ms | 3 % (0 %) / 0 ms |
+| 3000 px | `scrollTo` smooth, 5 % to 70 % | 45.03 % (45.03 %) / 214.3 ms | 0 % (0 %) / 0 ms | 50.19 % (50.19 %) / 223 ms | 3.81 % (0 %) / 0 ms |
+| 3000 px | Page Down three times | 36.88 % (36.88 %) / 213.1 ms | 0 % (0 %) / 0 ms | 32.23 % (32.23 %) / 223 ms | 2.09 % (2.09 %) / 0 ms |
+| 3000 px | End from 20 % | 71.89 % (71.89 %) / 214.3 ms | 0 % (0 %) / 0 ms | 61.37 % (61.37 %) / 223 ms | 4.67 % (0 %) / 0 ms |
+| 3930 px | twelve wheel notches | 7.9 % (7.9 %) / 208.8 ms | 0 % (0 %) / 0 ms | 8.76 % (8.76 %) / 221 ms | 0 % (0 %) / 0 ms |
+| 3930 px | the page's ease-out, 80 % to 10 % | 50.71 % (50.71 %) / 216.1 ms | 3.63 % (0 %) / 0 ms | 43.04 % (43.04 %) / 212 ms | 7.62 % (0 %) / 0 ms |
+| 3930 px | the page's +3 % a frame | 41.44 % (41.44 %) / 216 ms | 3 % (0 %) / 0 ms | 34.05 % (34.05 %) / 210 ms | 3 % (0 %) / 0 ms |
+| 3930 px | `scrollTo` smooth, 5 % to 70 % | 43.26 % (43.26 %) / 212.9 ms | 0 % (0 %) / 0 ms | 50.32 % (50.32 %) / 213 ms | 4.39 % (0 %) / 0 ms |
+| 3930 px | Page Down three times | 25.53 % (25.53 %) / 216.2 ms | 0 % (0 %) / 0 ms | 22.44 % (22.44 %) / 221 ms | 0 % (0 %) / 0 ms |
+| 3930 px | End from 20 % | 71.01 % (71.01 %) / 214.9 ms | 0 % (0 %) / 0 ms | 61.26 % (61.26 %) / 222 ms | 4.98 % (0 %) / 0 ms |
+| 9000 px | twelve wheel notches | 2.83 % (2.83 %) / 212.6 ms | 0 % (0 %) / 0 ms | 3.31 % (3.31 %) / 212 ms | 0 % (0 %) / 0 ms |
+| 9000 px | the page's ease-out, 80 % to 10 % | 50.46 % (50.46 %) / 215.7 ms | 3.75 % (0 %) / 0 ms | 42.85 % (42.85 %) / 216 ms | 6.33 % (0 %) / 0 ms |
+| 9000 px | the page's +3 % a frame | 41.43 % (41.43 %) / 213.1 ms | 3 % (0 %) / 0 ms | 33.14 % (33.14 %) / 213 ms | 3 % (0 %) / 0 ms |
+| 9000 px | `scrollTo` smooth, 5 % to 70 % | 37.58 % (37.58 %) / 0 ms | 0 % (0 %) / 0 ms | 50.33 % (50.33 %) / 216 ms | 4.41 % (0 %) / 0 ms |
+| 9000 px | Page Down three times | 9.57 % (9.57 %) / 211.8 ms | 0 % (0 %) / 0 ms | 8.36 % (8.36 %) / 211 ms | 0 % (0 %) / 0 ms |
+| 9000 px | End from 20 % | 71.91 % (71.91 %) / 214.1 ms | 0 % (0 %) / 0 ms | 61.95 % (61.95 %) / 226 ms | 0 % (0 %) / 0 ms |
+
+ARIM (a jump from 20 % to 80 % with no wheel or touch: largest one-frame share / ms to land)
+| tree | motion | Chromium: atlas's rule | Chromium: no host rule | WebKit: atlas's rule | WebKit: no host rule |
+| --- | --- | --- | --- | --- | --- |
+| r4-base | allowed | 0.067 / 282.1 ms | 0.067 / 282.1 ms | 0.116 / 437 ms | 0.116 / 437 ms |
+| r4-base | Reduce Motion | 1 / 10.1 ms | 1 / 10.1 ms | 1 / 3 ms | 1 / 3 ms |
+| r5-cure | allowed | 0.067 / 269.6 ms | 0.067 / 269.6 ms | 0.133 / 433 ms | 0.133 / 433 ms |
+| r5-cure | Reduce Motion | 0.08 / 134.4 ms | 0.08 / 134.4 ms | 0.151 / 134 ms | 0.151 / 134 ms |
+| o29-base | allowed | 0.079 / 217 ms | 0.079 / 217 ms | 0.156 / 225 ms | 0.156 / 225 ms |
+| o29-base | Reduce Motion | 1 / 3.2 ms | 1 / 3.2 ms | 1 / 12 ms | 1 / 12 ms |
+| r5-o29 | allowed | 0.09 / 221.2 ms | 0.09 / 221.2 ms | 0.138 / 218 ms | 0.138 / 218 ms |
+| r5-o29 | Reduce Motion | 1 / 4.2 ms | 1 / 4.2 ms | 1 / 11 ms | 1 / 11 ms |
+
+JUMPS (the largest one-frame share of a jump, over all its frames; the cell; the longest frame)
+| page | mode | Chromium rc.3 | Chromium cure | WebKit rc.3 | WebKit cure |
+| --- | --- | --- | --- | --- | --- |
+| 3000 px | allowed | 0.105 (jw16); 14.9 ms | 0.129 (jn); 10.6 ms | 0.148 (jj); 20 ms | 0.166 (jn); 20 ms |
+| 3930 px | allowed | 0.099 (jw110); 14.1 ms | 0.107 (jn); 11.1 ms | 0.141 (jw150); 18 ms | 0.145 (jw16); 19 ms |
+| 9000 px | allowed | 0.078 (jw50); 11.6 ms | 0.075 (jw150); 10 ms | 0.15 (jw150); 19 ms | 0.142 (jn); 20 ms |
+| 3000 px | Reduce Motion | 1 (jw16); 10.5 ms | 0.145 (jn); 10.4 ms | 1 (jw16); 20 ms | 0.202 (jn); 22 ms |
+Every jump cell lands: chromium/r4-base true, chromium/r5-cure true, webkit/r4-base true, webkit/r5-cure true.
+
+SEAT STREAMS (the seat's notches and flick, behind / on)
+  chromium r4-base: 3000 notches 11.26 % / 220.3 ms; 3000 flick 37.14 % / 263.2 ms; 3930 notches 7.63 % / 210.3 ms; 3930 flick 37.47 % / 274.4 ms; 9000 notches 2.88 % / 155.3 ms; 9000 flick 38.33 % / 266.3 ms
+  chromium r5-cure: 3000 notches 0 % / 0 ms; 3000 flick 0 % / 0 ms; 3930 notches 0 % / 0 ms; 3930 flick 0 % / 0 ms; 9000 notches 0 % / 0 ms; 9000 flick 0 % / 0 ms
+  chromium o29-base: 3000 notches 10.85 % / 215.6 ms; 3000 flick 38.71 % / 215.6 ms; 3930 notches 8.06 % / 214.1 ms; 3930 flick 38.59 % / 215.3 ms; 9000 notches 2.85 % / 211.1 ms; 9000 flick 38.66 % / 210.6 ms
+  chromium r5-o29: 3000 notches 0 % / 0 ms; 3000 flick 0 % / 0 ms; 3930 notches 0 % / 0 ms; 3930 flick 0 % / 0 ms; 9000 notches 0 % / 0 ms; 9000 flick 0 % / 0 ms
+  webkit r4-base: 3000 notches 12.03 % / 244 ms; 3000 flick 32.15 % / 274 ms; 3930 notches 8.8 % / 237 ms; 3930 flick 32.37 % / 281 ms; 9000 notches 3.28 % / 207 ms; 9000 flick 32.33 % / 284 ms
+  webkit r5-cure: 3000 notches 0 % / 0 ms; 3000 flick 0 % / 0 ms; 3930 notches 0 % / 0 ms; 3930 flick 0 % / 0 ms; 9000 notches 0 % / 0 ms; 9000 flick 0 % / 0 ms
+  webkit o29-base: 3000 notches 12.34 % / 221 ms; 3000 flick 32.51 % / 221 ms; 3930 notches 8.84 % / 223 ms; 3930 flick 32.65 % / 212 ms; 9000 notches 3.29 % / 211 ms; 9000 flick 31.89 % / 211 ms
+  webkit r5-o29: 3000 notches 0 % / 0 ms; 3000 flick 0 % / 0 ms; 3930 notches 0 % / 0 ms; 3930 flick 0 % / 0 ms; 9000 notches 0 % / 0 ms; 9000 flick 0 % / 0 ms
+  chromium o29-base motion jumps on 3000 px: largest share 0.074, all land true
+  chromium o29-base reduce jumps on 3000 px: largest share 1, all land true
+  chromium r5-o29 motion jumps on 3000 px: largest share 0.14, all land true
+  chromium r5-o29 reduce jumps on 3000 px: largest share 1, all land true
+  webkit o29-base motion jumps on 3000 px: largest share 0.133, all land true
+  webkit o29-base reduce jumps on 3000 px: largest share 1, all land true
+  webkit r5-o29 motion jumps on 3000 px: largest share 0.176, all land true
+  webkit r5-o29 reduce jumps on 3000 px: largest share 1, all land true
+
+RUN (mdock: a current seat appears, moves and leaves, 500 ms apart: the dock's width, largest one-frame share / any seat's width, largest one-frame share)
+| change | motion | Chromium rc.3 | Chromium cure | WebKit rc.3 | WebKit cure |
+| --- | --- | --- | --- | --- | --- |
+| none to the second | Reduce Motion | 1 / 1 | 0.081 / 0.081 | 1 / 1 | 0.139 / 0.139 |
+| none to the second | allowed | 0.068 / 0.068 | 0.069 / 0.069 | 0.119 / 0.119 | 0.133 / 0.133 |
+| the second to the fourth | Reduce Motion | - (no change) / 1 | - (no change) / 0.077 | - (no change) / 1 | - (no change) / 0.129 |
+| the second to the fourth | allowed | - (no change) / 0.075 | - (no change) / 0.07 | - (no change) / 0.135 | - (no change) / 0.127 |
+| the fourth to none | Reduce Motion | 1 / 1 | 0.077 / 0.077 | 1 / 1 | 0.139 / 0.139 |
+| the fourth to none | allowed | 0.071 / 0.071 | 0.078 / 0.078 | 0.179 / 0.179 | 0.14 / 0.14 |
+
+FOCUS (Escape from a run seat: where focus lands, 300 ms later)
+| dock | motion | Chromium rc.3 | Chromium cure | WebKit rc.3 | WebKit cure |
+| --- | --- | --- | --- | --- | --- |
+| keyframes' shape, from Back | Reduce Motion | Play | Play | Play | Play |
+| keyframes' shape, from Back | allowed | Play | Play | Play | Play |
+| fourier's shape, from Colour | Reduce Motion | Tools | Tools | Tools | Tools |
+| fourier's shape, from Colour | allowed | Tools | Tools | Tools | Tools |
+
+VEIL (Reduce Motion, daraksha's veil: the largest opacity of the plate or a copy of it / of a seat region or a copy; the most copies at once)
+| tree | Chromium | WebKit |
+| --- | --- | --- |
+| rc.3 | 0 / 0; 0 | 0 / 0; 0 |
+| round 3's cure | 1 / 0; 8 | 0.99 / 0; 8 |
+| this round's cure | 0 / 0; 8 | 0 / 0; 8 |
+
+DOCK (Reduce Motion; each cell Chromium · WebKit)
+| dock, change | rc.3: largest frame share outside the overlap | cure: overlap's lowest alpha / most backdrops | cure: largest frame share outside | cure: seats and rim, largest step at either place | cure: seats and rim, largest move while shown |
+| --- | --- | --- | --- | --- | --- |
+| pdock-unmarked open | 1 · 1 | 1 / 1 · 1 / 1 | 0.08 · 0.125 | 0.08 · 0.133 | 0 px · 0 px |
+| pdock-unmarked close | 1 · 1 | 1 / 1 · 1 / 1 | 0.079 · 0.195 | 0.079 · 0.19 | 0 px · 0 px |
+| pdock-marked open | 1 · 1 | 1 / 1 · 1 / 1 | 0.078 · 0.149 | 0.078 · 0.149 | 0 px · 0 px |
+| pdock-marked close | 1 · 1 | 1 / 1 · 1 / 1 | 0.068 · 0.198 | 0.068 · 0.198 | 0 px · 0 px |
+| pfold fold | 1 · 1 | 1 / 1 · 1 / 1 | 0.146 · 0.41 | 0.146 · 0.41 | 0 px · 0 px |
+| kdock open | 1 · 1 | 1 / 1 · 1 / 1 | 0.07 · 0.13 | 0.07 · 0.13 | 0 px · 107.5 px |
+| kdock close | 1 · 1 | 1 / 1 · 1 / 1 | 0.074 · 0.133 | 0.074 · 0.133 | 0 px · 0 px |
+| rail-direct v-open | 1 · 1 | 1 / 1 · 1 / 1 | 0.078 · 0.131 | none · none | none · none |
+| rail-direct v-close | 1 · 1 | 1 / 1 · 1 / 1 | 0.072 · 0.181 | none · none | none · none |
+| rail-direct h-open | 1 · 1 | 1 / 1 · 1 / 1 | 0.077 · 0.15 | none · none | none · none |
+| rail-direct h-close | 1 · 1 | 1 / 1 · 1 / 1 | 0.078 · 0.143 | none · none | none · none |
+| rail-group v-open | 1 · 1 | 1 / 1 · 1 / 1 | 0.074 · 0.132 | none · none | none · none |
+| rail-group v-close | 1 · 1 | 1 / 1 · 1 / 1 | 0.079 · 0.166 | none · none | none · none |
+| rail-group h-open | 1 · 1 | 1 / 1 · 1 / 1 | 0.074 · 0.127 | none · none | none · none |
+| rail-group h-close | 1 · 1 | 1 / 1 · 1 / 1 | 0.069 · 0.152 | none · none | none · none |
+| pquick quick | - · - | 1 / 1 · 1 / 1 | 0.163 · 0.374 | 0.08 · 0.192 | 0 px · 0 px |
+
+SEATS (each cell Chromium · WebKit)
+| seat | rc.3: transition / largest frame share | cure: transition / largest frame share |
+| --- | --- | --- |
+| a site seat, unmarked run, its own `opacity 144ms` | opacity / 0.06 · opacity / 0.125 | opacity / 0.065 · opacity / 0.111 |
+| `.hd-name`, unmarked run | background-color, color, opacity / 0.105, colour 0.105 · background-color, color, opacity / 0.182, colour 0.18 | background-color, color, opacity / 0.104, colour 0.1 · background-color, color, opacity / 0.2, colour 0.2 |
+| a site seat, marked run, its own `opacity 144ms` | background-color / 1 · background-color / 1 | opacity / 0.063 · opacity / 0.118 |
+| `.hd-name`, marked run | background-color / 1, colour 1 · background-color / 1, colour 1 | background-color, color, opacity / 0.095, colour 0.095 · background-color, color, opacity / 0.188, colour 0.185 |
+| rail, run=direct, vertical: a seat change, any seat's box | 1 · 1 | 0.073 · 0.2 |
+| rail, run=direct, horizontal: a seat change, any seat's box | 1 · 1 | 0.077 · 0.217 |
+| rail, run=group, vertical: a seat change, any seat's box | 0 · 0 | 0 · 0 |
+| rail, run=group, horizontal: a seat change, any seat's box | 0 · 0 | 0 · 0 |
+
+PFOLD IN WEBKIT, READ AGAIN
+  run 1: outside 0.476, overlap 1 / 1, at either place 0.476, move while shown 0 px
+  run 2: outside 0.524, overlap 1 / 1, at either place 0.524, move while shown 0 px
+  run 3: outside 0.541, overlap 1 / 1, at either place 0.541, move while shown 0 px

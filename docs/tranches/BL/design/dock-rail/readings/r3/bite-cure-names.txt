@@ -1,0 +1,16 @@
+# rim and anchor tests on rc.3's source, by name
+      Tests  6 failed | 42 passed (48)
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > reads a trigger with no scale as it paints, and gives one anchor per trigger
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes it about an origin off the centre
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes the trigger's own press scale about its origin
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > draws a scroll in its frame whatever its step, glides a jump, and joins a change to a running glide
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > is a border-width stroke at the host radius, clipped along the axis, with no transition
+ FAIL  tests/styles/typed-track-seam.test.ts > G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring > the fill transform and the rim's glide both ride --spring-dock
+ Test Files  3 failed (3)
+ × tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > reads a trigger with no scale as it paints, and gives one anchor per trigger 1ms
+ × tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes it about an origin off the centre 1ms
+ × tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes the trigger's own press scale about its origin 4ms
+ × tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > draws a scroll in its frame whatever its step, glides a jump, and joins a change to a running glide 27ms
+ × tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > is a border-width stroke at the host radius, clipped along the axis, with no transition 11ms
+ × tests/styles/typed-track-seam.test.ts > G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring > the fill transform and the rim's glide both ride --spring-dock 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯

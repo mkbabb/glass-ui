@@ -1,0 +1,72 @@
+diff --git a/src/components/dock/DockTrigger.vue b/src/components/dock/DockTrigger.vue
+index 2549577..6e93e1c 100644
+--- a/src/components/dock/DockTrigger.vue
++++ b/src/components/dock/DockTrigger.vue
+@@ -23,8 +23,8 @@ import { DOCK_SEAT_ATTR } from "./constants";
+  *   • `for="dropdown"` → reka `DropdownMenuTrigger`;
+  *   • `for="popover"`  → reka `PopoverTrigger`.
+  *
+- * The hover-scale is OFF across the family (dock-controls/triggers.css) so
+- * portaled content anchors smoothly to the trigger. Label policy is native — the
++ * The trigger never scales, on hover or on a press (dock-controls/triggers.css), so
++ * portaled content is placed against its box at rest. Label policy is native — the
+  * greenfield trigger clamps its own label (the retired `clampLabel` prop's
+  * disposition, decided-terminal: label-clamp is a native trigger concern). Reka's
+  * props (`disabled`/…) fall through via `$attrs`; the host is always `SeatHost`'s
+diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
+index 11547e8..2a23e80 100644
+--- a/src/components/dock/styles/controls/triggers.css
++++ b/src/components/dock/styles/controls/triggers.css
+@@ -62,8 +62,6 @@
+         transition:
+             background-color var(--dock-motion-fast),
+             color var(--dock-motion-fast),
+-            /* Press micro-feedback spring (transform-scoped). */ scale
+-                var(--dock-press-spring),
+             opacity var(--dock-motion-fast);
+     }
+ 
+@@ -84,20 +82,14 @@
+         }
+     }
+ 
+-    /* The iOS press darken-plus-shrink (see the icon-button). */
++    /* A press darkens the trigger and does not shrink it. The list, menu or popover that
++       opens on the press is placed against the trigger's box, so a press that shrank the
++       box placed it against the pressed box, and it moved to the box at rest when the
++       press let go: the hover-scale is off above for the same reason.
++       [2026-12-01 · 11.2.0] ~~the iOS press darken-plus-shrink (`--scale-press-dock`),
++       with the shrink dropped under reduced motion only~~. */
+     .dock-trigger:active:not([aria-disabled="true"]) {
+         background: var(--dock-control-press-bg);
+-        scale: var(--scale-press-dock);
+-    }
+-
+-    /* Under reduced motion a press darkens the trigger and does not shrink it, as
+-       `.tap-squish` does. There the scale would land at once, and the list, menu or
+-       popover that opens on the press would be placed against the pressed box and then
+-       move to the trigger at rest when the press lets go. */
+-    @media (prefers-reduced-motion: reduce) {
+-        .dock-trigger:active:not([aria-disabled="true"]) {
+-            scale: 1;
+-        }
+     }
+ 
+     /* [2026-08-25 · BK #47 W2-W9 CURE] ~~`box-shadow: none;`~~ — the same struck line
+@@ -118,15 +110,13 @@
+     }
+ 
+     /* focus-visible ring + disabled paint hoisted to the shared `:where()`
+-       group in dock.css; this rule adds only the box-shadow fade transition.
+-       `scale` keeps the press micro-feedback spring. */
++       group in dock.css; this rule adds only the box-shadow fade transition. */
+     .dock-trigger:focus-visible,
+     .dock-select-trigger:focus-visible,
+     .dock-dropdown-trigger:focus-visible {
+         transition:
+             background-color var(--dock-motion-fast),
+             color var(--dock-motion-fast),
+-            scale var(--dock-press-spring),
+             opacity var(--dock-motion-fast),
+             box-shadow var(--dock-motion-fast);
+     }

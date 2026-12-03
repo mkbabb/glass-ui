@@ -120,43 +120,196 @@ index 883bc71..104f692 100644
          );
      }
  }
-diff --git a/src/components/dock/DockTrigger.vue b/src/components/dock/DockTrigger.vue
-index 2549577..6e93e1c 100644
---- a/src/components/dock/DockTrigger.vue
-+++ b/src/components/dock/DockTrigger.vue
-@@ -23,8 +23,8 @@ import { DOCK_SEAT_ATTR } from "./constants";
-  *   • `for="dropdown"` → reka `DropdownMenuTrigger`;
-  *   • `for="popover"`  → reka `PopoverTrigger`.
-  *
-- * The hover-scale is OFF across the family (dock-controls/triggers.css) so
-- * portaled content anchors smoothly to the trigger. Label policy is native — the
-+ * The trigger never scales, on hover or on a press (dock-controls/triggers.css), so
-+ * portaled content is placed against its box at rest. Label policy is native — the
-  * greenfield trigger clamps its own label (the retired `clampLabel` prop's
-  * disposition, decided-terminal: label-clamp is a native trigger concern). Reka's
-  * props (`disabled`/…) fall through via `$attrs`; the host is always `SeatHost`'s
+diff --git a/src/components/_shared/overlay/anchor.ts b/src/components/_shared/overlay/anchor.ts
+new file mode 100644
+index 0000000..bf9143f
+--- /dev/null
++++ b/src/components/_shared/overlay/anchor.ts
+@@ -0,0 +1,48 @@
++/**
++ * A trigger's box at rest, for the overlay it opens to be placed against.
++ *
++ * A press shrinks a dock trigger about its centre (`scale`, controls/triggers.css), and a
++ * Select, a menu or a popover opens on that press. Placed against the trigger's painted
++ * box, the overlay moved with the press and again when it let go. The box at rest is the
++ * painted box with the trigger's own `scale` undone about its `transform-origin`, so the
++ * overlay holds still through the press and the trigger keeps its squish. A trigger with
++ * no scale is read as it paints. One object per trigger, so the overlay is not re-placed
++ * for a new reference on every render.
++ */
++export interface RestingAnchor {
++    readonly contextElement: Element;
++    getBoundingClientRect(): DOMRect;
++}
++
++const anchors = new WeakMap<Element, RestingAnchor>();
++
++export function restingAnchor(trigger: Element | null | undefined): RestingAnchor | undefined {
++    if (!trigger) return undefined;
++    let anchor = anchors.get(trigger);
++    if (!anchor) {
++        anchor = { contextElement: trigger, getBoundingClientRect: () => restBox(trigger) };
++        anchors.set(trigger, anchor);
++    }
++    return anchor;
++}
++
++function restBox(el: Element): DOMRect {
++    const box = el.getBoundingClientRect();
++    const style = getComputedStyle(el);
++    const [sx = 1, sy = sx] = (style.scale ?? "none").split(" ").map(Number);
++    if (!(sx > 0 && sy > 0) || (sx === 1 && sy === 1)) return box;
++    // The origin as a share of the border box, which `transform-origin` is measured in.
++    const [ox, oy] = style.transformOrigin.split(" ").map(Number.parseFloat);
++    const width = Number.parseFloat(style.width) || box.width / sx;
++    const height = Number.parseFloat(style.height) || box.height / sy;
++    const fx = style.boxSizing === "border-box" && width > 0 ? ox / width : 0.5;
++    const fy = style.boxSizing === "border-box" && height > 0 ? oy / height : 0.5;
++    const restWidth = box.width / sx;
++    const restHeight = box.height / sy;
++    return new DOMRect(
++        box.left - (restWidth - box.width) * fx,
++        box.top - (restHeight - box.height) * fy,
++        restWidth,
++        restHeight,
++    );
++}
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index 514bf69..3f260e1 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -6,6 +6,7 @@
+  * denylist module. Nothing here is new machinery; it is the same three
+  * contracts, stated once, beside each other, with their readers.
+  */
++export { restingAnchor, type RestingAnchor } from "./anchor";
+ export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
+ export { useExitPress } from "./exit-press";
+ export {
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index f20e9d2..e5a51d8 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -512,7 +512,7 @@ function onFullKeydown(event: KeyboardEvent): void {
+    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
+    stays, and taking it would send its own focus return to a live trigger and re-expand
+    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
+-   seat takes it. */
++   seat takes it, never the inert copy a reduced-motion fade holds beside it. */
+ watch(visualExpanded, async (isExpanded, was) => {
+     if (!was || isExpanded) return;
+     const active = document.activeElement;
+@@ -524,7 +524,7 @@ watch(visualExpanded, async (isExpanded, was) => {
+     await nextTick();
+     const target = persistentFace()
+         ? dockEl.value?.querySelector<HTMLElement>(
+-              `.dock-persistent :is(${FOCUSABLE_SELECTOR})`,
++              `.dock-persistent:not([data-copy]) :is(${FOCUSABLE_SELECTOR})`,
+           )
+         : summaryEl.value;
+     if (!target || target.hasAttribute("inert")) return;
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index b28fe45..e2faf24 100644
+index 00ff61b..115d89c 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
-@@ -105,8 +105,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+@@ -119,8 +119,13 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
    expands it from the keyboard.
  - Portaled dropdowns, selects, and popovers keep the dock open through the typed dock
    context and retain their own focus and dismissal semantics.
 -- Collapse, resize, and layer transitions share the dock spring. Reduced motion seats
 -  transitions immediately.
 +- Collapse, resize, and layer transitions share the dock spring. Under reduced motion the
-+  dock lands in its new posture at once: the plate cross-fades between its two boxes and
-+  the faces fade, the run's selected plate fades from the seat it leaves to the seat it
-+  reaches, and the open seat's width eases over the same 140 ms.
++  dock lands in its new posture at once and fades over 140 ms: the plate holds its glass
++  where its two boxes overlap and cross-fades outside it, the faces, the persistent
++  regions and anything placed in the dock's box (a border rim) fade out where they were
++  and in where they are, the run's selected plate fades from the seat it leaves to the
++  seat it reaches, and the open seat's width eases on the same clock, as does a run that
++  gains its first current seat or loses it.
  - Interactive controls preserve a 44px coarse-pointer target floor and a complete
    focus-visible ring.
  
 diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
-index f8bccbd..3957b10 100644
+index f8bccbd..aed1ccb 100644
 --- a/src/components/dock/composables/dockMorphMeasure.ts
 +++ b/src/components/dock/composables/dockMorphMeasure.ts
-@@ -146,6 +146,12 @@ export interface UseDockExpandedSizeReturn {
+@@ -119,6 +119,76 @@ function restSize(
+     );
+ }
+ 
++/* ── The reduced-motion fade's geometry (`fade` below) ─────────────────────────────── */
++
++const CORNERS = [
++    "border-top-left-radius",
++    "border-top-right-radius",
++    "border-bottom-right-radius",
++    "border-bottom-left-radius",
++] as const;
++
++/** A CSS time in milliseconds, written in `ms` or `s`; `fallback` when it is neither. */
++function milliseconds(time: string, fallback: number): number {
++    const value = Number.parseFloat(time);
++    if (!Number.isFinite(value) || value < 0) return fallback;
++    return time.trim().endsWith("ms") ? value : value * 1000;
++}
++
++type Rounded = { left: number; top: number; right: number; bottom: number; radii: number[] };
++
++/** A box's four corner radii, in the page's pixels, as its computed corners give them. */
++function cornersOf(corners: readonly string[], box: DOMRect, k: number): number[] {
++    const most = Math.min(box.width, box.height) / 2;
++    return corners.map((corner) => {
++        const first = corner.trim().split(/\s+/)[0] ?? "0";
++        const value = Number.parseFloat(first) || 0;
++        return Math.min(most, first.endsWith("%") ? (value / 100) * box.width : value * k);
++    });
++}
++
++/** Where two rounded boxes overlap: the common rectangle, each corner rounded as the box
++ *  whose corner it is (the rounder where both are). `null` where they do not overlap. */
++function overlapOf(a: DOMRect, ra: number[], b: DOMRect, rb: number[]): Rounded | null {
++    const left = Math.max(a.left, b.left);
++    const top = Math.max(a.top, b.top);
++    const right = Math.min(a.right, b.right);
++    const bottom = Math.min(a.bottom, b.bottom);
++    if (right - left < 1 || bottom - top < 1) return null;
++    // Corners run top-left, top-right, bottom-right, bottom-left, as `CORNERS` does.
++    const corner = (box: DOMRect, radii: number[], i: number) => {
++        const start = i === 0 || i === 3;
++        const x = start ? box.left - left : box.right - right;
++        const y = i < 2 ? box.top - top : box.bottom - bottom;
++        return Math.abs(x) < 0.5 && Math.abs(y) < 0.5 ? radii[i] : 0;
++    };
++    const radii = [0, 1, 2, 3].map((i) => Math.max(corner(a, ra, i), corner(b, rb, i)));
++    return { left, top, right, bottom, radii };
++}
++
++/** A rounded box as an SVG path, in the coordinates of an element placed at `box`. */
++function roundedPath(o: Rounded, box: DOMRect, k: number): string {
++    const x0 = (o.left - box.left) / k;
++    const y0 = (o.top - box.top) / k;
++    const x1 = (o.right - box.left) / k;
++    const y1 = (o.bottom - box.top) / k;
++    const [tl, tr, br, bl] = o.radii.map((r) => r / k);
++    return (
++        `M${x0 + tl},${y0} H${x1 - tr} A${tr},${tr} 0 0 1 ${x1},${y0 + tr} V${y1 - br} ` +
++        `A${br},${br} 0 0 1 ${x1 - br},${y1} H${x0 + bl} A${bl},${bl} 0 0 1 ${x0},${y1 - bl} ` +
++        `V${y0 + tl} A${tl},${tl} 0 0 1 ${x0 + tl},${y0} Z`
++    );
++}
++
++/** Clip the overlap out of a copy placed at `box`, keeping its shadow round it. */
++function clipOut(el: HTMLElement, o: Rounded, box: DOMRect, k: number): void {
++    const m = 400;
++    const w = box.width / k;
++    const h = box.height / k;
++    const outer = `M${-m},${-m} H${w + m} V${h + m} H${-m} Z`;
++    el.style.setProperty("clip-path", `path(evenodd, "${outer} ${roundedPath(o, box, k)}")`);
++}
++
+ export interface UseDockExpandedSizeOptions {
+     rootEl: Ref<HTMLElement | null>;
+     contentEl: Ref<HTMLElement | null>;
+@@ -146,6 +216,12 @@ export interface UseDockExpandedSizeReturn {
      anchor: () => void;
      /** Clear the origins `anchor` wrote. The morph calls this when it settles. */
      release: () => void;
@@ -169,7 +322,37 @@ index f8bccbd..3957b10 100644
  }
  
  type Span = { start: number; size: number };
-@@ -650,10 +656,180 @@ export function useDockExpandedSize(
+@@ -636,13 +712,28 @@ export function useDockExpandedSize(
+     let firstScroll: { left: number; top: number } | null = null;
+ 
+     function rigidRegions(root: HTMLElement): HTMLElement[] {
+-        return [...root.querySelectorAll<HTMLElement>(":scope > .dock-controls > .dock-persistent")];
++        return [
++            ...root.querySelectorAll<HTMLElement>(
++                ":scope > .dock-controls > .dock-persistent:not([data-copy])",
++            ),
++        ];
+     }
+ 
+     function panes(): HTMLElement[] {
+         return [expandedEl.value, collapsedEl.value].filter((el): el is HTMLElement => !!el);
+     }
+ 
++    /** What the reduced-motion fade carries besides the plate and the faces: each
++     *  persistent region, and whatever a host placed in the dock's own box (a rim). */
++    function carried(root: HTMLElement): HTMLElement[] {
++        const own = [...root.children].filter(
++            (el): el is HTMLElement =>
++                el instanceof HTMLElement &&
++                !el.matches(".dock-plate, .dock-controls, .dock-run-status, [data-copy]"),
++        );
++        return [...rigidRegions(root), ...own];
++    }
++
+     function first(): void {
+         const root = rootEl.value;
+         if (!root) return;
+@@ -650,10 +741,298 @@ export function useDockExpandedSize(
          firstBoxes = new Map(
              [root, ...rigidRegions(root), ...panes()].map((el) => [el, span(el, a)] as const),
          );
@@ -178,11 +361,13 @@ index f8bccbd..3957b10 100644
 +        const ink = plate ? getComputedStyle(plate) : null;
 +        firstPaint = {
 +            boxes: new Map(
-+                [root, ...panes(), ...plateCopies(root)].map(
++                [root, ...panes(), ...allCopies(root), ...carried(root)].map(
 +                    (el) => [el, el.getBoundingClientRect()] as const,
 +                ),
 +            ),
 +            radius: style.borderRadius,
++            corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
++            rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
 +            shadow: style.boxShadow,
 +            plate: Object.fromEntries(
 +                ["background-color", "border-color", "backdrop-filter"].map(
@@ -196,35 +381,44 @@ index f8bccbd..3957b10 100644
  
 +    /*
 +     * THE REDUCED-MOTION CROSS-FADE. Under reduced motion the dock lands in its new posture
-+     * in one frame, and nothing travels. What it painted must not cut either: two copies of
-+     * the plate (`[data-copy]`, each with the root's shadow) fade between the two boxes, the
-+     * one the frame before the change painted fading out, in the paint it showed, as the one
-+     * it now rests in fades in, while the plate itself and the root's shadow stand down; at
-+     * the end the plate is back, at full strength, exactly where its last copy stood. The
-+     * copies follow the plate in the tree, the larger box over the smaller, so the shadow
-+     * the smaller casts lies under the larger's glass. The face that left fades out
-+     * (layers.css) at the box it painted. A change made while a fade runs fades every copy
-+     * out from the strength it has and fades a new one in at the new box.
-+     *
-+     * Where the two boxes overlap, two plates at partial strength stack: at the middle of
-+     * the fade each shows half, and together they cover three quarters of the backdrop
-+     * (`a + b − ab`), so a quarter of the sharp page shows through for a few frames. Any
-+     * other schedule of two plates trades that for a doubled plate (both at full strength
-+     * at some frame); one plate in the overlap needs each copy clipped out of the other's
-+     * box.
++     * in one frame, and nothing travels. What it painted must not cut either. The plate and
++     * the root's shadow stand down, and copies of the plate (`[data-copy]`) carry the
++     * change over `--dock-fade-reduced` on `--exit-curve`:
++     * - Where the two boxes overlap, one copy holds the glass at full strength throughout,
++     *   its ink eased from the old posture's to the new's. So the plate there never thins
++     *   and no second backdrop stacks on it.
++     * - Outside the overlap, the old box's glass fades out, in the paint it showed, and the
++     *   new box's fades in, each with its own shadow.
++     * - The two edges cross-fade, the old one out and the new one in.
++     * Each persistent region, and anything a host placed in the dock's box (a border rim),
++     * that the change moved fades out at the box it painted, as a copy, as the region
++     * itself fades in where it now stands. The face that left fades out (layers.css) at the
++     * box it painted. At the end the plate is back, at full strength, where its copies
++     * stood. A change back to the box a running fade leaves (an open closed at once) plays
++     * that fade back from where it stands, the overlap still held. Any other change made
++     * while a fade runs fades every copy out from the strength it shows and fades the new
++     * box in.
 +     * [2026-12-01 · 11.2.0] ~~the box and the plate changed size in one frame while only
-+     * the faces faded~~.
++     * the faces faded~~. [2026-12-03 · 11.2.0] ~~two whole copies crossing over~~: where
++     * the boxes overlapped they composited to three quarters at the middle of the fade, and
++     * the persistent regions and a rim in the box moved in one frame.
 +     */
 +    let firstPaint: {
 +        boxes: Map<HTMLElement, DOMRect>;
 +        radius: string;
++        corners: string[];
++        rounds: Map<HTMLElement, string>;
 +        shadow: string;
 +        plate: Record<string, string>;
 +    } | null = null;
 +    let fading: Animation | null = null;
++    let regionFades: Animation[] = [];
 +
-+    function plateCopies(root: HTMLElement): HTMLElement[] {
-+        return [...root.querySelectorAll<HTMLElement>(":scope > .dock-plate[data-copy]")];
++    /** Every copy the fade placed: the plate's and the carried regions'. */
++    function allCopies(root: HTMLElement): HTMLElement[] {
++        return [
++            ...root.querySelectorAll<HTMLElement>(":scope > [data-copy], :scope > .dock-controls > [data-copy]"),
++        ];
 +    }
 +
 +    /** Hold a pane at a painted box (`null` lets it go); `k` is the dock's scale. */
@@ -259,67 +453,172 @@ index f8bccbd..3957b10 100644
 +        const k = base.width / getSize(plate, "horizontal");
 +        if (!(k > 0)) return;
 +
-+        // The posture's own shadow, with a running fade's stand-down lifted for the read.
++        // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
++        // veil that hides it), with a running fade's stand-down lifted for the read.
 +        root.style.removeProperty("box-shadow");
++        plate.style.removeProperty("opacity");
 +        const style = getComputedStyle(root);
 +        const shadow = style.boxShadow;
-+        const seconds = Number.parseFloat(style.getPropertyValue("--dock-fade-reduced"));
++        const ink = getComputedStyle(plate);
 +        const timing = {
-+            duration: (Number.isFinite(seconds) ? seconds : 0.14) * 1000,
++            duration: milliseconds(style.getPropertyValue("--dock-fade-reduced"), 140),
 +            easing: style.getPropertyValue("--exit-curve").trim() || "ease-out",
 +            fill: "forwards" as const,
 +        };
-+        // A copy sits where the plate does (`inset: 0`), moved to a painted box.
++        const shown = (el: HTMLElement) => {
++            const opacity = Number.parseFloat(getComputedStyle(el).opacity);
++            return Number.isFinite(opacity) ? opacity : 1;
++        };
++        const strength = shown(plate);
++        const fadeIn = (el: HTMLElement, to = strength) => el.animate([{ opacity: 0 }, { opacity: to }], timing);
++        const fadeOut = (el: HTMLElement, from = strength) => el.animate([{ opacity: from }, { opacity: 0 }], timing);
++        // A copy sits in the root's padding box, as the plate does, at a painted box.
 +        const place = (el: HTMLElement, box: DOMRect) => {
++            el.style.setProperty("position", "absolute");
 +            el.style.setProperty("inset", "auto");
++            el.style.setProperty("margin", "0");
++            el.style.setProperty("box-sizing", "border-box");
 +            el.style.setProperty("left", `${(box.left - base.left) / k}px`);
 +            el.style.setProperty("top", `${(box.top - base.top) / k}px`);
 +            el.style.setProperty("width", `${box.width / k}px`);
 +            el.style.setProperty("height", `${box.height / k}px`);
 +        };
-+        // The copy that leaves keeps the plate's paint as it showed, so a host rule keyed on
-+        // the posture's class does not restyle it while it fades.
-+        const copy = (look: { radius: string; shadow: string; plate?: Record<string, string> }) => {
++        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). The
++        // copy that leaves keeps the paint it showed, so a host rule keyed on the posture's
++        // class does not restyle it while it fades.
++        const old = { radius: paint.radius, shadow: paint.shadow, plate: paint.plate };
++        const copy = (part: "glass" | "edge", box: DOMRect, look?: typeof old) => {
 +            const el = plate.cloneNode(false) as HTMLElement;
 +            el.removeAttribute("style");
-+            el.setAttribute("data-copy", "");
++            el.setAttribute("data-copy", part);
 +            el.style.setProperty("pointer-events", "none");
 +            el.style.setProperty("clip-path", "none");
-+            el.style.setProperty("border-radius", look.radius);
-+            el.style.setProperty("box-shadow", look.shadow);
-+            for (const [property, value] of Object.entries(look.plate ?? {})) {
-+                if (value) el.style.setProperty(property, value);
++            if (look) {
++                el.style.setProperty("border-radius", look.radius);
++                for (const [property, value] of Object.entries(look.plate)) {
++                    if (value) el.style.setProperty(property, value);
++                }
 +            }
++            if (part === "glass") {
++                el.style.setProperty("border-color", "transparent");
++                el.style.setProperty("box-shadow", look ? look.shadow : shadow);
++            } else {
++                el.style.setProperty("background", "transparent");
++                el.style.setProperty("backdrop-filter", "none");
++                el.style.setProperty("box-shadow", "none");
++                el.style.setProperty("--glass-grain-opacity", "0");
++            }
++            place(el, box);
 +            return el;
 +        };
-+        const fadeOut = (el: HTMLElement, from: number) =>
-+            el.animate([{ opacity: from }, { opacity: 0 }], timing);
 +
-+        // A fade already running: each copy keeps the box it painted and fades out from
-+        // the strength it shows. Otherwise the plate fades out at the box it painted.
-+        const copies = plateCopies(root);
-+        for (const el of copies) {
-+            const box = paint.boxes.get(el);
-+            if (box) place(el, box);
-+            const from = Number.parseFloat(getComputedStyle(el).opacity);
-+            for (const run of el.getAnimations()) run.cancel();
-+            fadeOut(el, Number.isFinite(from) ? from : 1);
++        // A fade already running. A change back to the box the running fade leaves plays
++        // its copies back from where they stand: the leaving box's copies return, the others
++        // fade out with the look they showed, and the overlap stays held while its ink eases
++        // back. Any other change: each copy keeps the box it painted and fades out from the
++        // strength it shows, and the new box fades in whole.
++        // A copy sits in the root, so the change moved it with the root: put it back first.
++        const running = allCopies(root);
++        for (const el of running) {
++            const painted = paint.boxes.get(el);
++            if (painted) place(el, painted);
 +        }
-+        if (copies.length === 0) {
-+            const left = copy(paint);
-+            place(left, was);
-+            plate.after(left);
-+            fadeOut(left, 1);
-+            copies.push(left);
++        const near = (a: DOMRect, b: DOMRect) =>
++            Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.right - b.right), Math.abs(a.bottom - b.bottom)) < 0.5;
++        const back = running.filter((el) => (el.dataset.copy === "glass" || el.dataset.copy === "edge") && near(el.getBoundingClientRect(), base));
++        const returning = back.some((el) => el.dataset.copy === "glass");
++        let returned: Animation | null = null;
++        for (const el of running) {
++            const from = shown(el);
++            const now = getComputedStyle(el);
++            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter };
++            for (const animation of el.getAnimations()) animation.cancel();
++            if (returning && el.dataset.copy === "hold") {
++                el.animate([look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }], timing);
++            } else if (returning && back.includes(el)) {
++                const animation = el.animate([{ opacity: from }, { opacity: strength }], timing);
++                if (el.dataset.copy === "glass") returned = animation;
++            } else {
++                // The copy the playback lets go keeps the look it showed: its glass or its
++                // edge, as the posture it was cut in painted it.
++                const part = el.dataset.copy;
++                if (returning && (part === "glass" || part === "edge")) {
++                    el.style.setProperty("border-radius", old.radius);
++                    const keep = part === "glass" ? ["background-color", "backdrop-filter"] : ["border-color"];
++                    for (const property of keep) {
++                        if (old.plate[property]) el.style.setProperty(property, old.plate[property]);
++                    }
++                }
++                fadeOut(el, from);
++            }
 +        }
-+        // The plate at its new box, in the posture it rests in, with that posture's shadow:
-+        // over the copies when its box is the larger, else under them.
-+        const entering = copy({ radius: "inherit", shadow });
-+        if (base.width * base.height < was.width * was.height) plate.after(entering);
-+        else copies[copies.length - 1].after(entering);
-+        const enter = entering.animate([{ opacity: 0 }, { opacity: 1 }], timing);
++        const larger = base.width * base.height >= was.width * was.height;
++        const enterGlass = returning ? null : copy("glass", base);
++        const enterEdge = returning ? null : copy("edge", base);
++        if (enterGlass && enterEdge && running.length === 0) {
++            // The overlap, held by one copy at full strength whose ink eases to the new
++            // posture's; outside it, each box's glass has its own fade.
++            const overlap = overlapOf(was, cornersOf(paint.corners, was, k), base, cornersOf(CORNERS.map((c) => ink.getPropertyValue(c)), base, k));
++            const leaveGlass = copy("glass", was, old);
++            const leaveEdge = copy("edge", was, old);
++            const glasses = larger ? [leaveGlass, enterGlass] : [enterGlass, leaveGlass];
++            plate.after(...glasses, leaveEdge, enterEdge);
++            fadeOut(leaveGlass);
++            fadeOut(leaveEdge);
++            if (overlap) {
++                for (const el of [leaveGlass, enterGlass]) clipOut(el, overlap, el === leaveGlass ? was : base, k);
++                const holding = copy("glass", base);
++                holding.setAttribute("data-copy", "hold");
++                holding.style.setProperty("box-shadow", "none");
++                holding.style.setProperty("clip-path", `path("${roundedPath(overlap, base, k)}")`);
++                leaveEdge.before(holding);
++                holding.animate(
++                    [
++                        { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter },
++                        { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter },
++                    ],
++                    timing,
++                );
++            }
++        } else if (enterGlass && enterEdge) {
++            plate.after(enterGlass, enterEdge);
++        }
++        if (enterEdge) fadeIn(enterEdge);
++        const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
++        if (!enter) return;
 +        plate.style.setProperty("opacity", "0");
 +        root.style.setProperty("box-shadow", "none");
++
++        // Each region the change moved fades out where it painted, as a copy, as it fades
++        // in where it stands. A copy is inert and nameless, and keeps the radius it showed (a
++        // border rim takes the root's).
++        const shownNow = new Map(carried(root).map((region) => [region, shown(region)] as const));
++        for (const animation of regionFades) animation.cancel();
++        regionFades = [];
++        for (const region of carried(root)) {
++            const from = paint.boxes.get(region);
++            const at = region.getBoundingClientRect();
++            if (!from || from.width < 1 || from.height < 1) continue;
++            const moved = Math.max(
++                Math.abs(at.left - from.left),
++                Math.abs(at.top - from.top),
++                Math.abs(at.right - from.right),
++                Math.abs(at.bottom - from.bottom),
++            );
++            if (moved < 0.5) continue;
++            const ghost = region.cloneNode(true) as HTMLElement;
++            ghost.setAttribute("data-copy", "region");
++            ghost.setAttribute("aria-hidden", "true");
++            ghost.inert = true;
++            for (const named of [ghost, ...ghost.querySelectorAll("[id]")]) named.removeAttribute("id");
++            ghost.style.setProperty("pointer-events", "none");
++            ghost.style.setProperty("border-radius", paint.rounds.get(region) ?? "");
++            place(ghost, from);
++            if (region.classList.contains("dock-persistent-start")) region.before(ghost);
++            else region.after(ghost);
++            fadeOut(ghost, shownNow.get(region));
++            regionFades.push(fadeIn(region, shown(region)));
++        }
 +
 +        // The face that left fades out where it painted (a run keeps the scroll it showed).
 +        for (const pane of panes()) {
@@ -332,13 +631,15 @@ index f8bccbd..3957b10 100644
 +            }
 +        }
 +
-+        // The plate comes back when the last copy to fade in has, with nothing between.
++        // The plate comes back when the last box to fade in has, with nothing between.
 +        fading = enter;
 +        enter.finished.then(
 +            () => {
 +                if (fading !== enter) return;
 +                fading = null;
-+                for (const el of plateCopies(root)) el.remove();
++                for (const el of allCopies(root)) el.remove();
++                for (const animation of regionFades) animation.cancel();
++                regionFades = [];
 +                plate.style.removeProperty("opacity");
 +                root.style.removeProperty("box-shadow");
 +                for (const pane of panes()) hold(pane, null, 1);
@@ -350,7 +651,7 @@ index f8bccbd..3957b10 100644
      function release(): void {
          const root = rootEl.value;
          if (!root) return;
-@@ -814,5 +990,5 @@ export function useDockExpandedSize(
+@@ -814,5 +1193,5 @@ export function useDockExpandedSize(
          }
      }
  
@@ -419,62 +720,30 @@ index 5aa75ee..1ba3a38 100644
   * THE CLOCK IS CAPPED AT ONE 30 HZ FRAME. The spring is ticked here, on each animation
   * frame, by the time since the frame before it, held to one 30 Hz frame (`frameStep`,
 diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
-index 11547e8..2a23e80 100644
+index 11547e8..3931eb7 100644
 --- a/src/components/dock/styles/controls/triggers.css
 +++ b/src/components/dock/styles/controls/triggers.css
-@@ -62,8 +62,6 @@
-         transition:
-             background-color var(--dock-motion-fast),
-             color var(--dock-motion-fast),
--            /* Press micro-feedback spring (transform-scoped). */ scale
--                var(--dock-press-spring),
-             opacity var(--dock-motion-fast);
-     }
- 
-@@ -84,20 +82,14 @@
+@@ -84,16 +84,16 @@
          }
      }
  
 -    /* The iOS press darken-plus-shrink (see the icon-button). */
-+    /* A press darkens the trigger and does not shrink it. The list, menu or popover that
-+       opens on the press is placed against the trigger's box, so a press that shrank the
-+       box placed it against the pressed box, and it moved to the box at rest when the
-+       press let go: the hover-scale is off above for the same reason.
-+       [2026-12-01 · 11.2.0] ~~the iOS press darken-plus-shrink (`--scale-press-dock`),
-+       with the shrink dropped under reduced motion only~~. */
++    /* The iOS press darken-plus-shrink (see the icon-button). The list, menu or popover
++       that opens on the press is placed against the trigger at rest, not the shrunken box
++       (`restingAnchor`, _shared/overlay/anchor.ts), so it holds still through the press. */
      .dock-trigger:active:not([aria-disabled="true"]) {
          background: var(--dock-control-press-bg);
--        scale: var(--scale-press-dock);
--    }
--
--    /* Under reduced motion a press darkens the trigger and does not shrink it, as
+         scale: var(--scale-press-dock);
+     }
+ 
+     /* Under reduced motion a press darkens the trigger and does not shrink it, as
 -       `.tap-squish` does. There the scale would land at once, and the list, menu or
 -       popover that opens on the press would be placed against the pressed box and then
 -       move to the trigger at rest when the press lets go. */
--    @media (prefers-reduced-motion: reduce) {
--        .dock-trigger:active:not([aria-disabled="true"]) {
--            scale: 1;
--        }
-     }
- 
-     /* [2026-08-25 · BK #47 W2-W9 CURE] ~~`box-shadow: none;`~~ — the same struck line
-@@ -118,15 +110,13 @@
-     }
- 
-     /* focus-visible ring + disabled paint hoisted to the shared `:where()`
--       group in dock.css; this rule adds only the box-shadow fade transition.
--       `scale` keeps the press micro-feedback spring. */
-+       group in dock.css; this rule adds only the box-shadow fade transition. */
-     .dock-trigger:focus-visible,
-     .dock-select-trigger:focus-visible,
-     .dock-dropdown-trigger:focus-visible {
-         transition:
-             background-color var(--dock-motion-fast),
-             color var(--dock-motion-fast),
--            scale var(--dock-press-spring),
-             opacity var(--dock-motion-fast),
-             box-shadow var(--dock-motion-fast);
-     }
++       `.tap-squish` does: there the scale would land at once. */
+     @media (prefers-reduced-motion: reduce) {
+         .dock-trigger:active:not([aria-disabled="true"]) {
+             scale: 1;
 diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
 index 1b88668..bc6ca6a 100644
 --- a/src/components/dock/styles/layers.css
@@ -522,10 +791,10 @@ index dd8adde..f721c3a 100644
      /* `--dock-expand-t` — the directional expanded-ness. `--dock-morph-t` is a
         REGISTERED `@property` (initial-value 0), so it is NEVER guaranteed-invalid:
 diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
-index 7b0644a..c63a774 100644
+index 16c7186..26668db 100644
 --- a/src/components/dock/styles/run.css
 +++ b/src/components/dock/styles/run.css
-@@ -596,9 +596,10 @@
+@@ -609,9 +609,10 @@
  
      /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
         A run whose destination carries `aria-current` paints ONE selected plate, on the
@@ -539,100 +808,254 @@ index 7b0644a..c63a774 100644
         containing block is the run's scrolled padding box and it scrolls with the seats
         natively, and out of flow, so the horizontal run's `::before` and `::after` stay
         its reserve boxes. It is no seat (`:not(.dock-run-mark)` above, `isRunSeat` in
-@@ -635,20 +636,42 @@
+@@ -648,17 +649,12 @@
  
      /* Under reduced motion the mark does not travel: it is not drawn, and the selected
         seat paints the same plate itself. A change of destination cross-fades the two
 -       seats' plates over `--duration-fast` on `--exit-curve`, in place. */
-+       seats' plates over `--dock-fade-reduced` on `--exit-curve`, in place: a reduced-motion
-+       fade keeps a clock of 150 ms or less. The fade is on every seat, wherever it sits in
-+       the run, and on what a seat holds.
-+       [2026-12-01 · 11.2.0] ~~over `--duration-fast`~~ (200 ms), and ~~on the run's
-+       children only~~: a seat inside a group changed its plate in one frame. */
++       seats' plates in place (the reduced-motion layer, at the end of this file). */
      @media (prefers-reduced-motion: reduce) {
          .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
              display: none;
          }
  
-         .glass-dock :where(.dock-layers) > .dock-run[data-marked] > *,
-+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat],
-         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] * {
+-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > *,
+-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] * {
 -            transition: background-color var(--duration-fast) var(--exit-curve) !important;
-+            transition: background-color var(--dock-fade-reduced) var(--exit-curve) !important;
-         }
- 
+-        }
+-
          .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
              background-color: var(--dock-control-active-bg);
          }
+@@ -1120,3 +1116,39 @@
+         border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+     }
+ }
 +
-+        /* The open seat's exchange eases on the same clock, as a table column's width does
-+           under reduced motion, so the seat that opens grows, and the seats between it and
-+           the one that closes move, over a fade's length.
-+           [2026-12-02 · 11.2.0] ~~the exchange on the reduced-motion layer's zero clock~~:
-+           the open seat changed and the seats between moved one or two pitches in one
-+           frame. */
++/* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
++   specific than its zero clock, so a site's own transition on a seat, in its own
++   stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
++   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
++     the destination leaves and the one it reaches, wherever each sits in the run, and
++     what a seat holds.
++   - The open seat's exchange eases on the same clock, as a table column's width does
++     under reduced motion: the seat that opens grows as the one that closes shrinks, and
++     the seats between move over a fade's length. A run that gains its first destination
++     or loses its last eases the same way, and the dock's box with it. So the rule reaches
++     every seat of the run, as the exchange's own clock does (above): which seat opens
++     next is not known before it does.
++   [2026-12-03 · 11.2.0] ~~`background-color` over `--duration-fast`, `!important`, on
++   every child of a marked run~~: it took a site's own transition off the seat, and the
++   exchange landed in one frame. */
++@layer reduced-motion {
++    @media (prefers-reduced-motion: reduce) {
++        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
++        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] * {
++            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
++        }
++
 +        .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
 +            transition:
 +                inline-size var(--dock-fade-reduced) var(--exit-curve),
-+                background-color var(--dock-fade-reduced) var(--exit-curve) !important;
++                background-color var(--dock-fade-reduced) var(--exit-curve);
 +        }
++
 +        .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
 +            transition:
 +                block-size var(--dock-fade-reduced) var(--exit-curve),
-+                background-color var(--dock-fade-reduced) var(--exit-curve) !important;
++                background-color var(--dock-fade-reduced) var(--exit-curve);
 +        }
-     }
++    }
++}
+diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
+index e715db1..8f241f6 100644
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -7,6 +7,7 @@ import type {
+ import {
+     outsideAttrs,
+     overlayContentAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+@@ -48,6 +49,10 @@ const forwardedAttrs = computed(() => {
+ const family = useMenuFamily();
+ const ContentComp = family.parts.Content;
+ const PortalComp = family.parts.Portal;
++/* The root overhead publishes `open` and `modal`; the family reads its own reka root
++   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
++   leaves the page's keyboard live and keeps its accelerators. */
++const menuRoot = family.injectRoot();
+ const placementProps = computed(() =>
+     family.trigger === "context"
+         ? {
+@@ -62,12 +67,10 @@ const placementProps = computed(() =>
+               alignOffset: props.alignOffset,
+               avoidCollisions: true,
+               collisionPadding: 16,
++              // Against the trigger at rest, so a press does not move the menu.
++              reference: restingAnchor(menuRoot?.triggerElement?.value),
+           },
+ );
+-/* The root overhead publishes `open` and `modal`; the family reads its own reka root
+-   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
+-   leaves the page's keyboard live and keeps its accelerators. */
+-const menuRoot = family.injectRoot();
+ useModalShortcutBarrier(
+     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
+ );
+diff --git a/src/components/menu/context.ts b/src/components/menu/context.ts
+index bcb3afe..6bc7a83 100644
+--- a/src/components/menu/context.ts
++++ b/src/components/menu/context.ts
+@@ -28,10 +28,12 @@ export type MenuPart =
+     | "SubContent"
+     | "ItemIndicator";
  
-     /* THE LABEL BUDGET — and why it is a CLIP, not a token.
+-/** The live root state a part needs: open, modal, and the root's own close channel. */
++/** The live root state a part needs: open, modal, the root's own close channel, and the
++ *  trigger a dropdown places against (a context menu has none). */
+ export interface MenuRootState {
+     readonly open: Readonly<Ref<boolean>>;
+     readonly modal: Readonly<Ref<boolean>>;
++    readonly triggerElement?: Readonly<Ref<HTMLElement | undefined>>;
+     onOpenChange: (open: boolean) => void;
+ }
+ 
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index ce5fe62..06fb2a0 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -12,6 +12,7 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+ import {
+     outsideAttrs,
+     overlayContentAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+@@ -93,7 +94,7 @@ const placementProps = computed(() => ({
+     sideOffset: props.sideOffset,
+     align: props.align,
+     alignOffset: props.alignOffset,
+-    reference: props.reference ?? ownTrigger.value,
++    reference: props.reference ?? restingAnchor(ownTrigger.value),
+     avoidCollisions: true,
+     collisionPadding: 16,
+ }));
+@@ -180,7 +181,8 @@ const leave = useLeaveFinished({
+    anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
+    a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
+    its content never positioned. The popover's root knows its trigger, so the content
+-   reads it from there, unless a `PopoverAnchor` or a `reference` names another. */
++   reads it from there, at rest (`restingAnchor`: a press does not move it), unless a
++   `PopoverAnchor` or a `reference` names another. */
+ const ownTrigger = computed<Element | undefined>(() => {
+     if (props.reference) return undefined;
+     if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
 diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
-index 8f7c8ce..2a1920e 100644
+index 8f7c8ce..eea0880 100644
 --- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
 +++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,39 @@
++<script lang="ts">
++/* Read by every rim on the page: when the reader last moved the page with a wheel or a
++   touch (one pair of passive listeners for the page's life), and a count of frames, kept
++   for a few frames after each change, so a change can be told to come the frame after
++   another. */
++let readerAt = Number.NEGATIVE_INFINITY;
++let listening = false;
++function listenForTheReader(): void {
++    if (listening) return;
++    listening = true;
++    const mark = () => {
++        readerAt = performance.now();
++    };
++    for (const type of ["wheel", "touchmove"]) {
++        addEventListener(type, mark, { capture: true, passive: true });
++    }
++}
++
++let frame = 0;
++let counting = 0;
++function countFrame(): void {
++    frame++;
++    if (--counting > 0) requestAnimationFrame(countFrame);
++}
++/** The frame a change comes in. */
++function frameOfChange(): number {
++    if (counting <= 0 && typeof requestAnimationFrame === "function") {
++        requestAnimationFrame(countFrame);
++    }
++    counting = 3;
++    return frame;
++}
++</script>
++
  <script setup lang="ts">
 -import { computed, type CSSProperties } from "vue";
-+import { computed, ref, watch, type CSSProperties } from "vue";
++import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
  import type { ScrollProgressRimProps } from "./types";
  
  defineOptions({ name: "ScrollProgressRim" });
-@@ -71,6 +71,44 @@ const marks = computed(() => {
+@@ -71,6 +105,63 @@ const marks = computed(() => {
  
  const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
  
 +/* The ring draws its value in the frame it arrives: the clip has no transition, so a value
-+   the scroll drives never trails the page and stops when the page stops. A change larger
-+   than one frame's scroll (a route, a re-measure, a jump the page makes at once) glides: the
-+   ring is held where it stood by a lag (`--scroll-progress-rim-lag`, in % of the sweep), set
-+   with no transition, and the lag then runs to 0 on the transition the stylesheet gives it.
-+   A change that comes while a glide runs, a scroll step or another jump, moves the ring by
-+   its own size: a step leaves the lag running, and a jump starts from where the lag stands,
-+   so the ring never cuts. A frame's scroll is at most 2 % of the sweep, or twice the step
-+   drawn before it within a few frames (a page painting at 30 Hz included); a step that
-+   glided sets no such size. */
++   the scroll drives never trails the page and stops when the page stops. A change is a
++   scroll, drawn in its frame, when the reader's wheel or touch moved within the last
++   100 ms, when it is at most 2 % of the sweep, or when it comes the frame after another
++   change, the same way: a stream, whatever the size of its steps. Any other change is a
++   jump (a route, a re-measure, a jump the page makes at once) and glides: a Web Animation
++   adds to the ring a lag (`--_scroll-progress-rim-lag`, in % of the sweep) that runs from
++   where the ring stood to 0 on the clock the stylesheet names. Glides add up, so a change
++   that comes while one runs moves the ring by its own size and the glide runs on: the ring
++   never cuts, and no rule a host sets on the rim stops it. A stream's first step is not
++   known from a jump until the frame after it: when that frame brings the stream's next
++   step, at least a quarter of the first, the first step's glide is dropped and the stream
++   is drawn from there. */
 +const STEP = 0.02;
-+const STREAM_MS = 100;
-+const LAG = "--scroll-progress-rim-lag";
++const READER_MS = 100;
 +const rim = ref<HTMLElement | null>(null);
-+let drawnAt = Number.NEGATIVE_INFINITY;
-+let drawnStep = 0;
++let last: { frame: number; step: number; glide: Animation | null } = {
++    frame: Number.NEGATIVE_INFINITY,
++    step: 0,
++    glide: null,
++};
++onMounted(listenForTheReader);
++
++/** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. */
++function glide(by: number): Animation | null {
++    const el = rim.value;
++    if (!el || typeof el.animate !== "function") return null;
++    const style = getComputedStyle(el);
++    const clock = style.getPropertyValue("--_scroll-progress-rim-glide").trim();
++    const duration = Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000);
++    if (!(duration > 0)) return null;
++    return el.animate(
++        { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
++        {
++            duration,
++            easing: style.getPropertyValue("--_scroll-progress-rim-ease").trim() || "ease-out",
++            composite: "add",
++        },
++    );
++}
++
 +watch(
 +    fraction,
 +    (next, prev) => {
-+        const step = Math.abs(next - prev);
-+        const now = performance.now();
-+        const stream = now - drawnAt < STREAM_MS ? 2 * drawnStep : 0;
-+        const glides = step > Math.max(STEP, stream);
-+        drawnAt = now;
-+        drawnStep = glides ? 0 : step;
-+        const el = rim.value;
-+        if (!glides || !el) return;
-+        const held = Number.parseFloat(getComputedStyle(el).getPropertyValue(LAG)) || 0;
-+        el.style.setProperty("transition", "none", "important");
-+        el.style.setProperty(LAG, `${held + (prev - next) * 100}`);
-+        // The held lag is drawn as the transition's start: read style before it runs.
-+        void getComputedStyle(el).getPropertyValue(LAG);
-+        el.style.removeProperty("transition");
-+        el.style.setProperty(LAG, "0");
++        const step = next - prev;
++        const at = frameOfChange();
++        const stream = at - last.frame === 1 && step * last.step > 0;
++        if (stream && last.glide && 4 * Math.abs(step) >= Math.abs(last.step)) {
++            last.glide.cancel();
++        }
++        const drawn =
++            stream || performance.now() - readerAt < READER_MS || Math.abs(step) <= STEP;
++        last = { frame: at, step, glide: drawn ? null : glide(prev - next) };
 +    },
 +    { flush: "sync" },
 +);
@@ -640,7 +1063,7 @@ index 8f7c8ce..2a1920e 100644
  const style = computed<CSSProperties>(() =>
      props.edge === "border"
          ? {}
-@@ -96,6 +134,7 @@ const strokeStyle = computed<CSSProperties>(
+@@ -96,6 +187,7 @@ const strokeStyle = computed<CSSProperties>(
  
  <template>
      <div
@@ -649,7 +1072,7 @@ index 8f7c8ce..2a1920e 100644
          :data-orientation="orientation"
          :data-edge="edge"
 diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
-index 76ebf95..4b3b133 100644
+index 76ebf95..473d174 100644
 --- a/src/components/scroll-progress-rim/styles.css
 +++ b/src/components/scroll-progress-rim/styles.css
 @@ -2,10 +2,11 @@
@@ -668,22 +1091,29 @@ index 76ebf95..4b3b133 100644
   *
   * WHY THE TRACK DOES NOT COMPOSE `.track-well`, in one falsifiable line: the
   * dots are children of `__track`, and 6px dots centred on a 3px band overflow
-@@ -21,6 +22,14 @@
+@@ -21,6 +22,21 @@
   * page's — and the `.glass-value-marks` register: dot geometry, the
   * `--value-mark-*` vocabulary and the family's one `[data-consumed]` swallow
   * law, none of it re-forked here. */
 +/* How far the ring is drawn behind its value, in % of the sweep, while a jump glides
 +   (ScrollProgressRim.vue). Registered so the glides running at once add up. */
-+@property --scroll-progress-rim-lag {
++@property --_scroll-progress-rim-lag {
 +    syntax: "<number>";
 +    inherits: true;
 +    initial-value: 0;
 +}
 +
++/* The glide's clock, registered so the script reads it as one time. */
++@property --_scroll-progress-rim-glide {
++    syntax: "<time>";
++    inherits: false;
++    initial-value: 0s;
++}
++
  @layer components {
      .scroll-progress-rim {
          /* 3px, not 4 (#74 J-9). At 4px the band read as a second chrome edge around
-@@ -58,37 +67,37 @@
+@@ -58,37 +74,37 @@
          inline-size: var(--scroll-progress-rim-width);
      }
  
@@ -692,7 +1122,7 @@ index 76ebf95..4b3b133 100644
 +    .scroll-progress-rim__stroke,
 +    .scroll-progress-rim__fill {
 +        --_scroll-progress-rim-cut: calc(
-+            100% - var(--scroll-progress-rim-fill, 0%) - var(--scroll-progress-rim-lag) * 1%
++            100% - var(--scroll-progress-rim-fill, 0%) - var(--_scroll-progress-rim-lag) * 1%
 +        );
 +    }
 +
@@ -736,7 +1166,7 @@ index 76ebf95..4b3b133 100644
      }
  
      /* ── THE BORDER EDGE — the progress is the host's own border ─────────────────
-@@ -102,7 +111,8 @@
+@@ -102,7 +118,8 @@
  
         The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
         A tick moves one custom property on the stroke: a clip change, no layout and no
@@ -746,7 +1176,7 @@ index 76ebf95..4b3b133 100644
  
         Where the stroke sits: on the host's padding edge, which on a GlassDock is the
         plate's border edge (the plate fills the dock box and the box draws no border).
-@@ -122,16 +132,15 @@
+@@ -122,16 +139,15 @@
          border: var(--scroll-progress-rim-stroke, 1px) solid
              var(--scroll-progress-rim-ink, var(--rainbow-violet));
          border-radius: inherit;
@@ -766,34 +1196,57 @@ index 76ebf95..4b3b133 100644
      }
  
      /* The dot recipe is the value-marks register's — the third copy of it in this
-@@ -140,10 +149,24 @@
+@@ -140,10 +156,26 @@
         measures the vertical axis from the block-end, which is the axis this rim
         already grows along. */
  
-+    /* THE GLIDE'S CLOCK. A change larger than one frame's scroll glides: the script holds
-+       the ring where it stood with the lag, then lets the lag run to 0 on this transition
-+       (ScrollProgressRim.vue). A scroll step leaves it running and a jump restarts it from
-+       where it stands, so the ring never cuts and never trails the scroll.
++    /* THE GLIDE'S CLOCK. A jump glides, and a scroll does not: the script runs the lag
++       from where the ring stood to 0 on this clock and curve, as a Web Animation on the
++       rim, so a host's own `transition` on the rim does not reach it (ScrollProgressRim.vue).
 +       [2026-12-02 · 11.2.0] ~~`transition: clip-path` on the fill and the stroke~~: each
 +       frame of a scroll restarted the glide from where the ring stood, so the ring
 +       trailed the page and kept moving after it stopped. */
 +    .scroll-progress-rim {
-+        transition: --scroll-progress-rim-lag var(--spring-dock-duration) var(--spring-dock);
++        --_scroll-progress-rim-glide: var(--spring-dock-duration);
++        --_scroll-progress-rim-ease: var(--spring-dock);
 +    }
++}
 +
-+    /* Under reduced motion a jump eases on the short control clock and the even curve
-+       glass's reduced fades take, so the ring never cuts and no frame carries much of it.
-+       `!important`, as the reduced-motion fallback is a later layer.
-+       [2026-12-02 · 11.2.0] ~~`transition: none`~~: a jump cut in one frame. */
++/* Under reduced motion a jump eases on the short control clock and the even curve glass's
++   reduced fades take, so the ring never cuts and no frame carries much of it.
++   [2026-12-02 · 11.2.0] ~~`transition: none`~~: a jump cut in one frame. */
++@layer reduced-motion {
      @media (prefers-reduced-motion: reduce) {
 -        .scroll-progress-rim__fill,
 -        .scroll-progress-rim__stroke {
 -            transition: none;
 +        .scroll-progress-rim {
-+            transition: --scroll-progress-rim-lag var(--duration-control) var(--exit-curve) !important;
++            --_scroll-progress-rim-glide: var(--duration-control);
++            --_scroll-progress-rim-ease: var(--exit-curve);
          }
      }
  }
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 817c445..a929282 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -27,6 +27,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
+ import { cn } from "../_shared/class-names";
+ import {
+     outsideAttrs,
++    restingAnchor,
+     useDockParticipation,
+     useExitPress,
+     useLeaveFinished,
+@@ -100,6 +101,8 @@ const rootAttrs = computed(() => ({
+               align: props.align,
+               alignOffset: props.alignOffset,
+               avoidCollisions: true,
++              // Against the trigger at rest, so a press does not move the list.
++              reference: restingAnchor(selectRoot?.triggerElement.value),
+           }),
+ }));
+ /* The stamp comes from the ONE module now, not from a hand-copied attribute
 diff --git a/src/composables/motion/spring/springProjection.ts b/src/composables/motion/spring/springProjection.ts
 index ec4d2e2..9ebdd7f 100644
 --- a/src/composables/motion/spring/springProjection.ts
@@ -873,8 +1326,64 @@ index 0872d00..5266c88 100644
  
      /* ── Interactive-spatial transition default ─────────────────────────────────
         Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
+diff --git a/tests/components/custom/overlay/restingAnchor.test.ts b/tests/components/custom/overlay/restingAnchor.test.ts
+new file mode 100644
+index 0000000..c846733
+--- /dev/null
++++ b/tests/components/custom/overlay/restingAnchor.test.ts
+@@ -0,0 +1,50 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import { restingAnchor } from "@glass/components/_shared/overlay";
++
++/* A dock trigger shrinks to 0.96 about its centre on a press. The overlay it opens is
++   placed against the box the trigger rests in, so the overlay holds still through the
++   press. */
++describe("restingAnchor", () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    const trigger = (scale: string, origin = "50px 22px") => {
++        const el = document.createElement("button");
++        const painted = scale === "none" ? new DOMRect(100, 50, 100, 44) : new DOMRect(102, 50.88, 96, 42.24);
++        vi.spyOn(el, "getBoundingClientRect").mockReturnValue(painted);
++        const real = window.getComputedStyle;
++        vi.spyOn(window, "getComputedStyle").mockImplementation((node, pseudo) =>
++            node === el
++                ? ({ scale, transformOrigin: origin, width: "100px", height: "44px", boxSizing: "border-box" } as CSSStyleDeclaration)
++                : real(node, pseudo),
++        );
++        return el;
++    };
++
++    it("undoes the trigger's own press scale about its origin", () => {
++        const rest = restingAnchor(trigger("0.96"))!.getBoundingClientRect();
++        expect(rest.x).toBeCloseTo(100);
++        expect(rest.y).toBeCloseTo(50);
++        expect(rest.width).toBeCloseTo(100);
++        expect(rest.height).toBeCloseTo(44);
++    });
++
++    it("undoes it about an origin off the centre", () => {
++        // Scaled about the top-left corner, the painted box keeps that corner.
++        const el = trigger("0.96", "0px 0px");
++        vi.mocked(el.getBoundingClientRect).mockReturnValue(new DOMRect(100, 50, 96, 42.24));
++        const rest = restingAnchor(el)!.getBoundingClientRect();
++        expect(rest.x).toBeCloseTo(100);
++        expect(rest.y).toBeCloseTo(50);
++        expect(rest.width).toBeCloseTo(100);
++    });
++
++    it("reads a trigger with no scale as it paints, and gives one anchor per trigger", () => {
++        const el = trigger("none");
++        const anchor = restingAnchor(el)!;
++        expect(anchor.getBoundingClientRect()).toEqual(new DOMRect(100, 50, 100, 44));
++        expect(anchor.contextElement).toBe(el);
++        expect(restingAnchor(el)).toBe(anchor);
++        expect(restingAnchor(null)).toBeUndefined();
++    });
++});
 diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
-index b63dcba..54b7906 100644
+index b63dcba..aeeea1a 100644
 --- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 +++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 @@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
@@ -886,7 +1395,7 @@ index b63dcba..54b7906 100644
  
  import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
  
-@@ -151,13 +151,77 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+@@ -151,13 +151,126 @@ describe("ScrollProgressRim edge=\"border\"", () => {
          expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
      });
  
@@ -900,68 +1409,117 @@ index b63dcba..54b7906 100644
 -        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim__fill,\s*\.scroll-progress-rim__stroke\s*\{\s*transition: none;/);
 +        expect(stroke).toMatch(/clip-path:\s*inset\(0 var\(--_scroll-progress-rim-cut\) 0 0\)/);
 +        // The cut is the part past the value, less the lag a running glide draws behind it.
-+        expect(STYLES).toMatch(/--_scroll-progress-rim-cut:\s*calc\(\s*100% - var\(--scroll-progress-rim-fill, 0%\) - var\(--scroll-progress-rim-lag\) \* 1%\s*\)/);
-+        expect(STYLES).toMatch(/@property --scroll-progress-rim-lag \{\s*syntax: "<number>";\s*inherits: true;\s*initial-value: 0;/);
-+        // Neither clipped element transitions its clip: each value is drawn in its frame.
-+        expect(STYLES).not.toMatch(/^\s*transition:\s*clip-path/m);
-+        // The glide's clock: the dock spring, and under reduced motion the control clock,
-+        // `!important` or the reduced-motion layer's zero clock wins.
-+        expect(STYLES).toMatch(/\.scroll-progress-rim \{\s*transition: --scroll-progress-rim-lag var\(--spring-dock-duration\) var\(--spring-dock\);/);
-+        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim \{\s*transition: --scroll-progress-rim-lag var\(--duration-control\) var\(--exit-curve\) !important;/);
++        expect(STYLES).toMatch(/--_scroll-progress-rim-cut:\s*calc\(\s*100% - var\(--scroll-progress-rim-fill, 0%\) - var\(--_scroll-progress-rim-lag\) \* 1%\s*\)/);
++        expect(STYLES).toMatch(/@property --_scroll-progress-rim-lag \{\s*syntax: "<number>";\s*inherits: true;\s*initial-value: 0;/);
++        expect(STYLES).toMatch(/@property --_scroll-progress-rim-glide \{\s*syntax: "<time>";\s*inherits: false;\s*initial-value: 0s;/);
++        // Nothing in the stylesheet transitions the clip or the lag: each value is drawn in its
++        // frame, and a jump's glide is the script's Web Animation, which no host rule reaches.
++        expect(STYLES).not.toMatch(/^\s*transition:/m);
++        // The glide's clock: the dock spring, and under reduced motion the control clock.
++        expect(STYLES).toMatch(/\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease: var\(--spring-dock\);/);
++        expect(STYLES).toMatch(/@layer reduced-motion \{\s*@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--duration-control\);\s*--_scroll-progress-rim-ease: var\(--exit-curve\);/);
 +    });
 +
-+    it("draws a scroll in its frame, glides a jump, and joins a change to a running glide", async () => {
++    it("draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide", async () => {
++        // Let any frame count an earlier test started run out first.
++        await new Promise((done) => setTimeout(done, 150));
 +        let now = 1000;
 +        const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
-+        // The lag a running glide shows, as the engine computes it.
-+        let running = "0";
++        // Frames by hand: each `frame()` runs the callbacks queued since the last.
++        let queued: FrameRequestCallback[] = [];
++        vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => queued.push(callback));
++        const frame = () => {
++            const run = queued;
++            queued = [];
++            for (const callback of run) callback(now);
++        };
 +        const style = vi.spyOn(window, "getComputedStyle").mockImplementation(
-+            () => ({ getPropertyValue: (name: string) => (name === "--scroll-progress-rim-lag" ? running : "") }) as CSSStyleDeclaration,
++            () =>
++                ({
++                    getPropertyValue: (name: string) =>
++                        ({ "--_scroll-progress-rim-glide": "0.43s", "--_scroll-progress-rim-ease": "linear(0, 1)" })[name] ?? "",
++                }) as CSSStyleDeclaration,
 +        );
-+        const writes: string[] = [];
++        // Each glide the rim starts: where it starts the ring behind its value, and whether it
++        // was dropped.
++        const glides: { by: number; cancelled: boolean; timing: KeyframeAnimationOptions }[] = [];
++        const animate = vi.fn(function (keyframes: PropertyIndexedKeyframes, timing: KeyframeAnimationOptions) {
++            const glide = { by: Number((keyframes["--_scroll-progress-rim-lag"] as string[])[0]), cancelled: false, timing };
++            glides.push(glide);
++            return { cancel: () => (glide.cancelled = true) } as unknown as Animation;
++        });
++        const had = HTMLElement.prototype.animate;
++        HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
 +        try {
-+            const wrapper = mount(ScrollProgressRim, { props: { value: 0.1, edge: "border" } });
-+            const root = wrapper.element as HTMLElement;
-+            const set = root.style.setProperty.bind(root.style);
-+            vi.spyOn(root.style, "setProperty").mockImplementation((name, value, priority) => {
-+                if (name === "--scroll-progress-rim-lag" || name === "transition") writes.push(`${name}=${value}${priority ? "!" : ""}`);
-+                set(name, value, priority);
-+            });
-+            const at = async (ms: number, value: number) => {
-+                now += ms;
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0, edge: "border" }, attachTo: document.body });
++            let value = 0;
++            const wheel = () => window.dispatchEvent(new WheelEvent("wheel", { deltaY: 100 }));
++            // A change `frames` frames after the last, the reader's wheel turning or not.
++            const at = async (frames: number, next: number, reader = false) => {
++                for (let i = 0; i < frames; i++) {
++                    now += 16.7;
++                    frame();
++                }
++                if (reader) wheel();
++                value = next;
 +                await wrapper.setProps({ value });
 +            };
-+            const lag = (w: string) => Number(w.split("=")[1]);
-+            // A scroll after a pause: a wheel notch of 1.2 % of the sweep, then one each frame.
-+            // Each is drawn in its frame.
-+            await at(500, 0.112);
-+            for (let frame = 1; frame <= 12; frame++) await at(16.7, 0.112 + frame * 0.012);
-+            await at(33.4, 0.28); // a page painting at 30 Hz: twice the step, still drawn
-+            expect(writes).toHaveLength(0);
-+            // A jump a second later is held where the ring stood, with no transition, then
-+            // runs to 0 on the stylesheet's.
-+            await at(1000, 0.8);
-+            expect(writes).toHaveLength(3);
-+            expect(writes[0]).toBe("transition=none!");
-+            expect(lag(writes[1])).toBeCloseTo(-52);
-+            expect(writes[2]).toBe("--scroll-progress-rim-lag=0");
-+            expect(root.style.getPropertyValue("transition")).toBe("");
-+            // A re-measure a frame later is drawn in its frame and leaves the glide running.
-+            await at(16.7, 0.81);
-+            expect(writes).toHaveLength(3);
-+            // A second jump inside the glide starts from where the lag stands.
-+            running = "-30";
-+            await at(50, 0.1);
-+            expect(writes).toHaveLength(6);
-+            expect(lag(writes[4])).toBeCloseTo(-30 + 71);
-+            // A scroll that starts while it runs is drawn in its frame, step by step: a jump
-+            // sets no stream size, so the stream's first step is held to 2 %.
-+            for (let frame = 1; frame <= 6; frame++) await at(16.7, 0.1 + frame * 0.015);
-+            expect(writes).toHaveLength(6);
++            // Twelve wheel notches 50 ms apart on a page whose notch is 4.8 % of the sweep:
++            // the reader's own scroll, each drawn in its frame, the first after a pause too.
++            for (let notch = 1; notch <= 12; notch++) await at(notch === 1 ? 30 : 3, notch * 0.048, true);
++            expect(glides).toHaveLength(0);
++            // A stream the page writes itself, with no wheel or touch, 3 % a frame. Its first
++            // step is not known from a jump and glides; the next frame's step names it a stream,
++            // so that glide is dropped and every step is drawn in its frame.
++            for (let step = 1; step <= 10; step++) await at(step === 1 ? 30 : 1, value + 0.03);
++            expect(glides).toHaveLength(1);
++            expect(glides[0].by).toBeCloseTo(-3);
++            expect(glides[0].cancelled).toBe(true);
++            expect(glides[0].timing).toMatchObject({ easing: "linear(0, 1)", composite: "add" });
++            expect(glides[0].timing.duration).toBeCloseTo(430);
++            // An ease-out the page writes back up, from 80 % to 10 %, its first step the
++            // largest: the same.
++            await at(30, 0.8, true);
++            for (const [i, step] of [7.7, 6.3, 5.1, 4, 3.2, 2.4, 1.8, 1.3, 0.9, 0.6, 0.4, 0.2].entries()) {
++                await at(i === 0 ? 30 : 1, value - step / 100);
++            }
++            expect(glides).toHaveLength(2);
++            expect(glides[1].by).toBeCloseTo(7.7);
++            expect(glides[1].cancelled).toBe(true);
++            // The browser's own End, smooth, after a pause: a first step within 2 %, then steps
++            // nine times as large. A stream, whatever its steps' growth: every step is drawn.
++            await at(30, 0.1, true);
++            for (const [i, step] of [1.5, 13.9, 12, 9, 6, 3, 1].entries()) await at(i === 0 ? 30 : 1, value + step / 100);
++            expect(glides).toHaveLength(2);
++            // A jump after a pause glides from where the ring stood.
++            const from = value;
++            await at(30, 0.9);
++            const jump = glides.at(-1)!;
++            expect(jump.by).toBeCloseTo((from - 0.9) * 100);
++            // A write the frame after it, the same way but a small share of it, is drawn in its
++            // frame, and the jump's glide runs on.
++            await at(1, 0.93);
++            expect(jump.cancelled).toBe(false);
++            expect(glides.at(-1)).toBe(jump);
++            // A jump back 50 ms later adds its own glide, from where the first stands: both run.
++            await at(3, 0.2);
++            expect(glides.at(-1)!.by).toBeCloseTo(73);
++            expect(jump.cancelled).toBe(false);
++            // Two writes in one task, each a third of the sweep the same way, are one jump in
++            // one frame, not a stream: both glide, and neither is dropped.
++            await at(30, 0.4);
++            await at(0, 0.73);
++            expect(glides.slice(-2).map((g) => [Math.round(g.by), g.cancelled])).toEqual([[-20, false], [-33, false]]);
++            // The reader's wheel inside those glides is drawn in its frame, step by step.
++            const count = glides.length;
++            for (let notch = 1; notch <= 6; notch++) await at(3, 0.73 + notch * 0.04, true);
++            expect(glides).toHaveLength(count);
 +            // The value lands in the render that carries the change, on the stroke.
-+            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("19.000%");
++            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("97.000%");
 +            wrapper.unmount();
 +        } finally {
++            HTMLElement.prototype.animate = had;
++            vi.unstubAllGlobals();
 +            style.mockRestore();
 +            clock.mockRestore();
 +        }
@@ -1042,7 +1600,7 @@ index ed68c79..3bee244 100644
 +    });
 +});
 diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
-index 73f05d6..beaddc6 100644
+index 73f05d6..b39b65c 100644
 --- a/tests/styles/typed-track-seam.test.ts
 +++ b/tests/styles/typed-track-seam.test.ts
 @@ -276,13 +276,14 @@ describe("G-PR-PRM-HONEST — reduced motion never paints a determinate lie", ()
@@ -1058,7 +1616,7 @@ index 73f05d6..beaddc6 100644
 +        // The rim draws a scroll in its frame; only a jump glides, on this clock.
          expect(stripComments(RIM_STYLES)).toMatch(
 -            /transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/,
-+            /transition:\s*--scroll-progress-rim-lag var\(--spring-dock-duration\) var\(--spring-dock\)/,
++            /--_scroll-progress-rim-glide:\s*var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease:\s*var\(--spring-dock\)/,
          );
      });
  

@@ -1,0 +1,350 @@
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+index 8f7c8ce..d748848 100644
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -1,5 +1,22 @@
++<script lang="ts">
++/* When the reader last moved the page with a wheel or a touch, read by every rim on the
++   page: one pair of passive listeners for the page's life. */
++let readerAt = Number.NEGATIVE_INFINITY;
++let listening = false;
++function listenForTheReader(): void {
++    if (listening) return;
++    listening = true;
++    const mark = () => {
++        readerAt = performance.now();
++    };
++    for (const type of ["wheel", "touchmove"]) {
++        addEventListener(type, mark, { capture: true, passive: true });
++    }
++}
++</script>
++
+ <script setup lang="ts">
+-import { computed, type CSSProperties } from "vue";
++import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
+ import type { ScrollProgressRimProps } from "./types";
+ 
+ defineOptions({ name: "ScrollProgressRim" });
+@@ -71,6 +88,48 @@ const marks = computed(() => {
+ 
+ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
+ 
++/* The ring draws its value in the frame it arrives: the clip has no transition, so a value
++   the scroll drives never trails the page and stops when the page stops. A scroll is drawn
++   whatever the size of its steps: a change counts as one when the reader's wheel or touch
++   moved within the last 100 ms, or when it follows another change within 100 ms and is at
++   most four times the last step drawn (a programmatic glide, a fling's tail), or when it is
++   at most 2 % of the sweep. Any other change is a jump (a route, a re-measure, a jump the
++   page makes at once) and glides: the ring is held where it stood by a lag
++   (`--_scroll-progress-rim-lag`, in % of the sweep), set with no transition, and the lag
++   then runs to 0 on the transition the stylesheet gives it. A jump sets no step, so a jump
++   that follows a jump glides too. A change that comes while a glide runs moves the ring by
++   its own size: a scroll step leaves the lag running, and a jump starts from where the lag
++   stands, so the ring never cuts. */
++const STEP = 0.02;
++const RUN_MS = 100;
++const RUN_RATIO = 4;
++const LAG = "--_scroll-progress-rim-lag";
++const rim = ref<HTMLElement | null>(null);
++let changedAt = Number.NEGATIVE_INFINITY;
++let drawnStep = 0;
++onMounted(listenForTheReader);
++watch(
++    fraction,
++    (next, prev) => {
++        const step = Math.abs(next - prev);
++        const now = performance.now();
++        if (now - changedAt >= RUN_MS) drawnStep = 0;
++        changedAt = now;
++        const glides = now - readerAt >= RUN_MS && step > Math.max(STEP, RUN_RATIO * drawnStep);
++        if (!glides) drawnStep = step;
++        const el = rim.value;
++        if (!glides || !el) return;
++        const held = Number.parseFloat(getComputedStyle(el).getPropertyValue(LAG)) || 0;
++        el.style.setProperty("transition", "none", "important");
++        el.style.setProperty(LAG, `${held + (prev - next) * 100}`);
++        // The held lag is drawn as the transition's start: read style before it runs.
++        void getComputedStyle(el).getPropertyValue(LAG);
++        el.style.removeProperty("transition");
++        el.style.setProperty(LAG, "0");
++    },
++    { flush: "sync" },
++);
++
+ const style = computed<CSSProperties>(() =>
+     props.edge === "border"
+         ? {}
+@@ -96,6 +155,7 @@ const strokeStyle = computed<CSSProperties>(
+ 
+ <template>
+     <div
++        ref="rim"
+         class="scroll-progress-rim"
+         :data-orientation="orientation"
+         :data-edge="edge"
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+index 76ebf95..f234d47 100644
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -2,10 +2,11 @@
+  *
+  * A linear stadium track sits inset along the host's block-end (horizontal) or
+  * inline-end (vertical) edge; a spectrum fill-pill grows from the leading edge to
+- * the progress fraction, its VISIBLE WIDTH sprung by --spring-dock (the
+- * coordinated-travel row every indicator rides). Discrete progress renders its remaining positions
+- * as dots that crossfade out as the pill swallows them — never an angular sweep,
+- * so it reads true on any host silhouette (the conic-on-a-rectangle break retires).
++ * the progress fraction, its VISIBLE WIDTH drawn in the frame the value arrives and a
++ * jump glided on --spring-dock (the coordinated-travel row every indicator rides).
++ * Discrete progress renders its remaining positions as dots that crossfade out as
++ * the pill swallows them — never an angular sweep, so it reads true on any host
++ * silhouette (the conic-on-a-rectangle break retires).
+  *
+  * WHY THE TRACK DOES NOT COMPOSE `.track-well`, in one falsifiable line: the
+  * dots are children of `__track`, and 6px dots centred on a 3px band overflow
+@@ -21,6 +22,14 @@
+  * page's — and the `.glass-value-marks` register: dot geometry, the
+  * `--value-mark-*` vocabulary and the family's one `[data-consumed]` swallow
+  * law, none of it re-forked here. */
++/* How far the ring is drawn behind its value, in % of the sweep, while a jump glides
++   (ScrollProgressRim.vue). Registered so the glides running at once add up. */
++@property --_scroll-progress-rim-lag {
++    syntax: "<number>";
++    inherits: true;
++    initial-value: 0;
++}
++
+ @layer components {
+     .scroll-progress-rim {
+         /* 3px, not 4 (#74 J-9). At 4px the band read as a second chrome edge around
+@@ -58,37 +67,37 @@
+         inline-size: var(--scroll-progress-rim-width);
+     }
+ 
++    /* What the clip cuts off along the axis: the part past the value, less the lag a
++       running glide draws behind it (below). */
++    .scroll-progress-rim__stroke,
++    .scroll-progress-rim__fill {
++        --_scroll-progress-rim-cut: calc(
++            100% - var(--scroll-progress-rim-fill, 0%) - var(--_scroll-progress-rim-lag) * 1%
++        );
++    }
++
+     .scroll-progress-rim__fill {
+         position: absolute;
+         inset: 0;
+         border-radius: inherit;
+         background: var(--scroll-progress-rim-spectrum, var(--rainbow-violet));
+-        /* spring the width: the clip reveal is the pill's visible length, animated on
+-         * --spring-dock; a growing reveal, never a translated fixed-width thumb */
++        /* the clip reveal is the pill's visible length: a growing reveal, never a
++         * translated fixed-width thumb. It has no transition: each value is drawn in its
++         * frame, and a jump glides through the lag (below). */
+         clip-path: inset(0 100% 0 0 round var(--radius-pill));
+-        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+     }
+ 
+     .scroll-progress-rim[data-orientation="horizontal"] .scroll-progress-rim__fill {
+-        clip-path: inset(
+-            0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 round
+-                var(--radius-pill)
+-        );
++        clip-path: inset(0 var(--_scroll-progress-rim-cut) 0 0 round var(--radius-pill));
+     }
+ 
+     .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl)
+         .scroll-progress-rim__fill {
+-        clip-path: inset(
+-            0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)) round
+-                var(--radius-pill)
+-        );
++        clip-path: inset(0 0 0 var(--_scroll-progress-rim-cut) round var(--radius-pill));
+     }
+ 
+     .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__fill {
+-        clip-path: inset(
+-            calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0 round
+-                var(--radius-pill)
+-        );
++        clip-path: inset(var(--_scroll-progress-rim-cut) 0 0 0 round var(--radius-pill));
+     }
+ 
+     /* ── THE BORDER EDGE — the progress is the host's own border ─────────────────
+@@ -102,7 +111,8 @@
+ 
+        The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
+        A tick moves one custom property on the stroke: a clip change, no layout and no
+-       restyle outside it. The clip glides on the dock spring, and reduced motion cuts it.
++       restyle outside it. Each value is drawn in its own frame; a jump glides on the
++       dock spring (below).
+ 
+        Where the stroke sits: on the host's padding edge, which on a GlassDock is the
+        plate's border edge (the plate fills the dock box and the box draws no border).
+@@ -122,16 +132,15 @@
+         border: var(--scroll-progress-rim-stroke, 1px) solid
+             var(--scroll-progress-rim-ink, var(--rainbow-violet));
+         border-radius: inherit;
+-        clip-path: inset(0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0);
+-        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
++        clip-path: inset(0 var(--_scroll-progress-rim-cut) 0 0);
+     }
+ 
+     .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl) .scroll-progress-rim__stroke {
+-        clip-path: inset(0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)));
++        clip-path: inset(0 0 0 var(--_scroll-progress-rim-cut));
+     }
+ 
+     .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__stroke {
+-        clip-path: inset(calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0);
++        clip-path: inset(var(--_scroll-progress-rim-cut) 0 0 0);
+     }
+ 
+     /* The dot recipe is the value-marks register's — the third copy of it in this
+@@ -140,10 +149,17 @@
+        measures the vertical axis from the block-end, which is the axis this rim
+        already grows along. */
+ 
+-    @media (prefers-reduced-motion: reduce) {
+-        .scroll-progress-rim__fill,
+-        .scroll-progress-rim__stroke {
+-            transition: none;
+-        }
++    /* THE GLIDE'S CLOCK. A jump glides, and a scroll does not: the script holds the ring
++       where it stood with the lag, then lets the lag run to 0 on this transition
++       (ScrollProgressRim.vue). A scroll step leaves it running and a jump restarts it from
++       where it stands, so the ring never cuts and never trails the scroll.
++       [2026-12-02 · 11.2.0] ~~`transition: clip-path` on the fill and the stroke~~: each
++       frame of a scroll restarted the glide from where the ring stood, so the ring
++       trailed the page and kept moving after it stopped. */
++    .scroll-progress-rim {
++        transition: --_scroll-progress-rim-lag var(--spring-dock-duration) var(--spring-dock);
+     }
++
++    /* Under reduced motion the fallback's zero clock reaches this one too, so a jump is
++       drawn in its frame, as before. */
+ }
+diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+index b63dcba..e02fe9e 100644
+--- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
++++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ 
+ import { mount } from "@vue/test-utils";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ 
+ import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
+ 
+@@ -151,13 +151,85 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
+     });
+ 
+-    it("is a border-width stroke at the host radius, clipped along the axis, cut by reduced motion", () => {
++    it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
+         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+         expect(stroke).toMatch(/border-radius:\s*inherit/);
+-        expect(stroke).toMatch(/clip-path:\s*inset\(0 calc\(100% - var\(--scroll-progress-rim-fill, 0%\)\) 0 0\)/);
+-        expect(stroke).toMatch(/transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/);
+-        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim__fill,\s*\.scroll-progress-rim__stroke\s*\{\s*transition: none;/);
++        expect(stroke).toMatch(/clip-path:\s*inset\(0 var\(--_scroll-progress-rim-cut\) 0 0\)/);
++        // The cut is the part past the value, less the lag a running glide draws behind it.
++        expect(STYLES).toMatch(/--_scroll-progress-rim-cut:\s*calc\(\s*100% - var\(--scroll-progress-rim-fill, 0%\) - var\(--_scroll-progress-rim-lag\) \* 1%\s*\)/);
++        expect(STYLES).toMatch(/@property --_scroll-progress-rim-lag \{\s*syntax: "<number>";\s*inherits: true;\s*initial-value: 0;/);
++        // Neither clipped element transitions its clip: each value is drawn in its frame.
++        expect(STYLES).not.toMatch(/^\s*transition:\s*clip-path/m);
++        // The glide's clock is the dock spring; under reduced motion the fallback zeroes it.
++        expect(STYLES).toMatch(/\.scroll-progress-rim \{\s*transition: --_scroll-progress-rim-lag var\(--spring-dock-duration\) var\(--spring-dock\);/);
++        expect(STYLES).not.toMatch(/--_scroll-progress-rim-lag[^;]*!important/);
++    });
++
++    it("draws a scroll in its frame whatever its step, glides a jump, and joins a change to a running glide", async () => {
++        let now = 1000;
++        const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
++        // The lag a running glide shows, as the engine computes it.
++        let running = "0";
++        const style = vi.spyOn(window, "getComputedStyle").mockImplementation(
++            () => ({ getPropertyValue: (name: string) => (name === "--_scroll-progress-rim-lag" ? running : "") }) as CSSStyleDeclaration,
++        );
++        const writes: string[] = [];
++        try {
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0, edge: "border" }, attachTo: document.body });
++            const root = wrapper.element as HTMLElement;
++            const set = root.style.setProperty.bind(root.style);
++            vi.spyOn(root.style, "setProperty").mockImplementation((name, value, priority) => {
++                if (name === "--_scroll-progress-rim-lag" || name === "transition") writes.push(`${name}=${value}${priority ? "!" : ""}`);
++                set(name, value, priority);
++            });
++            let value = 0;
++            const wheel = () => window.dispatchEvent(new WheelEvent("wheel", { deltaY: 100 }));
++            const at = async (ms: number, next: number, reader = false) => {
++                now += ms;
++                if (reader) wheel();
++                value = next;
++                await wrapper.setProps({ value });
++            };
++            const lag = (w: string) => Number(w.split("=")[1]);
++            // Twelve wheel notches 50 ms apart on a page whose notch is 4.8 % of the sweep:
++            // the reader's own scroll, each drawn in its frame, the first after a pause too.
++            for (let notch = 1; notch <= 12; notch++) await at(notch === 1 ? 500 : 50, notch * 0.048, true);
++            expect(writes).toHaveLength(0);
++            // A second later, a scroll the page drives frame by frame with no wheel or touch,
++            // back up, its step rising to 6.3 % and falling back: each step follows the one
++            // before within four times it.
++            for (const [frame, step] of [0.5, 1.5, 3, 4.5, 6, 6.3, 5.5, 4.5, 3.5, 2.5, 1.8, 1.2, 0.8, 0.5].entries()) {
++                await at(frame === 0 ? 1000 : 16.7, value - step / 100);
++            }
++            expect(writes).toHaveLength(0);
++            // A jump a second later is held where the ring stood, with no transition, then
++            // runs to 0 on the stylesheet's.
++            await at(1000, 0.9);
++            expect(writes).toHaveLength(3);
++            expect(writes[0]).toBe("transition=none!");
++            expect(lag(writes[1])).toBeCloseTo((0.155 - 0.9) * 100);
++            expect(writes[2]).toBe("--_scroll-progress-rim-lag=0");
++            expect(root.style.getPropertyValue("transition")).toBe("");
++            // A re-measure a frame later is drawn in its frame and leaves the glide running.
++            await at(16.7, 0.905);
++            expect(writes).toHaveLength(3);
++            // A second jump 50 ms later is no step of a run (a jump sets none): it starts from
++            // where the lag stands.
++            running = "-30";
++            await at(50, 0.2);
++            expect(writes).toHaveLength(6);
++            expect(lag(writes[4])).toBeCloseTo(-30 + 70.5);
++            // The reader's wheel inside that glide is drawn in its frame, step by step.
++            for (let notch = 1; notch <= 6; notch++) await at(50, 0.2 + notch * 0.048, true);
++            expect(writes).toHaveLength(6);
++            // The value lands in the render that carries the change, on the stroke.
++            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("48.800%");
++            wrapper.unmount();
++        } finally {
++            style.mockRestore();
++            clock.mockRestore();
++        }
+     });
+ 
+     it("strokes at the dock plate's own border width inside a GlassDock", () => {
+diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
+index 73f05d6..d6757e5 100644
+--- a/tests/styles/typed-track-seam.test.ts
++++ b/tests/styles/typed-track-seam.test.ts
+@@ -276,13 +276,14 @@ describe("G-PR-PRM-HONEST — reduced motion never paints a determinate lie", ()
+ });
+ 
+ describe("G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring", () => {
+-    it("the fill transform and the rim clip-path both ride --spring-dock", () => {
++    it("the fill transform and the rim's glide both ride --spring-dock", () => {
+         // RED at HEAD: `:140` was a 0.3s cubic. Mutation: put the cubic back.
+         expect(stripComments(PROGRESS)).toMatch(
+             /transition:\s*transform var\(--spring-dock-duration\) var\(--spring-dock\)/,
+         );
++        // The rim draws a scroll in its frame; only a jump glides, on this clock.
+         expect(stripComments(RIM_STYLES)).toMatch(
+-            /transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/,
++            /transition:\s*--_scroll-progress-rim-lag var\(--spring-dock-duration\) var\(--spring-dock\)/,
+         );
+     });
+ 

@@ -1,0 +1,113 @@
+RIM STREAMS: behind (largest gap, % of the sweep, while the page moves) / on (ms the ring moves after the page stops)
+  chromium 3000 notch  rc.3 10.95 % / 222.5 ms   cure 0 % / 0 ms           atlas line + port 0 % / 0 ms
+  chromium 3000 eo     rc.3 48.74 % / 262.9 ms   cure 30.75 % / 0 ms       atlas line + port 25.1 % / 0 ms
+  chromium 3000 lin    rc.3 41.19 % / 265.3 ms   cure 41.17 % / 259.9 ms   atlas line + port 41.64 % / 215.3 ms
+  chromium 3000 smooth rc.3 43.79 % / 252.5 ms   cure 0 % / 0 ms          
+  chromium 3000 pgdn   rc.3 36.52 % / 233 ms     cure 0 % / 0 ms          
+  chromium 3000 end    rc.3 71.23 % / 274.9 ms   cure 0 % / 0 ms          
+  chromium 3000 drag   rc.3 no bar               cure no bar              
+  chromium 9000 notch  rc.3 3.1 % / 169.5 ms     cure 0 % / 0 ms           atlas line + port 0 % / 0 ms
+  chromium 9000 eo     rc.3 49.08 % / 266.4 ms   cure 28.02 % / 0 ms       atlas line + port 26.25 % / 0 ms
+  chromium 9000 lin    rc.3 41.26 % / 268.2 ms   cure 41.23 % / 260.3 ms   atlas line + port 41.62 % / 214.6 ms
+  chromium 9000 smooth rc.3 36.28 % / 0 ms       cure 0 % / 0 ms          
+  chromium 9000 pgdn   rc.3 9.48 % / 215.5 ms    cure 0 % / 0 ms          
+  chromium 9000 end    rc.3 71.23 % / 428.5 ms   cure 0 % / 0 ms          
+  chromium 9000 drag   rc.3 no bar               cure no bar              
+  webkit 3000 notch  rc.3 12.59 % / 245 ms     cure 0 % / 0 ms          
+  webkit 3000 eo     rc.3 42.78 % / 266 ms     cure 59 % / 206 ms       
+  webkit 3000 lin    rc.3 33.97 % / 281 ms     cure 45 % / 278 ms       
+  webkit 3000 smooth rc.3 49.83 % / 283 ms     cure 62.19 % / 370 ms    
+  webkit 3000 pgdn   rc.3 31.72 % / 248 ms     cure 36.76 % / 0 ms      
+  webkit 3000 end    rc.3 60.51 % / 287 ms     cure 76.38 % / 389 ms    
+  webkit 3000 drag   rc.3 no bar               cure no bar              
+  webkit 9000 notch  rc.3 3.32 % / 198 ms      cure 0 % / 0 ms          
+  webkit 9000 eo     rc.3 42.25 % / 269 ms     cure 59.64 % / 206 ms    
+  webkit 9000 lin    rc.3 33.42 % / 280 ms     cure 45 % / 278 ms       
+  webkit 9000 smooth rc.3 49.89 % / 282 ms     cure 62.4 % / 236 ms     
+  webkit 9000 pgdn   rc.3 8.38 % / 231 ms      cure 0 % / 0 ms          
+  webkit 9000 end    rc.3 60.83 % / 431 ms     cure 78.21 % / 384 ms    
+  webkit 9000 drag   rc.3 no bar               cure no bar              
+  webkit, second run 3000 eo     rc.3 42.84 % / 284 ms     cure 56.95 % / 192 ms    
+  webkit, second run 3000 lin    rc.3 33.91 % / 275 ms     cure 45 % / 280 ms       
+  webkit, second run 3000 smooth rc.3 49.52 % / 290 ms     cure 62.38 % / 384 ms    
+  webkit, second run 3000 end    rc.3 61.35 % / 293 ms     cure 76.81 % / 369 ms    
+  webkit, second run 9000 eo     rc.3 42.55 % / 274 ms     cure 56.02 % / 187 ms    
+  webkit, second run 9000 lin    rc.3 33.26 % / 286 ms     cure 45 % / 282 ms       
+  webkit, second run 9000 smooth rc.3 49.73 % / 280 ms     cure 60.93 % / 361 ms    
+  webkit, second run 9000 end    rc.3 61.23 % / 432 ms     cure 77.74 % / 384 ms    
+
+A JUMP ON A RIM WITH A HOST'S OWN ROOT TRANSITION (arim): largest one-frame share of the 60 % change / ms to land
+  chromium:cr3-base/arim/no-preference: atlas's rule 0.094 / 277.9 ms; no host rule 0.094 / 277.9 ms
+  chromium:cr3-base/arim/reduce: atlas's rule 1 / 8.8 ms; no host rule 1 / 8.8 ms
+  chromium:cr3-cure/arim/no-preference: atlas's rule 1 / 2.4 ms; no host rule 0.076 / 273.5 ms
+  chromium:cr3-cure/arim/reduce: atlas's rule 1 / 4.9 ms; no host rule 0.083 / 130 ms
+  chromium:cr3-o29/arim/no-preference: atlas's rule 1 / 6.1 ms; no host rule 0.073 / 219.4 ms
+  chromium:cr3-o29/arim/reduce: atlas's rule 1 / 5.2 ms; no host rule 1 / 5.2 ms
+  webkit:cr3-base/arim/no-preference: atlas's rule 0.132 / 437 ms; no host rule 0.132 / 437 ms
+  webkit:cr3-base/arim/reduce: atlas's rule 1 / 9 ms; no host rule 1 / 9 ms
+  webkit:cr3-cure/arim/no-preference: atlas's rule 1 / 4 ms; no host rule 0.125 / 433 ms
+  webkit:cr3-cure/arim/reduce: atlas's rule 1 / 14 ms; no host rule 0.162 / 130 ms
+
+A RUN GAINING, MOVING AND LOSING ITS CURRENT SEAT (mdock)
+  chromium:cr3-base/run/reduce none-to-2nd  dock width 256 -> 352 px, largest frame share 1; seat width share 1
+  chromium:cr3-base/run/reduce 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 1
+  chromium:cr3-base/run/reduce 4th-to-none  dock width 352 -> 256 px, largest frame share 1; seat width share 1
+  chromium:cr3-base/run/no-preference none-to-2nd  dock width 256 -> 352 px, largest frame share 0.067; seat width share 0.067
+  chromium:cr3-base/run/no-preference 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.075
+  chromium:cr3-base/run/no-preference 4th-to-none  dock width 352 -> 256 px, largest frame share 0.068; seat width share 0.068
+  chromium:cr3-cure/run/reduce none-to-2nd  dock width 256 -> 352 px, largest frame share 1; seat width share 1
+  chromium:cr3-cure/run/reduce 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.069
+  chromium:cr3-cure/run/reduce 4th-to-none  dock width 352 -> 256 px, largest frame share 1; seat width share 1
+  chromium:cr3-cure/run/no-preference none-to-2nd  dock width 256 -> 352 px, largest frame share 0.074; seat width share 0.074
+  chromium:cr3-cure/run/no-preference 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.075
+  chromium:cr3-cure/run/no-preference 4th-to-none  dock width 352 -> 256 px, largest frame share 0.078; seat width share 0.078
+  webkit:cr3-base/run/reduce none-to-2nd  dock width 256 -> 352 px, largest frame share 1; seat width share 1
+  webkit:cr3-base/run/reduce 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 1
+  webkit:cr3-base/run/reduce 4th-to-none  dock width 352 -> 256 px, largest frame share 1; seat width share 1
+  webkit:cr3-base/run/no-preference none-to-2nd  dock width 256 -> 352 px, largest frame share 0.121; seat width share 0.121
+  webkit:cr3-base/run/no-preference 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.127
+  webkit:cr3-base/run/no-preference 4th-to-none  dock width 352 -> 256 px, largest frame share 0.143; seat width share 0.143
+  webkit:cr3-cure/run/reduce none-to-2nd  dock width 256 -> 352 px, largest frame share 1; seat width share 1
+  webkit:cr3-cure/run/reduce 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.124
+  webkit:cr3-cure/run/reduce 4th-to-none  dock width 352 -> 256 px, largest frame share 1; seat width share 1
+  webkit:cr3-cure/run/no-preference none-to-2nd  dock width 256 -> 352 px, largest frame share 0.132; seat width share 0.132
+  webkit:cr3-cure/run/no-preference 2nd-to-4th   dock width 352 -> 352 px, largest frame share -; seat width share 0.127
+  webkit:cr3-cure/run/no-preference 4th-to-none  dock width 352 -> 256 px, largest frame share 0.165; seat width share 0.165
+
+KEYBOARD COLLAPSE (Escape from a run seat): where focus lands
+  chromium:cr3-base/focus/reduce: Colour -> Tools
+  chromium:cr3-base/focus/no-preference: Colour -> Tools
+  chromium:cr3-cure/focus/reduce: Colour -> Tools
+  chromium:cr3-cure/focus/no-preference: Colour -> Tools
+  chromium:cr3-base/kfocus/reduce: Back -> Play
+  chromium:cr3-base/kfocus/no-preference: Back -> Play
+  chromium:cr3-cure/kfocus/reduce: Back -> BODY
+  chromium:cr3-cure/kfocus/no-preference: Back -> Play
+  webkit:cr3-base/kfocus/reduce: Back -> Play
+  webkit:cr3-base/kfocus/no-preference: Back -> Play
+  webkit:cr3-cure/kfocus/reduce: Back -> BODY
+  webkit:cr3-cure/kfocus/no-preference: Back -> Play
+
+TRIGGER PRESS (trig): the list's largest move until Escape, and the trigger's smallest scale
+  chromium:cr3-base/trig/light: Select 2.06 px at 0.961; DropdownMenu 1.41 px at 0.959
+  chromium:cr3-base/trig/dark: Select 2.06 px at 0.960; DropdownMenu 1.41 px at 0.959
+  chromium:cr3-cure/trig/light: Select 0 px at 0.960; DropdownMenu 0 px at 0.959
+  chromium:cr3-cure/trig/dark: Select 0 px at 0.960; DropdownMenu 0 px at 0.959
+
+THE FADE'S FIRST AND LAST FRAMES (edge, reduced motion, light): per-channel max / mean / device px off by more than 8
+  chromium:cr3-cure/edge open firstVsRest overlap 12/1.362/13; whole capture 13/0.228/17 (largest at 255.5,24)
+  chromium:cr3-cure/edge open lastVsRest  overlap 3/1.181/0; whole capture 21/1.101/3215 (largest at 35.5,73)
+  chromium:cr3-cure/edge close firstVsRest overlap 26/1.514/192; whole capture 76/0.808/1935 (largest at 358.5,55)
+  chromium:cr3-cure/edge close lastVsRest  overlap 2/0.951/0; whole capture 6/0.215/0 (largest at 308,70)
+  webkit:cr3-base/edge open firstVsRest overlap 231/18.213/16492; whole capture 252/15.249/105484 (largest at 339.5,45.5)
+  webkit:cr3-base/edge open lastVsRest  overlap 0/0/0; whole capture 0/0/0 (largest at null)
+  webkit:cr3-base/edge close firstVsRest overlap 231/18.214/16551; whole capture 252/15.249/105596 (largest at 339.5,45.5)
+  webkit:cr3-base/edge close lastVsRest  overlap 0/0/0; whole capture 0/0/0 (largest at null)
+  webkit:cr3-cure/edge open firstVsRest overlap 15/0.474/29; whole capture 15/0.074/29 (largest at 248,49)
+  webkit:cr3-cure/edge open lastVsRest  overlap 1/0.969/0; whole capture 19/0.386/1878 (largest at 33,70)
+  webkit:cr3-cure/edge close firstVsRest overlap 12/0.475/131; whole capture 18/0.337/2211 (largest at 30.5,67)
+  webkit:cr3-cure/edge close lastVsRest  overlap 1/0.009/0; whole capture 2/0.007/0 (largest at 190.5,24)
+  chromium, striped page:cr3-cure/edge open firstVsRest overlap 9/1.224/1; whole capture 47/0.609/3417 (largest at 310.5,39)
+  chromium, striped page:cr3-cure/edge open lastVsRest  overlap 3/0.812/0; whole capture 30/1.037/2706 (largest at 309.5,35.5)
+  chromium, striped page:cr3-cure/edge close firstVsRest overlap 20/1.432/151; whole capture 60/1.076/6229 (largest at 358.5,55)
+  chromium, striped page:cr3-cure/edge close lastVsRest  overlap 3/0.87/0; whole capture 12/0.205/5 (largest at 294.5,25)

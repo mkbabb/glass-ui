@@ -1,0 +1,47 @@
+chain start 03:35:57
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for headroom (load 43 > 36)
+tsc-src rc=0
+tsc-test rc=2
+vitest rc=1
+suites r3-rc3 exit 0 03:42:57
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for headroom (load 39 > 36)
+tsc-src rc=0
+tsc-test rc=2
+vitest rc=1
+suites r3-cure exit 0 03:47:07
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tsc-src rc=0
+tsc-test rc=2
+vitest rc=1
+suites r3-o29-ports exit 0 03:49:40
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+done rim/r4-base/motion
+done rim/r4-base/reduce
+done rim/r4-cure/motion
+done rim/r4-cure/reduce
+done dock/r4-base/reduce
+done dock/r4-cure/reduce
+done trig/r4-base/mouse-light
+done trig/r4-base/mouse-dark
+done trig/r4-cure/mouse-light
+done trig/r4-cure/mouse-dark
+webkit rim,dock,trig exit 0
+done dock/r4-cure/reduce
+webkit quick exit 0
+done trig/r4-lbase/mouse-light
+done trig/r4-lbase/mouse-dark
+done trig/r4-leave/mouse-light
+done trig/r4-leave/mouse-dark
+webkit leave exit 0
+done pix/r4-cure/reduce
+webkit pix exit 0
+done rim/o29-base/motion
+done rim/o29-base/reduce
+done rim/r3-o29/motion
+done rim/r3-o29/reduce
+webkit o29 rim exit 0
+webkit run exit 0 03:59:50
+chain done 03:59:50
