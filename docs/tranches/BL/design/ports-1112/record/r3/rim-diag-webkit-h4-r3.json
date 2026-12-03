@@ -1,0 +1,233 @@
+[
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "as built, pointer click",
+  "how": "pointer",
+  "css": "",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "--control-surface-fill:running",
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 3,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.55)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.55)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "as built, script click (no hover)",
+  "how": "script",
+  "css": "",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 14,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.140027)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.290591)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "the list holds border-color alone",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: border-color 180ms ease !important; }",
+  "before": {
+   "property": "border-color",
+   "duration": "0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running"
+  ],
+  "distinct": 14,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.14)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.35491)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "the list without the registered fill",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important; }",
+  "before": {
+   "property": "background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 14,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.14)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.376104)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "the longhands border-top-color",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: border-top-color 180ms ease, border-right-color 180ms ease, border-bottom-color 180ms ease, border-left-color 180ms ease !important; }",
+  "before": {
+   "property": "border-top-color, border-right-color, border-bottom-color, border-left-color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running"
+  ],
+  "distinct": 14,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.140972)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.345939)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "no var() in the border shorthand",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { border: 1px solid rgb(28 25 23 / 0.14) !important; } .toggle-group__item.control-surface[data-state=\"on\"] { border-color: rgb(28 25 23 / 0.55) !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "rgba(28, 25, 23, 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 13,
+  "first": "rgba(28, 25, 23, 0.14)",
+  "mid": "rgba(28, 25, 23, 0.29)",
+  "last": "rgba(28, 25, 23, 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "no backdrop filter",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 14,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.14)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.296819)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "no box-shadow rim",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { box-shadow: none !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 13,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.14)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.327473)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ },
+ {
+  "engine": "webkit",
+  "label": "h4-r3",
+  "name": "all transitions on the item, 180 ms",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: all 180ms ease !important; }",
+  "before": {
+   "property": "all",
+   "duration": "0.18s",
+   "border": "color(srgb 0.109804 0.098039 0.090196 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 12,
+  "first": "oklab(0.216115 0.003422 0.005081 / 0.140972)",
+  "mid": "oklab(0.216115 0.003422 0.005081 / 0.391779)",
+  "last": "oklab(0.216115 0.003422 0.005081 / 0.55)"
+ }
+]

@@ -1,0 +1,11 @@
+row 54 (54-pager-never-run-destination.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts: exit 1; Tests 3 failed | 1 passed (4)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > never draws the run's mark on the pager's current dot
+      AssertionError: expected <span class="dock-run-mark" …(1)></span> to be null
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > sizes the bed's pips and the targets by one rule, and never pins the rail
+ alone (only-54):
+  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts: exit 0; Tests 4 passed (4)
+ chain:
+  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts: exit 0; Tests 4 passed (4)

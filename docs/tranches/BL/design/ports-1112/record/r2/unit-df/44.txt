@@ -1,0 +1,10 @@
+row 44 (44-select-chevron-own-trigger.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/components/select/chevron-trigger-state.test.ts: exit 1; Tests 1 failed | 1 passed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+      AssertionError: expected '<template>\n    <!-- The trigger comp…' not to match /in-data-\[state=open\]/
+ alone (only-44):
+  tests/components/select/chevron-trigger-state.test.ts: exit 0; Tests 2 passed (2)
+ chain:
+  tests/components/select/chevron-trigger-state.test.ts: exit 0; Tests 2 passed (2)

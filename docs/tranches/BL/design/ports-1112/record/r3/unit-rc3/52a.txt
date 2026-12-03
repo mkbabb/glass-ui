@@ -1,0 +1,13 @@
+row 52a on rc3 (release/11.2.0 @ d515ec44b): tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts tests/styles/no-overshoot-past-panel.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 6 failed | 2 passed (8)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the present spring over its own clock
+      AssertionError: expected 'transition: rotate calc(var(--duratio…' to be 'transition: rotate var(--spring-prese…' // Object.is equality
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+      AssertionError: expected 'linear(\n        0,\n        -0.012,\…' to be 'var(--spring-panel)' // Object.is equality
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > every line that plays the loud register takes the panel's own clock
+ alone (only-52a):
+  exit 0; Tests 8 passed (8)
+ chain:
+  exit 0; Tests 8 passed (8)

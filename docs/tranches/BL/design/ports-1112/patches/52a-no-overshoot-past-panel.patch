@@ -1,5 +1,52 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index aae7ce3..98e73c2 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
+ 
+ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the patient-settle variant for scroll-driven choreography and ambient transitions; it is the smooth-bouncy bridge for cases where `smooth` reads as too inert. See §Easing → Spring curves for the full `linear()` interpolation values.
+ 
+-**The Cartoon punch curve — `--ease-cartoon-punch` (§Easing).** The four springs are the calm Liquid-Glass vocabulary; their overshoot is bounded to ≤10% by invariant (a tighter, "pointed" spring is the too-springy defect). The **Cartoon register** (§L4 → universal exaggeration; §Shadows → the moving cast) reaches _past_ that ceiling for its deliberate exaggeration via a **shaped `linear()` keyframe**, not a spring: `--ease-cartoon-punch` anticipates (a real ~4% dip _below_ origin — the §L4 anticipation principle made a curve, which no damped spring can express, since a single damped spring approaches its target monotonically from one side), then overshoots ~22%, then settles. It ships only as a plain CSS easing token in §Easing — NOT a `SPRING_PRESETS` row and without a JavaScript mirror. It is loud by design and opt-in; the workhorse remains `snappy`. PRM collapses it to `--ease-standard` like every spring (§L5).
++**The Cartoon punch — `--ease-cartoon-punch` (§Easing).** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) names its loud arrival `--ease-cartoon-punch`, which is the panel spring itself. Its exaggeration lives in a surface's keyframe stops (the cel slam's anticipation and punch) and in `--motion-weight`, not in a curve past the spring fence. A line that plays the token takes the panel's own clock, `--spring-panel-duration`. PRM collapses it to `--ease-standard` (§L5).
+ 
+ **Two cubic-bezier fallbacks** coexist as the substrate-cheap path for micro-interactions and the iOS-native decelerate register:
+ 
+@@ -119,12 +119,12 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
+ | #   | Principle                    | iOS-27 embodiment                                                                          | Glass-ui substrate (live)                                                                                                      |
+ | --- | ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+ | 1   | **Squash & stretch**         | press → scale 0.96, bounce back; vol-preserving X·Y squish on move                         | `--scale-press` + `--spring-snappy` (§L3); `useLiquidFlex` (X·Y≈1)                                                             |
+-| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | `--ease-cartoon-punch` pre-dip (§L2 / §Easing); `--motion-weight`                                                              |
++| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
+ | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
+ | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
+ | 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useLiquidReveal` source-rect FLIP path — a real curve, not a line |
+ | 9   | **Timing**                   | tap < 250ms; transition 400–600ms; modal 500–800ms                                         | `--duration-fast` / `-base` / `-slow` (§Duration)                                                                              |
+-| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2) → the cartoon `--ease-cartoon-punch` ceiling                                                           |
++| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2), capped at the panel spring, which `--ease-cartoon-punch` names                                        |
+ | 11  | **Solid drawing**            | glass depth conveys z; the cartoon layered-offset shadow gives a 2.5-D pop                 | the §L1 seven-tier ladder + `--z-*`; the §Shadows Cartoon register                                                             |
+ | 12  | **Appeal**                   | distinctive personality — refraction, blob/meatball morph, technicolor punch               | `<Aurora>` + the meatball goo (§L7) + the Cartoon register                                                                     |
+ 
+@@ -310,15 +310,11 @@ Generated from damped spring physics. Use `easing-function: var(--spring-*)` or
+            1.0008, 1.0004, 1.0002, 1.0001, 1, 1, 1, 1)
+     ```
+ 
+-### Cartoon punch (`linear()`—shaped keyframe, NOT a spring)
++### Cartoon punch (the panel spring)
+ 
+-The Cartoon register's motion half (§L2, §Shadows). A shaped `linear()` with an explicit negative anticipation leg: it dips below origin (anticipation — a thing no damped spring can express), crosses 1.0, peaks ~1.22 (the punch overshoot, deliberately past the spring ≤10% fence — which is why it is a _register_, not a spring), then settles. Compositor-safe (drives `transform` only). Opt-in, loud by design. PRM → `--ease-standard`. Not a `SPRING_PRESETS` row and intentionally without a JavaScript mirror — a raw CSS easing token.
++The Cartoon register's motion half (§L2, §Shadows). `--ease-cartoon-punch` is `var(--spring-panel)`: it overshoots about 4% and never dips below origin. A transition pairs it with `--spring-panel-duration`; over a shorter length the curve plays faster than its spring. PRM → `--ease-standard`. Not a `SPRING_PRESETS` row of its own.
+ 
+-- **`--ease-cartoon-punch`**:
+-    ```
+-    linear(0, -0.012, -0.038 33%, 0 42%, 0.62, 0.93, 1.12, 1.22 66%, 1.18,
+-           1.09, 1.02, 0.985, 0.98, 0.99, 0.997, 1)
+-    ```
++- **`--ease-cartoon-punch`**: `var(--spring-panel)`
+ 
+ ### Cubic-bezier (fallback, exits, non-spring)
+ 
 diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
-index 31290cc107e79ce6be1f0242f5460dd64d39ab17..0d6e7976505e04d596d1769a592d3037b55ed98b 100644
+index 31290cc..1dc89be 100644
 --- a/src/components/configurator/ConfiguratorLayer.vue
 +++ b/src/components/configurator/ConfiguratorLayer.vue
 @@ -161,7 +161,7 @@ const showActions = computed(
@@ -7,12 +54,12 @@ index 31290cc107e79ce6be1f0242f5460dd64d39ab17..0d6e7976505e04d596d1769a592d3037
              <!-- The chevron rides the shared
                   `transition-disclosure` register (btn.css): the `rotate` longhand on
 -                 `--spring-present-duration` + the weighty `--ease-cartoon-punch` arrival.
-+                 the press spring on its own settle clock, which never swings past rest.
++                 the present spring on its own settle clock, which never swings past rest.
                   A scoped `transition: transform …` would transition the WRONG property
                   (Tailwind's `rotate-180` writes `rotate`, not `transform`, so it would SNAP);
                   the chevron shares the register the Accordion + Select carets use.
 diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
-index 32fb5619c76286e9c6d5407b36aea68476cd8102..c60c4de353882d0fb8c06e828687d4483c07437d 100644
+index 32fb561..0bbd3db 100644
 --- a/src/components/select/SelectTrigger.vue
 +++ b/src/components/select/SelectTrigger.vue
 @@ -76,9 +76,8 @@ const forwardedAttrs = computed(() => {
@@ -22,16 +69,101 @@ index 32fb5619c76286e9c6d5407b36aea68476cd8102..c60c4de353882d0fb8c06e828687d448
 -               the `rotate` longhand on the spring's own settle clock
 -               `--spring-present-duration` + the weighty `--ease-cartoon-punch`
 -               arrival, PRM re-aliased to non-overshoot. One register, so the
-+               the `rotate` longhand on the press spring's own settle clock, so it
++               the `rotate` longhand on the present spring's own settle clock, so it
 +               never swings past its rest. One register, so the
                 Accordion and Configurator carets settle on the SAME clock and curve.
                 Under reduced motion it turns no more: its two faces cross-fade.
                 The turn keys on the chevron's own `data-turned`, which this trigger's
+diff --git a/src/composables/glass/webgl/createCanvasLifecycle.ts b/src/composables/glass/webgl/createCanvasLifecycle.ts
+index d14c8f6..4ec921e 100644
+--- a/src/composables/glass/webgl/createCanvasLifecycle.ts
++++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
+@@ -119,10 +119,9 @@ export interface CanvasLifecycleOptions {
+      * moment it FIRST becomes visible (a dedicated one-shot IntersectionObserver — NOT
+      * at `arm()`, which a content-skipped, below-fold viz would burn on an invisible
+      * paint). The CANVAS-targeted CSS `@keyframes substrate-reveal-bloom` (`viz-reveal.css`)
+-     * then ramps `filter: brightness()/saturate()` from a dim floor, OVERSHOOTS past 1.0
+-     * on the `--ease-cartoon-punch` linear() curve (the EFFECTS-channel sanctioned
+-     * overshoot — opacity clamps at 1.0, only `filter: brightness` can exceed the
+-     * settle), and settles to the canvas's own no-resting-filter rest — a FIELD bloom
++     * then lifts `filter: brightness()/saturate()` to the keyframe's lit peak (its 55%
++     * stop, on a monotone `--ease-out` — opacity clamps at 1.0, only `filter:
++     * brightness` can exceed the settle), and settles to the canvas's own no-resting-filter rest — a FIELD bloom
+      * (the canvas rect stays `scale(1)`, no box-zoom gutter). The `revealFired` guard
+      * keeps it ONE-SHOT: an IO/CV re-reveal of an already-seen viz is a silent re-attach
+      * → ZERO second bloom on scroll-off-and-back. PRM → the leaf skips the attr AND the
+diff --git a/src/composables/glass/webgl/visibility.ts b/src/composables/glass/webgl/visibility.ts
+index f8745f8..9a76779 100644
+--- a/src/composables/glass/webgl/visibility.ts
++++ b/src/composables/glass/webgl/visibility.ts
+@@ -241,9 +241,9 @@ export function createCanvasVisibility(
+     // ── One-shot cold-first-visible entrance bloom ────────────────────
+     // A ONE-SHOT `data-substrate-reveal` ATTRIBUTE the CANVAS-targeted CSS
+     // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to ramp
+-    // `filter: brightness()/saturate()` from a dim floor, OVERSHOOT past 1.0 on the
+-    // `--ease-cartoon-punch` linear() curve (opacity clamps at 1.0 — only filter:
+-    // brightness CAN overshoot), then settle to the canvas's own no-resting-filter
++    // `filter: brightness()/saturate()` up to the keyframe's lit peak (its 55% stop,
++    // on a monotone `--ease-out`; opacity clamps at 1.0 — only filter: brightness CAN
++    // rise past 1), then settle to the canvas's own no-resting-filter
+     // rest (FIELD bloom, the canvas rect stays scale(1) — no box-zoom gutter).
+     // Compositor-only (EFFECTS-channel,  P1). Fires at FIRST-VISIBLE (a
+     // dedicated one-shot IntersectionObserver), NEVER at arm() — a viz arming while
+diff --git a/src/composables/glass/webgpu/useGpuSubstrate.ts b/src/composables/glass/webgpu/useGpuSubstrate.ts
+index a0b6490..cd6583e 100644
+--- a/src/composables/glass/webgpu/useGpuSubstrate.ts
++++ b/src/composables/glass/webgpu/useGpuSubstrate.ts
+@@ -75,8 +75,8 @@ export interface GpuSubstrateOptions {
+     /**
+      * fire the one-shot cold-first-VISIBLE entrance bloom (a
+      * one-shot `data-substrate-reveal` attr on the canvas the CSS `@keyframes
+-     * substrate-reveal-bloom` reads to ramp `filter: brightness()` from a dim floor,
+-     * overshoot past 1.0 on `--ease-cartoon-punch`, then settle). Fires at first-visible,
++     * substrate-reveal-bloom` reads to lift `filter: brightness()` to the keyframe's
++     * lit peak on a monotone `--ease-out`, then settle). Fires at first-visible,
+      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
+      */
+     revealBloom?: boolean;
+diff --git a/src/styles/glass/glass-atom.css b/src/styles/glass/glass-atom.css
+index 04e9f2d..d5fe5ad 100644
+--- a/src/styles/glass/glass-atom.css
++++ b/src/styles/glass/glass-atom.css
+@@ -46,9 +46,10 @@
+         translate: calc(-1 * var(--cast-travel) + var(--cartoon-cast-dx))
+             calc(var(--cast-travel) + var(--cartoon-cast-dy));
+         scale: var(--cast-spread);
++        /* The loud register on the panel spring's own clock. */
+         transition:
+-            translate calc(var(--duration-normal) * 1.15) var(--ease-cartoon-punch),
+-            scale calc(var(--duration-normal) * 1.15) var(--ease-cartoon-punch);
++            translate var(--spring-panel-duration) var(--ease-cartoon-punch),
++            scale var(--spring-panel-duration) var(--ease-cartoon-punch);
+     }
+ 
+     /* Material changes cross-fade without creating a hover or press affordance. */
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index 7ddb732..0bdcf54 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -24,10 +24,12 @@
+         --chip-tint-floor: 15%;
+     }
+ 
++    /* The pop rides the loud register on the panel spring's own clock: a spring curve
++       played over a shorter length runs faster than its spring. */
+     .glass-chip--interactive {
+         scale: calc(1 + 0.12 * var(--chip-flood-t) * var(--motion-weight, 0.618));
+         transition:
+-            scale var(--duration-normal) var(--ease-cartoon-punch),
++            scale var(--spring-panel-duration) var(--ease-cartoon-punch),
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+             color var(--duration-fast) var(--ease-standard);
 diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
-index d6069bed446b6760b602f28cefa67e1cd9b0087c..126b77809ede5e0ed93b148c2faeb17d534bfa1e 100644
+index 5cca8ed..7a33a4f 100644
 --- a/src/styles/glass/liquid-enter.css
 +++ b/src/styles/glass/liquid-enter.css
-@@ -106,10 +106,9 @@
+@@ -109,10 +109,10 @@
  
      /* ── CEL register (`.is-cel`, the audacious cartoon-technicolor upgrade) ──
         The cel-slam punch cannot come from
@@ -40,16 +172,51 @@ index d6069bed446b6760b602f28cefa67e1cd9b0087c..126b77809ede5e0ed93b148c2faeb17d
 -       keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the shipped loud
 -       `linear()`) adds the anticipation dip + extra overshoot ON TOP. Same
 +       ease-overshoot across the narrow `scale: 0.94→1` span. The punch MUST live in
-+       EXPLICIT keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the panel
-+       spring) times the arc between them. Same
++       EXPLICIT keyframe STOPS (a 3-stop arc), and `--ease-out` times each leg between
++       them on the entrance's own short clock. A spring curve would play once per leg,
++       far faster than its spring. Same
         `scale:`/`translate:` LONGHAND discipline — NO `transform:` shorthand.
  
         The arc: ANTICIPATION (sink + squish DOWN) → PUNCH (lift + stretch UP) →
+@@ -120,8 +120,7 @@
+        (weight 0) flattens the whole arc to the fade in ONE assignment. */
+     @media (prefers-reduced-motion: no-preference) {
+         .liquid-enter.is-cel {
+-            animation: gl-cel-slam var(--lq-enter-duration)
+-                var(--ease-cartoon-punch, var(--spring-present)) both;
++            animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;
+         }
+ 
+         @keyframes gl-cel-slam {
+@@ -175,8 +174,7 @@
+     }
+     @media (prefers-reduced-motion: no-preference) {
+         .liquid-enter.is-cel > .cartoon-cast {
+-            animation: gl-cast-lag var(--lq-enter-duration)
+-                var(--ease-cartoon-punch, var(--spring-present)) both;
++            animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;
+             /* the LATE arrival — the shadow trails the cel a beat behind */
+             animation-delay: calc(0.006s + 0.06s * var(--motion-weight, 0.618));
+         }
+@@ -210,10 +208,9 @@
+    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
+    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
+    vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
+-   `.glass-reveal` PRM precedent. The shipped `--ease-cartoon-punch`
+-   already re-aliases to `--ease-standard` under reduce (scheme-motion.css) and
+-   `--motion-weight → 0` zeroes the arc — this carve is the belt-and-suspenders floor
+-   that also drops the keyframe channels outright. */
++   `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
++   carve is the belt-and-suspenders floor that also drops the keyframe channels
++   outright. */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+         .liquid-enter,
 diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
-index fdb97d931ef6c48f33c452907b76ff38a0c33c5c..d8a8f84a375555f19c4b2eea8958fa9c1b05516b 100644
+index 0197a12..ec23316 100644
 --- a/src/styles/tokens/scheme-motion.css
 +++ b/src/styles/tokens/scheme-motion.css
-@@ -139,46 +139,18 @@
+@@ -139,46 +139,20 @@
      --motion-weight: 0.618;
  
      /* ═══════════════════════════════════════════════
@@ -90,10 +257,12 @@ index fdb97d931ef6c48f33c452907b76ff38a0c33c5c..d8a8f84a375555f19c4b2eea8958fa9c
 -        1.012 92%,
 -        1
 -    );
-+       `--ease-cartoon-punch` names the loud arrival (chips, slider thumbs, the
-+       atom) but rides the panel spring: nothing in glass overshoots past panel
-+       (about 4%). The former hand-shaped linear() (a dip below zero, then a 1.22
-+       peak) is cut. Under reduced motion it re-aliases to `--ease-standard`
++       `--ease-cartoon-punch` names the loud arrival (a selectable chip, the slider's
++       release, the cartoon cast) but rides the panel spring: nothing in glass
++       overshoots past panel (about 4%). The former hand-shaped linear() (a dip below
++       zero, then a 1.22 peak) is cut. A line that plays it takes the panel's own
++       clock, `--spring-panel-duration`: over a shorter length the curve runs faster
++       than its spring. Under reduced motion it re-aliases to `--ease-standard`
 +       (below). */
 +    --ease-cartoon-punch: var(--spring-panel);
  
@@ -105,54 +274,97 @@ index fdb97d931ef6c48f33c452907b76ff38a0c33c5c..d8a8f84a375555f19c4b2eea8958fa9c
  
      /* ═══════════════════════════════════════════════
 diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
-index 39b67b782cac911814fcafac2c29ba8ae4065af4..25ea10a4ca5f6fc0bd07eece020c69488bee54d0 100644
+index 1655979..758bc92 100644
 --- a/src/styles/utilities/btn.css
 +++ b/src/styles/utilities/btn.css
 @@ -81,16 +81,14 @@
     by substitution, never a per-caret re-declaration. Three constraints hold it:
     the animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*`
     writes `rotate`, which a `transition: transform` never covers — a caret timed on
--   `transform` flips with zero frames); the clock MUST be the arrival row's OWN
--   settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
--   generic `--duration-*`); and the arrival is the weighty `--ease-cartoon-punch`
+-   `transform` flips with zero frames); the clock is `--duration-fast` scaled by
+-   `--motion-tempo`, the arrival row's seen settle (a bezier does not read a spring's
+-   clock, which is that spring curve's horizon); and the arrival is the weighty `--ease-cartoon-punch`
 -   (the liquid-weight "morph more on move" register — a small quick control that
 -   still carries inertia). PRM:
 -   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
 -   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
 -   flips its state with zero overshoot frames — the vestibular floor. */
-+   `transform` flips with zero frames); the curve is the press spring on its OWN
-+   settle clock `--spring-press-duration` (a transition pairs `--spring-<name>`
-+   with `--spring-<name>-duration`); and that spring lands without overshoot, so a
-+   caret turns with weight and never swings past its rest. Under reduced motion
-+   the caret does not turn at all: its two faces cross-fade
-+   (utilities/a11y-overrides.css). */
++   `transform` flips with zero frames); the curve is the present spring on its OWN
++   settle clock `--spring-present-duration` (a transition pairs `--spring-<name>`
++   with `--spring-<name>-duration`, and this is the arrival row's clock the caret
++   always had); and that spring lands with no dip and no overshoot, so a caret turns
++   with weight and stops at its rest. Under reduced motion the caret does not turn at
++   all: its two faces cross-fade (utilities/a11y-overrides.css). */
  @utility transition-disclosure {
--    transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
-+    transition: rotate var(--spring-press-duration) var(--spring-press);
+-    transition: rotate calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-cartoon-punch);
++    transition: rotate var(--spring-present-duration) var(--spring-present);
  }
  
  /* ── The sheet slide-out animation grammar ──
 diff --git a/tests/styles/no-overshoot-past-panel.test.ts b/tests/styles/no-overshoot-past-panel.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..e1414c11dfd790b8f65597aa1559495bedb393eb
+index 0000000..7a2dbcf
 --- /dev/null
 +++ b/tests/styles/no-overshoot-past-panel.test.ts
-@@ -0,0 +1,25 @@
-+import { readFileSync } from "node:fs";
+@@ -0,0 +1,82 @@
++import { readdirSync, readFileSync } from "node:fs";
++import { join } from "node:path";
 +import { describe, expect, it } from "vitest";
 +
-+// Nothing overshoots past the panel spring. The loud register that chips, slider
-+// thumbs and the atom ride is the panel spring itself, not a raw curve with a dip below
-+// zero and a 1.22 peak, and the disclosure caret turns on the press spring over its own
-+// settle clock, which lands without passing its rest.
++// Nothing overshoots past the panel spring. The loud register that a selectable chip,
++// the slider's release and the cartoon cast ride is the panel spring itself, not a raw
++// curve with a dip below zero and a 1.22 peak; every line that plays it takes the panel's
++// own clock, since a spring curve over a shorter length runs faster than its spring. The
++// disclosure caret turns on the present spring over its own settle clock, which lands
++// without passing its rest.
 +const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 +const motion = strip(readFileSync("src/styles/tokens/scheme-motion.css", "utf8"));
 +const btn = strip(readFileSync("src/styles/utilities/btn.css", "utf8"));
 +
++function sheets(dir: string): string[] {
++    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
++        const at = join(dir, e.name);
++        if (e.isDirectory()) return sheets(at);
++        return /\.(css|vue)$/.test(e.name) ? [at] : [];
++    });
++}
++
++// Each comma-separated item of every `transition` and `animation` shorthand in src.
++function motionItems(): { file: string; item: string }[] {
++    const out: { file: string; item: string }[] = [];
++    for (const file of sheets("src")) {
++        const css = strip(readFileSync(file, "utf8"));
++        for (const m of css.matchAll(/(?:^|[;{\s])(?:transition|animation)\s*:\s*([^;{}]+);/g)) {
++            let depth = 0;
++            let from = 0;
++            const value = m[1];
++            for (let i = 0; i <= value.length; i++) {
++                const c = value[i];
++                if (c === "(") depth++;
++                else if (c === ")") depth--;
++                else if ((c === "," && depth === 0) || i === value.length) {
++                    out.push({ file, item: value.slice(from, i).replace(/\s+/g, " ").trim() });
++                    from = i + 1;
++                }
++            }
++        }
++    }
++    return out;
++}
++
 +describe("no overshoot past panel", () => {
-+    it("the disclosure caret turns on the press spring over its own clock", () => {
++    it("the disclosure caret turns on the present spring over its own clock", () => {
 +        const body = btn.match(/@utility transition-disclosure\s*\{([^}]*)\}/)?.[1] ?? "";
-+        expect(body.trim()).toBe("transition: rotate var(--spring-press-duration) var(--spring-press);");
++        expect(body.trim()).toBe("transition: rotate var(--spring-present-duration) var(--spring-present);");
++    });
++
++    it("the caret's spring never passes its rest", () => {
++        const spring = readFileSync("src/styles/tokens/scheme-spring.css", "utf8");
++        const curve = spring.match(/--spring-present:\s*linear\(([^;]*)\);/)?.[1] ?? "";
++        const stops = curve.split(",").map((stop) => Number.parseFloat(stop.trim()));
++        expect(stops.length).toBeGreaterThan(2);
++        expect(Math.max(...stops)).toBeLessThanOrEqual(1);
++        expect(Math.min(...stops)).toBeGreaterThanOrEqual(0);
 +    });
 +
 +    it("--ease-cartoon-punch aliases the panel spring at :root", () => {
@@ -162,4 +374,38 @@ index 0000000000000000000000000000000000000000..e1414c11dfd790b8f65597aa1559495b
 +        expect(decls.slice(1)).toEqual(["var(--ease-standard)"]);
 +        expect(motion).not.toMatch(/--ease-cartoon-punch:\s*linear\(/);
 +    });
++
++    it("every line that plays the loud register takes the panel's own clock", () => {
++        const loud = motionItems().filter(({ item }) => item.includes("var(--ease-cartoon-punch"));
++        // the chip's pop, the cast's travel and spread, and the slider's release
++        expect(loud.length).toBeGreaterThanOrEqual(4);
++        for (const { file, item } of loud) expect(`${file}: ${item}`).toContain("var(--spring-panel-duration)");
++    });
++
++    it("the cel entrance times its keyframe legs on a curve that is not a spring", () => {
++        const enter = strip(readFileSync("src/styles/glass/liquid-enter.css", "utf8")).replace(/\s+/g, " ");
++        expect(enter).toContain("animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;");
++        expect(enter).toContain("animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;");
++        expect(enter).not.toMatch(/gl-(cel-slam|cast-lag)[^;]*--spring-/);
++    });
 +});
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 4ca6634..b567739 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -307,6 +307,6 @@
+ }
+ 
+-/* FOLLOW-THROUGH. The punch curve carries the >1.0 overshoot-and-settle knot home; a
+-   monotone settle would be a dead spring.
++/* FOLLOW-THROUGH. The loud register carries the overshoot-and-settle knot home, on the
++   panel spring's own clock; a monotone settle would be a dead spring.
+    IT ALSO CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
+    release window on the element the register releases on, and an unlayered rule
+@@ -318,5 +318,5 @@
+ .glass-slider:not(:active):not([data-held]) .slider-range {
+     transition:
+-        transform var(--duration-normal) var(--ease-cartoon-punch),
++        transform var(--spring-panel-duration) var(--ease-cartoon-punch),
+         --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
+         --liquid-fill-strength var(--duration-fast) var(--ease-standard),

@@ -1,0 +1,70 @@
+== critic-r3-h4: each patch alone on base
+  ok   alone 44-select-chevron-own-trigger
+  ok   alone 45-select-command-coarse-floor
+  ok   alone 45-select-coarse-floor.over-rc3
+  ok   alone 47-indicator-layout-pixels
+  ok   alone 48-disclosure-armed
+  ok   alone 51-dock-cap-scroll-timeline
+  no   alone 52a-no-overshoot-past-panel
+  ok   alone 52b-selected-chip-fill-and-rim
+  ok   alone 53-static-dock-hairline
+  ok   alone 54-pager-never-run-destination
+  ok   alone 57-pager-end-dot-whole
+  ok   alone 60-dock-compact-slop
+  ok   alone 61-aurora-fallback-ellipse
+  ok   alone 62-paper-grid-knob
+  ok   alone 64a-dock-holds-under-resting-pointer
+  ok   alone 146-range-end-and-command-field-rings
+  no   alone 146-range-end-and-command-field-rings.over-M-12
+== critic-r3-rc3: each patch alone on base
+  ok   alone 44-select-chevron-own-trigger
+  no   alone 45-select-command-coarse-floor
+  ok   alone 45-select-coarse-floor.over-rc3
+  ok   alone 47-indicator-layout-pixels
+  ok   alone 48-disclosure-armed
+  ok   alone 51-dock-cap-scroll-timeline
+  no   alone 52a-no-overshoot-past-panel
+  ok   alone 52b-selected-chip-fill-and-rim
+  ok   alone 53-static-dock-hairline
+  ok   alone 54-pager-never-run-destination
+  ok   alone 57-pager-end-dot-whole
+  ok   alone 60-dock-compact-slop
+  ok   alone 61-aurora-fallback-ellipse
+  ok   alone 62-paper-grid-knob
+  ok   alone 64a-dock-holds-under-resting-pointer
+  no   alone 146-range-end-and-command-field-rings
+  ok   alone 146-range-end-and-command-field-rings.over-M-12
+== critic-r3-h4: LANDING 11.1.x order
+  ok   chain  44-select-chevron-own-trigger
+  ok   chain  45-select-command-coarse-floor
+  ok   chain  47-indicator-layout-pixels
+  ok   chain  48-disclosure-armed
+  ok   chain  51-dock-cap-scroll-timeline
+  ok   chain  52a-no-overshoot-past-panel
+  ok   chain  53-static-dock-hairline
+  ok   chain  54-pager-never-run-destination
+  ok   chain  60-dock-compact-slop
+  ok   chain  61-aurora-fallback-ellipse
+  ok   chain  62-paper-grid-knob
+  ok   chain  64a-dock-holds-under-resting-pointer
+== critic-r3-h4: full = chain + 52b + 146 (11.1.x cut)
+  ok   full  52b-selected-chip-fill-and-rim
+  ok   full  146-range-end-and-command-field-rings
+== critic-r3-rc3: LANDING 11.2.0 order
+  ok   chain  44-select-chevron-own-trigger
+  ok   chain  45-select-coarse-floor.over-rc3
+  ok   chain  47-indicator-layout-pixels
+  ok   chain  48-disclosure-armed
+  ok   chain  51-dock-cap-scroll-timeline
+  ok   chain  52a-no-overshoot-past-panel
+  ok   chain  52b-selected-chip-fill-and-rim
+  ok   chain  53-static-dock-hairline
+  ok   chain  54-pager-never-run-destination
+  ok   chain  60-dock-compact-slop
+  ok   chain  61-aurora-fallback-ellipse
+  ok   chain  62-paper-grid-knob
+  ok   chain  64a-dock-holds-under-resting-pointer
+  ok   chain  146-range-end-and-command-field-rings.over-M-12
+== only-<row> branches
+  critic-r3-h4: base chain full only-146 only-52a only-52b 
+  critic-r3-rc3: base chain only-146 only-52a only-52b 

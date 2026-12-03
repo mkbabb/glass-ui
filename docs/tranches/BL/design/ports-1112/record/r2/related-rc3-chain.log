@@ -1,0 +1,99 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/ports-1112/trees/rc3u
+
+···x··············x························································································stdout | tests/components/custom/aurora/derive-color.test.ts > deriveAurora — neon-seed gamut matrix (W5.2) > every stop of every harmony × easing × temperature is in sRGB after gamutMapStop
+[derive-gamut] checked=5832 maxOver=0.000e+0 maxNeg=0.000e+0
+
+······················································································stderr | tests/components/command.contract.test.ts > Command contract > BITE — the widened guard still refuses a genuinely non-scalar entry
+[Vue warn]: Unhandled error during execution of component event handler 
+  at <ComboboxRoot resetSearchTermOnSelect=false resetSearchTermOnBlur=false modelValue=undefined  ... > 
+  at <Command ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component event handler 
+  at <ComboboxRoot resetSearchTermOnSelect=false resetSearchTermOnBlur=false modelValue=undefined  ... > 
+  at <Command ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+···································(node:72951) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+·································································stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > turns the grip's orientation with the anchored axis
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+···stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > never starts a sheet drag on a slider inside it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+·····stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > never starts a sheet drag on an option inside it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > keeps a live-behind sheet under the dock band and paints no scrim
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — the slider keyboard contract > emits the settled rung so `v-model:detent` round-trips
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+·················································································································································································································································································································································································································stderr | tests/components/command/field-register.test.ts > CommandInput's register > is the plate's header in a CommandDialog
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+········································································································stderr | tests/components/carousel/contract.test.ts > Carousel command surface > consolidates previous and next commands in CarouselPager
+[Vue warn]: Missing required prop: "index" 
+  at <CarouselItem> 
+  at <CarouselContent> 
+  at <Carousel aria-label="Featured work" > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Missing required prop: "index" 
+  at <CarouselItem> 
+  at <CarouselContent> 
+  at <Carousel aria-label="Featured work" > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+························································································································································································································································································································································-··················································-------------
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/ports-1112/trees/rc3u/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 139 passed | 4 skipped (145)
+      Tests  2 failed | 1195 passed | 3 expected fail | 14 skipped (1214)
+   Start at  04:10:49
+   Duration  74.06s (transform 4.99s, setup 9.29s, import 32.40s, tests 32.92s, environment 41.48s)
+
+exit=1

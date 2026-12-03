@@ -1,0 +1,45 @@
+== critic-r3-h4: tests/components/collapsible.contract.test.ts tests/components/command/command-row-ring.test.ts tests/components/custom/aurora/fallback-gradient-radii.test.ts tests/components/custom/dock/GlassDock.rest-holds.test.ts tests/components/custom/dock/GlassDock.run-mark-pager.test.ts tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts tests/components/slider.range-end-ring.test.ts tests/components/ui/toggle-group/ToggleGroup.test.ts tests/composables/motion/useSelectionIndicator.first-placement.test.ts tests/composables/motion/useSelectionIndicator.layout-measure.test.ts tests/styles/dock-cap-scroll-timeline-gate.test.ts tests/styles/dock-compact-slop.test.ts tests/styles/dock-static-edge.test.ts tests/styles/no-overshoot-past-panel.test.ts tests/styles/paper-grid-knob.test.ts 
+ red (base src + the rows' tests):
+  exit 1;  Test Files 16 failed (16); Tests 33 failed | 25 passed (58);
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+       FAIL  tests/components/command/command-row-ring.test.ts > Command field focus ring > draws it in Highlight under forced colours
+       FAIL  tests/components/command/command-row-ring.test.ts > Command field focus ring > draws the house ring inside the row
+       FAIL  tests/components/custom/aurora/fallback-gradient-radii.test.ts > auroraFallbackGround without a canvas > writes every layer with radii a radial gradient accepts
+       FAIL  tests/components/custom/dock/GlassDock.rest-holds.test.ts > useDockState: a resting pointer holds the dock open > folds nothing when the window lapses under a resting pointer; the leave folds it
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > clips only the dock's own icon control to its content box
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > never draws the run's mark on the pager's current dot
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > sizes the bed's pips and the targets by one rule, and never pins the rail
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the Select trigger with data-control-target
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the command field with data-control-target
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > draws the focused end in Highlight under forced colours
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > marks a two-value range and leaves a single thumb unmarked
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > rings a range's focused end on the house outline
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > takes back the ring a press leaves on either end, and a key brings it back
+       FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip carries its fill, and the register its on rim, for both themes
+       FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip's fill, rim and label share one clock
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > keeps a zero-box strip hidden and unplaced, so its first real measure lands
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > puts the landing on the page when two measures share its tick
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > writes the first measured placement under `transition: none`, then drops it
+       FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — an off-screen strip lands > places without a glide while out of view, and on arrival
+       FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — layout-space measure > writes layout pixels while an ancestor transform scales the strip
+       FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > declares every cap and clip arm inside @supports (animation-timeline)
+       FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > gives the run its still rest corner where there is no scroll timeline
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > grows the inline axis only by the ring's reach, so the run gains no scroll width
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > is in the slop's selector list, positioned, with the slop's own size
+       FAIL  tests/styles/dock-static-edge.test.ts > static dock edge > paints both ends of the edge in --glass-border-dock, unmixed
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > every line that plays the loud register takes the panel's own clock
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the cel entrance times its keyframe legs on a curve that is not a spring
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the present spring over its own clock
+       FAIL  tests/styles/paper-grid-knob.test.ts > paper grid knob > restates the ink and the texture on the ruled element, as the root states them
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ only-52a (tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts tests/styles/no-overshoot-past-panel.test.ts ):
+  exit 0;  Test Files 3 passed (3); Tests 9 passed (9);
+ only-52b (tests/components/ui/toggle-group/ToggleGroup.test.ts ):
+  exit 0;  Test Files 1 passed (1); Tests 12 passed (12);
+ only-146 (tests/components/command/command-row-ring.test.ts tests/components/slider.range-end-ring.test.ts ):
+  exit 0;  Test Files 2 passed (2); Tests 6 passed (6);
+ full:
+  exit 0;  Test Files 16 passed (16); Tests 58 passed (58);

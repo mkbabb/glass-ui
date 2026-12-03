@@ -12,10 +12,13 @@
 //   pager-row    a pager in a flex row of width w=<px>; n=<dots>, ring=0|1         rows 54, 57, 176
 //   pager-bare   a ring-off pager with its active dot at an end (end=0|1)          row 57
 //   dock-compact a dock run of compact icon doors                                  row 60
+//   dock-compact-run  a dock of 12 compact doors in a 300px seat, its run scrolling  row 60
+//   pager-dock   a dock seat holding a 12-dot pager between two doors, at the page  row 54
 //   aurora       the aurora's still ground with no 2D canvas to raster into        row 61
 //   paper        two ruled surfaces, one setting its own grid knob                 row 62
 //   range-ring   a two-value range and a single thumb                              row 146
 //   command-ring an inline Command, focused from the keyboard                      row 146
+//   palette-ring a CommandDialog opened from the keyboard, its field focused         row 146
 //   carousel     a Carousel with its dots                                          row 176
 //   dock-rest    a dock with a popover, closed with the pointer at rest            row 64
 //   hover-note   a hover Popover with a link inside, then a button                 row 64
@@ -26,7 +29,7 @@ import { onMounted, ref } from "vue";
 import { ChevronLeft, ChevronRight, Filter, Search, Settings, Star, Bell } from "@lucide/vue";
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
-import { Command, CommandInput, CommandItem, CommandList } from "@glass/components/command";
+import { Command, CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
 import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
@@ -61,6 +64,7 @@ const range = ref([20, 80]);
 const single = ref([40]);
 const open = ref(true);
 const noteOpen = ref(false);
+const paletteOpen = ref(false);
 const popOpen = ref(false);
 const mountDisclosure = ref(false);
 const SLIDES = ["Cream", "Carmine", "Kelp", "Slate", "Saffron", "Fog", "Moss"];
@@ -241,6 +245,20 @@ onMounted(() => {
             </GlassDock>
         </section>
 
+        <section v-else-if="s === 'dock-compact-run'" style="max-width: 300px">
+            <GlassDock :collapse="false" aria-label="Doors" data-k="dock">
+                <DockControl v-for="i in 12" :key="i" compact :aria-label="`Door ${i}`" :data-k="i === 1 ? 'first' : i === 12 ? 'last' : undefined"><Filter aria-hidden="true" /></DockControl>
+            </GlassDock>
+        </section>
+
+        <section v-else-if="s === 'pager-dock'" data-k="seat">
+            <GlassDock :collapse="false" aria-label="Pages" data-k="dock">
+                <DockControl aria-label="Previous page" @click="page = Math.max(0, page - 1)"><ChevronLeft aria-hidden="true" /></DockControl>
+                <PagerDots v-model:active="page" :count="n" :ring="false" aria-label="Pages" data-k="pager" />
+                <DockControl aria-label="Next page" @click="page = Math.min(n - 1, page + 1)"><ChevronRight aria-hidden="true" /></DockControl>
+            </GlassDock>
+        </section>
+
         <section v-else-if="s === 'aurora'" style="position: relative; width: 320px; height: 200px" data-k="aurora-box">
             <Aurora render-mode="css" />
         </section>
@@ -264,6 +282,16 @@ onMounted(() => {
                     <CommandItem v-for="d in DISTRICTS" :key="d" :value="d" :text-value="d">{{ d }}</CommandItem>
                 </CommandList>
             </Command>
+        </section>
+
+        <section v-else-if="s === 'palette-ring'" class="max-w-md">
+            <button type="button" data-k="before" @click="paletteOpen = true">Search</button>
+            <CommandDialog v-model:open="paletteOpen">
+                <CommandInput v-model="q" placeholder="District" />
+                <CommandList>
+                    <CommandItem v-for="d in DISTRICTS" :key="d" :value="d" :text-value="d">{{ d }}</CommandItem>
+                </CommandList>
+            </CommandDialog>
         </section>
 
         <section v-else-if="s === 'carousel'">

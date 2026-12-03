@@ -1,0 +1,13 @@
+row 146 on rc3 (release/11.2.0 @ d515ec44b): tests/components/command/command-row-ring.test.ts tests/components/slider.range-end-ring.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 6 failed (6)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > marks a two-value range and leaves a single thumb unmarked
+      AssertionError: expected undefined to be 'true' // Object.is equality
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > rings a range's focused end on the house outline
+      AssertionError: expected -1 to be greater than -1
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > draws the focused end in Highlight under forced colours
+ alone (only-146):
+  exit 0; Tests 6 passed (6)
+ chain:
+  exit 0; Tests 6 passed (6)

@@ -1,0 +1,11 @@
+row 48 (48-disclosure-armed.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/components/collapsible.contract.test.ts: exit 1; Tests 2 failed | 7 passed (9)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+      AssertionError: expected false to be true // Object.is equality
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+ alone (only-48):
+  tests/components/collapsible.contract.test.ts: exit 0; Tests 9 passed (9)
+ chain:
+  tests/components/collapsible.contract.test.ts: exit 0; Tests 9 passed (9)

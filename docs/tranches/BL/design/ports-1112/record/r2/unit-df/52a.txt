@@ -1,0 +1,11 @@
+row 52a (52a-no-overshoot-past-panel.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/styles/no-overshoot-past-panel.test.ts: exit 1; Tests 3 failed (3)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the press spring over its own clock
+      AssertionError: expected 'transition: rotate calc(var(--duratio…' to be 'transition: rotate var(--spring-press…' // Object.is equality
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+ alone (only-52a):
+  tests/styles/no-overshoot-past-panel.test.ts: exit 0; Tests 3 passed (3)
+ chain:
+  tests/styles/no-overshoot-past-panel.test.ts: exit 0; Tests 3 passed (3)

@@ -1,251 +1,325 @@
-# Ports for 11.1.2, round 1 (build)
+# Ports, round 3 (build)
 
-Rows 44 to 62, 64, 146, 176 and 178 of the release train (brief B3, as amended by section 8 and the check's round 2). Each built row is its own patch under `patches/`, named by its row, so any part of the list can land. LANDING.md gives each patch's state and what it stacks with. SITES.md says what each site sees.
+This round covers brief B3 (RELEASE-TRAIN.md §5), as amended by §8 and by the check's round 2 (L9 (a)), with round 2's critique and the orchestrator's rulings on it (2026-12-03 05:52). It rebuilds the three rows the critic held back (52a, 52b and 146) and writes the record items the critic owed. Every other row is the patch round 2 built, unchanged; the critic read each of them holding on both heads, and their readings below are round 2's and the critic's.
 
-## The base, and what moved during the round
+Each built row is one patch under `patches/`, named by its row. LANDING.md gives each patch's state and what it stacks with. SITES.md says what each site sees.
 
-- The round's base is release/11.1.2 at `5269259a0` (read with `git log` at the start). It was archived without `docs/` into `trees/head` and `trees/check`, each its own git root with `node_modules` linked to the main checkout.
-- Repin-ink landed on release/11.1.2 at 07:11 as `952126cf2`, during the round. Specular, dock-frames, the phone cure and repin-leave had not landed when this record was written.
-- So the rows were built twice where a sibling shares their file: on the base, and over the sibling lanes' patches as they stood when read:
-  - repin-ink's `cure.patch` (03:51), without its `ConfiguratorLayer.vue` hunk, which did not apply on the base;
-  - specular's `cure.patch` (04:36), for `btn.css`, `toggle-group/styles.css` and `glass-capsule.css`, with its `SelectTrigger.vue` hunk adapted over repin-ink (it does not apply over repin-ink as written);
-  - dock-frames' `cure-11.1.2.patch` (04:28), for `btn.css`, `scheme-motion.css`, `liquid-enter.css` and `run.css`;
-  - the phone cure, `audit/phone-scroll/cure.patch` (04:29);
-  - repin-leave's `cure.patch` (07:29), and at the end its `cure-release-11.1.2.patch` (10:03).
-- At the end every patch was checked again on an archive of the tip, `952126cf2` (`trees/tip`). Row 52 was rebuilt over repin-ink as it landed. Rows 44 and 45 came out unchanged, and their tests and row 52's pass on the rebuilt branch (`record/unit/r52-tip-cure.txt`, `r52-tip-red.txt`). `record/stack-tip.txt` holds the sibling checks on the tip, and LANDING.md the order that applies.
+The early five (46, 49, 50, 55, 56) landed on release/11.1.2 (`9d02f4ae9` to `c61bad04b`) and shipped in v11.1.2. Nothing more was built for them. Row 56's root is routed below.
 
-## How each row was read
+## The bases
 
-- **Units.** Each patch carries its test. `harness/unit.sh` runs one file at a time under `guarded --light` with `vitest --maxWorkers=2`, twice: on the patch, and on the tree under it with only the patch's tests copied in (`<ref>+tests-of:<branch>`). Every reading is in `record/unit/` (`r<row>-cure.txt`, `r<row>-red.txt`). Each patch's own test is RED on the tree under it and GREEN on the patch.
-- **Browser witnesses.** `harness/app/Page.vue` is one page with a scenario per load (`?pt=1&s=<scenario>`). `build-tree.sh` copies it into a tree's demo and builds the demo to `dist-<label>`. `run.sh` serves one build with `vite preview`, runs a probe and stops the server.
-  - `probe.mjs` holds the early five's cells; `probe2.mjs` holds the Select rows and the chip.
-  - Each probe launches one headless browser per run and opens a new context per cell. It closes each context and the browser in `finally`.
-  - The viewports are 1440 × 900 with a mouse, and 390 × 844 with `isMobile` and `hasTouch` (Chromium dispatches its drags as touch through CDP), each in light and dark. The chevron cells also run under Reduce Motion.
-  - Readings are in `record/<engine>-<tree>.json` (early five) and `record/sel-*.json` (Select rows).
-- **Builds.** `base` is the round's base. `r46`, `r49`, `r50`, `r55` and `r56` are each one row on the base. `early5` holds all five, `phone` the base with the phone cure, and `phone5` the phone cure with the five. `k5` is the base with repin-ink, specular and dock-frames for the rows' files. `s44`, `s45` and `s52` are k5 with rows 44, then 45, then 52.
-- **Stacks.** `harness/stack-check.sh` runs `git apply --check` both ways against each sibling patch that shares a file (`record/stack-tip.txt` on the tip). The `.over-repin-leave` variants of rows 49 and 56 were checked to apply over repin-leave's release patch; their tests were not run over it.
-- **Trees.** `trees/head` and `trees/tip` were deleted once their readings were taken, and `trees/check` after the last browser run. Each deletion is a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+`git log` was read at 05:53. Both heads are the ones round 2 and its critic read, and nothing has landed on either since.
 
-## Machine events
+| tree | archive of | commit in the tree |
+| --- | --- | --- |
+| `trees/h4` | release/11.1.2 at `7d760cd54`, which is 11.1.4: the hold on a folded dock's persistent end (`da59e2d5d`) and the overlay leave fix (`c55b2add5`) | `1b61e64` |
+| `trees/rc3` | release/11.2.0 at `d515ec44b`, which is 11.2.0-rc.3: rc.2 with M-8 to M-12, M-25, M-13 and the slider tint | `9181485` |
 
-- The first Chromium run of `probe2.mjs` on `s52` was stopped by the guard at its 30-minute limit, nine cells in. Its partial reading is `record/sel-chromium-s52-killed.json`. The remaining cells ran once more under a 45-minute limit and finished (`record/sel-chromium-s52.json`). Nothing was retried in a loop.
-- The early five's WebKit run and a Chromium rerun overlapped for a few minutes. These were two browser runs from this seat at once, against the one-heavy-run rule. Both finished, and neither reading is timing-sensitive.
-- The WebKit runs of `probe2.mjs` (rows 44, 45, 52 and the chip) waited 20 minutes on the shared WebKit lock, with five other seats' runs queued. This seat withdrew them before any browser started, so the early five could be reported. They were not run, and round 2 takes them.
+- Each tree was archived from the release checkout with `git archive`, without `docs/`. Each is its own git root, with `node_modules` linked to the main checkout.
+- The branches in each tree:
+  - `base` is the archived head;
+  - `chain` holds every row in landing order, one commit each, with this round's 52a, 52b and 146 (`harness/r2/rows3.sh`). Row 57 is in it, so one build reads every row;
+  - `only-<row>` is `base` with that row alone, plus the rows it is cut over: 45 over 44, 52a over 44 and 45, and 57 over 54;
+  - `r2ord` (rc3 only) is round 2's 11.2.0 order with round 2's cuts of 52a, 52b and 146, so the critic's three faults read on the same page as their cures;
+  - `w52a`, `w52b5` and `w146` are this round's work branches. Each row's patch is `git diff base` against its branch (52a's over 44 and 45). `w52b` holds 52b's first two cuts, `w52b3` the third and `w52b4` the fourth; `w52b5` is the first cut (`w52b~1`) with the rim as a registered colour (`harness/r3/w52b5.sh`, `rim-registered.py`).
+- Unit runs read clones of the trees (`trees/h4u`, `trees/rc3u`), so a test run never moves a build's checkout.
+- rc.3 takes two of its own cuts, as in round 2: `45-select-coarse-floor.over-rc3.patch` and `146-range-end-and-command-field-rings.over-M-12.patch`. Every other patch applies to both heads as written.
 
-## The early five
+## How this round was read
 
-These are ready to land on release/11.1.2 for the freeze. Every witness is RED on the base and GREEN on each patch alone, on `early5` and on `phone5`, in Chromium and Playwright WebKit, at 1440 and 390, in light and dark. Two exceptions are stated: under row 56 (the base picks under touch) and under row 49 (WebKit's 390 drag is a mouse drag).
+- **Builds** (`harness/r3/build.sh`). Each is the demo with this round's page (`harness/r3/app/Page.vue`, one scenario per load), built to `trees/dist-r3/<label>` with its ref in `REF.txt`, on a Vite cache inside its own tree.
+  - h4: `h4-base`, `h4-r3` (the chain), `h4-o52a`, `h4-o52b` and `h4-o146`.
+  - rc.3: `rc3-base`, `rc3-r3` (the chain) and `rc3-r2` (round 2's cuts).
+  - 52b was cut five times this round (below). After each later cut, `h4-r3`, `h4-o52b` and `rc3-r3` were built again (`record/r3/build-2.log` to `build-6.log`; the fifth cut took two forms, `build-5.log` and `build-6.log`), and with the fourth, `h4-c3` (base and the third cut, for the diagnosis). The chain builds differ from the first ones in 52b's lines only. Row 146's commits were also recut once for a test-only change; the built source is the same (checked with `git diff`).
+- **Cells** (`harness/r3/probe.mjs`), one headless browser per run, a new context per cell, each context and the browser closed in `finally`:
+  - `chev`: a Select's and an Accordion's caret, every frame of the turn, with motion on and under Reduce Motion (rows 44, 52a and 178);
+  - `punch`, `cast`, `cel`, `slider-rel`: the four places that play `--ease-cartoon-punch`, every frame, with the transition's computed length (row 52a);
+  - `chip-pick`: a pick in a ToggleGroup, the item's rim, fill and label on every frame, light and dark (row 52b). A channel "tweens" when it takes four or more values over at least 120 ms, and "jumps" when it changes in one frame;
+  - `rest-rim`: the resting rim of a Select trigger and of a toggle item, and of the item and its neighbour after a pick, light and dark (row 52b's third cut, which moves every control surface's rim onto a registered colour);
+  - `range-ring`: the range's near end focused by Tab, its ring sampled every 5° round the thumb against the same spot unfocused; then a press on each end, on a single thumb, and a drag that carries one end past the other, each read for `:focus-visible`, the end's outline and the track's ring; then a key after a press. At 1440 with a mouse, light, dark and forced colours; at 390 by touch, light and dark (row 146).
+- **Runs.**
 
-### Row 46: a range's ends are named after the group (`b4a9086be`)
+  | engine | files | builds |
+  | --- | --- | --- |
+  | Chromium | `record/r3/c3-all.json` | every cell on h4-base, h4-r3, rc3-base, rc3-r2, rc3-r3 |
+  | Chromium | `c3-o52a.json`, `c3-o52b.json`, `c3-o146.json` | each row's own cells on its own h4 build |
+  | Chromium | `rim-chromium.json`, `rim2-chromium.json` | the two rim pages |
+  | Chromium | `c3c-chip.json`, `c3c-rest.json`, `rim-diag-chromium-h4-r3.json` | after 52b's third cut: the chip on every build, the resting rims on both heads and both chains, the script-pick diagnosis |
+  | Chromium | `rim-diag2-chromium-h4-c3.json`, `c3d-chip.json`, `c3d-rest.json` | after 52b's fourth cut: the pointer-pick diagnosis on the third cut's build, the chip on every build, the resting rims |
+  | Playwright WebKit | `w3-all.json`, `w3-o52a.json`, `w3-o52b.json`, `w3-o146.json` | as Chromium's first four |
+  | Playwright WebKit | `rim-webkit.json`, `w3b-chip.json` | after 52b's second cut: the first rim page, and the chip on every build |
+  | Playwright WebKit | `rim2-webkit.json`, `w3d-chip.json`, `w3d-rest.json` | after 52b's third cut: the second rim page, the chip on every build, the resting rims |
+  | Playwright WebKit | `rim-diag-webkit-h4-r3.json` | the script-pick diagnosis on the third cut |
+  | Playwright WebKit | `rim-diag2-webkit-h4-c3.json`, `w3g-chip.json`, `w3g-rest.json` | as Chromium's after the fourth cut |
+  | Chromium | `c3e-chip.json`, `c3e-rest.json` | the fifth cut's first form (the lane set the rim), the chip on every build and the resting rims |
+  | Chromium | `c3f-chip.json`, `c3f-rest.json`, `c3f-all.json` | the final cut: the chip on every build, the resting rims, and every cell on both chains |
+  | Playwright WebKit | `w3h-chip.json`, `w3h-rest.json` | the final cut: the chip on every build and the resting rims |
 
-- **Cause.** reka names a range's thumbs "Minimum" and "Maximum" as `aria-label`. The Slider passes the group's `aria-labelledby` (or `aria-label`) to both thumbs unchanged, so both ends of a labelled range have the same accessible name. A drawer with two ranges reads "Enrollment, Enrollment", and a screen reader cannot say which end it is on.
-- **Cure** (`patches/46-slider-range-ends-named.patch`, `Slider.vue` +31 −2):
-  - On a range, each thumb takes the group's name plus its end. A group named by `aria-labelledby` is composed by reference: the label's id, then a hidden "from" or "to" span with an id from `useId()`. The visible label stays the one source.
-  - A group named by `aria-label` is composed as a string: "Funding years, from".
-  - A single thumb keeps the group's name as given.
+  Each JSON has a `.log` beside it with one line per cell (the WebKit diagnoses' lines are in `w3e-run.log` and `w3g-run.log`); `harness/r3/summ.mjs` prints the numbers cited below. In WebKit every cell other than `chip-pick` and `rest-rim` was read on the chains as they stood after 52b's first cut (`w3-all.json`); the later cuts touch only 52b's lines and the control register. In Chromium every cell was read again on the final chains (`c3f-all.json`); its readings fall inside the ranges cited below, which include them.
+- **Units** (`harness/r3/unit.sh`): each changed row's own test files three ways, one light guarded vitest run per way, `--maxWorkers=2`: red (the base's source with the row's tests), alone (`only-<row>`) and chain. Readings in `record/r3/unit-h4/` and `record/r3/unit-rc3/`.
+- **Related suites and typecheck** (`harness/r3/suites.sh`), below.
+- **Small pages**, read in both engines:
+  - `harness/r3/focus/`: which focus a press hands a thumb under reka's own handler, and what clears it (`record/r3/focus*.json`);
+  - `harness/r3/rim/`: which selected rims tween from the resting rim, first with a plain ink (`exp.mjs`, `record/r3/rim-*.json`), then with the ink as glass declares it, a `light-dark()` pair (`exp2.mjs`, `rim2-*.json`).
+  - `harness/r3/rim/diag.mjs` and `diag2.mjs` (run by `rim/diag.sh`) read the built chip page itself, one injected rule per case, picked by script and by pointer (`record/r3/rim-diag*.json`).
+
+## Row 52a: nothing overshoots past the panel spring (a fix)
+
+- **Cause.** `--ease-cartoon-punch` was a hand-shaped `linear()` that dips about 4 % below zero and peaks at 1.22. Every line that played it swung back first, then out past its rest.
+- **Cure** (`52a-no-overshoot-past-panel.patch`, cut over 44 and 45).
+  - `scheme-motion.css`: `--ease-cartoon-punch: var(--spring-panel)`, with the reduced-motion alias kept.
+  - `btn.css`: `transition-disclosure` turns on `--spring-present` over `--spring-present-duration`, the present spring on its own clock.
+  - Round 2's cut stopped there, so the alias played the panel's 0.67 s curve over six lengths that are not its clock. By the §8 amendment of 2026-11-29 19:55 and the orchestrator's ruling of 05:52, each of the six lines now moves onto the panel spring's own clock or onto a non-spring curve at its v11.1.1 length, whichever keeps its look (table below).
+  - `DESIGN.md:82`, `:122`, `:127` and `:317`, and the comments at `createCanvasLifecycle.ts:123`, `visibility.ts:245` and `useGpuSubstrate.ts:79`, described the dip and the 1.22 peak. They now describe the panel spring. The three comments also said the reveal bloom rode the punch curve; it rides `--ease-out` (`viz-reveal.css`), and they now say so. The chevron's comments in `SelectTrigger.vue` and `ConfiguratorLayer.vue` named the punch arrival; they now name the present spring on its own clock.
+- **The six lines.** Read in both engines at 1440, with motion on and under Reduce Motion. "Crosses" is when the value first reaches its rest; "settles" is the last frame that moves.
+
+  | line | on both heads | round 2's cut | this round | the choice, and why |
+  | --- | --- | --- | --- | --- |
+  | `glass-chip.css:30`, the selectable chip's pop | 0.3 s: +20 to 22 % past rest after a 3.2 to 3.7 % dip; crosses at 210 to 233 ms, settles by 339 to 365 ms | 0.3 s: +4.2 %, crosses at 136 to 142 ms | 0.67 s: +4.2 %, no dip; crosses at 245 to 281 ms, settles by 704 to 739 ms | the panel's clock. The pop's look is a rise past rest and a settle; a plain curve at 0.3 s would stop dead. It reaches rest about 40 ms later than on the heads |
+  | `glass-atom.css:50-51`, the cartoon cast's travel and spread | 0.345 s: +21 to 22 %, 3.5 % dip; crosses at 203 to 214 ms | 0.345 s: +4.2 %, crosses at 124 ms | 0.67 s: +4.2 %, no dip; crosses at 216 to 233 ms, settles by 677 to 688 ms | the panel's clock, for the same reason. It reaches rest within 20 ms of the heads |
+  | `liquid-enter.css:124`, the cel slam, and `:179`, its cast's lag | the punch curve on each keyframe leg: the scale runs to 1.087 to 1.091 against its 1.062 stop, and the cast to 1.016 against 1 | the panel curve on each leg: 1.067 and 1.003 | `--ease-out` on each leg at the v11.1.1 length (0.2 s): the scale stays inside its stops (0.926 to 1.062 in Chromium) and the cast inside 0.92 to 1; the last frame moves at 245 to 263 ms, as on the heads (250 to 263) | a non-spring curve at its own length. The arc lives in the keyframe stops, and an animation's curve plays once per leg, so a spring curve there runs many times faster than its spring |
+  | `slider/styles.css:320`, the fill's follow-through on release | 0.3 s: +21 %, 2.8 to 3.6 % dip; crosses at 175 to 187 ms | 0.3 s: +4.2 to 4.4 %, crosses at 93 to 104 ms | 0.67 s: +4.2 %, no dip; crosses at 209 to 237 ms, settles by 665 to 694 ms | the panel's clock. The rule's own comment holds that a monotone settle reads dead |
+
+  - Under Reduce Motion nothing changes on any build: the chip and the cast do not move (their weight is 0), the cel's entrance is a fade, and the fill's release lands in one step, as on the heads.
+  - WebKit samples about half as many frames as Chromium in these runs (48 against 94 in the cel), so its extremes read a little inside Chromium's.
+- **Row 178, LT-20's chevron timing on the stack.** Closed with this row. The `chev` cell:
+  - Both heads: the Select's caret dips to −3 to −6° in WebKit and swings to 216 to 219°; the Accordion's dips to −5 to −6° and swings to 214 to 219°, in both engines. Each first reaches 180° at 220 to 262 ms, then passes it.
+  - With the row (`h4-o52a`, `h4-r3`, `rc3-r3`, and round 2's cut): 0 to 180° with no dip and no frame past 180°, reaching it at 306 to 331 ms in Chromium and 331 to 341 ms in WebKit. The turn is about a third of a second, a little slower than the 0.2 s it had in 11.1.1.
+  - Under Reduce Motion every build holds at 0°.
+  - WebKit logs "ResizeObserver loop completed with undelivered notifications" in this cell on every build, bases included. It changes no verdict.
+- **Units.** Red: 7 of 9 fail on h4, 6 of 8 on rc.3. Alone and chain: all pass on both. The test now also holds every line that plays the token to the panel's clock, and the cel's two lines to a non-spring curve.
+- **Who else reads the token.** value.js (`demo/palettes/inspector/PaletteInspector.vue:531`, translate over `--duration-fast`, 0.2 s) and keyframes (`demo/scenes/spring/SpringPhysicsFacet.vue:532`, scale over `--duration-normal`, 0.3 s), both on origin/master. SITES tells each its line, the panel's factor and both choices. No other consumer reads it.
+
+## Row 52b: the selected chip at 20 % with a 55 % rim (a new default for 11.2.0)
+
+- **What changes.** The selected toggle item fills at 20 % (24 % on hover), up from 12 %, and its rim turns to 55 % ink. It is a new look, not a fault: the label already cleared 4.5:1 at 12 % (10.87:1 light, 9.99:1 dark). It has its own patch and needs its own CHANGELOG line.
+- **The critic's finding: the rim jumped.** On round 2's cut the rim went from 14 % to 55 % ink in one frame on every pick, in both engines and both themes, while the fill tweened.
+  - The cause in both engines: `.control-surface` puts `--control-surface-fill` and `background-color` on the engage clock (180 ms), and not `border-color`. 52b is the first row to move the on-state's border.
+  - The label jumps too, on the heads as well as on round 2's cut: the on-state turns it from the muted ink to the foreground, and nothing tweens `color` either.
+- **Cure.** The rim takes the fill's own route.
+  - `control-surfaces.css` registers `--control-surface-rim` as a `<color>`, as it registers `--control-surface-fill`, and its transition adds `--control-surface-rim` and `color` on the engage clock. `.control-surface[data-state="on"]` sets the rim to 55 % ink. Only the toggle item is a control surface with an `on` state. The border colour follows the rim on that clock. `border-color` itself stays off the list, so a state that sets it outright (the toggle group's invalid arm) changes at once, as on the heads.
+  - `defined.css`: the defined skin already paints every control surface's resting rim, `border-color: var(--glass-border-defined)`, after the register's own `border`. Its per-family rule for a control surface now sets `--control-surface-rim` from that rim and paints the border from `--control-surface-rim`, beside the line that paints the plate from `--control-surface-fill`.
+  - `toggle-group/styles.css`: the on-state keeps its fill at 20 % and 24 % and its label ink. It writes no border and no register name, which the lane's own register test holds it to; a first form of this cut set `--control-surface-rim` in the lane and failed that test, so the on rim moved into the register.
+  - Every control surface's resting rim reads as before (`rest-rim`): a Select trigger's, a toggle item's and its unpicked neighbour's, both heads and both chains, both engines. `--control-surface-rim` is not a token: the manifest does not list it, as it does not list `--control-surface-fill`.
+- **Why WebKit needed more than the clock.** With the clock alone, Playwright WebKit still changed the rim in one frame. It was read in four steps:
+  - The rim pages, a static bordered box that takes the selected rim over 180 ms: with a plain ink (`rim/exp.mjs`, `rim-*.json`) and with the ink as glass declares it, a `light-dark()` pair (`rim/exp2.mjs`, `rim2-*.json`), the oklab mix, the sRGB mix, the relative colour, a literal, and a rim painted from a registered colour all tween in both engines (13 or 14 values in WebKit, 24 to 27 in Chromium). The notation and the ink are not the cause.
+  - `rim/diag.mjs` on the built chip page (the third cut's `h4-r3`): in WebKit a script pick tweens the rim (14 values), and so does every injected variant on a script pick. A pointer pick does not (3 values), though WebKit lists all four border colours as running transitions 30 ms after it (`rim-diag-webkit-h4-r3.json`). A pointer pick hovers the item a moment before it presses, so the hover's fill transition, on the registered `--control-surface-fill`, is still running as the pick lands. A script pick starts none.
+  - `rim/diag2.mjs`, every case a pointer pick on the third cut's build (`h4-c3`; `rim-diag2-*-h4-c3.json`). In WebKit the rim jumps as built (2 values), with no `var()` anywhere in the border or the selected rim (1 value), and when the label holds still (1 value). It tweens when the pointer rests 400 ms before the press (14 values), when the hover moves no fill (13), when the fill is left off the transition list (13), and when the state moves a registered rim that the list carries (14). Chromium tweens every case.
+  - So WebKit drops a border-colour transition that starts while a registered colour is still animating on the same element, and tweens a registered colour in the same case. A pick that lands within 180 ms of the pointer's arrival hits it.
+- **Three cuts this round that did not hold** (all in `patches/superseded/`). Each was a guess made before the diagnosis above was complete, and WebKit still held the rim with each (`w3b-chip.json`, `w3d-chip.json`, `w3g-chip.json`):
+  - `r3-notation`: the selected rim as a relative colour, the resting rim's form;
+  - `r3-registered`: the register's own border painted from a registered rim, which the defined skin's border colour overrides, so it reached nothing;
+  - `r3-longhands`: the register's border as longhands, on the guess that a `border` shorthand holding a `var()` was the cause. `diag2.mjs` then read the jump with no `var()` at all.
+- **Readings** (`chip-pick`, a pointer pick at 1440, light and dark):
+
+  | build | Chromium | Playwright WebKit |
+  | --- | --- | --- |
+  | both heads | rim still at 14 %; fill tweens (24 or 25 values, about 180 ms); label jumps | the same (fill 12 to 14 values) |
+  | round 2's cut (`rc3-r2`) | rim jumps 14 to 55 %; label jumps | the same |
+  | first cut, the clock alone | rim, fill and label tween, 157 to 184 ms | rim jumps (2 or 3 values in 12 to 15 ms); fill and label tween |
+  | the three superseded cuts | rim, fill and label tween | rim jumps (2 or 3 values in 11 to 17 ms) |
+  | this round's cut (`c3f-chip.json`, `c3f-all.json`, `w3h-chip.json`) | rim, fill and label tween: 22 or 23 values over 173 to 184 ms, the label 19 to 21 over 157 to 165 ms | rim, fill and label tween: the rim 10 to 12 values over 183 to 191 ms, the fill 9 to 12, the label 8 to 11 over 166 to 170 ms |
+
+  - The resting rims (`rest-rim`; `c3f-rest.json`, `w3h-rest.json`): a Select trigger's, a toggle item's and the unpicked neighbour's read the same on both heads and both chains, in both engines and both themes: the ink at 14 % (`color(srgb … / 0.14)`). The picked item reads 55 %.
+  - The selected label against its fill, round 2's reading, unchanged by this round (the colours at rest are round 2's; only how they are reached moved): 9.57:1 light and 8.46:1 dark in Chromium, 9.50 and 8.43 in WebKit.
+- **Units.** Red: 2 of 12 fail on both heads (the fill and the on rim, and the shared clock with the registered rim the skin paints). Alone and chain: 12 of 12 on both, the lane's register test included.
+
+## Row 146: the focused end's ring, the command field's ring inside its row, and no ring after a press
+
+- **No slider lane patch.** B25's folder (`design/slider-1112/`) still does not exist, so the row is built over each head. On rc.3 it applies over the slider tint (`0ccdc117a`).
+- **The rings, as round 2 built them** (`146-range-end-and-command-field-rings.patch` on 11.1.x, `.over-M-12.patch` on 11.2.0).
+  - **Slider.** `Slider.vue` adds `data-range` on a two-value root. `slider/styles.css` rings the focused thumb with the house recipe: an outline of `--focus-ring-width` in foreground at `--ink-perimeter`, offset 2 px, with a forced-colours `Highlight` arm. The spectrum variant is left out, since its thumbs already ring on their own.
+  - **Command.** The row draws the field's ring inside itself, as `::after` inset 4 px with radius `--radius-card − 4px`, so the plate's clip never cuts it. Its ink is the perimeter rung plus the edge rung. On 11.1.x it applies to every Command; on rc.3 to the palette row only (`[data-register="palette"]`), since M-12 rings the inline field on its own edge.
+- **The critic's finding: a press rang both ends.**
+  - **Cause.** reka focuses a thumb from script on a press (`SliderImpl`'s `pointerdown`, and `updateValues` when a track press or a drag moves an end). Both engines match a script focus as `:focus-visible` unless a mouse focused something just before it. So a released press left the thumb `:focus-visible`: on the heads only the track's ring showed, and with round 2's cut the end's outline drew too, at every sampled angle. This is row 210's press half, carried to both ends of a range.
+  - **What the `focus` page reads** (reka's handler alone, in both engines): after a page load or a script focus, a press leaves the thumb `:focus-visible`; after a mouse click elsewhere it does not. Focusing the thumb with `focusVisible: false` clears it in both. In Chromium such a focus then stays unringed through later keys, unless the thumb is blurred and focused again with `focusVisible: true`; WebKit brings the ring back on a key by itself.
+  - **Cure, by the ruling (row 210's press half folded into this row, at its root).** `Slider.vue`:
+    - once reka's own `pointerdown` has run (glass's `onPointerDown`, which already runs after it), a thumb of this slider that the press left `:focus-visible` is blurred and focused again with `focusVisible: false`;
+    - a `focusin` while the hand holds the slider does the same, which covers a drag that carries one end past the other, where reka moves focus to the other thumb;
+    - the first key on that thumb (not a modifier and not Tab) focuses it again with `focusVisible: true`, so the ring is back as soon as the keys move the end.
+    - No CSS changes for it: the rings keep their `:focus-visible` selectors. It covers a single thumb and both ends of a range. The spectrum variant's thumb is a `.slider-thumb` too and takes the press path, but no cell read it.
+  - The stopped attempt of this round marked press focus with a `data-press-focus` attribute and kept every ring rule off it. That left the thumb `:focus-visible`, which the ruling rules out, so it was dropped.
+- **Readings** (`range-ring`; "press" means a mouse press and release at 1440, a tap at 390):
+
+  | build | each press (near end, far end, single thumb, the crossing drag) | a key after the press |
+  | --- | --- | --- |
+  | both heads | the thumb `:focus-visible`, the track's ring on, both engines, both widths, both themes | no end ring (the heads have none) |
+  | round 2's cut (`rc3-r2`) | the thumb `:focus-visible` with its outline on, and the track's ring | ring on |
+  | this round (`h4-o146`, `h4-r3`, `rc3-r3`) | not `:focus-visible`; no outline; the track keeps its resting shadow. The drag ends on the far thumb, unringed | `:focus-visible` again, the end's outline and the track's ring on |
+
+  This holds in Chromium and Playwright WebKit, at 1440 light, dark and forced colours, and at 390 light and dark.
+- **The ring against its own ground, by keyboard (Tab), sampled at 72 angles.**
+
+  | | light: min / median | dark: min / median | angles under 3:1 |
+  | --- | --- | --- | --- |
+  | Chromium | 2.24 / 3.05 | 2.63 / 4.04 | 21 light, 2 dark |
+  | WebKit | 1.64 / 3.04 | 1.91 / 4.06 | 33 light, 9 dark |
+
+  - The low arc is over the fill side, the thumb's right, where the ring sits on the warm fill. Round 2's 3.27:1 (3.10 in WebKit) was one point, the top centre. The ring's ink is the house perimeter rung, so lifting it over the fill is the palette's ground and the rings lane's (B9), routed below.
+  - Under forced colours in Chromium the ring is `Highlight`, median 11.1:1; it reads 1.07:1 at 22 angles, over the fill side, where the fill under it is drawn in the same system colour. That goes to B9 with the arc. Playwright's WebKit matches `forced-colors: active` without forcing the palette, so its arm paints a translucent light blue on the cream page (median 1.56:1). Safari has no forced-colours mode, so no user sees that; it is recorded so no one reads it as a fault.
+- **The command ring.** Round 2's readings stand; the critic added none. Inline command on 11.1.x: 4.36:1 light and 6.16:1 dark in Chromium, 4.58 and 4.93 in WebKit. The palette in a light CommandDialog reads 2.26 to 2.39:1 on the dialog's plate over its scrim, routed to B9 in round 2.
+- **Units.** Red: 6 of 6 fail on both heads. Alone and chain: 6 of 6 on both. The press case runs under happy-dom, which matches `:focus-visible` on any focus and ignores focus options, so the test stands in an engine's answer on each thumb (a focus is visible unless taken with `focusVisible: false`). The browser cell is the witness.
+- **The release.** Row 146 rides 11.2.0, not 11.1.2. Atlas and Home Assistant were told "from 11.1.2", so their notes now say 11.2.0 (SITES.md). Row 210's forced-colours half (CSP15) stays with row 210.
+
+## The rows as round 2 built them
+
+None of these patches changed this round. The readings are round 2's (`record/r2/`) and the critic's (`record/critic-r2/`), on the same two heads.
+
+### Row 44: the Select chevron turns on its own trigger
+
+- **Cause.** The chevron's rotation keyed on `in-data-[state=open]`, which matches any open ancestor. A closed Select inside an open Popover or Sheet showed its chevron turned.
+- **Cure** (`44-select-chevron-own-trigger.patch`, `SelectTrigger.vue`). The rotation keys on the chevron's own `data-turned`, which `DisclosureChevron` sets from the trigger's own Select root.
+- **Readings.** A closed Select in an open Popover and in an open Sheet computes `rotate: 180deg` on both bases and `none` with the row, in both engines, at 1440 and 390, in light and dark. Unit: red 1 of 2 failed on both heads; alone and chain 2/2.
+
+### Row 45: the coarse floor on the Select trigger (and on 11.1.x, the command field)
+
+- **Cause.** The shared coarse floor is `[data-control-target]` (`utilities/responsive.css`). The Select trigger never carried it, so a compact `h-8` trigger paints 32 px tall on a phone. On 11.1.x the command field did not carry it either.
+- **Cure.** `45-select-command-coarse-floor.patch` (11.1.x) stamps `RekaSelectTrigger` and `RekaComboboxInput`. `45-select-coarse-floor.over-rc3.patch` (11.2.0) stamps the trigger only: on rc.3, M-12's field already takes `--control-h-md`, at least 44 px on a coarse pointer.
+- **Readings** (trigger, field, in px):
+
+  | build | 1440 | 390 |
+  | --- | --- | --- |
+  | h4 base | 32, 32 | 32, 32 (RED) |
+  | h4 with the row | 32, 32 | 44, 44 |
+  | rc.3 base | 32, 38 | 32, 58 (RED) |
+  | rc.3 with the row | 32, 38 | 44, 58 |
+
+  In both engines. Unit: h4 red 3 of 4 failed, alone and chain 4/4; rc.3 red 2 of 3, alone and chain 3/3.
+
+### Row 47: the tab indicator measures layout pixels, and its first placement lands
+
+- **Cause.** The indicator measured with `getBoundingClientRect`, in visual pixels, so under a half-scale ancestor the pill was half its tab's width. Its first placement also glided in from zero width.
+- **Cure** (`47-indicator-layout-pixels.patch`, `useSelectionIndicator.ts`). It measures in layout pixels, holds a zero box unplaced, and lands its first placement with no transition. A `landing` flag holds until the next tick commits the frame, since the mount's measure and the resize observer's first callback share a tick.
+- **Readings.** Base: 37 px for a 74 px tab under a half-scale ancestor, and a glide from 0. With the row: 74 for 74, first frame at full width. Both engines, both heads. Unit: red 5 of 7; alone and chain 7/7.
+
+### Row 48: a disclosure animates only on a change after mount
+
+- **Cause.** A force-mounted closed Collapsible or Accordion region played its close keyframe on mount.
+- **Cure** (`48-disclosure-armed.patch`). `AccordionContent` and `CollapsibleContent` write `data-armed` on their first state change, and `disclosure.css` gates every keyed animation on it.
+- **Readings.** Base: `disclosure-close` (`disclosure-fade-close` under Reduce Motion) runs at mount. With the row nothing runs at mount; the first open still animates. Both engines. Unit: red 2 of 9; alone and chain 9/9.
+
+### Row 51: the cap and run clip only where a scroll timeline exists
+
+- **Cause and cure** (`51-dock-cap-scroll-timeline.patch`, `dock/styles/run.css`). The clip sits behind `@supports (animation-timeline: scroll())`.
 - **Readings.**
-  - Base: `["Enrollment", "Enrollment"]` (by reference) and `["Funding years", "Funding years"]` (by string), in both engines at both sizes.
-  - Patch: `["Enrollment from", "Enrollment to"]` and `["Funding years, from", "Funding years, to"]`. The single thumb stays "Opacity". Chromium's accessibility tree gives the same names.
-  - Unit: `slider.contract.test.ts` 2 failed on the base, 8 passed on the patch.
-- **Stacks.** It applies over specular's `Slider.vue` hunks both ways. Row 146 and the slider lane (B25) edit `Slider.vue` after it.
+  - Firefox 151, the fault's engine, read by the critic (`record/critic-r2/f-cap.json`, `f-cap-nt.json`): on h4's base the run's start rounds at 8 px 24 px and its end at 0 px, with the clip and cap animations attached and never driven. With the row both ends rest at 20 px 24 px and no animation is attached, on h4's chain and rc.3's.
+  - Chromium and WebKit have scroll timelines and read no change. Unit: red 2 of 2; alone and chain 2/2.
 
-### Row 49: a slider inside a detented sheet keeps its drag (`910154b7c`)
+### Row 53: a static dock keeps its own hairline
 
-- **Cause.** The detent recognizer starts a sheet drag on any press that is not on a control in its `INTERACTIVE` list (`sheet/detents/use.ts`). A Slider's root and thumbs were not on it. A press on a thumb started the sheet's drag, the sheet took pointer capture, and the thumb never moved while the sheet slid by the finger's drift.
-- **Cure** (`patches/49-sheet-slider-keeps-drag.patch`, +6 −2): `[role="slider"]` and `[data-slot="slider"]` join the list.
-- **Readings.** The cell drags 120 px across a range inside a bottom sheet with detents `[0.5, 1]`, with 12 px of vertical drift, once from the thumb and once from the track.
-  - Base: the thumb stays at 80 (target 71.4 at 1440, 47 at 390). The sheet moves 12 px and holds `data-dragging` for 14 to 39 frames.
-  - Patch: the thumb lands at 71 at 1440 and at 45 at 390 (each within half the expected travel). The sheet's top never moves, and no frame is dragging.
-  - Phone tree: RED in every cell, the same as the base, so the phone cure does not cure it. `phone5` is GREEN.
-  - Unit: `sheet-detents.test.ts` 1 failed on the base, 8 passed on the patch.
-- **Not run.** WebKit's 390 cells drag with a mouse at 390 wide (`390-mouse` in the readings), because Playwright WebKit dispatches no touch drag. A touch drag in WebKit and on a real iPhone is unread.
+- **Cause and cure** (`53-static-dock-hairline.patch`, `adaptive-legibility.css`). A static plate's edge rides `--glass-border-dock`, not the fainter floating ring.
+- **Readings.** The static edge reads 0.05 against the live dock's 0.08 on both bases, and 0.08 with the row, both engines, both themes. Unit: red 1 of 1; alone and chain 1/1.
 
-### Row 56: a tap on an option inside a detented sheet picks it (`d7ad3de21`)
+### Row 54: a pager in a dock is never the run's destination
 
-- **Cause.** The same list. An option row is not on it, so a press on an option starts the sheet's drag and the sheet captures the pointer. Capture retargets the pointerup and the click to the sheet, and the option is never picked.
-- **Cure** (`patches/56-sheet-option-tap-picks.patch`, +4 −2, cut over row 49): `[role="option"]` joins the list.
+- **Cause and cure** (`54-pager-never-run-destination.patch`). The run mark skips a pager. The capsule clip narrows to `.glass-dock .dock-icon-button.glass-capsule-hover`. The pips take `flex: 0 1 var(--pager-hit-cell); min-inline-size: 0`. The line's `flex: none` and `min-inline-size: max-content` on the rail are left out, and the test holds the rail free of them.
 - **Readings.**
-  - Base, at 1440 with a mouse: typing "Wa" and pressing "Wake" picks nothing, in both engines.
-  - Patch: "Wake" is picked.
-  - At 390 with touch the base picks too, in both engines. Neither engine retargets a touch tap's click under capture, so the fault bites under a mouse or pen. A real iPhone was not read.
-  - Phone tree: RED at 1440, the same as the base. `phone5` is GREEN.
-  - Unit: `sheet-detents.test.ts` 2 failed on the base, 9 passed on the patch (row 49's case with it).
+  - dock-pager: the run mark no longer lands in the pager.
+  - pager-sized: the pips sit inside a 200 px rail (33 to 232), where on the base they span −28 to 292.
+  - The narrowed clip changes more than the pager (the critic's dock cell). On the bases every glass capsule in a dock clips its fill to the content box. With the row only the dock's icon buttons do, so a toggle chip (12 px padding) and a glass `Button` (16 px padding) in a dock now paint their fill to the border box, in both engines. SITES names it.
+  - The long pager at 360 to 430 (12 dots at the 44 px floor): 572 to 580 px wide on every build, in a 296 to 366 px row or plate, with and without the row. Row 54 neither causes nor cures it; it is routed below.
+  - Unit: red 3 of 4; alone and chain 4/4.
 
-### Row 55: the sheet's close button takes the press over its whole face (`adab94c91`)
+### Row 57: a ring-off rail's active end dot is whole
 
-- **Cause.** On a sheet with no grip, the ✕ sits in the header's row as an absolutely placed child of the content. A positioned header (`position: relative`, a sticky title) comes later in tree order, so it paints over the ✕ and takes its presses.
-- **Cure** (`patches/55-sheet-close-whole-face.patch`, `sheet/styles.css` +9): on a sheet without a detent handle, the close button takes `z-index: 2`. The rule is written in `:where()`, so it adds no specificity.
-- **Readings.** Seventeen points inside the button's round face, at the right sheet at 1440 and the bottom sheet at 390, were hit-tested, then the face was pressed at its left quarter.
-  - Base: all 17 points hit `dialog-header`, and the press leaves the sheet open, in both engines.
-  - Patch: all 17 hit the button, and the press closes the sheet.
-  - Phone tree: RED. `phone5` is GREEN.
-  - Unit: `sheet-close-rung.test.ts` RED on the base, GREEN on the patch.
+- **Cure** (`57-pager-end-dot-whole.patch`, cut over 54): `contain: layout` in place of `contain: layout paint`.
+- **Readings.** On both heads, in both engines, the active end dot of a five-dot ring-off pager reads whole with paint containment in place, so there is no RED. Unit: red 4 of 5; alone and chain 5/5 (the test reads the rule).
+- **State.** Routed (LANDING).
 
-### Row 50: Command keeps the host's term (`2d263a48c`)
+### Row 60: the compact dock door's touch slop, with no added scroll width
 
-- **Cause.** reka's Combobox writes the chosen item's text back into the input twice, both on by default. The first write happens on select. The second happens on the close the pick causes, one `setTimeout` later. Either write lands after a host that clears its own `v-model` on a pick, so an inline finder shows the choice it just took.
-- **Cure** (`patches/50-command-keeps-host-term.patch`, `Command.vue` +8): `resetSearchTermOnSelect: false` and `resetSearchTermOnBlur: false` in the root's props. `attrs` follow them, so a host that wants the write-back still passes either one. No prop is added.
-- **Readings.**
-  - Base: the field reads "2ndgear" after the pick, in both engines at both sizes.
-  - Patch: the field is empty.
-  - Unit: `inline-finder.test.ts` 2 failed on the base, 2 passed on the patch. The test runs reka's timer with `vi.useFakeTimers({ toFake: ["setTimeout"] })`.
-
-## The other nine, in O-372's order
-
-These ride 11.2.0 as fixes (section 8). `b1bd7d088` is not applied.
-
-### Row 44: the Select chevron turns on its own trigger (`ef3f0ff3d`, rewritten over `DisclosureChevron`)
-
-- **Cause.** The chevron's rotation was `in-data-[state=open]:rotate-180`, which matches any open ancestor. A closed Select inside an open Popover or Sheet showed its chevron turned.
-- **Cure** (`patches/44-select-chevron-own-trigger.over-stack.patch`, +6 −2): the rotation keys on the chevron's own `data-turned`, which repin-ink's `DisclosureChevron` sets from the trigger's own Select root. No `in-data` variant is left. The patch applies on the tip as it stands, with or without specular's `SelectTrigger.vue` hunk.
-- **Readings** (Chromium, `k5` against `s52`, which carries rows 44, 45 and 52):
-  - k5: a closed Select inside an open Popover and inside an open Sheet computes `rotate: 180deg` with `data-turned` absent, in all four cells of each. Under Reduce Motion it computes `none`, because repin-ink holds the glyph still there and its rest face shows.
-  - s44 (row 44 alone over k5): `none` in all 16 cells (`record/sel-iso-chromium-s44.json`). s52 reads the same.
-  - Unit: `chevron-trigger-state.test.ts` (the template, and a Select mounted inside an open Popover) RED on repin-ink, GREEN on the patch.
-  - WebKit: not run (the lock queue, above).
-
-### Row 45: a 44 px coarse floor on SelectTrigger and CommandInput (`c50bbb47a`, rewritten over repin-ink's `SelectTrigger.vue`)
-
-- **Cause.** The shared coarse floor is `[data-control-target]` (`utilities/responsive.css`), which Button, SegmentedTabs and Slider carry. The Select trigger and the command field did not carry it. A compact `h-8` trigger, or a dense `--dropdown-input-height`, paints 32 px tall on a phone.
-- **Cure.** `data-control-target` on `RekaSelectTrigger` and on `RekaComboboxInput` (+8). There are two cuts: `45-select-command-coarse-floor.patch` (the base, or the tip with row 44) and `.over-stack.patch` (over row 44 and specular's `SelectTrigger.vue` hunk).
-- **Readings** (Chromium):
-  - k5 at 390 (coarse): trigger 32 px, field 32 px (RED).
-  - s45 (row 45 over row 44) and s52 at 390: 44 and 44. At 1440 (fine pointer) both stay 32 on every tree (`record/sel-iso-chromium-s45.json`).
-  - WebKit: not run.
-  - Unit: `coarse-touch-floor.test.ts` 2 failed under the patch's tree, 2 passed on it.
-
-### Row 47: the tab indicator measures layout pixels (`ec0898700`)
-
-- **Cause and cure.** The commit as written (`patches/47-indicator-layout-pixels.patch`, `useSelectionIndicator.ts` +76 −8). The first placement lands without a glide, a zero box stays unplaced, the measure is in layout pixels under an ancestor transform, and an off-screen strip lands on arrival.
-- **Readings.** Unit only: `first-placement` and `layout-measure` 2 failed each on the base and passed on the patch. `tabs-seam.test.ts` passes on the patch (21).
-- **Not run.** No browser witness (a scaled ancestor, a strip scrolled into view).
-
-### Row 48: disclosures animate only on a change after mount (`0232e664b`, rewritten)
-
-- **Cause.** A force-mounted closed Collapsible or Accordion region played its close keyframe on mount. reka suppresses the mount animation only for a region mounted open.
-- **Cure** (`patches/48-disclosure-armed.patch`, +27 −2):
-  - `AccordionContent` and `CollapsibleContent` write `data-armed` on their first state change.
-  - `disclosure.css` gains one gate after the closed rule: `.disclosure-content:not([data-armed])[data-state] { animation-name: none; }`. It outranks every keyed rule, the reduced-motion fades included.
-  - O-372's per-selector edits did not cover 11.1.1's reduced-motion fade keyframes, so its test failed on the base. The single gate replaces them.
-- **Readings.**
-  - Unit: `collapsible.contract.test.ts` 2 failed on the base, 9 passed on the patch. The test also checks the gate's specificity against every keyed rule. `accordion.contract.test.ts` passes (8).
-  - `prm-no-resurrection` (7) and `spring-authority` (14) pass on the patch.
-- **Not run.** No browser witness (a region mounted closed, filmed over its first frames).
-
-### Row 51: the cap and run clip only where a scroll timeline exists (`a78517012`)
-
-- **Cause and cure.** As written (`patches/51-dock-cap-scroll-timeline.patch`, `dock/styles/run.css` +63 −29). The clip sits behind `@supports (animation-timeline: scroll())`, so an engine without scroll timelines no longer clips the run's ends.
-- **Readings.** Unit: `dock-cap-scroll-timeline-gate.test.ts` 2 failed on the base, 2 passed on the patch.
-- **Not run.** The fault shows only in an engine without `animation-timeline`, which today is Firefox. Neither engine here can show it.
-
-### Row 52: nothing overshoots past the panel spring, and the chip at 20 % (`14739bca9`, rewritten over specular, repin-ink and dock-frames)
-
-- **Cause.**
-  - `--ease-cartoon-punch` is a hand-shaped `linear()` that dips about 4 % below zero and peaks at 1.22. The disclosure caret, chips, slider thumbs and the atom ride it.
-  - On the stack (`k5`), opening a Select turns its caret back to −6.7° first, then out to 218.9°, then settles at 180°. All four cells read 218.5 to 219.0° and −6.5 to −6.7°.
-  - The selected chip fills at 12 %.
-- **Cure** (`patches/52-no-overshoot-past-panel.over-stack.patch`, src +26 −56):
-  - `scheme-motion.css`: `--ease-cartoon-punch: var(--spring-panel)`, with the reduced-motion alias to `--ease-standard` kept.
-  - `btn.css`: the disclosure register stays on dock-frames' fixed beat, `calc(var(--duration-fast) * var(--motion-tempo))`, and its curve becomes `var(--spring-press)`, the commit's monotone curve. Repin-ink's reduced-motion cross-fade is untouched.
-  - `toggle-group/styles.css`: the on-state fills at 20 % (24 % on hover) and recolours the rim to 55 % ink, at the item's one weight (specular had already dropped the weight change).
-  - Comments in `liquid-enter.css`, `ConfiguratorLayer.vue` and `SelectTrigger.vue` follow.
-  - The first cut kept the caret on the punch alias. Read on the stack, it still swung past its rest to 187.5° (the panel spring's overshoot), so the caret moved to the press curve, which was the commit's choice.
-- **Readings** (Chromium):
-  - Caret, `s52` as cut: 0 to 180° with no dip and no frame past 180, settled in about 200 ms (the fast beat), in all four cells (`record/sel-caret-chromium-s52.json`).
-  - Under Reduce Motion the glyph holds at 0 while the turned face rises to 1. The largest step between frames is 0.17 to 0.19 on both trees.
-  - Chip, selected label against its fill: base stack 10.87 (light) and 9.99 (dark); patch 9.57 and 8.46.
-  - Unit: `no-overshoot-past-panel.test.ts` 2 failed under the patch's tree, 2 passed on it. `ToggleGroup.test.ts` 1 failed and 11 passed on the patch. Button, badge and shadow-token tests pass on the stack (`r52-related.txt`). That file's `drive-tokens` line names a test file absent from the tree, so it ran nothing.
-- **The patch rule.** Row 52 changes a default look:
-  - The selected chip changes, 12 % to 20 % with a 55 % rim.
-  - The documented `--ease-cartoon-punch` changes its value. DESIGN.md's §Easing and the L4 table (lines 82, 122, 127 and 317 on the tip) still describe the dip and the 22 % overshoot. The patch does not touch DESIGN.md, since the brief limits it to source and tests.
-  - Its case under the patch rule is the "nothing overshoots past the panel spring" law. The chip's case is not the 4.5:1 floor: the selected label already clears it on the base (row 59).
-  - The release seat rules whether either is a fix, and corrects DESIGN.md with the landing.
-- **K5 (c).** After this row, `transition-disclosure` no longer reads `--ease-cartoon-punch`, so BM-3's list of the punch's readers loses `btn.css`.
-
-### Row 178: LT-20's chevron timing, re-read on the stack
-
-Read with row 52 above. On the stack without row 52 the caret dips and peaks as LT-20 describes. Row 52's token cap alone leaves a 7.5° overshoot on the caret, and row 52 as cut leaves none. The other disclosure carets (Accordion, Configurator, dock) share the register by source and were not filmed.
-
-### Row 53: a static dock keeps its own hairline (`30f28f478`)
-
-- **Cause and cure.** As written (`patches/53-static-dock-hairline.patch`, `adaptive-legibility.css` +6 −4). A static plate's edge rides `--glass-border-dock`, not the fainter floating ring.
-- **Readings.** Unit: `dock-static-edge.test.ts` RED on the base, GREEN on the patch.
-- **Not run.** No paint reading of the edge.
-
-### Row 54: a pager in a dock is never the run's destination (`5faa23e80`)
-
-- **Cause and cure.** As written (`patches/54-pager-never-run-destination.patch`, src +16 −5): the run mark skips a pager, pips stay whole, and the capsule clip applies to the icon button only.
-- **Readings.** Unit: `GlassDock.run-mark-pager.test.ts` 3 failed on the base, 4 passed on the patch.
-- **Not run.** No browser witness.
-
-### Row 57: a ring-off rail's active end dot is whole (`3c24e5b4c`)
-
-- **Cause.** The rail held `contain: layout paint`. A bare rail (`ring=false`) has no pad past its end pips, so paint containment cut the active pip at index 0 and N−1 to a half-moon.
-- **Cure** (`patches/57-pager-end-dot-whole.patch`, +5 −2): `contain: layout`.
-- **Readings.** Unit: `worm-containment.test.ts` RED on the base, GREEN on the patch.
-- **Not run.** No paint reading.
-
-## CLASSIFY's rows
-
-### Row 58: ToggleGroupItem's 44 px slop
-
-Not built. On the tip the item already meets the coarse minimum by source:
-- Its `min-block-size` and `min-inline-size` are `--control-h-*`.
-- That is `max(rung × --ui-scale, --control-floor)`, and the coarse block in `tokens/light-dark.css` sets `--ui-scale: 1.5` and `--control-floor: --touch-target` (44 px).
-- So `sm`, `md` and `lg` items are 54, 60 and 66 px tall on a coarse pointer.
-
-The line's slop predates that floor. Chromium reads the same on the stack: at 390 with a coarse pointer the chips are 60 px tall and 69 to 86 px wide, and at 1440 they are 40 px tall (`record/sel-box-chromium-k5.json`). A slop would only matter where a host shrinks the item below the floor, and no such site was found. So the row closes without a patch. WebKit's box was not read.
-
-### Row 59: the chip's contrast at 4.5:1
-
-Measured, not built. The reading is the label's ink against the chip's own fill, off painted pixels, in both themes:
-- Selected chip: base 10.87 (light) and 9.99 (dark); with row 52, 9.57 and 8.46.
-- Unselected chip in light: 4.09:1 on both trees, under 4.5. In dark it reads 6.04 to 6.24.
-
-The unselected label is `--muted-foreground` on the item's resting fill. It is a fault under the 4.5:1 floor that row 52 neither causes nor cures. It is routed to the rings and controls lanes with this reading. The chip's fill and rim against the page were not measured.
-
-### Row 60: the compact dock icon button's slop
-
-- **Cause.** The dock's coarse floor leaves `.dock-icon-button--compact` out to keep its compact paint. The line's commit (`ef2aa629a`) measured atlas's compact Filters and Search doors at 29 to 34 px on a phone; this round did not measure them.
-- **Cure** (`patches/60-dock-compact-slop.patch`, +10 −3): the compact button joins the centred transparent `::after` slop that the dock's triggers already carry. The slop is `max(100%, 44px)` in each axis and paints nothing.
-- **Readings.** Unit: `dock-compact-slop.test.ts` RED on the base, GREEN on the patch.
-- **Not run.** No hit-test at 390, and no read of the dock's scroll width with the slop.
+- **Cure** (`60-dock-compact-slop.patch`). The compact door joins the transparent `::after` slop the dock's triggers carry, capped at the door plus its two ring reserves on the inline axis.
+- **Readings.** At 360, 390 and 430 the press area grows from 31 × 31 to 38 × 44 px, both engines. A run of 12 compact doors in a narrow seat scrolls to 465 px with and without the slop, and the page does not scroll. At 1440 the door stays 28 × 28. Unit: red 2 of 2; alone and chain 2/2.
 
 ### Row 61: the aurora fallback's ellipse radii
 
-- **Cause.** The still fallback writes `radial-gradient(circle 41.20% at …)`. A circle's radius must be a length, so CSS rejects the whole declaration and the fallback paints no gradient.
-- **Cure** (`patches/61-aurora-fallback-ellipse.patch`, +3 −1): `ellipse r r`.
-- **Readings.** Unit: `fallback-gradient-radii.test.ts` (canvas creation forced to throw) RED on the base, GREEN on the patch. `ground-encode.test.ts` passes.
-- **Not run.** No paint reading of the fallback.
+- **Cause and cure** (`61-aurora-fallback-ellipse.patch`). `circle 41.20%` is invalid (a circle's radius must be a length), so the still fallback's declaration was rejected whole; it now writes `ellipse r r`.
+- **Readings.** With no 2D canvas the ground's `background-image` computes `none` on the base and 64 radial layers with the row, both engines, both themes. Unit: red 1 of 1; alone and chain 1/1.
 
 ### Row 62: the paper grid's knob
 
-- **The read.** `--paper-grid-opacity` already exists on 11.1.1, and the patch adds no name. The token manifest (`src/styles/tokens/manifest.ts`) and the READMEs do not list it. So no public prop is added, and the row was built.
-- **Cause.** The grid's ink and texture are declared on the token root, where `var(--paper-grid-opacity)` resolves once. A surface that set the knob on itself repainted nothing.
-- **Cure** (`patches/62-paper-grid-knob.patch`, `paper.css` +21): `.paper-grid` restates `--paper-grid-line`, `--paper-grid-line-major` and `--paper-grid-texture`, so they read the element's own knob. The default paint is the same, since a surface that sets nothing inherits the root's value.
-- **Readings.** Unit: `paper-grid-knob.test.ts` RED on the base, GREEN on the patch.
-- **Not run.** No paint reading.
+- **Cure** (`62-paper-grid-knob.patch`). `.paper-grid` restates its three derived lines so they read the element's own `--paper-grid-opacity`. No name is added.
+- **Readings.** A surface that sets the knob paints its lines at the root's 0.128 on the base and at 0.64 with the row. A knob set on an ancestor had no effect on the base either. Unit: red 1 of 1; alone and chain 1/1.
 
 ### Row 64: the four reads
 
-Not read this round: the dock fold under a resting pointer, the hover note's Tab path, a Sheet sampling twice, and the dark tab pill at 3:1. Each goes to round 2.
-
-### Row 146: the range's focused-end ring and the command field's ring
-
-Not built. It writes `slider/styles.css` and `Slider.vue`, which the slider lane (B25) edits from the same hour (the check's L9 (a)). Round 2 builds it over B25's patch and over row 46, on the outline recipe with a forced-colours arm beside the track's. Its witness is the focused end's ring at 3:1 in both themes and under forced colours.
-
-With the rest of the lane on 11.2.0, the focused-end ring misses 11.1.2. CLASSIFY §3 tells atlas, and section 8 keeps for Home Assistant, that the focused end rings from 11.1.2. Either the notes move that line to 11.2.0, or the orchestrator lands row 146 in 11.1.2 beside B25.
+- **(a) A dock under a resting pointer (built: `64a-dock-holds-under-resting-pointer.patch`).** The fold timer returns early while a hover-capable pointer rests on a hover dock; a press dock keeps its window. Bases fold at 7.0 s; with the row the dock holds through 8.5 s and folds about 6 s after the pointer leaves, both engines, both heads. Unit: red 1 of 4; alone and chain 4/4.
+- **(b) A hover note's link by keyboard (read, routed).** Tab skips the note's content in Chromium on both heads.
+- **(c) A Sheet sampling twice (read, routed).** The sheet's sampler sits over the graded halo's, on the same box, at opacity 1.
+- **(d) The selected tab pill against its track (read, routed).** 1.53 / 1.02 in Chromium and 1.36 / 1.03 in WebKit (light / dark).
 
 ### Row 176: the Carousel's dots at the coarse minimum
 
-Not built. It goes to round 2, over rows 54 and 57 and the carousel's patch.
+Closed with a reading. On both heads, with and without the rows, the seven dots are 44 × 44 px at 360, 390, 430 and 844 on a coarse pointer and 24 × 24 at 1440, both engines, with the pager inside the page.
+
+### Row 56's root: the detent recognizer claims a press at pointerdown
+
+- **The root.** `onPointerdown` in `sheet/detents/use.ts` claims every press it does not exempt: it sets `dragging` and takes pointer capture on pointerdown, before the pointer has moved. Capture retargets the click to the sheet, so under a mouse or a pen every press target off the `INTERACTIVE` list picks nothing.
+- **What row 56 leaves open.** Row 56 (landed) adds `[role="option"]` to the list, which cures options by name. The critic's `sheet-label` cell (round 1) reads the class still open at 1440 with a mouse, in both engines: a `<Label for>` beside a Checkbox, and a `div role="button"` row with a click handler, in a detented bottom sheet. Neither responds. The same page with no detents passes, and by touch at 390 both pass.
+- **Routed** to B4's row 167, with `sheet-label` as its RED. The cure would start a drag and take capture only once the pointer has crossed a slop on the sheet's axis. Row 49's list entry still stands after that, since a slider owns its drag from its own pointerdown.
+
+## Routed, with readings
+
+| what | to | reading |
+| --- | --- | --- |
+| Row 56's root | B4, row 167 | Above, with `sheet-label` as its RED. |
+| The range ring's arc over the fill, with the palette's ground | rings (B9) | By keyboard, 2.24 to 2.63:1 at its lowest in Chromium (21 and 2 of 72 angles under 3:1, light and dark) and 1.64 to 1.91:1 in WebKit (33 and 9), over the fill side. Under forced colours in Chromium it meets the fill's own `Highlight` there (1.07:1 at 22 angles). |
+| Row 210's forced-colours half (CSP15) | row 210's lane | This row takes the press half only. |
+| A long pager at the coarse floor | the dock lane (B5), or the pager's owner | 12 dots at 44 px make a 572 to 580 px pager, past a 360 to 430 px phone in a row or a dock seat, on both heads. |
+| Row 57 | the dock lane (B5) | No RED on either head. |
+| The palette ring in light | rings (B9) | 2.26 to 2.39:1 on the dialog's light plate over its scrim. |
+| A hover note's link by keyboard | menus (B6) | Tab skips the note's content in Chromium on both heads. |
+| A Sheet sampling twice | surfaces (B4) | The sheet's sampler sits over the graded halo's on the same box, at opacity 1. |
+| The selected tab pill against its track | rings (B9) or controls (B10) | 1.53 / 1.02 (Chromium) and 1.36 / 1.03 (WebKit), light / dark. |
+| The ✕'s rung against a host's sticky header | B4, row 69 | The critic's `sheet-close-z` cell: a header at `z-index` 2 or more covers the ✕ on the landed row 55. |
+
+## Related suites and typecheck
+
+One light guarded vitest run per head's base and chain, `--maxWorkers=2`, over the suites the rows touch: styles, select, command, dock (both folders), pager-dots, carousel, sheet, aurora, tabs, accordion, collapsible, slider (both folders), chip, toggle-group (both folders), configurator and the motion composables (`harness/r3/suites.sh`).
+
+| run | test files | tests | failed |
+| --- | --- | --- | --- |
+| h4 base (`related-h4-base.log`) | 126 passed, 2 failed, 4 skipped | 1155 passed | 2 |
+| h4 chain (`related-h4-chain.log`) | 141 passed, 2 failed, 4 skipped | 1197 passed | 2 |
+| rc.3 base (`related-rc3-base.log`) | 129 passed, 2 failed, 4 skipped | 1186 passed | 2 |
+| rc.3 chain (`related-rc3-chain.log`) | 144 passed, 2 failed, 4 skipped | 1227 passed | 2 |
+
+The same two tests fail on all four, and neither is a row's: `backdrop-prefix-normalization.test.ts` reads the built `dist/`, which the trees do not build, and `dissolve.test.ts` reads a file under `docs/`, which the archives leave out.
+
+`vue-tsc --noEmit` on src passes on both chains with 0 errors (`tsc-h4-chain.log`, `tsc-rc3-chain.log`).
+
+The chain runs and the typecheck were run again after each later cut of 52b (`REFS=chain`), last on the final chains, with the same counts and the same two failures each time; the logs named above are the last runs. The fifth cut's first form, which set the rim in the lane, failed one more test there, the lane's own register test (row 52b).
+
+## Machine events
+
+- **The stop at 05:52.** This seat's first attempt this round was stopped to carry the orchestrator's rulings. Its files were read first. Its 52a cut holds and is kept as it was. Its 52b clock change is kept, and the rim then took four more cuts (row 52b). Its 146 press half (`data-press-focus`) was replaced, as above. Its two builds of that cut (`trees/dist-r3/h4-ord3`, `rc3-ord3`) and its `ord3` branches are not read here.
+- **WebKit lock.** Every WebKit run took the machine-wide lock, which other seats held for most of the morning. Nothing was refused. The queue files in `record/r3/` hold each run's times:
+
+  | run | queued | started | ended |
+  | --- | --- | --- | --- |
+  | `w3` (every cell) | 06:13 | 06:17 | 06:21 |
+  | the first rim page | about 06:23 | stopped by this seat at 06:37, before any browser started, to ride with the chip cell | |
+  | `w3b` | 06:38 | 06:50 | 06:50 |
+  | `w3c` (the second rim page) | 06:53 | stopped at 06:56, before any browser started, to ride with the third cut's chip cell | |
+  | `w3d` | 06:57 | 07:20 | 07:21 |
+  | `w3e` (`diag.mjs`) | 07:22 | 07:42 | 07:42 |
+  | `w3f` (`diag2.mjs`) | 07:43 | stopped at 08:05, before any browser started, while a 90-minute run held the lock, to ride with the fourth cut | |
+  | `w3g` | 08:06 | 08:12 | 08:13 |
+  | `w3h` | 08:17 | 09:38 | 09:43 |
+
+- **One browser run at a time.** No two of this seat's browser runs overlapped: each Chromium run went between two WebKit runs, never while one was queued and could start. The light unit and suite runs ran while WebKit runs waited on the lock, as round 2's did.
+- **The zone and the disk.** Every guarded run printed the zone ARMED warning, a warning only. The zone read 11.0M at 06:44 and 12.8M at 09:02, under the 16M line. Free disk stayed above 200 GB.
+- **Trees not deleted.** The session's permission check refused the removal of this round's two stale builds (`trees/dist-r3/h4-ord3` and `rc3-ord3`), once by variable and once by literal path, and was not tried again. Nothing is logged in `DELETED.tsv`, since nothing was deleted. Every tree under `trees/` stays for the owner or the next seat to remove, all regenerable: round 2's `h4`, `rc3`, `h4u`, `rc3u` and `dist3`, the Dec 1 trees (`r2`, `r2u`, `r2-df`, `r2-112`, `r2-dist`), the critic's four, and this round's `dist-r3` (with `h4-c3`, the third cut's build kept for the diagnosis). No removal was tried after the refusal.
 
 ## What was not run
 
-- A real iPhone, for every touch row. WebKit's touch drags (row 49 at 390) ran as mouse drags.
-- Browser witnesses for rows 47, 48, 51, 53, 54, 57, 60, 61 and 62. Their readings are unit tests and source.
-- The WebKit runs for rows 44, 45, 52 and the chip (withdrawn from the lock queue), and row 58's box in WebKit.
-- Rows 64, 146 and 176.
-- Firefox, which is the only engine where row 51's fault shows.
-- Whole-suite unit runs and a typecheck. Each row's own test file, and the related files named above, were run.
-- The chip's fill and rim against the page (row 59).
+- A real iPhone or Safari, for every touch row and for the WebKit-only rim. Playwright WebKit is the engine build, not the shipping app.
+- Firefox this round. Row 51's Firefox reading is the critic's (`record/critic-r2/f-cap.json`, `f-cap-nt.json`); no other row's fault is Firefox's.
+- A tap on the chip at 390. The `chip-pick` cell picks with a mouse at 1440; a touch tap, which hovers and presses at once, was not read on its own.
+- The whole vitest suite. Each changed row's own tests ran three ways on both heads, and the related suites ran on each base and on each final chain.
+- The test-project typecheck (`tsconfig.test.json`); round 2 read its two `FourierField` errors, which need a built `dist`.
+- The unchanged rows' own cells (round 2's probe) on this round's builds. Their patches did not change. This round's rows share files with them in `SelectTrigger.vue` (a comment in 52a; 52b's register reaches the trigger, whose resting rim reads as before) and `slider/styles.css` (52a and 146 on separate rules). The `chev` cell reads row 44's chevron on the chains.
+- WebKit's every-cell run on the final chains: WebKit read every cell on the chains after 52b's first cut, and the chip and resting rims on the final ones.
+- The command ring's contrast, and the palette ring, again.
+- The critic's `sheet-label` cell on these heads. Row 56's root rests on its round-1 reading.
+- Row 210's forced-colours read against CSP15.

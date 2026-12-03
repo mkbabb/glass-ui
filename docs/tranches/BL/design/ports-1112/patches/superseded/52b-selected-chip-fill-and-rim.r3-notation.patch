@@ -1,0 +1,100 @@
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 226f4e9..b0023c8 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -103,9 +103,14 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
+-       0.12 and 0.16 are the ONLY two fill literals in this sheet, both with a MARKED
+-       SEAM (as the gap above), and the 0.12 is licensed only because the ink
+-       co-carries: fill alone cannot make the distinction against a 1.53 L* noise floor.
++       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
++       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
++       second look in dark, so the on-state also recolours the register's border to
++       55% ink: a state recolour of the rim the register draws, never a border of its
++       own. It is written in the resting rim's own notation (`--glass-border-floating`,
++       a relative colour), so a pick tweens from one to the other: WebKit does not
++       interpolate that rim toward an oklab mix and swapped it in one frame. One rule,
++       both themes.
+ 
+        A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
+        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
+@@ -120,12 +125,13 @@
+        carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
+        this lane's to patch locally with a literal. */
+     .toggle-group__item[data-state="on"] {
+-        background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
++        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
++        border-color: rgb(from var(--foreground) r g b / 0.55);
+         color: var(--foreground);
+     }
+ 
+     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
+-        background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
++        background-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+     }
+ 
+     .toggle-group__item:disabled {
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 7a28db6..65e578b 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -92,8 +92,10 @@
+        would swap the skin's gradient image for a flat colour in one frame. The fill
+        is a colour on the page's thread, so it rides the control family's release
+        clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
+-       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). The Select
+-       trigger's `transition-control` lists the fill on the same clock. */
++       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). A state that
++       recolours the rim or the label (a selected toggle item) changes them on the
++       same clock as the fill, so the three never part. The Select trigger's
++       `transition-control` lists the fill on the same clock. */
+     .control-surface {
+         --control-surface-fill: var(--control-surface-bg);
+         background-color: var(--control-surface-fill);
+@@ -102,7 +104,9 @@
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+                 var(--ease-standard),
+-            background-color var(--engage-control-engage-release) var(--ease-standard);
++            background-color var(--engage-control-engage-release) var(--ease-standard),
++            border-color var(--engage-control-engage-release) var(--ease-standard),
++            color var(--engage-control-engage-release) var(--ease-standard);
+     }
+     .control-surface:hover:not(:disabled, [data-disabled]) {
+         --control-surface-fill: var(--control-surface-bg-hover);
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index fd2fb8b..f938471 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -301,6 +301,29 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
+      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
+      * `background`/`border-radius` → RED. */
++    // The selected chip reads at a glance in both themes: a 20% ink fill and a 55%
++    // ink rim at the item's one weight; the unselected chip is untouched.
++    it("the selected chip carries fill and rim in one rule for both themes", () => {
++        const css = withoutForcedColors(code(LANE_SHEET));
++        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
++        // the rim in the resting rim's own notation (--glass-border-floating), so it tweens
++        expect(on).toContain("border-color: rgb(from var(--foreground) r g b / 0.55)");
++        expect(on).not.toContain("font-weight");
++        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
++    });
++
++    // A pick recolours fill, rim and label at once; the register the item composes
++    // tweens all three on the one engage clock, so the rim never jumps while the fill
++    // eases.
++    it("the selected chip's fill, rim and label share one clock", () => {
++        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++        const at = register.indexOf(".control-surface {");
++        const body = register.slice(register.indexOf("{", at) + 1, register.indexOf("}", at)).replace(/\s+/g, " ");
++        for (const leg of ["--control-surface-fill", "background-color", "border-color", "color"])
++            expect(body).toContain(`${leg} var(--engage-control-engage-release) var(--ease-standard)`);
++    });
++
+     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
+         const css = withoutForcedColors(code(LANE_SHEET));
+         expect(css).toContain("flex-wrap: wrap");

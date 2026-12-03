@@ -1,0 +1,10 @@
+row 52b on h4 (release/11.1.2 @ 7d760cd54): tests/components/ui/toggle-group/ToggleGroup.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed | 10 passed (11)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip carries fill and rim in one rule for both themes
+      AssertionError: expected '\n        background-color: color-mix…' to contain 'background-color: color-mix(in oklab,…'
+ alone (only-52b):
+  exit 0; Tests 11 passed (11)
+ chain:
+  exit 0; Tests 11 passed (11)

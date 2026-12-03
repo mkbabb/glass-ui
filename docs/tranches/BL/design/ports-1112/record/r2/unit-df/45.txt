@@ -1,0 +1,11 @@
+row 45 (45-select-command-coarse-floor.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/components/select/coarse-touch-floor.test.ts: exit 1; Tests 2 failed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the Select trigger with data-control-target
+      AssertionError: expected { Object (data-slot, class, ...) } to have property "data-control-target"
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the command field with data-control-target
+ alone (only-45):
+  tests/components/select/coarse-touch-floor.test.ts: exit 0; Tests 2 passed (2)
+ chain:
+  tests/components/select/coarse-touch-floor.test.ts: exit 0; Tests 2 passed (2)

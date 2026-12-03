@@ -1,0 +1,12 @@
+row 48 on h4 (release/11.1.2 @ 7d760cd54): tests/components/collapsible.contract.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed | 7 passed (9)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+      AssertionError: expected false to be true // Object.is equality
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+      AssertionError: expected [] to have a length of 1 but got +0
+ alone (only-48):
+  exit 0; Tests 9 passed (9)
+ chain:
+  exit 0; Tests 9 passed (9)

@@ -1,0 +1,233 @@
+[
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "as built, pointer click",
+  "how": "pointer",
+  "css": "",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "--control-surface-fill:running",
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 25,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.348403)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "as built, script click (no hover)",
+  "how": "script",
+  "css": "",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 26,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.312235)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "the list holds border-color alone",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: border-color 180ms ease !important; }",
+  "before": {
+   "property": "border-color",
+   "duration": "0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running"
+  ],
+  "distinct": 25,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.410844)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "the list without the registered fill",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important; }",
+  "before": {
+   "property": "background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 24,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.396381)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "the longhands border-top-color",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: border-top-color 180ms ease, border-right-color 180ms ease, border-bottom-color 180ms ease, border-left-color 180ms ease !important; }",
+  "before": {
+   "property": "border-top-color, border-right-color, border-bottom-color, border-left-color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running"
+  ],
+  "distinct": 24,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.428687)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "no var() in the border shorthand",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { border: 1px solid rgb(28 25 23 / 0.14) !important; } .toggle-group__item.control-surface[data-state=\"on\"] { border-color: rgb(28 25 23 / 0.55) !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "rgba(28, 25, 23, 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 23,
+  "first": "rgba(28, 25, 23, 0.14)",
+  "mid": "rgba(28, 25, 23, 0.365)",
+  "last": "rgba(28, 25, 23, 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "no backdrop filter",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 24,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.368732)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "no box-shadow rim",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { box-shadow: none !important; }",
+  "before": {
+   "property": "--control-surface-fill, background-color, border-color, color",
+   "duration": "0.18s, 0.18s, 0.18s, 0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 24,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.407738)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "label": "h4-r3",
+  "name": "all transitions on the item, 180 ms",
+  "how": "script",
+  "css": ".toggle-group__item.control-surface { transition: all 180ms ease !important; }",
+  "before": {
+   "property": "all",
+   "duration": "0.18s",
+   "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14)",
+   "style": "solid",
+   "width": "1px"
+  },
+  "running": [
+   "background-color:running",
+   "border-bottom-color:running",
+   "border-left-color:running",
+   "border-right-color:running",
+   "border-top-color:running",
+   "color:running"
+  ],
+  "distinct": 23,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.415078)",
+  "last": "oklab(0.216114 0.00343135 0.00508514 / 0.55)"
+ }
+]

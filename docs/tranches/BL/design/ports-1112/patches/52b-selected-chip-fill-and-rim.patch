@@ -1,5 +1,5 @@
 diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
-index 226f4e9abf9e81f26be05c61d767192fc434d2d6..193eee047190782f58d52988e167245aacf1150b 100644
+index 226f4e9..ebae969 100644
 --- a/src/components/toggle-group/styles.css
 +++ b/src/components/toggle-group/styles.css
 @@ -103,9 +103,11 @@
@@ -11,19 +11,18 @@ index 226f4e9abf9e81f26be05c61d767192fc434d2d6..193eee047190782f58d52988e167245a
 -       co-carries: fill alone cannot make the distinction against a 1.53 L* noise floor.
 +       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
 +       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
-+       second look in dark, so the on-state also recolours the register's border to
-+       55% ink: a state recolour of the rim the register draws, never a border of its
++       second look in dark, so the on-state also takes the register's on rim, 55% ink
++       (glass/control-surfaces.css): the rim the register draws, never a border of its
 +       own. One rule, both themes.
  
         A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
         and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
-@@ -120,12 +122,13 @@
+@@ -120,12 +122,12 @@
         carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
         this lane's to patch locally with a literal. */
      .toggle-group__item[data-state="on"] {
 -        background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
 +        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
-+        border-color: color-mix(in oklab, var(--foreground) 55%, transparent);
          color: var(--foreground);
      }
  
@@ -33,23 +32,119 @@ index 226f4e9abf9e81f26be05c61d767192fc434d2d6..193eee047190782f58d52988e167245a
      }
  
      .toggle-group__item:disabled {
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 7a28db6..a0558a3 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -7,13 +7,18 @@
+    AFTER surfaces.css and BEFORE surface-axis.css — same `@layer components`, same
+    source order, so the carve is byte-isomorphic.
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+-/* The control surface's fill, registered so a change to it interpolates. It does not
+-   inherit: each control resolves its own. */
++/* The control surface's fill and rim, registered so a change to either interpolates.
++   Neither inherits: each control resolves its own. */
+ @property --control-surface-fill {
+     syntax: "<color>";
+     inherits: false;
+     initial-value: transparent;
+ }
++@property --control-surface-rim {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
+ 
+ @layer components {
+     /* ── Pill input ───────────────────────────────── */
+@@ -92,8 +97,13 @@
+        would swap the skin's gradient image for a flat colour in one frame. The fill
+        is a colour on the page's thread, so it rides the control family's release
+        clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
+-       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). The Select
+-       trigger's `transition-control` lists the fill on the same clock. */
++       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). A state that
++       recolours the rim or the label (a selected toggle item) changes them on the
++       same clock as the fill, so the three never part. The rim moves the way the fill
++       does, as `--control-surface-rim`, a registered colour the defined skin paints the
++       border from (glass/defined.css): WebKit drops a border-colour transition that
++       starts while the hover's fill is still moving, and tweens the registered colour.
++       The Select trigger's `transition-control` lists the fill on the same clock. */
+     .control-surface {
+         --control-surface-fill: var(--control-surface-bg);
+         background-color: var(--control-surface-fill);
+@@ -102,7 +112,14 @@
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+                 var(--ease-standard),
+-            background-color var(--engage-control-engage-release) var(--ease-standard);
++            --control-surface-rim var(--engage-control-engage-release) var(--ease-standard),
++            background-color var(--engage-control-engage-release) var(--ease-standard),
++            color var(--engage-control-engage-release) var(--ease-standard);
++    }
++    /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
++       so the selection reads in dark as well as light. */
++    .control-surface[data-state="on"] {
++        --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent);
+     }
+     .control-surface:hover:not(:disabled, [data-disabled]) {
+         --control-surface-fill: var(--control-surface-bg-hover);
+diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
+index 23efc0e..d41a5e3 100644
+--- a/src/styles/glass/defined.css
++++ b/src/styles/glass/defined.css
+@@ -77,11 +77,14 @@
+ 
+     /* Per-family plate mapping — form controls read the shared
+        --control-surface-bg REST register; a control surface reads its registered fill,
+-       which its hover moves (glass/control-surfaces.css). */
++       which its hover moves, and paints this tier's rim through its registered rim,
++       which a selected state moves (glass/control-surfaces.css). */
+     .input-pill {
+         --glass-defined-plate: var(--control-surface-bg);
+     }
+     .control-surface {
+         --glass-defined-plate: var(--control-surface-fill);
++        --control-surface-rim: var(--glass-border-defined);
++        border-color: var(--control-surface-rim);
+     }
+ }
 diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
-index fd2fb8b315ec55604c94bc1e85b6e1c366973597..f65430959c2773a67c8236f58a0cf2e2a7086dc6 100644
+index fd2fb8b..24d40cb 100644
 --- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
 +++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
-@@ -301,6 +301,17 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+@@ -301,6 +301,36 @@ describe("W-TOGGLE-ROW — the selection row", () => {
       * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
       * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
       * `background`/`border-radius` → RED. */
-+    // The selected chip reads at a glance in both themes: a 20% ink fill and a 55%
-+    // ink rim at the item's one weight; the unselected chip is untouched.
-+    it("the selected chip carries fill and rim in one rule for both themes", () => {
++    // The selected chip reads at a glance in both themes: a 20% ink fill (the lane's)
++    // and a 55% ink rim (the register's on rim) at the item's one weight; the
++    // unselected chip is untouched.
++    it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
 +        const css = withoutForcedColors(code(LANE_SHEET));
 +        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
 +        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
-+        expect(on).toContain("border-color: color-mix(in oklab, var(--foreground) 55%, transparent)");
++        // the rim is the register's on rim, a registered colour (control-surfaces.css)
++        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
++        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent); }');
 +        expect(on).not.toContain("font-weight");
 +        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
++    });
++
++    // A pick recolours fill, rim and label at once; the register the item composes
++    // tweens all three on the one engage clock, so the rim never jumps while the fill
++    // eases.
++    it("the selected chip's fill, rim and label share one clock", () => {
++        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++        const at = register.indexOf(".control-surface {");
++        const body = register.slice(register.indexOf("{", at) + 1, register.indexOf("}", at)).replace(/\s+/g, " ");
++        for (const leg of ["--control-surface-fill", "--control-surface-rim", "background-color", "color"])
++            expect(body).toContain(`${leg} var(--engage-control-engage-release) var(--ease-standard)`);
++        // the rim is a registered colour the defined skin paints the border from, so it
++        // tweens in WebKit while the hover's fill is still moving
++        expect(register).toMatch(/@property --control-surface-rim\s*\{\s*syntax: "<color>";/);
++        const skin = readFileSync("src/styles/glass/defined.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
++        expect(skin).toContain(".control-surface { --glass-defined-plate: var(--control-surface-fill); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
 +    });
 +
      it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {

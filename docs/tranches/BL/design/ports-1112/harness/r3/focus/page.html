@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>press focus</title>
+<style>
+  body { font: 14px system-ui; padding: 40px; }
+  .root { position: relative; width: 300px; height: 40px; margin: 30px 0; background: #eee; touch-action: none; }
+  .thumb { position: absolute; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: #333; }
+  .thumb.a { left: 60px; } .thumb.b { left: 220px; }
+</style>
+<button id="before">before</button>
+<div class="root" id="root"><span class="thumb a" role="slider" tabindex="0" id="a"></span><span class="thumb b" role="slider" tabindex="0" id="b"></span></div>
+<button id="after">after</button>
+<script>
+  // reka's SliderImpl: capture the pointer, prevent the default, focus a pressed thumb, else
+  // focus the closest thumb once the value changes (a track press).
+  const MODE = new URLSearchParams(location.search).get("mode") || "reka";
+  const root = document.getElementById("root");
+  const thumbs = [...root.querySelectorAll('[role="slider"]')];
+  const closest = (x) => thumbs.map((t) => [Math.abs(t.getBoundingClientRect().x + 10 - x), t]).sort((p, q) => p[0] - q[0])[0][1];
+  root.addEventListener("pointerdown", (e) => {
+    // the cure under test, ahead of reka's own handler (a capture listener on the root)
+    const t = thumbs.includes(e.target) ? e.target : closest(e.clientX);
+    if (MODE.startsWith("fv-false")) t.focus({ preventScroll: true, focusVisible: false });
+    if (MODE === "fv-false-other") thumbs.find((x) => x !== t).focus({ preventScroll: true, focusVisible: false });
+    if (MODE === "blur") document.activeElement?.blur?.();
+    // "cure": once reka's own handler has run (the window's bubble listener, added during
+    // this dispatch), a thumb the press left keyboard-visible is focused again without the
+    // ring; a key later asks for it back (the keydown arm below).
+    if (MODE === "cure") window.addEventListener("pointerdown", () => {
+      const a = document.activeElement;
+      if (thumbs.includes(a) && a.matches(":focus-visible")) { a.blur(); a.focus({ preventScroll: true, focusVisible: false }); }
+    }, { once: true });
+  }, true);
+  root.addEventListener("pointerdown", (e) => {
+    e.target.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    if (thumbs.includes(e.target)) e.target.focus();
+    else closest(e.clientX).focus();
+  });
+  // the key half under test: a key on a thumb a press focused asks for the ring again
+  root.addEventListener("keydown", (e) => {
+    const a = document.activeElement;
+    if (!thumbs.includes(a) || a.matches(":focus-visible") || ["Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
+    if (MODE === "fv-false-refocus") a.focus({ preventScroll: true, focusVisible: true });
+    if (MODE === "fv-false-blurfocus" || MODE === "cure") { a.blur(); a.focus({ preventScroll: true, focusVisible: true }); }
+  }, true);
+  window.__state = () => ({ active: document.activeElement?.id || document.activeElement?.tagName, fv: document.activeElement?.matches(":focus-visible") ?? null });
+</script>

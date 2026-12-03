@@ -1,0 +1,12 @@
+row 45 on rc3 (release/11.2.0 @ d515ec44b): tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed | 1 passed (3)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+      AssertionError: expected '<template>\n    <!-- The trigger comp…' not to match /in-data-\[state=open\]/
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on the Select trigger > stamps the Select trigger with data-control-target
+      AssertionError: expected { Object (data-slot, class, ...) } to have property "data-control-target"
+ alone (only-45):
+  exit 0; Tests 3 passed (3)
+ chain:
+  exit 0; Tests 3 passed (3)

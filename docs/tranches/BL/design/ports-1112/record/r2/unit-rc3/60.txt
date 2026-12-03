@@ -1,0 +1,12 @@
+row 60 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/dock-compact-slop.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > is in the slop's selector list, positioned, with the slop's own size
+      AssertionError: expected undefined to be truthy
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > grows the inline axis only by the ring's reach, so the run gains no scroll width
+      AssertionError: expected [] to have a length of 1 but got +0
+ alone (only-60):
+  exit 0; Tests 2 passed (2)
+ chain:
+  exit 0; Tests 2 passed (2)

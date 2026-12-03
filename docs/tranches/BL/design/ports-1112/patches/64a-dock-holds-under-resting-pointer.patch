@@ -1,0 +1,133 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 4c235157b6a16e10051cb9f719c3596b14e30f0b..42ae0ba13b1226aad3a44addae6b59ea55f6dbe5 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -462,11 +462,25 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         removeClickAway?.();
+     }
+ 
++    /* A pointer resting on a hover dock holds it open. The idle window can lapse while
++       the pointer is still on the dock (a menu or popover in it closed under the
++       pointer, an Escape, a focus that left), and then it folds nothing: the leave
++       starts the window again (`onMouseLeave`). A screen with no hovering pointer
++       keeps the window as it was, since a tap leaves `:hover` set where it landed. So
++       does a dock under `expandOn: "press"`: hover neither opens it nor starts its
++       window again on a leave, so a hold there would never end. */
++    const pointerRests = () =>
++        !pressOnly() &&
++        typeof matchMedia === "function" &&
++        matchMedia("(hover: hover)").matches &&
++        !!rootEl.value?.matches(":hover");
++
+     function scheduleCollapse() {
+         if (isQuiet()) return;
+         if (keepOpenCount.value > 0) return;
+         clearTimer();
+         collapseTimer = setTimeout(() => {
++            if (pointerRests()) return;
+             state.value = "collapsed";
+             syncDerived();
+         }, collapseDelay);
+diff --git a/tests/components/custom/dock/GlassDock.rest-holds.test.ts b/tests/components/custom/dock/GlassDock.rest-holds.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..09fb191368e8b3bdb51d714d8882b38bba464ccf
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.rest-holds.test.ts
+@@ -0,0 +1,97 @@
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, ref } from "vue";
++
++import {
++    useDockState,
++    type UseDockStateReturn,
++} from "@glass/components/dock/composables/useDockState";
++
++// A dock whose last hold lets go while the pointer rests on it stays open: the idle
++// window lapses into no fold, and the leave starts it again. A screen with no hovering
++// pointer keeps the window as it was. happy-dom tracks no hover, so the root's `:hover`
++// and the `(hover: hover)` query are set by hand.
++const DELAY = 1000;
++const GRACE = 800;
++const mounted: Array<() => void> = [];
++
++function mountDock(opts: { canHover: boolean; resting: boolean; press?: boolean }) {
++    vi.spyOn(window, "matchMedia").mockImplementation(
++        (q: string) => ({ matches: q === "(hover: hover)" && opts.canHover, media: q }) as MediaQueryList,
++    );
++    let handle!: UseDockStateReturn;
++    let root!: HTMLElement;
++    const Host = defineComponent({
++        setup() {
++            const rootEl = ref<HTMLElement | null>(null);
++            handle = useDockState({
++                rootEl,
++                collapseDelay: DELAY,
++                expandOn: opts.press ? "press" : "hover",
++            });
++            return () => h("div", { ref: rootEl });
++        },
++    });
++    const wrapper = mount(Host, { attachTo: document.body });
++    root = wrapper.element as HTMLElement;
++    const matches = root.matches.bind(root);
++    Object.defineProperty(root, "matches", {
++        value: (s: string) => (s === ":hover" ? opts.resting : matches(s)),
++    });
++    mounted.push(() => wrapper.unmount());
++    return handle;
++}
++
++function openThenRelease(handle: UseDockStateReturn) {
++    handle.expand();
++    handle.keepOpen();
++    handle.release();
++}
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    for (const u of mounted.splice(0)) u();
++    vi.clearAllTimers();
++    vi.useRealTimers();
++    vi.restoreAllMocks();
++});
++
++describe("useDockState: a resting pointer holds the dock open", () => {
++    it("folds nothing when the window lapses under a resting pointer; the leave folds it", () => {
++        const opts = { canHover: true, resting: true };
++        const handle = mountDock(opts);
++        openThenRelease(handle);
++        vi.advanceTimersByTime(GRACE + DELAY + 50);
++        expect(handle.expanded.value).toBe(true);
++        vi.advanceTimersByTime(10 * DELAY);
++        expect(handle.expanded.value).toBe(true);
++
++        opts.resting = false;
++        handle.onMouseLeave();
++        vi.advanceTimersByTime(DELAY - 50);
++        expect(handle.expanded.value).toBe(true);
++        vi.advanceTimersByTime(100);
++        expect(handle.expanded.value).toBe(false);
++    });
++
++    it("folds after the window when the pointer is off the dock", () => {
++        const handle = mountDock({ canHover: true, resting: false });
++        openThenRelease(handle);
++        vi.advanceTimersByTime(GRACE + DELAY + 50);
++        expect(handle.expanded.value).toBe(false);
++    });
++
++    it("keeps the window on a press dock, which no leave would start again", () => {
++        const handle = mountDock({ canHover: true, resting: true, press: true });
++        openThenRelease(handle);
++        vi.advanceTimersByTime(GRACE + DELAY + 50);
++        expect(handle.expanded.value).toBe(false);
++    });
++
++    it("keeps the window on a screen with no hovering pointer, where a tap leaves :hover set", () => {
++        const handle = mountDock({ canHover: false, resting: true });
++        openThenRelease(handle);
++        vi.advanceTimersByTime(GRACE + DELAY + 50);
++        expect(handle.expanded.value).toBe(false);
++    });
++});

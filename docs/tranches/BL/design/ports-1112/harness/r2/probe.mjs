@@ -182,7 +182,9 @@ const cells = {
             const h = (sel) => Math.round(document.querySelector(sel).getBoundingClientRect().height * 10) / 10;
             return { trigger: h('[data-slot="select-trigger"]'), field: h('[data-slot="command-input"]'), coarse: matchMedia("(pointer: coarse)").matches };
         });
-        const green = vp === "1440" ? box.trigger === 32 && box.field === 32 : box.trigger >= 44 && box.field >= 44;
+        // At 1440 the floor adds nothing: the trigger keeps its h-8 and the field stays under
+        // 44 (32 on 11.1.x, where the dense token sets it; 38 inside rc.3's own rim).
+        const green = vp === "1440" ? box.trigger === 32 && box.field < 44 : box.trigger >= 44 && box.field >= 44;
         return { ...box, verdict: green ? "GREEN" : "RED" };
     },
     // ── row 52b (a new default) and row 59 ──
@@ -407,6 +409,55 @@ const cells = {
         const green = vp === "1440" ? true : !small || r.sideHit || r.belowHit;
         return { ...r, small, verdict: green ? "GREEN" : "RED" };
     },
+    // ── row 60: the slop adds no scroll width to a run that scrolls, and the first
+    //    and last doors' slop is read against the run's own box ──
+    async "dock-compact-run"(page) {
+        await open(page, "s=dock-compact-run");
+        await sleep(1000);
+        const read = () =>
+            page.evaluate(() => {
+                const run = document.querySelector('[data-k="dock"] .dock-run.is-active') ?? document.querySelector('[data-k="dock"] .dock-run');
+                const door = document.querySelector('[data-k="first"]');
+                const after = getComputedStyle(door, "::after");
+                const de = document.documentElement;
+                return {
+                    run: run ? [run.scrollWidth, run.clientWidth] : null,
+                    page: de.scrollWidth - de.clientWidth,
+                    door: [Math.round(door.getBoundingClientRect().width * 10) / 10, Math.round(door.getBoundingClientRect().height * 10) / 10],
+                    slop: [after.width, after.height],
+                };
+            });
+        const withSlop = await read();
+        await page.addStyleTag({ content: ".dock-icon-button--compact::after { display: none !important; }" });
+        await sleep(200);
+        const without = await read();
+        const added = withSlop.run && without.run ? withSlop.run[0] - without.run[0] : null;
+        return { withSlop, without, added, verdict: added === 0 && withSlop.page === without.page ? "GREEN" : "RED" };
+    },
+    // ── row 54: a long pager in a dock seat at a phone's width: the pager inside the
+    //    dock's plate, the page with no added scroll ──
+    async "pager-dock"(page) {
+        await open(page, "s=pager-dock&n=12");
+        await sleep(1200);
+        const r = await page.evaluate(() => {
+            const plate = (document.querySelector('[data-k="dock"] .dock-plate') ?? document.querySelector('[data-k="dock"]')).getBoundingClientRect();
+            const pager = document.querySelector('[data-k="pager"]').getBoundingClientRect();
+            const dots = [...document.querySelectorAll('[data-k="pager"] .pager-dot')].map((d) => d.getBoundingClientRect());
+            const pips = [...document.querySelectorAll('[data-k="pager"] .goo-dot')].map((d) => d.getBoundingClientRect());
+            const drift = dots.map((d, i) => Math.abs(d.x + d.width / 2 - (pips[i].x + pips[i].width / 2)));
+            const de = document.documentElement;
+            return {
+                plate: [Math.round(plate.left), Math.round(plate.right)],
+                pager: [Math.round(pager.left), Math.round(pager.right)],
+                dotW: Math.round(dots[0].width * 10) / 10,
+                maxDrift: Math.round(Math.max(...drift) * 10) / 10,
+                page: de.scrollWidth - de.clientWidth,
+                vw: de.clientWidth,
+            };
+        });
+        const inside = r.pager[0] >= r.plate[0] - 0.5 && r.pager[1] <= r.plate[1] + 0.5 && r.plate[1] <= r.vw + 0.5;
+        return { ...r, inside, verdict: inside && r.page === 0 && r.maxDrift <= 0.5 ? "GREEN" : "RED" };
+    },
     // ── row 61 ──
     async aurora(page) {
         await open(page, "s=aurora");
@@ -507,6 +558,44 @@ const cells = {
         const green = shown && inside && (forced || (ratio && ratio.ratio >= 3));
         return { ...r, ratio, verdict: green ? "GREEN" : "RED" };
     },
+    // ── row 146 in the dialog: the palette's row draws the field's ring inside the plate ──
+    async "palette-ring"(page, { forced }) {
+        await open(page, "s=palette-ring");
+        await sleep(400);
+        await page.locator('[data-k="before"]').focus();
+        await page.keyboard.press("Enter");
+        await sleep(1000);
+        const r = await page.evaluate(() => {
+            const input = document.querySelector('[data-slot="command-input"]');
+            const wrap = document.querySelector('[data-slot="command-input-wrapper"]');
+            const plate = document.querySelector(".command-dialog__content").getBoundingClientRect();
+            const w = wrap.getBoundingClientRect();
+            const after = getComputedStyle(wrap, "::after");
+            return {
+                register: wrap.dataset.register ?? null,
+                focused: document.activeElement === input,
+                focusVisible: input.matches(":focus-visible"),
+                after: { content: after.content, style: after.outlineStyle, width: after.outlineWidth, color: after.outlineColor, inset: [after.top, after.left] },
+                wrapOutline: getComputedStyle(wrap).outlineStyle,
+                wrap: [w.x, w.y, w.width, w.height],
+                plate: [plate.x, plate.y, plate.width, plate.height],
+            };
+        });
+        let ratio = null;
+        if (!forced && r.after.style !== "none") {
+            const [x, y, wd] = r.wrap;
+            const at = await pixels(page, x + wd / 2 - 10, y, 20, 20);
+            const ring = at(x + wd / 2, y + 5);
+            const outer = at(x + wd / 2, y + 1.5);
+            const inner = at(x + wd / 2, y + 8.5);
+            ratio = { ring, outer, inner, outerRatio: contrast(ring, outer), innerRatio: contrast(ring, inner) };
+            ratio.ratio = Math.min(ratio.outerRatio, ratio.innerRatio);
+        }
+        const shown = r.focused && r.after.style !== "none" && parseFloat(r.after.width) > 0;
+        const inside = r.wrap[1] >= r.plate[1] - 0.5 && r.wrap[0] >= r.plate[0] - 0.5;
+        const green = shown && inside && (forced || (ratio && ratio.ratio >= 3));
+        return { ...r, ratio, verdict: green ? "GREEN" : "RED" };
+    },
     // ── row 176: the Carousel's dots are 44px targets on a coarse pointer, inside the page ──
     async carousel(page, { vp }) {
         await open(page, "s=carousel");
@@ -579,7 +668,9 @@ const cells = {
                 }
             }
             const halo = [...document.querySelectorAll("body *")].filter((e) => !sheet.contains(e) && e !== sheet).flatMap((e) => [null, "::before", "::after"].map((ps) => [e, ps, getComputedStyle(e, ps)])).filter(([, ps, cs]) => { const bf = cs.backdropFilter || cs.webkitBackdropFilter; return bf && bf !== "none" && (ps == null || cs.content !== "none"); }).map(([e, ps, cs]) => ({ el: (e.getAttribute("data-slot") || e.className || e.tagName).toString().slice(0, 50), ps, bf: (cs.backdropFilter || cs.webkitBackdropFilter).slice(0, 50) }));
-            return { samplers: out, halo, radius: getComputedStyle(sheet).borderTopLeftRadius };
+            const box = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
+            const haloEl = document.querySelector(".glass-graded-halo, [data-slot='glass-graded-halo']");
+            return { samplers: out, halo, sheetBox: box(sheet), haloBox: box(haloEl), haloOpacity: haloEl ? getComputedStyle(haloEl).opacity : null, radius: getComputedStyle(sheet).borderTopLeftRadius };
         });
         return { ...r, verdict: "READ" };
     },
@@ -619,11 +710,14 @@ const RUNS = {
     "pager-bare": { vps: ["1440", "390"] },
     "pager-sized": { vps: ["1440", "390"] },
     "dock-compact": { vps: ["1440", "390"], schemes: ["light"] },
+    "dock-compact-run": { vps: ["1440", "360", "390", "430"], schemes: ["light"] },
+    "pager-dock": { vps: ["1440", "360", "390", "430"], schemes: ["light"] },
     aurora: { vps: ["1440"] },
     paper: { vps: ["1440"] },
     "range-ring": { vps: ["1440"], forced: true },
     "command-ring": { vps: ["1440"], forced: true },
-    carousel: { vps: ["1440", "360", "390", "844"], schemes: ["light"] },
+    "palette-ring": { vps: ["1440"], forced: true },
+    carousel: { vps: ["1440", "360", "390", "430", "844"], schemes: ["light"] },
     "dock-rest": { vps: ["1440"], schemes: ["light"] },
     "hover-note": { vps: ["1440"], schemes: ["light"] },
     "sheet-sample": { vps: ["1440", "390"] },

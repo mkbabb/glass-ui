@@ -1,5 +1,5 @@
 diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
-index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd1216dddd 100644
+index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..689b2c008632374c16c0e643d5c413b8398846d9 100644
 --- a/src/composables/motion/morph/useSelectionIndicator.ts
 +++ b/src/composables/motion/morph/useSelectionIndicator.ts
 @@ -27,8 +27,9 @@ import type { SelectionValue } from "../../../components/_shared/selection";
@@ -14,7 +14,7 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
   * with its last consumer.
   *
   * The writer emits the selected item's full physical border box from the
-@@ -150,23 +151,70 @@ export function useSelectionIndicator<O extends SelectionOption>(
+@@ -150,23 +151,77 @@ export function useSelectionIndicator<O extends SelectionOption>(
          const btn = buttonRefs.value[idx];
          const containerRect = container.getBoundingClientRect();
          const btnRect = btn.getBoundingClientRect();
@@ -61,8 +61,7 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
              translate: `${x}px ${y}px`,
              opacity: "1",
          };
-+        const el = indicatorRef.value;
-+        if (!placed || !inView) {
++        if (!placed || !inView || landing) {
 +            // THE FIRST PLACEMENT LANDS. It used to glide from the `0px` seed, so every
 +            // strip in a drawer grew its pill as the drawer opened. One frame of
 +            // `transition: none`, then the consumer's own glide returns for every later
@@ -71,12 +70,18 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
 +            // as the page lays out around it, and a glide there meant a reader could
 +            // scroll onto a pill mid-flight. It stays unplaced while out of view, so its
 +            // arrival measure lands as well.
++            // A second measure before the landing reaches the page (the observer and
++            // the mount's measure share a tick) lands with it: without `landing` it
++            // wrote the glide back before the un-transitioned frame was ever committed.
 +            placed = inView;
++            landing = true;
 +            singleSliderStyle.value = { ...next, transition: "none" };
 +            nextTick(() => {
-+                if (el) void el.offsetWidth; // commit the un-transitioned frame
-+                if (singleSliderStyle.value.transition === "none")
-+                    singleSliderStyle.value = next;
++                if (!landing) return;
++                landing = false;
++                void indicatorRef.value?.offsetWidth; // commit the un-transitioned frame
++                const { transition: _landed, ...rest } = singleSliderStyle.value;
++                singleSliderStyle.value = rest;
 +            });
 +        } else {
 +            singleSliderStyle.value = next;
@@ -84,6 +89,8 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
      }
  
 +    let placed = false;
++    // A landing written and not yet committed to the page.
++    let landing = false;
 +    // Whether the strip intersects the viewport; `true` until an observer says
 +    // otherwise, so an engine without IntersectionObserver keeps the plain glide.
 +    let inView = true;
@@ -91,7 +98,7 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
      function updateSliders() {
          updateSingleSlider();
      }
-@@ -193,14 +241,28 @@ export function useSelectionIndicator<O extends SelectionOption>(
+@@ -193,14 +248,28 @@ export function useSelectionIndicator<O extends SelectionOption>(
      // no anchor gate — the Safari-identical guarantee).
  
      let resizeObserver: ResizeObserver | null = null;
@@ -120,7 +127,7 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
                  nextTick(updateSliders);
              } else updateSliders();
          },
-@@ -213,7 +275,13 @@ export function useSelectionIndicator<O extends SelectionOption>(
+@@ -213,7 +282,13 @@ export function useSelectionIndicator<O extends SelectionOption>(
  
      onUnmounted(() => {
          resizeObserver?.disconnect();
@@ -136,10 +143,10 @@ index dfed2636cfc1b0fe26c166d2a0d3c746753a8946..06bb6df749d0be0072731bbe8abd20cd
 +}
 diff --git a/tests/composables/motion/useSelectionIndicator.first-placement.test.ts b/tests/composables/motion/useSelectionIndicator.first-placement.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..e97b55d625cfeb5412d45bc92f1b703d4a4f4a26
+index 0000000000000000000000000000000000000000..2550058e0e8e1f9d882b77cde973b9adc1e1799d
 --- /dev/null
 +++ b/tests/composables/motion/useSelectionIndicator.first-placement.test.ts
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,154 @@
 +/* The indicator's first placement lands without a glide (it used to grow from the
 + * `0px` seed, so every strip in an opening drawer grew its pill), a zero box leaves it
 + * hidden and unplaced, and every later selection keeps the consumer's own glide. */
@@ -170,6 +177,12 @@ index 0000000000000000000000000000000000000000..e97b55d625cfeb5412d45bc92f1b703d
 +function harness(widths: number[]) {
 +    const model = ref("one");
 +    const writes: string[] = [];
++    // What each render put on the page: the indicator's inline width and transition.
++    const rendered: Array<[string, string]> = [];
++    const paint = (vnode: { el: unknown }) => {
++        const el = vnode.el as HTMLElement;
++        rendered.push([el.style.width, el.style.transition]);
++    };
 +    let indicator: HTMLElement | null = null;
 +    const Harness = defineComponent({
 +        setup(_, { expose }) {
@@ -202,6 +215,8 @@ index 0000000000000000000000000000000000000000..e97b55d625cfeb5412d45bc92f1b703d
 +                    [
 +                        h("div", {
 +                            style: api.singleSliderStyle.value,
++                            onVnodeMounted: paint,
++                            onVnodeUpdated: paint,
 +                            ref: (el) => {
 +                                indicator = el as HTMLElement | null;
 +                                indicatorRef.value = indicator;
@@ -223,7 +238,7 @@ index 0000000000000000000000000000000000000000..e97b55d625cfeb5412d45bc92f1b703d
 +                );
 +        },
 +    });
-+    return { Harness, model, writes, getIndicator: () => indicator };
++    return { Harness, model, writes, rendered, getIndicator: () => indicator };
 +}
 +
 +describe("useSelectionIndicator — the first placement lands", () => {
@@ -236,6 +251,19 @@ index 0000000000000000000000000000000000000000..e97b55d625cfeb5412d45bc92f1b703d
 +        expect(vm.style.transition).toBeUndefined();
 +        expect(vm.style.width).toBe("80px");
 +        expect(vm.style.opacity).toBe("1");
++        wrapper.unmount();
++    });
++
++    it("puts the landing on the page when two measures share its tick", async () => {
++        // The mount measures twice in one tick (the container watcher and onMounted).
++        // The first measured width must reach the page under `transition: none`, or
++        // the pill glides from the seed after all.
++        const { Harness, rendered } = harness([80, 120]);
++        const wrapper = mount(Harness, { attachTo: document.body });
++        await settle();
++        const first = rendered.find(([w]) => w === "80px");
++        expect(first).toEqual(["80px", "none"]);
++        expect(rendered[rendered.length - 1]).toEqual(["80px", ""]);
 +        wrapper.unmount();
 +    });
 +

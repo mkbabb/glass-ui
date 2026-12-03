@@ -1,0 +1,26 @@
+diff --git a/tests/components/slider.range-end-ring.test.ts b/tests/components/slider.range-end-ring.test.ts
+index 2532dae..0802205 100644
+--- a/tests/components/slider.range-end-ring.test.ts
++++ b/tests/components/slider.range-end-ring.test.ts
+@@ -51,7 +51,7 @@ describe("Slider range focus ring", () => {
+             props: { modelValue: [20, 80], "aria-label": "Enrollment" },
+             attachTo: document.body,
+         });
+-        const thumbs = [...w.element.querySelectorAll<HTMLElement>(".slider-thumb")];
++        const thumbs = [...(w.element as HTMLElement).querySelectorAll<HTMLElement>(".slider-thumb")];
+         expect(thumbs).toHaveLength(2);
+         const ringed = new Set<HTMLElement>();
+         for (const thumb of thumbs) {
+@@ -65,10 +65,10 @@ describe("Slider range focus ring", () => {
+                 if (options?.focusVisible === false) ringed.delete(thumb);
+                 else ringed.add(thumb);
+             };
+-            thumb.matches = (selector: string) =>
++            thumb.matches = ((selector: string) =>
+                 selector === ":focus-visible"
+                     ? document.activeElement === thumb && ringed.has(thumb)
+-                    : matches(selector);
++                    : matches(selector)) as HTMLElement["matches"];
+         }
+         const press = (el: HTMLElement, pointerId: number) => {
+             el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId }));

@@ -1,0 +1,90 @@
+[
+ {
+  "engine": "chromium",
+  "name": "plain: rel to rel",
+  "rest": "border-color: rgb(from var(--fg) r g b / 0.14);",
+  "on": "border-color: rgb(from var(--fg) r g b / 0.55);",
+  "prop": "border-color",
+  "distinct": 24,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.14)",
+  "mid": "oklab(0.216114 0.00343135 0.00508514 / 0.508148)",
+  "last": "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: rel to rel",
+  "rest": "border-color: rgb(from var(--fg) r g b / 0.14);",
+  "on": "border-color: rgb(from var(--fg) r g b / 0.55);",
+  "prop": "border-color",
+  "distinct": 25,
+  "first": "oklab(0.216128 0.00350075 0.00518669 / 0.14)",
+  "mid": "oklab(0.216128 0.00350075 0.00518669 / 0.487968)",
+  "last": "color(srgb 0.11 0.098 0.09 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: rel to mix",
+  "rest": "border-color: rgb(from var(--fg) r g b / 0.14);",
+  "on": "border-color: color-mix(in oklab, var(--fg) 55%, transparent);",
+  "prop": "border-color",
+  "distinct": 24,
+  "first": "oklab(0.216128 0.00350075 0.00518669 / 0.14)",
+  "mid": "oklab(0.216128 0.00350075 0.00518669 / 0.502944)",
+  "last": "oklab(0.216128 0.00350075 0.00518669 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: rel to literal",
+  "rest": "border-color: rgb(from var(--fg) r g b / 0.14);",
+  "on": "border-color: rgb(28 25 23 / 0.55);",
+  "prop": "border-color",
+  "distinct": 25,
+  "first": "oklab(0.216128 0.00350075 0.00518669 / 0.14)",
+  "mid": "oklab(0.216115 0.00343384 0.00508878 / 0.496978)",
+  "last": "rgba(28, 25, 23, 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: literal to rel",
+  "rest": "border-color: rgb(28 25 23 / 0.14);",
+  "on": "border-color: rgb(from var(--fg) r g b / 0.55);",
+  "prop": "border-color",
+  "distinct": 26,
+  "first": "oklab(0.216114 0.00343135 0.00508514 / 0.141176)",
+  "mid": "oklab(0.216127 0.00349734 0.00518169 / 0.481376)",
+  "last": "color(srgb 0.11 0.098 0.09 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: bg rel to mix",
+  "rest": "background-color: rgb(from var(--fg) r g b / 0.14);",
+  "on": "background-color: color-mix(in oklab, var(--fg) 55%, transparent);",
+  "prop": "background-color",
+  "distinct": 25,
+  "first": "oklab(0.216128 0.00350075 0.00518669 / 0.14)",
+  "mid": "oklab(0.216128 0.00350075 0.00518669 / 0.49429)",
+  "last": "oklab(0.216128 0.00350075 0.00518669 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: registered rim, state sets it",
+  "rest": "--rim: rgb(from var(--fg) r g b / 0.14); border-color: var(--rim);",
+  "on": "--rim: color-mix(in oklab, var(--fg) 55%, transparent);",
+  "prop": "--rim",
+  "distinct": 24,
+  "first": "oklab(0.216128 0.00350075 0.00518669 / 0.14)",
+  "mid": "oklab(0.216128 0.00350075 0.00518669 / 0.508444)",
+  "last": "oklab(0.216128 0.00350075 0.00518669 / 0.55)"
+ },
+ {
+  "engine": "chromium",
+  "name": "ld: registered rim, state sets border",
+  "rest": "--rim: rgb(from var(--fg) r g b / 0.14); border-color: var(--rim);",
+  "on": "border-color: color-mix(in oklab, var(--fg) 55%, transparent);",
+  "prop": "border-color",
+  "distinct": 27,
+  "first": "oklab(0.216128 0.00350077 0.00518668 / 0.14)",
+  "mid": "oklab(0.216128 0.00350075 0.00518669 / 0.490183)",
+  "last": "oklab(0.216128 0.00350075 0.00518669 / 0.55)"
+ }
+]

@@ -1,0 +1,10 @@
+row 61 on h4 (release/11.1.2 @ 7d760cd54): tests/components/custom/aurora/fallback-gradient-radii.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/aurora/fallback-gradient-radii.test.ts > auroraFallbackGround without a canvas > writes every layer with radii a radial gradient accepts
+      AssertionError: expected 'radial-gradient(circle 17.50% at 6.25…' not to match /radial-gradient\(circle\s+[\d.]+%/
+ alone (only-61):
+  exit 0; Tests 1 passed (1)
+ chain:
+  exit 0; Tests 1 passed (1)

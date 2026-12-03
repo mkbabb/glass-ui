@@ -1,0 +1,10 @@
+row 53 (53-static-dock-hairline.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/styles/dock-static-edge.test.ts: exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/dock-static-edge.test.ts > static dock edge > paints both ends of the edge in --glass-border-dock, unmixed
+      AssertionError: expected 'var(--glass-border-floating)' to be 'var(--glass-border-dock)' // Object.is equality
+ alone (only-53):
+  tests/styles/dock-static-edge.test.ts: exit 0; Tests 1 passed (1)
+ chain:
+  tests/styles/dock-static-edge.test.ts: exit 0; Tests 1 passed (1)

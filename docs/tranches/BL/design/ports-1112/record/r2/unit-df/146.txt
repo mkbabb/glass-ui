@@ -1,0 +1,18 @@
+row 146 (146-range-end-and-command-field-rings.patch) over 0f76cef5b
+ red (base + the row's tests):
+  tests/components/command/command-row-ring.test.ts: exit 1; Tests 2 failed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/command/command-row-ring.test.ts > Command field focus ring > draws the house ring inside the row
+      AssertionError: expected '' to match /inset:\s*4px/
+       FAIL  tests/components/command/command-row-ring.test.ts > Command field focus ring > draws it in Highlight under forced colours
+  tests/components/slider.range-end-ring.test.ts: exit 1; Tests 3 failed (3)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > marks a two-value range and leaves a single thumb unmarked
+      AssertionError: expected undefined to be 'true' // Object.is equality
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > rings a range's focused end on the house outline
+ alone (only-146):
+  tests/components/command/command-row-ring.test.ts: exit 0; Tests 2 passed (2)
+  tests/components/slider.range-end-ring.test.ts: exit 0; Tests 3 passed (3)
+ chain:
+  tests/components/command/command-row-ring.test.ts: exit 0; Tests 2 passed (2)
+  tests/components/slider.range-end-ring.test.ts: exit 0; Tests 3 passed (3)

@@ -1,0 +1,174 @@
+row 44 on rc3 (release/11.2.0 @ d515ec44b): tests/components/select/chevron-trigger-state.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed | 1 passed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+      AssertionError: expected '<template>\n    <!-- The trigger comp…' not to match /in-data-\[state=open\]/
+ alone (only-44):
+  exit 0; Tests 2 passed (2)
+ chain:
+  exit 0; Tests 2 passed (2)
+row 45 on rc3 (release/11.2.0 @ d515ec44b): tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 3 failed | 1 passed (4)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+      AssertionError: expected '<template>\n    <!-- The trigger comp…' not to match /in-data-\[state=open\]/
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the Select trigger with data-control-target
+      AssertionError: expected { Object (data-slot, class, ...) } to have property "data-control-target"
+       FAIL  tests/components/select/coarse-touch-floor.test.ts > coarse-pointer touch floor on Select and Command fields > stamps the command field with data-control-target
+ alone (only-45):
+  exit 0; Tests 4 passed (4)
+ chain:
+  exit 0; Tests 4 passed (4)
+row 47 on rc3 (release/11.2.0 @ d515ec44b): tests/composables/motion/useSelectionIndicator.first-placement.test.ts tests/composables/motion/useSelectionIndicator.layout-measure.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 5 failed | 2 passed (7)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > writes the first measured placement under `transition: none`, then drops it
+      AssertionError: expected [ '', '' ] to include 'none'
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > puts the landing on the page when two measures share its tick
+      AssertionError: expected [ '80px', '' ] to deeply equal [ '80px', 'none' ]
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > keeps a zero-box strip hidden and unplaced, so its first real measure lands
+ alone (only-47):
+  exit 0; Tests 7 passed (7)
+ chain:
+  exit 0; Tests 7 passed (7)
+row 48 on rc3 (release/11.2.0 @ d515ec44b): tests/components/collapsible.contract.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed | 7 passed (9)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > mounts closed and open un-armed, and arms on the first toggle
+      AssertionError: expected false to be true // Object.is equality
+       FAIL  tests/components/collapsible.contract.test.ts > Collapsible — animates only on a change after mount > runs no disclosure keyframe on a region that is not armed, in either motion setting
+      AssertionError: expected [] to have a length of 1 but got +0
+ alone (only-48):
+  exit 0; Tests 9 passed (9)
+ chain:
+  exit 0; Tests 9 passed (9)
+row 51 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/dock-cap-scroll-timeline-gate.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > declares every cap and clip arm inside @supports (animation-timeline)
+      AssertionError: .glass-dock :where(.dock-layers) > .dock-run.is-active is not gated: expected false to be true // Object.is equality
+       FAIL  tests/styles/dock-cap-scroll-timeline-gate.test.ts > dock cap and run clip: scroll-timeline gate > gives the run its still rest corner where there is no scroll timeline
+      AssertionError: expected +0 to be 8 // Object.is equality
+ alone (only-51):
+  exit 0; Tests 2 passed (2)
+ chain:
+  exit 0; Tests 2 passed (2)
+row 52a on rc3 (release/11.2.0 @ d515ec44b): tests/components/select/chevron-trigger-state.test.ts tests/components/select/coarse-touch-floor.test.ts tests/styles/no-overshoot-past-panel.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 5 failed | 1 passed (6)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > the disclosure caret turns on the press spring over its own clock
+      AssertionError: expected 'transition: rotate calc(var(--duratio…' to be 'transition: rotate var(--spring-press…' // Object.is equality
+       FAIL  tests/styles/no-overshoot-past-panel.test.ts > no overshoot past panel > --ease-cartoon-punch aliases the panel spring at :root
+      AssertionError: expected 'linear(\n        0,\n        -0.012,\…' to be 'var(--spring-panel)' // Object.is equality
+       FAIL  tests/components/select/chevron-trigger-state.test.ts > SelectTrigger chevron > rotates on its own data-turned, never on an ancestor's open state
+ alone (only-52a):
+  exit 0; Tests 6 passed (6)
+ chain:
+  exit 0; Tests 6 passed (6)
+row 52b on rc3 (release/11.2.0 @ d515ec44b): tests/components/ui/toggle-group/ToggleGroup.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed | 10 passed (11)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip carries fill and rim in one rule for both themes
+      AssertionError: expected '\n        background-color: color-mix…' to contain 'background-color: color-mix(in oklab,…'
+ alone (only-52b):
+  exit 0; Tests 11 passed (11)
+ chain:
+  exit 0; Tests 11 passed (11)
+row 53 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/dock-static-edge.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/dock-static-edge.test.ts > static dock edge > paints both ends of the edge in --glass-border-dock, unmixed
+      AssertionError: expected 'var(--glass-border-floating)' to be 'var(--glass-border-dock)' // Object.is equality
+ alone (only-53):
+  exit 0; Tests 1 passed (1)
+ chain:
+  exit 0; Tests 1 passed (1)
+row 54 on rc3 (release/11.2.0 @ d515ec44b): tests/components/custom/dock/GlassDock.run-mark-pager.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 3 failed | 1 passed (4)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > never draws the run's mark on the pager's current dot
+      AssertionError: expected <span class="dock-run-mark" …(1)></span> to be null
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > sizes the bed's pips and the targets by one rule, and never pins the rail
+      AssertionError: expected '\n        flex: 0 0 var(--pager-hit-c…' to match /flex:\s*0 1 var\(--pager-hit-cell\)/
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > clips only the dock's own icon control to its content box
+ alone (only-54):
+  exit 0; Tests 4 passed (4)
+ chain:
+  exit 0; Tests 4 passed (4)
+row 57 on rc3 (release/11.2.0 @ d515ec44b): tests/components/custom/dock/GlassDock.run-mark-pager.test.ts tests/components/pager-dots/worm-containment.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 4 failed | 1 passed (5)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/pager-dots/worm-containment.test.ts > PagerDots worm layer > contains layout only, so an end pip on a bare rail is whole
+      AssertionError: expected '\n        position: absolute;\n      …' to match /contain:\s*layout;/
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > never draws the run's mark on the pager's current dot
+      AssertionError: expected <span class="dock-run-mark" …(1)></span> to be null
+       FAIL  tests/components/custom/dock/GlassDock.run-mark-pager.test.ts > PagerDots in a dock > sizes the bed's pips and the targets by one rule, and never pins the rail
+ alone (only-57):
+  exit 0; Tests 5 passed (5)
+ chain:
+  exit 0; Tests 5 passed (5)
+row 60 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/dock-compact-slop.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 2 failed (2)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > is in the slop's selector list, positioned, with the slop's own size
+      AssertionError: expected undefined to be truthy
+       FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > grows the inline axis only by the ring's reach, so the run gains no scroll width
+      AssertionError: expected [] to have a length of 1 but got +0
+ alone (only-60):
+  exit 0; Tests 2 passed (2)
+ chain:
+  exit 0; Tests 2 passed (2)
+row 61 on rc3 (release/11.2.0 @ d515ec44b): tests/components/custom/aurora/fallback-gradient-radii.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/aurora/fallback-gradient-radii.test.ts > auroraFallbackGround without a canvas > writes every layer with radii a radial gradient accepts
+      AssertionError: expected 'radial-gradient(circle 17.50% at 6.25…' not to match /radial-gradient\(circle\s+[\d.]+%/
+ alone (only-61):
+  exit 0; Tests 1 passed (1)
+ chain:
+  exit 0; Tests 1 passed (1)
+row 62 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/paper-grid-knob.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/paper-grid-knob.test.ts > paper grid knob > restates the ink and the texture on the ruled element, as the root states them
+      AssertionError: expected [] to deeply equal [ '--paper-grid-line', …(2) ]
+ alone (only-62):
+  exit 0; Tests 1 passed (1)
+ chain:
+  exit 0; Tests 1 passed (1)
+row 64a on rc3 (release/11.2.0 @ d515ec44b): tests/components/custom/dock/GlassDock.rest-holds.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed | 3 passed (4)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/dock/GlassDock.rest-holds.test.ts > useDockState: a resting pointer holds the dock open > folds nothing when the window lapses under a resting pointer; the leave folds it
+      AssertionError: expected false to be true // Object.is equality
+ alone (only-64a):
+  exit 0; Tests 4 passed (4)
+ chain:
+  exit 0; Tests 4 passed (4)
+row 146 on rc3 (release/11.2.0 @ d515ec44b): tests/components/command/command-row-ring.test.ts tests/components/slider.range-end-ring.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 5 failed (5)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > marks a two-value range and leaves a single thumb unmarked
+      AssertionError: expected undefined to be 'true' // Object.is equality
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > rings a range's focused end on the house outline
+      AssertionError: expected -1 to be greater than -1
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > draws the focused end in Highlight under forced colours
+ alone (only-146):
+  exit 0; Tests 5 passed (5)
+ chain:
+  exit 0; Tests 5 passed (5)

@@ -1,0 +1,10 @@
+row 62 on rc3 (release/11.2.0 @ d515ec44b): tests/styles/paper-grid-knob.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed (1)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/styles/paper-grid-knob.test.ts > paper grid knob > restates the ink and the texture on the ruled element, as the root states them
+      AssertionError: expected [] to deeply equal [ '--paper-grid-line', …(2) ]
+ alone (only-62):
+  exit 0; Tests 1 passed (1)
+ chain:
+  exit 0; Tests 1 passed (1)

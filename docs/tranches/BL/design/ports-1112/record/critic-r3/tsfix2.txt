@@ -1,0 +1,12 @@
+            thumb.matches = ((selector: string) =>
+                selector === ":focus-visible"
+                    ? document.activeElement === thumb && ringed.has(thumb)
+                    : matches(selector)) as HTMLElement["matches"];
+ tests/components/slider.range-end-ring.test.ts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+critic-r3-rc3 tsfix: vue-tsc (tests) exit 2, 2 errors
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:00:16
+   Duration  1.28s (transform 435ms, setup 69ms, import 731ms, tests 57ms, environment 264ms)
+

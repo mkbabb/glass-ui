@@ -1,0 +1,13 @@
+row 47 on h4 (release/11.1.2 @ 7d760cd54): tests/composables/motion/useSelectionIndicator.first-placement.test.ts tests/composables/motion/useSelectionIndicator.layout-measure.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 5 failed | 2 passed (7)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > writes the first measured placement under `transition: none`, then drops it
+      AssertionError: expected [ '', '' ] to include 'none'
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > puts the landing on the page when two measures share its tick
+      AssertionError: expected [ '80px', '' ] to deeply equal [ '80px', 'none' ]
+       FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > keeps a zero-box strip hidden and unplaced, so its first real measure lands
+ alone (only-47):
+  exit 0; Tests 7 passed (7)
+ chain:
+  exit 0; Tests 7 passed (7)

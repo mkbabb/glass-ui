@@ -1,0 +1,20 @@
+row 146 over M-12 (146-range-end-and-command-field-rings.over-M-12.patch), on release/11.2.0 @ 101d6f95a with row 45 and M-12.over-ports-45
+ red (45 + M-12 + the row's tests):
+  tests/components/command/command-row-ring.test.ts: exit 1;  Tests 2 failed (2)
+       FAIL  tests/components/command/command-row-ring.test.ts > Command palette focus ring > draws the house ring inside the palette's row
+      AssertionError: expected '' to match /inset:\s*4px/
+       FAIL  tests/components/command/command-row-ring.test.ts > Command palette focus ring > draws it in Highlight under forced colours
+      AssertionError: expected '' to match /outline-color:\s*Highlight/
+  tests/components/slider.range-end-ring.test.ts: exit 1;  Tests 3 failed (3)
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > marks a two-value range and leaves a single thumb unmarked
+      AssertionError: expected undefined to be 'true' // Object.is equality
+       FAIL  tests/components/slider.range-end-ring.test.ts > Slider range focus ring > rings a range's focused end on the house outline
+      AssertionError: expected -1 to be greater than -1
+ cure (45 + M-12 + 146 over M-12):
+  tests/components/command/command-row-ring.test.ts: exit 0;  Tests 2 passed (2)
+  tests/components/slider.range-end-ring.test.ts: exit 0;  Tests 3 passed (3)
+  tests/components/command/field-register.test.ts: exit 0;  Tests 2 passed (2)
+  tests/components/select/coarse-touch-floor.test.ts: exit 0;  Tests 2 passed (2)
+  tests/components/slider.contract.test.ts: exit 0;  Tests 8 passed (8)
+  tests/components/command/CommandDialog.test.ts: exit 0;  Tests 2 passed (2)
+  tests/components/command/inline-finder.test.ts: exit 0;  Tests 2 passed (2)

@@ -1,0 +1,10 @@
+row 64a on rc3 (release/11.2.0 @ d515ec44b): tests/components/custom/dock/GlassDock.rest-holds.test.ts 
+ red (base + the row's tests):
+  exit 1; Tests 1 failed | 3 passed (4)
+      [guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+       FAIL  tests/components/custom/dock/GlassDock.rest-holds.test.ts > useDockState: a resting pointer holds the dock open > folds nothing when the window lapses under a resting pointer; the leave folds it
+      AssertionError: expected false to be true // Object.is equality
+ alone (only-64a):
+  exit 0; Tests 4 passed (4)
+ chain:
+  exit 0; Tests 4 passed (4)
