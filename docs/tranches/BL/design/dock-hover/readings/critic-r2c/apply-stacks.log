@@ -1,0 +1,62 @@
+trees: r2c-base c89a067 archive (release/11.1.2 at 330a187a5, archive); r2c-1120 (release/11.2.0 at 2ffa97b9e, archive)
+cure.patch sha256 5545b99070c7b3d1f4b3f0f58528786e982ef7c1a3d422dec7c2e6125e414554; press-idle.patch sha256 5d5173cf511cd2b6dc0d86d86c79dbea8f6741d43425273aaeb02639f337e4f1
+cure on 11.2.0: applied
+== over the cure, r2c-cure
+press-idle.patch: applies
+m1-ports/M-10.patch: FAILS: 2 hunks
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:525
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-ports/M-10.over-dock-frames.patch: FAILS: 1 hunks
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-ports/M-10.over-M-13.patch: FAILS: 3 hunks
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-asks/M-13.patch: FAILS: 1 hunks
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-asks/M-13.over-M-10.patch: FAILS: 3 hunks
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:68
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+== over the cure, r2c-1120
+press-idle.patch: applies
+m1-ports/M-10.patch: FAILS: 2 hunks
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:525
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-ports/M-10.over-dock-frames.patch: FAILS: 1 hunks
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-ports/M-10.over-M-13.patch: FAILS: 3 hunks
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-asks/M-13.patch: FAILS: 1 hunks
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+m1-asks/M-13.over-M-10.patch: FAILS: 3 hunks
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:68
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+== on bare 11.1.3 (r2c-base)
+press-idle.patch: applies
+m1-ports/M-10.over-dock-frames.patch: applies
+m1-asks/M-13.patch: applies
+== cure + press-idle together, from a fresh 11.1.2 archive (index check)

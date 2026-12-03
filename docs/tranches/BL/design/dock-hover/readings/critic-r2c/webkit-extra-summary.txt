@@ -1,0 +1,55 @@
+== /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/readings/critic-r2c/webkit-extra.json
+vRest           base  pass 0/2
+    light no-preference {"openedMsAfterArrival": 42, "acted": false, "clicks": [{"t": 1548, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": 57, "acted": false, "clicks": [{"t": 1586, "on": "photographer", "stopped": false, "reached": true}]}
+vRest           cure  pass 2/2
+    light no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1546, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1577, "on": "Dark mode", "stopped": false, "reached": true}]}
+vFace           base  pass 2/2
+    light no-preference {"openedMsAfterArrival": 37}
+    dark  reduce        {"openedMsAfterArrival": 54}
+vFace           cure  pass 2/2
+    light no-preference {"openedMsAfterArrival": 40}
+    dark  reduce        {"openedMsAfterArrival": 55}
+zoomRest        base  pass 0/2
+    light no-preference {"openedMsAfterArrival": 35, "acted": false, "clicks": [{"t": 1539, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": 52, "acted": false, "clicks": [{"t": 1563, "on": "photographer", "stopped": false, "reached": true}]}
+zoomRest        cure  pass 2/2
+    light no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1553, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1573, "on": "Dark mode", "stopped": false, "reached": true}]}
+zoomFaceL       base  pass 2/2
+    light no-preference {"openedMsAfterArrival": 38}
+    dark  reduce        {"openedMsAfterArrival": 52}
+zoomFaceL       cure  pass 2/2
+    light no-preference {"openedMsAfterArrival": 40}
+    dark  reduce        {"openedMsAfterArrival": 52}
+tipSearch       base  pass 0/2
+    light no-preference {"searchPresses": 0, "faceOpened": true, "tipOpen": false, "openedWhileOnSearch": true, "clicks": [{"t": 1882, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"searchPresses": 0, "faceOpened": true, "tipOpen": false, "openedWhileOnSearch": true, "clicks": [{"t": 1902, "on": "photographer", "stopped": false, "reached": true}]}
+tipSearch       cure  pass 2/2
+    light no-preference {"searchPresses": 1, "faceOpened": true, "tipOpen": true, "openedWhileOnSearch": false, "clicks": [{"t": 1856, "on": "search", "stopped": false, "reached": true}]}
+    dark  reduce        {"searchPresses": 1, "faceOpened": true, "tipOpen": true, "openedWhileOnSearch": false, "clicks": [{"t": 1904, "on": "search", "stopped": false, "reached": true}]}
+pressDesk       base  pass 2/2
+    light no-preference {"switchFlipped": true, "clicks": [{"t": 1743, "on": "Dark mode", "stopped": false, "reached": true}, {"t": 2507, "on": "Show every section", "stopped": false, "reached": true}]}
+    dark  reduce        {"switchFlipped": true, "clicks": [{"t": 1775, "on": "Dark mode", "stopped": false, "reached": true}, {"t": 2541, "on": "Show every section", "stopped": false, "reached": true}]}
+pressDesk       cure  pass 2/2
+    light no-preference {"switchFlipped": true, "clicks": [{"t": 1729, "on": "Dark mode", "stopped": false, "reached": true}, {"t": 2497, "on": "Show every section", "stopped": false, "reached": true}]}
+    dark  reduce        {"switchFlipped": true, "clicks": [{"t": 1791, "on": "Dark mode", "stopped": false, "reached": true}, {"t": 2554, "on": "Show every section", "stopped": false, "reached": true}]}
+openSeat        base  pass 2/2
+    light no-preference {"flips": 1, "openAtPress": true, "hit": "Dark mode", "darkSeq": [[false, 30], [true, 36]], "clicks": [{"t": 1871, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"flips": 1, "openAtPress": true, "hit": "Dark mode", "darkSeq": [[true, 30], [false, 36]], "clicks": [{"t": 1621, "on": "Dark mode", "stopped": false, "reached": true}]}
+openSeat        cure  pass 2/2
+    light no-preference {"flips": 1, "openAtPress": true, "hit": "Dark mode", "darkSeq": [[false, 30], [true, 36]], "clicks": [{"t": 1855, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"flips": 1, "openAtPress": true, "hit": "Dark mode", "darkSeq": [[true, 30], [false, 36]], "clicks": [{"t": 1646, "on": "Dark mode", "stopped": false, "reached": true}]}
+clickFaceLeave  base  pass -
+    light no-preference {"flipped": false, "openedOnFace": true, "focusOnFace": "DIV", "foldedAfterLeave": true}
+    dark  reduce        {"flipped": false, "openedOnFace": true, "focusOnFace": "DIV", "foldedAfterLeave": true}
+clickFaceLeave  cure  pass -
+    light no-preference {"flipped": true, "openedOnFace": true, "focusOnFace": "BODY", "foldedAfterLeave": true}
+    dark  reduce        {"flipped": true, "openedOnFace": true, "focusOnFace": "BODY", "foldedAfterLeave": true}
+pairFold        base  pass -
+    light no-preference {"switchMovedPx": 447.16, "clicks": [{"t": 8100, "on": "", "stopped": false, "reached": true}], "foldedMsAfterLoad": 5467, "underPointerAtClick": "", "schemeFlipped": false}
+    dark  reduce        {"switchMovedPx": 447.16, "clicks": [{"t": 8238, "on": "", "stopped": false, "reached": true}], "foldedMsAfterLoad": 5432, "underPointerAtClick": "", "schemeFlipped": false}
+pairFold        cure  pass -
+    light no-preference {"switchMovedPx": 447.16, "clicks": [{"t": 8164, "on": "", "stopped": false, "reached": true}], "foldedMsAfterLoad": 5439, "underPointerAtClick": "", "schemeFlipped": false}
+    dark  reduce        {"switchMovedPx": 447.16, "clicks": [{"t": 8277, "on": "", "stopped": false, "reached": true}], "foldedMsAfterLoad": 5462, "underPointerAtClick": "", "schemeFlipped": false}

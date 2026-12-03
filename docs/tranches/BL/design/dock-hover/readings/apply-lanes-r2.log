@@ -1,0 +1,60 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+## m1-ports/M-10.patch on r2-base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+## m1-ports/M-10.over-dock-frames.patch on r2-base
+OK
+## m1-ports/M-10.over-M-13.patch on r2-base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.patch on r2-base
+OK
+## m1-asks/M-13.over-M-10.patch on r2-base
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:505
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.patch on r2-cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:525
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-dock-frames.patch on r2-cure
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-M-13.patch on r2-cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.patch on r2-cure
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.over-M-10.patch on r2-cure
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:68
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## stack on r2-base: m1-ports/M-10.over-dock-frames.patch, then m1-asks/M-13.over-M-10.patch (--check of the last)
+OK
+## stack on r2-base: m1-asks/M-13.patch, then m1-ports/M-10.over-M-13.patch (--check of the last)
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+## stack on r2-cure: m1-ports/M-10.over-dock-frames.patch, then m1-asks/M-13.over-M-10.patch (--check of the last)
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+stack step did not apply: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-ports/M-10.over-dock-frames.patch
+## stack on r2-cure: m1-asks/M-13.patch, then m1-ports/M-10.over-M-13.patch (--check of the last)
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+stack step did not apply: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-asks/M-13.patch

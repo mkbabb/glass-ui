@@ -1,0 +1,676 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b28fe45..db17f12 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -100,6 +100,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   dock's own border, at the plate's border width and corner.
+ - A press on a persistent seat is the seat's own act: it never expands the dock, by any
+   pointer. A hover-opened dock the pointer leaves after a seat press collapses at once.
++  A pointer resting on a folded dock's persistent seats, or the plate around them,
++  leaves it folded, so the first click acts on the seat; a hover on the folded face or
++  the plate around it opens it after the usual wait. A dock whose folded face is its
++  persistent seats (no `collapsed` slot) opens on a hover anywhere on it.
+   On a coarse pointer a long press (500 ms, held still) on a
+   collapsed seat pins the dock open, and its release presses nothing; Tab onto a seat
+   expands it from the keyboard.
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 0ae57f8..4c23515 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -66,7 +66,8 @@ export interface UseDockStateReturn {
+      * answers a hand, and "a popover is open" is not one.
+      */
+     graspHeld: ComputedRef<boolean>;
+-    /** Mouseenter handler — transitions `collapsed → hover`. */
++    /** Mouseenter handler — transitions `collapsed → hover` after the intent dwell,
++     *  which runs only while the pointer is off a folded dock's persistent regions. */
+     onMouseEnter: () => void;
+     /** Mouseleave handler — schedules `hover → collapsed` after `collapseDelay`. */
+     onMouseLeave: (e?: MouseEvent) => void;
+@@ -414,9 +415,13 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         (root, _, onCleanup) => {
+             if (!root) return;
+             root.addEventListener("pointerdown", onPressStart, true);
++            root.addEventListener("mouseover", onMouseMoveInside);
++            root.addEventListener("mousemove", onMouseMoveInside);
+             window.addEventListener("pointerdown", onAnyPressStart, true);
+             onCleanup(() => {
+                 root.removeEventListener("pointerdown", onPressStart, true);
++                root.removeEventListener("mouseover", onMouseMoveInside);
++                root.removeEventListener("mousemove", onMouseMoveInside);
+                 window.removeEventListener("pointerdown", onAnyPressStart, true);
+             });
+         },
+@@ -429,6 +434,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         if (getAlwaysExpanded()) {
+             state.value = "pinned";
+         }
++        // Whatever opened the dock used the hover; a fold under the pointer arms
++        // nothing.
++        if (state.value !== "collapsed") hoverArmed = false;
+         if (onStateChange && prevState !== state.value) {
+             onStateChange(state.value, prevState);
+         }
+@@ -509,6 +517,85 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         syncDerived();
+     }
+ 
++    /* A FOLDED DOCK'S PERSISTENT END IS NOT ITS FACE. The hover wait opens a folded
++       dock for a pointer resting on its folded face or the plate around it, never for
++       one resting on a persistent region: the open carries the persistent seats out to
++       the open dock's edge, so the seat the reader came to press would slide from under
++       the pointer and the press land on whatever took its place. A region's part of the
++       pill runs from its inner edge out to the dock's edge on its side, across the
++       dock's whole cross extent, so the rim a pointer crosses to reach a seat is the
++       seat's.
++
++       Where the pointer stands is read from the mouse's own moves inside the dock;
++       `mouseover` comes before `mouseenter`, as UI Events orders them, so the enter
++       knows its point. From the enter until the dock opens or the pointer leaves, the
++       wait runs while the pointer is on the face, is dropped the moment it reaches a
++       persistent region, and starts again from a move back onto the face. A pointer
++       that pressed a seat and then moves onto the face is hovering the dock, and the
++       seat's claim ends there. A dock folded under the pointer is not reopened by its
++       moves, as before. A dock whose folded face is its persistent seats (no
++       `#collapsed`) has nowhere else to hover, so a hover anywhere on it opens it, as
++       before. */
++    let hoverArmed = false;
++    let pointerAt: { x: number; y: number } | null = null;
++
++    /** Whether a point lies on a persistent region's part of the folded pill. */
++    function onPersistentPart(at: { x: number; y: number }): boolean {
++        const root = rootEl.value;
++        if (!root || root.getAttribute("data-summary") === "empty") return false;
++        const vertical = root.classList.contains("vertical");
++        const box = root.getBoundingClientRect();
++        const along = vertical ? at.y : at.x;
++        const start = vertical ? box.top : box.left;
++        const end = vertical ? box.bottom : box.right;
++        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent")) {
++            const r = region.getBoundingClientRect();
++            const from = vertical ? r.top : r.left;
++            const to = vertical ? r.bottom : r.right;
++            if (to <= from) continue;
++            // The region's part runs out to the dock's edge nearer it.
++            const part = from - start <= end - to ? [start, to] : [from, end];
++            if (along >= part[0] && along <= part[1]) return true;
++        }
++        return false;
++    }
++
++    function startHoverIntent() {
++        clearHoverIntent();
++        // The dwell re-checks `state === "collapsed"` at fire time so a pin or an
++        // expand mid-dwell is honoured.
++        hoverIntentTimer = setTimeout(() => {
++            hoverIntentTimer = null;
++            if (isQuiet() || seatAct) return;
++            if (state.value === "collapsed") {
++                if (pressHolds()) {
++                    expandOnPressEnd ??= "hover";
++                    return;
++                }
++                state.value = "hover";
++                syncDerived();
++            }
++        }, HOVER_INTENT_MS);
++    }
++
++    /** Start, keep or drop the hover wait for where the pointer now stands. */
++    function followHover() {
++        if (!hoverArmed || isQuiet() || pressOnly()) return;
++        if (state.value !== "collapsed") return;
++        if (pointerAt && onPersistentPart(pointerAt)) {
++            clearHoverIntent();
++            if (expandOnPressEnd === "hover") expandOnPressEnd = null;
++            return;
++        }
++        if (pointerAt && !press) seatAct = false;
++        if (!hoverIntentTimer) startHoverIntent();
++    }
++
++    function onMouseMoveInside(e: MouseEvent) {
++        pointerAt = { x: e.clientX, y: e.clientY };
++        followHover();
++    }
++
+     // --- Mouse handlers ---
+ 
+     function onMouseEnter() {
+@@ -520,26 +607,18 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+             // stationary cursor is canceled by the immediately-following leave
+             // (`onMouseLeave` clears the pending dwell) before the expand commits,
+             // breaking the enter↔leave oscillation. A genuine human hover dwells
+-            // past the window. The dwell re-checks `state === "collapsed"` at fire
+-            // time so a pin/expand mid-dwell is honoured.
++            // past the window. An enter on a persistent region waits for a move onto
++            // the face (`followHover`).
+             clearHoverIntent();
+-            hoverIntentTimer = setTimeout(() => {
+-                hoverIntentTimer = null;
+-                if (isQuiet() || seatAct) return;
+-                if (state.value === "collapsed") {
+-                    if (pressHolds()) {
+-                        expandOnPressEnd ??= "hover";
+-                        return;
+-                    }
+-                    state.value = "hover";
+-                    syncDerived();
+-                }
+-            }, HOVER_INTENT_MS);
++            hoverArmed = true;
++            followHover();
+         }
+         // If pinned, no-op (stays pinned)
+     }
+ 
+     function onMouseLeave(e?: MouseEvent) {
++        hoverArmed = false;
++        pointerAt = null;
+         if (isQuiet() || pressOnly()) return;
+         // A leave cancels any pending hover-intent dwell: a
+         // sweeping-edge enter immediately chased by a leave never commits the expand.
+diff --git a/tests-visual/release-10-1-3.spec.ts b/tests-visual/release-10-1-3.spec.ts
+index edfecb6..8bef944 100644
+--- a/tests-visual/release-10-1-3.spec.ts
++++ b/tests-visual/release-10-1-3.spec.ts
+@@ -8,6 +8,12 @@
+ // project, and the `webkit` project on Playwright WebKit 2287 (`webkit-2287.config.ts`,
+ // under `guarded --exclusive webkit`). RED on a 10.1.2 tree carrying this spec and
+ // harness, GREEN on 10.1.3; the click cell is RED in Chromium only (see it).
++//
++// From 11.1.4 a pointer resting on a folded dock's persistent seat leaves the dock folded,
++// so the seat takes the first click where it stands. On 10.1.3 a rest on "Edit contour"
++// opened this dock, and the cells that opened it that way now open it by a hover on the
++// summary, each with its own assertions; the 11.1.4 cell after the O-110 cells reads the
++// rest itself.
+ import { expect, test, type Page } from "@playwright/test";
+ import { PNG } from "pngjs";
+ 
+@@ -28,6 +34,7 @@ type Frame = {
+ };
+ 
+ const EDIT = '[data-witness="Edit contour"]';
++const SUMMARY = '[data-witness="summary"]';
+ 
+ type Anchor = "right" | "left" | "bottom" | "top";
+ 
+@@ -115,6 +122,7 @@ const rect = async (page: Page, sel: string): Promise<Box> => {
+     const b = (await page.locator(sel).boundingBox())!;
+     return { left: b.x, right: b.x + b.width, top: b.y, bottom: b.y + b.height };
+ };
++const mid = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
+ 
+ for (const [width, cell] of [
+     [360, "fourier f-w14v-au2 L2-15"],
+@@ -154,8 +162,10 @@ for (const [width, cell] of [
+             });
+ 
+             // The hover that expands the dock, read per frame: the first morph frame paints
+-            // the collapsed box, the anchored edge never moves, the pointer never leaves the
+-            // seat, and no frame widens the document.
++            // the collapsed box, the anchored edge never moves, the seat never leaves the
++            // point it rested at (a pointer there stays on it), and no frame widens the
++            // document. The hover is on the summary: from 11.1.4 a rest on the seat
++            // leaves the folded dock folded.
+             test("O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer", async ({
+                 page,
+             }) => {
+@@ -164,8 +174,9 @@ for (const [width, cell] of [
+                 const seat = await rect(page, EDIT);
+                 const x = (seat.left + seat.right) / 2;
+                 const y = (seat.top + seat.bottom) / 2;
++                const s = mid(await rect(page, SUMMARY));
+                 await record(page, 1100);
+-                await page.mouse.move(x, y);
++                await page.mouse.move(s.x, s.y);
+                 await page.waitForTimeout(1200);
+                 const all = await frames(page);
+                 const morph = all.filter((f) => f.morphing);
+@@ -214,22 +225,25 @@ for (const [width, cell] of [
+ 
+             // fourier's probe (frames.mjs): hover, and press once the morph is in flight. The
+             // seat only moved (if at all) by the dock's own morph, so the guard keeps the
+-            // click (ask 2).
++            // click (ask 2). The hover is on the summary (from 11.1.4 a rest on the seat
++            // opens nothing), and the pointer reaches the seat once the morph is in flight.
+             test("O-110 · a press on the anchored persistent seat mid-expand is kept", async ({
+                 page,
+             }) => {
+                 await open(page, anchor);
+                 await listen(page);
+                 const seat = await rect(page, EDIT);
+-                await page.mouse.move(
+-                    (seat.left + seat.right) / 2,
+-                    (seat.top + seat.bottom) / 2,
+-                );
++                const s = mid(await rect(page, SUMMARY));
++                await page.mouse.move(s.x, s.y);
+                 await page.waitForFunction(() =>
+                     document
+                         .querySelector(".glass-dock")!
+                         .hasAttribute("data-morphing"),
+                 );
++                await page.mouse.move(
++                    (seat.left + seat.right) / 2,
++                    (seat.top + seat.bottom) / 2,
++                );
+                 await page.mouse.down();
+                 await page.mouse.up();
+                 await page.waitForTimeout(900);
+@@ -244,9 +258,56 @@ for (const [width, cell] of [
+     }
+ }
+ 
++// 11.1.4 (the owner, 2026-12-02): a folded dock stays folded while the pointer rests on
++// its persistent end, and the seat there acts on the first click; a hover on the folded
++// face opens it after the wait. This reverses 10.1.3 on purpose: there a rest on the
++// anchored seat opened the dock and held the seat under the pointer (the O-110 cells
++// above opened it that way), and on a dock whose open carries the persistent end away,
++// the open moved the seat from under the pointer before the click. RED on 11.1.3 (the
++// rest opens the dock), GREEN from 11.1.4.
++for (const [anchor, width] of [
++    ["right", 390],
++    ["right", 1440],
++    ["left", 390],
++    ["bottom", 390],
++] as const) {
++    test.describe(`11.1.4 · ${width} · ${anchor}-anchored, a rest on the persistent seat`, () => {
++        test.use({ viewport: { width, height: width > 1000 ? 900 : 844 } });
++        test("11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it", async ({
++            page,
++        }) => {
++            await open(page, anchor);
++            await listen(page);
++            const dock = page.locator(".glass-dock");
++            const seat = mid(await rect(page, EDIT));
++            await record(page, 1000);
++            await page.mouse.move(seat.x, seat.y);
++            await page.waitForTimeout(1100);
++            expect(
++                (await frames(page)).filter((f) => f.morphing).length,
++                "frames of a morph under the pointer resting on the seat",
++            ).toBe(0);
++            await expect(dock, "folded under the resting pointer").toHaveClass(/collapsed/);
++            await page.mouse.down();
++            await page.mouse.up();
++            await page.waitForTimeout(400);
++            expect(await events(page), "pointerdown, pointerup and click all on the seat").toEqual([
++                ["pointerdown", "edit"],
++                ["pointerup", "edit"],
++                ["click", "edit"],
++            ]);
++            expect(await edits(page), "the seat's own click handler ran once").toBe(1);
++            await expect(dock, "the click leaves the dock folded").toHaveClass(/collapsed/);
++            const s = mid(await rect(page, SUMMARY));
++            await page.mouse.move(s.x, s.y);
++            await page.waitForTimeout(1300);
++            await expect(dock, "a hover on the summary opens it").toHaveClass(/expanded/);
++        });
++    });
++}
++
+ // ── critique-1 (round 1) ─────────────────────────────────────────────────────────────
+ 
+-const mid = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
+ const anchoredEdge = (anchor: Anchor) => (b: Box) =>
+     anchor === "right" ? b.right : anchor === "left" ? b.left : anchor === "top" ? b.top : b.bottom;
+ const sides = ["left", "right", "top", "bottom"] as const;
+@@ -324,7 +385,7 @@ for (const anchor of ["right", "left", "bottom", "top"] as const) {
+             page,
+         }) => {
+             await open(page, anchor);
+-            const { x, y } = mid(await rect(page, EDIT));
++            const { x, y } = mid(await rect(page, SUMMARY));
+             await page.mouse.move(x, y);
+             await page.waitForTimeout(1300);
+             await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);
+@@ -442,7 +503,7 @@ test.describe("10.1.3 · 390 · reduced motion", () => {
+             "the page reads reduce",
+         ).toBe(true);
+         const rest = await rect(page, ".glass-dock");
+-        const { x, y } = mid(await rect(page, EDIT));
++        const { x, y } = mid(await rect(page, SUMMARY));
+         await record(page, 900);
+         await page.mouse.move(x, y);
+         await page.waitForTimeout(1000);
+@@ -610,7 +671,7 @@ for (const [anchor, width] of [
+             page,
+         }) => {
+             await open(page, anchor);
+-            const { x, y } = mid(await rect(page, EDIT));
++            const { x, y } = mid(await rect(page, SUMMARY));
+             await recordSpill(page, 1300);
+             await page.mouse.move(x, y);
+             await page.waitForTimeout(1400);
+@@ -737,7 +798,7 @@ for (const [leg, travel] of [
+             page,
+         }) => {
+             await open(page, "right");
+-            const { x, y } = mid(await rect(page, EDIT));
++            const { x, y } = mid(await rect(page, SUMMARY));
+             const stage = await rect(page, '[data-witness="stage"]');
+             const rest = await rect(page, ".dock-plate");
+             // The stage left of the collapsed plate, over the dock's row, read at rest.
+@@ -872,7 +933,9 @@ test.describe("10.1.3 · 390 · right-anchored · right-click a collapsed seat,
+ // press ends at `contextmenu`. While the press stayed held, the expand waited on it
+ // forever. O-194 (the owner, 2026-11-09): a press on a persistent seat, a right-click
+ // included, is the seat's own act and never expands the dock, so from 11.1.0 the dwell
+-// it lands in expands nothing and the dock reads collapsed.
++// it lands in expands nothing and the dock reads collapsed. From 11.1.4 a pointer
++// resting on the persistent seat starts no dwell (the 11.1.4 cell above), so the
++// right-click lands with none running, and the dock reads collapsed as before.
+ test.describe("10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click", () => {
+     test.use({ viewport: { width: 390, height: 844 } });
+     test("D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves the dock collapsed", async ({
+@@ -893,7 +956,7 @@ test.describe("10.1.3 · 390 · right-anchored · hover-intent dwell across a ri
+         await page.mouse.up({ button: "right" });
+         expect(
+             await page.evaluate(() => (window as unknown as { __atMenu?: string }).__atMenu),
+-            "the press began inside the dwell: the dock was collapsed at the contextmenu",
++            "the dock was collapsed at the contextmenu",
+         ).toMatch(/collapsed/);
+         await page.waitForTimeout(900);
+         await expect(
+@@ -984,9 +1047,9 @@ for (const anchor of ["right", "left", "bottom"] as const) {
+             const rest = await rect(page, '[data-witness="summary"]');
+             const restAt = anchor === "bottom" ? rest.top : rest.left;
+ 
+-            // The expand: hover the anchored seat.
++            // The expand: hover the summary.
+             await glyph();
+-            const { x, y } = mid(await rect(page, EDIT));
++            const { x, y } = mid(await rect(page, SUMMARY));
+             await page.mouse.move(x, y);
+             await page.waitForTimeout(1700);
+             await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);
+diff --git a/tests/components/custom/dock/GlassDock.persistent-hover.test.ts b/tests/components/custom/dock/GlassDock.persistent-hover.test.ts
+new file mode 100644
+index 0000000..cb5dc66
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.persistent-hover.test.ts
+@@ -0,0 +1,284 @@
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
++
++/**
++ * A folded dock's persistent end is not its face. A pointer resting on a persistent
++ * seat, or on the plate around it, leaves the folded dock folded, so the seat takes the
++ * first click where it stands; a hover on the folded face, or the plate around the
++ * face, opens the dock after the wait. jsdom lays nothing out, so each case gives the
++ * root and its end region the boxes a folded dock like the tracker's has; the engine
++ * half is the lane's browser witness.
++ *
++ * The horizontal pill, in CSS px: the root 100 to 300 across and 500 to 552 down; the
++ * folded face 108 to 220; the persistent end (a separator and a switch) 226 to 292, the
++ * switch 248 to 292; the dock's own pad 292 to 300.
++ */
++
++const wrappers: VueWrapper[] = [];
++const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
++// Vue drops a DOM event stamped at or before the millisecond its listener was attached.
++const pastMount = async () => {
++    const t = Date.now();
++    while (Date.now() <= t) await wait(1);
++};
++
++type Box = [left: number, top: number, right: number, bottom: number];
++function place(el: Element | null, [left, top, right, bottom]: Box) {
++    if (!el) throw new Error("no element to place");
++    (el as HTMLElement).getBoundingClientRect = () =>
++        new DOMRect(left, top, right - left, bottom - top);
++}
++
++const POINT = {
++    face: [160, 526],
++    plateBeforeFace: [103, 526],
++    switch: [270, 526],
++    rimAboveSwitch: [270, 502],
++    endPad: [297, 526],
++} as const;
++
++interface DockOptions {
++    collapsed?: boolean;
++    vertical?: boolean;
++    onToggle?: () => void;
++}
++
++function mountDock(options: DockOptions = {}) {
++    const { collapsed = true, vertical = false, onToggle } = options;
++    const wrapper = mount(GlassDock, {
++        attachTo: document.body,
++        props: {
++            collapse: "closed",
++            backdropMode: "static",
++            ...(vertical ? { orientation: "vertical" } : {}),
++        },
++        slots: {
++            default: () => [
++                h("button", { "data-seat": "a" }, "A"),
++                h("button", { "data-seat": "b" }, "B"),
++            ],
++            ...(collapsed
++                ? { collapsed: () => h("span", { class: "face" }, "Today") }
++                : {}),
++            "persistent-end": () =>
++                h("button", {
++                    class: "switch",
++                    "aria-label": "Dark mode",
++                    onClick: onToggle,
++                }),
++        },
++    });
++    wrappers.push(wrapper);
++    const root = wrapper.find(".glass-dock").element as HTMLElement;
++    const end = root.querySelector(".dock-persistent-end");
++    if (vertical) {
++        // The column: the root 20 to 72 across and 100 to 300 down, its end 226 to 292.
++        place(root, [20, 100, 72, 300]);
++        place(end, [26, 226, 66, 292]);
++    } else {
++        place(root, [100, 500, 300, 552]);
++        place(end, [226, 506, 292, 546]);
++    }
++    return { wrapper, root, sw: root.querySelector<HTMLElement>(".switch")! };
++}
++
++const expanded = (root: HTMLElement) => root.classList.contains("expanded");
++
++/** The innermost element at a point, as the engine would name it. */
++function hit(root: HTMLElement, [x, y]: readonly [number, number]): Element {
++    const row = y >= 506 && y <= 546;
++    if (row && x >= 248 && x <= 292) return root.querySelector(".switch")!;
++    if (row && x >= 226 && x <= 292) return root.querySelector(".dock-persistent-end")!;
++    if (row && x >= 108 && x <= 220) return root.querySelector(".face") ?? root;
++    return root;
++}
++
++/** The mouse arriving at a point from outside the dock: over, then enter, then move. */
++function enterAt(root: HTMLElement, at: readonly [number, number]) {
++    const init = { clientX: at[0], clientY: at[1], bubbles: true };
++    hit(root, at).dispatchEvent(new MouseEvent("mouseover", init));
++    root.dispatchEvent(new MouseEvent("mouseenter", { clientX: at[0], clientY: at[1] }));
++    hit(root, at).dispatchEvent(new MouseEvent("mousemove", init));
++}
++
++/** The mouse moving to a point inside the dock. */
++function moveTo(root: HTMLElement, at: readonly [number, number]) {
++    const init = { clientX: at[0], clientY: at[1], bubbles: true };
++    hit(root, at).dispatchEvent(new MouseEvent("mouseover", init));
++    hit(root, at).dispatchEvent(new MouseEvent("mousemove", init));
++}
++
++const pressInit = { bubbles: true, cancelable: true, composed: true, button: 0 };
++function press(el: HTMLElement) {
++    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup"]) {
++        const event = new MouseEvent(type, pressInit);
++        Object.defineProperties(event, {
++            pointerType: { value: "mouse" },
++            isPrimary: { value: true },
++        });
++        el.dispatchEvent(event);
++    }
++    el.dispatchEvent(new MouseEvent("click", pressInit));
++}
++
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++});
++
++describe("a pointer resting on a folded dock's persistent end", () => {
++    it("leaves the dock folded past the wait, and the switch takes the first click", async () => {
++        const onToggle = vi.fn();
++        const { root, sw } = mountDock({ onToggle });
++        await pastMount();
++        enterAt(root, POINT.switch);
++        await wait(HOVER_INTENT_MS * 6);
++        await nextTick();
++        expect(expanded(root), "opened under a pointer resting on the switch").toBe(false);
++        press(sw);
++        await nextTick();
++        expect(onToggle).toHaveBeenCalledTimes(1);
++        await wait(HOVER_INTENT_MS * 3);
++        await nextTick();
++        expect(expanded(root)).toBe(false);
++    });
++
++    it("counts the plate around the end as the end: the rim above the switch, the pad", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.rimAboveSwitch);
++        await wait(HOVER_INTENT_MS * 3);
++        moveTo(root, POINT.endPad);
++        await wait(HOVER_INTENT_MS * 3);
++        await nextTick();
++        expect(expanded(root)).toBe(false);
++    });
++});
++
++describe("a hover elsewhere on the folded dock opens it", () => {
++    it("the folded face, after the wait", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.face);
++        await wait(HOVER_INTENT_MS - 30);
++        await nextTick();
++        expect(expanded(root), "open before the wait").toBe(false);
++        await wait(80);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++
++    it("the plate around the face, after the wait", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.plateBeforeFace);
++        await wait(HOVER_INTENT_MS + 60);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++});
++
++describe("the two crossings", () => {
++    it("on the end, then onto the face: it opens a wait after that move", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.switch);
++        await wait(HOVER_INTENT_MS * 3);
++        moveTo(root, POINT.face);
++        await wait(HOVER_INTENT_MS - 30);
++        await nextTick();
++        expect(expanded(root), "open before the wait from the move").toBe(false);
++        await wait(80);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++
++    it("on the face, then onto the end inside the wait: it stays folded", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.face);
++        await wait(HOVER_INTENT_MS / 3);
++        moveTo(root, POINT.switch);
++        await wait(HOVER_INTENT_MS * 4);
++        await nextTick();
++        expect(expanded(root), "opened after the pointer reached the switch").toBe(false);
++        // Back on the face, a whole wait again.
++        moveTo(root, POINT.face);
++        await wait(HOVER_INTENT_MS - 30);
++        await nextTick();
++        expect(expanded(root), "open before a whole wait on the face").toBe(false);
++        await wait(80);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++
++    it("a press on the switch, then a move onto the face, opens it", async () => {
++        const onToggle = vi.fn();
++        const { root, sw } = mountDock({ onToggle });
++        await pastMount();
++        enterAt(root, POINT.switch);
++        press(sw);
++        await wait(HOVER_INTENT_MS * 2);
++        expect(onToggle).toHaveBeenCalledTimes(1);
++        moveTo(root, POINT.face);
++        await wait(HOVER_INTENT_MS + 60);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++});
++
++describe("what stays as it was", () => {
++    it("a dock whose folded face is its persistent seats opens on a hover over them", async () => {
++        const { root } = mountDock({ collapsed: false });
++        enterAt(root, POINT.switch);
++        await wait(HOVER_INTENT_MS + 60);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++
++    it("keyboard focus on a persistent seat opens the dock at once (Tab reaches all)", async () => {
++        const { root, sw } = mountDock();
++        sw.focus();
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++
++    it("a dock folded under the pointer is not reopened by its moves", async () => {
++        const { wrapper, root } = mountDock();
++        enterAt(root, POINT.face);
++        await wait(HOVER_INTENT_MS + 60);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++        (wrapper.vm as unknown as { collapse: () => void }).collapse();
++        await nextTick();
++        moveTo(root, POINT.plateBeforeFace);
++        moveTo(root, POINT.face);
++        await wait(HOVER_INTENT_MS * 3);
++        await nextTick();
++        expect(expanded(root)).toBe(false);
++    });
++
++    it("a leave inside the wait opens nothing", async () => {
++        const { root } = mountDock();
++        enterAt(root, POINT.face);
++        await wait(HOVER_INTENT_MS / 3);
++        root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: document.body }));
++        await wait(HOVER_INTENT_MS * 3);
++        await nextTick();
++        expect(expanded(root)).toBe(false);
++    });
++});
++
++describe("a vertical dock", () => {
++    it("reads the persistent end's part along its column", async () => {
++        const { root } = mountDock({ vertical: true });
++        const init = (y: number) => ({ clientX: 46, clientY: y, bubbles: true });
++        root.dispatchEvent(new MouseEvent("mouseover", init(296)));
++        root.dispatchEvent(new MouseEvent("mouseenter", { clientX: 46, clientY: 296 }));
++        await wait(HOVER_INTENT_MS * 3);
++        await nextTick();
++        expect(expanded(root), "opened under a pointer on the column's end").toBe(false);
++        root.dispatchEvent(new MouseEvent("mousemove", init(150)));
++        await wait(HOVER_INTENT_MS + 60);
++        await nextTick();
++        expect(expanded(root)).toBe(true);
++    });
++});

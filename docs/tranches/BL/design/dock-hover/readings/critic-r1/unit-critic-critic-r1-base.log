@@ -1,0 +1,94 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1-base
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts (10 tests | 4 failed) 2358ms
+     × a press held on the switch and dragged onto the face opens nothing until it ends; a move after it opens 442ms
+     × a press begun on the face and released on the switch leaves the dock folded 244ms
+     × the start seat and the pad before it hold the dock folded; the face opens it 243ms
+     × a fold under the pointer, a leave, and a fresh enter on the switch: folded 305ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts > a press held across the boundary > a press held on the switch and dragged onto the face opens nothing until it ends; a move after it opens
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts:132:32
+    130|         await wait(HOVER_INTENT_MS + 60);
+    131|         await nextTick();
+    132|         expect(expanded(root)).toBe(true);
+       |                                ^
+    133|     });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts > a press held across the boundary > a press begun on the face and released on the switch leaves the dock folded
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts:145:32
+    143|         await wait(HOVER_INTENT_MS * 4);
+    144|         await nextTick();
+    145|         expect(expanded(root)).toBe(false);
+       |                                ^
+    146|     });
+    147| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts > a leading persistent region > the start seat and the pad before it hold the dock folded; the face opens it
+AssertionError: opened on the start region: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts:157:62
+    155|         await wait(HOVER_INTENT_MS * 2);
+    156|         await nextTick();
+    157|         expect(expanded(root), "opened on the start region").toBe(fals…
+       |                                                              ^
+    158|         moveTo(root, P.face);
+    159|         await wait(HOVER_INTENT_MS + 60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts > what stays as it was > a fold under the pointer, a leave, and a fresh enter on the switch: folded
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts:213:32
+    211|         await wait(HOVER_INTENT_MS * 3);
+    212|         await nextTick();
+    213|         expect(expanded(root)).toBe(false);
+       |                                ^
+    214|     });
+    215|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  04:53:39
+   Duration  2.92s (transform 280ms, setup 40ms, import 308ms, tests 2.36s, environment 119ms)
+

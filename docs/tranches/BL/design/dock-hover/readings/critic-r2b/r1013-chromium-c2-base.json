@@ -1,0 +1,406 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/tools/r1013.config.ts",
+      "--project",
+      "chromium",
+      "--workers=1",
+      "-g",
+      "11.1.4"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/tools/r1013.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-10-1-3.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-10-1-3.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/readings/critic-r2b/r1013-chromium-c2-base.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5297 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base",
+      "url": "http://localhost:5297",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "11.1.4 · 390 · right-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1971,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T23:33:20.218Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base/release-10-1-3-11-1-4-·-39-494c1-k-acts-the-summary-opens-it-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7c0e96a776e8f4aa7649",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 1440 · right-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1622,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T23:33:22.619Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base/release-10-1-3-11-1-4-·-14-c12ac-k-acts-the-summary-opens-it-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-0e6ed5d29ea4e915e364",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 390 · left-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1607,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T23:33:24.651Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base/release-10-1-3-11-1-4-·-39-2b46a-k-acts-the-summary-opens-it-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-b02aaec01d6aefc55ba4",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 390 · bottom-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1595,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T23:33:26.589Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-pw/chromium-c2-base/release-10-1-3-11-1-4-·-39-4f49c-k-acts-the-summary-opens-it-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/c2-base/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-10ca9b9bd3dad580b288",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T23:33:18.526Z",
+    "duration": 9775.471,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

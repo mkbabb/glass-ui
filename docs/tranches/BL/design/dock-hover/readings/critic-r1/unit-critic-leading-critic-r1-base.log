@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1-base
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts (10 tests | 1 failed | 8 skipped) 382ms
+     × the start seat and the pad before it hold the dock folded; the face opens it 258ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts > a leading persistent region > the start seat and the pad before it hold the dock folded; the face opens it
+AssertionError: opened on the start region: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.critic.test.ts:157:62
+    155|         await wait(HOVER_INTENT_MS * 2);
+    156|         await nextTick();
+    157|         expect(expanded(root), "opened on the start region").toBe(fals…
+       |                                                              ^
+    158|         moveTo(root, P.face);
+    159|         await wait(HOVER_INTENT_MS + 60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 8 skipped (10)
+   Start at  04:53:22
+   Duration  874ms (transform 198ms, setup 36ms, import 212ms, tests 382ms, environment 133ms)
+

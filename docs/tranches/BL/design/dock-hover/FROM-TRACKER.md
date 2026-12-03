@@ -131,3 +131,16 @@ icons should be coloured, too, and expanded by default". Read against 11.1.3 (`d
 
 Nothing in glass-ui was changed. The design is `~/Documents/wedding-venue-scout/dashboard/DESIGN-PASS-9.md`,
 section 2.
+
+## 6. From the tracker's build of design pass 9 (Dec 2, 20:15): a tap on the second capsule folds the first
+
+Measured on 11.1.3 at 390x844 with touch (`scripts/build1703-switch-probe.mjs` in the tracker): the pages' dock with
+`collapse="open"` and `expand-on="press"`, open at rest (238px wide), and the second `GlassDock :collapse="false"`
+beside it holding the search seat and `DarkModeToggle`. A tap on the switch, 1.2 s after load, folded the pages' dock
+to 119.9px within 400 ms, and the capsule, riding its edge in the centred row, slid from x 258 to 198.8. The tap is
+a press outside the first dock, so its press-outside rule folds it. The owner's rule is that the switch never
+shrinks or moves the dock. A detached end inside the dock (section 5) would make the switch a press inside. Until
+then the tracker keeps the pages' dock at `:collapse="false"` at every width, phone included; measured after, the
+same taps left both boxes as they were (238 and 120px, x 12 and 258).
+
+Nothing in glass-ui was changed.

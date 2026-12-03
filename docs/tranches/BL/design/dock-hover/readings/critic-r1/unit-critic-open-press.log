@@ -1,0 +1,40 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1
+
+stdout | tests/components/custom/dock/GlassDock.open-press.critic.test.ts > collapse="open" at rest > expand-on="press": folded after the idle window with no pointer or focus?
+expand-on=press: expanded at mount true, after 6100 ms false
+
+ ❯ tests/components/custom/dock/GlassDock.open-press.critic.test.ts (2 tests | 1 failed) 47ms
+     × expand-on="press": folded after the idle window with no pointer or focus? 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.open-press.critic.test.ts > collapse="open" at rest > expand-on="press": folded after the idle window with no pointer or focus?
+AssertionError: expected { expandOn: 'press', after: false } to deeply equal { expandOn: 'press', after: true }
+
+- Expected
++ Received
+
+  {
+-   "after": true,
++   "after": false,
+    "expandOn": "press",
+  }
+
+ ❯ tests/components/custom/dock/GlassDock.open-press.critic.test.ts:30:41
+     28|             expect(atMount).toBe(true);
+     29|             // Read: hover folds (the documented idle window); press i…
+     30|             expect({ expandOn, after }).toEqual({ expandOn, after: exp…
+       |                                         ^
+     31|             w.unmount();
+     32|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  05:18:10
+   Duration  653ms (transform 262ms, setup 48ms, import 279ms, tests 47ms, environment 157ms)
+

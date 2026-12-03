@@ -1,0 +1,41 @@
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r2c-1114 (f56cd9d archive); vitest tests/components/custom/dock/
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r2c-
+
+ Test Files  1 failed | 34 passed (35)
+      Tests  1 failed | 300 passed | 1 expected fail | 1 skipped (303)
+   Start at  20:50:11
+   Duration  14.93s (transform 1.46s, setup 1.27s, import 5.51s, tests 13.26s, environment 5.42s)
+
+exit 1
+ss-hold.test.ts (8 tests | 1 failed) 60ms
+     × no hold (control): the idle window 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.open-press-hold.test.ts > collapse="open", expand-on="press" > no hold (control): the idle window
+AssertionError: open after three idle windows: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.open-press-hold.test.ts:102:65
+    100|             expect(open(root), "open at mount").toBe(true);
+    101|             await settle(DOCK_COLLAPSE_DELAY_MS * 3);
+    102|             expect(open(root), "open after three idle windows").toBe(h…
+       |                                                                 ^
+    103|         });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 34 passed (35)
+      Tests  1 failed | 300 passed | 1 expected fail | 1 skipped (303)
+   Start at  20:50:11
+   Duration  14.93s (transform 1.46s, setup 1.27s, import 5.51s, tests 13.26s, environment 5.42s)
+
+exit 1

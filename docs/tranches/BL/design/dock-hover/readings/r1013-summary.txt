@@ -1,0 +1,273 @@
+r1013-summary.py: every cell of tests-visual/release-10-1-3.spec.ts across the round-2 runs, per engine and tree,
+read from the Playwright list lines in readings/r1013-<engine>-<tree>-run<N>.log (a killed run prints no report, so
+the logs, not the JSON, are read). Each cell: its outcome in each run (P pass, F fail, T a fail that took a minute or
+more, the test's own limit being 60 s, S skipped, - not in that run), then a verdict. 
+
+== chromium r2-base (runs 1, 2, 3)
+  r1:P r2:P r3:P   pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:P   pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:T r2:T r3:P   pass; timed out in another run   10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P r3:-   pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P r3:-   pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the 
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the p
+  r1:P r2:P r3:-   pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:F r2:- r3:-   FAIL                             11.1.4 · 390 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cl
+  r1:F r2:- r3:-   FAIL                             11.1.4 · 1440 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:F r2:- r3:-   FAIL                             11.1.4 · 390 · left-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cli
+  r1:F r2:- r3:-   FAIL                             11.1.4 · 390 · bottom-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:- r3:-   pass                             10.1.3 · 1440 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · left-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · bottom-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:- r3:-   pass                             10.1.3 · 360 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:- r3:-   pass                             10.1.3 · 430 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · left-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:T r2:P r3:-   pass; timed out in another run   10.1.3 · 390 · bottom-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · top-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · left-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · reduced motion › D-3 · under reduced motion the expand jumps to its rest
+  r1:F r2:- r3:-   FAIL                             10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  r1:F r2:- r3:-   FAIL                             10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:- r3:-   pass                             10.1.3 · 1440 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · left-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · bottom-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · bottom-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversa
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored expand, frozen at 40 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-expand
+  r1:P r2:- r3:-   pass                             10.1.3 · 390 · right-anchored collapse, frozen at 30 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-collapse
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed doc
+  r1:P r2:P r3:-   pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed doc
+  r1:T r2:P r3:-   pass; timed out in another run   10.1.3 · 390 · left-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · right-anchored · right-click a collapsed seat, then focus › D-1 (critique-6) · after a right-click, a focus expands the collapsed dock
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click › D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves th
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · a mouse press with no release, a press outside, then focus › D-1 (critique-6) · a press outside the dock supersedes an unreleased mouse press
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · right-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · left-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:- r2:P r3:-   pass                             10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  tally: {'pass': 55, 'pass; timed out in another run': 3, 'FAIL': 6} 
+
+== chromium r2-cure (runs 1, 2)
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:T        pass; timed out in another run   10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the 
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the p
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:-        pass                             11.1.4 · 390 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cl
+  r1:P r2:-        pass                             11.1.4 · 1440 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:-        pass                             11.1.4 · 390 · left-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cli
+  r1:P r2:-        pass                             11.1.4 · 390 · bottom-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 360 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 390 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 430 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:T r2:P        pass; timed out in another run   10.1.3 · 390 · bottom-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · top-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · reduced motion › D-3 · under reduced motion the expand jumps to its rest
+  r1:F r2:-        FAIL                             10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  r1:F r2:-        FAIL                             10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversa
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored expand, frozen at 40 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-expand
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored collapse, frozen at 30 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-collapse
+  r1:T r2:P        pass; timed out in another run   10.1.3 · 390 · right-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · right-click a collapsed seat, then focus › D-1 (critique-6) · after a right-click, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click › D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves th
+  r1:P r2:P        pass                             10.1.3 · 390 · a mouse press with no release, a press outside, then focus › D-1 (critique-6) · a press outside the dock supersedes an unreleased mouse press
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  tally: {'pass': 59, 'pass; timed out in another run': 3, 'FAIL': 2} 
+
+== webkit r2-base (runs 1, 2)
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:T r2:P        pass; timed out in another run   10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the 
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the p
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:F r2:-        FAIL                             11.1.4 · 390 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cl
+  r1:F r2:-        FAIL                             11.1.4 · 1440 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:F r2:-        FAIL                             11.1.4 · 390 · left-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cli
+  r1:F r2:-        FAIL                             11.1.4 · 390 · bottom-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 360 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 390 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 430 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · bottom-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · top-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · reduced motion › D-3 · under reduced motion the expand jumps to its rest
+  r1:S r2:-        skipped (Chromium only)          10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  r1:S r2:-        skipped (Chromium only)          10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversa
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored expand, frozen at 40 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-expand
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored collapse, frozen at 30 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · right-click a collapsed seat, then focus › D-1 (critique-6) · after a right-click, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click › D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves th
+  r1:P r2:P        pass                             10.1.3 · 390 · a mouse press with no release, a press outside, then focus › D-1 (critique-6) · a press outside the dock supersedes an unreleased mouse press
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  tally: {'pass': 57, 'pass; timed out in another run': 1, 'FAIL': 4, 'skipped (Chromium only)': 2} 
+
+== webkit r2-cure (runs 1, 2)
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointe
+  r1:P r2:P        pass                             10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer
+  r1:P r2:P        pass                             10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the 
+  r1:P r2:P        pass                             10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the p
+  r1:P r2:P        pass                             10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept
+  r1:P r2:-        pass                             11.1.4 · 390 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cl
+  r1:P r2:-        pass                             11.1.4 · 1440 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:-        pass                             11.1.4 · 390 · left-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first cli
+  r1:P r2:-        pass                             11.1.4 · 390 · bottom-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first c
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it
+  r1:P r2:-        pass                             10.1.3 · 360 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 390 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:-        pass                             10.1.3 · 430 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:T        pass; timed out in another run   10.1.3 · 390 · left-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:P        pass                             10.1.3 · 390 · bottom-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:T r2:P        pass; timed out in another run   10.1.3 · 390 · top-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate
+  r1:P r2:-        pass                             10.1.3 · 390 · reduced motion › D-3 · under reduced motion the expand jumps to its rest
+  r1:S r2:-        skipped (Chromium only)          10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  r1:S r2:-        skipped (Chromium only)          10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 1440 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · left-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal
+  r1:P r2:-        pass                             10.1.3 · 390 · bottom-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversa
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored expand, frozen at 40 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-expand
+  r1:P r2:-        pass                             10.1.3 · 390 · right-anchored collapse, frozen at 30 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed doc
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · right-click a collapsed seat, then focus › D-1 (critique-6) · after a right-click, a focus expands the collapsed dock
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click › D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves th
+  r1:P r2:P        pass                             10.1.3 · 390 · a mouse press with no release, a press outside, then focus › D-1 (critique-6) · a press outside the dock supersedes an unreleased mouse press
+  r1:P r2:P        pass                             10.1.3 · 390 · right-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:T r2:P        pass; timed out in another run   10.1.3 · 390 · left-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  r1:P r2:P        pass                             10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse
+  tally: {'pass': 59, 'pass; timed out in another run': 3, 'skipped (Chromium only)': 2} 
+

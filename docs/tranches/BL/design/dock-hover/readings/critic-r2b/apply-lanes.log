@@ -1,0 +1,59 @@
+## m1-ports/M-10.patch on c2-base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+## m1-ports/M-10.over-dock-frames.patch on c2-base
+OK
+## m1-ports/M-10.over-M-13.patch on c2-base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.patch on c2-base
+OK
+## m1-asks/M-13.over-M-10.patch on c2-base
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:505
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.patch on c2-cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:525
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-dock-frames.patch on c2-cure
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-M-13.patch on c2-cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.patch on c2-cure
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.over-M-10.patch on c2-cure
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:68
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## stack on c2-base: m1-ports/M-10.over-dock-frames.patch then --check m1-asks/M-13.over-M-10.patch
+OK
+## stack on c2-base: m1-asks/M-13.patch then --check m1-ports/M-10.over-M-13.patch
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+## stack on c2-cure: m1-ports/M-10.over-dock-frames.patch then --check m1-asks/M-13.over-M-10.patch
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+first step did not apply
+## stack on c2-cure: m1-asks/M-13.patch then --check m1-ports/M-10.over-M-13.patch
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+first step did not apply

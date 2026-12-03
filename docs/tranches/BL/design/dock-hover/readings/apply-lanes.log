@@ -1,0 +1,55 @@
+# git apply --check of the paused lanes' hover patches, 2026-12-02 01:03
+# base = release/11.1.2 at 330a187a5 (archive, no docs); cure = base + cure.patch
+## m1-ports/M-10.patch on base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+## m1-ports/M-10.patch on cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:525
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-dock-frames.patch on base
+OK
+## m1-ports/M-10.over-dock-frames.patch on cure
+error: patch failed: src/components/dock/composables/useDockState.ts:534
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-M-13.patch on base
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-ports/M-10.over-M-13.patch on cure
+error: patch failed: src/components/dock/GlassDock.vue:29
+error: src/components/dock/GlassDock.vue: patch does not apply
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:665
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.patch on base
+OK
+## m1-asks/M-13.patch on cure
+error: patch failed: src/components/dock/composables/useDockState.ts:66
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.over-M-10.patch on base
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:505
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## m1-asks/M-13.over-M-10.patch on cure
+error: patch failed: src/components/dock/README.md:51
+error: src/components/dock/README.md: patch does not apply
+error: patch failed: src/components/dock/composables/useDockShellProps.ts:119
+error: src/components/dock/composables/useDockShellProps.ts: patch does not apply
+error: patch failed: src/components/dock/composables/useDockState.ts:68
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+## M-13.patch over the cure, hunks rejected in useDockState.ts (git apply --reject)
+2:@@ -66,7 +66,7 @@ export interface UseDockStateReturn {
+11:@@ -405,10 +514,16 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+28:@@ -420,6 +535,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+38:@@ -502,34 +620,54 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+## stack on base (a clean copy): M-10.over-dock-frames.patch applied, then M-13.over-M-10.patch --check
+OK

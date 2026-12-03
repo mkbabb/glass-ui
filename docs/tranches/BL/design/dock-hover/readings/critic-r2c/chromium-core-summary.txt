@@ -1,0 +1,81 @@
+== /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/readings/critic-r2c/chromium-core.json
+rest            base  pass 0/4
+    light no-preference {"openedMsAfterArrival": 74, "acted": false, "clicks": [{"t": 1474, "on": "photographer", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": 77, "acted": false, "clicks": [{"t": 1446, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": 74, "acted": false, "clicks": [{"t": 1436, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": 81, "acted": false, "clicks": [{"t": 1446, "on": "photographer", "stopped": false, "reached": true}]}
+rest            cure  pass 4/4
+    light no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1453, "on": "Dark mode", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1451, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1459, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1492, "on": "Dark mode", "stopped": false, "reached": true}]}
+slow            base  pass 0/4
+    light no-preference {"openedMsAfterArrival": -429, "flips": 0, "clicks": [{"t": 2170, "on": "photographer", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": -376, "flips": 0, "clicks": [{"t": 2052, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": -383, "flips": 0, "clicks": [{"t": 2087, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": -380, "flips": 0, "clicks": [{"t": 2068, "on": "photographer", "stopped": false, "reached": true}]}
+slow            cure  pass 4/4
+    light no-preference {"openedMsAfterArrival": null, "flips": 1, "clicks": [{"t": 2113, "on": "Dark mode", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": null, "flips": 1, "clicks": [{"t": 2083, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": null, "flips": 1, "clicks": [{"t": 2122, "on": "Dark mode", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": null, "flips": 1, "clicks": [{"t": 2103, "on": "Dark mode", "stopped": false, "reached": true}]}
+restSearch      base  pass 0/4
+    light no-preference {"openedMsAfterArrival": 106, "acted": false, "clicks": [{"t": 1542, "on": "photographer", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": 110, "acted": false, "clicks": [{"t": 1523, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": 106, "acted": false, "clicks": [{"t": 1533, "on": "photographer", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": 110, "acted": false, "clicks": [{"t": 1576, "on": "photographer", "stopped": false, "reached": true}]}
+restSearch      cure  pass 4/4
+    light no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1547, "on": "search", "stopped": false, "reached": true}]}
+    light reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1508, "on": "search", "stopped": false, "reached": true}]}
+    dark  no-preference {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1563, "on": "search", "stopped": false, "reached": true}]}
+    dark  reduce        {"openedMsAfterArrival": null, "acted": true, "clicks": [{"t": 1516, "on": "search", "stopped": false, "reached": true}]}
+face            base  pass 4/4
+    light no-preference {"openedMsAfterArrival": 99}
+    light reduce        {"openedMsAfterArrival": 105}
+    dark  no-preference {"openedMsAfterArrival": 96}
+    dark  reduce        {"openedMsAfterArrival": 100}
+face            cure  pass 4/4
+    light no-preference {"openedMsAfterArrival": 103}
+    light reduce        {"openedMsAfterArrival": 115}
+    dark  no-preference {"openedMsAfterArrival": 115}
+    dark  reduce        {"openedMsAfterArrival": 112}
+crossEF         base  pass 0/4
+    light no-preference {"openedMsAfterMove": -211}
+    light reduce        {"openedMsAfterMove": -185}
+    dark  no-preference {"openedMsAfterMove": -209}
+    dark  reduce        {"openedMsAfterMove": -192}
+crossEF         cure  pass 4/4
+    light no-preference {"openedMsAfterMove": 116}
+    light reduce        {"openedMsAfterMove": 116}
+    dark  no-preference {"openedMsAfterMove": 109}
+    dark  reduce        {"openedMsAfterMove": 131}
+crossFE         base  pass 0/4
+    light no-preference {"openedMsAfterFace": 116, "inToSwitchMs": 14}
+    light reduce        {"openedMsAfterFace": 117, "inToSwitchMs": 14}
+    dark  no-preference {"openedMsAfterFace": 113, "inToSwitchMs": 20}
+    dark  reduce        {"openedMsAfterFace": 115, "inToSwitchMs": 15}
+crossFE         cure  pass 4/4
+    light no-preference {"openedMsAfterFace": null, "inToSwitchMs": 15}
+    light reduce        {"openedMsAfterFace": null, "inToSwitchMs": 11}
+    dark  no-preference {"openedMsAfterFace": null, "inToSwitchMs": 13}
+    dark  reduce        {"openedMsAfterFace": null, "inToSwitchMs": 13}
+tap             base  pass 4/4
+    light no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    light reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+tap             cure  pass 4/4
+    light no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    light reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+touchHover      base  pass 4/4
+    light no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    light reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+touchHover      cure  pass 4/4
+    light no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    light reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  no-preference {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}
+    dark  reduce        {"switchToggled": true, "switchFoldedThroughout": true, "faceOpened": true}

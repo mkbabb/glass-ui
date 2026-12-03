@@ -1,0 +1,93 @@
+[guarded] waiting for the zone sampler (zone cache 1047s old (> 180s): is the dev.babb.zone-sample agent loaded?)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:135:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.5s)
+  ✘  2 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✘  3 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (12.7m)
+  ✓  4 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:135:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✘  5 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✘  6 [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept (30.0s)
+
+
+  1) [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer 
+
+    Error: the hover armed a morph
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 3
+    Received:   0
+
+      170 |                 const all = await frames(page);
+      171 |                 const morph = all.filter((f) => f.morphing);
+    > 172 |                 expect(morph.length, "the hover armed a morph").toBeGreaterThan(3);
+          |                                                                 ^
+      173 |                 expect(all.at(-1)!.morphing, "the morph settled").toBe(false);
+      174 |
+      175 |                 const first = morph[0];
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:172:65
+
+    Error Context: docs/tranches/BL/design/dock-hover/trees/critic-r1-pw/chromium-critic-r1/release-10-1-3-10-1-3-·-36-d65a5-eat-stays-under-the-pointer-chromium/error-context.md
+
+  2) [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      226 |                     (seat.top + seat.bottom) / 2,
+      227 |                 );
+    > 228 |                 await page.waitForFunction(() =>
+          |                            ^
+      229 |                     document
+      230 |                         .querySelector(".glass-dock")!
+      231 |                         .hasAttribute("data-morphing"),
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:228:28
+
+    Error Context: docs/tranches/BL/design/dock-hover/trees/critic-r1-pw/chromium-critic-r1/release-10-1-3-10-1-3-·-36-b9d18-ent-seat-mid-expand-is-kept-chromium/error-context.md
+
+  3) [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer 
+
+    Error: the hover armed a morph
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 3
+    Received:   0
+
+      170 |                 const all = await frames(page);
+      171 |                 const morph = all.filter((f) => f.morphing);
+    > 172 |                 expect(morph.length, "the hover armed a morph").toBeGreaterThan(3);
+          |                                                                 ^
+      173 |                 expect(all.at(-1)!.morphing, "the morph settled").toBe(false);
+      174 |
+      175 |                 const first = morph[0];
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:172:65
+
+    Error Context: docs/tranches/BL/design/dock-hover/trees/critic-r1-pw/chromium-critic-r1/release-10-1-3-10-1-3-·-14-cb653-eat-stays-under-the-pointer-chromium/error-context.md
+
+  4) [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      226 |                     (seat.top + seat.bottom) / 2,
+      227 |                 );
+    > 228 |                 await page.waitForFunction(() =>
+          |                            ^
+      229 |                     document
+      230 |                         .querySelector(".glass-dock")!
+      231 |                         .hasAttribute("data-morphing"),
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:228:28
+
+    Error Context: docs/tranches/BL/design/dock-hover/trees/critic-r1-pw/chromium-critic-r1/release-10-1-3-10-1-3-·-14-fd917-ent-seat-mid-expand-is-kept-chromium/error-context.md
+
+  4 failed
+    [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer 
+    [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept 
+    [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:159:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer 
+    [chromium] › docs/tranches/BL/design/dock-hover/trees/critic-r1/tests-visual/release-10-1-3.spec.ts:218:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept 
+  2 passed (13.4m)

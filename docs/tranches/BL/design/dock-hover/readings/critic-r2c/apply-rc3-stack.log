@@ -1,0 +1,24 @@
+release/11.2.0 at 2ffa97b9e (archive of src, tests, tests-visual, demo, package.json); rc.3's dock rows as the m1-ports pause note names them, applied in order, then the hover cure and press-idle
+M-8.patch: applied
+M-9.over-dock-frames.patch: applied
+M-10.over-dock-frames.patch: applied
+M-11.patch: applied
+M-12.patch: applied
+M-25.patch: applied
+-- the hover cure over that stack:
+Checking patch src/components/dock/README.md...
+Checking patch src/components/dock/composables/useDockState.ts...
+error: while searching for:
+error: patch failed: src/components/dock/composables/useDockState.ts:520
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+Checking patch tests-visual/release-10-1-3.spec.ts...
+Checking patch tests/components/custom/dock/GlassDock.persistent-hover.test.ts...
+-- press-idle over that stack:
+press-idle: applies
+-- the cure's three-way (git apply -3) over that stack:
+Applied patch to 'src/components/dock/README.md' cleanly.
+Applied patch to 'src/components/dock/composables/useDockState.ts' with conflicts.
+Applied patch to 'tests-visual/release-10-1-3.spec.ts' cleanly.
+Falling back to direct application...
+U src/components/dock/composables/useDockState.ts
+src/components/dock/composables/useDockState.ts

@@ -1,0 +1,134 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/base
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts (12 tests | 6 failed) 2530ms
+     × leaves the dock folded well past the wait, and the switch takes the first click 381ms
+     × counts the plate around the persistent end as the end: the rim above the switch and the dock's pad 366ms
+     × entering on the persistent end and moving onto the face opens it, the wait counted from that move 214ms
+     × entering on the face and reaching the persistent end inside the wait leaves it folded; back on the face it waits again 265ms
+     × a press on the switch, then a move onto the face, opens it 248ms
+     × reads the persistent end's part along its column 182ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a pointer resting on a folded dock's persistent end > leaves the dock folded well past the wait, and the switch takes the first click
+AssertionError: opened under a pointer resting on the switch: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:113:80
+    111|         await wait(HOVER_INTENT_MS * 6);
+    112|         await nextTick();
+    113|         expect(expanded(root), "opened under a pointer resting on the …
+       |                                                                                ^
+    114|         press(sw);
+    115|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a pointer resting on a folded dock's persistent end > counts the plate around the persistent end as the end: the rim above the switch and the dock's pad
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:129:32
+    127|         await wait(HOVER_INTENT_MS * 3);
+    128|         await nextTick();
+    129|         expect(expanded(root)).toBe(false);
+       |                                ^
+    130|     });
+    131| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > entering on the persistent end and moving onto the face opens it, the wait counted from that move
+AssertionError: open before the wait from the move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:162:70
+    160|         await wait(HOVER_INTENT_MS - 30);
+    161|         await nextTick();
+    162|         expect(expanded(root), "open before the wait from the move").t…
+       |                                                                      ^
+    163|         await wait(80);
+    164|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > entering on the face and reaching the persistent end inside the wait leaves it folded; back on the face it waits again
+AssertionError: opened after the pointer reached the switch: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:175:79
+    173|         await wait(HOVER_INTENT_MS * 4);
+    174|         await nextTick();
+    175|         expect(expanded(root), "opened after the pointer reached the s…
+       |                                                                               ^
+    176|         moveTo(root, POINT.face);
+    177|         await wait(HOVER_INTENT_MS - 30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > a press on the switch, then a move onto the face, opens it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:196:32
+    194|         await wait(HOVER_INTENT_MS + 60);
+    195|         await nextTick();
+    196|         expect(expanded(root)).toBe(true);
+       |                                ^
+    197|     });
+    198| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a vertical dock > reads the persistent end's part along its column
+AssertionError: opened under a pointer on the column's end: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:250:78
+    248|         await wait(HOVER_INTENT_MS * 3);
+    249|         await nextTick();
+    250|         expect(expanded(root), "opened under a pointer on the column's…
+       |                                                                              ^
+    251|         root.dispatchEvent(new MouseEvent("mousemove", init(150)));
+    252|         await wait(HOVER_INTENT_MS + 60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Start at  00:58:56
+   Duration  3.01s (transform 220ms, setup 42ms, import 231ms, tests 2.53s, environment 110ms)
+
