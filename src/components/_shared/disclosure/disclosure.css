@@ -139,6 +139,15 @@
         animation-name: disclosure-close;
     }
 
+    /* A region animates only on a state change after mount. One mounted closed (or
+       open) is already where it belongs, so until the content component writes
+       `data-armed` on its first open or close it runs no keyframe, the reduced-motion
+       fades below included. Without the gate a force-mounted closed region played its
+       close on mount; reka suppresses the mount animation of a region mounted open only. */
+    .disclosure-content:not([data-armed])[data-state] {
+        animation-name: none;
+    }
+
     .disclosure-content-body {
         padding: 0 0.25rem 1rem;
     }
