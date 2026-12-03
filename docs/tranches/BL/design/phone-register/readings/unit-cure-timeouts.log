@@ -1,0 +1,44 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/trees/cure
+
+ ❯ tests/components/custom/aurora/atoms.test.ts (24 tests | 1 failed) 8514ms
+     × every atom combination yields a valid in-range config (TOTAL) 8403ms
+ ❯ tests/gates/comment-ratio.test.ts (15 tests | 1 failed) 12051ms
+     × the COMMITTED figure is derivable at a named revision, free of lane dirt 7519ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > the COMMITTED figure is derivable at a named revision, free of lane dirt
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/gates/comment-ratio.test.ts:195:5
+    193|     });
+    194|
+    195|     it("the COMMITTED figure is derivable at a named revision, free of…
+       |     ^
+    196|         // ⊕⁷⁴'s L-1: a figure measured on a four-lane shared working …
+    197|         // whichever lane last saved. Two reads of the same commit mus…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/aurora/atoms.test.ts > resolveAtoms total-function fuzz > every atom combination yields a valid in-range config (TOTAL)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/components/custom/aurora/atoms.test.ts:141:5
+    139|     // deriveAurora call is the per-iteration cost). Together they exc…
+    140|     // floor and exercise every atom field including the out-of-range …
+    141|     it("every atom combination yields a valid in-range config (TOTAL)"…
+       |     ^
+    142|         const violations: string[] = [];
+    143|         let count = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 36 passed | 1 expected fail (39)
+   Start at  00:38:54
+   Duration  15.58s (transform 520ms, setup 335ms, import 570ms, tests 20.56s, environment 3.84s)
+
+exit=1

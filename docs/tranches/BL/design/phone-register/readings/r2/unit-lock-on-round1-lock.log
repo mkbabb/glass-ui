@@ -1,0 +1,48 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/trees/cure
+
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side by the width the root gains there, and lets it go 46ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side in a right-to-left page whose bar stays on the right 17ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the left side where the bar sat on the left 9ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads nothing where the gutter holds 2ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > measures once for nested holds and restores the page's own value last 3ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > is glass's own lock on the /dom subpath 3ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > counts a site's hold and glass's as one lock, released in either order 10ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > follows active() alone outside a component, with no warning 3ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > lets go at once with no finger down 2ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > holds the root through a release under a finger, and lets go as it lifts 2ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > waits for the last of two fingers, and takes a cancel as a lift 1ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > keeps the root as it stands for a hold taken before the lift 1ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > hears the lift of a finger whose element has left the page 3ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > waits for a touch let go on its press, before the touch's start arrives 1ms
+ × tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > hears a touch whose element left the page on its press, before the touch's start 103ms
+   → let go at the lift: expected 'hidden' to be '' // Object.is equality
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > stops listening once it lets go 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > hears a touch whose element left the page on its press, before the touch's start
+AssertionError: let go at the lift: expected 'hidden' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ hidden
+
+ ❯ tests/components/_shared/root-scroll-lock.test.ts:256:63
+    254|             expect(root.style.overflow).toBe("hidden");
+    255|             touch("touchend", 0, backdrop);
+    256|             expect(root.style.overflow, "let go at the lift").toBe("");
+       |                                                               ^
+    257|             // The press's one-shot cancel listener is still on the el…
+    258|             // is let go it counts no finger.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  03:26:55
+   Duration  4.39s (transform 570ms, setup 306ms, import 772ms, tests 228ms, environment 1.72s)
+

@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/trees/cure
+
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side by the width the root gains there, and lets it go 17ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the right side in a right-to-left page whose bar stays on the right 2ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads the left side where the bar sat on the left 2ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > pads nothing where the gutter holds 1ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the root lock and the page's width > measures once for nested holds and restores the page's own value last 1ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > is glass's own lock on the /dom subpath 1ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > counts a site's hold and glass's as one lock, released in either order 9ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > one lock for a site and for glass > follows active() alone outside a component, with no warning 3ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > lets go at once with no finger down 4ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > holds the root through a release under a finger, and lets go as it lifts 70ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > waits for the last of two fingers, and takes a cancel as a lift 15ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > keeps the root as it stands for a hold taken before the lift 7ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > hears the lift of a finger whose element has left the page 8ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > waits for a touch let go on its press, before the touch's start arrives 5ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > hears a touch whose element left the page on its press, before the touch's start 6ms
+ ✓ tests/components/_shared/root-scroll-lock.test.ts > the last release waits for the finger > stops listening once it lets go 1ms
+ ✓ tests/components/_shared/critic1-root-lock-backdrop.test.ts > a press whose element leaves before the touch's start > lets the root go when that finger lifts 148ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal dialog leaves body alone and holds the root while open 3103ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal sheet leaves body alone and holds the root while open 2928ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal dialog blocks outside pointers on body and restores the consumer value 2616ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a modal sheet blocks outside pointers on body and restores the consumer value 2590ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > composes with ExpandableContainer closed out of order (U-F04) 2594ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a site's hold and a modal sheet's scrim hold the root as one lock, site first released 2616ms
+ ✓ tests/components/dialog/modal-root-lock.test.ts > modal scroll lock > a site's hold and a modal sheet's scrim hold the root as one lock, scrim first released 2650ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+   Start at  03:25:58
+   Duration  30.81s (transform 6.70s, setup 1.02s, import 10.04s, tests 19.41s, environment 3.66s)
+
+exit=0

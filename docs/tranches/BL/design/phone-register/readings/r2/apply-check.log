@@ -1,0 +1,49 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== base release/11.2.0 d515ec44b
+ok    cure.patch
+ok    g-hf-scroll-2.patch
+ok    g-hover-1-g-hf-map-1.patch
+ok    g-hs-2.patch
+FAIL  forward phone-scroll/cure.patch (6bc97806d45b): error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+FAIL  reverse phone-scroll/cure.patch: error: patch failed: src/components/sheet/SheetContent.vue:176 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  forward phone-scroll/landing-1112.patch (15da229802d1): error: patch failed: src/components/_shared/overlay/index.ts:15 error: src/components/_shared/overlay/index.ts: patch does not apply 
+ok    reverse phone-scroll/landing-1112.patch
+FAIL  forward phone-scroll/slide.patch (f2b57944cfdc): error: patch failed: src/components/sheet/SheetContent.vue:174 error: src/components/sheet/SheetContent.vue: patch does not apply 
+FAIL  reverse phone-scroll/slide.patch: error: patch failed: tests/setup.ts:141 error: tests/setup.ts: patch does not apply 
+FAIL  forward dock-frames/cure-11.1.2.patch (89d20ea86351): error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+FAIL  reverse dock-frames/cure-11.1.2.patch: error: patch failed: src/components/slider/styles.css:309 error: src/components/slider/styles.css: patch does not apply 
+FAIL  forward dock-frames/cure-release-11.1.2.patch (b4e78f6fbdea): error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+FAIL  reverse dock-frames/cure-release-11.1.2.patch: error: patch failed: src/components/slider/styles.css:312 error: src/components/slider/styles.css: patch does not apply 
+ok    forward repin-leave/landing.patch (4e1fb13f2041)
+FAIL  reverse repin-leave/landing.patch: error: tests/components/sheet/sheet-root.test.ts: does not exist in index error: patch failed: tests/components/popover.contract.test.ts:199 
+FAIL  forward repin-leave/cure.patch (cb71ba28bf3c): error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+FAIL  reverse repin-leave/cure.patch: error: tests/components/sheet/sheet-root.test.ts: does not exist in index error: patch failed: tests/components/popover.contract.test.ts:199 
+== stacked
+n/a   slide.patch does not apply first: error: patch failed: src/components/sheet/SheetContent.vue:174
+FAIL  phone-register/cure.patch then phone-scroll/slide.patch: error: patch failed: src/components/sheet/SheetContent.vue:174 error: src/components/sheet/SheetContent.vue: patch does not apply 
+ok    repin-leave/landing.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then repin-leave/landing.patch
+n/a   cure.patch does not apply first: error: patch failed: src/components/dialog/DialogContent.vue:18
+FAIL  phone-register/cure.patch then repin-leave/cure.patch: error: patch failed: src/components/dialog/DialogContent.vue:18 error: src/components/dialog/DialogContent.vue: patch does not apply 
+n/a   cure-11.1.2.patch does not apply first: error: patch failed: scripts/regen-spring-tokens.mjs:22
+FAIL  phone-register/cure.patch then dock-frames/cure-11.1.2.patch: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+n/a   cure-release-11.1.2.patch does not apply first: error: patch failed: scripts/regen-spring-tokens.mjs:22
+FAIL  phone-register/cure.patch then dock-frames/cure-release-11.1.2.patch: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply 
+== the leave fix as it landed on release/11.1.2 (c55b2add5, 11.1.4)
+ok    .idx-Ep8B/leave-c55b2add5.patch then phone-register/cure.patch
+ok    phone-register/cure.patch then .idx-Ep8B/leave-c55b2add5.patch
+== slide.patch's sheet/styles.css hunks alone
+ok    slide.patch styles hunks then cure.patch
+ok    cure.patch then slide.patch styles hunks
+== shared files
+phone-scroll/slide.patch: b/src/components/sheet/styles.css 
+repin-leave/landing.patch: b/src/components/sheet/styles.css 
+.idx-Ep8B/leave-c55b2add5.patch: b/src/components/sheet/styles.css 
+dock-frames/cure-11.1.2.patch: 
+dock-frames/cure-release-11.1.2.patch: 
+== hunks in the shared file, src/components/sheet/styles.css
+phone-register/cure.patch: -81,7 -302,7 -312,12 -389,6 -619,7 
+phone-scroll/slide.patch: -59,10 -573,9 -613,23 
+repin-leave/landing.patch: -73,6 -422,6 
+.idx-Ep8B/leave-c55b2add5.patch: -73,6 -422,6 
+exit=0

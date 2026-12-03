@@ -1,0 +1,449 @@
+diff --git a/README.md b/README.md
+index 34f2e62..ba129d1 100644
+--- a/README.md
++++ b/README.md
+@@ -181,6 +181,20 @@ the root barrel; `useClipboard` returns `{ status, copy, invalidate }`, where `s
+ `ComputedRef<ClipboardStatus>` — the `copied` boolean was removed at 7.0.0, and the
+ equivalent is `status.value === "success"`.
+ 
++`useRootScrollLock(active)` also ships on `/dom` and on the root barrel. It holds the page
++still while `active()` is true, through the one counted lock glass's modal scrim,
++`ExpandableContainer` and touch-opened menus, selects and popovers take, so a site's hold and
++glass's never undo each other: the page moves again once the last hold lets go. If a finger
++is on the screen then, the page waits for it to lift, so a press that closes a view
++mid-swipe does not scroll the page under it. Inside a component the hold also ends when the
++component unmounts.
++
++```ts
++import { useRootScrollLock } from "@mkbabb/glass-ui/dom";
++
++useRootScrollLock(() => filtersOpen.value);
++```
++
+ The v0.9.x nested subpaths `@mkbabb/glass-ui/composables/dark` and
+ `.../composables/keyboard` were flattened to `/dark` and `/keyboard` at v1.0.
+ The demo-only `/pagination` and `/virtual` subpaths are retired. The 5.0.0 export
+diff --git a/src/components/_shared/overlay/root-scroll-lock.ts b/src/components/_shared/overlay/root-scroll-lock.ts
+index af3b4f2..d37d2f1 100644
+--- a/src/components/_shared/overlay/root-scroll-lock.ts
++++ b/src/components/_shared/overlay/root-scroll-lock.ts
+@@ -1,4 +1,4 @@
+-import { onScopeDispose, watch } from "vue";
++import { getCurrentScope, onScopeDispose, watch } from "vue";
+ 
+ /* THE ONE SCROLL LOCK RIDES THE ROOT, NOT `body` (U/B7 D-2, U/B7c C3-1).
+  *
+@@ -21,17 +21,77 @@ import { onScopeDispose, watch } from "vue";
+  *
+  * Every glass surface that holds the page still (a modal scrim, ExpandableContainer)
+  * takes this one counted lock, so surfaces that close out of order can never restore
+- * each other's stale value (U-F04): the first acquire saves the root's inline value and
+- * the last release puts it back. A non-modal overlay open on touch takes it too,
+- * through `useOverlayOutside`. */
++ * each other's stale value: the first acquire saves the root's inline value and the
++ * last release puts it back. A non-modal overlay open on touch takes it too, through
++ * `useOverlayOutside`, and a site holds the page through it as well (`useRootScrollLock`
++ * on the `/dom` subpath), so a site's hold and glass's own are counts of one lock.
++ *
++ * THE LAST RELEASE WAITS FOR THE FINGER. A surface that closes on a press (a site's
++ * dismissal on a press beside it) closes while the finger that pressed is still down,
++ * and a root let go under that finger scrolled with the swipe the press began. So when
++ * the count reaches zero with a finger on the screen, the root lets go as the last
++ * finger lifts, and a hold taken before then keeps the root as it stands. The lift is
++ * read from touch events, which run to the lift after the browser takes the gesture for
++ * a pan, where a pointer stream ends early in `pointercancel`. The press is read from
++ * `pointerdown` as well, which comes before its `touchstart`, so a hold let go on the
++ * press itself still waits. The listeners stand only while the root is held. */
+ let depth = 0;
+-let rootOverflowBefore: string | null = null;
+-let rootPaddingBefore: { left: string; right: string } | null = null;
++let held = false;
++let fingerDown = false;
++let rootOverflowBefore = "";
++let rootPaddingBefore = { left: "", right: "" };
++
++const TOUCH = ["touchstart", "touchend", "touchcancel"] as const;
++const ENDS = ["touchend", "touchcancel"] as const;
++const LISTEN = { capture: true, passive: true } as const;
++
++function onTouch(event: TouchEvent): void {
++    fingerDown = event.touches.length > 0;
++    // A touch's end goes to the element it pressed, and once that element has left the
++    // page (a scrim unmounted under the finger) the end no longer reaches `window`. The
++    // element is the path's first, so one inside an open shadow root is itself, not its host.
++    if (event.type === "touchstart") {
++        const pressed = event.composedPath()[0] ?? event.target;
++        for (const type of ENDS)
++            pressed?.addEventListener(type, onTouch as EventListener, { passive: true, once: true });
++    }
++    if (!fingerDown && depth === 0) letGo();
++}
++
++// Only where the page has touch events, whose end clears it again.
++function onPress(event: PointerEvent): void {
++    if (event.pointerType === "touch" && "ontouchstart" in window) fingerDown = true;
++}
++
++function listen(on: boolean): void {
++    if (typeof window === "undefined") return;
++    for (const type of TOUCH)
++        if (on) window.addEventListener(type, onTouch, LISTEN);
++        else window.removeEventListener(type, onTouch, LISTEN);
++    if (on) window.addEventListener("pointerdown", onPress, LISTEN);
++    else window.removeEventListener("pointerdown", onPress, LISTEN);
++}
+ 
++function letGo(): void {
++    if (!held) return;
++    held = false;
++    fingerDown = false;
++    listen(false);
++    const root = document.documentElement;
++    root.style.overflow = rootOverflowBefore;
++    root.style.paddingLeft = rootPaddingBefore.left;
++    root.style.paddingRight = rootPaddingBefore.right;
++}
++
++/**
++ * Take one count of the page's hold: the root keeps its scroll position and takes no
++ * scroll from the reader, while script can still move it. Returns false where there is
++ * no document. Pair each call with one `releaseRootScrollLock()`.
++ */
+ export function acquireRootScrollLock(): boolean {
+     if (typeof document === "undefined") return false;
+-    const root = document.documentElement;
+-    if (depth === 0) {
++    if (!held) {
++        const root = document.documentElement;
+         rootOverflowBefore = root.style.overflow;
+         rootPaddingBefore = { left: root.style.paddingLeft, right: root.style.paddingRight };
+         const before = root.getBoundingClientRect();
+@@ -42,33 +102,40 @@ export function acquireRootScrollLock(): boolean {
+         const gainedLeft = before.left - after.left;
+         if (gainedRight > 0.5) root.style.paddingRight = `calc(${padded.paddingRight} + ${gainedRight}px)`;
+         if (gainedLeft > 0.5) root.style.paddingLeft = `calc(${padded.paddingLeft} + ${gainedLeft}px)`;
++        held = true;
++        listen(true);
+     }
+     depth += 1;
+     return true;
+ }
+ 
++/**
++ * Give back one count. The page moves again once every count is given back, and, if a
++ * finger is on the screen then, once the last finger lifts.
++ */
+ export function releaseRootScrollLock(): void {
+     if (typeof document === "undefined" || depth === 0) return;
+     depth -= 1;
+-    if (depth === 0) {
+-        const root = document.documentElement;
+-        root.style.overflow = rootOverflowBefore ?? "";
+-        root.style.paddingLeft = rootPaddingBefore?.left ?? "";
+-        root.style.paddingRight = rootPaddingBefore?.right ?? "";
+-        rootOverflowBefore = null;
+-        rootPaddingBefore = null;
+-    }
++    if (depth === 0 && !fingerDown) letGo();
+ }
+ 
+-/** Hold the root lock while `active()` is true; release it when the scope ends. */
++/**
++ * Hold the page still while `active()` is true. Every hold, a site's and glass's own (a
++ * modal scrim, `ExpandableContainer`, a surface open on touch), is one count of one lock
++ * on the root, so the page moves again only once the last of them lets go, and, if a
++ * finger is down then, once that finger lifts.
++ *
++ * Inside a component or an effect scope the hold also ends with the scope; called
++ * outside one, it follows `active()` alone.
++ */
+ export function useRootScrollLock(active: () => boolean): void {
+-    let held = false;
++    let holding = false;
+     const set = (next: boolean): void => {
+-        if (next === held) return;
+-        held = next;
++        if (next === holding) return;
++        holding = next;
+         if (next) acquireRootScrollLock();
+         else releaseRootScrollLock();
+     };
+     watch(active, set, { immediate: true, flush: "sync" });
+-    onScopeDispose(() => set(false));
++    if (getCurrentScope()) onScopeDispose(() => set(false));
+ }
+diff --git a/src/composables/dom/index.ts b/src/composables/dom/index.ts
+index fde74dd..4894421 100644
+--- a/src/composables/dom/index.ts
++++ b/src/composables/dom/index.ts
+@@ -47,3 +47,7 @@ export * from "./useUserInvalidAria";
+ export * from "./useBreakpoint";
+ export * from "./useIdleReady";
+ export * from "./useViewportReady";
++// useRootScrollLock — the page's one counted hold on the root, the lock glass's modal
++// scrim, ExpandableContainer and touch-opened surfaces take, so a site's hold is one more
++// count of it. Its source stays beside the overlays that take it.
++export { useRootScrollLock } from "../../components/_shared/overlay/root-scroll-lock";
+diff --git a/src/index.ts b/src/index.ts
+index c3f54a7..16ec8fa 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -448,6 +448,7 @@ export {
+     useDragVelocity,
+     useIdleReady,
+     useResizeObserver,
++    useRootScrollLock,
+     useTokenColor,
+     useTouchGate,
+     useUserInvalidAria,
+diff --git a/tests/components/_shared/root-scroll-lock.test.ts b/tests/components/_shared/root-scroll-lock.test.ts
+index 515c7dd..99dca05 100644
+--- a/tests/components/_shared/root-scroll-lock.test.ts
++++ b/tests/components/_shared/root-scroll-lock.test.ts
+@@ -3,13 +3,19 @@
+  * root's box widens as it is hidden (a page-styled bar whose gutter the engine gives up),
+  * the lock pads the side whose edge moved by as much as it moved, and puts it back on
+  * release. The side is the physical one the bar left, whatever the writing direction.
++ *
++ * A site holds the page through the same lock (`useRootScrollLock` on `/dom`), and the
++ * last release waits for a finger on the screen to lift.
+  */
+-import { afterEach, describe, expect, it } from "vitest";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { effectScope, ref } from "vue";
+ 
+ import {
+     acquireRootScrollLock,
+     releaseRootScrollLock,
++    useRootScrollLock as glassRootLock,
+ } from "@glass/components/_shared/overlay/root-scroll-lock";
++import { useRootScrollLock } from "@glass/composables/dom";
+ 
+ const root = document.documentElement;
+ 
+@@ -89,3 +95,156 @@ describe("the root lock and the page's width", () => {
+         expect(root.style.overflow).toBe("");
+     });
+ });
++
++/** A touch event as the lock reads it: its type, the fingers left on the screen, and the
++ *  element the finger pressed. */
++function touch(
++    type: "touchstart" | "touchend" | "touchcancel",
++    fingers: number,
++    target: EventTarget = document.body,
++): void {
++    const event = new Event(type, { bubbles: true });
++    Object.defineProperty(event, "touches", { value: { length: fingers } });
++    target.dispatchEvent(event);
++}
++
++/** A press as the lock reads it: `pointerdown`, of a touch, a pen or a mouse. */
++function press(pointerType: "touch" | "pen" | "mouse", target: EventTarget = document.body): void {
++    const event = new Event("pointerdown", { bubbles: true });
++    Object.defineProperty(event, "pointerType", { value: pointerType });
++    target.dispatchEvent(event);
++}
++
++describe("one lock for a site and for glass", () => {
++    afterEach(() => {
++        root.style.overflow = "";
++        root.style.paddingLeft = "";
++        root.style.paddingRight = "";
++    });
++
++    it("is glass's own lock on the /dom subpath", () => {
++        expect(useRootScrollLock).toBe(glassRootLock);
++    });
++
++    it("counts a site's hold and glass's as one lock, released in either order", () => {
++        const site = ref(true);
++        const scope = effectScope();
++        scope.run(() => useRootScrollLock(() => site.value));
++        acquireRootScrollLock();
++        site.value = false;
++        expect(root.style.overflow).toBe("hidden");
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("");
++
++        acquireRootScrollLock();
++        site.value = true;
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("hidden");
++        scope.stop();
++        expect(root.style.overflow).toBe("");
++    });
++
++    it("follows active() alone outside a component, with no warning", () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        const on = ref(true);
++        useRootScrollLock(() => on.value);
++        expect(root.style.overflow).toBe("hidden");
++        on.value = false;
++        expect(root.style.overflow).toBe("");
++        expect(warn).not.toHaveBeenCalled();
++        warn.mockRestore();
++    });
++});
++
++describe("the last release waits for the finger", () => {
++    afterEach(() => {
++        delete (root as { getBoundingClientRect?: unknown }).getBoundingClientRect;
++        root.style.overflow = "";
++        root.style.paddingLeft = "";
++        root.style.paddingRight = "";
++    });
++
++    it("lets go at once with no finger down", () => {
++        acquireRootScrollLock();
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("");
++    });
++
++    it("holds the root through a release under a finger, and lets go as it lifts", () => {
++        acquireRootScrollLock();
++        touch("touchstart", 1);
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("hidden");
++        touch("touchend", 0);
++        expect(root.style.overflow).toBe("");
++    });
++
++    it("waits for the last of two fingers, and takes a cancel as a lift", () => {
++        acquireRootScrollLock();
++        touch("touchstart", 1);
++        touch("touchstart", 2);
++        releaseRootScrollLock();
++        touch("touchend", 1);
++        expect(root.style.overflow).toBe("hidden");
++        touch("touchcancel", 0);
++        expect(root.style.overflow).toBe("");
++    });
++
++    it("keeps the root as it stands for a hold taken before the lift", () => {
++        stubBar(15);
++        acquireRootScrollLock();
++        const padded = root.style.paddingRight;
++        touch("touchstart", 1);
++        releaseRootScrollLock();
++        acquireRootScrollLock();
++        expect(root.style.paddingRight).toBe(padded);
++        touch("touchend", 0);
++        expect(root.style.overflow).toBe("hidden");
++        releaseRootScrollLock();
++        expect(root.style.overflow).toBe("");
++        expect(root.style.paddingRight).toBe("");
++    });
++
++    it("hears the lift of a finger whose element has left the page", () => {
++        const scrim = document.createElement("div");
++        document.body.append(scrim);
++        acquireRootScrollLock();
++        touch("touchstart", 1, scrim);
++        releaseRootScrollLock();
++        scrim.remove();
++        touch("touchend", 0, scrim);
++        expect(root.style.overflow).toBe("");
++    });
++
++    it("waits for a touch let go on its press, before the touch's start arrives", () => {
++        // A press's pointerdown comes first, and a site that closes on it lets go then.
++        const had = "ontouchstart" in window;
++        if (!had) Object.defineProperty(window, "ontouchstart", { value: null, configurable: true });
++        try {
++            acquireRootScrollLock();
++            press("touch");
++            releaseRootScrollLock();
++            expect(root.style.overflow).toBe("hidden");
++            touch("touchstart", 1);
++            touch("touchend", 0);
++            expect(root.style.overflow).toBe("");
++            acquireRootScrollLock();
++            press("mouse");
++            press("pen");
++            releaseRootScrollLock();
++            expect(root.style.overflow, "a mouse or a pen is no finger").toBe("");
++        } finally {
++            if (!had) delete (window as { ontouchstart?: unknown }).ontouchstart;
++        }
++    });
++
++    it("stops listening once it lets go", () => {
++        acquireRootScrollLock();
++        releaseRootScrollLock();
++        touch("touchstart", 1);
++        acquireRootScrollLock();
++        releaseRootScrollLock();
++        expect(root.style.overflow, "a finger down before the hold is not counted").toBe("");
++        touch("touchend", 0);
++    });
++});
+diff --git a/tests/components/dialog/modal-root-lock.test.ts b/tests/components/dialog/modal-root-lock.test.ts
+index e17456c..4039a91 100644
+--- a/tests/components/dialog/modal-root-lock.test.ts
++++ b/tests/components/dialog/modal-root-lock.test.ts
+@@ -10,7 +10,7 @@
+ // the one counted root lock, shared with ExpandableContainer.
+ import { mount } from "@vue/test-utils";
+ import { afterEach, describe, expect, it } from "vitest";
+-import { defineComponent, h, nextTick, ref, type Ref } from "vue";
++import { defineComponent, effectScope, h, nextTick, ref, type Ref } from "vue";
+ import {
+     Dialog,
+     DialogContent,
+@@ -19,6 +19,7 @@ import {
+ } from "@glass/components/dialog";
+ import { SheetContent } from "@glass/components/sheet";
+ import { ExpandableContainer } from "@glass/components/expandable-container";
++import { useRootScrollLock } from "@glass/composables/dom";
+ 
+ async function settle(): Promise<void> {
+     for (let i = 0; i < 4; i++) {
+@@ -131,4 +132,35 @@ describe("modal scroll lock", () => {
+         dialog.unmount();
+         expand.unmount();
+     }, 10_000);
++
++    // A site's hold (`useRootScrollLock` on `/dom`) and the modal scrim are two counts of
++    // one lock: neither restores the root while the other holds it.
++    it.each(["site first", "scrim first"] as const)(
++        "a site's hold and a modal sheet's scrim hold the root as one lock, %s released",
++        async (order) => {
++            document.documentElement.style.overflow = "clip";
++            const site = ref(true);
++            const scope = effectScope();
++            scope.run(() => useRootScrollLock(() => site.value));
++            const open = ref(false);
++            const wrapper = mount(modalHost("sheet", open), mountOpts);
++            open.value = true;
++            await settle();
++            expect(document.documentElement.style.overflow).toBe("hidden");
++
++            if (order === "site first") {
++                site.value = false;
++                expect(document.documentElement.style.overflow).toBe("hidden");
++                await closeAndSettle(open);
++            } else {
++                await closeAndSettle(open);
++                expect(document.documentElement.style.overflow).toBe("hidden");
++                site.value = false;
++            }
++            expect(document.documentElement.style.overflow).toBe("clip");
++            scope.stop();
++            wrapper.unmount();
++        },
++        10_000,
++    );
+ });
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index ec5e725..1a8ce8f 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -272,6 +272,7 @@ const rootRuntimeExports = [
+     "useOptionalConfiguratorSize",
+     "usePointerVelocityField",
+     "useResizeObserver",
++    "useRootScrollLock",
+     "useRoutePointer",
+     "useSpecularTracking",
+     "useToast",

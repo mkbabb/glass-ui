@@ -1,0 +1,257 @@
+<script setup lang="ts">
+// The critic's page: one scenario per load, ?c=1&s=<scenario>[&dark=1].
+//   s=sheet&h=<shape>   a modal bottom sheet with detents [0.3, 0.6, 0.9], open at 0.6.
+//       title | desc    a DialogHeader whose first child is the title (and a description)
+//       row             a site's own 44 px head row: the title, then Clear 2 (pointerdown.stop)
+//       rowns           the same row with no pointerdown.stop on Clear 2
+//       none            no header, an sr-only title
+//       sr              an sr-only DialogHeader holding the title
+//       deep            no header at the top; a DialogHeader inside the body's second section
+//       ha              Home Assistant's head: DialogHeader > div.sheet-head (flex, centred) > title
+//       entity          atlas's entity head: a 28 px mark beside a text block, the sheet padded 20 px
+//       filters         atlas's Filters sheet with its phone block deleted
+//       filtersold      atlas's Filters sheet with its phone block kept
+//   s=type              captions, small controls and text fields
+//   s=hold              a site's view held through the root lock; a press beside it closes it
+//   s=backdrop          the same view with its own full-screen backdrop (v-if with the view):
+//                       a press on the backdrop closes the view, and the backdrop leaves with it
+//   s=scrim             glass's own modal Dialog over a long page, closed by a press on its scrim
+//   s=count             a site's hold beside a modal Dialog's scrim
+import { ref, watch } from "vue";
+import { Button } from "@glass/components/button";
+import { Badge } from "@glass/components/badge";
+import { Chip } from "@glass/components/chip";
+import { Avatar, AvatarFallback } from "@glass/components/avatar";
+import { Label } from "@glass/components/label";
+import { Metric } from "@glass/components/metric";
+import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
+import { Input } from "@glass/components/input";
+import { Textarea } from "@glass/components/textarea";
+import { NumberField, NumberFieldInput } from "@glass/components/number-field";
+import { Command, CommandInput, CommandList } from "@glass/components/command";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@glass/components/dialog";
+import { SheetContent } from "@glass/components/sheet";
+import * as dom from "@glass/composables/dom";
+import * as rootLock from "@glass/components/_shared/overlay/root-scroll-lock";
+
+const q = new URLSearchParams(window.location.search);
+const s = q.get("s") ?? "sheet";
+const h = q.get("h") ?? "title";
+if (q.get("dark")) document.documentElement.classList.add("dark");
+if (h === "filtersold") document.documentElement.classList.add("c-old");
+
+const open = ref(s === "sheet");
+const detent = ref<number | null>(0.6);
+const clears = ref(0);
+
+const view = ref(s === "hold" || s === "backdrop");
+const site = ref(false);
+const dialog = ref(s === "scrim");
+// The site's hold, through the public `/dom` name where the tree ships one.
+const held = () => (s === "hold" || s === "backdrop" ? view.value : site.value);
+const pub = (dom as unknown as Record<string, unknown>)["useRootScrollLock"];
+const hasPublic = typeof pub === "function";
+if (hasPublic) (pub as (a: () => boolean) => void)(held);
+else
+    watch(
+        held,
+        (on, was) => {
+            if (on && !was) rootLock.acquireRootScrollLock();
+            if (!on && was) rootLock.releaseRootScrollLock();
+        },
+        { immediate: true, flush: "sync" },
+    );
+
+function pressPage(event: PointerEvent) {
+    const target = event.target as Element | null;
+    if (view.value && !target?.closest("[data-c='view']")) view.value = false;
+}
+function pressBackdrop() {
+    view.value = false;
+}
+
+const c = { open, detent, clears, view, site, dialog, hasPublic };
+(window as unknown as { __c: typeof c }).__c = c;
+const sheetClass =
+    h === "entity" ? "c-entity" : h === "filters" || h === "filtersold" ? "c-filters" : undefined;
+</script>
+
+<template>
+    <main class="c-page" @pointerdown="pressPage">
+        <template v-if="s === 'sheet'">
+            <p v-for="i in 40" :key="i" class="c-line">Page line {{ i }}</p>
+            <Dialog v-model:open="open">
+                <SheetContent
+                    v-model:detent="detent"
+                    side="bottom"
+                    :detents="[0.3, 0.6, 0.9]"
+                    :class="sheetClass"
+                    data-c="sheet"
+                >
+                    <DialogHeader v-if="h === 'title' || h === 'desc'" data-c="header">
+                        <DialogTitle data-c="title">Filters</DialogTitle>
+                        <DialogDescription v-if="h === 'desc'">Choose what the map shows</DialogDescription>
+                    </DialogHeader>
+                    <DialogHeader v-else-if="h === 'row' || h === 'rowns'" class="c-row" data-c="header">
+                        <DialogTitle class="c-row-title" data-c="title">Filters</DialogTitle>
+                        <button
+                            v-if="h === 'row'"
+                            type="button"
+                            class="c-clear"
+                            data-c="clear"
+                            @pointerdown.stop
+                            @click="clears++"
+                        >
+                            Clear 2
+                        </button>
+                        <button v-else type="button" class="c-clear" data-c="clear" @click="clears++">Clear 2</button>
+                    </DialogHeader>
+                    <DialogHeader v-else-if="h === 'sr'" class="sr-only" data-c="header">
+                        <DialogTitle>Filters</DialogTitle>
+                    </DialogHeader>
+                    <DialogHeader v-else-if="h === 'ha'" class="sheet-header" data-c="header">
+                        <div class="c-ha-head">
+                            <DialogTitle class="c-ha-title" data-c="title">Kitchen lights</DialogTitle>
+                        </div>
+                    </DialogHeader>
+                    <DialogHeader v-else-if="h === 'entity'" class="c-entity-head" data-c="header">
+                        <span class="c-entity-mark" aria-hidden="true" />
+                        <div class="c-entity-text">
+                            <DialogTitle class="c-entity-name" data-c="title">Wake County</DialogTitle>
+                            <DialogDescription class="c-entity-ids">County · NC</DialogDescription>
+                        </div>
+                    </DialogHeader>
+                    <template v-else-if="h === 'filters' || h === 'filtersold'">
+                        <div class="c-filters-sheet">
+                            <DialogHeader class="c-filters-head" data-c="header">
+                                <DialogTitle class="c-filters-title" data-c="title">Filters</DialogTitle>
+                                <button type="button" class="c-filters-clear" data-c="clear" @pointerdown.stop @click="clears++">
+                                    Clear 2
+                                </button>
+                            </DialogHeader>
+                            <div class="c-filters-body">
+                                <p v-for="i in 30" :key="i" :data-c="i === 1 ? 'first' : undefined">Body row {{ i }}</p>
+                            </div>
+                        </div>
+                    </template>
+                    <DialogTitle v-else class="sr-only">Filters</DialogTitle>
+                    <div v-if="h !== 'filters' && h !== 'filtersold'" class="c-body" data-c="body">
+                        <p v-for="i in 30" :key="i" :data-c="i === 1 ? 'first' : undefined">Body row {{ i }}</p>
+                        <DialogHeader v-if="h === 'deep'"><DialogTitle>Section</DialogTitle></DialogHeader>
+                    </div>
+                    <DialogFooter v-if="h !== 'filters' && h !== 'filtersold'">
+                        <Button data-c="apply">Apply</Button>
+                    </DialogFooter>
+                </SheetContent>
+            </Dialog>
+        </template>
+
+        <div v-else-if="s === 'type'" class="c-type">
+            <p class="text-caption" data-c="text-caption">Disbursed per $1 contributed</p>
+            <p class="text-mono-caption" data-c="mono-caption">Data as of October 16</p>
+            <Label requirement="optional" data-c="label">Name</Label>
+            <Badge size="sm" data-c="badge-sm">2 of 56</Badge>
+            <Chip size="sm" data-c="chip-sm">Chip sm</Chip>
+            <Chip size="xs" data-c="chip-xs">Chip xs</Chip>
+            <Avatar size="sm" data-c="avatar"><AvatarFallback>MB</AvatarFallback></Avatar>
+            <Metric label="Median" :value="1.1" unit="$" context="56 states" :delta="0.2" />
+            <Button size="sm" data-c="button-sm">Show only this state</Button>
+            <Button size="xs" data-c="button-xs">More</Button>
+            <ToggleGroup type="single" size="sm" default-value="a">
+                <ToggleGroupItem value="a" data-c="toggle-sm">Year</ToggleGroupItem>
+                <ToggleGroupItem value="b">Range</ToggleGroupItem>
+            </ToggleGroup>
+            <Input data-c="input" placeholder="Find a term" aria-label="Find a term" />
+            <Input size="sm" data-c="input-sm" placeholder="Small" aria-label="Small" />
+            <Textarea data-c="textarea" aria-label="Note" />
+            <NumberField :default-value="3" aria-label="Count">
+                <NumberFieldInput data-c="number" />
+            </NumberField>
+            <Command class="c-command">
+                <CommandInput data-c="command" placeholder="Search" aria-label="Search" />
+                <CommandList />
+            </Command>
+        </div>
+
+        <template v-else-if="s === 'hold'">
+            <p v-for="i in 120" :key="i" class="c-line">Page line {{ i }}</p>
+            <section v-if="view" class="c-view" data-c="view">A view over the page</section>
+        </template>
+
+        <template v-else-if="s === 'backdrop'">
+            <p v-for="i in 120" :key="i" class="c-line">Page line {{ i }}</p>
+            <template v-if="view">
+                <div class="c-backdrop" data-c="backdrop" @pointerdown.stop="pressBackdrop" />
+                <section class="c-view" data-c="view">A view over the page</section>
+            </template>
+        </template>
+
+        <template v-else>
+            <p v-for="i in 120" :key="i" class="c-line">Page line {{ i }}</p>
+            <Dialog v-model:open="dialog">
+                <DialogContent data-c="dialog">
+                    <DialogTitle>A dialog</DialogTitle>
+                    <DialogDescription>Over a held page</DialogDescription>
+                </DialogContent>
+            </Dialog>
+        </template>
+    </main>
+</template>
+
+<style>
+.c-page { padding: 16px; }
+.c-line { margin: 0; padding: 8px 0; }
+.c-row { display: flex; flex-direction: row; align-items: center; gap: 0.75rem; min-block-size: 44px; }
+.c-row-title { margin: 0; font-size: var(--type-body); font-weight: 600; line-height: 1.25; }
+.c-clear {
+    margin-inline-start: auto; min-block-size: 44px; min-inline-size: 44px; border: 0;
+    background: none; font: inherit; font-size: var(--type-small); color: var(--muted-foreground);
+}
+/* Home Assistant's sheet.css, as at its master. */
+.c-ha-head { display: flex; align-items: center; gap: 16px; }
+.c-ha-title {
+    display: -webkit-box; flex: 1; min-width: 0; margin: 0; overflow: hidden;
+    -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+/* atlas's EntityDetail, as at u/o45-atlas. */
+[data-slot="sheet-content"].c-entity {
+    display: flex; flex-direction: column; gap: 1rem; row-gap: 0;
+    padding: 1.25rem 1.25rem 1rem; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+}
+.c-entity-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.c-entity-text { display: grid; gap: 0.25rem; grid-column: 2; }
+.c-entity-mark { grid-column: 1; inline-size: 28px; block-size: 28px; border-radius: 6px; background: var(--muted); }
+.c-entity-name { font-size: 1.125rem; line-height: 1.25; margin: 0; }
+/* atlas's FilterPanel, as at u/o45-atlas (the phone arm). */
+[data-slot="sheet-content"].c-filters {
+    inset-block-start: auto; max-block-size: 90dvh; display: flex; flex-direction: column;
+}
+[data-slot="sheet-content"].c-filters > [data-slot="sheet-content-region"] {
+    display: flex; flex-direction: column; min-block-size: 0; gap: 0;
+}
+.c-filters-sheet { display: flex; flex-direction: column; min-block-size: 0; max-block-size: 100%; overflow: visible; }
+.c-filters-head { display: flex; flex: none; flex-direction: row; align-items: center; gap: 0.75rem; min-block-size: var(--touch-target, 44px); }
+.c-filters-title { margin: 0; font-size: var(--type-body); font-weight: 600; line-height: 1.25; letter-spacing: 0; }
+.c-filters-clear {
+    position: relative; margin-inline-start: auto; display: inline-flex; align-items: center; justify-content: center;
+    min-block-size: 44px; min-inline-size: 44px; padding: 0; border: 0; background: none; font: inherit;
+    font-size: var(--type-small); font-weight: 500; color: var(--muted-foreground);
+}
+.c-filters-body { min-block-size: 0; overflow-y: auto; }
+/* the phone block atlas deletes at the repin */
+.c-old .c-filters-head { min-block-size: 0; gap: 0.5rem; }
+.c-old .c-filters-clear { margin-inline-start: 0; min-block-size: 0; line-height: 1.25rem; }
+.c-backdrop { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / 0.2); }
+.c-type { display: grid; gap: 12px; max-inline-size: 360px; }
+.c-view {
+    position: fixed; inset-inline: 0; inset-block-end: 0; block-size: 40vh;
+    background: var(--card); border-top: 1px solid var(--border); z-index: 40;
+}
+</style>
