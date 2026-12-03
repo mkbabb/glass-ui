@@ -558,8 +558,16 @@ const liveMessage = computed(() => {
         flex-direction: column;
     }
 
+    /* THE BED AND THE TARGETS SIZE BY ONE RULE. Both rows are the rail's flex rows on
+       the one gap, each cell `--pager-hit-cell` at rest and shrinking alike when the
+       rail's parent gives it less room than its cells, so a pip's centre stays its
+       target's centre and the rail stays inside the box it is given. A bed that kept
+       its cells while the targets shrank set the taps off their pips and ran the end
+       pips past the rail. */
     .goo-dot {
-        flex: 0 0 var(--pager-hit-cell);
+        flex: 0 1 var(--pager-hit-cell);
+        min-inline-size: 0;
+        min-block-size: 0;
         width: var(--pager-hit-cell);
         height: var(--pager-hit-cell);
         display: grid;
@@ -649,6 +657,9 @@ const liveMessage = computed(() => {
     .pager-dot {
         position: relative;
         z-index: 1;
+        flex: 0 1 var(--pager-hit-cell);
+        min-inline-size: 0;
+        min-block-size: 0;
         /* target ≡ cell, so the inset is identically zero and does not exist */
         width: var(--pager-hit-cell);
         height: var(--pager-hit-cell);
