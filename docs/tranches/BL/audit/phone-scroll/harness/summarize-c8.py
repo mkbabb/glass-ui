@@ -4,7 +4,8 @@ at it, with the slide tree's column read as c1112 and this critic's floor lane b
     python3 -I summarize-c8.py [section ...]
 
 Three trees: plain (release/11.1.1 at 82d8691c8), cure (it with cure.patch) and c1112
-(release/11.1.2 at 697e7b750 with cure.patch). Sections: held, halo, exits, rtl, edge, strip,
+(release/11.1.2 at 697e7b750 with cure.patch); the floor lane also reads fix (cure with this
+critic's one-line trial in SheetContent.vue). Sections: held, halo, exits, rtl, edge, strip,
 lands, refit, floor. With none, all of those.
 """
 import json
@@ -502,7 +503,8 @@ def refit():
 def floor():
     print("| cell | engine | tree | first scrim | largest scrim step (runs) | largest rise after the close (runs) | cuts | largest plate step px; plate/sampler gap | at the end: px on screen, scrim, data-past-edge, --detent-t (runs) |")
     print("|---|---|---|---|---|---|---|---|---|")
-    d = {(e, t): (load("critic-c8-floor", e, t) or {}).get("cells", {}) for e in ("chromium", "webkit") for t in TREES}
+    FT = TREES + ("fix",)
+    d = {(e, t): (load("critic-c8-floor", e, t) or {}).get("cells", {}) for e in ("chromium", "webkit") for t in FT}
     bases = []
     for cs in d.values():
         for k in cs:
@@ -511,7 +513,7 @@ def floor():
                 bases.append(b)
     for base in bases:
         for eng in ("chromium", "webkit"):
-            for tree in TREES:
+            for tree in FT:
                 runs = [v for k, v in d[(eng, tree)].items() if k.split("#")[0] == base]
                 if not runs:
                     continue
@@ -526,8 +528,73 @@ def floor():
 
 SECTIONS.update({"halo": section_halo, "edge": edge, "strip": strip, "lands": lands, "refit": refit, "floor": floor})
 
+
+def compact(r):
+    """A probe cell in a few words (summarize-r5.py's): the swipes that moved the page, or
+    'held'; whether the list scrolled; the root's overflow and the layer while open."""
+    if r is None:
+        return "not read"
+    if r.get("error"):
+        return "error (" + r["error"][:40].replace("|", "/") + ")"
+    moved = []
+    listed = False
+    skipped = 0
+    for w in r.get("swipes", []):
+        if w.get("skipped"):
+            skipped += 1
+            continue
+        d = w["post"]["scrollY"] - w["pre"]["scrollY"]
+        tag = f"{w['where']}{'v' if w['dy'] > 0 else '^'}"
+        if d:
+            moved.append(f"{tag} {d:+d}")
+        pl, ql = w["pre"].get("list") or {}, w["post"].get("list") or {}
+        if w["where"] == "list" and w["dy"] < 0 and pl.get("present") and ql.get("scrollTop", 0) - pl.get("scrollTop", 0) > 0:
+            listed = True
+        if w.get("cancelled") or w.get("prevented"):
+            moved.append(f"{tag} cancelled")
+    o = r.get("afterOpen") or {}
+    b = r.get("before") or {}
+    c = r.get("afterClose") or {}
+    if o and b and o.get("scrollY") != b.get("scrollY"):
+        moved.append(f"open {o['scrollY'] - b['scrollY']:+d}")
+    if c and r.get("beforeClose") and c.get("scrollY") is not None and c["scrollY"] != r["beforeClose"]["scrollY"]:
+        moved.append(f"close {c['scrollY'] - r['beforeClose']['scrollY']:+d}")
+    head = ("**" + ", ".join(moved) + "**") if moved else ("held" if not skipped else "no swipe")
+    if listed:
+        head += ", list scrolls"
+    gone = (c.get("plate") or {}).get("present") is False
+    st = (c.get("plate") or {}).get("state")
+    shut = "" if (gone or st == "closed" or not c) else "; **open after the close**"
+    return f"{head} ({o.get('rootOverflow')}, {o.get('layer')}){shut}"
+
+
+def probe():
+    for lane, size in (("chromium", "390x844"), ("chromium", "844x390"), ("webkit-touch", "390x844"), ("webkit-wheel", "390x844")):
+        cols = []
+        for tree in TREES:
+            d = load(f"probe-all-{size}", lane, tree)
+            if d:
+                cols.append((tree, d))
+        if not cols:
+            continue
+        print(f"\n### probe, {lane} at {size}\n")
+        print("| cell | " + " | ".join(c[0] for c in cols) + " |")
+        print("|---|" + "---|" * len(cols))
+        keys, idx = [], {}
+        for name, d in cols:
+            for r in d[1:]:
+                k = f"{r['surface']}:{r['n']}"
+                if k not in keys:
+                    keys.append(k)
+                idx[(name, k)] = r
+        for k in keys:
+            print(f"| {k} | " + " | ".join(compact(idx.get((c[0], k))) for c in cols) + " |")
+
+
+SECTIONS["probe"] = probe
+
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["held", "halo", "exits", "rtl", "edge", "strip", "lands", "refit", "floor"]:
+    for name in sys.argv[1:] or ["held", "halo", "exits", "rtl", "edge", "strip", "lands", "refit", "floor", "probe"]:
         if name in ("hist", "histcpu", "settle", "histbrief"):
             print(f"\n### {name}\n")
         SECTIONS[name]()

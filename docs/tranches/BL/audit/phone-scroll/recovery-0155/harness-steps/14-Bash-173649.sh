@@ -1,0 +1,1 @@
+cd /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/harness && chmod +x extra2-c8.sh && ~/.claude/guard/guarded --exclusive webkit --timeout 45 -- ./extra2-c8.sh > logs/c8/extra2-c8.out 2>&1; echo "extra2 guarded rc=$?" | tee -a logs/c8/run.log; tail -6 logs/c8/run.log

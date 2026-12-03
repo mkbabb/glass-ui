@@ -1,0 +1,80 @@
+
+## Round 8 of the cure: the critic (2026-12-01)
+
+Critic: claude-opus-5-5. I did not write the cure. This seat started on 2026-11-29 and was
+stopped at the owner's pause at 22:40, part way through its WebKit lanes. It resumed on
+2026-12-01 at 11:17. The WebKit lanes it had finished before the pause (22:32 to 22:39) are
+kept and marked below; the rest were run again or for the first time.
+
+The brief this seat was handed is the seventh round's. The record has moved on to its eighth
+round, which keeps the seventh round's two patches and answers the seventh round's critic. So
+I read the eighth round's `cure.patch` against both: what the seventh round's brief asks of
+(A), and the seventh round's critic's two items and eight notes.
+
+What I read:
+
+- ROOT.md's eighth round (lines 12 to 693) and its seventh (694 to 1614) in full, and this
+  file from round 6 on, the build's round-8 gate section included;
+- `cure.patch` (sha256 `6bc97806…91e5`, 20 files) and `slide.patch` (`f2b57944…ee09`, 9 files),
+  the hashes the record names. Against `cure-round7.patch` three files differ, as the record
+  says: `SheetContent.vue`, `sheet-motion.test.ts` and `exit-clock.test.ts`;
+- NOTE-atlas.md.
+
+I read the consumers read-only:
+
+- atlas. sci-report's `origin/master` (`bbcbd503`, 2026-09-23) holds none of `FilterPanel.vue`,
+  `EntityDetail.vue`, `DataDialog.vue` or `GlossaryDialog.vue`, so I read them on the live line
+  (`~/Programming/.u-build/lv-atlas`, `u/lv-atlas` at `13f7c6e`, 2026-11-30). That line still
+  pins glass 10.1.0.
+- Home Assistant. `hassio-config`'s `origin/master` (`a820751bb`, 2026-07-05) has no
+  `tiles/sheet.ts`, so I read `master` (`bce3eb5e1`).
+- keyframes.js (`67654b86`), value.js (`b447e4304`), fourier-analysis (`8fa4188`), daraksha
+  (`b32d598`) and gaggle (`648b2b05`) at `origin/master`. value.js's picker drawer and
+  daraksha's two sheets slide and have no detents; fourier-analysis and gaggle mount no Sheet.
+
+I changed no source on any branch and staged nothing.
+
+### Verdict: holds after fixes
+
+These hold on my trees, in Playwright's Chromium headless shell 149.0.7827.55 and its WebKit
+26.5:
+
+- **The page holds by touch.** CHROMIUM_PROBE In WebKit, opened by a tap, every non-modal
+  surface takes the root lock, and the Select, the dock's Select, the menus and the popovers
+  lay their layer; under WebKit's own scrolling (the wheel lane) the page holds beside and on
+  each of them, where 11.1.1 moves it by 65 to 220 px, and their long lists still scroll. On
+  11.1.1 a tap beside a popover leaves it open in WebKit; on the cure it closes.
+- **The exits.** On 11.1.1 and on 11.1.2's head with the cure, every Sheet's last frame shows
+  0.00 % of it and the open's first frame none, against 1.15 to 8.90 % and 42 px or 20 px on
+  11.1.1, in both engines. No detented scrim is cut.
+- **The refused close.** keyframes.js's rail folds to its 42 px strip with its grip in reach,
+  Home Assistant's held sheet runs to 0 under its 0.28 dim, which takes the click, and
+  keyframes.js's upright sheet is gone in about 560 ms with no frame rising, as on 11.1.1, on
+  both bases and in both engines.
+- **The dim while the host moves its ladder during the open** (the seventh round's critic's
+  item 1). CHROMIUM_REFIT In WebKit the dim at the write stands one frame with the box and goes
+  on; my own lane, which lowers the ladder twice, lowers and raises it, and closes or reopens
+  while the floor travels, reads no cut and no rise after a close.
+- **The frost sampler in WebKit** (the seventh round's critic's item 2). The sampler and the
+  plate stand at 0 px on the open's first frame and the close's last, with their leading edges
+  within 0.1 px on every frame.
+- **The lock's sides**, right to left and left to right, in both engines.
+- **The merge notes.** I built the merged tree the notes describe, on 11.1.1 and on 11.1.2's
+  head, with repin-leave's current patches. Each typechecks, and the sheet, dialog, popover,
+  menu, select, overlay and exit-clock suites pass on each.
+
+Where the patch applies:
+
+- alone, to `v11.1.1` (`82d8691c8`) and to `release/11.1.2` at its head, `697e7b750`, which the
+  record did not read (it read `980ecba68`; `697e7b750` adds specular);
+- beside dock-frames' and repin-ink's patches, as below.
+
+One item blocks:
+
+1. **The floor is not brought to a ladder the host lowers while the sheet leaves.** Opened
+   again before it has gone, a modal sheet rests at its new lowest rung under 55 % of its dim
+   (0.225 for the law's 0.412) and keeps that floor for the whole open. Brought to 0 while it
+   stays open, its dim then goes to 0 over a page still held, and a side plate slides wholly
+   past its edge, out of reach. That is what the seventh round kept the floor from doing.
+   11.1.1 rests at the law. The cure is one line, read below in both engines.
+

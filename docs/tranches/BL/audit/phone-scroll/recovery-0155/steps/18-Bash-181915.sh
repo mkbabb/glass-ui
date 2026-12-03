@@ -1,0 +1,1 @@
+cd /private/tmp/claude-504/-Users-mkbabb-Programming-glass-ui/f7246310-06bc-4dbe-ba5d-5b9bbe793e21/scratchpad && sed -n 16,22p verify8-draft.md; echo ...; sed -n 203,212p verify8-draft.md; echo ...; sed -n 244,262p verify8-draft.md

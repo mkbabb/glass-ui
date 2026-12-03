@@ -14,6 +14,7 @@ L=logs/c8
 mkdir -p "$L/lanes" "$B"
 HEAD1112="$(git -C "$G" rev-parse --short release/11.1.2)"
 cp "$G/docs/tranches/BL/design/dock-frames/cure-11.1.2.patch" "$L/lanes/dock-frames.patch"
+cp "$G/docs/tranches/BL/design/dock-frames/cure-release-11.1.2.patch" "$L/lanes/dock-frames-1112.patch"
 cp "$G/docs/tranches/BL/design/repin-ink/cure.patch" "$L/lanes/repin-ink.patch"
 cp "$G/docs/tranches/BL/design/repin-leave/cure.patch" "$L/lanes/repin-leave.patch"
 cp "$G/docs/tranches/BL/design/repin-leave/cure-release-11.1.2.patch" "$L/lanes/repin-leave-1112.patch"
@@ -50,12 +51,16 @@ check 1111 cure dock-frames
 check 1112 dock-frames
 check 1112 dock-frames cure
 check 1112 cure dock-frames
+check 1112 dock-frames-1112
+check 1112 dock-frames-1112 cure
+check 1112 cure dock-frames-1112
 check 1111 repin-ink cure
 check 1111 cure repin-ink
 check 1112 repin-ink cure
 check 1112 cure repin-ink
 check 1111 dock-frames cure repin-ink
 check 1112 dock-frames cure repin-ink
+check 1112 dock-frames-1112 cure repin-ink
 check 1111 repin-leave
 check 1111 repin-leave cure
 check 1111 cure repin-leave

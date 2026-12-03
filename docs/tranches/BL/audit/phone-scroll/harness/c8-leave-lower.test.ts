@@ -2,7 +2,8 @@
 // sheet leaves, and opens it again before it has gone, read through the sheet with its engine
 // stood in by refs, as the patch's own floor tests are. Copied into a scratch copy of a tree's
 // tests/ and run there; never part of the patch. On 11.1.1 the dim at rest is the law; the
-// test asks the same of the cure once the sheet rests at its new lowest rung.
+// test asks the same of the cure once the sheet rests at its new lowest rung, and, brought to 0
+// while it stays open, the law's 0.28 with no slide past the edge, as on 11.1.1.
 import { mount } from "@vue/test-utils";
 import { computed, defineComponent, h, nextTick, ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -89,8 +90,18 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
             const end = performance.now() + 1500;
             while (performance.now() < end) await new Promise((r) => setTimeout(r, 16));
             await at(0.3);
-            console.log(`[c8] ${side}: dim at rest ${dim().toFixed(3)} (law ${LAW(0.3).toFixed(3)}), past-edge ${past()}`);
-            expect(dim()).toBeCloseTo(LAW(0.3), 3);
-            expect(past()).toBe(false);
+            const rest = { dim: dim(), past: past() };
+            // Then brought to 0 while it stays open (a release its host refuses): on 11.1.1
+            // the law's 0.28 and, on a side sheet, its 42 px strip.
+            await at(0);
+            const down = { dim: dim(), past: past() };
+            console.log(
+                `[c8] ${side}: dim at rest ${rest.dim.toFixed(3)} (law ${LAW(0.3).toFixed(3)}), past-edge ${rest.past}; ` +
+                    `brought to 0 while open: dim ${down.dim.toFixed(3)}, past-edge ${down.past}`,
+            );
+            expect(rest.dim).toBeCloseTo(LAW(0.3), 3);
+            expect(rest.past).toBe(false);
+            expect(down.dim).toBeCloseTo(0.28, 3);
+            expect(down.past).toBe(false);
         });
 });
