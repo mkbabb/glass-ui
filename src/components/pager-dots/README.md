@@ -75,6 +75,16 @@ than fixed.
 index and the accessible name, so it owns the "Slide 3 of 8: Materials"
 announcement. Pass `:announce="false"` when the host already has one.
 
+## Named dots
+
+With `slideLabel` a dot is named by what it opens: its accessible name is
+"Materials, 3 of 8", and it shows "Materials" in a glass `Tooltip` above the rail. The
+name opens on a mouse hover and on keyboard focus. On a touch screen a tap selects the
+dot and shows no name, and a long press shows the name while the finger stays down;
+lifting the finger after it selects nothing. The tooltip keeps a 16 px gutter from the
+screen's edge. Without `slideLabel` a dot is "Go to slide 3" and the rail renders no
+tooltip.
+
 ## Props
 
 `count` · `v-model:active` · `orientation` · `windowFit` · `ring` · `pattern`

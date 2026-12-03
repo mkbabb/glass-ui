@@ -41,6 +41,9 @@ const placementProps = computed(() => ({
     align: props.align,
     alignOffset: props.alignOffset,
     avoidCollisions: true,
+    // The family's edge: a hint ends 16px short of the screen, as a menu, a select and a
+    // popover do, so a name over an end dot stays whole.
+    collisionPadding: 16,
 }));
 
 /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
