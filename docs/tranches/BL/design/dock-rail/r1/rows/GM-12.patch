@@ -1,0 +1,352 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b28fe45..97a54a1 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -105,8 +105,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   expands it from the keyboard.
+ - Portaled dropdowns, selects, and popovers keep the dock open through the typed dock
+   context and retain their own focus and dismissal semantics.
+-- Collapse, resize, and layer transitions share the dock spring. Reduced motion seats
+-  transitions immediately.
++- Collapse, resize, and layer transitions share the dock spring. Under reduced motion the
++  dock lands in its new posture at once and nothing travels: the plate cross-fades
++  between its two boxes and the faces fade, and the run's selected plate fades from the
++  seat it leaves to the seat it reaches.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index b7d52ec..faa579b 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -146,6 +146,12 @@ export interface UseDockExpandedSizeReturn {
+     anchor: () => void;
+     /** Clear the origins `anchor` wrote. The morph calls this when it settles. */
+     release: () => void;
++    /**
++     * Under reduced motion, where the dock lands in its new posture at once, cross-fade the
++     * plate between the box `first` read and the box it now rests in, and hold the face that
++     * left at the box it painted while it fades. The morph calls this after it lands.
++     */
++    fade: () => void;
+ }
+ 
+ type Span = { start: number; size: number };
+@@ -629,10 +635,162 @@ export function useDockExpandedSize(
+         firstBoxes = new Map(
+             [root, ...rigidRegions(root), ...panes()].map((el) => [el, span(el, a)] as const),
+         );
++        const style = getComputedStyle(root);
++        firstPaint = {
++            boxes: new Map(
++                [root, ...panes(), ...plateCopies(root)].map(
++                    (el) => [el, el.getBoundingClientRect()] as const,
++                ),
++            ),
++            radius: style.borderRadius,
++            shadow: style.boxShadow,
++            expand: style.getPropertyValue("--dock-expand-t"),
++        };
+         const run = expandedEl.value;
+         firstScroll = run ? { left: run.scrollLeft, top: run.scrollTop } : null;
+     }
+ 
++    /*
++     * THE REDUCED-MOTION CROSS-FADE. Under reduced motion the dock lands in its new posture
++     * in one frame, and nothing travels. What it painted must not cut either: two copies of
++     * the plate (`[data-copy]`, each with the root's shadow) fade between the two boxes, the
++     * one the frame before the change painted fading out as the one it now rests in fades
++     * in, while the plate itself and the root's shadow stand down; at the end the plate is
++     * back, at full strength, exactly where its last copy stood. The face that left fades
++     * out (layers.css) at the box it painted. A change made while a fade runs fades every
++     * copy out from the strength it has and fades a new one in at the new box.
++     * [2026-12-01 · 11.2.0] ~~the box and the plate changed size in one frame while only
++     * the faces faded~~.
++     */
++    let firstPaint: {
++        boxes: Map<HTMLElement, DOMRect>;
++        radius: string;
++        shadow: string;
++        expand: string;
++    } | null = null;
++    let fading: Animation | null = null;
++
++    function plateCopies(root: HTMLElement): HTMLElement[] {
++        return [...root.querySelectorAll<HTMLElement>(":scope > .dock-plate[data-copy]")];
++    }
++
++    /** Hold a pane at a painted box (`null` lets it go); `k` is the dock's scale. */
++    function hold(pane: HTMLElement, box: DOMRect | null, k: number): void {
++        for (const property of ["box-sizing", "width", "height", "right", "bottom", "translate"]) {
++            pane.style.removeProperty(property);
++        }
++        if (!box) return;
++        pane.style.setProperty("box-sizing", "border-box");
++        pane.style.setProperty("width", `${box.width / k}px`);
++        pane.style.setProperty("height", `${box.height / k}px`);
++        pane.style.setProperty("right", "auto");
++        pane.style.setProperty("bottom", "auto");
++        const at = pane.getBoundingClientRect();
++        pane.style.setProperty(
++            "translate",
++            `${(box.left - at.left) / k}px ${(box.top - at.top) / k}px`,
++        );
++    }
++
++    function fade(): void {
++        const root = rootEl.value;
++        const paint = firstPaint;
++        const held = firstScroll;
++        firstBoxes = null;
++        firstPaint = null;
++        firstScroll = null;
++        const plate = root?.querySelector<HTMLElement>(":scope > .dock-plate:not([data-copy])");
++        const was = root ? paint?.boxes.get(root) : undefined;
++        if (!root || !plate || !paint || !was || typeof plate.animate !== "function") return;
++        const base = plate.getBoundingClientRect();
++        const k = base.width / getSize(plate, "horizontal");
++        if (!(k > 0)) return;
++
++        // The posture's own shadow, with a running fade's stand-down lifted for the read.
++        root.style.removeProperty("box-shadow");
++        const style = getComputedStyle(root);
++        const shadow = style.boxShadow;
++        const seconds = Number.parseFloat(style.getPropertyValue("--dock-fade-reduced"));
++        const timing = {
++            duration: (Number.isFinite(seconds) ? seconds : 0.14) * 1000,
++            easing: style.getPropertyValue("--exit-curve").trim() || "ease-out",
++            fill: "forwards" as const,
++        };
++        // A copy sits where the plate does (`inset: 0`), moved to a painted box.
++        const place = (el: HTMLElement, box: DOMRect) => {
++            el.style.setProperty("inset", "auto");
++            el.style.setProperty("left", `${(box.left - base.left) / k}px`);
++            el.style.setProperty("top", `${(box.top - base.top) / k}px`);
++            el.style.setProperty("width", `${box.width / k}px`);
++            el.style.setProperty("height", `${box.height / k}px`);
++        };
++        const copy = (look: { radius: string; shadow: string; expand?: string }) => {
++            const el = plate.cloneNode(false) as HTMLElement;
++            el.removeAttribute("style");
++            el.setAttribute("data-copy", "");
++            el.style.setProperty("pointer-events", "none");
++            el.style.setProperty("clip-path", "none");
++            el.style.setProperty("border-radius", look.radius);
++            el.style.setProperty("box-shadow", look.shadow);
++            if (look.expand) {
++                el.style.setProperty("--dock-expand-t", look.expand);
++                el.style.setProperty("--dock-t", look.expand);
++            }
++            plate.before(el);
++            return el;
++        };
++        const fadeOut = (el: HTMLElement, from: number) =>
++            el.animate([{ opacity: from }, { opacity: 0 }], timing);
++
++        // A fade already running: each copy keeps the box it painted and fades out from
++        // the strength it shows. Otherwise the plate fades out at the box it painted.
++        const copies = plateCopies(root);
++        for (const el of copies) {
++            const box = paint.boxes.get(el);
++            if (box) place(el, box);
++            const from = Number.parseFloat(getComputedStyle(el).opacity);
++            for (const run of el.getAnimations()) run.cancel();
++            fadeOut(el, Number.isFinite(from) ? from : 1);
++        }
++        if (copies.length === 0) {
++            const left = copy(paint);
++            place(left, was);
++            fadeOut(left, 1);
++        }
++        // The plate at its new box, in the posture it rests in, with that posture's shadow.
++        const enter = copy({ radius: "inherit", shadow }).animate(
++            [{ opacity: 0 }, { opacity: 1 }],
++            timing,
++        );
++        plate.style.setProperty("opacity", "0");
++        root.style.setProperty("box-shadow", "none");
++
++        // The face that left fades out where it painted (a run keeps the scroll it showed).
++        for (const pane of panes()) {
++            const leaving = !pane.classList.contains("is-active");
++            hold(pane, leaving ? (paint.boxes.get(pane) ?? null) : null, k);
++            if (leaving && pane === expandedEl.value && held) {
++                if (pane.scrollLeft !== held.left || pane.scrollTop !== held.top) {
++                    pane.scrollTo({ left: held.left, top: held.top, behavior: "instant" });
++                }
++            }
++        }
++
++        // The plate comes back when the last copy to fade in has, with nothing between.
++        fading = enter;
++        enter.finished.then(
++            () => {
++                if (fading !== enter) return;
++                fading = null;
++                for (const el of plateCopies(root)) el.remove();
++                plate.style.removeProperty("opacity");
++                root.style.removeProperty("box-shadow");
++                for (const pane of panes()) hold(pane, null, 1);
++            },
++            () => undefined,
++        );
++    }
++
+     function release(): void {
+         const root = rootEl.value;
+         if (!root) return;
+@@ -792,5 +950,5 @@ export function useDockExpandedSize(
+         }
+     }
+ 
+-    return { measure: () => capture(true), first, anchor, release };
++    return { measure: () => capture(true), first, anchor, release, fade };
+ }
+diff --git a/src/components/dock/composables/useDockMorph.ts b/src/components/dock/composables/useDockMorph.ts
+index b818344..cfdbb65 100644
+--- a/src/components/dock/composables/useDockMorph.ts
++++ b/src/components/dock/composables/useDockMorph.ts
+@@ -26,7 +26,7 @@ export interface UseDockMorphOrchestratorOptions {
+      */
+     geometry: Pick<
+         UseDockExpandedSizeReturn,
+-        "first" | "measure" | "anchor" | "release"
++        "first" | "measure" | "anchor" | "release" | "fade"
+     >;
+ }
+ 
+@@ -81,6 +81,16 @@ export function useDockMorphOrchestrator(
+         if (!element) return;
+ 
+         options.onMorphActiveChange?.(true);
++        // Under reduced motion the dock lands in its new posture at once, and nothing
++        // travels: the plate cross-fades between its two boxes (`fade`) and the faces fade
++        // on their own clock (layers.css).
++        // [2026-12-01 · 11.2.0] ~~the spring jumped its scalar 0 to 1 in one frame~~, and
++        // the plate changed size in that frame.
++        if (prefersReducedMotion.value) {
++            settle();
++            geometry.fade();
++            return;
++        }
+         element.setAttribute("data-morphing", "");
+ 
+         const liveScalar = Number.parseFloat(
+@@ -100,8 +110,7 @@ export function useDockMorphOrchestrator(
+                 // nothing moves after the spring first reaches its target. Its own settle
+                 // waits for |v| < 1e-3/s and came 280 to 300 ms later, with the reserved
+                 // box and the scale held through that pause, then stepped. A live spring
+-                // only: under reduced motion it has settled already and `onSettle` lands
+-                // it.
++                // only: a spring that has settled already lands through `onSettle`.
+                 if (value >= 1 && dockSpring.live) settle();
+             },
+             onSettle: settle,
+diff --git a/src/components/dock/composables/useDockSpring.ts b/src/components/dock/composables/useDockSpring.ts
+index 5aa75ee..1ba3a38 100644
+--- a/src/components/dock/composables/useDockSpring.ts
++++ b/src/components/dock/composables/useDockSpring.ts
+@@ -11,11 +11,11 @@ import { frameStep } from "../../../composables/motion/spring/exitClock";
+  * continuous re-base, and teardown live here — the sole `new SpringProgress` site.
+  *
+  * `SpringProgress` carries no static value.js edge, so this leaf never imports
+- * `AnimationGroup`/`./engine`. The dock morph is ALWAYS PRM-aware: the one spring is
+- * armed with `respectReducedMotion: true`, which JUMPS the scalar 0→target in one frame
+- * under `prefers-reduced-motion: reduce` (no in-between motion frames — no
+- * blur/sliver). `DOCK_SPRING` stays byte-fenced in `../constants`; the caller
+- * passes its `.response`/`.dampingFraction` through.
++ * `AnimationGroup`/`./engine`. The spring is ALWAYS PRM-aware: it is armed with
++ * `respectReducedMotion: true`, which JUMPS the scalar 0→target in one frame under
++ * `prefers-reduced-motion: reduce`, so a caller that must not cut fades instead (the
++ * dock morph runs no spring there: `useDockMorph`). `DOCK_SPRING` stays byte-fenced in
++ * `../constants`; the caller passes its `.response`/`.dampingFraction` through.
+  *
+  * THE CLOCK IS CAPPED AT ONE 30 HZ FRAME. The spring is ticked here, on each animation
+  * frame, by the time since the frame before it, held to one 30 Hz frame (`frameStep`,
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index 5dc9283..ba7e41f 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -149,9 +149,10 @@
+     }
+ 
+     /* Under reduced motion a posture or face change cross-fades in place. The box lands
+-       at once (the spring lands in one frame) and nothing travels; the leaving pane
+-       fades out over `--dock-fade-reduced` (shell.css) on `--exit-curve` and then hides,
+-       and the entering pane fades in on the same clock and shows at once. `!important`,
++       at once and nothing travels; the leaving pane fades out over `--dock-fade-reduced`
++       (shell.css) on `--exit-curve`, at the box it painted, and then hides, and the
++       entering pane fades in on the same clock and shows at once. The plate cross-fades
++       between its two boxes on the same clock (dockMorphMeasure's `fade`). `!important`,
+        as the reduced-motion fallback is a later layer.
+        [2026-11-28 · 11.1.2] ~~over `--duration-fast`~~ (200 ms): a reduced-motion fade
+        keeps a clock of 150 ms or less. */
+@@ -208,8 +209,8 @@
+        middle), and on the dock spring each fade lasts about 80 ms or more with no 60 Hz
+        step above 0.25. The entering face is the pane, the one box every seat it brings
+        is in, whatever the host authored inside it. At rest neither rule applies, so a
+-       settle changes no opacity. Under reduced motion the scalar lands in one frame and
+-       the panes' own fade (above) carries the change.
++       settle changes no opacity. Under reduced motion no morph runs: the dock lands at
++       once and the panes' own fade (above) carries the change.
+        [2026-11-23 · 11.1.2] ~~`opacity: calc(1 - var(--dock-morph-t))` on the
+        leaving pane~~ and ~~the per-child reveal~~ (below): the leaving face held 0.7
+        while the entering face reached 0.6 in the same frame, and the entering seats went
+diff --git a/src/components/dock/styles/morph.css b/src/components/dock/styles/morph.css
+index dd8adde..f721c3a 100644
+--- a/src/components/dock/styles/morph.css
++++ b/src/components/dock/styles/morph.css
+@@ -20,8 +20,10 @@
+        per-swap morph scalar + the synchronously-set `.expanded`/`.collapsed` class:
+        the box width AND the root padding/radius plus flat-layer opacity move on ONE clock. The
+        per-frame writes drive the registered `<number>` scalar; the `calc()` reads
+-       below interpolate composited. Under PRM the spring's `respectReducedMotion`
+-       settles instantly (the scalar jumps 0→1 in one frame → the chrome snaps). */
++       below interpolate composited. Under PRM no morph runs: the dock lands in its
++       posture at once and the plate cross-fades between its two boxes (dockMorphMeasure's
++       `fade`). [2026-12-01 · 11.2.0] ~~the scalar jumps 0→1 in one frame → the chrome
++       snaps~~. */
+ 
+     /* `--dock-expand-t` — the directional expanded-ness. `--dock-morph-t` is a
+        REGISTERED `@property` (initial-value 0), so it is NEVER guaranteed-invalid:
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 7b0644a..6a2c448 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -596,9 +596,10 @@
+ 
+     /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
+        A run whose destination carries `aria-current` paints ONE selected plate, on the
+-       run itself, and `useDockRunMark` moves it between seats on the dock spring
+-       (reduced motion cuts it in one frame). The plate is one inert element the run
+-       renders while it is marked, `.dock-run-mark` (GlassDock.vue): absolute, so its
++       run itself, and `useDockRunMark` moves it between seats on the dock spring (under
++       reduced motion it is not drawn, and the two seats' own plates cross-fade, below).
++       The plate is one inert element the run renders while it is marked,
++       `.dock-run-mark` (GlassDock.vue): absolute, so its
+        containing block is the run's scrolled padding box and it scrolls with the seats
+        natively, and out of flow, so the horizontal run's `::before` and `::after` stay
+        its reserve boxes. It is no seat (`:not(.dock-run-mark)` above, `isRunSeat` in
+@@ -635,15 +636,20 @@
+ 
+     /* Under reduced motion the mark does not travel: it is not drawn, and the selected
+        seat paints the same plate itself. A change of destination cross-fades the two
+-       seats' plates over `--duration-fast` on `--exit-curve`, in place. */
++       seats' plates over `--dock-fade-reduced` on `--exit-curve`, in place: a reduced-motion
++       fade keeps a clock of 150 ms or less. The fade is on every seat, wherever it sits in
++       the run, and on what a seat holds.
++       [2026-12-01 · 11.2.0] ~~over `--duration-fast`~~ (200 ms), and ~~on the run's
++       children only~~: a seat inside a group changed its plate in one frame. */
+     @media (prefers-reduced-motion: reduce) {
+         .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+             display: none;
+         }
+ 
+         .glass-dock :where(.dock-layers) > .dock-run[data-marked] > *,
++        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat],
+         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] * {
+-            transition: background-color var(--duration-fast) var(--exit-curve) !important;
++            transition: background-color var(--dock-fade-reduced) var(--exit-curve) !important;
+         }
+ 
+         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {

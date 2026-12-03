@@ -1,0 +1,36 @@
+base: 3ba3150 release/11.2.0 at d515ec44b (rc.3 committed, not yet tagged), docs/ left out
+5545b99070c7b3d1  design/dock-hover/cure.patch
+5d5173cf511cd2b6  design/dock-hover/press-idle.patch
+cb7490cf62a1655a  design/dock-rail/cure.patch
+e9ad384de714cfd3  design/dock-rail/rows/GM-5.patch
+a99b5a044f737b84  design/dock-rail/rows/GM-12.patch
+dae84744542e49c5  design/dock-rail/rows/GM-4b.patch
+0b1f3be839baccd7  design/dock-rail/rows/GM-8.patch
+f654aed379a79e6a  design/dock-rail/r1/cure.patch
+  cure.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+  rows/GM-5.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+  rows/GM-12.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+  rows/GM-4b.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+  rows/GM-8.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+  r1/cure.patch: alone applies; over the hover pair (the hover lane's pair does not apply); under it, the pair FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply  
+== the hover lane's two alone on rc.3
+  cure.patch FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+  press-idle.patch applies
+== the patches the rc.3 stack was proved with: in the landed tree? (reverse-applies on rc.3)
+  m1-ports/M-8.patch: in it
+  m1-ports/M-9.over-dock-frames.patch: in it
+  m1-ports/M-10.over-dock-frames.patch: neither way (landed in another form)
+  m1-ports/M-11.patch: in it
+  m1-ports/M-12.patch: in it
+  m1-ports/M-25.patch: in it
+  m1-asks/M-13.over-M-10.patch: in it
+  slider-tint/G-RC1-7.patch: in it
+== over the hover lane's merge of 11.1.4 into rc.3 (merge/, four resolved files)
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+  r1/cure.patch: applies
+rc.3: cure.patch then press-idle.patch: both apply
+rc.3: press-idle.patch then cure.patch: both apply

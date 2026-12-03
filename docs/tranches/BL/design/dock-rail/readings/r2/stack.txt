@@ -1,0 +1,95 @@
+base: a5dc7ca release/11.2.0 at 2ffa97b9e (rc.2), docs/ left out
+f8a045aa42f27666  design/m1-ports/M-8.patch
+306cee2f4fa3a721  design/m1-ports/M-9.over-dock-frames.patch
+3c4c7bb1cddf4f2a  design/m1-ports/M-10.over-dock-frames.patch
+0d7f64601ed9baaf  design/m1-ports/M-11.patch
+8e11a13eb89a08e3  design/m1-ports/M-12.patch
+55ec73ce238d8b7b  design/m1-ports/M-25.patch
+3b5005637218ec10  design/m1-asks/M-13.over-M-10.patch
+3252ce2a723c8ed0  design/slider-tint/G-RC1-7.patch
+5545b99070c7b3d1  design/dock-hover/cure.patch
+5d5173cf511cd2b6  design/dock-hover/press-idle.patch
+4e1fb13f2041653a  design/repin-leave/landing.patch
+cb7490cf62a1655a  design/dock-rail/cure.patch
+e9ad384de714cfd3  design/dock-rail/rows/GM-5.patch
+a99b5a044f737b84  design/dock-rail/rows/GM-12.patch
+dae84744542e49c5  design/dock-rail/rows/GM-4b.patch
+0b1f3be839baccd7  design/dock-rail/rows/GM-8.patch
+== release/11.2.0 alone
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== the rc.3 stack (m1-ports' six, M-13.over-M-10, G-RC1-7)
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== the rc.3 stack, then press-idle
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== the rc.3 stack, then the hover lane's cure
+  under: design/dock-hover/cure.patch: DOES NOT APPLY: error: patch failed: src/components/dock/composables/useDockState.ts:66 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+== the hover lane's cure and press-idle (11.1.4), no rc.3
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== repin-leave's landing.patch
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== the rc.3 stack, then repin-leave's landing.patch
+  cure.patch: applies
+  rows/GM-5.patch: applies
+  rows/GM-12.patch: applies
+  rows/GM-4b.patch: applies
+  rows/GM-8.patch: applies
+== this lane first, then the rc.3 stack
+  cure.patch, then every patch: applies
+  rows/GM-5.patch, then every patch: applies
+  rows/GM-12.patch, then every patch: applies
+  rows/GM-4b.patch, then every patch: applies
+  rows/GM-8.patch, then every patch: applies
+== this lane first, then press-idle
+  cure.patch, then every patch: applies
+  rows/GM-5.patch, then every patch: applies
+  rows/GM-12.patch, then every patch: applies
+  rows/GM-4b.patch, then every patch: applies
+  rows/GM-8.patch, then every patch: applies
+== this lane first, then the hover lane's cure and press-idle (11.1.4)
+  cure.patch, then every patch: applies
+  rows/GM-5.patch, then every patch: applies
+  rows/GM-12.patch, then every patch: applies
+  rows/GM-4b.patch, then every patch: applies
+  rows/GM-8.patch, then every patch: applies
+== the phone lane: landed on release/11.1.2 as cec95c8e5 and merged forward
+  landing-1112.patch reverse-applies on the base: it is in it
+== dock-frames: landed as 0f76cef5b
+  landed commit patch-id d362ac1fd2b0b253
+  cure-release-11.1.2.patch patch-id d362ac1fd2b0b253
+== design/m1-ports/M-8.patch: 0 shared file(s)
+== design/m1-ports/M-9.over-dock-frames.patch: 2 shared file(s)
+  src/components/dock/README.md: 1 hunks of mine, 2 of theirs, 0 within 3 lines
+  src/components/dock/styles/run.css: 2 hunks of mine, 4 of theirs, 0 within 3 lines
+== design/m1-ports/M-10.over-dock-frames.patch: 1 shared file(s)
+  src/components/dock/README.md: 1 hunks of mine, 2 of theirs, 0 within 3 lines
+== design/m1-ports/M-11.patch: 0 shared file(s)
+== design/m1-ports/M-12.patch: 0 shared file(s)
+== design/m1-ports/M-25.patch: 0 shared file(s)
+== design/m1-asks/M-13.over-M-10.patch: 1 shared file(s)
+  src/components/dock/README.md: 1 hunks of mine, 1 of theirs, 0 within 3 lines
+== design/slider-tint/G-RC1-7.patch: 0 shared file(s)
+== design/dock-hover/cure.patch: 1 shared file(s)
+  src/components/dock/README.md: 1 hunks of mine, 1 of theirs, 1 within 3 lines
+    mine 105-112 / theirs 100-105  'region keeps `--dock-layer-gap` toward the run, in'
+== design/dock-hover/press-idle.patch: 0 shared file(s)
+== design/repin-leave/landing.patch: 0 shared file(s)

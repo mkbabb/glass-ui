@@ -1,0 +1,40 @@
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/trees/cr2-cure/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  4 failed | 81 passed | 4 skipped (89)
+      Tests  10 failed | 1035 passed | 3 expected fail | 14 skipped (1062)
+   Start at  23:35:31
+   Duration  72.17s (transform 10.96s, setup 8.72s, import 33.09s, tests 31.32s, environment 41.89s)
+

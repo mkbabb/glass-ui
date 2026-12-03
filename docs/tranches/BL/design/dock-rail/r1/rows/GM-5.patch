@@ -1,0 +1,163 @@
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+index 8f7c8ce..2de9975 100644
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, type CSSProperties } from "vue";
++import { computed, ref, watch, type CSSProperties } from "vue";
+ import type { ScrollProgressRimProps } from "./types";
+ 
+ defineOptions({ name: "ScrollProgressRim" });
+@@ -71,6 +71,24 @@ const marks = computed(() => {
+ 
+ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
+ 
++/* A value the scroll drives changes frame after frame, and the ring draws each one in the
++   frame it arrives (`data-follow`, no glide), so it never trails the page and stops when the
++   page stops. A change after a pause (a new route, a re-measure, a jump the page makes at
++   once) glides there on the dock clock, so the ring never cuts. The window is a few frames
++   long, so a page painting at 30 Hz, or a scroll handler that skips a frame, still follows. */
++const FOLLOW_MS = 100;
++const following = ref(false);
++let changedAt = Number.NEGATIVE_INFINITY;
++watch(
++    fraction,
++    () => {
++        const now = performance.now();
++        following.value = now - changedAt < FOLLOW_MS;
++        changedAt = now;
++    },
++    { flush: "sync" },
++);
++
+ const style = computed<CSSProperties>(() =>
+     props.edge === "border"
+         ? {}
+@@ -99,6 +117,7 @@ const strokeStyle = computed<CSSProperties>(
+         class="scroll-progress-rim"
+         :data-orientation="orientation"
+         :data-edge="edge"
++        :data-follow="following || undefined"
+         :style="style"
+         role="progressbar"
+         aria-label="Scroll progress"
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+index 76ebf95..235bf13 100644
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -63,8 +63,9 @@
+         inset: 0;
+         border-radius: inherit;
+         background: var(--scroll-progress-rim-spectrum, var(--rainbow-violet));
+-        /* spring the width: the clip reveal is the pill's visible length, animated on
+-         * --spring-dock; a growing reveal, never a translated fixed-width thumb */
++        /* the clip reveal is the pill's visible length: a growing reveal, never a
++         * translated fixed-width thumb. A jump glides on --spring-dock; a value the
++         * scroll drives is drawn in its own frame (`data-follow`, below). */
+         clip-path: inset(0 100% 0 0 round var(--radius-pill));
+         transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+     }
+@@ -102,7 +103,8 @@
+ 
+        The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
+        A tick moves one custom property on the stroke: a clip change, no layout and no
+-       restyle outside it. The clip glides on the dock spring, and reduced motion cuts it.
++       restyle outside it. A value the scroll drives is drawn in its own frame; a jump
++       glides on the dock spring (below).
+ 
+        Where the stroke sits: on the host's padding edge, which on a GlassDock is the
+        plate's border edge (the plate fills the dock box and the box draws no border).
+@@ -140,10 +142,25 @@
+        measures the vertical axis from the block-end, which is the axis this rim
+        already grows along. */
+ 
++    /* A value that changes frame after frame follows the scroll (ScrollProgressRim.vue):
++       each frame draws the value it was given, so the ring neither trails the page nor
++       runs on after it stops. Only a change after a pause takes the glide above.
++       [2026-12-01 · 11.2.0] ~~every change glided on the dock spring~~: each frame of a
++       scroll restarted the glide from where the ring stood, so the ring trailed the page
++       and kept moving after it stopped. */
++    .scroll-progress-rim[data-follow] :is(.scroll-progress-rim__fill, .scroll-progress-rim__stroke) {
++        transition: none;
++    }
++
++    /* Under reduced motion a jump still eases, on the short control clock and the even
++       curve glass's reduced fades take, so the ring never cuts and no frame carries much
++       of the jump; a followed value is drawn in its frame as above. `!important`, as the
++       reduced-motion fallback is a later layer.
++       [2026-12-01 · 11.2.0] ~~`transition: none`~~: a jump cut in one frame. */
+     @media (prefers-reduced-motion: reduce) {
+-        .scroll-progress-rim__fill,
+-        .scroll-progress-rim__stroke {
+-            transition: none;
++        .scroll-progress-rim:not([data-follow])
++            :is(.scroll-progress-rim__fill, .scroll-progress-rim__stroke) {
++            transition: clip-path var(--duration-control) var(--exit-curve) !important;
+         }
+     }
+ }
+diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+index b63dcba..b83adda 100644
+--- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
++++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ 
+ import { mount } from "@vue/test-utils";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ 
+ import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
+ 
+@@ -151,13 +151,48 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
+     });
+ 
+-    it("is a border-width stroke at the host radius, clipped along the axis, cut by reduced motion", () => {
++    it("is a border-width stroke at the host radius, clipped along the axis, eased under reduced motion", () => {
+         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+         expect(stroke).toMatch(/border-radius:\s*inherit/);
+         expect(stroke).toMatch(/clip-path:\s*inset\(0 calc\(100% - var\(--scroll-progress-rim-fill, 0%\)\) 0 0\)/);
+         expect(stroke).toMatch(/transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/);
+-        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim__fill,\s*\.scroll-progress-rim__stroke\s*\{\s*transition: none;/);
++        // A jump never cuts, reduced motion included; a followed value is drawn in its frame.
++        // `!important`, or the reduced-motion layer's zero clock wins.
++        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim:not\(\[data-follow\]\)\s*:is\(\.scroll-progress-rim__fill, \.scroll-progress-rim__stroke\) \{\s*transition: clip-path var\(--duration-control\) var\(--exit-curve\) !important;/);
++        expect(STYLES).toMatch(/\.scroll-progress-rim\[data-follow\] :is\(\.scroll-progress-rim__fill, \.scroll-progress-rim__stroke\) \{\s*transition: none;/);
++    });
++
++    it("follows a value that changes frame after frame, and glides to one after a pause", async () => {
++        let now = 1000;
++        const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
++        try {
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0.1, edge: "border" } });
++            const follows = () => wrapper.attributes("data-follow") !== undefined;
++            // The first change after the mount is a change after a pause: it glides.
++            now += 500;
++            await wrapper.setProps({ value: 0.12 });
++            expect(follows()).toBe(false);
++            // A scroll: a new value every frame. Each is drawn in its own frame.
++            for (let frame = 0; frame < 12; frame++) {
++                now += 16.7;
++                await wrapper.setProps({ value: 0.12 + (frame + 1) * 0.01 });
++                expect(follows(), `frame ${frame}`).toBe(true);
++            }
++            // A page painting at 30 Hz still follows.
++            now += 33.4;
++            await wrapper.setProps({ value: 0.3 });
++            expect(follows()).toBe(true);
++            // The page stops; a jump a second later (a route, a re-measure) glides.
++            now += 1000;
++            await wrapper.setProps({ value: 0.8 });
++            expect(follows()).toBe(false);
++            // The value and the follow flag land in the same render, on the stroke.
++            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("80.000%");
++            wrapper.unmount();
++        } finally {
++            clock.mockRestore();
++        }
+     });
+ 
+     it("strokes at the dock plate's own border width inside a GlassDock", () => {

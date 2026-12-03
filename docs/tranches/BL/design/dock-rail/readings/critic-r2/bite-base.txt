@@ -1,0 +1,15 @@
+     × the fill transform and the rim's glide both ride --spring-dock 5ms
+     × is a border-width stroke at the host radius, clipped along the axis, with no transition 5ms
+     × draws a scroll in its frame, glides a jump, and joins a change to a running glide 9ms
+     × throws rather than silently skipping when an anchor stops matching 13ms
+     × is each row's time to within 1 % of its end, and no later than 10 ms past it 1ms
+     × is shorter than the curve's own clock on every row 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/styles/typed-track-seam.test.ts > G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring > the fill transform and the rim's glide both ride --spring-dock
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring token regen > throws rather than silently skipping when an anchor stops matching
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is each row's time to within 1 % of its end, and no later than 10 ms past it
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is shorter than the curve's own clock on every row
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > is a border-width stroke at the host radius, clipped along the axis, with no transition
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > draws a scroll in its frame, glides a jump, and joins a change to a running glide
+ Test Files  3 failed (3)
+      Tests  6 failed | 47 passed (53)

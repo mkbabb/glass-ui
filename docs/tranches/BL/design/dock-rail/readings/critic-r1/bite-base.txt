@@ -1,0 +1,247 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/trees/cr1-base
+
+ ❯ tests/composables/motion/springTokenMirror.test.ts (8 tests | 3 failed) 25ms
+     × throws rather than silently skipping when an anchor stops matching 9ms
+     × is each row's time to within 1 % of its end, and no later than 10 ms past it 1ms
+     × is shorter than the curve's own clock on every row 0ms
+ ❯ tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts (14 tests | 2 failed) 36ms
+     × is a border-width stroke at the host radius, clipped along the axis, eased under reduced motion 4ms
+     × follows a value that changes frame after frame, and glides to one after a pause 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring token regen > throws rather than silently skipping when an anchor stops matching
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/composables/motion/springTokenMirror.test.ts:65:11
+     63|                 tokens.replace(/    --spring-[a-z-]+-arrival-duration:…
+     64|             ),
+     65|         ).toThrow(/ARRIVAL-duration/);
+       |           ^
+     66|         expect(() =>
+     67|             regenerate(tokens.replace(MIRROR_LINES_RE, "         (move…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is each row's time to within 1 % of its end, and no later than 10 ms past it
+Error: no arrival clock for press
+ ❯ tokenSeconds tests/composables/motion/springTokenMirror.test.ts:144:40
+    142|             `--spring-${name}-arrival-duration: calc\\(var\\(--spring-…
+    143|         ).exec(tokens);
+    144|         if (!settle || !arrival) throw new Error(`no arrival clock for…
+       |                                        ^
+    145|         return Number(settle[1]) * Number(arrival[1]);
+    146|     }
+ ❯ tests/composables/motion/springTokenMirror.test.ts:150:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is shorter than the curve's own clock on every row
+Error: no arrival clock for press
+ ❯ tokenSeconds tests/composables/motion/springTokenMirror.test.ts:144:40
+    142|             `--spring-${name}-arrival-duration: calc\\(var\\(--spring-…
+    143|         ).exec(tokens);
+    144|         if (!settle || !arrival) throw new Error(`no arrival clock for…
+       |                                        ^
+    145|         return Number(settle[1]) * Number(arrival[1]);
+    146|     }
+ ❯ tests/composables/motion/springTokenMirror.test.ts:167:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > is a border-width stroke at the host radius, clipped along the axis, eased under reduced motion
+AssertionError: expected '/* ScrollProgressRim — the law-12 fil…' to match /prefers-reduced-motion: reduce\)\s*\{…/
+
+- Expected:
+/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim:not\(\[data-follow\]\)\s*:is\(\.scroll-progress-rim__fill, \.scroll-progress-rim__stroke\) \{\s*transition: clip-path var\(--duration-control\) var\(--exit-curve\) !important;/
+
++ Received:
+"/* ScrollProgressRim — the law-12 fill-pill + dots progress read.
+ *
+ * A linear stadium track sits inset along the host's block-end (horizontal) or
+ * inline-end (vertical) edge; a spectrum fill-pill grows from the leading edge to
+ * the progress fraction, its VISIBLE WIDTH sprung by --spring-dock (the
+ * coordinated-travel row every indicator rides). Discrete progress renders its remaining positions
+ * as dots that crossfade out as the pill swallows them — never an angular sweep,
+ * so it reads true on any host silhouette (the conic-on-a-rectangle break retires).
+ *
+ * WHY THE TRACK DOES NOT COMPOSE `.track-well`, in one falsifiable line: the
+ * dots are children of `__track`, and 6px dots centred on a 3px band overflow
+ * it by 1.5px per cross edge — the register's `overflow: hidden` would CLIP them.
+ * A visible break beats one saved declaration. (The earlier \"D-16 divergence\"
+ * record grounded the same refusal in SIZING, which the register's own file
+ * rules component-scoped; the ground was false, the conclusion right.)
+ *
+ * What it DOES compose is everything a groove-adjacent surface can: `.track-ground`
+ * — the register's ground WITHOUT the clipping groove shape, which is what
+ * declares `--track-well-recess` at THIS element so the derivation reads the
+ * host's own `--background` (a dock crest, a card, the page) instead of the
+ * page's — and the `.glass-value-marks` register: dot geometry, the
+ * `--value-mark-*` vocabulary and the family's one `[data-consumed]` swallow
+ * law, none of it re-forked here. */
+@layer components {
+    .scroll-progress-rim {
+        /* 3px, not 4 (#74 J-9). At 4px the band read as a second chrome edge around
+           the host rather than a report ON it; the fill pill carries the signal and
+           the ground only has to be findable. The dots stay 6px — they are the
+           checkpoint read and they deliberately overhang. */
+        --scroll-progress-rim-width: 3px;
+        --scroll-progress-rim-inset: 2px;
+        --scroll-progress-rim-margin: 8px;
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        isolation: isolate;
+        pointer-events: none;
+    }
+
+    .scroll-progress-rim__track {
+        position: absolute;
+        border-radius: var(--radius-pill);
+        background: var(--track-well-recess);
+    }
+
+    /* horizontal — the pill hugs the block-end edge, inset from the sides so host
+     * curvature (a pill dock, a circular host) never clips it */
+    .scroll-progress-rim[data-orientation=\"horizontal\"] .scroll-progress-rim__track {
+        inset-inline: var(--scroll-progress-rim-margin);
+        inset-block-end: var(--scroll-progress-rim-inset);
+        block-size: var(--scroll-progress-rim-width);
+    }
+
+    /* vertical — the pill hugs the inline-end edge */
+    .scroll-progress-rim[data-orientation=\"vertical\"] .scroll-progress-rim__track {
+        inset-block: var(--scroll-progress-rim-margin);
+        inset-inline-end: var(--scroll-progress-rim-inset);
+        inline-size: var(--scroll-progress-rim-width);
+    }
+
+    .scroll-progress-rim__fill {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--scroll-progress-rim-spectrum, var(--rainbow-violet));
+        /* spring the width: the clip reveal is the pill's visible length, animated on
+         * --spring-dock; a growing reveal, never a translated fixed-width thumb */
+        clip-path: inset(0 100% 0 0 round var(--radius-pill));
+        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    .scroll-progress-rim[data-orientation=\"horizontal\"] .scroll-progress-rim__fill {
+        clip-path: inset(
+            0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 round
+                var(--radius-pill)
+        );
+    }
+
+    .scroll-progress-rim[data-orientation=\"horizontal\"]:dir(rtl)
+        .scroll-progress-rim__fill {
+        clip-path: inset(
+            0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)) round
+                var(--radius-pill)
+        );
+    }
+
+    .scroll-progress-rim[data-orientation=\"vertical\"] .scroll-progress-rim__fill {
+        clip-path: inset(
+            calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0 round
+                var(--radius-pill)
+        );
+    }
+
+    /* ── THE BORDER EDGE — the progress is the host's own border ─────────────────
+       The stroke is a box with a transparent border the width of the host's, at the
+       host's corner radius, so the engine's own border rasterizer traces it: it lands on
+       the host's border pixel for pixel at any device pixel ratio, corners included.
+       That is why it is not an SVG path on a measured rounded rect, which re-derives the
+       corner geometry in script and drifts by a fraction of a pixel against the real
+       border at DPR 1. Nothing paints where the host is unfilled, so at rest the border
+       is the host's border as it already was.
+
+       The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
+       A tick moves one custom property on the stroke: a clip change, no layout and no
+       restyle outside it. The clip glides on the dock spring, and reduced motion cuts it.
+
+       Where the stroke sits: on the host's padding edge, which on a GlassDock is the
+       plate's border edge (the plate fills the dock box and the box draws no border).
+       A host whose border is its own CSS border sets `--scroll-progress-rim-outset` to
+       that width, so the stroke covers the border itself. */
+    .scroll-progress-rim[data-edge=\"border\"] {
+        inset: calc(-1 * var(--scroll-progress-rim-outset, 0px));
+        border-radius: inherit;
+    }
+
+    /* The ink defaults to the rim's focal violet; a host retints it by setting
+       `--scroll-progress-rim-ink`, and `stops` sets it from the first stop. */
+    .scroll-progress-rim__stroke {
+        position: absolute;
+        inset: 0;
+        box-sizing: border-box;
+        border: var(--scroll-progress-rim-stroke, 1px) solid
+            var(--scroll-progress-rim-ink, var(--rainbow-violet));
+        border-radius: inherit;
+        clip-path: inset(0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0);
+        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    .scroll-progress-rim[data-orientation=\"horizontal\"]:dir(rtl) .scroll-progress-rim__stroke {
+        clip-path: inset(0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)));
+    }
+
+    .scroll-progress-rim[data-orientation=\"vertical\"] .scroll-progress-rim__stroke {
+        clip-path: inset(calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0);
+    }
+
+    /* The dot recipe is the value-marks register's — the third copy of it in this
+       family is DELETED, not maintained. The register's mechanic (a zero-thickness
+       positioned line whose `::before` centres the disc) is direction-agnostic and
+       measures the vertical axis from the block-end, which is the axis this rim
+       already grows along. */
+
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-progress-rim__fill,
+        .scroll-progress-rim__stroke {
+            transition: none;
+        }
+    }
+}
+"
+
+ ❯ tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts:162:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > follows a value that changes frame after frame, and glides to one after a pause
+AssertionError: frame 0: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts:180:53
+    178|                 now += 16.7;
+    179|                 await wrapper.setProps({ value: 0.12 + (frame + 1) * 0…
+    180|                 expect(follows(), `frame ${frame}`).toBe(true);
+       |                                                     ^
+    181|             }
+    182|             // A page painting at 30 Hz still follows.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 17 passed (22)
+   Start at  13:05:02
+   Duration  484ms (transform 303ms, setup 88ms, import 293ms, tests 61ms, environment 310ms)
+

@@ -1,0 +1,76 @@
+b4e78f6fbdeaba770012904dbf7a6b051670bcb2e47e061be1fbeb3849b87ad8  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/cure-release-11.1.2.patch
+89d20ea86351162f29d95f6443e95845fc9adeefba18e5094cc40808c2a5c3b6  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-frames/cure-11.1.2.patch
+2da5a40604fa10f251132d254554d8c66384b5edf54b78237e5e49189bb8185e  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/repin-leave/cure-release-11.1.2.patch
+6bc97806d45bd2e826be1f818e0a52394a758a02e90e942819356e08cf0591e5  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/audit/phone-scroll/cure.patch
+f654aed379a79e6ad0d7a6f98171194dab357f70904d39c5fa00f9929a5bdb38  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/cure.patch
+c836d3a5eb9b5fe2bdbc9a3b865ed119e2939f9145e72cb7d3fc00f6a05836aa  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/rows/GM-12.patch
+e17aa7c5841c4fc366160ef58a9a1aec5a6b8ad17fca94d9b657429f0651df3c  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/rows/GM-4b.patch
+7d214878f7ef1bb7bffc91b5661eece0db02edc8e3e9fd739d8b700635a237fd  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/rows/GM-5.patch
+0b1f3be839baccd79377319ae7bfe6cc03dbc134c3fe0bf9913cd09f49d5d8ba  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/rows/GM-8.patch
+== base + dock-frames' release patch
+  under: design/dock-frames/cure-release-11.1.2.patch
+  cure.patch: applies
+  GM-12.patch: applies
+  GM-4b.patch: applies
+  GM-5.patch: applies
+  GM-8.patch: applies
+== base + dock-frames' plain patch
+  cure-11.1.2.patch: does not apply here
+== base + dock-frames + repin-leave
+  under: design/dock-frames/cure-release-11.1.2.patch
+  under: design/repin-leave/cure-release-11.1.2.patch
+  cure.patch: applies
+  GM-12.patch: applies
+  GM-4b.patch: applies
+  GM-5.patch: applies
+  GM-8.patch: applies
+== base + repin-leave
+  under: design/repin-leave/cure-release-11.1.2.patch
+  cure.patch: FAILS: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply error: patch failed: src/components/dock/composables/useDockMorph.ts:100 
+  GM-12.patch: FAILS: error: patch failed: src/components/dock/composables/useDockMorph.ts:100 error: src/components/dock/composables/useDockMorph.ts: patch does not apply error: patch failed: src/components/dock/composables/useDockSpring.ts:11 
+  GM-4b.patch: FAILS: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply error: patch failed: src/composables/motion/spring/springProjection.ts:75 
+  GM-5.patch: applies
+  GM-8.patch: applies
+== base + dock-frames + phone
+  under: design/dock-frames/cure-release-11.1.2.patch
+  under: audit/phone-scroll/cure.patch
+  cure.patch: applies
+  GM-12.patch: applies
+  GM-4b.patch: applies
+  GM-5.patch: applies
+  GM-8.patch: applies
+== base + phone
+  under: audit/phone-scroll/cure.patch
+  cure.patch: FAILS: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply error: patch failed: src/components/dock/composables/useDockMorph.ts:100 
+  GM-12.patch: FAILS: error: patch failed: src/components/dock/composables/useDockMorph.ts:100 error: src/components/dock/composables/useDockMorph.ts: patch does not apply error: patch failed: src/components/dock/composables/useDockSpring.ts:11 
+  GM-4b.patch: FAILS: error: patch failed: scripts/regen-spring-tokens.mjs:22 error: scripts/regen-spring-tokens.mjs: patch does not apply error: patch failed: src/composables/motion/spring/springProjection.ts:75 
+  GM-5.patch: applies
+  GM-8.patch: applies
+== shared with design/dock-frames/cure-release-11.1.2.patch: 9 file(s)
+  scripts/regen-spring-tokens.mjs: 9 of mine, 10 of theirs, 5 overlapping
+    mine 22-27 / theirs 22-28  'import { fileURLToPath, pathToFileURL } from "node:url";'
+    mine 82-87 / theirs 81-87  'export function mirrorRow(preset) {'
+    mine 95-101 / theirs 95-101  'export function generateMirrorBlock() {'
+    mine 179-184 / theirs 162-181  'export function generateExitDurationBlock() {'
+    mine 327-338 / theirs 332-338  'export function main() {'
+  src/components/dock/composables/dockMorphMeasure.ts: 3 of mine, 4 of theirs, 1 overlapping
+    mine 629-638 / theirs 637-643  'export function useDockExpandedSize('
+  src/components/dock/composables/useDockMorph.ts: 3 of mine, 1 of theirs, 1 overlapping
+    mine 100-107 / theirs 95-108  'export function useDockMorphOrchestrator('
+  src/components/dock/composables/useDockSpring.ts: 1 of mine, 5 of theirs, 1 overlapping
+    mine 11-21 / theirs 10-49  'import { frameStep } from "../../../composables/motion/sprin'
+  src/components/dock/styles/layers.css: 2 of mine, 5 of theirs, 2 overlapping
+    mine 149-157 / theirs 148-170  ''
+    mine 208-215 / theirs 179-225  ''
+  src/components/dock/styles/morph.css: 1 of mine, 8 of theirs, 0 overlapping
+  src/components/dock/styles/run.css: 2 of mine, 5 of theirs, 2 overlapping
+    mine 635-649 / theirs 627-633  ''
+    mine 635-649 / theirs 641-652  ''
+  src/composables/motion/spring/springProjection.ts: 1 of mine, 1 of theirs, 1 overlapping
+    mine 75-80 / theirs 25-78  'export function springSettleDurationSeconds(parameters: Spri'
+  src/styles/tokens/scheme-spring.css: 3 of mine, 6 of theirs, 3 overlapping
+    mine 49-60 / theirs 20-60  ''
+    mine 113-119 / theirs 114-137  ''
+    mine 132-137 / theirs 114-137  ''
+== shared with design/repin-leave/cure-release-11.1.2.patch: 0 file(s)
+== shared with audit/phone-scroll/cure.patch: 0 file(s)
