@@ -27,10 +27,10 @@ import { surfaceClass } from "../_shared/surface/resolve";
 import {
     returnFocusQuietly,
     useExitPress,
-    useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
 } from "../_shared/overlay";
+import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import {
     scrimDetentRamp,
     scrimOpacity,
@@ -240,6 +240,7 @@ onScopeDispose(() => floorSpring?.dispose());
 // which the plate and its frost sampler both take, so the two leave as one. A detented
 // sheet's engine runs the fade; a sliding sheet's position is the fade's clock, and a
 // drag still moves it. Null when nothing fades.
+// Each paints it times the site's own fade of the sheet, `--sheet-fade` (`styles.css`).
 const fade = computed<number | null>(() => {
     if (!live.value) return null;
     if (detented.value) return sheetDetents.opacity.value;
@@ -247,10 +248,11 @@ const fade = computed<number | null>(() => {
         ? 1 - springMount.position.value
         : null;
 });
+const fadeOf = (value: number) => `calc(var(--sheet-fade) * ${value})`;
 
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
-    const opacity = fade.value === null ? undefined : String(fade.value);
+    const opacity = fade.value === null ? undefined : fadeOf(fade.value);
     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
     // box takes: the stylesheet translates only the part of the box that is not up, which
     // is the rise into place on the open leg and the floor's slide below its smallest rung.
@@ -284,7 +286,7 @@ const haloStyle = computed<CSSProperties | undefined>(() =>
     fade.value === null && !layer.covered.value
         ? undefined
         : {
-              ...(fade.value === null ? {} : { opacity: String(fade.value) }),
+              ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
               ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
           },
 );
@@ -301,10 +303,9 @@ const contentForceMount = computed(() =>
 // one sampler per MOUNTED SHEET on the page, open or not, and each would anchor to
 // whichever surface happened to precede it. This is the content's own present-condition,
 // spelled once — `forceMount` while the spring holds the exit, `open` otherwise.
-const haloPresent = computed(
-    () =>
-        props.surface === "glass" && (contentForceMount.value || dialogRoot.open.value),
-);
+// The sheet's root lives by it too, so a site's fade there ends with the sheet.
+const present = computed(() => contentForceMount.value || dialogRoot.open.value);
+const haloPresent = computed(() => props.surface === "glass" && present.value);
 // A closing sheet is inert (non-interactive, untabbable, out of the a11y tree) while it
 // animates out, so the mounted-but-closing window is never tabbable.
 const closingInert = computed(() =>
@@ -403,10 +404,12 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
-// Once the exit has finished, the sheet says so (`_shared/overlay/leave-finished.ts`).
-const leave = useLeaveFinished({
+// Once the exit has finished, the sheet says so (`_shared/overlay/held-leave.ts`).
+const leave = useHeldLeaveFinished({
     kind: "sheet",
     open: () => dialogRoot.open.value,
+    present: () => present.value,
+    element: resolveContentEl,
     emit: () => emits("leaveFinished"),
 });
 // The forwarded emits carry the leave emit as a listener; on reka's content it would
@@ -475,122 +478,126 @@ const contentStyle = computed<CSSProperties>(() => ({
             :force-mount="scrimForceMount"
             :layer="layer.index.value"
         />
-        <RekaDialogContent
-            v-bind="{
-                ...forwardedToContent,
-                ...$attrs,
-                inert: closingInert,
-                disableOutsidePointerEvents: exitPress.blockOutside.value,
-                ...leave.attrs,
-            }"
-            :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
-            :force-mount="contentForceMount"
-            :class="contentClass"
-            :style="contentStyle"
-            :data-surface="props.surface"
-            data-slot="sheet-content"
-            @close-auto-focus="onCloseAutoFocus"
-            @pointer-down-outside="exitPress.letThrough"
-            :data-side="props.side"
-            :data-modal="dialogRoot.modal.value ? undefined : 'false'"
-            :data-detents="detented ? '' : undefined"
-            :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
-            :data-dragging="sheetDetents.dragging.value ? '' : undefined"
-            :data-scroll="props.scroll ? '' : undefined"
-            :data-motion="motionAxis.dataMotion.value"
-            @pointerdown="detented ? sheetDetents.onPointerdown($event) : undefined"
-        >
-            <!-- Hidden anchor — the focus-handoff watch resolves the live content root
-                 via `closest`, never a Presence-transient `$el`. -->
-            <span ref="contentAnchorEl" hidden />
-            <!-- THE ✕ — the fifth of the merge's five affordances (CWT-2 §4 A7), and it
-                 is the SIBLING'S control, not a second one: the 44px target, the inset
-                 capsule, the hover/press split and the focus ring are authored once in
-                 `dialog/styles.css` on an UNSCOPED `[data-slot="dialog-close"]`, so the
-                 sheet composes that rule and adds only its own gutter reservation.
-
-                 UNCONDITIONAL, on the same ground the plate's is conditional. The plate
-                 carries a `dismiss` axis and drops the ✕ on two of its three rungs; the
-                 sheet carries no such axis — its dismissal is always free (Esc, outside
-                 press, and a flick that resolves onto `0`) — so a knob here could only
-                 hide the control on a surface that stays dismissable regardless.
-
-                 DOM-FIRST, as on the plate: authored ahead of the content so tab order,
-                 DOM order and the family's one contract agree. -->
-            <RekaDialogClose data-slot="dialog-close">
-                <svg
-                    class="w-4 h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                >
-                    <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
-                <span class="sr-only">Close</span>
-            </RekaDialogClose>
-            <!-- THE GRIP. It is the ladder, not a decoration of it: a slider over the
-                 rungs for the keyboard, and a width that tracks the live scalar for the
-                 eye. Its hover affordance is scoped to ITS OWN region — the shipped
-                 drawer moved this mark from 456px away because the rule was written
-                 plate-wide, which is a plate reacting to nothing. -->
-            <div
-                v-if="detented"
-                data-slot="sheet-detent-handle"
-                role="slider"
-                tabindex="0"
-                aria-label="Sheet position"
-                :aria-orientation="
-                    props.side === 'left' || props.side === 'right'
-                        ? 'horizontal'
-                        : 'vertical'
-                "
-                :aria-valuemin="ladder[0]"
-                :aria-valuemax="ladder[ladder.length - 1]"
-                :aria-valuenow="ladder[rungIndex]"
-                :aria-valuetext="rungValueText"
-                @keydown="onGripKeydown"
+        <!-- THE SHEET'S ROOT holds the plate and its frost sampler and lays out no box; a
+             site's fade of `--sheet-fade` here takes the frost with the plate. -->
+        <div v-if="present" data-slot="sheet" style="display: contents">
+            <RekaDialogContent
+                v-bind="{
+                    ...forwardedToContent,
+                    ...$attrs,
+                    inert: closingInert,
+                    disableOutsidePointerEvents: exitPress.blockOutside.value,
+                    ...leave.attrs,
+                }"
+                :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
+                :force-mount="contentForceMount"
+                :class="contentClass"
+                :style="contentStyle"
+                :data-surface="props.surface"
+                data-slot="sheet-content"
+                @close-auto-focus="onCloseAutoFocus"
+                @pointer-down-outside="exitPress.letThrough"
+                :data-side="props.side"
+                :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                :data-detents="detented ? '' : undefined"
+                :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
+                :data-dragging="sheetDetents.dragging.value ? '' : undefined"
+                :data-scroll="props.scroll ? '' : undefined"
+                :data-motion="motionAxis.dataMotion.value"
+                @pointerdown="detented ? sheetDetents.onPointerdown($event) : undefined"
             >
-                <!-- The mark carries the scalar ITSELF: `--detent-t` does not inherit,
-                     and both of its read-out legs are rules on this element. -->
-                <span
-                    data-slot="sheet-detent-grip"
-                    :style="markStyle"
-                    aria-hidden="true"
-                />
-            </div>
-            <!-- One stable inner region: it packs content at intrinsic height, and
-                 `scroll` only changes that region's overflow. The plate and sampler
-                 remain stationary siblings. -->
-            <div data-slot="sheet-content-region">
-                <slot />
-            </div>
-        </RekaDialogContent>
-        <!-- ONE NONINTERACTIVE, MASK-GRADED BACKDROP SAMPLE — and it is the surface's
-             SIBLING, not its child, because a child of this plate CANNOT SAMPLE THE PAGE.
-             The glass recipe carries a `plus-lighter` specular pseudo and a `soft-light`
-             grain pseudo, and a descendant with a blend mode makes its parent an isolated
-             group: every child's backdrop sample stops at the plate it sits on, so the
-             filter landed nothing and a masked gradient tint painted in its place while
-             computed style read `blur(34px) saturate(1.5)` the whole time. The figures and
-             the isolation ladder are at `styles.css`; the cure is measured, not inferred.
+                <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                     via `closest`, never a Presence-transient `$el`. -->
+                <span ref="contentAnchorEl" hidden />
+                <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
+                     SIBLING'S control, not a second one: the 44px target, the inset
+                     capsule, the hover/press split and the focus ring are authored once in
+                     `dialog/styles.css` on an UNSCOPED `[data-slot="dialog-close"]`, so the
+                     sheet composes that rule and adds only its own gutter reservation.
 
-             It is authored AFTER the surface so the surface is an acceptable anchor for it
-             (anchor positioning only looks BACKWARD in tree order) — the box is the
-             surface's own, at every rung and through the slide, with no second size law.
-             Paint order is z-index's, one rung under the surface, so DOM order costs
-             nothing. The host's flat blur stays off: this is the sole sampler. -->
-        <span
-            v-if="haloPresent"
-            :style="haloStyle"
-            data-slot="glass-graded-halo"
-            :data-side="props.side"
-            :data-detents="detented ? '' : undefined"
-            :data-modal="dialogRoot.modal.value ? undefined : 'false'"
-            aria-hidden="true"
-        />
+                     UNCONDITIONAL, on the same ground the plate's is conditional. The plate
+                     carries a `dismiss` axis and drops the ✕ on two of its three rungs; the
+                     sheet carries no such axis — its dismissal is always free (Esc, outside
+                     press, and a flick that resolves onto `0`) — so a knob here could only
+                     hide the control on a surface that stays dismissable regardless.
+
+                     DOM-FIRST, as on the plate: authored ahead of the content so tab order,
+                     DOM order and the family's one contract agree. -->
+                <RekaDialogClose data-slot="dialog-close">
+                    <svg
+                        class="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                    <span class="sr-only">Close</span>
+                </RekaDialogClose>
+                <!-- THE GRIP. It is the ladder, not a decoration of it: a slider over the
+                     rungs for the keyboard, and a width that tracks the live scalar for the
+                     eye. Its hover affordance is scoped to ITS OWN region — the shipped
+                     drawer moved this mark from 456px away because the rule was written
+                     plate-wide, which is a plate reacting to nothing. -->
+                <div
+                    v-if="detented"
+                    data-slot="sheet-detent-handle"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Sheet position"
+                    :aria-orientation="
+                        props.side === 'left' || props.side === 'right'
+                            ? 'horizontal'
+                            : 'vertical'
+                    "
+                    :aria-valuemin="ladder[0]"
+                    :aria-valuemax="ladder[ladder.length - 1]"
+                    :aria-valuenow="ladder[rungIndex]"
+                    :aria-valuetext="rungValueText"
+                    @keydown="onGripKeydown"
+                >
+                    <!-- The mark carries the scalar ITSELF: `--detent-t` does not inherit,
+                         and both of its read-out legs are rules on this element. -->
+                    <span
+                        data-slot="sheet-detent-grip"
+                        :style="markStyle"
+                        aria-hidden="true"
+                    />
+                </div>
+                <!-- One stable inner region: it packs content at intrinsic height, and
+                     `scroll` only changes that region's overflow. The plate and sampler
+                     remain stationary siblings. -->
+                <div data-slot="sheet-content-region">
+                    <slot />
+                </div>
+            </RekaDialogContent>
+            <!-- ONE NONINTERACTIVE, MASK-GRADED BACKDROP SAMPLE — and it is the surface's
+                 SIBLING, not its child, because a child of this plate CANNOT SAMPLE THE PAGE.
+                 The glass recipe carries a `plus-lighter` specular pseudo and a `soft-light`
+                 grain pseudo, and a descendant with a blend mode makes its parent an isolated
+                 group: every child's backdrop sample stops at the plate it sits on, so the
+                 filter landed nothing and a masked gradient tint painted in its place while
+                 computed style read `blur(34px) saturate(1.5)` the whole time. The figures and
+                 the isolation ladder are at `styles.css`; the cure is measured, not inferred.
+
+                 It is authored AFTER the surface so the surface is an acceptable anchor for it
+                 (anchor positioning only looks BACKWARD in tree order) — the box is the
+                 surface's own, at every rung and through the slide, with no second size law.
+                 Paint order is z-index's, one rung under the surface, so DOM order costs
+                 nothing. The host's flat blur stays off: this is the sole sampler. -->
+            <span
+                v-if="haloPresent"
+                :style="haloStyle"
+                data-slot="glass-graded-halo"
+                :data-side="props.side"
+                :data-detents="detented ? '' : undefined"
+                :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                aria-hidden="true"
+            />
+        </div>
     </RekaDialogPortal>
 </template>

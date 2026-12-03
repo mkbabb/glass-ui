@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, onBeforeUnmount, ref, useAttrs, watch, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
 import {
     HoverCardContent as RekaHoverCardContent,
     HoverCardPortal as RekaHoverCardPortal,
@@ -8,16 +9,22 @@ import {
     injectHoverCardRootContext,
     injectPopoverRootContext,
 } from "reka-ui";
-import type { DismissableContentEmits } from "../_shared/interaction";
+import type {
+    DismissableContentEmits,
+    PointerDownOutsideEvent,
+} from "../_shared/interaction";
 import {
     outsideAttrs,
     overlayContentAttrs,
     useDockParticipation,
+    useExitPress,
     useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
+    useRootScrollLock,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
+import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import { usePopoverUnion } from "./popoverContext";
 
 /**
@@ -157,7 +164,7 @@ const a11yAttrs = computed(() => ({
 const popoverRoot = injectPopoverRootContext(null);
 useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
 /* On touch an open click popover takes the touch beside it and holds the page
-   (`useOverlayOutside`); a modal one holds it through reka's own lock. The hover arm is
+   (`useOverlayOutside`); a modal one holds it itself (below). The hover arm is
    a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
    card's, never a popover's. */
 const { layer: outsideLayer } = useOverlayOutside(
@@ -197,26 +204,115 @@ const contentAttrs = computed(() =>
         class: props.class,
     }),
 );
+
+/* A MODAL POPOVER HOLDS THE PAGE WHILE IT IS OPEN, AND ONLY THEN (reka's modal arm held
+   it until the unmount). The root renders reka's non-modal arm (`Popover.vue`); here the
+   clear layer under the plate (`outsideAttrs`) takes a press beside it, with a mouse as on
+   touch, the root lock holds the scroll and the rest of the page is inert (below). The
+   hold lifts at the close through `useExitPress`, as the Select's, Sheet's and Dialog's
+   outside block does. */
+const exitPress = useExitPress(
+    () => !usesHoverRoot.value && (popoverRoot?.open.value ?? false),
+    () => isModal.value,
+);
+useRootScrollLock(() => exitPress.blockOutside.value);
+function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+    if (!usesHoverRoot.value) exitPress.letThrough(event);
+    emit("pointerDownOutside", event);
+}
+/* Every node beside the plate's line to `body` goes inert, but a clear layer, a live
+   region and reka's focus guards. WebKit's Tab skips buttons, so a Tab in the plate that
+   reaches a guard goes back before reka sees a focus outside. */
+const LIVE =
+    '[data-slot="overlay-outside"], [aria-live], [role="status"], [role="alert"], ' +
+    '[role="log"], [data-reka-focus-guard]';
+function holdPage(plate: Element): () => void {
+    const skip = new Set([plate, ...document.querySelectorAll(LIVE)]);
+    const line = new Set<Element>();
+    for (const el of skip)
+        for (let node = el.parentElement; node && !line.has(node); node = node.parentElement)
+            line.add(node);
+    const held: Element[] = [];
+    const walk = (parent: Element): void => {
+        for (const child of parent.children) {
+            if (skip.has(child)) continue;
+            if (line.has(child)) walk(child);
+            else if (!child.hasAttribute("inert")) {
+                child.setAttribute("inert", "");
+                held.push(child);
+            }
+        }
+    };
+    walk(document.body);
+    const back = (event: FocusEvent): void => {
+        const from = event.relatedTarget;
+        const guard = (event.target as Element).closest("[data-reka-focus-guard]");
+        if (guard && from instanceof HTMLElement && plate.contains(from))
+            from.focus({ preventScroll: true });
+    };
+    document.addEventListener("focusin", back, true);
+    return () => {
+        held.forEach((node) => node.removeAttribute("inert"));
+        document.removeEventListener("focusin", back, true);
+    };
+}
+const contentRef = ref();
+let releasePage: (() => void) | undefined;
+const release = () => {
+    releasePage?.();
+    releasePage = undefined;
+};
+// The page goes live in the close itself, before the leaving popper hands focus back.
+watch(() => exitPress.blockOutside.value, (on) => on || release(), { flush: "sync" });
+watch(
+    () => exitPress.blockOutside.value && unrefElement(contentRef),
+    (plate) => {
+        release();
+        if (plate instanceof Element) releasePage = holdPage(plate);
+    },
+    { flush: "post" },
+);
+onBeforeUnmount(release);
+
+/* A leaving panel holds where it is and takes no press or key, and glass returns its
+   focus (`_shared/overlay/leaving-popper.ts`); one placed against a `PopoverAnchor`
+   follows it. A hover card keeps its pointer, to turn back. */
+const leaving = useLeavingPopper({
+    open: () =>
+        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+        false,
+    anchor: () => props.reference ?? ownTrigger.value,
+    trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
+    content: () => unrefElement(contentRef),
+});
 </script>
 
 <template>
     <component :is="PortalComp">
-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+        <div
+            v-if="outsideLayer || exitPress.blockOutside.value"
+            v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
+        />
         <component
             :is="ContentComp"
+            ref="contentRef"
             v-bind="{
                 ...placementProps,
+                reference: leaving.reference.value,
                 ...attrs,
                 ...a11yAttrs,
                 ...contentAttrs,
                 ...leave.attrs,
+                inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
             @escape-key-down="emit('escapeKeyDown', $event)"
-            @pointer-down-outside="emit('pointerDownOutside', $event)"
+            @pointer-down-outside="onPointerDownOutside"
             @focus-outside="emit('focusOutside', $event)"
-            @interact-outside="emit('interactOutside', $event)"
+            @interact-outside="
+                emit('interactOutside', $event), isModal || leaving.outside($event)
+            "
             @open-auto-focus="emit('openAutoFocus', $event)"
-            @close-auto-focus="emit('closeAutoFocus', $event)"
+            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
             <slot />
         </component>

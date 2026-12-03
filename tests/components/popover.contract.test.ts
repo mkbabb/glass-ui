@@ -199,10 +199,10 @@ describe("Popover trigger contract", () => {
         const trigger = wrapper.get('[aria-haspopup="dialog"]');
         const content = wrapper.getComponent(RekaPopoverContent);
 
-        // `modal` is a DECLARED prop on `<Popover>` now, so it reaches reka's root —
-        // the bite is that it used to resolve `false` here no matter what the caller
-        // wrote, which is precisely why a modal popover was unreachable.
-        expect(root.props("modal")).toBe(true);
+        // reka's root is non-modal: its modal arm keeps the page's pointers off through
+        // the leave. The content holds the page itself while it is open (below).
+        expect(root.props("modal")).toBe(false);
+        expect(wrapper.find('[data-slot="overlay-outside"]').exists()).toBe(true);
         expect(trigger.element.tagName).toBe("BUTTON");
         expect(trigger.attributes("type")).toBe("button");
         // …and the content states the modality the root now enforces. A caller's raw
@@ -218,6 +218,77 @@ describe("Popover trigger contract", () => {
             collisionPadding: 99,
             sticky: "always",
         });
+        wrapper.unmount();
+    });
+});
+
+// A modal popover holds the page while it is open, and only then: the clear layer takes a
+// press beside the plate, the root lock holds the scroll and the rest of the page is
+// inert, but for a live region and reka's focus guards, and a focus that leaves the plate
+// for a guard goes back; all of it lifts at the close, so the page and the trigger take
+// presses while the popover leaves.
+describe("Popover modal hold", () => {
+    it("holds the page while open and lets go at the close", async () => {
+        setCoarsePointer(false);
+        const Host = defineComponent({
+            components: { Popover, PopoverContent, PopoverTrigger },
+            data: () => ({ open: true }),
+            template: `
+                <div>
+                    <p data-page>The page</p>
+                    <p data-live aria-live="polite"><span>12 results</span></p>
+                    <p data-status role="status"><span>3 kinds</span></p>
+                    <Popover v-model:open="open" modal>
+                        <PopoverTrigger>Filters</PopoverTrigger>
+                        <PopoverContent :portal="false"><button type="button">Kind</button></PopoverContent>
+                    </Popover>
+                </div>
+            `,
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await flushPromises();
+        const layer = () => wrapper.find('[data-slot="overlay-outside"]');
+        const inert = (sel: string) => wrapper.get(sel).attributes("inert");
+
+        expect(layer().exists()).toBe(true);
+        expect(document.documentElement.style.overflow).toBe("hidden");
+        expect(document.body.style.pointerEvents).toBe("");
+        expect(inert("[data-page]")).toBe("");
+        expect(inert("[data-live]")).toBeUndefined();
+        expect(inert("[data-live] span")).toBeUndefined();
+        expect(inert("[data-status] span")).toBeUndefined();
+        const guards = [...document.querySelectorAll("[data-reka-focus-guard]")];
+        expect(guards.length).toBeGreaterThan(0);
+        expect(guards.some((guard) => guard.hasAttribute("inert"))).toBe(false);
+        const kind = wrapper.get('[data-slot="popover-content"] button').element as HTMLElement;
+        kind.focus();
+        (guards[0] as HTMLElement).focus();
+        expect(document.activeElement).toBe(kind);
+
+        (wrapper.vm as unknown as { open: boolean }).open = false;
+        await nextTick();
+        expect(inert("[data-page]")).toBeUndefined();
+        expect(layer().exists()).toBe(false);
+        expect(document.documentElement.style.overflow).toBe("");
+        wrapper.unmount();
+    });
+
+    it("lays no layer and takes no lock for a non-modal popover", async () => {
+        setCoarsePointer(false);
+        const Host = defineComponent({
+            components: { Popover, PopoverContent, PopoverTrigger },
+            template: `
+                <Popover :open="true">
+                    <PopoverTrigger>Details</PopoverTrigger>
+                    <PopoverContent :portal="false">Body</PopoverContent>
+                </Popover>
+            `,
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await flushPromises();
+        expect(wrapper.find('[data-slot="overlay-outside"]').exists()).toBe(false);
+        expect(document.documentElement.style.overflow).toBe("");
+        wrapper.unmount();
     });
 });
 

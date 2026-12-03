@@ -73,6 +73,14 @@
     initial-value: 0;
 }
 
+/* THE SITE'S FADE OF THE SHEET, set on its root (`[data-slot="sheet"]`); the plate and its
+ * frost sampler both paint at it (below). Registered, so an animation interpolates it. */
+@property --sheet-fade {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
 /* THE DETENTED ROOT IS TWO ROWS, and it has to be: the grip's 44px target, then whatever
  * the rung leaves. A region given `block-size: 100%` resolves that percentage against the
  * WHOLE content box while sitting BELOW the handle, so the flow ran exactly one handle
@@ -420,6 +428,11 @@
      * geometry read in JS. The surface stays a non-sampler, as its own comment always claimed. */
     :where([data-slot="sheet-content"]) {
         anchor-name: --glass-sheet-edge;
+    }
+
+    /* One opacity for the plate and its sampler: the site's fade, times glass's inline. */
+    :where([data-slot="sheet-content"], [data-slot="glass-graded-halo"]) {
+        opacity: var(--sheet-fade);
     }
 
     :where([data-slot="sheet-content"][data-surface="glass"]) {

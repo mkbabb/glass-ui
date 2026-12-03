@@ -76,6 +76,9 @@ export interface UseSheetDetentsReturn {
     onPointerdown(event: PointerEvent): void;
 }
 
+/** The dismissed edge: a sheet this close to 0 shows under a pixel of itself. */
+const EXIT_EDGE = 1e-3;
+
 /** Controls own their gestures; a drag never starts on one. A slider is a control
  *  with a drag of its own (its root and track are `touch-action: none`, reka captures
  *  the pointer on them), so a press anywhere on it belongs to the slider: without these
@@ -193,7 +196,9 @@ export function useSheetDetents(
     function onFrame(value: number) {
         t.value = value;
         if (rising.value !== null && spring?.settled) rising.value = null;
-        if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
+        // A closing sheet lets go past its edge: its spring rings below 0 out of sight.
+        const past = spring?.settled || value <= EXIT_EDGE;
+        if (!open.value && spring?.target === 0 && past) present.value = false;
     }
 
     /**

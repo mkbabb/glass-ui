@@ -19,10 +19,10 @@ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import {
     returnFocusQuietly,
     useExitPress,
-    useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
 } from "../_shared/overlay";
+import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
 /**
@@ -188,10 +188,12 @@ function refuse(event: Event) {
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
-// Once the exit has finished, the plate says so (`_shared/overlay/leave-finished.ts`).
-const leave = useLeaveFinished({
+// Once the exit has finished, the plate says so (`_shared/overlay/held-leave.ts`).
+const leave = useHeldLeaveFinished({
     kind: "dialog",
     open: () => dialogRoot.open.value,
+    present: () => contentForceMount.value || dialogRoot.open.value,
+    element: resolveContentEl,
     emit: () => emits("leaveFinished"),
 });
 // The forwarded emits carry the leave emit as a listener; on reka's content it would

@@ -13,26 +13,27 @@ import { useSheetWidth } from "./sheet-width";
  * The input is read once, as the surface opens.
  *
  * A modal Dialog or Sheet has its touch outside already: its scrim holds the page
- * through the root lock and takes the tap. Every other surface takes the root lock
- * here while it is open on touch, unless it is modal, since reka's modal menu and
- * popover hold the page themselves. `overscroll-behavior: contain` on the plate cannot
- * hold the page: WebKit applies it only to a box whose content overflows
- * (webkit.org/b/243452), so a list that fits, and any part of a plate outside its list,
- * hands a swipe to the page. WebKit has no hold scoped to the plate in CSS, so the lock
- * holds a swipe begun beside the surface as well. iOS turns the page's pan back on while
- * the keyboard is up, so a swipe then can still move the page.
+ * through the root lock and takes the tap. Every other surface takes the root lock here
+ * while it is open on touch, unless it is modal, since a modal menu holds the page
+ * through reka's lock and a modal popover holds it itself. `overscroll-behavior:
+ * contain` on the plate cannot hold the page: WebKit applies it only to a box whose
+ * content overflows (webkit.org/b/243452), so a list that fits, and any part of a plate
+ * outside its list, hands a swipe to the page. WebKit has no hold scoped to the plate
+ * in CSS, so the lock holds a swipe begun beside the surface as well. iOS turns the
+ * page's pan back on while the keyboard is up, so a swipe then can still move the page.
  *
  * A Select, a menu and a click Popover, modal or not, also lay a clear layer under the
  * plate (`outsideAttrs`), as an iPhone's menu and popover take the touch beside them:
  * the tap that closes the surface lands on the layer and presses nothing under it. A
- * modal menu or popover turns `body`'s pointer events off, and in WebKit a tap on a
- * spot with no pointer events sends no click; the layer answers it. The layer stands at
- * `--z-popover`, as the plate does, and a modal Dialog or Sheet stands above that rung:
- * beside a menu or a popover opened in one, the tap lands on the modal plate and
- * presses what is under it there. A `modal={false}` Sheet or Dialog lays no layer: the
- * page beside it stays live to a tap, as beside an iPhone's nonmodal sheet, so a site can
- * keep the sheet open while the reader works the page. A sheet whose tap beside should
- * only close it is a modal one, whose scrim takes that tap.
+ * modal menu turns `body`'s pointer events off, and in WebKit a tap on a spot with no
+ * pointer events sends no click; the layer answers it. A modal popover lays the layer
+ * with a mouse too, while it is open. The layer stands at `--z-popover`, as the plate
+ * does, and a modal Dialog or Sheet stands above that rung: beside a menu or a popover
+ * opened in one, the tap lands on the modal plate and presses what is under it there. A
+ * `modal={false}` Sheet or Dialog lays no layer: the page beside it stays live to a
+ * tap, as beside an iPhone's nonmodal sheet, so a site can keep the sheet open while
+ * the reader works the page. A sheet whose tap beside should only close it is a modal
+ * one, whose scrim takes that tap.
  *
  * The hold ends at the logical close, so the page is live while the surface leaves. The
  * hover arm of a Popover is a hint a fine pointer opened and has no root here: it holds
