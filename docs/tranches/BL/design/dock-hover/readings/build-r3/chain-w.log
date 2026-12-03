@@ -1,0 +1,25 @@
+[22:45:29] guarded --exclusive webkit --timeout 90 -- webkit-all.sh
+[23:07:30] run beb6500b4f
+[23:07:30] start probe-webkit-cure
+[23:10:07] end probe-webkit-cure exit 0
+[23:10:08] start probe-webkit-intent
+[23:11:44] end probe-webkit-intent exit 0
+[23:11:44] start r1013-webkit-merge
+[23:14:51] end r1013-webkit-merge exit 0
+[23:14:51] start r1013-webkit-rc3-1114
+[23:15:18] end r1013-webkit-rc3-1114 exit 0
+[23:15:18] start r1013-webkit-merge-light-reduce
+[23:18:10] end r1013-webkit-merge-light-reduce exit 0
+[23:18:10] start r1013-webkit-rc3-1114-light-reduce
+[23:18:31] end r1013-webkit-rc3-1114-light-reduce exit 0
+[23:18:31] start r1013-webkit-merge-dark-no-preference
+[23:21:31] end r1013-webkit-merge-dark-no-preference exit 0
+[23:21:31] start r1013-webkit-rc3-1114-dark-no-preference
+[23:21:44] end r1013-webkit-rc3-1114-dark-no-preference exit 0
+[23:21:44] start r1013-webkit-merge-dark-reduce
+[23:24:44] end r1013-webkit-merge-dark-reduce exit 0
+[23:24:44] start r1013-webkit-rc3-1114-dark-reduce
+[23:25:14] end r1013-webkit-rc3-1114-dark-reduce exit 0
+[23:25:14] chain w done
+[23:25:20] guarded exit 0
+[23:25:33] note: every 'exit 0' above is the exit of the date substitution, not of the step (webkit-all.sh's step read $? after it; corrected after the run). The outcomes are in the r1013-webkit-*.json reports and the step logs: the four rc3-1114 steps had 4 failures each, the merge steps none.

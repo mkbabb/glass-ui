@@ -1,0 +1,171 @@
+// probe-intent.mjs <engine> <out.json> [cells] [targets] [combos]: the hover intent's cells on the build seat's round-3
+// builds, rc3 (trees/r3-page-rc3, 11.2.0-rc.3 at d515ec44b) and merge (trees/r3-page-merge, rc.3 with 11.1.4 merged
+// and resolved), on the harness's intent page (harness/Intent.vue: an in-flow folded dock 700 px down the page),
+// served through page routes. The cells follow m1-asks' tools/r3-probe.mjs, at 1440 x 900, in each colour scheme and
+// motion setting:
+//   scroll     ?intent=300. The pointer rests at y 300 over the face's column; the wheel scrolls the face under it;
+//              1.2 s later, a 4 px move. PASS: under the pointer, shut with no move, shut 250 ms after the move,
+//              then open, 280 to 500 ms after the move.
+//   scrollEnd  ?intent=300&end=1. The same, with the persistent end's seat ("Mode") scrolled under the pointer; the
+//              4 px move stays on the seat; 800 ms later the pointer goes onto the face. PASS: shut with no move,
+//              shut 800 ms after the move on the seat, then open, 280 to 500 ms after reaching the face.
+//   flick      the default intent. One move from elsewhere on the page onto the face, then a rest. PASS: open,
+//              50 to 250 ms after the enter.
+// One browser per run, one context per cell, each context and the browser closed in a finally. Run under the guard
+// (WebKit under --exclusive webkit).
+import { chromium, webkit } from "/Users/mkbabb/Programming/glass-ui/node_modules/playwright/index.mjs";
+import { readFile, writeFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+
+const [engineName = "chromium", outPath = "intent.json", cellArg = "scroll,scrollEnd,flick", targetArg = "rc3,merge", comboArg = "all"] = process.argv.slice(2);
+const engine = engineName === "webkit" ? webkit : chromium;
+const HERE = new URL(".", import.meta.url).pathname;
+const TREES = join(HERE, "..", "..", "trees");
+const TARGETS = { rc3: join(TREES, "r3-page-rc3", "dist"), merge: join(TREES, "r3-page-merge", "dist") };
+const targets = targetArg.split(",").filter((t) => TARGETS[t]);
+const cells = cellArg.split(",");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const COMBOS = comboArg === "two" ? [["light", "no-preference"], ["dark", "reduce"]] : [["light", "no-preference"], ["light", "reduce"], ["dark", "no-preference"], ["dark", "reduce"]];
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+async function open(browser, label, query, scheme, motion) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: motion });
+    const root = TARGETS[label];
+    await ctx.route(`http://${label}.dock.test/**`, async (r) => {
+        let path = normalize(decodeURIComponent(new URL(r.request().url()).pathname)).replace(/^\/+/, "");
+        if (!path || path.endsWith("/")) path += "index.html";
+        try {
+            await r.fulfill({ status: 200, body: await readFile(join(root, path)), contentType: TYPES[extname(path)] ?? "application/octet-stream" });
+        } catch {
+            await r.fulfill({ status: 404, body: "not found" });
+        }
+    });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`http://${label}.dock.test/?page=intent${query}`, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForSelector("#dock", { timeout: 20000 });
+    await page.waitForTimeout(800);
+    await page.evaluate(() => {
+        const dock = document.getElementById("dock");
+        const w = (window.__I = { events: [], openedAt: null });
+        for (const t of ["pointerenter", "mouseenter", "pointermove"]) dock.addEventListener(t, (e) => w.events.push({ t, at: performance.now() }));
+        new MutationObserver(() => {
+            if (w.openedAt === null && dock.classList.contains("expanded")) w.openedAt = performance.now();
+        }).observe(dock, { attributes: true, attributeFilter: ["class"] });
+    });
+    return { ctx, page, errors };
+}
+
+const box = (page, sel) => page.evaluate((sel) => {
+    const b = document.querySelector(sel).getBoundingClientRect();
+    return { x: b.left + b.width / 2, y: b.top + b.height / 2, top: b.top, left: b.left, width: b.width, height: b.height };
+}, sel);
+const isOpen = (page) => page.evaluate(() => document.getElementById("dock").classList.contains("expanded"));
+const now = (page) => page.evaluate(() => performance.now());
+const openedAt = (page) => page.evaluate(() => window.__I.openedAt);
+const dark = (page) => page.evaluate(() => document.documentElement.classList.contains("dark"));
+const inDock = (page, x, y) => page.evaluate(({ x, y }) => document.getElementById("dock").contains(document.elementFromPoint(x, y)), { x, y });
+
+/** Rest the pointer at y 300 over `aim`'s column and wheel `aim` under it. */
+async function scrollUnder(page, sel) {
+    const a = await box(page, sel);
+    const x = Math.round(a.x);
+    const y = 300;
+    await page.mouse.move(x - 30, 120);
+    await page.mouse.move(x, y, { steps: 5 });
+    await sleep(250);
+    await page.mouse.wheel(0, Math.round(a.y - y));
+    await sleep(1200);
+    return { x, y, under: await inDock(page, x, y) };
+}
+
+const CELLS = {
+    async scroll(browser, label, scheme, motion) {
+        const { ctx, page, errors } = await open(browser, label, "&intent=300", scheme, motion);
+        try {
+            const { x, y, under } = await scrollUnder(page, "#dock .dock-layer--summary");
+            const openWithNoMove = await isOpen(page);
+            const t0 = await now(page);
+            await page.mouse.move(x + 4, y);
+            await sleep(250);
+            const at250 = await isOpen(page);
+            await sleep(600);
+            const o = await openedAt(page);
+            const msFromMove = o !== null && o >= t0 ? Math.round(o - t0) : null;
+            const open = await isOpen(page);
+            const pass = under && !openWithNoMove && !at250 && open && msFromMove >= 280 && msFromMove <= 500;
+            return { pass, under, openWithNoMove, at250AfterMove: at250, open, msFromMove, dark: await dark(page), errors };
+        } finally {
+            await ctx.close();
+        }
+    },
+    async scrollEnd(browser, label, scheme, motion) {
+        const { ctx, page, errors } = await open(browser, label, "&intent=300&end=1", scheme, motion);
+        try {
+            const { x, y, under } = await scrollUnder(page, "#dock [data-seat='mode']");
+            const onSeat = await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest("[data-seat='mode']"), { x, y });
+            const openWithNoMove = await isOpen(page);
+            await page.mouse.move(x + 4, y);
+            await sleep(800);
+            const openAfterSeatMove = await isOpen(page);
+            const face = await box(page, "#dock .dock-layer--summary");
+            const t0 = await now(page);
+            await page.mouse.move(face.x, face.y, { steps: 4 });
+            const reached = await now(page);
+            await sleep(700);
+            const o = await openedAt(page);
+            const open = await isOpen(page);
+            const msFromFace = o !== null && o >= t0 ? Math.round(o - reached) : null;
+            const pass = under && onSeat && !openWithNoMove && !openAfterSeatMove && open && msFromFace >= 250 && msFromFace <= 500;
+            return { pass, under, onSeat, openWithNoMove, openAfterSeatMove, open, msFromFace, moveMs: Math.round(reached - t0), dark: await dark(page), errors };
+        } finally {
+            await ctx.close();
+        }
+    },
+    async flick(browser, label, scheme, motion) {
+        const { ctx, page, errors } = await open(browser, label, "", scheme, motion);
+        try {
+            await page.evaluate(() => document.getElementById("dock").scrollIntoView({ block: "center" }));
+            await sleep(300);
+            await page.mouse.move(5, 5);
+            await page.mouse.move(40, 60, { steps: 3 });
+            await sleep(200);
+            const face = await box(page, "#dock .dock-layer--summary");
+            const t0 = await now(page);
+            await page.mouse.move(face.x, face.y);
+            await sleep(600);
+            const enter = await page.evaluate((t0) => window.__I.events.find((e) => e.at >= t0)?.at ?? null, t0);
+            const o = await openedAt(page);
+            const msFromEnter = o !== null && enter !== null ? Math.round(o - enter) : null;
+            const open = await isOpen(page);
+            return { pass: open && msFromEnter >= 50 && msFromEnter <= 250, open, msFromEnter, dark: await dark(page), errors };
+        } finally {
+            await ctx.close();
+        }
+    },
+};
+
+const browser = await engine.launch({ headless: true });
+const rows = [];
+try {
+    console.log(`[${new Date().toISOString().slice(11, 19)}] ${engineName} ${browser.version()} targets ${targets} cells ${cells}`);
+    for (const cell of cells) {
+        for (const target of targets) {
+            for (const [scheme, motion] of COMBOS) {
+                let row;
+                try {
+                    row = { cell, target, scheme, motion, ...(await CELLS[cell](browser, target, scheme, motion)) };
+                } catch (e) {
+                    row = { cell, target, scheme, motion, pass: false, error: String(e).split("\n")[0] };
+                }
+                rows.push(row);
+                console.log(`[${new Date().toISOString().slice(11, 19)}] ${JSON.stringify(row)}`);
+            }
+        }
+    }
+} finally {
+    await browser.close();
+    await writeFile(outPath, JSON.stringify(rows, null, 1));
+    console.log(`wrote ${outPath} (${rows.length} rows)`);
+}

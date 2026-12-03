@@ -1,0 +1,155 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r3-1114 (dc0b47007 chore(build): bundle-ratchet rebind 3091673 -> 3092856 (+118); staged: 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r3-1114
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts (17 tests | 7 failed) 295ms
+     × hoverIntent 300: on the switch a second, then the face: open 300 ms after that move, not before 21ms
+     × hoverIntent 300: in on the face, onto the switch at 200 ms: shut; back on the face, a whole 300 again 16ms
+     × hoverIntent 300: a dock scrolled under a still pointer on its face, with an end, stays shut; the first move opens it 300 ms later 7ms
+     × an empty summary: a still enter on its seat stays shut; the first move there opens it 17ms
+     × an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded 11ms
+     × touch in a hover dock: the tap's enters and compatibility mouse events on the face open nothing 11ms
+     × a press dock opened by expand(), with no hold taken: folded after three idle windows 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > hoverIntent counted from the move, across the persistent end > hoverIntent 300: on the switch a second, then the face: open 300 ms after that move, not before
+AssertionError: open before 300 ms from the move onto the face: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:214:78
+    212|         wait(250);
+    213|         await nextTick();
+    214|         expect(open(root), "open before 300 ms from the move onto the …
+       |                                                                              ^
+    215|         wait(100);
+    216|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > hoverIntent counted from the move, across the persistent end > hoverIntent 300: in on the face, onto the switch at 200 ms: shut; back on the face, a whole 300 again
+AssertionError: opened after the pointer reached the switch: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:228:75
+    226|         wait(1000);
+    227|         await nextTick();
+    228|         expect(open(root), "opened after the pointer reached the switc…
+       |                                                                           ^
+    229|         moveTo(root, FACE, SWITCH);
+    230|         wait(250);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > hoverIntent counted from the move, across the persistent end > hoverIntent 300: a dock scrolled under a still pointer on its face, with an end, stays shut; the first move opens it 300 ms later
+AssertionError: opened with no move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:244:51
+    242|         wait(2000);
+    243|         await nextTick();
+    244|         expect(open(root), "opened with no move").toBe(false);
+       |                                                   ^
+    245|         moveTo(root, FACE2, FACE);
+    246|         wait(250);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the docks the cure leaves as they were, under the gate > an empty summary: a still enter on its seat stays shut; the first move there opens it
+AssertionError: opened with no move: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:292:51
+    290|         wait(HOVER_INTENT_MS * 6);
+    291|         await nextTick();
+    292|         expect(open(root), "opened with no move").toBe(false);
+       |                                                   ^
+    293|         moveTo(root, SWITCH2, SWITCH);
+    294|         wait(HOVER_INTENT_MS + 60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the docks the cure leaves as they were, under the gate > an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded
+AssertionError: opened after the seat's press, under the pointer on the seat: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:311:92
+    309|         await nextTick();
+    310|         expect(onToggle).toHaveBeenCalledTimes(1);
+    311|         expect(open(root), "opened after the seat's press, under the p…
+       |                                                                                            ^
+    312|     });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the docks the cure leaves as they were, under the gate > touch in a hover dock: the tap's enters and compatibility mouse events on the face open nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:337:28
+    335|         wait(HOVER_INTENT_MS * 6);
+    336|         await nextTick();
+    337|         expect(open(root)).toBe(false);
+       |                            ^
+    338|     });
+    339|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the README's press line > a press dock opened by expand(), with no hold taken: folded after three idle windows
+AssertionError: still open three idle windows after expand(): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:386:76
+    384|         wait(DOCK_COLLAPSE_DELAY_MS * 3);
+    385|         await nextTick();
+    386|         expect(open(root), "still open three idle windows after expand…
+       |                                                                            ^
+    387|     });
+    388|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 10 passed (17)
+   Start at  23:43:25
+   Duration  2.95s (transform 1.09s, setup 140ms, import 1.18s, tests 295ms, environment 895ms)
+

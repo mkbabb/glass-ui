@@ -1,0 +1,29 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 1eeffb6c0..7de62e407 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -666,7 +666,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     /** Whether a point lies on a persistent region's part of the folded pill. */
+     function onPersistentPart(at: { x: number; y: number }): boolean {
+         const root = rootEl.value;
+-        if (!root || root.getAttribute("data-summary") === "empty") return false;
++        if (!root) return false;
+         const vertical = root.classList.contains("vertical");
+         const box = root.getBoundingClientRect();
+         const along = vertical ? at.y : at.x;
+@@ -708,12 +708,13 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     function followHover() {
+         if (!hoverArmed || isQuiet() || pressOnly()) return;
+         if (state.value !== "collapsed") return;
+-        if (pointerAt && onPersistentPart(pointerAt)) {
++        const onEnd = !!pointerAt && onPersistentPart(pointerAt);
++        if (onEnd && rootEl.value?.getAttribute("data-summary") !== "empty") {
+             clearHoverIntent();
+             if (expandOnPressEnd === "hover") expandOnPressEnd = null;
+             return;
+         }
+-        if (pointerAt && !press) seatAct = false;
++        if (!onEnd && !press) seatAct = false;
+         if (!hoverIntentTimer) startHoverIntent();
+     }
+ 

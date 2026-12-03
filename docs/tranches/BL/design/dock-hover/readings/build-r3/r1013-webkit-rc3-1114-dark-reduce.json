@@ -1,0 +1,406 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/tools/build-r3/r1013.config.ts",
+      "--project",
+      "webkit",
+      "--workers=1",
+      "-g",
+      "11.1.4"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/tools/build-r3/r1013.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-10-1-3.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-10-1-3.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/readings/build-r3/r1013-webkit-rc3-1114-dark-reduce.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5314 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3",
+      "url": "http://localhost:5314",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "11.1.4 · 390 · right-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6683,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T04:24:55.308Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce/release-10-1-3-11-1-4-·-39-494c1-k-acts-the-summary-opens-it-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-f98412a0a877cc630212",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 1440 · right-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2239,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m20\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m20\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m20\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T04:25:04.694Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce/release-10-1-3-11-1-4-·-14-c12ac-k-acts-the-summary-opens-it-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-af79eb08875a3d82b740",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 390 · left-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2224,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T04:25:08.056Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce/release-10-1-3-11-1-4-·-39-2b46a-k-acts-the-summary-opens-it-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-af627e85f94a1de34738",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "11.1.4 · 390 · bottom-anchored, a rest on the persistent seat",
+          "file": "release-10-1-3.spec.ts",
+          "line": 274,
+          "column": 10,
+          "specs": [
+            {
+              "title": "11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2255,
+                      "error": {
+                        "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m",
+                        "stack": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 289
+                        },
+                        "snippet": "  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 289
+                          },
+                          "message": "Error: frames of a morph under the pointer resting on the seat\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m19\u001b[39m\n\n  287 |                 (await frames(page)).filter((f) => f.morphing).length,\n  288 |                 \"frames of a morph under the pointer resting on the seat\",\n> 289 |             ).toBe(0);\n      |               ^\n  290 |             await expect(dock, \"folded under the resting pointer\").toHaveClass(/collapsed/);\n  291 |             await page.mouse.down();\n  292 |             await page.mouse.up();\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts:289:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T04:25:11.187Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-pw/webkit-rc3-1114-dark-reduce/release-10-1-3-11-1-4-·-39-4f49c-k-acts-the-summary-opens-it-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/r3-rc3/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 289
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7361fd3d7f4e7a7ca599",
+              "file": "release-10-1-3.spec.ts",
+              "line": 276,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T04:24:46.480Z",
+    "duration": 27628.822,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

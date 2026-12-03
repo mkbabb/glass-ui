@@ -1,0 +1,135 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r4-rc3 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 4eb9cdf25e4a663bf6d9383773ba3e5e41da6dfe; changed: 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r4-rc3
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts (11 tests | 6 failed) 289ms
+     × the first move goes straight onto the face: open a wait after it 93ms
+     × hoverIntent 300: shut 250 ms after the move onto the face, open by 350 15ms
+     × the first move stays on the switch: shut; then onto the face: open 16ms
+     × a press that focuses the switch: shut through it; the face then opens a wait after the move 13ms
+     × a vertical dock: still on its end, a press, then onto the face: open 15ms
+     × a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > a still enter, a press on the seat before any move > the first move goes straight onto the face: open a wait after it
+AssertionError: the move onto the face opened nothing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:215:69
+    213|         wait(40);
+    214|         await nextTick();
+    215|         expect(open(root), "the move onto the face opened nothing").to…
+       |                                                                     ^
+    216|     });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > a still enter, a press on the seat before any move > hoverIntent 300: shut 250 ms after the move onto the face, open by 350
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:230:28
+    228|         wait(100);
+    229|         await nextTick();
+    230|         expect(open(root)).toBe(true);
+       |                            ^
+    231|     });
+    232|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > a still enter, a press on the seat before any move > the first move stays on the switch: shut; then onto the face: open
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:246:28
+    244|         wait(HOVER_INTENT_MS + 40);
+    245|         await nextTick();
+    246|         expect(open(root)).toBe(true);
+       |                            ^
+    247|     });
+    248|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > a still enter, a press on the seat before any move > a press that focuses the switch: shut through it; the face then opens a wait after the move
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:263:28
+    261|         wait(HOVER_INTENT_MS + 40);
+    262|         await nextTick();
+    263|         expect(open(root)).toBe(true);
+       |                            ^
+    264|     });
+    265|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > a still enter, a press on the seat before any move > a vertical dock: still on its end, a press, then onto the face: open
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:278:28
+    276|         wait(HOVER_INTENT_MS + 40);
+    277|         await nextTick();
+    278|         expect(open(root)).toBe(true);
+       |                            ^
+    279|     });
+    280|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r4.test.ts > the face carried under a still pointer after a moved enter on the end (a reading) > a vertical dock: moved onto its end, then a scroll puts the face under the still pointer: shut until a move
+AssertionError: opened with no move, on the boundary over: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r4.test.ts:368:73
+    366|         wait(HOVER_INTENT_MS * 6);
+    367|         await nextTick();
+    368|         expect(open(root), "opened with no move, on the boundary over"…
+       |                                                                         ^
+    369|     });
+    370| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  03:16:02
+   Duration  3.68s (transform 1.77s, setup 215ms, import 1.84s, tests 289ms, environment 900ms)
+

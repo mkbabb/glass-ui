@@ -1,0 +1,55 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r3-fix (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 3131947 (+188); staged:  5 files changed, 538 insertions(+), 64 deletions(-)
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r3-fix
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts (17 tests | 2 failed) 134ms
+     × an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded 9ms
+     × a press dock opened by expand(), with no hold taken: folded after three idle windows 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the docks the cure leaves as they were, under the gate > an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded
+AssertionError: opened after the seat's press, under the pointer on the seat: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:311:92
+    309|         await nextTick();
+    310|         expect(onToggle).toHaveBeenCalledTimes(1);
+    311|         expect(open(root), "opened after the seat's press, under the p…
+       |                                                                                            ^
+    312|     });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the README's press line > a press dock opened by expand(), with no hold taken: folded after three idle windows
+AssertionError: still open three idle windows after expand(): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:386:76
+    384|         wait(DOCK_COLLAPSE_DELAY_MS * 3);
+    385|         await nextTick();
+    386|         expect(open(root), "still open three idle windows after expand…
+       |                                                                            ^
+    387|     });
+    388|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  23:45:26
+   Duration  1.13s (transform 364ms, setup 68ms, import 395ms, tests 134ms, environment 353ms)
+

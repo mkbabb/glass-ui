@@ -1,0 +1,17 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index b0c7c9ce5..05fea9558 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -501,7 +501,11 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+             window.addEventListener(type, listener, true);
+         }
+         seatAct = onSeat(e.target);
+-        if (seatAct) clearHoverIntent();
++        // A seat's press drops a running wait but keeps the intent's arm: a move onto the face after it is a hover.
++        if (seatAct && hoverIntentTimer) {
++            clearTimeout(hoverIntentTimer);
++            hoverIntentTimer = null;
++        }
+         if (seatAct && e.pointerType !== "mouse" && state.value === "collapsed") armLongPress(e);
+     }
+ 

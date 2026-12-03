@@ -1,0 +1,55 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r4 (d515ec44b chore(build): bundle-ratchet rebind 3113093 -> 313); index 953beac7020e8813d7ccd4ec979a44ed8806a9d9; changed: A  src/components/_shared/overlay/held-leave.ts A  src/components/_shared/overlay/leaving-popper.ts M  src/components/_shared/overlay/outside.ts M  src/components/dialog/DialogContent.vue M  src/components/dock/README.md M  src/components/dock/composables/useDockShellProps.ts M  src/components/dock/composables/useDockState.ts M  src/components/menu/DropdownMenuContent.vue M  src/components/menu/DropdownMenuSubContent.vue M  src/components/popover/Popover.vue M  src/components/popover/PopoverContent.vue M  src/components/select/SelectContent.vue M  src/components/sheet/SheetContent.vue M  src/components/sheet/detents/use.ts M  src/components/sheet/styles.css M  src/styles/glass/reveal.css M  tests-visual/release-10-1-3.spec.ts A  tests/components/_shared/held-leave.test.ts A  tests/components/_shared/leaving-popper.test.ts A  tests/components/custom/dock/GlassDock.persistent-hover.test.ts M  tests/components/popover.contract.test.ts A  tests/components/sheet/sheet-root.test.ts 
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/critic-r4
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts (17 tests | 2 failed) 315ms
+     × an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded 24ms
+     × a press dock opened by expand(), with no hold taken: folded after three idle windows 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the docks the cure leaves as they were, under the gate > an empty summary: a press on its seat inside the wait, then a small move on it, leaves it folded
+AssertionError: opened after the seat's press, under the pointer on the seat: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:311:92
+    309|         await nextTick();
+    310|         expect(onToggle).toHaveBeenCalledTimes(1);
+    311|         expect(open(root), "opened after the seat's press, under the p…
+       |                                                                                            ^
+    312|     });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.critic-r3.test.ts > the README's press line > a press dock opened by expand(), with no hold taken: folded after three idle windows
+AssertionError: still open three idle windows after expand(): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.critic-r3.test.ts:386:76
+    384|         wait(DOCK_COLLAPSE_DELAY_MS * 3);
+    385|         await nextTick();
+    386|         expect(open(root), "still open three idle windows after expand…
+       |                                                                            ^
+    387|     });
+    388|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  03:16:27
+   Duration  2.53s (transform 887ms, setup 179ms, import 931ms, tests 315ms, environment 582ms)
+

@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796257646 slope=324.5/s inuse=199255 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+tree: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/merge-r3, index e0605c34ba1551184b4b420b1a20fde69c560eb7, the new unit file over round 3's resolution
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-hover/trees/merge-r3
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts (15 tests | 1 failed) 386ms
+     × a press on the switch before the first move keeps the hover's arm: the face then opens it 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > behind the move that starts the hover > a press on the switch before the first move keeps the hover's arm: the face then opens it
+AssertionError: still folded a wait after the move onto the face: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.persistent-hover.test.ts:353:84
+    351|         wait(80);
+    352|         await nextTick();
+    353|         expect(expanded(root), "still folded a wait after the move ont…
+       |                                                                                    ^
+    354|     });
+    355| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  00:50:50
+   Duration  8.18s (transform 3.48s, setup 607ms, import 3.55s, tests 386ms, environment 1.94s)
+

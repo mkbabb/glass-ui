@@ -1,6 +1,6 @@
 # Dock hover: roots and cure
 
-Rooted 2026-12-02 by the build seat (claude-opus-5-5), rounds 1 and 2. For 11.1.4, then 11.2.0.
+Rooted 2026-12-02 and 03 by the build seat (claude-opus-5-5), rounds 1 to 4. 11.1.4 carries the cure and, since 01:44 on 2026-12-03, the overlay's leave fix; 11.2.0 takes both by the merge in `merge/`.
 
 The owner, 2026-12-02 00:40 to 00:43, relayed verbatim by the wedding session:
 
@@ -11,6 +11,153 @@ said of the tracker's dock (`NavDock.vue`: folded at rest, `collapse="closed"`, 
 > (B) the dock shifts down on hover, too, communicate with glass-ui;
 
 said of the invitation's dock, which never folds (`:collapse="false"`).
+
+## Round 4
+
+Round 3's critic (`critique.md`, round 3) held the record (round 2's B-1 to B-3 cured, every claim of the note true against the consumers' files) and the merge's resolution, and blocked the round on two items, both in the merge. Each is cured here at its root. The record's items from round 2 stand as round 3 left them; round 4 reread both consumers and changed the note in three lines (below).
+
+**The record was set back at 01:55.** At 01:55 the main checkout's modified tracked files were reverted to `HEAD` by a process outside this seat, which runs no git command in the main checkout: in this folder `ROOT.md`, `NOTE-wedding.md` and `critique.md`, and other lanes' records beside them (`phone-scroll`'s `VERIFY.md` and `ports-1112`'s `ROOT.md` among them). Untracked files (`merge/`, `tools/`, `readings/`) were kept. I restored this folder's three from this session's own reads of them at 00:45: `critique.md` byte for byte (53,319 bytes, round 3's section included), this file's rounds 1 to 3 byte for byte (50,819 bytes as read, under a header line that now names round 4), and the note as round 3 left it with round 4's three lines. The other lanes' files are theirs to restore.
+
+**Where the branches stand** (read at 00:45 on 2026-12-03, and again at 02:06): at 00:45 both were as round 3 left them. `release/11.2.0` is still at `d515ec44b` (rc.3 at `e595e20db`, the ratchet rebind). `release/11.1.2` moved at 01:44 and 01:55 by three commits over `dc0b47007` (`da59e2d5d`, `f47c6a164`, the ratchet rebind): `c55b2add5` (the overlay's leave fix: a leaving list, menu, popover or sheet takes no keys or presses, holds its place and sends leave-finished after its last painted frame), `8e2f0fbab` (11.1.4's CHANGELOG entry for it) and `7d760cd54` (the ratchet rebind, 3092856 to 3101285). 11.1.4 now carries the cure and the leave fix. Neither `v11.1.4` nor `v11.2.0-rc.3` is tagged yet.
+
+| item | root | cure |
+| --- | --- | --- |
+| B-1. A dock that comes under a still pointer on its persistent seat, and is pressed there before any move, never opens on a later move onto the face | rc.3's move gate (300a377b1) put `intentArmed = false` into `clearHoverIntent()`. `onPressStart` (11.1.3's line, kept by 11.1.4 and rc.3) calls `clearHoverIntent()` on every seat press to drop a running wait. After a still enter the intent's arm is the only thing that will start the hover; the seat's press dropped it, `hoverArmed` was never set, and no later move reached `followHover`. On 11.1.4 the root's `mouseenter` armed the hover, so the press left it armed; the merge is where the gate took over that enter. | In `onPressStart` a seat's press clears only the running timer and keeps the arm (the critic's form, one line become four under a two-line comment). The line again does what it did on 11.1.3 and 11.1.4, where `clearHoverIntent()` cleared the timer alone. The other callers keep the disarm: a timer runs only once the hover has started, by which time the gate has disarmed the intent, so the change reaches nothing but a seat's press before the first move. A new case in the merged hover file reads the path. |
+| B-2. The corrected press line said a dock opened by `expand()` folds on the idle window; it never does unless a hold is taken and let go | Round 3 wrote the line from the posture `expand()` leaves (`hover`, which `release()` reads) and did not read that `expand()` clears the timer and arms none. Under `"press"` `onMouseLeave` returns before it could arm one and `onFocusOut` folds at once, so only the mount of a dock mounted open and the `release()` that lets the last hold go arm the window. | The three lines name those two arms and say `expand()` arms none: the README ("one window after mount for a dock mounted `"open"`, and a short grace and one window after the `release()` that lets its last hold go. `expand()` arms no window, and `keepOpen()` holds the dock open"), the `expandOn` prop's doc in `useDockShellProps.ts`, and the option's doc in `useDockState.ts`. No code changes. `merge/MERGE.md`'s paragraph follows. Each claim is read on the merge (`tools/build-r4/GlassDock.press-line.r4.test.ts`). |
+
+The critic's notes:
+
+1. **11.1.4 changed a persistent-face dock's seat claim, and the merge carries it.** On a dock whose summary is empty, a press on a seat inside the wait, then any move on that seat, opens the dock a wait later under the pointer; 11.1.3 and rc.3 keep it folded until the pointer leaves or presses elsewhere. `followHover` ends the seat's claim at any point off a persistent part, and `onPersistentPart` is false everywhere on an empty summary. Round 2's "as before" for these docks (the rule, "Kept as they were") misses this one path. It stays as 11.1.4 shipped it, in the merge too, and goes to 11.2.0's list (below): the merge carries 11.1.4's behaviour and no more. Its reach is small: the press must land inside the 60 ms wait, and a longer rest opens such a dock before the press, as on 11.1.3.
+2. **The two `pointerAt &&` tests in `followHover`** can no longer see a null. They stay: `pointerAt` is typed nullable, and the test is what narrows it (`merge/MERGE.md`).
+3. **The capsule's jump is partly the dock's.** The note now says the cards' dock's box steps to its new width instead of gliding with its glass, and the row carries the capsule with the box; the remedy stands, and 11.2.0's detached end carries it.
+4. **`NavDock.vue` changed at 22:38.** Reread: still two `GlassDock`s 8 px apart in a centred row, both `:collapse="false"`, Search and `DarkModeToggle` in the second; `FilterDock.vue` (18:00) `:collapse="false"`. The note says it read the file as it stands, last changed at 22:38. Every claim holds.
+5. **`merge/MERGE.md`'s wording**: five conflicted hunks in `useDockState.ts`; `resolve.sh`'s two `cd`s inside command substitutions, each chained with `&&` under `set -euo pipefail`.
+6. **B-1's path is RED on rc.3 against rc.3's own rule** ("the arm lasts while the dock stays collapsed"). The cure covers it there once merged.
+
+### The consumers, as they stand (round 4's read, 00:50)
+
+- **The tracker**: `NavDock.vue` (22:38) and `FilterDock.vue` (18:00) as in note 4; glass-ui 11.1.3 in its `package.json`. 11.1.4 reaches none of its docks, and the note's answers to `FROM-TRACKER.md` sections 5 and 6 hold.
+- **The invitation**: `refine` at 5eb8357, unchanged since round 3; the `refine` worktree's `src/parts/SiteDock.vue` and `src/styles.css` equal the branch's. glass-ui 11.1.3. The note's invitation section holds as round 3's critic read it.
+- The note's three changed lines: the tracker's file as it stands (22:38), the idle window's two arms and `expand()` arming none (B-2), and the capsule's step (note 3).
+
+### The merge, round 4
+
+`merge/resolve.sh` on a fresh replay (round 3's clone `trees/merge-r3`, its merge aborted and run again on `release/11.2.0` at `d515ec44b` against `release/11.1.2` at `dc0b47007`): round 3's files gave round 3's tree, `e0605c34ba1551184b4b420b1a20fde69c560eb7`; round 4's give **`61ef5f245379087c7c06745fcdd9f6a8e13cd37b`** (staged against `d515ec44b`: 5 files, 575 lines added, 66 removed). `useDockState.ts` is +114 −30 against rc.3. `resolve.sh` now prints the tree it staged beside the one `merge/MERGE.md` gives for that pair of heads.
+
+Against `release/11.1.2` at `7d760cd54` the same files conflict (`useDockState.ts`, both of whose sides are the blobs they were against `dc0b47007`, so its five hunks are the same, and the four orchestrator files); the leave fix merges cleanly (`readings/build-r4/merge-tree-both-sides.log`). `resolve.sh` gives **`953beac7020e8813d7ccd4ec979a44ed8806a9d9`** (22 files, 1692 lines added, 258 removed, against `d515ec44b`). It differs from `61ef5f24` only in the leave fix's 17 files (overlay, dialog, menu, popover, select and sheet, and their four tests). The dock's files, its tests, `release-10-1-3.spec.ts` (every cell of which is the dock's) and the overlay files the dock imports (`index.ts`, `participation.ts`, `isTeleportedTarget.ts`) are the same blobs in both trees, and the one change to `outside.ts` is in its doc comment. So the browser readings taken on `61ef5f24` stand for `953beac7`; the units and vue-tsc were read again on it.
+
+**Readings** (in full in `merge/MERGE.md`; logs and JSON in `readings/build-r4/`). Playwright's Chromium headless shell and Playwright's WebKit, light and dark, Reduce Motion off and on; nothing here is a reading of Safari.
+
+- The dock's unit suites whole: 34 files, 315 pass, 1 expected fail, 1 skipped, on `61ef5f24` and on `953beac7`. The merged hover file (15 cases): on round 3's resolution the B-1 case fails and the other 14 pass; on rc.3, 9 fail. The round-3 critic's file: 15 of 17 pass on the merge, B-1's case among them; the two that fail assert the press line B-2 corrects and the empty-summary seat claim 11.1.4 shipped (note 1). Round 3's open-hold file 4 of 4; the press line, claim by claim, 6 of 6 (B-2). On `953beac7` the leave fix's four test files: 31 of 31.
+- vue-tsc, on both trees: `tsconfig.src.json` and `tsconfig.json` exit 0; `tsconfig.test.json` exits 2 with the two `FourierField.smoke.test.ts` errors 11.1.3 has.
+- B-1 in the browser (stillPress: the Mode seat wheeled under a still pointer, a press there with no move, then onto the face): rc.3 0/4, the merge 4/4, 11.1.4 4/4, in both engines.
+- rc.3's other intent cells: scroll, flick, scrollFaceEnd, emptyScroll and pressMoved GREEN on both trees; scrollEnd, ef300 and fe300 RED on rc.3 and GREEN on the merge, in both engines.
+- The cure's witnesses (rest, slow, restSearch, crossEF, crossFE): 0/4 on rc.3 and 4/4 on the merge in each cell, in both engines. face GREEN on both. along: the dock opens before the pointer reaches the switch on both trees (For 11.2.0).
+- The cells whose first act is a press on the switch (tap and touchHover, a touch tap on a fresh page at 390) and pressDesk, read again because round 4's change is in a seat's press: 4/4 on both trees in Chromium. In WebKit not run: the run waited for the machine's one WebKit lock from about 02:20 to 03:01, behind other sessions' runs, and I stopped it before it started a browser.
+- `release-10-1-3.spec.ts`, whole on the merge: in Chromium 62 pass in each combination and the 2 CDP touch-swipe cells fail before any hover, as on 11.1.3; in WebKit 62 pass and those 2 are skipped (Chromium only). Its four 11.1.4 cells fail on rc.3 in each combination of both engines.
+- Not run: Safari (left to the owner's phone); the whole unit suite; the browser cells on `953beac7`, whose dock code is the same; the invitation's preview, unchanged since round 3's reading (`merge/MERGE.md`, "Not run, and why").
+
+### For 11.2.0
+
+This list replaces round 3's (below).
+
+- **The merge of 11.1.4** (`merge/`, `merge/MERGE.md`): the cure and rc.3's hover intent as one timer behind one gate, a seat's press keeping the intent's arm, the README's hover rules stated once, its press line naming the window's two arms. The orchestrator's files (`package.json`, `package-lock.json`, `CHANGELOG.md`, `.bundle-ratchet`) are left at `release/11.2.0`'s side; the CHANGELOG entry for the merged fix and the bundle-ratchet rebind after the merge are the orchestrator's.
+- **`press-idle` stays retired** (round 3, on the wedding session's 21:24 answer): the idle window keeps running under `"press"` after a mount open or a `release()`, because the invitation's fold relies on it, and the README now says so. A consumer that wants a press dock open until its own fold holds it with `keepOpen()`.
+- **The tracker's detached end** (`FROM-TRACKER.md` section 5): a capsule of the dock's own beside it, one toolbar and one name for the pair, holding its place while the dock folds or opens, a press on it a press inside, and 11.1.4's rule carried to it. Both wedding consumers built the pair as two docks in a centred row, and in both the row moves the capsule when the first dock changes width. The move is a step, not a glide: the dock's box takes its new width in one or two frames while its glass morphs (on the invitation's preview, 262 px at 1440).
+- **The along cells' rest-measured wait** (round 2's critic, note 2): a pointer that crosses the face toward the switch in more than one wait opens the dock before it arrives (read again on the merge, above). Taking it away needs the face's wait to measure a rest, starting again on each move; with the merge, those lines are the one timer behind the gate.
+- **A persistent-face dock's seat claim** (note 1): end the claim only off the persistent regions' boxes, and keep the empty-summary test for the wait alone, so a press on such a dock's seat inside the wait keeps it folded under the pointer again, as on 11.1.3 and rc.3.
+- **A dock whose folded face is its persistent seats** (keyframes.js's Play, atlas's crest): whether a hover rule of its own is wanted, if anyone asks.
+- **The rule reads where the pointer stands only from pointer and mouse events** (round 1's critic, note 3): a persistent end that moves under a still pointer is read at the next move.
+
+### On disk (round 4)
+
+- `merge/`: the four resolved files at their repo paths (`src/components/dock/README.md`, `src/components/dock/composables/useDockState.ts`, `src/components/dock/composables/useDockShellProps.ts`, `tests/components/custom/dock/GlassDock.persistent-hover.test.ts`), `resolve.sh` and `MERGE.md`, each rewritten for round 4.
+- `NOTE-wedding.md`: round 3's note with three lines changed (the tracker's file as it stands, the idle window's two arms, the capsule's step). `critique.md`: restored as it stood before 01:55 (above).
+- `tools/build-r4/`: `chain.sh`, `unit.sh`, `build-witness.sh`, `reread-953.sh`, `probe.mjs`, `probe-intent.mjs` and the harness (the round-3 critic's, their two targets moved to this round's pages), `r1013.config.ts`, `r1013-summary.py`, `summary.py` and `GlassDock.press-line.r4.test.ts`. `readings/build-r4/`: every log and JSON cited.
+- Trees under `trees/`. The safety check refused the `rm -rf` of round 3's trees at the start of the round, so I reused `merge-r3` (30 MB; its merge aborted and run again with `git -C` on its own path after checking that path is the clone's top, first against `dc0b47007`, then against `7d760cd54`, where it now holds `953beac7`, staged and uncommitted) and `r3-rc3` (29 MB; rc.3 with round 4's hover file over round 3's). New: the witness pages `r4-page-merge` and `r4-page-rc3` (1 MB each). Once the readings were taken I unlinked both clones' `node_modules` links and removed Playwright's output (`r4-pw`, 704 KB, in the session scratchpad), each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The safety check refused the `rm -rf` of `merge-r3` by literal path, as it did in rounds 1 to 3, so I left it and its three siblings for the owner. Nothing reads them; `merge/resolve.sh` and `tools/build-r4/build-witness.sh` remake them.
+
+### Left to the owner
+
+- The merge itself: `merge/resolve.sh` stages it in a tree where `git merge --no-commit release/11.1.2` has run on `release/11.2.0`; the commit, its CHANGELOG entry, the version and the bundle-ratchet rebind are the release's.
+- Sending `NOTE-wedding.md`.
+- 11.2.0's list above.
+- Committing this folder's records, which a revert of the main checkout's tracked files took once this round (above).
+- The trees of rounds 1 to 4 under `trees/` that the session's safety check would not remove (On disk, here and in rounds 2 and 3).
+
+## Round 3
+
+Round 2's critic (`critique.md`, round 2) held the cure, root, rule, code, witnesses, spec and suites, and said the patch ships as it is. It blocked the round on the note and the record (B-1 to B-3). 11.1.4 has since been cut from the cure unchanged. Round 3 cures the three items at their roots, takes the wedding session's 21:24 answer on the idle window, and writes the merge of 11.1.4 into 11.2.0 (`merge/`, `merge/MERGE.md`).
+
+**Where the branches stand** (read at 21:31, at 21:36, when both had moved by one bundle-ratchet commit, and at 23:26, unchanged):
+
+- `release/11.1.2` (`~/Programming/.glass-release-1112`): `da59e2d5d` (the fix), `f47c6a164` (11.1.4's version and CHANGELOG), `dc0b47007` (the bundle-ratchet rebind, 3091673 to 3092856). `da59e2d5d` is `cure.patch` (sha256 `5545b990…`) byte for byte: applied to 330a187a5 in a scratch index, its four files' blobs equal the commit's. **11.1.4 carries the cure alone.** No tag `v11.1.4` in the repository yet.
+- `release/11.2.0` (`~/Programming/.glass-release-1120`): rc.2 (`2ffa97b9e`), then `733e52296` (StillConstellation), `8f74af564` (`run="plain"`), `c8740ebb0` (`hoverIntent`), `0b0db9b70`, `fbb8282c8`, `e25bcad7d`, `300a377b1` (the hover intent counts from a pointer move), `0ccdc117a` (the slider's tint), `e595e20db` (11.2.0-rc.3's version and CHANGELOG), `d515ec44b` (the bundle-ratchet rebind, 3113093 to 3131947).
+- `press-idle.patch` (sha256 `5d5173cf…`): **retired** (below). The file stays in this folder as the record.
+
+| item | root | cure |
+| --- | --- | --- |
+| B-1. The note's tracker section answers a dock the tracker no longer has | Written at 10:44 against `NavDock.vue` of 02:03 (folded, the switch and Search in `#persistent-end`). At 18:04 and 20:33 the tracker split the switch and Search into a capsule of their own and stopped every dock folding. | Rewritten against `NavDock.vue` (20:33) and `FilterDock.vue` (18:00) as they stand: 11.1.4 changes nothing for them and nothing is dropped; `FROM-TRACKER.md` sections 5 and 6 answered (no detached end in 11.1.4; open at rest and foldable is `collapse="open"` held with `keepOpen()`, read on the merge). |
+| B-2. The note's invitation section answers the replaced 01:58 ruling and misses the row's slide | Written before the owner's 16:56 notes. Point 4 ("the dock should be collapsible after first interaction") replaced the 01:58 ruling, and points 4 and 16 are built on `refine` (refine-d, merged at 21:12). | Rewritten against `refine`'s `SiteDock.vue` and `styles.css`: the hold recipe is gone, the mark is one line, 11.1.4 changes nothing for it, its fold stays as built (the ruling), and the capsule's slide in the centred row (`@utility site-dock`, `justify-content: center`) is named as the invitation's layout with its measure from the preview. |
+| B-3. The record and the note disagreed on what 11.1.4 carries | The pause plan put `press-idle` into 11.1.4; this record put it in 11.2.0; the note said the fold stayed on 11.1.4. | 11.1.4 carries the cure alone (above). `press-idle` is retired by the 21:24 ruling, so the behaviour stays in 11.2.0 too and the README is what changes; this record, the note and the merge say the same. |
+
+### The idle window under `expandOn="press"`: `press-idle` retired
+
+The wedding session's answer (21:24), for the owner's 16:57 note "the dock should be collapsible after first interaction": fold-on-idle. The invitation's cards' dock (refine-d at fd71dbb, merged into `refine` at 21:12) stays open with no interaction, folds 7.0 to 7.1 s after the first press, reopens under the hand or a press, and at 1440 folds again about 6.1 s after the hand leaves. It relies on the idle window that a mount open or a `release()` arms under `expandOn="press"`, which `press-idle.patch` would have taken away (under `"press"` its `scheduleCollapse()` returns at once).
+
+So `press-idle.patch` is **retired**: the behaviour stays, in 11.1.x and in 11.2.0, and the README is what changes. The file stays here as the record. In the merge the README's press line says that under `"press"` hover and focus are inert, and that a dock open without a press (mounted `"open"`, or opened by `expand()`) still folds on the idle window, armed at the mount and at each `release()`; `keepOpen()` holds it open. The two doc comments that said the same thing wrongly (the `expandOn` prop's in `useDockShellProps.ts`, and the option's and `pressOnly`'s in `useDockState.ts`) say it rightly. No code changes. Read on the merge (`tools/build-r3/GlassDock.open-hold.r3.test.ts`, copied into the tree to run and removed after; `readings/build-r3/unit-open-hold-merge.log`), a dock mounted `collapse="open"`, `expand-on="press"`:
+
+| case | on the merge |
+| --- | --- |
+| no hold | open 100 ms before one idle window, folded 100 ms after it |
+| held with `keepOpen()` from mount | open past three windows, and after a press on a button beside it |
+| held, then `release()` | open 100 ms before 800 ms plus one window, folded 100 ms after |
+| held, then `release()` and `collapse()` | folded at once; a press on the face opens it (pinned), still open two windows later; a press outside folds it |
+
+### The consumers, as they stand (round 3's read)
+
+- **The tracker** (`~/Documents/wedding-venue-scout/dashboard`, glass-ui 11.1.3; read only, its data folder not touched): `NavDock.vue` (20:33) is two `GlassDock`s 8 px apart in a centred flex row, the pages' dock and a capsule holding Search and `DarkModeToggle`, both `:collapse="false"` at every width (its header gives the reason: on a phone a tap on the switch was a press outside the pages' dock, folded it and slid the capsule 59 px). `FilterDock.vue` (18:00) is `:collapse="false"`. The cure reads only a folded dock's persistent regions (`followHover` returns unless the dock is folded, and a dock that never folds returns at `isQuiet()`), so 11.1.4 reaches none of the tracker's docks. Round 2's list of the docks the cure changes loses the tracker; the rest of it stands.
+- **The invitation** (`~/Programming/wedding`, read with `git show` and `git log` from its own checkout; nothing checked out or written): `refine` at 5eb8357, with refine-d (fd71dbb) and refine-e merged at 21:12. `src/parts/SiteDock.vue`: the cards' dock `collapse="open"`, `:expand-on="coarse ? 'press' : 'hover'"`, held with `keepOpen()` from mount and let go with `release()` after the first press, key, wheel or touch (once the pointer has left the dock); no fold seat, no persistent slot; a second `GlassDock :collapse="false"` (`.dock-actions`) with the `DarkModeToggle` and the song, whose `pointerenter` and `pointerleave` take and let go a hold on the cards' dock. `src/styles.css`, `@utility site-dock`: `position: fixed; display: flex; justify-content: center; align-items: center; gap: 0.5rem`. The Home mark is drawn at rest ("a pointer changes its colour, never its drawing"). The master tree's `src/dock/Dock.vue` never folds. The owner's 16:56 notes (`design/owner-2026-12-02-1656/NOTES.md`), points 4 and 16, and the session's lines on them (point 4 replaces the 01:58 ruling; point 16's "glass-ui's dock has an `#actions` slot and a detached mode", which is the Configurator's, not `GlassDock`'s).
+- The other consumers (`origin/master`): unchanged since round 2's critic read them.
+
+### The merge of 11.1.4 into 11.2.0
+
+`merge/MERGE.md` gives each conflict, its resolution and the readings; `merge/resolve.sh` reproduces it in a tree where `git merge --no-commit release/11.1.2` has just run on `release/11.2.0`, and never commits. The cure's `followHover()` and its block stand, with rc.3's `hoverIntent` delay in the cure's timer (`startHoverIntent`); rc.3's moved-pointer test (`onPointerEnter`, `onPointerMove`) is the gate in front of it, renamed `startHover(e)`, which takes the point from the pointer event, sets `hoverArmed` and calls `followHover()`; `onMouseEnter` arms the intent only for an enter the root's `pointerenter` did not see; `syncDerived` clears each flag on open. The cure's own `onMouseEnter` body (arm the hover and follow it on every `mouseenter`) gives way to the gate: standing as it was, it would open a dock scrolled under a still pointer, which the gate exists to stop. Its work is the gate's `startHover`, which arms the same hover from the moving pointer's own point. The order is the one round 2's critic named (note 1): rc.3, with M-10's prop, is on `release/11.2.0` first, and 11.1.4 merges into it. The merged tree is `e0605c34ba1551184b4b420b1a20fde69c560eb7`.
+
+**Readings on the merge** (in full in `merge/MERGE.md`; logs in `readings/build-r3/`). Playwright's Chromium headless shell and Playwright's WebKit, light and dark, Reduce Motion off and on; nothing here is a reading of Safari.
+
+- The dock's unit suites whole: 34 files, 314 pass, 1 expected fail, 1 skipped. The merged hover file on rc.3: 8 of 14 fail, as they should (rc.3 has no rule). The open-hold reading: 4 of 4.
+- vue-tsc: `tsconfig.src.json` and `tsconfig.json` exit 0; `tsconfig.test.json` exits 2 with the two `FourierField.smoke.test.ts` errors 11.1.3 has.
+- The cure's witnesses (rest, slow, restSearch, crossEF, crossFE): RED on rc.3 and GREEN on the merge, 0/4 and 4/4 in each cell, in both engines. face: GREEN on both.
+- rc.3's intent cells: scroll and flick GREEN on both trees; scrollEnd (a persistent seat scrolled under a still pointer) RED on rc.3, where the first move on the seat opens the dock, and GREEN on the merge, in both engines.
+- along: the dock opens before the pointer reaches the switch on rc.3 and on the merge alike (For 11.2.0, below).
+- `release-10-1-3.spec.ts`: on the merge 62 pass in each Chromium combination, with the 2 CDP touch-swipe cells failing before any hover as they did on 11.1.3; in each WebKit combination 62 pass and those 2 are skipped (Chromium only). Its four 11.1.4 cells fail on rc.3 in every combination of both engines, as they should.
+- The invitation's row on the preview (`tools/build-r3/invite-slide.mjs`, Chromium, read only, every request that sends anything blocked, the RSVP endpoints included; none was made): the cards' dock folds 6.84 to 6.90 s after a first key, at 1440 and at 390; it goes from 641.91 to 117.72 px wide at 1440 (236.5 to 117.72 at 390), and the capsule beside it moves 262.09 px (59.39 at 390) in one or two frames, then back when the dock reopens; at 1440 the dock folds again 6.03 to 6.08 s after the hand leaves (`readings/build-r3/invite-slide-chromium.json`).
+
+### For 11.2.0
+
+This list replaces round 2's (below), which predates the ruling and the merge.
+
+- **The merge of 11.1.4** (`merge/`, `merge/MERGE.md`): the cure and rc.3's hover intent as one timer behind one gate, the README's hover rules stated once, its press line corrected. The orchestrator's files (`package.json`, `package-lock.json`, `CHANGELOG.md`, `.bundle-ratchet`) are left at `release/11.2.0`'s side; the CHANGELOG entry for the merged fix and the bundle-ratchet rebind after the merge are the orchestrator's.
+- **`press-idle` is retired** (above): the idle window keeps running under `"press"` after a mount open or a `release()`, because the invitation's fold relies on it, and the README now says so. A consumer that wants a press dock open until its own fold holds it with `keepOpen()`.
+- **The tracker's detached end** (`FROM-TRACKER.md` section 5): a capsule of the dock's own beside it, one toolbar and one name for the pair, holding its place while the dock folds or opens, a press on it a press inside, and 11.1.4's rule carried to it. The tracker and the invitation both built the pair as two docks in a centred row, and in both the row moves the capsule when the first dock changes width (on the invitation's preview, 262 px at 1440 in one or two frames).
+- **The along cells' rest-measured wait** (round 2's critic note 2): a pointer that crosses the face toward the switch in more than one wait opens the dock before it arrives (read again on the merge, above). Taking it away needs the face's wait to measure a rest, starting again on each move; with the merge, those lines are the one timer behind M-13's gate.
+- **A dock whose folded face is its persistent seats** (keyframes.js's Play, atlas's crest): whether a hover rule of its own is wanted, if anyone asks.
+- **The rule reads where the pointer stands only from pointer and mouse events** (round 1's critic note 3): a persistent end that moves under a still pointer is read at the next move.
+
+### On disk (round 3)
+
+- `merge/`: the four resolved files at their repo paths (`src/components/dock/README.md`, `src/components/dock/composables/useDockState.ts`, `src/components/dock/composables/useDockShellProps.ts`, `tests/components/custom/dock/GlassDock.persistent-hover.test.ts`), `resolve.sh` and `MERGE.md`.
+- `NOTE-wedding.md`, rewritten (B-1, B-2, the ruling).
+- `tools/build-r3/`: the witness harness (round 2's critic's, with `Intent.vue` added), `build-witness.sh`, `probe.mjs`, `probe-intent.mjs`, `invite-slide.mjs`, `r1013.config.ts`, `chain.sh`, `summary.py` and `GlassDock.open-hold.r3.test.ts`. `readings/build-r3/`: every log and JSON cited above.
+- `press-idle.patch`: kept as the record, retired.
+- Round 3's trees under `trees/`: `merge-r3` (29 MB; a `git clone --shared` of this repository with `docs/` left out of its sparse checkout, holding the resolved merge, uncommitted) and `r3-rc3` (29 MB; the same at `release/11.2.0`'s head with the merge's two test files copied in), and the witness pages `r3-page-rc3` and `r3-page-merge` (1 MB each). Once the readings were taken I unlinked both trees' `node_modules` links and removed the Playwright output `r3-pw`, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The session's safety check refused the `rm -rf` of `r3-page-rc3` by literal path, as it did for the earlier rounds' trees, so these four are left for the owner. Nothing reads them; `merge/resolve.sh` and `tools/build-r3/build-witness.sh` remake them.
+
+### Left to the owner
+
+- The merge itself: `merge/resolve.sh` stages it in a tree where `git merge --no-commit release/11.1.2` has run on `release/11.2.0`; the commit, its CHANGELOG entry, the version and the bundle-ratchet rebind are the release's.
+- Sending `NOTE-wedding.md`.
+- 11.2.0's list above: the detached end (the tracker's ask), the along cells' rest-measured wait, a hover rule for the docks whose folded face is their persistent seats if anyone asks.
+- The trees of rounds 1 to 3 under `trees/`, which the session's safety check would not remove (On disk, here and in round 2).
 
 ## Round 2
 

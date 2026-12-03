@@ -187,3 +187,264 @@ My trees under `trees/`:
 - `r2c-pw` (184 KB).
 
 Once their readings were taken I unlinked their four `node_modules` links, and those of this round's earlier attempts (`c2-base`, `c2-cure`, `critic-r2`, `critic-r2-base`, `critic-r2-1120`), each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The session's safety check refused the `rm -rf` of the trees by literal path, as it did for the earlier rounds' trees, so they are left for the owner with those. Nothing reads them; `tools/critic-r2c/build-witness.sh`, `chain.sh` and an archive remake them. No server or browser of mine is left running.
+
+## Round 3
+
+Critic: claude-opus-5-5, 2026-12-02 23:27 to 2026-12-03 00:46. Read in full: `ROOT.md` (round 3 on top; round 2 below, which I compared with its text at 47abb6531: unchanged), `NOTE-wedding.md`, `merge/MERGE.md`, `merge/resolve.sh` and the four resolved files, `FROM-TRACKER.md`, `FROM-WEDDING.md`, rounds 1 and 2 above, and the pause file's lines from 20:44 to 21:37, the 21:24 ruling that retires `press-idle` among them. Branches, logs read first: `release/11.1.2` at dc0b47007 (da59e2d5d, f47c6a164, then its ratchet rebind) and `release/11.2.0` at d515ec44b (rc.3's rows, e595e20db, then its ratchet rebind); both unchanged when I last read them, at 00:42, and neither `v11.1.4` nor `v11.2.0-rc.3` is tagged yet. My trees under `trees/`, each a `git clone --shared --no-checkout` of the repository with `docs/` out of its sparse checkout and `node_modules` a link to the main checkout's:
+
+- `critic-r3`: a branch at `release/11.2.0`'s head, `git merge --no-commit --no-ff` of `release/11.1.2`, then `merge/resolve.sh`;
+- `critic-r3-rc3`: `release/11.2.0`'s head;
+- `critic-r3-1114`: `release/11.1.2`'s head (one reading at 330a187a5, checked out in that clone and back);
+- `critic-r3-fix`: the same merge and resolution again, then the one change B-1 names.
+
+Witness pages `critic-r3-page-{merge,rc3,1114,fix}`, built by the build seat's `build-witness.sh` from its harness, with `face=0` (an empty summary) and `eo=press` added to `Intent.vue`. Tools in `tools/critic-r3/`, readings in `readings/critic-r3/`. Engines: Playwright's Chromium headless shell and Playwright's WebKit. Nothing here is a reading of Safari.
+
+Verdict: holds after fixes. The record cures round 2's three items at their roots, and every claim the note makes about the tracker and the invitation reads true against their files. The merge replays to the tree `MERGE.md` gives, and its resolution is the one `ROOT.md` names. The cure, M-10's delay and M-13's gate hold together on every cell the build seat read, in both engines and all four colour and motion combinations, and on all of mine but three: B-1's path, B-2's line, and note 1's, which 11.1.4 brought. Two items block, both in the merge: one path where M-13's disarm defeats the cure's "a press on the switch, then a move onto the face" rule, and the corrected press line, which says a dock opened by `expand()` folds on the idle window.
+
+### Blocking
+
+**B-1. A dock that comes under a still pointer on its persistent seat, and is pressed there before any move, never opens on a move onto the face.**
+
+The path: a persistent seat comes under a pointer that has not moved (a page scrolled under it, a dock laid out under it, or any enter at a point the page does not know). The reader presses the seat without moving: the seat acts and the dock stays folded, as it should. Then the pointer moves onto the face. The cure's rule ("a press on the switch, then a move onto the face: the dock opens") and M-13's ("the first pointer move inside that goes somewhere starts it ... the arm lasts while the dock stays collapsed") both open it a wait after that move. It never opens, until the pointer leaves the dock and comes back.
+
+- Unit (`tools/critic-r3/GlassDock.critic-r3.test.ts`, "a still enter, then a press on the persistent seat"): RED on the merge and on rc.3, GREEN on 11.1.4. Its control, the same path with no press, is GREEN on the merge.
+- Browser (`probe-intent.mjs` `stillPress`: the intent page's Mode seat wheeled under a still pointer, a press there with no move, then onto the face). Chromium: merge 0/4, rc.3 0/4, 11.1.4 4/4 (open 79 to 88 ms after the move began). WebKit: merge 0/4, rc.3 0/4, 11.1.4 4/4 (open 107 to 136 ms after the move began).
+- Root: M-13 (300a377b1) put `intentArmed = false` into `clearHoverIntent()`, and `onPressStart` (11.1.3's line) calls `clearHoverIntent()` on every seat press to drop a running dwell. After a still enter the arm is the only thing that will start the hover. The seat's press clears it, `hoverArmed` was never set, and no later move reaches `startHover` or `followHover`. On 11.1.4 the root's `mouseenter` armed the hover, so a press left it armed. The merge is where the gate took over that enter, so closing the path is the merge's.
+- Read with a fix (`trees/critic-r3-fix`, `tools/critic-r3/fix-seat-press-keeps-arm.diff`): in `onPressStart`, a seat's press clears only the running timer and keeps the arm (one line becomes four). On that tree the dock suites pass whole (34 files, 314 pass, 1 expected fail, 1 skipped), and in my file the B-1 cell turns GREEN with no other cell changing. `stillPress` reads 4/4 in Chromium (open 83 to 86 ms after the move began) and 4/4 (108 to 136 ms) in WebKit; `scrollEnd` and `ef300` hold there (4/4 each in Chromium; in WebKit `scrollEnd` 4/4, and `ef300` opened 287 to 341 ms after the face in all four, its probe line 1/4 for the reason the intent table gives). Any form that keeps the arm across a seat's press does as well.
+
+**B-2. The corrected press line says a dock opened by `expand()` folds on the idle window. Unless a hold is taken and let go, it never does.**
+
+- The lines: the README, "A dock open without a press (mounted `"open"`, or opened by `expand()`) still folds on the idle window, armed at the mount and at each `release()`"; `useDockShellProps.ts`, `expandOn`, "A dock open without a press still folds on the idle window."; `useDockState.ts`, the option, "a dock open without a press still folds on the idle window."
+- Read (my file, "the README's press line"): a press dock opened by `expand()` with no hold is still open after three idle windows on the merge, on rc.3, on 11.1.4 and on 11.1.3. The same dock held and let go folds one grace and one window after `release()` (GREEN on the merge). In the code, `expand()` clears the timer and arms nothing; under `"press"` `onMouseLeave` returns before `scheduleCollapse()`, and `onFocusOut` folds at once. The window is armed only at the mount and by `release()`; a press inside re-arms a window already armed.
+- Needed: the three lines name the two arms the code has, as the note already does ("a dock mounted open, or let go by `release()`, folds one window later"). For the README, for example: "A dock mounted `"open"` still folds one idle window after mount, and a dock let go by `release()` one window after it; `keepOpen()` holds it open." The prop and option docs say the same, shorter. No code changes. `MERGE.md`'s paragraph on the press line follows.
+
+### What holds
+
+- **The replay.** In `trees/critic-r3`, the merge conflicts in `useDockState.ts` and the four orchestrator files; the README and the 10.1.3 spec merge cleanly, and the hover test comes in new. `resolve.sh` leaves nothing unmerged and prints the tree `e0605c34ba1551184b4b420b1a20fde69c560eb7` (5 files staged, 538 lines added, 64 removed), as `MERGE.md` gives. A second clone (`critic-r3-fix`, before its change) gave the same tree. The script refuses a relative path, a missing one, a path that is not a tree's top, a tree with no merge in progress and the main checkout. It checks each resolved file's blob on both sides and never commits. `MERGE.md`'s line counts read true: `useDockState.ts` +107 −29 against rc.3 and +173 −33 against 11.1.4, the prop docs +10 −9, the test +78 −33. da59e2d5d is `cure.patch` applied to 330a187a5 (both trees c9c8f2b1), so 11.1.4 carries the cure alone.
+- **The resolution, against the brief.**
+  - The cure's `followHover` and its block stand.
+  - M-10's delay is in the cure's timer (`startHoverIntent`, its only caller `followHover`).
+  - The two old `startHoverIntent`s are one timer (`startHoverIntent`) and one gate (`startHover`).
+  - M-13's moved enter, or its first real move after a still one, sets `hoverArmed` and calls `followHover`, with the point taken from the pointer event.
+  - `syncDerived` clears each flag on open, one line each.
+  - `onMouseEnter` arms the intent only for an enter the root's `pointerenter` did not see (`!intentArmed && !hoverArmed`). The cure's own body could not stand, since it would open a dock scrolled under a still pointer; the gate does its work.
+  - The README states both rules once and says "an empty summary".
+  - No exported name, prop, emit, slot or signature changes, and `GlassDock.vue` is untouched. The new names are internal: `startHover` beside `startHoverIntent`, `followHover`, `onPersistentPart`, `onMouseMoveInside`, `hoverArmed`, `pointerAt`.
+- **Units** (`--maxWorkers=2`):
+  - The dock suites whole on the merge: 34 files, 314 pass, 1 expected fail, 1 skipped. The same on the fix tree.
+  - The merge's hover file on rc.3: 8 of 14 fail (the cure's six and both new cases).
+  - The build seat's open-hold file on the merge: 4 of 4.
+  - My file, 17 cases. On the merge 14 pass; 3 fail, each the defect it names (B-1, B-2, note 1). Those that pass read the rules together: each engine's order (Chromium, Gecko, WebKit) onto the switch, then the face; `hoverIntent` 300 counted from the move onto the face, and from the face again after the switch; a still enter on the face of a dock with an end; an empty summary, still and then moved; a press dock; touch's compatibility events; a vertical dock, still on its end and then along it; a leave and a fresh enter; focus at once. On rc.3, 9 of 17 fail; on 11.1.4, 7; on 11.1.3, 12.
+- **vue-tsc** on the merge: `tsconfig.src.json` and `tsconfig.json` exit 0; `tsconfig.test.json` exits 2 with the two `FourierField.smoke.test.ts` errors 11.1.3 has.
+- **The cure's witnesses** (`probe.mjs` on my builds; 4 cells each, light and dark with Reduce Motion off and on; rc.3 / the merge):
+
+  | cell | Chromium | WebKit |
+  | --- | --- | --- |
+  | rest: onto the switch, 600 ms, a click | 0/4 / 4/4. rc.3 opens 84 to 93 ms after arrival | 0/4 / 4/4. rc.3 opens 48 to 140 ms after arrival |
+  | slow: onto the switch from 40 px above over about half a second | 0/4 / 4/4. rc.3 opens 407 to 434 ms before arrival | 0/4 / 4/4. rc.3 opens 504 to 625 ms before arrival |
+  | restSearch: onto Search, a rest, a click | 0/4 / 4/4 | 0/4 / 4/4 |
+  | face | 4/4 / 4/4. The merge opens 79 to 82 ms after arrival | 4/4 / 4/4. 58 to 133 ms |
+  | crossEF: the switch 300 ms, then the face | 0/4 / 4/4. The merge opens 120 to 141 ms after the move onto the face | 0/4 / 4/4. 100 to 170 ms |
+  | crossFE: in on the face, onto the switch inside the wait | 0/4 / 4/4 | 0/4 / 4/4 |
+  | tap: 390, touch | 4/4 / 4/4 | 4/4 / 4/4 |
+  | touchHover: 390, touch, `expand-on="hover"` | 4/4 / 4/4 | 4/4 / 4/4 |
+  | vRest / vFace: a vertical dock | 0/4 / 4/4; 4/4 / 4/4 | 0/4 / 4/4; 4/4 / 4/4 |
+  | pressDesk: `expand-on="press"` at 1440 | 4/4 / 4/4 | 4/4 / 4/4 |
+  | refold (no pass line) | alike on both trees: folded by `collapse()`, still folded on the face, the switch flips, folded after the click and back on the face | the same |
+
+- **The hover intent's cells, and mine** (`probe-intent.mjs`; rc.3 / the merge / 11.1.4):
+
+  | cell | Chromium | WebKit |
+  | --- | --- | --- |
+  | scroll: `hoverIntent` 300; the face wheeled under a still pointer; a 4 px move | 4/4 / 4/4 / 0/4 (11.1.4 opens with no move). The merge opens 310 to 330 ms after the move | 4/4 / 4/4 / 0/4. 337 to 376 ms |
+  | scrollEnd: the Mode seat wheeled under it; the move stays on the seat; then onto the face | 0/4 / 4/4 / 0/4 (rc.3 opens on the seat; 11.1.4 opens 50 to 56 ms after the face). The merge opens 293 ms after the face | 0/4 / 4/4 / 0/4. 293 to 330 ms |
+  | flick: the default wait, one move onto the face | 4/4 / 4/4 / 4/4 | 4/4 / 4/4 / 4/4 |
+  | scrollFaceEnd: `scroll` with a persistent end present | 4/4 / 4/4 / 0/4 | 4/4 / 4/4 / 0/4 |
+  | emptyScroll: an empty summary; its seat wheeled under the pointer; a 4 px move | 4/4 / 4/4 / 0/4. The merge opens 306 to 310 ms after the move | 4/4 / 4/4 / 0/4. 321 to 343 ms |
+  | ef300: `hoverIntent` 300; a move onto Mode, 1 s, then onto the face | 0/4 / 4/4 / 0/4 (rc.3 opens on the seat; 11.1.4 52 to 57 ms after the face). The merge opens 292 to 296 ms after the face | 0/4 / 3/4 / 0/4. The merge opens 290 to 334 ms after the face in all four. The miss is the probe's 250 ms check, which runs on Node's clock after an evaluate round trip, and in WebKit it landed after the open |
+  | fe300: in on the face, onto Mode at 150 ms, 900 ms, a click, back onto the face | 0/4 / 4/4 / 0/4. One press; the merge opens 294 to 296 ms after the face | 0/4 / 4/4 / 0/4. 291 to 340 ms |
+  | pressMoved: a press dock; moved onto the face, then Mode; a click on the face | 4/4 / 4/4 / 4/4 | 4/4 / 4/4 / 4/4 |
+  | stillPress (B-1) | 0/4 / 0/4 / 4/4 | 0/4 / 0/4 / 4/4 |
+
+- **`release-10-1-3.spec.ts`** whole on the merge, one worker, in the four combinations: in Chromium 62 pass and 2 fail in each, the D-1 CDP swipe cells, at their first assertion ("the swipe dispatched a press with no click"), before any hover; in WebKit 62 pass in each, the 2 swipe cells skipped (Chromium only). The build seat's reports (`readings/build-r3/r1013-*.json`) read as `MERGE.md` says, its rc.3 cells failing 4 of 4 in every combination of both engines.
+- **The note, against the files** (read only):
+  - The tracker. `NavDock.vue` as it stands (changed at 22:38, after the note's read) is still two `GlassDock`s 8 px apart in a centred row, both `:collapse="false"`, with Search and `DarkModeToggle` in the second. `FilterDock.vue` (18:00) is `:collapse="false"`. On 11.1.4 the cure's `onMouseEnter` returns at `isQuiet()`, so `hoverArmed` is never set on those docks and nothing of the cure runs. `GlassDock`'s slots on rc.3 and on the merge are `persistent`, the default, `collapsed`, `search` and `persistent-end`; `#actions` and the detached layout are the Configurator's (`ConfiguratorLayer.vue`). The open-at-rest answer matches the open-hold reading.
+  - The invitation. `refine` at 5eb8357; `SiteDock.vue` (21:12) is as the note says. The cards' dock is `collapse="open"`, `:expand-on="coarse ? 'press' : 'hover'"`, held from mount, and let go after the first press, key, wheel or touch (after the leave, under a fine pointer). It has no persistent slot. The second `GlassDock :collapse="false"` takes and drops a hold on `pointerenter` and `pointerleave`. The mark's line is in its header. `@utility site-dock` has `display: flex; justify-content: center; ... gap: 0.5rem`. Points 4 and 16, and the session's lines on them, are in `design/owner-2026-12-02-1656/NOTES.md` as quoted.
+  - The preview's numbers (`readings/build-r3/invite-slide-chromium.json`): the fold 6.84 to 6.90 s after the key, the dock 641.91 to 117.72 px wide at 1440, the capsule 262.09 px in 2 frames (59.39 px in 1 at 390), and the refold 6.03 to 6.08 s after the leave. The slide is half the width change, as a centred row gives. In WebKit, light, read only with the same blocking: the fold 6.89 s after the key at 1440 and 6.92 s at 390; the capsule 262.09 px and 59.39 px, each in one frame, and back by the same on the reopen; the refold 6.06 s after the leave at 1440 (`readings/critic-r3/invite-slide-webkit.json`). The requests it aborted were POSTs from the song's video player and Google's script checks; none went to the RSVP form.
+  - The voice. First person throughout, "Hi," and signed "Thanks,\nMike", with no internal ids. The register lint finds nothing in any file of round 3 (the note, `MERGE.md`, `resolve.sh`, the four resolved files, `ROOT.md`'s round 3).
+- **The record.** `ROOT.md` round 3 cures B-1 to B-3. Its tracker and invitation lines match the files; it says 11.1.4 carries the cure alone. `press-idle` is retired on the 21:24 ruling, as the pause file records. Its "For 11.2.0" carries the detached end, the along cells' wait, the persistent-face docks and the event-only reading. The build seat's deletions (the two trees' `node_modules` links and `r3-pw`) are gone and logged.
+- **Laws.** Nothing changes instantly: the merge gates a wait, every open and fold runs the morph, and the reduced-motion cells pass. There is no masking fallback. The timer reads `hoverIntent` at each start.
+
+### Notes (not blocking)
+
+1. **11.1.4 changed a persistent-face dock's seat claim, and the merge carries it.** On a dock whose summary is empty (keyframes.js's transport, atlas's crest), a press on a seat inside the wait, then any move on that seat, opens the dock a wait later, under the pointer. 11.1.3 and rc.3 keep it folded until the pointer leaves or presses elsewhere (my file, "an empty summary: a press on its seat inside the wait": RED on 11.1.4, the merge and the fix tree; GREEN on 11.1.3 and rc.3). The cause: `followHover` ends the seat's claim at any point off a persistent part, and `onPersistentPart` is false everywhere on an empty summary. `ROOT.md`'s "as before" for these docks misses it. Its reach is small: the press must land inside the 60 ms wait, and a longer rest opens such a dock before the press, as on 11.1.3. For 11.2.0: end the claim only off the persistent regions' boxes, and keep the empty-summary test for the wait alone.
+2. **Two guards no longer guard.** `hoverArmed` is set only by `startHover`, which sets `pointerAt`, and both are cleared together, so the two `pointerAt &&` tests in `followHover` never see null now that the cure's enter with no known point is gone. A few tokens; drop them or leave them.
+3. **The capsule's jump is partly the dock's.** The capsule moves in one or two frames because the cards' dock's box takes its folded width at once while its plate morphs. The note puts it on the row alone ("That is the row's layout, not the dock's"). The remedy it gives holds; the 11.2.0 item for the detached end should carry that the dock's box steps.
+4. `NavDock.vue` changed at 22:38, after the note's read ("as it stood at 20:33"); every claim still holds.
+5. Wording in `MERGE.md`: git marks five conflicted hunks in `useDockState.ts` (the listener block's adds and removes are two), and `resolve.sh` "does no `cd`" though it runs two inside command substitutions, both chained with `&&` under `set -e`.
+6. B-1's path is RED on rc.3 against rc.3's own rule too; the fix covers both.
+
+### Not run, and why
+
+- Real Safari, on the Mac or a phone: excluded by this run's rules; left to the owner's phone.
+- The full unit suite: not asked, and the merge changes only the dock's files.
+- `release-10-1-3.spec.ts` on rc.3: the build seat's reports read, not rerun.
+- The invitation's preview in Chromium (the build seat's reading stands) and in WebKit's dark scheme.
+
+### On disk
+
+My trees under `trees/`:
+- `critic-r3`, `critic-r3-rc3`, `critic-r3-1114` and `critic-r3-fix` (28 to 29 MB each);
+- `critic-r3-page-merge`, `-rc3`, `-1114` and `-fix` (1 MB each);
+- `critic-r3-pw` (160 KB), and `critic-r3-conflicted-useDockState.ts` (44 KB, the conflicted file as git left it, kept to read the hunks).
+
+Once the readings were taken I unlinked the four trees' `node_modules` links, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The session's permission check refused the `rm -rf` of the trees and of `critic-r3-pw` by literal path, so they are left for the owner with the earlier rounds' trees. Nothing reads them; `tools/critic-r3/build-witness.sh`, `chain.sh` and a clone remake them. Two stray empty clones that a mis-split path made at the start (184 KB each) were removed and logged. No server or browser of mine is left running.
+
+## Round 4
+
+Critic: claude-opus-5-5, 2026-12-03 03:03 to 05:17. Read in full: `ROOT.md` (round 4 on top, then rounds 3, 2 and 1; rounds 2 and 1 match the text committed at 2662dc1a6, and so do rounds 1 and 2 of this file, but for one blank line), `NOTE-wedding.md`, `merge/MERGE.md`, `merge/resolve.sh` and the four resolved files, `FROM-TRACKER.md`, `FROM-WEDDING.md`, and rounds 1 to 3 above. Branches, logs read first: `release/11.1.2` at 7d760cd54 (the cure, 11.1.4's version, the overlay's leave fix, its CHANGELOG line and two ratchet rebinds) and `release/11.2.0` at d515ec44b. Neither moved during the round, and neither `v11.1.4` nor `v11.2.0-rc.3` is tagged. My trees under `trees/`, each a `git clone --shared --no-checkout` of the repository with `docs/` out of its sparse checkout and `node_modules` a link to the main checkout's:
+
+- `critic-r4`: a branch at `release/11.2.0`'s head, `git merge --no-commit --no-ff release/11.1.2`, then `merge/resolve.sh`;
+- `critic-r4-rc3`: `release/11.2.0`'s head;
+- `critic-r4-1114`: `release/11.1.2`'s head.
+
+Witness pages `critic-r4-page-{merge,rc3,1114,fix}`, built by the build seat's `build-witness.sh` from its harness. Tools in `tools/critic-r4/`, readings in `readings/critic-r4/`. Engines: Playwright's Chromium headless shell and Playwright's WebKit. Nothing here is a reading of Safari.
+
+Verdict: holds after fixes. Round 3's two items are cured at their roots. A seat's press before the first move keeps the intent's arm, read GREEN in my unit cases and in both engines. The README's press line names the idle window's two arms, which are the code's. The merge replays to the tree `MERGE.md` gives, and its resolution is the one `ROOT.md` names. The cure's witnesses and the intent cells read as `MERGE.md` says, and so does the 10.1.3 spec, with Reduce Motion off. Every claim the note makes about the tracker and the invitation reads true against the files and branch it names. Two items block. One is in the merge: round 4's change gives the empty-summary seat claim (round 3's note 1) a second path, which the record says the merge does not have. The other is in the record: the 10.1.3 spec's rows "with Reduce Motion on" were read with it off.
+
+### Blocking
+
+**B-1. On a dock whose summary is empty, a seat pressed under a still pointer opens the dock at the next small move on that seat, however long after the enter the press came.**
+
+The path: an empty-summary dock comes under a still pointer on its seat (a page scrolled, a dock laid out or mounted under a resting pointer). The move gate keeps it shut. The reader presses the seat without moving; the seat acts and the dock stays shut. Then the pointer moves a few pixels on the same seat.
+
+- On the merge the dock opens a wait later, under the pointer on the seat it pressed.
+- On rc.3 it stays folded until the pointer leaves or presses elsewhere: 11.1.3's seat claim.
+- On 11.1.4 it opened at the enter, before the press (11.1.4 has no move gate).
+- On round 3's resolution the seat's press dropped the arm, so the move started nothing (code read; that tree is gone).
+
+Readings:
+
+- Unit (`tools/critic-r4/GlassDock.critic-r4.test.ts`, "a press there at any time, then a small move on it: folded (the seat's claim)": a still enter, 2 s, a press, a 4 px move): RED on the merge ("opened under the pointer on the seat it pressed"), GREEN on rc.3, RED on 11.1.4 at its first line (open with no move).
+- Browser (`probe-intent.mjs` `emptyStillPress`: `face=0`, the Mode seat wheeled under a still pointer, 1.2 s, a press with no move, then a 4 px move on the seat). Chromium: rc.3 4/4; the merge 0/4, open 69 to 76 ms after the move, the seat 5 px from where it was pressed (this page's dock grows on both sides from the centre); 11.1.4 0/4, open with no move. WebKit: rc.3 4/4; the merge 0/4, open 68 to 74 ms after the move, the seat 5 px from where it was pressed; 11.1.4 0/4, open with no move.
+- Root: two lines meet. Round 4's `onPressStart` keeps the intent's arm across a seat's press, so the first move after it starts the hover. `followHover` ends the seat's claim at any point off a persistent part, and `onPersistentPart` is false everywhere on an empty summary (round 3's note 1). Before round 4 the press dropped the arm, and the second line was reached only by a press inside the 60 ms wait of a moved enter.
+- The record says otherwise. `ROOT.md` round 4, note 1: "the merge carries 11.1.4's behaviour and no more. Its reach is small: the press must land inside the 60 ms wait". The B-1 row's "the change reaches nothing but a seat's press before the first move" is true of the line and not of what follows it on an empty summary.
+- Read with the record's own 11.2.0 item ("end the claim only off the persistent regions' boxes, and keep the empty-summary test for the wait alone"): `tools/critic-r4/fix-empty-claim.diff`, two lines changed and one added in `onPersistentPart` and `followHover`, written into my tree and taken out after (`fix-read.sh`). There the dock suites whole, with the round-3 and round-4 critics' files (345 cases), read 341 pass, 1 expected fail, 1 skipped and 2 fail. The two that fail fail on every tree: the round-3 file's press-line case, which asserts the line round 4 corrected, and my scroll reading (note 3). Both empty-summary paths fold, the 60 ms one and this one. Chromium, on a page built from it: `emptyStillPress`, `emptyScroll`, `stillPress`, `stillPressSeat` and `scrollEnd` 4/4 each. WebKit, the same five: 4/4 each.
+
+Needed, one of two:
+
+- The merge takes the 11.2.0 item (that diff, or any form that ends the claim only off the regions' boxes), and the item comes off 11.2.0's list. This gives back rc.3's behaviour on both paths.
+- Or `ROOT.md` and `merge/MERGE.md` say what the merge does: on such a dock, a press on a seat at any time after a still enter, or inside the wait of a moved enter, then any move on that seat, opens the dock under the pointer, where rc.3 keeps it folded.
+
+**B-2. The 10.1.3 spec's rows "with Reduce Motion on" ran with it off.**
+
+`tools/build-r4/r1013.config.ts` (and round 3's, `tools/build-r3/`) passes the setting as `use.reducedMotion`. Playwright 1.61.1 has no `reducedMotion` option: the context's options come from a fixed list of fixtures (`node_modules/playwright/lib/index.js`, `_combinedContextOptions`), which has `colorScheme` and not `reducedMotion`, so the key is dropped without a word. The spec says as much of `test.use({ reducedMotion })` above its D-3 describe, which sets `contextOptions` and so is the one cell that ran reduced. The colour scheme did apply.
+
+- So `MERGE.md`'s four "reduced" rows, and `ROOT.md`'s "in each combination" for the spec in rounds 3 and 4, are second reads with Reduce Motion off. My own spec runs used the same config and have the same flaw (below).
+- The probes are not touched: `probe.mjs` and `probe-intent.mjs` set it in `browser.newContext`, so the cure's witnesses and the intent cells were read under Reduce Motion as the record says. The hover rules were read there.
+- Read with Reduce Motion on (`tools/critic-r4/r1013-reduce.config.ts`, the same config with `contextOptions: { reducedMotion }`, run by `reduce-read.sh`), Chromium: light only. The merge: 28 pass, 26 fail and 10 time out. 11.1.4: the same, and all 64 cells alike (`ctx-compare.py`). Every cell that fails asserts a morph ("the hover armed a morph", "the click-away armed a morph", "the expand morphed") or waits a minute for a frame mid-travel that a jump never paints, but for the two swipe cells, which fail as they do without it. The 28 that pass are the cells that assert no morph: the four 11.1.4 cells (the rest on the persistent seat), the clicks and taps on the seats, D-3, and the focus, drag and right-click cells. So under Reduce Motion the merge reads as 11.1.4 does. Dark was not read this way: four runs would outlast the guard's 30 minutes, so I stopped `reduce-read.sh` after the merge's light run, as its dark run began, and read 11.1.4's light run next (`reduce-1114.sh`; `reduce-read.log` says so). WebKit was not read this way (below).
+
+Needed: `MERGE.md`'s table and `ROOT.md`'s two spec lines say the "reduced" rows ran with Reduce Motion off, and either drop them or read the spec again with the setting in `contextOptions`. Read that way, the spec's motion cells fail on every tree, so the row that tells anything is a comparison with 11.1.4's, as above, not a pass count.
+
+### What holds
+
+- **Round 3's items.**
+  - B-1. `onPressStart` clears only a running timer on a seat's press, and the arm stays. My cases, each a still enter on the switch and a press there before any move, then:
+    - straight onto the face: open a wait after the move;
+    - with `hoverIntent` 300: shut at 250 ms, open by 350;
+    - a first move that stays on the switch: shut; then onto the face: open;
+    - a press that focuses the switch, as Chromium's does: shut through it, focus on the switch, then the face opens it;
+    - a vertical dock, the same path along its column;
+    - a press dock: moves on the face open nothing, and a press on the face opens it;
+    - keyboard focus on the switch: open at once.
+
+    One more case: a dock opened by focus and folded by `collapse()` under the pointer, whose moves then open nothing. All 8 are GREEN on the merge. On rc.3 the five that need the arm are RED. On 11.1.4 all are GREEN but `hoverIntent` 300, a prop 11.1.4 does not have.
+  - B-2. The README's press line, the `expandOn` prop's doc and the option's doc name the mount and `release()` as the window's arms, and say `expand()` arms none. The code arms the window in two places: at mount (`if (state.value === "hover") scheduleCollapse()`) and in `release()`'s grace. `onPressStart` re-arms only a window already armed. Under `"press"`, `onMouseLeave` and `onFocusOut` return before they could arm one.
+- **The replay.**
+  - In `trees/critic-r4`, the merge of `release/11.1.2` at 7d760cd54 conflicts in `useDockState.ts` (five hunks) and the four orchestrator files. `resolve.sh` leaves nothing unmerged and prints `953beac7020e8813d7ccd4ec979a44ed8806a9d9` with "MERGE.md's" (22 files, 1692 lines added, 258 removed).
+  - Against dc0b47007 and against f47c6a164, `git merge-tree --write-tree` with the resolution put into a throwaway index gives `61ef5f245379087c7c06745fcdd9f6a8e13cd37b` for both (5 files, 575 and 66).
+  - The two trees differ in the leave fix's 17 files and in no file of the dock's. Of those 17, `outside.ts` changes in its doc comment only, and the overlay's `index.ts`, which the dock imports, does not change.
+  - `MERGE.md`'s counts read true: `useDockState.ts` +114 −30 against rc.3 and +180 −34 against 11.1.4, the prop docs +12 −9, the hover file +104 −33 against 11.1.4's with 15 cases.
+  - `resolve.sh` refuses a relative path, a missing one, the main checkout, a subdirectory of a tree and a tree with no merge in progress, each before any git write. It never commits.
+- **The resolution, against the brief.** As round 3's critic read it, with round 4's change:
+  - the cure's `followHover` stands, and `startHoverIntent` is the one timer with `hoverIntent`'s delay;
+  - `startHover(e)` is the gate, taking the point from the pointer event;
+  - `onMouseEnter` arms only an enter the root's `pointerenter` did not see;
+  - each `syncDerived` line clears its own flag;
+  - the README states both hover rules once and says "an empty summary".
+
+  No exported name, prop, emit, slot or signature changes, and no public type changes but doc comments. The lines the merge adds to `src/` carry no ids.
+- **Units** (`--maxWorkers=2`).
+  - The dock suites whole on the merge: 34 files, 315 pass, 1 expected fail, 1 skipped. Among them are rc.3's hover-intent, run-plain, intent-move, press-posture and idle-window files and the merged persistent-hover file.
+  - The merged hover file on rc.3: 9 of 15 fail, the nine `MERGE.md` names.
+  - The round-3 critic's file on the merge: 15 of 17. The two that fail are the ones `MERGE.md` names: the press line it corrects, and the 60 ms empty-summary path.
+  - My file, 11 cases: 9 pass on the merge. The two that fail are B-1 and the reading in note 3. On rc.3, 6 fail: five need the arm, plus the reading. On 11.1.4, 3 fail: `hoverIntent`, the empty summary opening with no move, and the reading.
+- **vue-tsc** on the merge: `tsconfig.src.json` and `tsconfig.json` exit 0. `tsconfig.test.json` exits 2 with the two `FourierField.smoke.test.ts` errors 11.1.3 has.
+- **The intent cells** (`probe-intent.mjs`, the dock 700 px down the page; light and dark, Reduce Motion off and on; rc.3 / the merge):
+
+  | cell | Chromium | WebKit |
+  | --- | --- | --- |
+  | scroll: `hoverIntent` 300, the face wheeled under a still pointer, a 4 px move | 4/4 / 4/4. The merge opens 318 to 326 ms after the move | 4/4 / 4/4. The merge 317 to 326 ms after the move |
+  | scrollEnd: Mode wheeled under it, a move on the seat, then the face | 0/4 / 4/4. rc.3 opens after the move on the seat; the merge 300 to 311 ms after the face | 0/4 / 4/4. The merge 274 to 287 ms after reaching the face |
+  | flick | 4/4 / 4/4. The merge 74 to 82 ms after the enter | 4/4 / 4/4. The merge 73 to 77 ms |
+  | stillPress (round 3's B-1) | 0/4 / 4/4. The merge opens 92 to 101 ms after the move began. 11.1.4: 4/4 | 0/4 / 4/4. The merge 80 to 87 ms. 11.1.4: 4/4 |
+  | stillPressSeat (mine): the same, with a 4 px move on the seat first | 0/4 / 4/4. Shut after the move on the seat; open 91 to 101 ms after the move onto the face began. 11.1.4: 4/4 | 0/4 / 4/4. 73 to 81 ms. 11.1.4: 4/4 |
+  | stillFace (mine): Mode wheeled under it, no press, the first move onto the face | 4/4 / 4/4. The merge opens 291 to 312 ms after reaching the face | 3/4 / 4/4. The merge 276 to 294 ms. rc.3's one miss is its 250 ms check: rc.3 counts from the first move, which is still on the seat |
+  | ef300 | 0/4 / 4/4. rc.3 opens on the seat; the merge 298 to 303 ms after the face | 0/4 / 4/4. The merge 272 to 278 ms after the face |
+  | fe300 | 0/4 / 4/4. On rc.3 the click misses Mode; the merge takes one press and opens 290 to 295 ms after the face | 0/4 / 4/4. The merge takes one press and opens 270 to 305 ms after the face |
+  | scrollFaceEnd, emptyScroll, pressMoved | 4/4 / 4/4 each | 4/4 / 4/4 each |
+  | emptyStillPress (mine, B-1) | 4/4 / 0/4 | 4/4 / 0/4 |
+
+- **The cure's witnesses** (`probe.mjs`, the tracker's dock of 02:03; rc.3 / the merge):
+
+  | cell | Chromium | WebKit |
+  | --- | --- | --- |
+  | rest | 0/4 / 4/4. rc.3 opens 120 to 131 ms after arrival | 0/4 / 4/4. rc.3 opens 46 to 88 ms after arrival |
+  | slow | 0/4 / 4/4. rc.3 opens 402 to 470 ms before arrival | 0/4 / 4/4. rc.3 opens 448 to 545 ms before arrival |
+  | restSearch | 0/4 / 4/4 | 0/4 / 4/4 |
+  | face | 4/4 / 4/4. The merge opens 110 to 136 ms after arrival | 4/4 / 4/4. 48 to 98 ms |
+  | crossEF | 0/4 / 4/4. The merge opens 133 to 148 ms after the move onto the face | 0/4 / 4/4. 80 to 120 ms |
+  | crossFE | 0/4 / 4/4 | 0/4 / 4/4 |
+  | tap, touchHover: 390, touch | 4/4 / 4/4 each | 4/4 / 4/4 each (the build seat did not run these in WebKit) |
+  | pressDesk | 4/4 / 4/4 | 4/4 / 4/4 (likewise) |
+  | vRest / vFace | 0/4 / 4/4; 4/4 / 4/4 | 0/4 / 4/4; 4/4 / 4/4 |
+  | refold (no pass line) | alike on both trees: folded by `collapse()`, still folded on the face, the switch flips, folded after the click and back on the face | the same |
+  | along (no pass line; 11.2.0's list) | both open before the pointer reaches the switch, 169 to 222 ms after the crossing began; the switch moves 445.08 px | the same, 138 to 183 ms; 445.16 px |
+
+- **`release-10-1-3.spec.ts`**, whole on the merge, one worker, in the config's four combinations, which by B-2 are light and dark with Reduce Motion off, each twice.
+  - Chromium: 62 pass and 2 fail in each run. The two are the D-1 CDP touch-swipe cells, failing at their first assertion ("the swipe dispatched a press with no click") before any hover.
+  - WebKit: 62 pass and those 2 skipped (Chromium only) in three runs. In the fourth (the config's "light, reduced", so light with Reduce Motion off) 61 pass and one fails; see note 6.
+- **The note, against the files** (read only).
+  - The tracker. `NavDock.vue` (22:38) is two `GlassDock`s, both `:collapse="false"`, in a centred row 0.5rem apart, with Search and `DarkModeToggle` in the second. `FilterDock.vue` (18:00) is `:collapse="false"`. The tracker is on glass-ui 11.1.3.
+  - `GlassDock`'s slots on the merge (so on rc.3) are `persistent`, the default, `collapsed`, `search` and `persistent-end`. The open-at-rest answer matches the open-hold reading and the code above. The 447 px is the round-2 critic's `pairFold` reading.
+  - The invitation. `refine` at 5eb8357, `SiteDock.vue` and `@utility site-dock` as the note says: the cards' dock `collapse="open"`, `:expand-on="coarse ? 'press' : 'hover'"`, held from mount and let go after the first press, key, wheel or touch. It has no persistent slot. The second dock is `:collapse="false"` and holds the first on `pointerenter`. The mark's line is in its header.
+  - The preview on 127.0.0.1:4180 serves a build of 21:14 from `refine` (its CSS has `site-dock` and `dock-actions`, and no `cards-seat`). The note's preview numbers are round 3's readings (`readings/build-r3/invite-slide-chromium.json`, the reopen at 390 included). The invitation's worktree has moved since; see note 2.
+  - Voice: first person, "Hi," and "Thanks,\nMike", no internal ids.
+  - The register lint finds nothing in the note, `MERGE.md`, `resolve.sh`, the four resolved files or `ROOT.md`'s round 4.
+- **The record.** `ROOT.md` round 4 cures round 3's two items and reads true on the branches, the tags, the tree hashes and the trees left on disk. `merge-r3` holds `953beac7` staged, with no `node_modules` link, and the build seat's deletions are logged. It is false on B-1's reach and on the spec's reduced rows (B-2), and its consumer line holds for 00:50 only (note 2).
+- **Laws.** Nothing changes instantly: the merge gates a wait, every open and fold runs the morph, and the probes' cells under Reduce Motion pass, as does D-3. No masking fallback.
+
+### Notes (not blocking)
+
+1. **The seat-press block is six lines where one reads the same.** `if (seatAct && hoverIntentTimer) clearHoverIntent();` does what the block does, by the invariant the record states (a timer runs only once the gate has disarmed the intent). Read on my tree (`chain.sh`, `oneline`): the dock suites whole with both critics' files, 345 cases: the same 339 pass and the same 4 fail as with the block. The two-line comment can stay over it.
+2. **The invitation's own worktree now holds the capsule still.** Since the build seat's read at 00:50, the `refine` worktree has uncommitted changes: `SiteDock.vue` at 02:01, `styles.css` at 01:53. They set the cards' dock in a `.cards-seat` as wide as the dock stands open, "so nothing beside it moves through a fold or an opening: the capsule of day, night and the song keeps its place". Its header also says glass-ui 11.1.3 has no detached `#actions` slot. Neither change is on the branch or the preview. The note's capsule bullet is true of both, and its remedy is the one the worktree takes. Before the note goes, that bullet could say the seat in their worktree is the layout it means (not measured here). `ROOT.md` round 4's "the `refine` worktree's `src/parts/SiteDock.vue` and `src/styles.css` equal the branch's" holds for 00:50 only.
+3. **A face carried under a still pointer after a moved enter on the end opens the dock with no move.** This is a vertical dock in a scroller: the pointer moves onto its end, then a scroll brings the face under the still pointer. The engine's boundary `mouseover` reaches `followHover`, and the wait starts. The README says "a move from there onto the face starts the wait". The case is RED on the merge, on rc.3 (which had already opened on the end) and on 11.1.4 alike, so it is not the merge's. It belongs with 11.2.0's item on reading the pointer only from events. Unit only.
+4. **The `hoverIntent` prop's doc** says the wait is "counted from its move into the dock". For an enter on the persistent end it counts from the move onto the face, as the README says. Wording.
+5. **My own two slips.** zsh did not split a pair in my first clone loop, and git made two empty clones at paths with a space (184 KB each). I removed both and logged them. I also edited `chain.sh` while bash was running it. I stopped that run while the guard was still holding it for headroom, before any step had run, and started it again (`chain-a.log` says so).
+6. **One WebKit cell of the 10.1.3 spec read RED once.** D-2, 390, the right-anchored collapse: "the last morph frame is the settled box", 1.03 px against a bound of 1 (`readings/critic-r4/r1013-webkit-merge-light-reduce.log`). The same cell, under the same conditions (B-2), passed in my other three WebKit runs, in Chromium's four, and in the build seat's run of that combination. The merge changes no file of the morph's: its `src/` diff against rc.3 is the dock's state, README and prop docs, the overlay's leave fix, the dialog, menus, popover and select contents, and the sheet. I take it for a frame-sampling margin, not the merge's. It is not read again: my re-read of it on the merge and on 11.1.4 (`d2-reread.sh`) waited 23 minutes for the WebKit lock behind other sessions' runs; I stopped it seconds after it was admitted, before it ran a cell, so that my one heavy run at a time could be the Chromium read in B-2, and I did not queue it again (`chain-webkit.log` says so).
+
+### Not run, and why
+
+- Real Safari, on the Mac or a phone: excluded by this run's rules; left to the owner's phone.
+- The full unit suite: the merge changes the dock's files and the leave fix's; the dock suites were read whole, and the leave fix's own suites belong to 11.1.4's lane.
+- The invitation's preview: not loaded. Its build (21:14) is the one round 3 read, and the worktree's seat is not built or served; I built nothing of the invitation's. The tracker: read from its files; no server of its started or loaded.
+- `release-10-1-3.spec.ts` on rc.3: the build seat's reports stand (its four 11.1.4 cells RED in every combination; B-2 applies to its reduced rows too).
+- The 10.1.3 spec with Reduce Motion carried in `contextOptions`, in dark and in WebKit: not read. Dark: B-2. WebKit: the lock kept my one-cell re-read waiting 23 minutes (note 6), and I did not queue the whole spec behind it.
+- The re-read of WebKit's one D-2 failure: stopped before it ran a cell (note 6).
+
+### On disk
+
+- Kept, as the record: `tools/critic-r4/` (the scripts and configs, my unit file, `fix-empty-claim.diff`) and `readings/critic-r4/`.
+- Not deleted: my trees `trees/critic-r4` (30 MB; the merge staged and not committed, `MERGE_HEAD` set, its index the tree `953beac7` and its working files equal to it), `trees/critic-r4-rc3` (29 MB) and `trees/critic-r4-1114` (28 MB), each with `node_modules` a link to the main checkout's, and the four witness pages `trees/critic-r4-page-{merge,rc3,1114,fix}` (1 MB each). Every reading from them is taken. This session's permission check refused their removal, and I did not try it another way, so they are left for the owner to remove; nothing in them is needed.
+- Playwright's output for my runs is in this session's scratchpad (`critic-r4-pw`, 1.3 MB), which is not kept.
+- The stopped WebKit re-read left its run marker in `~/.claude/guard/runs/` (73e50f457d) and no process; the reaper clears markers.

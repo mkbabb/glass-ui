@@ -1,0 +1,16 @@
+# 2026-12-03 01:24 git merge-tree --write-tree of release/11.2.0 (d515ec44b) with each 11.1.4 commit, in trees/merge-r3,
+# then the four resolved files (the clone's staged blobs) and release/11.2.0's four orchestrator files put into a
+# throwaway index (GIT_INDEX_FILE in the session scratchpad, removed after); the clone's own index and files untouched.
+f47c6a164: merge-tree 75548015d8a4eb9c346ddfb117b6538622ac5826, resolved 61ef5f245379087c7c06745fcdd9f6a8e13cd37b
+dc0b47007: merge-tree cb4f85b1db731ffdfc88fe59d0249347f30702c6, resolved 61ef5f245379087c7c06745fcdd9f6a8e13cd37b
+the clone's own index (dc0b47007 merged by resolve.sh): 61ef5f245379087c7c06745fcdd9f6a8e13cd37b
+# 2026-12-03 01:59 release/11.1.2 moved at 01:45 (the leave fix c55b2add5, its CHANGELOG lines 8e2f0fbab, the rebind 7d760cd54). The same
+# reading against its new head: the conflicted set, then the resolution in a throwaway index.
+merge-tree: 36c79a62ebd904cb7d21100b5e127b65e614454b
+merge-tree: .bundle-ratchet
+merge-tree: CHANGELOG.md
+merge-tree: package-lock.json
+merge-tree: package.json
+merge-tree: src/components/dock/composables/useDockState.ts
+7d760cd54: resolved 953beac7020e8813d7ccd4ec979a44ed8806a9d9
+against d515ec44b:  22 files changed, 1692 insertions(+), 258 deletions(-)

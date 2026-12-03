@@ -1,0 +1,21 @@
+[03:49:54] chromium done; queueing for the WebKit lock under guarded --exclusive webkit --timeout 90
+[04:00:09] chain webkit
+[04:00:09] start probe-intent-webkit
+[04:06:13] end probe-intent-webkit exit 0
+[04:06:13] start probe-intent-1114-webkit
+[04:07:04] end probe-intent-1114-webkit exit 0
+[04:07:04] start probe-intent-fix-webkit
+[04:08:32] end probe-intent-fix-webkit exit 0
+[04:08:32] start probe-cure-webkit
+[04:13:45] end probe-cure-webkit exit 0
+[04:13:45] start r1013-webkit-merge-light-no-preference
+[04:16:25] end r1013-webkit-merge-light-no-preference exit 0
+[04:16:25] start r1013-webkit-merge-light-reduce
+[04:19:15] end r1013-webkit-merge-light-reduce exit 1
+[04:19:15] start r1013-webkit-merge-dark-no-preference
+[04:22:03] end r1013-webkit-merge-dark-no-preference exit 0
+[04:22:03] start r1013-webkit-merge-dark-reduce
+[04:24:48] end r1013-webkit-merge-dark-reduce exit 0
+[04:24:48] chain webkit done
+[04:24:54] guarded exit 0
+[04:50:13] d2-reread.sh: queued for the webkit lock 04:26 to 04:49, admitted at 04:49:57 and stopped by me seconds later, before Playwright printed a line (its log is empty); no process of it is left. The Chromium read (reduce-read.sh) runs first.
