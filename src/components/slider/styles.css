@@ -287,6 +287,16 @@
     box-shadow: var(--focus-ring-shadow);
 }
 
+/* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
+   end the keys move, so focus passing from one end to the other changed nothing on
+   screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
+   beside the track's; a single thumb keeps the track's ring alone. */
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+    outline: var(--focus-ring-width) solid
+        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline-offset: 2px;
+}
+
 /* THE WEIGHT-TRAIN. The fill is a column of warm glass you PULL: it compresses Y and
    widens X on the grab, smears toward the drag by the live `--atom-drag-v`, and
    overshoots on release. The track never moves — only the fill deforms, on the
@@ -458,9 +468,12 @@
     }
     /* Forced colours drop every box-shadow, the focus ring with them, so the focused
        track (the valid and invalid arms) and the focused spectrum thumb draw a
-       system-colour outline instead. */
+       system-colour outline instead. A range's focused end keeps its outline in
+       `Highlight` too: the thumb opts out of forced colours, so its ink is not swapped
+       for a system colour on its own. */
     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
-    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
+    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
+    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
         outline-offset: 2px;
     }

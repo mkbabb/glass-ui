@@ -159,6 +159,49 @@ function getRootEl(): HTMLElement | null {
 
 const { isHeld } = useDockHold(getRootEl);
 
+/* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
+   match a script focus as `:focus-visible` unless a mouse focused something just before
+   it, so a released mouse, pen or touch press left the keyboard ring on the track, and on
+   each end of a range. A thumb a press focused is focused again with `focusVisible:
+   false`: once reka's own `pointerdown` has run (`onPointerDown`, below), and whenever
+   focus moves while the hand holds the slider, as when a range's two ends cross. The
+   first key on that thumb asks for the ring again, since Chromium keeps a focus taken
+   with `focusVisible: false` unringed through later keys. */
+const KEYS_WITHOUT_RING = new Set(["Shift", "Control", "Alt", "Meta", "Tab"]);
+let pressFocused: HTMLElement | null = null;
+let refocusing = false;
+
+function refocus(thumb: HTMLElement, focusVisible: boolean): void {
+    refocusing = true;
+    try {
+        thumb.blur();
+        thumb.focus({ preventScroll: true, focusVisible });
+    } finally {
+        refocusing = false;
+    }
+}
+
+function quietPressFocus(target: EventTarget | null): void {
+    if (refocusing || !(target instanceof HTMLElement)) return;
+    if (!target.matches(".slider-thumb") || !getRootEl()?.contains(target)) return;
+    if (!target.matches(":focus-visible")) return;
+    pressFocused = target;
+    refocus(target, false);
+}
+
+function onFocusIn(event: FocusEvent): void {
+    if (grabbed.value) quietPressFocus(event.target);
+}
+
+function onKeyDownCapture(event: KeyboardEvent): void {
+    const thumb = pressFocused;
+    if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
+    pressFocused = null;
+    if (document.activeElement === thumb && !thumb.matches(":focus-visible")) {
+        refocus(thumb, true);
+    }
+}
+
 /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
    the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
    thumb drag rather than at the press, so the offset carries that first move's travel
@@ -168,6 +211,7 @@ const { isHeld } = useDockHold(getRootEl);
    `pointermove` at the press point: the offset is then the true grab, the value does
    not move, and every later move tracks the pointer 1:1 on the same frame. */
 function onPointerDown(event: PointerEvent): void {
+    quietPressFocus(document.activeElement);
     const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
     if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
     thumb.dispatchEvent(
@@ -396,6 +440,7 @@ onMounted(() => {
         data-control-target
         :class="props.class"
         :data-variant="v"
+        :data-range="isRange || undefined"
         :data-size="s"
         :data-invalid="props.invalid || undefined"
         :data-held="isHeld || undefined"
@@ -412,6 +457,8 @@ onMounted(() => {
         @pointercancel="onLetGo"
         @lostpointercapture="onLetGo"
         @pointerdown="onPointerDown"
+        @focusin="onFocusIn"
+        @keydown.capture="onKeyDownCapture"
     >
         <!--
             The focus veil — the world's half of the grasp, TELEPORTED to `<body>`.
