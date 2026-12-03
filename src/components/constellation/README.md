@@ -549,3 +549,37 @@ Constellation renders on **Canvas2D** through `useCanvas2D` over the shared
 `createCanvasLifecycle` leaf. Its deterministic CPU field feeds one edge scan and one ordered vector
 paint; the consumer overlay is the final pass. Constellation owns no WebGPU/WebGL setup, shader,
 bridge, or GPU context.
+
+## The still field (`StillConstellation`)
+
+The constellation's still register: real positions joined by proximity hairlines,
+painted once as one SVG. It has no canvas, no GPU context, no frame loop, no transition
+and no pointer response, and it is decorative (`aria-hidden`).
+
+```vue
+<StillConstellation :nodes="points" :aspect="2.67" :link="0.045" :degree="3" fit="meet" />
+```
+
+- `nodes` are `[x, y]` pairs in the unit square (`StillPoint`); `aspect` is the field's
+  width over its height, so a link is the same length across and down.
+- Every pair within `link` (a share of the width, default 0.045) joins by the live
+  lattice's falloff, `1 − d²/reach²`.
+- Each point keeps at most `degree` hairlines (default 3), nearest first, and a pair
+  joins only while both ends have room. Real places cluster, and joining every pair in a
+  city draws a star-shaped knot; capped, a cluster reads at the density of the open
+  country.
+- The edges fall into three opacity buckets (1/6, 1/2 and 5/6 of the edge ink), so the
+  DOM is four paths whatever the point count, and nothing is computed again until the
+  props change.
+- Edges take `--constellation-edge`, else the host's text colour, so a host that sets
+  only `color` (for example the foreground at 14 %) draws its hairlines in that colour
+  at the buckets' weights. The live lattice's `--constellation-edge-alpha` is not
+  applied: the host's ink sets the hairlines' strength.
+- Nodes take `--constellation-node`, which the root sets to the live lattice's node tone
+  in both schemes, so they paint that tone at full strength unless the host sets the
+  token. Set both tokens to dim the whole field to texture.
+- `fit` is `meet` (the whole field in the box, default) or `slice` (the box filled,
+  centred and cropped).
+
+It draws places and proximity only. It is not a data-graph renderer: there are no
+labels, no weights from data, no layout and no hover.

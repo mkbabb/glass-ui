@@ -258,6 +258,18 @@ export function stepField(
 import type { ConstellationEdge } from "./constellationTypes";
 
 /**
+ * The one edge falloff law: two points `d` apart (`d2 = d²`) under a reach `r`
+ * (`reach2 = r²`) join with weight `1 − d²/r²`, and not at all at or past the reach. The
+ * live lattice's scan and the still field (`stillField.ts`) both call it, so the two
+ * registers share the falloff. They do not share the ink: the lattice paints its palette
+ * on a canvas, and the still field the host's ink in SVG.
+ */
+export function edgeAlpha(d2: number, reach2: number): number {
+    if (!(reach2 > 0) || d2 >= reach2) return 0;
+    return 1 - d2 / reach2;
+}
+
+/**
  * Scan the proximity graph and return its edge SET (the `1 − d²/reach²` distance-falloff
  * weight per pair within `reach = link·k`). `accentIndex ≥ 0` marks the edges incident on
  * that node (the flagged-node tether). Pure + node-testable; the render loop calls it each
@@ -283,7 +295,7 @@ export function buildEdges(
             const dy = a.y - b.y;
             const d2 = dx * dx + dy * dy;
             if (d2 > reach2) continue;
-            const alpha = 1 - d2 / reach2;
+            const alpha = edgeAlpha(d2, reach2);
             const accent =
                 accentIndex >= 0 && (i === accentIndex || j === accentIndex) ? 1 : 0;
             edges.push({
@@ -332,7 +344,7 @@ export function appendPointerWeb(
             ay: pointer.y,
             bx: p.x,
             by: p.y,
-            alpha: 1 - d2 / reach2,
+            alpha: edgeAlpha(d2, reach2),
             accent: 0,
             focus: 1,
         });
