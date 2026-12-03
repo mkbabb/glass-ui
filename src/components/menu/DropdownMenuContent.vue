@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
+import { injectDropdownMenuRootContext } from "reka-ui";
+import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
     FocusOutsideEvent,
     PointerDownOutsideEvent,
@@ -103,6 +106,16 @@ const leave = useLeaveFinished({
     open: () => menuRoot?.open.value ?? false,
     emit: () => emit("leaveFinished"),
 });
+/* A leaving menu holds where it is, takes nothing and returns focus itself
+   (`_shared/overlay/leaving-popper.ts`); a context menu stands at a point already. */
+const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRootContext(null);
+const contentRef = ref();
+const leaving = useLeavingPopper({
+    open: () => menuRoot?.open.value ?? false,
+    anchor: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
+    trigger: () => dropdownRoot?.triggerElement.value,
+    content: () => unrefElement(contentRef),
+});
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
@@ -121,15 +134,20 @@ const contentAttrs = computed(() =>
             v-bind="{
                 ...placementProps,
                 ...forwardedAttrs,
+                reference: leaving.reference.value,
                 ...contentAttrs,
                 ...leave.attrs,
             }"
             :data-plate="firm ? 'firm' : undefined"
+            :inert="leaving.inert.value"
+            ref="contentRef"
             @escape-key-down="emit('escapeKeyDown', $event)"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
-            @interact-outside="emit('interactOutside', $event)"
-            @close-auto-focus="emit('closeAutoFocus', $event)"
+            @interact-outside="
+                emit('interactOutside', $event), menuRoot?.modal.value || leaving.outside($event)
+            "
+            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
             <slot />
         </component>

@@ -84,6 +84,49 @@ the additions below. Nothing is removed or renamed.
   and the band take a host's `--hm-ink`, else `--primary`, and a mark's own `color`
   still wins.
 
+## 11.1.4 — 2026-12-02
+
+A patch on 11.1.3 for a folded dock under a mouse, and for how lists, menus, popovers and
+sheets leave. Nothing is removed or renamed.
+
+- **A folded dock stays folded while the pointer rests on its persistent end.** A
+  pointer that came to rest on a folded dock's switch opened the dock after the hover
+  wait, and the open carried the switch away, so the click landed on whatever seat
+  slid under the pointer. Now, while the dock is folded, a pointer on a persistent
+  region (its seats, the gaps between them, and the plate around them out to the
+  dock's edge) leaves it folded, and the seat takes the first click where it stands.
+  A hover anywhere else opens the dock after the usual wait. Moving from the persistent
+  end onto the face starts the wait at that move; reaching the persistent end before
+  the wait ends drops it. Keyboard focus, touch and an open dock behave as before. A
+  dock whose folded face is its persistent seats keeps opening on any hover.
+
+- **A leaving list, menu or popover takes no keys or presses.** Focus returns to the
+  trigger as soon as the close has painted, and the leaving surface is inert, so Escape
+  then Enter reopens the list with its highlight where it was, and a tap at the trigger's
+  place reopens it with the value unchanged. A row picked in a sub-menu returns focus to
+  the menu's trigger the same way. A leaving modal Popover lifts its outside block as it
+  closes, so the page takes presses through its leave.
+
+- **The trigger leaves the screen-reader hide as focus lands on it.** A Select or a modal
+  menu hides the rest of the page while it is open; the close now lifts that hide from the
+  trigger and the part of the page it sits in at the moment focus arrives, and the rest
+  comes back when the surface has gone. Inside a modal Dialog, the Dialog's own hide stays.
+
+- **A leaving popper holds its place.** While it leaves it reads its trigger's box each
+  frame, so a trigger laid out again during the fade moves no part of it, and a scroll
+  carries it only by the scroll's own travel. A reopen after the trigger moved glides to
+  the new place.
+
+- **leave-finished comes after the last painted frame.** On a Dialog, a Sheet (detented or
+  not), a Popover, a menu, a Select, a Tooltip and a Toast, the event now fires one to three
+  frames after the content's last painted frame, most often two, rather than while the exit
+  still holds the content at full opacity or long after it has gone. The Dialog and the
+  Sheet keep `data-leave-key` on every frame of the leave.
+
+- **A detented Sheet's halo fades with its plate.** The halo paints at the plate's painted
+  opacity from one property they share, `--sheet-fade`, so a site that fades the plate takes
+  the halo with it.
+
 ## 11.1.3 — 2026-12-01
 
 A patch on 11.1.2 for a dock fixed to the foot of a phone's screen. Nothing is removed or

@@ -19,8 +19,9 @@ export interface UseDockStateOptions {
     /** Disable collapse behavior and keep the dock expanded. */
     alwaysExpanded?: Ref<boolean> | boolean;
     /** What opens the dock: a hover dwell (default) or a press. Under `"press"` the
-     *  hover, focus-in and idle-timer writers are inert, and focus leaving the dock
-     *  and its portals collapses it. */
+     *  hover and focus-in writers are inert, and focus leaving the dock and its portals
+     *  collapses it; a dock open without a press folds on the idle window only once the
+     *  mount (`initialExpanded`) or a `release()` arms it, never after `expand()` alone. */
     expandOn?: Ref<DockExpandOn> | DockExpandOn;
     /** The hover intent in ms, read as each hover starts. Defaults to `HOVER_INTENT_MS`. */
     hoverIntent?: Ref<number> | number;
@@ -68,7 +69,7 @@ export interface UseDockStateReturn {
      * answers a hand, and "a popover is open" is not one.
      */
     graspHeld: ComputedRef<boolean>;
-    /** Mouseenter handler — cancels a pending fold, and arms the hover intent when the root's own `pointerenter` did not (an enter that sent only this event). The root's `pointerenter` starts the intent, or arms it for the first pointer move inside. */
+    /** Mouseenter handler — cancels a pending fold, and arms the hover intent when the root's own `pointerenter` did not (an enter that sent only this event). The root's `pointerenter` starts the hover, or arms it for the first pointer move inside; the intent dwell runs only while the pointer is off a folded dock's persistent regions. */
     onMouseEnter: () => void;
     /** Mouseleave handler — schedules `hover → collapsed` after `collapseDelay`. */
     onMouseLeave: (e?: MouseEvent) => void;
@@ -216,7 +217,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        force-pinned pole. The imperative `expand()`/`collapse()` pair crosses it. */
     const isQuiet = () => getAlwaysExpanded();
     /* Under `expandOn: "press"` only a press (or Enter/Space on the summary) opens the
-       dock; the hover and focus-in writers and the idle timer never run. */
+       dock; the hover and focus-in writers never run. */
     const pressOnly = () =>
         (typeof expandOn === "string" ? expandOn : expandOn.value) === "press";
 
@@ -264,7 +265,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        engine sends the dock an enter with no move behind it. The root's own `pointerenter`
        decides, since every engine sends it before the move that brought the pointer in
        (one sends the compatibility `mouseenter` only after that move). An enter at a point
-       other than where the pointer last stood is that move, and starts the dwell. Otherwise
+       other than where the pointer last stood is that move, and starts the hover. Otherwise
        (the same point, or a point the page does not know) the enter only arms the intent,
        and the first pointer move inside that goes somewhere starts it. A move the engine
        sends after a scroll with the pointer still (the same screen point, no movement) is
@@ -501,7 +502,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             window.addEventListener(type, listener, true);
         }
         seatAct = onSeat(e.target);
-        if (seatAct) clearHoverIntent();
+        // A seat's press drops a running wait. No wait runs while the intent is armed,
+        // so the arm stays: a move onto the face after it is a hover.
+        if (seatAct && hoverIntentTimer) clearHoverIntent();
         if (seatAct && e.pointerType !== "mouse" && state.value === "collapsed") armLongPress(e);
     }
 
@@ -528,12 +531,16 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             root.addEventListener("pointerdown", onPressStart, true);
             root.addEventListener("pointerenter", onPointerEnter);
             root.addEventListener("pointermove", onPointerMove, { passive: true });
+            root.addEventListener("mouseover", onMouseMoveInside);
+            root.addEventListener("mousemove", onMouseMoveInside);
             window.addEventListener("pointerdown", onAnyPressStart, true);
             const unwatchPointer = watchPointer();
             onCleanup(() => {
                 root.removeEventListener("pointerdown", onPressStart, true);
                 root.removeEventListener("pointerenter", onPointerEnter);
                 root.removeEventListener("pointermove", onPointerMove);
+                root.removeEventListener("mouseover", onMouseMoveInside);
+                root.removeEventListener("mousemove", onMouseMoveInside);
                 window.removeEventListener("pointerdown", onAnyPressStart, true);
                 unwatchPointer();
             });
@@ -547,9 +554,11 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (getAlwaysExpanded()) {
             state.value = "pinned";
         }
-        // An open dock has no intent to arm: whatever opened it (the dwell, a focus, a
-        // press, `expand()`) used it, and a fold under a resting pointer arms nothing.
+        // An open dock has no intent or hover to arm: whatever opened it (the dwell, a
+        // focus, a press, `expand()`) used them, and a fold under a resting pointer arms
+        // nothing.
         if (state.value !== "collapsed") intentArmed = false;
+        if (state.value !== "collapsed") hoverArmed = false;
         if (onStateChange && prevState !== state.value) {
             onStateChange(state.value, prevState);
         }
@@ -630,38 +639,51 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         syncDerived();
     }
 
-    // --- Mouse handlers ---
+    /* A FOLDED DOCK'S PERSISTENT END IS NOT ITS FACE. The hover wait opens a folded
+       dock for a pointer resting on its folded face or the plate around it, never for
+       one resting on a persistent region: the open carries the persistent seats out to
+       the open dock's edge, so the seat the reader came to press would slide from under
+       the pointer and the press land on whatever took its place. A region's part of the
+       pill runs from its inner edge out to the dock's edge on its side, across the
+       dock's whole cross extent, so the rim a pointer crosses to reach a seat is the
+       seat's.
 
-    function onPointerEnter(e: PointerEvent) {
-        if (e.pointerType === "touch" || isQuiet() || pressOnly()) return;
-        if (state.value !== "collapsed") return;
-        clearHoverIntent();
-        const known = !Number.isNaN(pointerX);
-        if (known && (e.screenX !== pointerX || e.screenY !== pointerY)) startHoverIntent();
-        else armHoverIntent(e.screenX, e.screenY);
-    }
+       Where the pointer stands is read from the move that starts the hover (THE INTENT
+       COUNTS FROM A MOVE, above), then from the mouse's own moves inside the dock. From
+       that move until the dock opens or the pointer leaves, the wait runs while the
+       pointer is on the face, is dropped the moment it reaches a persistent region, and
+       starts again from a move back onto the face. A pointer that pressed a seat and
+       then moves onto the face is hovering the dock, and the seat's claim ends there. A
+       dock folded under the pointer is not reopened by its moves, as before. A dock
+       whose folded face is its persistent seats (an empty summary) has nowhere else to
+       hover, so a hover anywhere on it opens it, and a seat's press holds it folded
+       until the pointer leaves or presses elsewhere, as before. */
+    let hoverArmed = false;
+    let pointerAt: { x: number; y: number } | null = null;
 
-    function onMouseEnter() {
-        if (isQuiet() || pressOnly()) return;
-        clearTimer();
-        // The root's `pointerenter` has started or armed the intent. An enter it did not
-        // see (a chassis or a test that sends only this event) arms it.
-        if (state.value === "collapsed" && !intentArmed && !hoverIntentTimer) {
-            armHoverIntent(NaN, NaN);
+    /** Whether a point lies on a persistent region's part of the folded pill. */
+    function onPersistentPart(at: { x: number; y: number }): boolean {
+        const root = rootEl.value;
+        if (!root || root.getAttribute("data-summary") === "empty") return false;
+        const vertical = root.classList.contains("vertical");
+        const box = root.getBoundingClientRect();
+        const along = vertical ? at.y : at.x;
+        const start = vertical ? box.top : box.left;
+        const end = vertical ? box.bottom : box.right;
+        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent")) {
+            const r = region.getBoundingClientRect();
+            const from = vertical ? r.top : r.left;
+            const to = vertical ? r.bottom : r.right;
+            if (to <= from) continue;
+            // The region's part runs out to the dock's edge nearer it.
+            const part = from - start <= end - to ? [start, to] : [from, end];
+            if (along >= part[0] && along <= part[1]) return true;
         }
-        // If pinned, no-op (stays pinned)
-    }
-
-    function onPointerMove(e: PointerEvent) {
-        if (!intentArmed || e.pointerType === "touch") return;
-        const still =
-            e.screenX === armedX && e.screenY === armedY && !e.movementX && !e.movementY;
-        if (!still) startHoverIntent();
+        return false;
     }
 
     function startHoverIntent() {
-        intentArmed = false;
-        if (isQuiet() || pressOnly() || state.value !== "collapsed") return;
+        clearHoverIntent();
         // Defer collapsed→hover expansion by the intent dwell. A sweep that leaves
         // inside it clears the pending dwell (`onMouseLeave`) before the expand commits;
         // a genuine hover dwells past it. The dwell re-checks `state === "collapsed"`
@@ -680,7 +702,67 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         }, typeof hoverIntent === "number" ? hoverIntent : hoverIntent.value);
     }
 
+    /** Start, keep or drop the hover wait for where the pointer now stands. */
+    function followHover() {
+        if (!hoverArmed || isQuiet() || pressOnly()) return;
+        if (state.value !== "collapsed") return;
+        if (pointerAt && onPersistentPart(pointerAt)) {
+            clearHoverIntent();
+            if (expandOnPressEnd === "hover") expandOnPressEnd = null;
+            return;
+        }
+        if (pointerAt && !press && rootEl.value?.dataset.summary !== "empty") seatAct = false;
+        if (!hoverIntentTimer) startHoverIntent();
+    }
+
+    function onMouseMoveInside(e: MouseEvent) {
+        pointerAt = { x: e.clientX, y: e.clientY };
+        followHover();
+    }
+
+    // --- Mouse handlers ---
+
+    function onPointerEnter(e: PointerEvent) {
+        if (e.pointerType === "touch" || isQuiet() || pressOnly()) return;
+        if (state.value !== "collapsed") return;
+        clearHoverIntent();
+        const known = !Number.isNaN(pointerX);
+        if (known && (e.screenX !== pointerX || e.screenY !== pointerY)) startHover(e);
+        else armHoverIntent(e.screenX, e.screenY);
+    }
+
+    function onMouseEnter() {
+        if (isQuiet() || pressOnly()) return;
+        clearTimer();
+        // The root's `pointerenter` has started the hover or armed the intent. An enter it
+        // did not see (a chassis or a test that sends only this event) arms it.
+        if (state.value === "collapsed" && !intentArmed && !hoverArmed) {
+            armHoverIntent(NaN, NaN);
+        }
+        // If pinned, no-op (stays pinned)
+    }
+
+    function onPointerMove(e: PointerEvent) {
+        if (!intentArmed || e.pointerType === "touch") return;
+        const still =
+            e.screenX === armedX && e.screenY === armedY && !e.movementX && !e.movementY;
+        if (!still) startHover(e);
+    }
+
+    /** A pointer that moved into the dock, or inside it after a still enter, starts the
+     *  hover at the move's own point, so the persistent part is read there before any
+     *  mouse event the engine sends after it. */
+    function startHover(e: PointerEvent) {
+        intentArmed = false;
+        if (isQuiet() || pressOnly() || state.value !== "collapsed") return;
+        pointerAt = { x: e.clientX, y: e.clientY };
+        hoverArmed = true;
+        followHover();
+    }
+
     function onMouseLeave(e?: MouseEvent) {
+        hoverArmed = false;
+        pointerAt = null;
         if (isQuiet() || pressOnly()) return;
         // A leave cancels any pending hover-intent dwell: a
         // sweeping-edge enter immediately chased by a leave never commits the expand.

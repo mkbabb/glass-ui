@@ -52,22 +52,26 @@ the existing Reka-backed menu, select, or popover families.
 - `false` never collapses: hover, focus, the idle window and outside clicks leave it
   open.
 
-A pointer opens a collapsed dock once it has moved into or inside it and stayed inside
-for `hoverIntent` (`HOVER_INTENT_MS`, 60 ms, by default). A page scrolled under a still
-pointer carries a dock under it with no move, so that dock stays closed until the pointer
-moves.
+A pointer opens a collapsed dock once it has moved into or inside it and stayed on the
+folded face, or the plate around the face, for `hoverIntent` (`HOVER_INTENT_MS`, 60 ms, by
+default); a pointer that leaves sooner opens nothing, and focus or a press opens the dock
+at once. A page scrolled under a still pointer carries a dock under it with no move, so
+that dock stays closed until the pointer moves. A pointer resting on the persistent seats,
+or the plate around them, leaves the dock folded, so the first click acts on the seat; a
+move from there onto the face starts the wait. A dock whose folded face is its persistent
+seats (an empty summary) opens on a hover anywhere on it.
 A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
 once the pointer and focus have left it. A dock mounted `"open"` arms that window at
 mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
 posture from outside.
 
-`hoverIntent` counts from the pointer's move into the dock, or from its first move inside
-when the dock came under a still pointer; a pointer that leaves sooner opens nothing, and
-focus or a press opens the dock at once.
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
-hover, focus and the idle timer are inert, and Escape, a press outside or focus leaving
-the dock closes it. Use it where a page carries many docks (one per figure). `anchor` is
-a hook for your own CSS: a value other than `center` is written to the root as
+hover and focus are inert, and Escape, a press outside or focus leaving the dock closes
+it. Use it where a page carries many docks (one per figure). Under it, a dock open
+without a press folds on the idle window only where the window is armed: one window after
+mount for a dock mounted `"open"`, and a short grace and one window after the `release()`
+that lets its last hold go. `expand()` arms no window, and `keepOpen()` holds the dock open.
+`anchor` is a hook for your own CSS: a value other than `center` is written to the root as
 `data-anchor`, and that is all it does. It does not move the dock or change its morph.
 The morph grows from the edge your layout lays the dock at, because its origin is
 measured when it starts, so a dock your layout centres grows on both sides whatever

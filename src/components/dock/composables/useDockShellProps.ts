@@ -97,10 +97,13 @@ export interface DockProps {
      *   `"hover"` (default) — a hover dwell or focus inside expands it, and it collapses
      *                         after the idle window once the pointer leaves.
      *   `"press"`           — only a press, or Enter/Space on the collapsed summary,
-     *                         opens it, pinned. Hover, focus and the idle timer are
-     *                         inert; Escape, a press outside, or focus leaving the dock
-     *                         and its portals collapses it. For many docks on one page
-     *                         (one per figure), where a pointer sweep must open none.
+     *                         opens it, pinned. Hover and focus are inert; Escape, a
+     *                         press outside, or focus leaving the dock and its portals
+     *                         collapses it. A dock open without a press folds on the
+     *                         idle window only once its mount (`collapse: "open"`) or
+     *                         a `release()` arms it; `expand()` arms nothing. For many
+     *                         docks on one page (one per figure), where a pointer
+     *                         sweep must open none.
      */
     expandOn?: DockExpandOn;
     /**
@@ -132,11 +135,11 @@ export interface DockProps {
      */
     collapsedLabel?: string;
     /**
-     * The hover intent: how long, in ms, a pointer stays in a collapsed dock before the
-     * hover opens it (default `HOVER_INTENT_MS`, 60), counted from its move into the dock,
-     * or from its first move inside when the dock came under a still pointer. A pointer
-     * that leaves sooner opens nothing. Focus and a press open the dock at once, whatever
-     * this says.
+     * The hover intent: how long, in ms, a pointer stays on a collapsed dock's face before
+     * the hover opens it (default `HOVER_INTENT_MS`, 60), counted from the move that puts
+     * it there: into the dock, inside it when the dock came under a still pointer, or off
+     * the persistent seats. A pointer that leaves sooner opens nothing. Focus and a press
+     * open the dock at once, whatever this says.
      */
     hoverIntent?: number;
     /**

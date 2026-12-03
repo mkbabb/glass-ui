@@ -213,6 +213,16 @@
         animation: glass-reveal-hold var(--reveal-exit-clock) linear both;
     }
 
+    /* A LEAVING SURFACE TAKES NO PRESS, nor does reka's popper wrapper around it, so a
+       press at the trigger's place reopens it. `!important` beats reka's inline
+       `pointer-events: auto` above a held page. A hover card keeps its pointer. */
+    .glass-reveal[data-state="closed"]:not([role="group"]),
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-reveal[data-state="closed"]:not([role="group"])
+        ) {
+        pointer-events: none !important;
+    }
+
     /* The directional slide-in — the compositor `translate` leg keyed off the
        popper's `data-side` (folds the retired `slide-in-from-side` `@utility`'s
        directional entry onto the compositor channel; the panel enters from outside
