@@ -35,6 +35,9 @@ export type DockCollapse = false | "closed" | "open";
 /** What opens a collapsible dock: a hover dwell (default) or a press. */
 export type DockExpandOn = "hover" | "press";
 
+/** How the expanded run lays its seats out: a snap scroller (default) or a plain row. */
+export type DockRun = "scroll" | "plain";
+
 /** The edge the size morph grows from, on the dock's own axis (logical, RTL-aware). */
 export type DockAnchor = "center" | "start" | "end";
 
@@ -100,6 +103,17 @@ export interface DockProps {
      *                         (one per figure), where a pointer sweep must open none.
      */
     expandOn?: DockExpandOn;
+    /**
+     * How the expanded run lays its seats out.
+     *   `"scroll"` (default) — the snap scroller: the run scrolls on its axis, and a seat
+     *                          past the size cap is reached by scrolling.
+     *   `"plain"`            — a plain row: the run clips on both axes and scrolls nothing,
+     *                          so no layer of the dock is a scroll container in any
+     *                          posture, and a swipe that starts on it moves the page. For
+     *                          a dock that changes form instead of scrolling. Seats wider
+     *                          than the dock are cut at its edge.
+     */
+    run?: DockRun;
     /**
      * A `data-anchor` hook for your own CSS: `"start"`, `"end"`, or `"center"`
      * (default). A value other than `"center"` is written to the root as

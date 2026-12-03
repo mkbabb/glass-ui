@@ -181,6 +181,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
             [
                 "fitContent",
+                // A figure dock whose run never scrolls.
+                "run",
                 "backdropMode",
                 "shape",
                 "orientation",

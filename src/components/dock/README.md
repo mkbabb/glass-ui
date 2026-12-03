@@ -41,6 +41,7 @@ the existing Reka-backed menu, select, or popover families.
 | `collapsedLabel` | string | `"Expand dock"` |
 | `backdropMode` | `live`, `static` | `live` |
 | `fitContent` | boolean | `false` |
+| `run` | `scroll`, `plain` | `scroll` |
 | `backgroundCanvas` | canvas, getter, selector, or `null` | `null` |
 
 `collapse` is the one collapse member, on both orientations:
@@ -69,7 +70,12 @@ Fund balance by year". A dock whose collapsed face is its persistent seats (belo
 no summary to name.
 
 A run that exceeds its size cap scrolls natively, and the plate's end caps show which
-way more seats lie. `backdropMode="static"` paints an opaque plate from the dock's
+way more seats lie. `run="plain"` lays the run out as a plain row instead: it clips on both
+axes and scrolls nothing, so no layer of the dock is a scroll container in any posture,
+the plate keeps its resting corner, and a swipe that starts on the dock moves the page.
+Use it for a dock that changes form instead of scrolling. Seats wider than the dock are
+cut at its edge, and nothing scrolls a cut seat into view when it takes focus, so give
+such a dock seats that fit. `backdropMode="static"` paints an opaque plate from the dock's
 veil ink with no backdrop sampling or filtering (a `"live"` dock samples the painted
 backdrop by default).
 

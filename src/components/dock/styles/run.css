@@ -521,8 +521,21 @@
        the range the run has, and a vertical one goes to whatever holds the dock. A long
        run keeps its one axis. The rule follows the vertical run's, which it overrides
        on a vertical run whose seats fit. */
-    .glass-dock[data-run-fits] :where(.dock-layers) > .dock-run {
+    .glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
         touch-action: pan-x pan-y;
+    }
+
+    /* THE PLAIN RUN (`run="plain"`). A dock that changes form instead of scrolling lays
+       its run out as a plain row: `overflow: clip` on both axes, which makes no scroll
+       box, so no layer of the dock is a scroll container in any posture and the engine
+       has no scroller to flash a bar on. The clip edge is the run's padding box, the same
+       edge a scroll port clips at, so the ring reserve still holds an end seat's ring.
+       Snap and the scroll timeline have nothing to act on; the cap's animations are off
+       (THE CAP RUNS ONLY ON A RUN THAT HIDES SOMETHING, below), so the plate rests at its
+       corner, and both pans pass to the page (above). Seats wider than the dock are cut
+       at its edge. It follows the vertical run's rule, which it overrides. */
+    .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run {
+        overflow: clip;
     }
 
     /* ══ W4 · THE OPEN SEAT ══════════════════════════════════════════════════════
@@ -937,7 +950,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+        .glass-dock:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
             animation: none;
             border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
             border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
@@ -945,7 +958,7 @@
             border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
         }
 
-        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+        .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
             border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
             border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
             border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
@@ -963,8 +976,8 @@
        and clips square. When the seats overflow again the animations re-apply and bind
        to the timeline afresh. A collapsed dock's run is not the visible run, so it
        hides nothing either, and its plate is the circle. */
-    .glass-dock:is([data-run-fits], .collapsed) .dock-plate,
-    .glass-dock:is([data-run-fits], .collapsed) :where(.dock-layers) > .dock-run {
+    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) .dock-plate,
+    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) :where(.dock-layers) > .dock-run {
         animation: none;
     }
 

@@ -96,6 +96,7 @@ const props = withDefaults(defineProps<DockProps>(), {
     backdropMode: "live",
     collapse: "closed",
     expandOn: "hover",
+    run: "scroll",
     anchor: "center",
     collapsedLabel: "Expand dock",
 });
@@ -604,6 +605,7 @@ defineExpose({
         ]"
         :data-backdrop-mode="props.backdropMode"
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
+        :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-held="graspHeld || undefined"
         :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
         @mouseenter="onMouseEnter"
