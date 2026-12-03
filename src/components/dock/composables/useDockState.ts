@@ -584,11 +584,25 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         removeClickAway?.();
     }
 
+    /* A pointer resting on a hover dock holds it open. The idle window can lapse while
+       the pointer is still on the dock (a menu or popover in it closed under the
+       pointer, an Escape, a focus that left), and then it folds nothing: the leave
+       starts the window again (`onMouseLeave`). A screen with no hovering pointer
+       keeps the window as it was, since a tap leaves `:hover` set where it landed. So
+       does a dock under `expandOn: "press"`: hover neither opens it nor starts its
+       window again on a leave, so a hold there would never end. */
+    const pointerRests = () =>
+        !pressOnly() &&
+        typeof matchMedia === "function" &&
+        matchMedia("(hover: hover)").matches &&
+        !!rootEl.value?.matches(":hover");
+
     function scheduleCollapse() {
         if (isQuiet()) return;
         if (keepOpenCount.value > 0) return;
         clearTimer();
         collapseTimer = setTimeout(() => {
+            if (pointerRests()) return;
             state.value = "collapsed";
             syncDerived();
         }, collapseDelay);
