@@ -191,6 +191,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 "expandOn",
                 "anchor",
                 "collapsedLabel",
+                // How long a pointer stays before the hover opens the dock.
+                "hoverIntent",
             ].sort(),
         );
     });

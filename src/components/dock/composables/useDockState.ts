@@ -22,6 +22,8 @@ export interface UseDockStateOptions {
      *  hover, focus-in and idle-timer writers are inert, and focus leaving the dock
      *  and its portals collapses it. */
     expandOn?: Ref<DockExpandOn> | DockExpandOn;
+    /** The hover intent in ms, read as each hover starts. Defaults to `HOVER_INTENT_MS`. */
+    hoverIntent?: Ref<number> | number;
     /* ~~`interaction`: `"manual"` suppresses every environmental writer at BOTH
        poles, leaving only `expand()`/`collapse()` — the consumer owns posture~~ —
        [2026-08-12 · BK #47 W1 SURFACE] STRUCK with the `interaction` dock prop. The
@@ -114,6 +116,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         rootEl,
         alwaysExpanded = false,
         expandOn = "hover",
+        hoverIntent = HOVER_INTENT_MS,
         initialExpanded = false,
         isTransitioning,
         dockId,
@@ -534,7 +537,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                     state.value = "hover";
                     syncDerived();
                 }
-            }, HOVER_INTENT_MS);
+            }, typeof hoverIntent === "number" ? hoverIntent : hoverIntent.value);
         }
         // If pinned, no-op (stays pinned)
     }

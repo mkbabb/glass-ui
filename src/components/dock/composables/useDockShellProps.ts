@@ -132,6 +132,12 @@ export interface DockProps {
      */
     collapsedLabel?: string;
     /**
+     * The hover intent: how long, in ms, a pointer stays in a collapsed dock before the
+     * hover opens it (default `HOVER_INTENT_MS`, 60). A pointer that leaves sooner opens
+     * nothing. Focus and a press open the dock at once, whatever this says.
+     */
+    hoverIntent?: number;
+    /**
      * The KNOWN background-layer canvas the dock floats over (an aurora/blob
      * `<canvas>`) — an element, a getter, or a CSS selector. When present, the
      * observer downsamples it under the dock's box after settling (the animated-backdrop

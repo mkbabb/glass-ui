@@ -37,6 +37,7 @@ the existing Reka-backed menu, select, or popover families.
 | `shape` | `pill`, `rounded`, `card` | `pill` |
 | `collapse` | `"closed"`, `"open"`, `false` | `"closed"` |
 | `expandOn` | `hover`, `press` | `hover` |
+| `hoverIntent` | ms | `60` |
 | `anchor` | `center`, `start`, `end` | `center` |
 | `collapsedLabel` | string | `"Expand dock"` |
 | `backdropMode` | `live`, `static` | `live` |
@@ -56,6 +57,8 @@ once the pointer and focus have left it. A dock mounted `"open"` arms that windo
 mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
 posture from outside.
 
+`hoverIntent` is how long a pointer stays in a collapsed dock before the hover opens it;
+a pointer that leaves sooner opens nothing, and focus or a press opens it at once.
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
 hover, focus and the idle timer are inert, and Escape, a press outside or focus leaving
 the dock closes it. Use it where a page carries many docks (one per figure). `anchor` is

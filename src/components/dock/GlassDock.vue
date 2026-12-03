@@ -40,7 +40,7 @@ import {
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
-import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
+import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
 import { DockFace, provideDockContext } from "./composables/dockContext";
 import { useDockState } from "./composables/useDockState";
 import { useDockMorphOrchestrator } from "./composables/useDockMorph";
@@ -332,6 +332,7 @@ const {
     rootEl: dockEl,
     alwaysExpanded,
     expandOn: computed(() => props.expandOn),
+    hoverIntent: computed(() => props.hoverIntent ?? HOVER_INTENT_MS),
     initialExpanded: !startCollapsed.value,
     isTransitioning,
     dockId,
