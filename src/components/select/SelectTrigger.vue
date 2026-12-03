@@ -75,10 +75,14 @@ const forwardedAttrs = computed(() => {
                `--spring-present-duration` + the weighty `--ease-cartoon-punch`
                arrival, PRM re-aliased to non-overshoot. One register, so the
                Accordion and Configurator carets settle on the SAME clock and curve.
-               Under reduced motion it turns no more: its two faces cross-fade. -->
+               Under reduced motion it turns no more: its two faces cross-fade.
+               The turn keys on the chevron's own `data-turned`, which this trigger's
+               own Select root sets, never on an ancestor: an `in-data` variant also
+               matched an open Sheet or Popover around a closed Select and turned its
+               chevron up. -->
             <DisclosureChevron
                 :open="selectRoot?.open.value ?? false"
-                class="transition-disclosure in-data-[state=open]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+                class="transition-disclosure data-[turned]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
             />
         </RekaSelectIcon>
     </RekaSelectTrigger>
