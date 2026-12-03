@@ -52,13 +52,18 @@ the existing Reka-backed menu, select, or popover families.
 - `false` never collapses: hover, focus, the idle window and outside clicks leave it
   open.
 
+A pointer opens a collapsed dock once it has moved into or inside it and stayed inside
+for `hoverIntent` (`HOVER_INTENT_MS`, 60 ms, by default). A page scrolled under a still
+pointer carries a dock under it with no move, so that dock stays closed until the pointer
+moves.
 A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
 once the pointer and focus have left it. A dock mounted `"open"` arms that window at
 mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
 posture from outside.
 
-`hoverIntent` is how long a pointer stays in a collapsed dock before the hover opens it;
-a pointer that leaves sooner opens nothing, and focus or a press opens it at once.
+`hoverIntent` counts from the pointer's move into the dock, or from its first move inside
+when the dock came under a still pointer; a pointer that leaves sooner opens nothing, and
+focus or a press opens the dock at once.
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
 hover, focus and the idle timer are inert, and Escape, a press outside or focus leaving
 the dock closes it. Use it where a page carries many docks (one per figure). `anchor` is

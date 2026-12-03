@@ -32,6 +32,7 @@ it("a dock the pointer leaves stays open for six seconds, then folds", async () 
     wrappers.push(w);
     const expanded = () => w.classes().includes("expanded");
     await w.trigger("mouseenter");
+    await w.trigger("pointermove", { screenX: 5, screenY: 5 });
     vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
     await nextTick();
     expect(expanded()).toBe(true);

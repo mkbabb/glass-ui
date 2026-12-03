@@ -133,8 +133,10 @@ export interface DockProps {
     collapsedLabel?: string;
     /**
      * The hover intent: how long, in ms, a pointer stays in a collapsed dock before the
-     * hover opens it (default `HOVER_INTENT_MS`, 60). A pointer that leaves sooner opens
-     * nothing. Focus and a press open the dock at once, whatever this says.
+     * hover opens it (default `HOVER_INTENT_MS`, 60), counted from its move into the dock,
+     * or from its first move inside when the dock came under a still pointer. A pointer
+     * that leaves sooner opens nothing. Focus and a press open the dock at once, whatever
+     * this says.
      */
     hoverIntent?: number;
     /**

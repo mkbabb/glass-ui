@@ -74,9 +74,12 @@ afterEach(() => {
 });
 
 describe("useDockState — the auto FSM floor", () => {
-    it("hover-expand fires after the intent dwell", () => {
+    it("hover-expand fires after the intent dwell, counted from the first move", () => {
         const { handle } = mountState();
         handle.onMouseEnter();
+        document
+            .querySelector(".state-root")!
+            .dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         expect(handle.state.value).toBe("hover");
     });
