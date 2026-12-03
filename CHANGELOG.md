@@ -1,5 +1,54 @@
 # Changelog
 
+## 11.2.0-rc.3 — 2026-12-02
+
+The third candidate for 11.2.0: rc.2 with the additions below. Nothing is removed or
+renamed.
+
+- **A still constellation.** `StillConstellation` and its point type `StillPoint`, on
+  `/constellation`, draw a constellation from your own points as one SVG, with no canvas
+  and no frame loop. Edges take `--constellation-edge`, else the text colour; nodes take
+  `--constellation-node`. The live lattice keeps its edges exactly; the two share one
+  falloff law.
+
+- **A dock whose run never scrolls.** GlassDock's `run="plain"` (type `DockRun`) lays the
+  seats out as a plain row, so no layer of the dock is a scroll container, and a swipe
+  that starts on the dock moves the page.
+
+- **A dock's hover wait.** GlassDock's `hoverIntent` sets the wait in ms before a hover
+  opens a collapsed dock (default 60). It counts from the pointer's move onto the dock,
+  so a dock that the page scrolls, or its own layout slides, under a still pointer stays
+  shut until the pointer moves. Focus and a press stay instant.
+
+- **An ExpandableContainer opens from its opener.** With `origin` (an element or a rect),
+  the panel grows from it on the dock's spring and returns to it on the overlays' exit,
+  about 130 ms, fading in as it grows and out as it returns, by the rule a Dialog's
+  `origin` uses. Under reduced motion, read at the open and again at the close, it fades
+  in place. `moved` lets content that redraws at its new size finish before the panel
+  comes in, `@settle` fires once per open and per close when the motion has finished,
+  and `data-phase` names the phase.
+
+- **The command field.** An inline `CommandInput` takes the Select trigger's look: its
+  paper, rim, height, rounded ends and focus ring. In a `CommandDialog` the search row is
+  the palette's header, and the palette hangs from 18% of the screen's height instead of
+  centring, so its field stays put as the results change. The plate stops 1rem above the
+  screen's bottom edge, and the list scrolls in what is left, whatever bound it is given.
+  Inline, "no results" is a quiet caption at the field's text inset. A Dialog's centring
+  moved from utility classes into its stylesheet, so a class that places a dialog always
+  wins.
+
+- **Named pager dots.** With `slideLabel`, `PagerDots` names each dot in a tooltip on
+  hover, on keyboard focus, or on a touch or pen press held half a second, and reads
+  "<name>, n of N". The name sits above a horizontal rail and to the left of a vertical
+  one, or on the other side where there is no room. A long press's lift selects nothing;
+  a key always selects.
+
+- **Tooltips keep 16 px from the screen's edge**, as menus and popovers do.
+
+- **A slider's fill tweens its colour.** A change to the fill's tint, such as a host's
+  `--slider-range-bg`, passes through the colours between on the fast clock, at rest and
+  under the hand. Reduced motion keeps the slider's zero clock.
+
 ## 11.2.0-rc.2 — 2026-12-01
 
 The second candidate for 11.2.0: 11.2.0-rc.1 with 11.1.3's dock fixes, so a dock holds
