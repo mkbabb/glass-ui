@@ -45,3 +45,10 @@ In order, as seats allow (glass-ui-47 freed three at 18:27): dock-rail (wf_60816
 ## Crons and loops
 
 None.
+
+## Resumed 2026-12-02 19:27
+
+The owner, in this session after the reboot: "Continue. Redeploy all workflows." Checks: up 42 minutes, zone 1,753 raw elements, no DISK-LOW or ZONE-ARMED flag, 232 GB free, both release worktrees clean at 330a187a5 and 2ffa97b9e. Sessions took new names at the reboot: this one is glass-ui-ea; atlas is sci-report-a0 (four runs resumed); the wedding desk is to be confirmed (glass-ui-54 asked).
+
+- 19:27: wf_9d5b5df7-c33 (m1-ports), wf_e10ef50b-51e (dock-hover) and wf_552a71db-ae8 (repin-leave) resumed with the args above; each replayed its finished seats from the journal and started only its stopped critic.
+- Held for seats, since every session redeployed at once (gaggle alone holds seven guarded runs): dock-rail, phone-register, ports-r2, then LIVE's queue. Each starts as a peer frees a seat.
