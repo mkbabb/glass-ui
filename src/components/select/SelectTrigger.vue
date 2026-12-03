@@ -48,8 +48,13 @@ const forwardedAttrs = computed(() => {
        a flat cream pill lacks).
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
+    <!-- `data-control-target` is the shared coarse-pointer 44px floor
+       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
+       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+       target on a phone. -->
     <RekaSelectTrigger
         data-slot="select-trigger"
+        data-control-target
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         @pointerdown="openInput?.mark('pointer')"
