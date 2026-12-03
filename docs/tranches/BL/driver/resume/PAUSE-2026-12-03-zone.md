@@ -18,7 +18,7 @@ The resume call for each: `Workflow({scriptPath: "/Users/mkbabb/Programming/glas
 
 - release/11.2.0 is pushed at `88bb811f3`, CI green (run 47172323303): rc.3, the merge of 11.1.4 (`8a6228b55`), the ports lane's 14 rows (`8cf140658` to `8c2edbd54`) and the demo's dependency-scan fix.
 - Still to land: dock-rail's GM-4b, GM-8.over-leave and GM-5 when its critic 6 closes; phone-register's cure once sheet-rows' critic reads the three items its build seat cured there; sheet-rows; the slider rows; the CHANGELOG (ports' 52a line among the rest) and the version commit; then the release chain by hand.
-- Atlas wants word and the stopgap list by file and line when rc.4 publishes.
+- Atlas (sci-report-a0, both its runs stopped at 14:08 for the reboot) wants word and the stopgap list by file and line when rc.4 publishes, and word when its o29 rim port (`design/dock-rail/o29/GM-5.patch`) is sound, which waits on dock-rail closing with GM-5's linear() guard for Safari and iOS 16.4 to 17.1.
 
 ## Seats after the reboot
 
