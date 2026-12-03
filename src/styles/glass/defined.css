@@ -77,11 +77,14 @@
 
     /* Per-family plate mapping — form controls read the shared
        --control-surface-bg REST register; a control surface reads its registered fill,
-       which its hover moves (glass/control-surfaces.css). */
+       which its hover moves, and paints this tier's rim through its registered rim,
+       which a selected state moves (glass/control-surfaces.css). */
     .input-pill {
         --glass-defined-plate: var(--control-surface-bg);
     }
     .control-surface {
         --glass-defined-plate: var(--control-surface-fill);
+        --control-surface-rim: var(--glass-border-defined);
+        border-color: var(--control-surface-rim);
     }
 }

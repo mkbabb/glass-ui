@@ -7,9 +7,14 @@
    AFTER surfaces.css and BEFORE surface-axis.css — same `@layer components`, same
    source order, so the carve is byte-isomorphic.
    See docs/precepts/design-idioms.md §cohesion-aware partials. */
-/* The control surface's fill, registered so a change to it interpolates. It does not
-   inherit: each control resolves its own. */
+/* The control surface's fill and rim, registered so a change to either interpolates.
+   Neither inherits: each control resolves its own. */
 @property --control-surface-fill {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+@property --control-surface-rim {
     syntax: "<color>";
     inherits: false;
     initial-value: transparent;
@@ -92,8 +97,13 @@
        would swap the skin's gradient image for a flat colour in one frame. The fill
        is a colour on the page's thread, so it rides the control family's release
        clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
-       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). The Select
-       trigger's `transition-control` lists the fill on the same clock. */
+       leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). A state that
+       recolours the rim or the label (a selected toggle item) changes them on the
+       same clock as the fill, so the three never part. The rim moves the way the fill
+       does, as `--control-surface-rim`, a registered colour the defined skin paints the
+       border from (glass/defined.css): WebKit drops a border-colour transition that
+       starts while the hover's fill is still moving, and tweens the registered colour.
+       The Select trigger's `transition-control` lists the fill on the same clock. */
     .control-surface {
         --control-surface-fill: var(--control-surface-bg);
         background-color: var(--control-surface-fill);
@@ -102,7 +112,14 @@
         transition:
             --control-surface-fill var(--engage-control-engage-release)
                 var(--ease-standard),
-            background-color var(--engage-control-engage-release) var(--ease-standard);
+            --control-surface-rim var(--engage-control-engage-release) var(--ease-standard),
+            background-color var(--engage-control-engage-release) var(--ease-standard),
+            color var(--engage-control-engage-release) var(--ease-standard);
+    }
+    /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+       so the selection reads in dark as well as light. */
+    .control-surface[data-state="on"] {
+        --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent);
     }
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);

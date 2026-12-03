@@ -301,6 +301,36 @@ describe("W-TOGGLE-ROW — the selection row", () => {
      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
      * `background`/`border-radius` → RED. */
+    // The selected chip reads at a glance in both themes: a 20% ink fill (the lane's)
+    // and a 55% ink rim (the register's on rim) at the item's one weight; the
+    // unselected chip is untouched.
+    it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+        const css = withoutForcedColors(code(LANE_SHEET));
+        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
+        // the rim is the register's on rim, a registered colour (control-surfaces.css)
+        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent); }');
+        expect(on).not.toContain("font-weight");
+        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
+    });
+
+    // A pick recolours fill, rim and label at once; the register the item composes
+    // tweens all three on the one engage clock, so the rim never jumps while the fill
+    // eases.
+    it("the selected chip's fill, rim and label share one clock", () => {
+        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const at = register.indexOf(".control-surface {");
+        const body = register.slice(register.indexOf("{", at) + 1, register.indexOf("}", at)).replace(/\s+/g, " ");
+        for (const leg of ["--control-surface-fill", "--control-surface-rim", "background-color", "color"])
+            expect(body).toContain(`${leg} var(--engage-control-engage-release) var(--ease-standard)`);
+        // the rim is a registered colour the defined skin paints the border from, so it
+        // tweens in WebKit while the hover's fill is still moving
+        expect(register).toMatch(/@property --control-surface-rim\s*\{\s*syntax: "<color>";/);
+        const skin = readFileSync("src/styles/glass/defined.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+        expect(skin).toContain(".control-surface { --glass-defined-plate: var(--control-surface-fill); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
+    });
+
     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         expect(css).toContain("flex-wrap: wrap");
