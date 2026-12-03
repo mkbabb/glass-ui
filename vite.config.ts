@@ -25,6 +25,10 @@ export default defineConfig({
             "@glass": resolve(__dirname, "src"),
         },
     },
+    // The demo's dependency scan starts from its one page. Left to itself, Vite crawls every html
+    // file in the tree (built demos and visual-test harnesses among them), and one that fails
+    // stops the scan, so nothing is pre-bundled and the first visit reloads as deps are found.
+    optimizeDeps: { entries: ["index.html"] },
     plugins: [
         tailwindcss(),
         vue(),
