@@ -1,0 +1,76 @@
+base e009ae0 base 2ffa97b9e
+  e8daf603 12-01 12:24 design/m1-ports/M-10.over-M-13.patch
+  3c4c7bb1 11-29 21:46 design/m1-ports/M-10.over-dock-frames.patch
+  27f92f2a 11-29 21:46 design/m1-ports/M-10.patch
+  310d8f8d 12-01 12:22 design/m1-ports/M-11-dialog.patch
+  0d7f6460 12-01 13:07 design/m1-ports/M-11.patch
+  210f3859 12-01 12:23 design/m1-ports/M-12.over-ports-45.patch
+  25866ded 12-01 12:22 design/m1-ports/M-12.patch
+  30114bdc 12-01 13:20 design/m1-ports/M-25.patch
+  6d2942b1 12-01 12:22 design/m1-ports/M-8.patch
+  306cee2f 12-01 12:22 design/m1-ports/M-9.over-dock-frames.patch
+  bdeefdbb 12-01 12:22 design/m1-ports/M-9.patch
+  5545b990 12-02 09:51 design/dock-hover/cure.patch
+  5d5173cf 12-02 17:52 design/dock-hover/press-idle.patch
+  f654aed3 12-01 12:24 design/dock-rail/cure.patch
+  5917a549 12-01 13:12 design/repin-leave/cure-release-11.1.2.patch
+  02bdc913 12-01 12:09 design/m1-asks/M-13.patch
+  3b500563 12-01 12:09 design/m1-asks/M-13.over-M-10.patch
+  f66d7cc7 11-29 19:25 design/m1-asks/M-14.patch
+  569916d4 11-29 19:46 design/atlas-minor/rows/4-M-5.patch
+  f359ed44 11-29 19:46 design/atlas-minor/rows/5-M-4.patch
+  3b751210 11-29 19:46 design/atlas-minor/rows/5-M-4.over-phone.patch
+  33d253ae 12-01 12:53 design/ports-1112/patches/45-select-command-coarse-floor.patch
+  a2a03eb2 12-01 13:07 design/ports-1112/patches/146-range-end-and-command-field-rings.over-M-12.patch
+  bb2cbdb7 12-01 12:53 design/ports-1112/patches/146-range-end-and-command-field-rings.patch
+  3689a2d8 12-01 12:53 design/ports-1112/patches/51-dock-cap-scroll-timeline.patch
+  9b7cc3e2 12-01 12:53 design/ports-1112/patches/54-pager-never-run-destination.patch
+  4e69e619 12-01 12:53 design/ports-1112/patches/57-pager-end-dot-whole.patch
+  7a9c594e 12-01 12:53 design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch
+-- each row alone on the head
+[alone] M-8=ok
+[alone] M-9=NO(patch failed: src/components/dock/GlassDock.vue:430)
+[alone] M-9.over-dock-frames=ok
+[alone] M-10=NO(patch failed: src/components/dock/GlassDock.vue:29)
+[alone] M-10.over-dock-frames=ok
+[alone] M-10.over-M-13=NO(patch failed: src/components/dock/GlassDock.vue:29)
+[alone] M-11=ok
+[alone] M-11-dialog=NO(patch failed: src/components/dialog/DialogContent.vue:20)
+[alone] M-12=ok
+[alone] M-12.over-ports-45=NO(patch failed: src/components/command/CommandInput.vue:43)
+[alone] M-25=ok
+-- the six for rc.3 in LANDING's order, then the asks
+[six] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[six, M-13 over M-10] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok
+[M-14 on the head (landed in rc.1?)] M-14=NO(patch failed: src/components/handmark/HandMark.vue:7)
+[M-13 alone] M-13=ok
+[M-13, then M-10 over M-13] M-13=ok M-10.over-M-13=NO(patch failed: src/components/dock/GlassDock.vue:29)
+-- the dock-hover lane (11.1.4) against M-9, M-10 and M-13
+[hover cure alone] cure=ok
+[hover cure, press-idle] cure=ok press-idle=ok
+[press-idle alone] press-idle=ok
+[hover cure, then M-10 over df] cure=ok M-10.over-dock-frames=NO(patch failed: src/components/dock/composables/useDockState.ts:534)
+[hover cure, press-idle, then M-9 over df] cure=ok press-idle=ok M-9.over-dock-frames=ok
+[M-10 over df, then hover cure] M-10.over-dock-frames=ok cure=NO(patch failed: src/components/dock/composables/useDockState.ts:520)
+[M-10 over df, then press-idle] M-10.over-dock-frames=ok press-idle=ok
+[M-9, M-10 over df, M-13 over M-10, then hover cure] M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-13.over-M-10=ok cure=NO(patch failed: src/components/dock/composables/useDockState.ts:66)
+[M-9, M-10 over df, M-13 over M-10, then press-idle] M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-13.over-M-10=ok press-idle=ok
+[hover cure, then M-13] cure=ok M-13=NO(patch failed: src/components/dock/composables/useDockState.ts:66)
+-- other lanes' pending rows over the six
+[dock-rail alone] cure=ok
+[six, then dock-rail] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok cure=ok
+[dock-rail, then M-9 and M-10 over df] cure=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok
+[ports 51 then M-9 over df] 51-dock-cap-scroll-timeline=ok M-9.over-dock-frames=ok
+[M-9 over df then ports 51] M-9.over-dock-frames=ok 51-dock-cap-scroll-timeline=ok
+[M-10 over df then ports 64a] M-10.over-dock-frames=ok 64a-dock-holds-under-resting-pointer=ok
+[ports 64a then M-10 over df] 64a-dock-holds-under-resting-pointer=ok M-10.over-dock-frames=ok
+[M-12, 146 over M-12] M-12=ok 146-range-end-and-command-field-rings.over-M-12=ok
+[146, then M-12] 146-range-end-and-command-field-rings=ok M-12=NO(patch failed: src/components/command/styles.css:13)
+[ports 45, M-12 over 45] 45-select-command-coarse-floor=ok M-12.over-ports-45=ok
+[ports 54, 57, then M-25] 54-pager-never-run-destination=ok 57-pager-end-dot-whole=ok M-25=ok
+[M-25, then ports 54, 57] M-25=ok 54-pager-never-run-destination=ok 57-pager-end-dot-whole=ok
+-- atlas-minor's motion rows and repin-leave on the head (the phone landed in 11.1.2)
+[repin-leave alone] cure-release-11.1.2=NO(patch failed: src/components/dialog/DialogContent.vue:19)
+[M-5, M-4 over phone] 4-M-5=ok 5-M-4.over-phone=ok
+[M-11, M-5, M-4 over phone, M-11-dialog] M-11=ok 4-M-5=ok 5-M-4.over-phone=ok M-11-dialog=ok
+[M-5, M-4 over phone, M-11, M-11-dialog] 4-M-5=ok 5-M-4.over-phone=ok M-11=ok M-11-dialog=ok

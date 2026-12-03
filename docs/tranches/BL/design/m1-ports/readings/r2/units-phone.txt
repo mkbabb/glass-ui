@@ -1,0 +1,36 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-ports/trees/r2
+
+(node:19942) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/composables/useSpringMount.test.ts (20 tests | 1 failed) 180ms
+     × comes in while the open is held, stays where it stood when the hold lets go, and goes to the surface once the surface passes it 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in while the open is held, stays where it stood when the hold lets go, and goes to the surface once the surface passes it
+AssertionError: expected 0.4666666666666679 to be 0.600000000000001 // Object.is equality
+
+- Expected
++ Received
+
+- 0.600000000000001
++ 0.4666666666666679
+
+ ❯ tests/composables/useSpringMount.test.ts:568:35
+    566|             const p = sm.position.value;
+    567|             // Never ahead of where it stood, and never behind the sur…
+    568|             expect(sm.lead.value).toBe(Math.min(stood, p));
+       |                                   ^
+    569|             passed ||= p <= stood;
+    570|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 64 passed (65)
+      Tests  1 failed | 482 passed | 1 expected fail | 1 skipped (485)
+   Start at  12:20:49
+   Duration  33.38s (transform 2.55s, setup 2.50s, import 14.72s, tests 29.55s, environment 11.03s)
+

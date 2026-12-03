@@ -1,0 +1,18 @@
+branch cure @ 5a68eea
+tests/public-surface.spec.ts: exit 1; Test Files  1 failed (1);Tests  7 failed | 93 passed (100);
+    FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+    FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+tests/gates/overfit-structure.test.ts: exit 0; Test Files  1 passed (1);Tests  15 passed (15);
+tests/gates/orphan-css-partial.test.ts: exit 0; Test Files  1 passed (1);Tests  9 passed (9);
+tests/components/tooltip.contract.test.ts: exit 0; Test Files  1 passed (1);Tests  7 passed (7);
+tests/components/command.contract.test.ts: exit 0; Test Files  1 passed (1);Tests  8 passed (8);
+tests/components/command/CommandDialog.test.ts: exit 0; Test Files  1 passed (1);Tests  2 passed (2);
+tests/components/command/inline-finder.test.ts: exit 0; Test Files  1 passed (1);Tests  2 passed (2);
+tests/components/command/group-flex.test.ts: exit 0; Test Files  1 passed (1);Tests  2 passed (2);
+tests/styles/radius-dialog-bind.test.ts: exit 0; Test Files  1 passed (1);Tests  10 passed (10);
+tests/components/pager-dots/contract.test.ts: exit 0; Test Files  1 passed (1);Tests  7 passed (7);

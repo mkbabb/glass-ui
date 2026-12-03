@@ -1,5 +1,5 @@
 diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
-index 9a8605b..f58c4e0 100644
+index 9a8605b..e8f6afa 100644
 --- a/src/components/pager-dots/PagerDots.vue
 +++ b/src/components/pager-dots/PagerDots.vue
 @@ -1,7 +1,9 @@
@@ -27,15 +27,18 @@ index 9a8605b..f58c4e0 100644
       */
      slideLabel?: (index: number) => string;
      /** Announce the step in an owned polite region. Default true. */
-@@ -223,9 +227,74 @@ function select(i: number, policy: SequenceWindowPolicy = "recentre"): void {
+@@ -222,10 +226,78 @@ function select(i: number, policy: SequenceWindowPolicy = "recentre"): void {
+ }
  
  /** A pointer activation. The touched dot must not move under the pointer. */
- function press(i: number): void {
-+    // A long press showed the dot's name; lifting the finger after it goes nowhere.
-+    if (pressNamed) {
-+        pressNamed = false;
-+        return;
-+    }
+-function press(i: number): void {
++function press(i: number, event: MouseEvent): void {
++    // A long press showed the dot's name; the click its lift sends goes nowhere. Only a
++    // click a pointer made (`detail` above 0) is that lift: a key's click (`detail` 0)
++    // always selects. The mark goes with every click, since a lift may send none.
++    const lift = pressNamed && event.detail > 0;
++    pressNamed = false;
++    if (lift) return;
      select(i, "nudge");
  }
  
@@ -44,8 +47,10 @@ index 9a8605b..f58c4e0 100644
 +// tooltip nodes, and `Bare` stands in for the three wrappers. The name opens on a mouse
 +// hover and on keyboard focus; the focus a tap leaves opens nothing
 +// (`ignore-non-keyboard-focus`), and a touch or a pen opens no hover. On a touch screen a
-+// long press shows the name while the finger stays down. The plate keeps a 16 px gutter
-+// from the screen's edge and wraps at the tooltip's inline cap.
++// long press shows the name while the finger stays down. The name sits off the rail's
++// line, above a row and to the left of a column (the other side when that one has no
++// room), so it never covers the next dot or takes its press. The plate keeps a 16 px
++// gutter from the screen's edge and wraps at the tooltip's inline cap.
 +const Bare: FunctionalComponent = (_props, { slots }) => slots.default?.();
 +Bare.inheritAttrs = false;
 +const named = computed(() => typeof props.slideLabel === "function");
@@ -102,7 +107,7 @@ index 9a8605b..f58c4e0 100644
  // The hand's state, held where the paint is. The pips live in the bed layer and
  // the pointer is over a button in a different layer, so no CSS selector relates
  // them; two integers do. Before this, rest, hover and press computed
-@@ -376,37 +445,53 @@ const liveMessage = computed(() => {
+@@ -376,37 +448,55 @@ const liveMessage = computed(() => {
          </div>
  
          <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
@@ -171,7 +176,7 @@ index 9a8605b..f58c4e0 100644
 +                        "
 +                        data-slot="pager-dot"
 +                        class="pager-dot focus-ring"
-+                        @click="press(i)"
++                        @click="press(i, $event)"
 +                        @pointerenter="hoverIndex = i"
 +                        @pointerleave="hoverIndex === i && (hoverIndex = null)"
 +                        @pointerdown="onDotDown(i, $event)"
@@ -181,13 +186,15 @@ index 9a8605b..f58c4e0 100644
 +                        @contextmenu="onDotContextMenu"
 +                    />
 +                </component>
-+                <TooltipContent v-if="named" side="top">{{ slideLabel!(i) }}</TooltipContent>
++                <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
++                    slideLabel!(i)
++                }}</TooltipContent>
 +            </component>
 +        </component>
  
          <!-- The step announcement's owned region. -->
          <span
-@@ -566,6 +651,7 @@ const liveMessage = computed(() => {
+@@ -566,6 +656,7 @@ const liveMessage = computed(() => {
          border: 0;
          cursor: pointer;
          background: transparent;
@@ -217,7 +224,7 @@ index fda1b12..37df45a 100644
  
  `count` · `v-model:active` · `orientation` · `windowFit` · `ring` · `pattern`
 diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
-index d078e9f..d9667f2 100644
+index 59ab18e..a3ec18b 100644
 --- a/src/components/tooltip/TooltipContent.vue
 +++ b/src/components/tooltip/TooltipContent.vue
 @@ -41,6 +41,9 @@ const placementProps = computed(() => ({
@@ -232,10 +239,10 @@ index d078e9f..d9667f2 100644
  /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
 diff --git a/tests/components/pager-dots/named.test.ts b/tests/components/pager-dots/named.test.ts
 new file mode 100644
-index 0000000..0078b4b
+index 0000000..ba09e78
 --- /dev/null
 +++ b/tests/components/pager-dots/named.test.ts
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,149 @@
 +// PagerDots names its dots from `slideLabel`, in a glass Tooltip. Without the prop the
 +// rail is what it was: "Go to slide n" and no tooltip nodes. With it, a touch or pen
 +// press held for half a second shows the name while the finger stays down, and the lift
@@ -291,7 +298,7 @@ index 0000000..0078b4b
 +        pointer(dot.element, "pointerdown");
 +        vi.advanceTimersByTime(700);
 +        pointer(dot.element, "pointerup");
-+        await dot.trigger("click");
++        await dot.trigger("click", { detail: 1 });
 +        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
 +        expect(named(dot)).toBe(false);
 +    });
@@ -319,11 +326,27 @@ index 0000000..0078b4b
 +        expect(named(dot)).toBe(true);
 +        expect(dot.attributes("aria-describedby")).toBeTruthy();
 +        pointer(dot.element, "pointerup");
-+        await dot.trigger("click");
++        await dot.trigger("click", { detail: 1 });
 +        await nextTick();
 +        expect(w.emitted("update:active")).toBeUndefined();
 +        expect(named(dot)).toBe(false);
 +    });
++
++    it("selects on a key after a long press whose lift sent no click", async () => {
++        // A touch screen's long press can end with no click (Safari on iOS, or a press the
++        // browser turned into its context menu). The click a key sends next carries
++        // `detail` 0 and has no pointerdown before it.
++        const w = mountRail({ slideLabel });
++        const dots = w.findAll('[data-slot="pager-dot"]');
++        pointer(dots[2]!.element, "pointerdown");
++        vi.advanceTimersByTime(600);
++        pointer(dots[2]!.element, "pointerup");
++        await nextTick();
++        (dots[1]!.element as HTMLButtonElement).click();
++        await nextTick();
++        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
++    });
++
 +
 +    it("selects on a tap and shows no name", async () => {
 +        const w = mountRail({ slideLabel });
@@ -331,7 +354,7 @@ index 0000000..0078b4b
 +        pointer(dot.element, "pointerdown");
 +        vi.advanceTimersByTime(120);
 +        pointer(dot.element, "pointerup");
-+        await dot.trigger("click");
++        await dot.trigger("click", { detail: 1 });
 +        vi.advanceTimersByTime(1000);
 +        await nextTick();
 +        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
@@ -346,7 +369,7 @@ index 0000000..0078b4b
 +        pointer(dot.element, "pointerup");
 +        pointer(dot.element, "pointerdown");
 +        pointer(dot.element, "pointerup");
-+        await dot.trigger("click");
++        await dot.trigger("click", { detail: 1 });
 +        expect(w.emitted("update:active")?.at(-1)).toEqual([1]);
 +    });
 +

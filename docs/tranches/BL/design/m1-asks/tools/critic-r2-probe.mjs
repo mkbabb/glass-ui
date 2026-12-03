@@ -12,6 +12,8 @@
 //            127.0.0.1, the frame localhost), on inside it, and rests; the page scrolls the
 //            dock under it. The top window's capture log while the pointer is in the frame.
 //   flick:   one move from elsewhere on the page onto the dock, then a rest.
+//   first:   a one-step hover() on the dock as the page's first pointer action (as the sites'
+//            e2e helpers open a dock after a goto), then a 3 px move.
 // M-14
 //   still:   the frame's largest offset from its word while the page scrolls (Reduce Motion off, on).
 //   reink:   animations started and path changes on a hover, a press and a focus.
@@ -191,6 +193,22 @@ async function flickCell(browser, origin) {
             return first && w.expandedAt !== null ? Math.round(w.expandedAt - first.at) : null;
         }, t0);
         return { at40, openAfterOneMove: await isOpen(page), waitFromEnterMs: wait, errors };
+    } finally {
+        await ctx.close();
+    }
+}
+
+async function firstCell(browser, origin) {
+    const { ctx, page, errors } = await open(browser, origin);
+    try {
+        await page.locator("#dock").hover();
+        await page.waitForTimeout(400);
+        const openAfterHover = await isOpen(page);
+        const events = await page.evaluate(() => window.__dockLog.events.slice());
+        const b = await page.locator("#dock").boundingBox();
+        await page.mouse.move(b.x + b.width / 2 + 3, b.y + b.height / 2);
+        await page.waitForTimeout(400);
+        return { openAfterHover, events, openAfterMove: await isOpen(page), errors };
     } finally {
         await ctx.close();
     }
@@ -379,6 +397,7 @@ try {
         if (want("layout")) r.layout = await layoutCell(browser, t.origin);
         if (want("xsite")) r.xsite = await xsiteCell(browser, t.origin);
         if (want("flick")) r.flick = await flickCell(browser, t.origin);
+        if (want("first")) r.first = await firstCell(browser, t.origin);
         if (want("still")) {
             r.still = [];
             for (const rm of ["no-preference", "reduce"]) r.still.push(await stillCell(browser, t.origin, rm));

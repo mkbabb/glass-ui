@@ -1,0 +1,25 @@
+webkit 26.5 2026-12-01T17:45:44.275Z | 26.5 2026-12-01T17:46:57.464Z
+===== base
+ scroll: open with no move 5 of 5; shut 30 ms after the move 0; waits from the move []; under True; events {('pointerenter', 'mouseenter', 'pointermove')}; errors []
+ layout: under True openNoMove True events ['pointerenter', 'mouseenter'] after {'at30': True, 'open': True, 'waitFromMoveMs': None} errors []
+ flick: {'at40': False, 'openAfterOneMove': True, 'waitFromEnterMs': 66, 'errors': []}
+ first: {'openAfterHover': True, 'openAfterMove': True, 'errors': []}
+ still: {'rm': 'no-preference', 'worstPx': 1.5, 'frames': 91, 'errors': []}
+ still: {'rm': 'reduce', 'worstPx': 0, 'frames': 90, 'errors': []}
+ reink: {'rm': 'no-preference', 'hover': {'newAnimations': 2, 'dChanged': True}, 'press': {'newAnimations': 0, 'dChanged': True}, 'focus': {'newAnimations': 2, 'dChanged': True}, 'errors': []}
+ reink: {'rm': 'reduce', 'hover': {'newAnimations': 0, 'dChanged': False}, 'press': {'newAnimations': 0, 'dChanged': False}, 'focus': {'newAnimations': 0, 'dChanged': False}, 'errors': []}
+ slow-scroll: {'under': True, 'openWithNoMove': True, 'at250AfterMove': True, 'open': True, 'waitFromMoveMs': None, 'attr': '300', 'errors': []}
+ slow-flick: {'at40': False, 'at250': True, 'openAfterOneMove': True, 'waitFromEnterMs': 66, 'errors': []}
+ flick: {'at40': False, 'at250': True, 'openAfterOneMove': True, 'waitFromEnterMs': 67, 'errors': []}
+===== land
+ scroll: open with no move 0 of 5; shut 30 ms after the move 5; waits from the move [67, 68, 69, 70, 70]; under True; events {('pointerenter', 'mouseenter', 'pointermove')}; errors []
+ layout: under True openNoMove False events ['pointerenter', 'mouseenter'] after {'at30': False, 'open': True, 'waitFromMoveMs': 68} errors []
+ flick: {'at40': False, 'openAfterOneMove': True, 'waitFromEnterMs': 68, 'errors': []}
+ first: {'openAfterHover': False, 'openAfterMove': True, 'errors': []}
+ still: {'rm': 'no-preference', 'worstPx': 0, 'frames': 91, 'errors': []}
+ still: {'rm': 'reduce', 'worstPx': 0, 'frames': 92, 'errors': []}
+ reink: {'rm': 'no-preference', 'hover': {'newAnimations': 0, 'dChanged': False}, 'press': {'newAnimations': 0, 'dChanged': False}, 'focus': {'newAnimations': 0, 'dChanged': False}, 'errors': []}
+ reink: {'rm': 'reduce', 'hover': {'newAnimations': 0, 'dChanged': False}, 'press': {'newAnimations': 0, 'dChanged': False}, 'focus': {'newAnimations': 0, 'dChanged': False}, 'errors': []}
+ slow-scroll: {'under': True, 'openWithNoMove': False, 'at250AfterMove': False, 'open': True, 'waitFromMoveMs': 307, 'attr': None, 'errors': []}
+ slow-flick: {'at40': False, 'at250': False, 'openAfterOneMove': True, 'waitFromEnterMs': 307, 'errors': []}
+ flick: {'at40': False, 'at250': True, 'openAfterOneMove': True, 'waitFromEnterMs': 68, 'errors': []}

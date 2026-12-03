@@ -1,0 +1,110 @@
+git apply --cached on release/11.2.0 at 101d6f95a without docs/, 2026-12-01 12:53:01
+-- the rows alone on the head
+chain:
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+chain:
+  MISS design/m1-asks/M-13.over-M-10.patch (3b500563): patch failed: src/components/dock/README.md:51 patch failed: src/components/dock/composables/useDockShellProps.ts:119 patch failed: src/components/dock/composables/useDockState.ts:505 
+chain:
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- over M-10 as cut for a tree with dock-frames (section 6.2: the M1 ports, then the asks)
+chain:
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  MISS design/m1-asks/M-13.patch (02bdc913): patch failed: src/components/dock/composables/useDockState.ts:502 
+chain:
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the landing stack: dock-and-rail (rc.1), M-9 and M-10 over dock-frames, the asks
+chain:
+  ok   design/dock-rail/cure.patch (f654aed3)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the other order: M-13, then M-10.over-M-13
+chain:
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  MISS design/m1-ports/M-10.over-M-13.patch (e8daf603): patch failed: src/components/dock/GlassDock.vue:29 
+chain:
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  MISS design/m1-ports/M-10.over-M-13.patch (e8daf603): patch failed: src/components/dock/GlassDock.vue:29 
+-- B3's row 64 (64a, useDockState.ts scheduleCollapse), in rc.2 with the asks, both orders
+chain:
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+chain:
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+chain:
+  ok   design/dock-rail/cure.patch (f654aed3)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain:
+  ok   design/dock-rail/cure.patch (f654aed3)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+-- section 6.2's order in full: the atlas minor's motion rows, the M1 ports, B3, then the asks;
+   with rc.1's phone, repin-leave and dock-and-rail first, as LIVE gives
+chain:
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  MISS design/repin-leave/cure-release-11.1.2.patch (2da5a406): patch failed: src/components/dialog/DialogContent.vue:19 patch failed: src/components/popover/Popover.vue:28 patch failed: src/components/popover/PopoverContent.vue:8 patch failed: src/components/sheet/SheetContent.vue:17 
+  ok   design/dock-rail/cure.patch (f654aed3)
+  ok   design/atlas-minor/rows/4-M-5.patch (569916d4)
+  ok   design/atlas-minor/rows/5-M-4.over-phone.patch (3b751210)
+  ok   design/m1-ports/M-8.patch (6d2942b1)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (306cee2f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-ports/M-11.patch (73ced7ce)
+  ok   design/m1-ports/M-11-dialog.patch (310d8f8d)
+  ok   design/m1-ports/M-12.patch (25866ded)
+  ok   design/m1-ports/M-25.patch (30c9f51c)
+  ok   design/ports-1112/patches/44-select-chevron-own-trigger.patch (b451cb1d)
+  MISS design/ports-1112/patches/45-select-command-coarse-floor.patch (33d253ae): patch failed: src/components/command/CommandInput.vue:41 
+  ok   design/ports-1112/patches/47-indicator-layout-pixels.patch (fb0c2e48)
+  ok   design/ports-1112/patches/48-disclosure-armed.patch (ae9b0d08)
+  ok   design/ports-1112/patches/51-dock-cap-scroll-timeline.patch (3689a2d8)
+  MISS design/ports-1112/patches/52a-no-overshoot-past-panel.patch (77a8d762): patch failed: src/styles/utilities/btn.css:81 
+  ok   design/ports-1112/patches/52b-selected-chip-fill-and-rim.patch (3a1b19a5)
+  ok   design/ports-1112/patches/53-static-dock-hairline.patch (e533faf4)
+  ok   design/ports-1112/patches/54-pager-never-run-destination.patch (9b7cc3e2)
+  ok   design/ports-1112/patches/57-pager-end-dot-whole.patch (4e69e619)
+  ok   design/ports-1112/patches/60-dock-compact-slop.patch (220befba)
+  ok   design/ports-1112/patches/61-aurora-fallback-ellipse.patch (ae9844f4)
+  ok   design/ports-1112/patches/62-paper-grid-knob.patch (021441ff)
+  ok   design/ports-1112/patches/64a-dock-holds-under-resting-pointer.patch (34e45fb0)
+  MISS design/ports-1112/patches/146-range-end-and-command-field-rings.patch (bb2cbdb7): patch failed: src/components/command/styles.css:26 
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- dock-rail + M-13.patch + M-14.patch, on 101d6f95a
+  ok   dock-rail/cure.patch (f654aed3), M-13.patch (02bdc913), M-14.patch (f66d7cc7)

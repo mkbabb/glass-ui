@@ -1,0 +1,10 @@
+branch cure @ 96393f3
+tests/public-surface.spec.ts: exit 0; Test Files  1 passed (1);Tests  100 passed (100);
+tests/gates/overfit-structure.test.ts: exit 0; Test Files  1 passed (1);Tests  15 passed (15);
+tests/gates/orphan-css-partial.test.ts: exit 0; Test Files  1 passed (1);Tests  9 passed (9);
+tests/gates/boot-graph.test.ts: exit 1; Test Files  1 failed (1);Tests  3 failed | 11 passed (14);
+    FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the built demo has a dist-demo to measure
+    FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+    FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+tests/components/tooltip.contract.test.ts: exit 0; Test Files  1 passed (1);Tests  7 passed (7);
+tests/components/popover.contract.test.ts: exit 0; Test Files  1 passed (1);Tests  10 passed (10);

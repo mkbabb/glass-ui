@@ -1,0 +1,113 @@
+git apply --cached on base release/11.2.0 27a8330cf, 2026-12-01 12:10:36
+-- the rows on the head
+chain: design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-asks/M-14.patch design/m1-asks/M-13.patch
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+chain: design/m1-asks/M-13.over-M-10.patch
+  MISS design/m1-asks/M-13.over-M-10.patch (3b500563): patch failed: src/components/dock/README.md:51 patch failed: src/components/dock/composables/useDockShellProps.ts:119 patch failed: src/components/dock/composables/useDockState.ts:505 
+-- over M-10 (the M1 ports land before the asks, section 6.2)
+chain: design/m1-ports/M-10.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  MISS design/m1-asks/M-13.patch (02bdc913): patch failed: src/components/dock/composables/useDockState.ts:502 
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-10.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-9.patch design/m1-ports/M-10.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-9.patch (a76ba4fe)
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/m1-ports/M-10.patch design/m1-ports/M-9.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  ok   design/m1-ports/M-9.patch (a76ba4fe)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- over dock-frames' variant for the head, and the dock-and-rail lane built over it (rc.1)
+chain: design/dock-frames/cure-release-11.1.2.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-release-11.1.2.patch design/dock-rail/cure.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/dock-rail/cure.patch (7d490fcc)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-release-11.1.2.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-release-11.1.2.patch design/m1-ports/M-9.over-dock-frames.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (a05aac34)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the landing stack: rc.1's dock lanes, then B14's dock rows, then the asks
+chain: design/dock-frames/cure-release-11.1.2.patch design/dock-rail/cure.patch design/m1-ports/M-9.over-dock-frames.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/dock-rail/cure.patch (7d490fcc)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (a05aac34)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+chain: design/dock-frames/cure-release-11.1.2.patch design/dock-rail/cure.patch design/m1-ports/M-9.over-dock-frames.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-asks/M-13.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/dock-rail/cure.patch (7d490fcc)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (a05aac34)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  MISS design/m1-asks/M-13.patch (02bdc913): patch failed: src/components/dock/composables/useDockState.ts:502 
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the other order, not taken: M-13 first, then the M1 ports' M-10.over-M-13.patch
+chain: design/m1-asks/M-13.patch design/m1-ports/M-10.over-M-13.patch
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  ok   design/m1-ports/M-10.over-M-13.patch (fb37c3d7)
+chain: design/dock-frames/cure-release-11.1.2.patch design/m1-asks/M-13.patch design/m1-ports/M-10.over-M-13.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   design/m1-asks/M-13.patch (02bdc913)
+  MISS design/m1-ports/M-10.over-M-13.patch (fb37c3d7): patch failed: src/components/dock/GlassDock.vue:29 
+-- the whole train in LIVE's order (rc.1: dock-frames, the phone, repin-leave, B13's M-2, dock-and-rail; rc.2: B14, B3, the asks)
+chain: design/dock-frames/cure-release-11.1.2.patch audit/phone-scroll/cure.patch design/repin-leave/cure-release-11.1.2.patch design/atlas-minor/rows/6-M-2.patch design/dock-rail/cure.patch design/m1-ports/M-8.patch design/m1-ports/M-9.over-dock-frames.patch design/m1-ports/M-10.over-dock-frames.patch design/m1-ports/M-11.patch design/m1-ports/M-12.patch design/m1-ports/M-25.patch design/ports-1112/patches/44-select-chevron-own-trigger.patch design/ports-1112/patches/45-select-command-coarse-floor.patch design/ports-1112/patches/47-indicator-layout-pixels.patch design/ports-1112/patches/48-disclosure-armed.patch design/ports-1112/patches/51-dock-cap-scroll-timeline.patch design/ports-1112/patches/52a-no-overshoot-past-panel.patch design/ports-1112/patches/52b-selected-chip-fill-and-rim.patch design/ports-1112/patches/53-static-dock-hairline.patch design/ports-1112/patches/54-pager-never-run-destination.patch design/ports-1112/patches/57-pager-end-dot-whole.patch design/ports-1112/patches/60-dock-compact-slop.patch design/ports-1112/patches/61-aurora-fallback-ellipse.patch design/ports-1112/patches/62-paper-grid-knob.patch design/ports-1112/patches/146-range-end-and-command-field-rings.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch
+  ok   design/dock-frames/cure-release-11.1.2.patch (b4e78f6f)
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  MISS design/repin-leave/cure-release-11.1.2.patch (2da5a406): patch failed: src/components/dialog/DialogContent.vue:19 patch failed: src/components/popover/Popover.vue:28 patch failed: src/components/popover/PopoverContent.vue:8 patch failed: src/components/sheet/SheetContent.vue:17 
+  ok   design/atlas-minor/rows/6-M-2.patch (a932935f)
+  ok   design/dock-rail/cure.patch (7d490fcc)
+  ok   design/m1-ports/M-8.patch (ae5112f9)
+  ok   design/m1-ports/M-9.over-dock-frames.patch (a05aac34)
+  ok   design/m1-ports/M-10.over-dock-frames.patch (3c4c7bb1)
+  MISS design/m1-ports/M-11.patch (81e0ae53): patch failed: src/components/_shared/overlay/index.ts:14 patch failed: src/components/dialog/DialogContent.vue:20 patch failed: tests/components/dialog/dialog-attrs.test.ts:50 
+  ok   design/m1-ports/M-12.patch (f1c29cb9)
+  ok   design/m1-ports/M-25.patch (fabed510)
+  ok   design/ports-1112/patches/44-select-chevron-own-trigger.patch (b451cb1d)
+  MISS design/ports-1112/patches/45-select-command-coarse-floor.patch (33d253ae): patch failed: src/components/command/CommandInput.vue:41 
+  ok   design/ports-1112/patches/47-indicator-layout-pixels.patch (bc7e746e)
+  ok   design/ports-1112/patches/48-disclosure-armed.patch (ae9b0d08)
+  ok   design/ports-1112/patches/51-dock-cap-scroll-timeline.patch (3689a2d8)
+  MISS design/ports-1112/patches/52a-no-overshoot-past-panel.patch (77a8d762): patch failed: src/styles/utilities/btn.css:81 
+  ok   design/ports-1112/patches/52b-selected-chip-fill-and-rim.patch (3a1b19a5)
+  ok   design/ports-1112/patches/53-static-dock-hairline.patch (e533faf4)
+  ok   design/ports-1112/patches/54-pager-never-run-destination.patch (9b7cc3e2)
+  ok   design/ports-1112/patches/57-pager-end-dot-whole.patch (5dd6b36e)
+  ok   design/ports-1112/patches/60-dock-compact-slop.patch (220befba)
+  ok   design/ports-1112/patches/61-aurora-fallback-ellipse.patch (ae9844f4)
+  ok   design/ports-1112/patches/62-paper-grid-knob.patch (021441ff)
+  MISS design/ports-1112/patches/146-range-end-and-command-field-rings.patch (bb2cbdb7): patch failed: src/components/command/styles.css:26 
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+-- the rows first, then the same train after them
+chain: design/m1-ports/M-10.patch design/m1-asks/M-13.over-M-10.patch design/m1-asks/M-14.patch audit/phone-scroll/cure.patch design/repin-leave/cure-release-11.1.2.patch design/atlas-minor/rows/6-M-2.patch design/m1-ports/M-8.patch design/m1-ports/M-12.patch design/m1-ports/M-25.patch
+  ok   design/m1-ports/M-10.patch (27f92f2a)
+  ok   design/m1-asks/M-13.over-M-10.patch (3b500563)
+  ok   design/m1-asks/M-14.patch (f66d7cc7)
+  ok   audit/phone-scroll/cure.patch (6bc97806)
+  MISS design/repin-leave/cure-release-11.1.2.patch (2da5a406): patch failed: src/components/dialog/DialogContent.vue:19 patch failed: src/components/popover/Popover.vue:28 patch failed: src/components/popover/PopoverContent.vue:8 patch failed: src/components/sheet/SheetContent.vue:17 
+  ok   design/atlas-minor/rows/6-M-2.patch (a932935f)
+  ok   design/m1-ports/M-8.patch (ae5112f9)
+  ok   design/m1-ports/M-12.patch (f1c29cb9)
+  ok   design/m1-ports/M-25.patch (fabed510)

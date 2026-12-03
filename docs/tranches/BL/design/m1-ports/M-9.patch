@@ -19,7 +19,7 @@ index 858f484..8bba278 100644
          @mouseenter="onMouseEnter"
          @mouseleave="onMouseLeave($event)"
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index b28fe45..7178854 100644
+index b28fe45..2991aa1 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
 @@ -41,6 +41,7 @@ the existing Reka-backed menu, select, or popover families.
@@ -30,7 +30,7 @@ index b28fe45..7178854 100644
  | `backgroundCanvas` | canvas, getter, selector, or `null` | `null` |
  
  `collapse` is the one collapse member, on both orientations:
-@@ -69,7 +70,11 @@ Fund balance by year". A dock whose collapsed face is its persistent seats (belo
+@@ -69,7 +70,12 @@ Fund balance by year". A dock whose collapsed face is its persistent seats (belo
  no summary to name.
  
  A run that exceeds its size cap scrolls natively, and the plate's end caps show which
@@ -38,8 +38,9 @@ index b28fe45..7178854 100644
 +way more seats lie. `run="plain"` lays the run out as a plain row instead: it clips on both
 +axes and scrolls nothing, so no layer of the dock is a scroll container in any posture,
 +the plate keeps its resting corner, and a swipe that starts on the dock moves the page.
-+Use it for a dock that changes form instead of scrolling; seats wider than the dock are
-+cut at its edge. `backdropMode="static"` paints an opaque plate from the dock's
++Use it for a dock that changes form instead of scrolling. Seats wider than the dock are
++cut at its edge, and nothing scrolls a cut seat into view when it takes focus, so give
++such a dock seats that fit. `backdropMode="static"` paints an opaque plate from the dock's
  veil ink with no backdrop sampling or filtering (a `"live"` dock samples the painted
  backdrop by default).
  
@@ -147,15 +148,14 @@ index 7eb76d5..7351c1f 100644
  
 diff --git a/tests/components/custom/dock/GlassDock.run-plain.test.ts b/tests/components/custom/dock/GlassDock.run-plain.test.ts
 new file mode 100644
-index 0000000..ad83b39
+index 0000000..fd1434f
 --- /dev/null
 +++ b/tests/components/custom/dock/GlassDock.run-plain.test.ts
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,48 @@
 +// GlassDock's `run`: `"plain"` writes `data-run="plain"` on the root, which run.css reads
 +// to lay the run out as a plain row (no scroll container, no cap). The default writes
 +// nothing, so every existing dock keeps its snap scroller. The computed overflow, the
 +// plate's corner and the page pan are read in a browser.
-+import { readFileSync } from "node:fs";
 +import { mount } from "@vue/test-utils";
 +import { afterEach, describe, expect, it } from "vitest";
 +import { h, nextTick } from "vue";
@@ -198,20 +198,6 @@ index 0000000..ad83b39
 +        expect(w.attributes("data-run")).toBe("plain");
 +        await w.setProps({ run: "scroll" });
 +        expect(w.attributes("data-run")).toBeUndefined();
-+    });
-+
-+    // The stylesheet is the mechanism; this pins the three places that read the hook.
-+    it("is read by the run's clip, its pan and the cap's off switch", () => {
-+        const css = readFileSync("src/components/dock/styles/run.css", "utf8");
-+        expect(css).toMatch(
-+            /\.glass-dock\[data-run="plain"\] :where\(\.dock-layers\) > \.dock-run \{\s*overflow: clip;/,
-+        );
-+        expect(css).toContain(
-+            '.glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {\n        touch-action: pan-x pan-y;',
-+        );
-+        expect(css).toContain(
-+            '.glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) .dock-plate,',
-+        );
 +    });
 +});
 diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts

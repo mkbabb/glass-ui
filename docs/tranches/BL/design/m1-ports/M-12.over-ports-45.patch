@@ -85,22 +85,29 @@ index 0000000..ca31315
 +    "glass-ui.command-input-register",
 +);
 diff --git a/src/components/command/styles.css b/src/components/command/styles.css
-index 1e244d0..4853921 100644
+index 1e244d0..7bbdb88 100644
 --- a/src/components/command/styles.css
 +++ b/src/components/command/styles.css
-@@ -13,19 +13,48 @@
+@@ -13,19 +13,64 @@
          color: var(--popover-foreground);
      }
  
 +    /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
 +       the results shrank under the reader's typing; seated at 18dvh it stays put and the
 +       list grows and shrinks below it. The translate keeps the dialog's inline centring
-+       and its rebuff channel. */
++       and its rebuff channel.
++       The plate is held to the room below its seat, less the 1rem a scrolling dialog
++       keeps from the screen's edge. The list is a scroll container, so in the plate's
++       column it gives up whatever height the plate cannot hold, under glass's bound or a
++       consumer's own: on a phone held sideways the plate's foot stays on the screen. */
      .command-dialog__content {
          overflow: hidden;
          padding: 0;
 +        top: 18dvh;
 +        translate: calc(-50% + var(--rebuff-x, 0px)) 0;
++        display: flex;
++        flex-direction: column;
++        max-block-size: calc(100dvh - 18dvh - 1rem);
      }
  
      .command__input-wrapper {
@@ -119,6 +126,15 @@ index 1e244d0..4853921 100644
 +        flex: none;
 +        block-size: var(--control-h-md);
 +        border-radius: var(--radius-pill);
++    }
++
++    /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
++       edge, round its stadium corner, while its input has focus. A text input matches
++       `:focus-visible` on any focus, as a browser's own field shows it. */
++    .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
++        outline: var(--focus-ring-width) solid
++            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline-offset: 2px;
 +    }
 +
 +    /* A palette that composes a rung (`<Command class="glass-floating">`, the documented
@@ -140,7 +156,7 @@ index 1e244d0..4853921 100644
      }
  
      .command__input-icon {
-@@ -61,7 +90,15 @@
+@@ -61,7 +106,15 @@
      }
  
      .command-dialog__content .command__input {
@@ -157,7 +173,7 @@ index 1e244d0..4853921 100644
      }
  
      .command__input::placeholder {
-@@ -120,11 +157,22 @@
+@@ -120,11 +173,22 @@
          pointer-events: none;
      }
  
@@ -183,10 +199,10 @@ index 1e244d0..4853921 100644
      }
  
 diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index 0571b63..4047da5 100644
+index 2102cac..38ccb07 100644
 --- a/src/components/dialog/DialogContent.vue
 +++ b/src/components/dialog/DialogContent.vue
-@@ -224,7 +224,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -232,7 +232,7 @@ const contentStyle = computed<CSSProperties>(() => ({
  // position, layer, the surface tier and the room corner.
  const contentClass = computed(() =>
      cn(
@@ -196,7 +212,7 @@ index 0571b63..4047da5 100644
          props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
          props.class,
 diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
-index 515a28f..bb9492b 100644
+index 063ef66..f767e44 100644
 --- a/src/components/dialog/styles.css
 +++ b/src/components/dialog/styles.css
 @@ -37,7 +37,11 @@

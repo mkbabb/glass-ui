@@ -1,0 +1,52 @@
+base 4e22735 base: release/11.2.0 2ffa97b9e without docs/
+  e8daf603 12-01 12:24 m1-ports/M-10.over-M-13.patch
+  3c4c7bb1 11-29 21:46 m1-ports/M-10.over-dock-frames.patch
+  27f92f2a 11-29 21:46 m1-ports/M-10.patch
+  310d8f8d 12-01 12:22 m1-ports/M-11-dialog.patch
+  0d7f6460 12-01 13:07 m1-ports/M-11.patch
+  d60670e0 12-02 20:39 m1-ports/M-12.over-ports-45.patch
+  8e11a13e 12-02 20:39 m1-ports/M-12.patch
+  55ec73ce 12-02 20:39 m1-ports/M-25.patch
+  f8a045aa 12-02 20:39 m1-ports/M-8.patch
+  306cee2f 12-01 12:22 m1-ports/M-9.over-dock-frames.patch
+  bdeefdbb 12-01 12:22 m1-ports/M-9.patch
+  3252ce2a 12-02 18:16 slider-tint/G-RC1-7.patch
+  5545b990 12-02 09:51 dock-hover/cure.patch
+  5d5173cf 12-02 17:52 dock-hover/press-idle.patch
+  f654aed3 12-01 12:24 dock-rail/cure.patch
+  5917a549 12-01 13:12 repin-leave/cure-release-11.1.2.patch
+  3b500563 12-01 12:09 m1-asks/M-13.over-M-10.patch
+  569916d4 11-29 19:46 rows/4-M-5.patch
+  3b751210 11-29 19:46 rows/5-M-4.over-phone.patch
+  33d253ae 12-01 12:53 patches/45-select-command-coarse-floor.patch
+  a2a03eb2 12-01 13:07 patches/146-range-end-and-command-field-rings.over-M-12.patch
+  bb2cbdb7 12-01 12:53 patches/146-range-end-and-command-field-rings.patch
+  9b7cc3e2 12-01 12:53 patches/54-pager-never-run-destination.patch
+  4e69e619 12-01 12:53 patches/57-pager-end-dot-whole.patch
+-- each row alone on release/11.2.0
+[alone] M-8=ok
+[alone] M-9.over-dock-frames=ok
+[alone] M-10.over-dock-frames=ok
+[alone] M-11=ok
+[alone] M-12=ok
+[alone] M-25=ok
+-- rc.3
+[the six] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[the six, reversed] M-25=ok M-12=ok M-11=ok M-10.over-dock-frames=ok M-9.over-dock-frames=ok M-8=ok
+[rc.3: six, M-13 over M-10, slider tint] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok
+[slider tint, then the six] G-RC1-7=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[rc.3, then dock-rail] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok cure=ok
+[rc.3, then press-idle] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok press-idle=ok
+[rc.3, then the hover cure] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok cure=NO(patch failed: src/components/dock/composables/useDockState.ts:66)
+[rc.3, M-5, M-4 over phone, M-11-dialog] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 4-M-5=ok 5-M-4.over-phone=ok M-11-dialog=ok
+-- ports against the recut rows
+[M-12, 146 over M-12] M-12=ok 146-range-end-and-command-field-rings.over-M-12=ok
+[146, then M-12] 146-range-end-and-command-field-rings=ok M-12=NO(patch failed: src/components/command/styles.css:13)
+[ports 45, M-12 over 45] 45-select-command-coarse-floor=ok M-12.over-ports-45=ok
+[M-12, then ports 45] M-12=ok 45-select-command-coarse-floor=NO(patch failed: src/components/command/CommandInput.vue:41)
+[ports 45, M-12 over 45, 146 over M-12] 45-select-command-coarse-floor=ok M-12.over-ports-45=ok 146-range-end-and-command-field-rings.over-M-12=ok
+[ports 54, 57, then M-25] 54-pager-never-run-destination=ok 57-pager-end-dot-whole=ok M-25=ok
+[M-25, then ports 54, 57] M-25=ok 54-pager-never-run-destination=ok 57-pager-end-dot-whole=ok
+-- repin-leave on the head
+[repin-leave alone] cure-release-11.1.2=NO(patch failed: src/components/dialog/DialogContent.vue:19)
+[M-12, then repin-leave] M-12=ok cure-release-11.1.2=NO(patch failed: src/components/dialog/DialogContent.vue:19)

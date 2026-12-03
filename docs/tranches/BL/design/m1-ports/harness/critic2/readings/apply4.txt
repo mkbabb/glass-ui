@@ -1,0 +1,17 @@
+base e009ae0 base 2ffa97b9e
+  3252ce2a 12-02 18:16 design/slider-tint/G-RC1-7.patch
+  5545b990 12-02 09:51 design/dock-hover/cure.patch
+  5d5173cf 12-02 17:52 design/dock-hover/press-idle.patch
+  3b500563 12-01 12:09 design/m1-asks/M-13.over-M-10.patch
+  f654aed3 12-01 12:24 design/dock-rail/cure.patch
+[slider tint alone] G-RC1-7=ok
+[slider tint, then the six] G-RC1-7=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[the six, then slider tint] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok G-RC1-7=ok
+[rc.3: six, M-13 over M-10, slider tint] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok
+[rc.3, then press-idle] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok press-idle=ok
+[rc.3, then hover cure] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok cure=NO(patch failed: src/components/dock/composables/useDockState.ts:66)
+[rc.3 without M-13, then hover cure] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok G-RC1-7=ok cure=NO(patch failed: src/components/dock/composables/useDockState.ts:520)
+[hover cure, press-idle, then the six] cure=ok press-idle=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=NO(patch failed: src/components/dock/composables/useDockState.ts:534)
+[hover cure, press-idle, the six but M-10, slider tint] cure=ok press-idle=ok M-8=ok M-9.over-dock-frames=ok M-11=ok M-12=ok M-25=ok G-RC1-7=ok
+[rc.3, dock-rail] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok cure=ok
+[rc.3, M-5, M-4 over phone, M-11-dialog] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 4-M-5=ok 5-M-4.over-phone=ok M-11-dialog=ok

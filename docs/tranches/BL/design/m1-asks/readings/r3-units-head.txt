@@ -1,0 +1,47 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== land (dock-rail cure f654aed3,M-9 over dock-frames 306cee2f,M-10 over dock-frames 3c4c7bb1,M-13 over M-10 3b500563,M-14 f66d7cc7)
+ Test Files  37 passed (37)
+      Tests  365 passed | 1 expected fail | 1 skipped (367)
+== RED: the asks' two test files on the landing stack without the asks (branch prerows)
+     × the band is one law on two papers — light-dark() over one hue, the focal ink's unless given 3ms
+     × a scroll, on the document or on a pane, moves nothing and reads no layout 165ms
+     × a hover, a press and a focus leave the drawn mark as it is 65ms
+     × with no colour the ink is a host's --hm-ink, else --primary; a colour wins 2ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 7ms
+     × a touch enter and move start nothing 3ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 2ms
+     × a touch enter and move start nothing 3ms
+     × a dock scrolled under a still pointer stays shut, and the first move opens it 3ms
+     × a move into the dock as the page's first pointer event opens it once it reports movement 3ms
+     × a touch enter and move start nothing 2ms
+     × the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves 5ms
+     × the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves 2ms
+     × a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves 3ms
+     × a context menu opens: a dock that then comes under the pointer stays shut until it moves 2ms
+     × a select's list opens: a dock that then comes under the pointer stays shut until it moves 3ms
+     × the window loses focus: a dock that then comes under the pointer stays shut until it moves 2ms
+     × the page is hidden: a dock that then comes under the pointer stays shut until it moves 2ms
+     × an enter that only sends the compatibility event arms the intent; a move inside opens it 2ms
+     × a longer hoverIntent counts from the move as well 2ms
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in chromium's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in gecko's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a dock scrolled under a still pointer stays shut, and the first move opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in chromium's order > a touch enter and move start nothing
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in gecko's order > a touch enter and move start nothing
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a touch enter and move start nothing
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the hover intent, in webkit's order > a move into the dock as the page's first pointer event opens it once it reports movement
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the pointer goes into a frame: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the pointer leaves the page: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a native drag starts (the pointerout to nothing it sends): a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a context menu opens: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > a select's list opens: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the window loses focus: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > the page forgets where the pointer stood when it stops seeing its moves > the page is hidden: a dock that then comes under the pointer stays shut until it moves
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > what else opens and closes the dock > an enter that only sends the compatibility event arms the intent; a move inside opens it
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > what else opens and closes the dock > a longer hoverIntent counts from the move as well
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 3 · SUBSTRATE — structural half; the painted windows are π-BAND > the band is one law on two papers — light-dark() over one hue, the focal ink's unless given
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > a scroll, on the document or on a pane, moves nothing and reads no layout
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > a hover, a press and a focus leave the drawn mark as it is
+ FAIL  tests/components/custom/handmark/g-hm-layer.test.ts > G-HM-LAYER 4 · STILL — the mark holds still with its word > with no colour the ink is a host's --hm-ink, else --primary; a colour wins
+ Test Files  2 failed (2)
+      Tests  20 failed | 37 passed (57)

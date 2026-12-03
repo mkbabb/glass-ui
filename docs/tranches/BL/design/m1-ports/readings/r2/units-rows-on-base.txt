@@ -1,0 +1,236 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796078254 slope=21.1/s inuse=36984 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-ports/trees/r2
+
+ ❯ tests/components/expandable-container/origin.test.ts (0 test)
+ ❯ tests/components/pager-dots/named.test.ts (9 tests | 2 failed) 40ms
+     × names each dot by what it opens 5ms
+     × shows the name while a long touch press stays down, and the lift selects nothing 2ms
+stderr | tests/components/command/field-register.test.ts > CommandInput's register > is the plate's header in a CommandDialog
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/command/field-register.test.ts (2 tests | 2 failed) 60ms
+     × is a field inline, on the Select trigger's register 38ms
+     × is the plate's header in a CommandDialog 22ms
+ ❯ tests/components/custom/dock/GlassDock.hover-intent.test.ts (5 tests | 3 failed) 79ms
+     × delays the open by the intent it is given 13ms
+     × opens nothing for a pointer that leaves inside the intent 10ms
+     × reads a changed intent at the next hover 7ms
+ ❯ tests/components/custom/dock/GlassDock.run-plain.test.ts (2 tests | 1 failed) 30ms
+     × marks the root data-run="plain" in both postures 6ms
+ ❯ tests/components/constellation/still.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/expandable-container/origin.test.ts [ tests/components/expandable-container/origin.test.ts ]
+Error: Failed to resolve import "@glass/components/_shared/overlay/origin" from "tests/components/expandable-container/origin.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-ports/trees/r2/tests/components/expandable-container/origin.test.ts:8:40
+  6  |  import { h, nextTick } from "vue";
+  7  |  import ExpandableContainer from "@glass/components/expandable-container/ExpandableContainer.vue";
+  8  |  import { originFrame, readOrigin } from "@glass/components/_shared/overlay/origin";
+     |                                           ^
+  9  |  afterEach(() => {
+  10 |  	document.body.innerHTML = "";
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/components/constellation/still.test.ts [ tests/components/constellation/still.test.ts ]
+Error: Failed to resolve import "@glass/components/constellation/stillField" from "tests/components/constellation/still.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-ports/trees/r2/tests/components/constellation/still.test.ts:6:27
+  4  |  import * as barrel from "@glass/components/constellation";
+  5  |  import { edgeAlpha } from "@glass/components/constellation/constellationField";
+  6  |  import { stillEdges } from "@glass/components/constellation/stillField";
+     |                              ^
+  7  |  describe("edgeAlpha, the one falloff law", () => {
+  8  |  	it("is 1 at zero distance, 1 - d²/r² inside, 0 at and past the reach", () => {
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/command/field-register.test.ts > CommandInput's register > is a field inline, on the Select trigger's register
+AssertionError: expected undefined to be 'field' // Object.is equality
+
+- Expected:
+"field"
+
++ Received:
+undefined
+
+ ❯ tests/components/command/field-register.test.ts:36:49
+     34|         wrappers.push(w);
+     35|         const row = w.get('[data-slot="command-input-wrapper"]');
+     36|         expect(row.attributes("data-register")).toBe("field");
+       |                                                 ^
+     37|         expect(row.classes()).toEqual(
+     38|             expect.arrayContaining(["command__input-wrapper", "control…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/components/command/field-register.test.ts > CommandInput's register > is the plate's header in a CommandDialog
+AssertionError: expected null to be 'palette' // Object.is equality
+
+- Expected:
+"palette"
+
++ Received:
+null
+
+ ❯ tests/components/command/field-register.test.ts:52:52
+     50|         await nextTick();
+     51|         const row = document.querySelector('[data-slot="command-input-…
+     52|         expect(row?.getAttribute("data-register")).toBe("palette");
+       |                                                    ^
+     53|         expect(row?.classList.contains("control-surface")).toBe(false);
+     54|         expect(row?.classList.contains("glass-control-edge")).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > names each dot by what it opens
+AssertionError: expected [ 'Go to slide 1', …(2) ] to deeply equal [ 'Materials, 1 of 3', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "Materials, 1 of 3",
+-   "Methods, 2 of 3",
+-   "Results, 3 of 3",
++   "Go to slide 1",
++   "Go to slide 2",
++   "Go to slide 3",
+  ]
+
+ ❯ tests/components/pager-dots/named.test.ts:67:93
+     65|     it("names each dot by what it opens", () => {
+     66|         const w = mountRail({ slideLabel });
+     67|         expect(w.findAll('[data-slot="pager-dot"]').map((d) => d.attri…
+       |                                                                                             ^
+     68|             ["Materials, 1 of 3", "Methods, 2 of 3", "Results, 3 of 3"…
+     69|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > shows the name while a long touch press stays down, and the lift selects nothing
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/pager-dots/named.test.ts:81:28
+     79|         vi.advanceTimersByTime(1);
+     80|         await nextTick();
+     81|         expect(named(dot)).toBe(true);
+       |                            ^
+     82|         expect(dot.attributes("aria-describedby")).toBeTruthy();
+     83|         pointer(dot.element, "pointerup");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > delays the open by the intent it is given
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.hover-intent.test.ts:62:31
+     60|         const w = mountDock({ hoverIntent: 120 });
+     61|         await hoverFor(w, 119);
+     62|         expect(isExpanded(w)).toBe(false);
+       |                               ^
+     63|         vi.advanceTimersByTime(1);
+     64|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > opens nothing for a pointer that leaves inside the intent
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.hover-intent.test.ts:74:31
+     72|         vi.advanceTimersByTime(500);
+     73|         await nextTick();
+     74|         expect(isExpanded(w)).toBe(false);
+       |                               ^
+     75|     });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > reads a changed intent at the next hover
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.hover-intent.test.ts:81:31
+     79|         await w.setProps({ hoverIntent: 30 });
+     80|         await hoverFor(w, 30);
+     81|         expect(isExpanded(w)).toBe(true);
+       |                               ^
+     82|     });
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.run-plain.test.ts > GlassDock run > marks the root data-run="plain" in both postures
+AssertionError: expected undefined to be 'plain' // Object.is equality
+
+- Expected:
+"plain"
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/dock/GlassDock.run-plain.test.ts:41:42
+     39|     it('marks the root data-run="plain" in both postures', async () =>…
+     40|         const w = mountDock({ run: "plain", collapse: "open" });
+     41|         expect(w.attributes("data-run")).toBe("plain");
+       |                                          ^
+     42|         await w.setProps({ collapse: "closed" });
+     43|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  8 failed | 10 passed (18)
+   Start at  12:25:27
+   Duration  1.63s (transform 614ms, setup 208ms, import 1.28s, tests 210ms, environment 832ms)
+

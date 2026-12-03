@@ -1,0 +1,30 @@
+# critic round 1, 2026-12-01 11:20 and 11:41: apply-matrix.sh over trees/crit1 (697e7b750), and the landing-order chains.
+# Each stack's siblings applied in order into a scratch index; each row then `git apply --cached --check`.
+# Siblings: atlas-minor cure.patch d8b0a0e3 and rows/ (round 8); dock-frames cure-release-11.1.2.patch e1d25aca
+# and cure-11.1.2.patch ed2e5cf3; phone cure.patch 6bc97806; repin-leave cure-release-11.1.2.patch 2da5a406;
+# m1-asks M-13.patch 59961ae9, M-14.patch f66d7cc7; ports-1112 patches as saved 22:33 Nov 29.
+[base] M-8=ok M-9=ok M-9.over-dock-frames=FAIL M-10=ok M-10.over-dock-frames=FAIL M-10.over-M-13=FAIL M-11=FAIL M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[am-rows-now: M-6, M-3, M-1] M-8=ok M-9=ok M-9.over-dock-frames=FAIL M-10=ok M-10.over-dock-frames=FAIL M-10.over-M-13=FAIL M-11=FAIL M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[am-cure] M-8=ok M-9=ok M-9.over-dock-frames=FAIL M-10=ok M-10.over-dock-frames=FAIL M-10.over-M-13=FAIL M-11=ok M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[am-motion: M-6, M-3, M-1, stand-in, M-5, M-4] M-8=ok M-9=ok M-9.over-dock-frames=FAIL M-10=ok M-10.over-dock-frames=FAIL M-10.over-M-13=FAIL M-11=ok M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[df-release e1d25aca] M-8=ok M-9=FAIL M-9.over-dock-frames=ok M-10=FAIL M-10.over-dock-frames=ok M-10.over-M-13=FAIL M-11=FAIL M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[df-old ed2e5cf3] sibling FAIL cure-11.1.2.patch: src/components/button/styles.css:102 does not apply on 697e7b750
+[df-release+am-motion] M-8=ok M-9=FAIL M-9.over-dock-frames=ok M-10=FAIL M-10.over-dock-frames=ok M-10.over-M-13=FAIL M-11=ok M-12=ok M-12.over-ports-45=FAIL M-25=ok
+[phone] M-8=ok M-9=ok M-10=ok M-11=FAIL M-12=ok M-25=ok
+[phone+am-motion with 5-M-4.over-phone] M-8=ok M-9=ok M-10=ok M-11=FAIL (only src/components/_shared/overlay/index.ts:14; its other five files apply) M-12=ok M-25=ok
+[repin-leave] M-8=ok M-9=ok M-10=ok M-11=FAIL M-12=ok M-25=ok
+[m13 59961ae9] M-10=FAIL M-10.over-M-13=FAIL M-10.over-dock-frames=FAIL; M-8, M-9, M-12, M-25 ok
+[ports-45] M-12=FAIL M-12.over-ports-45=ok
+[ports-146 bb2cbdb7] M-12=FAIL M-12.over-ports-45=FAIL (src/components/command/styles.css:13)
+[ports-45+146] M-12=FAIL M-12.over-ports-45=FAIL
+[ports-54+57] M-25=ok
+[ports-51+53+60] M-9=ok M-10=ok
+[df+m13] M-9.over-dock-frames=ok; M-10, M-10.over-dock-frames and M-10.over-M-13 all FAIL
+# Landing-order chains (each patch applied, stopping at the first failure):
+[landing-on-base+am] 1-M-6 2-M-3 3-M-1 M-8 M-9 M-10 M-12 M-25 0-stand-in 4-M-5 5-M-4 M-11
+[over-df] cure-release-11.1.2 1-M-6 2-M-3 3-M-1 M-8 M-9.over-dock-frames M-10.over-dock-frames M-12 M-25 4-M-5 5-M-4 M-11
+[over-phone-df] cure cure-release-11.1.2 1-M-6 2-M-3 3-M-1 M-8 M-9.over-dock-frames M-10.over-dock-frames M-12 M-25 4-M-5 5-M-4.over-phone FAIL:M-11
+[over-ports-rest] 44 47 48 51 53 54 57 60 61 62 45 M-8 M-9 M-10 M-12.over-ports-45 M-25
+[repin-leave] cure-release-11.1.2 1-M-6 2-M-3 3-M-1 M-8 M-9 M-10 M-12 M-25
+# 12:08, trees/crit1b (697e7b750 without docs, git apply in the tree): dock-frames' cure-release-11.1.2.patch moved to b4e78f6f at 11:33.
+[df b4e78f6f] M-8 ok, M-9 FAIL, M-9.over-dock-frames ok, M-10 FAIL, M-10.over-dock-frames ok, M-12 ok, M-25 ok; both over-cuts together ok; then atlas-minor M-6, M-3, M-1, M-5, M-4 apply, and M-11 applies over them.

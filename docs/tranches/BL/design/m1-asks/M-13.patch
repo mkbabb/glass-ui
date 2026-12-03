@@ -13,7 +13,7 @@ index b28fe45..e4c17a5 100644
  once the pointer and focus have left it. A dock mounted `"open"` arms that window at
  mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
 diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
-index dd171aa..917bb5a 100644
+index dd171aa..d0a0281 100644
 --- a/src/components/dock/composables/useDockState.ts
 +++ b/src/components/dock/composables/useDockState.ts
 @@ -66,7 +66,7 @@ export interface UseDockStateReturn {
@@ -21,7 +21,7 @@ index dd171aa..917bb5a 100644
       */
      graspHeld: ComputedRef<boolean>;
 -    /** Mouseenter handler — transitions `collapsed → hover`. */
-+    /** Mouseenter handler — cancels a pending fold. The root's own `pointerenter` starts the hover intent, or arms it for the first pointer move inside. */
++    /** Mouseenter handler — cancels a pending fold, and arms the hover intent when the root's own `pointerenter` did not (an enter that sent only this event). The root's `pointerenter` starts the intent, or arms it for the first pointer move inside. */
      onMouseEnter: () => void;
      /** Mouseleave handler — schedules `hover → collapsed` after `collapseDelay`. */
      onMouseLeave: (e?: MouseEvent) => void;

@@ -431,7 +431,8 @@ const cells = {
         out.afterTap = { tip: await tip(), active: await page.evaluate(() => window.__m1.active) };
         // A long press on the last dot, held 800 ms: the name while held, and the lift selects
         // nothing. Chromium sends real touch through CDP; WebKit has no touch-down input, so its
-        // press is pointer events dispatched on the dot (pointerType touch), and the record says so.
+        // press is pointer events dispatched on the dot (pointerType touch), then the lift's
+        // click with a pointer's `detail` of 1, and the record says so.
         const last = await dots.nth(4).boundingBox();
         const lx = last.x + last.width / 2;
         const ly = last.y + last.height / 2;
@@ -453,7 +454,7 @@ const cells = {
             await page.evaluate(({ x, y }) => {
                 const el = document.elementFromPoint(x, y);
                 el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType: "touch", isPrimary: true, clientX: x, clientY: y, button: 0 }));
-                el.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: x, clientY: y }));
+                el.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: x, clientY: y }));
             }, { x: lx, y: ly });
         } else {
             await page.mouse.move(lx, ly);

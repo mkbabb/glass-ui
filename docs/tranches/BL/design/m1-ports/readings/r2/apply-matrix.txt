@@ -1,0 +1,53 @@
+base 27a8330cf feat(data-table): a sticky header and first column, with their ground while rows pass beneath
+  e8daf603 design/m1-ports/M-10.over-M-13.patch
+  3c4c7bb1 design/m1-ports/M-10.over-dock-frames.patch
+  27f92f2a design/m1-ports/M-10.patch
+  310d8f8d design/m1-ports/M-11-dialog.patch
+  0d7f6460 design/m1-ports/M-11.patch
+  210f3859 design/m1-ports/M-12.over-ports-45.patch
+  25866ded design/m1-ports/M-12.patch
+  30114bdc design/m1-ports/M-25.patch
+  6d2942b1 design/m1-ports/M-8.patch
+  306cee2f design/m1-ports/M-9.over-dock-frames.patch
+  bdeefdbb design/m1-ports/M-9.patch
+  b4e78f6f design/dock-frames/cure-release-11.1.2.patch
+  f654aed3 design/dock-rail/cure.patch
+  6bc97806 audit/phone-scroll/cure.patch
+  5917a549 design/repin-leave/cure-release-11.1.2.patch
+  02bdc913 design/m1-asks/M-13.patch
+  3b500563 design/m1-asks/M-13.over-M-10.patch
+  f66d7cc7 design/m1-asks/M-14.patch
+  b4aa6d13 design/atlas-minor/rows/0-stand-in.patch
+  569916d4 design/atlas-minor/rows/4-M-5.patch
+  f359ed44 design/atlas-minor/rows/5-M-4.patch
+  3b751210 design/atlas-minor/rows/5-M-4.over-phone.patch
+  33d253ae design/ports-1112/patches/45-select-command-coarse-floor.patch
+  bb2cbdb7 design/ports-1112/patches/146-range-end-and-command-field-rings.patch
+  9b7cc3e2 design/ports-1112/patches/54-pager-never-run-destination.patch
+  4e69e619 design/ports-1112/patches/57-pager-end-dot-whole.patch
+[base] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[chain: the six rows, on release/11.2.0] M-8=ok M-9=ok M-10=ok M-11=ok M-12=ok M-25=ok
+[chain: phone, the stand-in, M-5, M-4 over phone, then every row] cure=ok 0-stand-in=ok 4-M-5=ok 5-M-4.over-phone=ok M-8=ok M-9=ok M-10=ok M-11=ok M-11-dialog=ok M-12=ok M-25=ok
+[chain: the six rows, then the stand-in, M-5, M-4 and M-11's Dialog half] M-8=ok M-9=ok M-10=ok M-11=ok M-12=ok M-25=ok 0-stand-in=ok 4-M-5=ok 5-M-4=ok M-11-dialog=ok
+[chain: dock-frames, dock-rail, the rows with the dock over-cuts, the asks] cure-release-11.1.2=ok cure=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok M-14=ok
+[chain: ports 45, 54, 57, then the rows with M-12 over 45] 45-select-command-coarse-floor=ok 54-pager-never-run-destination=ok 57-pager-end-dot-whole=ok M-8=ok M-9=ok M-10=ok M-11=ok M-12.over-ports-45=ok M-25=ok
+[chain: the other order of the asks, M-13 then M-10 over it] M-13=ok M-10.over-M-13=ok M-14=ok
+[atlas-minor M-5, M-4 (with the stand-in)] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=ok M-12=ok M-12.over-ports-45=no M-25=ok
+[atlas-minor M-5, M-4, then M-11] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=no M-11-dialog=ok M-12=ok M-12.over-ports-45=no M-25=ok
+[M-11, then atlas-minor M-5, M-4] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=no M-11-dialog=ok M-12=ok M-12.over-ports-45=no M-25=ok
+[phone] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[phone, M-5, M-4 over phone] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=ok M-12=ok M-12.over-ports-45=no M-25=ok
+[phone, M-5, M-4 over phone, M-11] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=no M-11-dialog=ok M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames] M-8=ok M-9=no M-9.over-dock-frames=ok M-10=no M-10.over-dock-frames=ok M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames, M-9 over it] M-8=ok M-9=no M-9.over-dock-frames=no M-10=no M-10.over-dock-frames=ok M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames, dock-rail] M-8=ok M-9=no M-9.over-dock-frames=ok M-10=no M-10.over-dock-frames=ok M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames, dock-rail, M-9 and M-10 over dock-frames] M-8=ok M-9=no M-9.over-dock-frames=no M-10=no M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames, phone, repin-leave] under: cure-release-11.1.2.patch does not apply: error: patch failed: src/components/dialog/DialogContent.vue:19
+[repin-leave] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[M-13] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=no M-10.over-dock-frames=no M-10.over-M-13=ok M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[M-10, M-13 over M-10, M-14] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=no M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[dock-frames, dock-rail, M-9 and M-10 over dock-frames, M-13 over M-10, M-14] M-8=ok M-9=no M-9.over-dock-frames=no M-10=no M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[ports 45] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=no M-12.over-ports-45=ok M-25=ok
+[ports 146] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=no M-12.over-ports-45=no M-25=ok
+[ports 54, 57] M-8=ok M-9=ok M-9.over-dock-frames=no M-10=ok M-10.over-dock-frames=no M-10.over-M-13=no M-11=ok M-11-dialog=no M-12=ok M-12.over-ports-45=no M-25=ok
+[M-12 over 45, then ports 146] under: 146-range-end-and-command-field-rings.patch does not apply: error: patch failed: src/components/command/styles.css:26

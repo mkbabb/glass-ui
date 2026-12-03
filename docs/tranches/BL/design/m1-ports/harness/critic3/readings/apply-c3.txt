@@ -1,0 +1,54 @@
+-- atlas-minor's M-5 and M-4 before the six (section 2.3 lands the atlas minor first)
+[M-5, M-4 over phone, the six, M-11-dialog] 4-M-5=ok 5-M-4.over-phone=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-11-dialog=ok
+[M-5, M-4 over phone, M-11-dialog, then M-11] 4-M-5=ok 5-M-4.over-phone=ok M-11-dialog=ok M-11=ok
+[M-5, M-4 over phone, then M-12] 4-M-5=ok 5-M-4.over-phone=ok M-12=ok
+-- dock-rail before the six
+[dock-rail cure, then rc.3] cure=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok
+[rc.3, then dock-rail GM-12.patch] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok GM-12=ok
+[rc.3, then dock-rail GM-4b.patch] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok GM-4b=ok
+[rc.3, then dock-rail GM-5.patch] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok GM-5=ok
+[rc.3, then dock-rail GM-8.patch] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok GM-8=ok
+-- dock-hover's press-idle, then rc.3
+[press-idle, then rc.3] press-idle=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok
+-- ports' patches over rc.3, and before it
+[rc.3, then 146-range-end-and-command-field-rings.over-M-12] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 146-range-end-and-command-field-rings.over-M-12=ok
+[rc.3, then 146-range-end-and-command-field-rings] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 146-range-end-and-command-field-rings=NO(patch failed: src/components/command/styles.css:26)
+[rc.3, then 44-select-chevron-own-trigger] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 44-select-chevron-own-trigger=ok
+[rc.3, then 45-select-command-coarse-floor] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 45-select-command-coarse-floor=NO(patch failed: src/components/command/CommandInput.vue:41)
+[rc.3, then 46-slider-range-ends-named] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 46-slider-range-ends-named=NO(patch failed: src/components/slider/Slider.vue:6)
+[rc.3, then 47-indicator-layout-pixels] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 47-indicator-layout-pixels=ok
+[rc.3, then 48-disclosure-armed] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 48-disclosure-armed=ok
+[rc.3, then 49-sheet-slider-keeps-drag] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 49-sheet-slider-keeps-drag=NO(patch failed: src/components/sheet/detents/use.ts:76)
+[rc.3, then 50-command-keeps-host-term] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 50-command-keeps-host-term=NO(patch failed: src/components/command/Command.vue:49)
+[rc.3, then 51-dock-cap-scroll-timeline] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 51-dock-cap-scroll-timeline=ok
+[rc.3, then 52a-no-overshoot-past-panel] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 52a-no-overshoot-past-panel=NO(patch failed: src/components/select/SelectTrigger.vue:71)
+[rc.3, then 52b-selected-chip-fill-and-rim] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 52b-selected-chip-fill-and-rim=ok
+[rc.3, then 53-static-dock-hairline] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 53-static-dock-hairline=ok
+[rc.3, then 54-pager-never-run-destination] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 54-pager-never-run-destination=ok
+[rc.3, then 55-sheet-close-whole-face] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 55-sheet-close-whole-face=NO(patch failed: src/components/sheet/styles.css:279)
+[rc.3, then 56-sheet-option-tap-picks] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 56-sheet-option-tap-picks=NO(patch failed: src/components/sheet/detents/use.ts:79)
+[rc.3, then 57-pager-end-dot-whole] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 57-pager-end-dot-whole=ok
+[rc.3, then 60-dock-compact-slop] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 60-dock-compact-slop=ok
+[rc.3, then 61-aurora-fallback-ellipse] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 61-aurora-fallback-ellipse=ok
+[rc.3, then 62-paper-grid-knob] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 62-paper-grid-knob=ok
+[rc.3, then 64a-dock-holds-under-resting-pointer] M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok M-13.over-M-10=ok G-RC1-7=ok 64a-dock-holds-under-resting-pointer=ok
+[146-range-end-and-command-field-rings, then the six] 146-range-end-and-command-field-rings=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=NO(patch failed: src/components/command/styles.css:13)
+[44-select-chevron-own-trigger, then the six] 44-select-chevron-own-trigger=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[45-select-command-coarse-floor, then the six] 45-select-command-coarse-floor=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=NO(patch failed: src/components/command/CommandInput.vue:41)
+[46-slider-range-ends-named alone on rc.2: does not apply]
+[47-indicator-layout-pixels, then the six] 47-indicator-layout-pixels=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[48-disclosure-armed, then the six] 48-disclosure-armed=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[49-sheet-slider-keeps-drag alone on rc.2: does not apply]
+[50-command-keeps-host-term alone on rc.2: does not apply]
+[51-dock-cap-scroll-timeline, then the six] 51-dock-cap-scroll-timeline=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[52a-no-overshoot-past-panel alone on rc.2: does not apply]
+[52b-selected-chip-fill-and-rim, then the six] 52b-selected-chip-fill-and-rim=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[53-static-dock-hairline, then the six] 53-static-dock-hairline=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[54-pager-never-run-destination, then the six] 54-pager-never-run-destination=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[55-sheet-close-whole-face alone on rc.2: does not apply]
+[56-sheet-option-tap-picks alone on rc.2: does not apply]
+[57-pager-end-dot-whole, then the six] 57-pager-end-dot-whole=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[60-dock-compact-slop, then the six] 60-dock-compact-slop=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[61-aurora-fallback-ellipse, then the six] 61-aurora-fallback-ellipse=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[62-paper-grid-knob, then the six] 62-paper-grid-knob=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok
+[64a-dock-holds-under-resting-pointer, then the six] 64a-dock-holds-under-resting-pointer=ok M-8=ok M-9.over-dock-frames=ok M-10.over-dock-frames=ok M-11=ok M-12=ok M-25=ok

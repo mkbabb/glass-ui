@@ -1,0 +1,6 @@
+land: Tests  7 passed (7)
+pre: FAIL  tests/components/custom/dock/critic-r3-edges.test.ts > critic r3: hoverIntent over M-13 > a 0 ms intent: a dock scrolled under a still pointer stays shut, a move opens it at once
+FAIL  tests/components/custom/dock/critic-r3-edges.test.ts > critic r3: hoverIntent over M-13 > an intent changed while the dock is armed is the one the move starts
+FAIL  tests/components/custom/dock/critic-r3-edges.test.ts > critic r3: a dock mounted after the last one left > WebKit's order (no movement): the move into it arms only; the next move opens it
+FAIL  tests/components/custom/dock/critic-r3-edges.test.ts > critic r3: a dock mounted after the last one left > WebKit's order: a move made before the first dock mounts does not count
+Tests  4 failed | 3 passed (7)

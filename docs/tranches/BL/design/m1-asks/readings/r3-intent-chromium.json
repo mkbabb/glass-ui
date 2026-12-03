@@ -1,0 +1,57 @@
+{
+  "engine": "chromium",
+  "version": "149.0.7827.55",
+  "when": "2026-12-01T17:18:01.010Z",
+  "targets": {
+    "base": {
+      "slow-scroll": {
+        "under": true,
+        "openWithNoMove": true,
+        "at250AfterMove": true,
+        "open": true,
+        "waitFromMoveMs": null,
+        "attr": "300",
+        "errors": []
+      },
+      "slow-flick": {
+        "at40": false,
+        "at250": true,
+        "openAfterOneMove": true,
+        "waitFromEnterMs": 65,
+        "errors": []
+      },
+      "flick": {
+        "at40": false,
+        "at250": true,
+        "openAfterOneMove": true,
+        "waitFromEnterMs": 65,
+        "errors": []
+      }
+    },
+    "land": {
+      "slow-scroll": {
+        "under": true,
+        "openWithNoMove": false,
+        "at250AfterMove": false,
+        "open": true,
+        "waitFromMoveMs": 306,
+        "attr": null,
+        "errors": []
+      },
+      "slow-flick": {
+        "at40": false,
+        "at250": false,
+        "openAfterOneMove": true,
+        "waitFromEnterMs": 306,
+        "errors": []
+      },
+      "flick": {
+        "at40": false,
+        "at250": true,
+        "openAfterOneMove": true,
+        "waitFromEnterMs": 65,
+        "errors": []
+      }
+    }
+  }
+}

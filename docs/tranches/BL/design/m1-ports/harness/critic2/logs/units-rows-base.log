@@ -1,0 +1,17 @@
+branch basetests @ 4869a7d
+tests/components/constellation/still.test.ts: exit 1; Test Files  1 failed (1);Tests  no tests;
+    FAIL  tests/components/constellation/still.test.ts [ tests/components/constellation/still.test.ts ]
+tests/components/custom/dock/GlassDock.run-plain.test.ts: exit 1; Test Files  1 failed (1);Tests  1 failed | 1 passed (2);
+    FAIL  tests/components/custom/dock/GlassDock.run-plain.test.ts > GlassDock run > marks the root data-run="plain" in both postures
+tests/components/custom/dock/GlassDock.hover-intent.test.ts: exit 1; Test Files  1 failed (1);Tests  3 failed | 2 passed (5);
+    FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > delays the open by the intent it is given
+    FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > opens nothing for a pointer that leaves inside the intent
+    FAIL  tests/components/custom/dock/GlassDock.hover-intent.test.ts > GlassDock hoverIntent > reads a changed intent at the next hover
+tests/components/expandable-container/origin.test.ts: exit 1; Test Files  1 failed (1);Tests  no tests;
+    FAIL  tests/components/expandable-container/origin.test.ts [ tests/components/expandable-container/origin.test.ts ]
+tests/components/command/field-register.test.ts: exit 1; Test Files  1 failed (1);Tests  2 failed (2);
+    FAIL  tests/components/command/field-register.test.ts > CommandInput's register > is a field inline, on the Select trigger's register
+    FAIL  tests/components/command/field-register.test.ts > CommandInput's register > is the plate's header in a CommandDialog
+tests/components/pager-dots/named.test.ts: exit 1; Test Files  1 failed (1);Tests  2 failed | 7 passed (9);
+    FAIL  tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > names each dot by what it opens
+    FAIL  tests/components/pager-dots/named.test.ts > PagerDots with slideLabel > shows the name while a long touch press stays down, and the lift selects nothing

@@ -1,25 +1,13 @@
-diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
-index e556449..a8974fe 100644
---- a/src/components/_shared/overlay/index.ts
-+++ b/src/components/_shared/overlay/index.ts
-@@ -14,6 +14,7 @@ export {
-     type LeaveKind,
- } from "./leave-finished";
- export { returnFocusQuietly } from "./focus-return";
-+export { originFrame, readOrigin, type OriginBox, type OriginSource } from "./origin";
- export { isTeleportedTarget } from "./isTeleportedTarget";
- export {
-     useDockParticipation,
 diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
 new file mode 100644
-index 0000000..4b8053f
+index 0000000..8c36ee0
 --- /dev/null
 +++ b/src/components/_shared/overlay/origin.ts
 @@ -0,0 +1,41 @@
 +/**
-+ * THE ORIGIN: where a surface grows from and returns to. The Dialog and the
-+ * ExpandableContainer both read it here, so a plate and an enlarged panel open from
-+ * their opener by one rule and one frame.
++ * THE ORIGIN: where a surface grows from and returns to, by one rule and one frame, so
++ * every surface given an origin opens from its opener the same way. A surface that
++ * travels by it fades in as `1 − p` on the same `p` as its frame.
 + *
 + * An element is read at each edge, the open and the close, so the surface returns to
 + * where its opener is at that moment; a rect is used as given. Either under a pixel is no
@@ -57,81 +45,8 @@ index 0000000..4b8053f
 +    const sy = 1 - p + (from.height / rest.height) * p;
 +    return `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
 +}
-diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index 326ebf3..70adb37 100644
---- a/src/components/dialog/DialogContent.vue
-+++ b/src/components/dialog/DialogContent.vue
-@@ -20,6 +20,7 @@ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
- import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
- import ModalOverlay from "./ModalOverlay.vue";
- import { DIALOG_ORIGIN } from "./origin";
-+import { originFrame, readOrigin as readOriginBox, type OriginBox } from "../_shared/overlay/origin";
- import { useResizeObserver } from "../../composables/dom";
- import type { Motion, Surface } from "../_shared/axes";
- import { useMotionAxis } from "../_shared/useMotionAxis";
-@@ -97,23 +98,14 @@ useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
- // frame lerps the plate's centre and size between that rect and its own resting box on the
- // mount position. Both rects are read at each edge, the opener's at the open and again at
- // the close (it keeps the open's rect if it has left the page), the plate's own once it is
--// laid out. Without one, the plate blooms in place.
--type Box = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
-+// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
-+// every surface with an origin reads (`_shared/overlay/origin.ts`).
-+type Box = OriginBox;
- const origin = inject(DIALOG_ORIGIN, () => null);
- const from = shallowRef<Box | null>(null);
- const rest = shallowRef<Box | null>(null);
- 
--function readOrigin(): Box | null {
--    const source = origin();
--    if (!source) return null;
--    const rect =
--        source instanceof Element
--            ? source.isConnected
--                ? source.getBoundingClientRect()
--                : null
--            : source;
--    return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
--}
-+const readOrigin = (): Box | null => readOriginBox(origin());
- 
- /** The plate's own box, without the frame this component writes on `transform`. */
- function restRect(el: HTMLElement): Box | null {
-@@ -180,14 +172,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
-         // Until the plate is laid out its resting box is unknown, and it paints nothing.
-         if (!rest.value)
-             return { transform: "none", scale: "1", opacity: "0", transition: "none" };
--        const a = from.value;
--        const b = rest.value;
--        const x = (a.x + a.width / 2 - (b.x + b.width / 2)) * p;
--        const y = (a.y + a.height / 2 - (b.y + b.height / 2)) * p;
--        const sx = 1 - p + (a.width / b.width) * p;
--        const sy = 1 - p + (a.height / b.height) * p;
-         return {
--            transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`,
-+            transform: originFrame(from.value, rest.value, p),
-             transformOrigin: "50% 50%",
-             scale: "1",
-             opacity: String(1 - p),
-diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
-index 13a9582..4519bae 100644
---- a/src/components/dialog/origin.ts
-+++ b/src/components/dialog/origin.ts
-@@ -1,8 +1,10 @@
- import type { InjectionKey } from "vue";
-+import type { OriginSource } from "../_shared/overlay/origin";
- 
- /** Where a dialog grows from and returns to: the control that opened it, or a rect in
-- *  viewport coordinates. `null` when nothing on the page opened it. */
--export type DialogOrigin = Element | DOMRectReadOnly | null;
-+ *  viewport coordinates. `null` when nothing on the page opened it. The rule is the one
-+ *  every surface with an origin reads (`_shared/overlay/origin.ts`). */
-+export type DialogOrigin = OriginSource;
- 
- /** The root hands its `origin` to the content, which runs the motion. */
- export const DIALOG_ORIGIN: InjectionKey<() => DialogOrigin | undefined> = Symbol("dialog-origin");
 diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
-index cdb702e..4d40091 100644
+index cdb702e..6806018 100644
 --- a/src/components/expandable-container/ExpandableContainer.vue
 +++ b/src/components/expandable-container/ExpandableContainer.vue
 @@ -10,7 +10,10 @@
@@ -154,7 +69,7 @@ index cdb702e..4d40091 100644
                      <slot :fullscreen="placed" />
                  </div>
              </div>
-@@ -68,13 +71,21 @@
+@@ -68,13 +71,15 @@
  </template>
  
  <script setup lang="ts">
@@ -165,31 +80,26 @@ index cdb702e..4d40091 100644
  import { registerShortcut } from "../../composables/keyboard";
  import type { Surface } from "../_shared/axes";
  import { FOCUSABLE_SELECTOR } from "../_shared/focus";
--import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
-+import {
-+    acquireRootScrollLock,
-+    originFrame,
-+    readOrigin,
-+    releaseRootScrollLock,
-+    type OriginBox,
-+    type OriginSource,
-+} from "../_shared/overlay";
+ import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
++import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
 +import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
  import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
  
  defineOptions({ inheritAttrs: false });
-@@ -101,17 +112,35 @@ const props = withDefaults(
+@@ -101,17 +106,37 @@ const props = withDefaults(
          expandLabel?: string;
          collapseLabel?: string;
          surface?: Surface;
 +        /** Where the panel grows from and returns to: an element (read at the open and
-+         *  again at the close) or a rect in viewport coordinates, by the Dialog's rule.
-+         *  Default `null`: the panel grows in place. */
++         *  again at the close) or a rect in viewport coordinates, by the rule and frame a
++         *  Dialog's origin uses, its opacity `1 − p` on the frame's `p`. Default `null`: the
++         *  panel grows in place. */
 +        origin?: OriginSource;
 +        /** Called once the content has moved into the layer, before the panel comes in.
-+         *  When it returns a promise, the panel holds where it starts (at its origin, or
-+         *  unseen) until that settles and one frame has been shown, so content that redraws
-+         *  at its new size (a canvas, a map) enters drawn. The scrim comes in meanwhile. */
++         *  When it returns a promise, the panel holds unseen where it starts (on its origin,
++         *  when it has one) until that settles and one frame has been shown, so content that
++         *  redraws at its new size (a canvas, a map) enters drawn. The scrim comes in
++         *  meanwhile. */
 +        moved?: () => unknown;
      }>(),
      {
@@ -214,7 +124,7 @@ index cdb702e..4d40091 100644
  
  function getContainer() {
      const element = scope.value?.$el;
-@@ -191,6 +220,35 @@ function onScopeMountAutoFocus(event: Event) {
+@@ -191,6 +216,37 @@ function onScopeMountAutoFocus(event: Event) {
   */
  const placed = ref(open.value);
  let leave = 0;
@@ -222,12 +132,14 @@ index cdb702e..4d40091 100644
 +const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "open" : "collapsed");
 +
 +/* THE ORIGIN (`_shared/overlay/origin.ts`, the Dialog's rule and frame). With one, the
-+   panel grows out of its origin's rect and returns to it on `transform` alone, at full
-+   opacity: the panel is the same content the reader saw in its place, moved, so it travels
-+   whole where the Dialog's new plate fades in. The opening reads the origin before the
-+   content moves, and the panel's resting box once it is laid out in the layer; the close
-+   reads the origin again and keeps the opening's rect if the origin has gone. Without an
-+   origin, or under reduced motion, the panel comes in place as before. */
++   panel grows out of its origin's rect and returns to it, and its opacity is `1 − p` on
++   the same `p` as its frame, as the Dialog's plate's is: the panel is laid out at the
++   layer's size, so on the origin it is that layout scaled down, not the content as it sat
++   there, and it is seen only as it nears its own size. The opening reads the origin before
++   the content moves, and the panel's resting box once it is laid out in the layer; the
++   close reads the origin again and keeps the opening's rect if the origin has gone. Under
++   reduced motion, read at each edge, the origin is set aside and the panel fades in place.
++   Without an origin the panel comes in place as before. */
 +const grown = ref(false);
 +const holding = ref(false);
 +const from = shallowRef<OriginBox | null>(null);
@@ -250,7 +162,7 @@ index cdb702e..4d40091 100644
  /* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
     opened from inside it stands above it, and its Escape yields to any surface above it:
     a modal layer that covers it, an open layer that opened after it (a popover, a menu or
-@@ -230,16 +288,70 @@ function overlayTransitions(): Animation[] {
+@@ -230,16 +286,76 @@ function overlayTransitions(): Animation[] {
          );
  }
  
@@ -262,31 +174,40 @@ index cdb702e..4d40091 100644
 +    void Promise.allSettled(running.map((a) => a.finished)).then(done);
 +}
 +
++/** Lays the panel over its origin, `p` = 1: the frame and the opacity `1 − p`. */
++function layOver(panel: HTMLElement, to: OriginBox, rest: OriginBox): void {
++    panel.style.transform = originFrame(to, rest, 1);
++    panel.style.opacity = "0";
++}
++
++function clearFrame(panel: HTMLElement | null): void {
++    for (const key of ["transition", "transform", "opacity"]) panel?.style.removeProperty(key);
++}
++
  function settle(run: number) {
      if (run !== leave || open.value) return;
      placed.value = false;
 +    phase.value = "collapsed";
 +    grown.value = false;
 +    from.value = null;
-+    const panel = panelEl.value;
-+    panel?.style.removeProperty("transform");
-+    panel?.style.removeProperty("transition");
++    clearFrame(panelEl.value);
      syncRootOverflowLock(false);
      nextTick(restoreFocus);
 +    emit("settle", "closed");
 +}
 +
 +/* THE WAY IN, after the render that places the content in the layer. From an origin the
-+   panel is laid over it with no transition, the frame is resolved, and the transition the
-+   stylesheet names carries it home; a `moved` hook holds it there first. A reopen during
-+   the way out turns the running transitions round from where they stand. */
++   panel is laid over it, unseen, with no transition, the frame is resolved, and the
++   transitions the stylesheet names carry its frame and its opacity home on one clock; a
++   `moved` hook holds it there first. A reopen during the way out turns the running
++   transitions round from where they stand. */
 +async function enter(run: number, reopen: boolean) {
 +    const panel = panelEl.value;
 +    if (grown.value && panel && !reopen) {
 +        const rest = restBox(panel);
 +        if (rest && from.value) {
 +            panel.style.transition = "none";
-+            panel.style.transform = originFrame(from.value, rest, 1);
++            layOver(panel, from.value, rest);
 +            void getComputedStyle(panel).transform;
 +        }
 +    }
@@ -297,10 +218,7 @@ index cdb702e..4d40091 100644
 +        if (run !== leave || !open.value) return;
 +    }
 +    holding.value = false;
-+    if (panel) {
-+        panel.style.removeProperty("transition");
-+        panel.style.removeProperty("transform");
-+    }
++    clearFrame(panel);
 +    await nextTick();
 +    whenSettled(() => {
 +        if (run !== leave || !open.value) return;
@@ -321,7 +239,14 @@ index cdb702e..4d40091 100644
          if (isOpen) {
              leave++;
              placed.value = true;
-@@ -265,22 +377,37 @@ watch(
+@@ -260,27 +376,44 @@ watch(
+         } else if (!isOpen && wasOpen) {
+             unregEsc?.();
+             unregEsc = null;
++            // Reduce Motion turned on while the panel was open: it fades where it is.
++            if (grown.value && readReducedMotion()) grown.value = false;
+         }
+     },
      { immediate: true },
  );
  
@@ -353,8 +278,8 @@ index cdb702e..4d40091 100644
 +            const to = readOrigin(props.origin) ?? from.value;
 +            const rest = restBox(panel);
 +            panel.style.removeProperty("transition");
-+            if (to && rest) panel.style.transform = originFrame(to, rest, 1);
-+        }
++            if (to && rest) layOver(panel, to, rest);
++        } else clearFrame(panel);
 +        whenSettled(() => settle(run));
      },
      { flush: "post" },
@@ -366,10 +291,10 @@ index cdb702e..4d40091 100644
      unregEsc = null;
      syncRootOverflowLock(false);
 diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
-index 3ba6d11..62852af 100644
+index 3ba6d11..761a5e9 100644
 --- a/src/components/expandable-container/README.md
 +++ b/src/components/expandable-container/README.md
-@@ -26,3 +26,28 @@ overlay through a disabled/enabled Teleport.
+@@ -26,3 +26,31 @@ overlay through a disabled/enabled Teleport.
  Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
  `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
  share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
@@ -383,44 +308,51 @@ index 3ba6d11..62852af 100644
 +```
 +
 +- **`origin`** is where the panel grows from and returns to: an element, read at the open
-+  and again at the close, or a rect in viewport coordinates. It is the Dialog's `origin`
-+  rule and frame (`_shared/overlay/origin.ts`): the panel's resting box is laid over the
-+  origin's rect and carried home on `transform`, its centre and size each moving by a fixed
-+  share of their travel. The panel travels at full opacity, since it is the content the
-+  reader saw, moved. The close goes back to the element where it is then, or to the rect
-+  read at the open if the element has left the page. Under reduced motion the origin is
-+  set aside and the panel fades in place. Without one, the panel grows in place as before.
++  and again at the close, or a rect in viewport coordinates. The rule and the frame are
++  the ones a Dialog's `origin` uses (`_shared/overlay/origin.ts`): the panel's resting box
++  is laid over the origin's rect and carried home, its centre and size each moving by a
++  fixed share of their travel, and its opacity is `1 − p` on the same `p`. The panel is
++  laid out at the layer's size, so on its origin it is that layout scaled down; it is
++  seen only as it nears its own size, and on the way back it is gone by the time it
++  reaches the origin. The close goes back to the element where it is then, or to the rect
++  read at the open if the element has left the page. Reduce Motion is read at the open and
++  again at the close: when it is on, the origin is set aside and the panel fades in place.
++  Without an origin the panel grows in place as before.
 +- **`moved`** is called once the content is in the layer, before the panel comes in. When
-+  it returns a promise, the panel holds where its entrance starts (on its origin, or unseen
-+  when there is none) until the promise settles and one frame has been shown, so a canvas
-+  or a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
++  it returns a promise, the panel holds unseen where its entrance starts (on its origin,
++  when it has one) until the promise settles and one frame has been shown, so a canvas or
++  a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
 +  that throws or rejects still lets the panel in.
 +- **`@settle`** fires once per transition, when its motion has finished, with `"open"` or
 +  `"closed"`. An open turned round by a close emits only `"closed"`.
 +- **`data-phase`** on the root reads `collapsed`, `opening`, `open` or `closing`.
 diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
-index 3bbd0cd..9dbf1c5 100644
+index 3bbd0cd..7b58b72 100644
 --- a/src/components/expandable-container/styles.css
 +++ b/src/components/expandable-container/styles.css
-@@ -62,6 +62,27 @@
+@@ -62,6 +62,31 @@
          }
      }
  
-+    /* FROM AN ORIGIN the panel travels on `transform` alone, the frame the component
-+       writes from the origin's rect (`_shared/overlay/origin.ts`), at full opacity and its
-+       own size: it is the content the reader saw, moved. It comes home on the same clock
-+       as the panel's scale above and returns on the exit clock below. */
++    /* FROM AN ORIGIN the panel travels on the frame the component writes from the
++       origin's rect (`_shared/overlay/origin.ts`), and its opacity rides the same curve on
++       the same clock, so it is `1 − p` on every frame, the Dialog's rule: laid out at the
++       layer's size, the panel on its origin is that layout scaled down, and it is seen
++       only as it nears its own size. It comes home on the panel's clock above and returns
++       on the exit clock below. */
 +    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"] {
 +        transform-origin: 50% 50%;
-+        transition: transform var(--spring-dock-duration) var(--spring-dock);
++        transition:
++            transform var(--spring-dock-duration) var(--spring-dock),
++            opacity var(--spring-dock-duration) var(--spring-dock);
 +        @starting-style {
-+            opacity: 1;
++            opacity: 0;
 +            scale: 1;
 +        }
 +    }
 +
 +    /* A panel held for its `moved` hook waits unseen where its entrance starts, so it comes
-+       in drawn; from an origin it waits laid over the origin instead (the component's
++       in drawn; from an origin it waits laid over the origin, unseen (the component's
 +       frame). The scrim comes in meanwhile. */
 +    .expandable-container[data-state="expanded"][data-hold]:not([data-origin]) > [data-part="panel"] {
 +        opacity: 0;
@@ -430,45 +362,30 @@ index 3bbd0cd..9dbf1c5 100644
      /* A leaving overlay takes no press: one on the page beneath it, or on whatever
         reopens it, reaches its target. */
      .expandable-container[data-state="expanded"][data-leaving] {
-@@ -78,6 +99,12 @@
+@@ -78,6 +103,14 @@
              opacity var(--spring-dock-exit-duration) var(--exit-curve);
      }
  
 +    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
-+        opacity: 1;
++        opacity: 0;
 +        scale: 1;
-+        transition: transform var(--spring-dock-exit-duration) var(--exit-curve);
++        transition:
++            transform var(--spring-dock-exit-duration) var(--exit-curve),
++            opacity var(--spring-dock-exit-duration) var(--exit-curve);
 +    }
 +
      .expandable-container__chrome {
          display: contents;
      }
-diff --git a/tests/components/dialog/dialog-attrs.test.ts b/tests/components/dialog/dialog-attrs.test.ts
-index 497b1bd..f7c81a7 100644
---- a/tests/components/dialog/dialog-attrs.test.ts
-+++ b/tests/components/dialog/dialog-attrs.test.ts
-@@ -50,8 +50,11 @@ describe("Dialog root — the origin", () => {
-     it("declares an element or a rect on the ROOT, typed", () => {
-         const source = readFileSync("src/components/dialog/Dialog.vue", "utf8");
-         expect(source).toMatch(/origin\?:\s*DialogOrigin/);
-+        // The type is the shared origin rule's, the one the ExpandableContainer reads too.
-         const types = readFileSync("src/components/dialog/origin.ts", "utf8");
--        expect(types).toMatch(/DialogOrigin\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
-+        expect(types).toMatch(/DialogOrigin\s*=\s*OriginSource/);
-+        const shared = readFileSync("src/components/_shared/overlay/origin.ts", "utf8");
-+        expect(shared).toMatch(/OriginSource\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
-     });
- 
-     it("never forwards it into the DOM", async () => {
 diff --git a/tests/components/expandable-container/origin.test.ts b/tests/components/expandable-container/origin.test.ts
 new file mode 100644
-index 0000000..955d6e0
+index 0000000..f4e8202
 --- /dev/null
 +++ b/tests/components/expandable-container/origin.test.ts
-@@ -0,0 +1,174 @@
-+// ExpandableContainer's origin, `@settle` and `data-phase`, and the shared origin rule the
-+// Dialog reads too. The per-frame travel is read in a browser; here
-+// the DOM has no transitions, so each edge settles in the tick after it is marked.
+@@ -0,0 +1,226 @@
++// ExpandableContainer's origin, `@settle` and `data-phase`, and the shared origin rule.
++// The per-frame travel and its opacity are read in a browser; here the DOM has no
++// transitions, so each edge settles in the tick after it is marked, unless a case holds one.
 +import { mount } from "@vue/test-utils";
 +import { afterEach, describe, expect, it, vi } from "vitest";
 +import { h, nextTick } from "vue";
@@ -580,6 +497,58 @@ index 0000000..955d6e0
 +        await w.setProps({ open: true });
 +        expect(root().hasAttribute("data-origin")).toBe(false);
 +        w.unmount();
++    });
++
++    it("sets the origin aside at the close when Reduce Motion came on while open", async () => {
++        // The close is held open on one running transition, so the closing render is read.
++        let release!: () => void;
++        const finished = new Promise<void>((r) => (release = r));
++        const g = globalThis as { CSSTransition?: unknown };
++        const hadTransition = "CSSTransition" in g;
++        class Running {
++            finished = finished;
++            effect = { target: root() };
++        }
++        if (!hadTransition) g.CSSTransition = Running;
++        const Kind = g.CSSTransition as new () => object;
++        const proto = HTMLElement.prototype;
++        const own = Object.getOwnPropertyDescriptor(proto, "getAnimations");
++        const real = window.matchMedia;
++        let reduced = false;
++        window.matchMedia = ((q: string) => ({
++            ...real.call(window, q),
++            matches: reduced && q.includes("prefers-reduced-motion: reduce"),
++        })) as typeof window.matchMedia;
++        try {
++            const w = mountEC({ origin: opener() });
++            await w.setProps({ open: true });
++            await flush();
++            expect(root().hasAttribute("data-origin")).toBe(true);
++            Object.defineProperty(proto, "getAnimations", {
++                configurable: true,
++                value() {
++                    const a = Object.create(Kind.prototype) as Running;
++                    Object.assign(a, new Running());
++                    return this === root() ? [a] : [];
++                },
++            });
++            reduced = true;
++            await w.setProps({ open: false });
++            expect(root().getAttribute("data-phase")).toBe("closing");
++            expect(root().hasAttribute("data-leaving")).toBe(true);
++            expect(root().hasAttribute("data-origin")).toBe(false);
++            const panel = root().querySelector<HTMLElement>('[data-part="panel"]')!;
++            expect(panel.style.transform).toBe("");
++            release();
++            await flush();
++            expect(w.emitted("settle")).toEqual([["open"], ["closed"]]);
++            w.unmount();
++        } finally {
++            window.matchMedia = real;
++            if (own) Object.defineProperty(proto, "getAnimations", own);
++            else delete (proto as { getAnimations?: unknown }).getAnimations;
++            if (!hadTransition) delete g.CSSTransition;
++        }
 +    });
 +
 +    it("sets the origin aside under reduced motion", async () => {
