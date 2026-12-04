@@ -802,14 +802,13 @@ describe("grasp register — the material answers the hand", () => {
         );
     });
 
-    it("is MOUNTED by both named consumers, on the plate that carries the hold", () => {
+    it("is MOUNTED by its named consumer, on the plate that carries the hold", () => {
         // §5.1's E-3 naming duty, checked instead of asserted. Both consumers put
         // `data-held` on a ROOT that carries no plate while the glass sat on a
         // descendant, so the register was structurally unmatchable and the gate could
         // not see it: the arms only ever read grasp.css.
         const consumers = [
             ["src/components/dock/GlassDock.vue", "dock-plate"],
-            ["src/components/slider/Slider.vue", "slider-range"],
         ] as const;
         for (const [file, plateClass] of consumers) {
             const source = read(file);
@@ -1034,11 +1033,9 @@ describe("grasp register — the material answers the hand", () => {
         }
     });
 
-    it("moves REAL INK on every mounted host — §5.4's band is falsifiable on BOTH", () => {
-        // The band `[0.6·α_rest, α_rest]` was written for a plate, and on the slider it
-        // was a structural no-op: the fill never read `--glass-veil-rung`, so "sheds 40%
-        // of its ink" moved nothing in paint and the falsifier could not fail on the
-        // host it was written for. A host now has to earn the claim one of two ways —
+    it("moves REAL INK on every mounted host — §5.4's band is falsifiable on each", () => {
+        // The band `[0.6·α_rest, α_rest]` was written for a plate. A host has to earn
+        // "sheds 40% of its ink" one of two ways —
         // compose the plate utility (whose veil resolves the rung, glass/veil.css), or
         // declare the rest endpoint itself AND scale a painted value by the rung.
         expect(read("src/styles/glass/veil.css")).toMatch(
@@ -1058,44 +1055,6 @@ describe("grasp register — the material answers the hand", () => {
                 `${host.file}: ${host.classes.join("/")} mounts the carriers but its ink never reads --glass-veil-rung — the held shed is prose there`,
             ).toBe(true);
         }
-    });
-
-    it("keeps the ONE unlayered scoped exception COMPOSING the register's ink", () => {
-        // An SFC-scoped block is unlayered, and unlayered author declarations beat every
-        // `@layer` rule at any specificity — the one hole in the outrank-by-specificity
-        // doctrine, stated in grasp.css. The Slider's release-window rule is exactly
-        // that case: it declares `transition` on the very element the register releases
-        // on, so the register's own `--glass-veil-rung` transition loses there. It must
-        // therefore carry the channel itself, off the REGISTER's clock — a shorthand
-        // that dropped it would step the ink 0.6 → 1 in one frame under a blur still
-        // fading over the dock spring's settle.
-        const slider = stripComments(read("src/components/slider/styles.css"));
-        const rule =
-            /\.glass-slider:not\(:active\):not\(\[data-held\]\)\s+\.slider-range\s*\{([^}]*)\}/.exec(
-                slider,
-            );
-        expect(rule, "the Slider's release-window rule is gone or renamed").not.toBeNull();
-        expect(rule![1], "the scoped shorthand drops the register's ink channel").toContain(
-            "--glass-veil-rung",
-        );
-        expect(rule![1], "the exception's ink rides the register's own clock").toContain(
-            "calc(0.21s * var(--motion-tempo))",
-        );
-        expect(rule![1]).toContain("var(--ease-standard)");
-        expect(rule![1], "a literal duration would mint a second clock").not.toMatch(/\d+ms/);
-        // …and it does NOT also transition the dependent `background`: the fill's
-        // background is a function of the rung, so animating both chases one change down
-        // two clocks and lands the ink behind its own blur.
-        expect(rule![1], "the dependent background channel is back on a second clock")
-            .not.toContain("background");
-        // The exception is STATED where the doctrine is, not only where it is used.
-        expect(grasp).toContain("UNLAYERED");
-        expect(grasp).toContain("Slider.vue");
-        // …and it names the file that ACTUALLY carries the two shorthands. The slider's
-        // paint left the SFC for THE ONE SLIDER LANE (BK #35); the `Slider.vue` above
-        // now survives only inside a strike-in-place bracket, so a check that stopped
-        // there would be reading struck text and calling it doctrine.
-        expect(grasp).toContain("slider/styles.css");
     });
 });
 

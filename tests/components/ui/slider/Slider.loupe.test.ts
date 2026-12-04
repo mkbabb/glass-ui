@@ -50,6 +50,17 @@ describe("Slider · loupe", () => {
         expect(count(".glass-loupe")).toBe(0);
     });
 
+    it("closes the lens and the frost once the hold ends and their fades are done", async () => {
+        const { wrapper } = await grasp({ loupe: true });
+        expect(count(".glass-focus-veil")).toBe(1);
+        window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 }));
+        for (let i = 0; i < 4; i++) await nextTick();
+        await new Promise((r) => setTimeout(r, 0));
+        expect(count(".glass-loupe")).toBe(0);
+        expect(count(".glass-focus-veil")).toBe(0);
+        wrapper.unmount();
+    });
+
     it("with loupe a vertical scrubber mounts the frost and no lens", async () => {
         const { wrapper } = await grasp({ loupe: true, orientation: "vertical" });
         expect(count(".glass-loupe")).toBe(0);

@@ -502,7 +502,10 @@ onBeforeUnmount(() => {
     stopped.clear();
 });
 
-const { isHeld } = useDockHold(getRootEl, { enabled: () => intent === null && !leftToPage });
+// A disabled slider takes no hold: a press on it changes nothing it shows or reports.
+const { isHeld } = useDockHold(getRootEl, {
+    enabled: () => !props.disabled && intent === null && !leftToPage,
+});
 
 /* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
    match a script focus as `:focus-visible` unless a mouse focused something just before
@@ -584,24 +587,6 @@ useDragVelocity({
     axis: () => (props.orientation === "vertical" ? "y" : "x"),
 });
 
-// ── The GRASP mount (glass/grasp.css) ────────────────────────────────────────────
-// The carriers exist exactly as long as the gesture's optic does: mounted the frame
-// the hold begins, unmounted on the release fade's OWN `transitionend` — never a
-// timer, which drifts against the paint. The register reads their presence, so
-// "releasing" needs no flag.
-//
-// NOT ON THE SPECTRUM VARIANT. That recipe de-glasses its range on purpose, so
-// mounting the carriers there would frost a surface deliberately made not-glass. The
-// spectrum's held read is its thumb halo, which it already carries.
-const graspable = computed(() => v.value !== "spectrum");
-const grasping = ref(false);
-watch(isHeld, (held) => {
-    if (held && graspable.value) grasping.value = true;
-});
-function onGraspReleaseEnd(event: TransitionEvent): void {
-    if (event.propertyName === "opacity" && !isHeld.value) grasping.value = false;
-}
-
 // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
 // With `loupe` set, while this slider is held the world behind it frosts and the
 // slider stays crisp. Without it nothing outside the control changes on a grasp. The
@@ -612,8 +597,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
 // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
 // not bubble from a scroller, capture still reaches it, so one listener covers every
 // scroller.
+//
+// The veil and the lens open with the hold and stay through their own release fades,
+// closing when those end (at once where motion is reduced and no fade runs). NOT ON
+// THE SPECTRUM VARIANT: that recipe de-glasses its range on purpose, and its held read
+// is its thumb halo.
 const focusVeilRef = useTemplateRef<HTMLElement>("focusVeilRef");
-const veiled = computed(() => grasping.value && graspable.value && props.loupe);
+const veiled = ref(false);
+watch(isHeld, async (held) => {
+    if (held) {
+        if (props.loupe && v.value !== "spectrum") veiled.value = true;
+        return;
+    }
+    if (!veiled.value) return;
+    await nextTick();
+    const fades = [focusVeilRef.value, loupeRef.value].flatMap(
+        (el) => el?.getAnimations?.() ?? [],
+    );
+    await Promise.allSettled(fades.map((fade) => fade.finished));
+    if (!isHeld.value) veiled.value = false;
+});
 
 function writeVeilCentre(): void {
     const host = getRootEl();
@@ -643,9 +646,9 @@ function writeVeilCentre(): void {
 // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
 // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
 // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
-// free, because `veiled` reads `grasping`, which opens only for a graspable variant, so
-// the spectrum is excluded here and nowhere else; horizontal-only is the stated
-// occlusion rule. Nothing downstream re-tests either.
+// free, because `veiled` opens only for the scrubber, so the spectrum is excluded there
+// and nowhere else; horizontal-only is the stated occlusion rule. Nothing downstream
+// re-tests either.
 const loupeTrackW = ref(0);
 let loupeThumbD = 0;
 const loupeShown = computed(
@@ -705,7 +708,7 @@ function onViewportMove(): void {
     writeLoupeGeometry();
 }
 
-watch(grasping, async (open) => {
+watch(veiled, async (open) => {
     if (!open) {
         trackViewport(false);
         return;
@@ -719,7 +722,7 @@ watch(grasping, async (open) => {
 watch(
     own,
     () => {
-        if (grasping.value) writeLoupeValue();
+        if (veiled.value) writeLoupeValue();
     },
     { deep: true },
 );
@@ -829,9 +832,8 @@ onMounted(() => {
             the lens sits outside every glass stack. The clone is a SECOND RENDER of the
             track at `--s: 3`, laid out once; only its transform moves per value.
             Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
-            which opens only for a graspable variant, so neither a variant hook nor a
-            `graspable` guard on the fill can discriminate anything here — both would be
-            branches that never take. The one place that decides is `loupeShown`.
+            which opens only for the scrubber, so a variant hook here would be a branch
+            that never takes. The one place that decides is `loupeShown`.
         -->
         <Teleport to="body">
             <span
@@ -870,9 +872,6 @@ onMounted(() => {
                 />
             </span>
             <!--
-                The range is the GRASP register's host (glass/grasp.css): `data-held`
-                and the two filter-only carriers ride the FILL — the surface that
-                actually carries the glass — not the root.
                 THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                 all rather than carrying it and cancelling it: the cancel was a
                 `backdrop-filter: none` pair whose unprefixed half the build dropped,
@@ -893,17 +892,7 @@ onMounted(() => {
                 <SliderRange
                     class="slider-range"
                     :class="v !== 'spectrum' && 'glass-liquid-fill'"
-                    :data-held="isHeld || undefined"
-                >
-                    <template v-if="grasping && graspable">
-                        <span class="glass-grasp-carrier" data-grasp="rest"></span>
-                        <span
-                            class="glass-grasp-carrier"
-                            data-grasp="grasp"
-                            @transitionend="onGraspReleaseEnd"
-                        ></span>
-                    </template>
-                </SliderRange>
+                />
             </span>
         </SliderTrack>
         <!--

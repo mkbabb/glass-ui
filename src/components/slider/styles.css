@@ -302,15 +302,16 @@
    tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
    fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
    under-shadow persist by construction rather than by remembering to re-inline a leg.
-   STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
-   here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
-   HOVER ONLY, and that is a ruling: the HELD leg's density belongs to the grasp
-   register, which sheds the fill's ink to 0.6× while the hand is on it. Two density
-   authorities on one channel would multiply (100% × 0.6 = 60%) and the grab would
-   read LIGHTER than rest. Touch has no approach, and needs none — the grasp optic is
-   its answer. */
-.glass-slider:not([data-variant="spectrum"]):hover .slider-range {
-    --liquid-fill-strength: 100%;
+   STATE LEGS ON `.slider-range` RIDE TINT OR INSET SHADOW — an outer shadow here is a
+   dead channel, clipped on three edges by the well's `overflow: hidden`.
+   HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
+   held fill keeps this strength. A touch has no approach, but a tap leaves the slider
+   `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
+   rule is off and the fill stays at the rest strength. */
+@media (hover: hover) {
+    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+        --liquid-fill-strength: 100%;
+    }
 }
 
 /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
@@ -340,16 +341,9 @@
     transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
-/* THE RELEASE CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
-   release window on the element the register releases on, and an unlayered rule
-   outranks the register's own `transition: --glass-veil-rung`. A shorthand that
-   omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
-   fading. The clock is the register's (grasp.css): 0.21 s on `--ease-standard`.
-   `background` is deliberately NOT in this list: the fill's background is a function
-   of that same rung, so transitioning both would chase one change down two clocks. */
+/* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
-        --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
         --liquid-fill-paint var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
@@ -404,10 +398,13 @@
     box-shadow: var(--shadow-sm);
 }
 
-.glass-slider[data-variant="spectrum"]:hover .slider-thumb {
-    box-shadow:
-        0 0 0 4px var(--surface-tint-8),
-        var(--shadow-sm);
+/* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
+@media (hover: hover) {
+    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
+        box-shadow:
+            0 0 0 4px var(--surface-tint-8),
+            var(--shadow-sm);
+    }
 }
 
 /* The house ring is the ONE focus mark, so the UA outline must be suppressed IN THE
@@ -580,15 +577,9 @@
     transition: filter var(--duration-normal) var(--ease-standard);
 }
 
-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place. It mounts off
-   `grasping`, which opens only for a graspable variant, so the spectrum can never
-   raise a lens. A spectrum arm here (`[data-variant="spectrum"] .glass-loupe-clone`,
-   a ramp background) was unreachable by construction, and unreachable paint that reads
-   like shipped paint is the thing that gets "fixed" later into a state leak: opening
-   `grasping` for the spectrum gives it no grasp carriers, and the carrier's
-   `transitionend` is what CLOSES `grasping` — a vertical spectrum, which the demo
-   ships, would then strand it open forever. If the spectrum is ever to earn a lens it
-   needs its own close path first, not a background rule. */
+/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
+   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
+   this sheet carries no spectrum arm for it. */
 
 .glass-loupe-fill {
     position: absolute;
