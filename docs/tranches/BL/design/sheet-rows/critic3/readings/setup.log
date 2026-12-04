@@ -1,0 +1,84 @@
+2026-12-04 05:38:14
+release/11.2.0 = b3939cbb842013b9b2959dbf6300d6ab4638a897 (origin b3939cbb842013b9b2959dbf6300d6ab4638a897)
+b3939cbb8 fix(sheet): a wheel on a sheet no longer scrolls the page behind it
+121063eec fix(sheet): a control in a detented sheet's header takes its press
+11c92fbc3 fix(type): captions and small controls read 14 px on touch
+a40a378e9 feat(dom): useRootScrollLock, the page's one counted hold on the root
+rel tree 6a19814991622aa9d907e0703b22538cef3dc4c0
+ae79b66d2487 phone-register/cure.patch: reverse clean; forward error: patch failed: README.md:181
+error: README.md: patch does not apply
+error: patch failed: src/components/_shared/overlay/root-scroll-lock.ts:1
+error: src/components/_shared/overlay/root-scroll-lock.ts: patch does not apply
+error: patch failed: src/components/sheet/styles.css:81
+error: src/components/sheet/styles.css: patch does not apply
+error: patch failed: src/composables/dom/index.ts:47
+error: src/composables/dom/index.ts: patch does not apply
+error: patch failed: src/index.ts:448
+error: src/index.ts: patch does not apply
+error: patch failed: src/styles/tokens/light-dark.css:22
+error: src/styles/tokens/light-dark.css: patch does not apply
+error: patch failed: src/styles/tokens/sizing.css:47
+error: src/styles/tokens/sizing.css: patch does not apply
+error: patch failed: src/styles/typography/scale.css:97
+error: src/styles/typography/scale.css: patch does not apply
+error: patch failed: tests/components/_shared/root-scroll-lock.test.ts:3
+error: tests/components/_shared/root-scroll-lock.test.ts: patch does not apply
+error: patch failed: tests/components/dialog/modal-root-lock.test.ts:10
+error: tests/components/dialog/modal-root-lock.test.ts: patch does not apply
+error: patch failed: tests/components/sheet/sheet-close-rung.test.ts:1
+error: tests/components/sheet/sheet-close-rung.test.ts: patch does not apply
+error: patch failed: tests/public-surface.spec.ts:272
+error: tests/public-surface.spec.ts: patch does not apply
+fails
+6a84707a1ea4 rows/g-hs-3.patch: reverse clean; forward error: patch failed: src/components/sheet/detents/use.ts:84
+error: src/components/sheet/detents/use.ts: patch does not apply
+fails
+146a0be26474 rows/g-hf-scroll-1.patch: reverse clean; forward error: patch failed: src/components/sheet/SheetContent.vue:429
+error: src/components/sheet/SheetContent.vue: patch does not apply
+error: tests/components/sheet/sheet-wheel.test.ts: already exists in working directory
+fails
+4e1fb13f2041 repin-leave/landing.patch: reverse error: patch failed: src/components/sheet/SheetContent.vue:478
+error: src/components/sheet/SheetContent.vue: patch does not apply
+error: patch failed: src/components/select/SelectContent.vue:129
+error: src/components/select/SelectContent.vue: patch does not apply
+error: patch failed: src/components/popover/PopoverContent.vue:9
+error: src/components/popover/PopoverContent.vue: patch does not apply
+error: patch failed: src/components/menu/DropdownMenuContent.vue:106
+error: src/components/menu/DropdownMenuContent.vue: patch does not apply
+FAILS; forward error: src/components/_shared/overlay/held-leave.ts: already exists in working directory
+error: src/components/_shared/overlay/leaving-popper.ts: already exists in working directory
+error: patch failed: src/components/_shared/overlay/outside.ts:13
+error: src/components/_shared/overlay/outside.ts: patch does not apply
+error: patch failed: src/components/dialog/DialogContent.vue:19
+error: src/components/dialog/DialogContent.vue: patch does not apply
+error: patch failed: src/components/menu/DropdownMenuContent.vue:1
+error: src/components/menu/DropdownMenuContent.vue: patch does not apply
+error: patch failed: src/components/menu/DropdownMenuSubContent.vue:2
+error: src/components/menu/DropdownMenuSubContent.vue: patch does not apply
+error: patch failed: src/components/popover/Popover.vue:29
+error: src/components/popover/Popover.vue: patch does not apply
+error: patch failed: src/components/popover/PopoverContent.vue:1
+error: src/components/popover/PopoverContent.vue: patch does not apply
+error: patch failed: src/components/select/SelectContent.vue:2
+error: src/components/select/SelectContent.vue: patch does not apply
+error: patch failed: src/components/sheet/SheetContent.vue:27
+error: src/components/sheet/SheetContent.vue: patch does not apply
+error: patch failed: src/components/sheet/detents/use.ts:76
+error: src/components/sheet/detents/use.ts: patch does not apply
+error: patch failed: src/components/sheet/styles.css:73
+error: src/components/sheet/styles.css: patch does not apply
+error: patch failed: src/styles/glass/reveal.css:213
+error: src/styles/glass/reveal.css: patch does not apply
+error: tests/components/_shared/held-leave.test.ts: already exists in working directory
+error: tests/components/_shared/leaving-popper.test.ts: already exists in working directory
+error: patch failed: tests/components/popover.contract.test.ts:199
+error: tests/components/popover.contract.test.ts: patch does not apply
+error: tests/components/sheet/sheet-root.test.ts: already exists in working directory
+fails
+38384053c1b94cfb1f8b9b6529d8e4d8a641b2aebeeaee946c7d1fa64bd20953  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/cure.patch
+38384053c1b94cfb1f8b9b6529d8e4d8a641b2aebeeaee946c7d1fa64bd20953  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/rows/mb-08.patch
+080c6c48f1801c399342a0a29ddd8f1eb3673291dea5cca749edddeb2be6af6d  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/rows/mb-08.over-r203.patch
+ee5b5852898bc5be6837dcf72d5721098f150faf4f632562ba52f12a213f101a  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/rows/r203.over-mb-08.patch
+ok mb-08 on rel
+mb08 tree 35bbcbce490fd66a64b492105a7e24c6d2d3b372
+mb08r203 tree 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c

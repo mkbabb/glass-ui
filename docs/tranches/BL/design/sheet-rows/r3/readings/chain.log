@@ -1,0 +1,49 @@
+04:08:54 seat: bash r3/run.sh chromium 7843 c-r3a write,refuse,accept,restclose rel,r2mb,mb3
+04:15:45 seat: bash r3/run.sh webkit 7842 w-r3a write,refuse,accept,restclose rel,r2mb,mb3
+04:20:20 seat: /Users/mkbabb/.claude/guard/guarded --timeout 30 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/build-rl.sh rel,mb3
+04:20:29 step build-rl exit 0: 
+04:20:29 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run-rl.sh rel chromium lf,wait,kwait,x
+04:25:37 step c-rl-rel exit 0: 
+04:25:37 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run-rl.sh mb3 chromium lf,wait,kwait,x
+04:30:44 step c-rl-mb3 exit 0: 
+04:30:44 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run.sh chromium 7844 c-r3b hold,holdtouch,ha,grab,rev r2mb,mb3
+04:32:48 step c-r3b exit 0: 
+04:32:48 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/gate.sh chromium-phone c1 rel mb3
+04:34:39 c1 rel chromium-phone:  3 passed (1.8m);
+04:36:30 c1 mb3 chromium-phone:  3 passed (1.8m);
+04:36:35 step gate-c1 exit 0: 
+04:36:35 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/gate.sh chromium-phone c2 mb3 rel
+04:38:44 c2 mb3 chromium-phone:  3 passed (2.1m);
+04:40:40 c2 rel chromium-phone:  3 passed (1.9m);
+04:40:45 step gate-c2 exit 0: 
+04:40:45 chainc done
+04:40:45 seat: /Users/mkbabb/.claude/guard/guarded --timeout 30 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/bytes.sh rel mb3
+04:52:34 stopped by this seat: gate w1 (webkit-phone rel mb3), which held the WebKit lock from about 04:26 and never ran: bytes' seat step broke when seat.sh was rewritten under it (04:51) and left r3/readings/.seat behind, and its removal was refused; the seat moved to .seat2
+04:52:46 seat: /Users/mkbabb/.claude/guard/guarded --light --timeout 15 -- bash -c source '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/lib.sh'; t "$T" checkout -q rel; cd "$T"; node node_modules/vue-tsc/bin/vue-tsc.js --noEmit; echo "src exit $?"; node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p tsconfig.test.json; echo "test exit $?"; t "$T" checkout -q mb3
+04:53:07 step tsc-rel exit 0: src exit 0;test exit 0;
+04:53:07 seat: /Users/mkbabb/.claude/guard/guarded --light --timeout 15 -- bash -c source '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/lib.sh'; t "$T" checkout -q mb3; cd "$T"; node node_modules/vue-tsc/bin/vue-tsc.js --noEmit; echo "src exit $?"; node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p tsconfig.test.json; echo "test exit $?"; t "$T" checkout -q mb3
+04:53:30 step tsc-mb3 exit 0: src exit 0;test exit 0;
+04:53:30 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash -c source '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/lib.sh'; t "$T" checkout -q mb3; cd "$T"; node node_modules/vitest/vitest.mjs run --maxWorkers=2
+04:55:28 step unit-mb3 exit 0: ⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯; Test Files 6 failed | 311 passed (317); Tests 28 failed | 2774 passed | 5 expected fail (2807);
+04:55:28 seat: bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run-rl.sh mb3 webkit lf,wait,kwait,x
+05:00:44 seat: /Users/mkbabb/.claude/guard/guarded --timeout 30 -- env LEADS=90 REPS=3 bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run.sh chromium 7846 c-r3c write r2mb,mb3
+05:00:47 step w-rl-mb3 exit 0: 
+05:01:42 step step-c-r3c exit 0: 
+05:01:42 seat: /Users/mkbabb/.claude/guard/guarded --timeout 40 -- bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/gate.sh chromium-phone c3 rel mb3
+05:03:33 c3 rel chromium-phone:  3 passed (1.8m);
+05:05:26 c3 mb3 chromium-phone:  3 passed (1.9m);
+05:05:32 step step-gate-c3 exit 0: 
+05:05:32 chainc3 done
+05:05:54 seat: bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run-rl.sh rel webkit lf,wait,kwait,x
+05:11:12 step w-rl-rel exit 0: 
+05:11:12 seat: bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/gate.sh webkit-phone w3 rel mb3
+05:12:45 w3 rel webkit-phone:  2 skipped; 1 passed (1.5m);
+05:14:18 w3 mb3 webkit-phone:  2 skipped; 1 passed (1.5m);
+05:14:22 step gate-w3 exit 0: 
+05:15:59 seat: bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/gate.sh webkit-phone w2 mb3 rel
+05:17:33 w2 mb3 webkit-phone:  2 skipped; 1 passed (1.6m);
+05:19:06 w2 rel webkit-phone:  2 skipped; 1 passed (1.5m);
+05:19:11 step gate-w2 exit 0: 
+05:33:39 seat: bash /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r3/run.sh webkit 7845 w-r3b hold,rev r2mb,mb3
+05:35:10 step w-r3b exit 0: 
+05:35:10 chainw done

@@ -24,19 +24,25 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
    comes in the same way, with the dimmed backdrop fading as it moves. It comes in at the pace it
    had before. While it comes in:
    - a press on a control in the sheet holds the sheet where it stands until the press ends, so
-     the click lands on what was pressed, and then the sheet comes the rest of the way;
-   - a detent you set (for one, fitting the sheet to its body as the body lays out) moves the
-     sheet and the backdrop on from where they are, with no jump;
+     the click lands on what was pressed, and then the sheet comes the rest of the way. A second
+     finger, or a second press before the sheet has moved on, joins that hold, and the sheet
+     comes the rest of the way once the last press lifts. A detent set during the press waits
+     for the press to end, and the sheet then goes on to it from where it stands;
+   - a detent you set at any other time (for one, fitting the sheet to its body as the body lays
+     out) moves the sheet and the backdrop on from where they are, with no jump;
    - a finger that catches the sheet keeps the backdrop as dim as it was.
 
-   A drag let go toward the edge asks your `v-model:open` to close. The sheet stays where the
-   finger left it until the open state turns false or you set a new detent. Under reduced motion
-   it still fades in place.
+   A drag let go toward the edge asks your `v-model:open` to close. If your handler keeps the
+   sheet open, it springs back to the detent it rested at, at once. If you close it later, it
+   slides out from that detent. Under reduced motion it still fades in place.
 
-The notes below come from each site's code, not from running the sites. Atlas's is read at its
-`u/o45-atlas` line (`f8687f0`), Home Assistant's at its local `master` (`91316be36`), and the rest
-at `origin/master`.
-The figures come from copies of each sheet on a test page, in Chromium and in WebKit.
+The first two fixes are already on the 11.2.0 branch. The figures for the third compare it with
+that branch as it stood this morning, before the fix (`49cc730ea`), on copies of each sheet on a
+test page in Chromium and in WebKit. The branch has since taken three slider changes
+(`237e9fa69`); they change one comment in the sheet's code, and the sheet's release checks read
+the same on it. The notes come from each site's code, not from running the sites.
+Atlas's is read at `df36993` (its line on 11.2.0-rc.3), Home Assistant's at its local `master`
+(`8d76c2d6e`), and the rest at `origin/master`.
 
 ## atlas
 
@@ -70,25 +76,60 @@ the two listeners cancel the same wheels.
 
 **The close.** Both sheets close by sliding out at the size they stand at, on the phone. The
 Filters box no longer shrinks from 760 to 203 px before it goes. On a 506 px copy at 390 the box
-kept its 506 px on every frame of the close in both engines, where rc.3 took it down to 171 px.
+kept its 506 px on every frame of the close in both engines, where today's branch takes it down
+to 171 px.
+
+**Your HF-9 spec reads the shrink.** In `tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts`,
+"HF-9: the phone Filters sheet leaves without a still tail" follows the close by the box's height,
+and the height now holds:
+- line 563, "the sheet moves before it leaves", asks for a frame whose height differs from the
+  rest by more than 4 px, so it fails at 320 and at 390;
+- line 565 finds where the motion starts by a change of height, so it finds none, and the
+  still-tail check after it has nothing to read.
+
+Read the top there, as `EntityDetail.exit.browser.spec.ts` does at line 106: on line 563,
+`Math.abs(f.top - rest.top) > 4` (with the height beside it if you like), and on line 565 the
+same change from `h` to `top`. The same file's "slides in and out at 390 with one box size
+throughout" (line 370) asks for one height through the close, which the close now gives.
 
 **The route wait's cap.** The slide makes the drawer's leave a little longer, so raise
 `LEAVE_WAIT_CAP_MS` in `src/platform/chrome/dock/site-transition.ts` (line 92) from 400 to
-about 500. On our test page at 390 the drawer sent `leave-finished` 403 to 431 ms after a close
-at rest, where today's sheet sends it at 373 to 409 ms, and up to 451 ms after a close made while
-it was still opening. With the cap at 400 your wait ended before the drawer's last frame now and
-then after a close at rest (in one dark run in each engine, 412 ms against a last frame at 414,
-and 406 against 415), and about 25 to 35 ms early after a close made during the open. Today's
-sheet already outlasts your cap in that second case, by a few milliseconds. At about 500 the cap
-stays a ceiling.
+about 500. On our test page at 390:
+
+- After a close at rest, the drawer sent `leave-finished` 409 to 425 ms after the close in
+  Chromium and 409 to 431 in WebKit, where today's branch sends it at 378 to 395 and 386 to 401.
+  Under reduced motion both fade, and the event comes at 223 to 247 ms in Chromium and 220 to
+  229 in WebKit (today 227 to 247 and 222 to 235).
+- After a drag let go toward the edge that your handler refuses, nothing leaves, so no
+  `leave-finished` comes; the drawer springs back to its detent. When you then close it, it
+  slides out from that detent and sends `leave-finished` 410 to 424 ms after the close in
+  Chromium and 403 to 418 in WebKit (222 to 236 and 231 to 234 under reduced motion).
+- With the cap at 400, your wait ended before the drawer's last frame in a few runs:
+  - after a close made while the drawer was still opening, in both engines, 405 to 413 ms
+    against a last frame at 435 to 447. Today's branch outlasts the cap there too, by 4 ms in
+    one run;
+  - after a close at rest, once in WebKit (407 against 414);
+  - after a close that followed a reopen, once in WebKit (404 against 406).
+
+At about 500 the cap stays a ceiling and the wait ends on the drawer's own event.
 
 **A press while the drawer comes in.** A press on a control in the drawer while it is still
 sliding in now holds the drawer where it stands until the press ends, then the drawer comes the
 rest of the way. So a tap on the close or on Clear during the open lands on the button you
-pressed. Last time I wrote that a test tap on the close 120 ms into the open missed in WebKit on a
-Mac in up to 12 of 20 tries. It no longer does: on our test sheet, every one of 60 such taps that
-landed on the close closed the sheet, in WebKit and in Chromium alike, as with today's sheet. A
-finger on an iPhone is still not read.
+pressed.
+- A second finger, or a second tap that comes before the drawer moves on, joins the hold. The
+  drawer comes the rest of the way once the last one lifts. On our copy, two presses (a mouse
+  and a finger, two fingers, or a double tap, some behind a busy page) brought the drawer to
+  its detent every time in both engines.
+- If the drawer's detent is set during a press, the drawer still holds, and goes on to the new
+  detent once the press ends. On our copy, with a detent written 60 ms into a press made 90 to
+  250 ms into the open, the drawer moved 0 px under the press in every try in both engines.
+  Every press that landed on a button clicked it. Today's branch moves it up to 249 px under
+  the press and loses the click.
+
+The exits test that taps the close 120, 190, 250 and 400 ms into the open closed the sheet on
+every one of its 80 timed taps a run, in four runs in Chromium and one in WebKit, as today's
+branch does. A finger on an iPhone is still not read.
 
 Thanks,
 Mike
@@ -98,18 +139,30 @@ Mike
 Hi,
 
 **Back in the phone sheet's head.** Your phone sheet's `DialogHeader` holds Back while a member
-is the subject (`frontend/src/tiles/sheet.ts` lines 366 to 394). On 11.2.0-rc.3 a click on Back
+is the subject (`frontend/src/tiles/sheet.ts` lines 367 to 396). On 11.2.0-rc.3 a click on Back
 there did nothing under a mouse, in a desktop window 600 px wide or less. A tap in Chromium
 worked, and Safari on a phone was not read. From 11.2.0 Back takes its press either way, and
 a drag from the title still moves the sheet. Nothing to change on your side.
 
 **The open and the close.** The phone sheet slides in and out at the size it stands at instead
 of shrinking first. Your sheet fits its detents to its body's height once the body has laid out
-(`fit`, lines 261 to 275, run from the observers at 174 and 180), which can come while the open
-is still running. The new detents now take the sheet and the dimmed backdrop on from where they
-are. On a copy of your sheet with the fit landing 6 or 12 frames into the open, the backdrop
-changed by at most 0.044 of its opacity in a frame in Chromium and 0.051 in WebKit, about what
-today's sheet does (0.042 and 0.051), and the sheet never jumped. Nothing to change on your side.
+(`fit`, lines 263 to 277, run from the observers made at lines 176 and 182), which can come while
+the open is still running. The new detents take the sheet and the dimmed backdrop on from where
+they are. On a copy of your sheet with the fit landing 6 or 12 frames into the open, the sheet never
+jumped, and the backdrop moved by at most 0.025 of its opacity in a frame in Chromium, about what
+it moves in a frame with no fit at all (0.023). Under reduced motion the sheet still jumps to the
+fitted height when the fit lands, as it does today. If a finger is pressing a control in the sheet when the fit lands, the sheet
+holds where it is until the press ends and then goes on to the fitted detent, so the press
+keeps its target. Nothing to change on your side.
+
+**A sheet pulled shut while an act is in flight.** While `held` is set, your `onUpdate:open`
+turns a close into `closeAsked` (lines 487 to 491), and the watch at lines 317 to 322 closes the
+sheet once the act has landed. Today a drag let go toward the edge in that state leaves the
+sheet past the bottom of the screen, still open, until the act lands. From 11.2.0 the sheet
+springs back to the detent it rested at as soon as your handler answers, and slides out from
+there when the watch closes it. On our copy the spring back took the sheet from the edge to its
+detent with no leave sent, and the later close sent `leave-finished` 403 to 424 ms after it.
+Nothing to change on your side.
 
 **The wheel.** Your sheets are modal, so the page was already held and nothing changes.
 
@@ -127,8 +180,8 @@ reach it. A desktop window narrower than 1024 px shows it under a mouse.
   (`OrbitalDrag.vue` line 420) listens on the scene's own surface, outside the sheet, so it
   keeps its wheel.
 - A fling to the edge on the landscape rail asks your `@update:open` to close, and your
-  handler parks the sheet at the peek. The sheet now waits where the finger left it and goes
-  straight to the peek when you set it, without first dropping to its 42 px strip. On the
+  handler keeps the sheet open and parks it at the peek. The sheet now goes from where the
+  finger left it straight to the peek, without first dropping to its 42 px strip. On the
   upright phone the sheet fades out on your own clock before glass closes it, so its slide out
   is not seen. I read both from your code and have not run them.
 
@@ -141,13 +194,14 @@ Mike
 ## value.js
 
 The palette history drawer (`VersionHistoryDrawer.vue`) is a modal right sheet with no detents,
-so none of the three fixes reaches it.
+so none of the three fixes changes what it does. The sheet's wheel listener runs there too, and
+cancels nothing a modal sheet's page hold has not already held.
 
 ## daraksha
 
 The picker drawer (`src/palette/PickerDrawer.vue`) and the leaf's phone sheet
-(`src/veil/pages/Leaf.vue`) are modal sheets with no detents, so none of the three fixes reaches
-them.
+(`src/veil/pages/Leaf.vue`) are modal sheets with no detents, so none of the three fixes changes
+what they do. The wheel listener runs there as on value.js's drawer.
 
 ## gaggle and fourier-analysis
 

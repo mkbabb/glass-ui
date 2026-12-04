@@ -1,0 +1,77 @@
+2026-12-04 03:55:08
+release/11.2.0 = b3939cbb842013b9b2959dbf6300d6ab4638a897
+b3939cbb8 fix(sheet): a wheel on a sheet no longer scrolls the page behind it
+121063eec fix(sheet): a control in a detented sheet's header takes its press
+11c92fbc3 fix(type): captions and small controls read 14 px on touch
+a40a378e9 feat(dom): useRootScrollLock, the page's one counted hold on the root
+c454c056f fix(sheet): a bottom sheet's leading header shares the close button's row
+1520836d4 fix(slider): a held fill keeps its shape, its end at the thumb
+bab9d9678 fix(slider): the thumb is in place on its first frame
+57a912a60 fix(slider): the touch floor sets the short axis only, and a selected chip keeps its size
+phone-register ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/cure.patch
+phone-register cure.patch reverses clean on head: landed whole
+rows/g-hs-3.patch reverses clean on head: landed
+rows/g-hf-scroll-1.patch reverses clean on head: landed
+round 2 mb-08 f7703dd153899750c2b62f8c4ed04143ea632655d43f9a46dfe8ffb733c325d0  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/r2/readings/r2-mb-08.f7703dd1.patch
+warning: refname 'head' is ambiguous.
+warning: refname 'head' is ambiguous.
+fatal: ambiguous object name: 'head'
+* rel
+error: patch failed: src/components/sheet/detents/use.ts:271
+error: src/components/sheet/detents/use.ts: patch does not apply
+Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+error: repository lacks the necessary blob to perform 3-way merge.
+Falling back to direct application...
+Falling back to direct application...
+error: repository lacks the necessary blob to perform 3-way merge.
+Falling back to direct application...
+error: patch failed: src/components/sheet/detents/use.ts:271
+error: src/components/sheet/detents/use.ts: patch does not apply
+Applied patch to 'src/components/sheet/styles.css' cleanly.
+Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/setup.ts' cleanly.
+r2 mb-08 with -3 on rel
+On branch r2mb
+nothing to commit, working tree clean
+Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+Applied patch to 'src/components/sheet/SheetContent.vue' cleanly.
+Falling back to direct application...
+Applied patch to 'src/components/sheet/detents/use.ts' cleanly.
+Applied patch to 'src/components/sheet/styles.css' cleanly.
+Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/setup.ts' cleanly.
+r2mb tree 4458126389a2a8f96e077b9996fad8649a6aa613
+== r2mb vs round 2's cure8 over the sheet's files and tests (expect nothing):
+== rel vs round 2's base2 over the same paths (G-HS-3 and G-HF-SCROLL-1 expected):
+ src/components/sheet/SheetContent.vue        |  33 ++++++++
+ src/components/sheet/detents/use.ts          |  25 +++++-
+ tests/components/sheet/sheet-detents.test.ts |  67 +++++++++++++++
+ tests/components/sheet/sheet-wheel.test.ts   | 120 +++++++++++++++++++++++++++
+ 4 files changed, 241 insertions(+), 4 deletions(-)
+628127c round 2 mb-08.patch (-3)
+a8c70d9 archive b3939cbb842013b9b2959dbf6300d6ab4638a897
+b04a17d MB-08 resumed round 2: the travel test's mock takes a start time of null, as its getter gives
+b1cbb9c MB-08 resumed round 2: the travel test's mock takes a start time of null, as its getter gives
+15a8236 MB-08 resumed round 2: the open slide shows its path a 60 Hz frame in on the frame that first paints the box
+31db433 cure7: the open slide shows its path a 60 Hz frame in on the frame that first paints the box
+006ce7c cure6: the open slide shows its first step on the frame that first paints the box
+c096a1b cure5: the open slide's clock starts at the time of the frame that first paints the box
+18d8b6f cure4: the three rows on base2
+8192ca3 phone-register/cure.patch
+115f772 base 88bb811f3
+f84cb1e MB-08 round 2: the hold at the time the page's thread has the box
+27e8e12 MB-08 round 2: the hold beside the drag, off the guard lines
+288b5c3 G-HS-3 round 2: a control in a component's open shadow root keeps its press
+521a800 MB-08 round 2: the floor rides the slide and the script; a press that is not a drag holds the slide
+40b9a0a G-HF-SCROLL-1: a sheet keeps a wheel nothing in it can take
+17dc435 MB-08: the slide re-cut over the landing form
+5a09a37 G-HS-3: a control in the header keeps its press
+c1a4863 phone-register/cure.patch
+4c507cd repin-leave/landing.patch
+e3c7e04 base d515ec44b

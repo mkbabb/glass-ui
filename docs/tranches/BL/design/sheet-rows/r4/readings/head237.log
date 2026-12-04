@@ -1,0 +1,82 @@
+2026-12-04 08:13:42
+release/11.2.0 now 237e9fa69c623a82a0dc0c17b86b02715cbc8818
+237e9fa69 feat(slider): a slider meets the 44 px touch target
+0ade24dd8 fix(slider): a press on a disabled slider changes nothing, and a tap leaves no hover
+48226de2a fix(slider): a touch on a slider waits for its direction
+rel2 differs from the head:
+1577,1578d1576
+< 100644 blob 35a2d52f8d43583511cc7abfdbeb947c3e696112	tests/docs/consumer-paths-exist.test.ts
+< 100644 blob f0ea8960d0699d7a0b238a35635999a55df3c6a8	tests/docs/consumer-prose.test.ts
+  Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+  Applied patch to 'src/components/sheet/SheetContent.vue' cleanly.
+  Falling back to direct application...
+  Applied patch to 'src/components/sheet/detents/use.ts' cleanly.
+  Applied patch to 'src/components/sheet/styles.css' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+  Falling back to direct application...
+  Applied patch to 'tests/setup.ts' cleanly.
+mb5: mb-08.patch three-way
+r2032: r203.patch plain
+  Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+  Applied patch to 'src/components/sheet/SheetContent.vue' cleanly.
+  Falling back to direct application...
+  Applied patch to 'src/components/sheet/detents/use.ts' cleanly.
+  Applied patch to 'src/components/sheet/styles.css' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+  Falling back to direct application...
+  Applied patch to 'tests/setup.ts' cleanly.
+mb5o: mb-08.over-r203.patch three-way
+r85 362045cdde99c81b 07:51
+r67 7f808f2a9e73808f 04:06
+r65 367607a83a54f24b 04:06
+r71 635ea815bbde0973 04:06
+r68 786bedd6fc2bca96 06:58
+r203 200cf0db8d465407 04:06
+r167 7a7a83590cf50cf8 06:31
+r218 f68d82685fee7d4b 04:06
+r86 3b46c9b66ed0486e 04:06
+  Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+  Applied patch to 'src/components/sheet/SheetContent.vue' cleanly.
+  Falling back to direct application...
+  Applied patch to 'src/components/sheet/detents/use.ts' cleanly.
+  Applied patch to 'src/components/sheet/styles.css' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+  Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+  Falling back to direct application...
+  Applied patch to 'tests/setup.ts' cleanly.
+mb5s: mb-08.over-surfaces.patch three-way
+mb5 is not mb4 moved by the head's diff:
+54c54
+<  const EXIT_EDGE = 1e-3;
+---
+>  }
+mb5o is not mb4o moved by the head's diff:
+54c54
+<  const EXIT_EDGE = 1e-3;
+---
+>  }
+mb5s is not mb4s2 moved by the head's diff:
+54c54
+<  const EXIT_EDGE = 1e-3;
+---
+>  }
+rel2 tree e43d0243f93cf38f3c29af18caae58e95b09f979
+mb5 tree 8bbe2ba4f1d7c96c2cc537691689a21c44baa8d4
+r2032 tree 2a887ca4b0104573132beecdd739923f0354fa70
+mb5o tree 02113f581dd32fb4976c938506fda465810a6ffb
+st3 tree 0dfd869cacfb251bd9aebf1a9a72aad1b0e1b8b3
+mb5s tree feec3d27fec016397ac4532c1a7d960c4ec4883c
+== units on mb5 (08:13:45)
+ Test Files  29 passed (29)
+      Tests  195 passed (195)
+== units on mb5o (08:14:09)
+ Test Files  30 passed (30)
+      Tests  196 passed (196)
+== units on mb5s (08:14:35)
+ Test Files  34 passed (34)
+      Tests  224 passed (224)

@@ -1,0 +1,10 @@
+== tests/components/sheet/sheet-travel.test.ts from mb4 over use.ts and travel.ts from mb3
+     × runs the open on once both presses of two pointers have ended 218ms
+     × runs the open on after one pointer's press, its end and a second press, all before a frame 177ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a second press while a press holds the open joins the hold > runs the open on once both presses of two pointers have ended
+AssertionError: expected [ true, false, 1 ] to deeply equal [ true, true, 2 ]
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a second press while a press holds the open joins the hold > runs the open on after one pointer's press, its end and a second press, all before a frame
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 skipped (20)

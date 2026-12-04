@@ -1,0 +1,18 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index a1719d6..94621e6 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -447,11 +447,13 @@ export function useSheetSlide(
+             if (Math.abs(rung - at) > 1e-3) settle(rung, "rung");
+             return;
+         }
++        const leg = travel;
+         travel = null;
+         seatFloor(0);
+         held.value = null;
+         t.value = 0;
+         present.value = false;
++        if (leg) void nextTick(() => leg.stop());
+     }
+ 
+     // The floor goes once the box, the script's, first reaches it and the lowest rung.

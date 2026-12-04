@@ -1,125 +1,147 @@
-# Sheet rows: landing
+# Sheet rows: landing (round 4)
 
-Every patch applies with `git apply` from the repo root on this lane's base: `release/11.2.0`
-as it stood at 13:53 on 2026-12-03 and still stood at 23:04, `88bb811f3` (the 11.1.4 merge
-landed at 13:08 as `8a6228b55`), with phone-register's `cure.patch` (sha256
-`ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf`, round 4, the same at 00:23
-on 2026-12-04). They also apply on `88bb811f3` alone, and on round 2's first base (rc.3, `d515ec44b`, with repin-leave's
-`landing.patch` and phone-register's `cure.patch`), whose sheet is the same to the line. Source
-and tests only. The readings behind each state are in ROOT.md; every apply check is in
-`r2/readings/cut8.log` (this base, `88bb811f3` alone, and the first base), through a throwaway
-index.
+The round started on `release/11.2.0` as read at 06:48 on 2026-12-04, local and on `origin`:
+`49cc730eaeea2a111e50fcf9718c11bf53bab700`. At 08:01 the branch took three slider commits and
+now reads `237e9fa69c623a82a0dc0c17b86b02715cbc8818` (read again at 08:13). They change two lines
+of a comment in `sheet/detents/use.ts` that MB-08's hunk at line 76 carries as context, so the
+cuts over `49cc730ea` no longer apply there. **The patches in `rows/` and `cure.patch` are cut
+over `237e9fa69`**; the cuts over `49cc730ea` are kept in `rows/49cc730ea/`. Each new cut is its
+old one with that context line and its index line changed (and, for the stack's cut, one hunk
+header); the code is the same (ROOT.md, "The base"). By 08:29 the branch had moved again, to
+`908a3d985` (five Blob, viz and fourier commits). They touch no sheet, dialog or overlay file;
+`rows/mb-08.patch` and `cure.patch` apply there, and the files the other cuts touch read as at
+`237e9fa69` (`r4/readings/head-908a3d985.log`).
 
-| row | patch | sha256 | state |
-| --- | --- | --- | --- |
-| G-HS-3 | `rows/g-hs-3.patch` (6,303 B) | `6a84707a1ea45929ac74cc16b48a669c04301afee9fda86a016158db904c6b9e` | round 2. A press on a control in a detented sheet's header is the control's, looked for along the composed path, so a button in a component's open shadow root is too. Holds: on copies of atlas's head at 320, 390 and 430 a button, the shadow root's button and the close take their press by mouse in Chromium and WebKit and by touch in Chromium, and the title and grip still drag. |
-| G-HF-SCROLL-1 | `rows/g-hf-scroll-1.patch` (8,391 B) | `146a0be2647423aa5e0258ea3ac3ddfd366eca033d1cd55f184b575710d774fb` | unchanged since round 1, where it held and the critic read it holding. The sheet cancels a wheel that nothing in it can take: the page 0 px at 1440 on every part of eight sheet shapes in Chromium and WebKit, and under a swipe at 390; a list, one inside an open shadow root too, scrolls to its ends. |
-| MB-08 | `rows/mb-08.patch` (99,118 B) | `f7703dd153899750c2b62f8c4ed04143ea632655d43f9a46dfe8ffb733c325d0` | round 2. phone-scroll's `slide.patch` re-cut over the landing form, with the scrim's floor carried by the slide and the script, a rung written past the box handed to the rung leg, and the open held under a press that is not a drag; resumed, the open's clock matched to the base's rise. Holds: the exits gate's sheet cells pass 3 of 3 turns in chromium-phone and webkit-phone with the base passing beside them; the dim glides through a rung written during the open and holds under a press, in both engines; the leave cells match the base's but for atlas's 400 ms cap (SITES.md). |
-| all | `cure.patch` (112,754 B) | `b857b0106d4e9fd7d448eb3cb0855d98cd4a510713061e1c0570e8bbb0043157` | the three rows together, 12 files; on this base the tree `43beb3fd…` (branch `cure8`), on `88bb811f3` alone `c54c886e…`, on the first base `f4bc0070…` |
+G-HS-3 (`121063eec`), G-HF-SCROLL-1 (`b3939cbb8`) and phone-register's three rows are on the
+head. MB-08 is the one row left, and **it lands after the surfaces lane's row 203**. Each patch
+applies with `git apply` from the repo root; source and tests only. The readings behind each
+state are in ROOT.md; every apply check is in `r4/readings/cut5.log` (the cuts over `237e9fa69`
+and the old ones over `49cc730ea`), `shared5.log` and `others5.log`, each read in a private index
+so no tree's files were touched. The plain cut was also checked, `--check` only, against the
+release checkout's own `237e9fa69`.
 
-Round 1's patches (`21501a5b…`, `146a0be2…`, `d99af1e4…`, `45d4b7a8…`) are replaced; copies are
-in `r2/readings/round1-*.patch`. So are this round's first cut of MB-08 and `cure.patch`
-(`c9beab8d…`, `b8291198…`), whose hold took the page's clock (ROOT.md, "Which time the hold
-takes"), and the cut standing when the round was stopped for the reboot (`5ada1380…`,
-`cf3e1a3c…`, kept as `r2/readings/cure4-mb-08.patch` and `cure4-cure.patch`), whose open ran
-behind the base's (ROOT.md, "The rise's clock"). The resumed round's first cut (`69cecf79…`,
-`ded6d08c…`, `cure7`) differs from this one only in a type in `sheet-travel.test.ts`'s mock,
-which the test project's typecheck read as an error.
+| patch | sha256 | bytes | applies on | state |
+| --- | --- | --- | --- | --- |
+| `rows/mb-08.over-r203.patch` | `41795921203a52f5e7877d4cbe952e7600cea0d994f30e97ebf3d7eafeba6f6d` | 113,836 | the head with the surfaces lane's `r203.patch` (`200cf0db…`) | **the cut that lands**, once row 203 is on the branch. Gives the tree `02113f58…` (branch `mb5o`). Holds: a second press during the open joins the hold, and the sheet reaches its rung in every cell that froze on round 3, in Chromium and WebKit. A single press still holds the box 0 px and its click lands. A refused release springs back, and under Reduce Motion it fades out and in. The exits gate's sheet cells pass in three chromium-phone turns and two webkit-phone turns, as on the head, one turn in each engine at `237e9fa69`. In the leave cells every red cell is atlas's 400 ms cap. The browser readings other than the gate's last turns ran on its cut over `49cc730ea` (`mb4o`, `c75f93c1…`), the same code |
+| `rows/mb-08.over-surfaces.patch` | `f0aeaef64ed2bef34956d6276c09755625d06f0e0f29d3e0378794cec68c305f` | 114,369 | the head with the surfaces lane's nine patches as they stood at 08:08, in their order: 85 (`362045cd…`), 67, 65, 71, 68 (`786bedd6…`), 203, 167 (`7a7a8359…`), 218, 86 | for the order where that lane's stack lands first. Gives the tree `feec3d27…` (branch `mb5s`): its sheet, dialog and slider units pass 224 of 224. Over `49cc730ea` the same patch was merged by hand over their forms of 06:55 (`mb4s`), where the critic's cells reach their rungs in both engines and one chromium-phone turn of the exits gate passes. If their rows change again, re-cut it over the forms that land: two places by hand (ROOT.md) |
+| `rows/mb-08.patch` | `bad1cb25b48111bff6a1f778724eef2d7425e4a895c2a81fed1da35c0caac21c` | 115,320 | the head, plain | MB-08 alone over the head, the cut the checks read (branch `mb5`, tree `8bbe2ba4…`; over `49cc730ea`, `mb4`, `94aedd36…`). **Does not land before row 203**: on its own a refused release under Reduce Motion jumps 497 px in a frame |
+| `cure.patch` | `bad1cb25b48111bff6a1f778724eef2d7425e4a895c2a81fed1da35c0caac21c` | 115,320 | the head, plain | the combined cure. G-HS-3 and G-HF-SCROLL-1 have landed, so it is MB-08 alone, the same bytes as `rows/mb-08.patch` |
+| `rows/49cc730ea/mb-08.over-r203.patch` | `71c5bb4b57c3cd109c09e7af7967e95d6eee2823f4532cd80784aeb0515315bd` | 113,838 | `49cc730ea` with row 203 | the cut the browser readings ran on; does not apply over `237e9fa69` |
+| `rows/49cc730ea/mb-08.over-surfaces.patch` | `9e4894cce8193028dd888c1738b16fcec0eebf5976346cc3fc19a0f36b8a5cfd` | 114,371 | `49cc730ea` with the surfaces stack (06:55 or 08:08 forms) | the same, over the stack |
+| `rows/49cc730ea/mb-08.patch` | `48d8f424491a09ec8b244b047edb5502505274b56b18ea3e39cf3e49aea3ba8a` | 115,322 | `49cc730ea`, plain | the same, alone; `use.ts:76` fails over `237e9fa69` |
 
-## Order, and the shared lines
+Round 3's patches are kept under `r3/rows/`: `mb-08.patch` (`38384053…`), `mb-08.over-r203.patch`
+(`080c6c48…`) and `r203.over-mb-08.patch` (`ee5b5852…`). The last, row 203 re-cut over MB-08,
+still applies on this round's `rows/mb-08.patch` and gives `mb5o`'s tree (over `49cc730ea`,
+`mb4o`'s), so the two orders
+still meet in one tree; the order with row 203 first is the one to take. Round 2's are under
+`r2/`.
 
-- G-HS-3 and G-HF-SCROLL-1 touch different files; each applies alone, and they stack in both
-  orders.
-- G-HF-SCROLL-1 and MB-08 both touch `sheet/SheetContent.vue`, at different lines (its hunks at
-  429 and 496 on the base, MB-08's nearest at 500). They stack in both orders.
-- **G-HS-3 and MB-08 touch neighbouring lines** of `sheet/detents/use.ts`: G-HS-3 changes the
-  drag's guard line (base 271), and MB-08 splits `onPointerdown` around it (base 263 to 268 and
-  271 to 278) without changing it. Either applies alone; the second fails plain `git apply` in
-  either order and goes in with `git apply -3`, which merges clean. In all three orders
-  (G-HS-3, G-HF-SCROLL-1, MB-08; MB-08, G-HF-SCROLL-1, G-HS-3; G-HF-SCROLL-1, MB-08, G-HS-3)
-  the result is `cure.patch`'s tree, on this base, on `88bb811f3` alone and on the first base.
-  Landing `cure.patch` whole avoids the three-way step.
+## Order
+
+1. The surfaces lane's row 203 (`r203.patch`, `200cf0db…`) on the branch.
+2. `rows/mb-08.over-r203.patch`.
+
+If that lane's whole stack lands first, take `rows/mb-08.over-surfaces.patch` instead, re-cut if
+their rows 85, 68 or 167 then differ from the forms named above. MB-08 meets row 68 at one line
+of `SheetContent.vue` and row 167 at the drag's start in `detents/use.ts`. Row 85 goes in
+three-way clean (ROOT.md, "The order with row 203 and the surfaces lane").
 
 ## What it stacks with
 
-- **phone-register's `cure.patch`** (`ae79b66d2487…`, round 4): in the base. The one file the
-  two lanes share is `sheet/styles.css`, through MB-08's three hunks there (59, 711 and 756 on
-  the base). Every row and `cure.patch` also apply on `88bb811f3` without phone-register's
-  patch, and phone-register's patch applied after `cure.patch` there gives the same tree,
-  `43beb3fd…`: the two lanes land in either order. The same held on the first base.
-- **The 11.1.4 merge** (`8a6228b55`): in the base. It carries the leave fix as it landed on
-  11.1.2 (`c55b2add5`), so repin-leave's `landing.patch` is no longer applied: on the first base
-  it stood in for the merge, and the sheet's, the dialog's and the overlay's files read the same
-  on both bases. On rc.3 without the leave fix, G-HF-SCROLL-1 fails in `SheetContent.vue` at
-  496 and MB-08 and `cure.patch` at 254; G-HS-3 applies. MB-08 depends on the leave fix's shape:
-  it reads the scrim through its root and drops its `EXIT_EDGE`, as repin-leave's critic asked
-  ("one rule for when `present` falls on the detented Sheet: the slide's end, or `EXIT_EDGE`,
-  not both").
-- **The ports-1112 rows.** Rows 49, 55 and 56 touch the sheet's files (`detents/use.ts`,
-  `sheet-detents.test.ts`, `sheet/styles.css`) and were in rc.3 as `a91a0fcfa`, `07b6dbe3f` and
-  `fded56da7`; rows 47, 52a, 52b and 146 landed after the merge (`2891db7b0`, `5239d467e`,
-  `e9af5121b`, `8c2edbd54`). All are in the base, and none of the later ones touches a file these
-  rows touch.
-- **The dock-rail rows** (`rows/GM-5.patch`, `GM-8`, `GM-12`, `cure.patch`, `o29/GM-5.patch`), and
-  the dock, select, tabs, disclosure, paper and aurora commits that landed after the merge (in
-  the base): no file in common with these rows.
-- **phone-scroll's `slide.patch`** (`f2b57944…ee09`): replaced by `rows/mb-08.patch` for 11.2.0.
-  It does not apply to this base; land one, not both.
+- **phone-register's `cure.patch`** (`ae79b66d…`): landed on the head, where it reverses clean.
+  The two lanes share `sheet/styles.css`, and MB-08's hunks there are cut over the landed form.
+- **The 11.1.4 merge** (`8a6228b55`): in the head. It carries the leave fix as landed on 11.1.2
+  (`c55b2add5`), so repin-leave's `landing.patch` (`4e1fb13f…`) is not applied. It neither
+  applies to the head nor reverses, because the merge holds its landed form. MB-08 depends on the
+  leave fix's shape: it reads the scrim through the content's root and drops its `EXIT_EDGE`.
+- **The slider rows of 08:01** (`48226de2a`, `0ade24dd8`, `237e9fa69`): in the head. They
+  share one hunk with MB-08, as context only: the comment over `INTERACTIVE` in
+  `detents/use.ts`, which the cuts in `rows/` carry in its new form. The sheet, dialog and slider
+  units pass on each cut over them (ROOT.md, "Units").
+- **The dock-rail rows** (`others5.log`, over `237e9fa69`):
+  - GM-4b, GM-5 and GM-8 are on the head; each reverses clean on MB-08 and over row 203.
+  - `rows/GM-12.patch` and dock-rail's `cure.patch` (both `e13f30fb…`, rewritten by that lane at
+    08:03; `68aabc97…` when read at 07:59) apply plain on the head, on MB-08 and over row 203.
+  - None of the open ones touches a sheet, dialog or overlay file.
+- **The ports-1112 rows:** all are on the head. The sheet's rows 49, 55 and 56 came through
+  11.1.2 and the merge; their old cuts in `ports-1112/patches/` no longer apply to the head,
+  since the landed forms differ, and nothing is owed on them.
+- **The surfaces lane** (`shared5.log`, each of its patches on MB-08 over `237e9fa69`, the same
+  as over `49cc730ea` in `shared.log`; ROOT.md has each shared place):
+  - 67, 65, 71, 218, 86 and 64c apply plain on MB-08;
+  - 85 applies three-way clean;
+  - 68, 203 and 167 conflict with MB-08 alone, and are taken in the stack's cut above. Row
+    167's change to `sheet-detents.test.ts` is agreed (ROOT.md).
 
 ## The bundle ratchet
 
-The package verifier's unpacked figure (`tools/lib-bytes.sh`, `r2/readings/bytes-base2.log`,
-`bytes-cure7.log`; `cure8` differs from `cure7` only in a test): the base 3,152,294, the cure
-3,163,999, so the rows add 11,705 (round 1's added 7,489; the floor, the hold and the clock are
-the rest). `88bb811f3`'s committed `.bundle-ratchet` reads 3,131,947, and the verifier fails it
-on the base already (this lane did not read `88bb811f3` without phone-register's patch). With
-the ratchet at each tree's own figure, both pass. Whoever lands the last row of
-11.2.0 sets the ratchet to that tree's figure; these rows bring no figure of their own to it.
+The package verifier's unpacked figure (`r4/bytes.sh`, `r4/readings/bytes.log`; the library
+built at each branch, then `scripts/verify-export-types.mjs`):
+
+- the head at `49cc730ea`: 3,158,277;
+- MB-08 over it (`rows/49cc730ea/mb-08.patch`): 3,171,428, which is 13,151 more.
+
+The figures were read before the head moved. The slider rows change the head's figure, not
+MB-08's code; the two trees at `237e9fa69` were not built.
+
+The head's committed `.bundle-ratchet` reads 3,131,947, and the verifier fails it on the head
+already. With the ratchet set to each tree's own figure, both pass. Whoever lands the last row
+of 11.2.0 sets the ratchet to that tree's figure; MB-08 brings no figure of its own to it.
 
 ## Semver
 
-Fixes only. No export, prop, slot, event or token is added, renamed or removed. `travel.ts` is a
-new module under `sheet/detents/`, re-exported by nothing. `data-slot="modal-scrim"` is new on
-the scrim and `data-past-edge` goes from the sheet; the README names neither, and no consumer
-reads either.
+MB-08 is a fix only.
+- No export, prop, slot, event or token is added, renamed or removed.
+- `travel.ts` is a new module under `sheet/detents/`, re-exported by nothing. It now also holds
+  `playPath`.
+- `data-slot="modal-scrim"` is new on the scrim, and `data-past-edge` goes from the sheet.
+  Neither is in the README, and no consumer reads either.
 
-One type changes shape. `useSheetDetents` is reachable through the `./sheet` subpath
-(`sheet/index.ts` re-exports it, and `dist/sheet.d.ts` re-exports that index). Its options
-gained `parts` and `scrim` in round 1 (from `slide.patch`), both optional, and in round 2 its
-return gains `floor` and `scrim` takes the floor as its second argument (round 1 passed the
-slide's size there). `SheetContent.vue` is the only caller. The README, the CHANGELOG and
-MIGRATION.md never name the composable, and no consumer calls it: atlas, Home Assistant and
-daraksha have no line naming it, keyframes.js names it only in comments, and value.js only in
-an audit note about keyframes.js (`git grep` at each one's `origin/master`, Home Assistant's
-local `master`, atlas's `u/o45-atlas`). No
-binding is added to any entry point; whether an optional member on this type counts as a new
-public name for 11.2.0 is the owner's call.
+**`useSheetDetents`' types are the head's**, and it keeps its motion.
+- The slide's parts and scrim, and the scrim's floor, go through `useSheetSlide`, a function of
+  `detents/use.ts` that `sheet/index.ts` does not re-export. `SheetContent.vue` imports it from
+  the module.
+- `components/sheet/index.d.ts`, `motion.d.ts`, `detents/projection.d.ts` and
+  `SheetContent.vue.d.ts` read byte for byte as the head's (`r4/readings/dts.log`).
+- Called alone, `useSheetDetents` now plays its open and close on the page's frames through the
+  scalar, with the box held at its size, where round 3 landed them at once. So round 3's
+  question for the owner is gone.
+- No consumer calls it: atlas, Home Assistant and daraksha have no line naming it, keyframes.js
+  names it only in comments, and value.js only in an audit note (round 3's reading).
+
+## For 11.2.1: the wheel listener on modal sheets
+
+G-HF-SCROLL-1's `keepWheel` (`SheetContent.vue`, bound as `@wheel`) is a non-passive listener on
+every sheet, modal ones included.
+- Under a modal sheet's root lock it changes nothing a person sees.
+- It still costs every wheel in the sheet a main-thread listener that can cancel.
+- For 11.2.1: bind it only when the sheet is not modal.
+- It is left as landed here.
 
 ## For the changelog
 
-For the 11.2.0 entry. `CHANGELOG.md` is left alone so the rows do not collide with the other
-lanes' entries at its head.
+This goes in the 11.2.0 entry. `CHANGELOG.md` is left alone so MB-08 does not collide with the
+other lanes' entries at its head.
 
-- **A control in a detented sheet's header takes its press.** A button, link or field inside
-  the `DialogHeader` of a sheet with detents, one inside a component's open shadow root
-  included, no longer starts the sheet's drag, so its click lands under a mouse or a pen. The
-  grip and the rest of the header still drag the sheet.
-- **A sheet keeps its wheel.** A wheel on a sheet that nothing in the sheet can scroll (its
-  head, its foot, its padding, a list at its end or one that fits) no longer scrolls the page
-  behind a non-modal sheet. A list in the sheet, inside a component's open shadow root too,
-  still scrolls to its ends, and a pinch is the browser's.
 - **A detented sheet slides in and out whole.** Its open and close slide the box at the size it
-  stands at, with the scrim fading on the same clock, where the close used to shrink the box
-  first. While it slides in, a press on a control holds it where it stands until the press
-  ends, and a detent set or a finger that catches it moves the scrim on from where it stands.
-  A drag let go toward the edge asks the host to close, and the sheet stays where it was let
-  go until the open state turns false.
+  stands at, with the scrim fading on the same clock; the close used to shrink the box first.
+  - While it slides in, a press on a control holds it where it stands until the press ends. A
+    second finger, or a second press before the sheet moves on, joins the hold, and the sheet
+    comes the rest of the way once the last press lifts.
+  - A detent set during that press waits for the press to end.
+  - A detent set at any other time, or a finger that catches the sheet, moves the box and the
+    scrim on from where they stand.
+  - A drag let go toward the edge asks the host to close. If the host keeps the sheet open, it
+    springs back to its detent.
 
 ## Not read
 
-- iOS Safari, an iPhone, an iPad, Firefox: no device; every engine reading is Playwright's
-  headless Chromium 149 or WebKit 26.5.
-- dock-hover's earlier merge tree (`953beac7`): read by `git apply --check` in round 1 only;
-  the merge that landed (`8a6228b55`) is in this base, built and run.
-- A tree with the dock-rail rows or the other ports rows: they share no file with these.
+- iOS Safari, an iPhone, an iPad, Firefox: there was no device. Every engine reading is
+  Playwright's headless Chromium or WebKit.
+- The surfaces lane's rows 85 and 68 in the forms of 08:00 were read by the units only; the
+  browser cells and the gate ran on the stack of 06:55.
+- After the head moved to `237e9fa69`, only the units and the exits gate's sheet cells were read
+  again. The critic's cells, the press and freeze cells, and the leave cells ran on the trees
+  over `49cc730ea`, with the same MB-08 code. The library was not built at `237e9fa69`.
 - The consumers' own pages: copies of their sheets stand for them (ROOT.md).

@@ -1,0 +1,85 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr3
+
+stderr | tests/components/sheet/sheet-travel-r3red.test.ts > a rung written under a press that holds the open waits for the press to end > keeps the box where the press found it, then slides it on to the new rung's size from there
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-travel-r3red.test.ts > a rung written under a press that holds the open waits for the press to end > turns a box the press holds past the new rung back to it once the press ends
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-travel-r3red.test.ts (18 tests | 4 failed) 3660ms
+     × keeps the box where the press found it, then slides it on to the new rung's size from there 55ms
+     × turns a box the press holds past the new rung back to it once the press ends 52ms
+     × springs back to the rung it left, at once, when the host keeps the sheet open 164ms
+     × leaves from its rung when the host closes later 1045ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel-r3red.test.ts > a rung written under a press that holds the open waits for the press to end > keeps the box where the press found it, then slides it on to the new rung's size from there
+AssertionError: expected [ { …(8) }, { …(8) } ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/components/sheet/sheet-travel-r3red.test.ts:573:30
+    571|             await write();
+    572|             // Nothing moves under the press: no new leg, every leg st…
+    573|             expect(slides()).toHaveLength(1);
+       |                              ^
+    574|             for (const p of played.filter((x) => !x.cancelled))
+    575|                 expect([p.paused, Math.abs(p.currentTime - step * STEP…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/sheet/sheet-travel-r3red.test.ts > a rung written under a press that holds the open waits for the press to end > turns a box the press holds past the new rung back to it once the press ends
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-travel-r3red.test.ts:597:37
+    595|             await write();
+    596|             expect(slides()).toHaveLength(1);
+    597|             expect(first.cancelled).toBe(false);
+       |                                     ^
+    598|             expect(first.paused).toBe(true);
+    599|             // Every size the script writes from the release on.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/sheet/sheet-travel-r3red.test.ts > a release toward the edge closes when the host does, and springs back when it does not > springs back to the rung it left, at once, when the host keeps the sheet open
+AssertionError: expected 1.3877787807814457e-17 to be greater than 0.05
+ ❯ tests/components/sheet/sheet-travel-r3red.test.ts:680:53
+    678|         await new Promise((r) => setTimeout(r, 120));
+    679|         expect(closes()).toHaveLength(0);
+    680|         expect(Math.abs(api.t.value - 12 / VIEW_H)).toBeGreaterThan(0.…
+       |                                                     ^
+    681|         await new Promise((r) => setTimeout(r, 900));
+    682|         expect(closes()).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/sheet/sheet-travel-r3red.test.ts > a release toward the edge closes when the host does, and springs back when it does not > leaves from its rung when the host closes later
+AssertionError: expected 0.015000000000000013 to be close to 0.5, received difference is 0.485, but expected 0.005
+ ❯ tests/components/sheet/sheet-travel-r3red.test.ts:697:29
+    695|         await new Promise((r) => setTimeout(r, 1000));
+    696|         expect(closes()).toHaveLength(0);
+    697|         expect(api.t.value).toBeCloseTo(0.5, 2);
+       |                             ^
+    698|         open.ref!.value = false;
+    699|         await flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  04:16:52
+   Duration  4.69s (transform 441ms, setup 53ms, import 681ms, tests 3.66s, environment 161ms)
+

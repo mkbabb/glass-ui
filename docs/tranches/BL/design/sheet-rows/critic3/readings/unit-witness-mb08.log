@@ -1,0 +1,40 @@
+
+ ❯ tests/components/sheet/critic3-hold-second-press.test.ts:178:53
+    176|             await flush();
+    177|             // The open runs on: a second slide from where the box hel…
+    178|             expect([first.paused, slides().length]).toEqual([false, 2]…
+       |                                                     ^
+    179|         } finally {
+    180|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/sheet/critic3-hold-second-press.test.ts > a second press while a press holds the open (critic, round 3) > runs the open on after one pointer's press, its end and a second press, all before a frame
+AssertionError: expected [ true, 1 ] to deeply equal [ false, 2 ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   2,
++   true,
++   1,
+  ]
+
+ ❯ tests/components/sheet/critic3-hold-second-press.test.ts:194:53
+    192|             await new Promise((r) => setTimeout(r, 60));
+    193|             await flush();
+    194|             expect([first.paused, slides().length]).toEqual([false, 2]…
+       |                                                     ^
+    195|         } finally {
+    196|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  05:52:21
+   Duration  1.25s (transform 386ms, setup 54ms, import 627ms, tests 269ms, environment 183ms)
+

@@ -1,0 +1,42 @@
+2026-12-04 08:15:51
+bad1cb25b48111bff6a1f778724eef2d7425e4a895c2a81fed1da35c0caac21c 115320 rows/mb-08.patch
+41795921203a52f5e7877d4cbe952e7600cea0d994f30e97ebf3d7eafeba6f6d 113836 rows/mb-08.over-r203.patch
+f0aeaef64ed2bef34956d6276c09755625d06f0e0f29d3e0378794cec68c305f 114369 rows/mb-08.over-surfaces.patch
+bad1cb25b48111bff6a1f778724eef2d7425e4a895c2a81fed1da35c0caac21c 115320 cure.patch
+48d8f424491a09ec8b244b047edb5502505274b56b18ea3e39cf3e49aea3ba8a 115322 rows/49cc730ea/mb-08.patch
+71c5bb4b57c3cd109c09e7af7967e95d6eee2823f4532cd80784aeb0515315bd 113838 rows/49cc730ea/mb-08.over-r203.patch
+9e4894cce8193028dd888c1738b16fcec0eebf5976346cc3fc19a0f36b8a5cfd 114371 rows/49cc730ea/mb-08.over-surfaces.patch
+what changed in each cut (old > new), outside the index lines:
+  mb-08.patch:
+    720c720
+    <   *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+    ---
+    >   *  with a drag of its own (it takes the press itself, and reka captures the pointer
+  mb-08.over-r203.patch:
+    716c716
+    <   *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+    ---
+    >   *  with a drag of its own (it takes the press itself, and reka captures the pointer
+  mb-08.over-surfaces.patch:
+    181c181
+    < @@ -567,7 +524,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+    ---
+    > @@ -584,7 +541,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+    715c715
+    <   *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+    ---
+    >   *  with a drag of its own (it takes the press itself, and reka captures the pointer
+applies, over 237e9fa69 (rel2):
+  rel2 + mb-08.patch -> 8bbe2ba4f1d7c96c2cc537691689a21c44baa8d4 = mb5
+  rel2 + cure.patch -> 8bbe2ba4f1d7c96c2cc537691689a21c44baa8d4 = mb5
+  rel2 + r203.patch mb-08.over-r203.patch -> 02113f581dd32fb4976c938506fda465810a6ffb = mb5o
+  rel2 + r85.patch r67.patch r65.patch r71.patch r68.patch r203.patch r167.patch r218.patch r86.patch mb-08.over-surfaces.patch -> feec3d27fec016397ac4532c1a7d960c4ec4883c = mb5s
+applies, the old cuts over 49cc730ea (rel):
+  rel + mb-08.patch -> 94aedd3685a444726e15c26cc106f62e464e255f = mb4
+  rel + r203.patch mb-08.over-r203.patch -> c75f93c102b1f1fee66f0b809c4f7396a5d8f6fe = mb4o
+  rel + r85.patch r67.patch r65.patch r71.patch r68.patch r203.patch r167.patch r218.patch r86.patch mb-08.over-surfaces.patch -> 2669084838393fc20c52db99901f7918e699bed9 = mb4s2
+the release checkout's own 237e9fa69, --check only:
+  rows/mb-08.patch: applies
+  cure.patch: applies
+  rows/49cc730ea/mb-08.patch: does not apply (error: patch failed: src/components/sheet/detents/use.ts:76)
+the surfaces patches read: r85 362045cd  r67 7f808f2a  r65 367607a8  r71 635ea815  r68 786bedd6  r203 200cf0db  r167 7a7a8359  r218 f68d8268  r86 3b46c9b6  

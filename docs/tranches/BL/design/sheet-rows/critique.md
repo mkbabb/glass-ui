@@ -507,3 +507,541 @@ its wheel to its end, the page +200 beside the sheet. The nested lists:
 `trees/.c2-vite-cure` (10 MB each) are left in place: the permission check refused the first
 removal, and none was tried again. Each is logged as not deleted in `DELETED.tsv`. The page,
 scripts and readings are in `critic2/`.
+
+## Round 3 (2026-12-04, independent critic)
+
+Model: claude-opus-5-5 (Opus). I did not write the rows.
+
+**Verdict: does not hold.** MB-08 is the one row open. Most of what round 3 claims holds where I
+read it:
+- a single press on a control during the open holds the box 0 px under the press, and its click
+  lands, in Chromium and WebKit;
+- a release toward the edge that the host refuses springs back to its rung;
+- the close and a close reversed mid-way keep one box size;
+- the exits gate's sheet cells pass on it as on the base;
+- the units pass, and the typecheck reads as the base's.
+
+One blocker, in the hold itself:
+- **B1.** A second press during the open freezes the sheet partway in, with its foot past the
+  screen's edge and the dim short of its rest. The second press can be a second finger while the
+  first is down, or one pointer pressing again before the first press's resume frame. No later
+  tap moves it on. The base reaches its rung in every such cell.
+
+Four more before landing:
+- S1, SITES: atlas's own HF-9 spec goes red on MB-08, and the note does not say so;
+- S2, the order with the surfaces lane: LANDING's stack rests on cuts that lane has withdrawn;
+- S3, Reduce Motion: on its own, MB-08 jumps a refused release 497 px in one frame, so it
+  can land only with row 203;
+- S4: `useSheetDetents` called alone now cuts its open and close, which needs the owner's
+  ruling.
+
+### How it was read
+
+- **Base.** `release/11.2.0` at `b3939cbb8`, read at 05:38, local and on `origin` (the record's
+  base). My tree `trees/critic3` is a `git archive` of it without `docs/`, made its own git root,
+  with `node_modules` a link to the main checkout's (`critic3/setup.sh`,
+  `readings/setup.log`). Its branches:
+  - `rel`: the base, tree `6a198149`.
+  - `mb08`: `rows/mb-08.patch`, tree `35bbcbce`, the record's.
+  - `mb08r203`: `mb08` with `rows/r203.over-mb-08.patch`, tree `6cfe6ddd`, the record's.
+
+  Every sha256 in LANDING matches its file, and `cure.patch` is `rows/mb-08.patch` byte for
+  byte. phone-register's `cure.patch` and round 2's G-HS-3 and G-HF-SCROLL-1 each reverse clean
+  on the base. repin-leave's `landing.patch` neither applies nor reverses, since the merge holds
+  its landed form, as LANDING says.
+- **Witness page.** `critic3/app/Page.vue`, built at each branch (`critic3/build.sh`), run with
+  `critic3/probe.mjs`: one browser per run and a context per cell. The engines are Playwright's
+  Chromium and WebKit, light and dark, under Reduce Motion where motion is read. Input is the
+  mouse in both engines and CDP touch in Chromium. Every frame is filmed: the plate's box, the
+  scrim's computed opacity, the plate's animations' play state, and on `mb08r203` the plate's
+  opacity.
+  - The sheets:
+    - a modal bottom sheet with detents `[0.3, 0.6, 0.9]` at 0.6, at 390 × 844;
+    - the same sheet not modal;
+    - a right sheet with detents `[0.35, 0.7]` at 0.7, at 1024, modal and not.
+  - The bottom sheet's `DialogHeader` holds a title and a `<button>` Clear. Its body holds a
+    `<button>` Act, a native `<select>` and rows.
+  - The host answers a close in one of three ways:
+    - it refuses (`no`);
+    - it refuses and sets the lowest rung, as keyframes.js's rail does (`park`);
+    - it refuses and then closes 150 ms later, as Home Assistant's held act does (`later`).
+  - Groups:
+    - `freeze`: a press during the open, alone or with a second press;
+    - `refuse`: a drag from the grip to the edge, let go;
+    - `rev`: a close at rest, reversed 8 frames in;
+    - `select`: a press on the native select during the open.
+- **Units** (`critic3/units.sh`, `tests/components/sheet` and `tests/components/dialog`, two
+  workers): MB-08 alone passes 144 tests in 21 files (`readings/units-mb08.log`). The typecheck
+  (`vue-tsc`, both projects) reads the same two errors on MB-08 and on the base, both a
+  self-import of `@mkbabb/glass-ui/fourier-math` in `FourierField.smoke.test.ts`, which a tree
+  with no `dist/` cannot resolve (`readings/typecheck-rel.log`); MB-08 adds none.
+- **The exits gate** (`tests-visual/release-11-1-1.spec.ts -g "sheet · "`, `critic3/gate.sh`,
+  `readings/gate/`): private Vite caches, one worker, no retries; one chromium-phone turn (base,
+  then MB-08) and one webkit-phone turn (MB-08, then base), read with the record's `r2/taps.py`.
+- **Stacking** (`critic3/stack.sh`, `readings/stack.log`): every apply in a private index over
+  my tree's objects.
+- **Consumers**, from git only:
+  - atlas at `df36993` (`u/o45-atlas`, its line on 11.2.0-rc.3; its `origin/master` is a July
+    line on glass 6.0.0);
+  - Home Assistant at its local `master` (`8d76c2d6e`; its `origin/master` is a July line);
+  - keyframes.js (`64535530`), value.js (`b447e4304`) and daraksha (`2ae018b`) at
+    `origin/master`.
+
+### Blocking
+
+**B1. A second press during the open freezes the sheet partway in.** The sheet's rest top at
+390 × 844 on its 0.6 rung is 337.61, with the dim at 0.544. Each cell below opens the sheet, then
+presses Clear at the open plus `lead` ms. Each figure is the box's top 1.6 s after the open
+(6 s where marked).
+
+| cell | engine | lead | base | MB-08 | MB-08 with row 203 |
+| --- | --- | --- | --- | --- | --- |
+| `two`: a mouse press on Clear, then a CDP touch on Act 60 ms in, all lifted | Chromium | 220 | 337.61 | 378.18, paused (372.69 at 6 s) | 372.40, paused |
+| the same | Chromium | 150 | 337.61 | 337.61 (the first press met the header, so nothing held) | 435.58, paused |
+| two fingers by CDP touch, Clear then Act 60 ms later, lifted together (`diag-twotouch.mjs`) | Chromium | 180, 220, 260 | 337.61 each | 405.88, 373.14, 356.87, each paused | |
+| `dbl`: one pointer down, up, down, up on Clear in one task | Chromium | 150, 220 | 337.61 each | 461.41 and 383.72, paused (383.65 at 6 s) | 435.05 and 377.83, paused |
+| the same | WebKit | 150, 220 | 337.61 each | 490.90 and 397.76, paused | 498.84 and 410.95, paused |
+| `busy`: a real mouse down, up, down, up on Clear queued behind a 150 ms task | Chromium | 220 | 337.61 | 371.55, paused, Clear clicked twice | 368.67, paused |
+| the same | Chromium | 150 | 337.61 | 337.61 (the presses met the header) | 383.58, paused |
+| `two`, with the second pointer scripted on Act | WebKit | 220 | 337.61 | 382.87, paused | 392.47, paused (434.00 at 150) |
+
+In the frozen cells the plate's animations stay `paused` and the dim stays short of its rest
+(0.464 to 0.534 where read on MB-08). The sheet's foot is 19 to 161 px past the screen's edge, so its last rows and its footer stay
+out of reach. On the base each cell reaches 337.61 and 0.544. A single press holds and resumes
+on MB-08 (`ctl`: 337.61 in every cell, and Clear clicked once wherever the press met it, where
+the base loses that click), so the fault is the second press alone. Readings are in `readings/freeze-summary.txt`,
+`c-freeze.json`, `w-all.json`, `diag-twotouch.log`, `c-203-summary.txt` and
+`w-203-summary.txt`.
+
+The cause is in `holdSlide` (`detents/use.ts` 463 to 497 on MB-08):
+
+```ts
+releaseHold();
+if (!mine.hold()) return;
+```
+
+`releaseHold()` takes off the first press's `pointerup` and `pointercancel` listeners and
+cancels its resume frame if one is pending. Then `travel.hold()` refuses, because the travel is
+already held: `if (stopped || held || kick) return false;` (`travel.ts` 326). `holdSlide`
+returns with the slide paused and nothing left to resume it. Every later press takes the same
+path, so no tap moves the sheet on. Reading the code, the sheet moves only on a drag on the grip,
+a rung written by the host, or a close. Round 2's `holdSlide` had the same two lines.
+
+The two cells in `critic3/hold-second-press.cells.ts`, appended to `sheet-travel.test.ts`'s
+harness (its first 130 lines) and run by `critic3/unit-witness.sh`, show the cause:
+- "runs the open on once both presses of two pointers have ended";
+- "runs the open on after one pointer's press, its end and a second press, all before a frame".
+
+Both fail on MB-08 with `[true, 1]` against `[false, 2]`: the first slide is still paused and no
+second slide began (`readings/unit-witness-mb08.log`).
+
+The cure is for a press that finds the slide held to join the hold, not replace it. Keep the
+pointers that hold the travel. A new press adds its pointer and cancels a resume frame that is
+pending. The open runs on once the last of them has ended. The two cells above can go into
+`sheet-travel.test.ts`.
+
+### Should fix
+
+**S1. SITES, atlas: the HF-9 spec goes red.** The atlas note tells atlas that the Filters box no
+longer shrinks before it leaves. It does not say that atlas's own spec reads that shrink.
+- `tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts` at `df36993`, line 563, in "HF-9:
+  the phone Filters sheet leaves without a still tail", at 320 and 390:
+  `expect(frames.some((f) => Math.abs(f.h - rest.height) > 4), "the sheet moves before it leaves").toBe(true)`.
+- On MB-08 the box keeps its height through the close, so that line fails at both widths.
+- The same file's "slides in and out at 390 with one box size throughout" (line 370) asks for one
+  height on the close and turns green.
+- `EntityDetail.exit.browser.spec.ts` line 106 reads top, left and height, and holds.
+- The note should tell atlas to read the top (or the top and the height) on line 563, as its
+  entity spec does. The rest of SITES's atlas, Home Assistant and keyframes.js lines read true
+  at the commits above, the line numbers included.
+
+**S2. The order with the surfaces lane.** LANDING's stack uses the surfaces lane's over-sheet-rows
+cuts of rows 68 (`bdc44fdf`), 85 (`b3743b84`) and 167 (`62a9d102`). Those three apply on MB-08
+with r64c, r65 and r71, tree `2da395b0`. The surfaces lane's LANDING, written at 05:44 after the
+record's last read of the base at 05:36, withdraws those cuts:
+- row 203 lands first, by the orchestrator's ruling at 04:00;
+- the one cut it asks for is MB-08 over `release/11.2.0` with rows 85, 68, 203 and 167 landed.
+
+Neither of round 3's cuts applies there:
+- `rows/mb-08.patch` and `rows/mb-08.over-r203.patch` each conflict in `SheetContent.vue` and
+  `detents/use.ts` over the surfaces lane's order (85, 67, 65, 71, 68, 203, 167, 218, 86);
+- on MB-08 first, rows 68 and 167 as they stand conflict, in `SheetContent.vue` and in
+  `detents/use.ts`.
+
+That lane's row 167 also changes a test this lane landed: it moves `sheet-detents.test.ts`'s
+press past the 6 px slop before the capture is read. It asks sheet-rows to agree or name the
+reading it wants, and the record gives no answer. The next cut of MB-08 should be made over the
+stack as it then stands on the branch, and should answer row 167.
+
+**S3. Reduce Motion: MB-08 lands only with row 203.** A drag to the edge, refused, under Reduce
+Motion:
+
+| build | Chromium | WebKit |
+| --- | --- | --- |
+| base | the box fades to nothing while the sheet stays open | the same |
+| MB-08 | the box jumps 497.38 px back to its rung in one frame, while it shows; dim step 0.259 | 434.99 px, dim step 0.227 |
+| MB-08 with row 203 | the box fades out where it was let go (plate opacity to 0), takes its rung unseen, and fades back in. Its largest step while it shows is 62.18 px, the drag's own; dim step 0.052 | the same: 63.00 px while it shows, dim step 0.053 |
+
+LANDING says row 203's test fails on MB-08 alone and that MB-08 "lands with row 203". Its table
+still lists `rows/mb-08.patch` and `cure.patch` as applying on the head with no condition. The
+table should say that MB-08 does not land before row 203, which matches the surfaces lane's
+order.
+
+**S4. `useSheetDetents` called alone has no slide.** LANDING names this. Through the `./sheet`
+subpath the composable's open and close now land at once, where the base ran its spring. That is
+against the rule that nothing changes instantly. No consumer calls it: atlas, Home Assistant,
+value.js and daraksha have no line naming it, and keyframes.js names it in comments only. Its
+types are the base's. Either the composable keeps a spring on the scalar when it has no parts, or
+the owner rules the standalone form out. It wants that ruling before landing, not after.
+
+### Notes
+
+- **The scrim is found by adjacency.** The slide finds the scrim as the plate's parent's previous
+  sibling, if that sibling carries `data-slot="modal-scrim"` (`SheetContent.vue` 179 to 190 on
+  MB-08). A composition that puts anything between them gets a slide with the scrim left out,
+  with no error. I read this from the code only; every glass sheet I ran found its scrim.
+- **The gate's taps** (`r2/taps.py`):
+  - chromium-phone: the base passed 3, with 25 taps for 20 at 120 ms, all closed, and 20 of 20
+    at 190, 250 and 400 ms. MB-08 passed 3, with 30 taps for 20 at 120 ms, all closed, and 20 of
+    20 at the rest. The rise's height spread was 0 on both.
+  - webkit-phone: each build passed 1 and skipped 2, the spec's own skip for drags ("Playwright
+    WebKit's touchscreen can tap but not drag"). At 120 ms MB-08 took 22 taps for 20, all closed,
+    with presses up to 26 px from the button's centre. The base took 20 for 20.
+- **dock-rail.** `rows/GM-12.patch` and `cure.patch` there are now `c5ed2db6…`; the record names
+  `f5b8b78c…` and `997e1da4…`. `GM-5` is `6372b3b2…` as named. Each applies plain on MB-08, and
+  none touches a sheet, dialog or scrim file.
+- **The leave cells.** The record's own readings (`r3/readings/rl/`) match LANDING and SITES:
+  every red cell is the 400 ms cap, and its 500 ms ask stands.
+- **A catch during the open.** In two WebKit cells on `mb08r203` the press met the plate, not a
+  control. The press caught the box at 508.92, and the release, with no motion, seated it on the
+  0.3 rung at 590.81, its nearest. The base's and MB-08's catches at 462 to 464 went to 0.6, their
+  nearest, so I read this as the catch's rule, not a change.
+- **For 11.2.1.** The record's `keepWheel` follow-up for modal sheets stands as written.
+- **Harness.** In Chromium three of five of MB-08's `rev` cells lost their page context during
+  an `evaluate` held across frames, with no navigation (`readings/diag-rev-mb08*.log`). Set up in
+  the page and returned at once, all ten read (`c-rev2.json`). It was the harness, not the cure.
+
+### What holds
+
+- **The single press.** A press on Clear during the open holds the box. The top's spread under
+  the press is 0 px over 15 to 38 frames in Chromium and 7 to 17 in WebKit. Clear is clicked once
+  on a release over it, where the base loses the click. A press on Clear dragged 150 px up off it
+  holds the box and resumes on release, with no click, in both engines.
+- **The refused release** (`refuse=no`):
+  - Mouse in both engines, light and dark, and touch in Chromium: back to the rung, 337.61.
+  - Its largest step after the release is 37 px in Chromium and 71 to 81 px in WebKit. The
+    drag's own moves are 62 to 63 px.
+  - The dim's largest step is 0.02 in Chromium and 0.04 in WebKit.
+  - The base stays at 844, open, with a 171 px box.
+  - Not modal: back to the rung (the base: at the edge). The right sheet: back to 307.2 (the
+    base: a 42 px strip at 982).
+- **`park`:** 590.81 on both builds; the right sheet not modal, 665.61 on both.
+- **`later`:** MB-08 leaves from mid-spring-back. `leave-finished` comes 430 ms after the host's
+  close in Chromium and 442 in WebKit (the base: 5 ms, from the edge).
+- **The reversed close:** the box keeps 506.39 px on every frame. Its largest step is 24 to 26 px
+  in Chromium and 50 to 56 in WebKit, the same as the base's. The right sheet keeps 716.8 px,
+  where the base's narrows. Under Reduce Motion it does not move.
+- **Semver:** `sheet/index.ts` on MB-08 exports `useSheetDetents` as before, and nothing
+  re-exports `useSheetSlide` or `travel.ts`. `data-past-edge` and `data-slot="modal-scrim"` are
+  named in no consumer at the commits above. I did not rebuild the declarations; the record's
+  `r3/readings/dts.log` stands for them.
+- **Consumers:** only detented sheets take the slide (`SheetContent.vue` 104 and 180).
+  value.js's version drawer and daraksha's picker and leaf sheets have no detents, so MB-08 does
+  not reach them.
+
+### Not read
+
+- iOS Safari, an iPhone, Firefox; two real fingers on glass; a finger in WebKit.
+- A native select's popup. In headless Chromium the select's `pointerup` reaches the window and
+  the hold ends, so the case where the popup keeps that `pointerup` was not reproduced.
+- A tree with every surfaces patch and MB-08 built together: no cut of MB-08 applies over them
+  yet (S2).
+- Atlas's, Home Assistant's and keyframes.js's own pages: copies stand for them.
+
+### Runs stopped, and what overlapped
+
+- A heavy-pool build of `mb08r203` (a 2 s Vite build) waited in the guard's queue from 06:31 to
+  06:42 with no slot. I stopped it and ran it once under `--light`.
+- The first run of the unit witness left a wrapper mounted when a cell failed, which broke the
+  next cell's teardown. The cells were wrapped in `try`/`finally` and run again.
+- No run was refused.
+
+### The critic's trees
+
+`trees/critic3` (29 MB, the archive with the branches `rel`, `mb08` and `mb08r203`),
+`trees/critic3-dist` (9.6 MB, the page built at each branch), and the gate's caches
+`trees/.c3-vite-rel` and `trees/.c3-vite-mb08` (10 MB each) are left in place. The permission
+check refused the removal at 06:46 and again with the paths written out, and I did not try a
+third time. Each is logged as not deleted in `DELETED.tsv`. The page, the scripts and the
+readings are in `critic3/`.
+
+## Round 4 (2026-12-04, independent critic)
+
+Model: claude-opus-5-5 (Opus). I did not write the rows.
+
+**Verdict: does not hold.** Round 3's blocker is cured. A second press during the open joins the
+hold: on the current head every cell that froze on round 3 reaches its rung in Chromium with the
+box still under the presses, and in WebKit a press in the right sheet's header holds the box and
+its click lands. The engine on its own keeps its motion. Every cut applies where LANDING says, the
+units pass, and the exits gate's sheet cells pass with MB-08 over the current head in both
+engines. One new blocker, in the close:
+
+- **B1.** A close leaves its fade on the scrim. The close plays the scrim's fade with
+  `fill: "both"` and nothing lifts it. The plate and its frost sampler go with the box, so they
+  take theirs with them; the scrim does not always go. A `Dialog` root with `unmount-on-hide`
+  false (a prop of glass's `Dialog`) keeps its scrim, hidden, across the close. On every later
+  open the dim reaches its rest during the slide, then drops from 0.544 to 0 in one frame, the
+  frame the open lands, and the sheet rests with no dim. The head keeps 0.544.
+
+Two more before landing:
+- S1, LANDING: `cure.patch` is listed as landing on the head as it is, but it is `rows/mb-08.patch`,
+  which LANDING itself says must not land before row 203; and the surfaces lane's LANDING still
+  names the old over-row-203 cut;
+- S2, the hold has no end if the press's release never reaches the page.
+
+### How it was read
+
+- **Base.** `release/11.2.0` at `908a3d985`, read at 08:30 and again at 09:01, local and on `origin`: the record's
+  last read. My tree `trees/critic4` is a `git archive` of it without the top-level `docs/` (a
+  pathspec exclude, so `tests/docs/` stays), its own git root, `node_modules` a link to the main
+  checkout's (`critic4/setup.sh`, `readings/setup.log`). Its branches:
+  - `rel`: the head, tree `b94ee249`;
+  - `mb`: `rows/mb-08.patch` (= `cure.patch`), tree `4afe4e0f`;
+  - `r203`: the surfaces lane's `r203.patch` (`200cf0db…`);
+  - `mbo`: `r203` with `rows/mb-08.over-r203.patch`, the cut that lands, tree `c35d8f2d`;
+  - `st`: the surfaces lane's nine in their order (85, 67, 65, 71, 68, 203, 167, 218, 86);
+  - `mbs`: `st` with `rows/mb-08.over-surfaces.patch`.
+
+  Every patch applied plain. Every sha256 in LANDING matches its file.
+- **Stacking** (`critic4/stack.sh`, `readings/stack.log`, each check in a private index over my
+  tree's objects):
+  - phone-register's `cure.patch` (`ae79b66d…`) reverses clean on `rel` and on `mbo`;
+  - repin-leave's `landing.patch` neither applies nor reverses, as LANDING says;
+  - round 3's `r203.over-mb-08.patch` (`ee5b5852…`) on `mb` gives `mbo`'s tree to the byte, so the
+    two orders meet;
+  - dock-rail's `rows/GM-12.patch` and `cure.patch` (both `e13f30fb…`) apply on `rel`, `mb` and
+    `mbo`; GM-4b, GM-5 and GM-8 reverse clean on all three;
+  - ports-1112's sheet rows 49, 55 and 56 neither apply nor reverse on any of them, as LANDING
+    says (their landed forms differ);
+  - on `mbo`: rows 67, 65, 71, 218, 86 and 64c apply plain, 85 three-way, and 68 and 167
+    conflict, as LANDING says; the stack's cut takes them.
+- **Witness page** (`critic4/app/Page.vue`, built at `rel` and `mbo` into `trees/critic4-dist`
+  by `critic4/build.sh`; `critic4/probe.mjs`, one browser per run, a context per cell). Round 3
+  critic's page and groups, with `&uoh=1` (the root's `unmount-on-hide` false) and these groups
+  added:
+  - `uoh`: open, close, open, close, open, reading the scrim (shown, computed and inline opacity,
+    its animations) after each, and filming the second open;
+  - `sidehold`: a press on Clear in the right sheet's header during its open;
+  - `holdesc`: a press on Clear held during the open, Escape under it, then let go;
+  - `flip`: a close at rest reversed 8 frames in, closed again 6 frames into the reopen;
+  - `wheel`: a non-modal right sheet at 1440 opened by a mouse click, with no touch, a wheel on
+    its head, foot and body and beside it, during the open, and after it has gone;
+  - `wclose`: the same sheet, modal and not, at rest, wheeled over its title while the host
+    closes it.
+
+  Chromium (`readings/c-uoh.*`, `c-all.*`, `c-wheel.*`, `c-wclose.*`) and WebKit (`w-all.*`,
+  `w-2.*`, `w-sel.json`, `w-uoh-cure4.json`, `w-wclose.*`), light, dark and Reduce Motion where the cell moves.
+- **Units** (`critic4/units.sh mbo`, the whole suite, two workers;
+  `readings/units-mbo-whole.log`), the typecheck, and my unit witness for B1
+  (`critic4/close-lifts-scrim.cells.ts`, run by `critic4/unit-witness.sh`).
+- **The exits gate** (`tests-visual/release-11-1-1.spec.ts -g "sheet · "`, `critic4/gate.sh` on a
+  clone `trees/critic4g` with the private Vite cache's two files, one worker, no retries;
+  `readings/gate/`, read with the record's `r2/taps.py`).
+- **Consumers**, from git only: atlas at `df36993` (`u/o45-atlas`, its newest line;
+  `u/lv-atlas` is at `d581ebb`, older), Home Assistant at its local `master` (`8d76c2d6e`), and
+  keyframes.js, value.js, daraksha, fourier-analysis and gaggle at `origin/master`.
+
+### Blocking
+
+**B1. A close leaves its fade on the scrim, and a scrim the root keeps loses its dim.**
+`playTravel` (`detents/travel.ts`) plays a close with `fill: "both"` on the plate, the sampler
+and the scrim, so the box shows wholly past its edge until it goes. When the close lands, `land(0)`
+(`detents/use.ts`) sets `travel = null` and lets the mount go; it never calls the leg's `stop()`,
+whose `lift()` cancels the animations. The plate and the sampler are under the sheet's root
+`v-if="present"`, so they leave the document with their animations. The scrim is under
+`ModalOverlay`'s `Presence`, which reka force-mounts when the root's `unmountOnHide` is false
+(`ModalOverlay.vue` 89 to 93): the scrim stays, hidden, with the close's fade still filling its
+last keyframe, opacity 0. The next open plays its own fade over it (`fill: "backwards"`) and, at
+rest, cancels it. The old close's fill is then the top of the scrim's stack again, and it wins over
+the inline opacity.
+
+The cells (`uoh`, a modal sheet opened, closed and opened twice more, 1.4 s apart):
+
+| build | engine | cell | scrim after the second and third opens | dim's largest step in a frame on the second open |
+| --- | --- | --- | --- | --- |
+| head | Chromium, WebKit | `uoh=1`, light, dark, right sheet | 0.544 (0.588 on the right sheet), no animation | 0.047 to 0.107 |
+| MB-08 | Chromium, WebKit | the same | **0**, inline 0.544, one finished `fill: both` animation | **0.544** (0.588), at the frame the open lands: 440 ms into it in Chromium |
+| MB-08 | both | `uoh=1`, Reduce Motion | 0.544 (nothing slides) | 0.048, 0.052 |
+| MB-08 | both | the root's default | 0.544 (the scrim unmounts) | 0.047, 0.102 |
+
+The box itself rests where it should (337.61), so the sheet looks open on an undimmed, live-looking
+page, and the dim's change is one frame. That breaks "nothing changes instantly" and leaves a modal
+sheet without the scrim that says it is modal. No consumer I read sets `unmount-on-hide` on a
+sheet's root (atlas, Home Assistant, value.js, keyframes.js, daraksha), but it is a prop of the
+package's `Dialog`, and `useKeyboardShortcuts.ts` 412 names it as a supported way to keep content
+mounted.
+
+The unit witness, appended to `sheet-travel.test.ts`'s harness, mounts the harness's sheet under
+`<Dialog :unmount-on-hide="false">`, opens, closes and lets the close land. It finds the plate gone,
+the scrim kept, the close's fade on that scrim with `fill: "both"`, and that fade not cancelled.
+It fails on `mbo` on that last line (`readings/unit-witness-mbo.log`).
+
+The cure is to lift a close's animations once the box has gone. As a trial only, I changed
+`land(0)` on a branch of my own tree to stop the landed leg after the render that lets the box go
+(`const leg = travel; …; if (leg) void nextTick(() => leg.stop());`, `critic4/try-cure.sh`). On
+that branch:
+- the witness passes (`readings/unit-witness-cure4.log`);
+- the sheet and dialog folders pass, 148 tests in 22 files
+  (`readings/units-cure4-sheet-dialog.log`);
+- in Chromium the `uoh` cells rest at 0.544 (0.588 on the right sheet) after the second and
+  third opens, with no animation left on the scrim, and the `flip` cells read as on `mbo`
+  (`readings/c-uoh-cure4-summary.txt`);
+- in WebKit the same five cells read the same: 0.544, 0.588 on the right sheet, 0.544 under
+  Reduce Motion and on the root's default, no animation left (`readings/w-uoh-cure4.json`).
+
+Once the fade is lifted, the hidden scrim's own opacity is 0.28 (the law at 0, since `land(0)`
+seats the floor at 0), where the head leaves 0. Nothing shows it: the scrim stays hidden until
+the next open's fade covers it, in the same task. A film that reads the scrim's computed opacity
+does see 0.28 on the frame before a reopen. The build seat should choose the form, and may want
+the scrim to read 0 once the sheet has gone. The cell can go into `sheet-travel.test.ts`.
+
+### Should fix
+
+**S1. LANDING: the combined cure.** LANDING's table gives `cure.patch` as "the head, plain | the
+combined cure". It is the same bytes as `rows/mb-08.patch`, which the row above says "does not
+land before row 203". A reader who takes the combined cure as the thing to land lands the jump
+round 3 found under Reduce Motion (it reads again here in WebKit: 497.99 px in a frame on MB-08
+alone; over row 203 the jump comes while the plate's opacity is 0, and the largest step while it
+shows is 63 px, the drag's own). Either make `cure.patch` the cut that lands
+(`rows/mb-08.over-r203.patch`), or mark its row as the plain cut for the checks, not for landing.
+
+The surfaces lane's LANDING, rewritten at 08:18, still names MB-08's over-row-203 cut as
+`71c5bb4b…` (113,838 bytes, 06:57) and the stack's as `9e4894cc…`. Those are now
+`rows/49cc730ea/`, and they do not apply over `237e9fa69` or the current head. The cuts that land
+are `41795921…` and `f0aeaef6…`. The orchestrator should take the hashes from this lane's
+LANDING, not that one.
+
+**S2. The hold has no end if the press's release never reaches the page.** `holdSlide` ends only
+on a `pointerup` or `pointercancel` for each pointer it holds, read on the window. A native
+`<select>` on a desktop browser opens its menu on the press, and the menu keeps the release, so
+the page never sees it. A press on a select in the sheet during the open then holds the sheet part
+way in, its foot past the edge, until that pointer's next release anywhere on the page: the next
+click for a mouse. A touch whose release is lost is never ended, since a new touch has a new
+pointer id; a second press joins the hold and does not end it. The head starts nothing on a press
+on a control (`onControl`), so nothing in it waits for that release. I read this from the code; in
+headless engines the select's menu does not keep the release, as round 3 found, so I could not
+film it. In WebKit (`readings/w-sel.json`) the release of a press on the select 150 ms into the
+open reached the page 86 ms after the press; on both builds the box stood still for those frames,
+the head's too, and went on to 337.61 once the press was let go. The record lists it as not read.
+A select needs no hold (its menu opens on the press, so no click has to find the box), so the
+narrowest cure is to leave a press on a select to the slide; a hold that also ends on the
+control's `click` or `change` would cover the rest.
+
+### Notes
+
+- **SITES, atlas.** The note opens "three of your sheet stopgaps can go … and one number should
+  change", and then asks for two lines of the HF-9 spec as well. Name the spec in that first line.
+  value.js's, daraksha's and gaggle's lines are notes with no greeting or sign-off; if they go out
+  as messages, they want both. Every line number I checked reads as SITES gives it at the commits
+  above: FilterPanel.vue 25, 486, 495 to 497, 503; EntityDetail.vue 20, 465; usePageHold.ts 67 to
+  93; SelectionDrilldownPanel.vue 67 and 357; the drawer spec 370, 563 and 565; the entity exit
+  spec 106; site-transition.ts 92; Home Assistant's sheet.ts 176, 182, 263 to 277, 317 to 322,
+  367 and 487 to 491; keyframes.js's OrbitalDrag.vue 420.
+- **SITES, the gate's count.** The atlas note says the exits test closed the sheet on every timed
+  tap "in four runs in Chromium and one in WebKit". ROOT's table and LANDING give three
+  chromium-phone turns and two webkit-phone turns over row 203, and one Chromium turn each on
+  MB-08 alone and over the stack. Take the figure from there.
+- **Atlas's `atRest`** (`tests/browser/at-rest.ts`) counts a running animation on the box as
+  motion, so it waits out the slide, and reads `--detent-t`, which MB-08 holds at the rung during
+  the slide. It stays correct. A paused hold reads as rest; only a spec that presses during the
+  open would meet that.
+- **Bytes.** MB-08 adds 13,151 bytes to the unpacked package by the record's reading at
+  `49cc730ea`, against 11,850 on round 3. That is a large figure for a fix; the brief keeps the
+  slide, so I do not block on it.
+- **The whole suite** on `mbo`: 2,798 passed. The 39 that failed are in 12 files, and every one of
+  them reads a file the archive leaves out: the gate register's and the docs' rows under `docs/`,
+  and the dist arms that want `dist/` or `dist-demo/` built. None is a sheet, dialog, overlay or
+  slider test. I did not run the suite on `rel`. The typecheck: the source passes, and the test
+  project reads the two `FourierField.smoke.test.ts` self-import errors the record names.
+
+### What holds
+
+- **B1 of round 3, the second press.** Chromium, the critic's cells on the current head
+  (`readings/c-hold.txt`): `ctl`, `two`, `dbl`, `busy` and `offdrag` at 150 and 220 all rest at
+  337.61 with the dim at 0.544. Under the presses the box moves 0.0 px over 16, 26 to 27 and 39
+  frames, where the head moves 33.7 to 110.6 px. Clear is clicked once in `ctl` at 150 and 220
+  (the head: none), twice in `busy`; Act once in `two`. In `offdrag` the press is dragged 150 px
+  off Clear before it is let go: the box holds 0.0 px over 39 frames, nothing is clicked, and the
+  sheet then goes on to its rung.
+- **The hold on a side sheet.** A press on Clear in the right sheet's header 220 ms into its open:
+  in WebKit the box holds 0 px and Clear is clicked, where the head moves 56 px and loses it. At
+  150 ms, and in Chromium at both leads, the press met the header's bare surface and the sheet
+  went on as a catch. `dbl` on the side sheet rests at 307.2 on both builds.
+- **A close under a held press.** Escape while a press holds the open: the sheet leaves from
+  where it held, and `leave-finished` comes 413 to 434 ms after the Escape on MB-08 (the head 396
+  to 412), in both engines. Nothing is left held.
+- **One box size through a turn.** `flip` and `rev`: the bottom sheet keeps 506.39 px and the
+  right sheet 716.8 px wide on every frame, in both engines, light, dark and not modal, and ends
+  gone or at rest; under Reduce Motion nothing moves. The head's height changes on each.
+- **The refused release in WebKit** (not read by the record this round): back to 337.61 in light,
+  dark and not modal, and to 307.2 on the right sheet; `park` 590.81 and 665.61; `later` leaves 421
+  ms after the host's close. Under Reduce Motion, see S1.
+- **G-HF-SCROLL-1 on MB-08** (a non-modal right sheet at 1440, opened by a mouse, no touch): a
+  wheel on the head, the foot, and the sheet 90 ms into its open moves the page 0 px; the body's
+  region scrolls from 200 to its end (310 in Chromium, 309 in WebKit) and then holds with the page
+  at 0; a wheel beside the sheet moves the page 200; after the sheet has gone, a wheel where it was
+  moves the page 200. The same on the head, light and dark, both engines.
+- **A sheet closing mid-wheel** (`wclose`, `readings/c-wclose.*` and `w-wclose.*`, both engines):
+  the right sheet at rest at 1440, a wheel of 40 px every 30 ms over its title, the host closing it
+  after the fifth wheel, about 220 ms in. Before the close every wheel is kept. From the close on,
+  the wheels pass to the page, the closing sheet taking no pointer: behind a non-modal sheet the
+  page scrolls from the first wheel after the close, behind a modal one from the leave, when the
+  lock goes. After the sheet has gone every wheel scrolls the page. Nothing stays kept. The head
+  does the same, and so does Reduce Motion, where the sheet fades in place.
+- **The exits gate's sheet cells** on the current head (`readings/chain.log`,
+  `readings/gate/c1-taps.txt`):
+  - chromium-phone, one turn (08:47 to 08:51): MB-08 over row 203 passed 3, its 120 ms press 20 of
+    20 in 27 taps; the head passed 3, 20 of 20 in 25 taps. The 190, 250 and 400 ms presses landed
+    20 of 20 on both. The rise kept one block size, and its largest one-frame share was 0.099 and
+    0.107.
+  - webkit-phone, one turn on MB-08 over row 203 (08:56 to 08:57,
+    `readings/gate/w1-mbo-webkit-phone.*`): the rise passed and the two drags were skipped, as
+    in the record's webkit-phone turns; the 120 ms press closed the sheet 20 of 20 in 20 taps, and
+    the 190, 250 and 400 ms presses 20 of 20. The rise kept one block size; its largest share 0.099.
+    I did not run the head in WebKit.
+- **The engine alone, semver.** `sheet/index.ts` exports what the head does; `travel.ts` is
+  re-exported by nothing; no file outside `src/components/sheet`, `ModalScrim.vue`, the sheet's tests
+  and `tests/setup.ts` changes. No consumer names `useSheetDetents` in code, `data-past-edge` or
+  `modal-scrim`.
+
+### Not read
+
+- iOS Safari, an iPhone, an iPad, Firefox; two fingers on glass; a finger in WebKit.
+- A native select's menu keeping the release (S2): not reproducible headless.
+- The leave cells (repin-leave's `lf`, `wait`, `kwait`, `reopen`, `early`) on the current head:
+  the record ran them over `49cc730ea` on the same MB-08 code.
+- `mbs`, the cut over the surfaces lane's stack, in a browser: applied and not run.
+- Home Assistant's fit during the open, and atlas's own pages: read from their code.
+
+### Runs stopped, and what overlapped
+
+- The guard refused nothing and stopped nothing: no run ended 124 or 137.
+- Every WebKit run waited first for the machine's one WebKit lock, held by other lanes' runs (the
+  dock-rail critic's among them). While one batch waited I cancelled it, so the Chromium cells,
+  the units and the Chromium gate could run one at a time, and queued it again; it ran from 08:55
+  to 08:57 (`readings/wk-batch.log`). The WebKit `wclose` run waited for the lock behind the
+  surfaces lane's critic and ran from 09:02 to 09:03.
+- The first WebKit run's two `dbl` cells on the right sheet failed on my page, which lacked the
+  double press. I added it, built both branches again, and ran them in `w-2`.
+- The first wheel run read 0 beside the sheet on both builds: on a touch page, a sheet opened
+  with no pointer yet seen holds the page's scroll as on touch. The wheel cells now run with no
+  touch and open the sheet with a mouse click.
+
+### The critic's trees
+
+Removed once their readings were taken, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`
+at 09:01 and 09:03: `trees/critic4` (28 MB), `trees/critic4g` (22 MB), `trees/critic4-dist`
+(16 MB), and the gate's caches `trees/.c4-vite-rel` and `trees/.c4-vite-mbo` (10 MB each). No
+removal was refused. The page, the scripts (the trial cure in `critic4/try-cure.sh`) and the
+readings are in `critic4/`. The other trees under `trees/` are earlier rounds' and the build
+seat's; I left them.

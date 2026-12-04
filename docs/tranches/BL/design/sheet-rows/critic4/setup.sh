@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# setup.sh: trees/critic4, a git archive of release/11.2.0 as it stands (top-level docs/ left
+# out), its own git root. Branches: rel (the head), mb (rows/mb-08.patch), r203 (surfaces
+# r203.patch), mbo (r203 + rows/mb-08.over-r203.patch), st (the surfaces nine in their order),
+# mbs (st + rows/mb-08.over-surfaces.patch).
+source "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/critic4/lib.sh"
+[ ! -e "$T" ] || { echo "refused: $T exists" >&2; exit 9; }
+date '+%F %T'
+REV=$(git -C "$REL" rev-parse release/11.2.0)
+echo "release/11.2.0 = $REV (origin $(git -C "$REL" rev-parse origin/release/11.2.0))"
+git -C "$REL" log --oneline -6 release/11.2.0
+mkdir -p "$T"
+git -C "$REL" archive "$REV" -- . ':(exclude)docs' | tar -x -C "$T"
+ln -s /Users/mkbabb/Programming/glass-ui/node_modules "$T/node_modules"
+git -C "$T" init -q
+[ "$(git -C "$T" rev-parse --show-toplevel)" = "$T" ] || { echo "refused: not own root" >&2; exit 9; }
+printf 'node_modules\ndist\ndist-demo\n.vite*\n.rel-vite.config.ts\ntests-visual/.rel-exits.config.ts\ntest-results\nplaywright-report\ncritic4-page\n' > "$T/.git/info/exclude"
+t "$T" add -A; t "$T" commit -q -m "archive $REV"; t "$T" branch -f rel
+echo "rel tree $(t "$T" rev-parse 'rel^{tree}')"
+for p in "$PR" "$BL/design/repin-leave/landing.patch"; do
+  echo "$(shasum -a 256 "$p" | cut -c1-12) $p: reverse $(t "$T" apply --check -R "$p" 2>&1 >/dev/null && echo clean || echo FAILS); forward $(t "$T" apply --check "$p" 2>&1 >/dev/null && echo applies || echo fails)"
+done
+for p in "$SR/r2/rows/g-hs-3.patch" "$SR/r2/rows/g-hf-scroll-1.patch"; do
+  [ -f "$p" ] && echo "$(basename "$p"): reverse $(t "$T" apply --check -R "$p" 2>&1 >/dev/null && echo clean || echo FAILS)"
+done
+mk() { # mk <branch> <from> <patch...>
+  local b="$1" from="$2"; shift 2
+  t "$T" checkout -q -b "$b" "$from"
+  for p in "$@"; do
+    if t "$T" apply "$p"; then echo "  $b: $(basename "$p") applies plain"; else echo "  $b: $(basename "$p") FAILS plain" ; t "$T" checkout -q rel; return 1; fi
+  done
+  t "$T" add -A; t "$T" commit -q -m "$b"
+  echo "$b tree $(t "$T" rev-parse "$b^{tree}")"
+}
+mk mb rel "$SR/rows/mb-08.patch"
+mk r203 rel "$SU/r203.patch"
+mk mbo r203 "$SR/rows/mb-08.over-r203.patch"
+mk st rel "$SU/r85.patch" "$SU/r67.patch" "$SU/r65.patch" "$SU/r71.patch" "$SU/r68.patch" "$SU/r203.patch" "$SU/r167.patch" "$SU/r218.patch" "$SU/r86.patch" || true
+mk mbs st "$SR/rows/mb-08.over-surfaces.patch" || true
+t "$T" checkout -q rel
+t "$T" branch -v

@@ -11,7 +11,7 @@ index 5d48b53..7f6eb46 100644
          :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
          @mousedown.left.self.prevent
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index e5e6467..ab8b7a6 100644
+index 0e175bd..d18b084 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
 @@ -1,12 +1,5 @@
@@ -40,25 +40,27 @@ index e5e6467..ab8b7a6 100644
  import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
  import ModalOverlay from "../dialog/ModalOverlay.vue";
  import type { Motion, Surface } from "../_shared/axes";
-@@ -167,6 +157,14 @@ watch(
+@@ -39,7 +29,7 @@ import {
+     sheetSlideTransform,
+     type SidePlacement,
+ } from "./motion";
+-import { useSheetDetents } from "./detents/use";
++import { useSheetSlide } from "./detents/use";
+ import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ 
+@@ -167,74 +157,40 @@ watch(
  );
  watch(detentModel, (value) => emits("update:detent", value));
  
-+// A detented sheet's open and close slide the plate, its frost sampler and its scrim by
-+// the compositor (`detents/travel.ts`); with motion off nothing slides, and a sheet
-+// without detents slides by its own spring (`springStyle`). The sampler follows the
-+// plate in the sheet's root, and the scrim comes before that root. The scrim fades on the
-+// slide's clock: below the engine's floor it scales to 0, so it fades in from 0 as the
-+// sheet comes in and out to 0 as it leaves.
-+const sibling = (el: Element | null, slot: string): HTMLElement | null =>
-+    el instanceof HTMLElement && el.dataset.slot === slot ? el : null;
- const sheetDetents = useSheetDetents({
-     open: dialogRoot.open,
-     side: () => props.side,
-@@ -175,66 +173,20 @@ const sheetDetents = useSheetDetents({
-     ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
-     detent: detentModel,
-     requestClose: () => dialogRoot.onOpenChange(false),
+-const sheetDetents = useSheetDetents({
+-    open: dialogRoot.open,
+-    side: () => props.side,
+-    // A sheet with no ladder still hands the engine a legal one; `detented` gates every
+-    // consumer of it, so the engine simply never runs.
+-    ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
+-    detent: detentModel,
+-    requestClose: () => dialogRoot.onOpenChange(false),
 -});
 -
 -// THE WAY IN AND THE WAY OUT. Below the floor named here a detented sheet's scrim fades
@@ -92,7 +94,24 @@ index e5e6467..ab8b7a6 100644
 -            if (t <= 1e-4) seatFloor(lowestRung.value);
 -            else lowerFloor(lowestRung.value);
 -        } else if (edgeFloor.value === 0) seatFloor(Math.min(lowestRung.value, t));
--    },
++// A detented sheet's open and close slide the plate, its frost sampler and its scrim by
++// the compositor (`detents/travel.ts`); with motion off nothing slides, and a sheet
++// without detents slides by its own spring (`springStyle`). The sampler follows the
++// plate in the sheet's root, and the scrim comes before that root. The scrim fades on the
++// slide's clock: below the engine's floor it scales to 0, so it fades in from 0 as the
++// sheet comes in and out to 0 as it leaves.
++const sibling = (el: Element | null, slot: string): HTMLElement | null =>
++    el instanceof HTMLElement && el.dataset.slot === slot ? el : null;
++const sheetDetents = useSheetSlide(
++    {
++        open: dialogRoot.open,
++        side: () => props.side,
++        // A sheet with no ladder still hands the engine a legal one; `detented` gates
++        // every consumer of it, so the engine simply never runs.
++        ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
++        detent: detentModel,
++        requestClose: () => dialogRoot.onOpenChange(false),
+     },
 -    { flush: "sync" },
 -);
 -function lowerFloor(rung: number) {
@@ -116,26 +135,27 @@ index e5e6467..ab8b7a6 100644
 -    ([t, floor, rung]) => {
 -        if (dialogRoot.open.value && floor > 0 && t >= Math.max(floor, rung) - 1e-3)
 -            seatFloor(0);
-+    parts: () => {
-+        const plate = live.value && detented.value ? resolveContentEl() : null;
-+        if (!plate) return null;
-+        return {
-+            plate,
-+            halo: sibling(plate.nextElementSibling, "glass-graded-halo"),
-+            scrim: sibling(
-+                plate.parentElement?.previousElementSibling ?? null,
-+                "modal-scrim",
-+            ),
-+        };
++    {
++        parts: () => {
++            const plate = live.value && detented.value ? resolveContentEl() : null;
++            if (!plate) return null;
++            return {
++                plate,
++                halo: sibling(plate.nextElementSibling, "glass-graded-halo"),
++                scrim: sibling(
++                    plate.parentElement?.previousElementSibling ?? null,
++                    "modal-scrim",
++                ),
++            };
++        },
++        scrim: scrimDetentRamp,
      },
--);
+ );
 -onScopeDispose(() => floorSpring?.dispose());
-+    scrim: scrimDetentRamp,
-+});
  
  // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
  // which the plate and its frost sampler both take, so the two leave as one. A detented
-@@ -254,8 +206,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+@@ -254,8 +210,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
      if (!live.value) return undefined;
      const opacity = fade.value === null ? undefined : fadeOf(fade.value);
      // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
@@ -146,7 +166,7 @@ index e5e6467..ab8b7a6 100644
      if (detented.value) {
          return {
              "--detent-t": String(sheetDetents.t.value),
-@@ -312,11 +264,12 @@ const closingInert = computed(() =>
+@@ -312,11 +268,12 @@ const closingInert = computed(() =>
      live.value && !dialogRoot.open.value ? "" : undefined,
  );
  // The scrim reads the SAME live scalar as the surface, so the two can never desync
@@ -161,7 +181,7 @@ index e5e6467..ab8b7a6 100644
                (sheetDetents.opacity.value ?? 1)
          : scrimOpacity(springMount.position.value);
  });
-@@ -500,7 +453,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -533,7 +490,6 @@ const contentStyle = computed<CSSProperties>(() => ({
                  :data-side="props.side"
                  :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                  :data-detents="detented ? '' : undefined"
@@ -171,10 +191,10 @@ index e5e6467..ab8b7a6 100644
                  :data-motion="motionAxis.dataMotion.value"
 diff --git a/src/components/sheet/detents/travel.ts b/src/components/sheet/detents/travel.ts
 new file mode 100644
-index 0000000..5365d39
+index 0000000..b784517
 --- /dev/null
 +++ b/src/components/sheet/detents/travel.ts
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,402 @@
 +// The detented sheet's open and close, played by the compositor.
 +//
 +// The whole box slides past its edge and back at the size it holds, by a transform run
@@ -397,6 +417,68 @@ index 0000000..5365d39
 +    return !!parts && typeof parts.plate.animate === "function";
 +}
 +
++/** The path's progress and rate `ms` into it. */
++function pathAt(path: { q: number[]; v: number[] }, ms: number, held: boolean) {
++    const last = path.q.length - 1;
++    const at = Math.min(last, Math.max(0, ms / STEP_MS));
++    const i = Math.min(last - 1, Math.floor(at));
++    const k = at - i;
++    return {
++        q: path.q[i]! + (path.q[i + 1]! - path.q[i]!) * k,
++        velocity: held ? 0 : path.v[i]! + (path.v[i + 1]! - path.v[i]!) * k,
++        ms: at * STEP_MS,
++    };
++}
++
++/**
++ * Plays one leg on the page's frames where there is no box to hand the compositor (the
++ * engine on its own): the same path, handed to `frame` as a progress on each frame, the
++ * first frame's as `playTravel`'s. Calls `done` on the frame that reaches the end.
++ */
++export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () => void): Travel {
++    const path = samplePath(leg);
++    const end = (path.q.length - 1) * STEP_MS;
++    let origin = leg.from > 0 ? performance.now() : null;
++    let ms = 0;
++    let raf = 0;
++    let stopped = false;
++    let held = false;
++    const tick = (time: number) => {
++        raf = 0;
++        if (stopped || held) return;
++        origin ??= time - FIRST_FRAME_MS;
++        ms = Math.min(end, Math.max(0, time - origin));
++        frame(pathAt(path, ms, false).q);
++        if (ms >= end) {
++            stopped = true;
++            done();
++            return;
++        }
++        raf = requestAnimationFrame(tick);
++    };
++    frame(path.q[0]!);
++    raf = requestAnimationFrame(tick);
++    const halt = () => {
++        if (raf) cancelAnimationFrame(raf);
++        raf = 0;
++    };
++    return {
++        to: leg.to,
++        now: () => pathAt(path, ms, held),
++        hold() {
++            // Not before its first frame, as `playTravel`'s.
++            if (stopped || held || origin === null) return false;
++            held = true;
++            halt();
++            return true;
++        },
++        stop() {
++            stopped = true;
++            halt();
++        },
++    };
++}
++
 +/**
 + * Plays one leg on `parts` and calls `done` once it has landed: an open on the frame it
 + * reaches rest, with its animations lifted (the box's own style is the rest); a close
@@ -463,17 +545,8 @@ index 0000000..5365d39
 +        for (const a of others) a.cancel();
 +        unpin();
 +    };
-+    const now = () => {
-+        const ms = landed ? last * STEP_MS : Number(plate.currentTime ?? 0);
-+        const at = Math.min(last, Math.max(0, ms / STEP_MS));
-+        const i = Math.min(last - 1, Math.floor(at));
-+        const k = at - i;
-+        return {
-+            q: path.q[i]! + (path.q[i + 1]! - path.q[i]!) * k,
-+            velocity: held ? 0 : path.v[i]! + (path.v[i + 1]! - path.v[i]!) * k,
-+            ms: at * STEP_MS,
-+        };
-+    };
++    const now = () =>
++        pathAt(path, landed ? last * STEP_MS : Number(plate.currentTime ?? 0), held);
 +
 +    plate.finished.then(
 +        () => {
@@ -525,10 +598,10 @@ index 0000000..5365d39
 +    };
 +}
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index 6c6abe0..54380e5 100644
+index 54cca7f..a86860c 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
-@@ -8,9 +8,30 @@
+@@ -8,9 +8,31 @@
  // span a drag maps against is the VIEWPORT — a constant, so the gesture needs no
  // `getBoundingClientRect` on any path at all.
  //
@@ -539,7 +612,8 @@ index 6c6abe0..54380e5 100644
 +// at (`size`) and slides in from past its edge, or out past it at the size it stands at,
 +// by a transform the compositor runs (`travel.ts`), with its head and its actions where
 +// they rest; the scrim fades on the same clock. Script moves the box only while a finger
-+// holds it, and on a rung change, where the box takes a new size.
++// holds it, and on a rung change, where the box takes a new size. The engine on its own,
++// with no box handed to it, runs the same path through the scalar on the page's frames.
 +//
 +// THE SCRIM'S FLOOR. Below it the scrim scales with the scalar down to 0, so it fades
 +// in as the sheet comes in and out as it leaves. Coming in it is the lowest rung, until
@@ -553,16 +627,16 @@ index 6c6abe0..54380e5 100644
 +//
 +// A PRESS THAT IS NOT A DRAG holds a slide where it stands until the press ends, then
 +// the open runs on from there: a control the slide carries is where the click that
-+// follows the press finds it.
++// follows the press finds it. A rung written under the press waits for it to end, and
++// the open then runs on toward that rung.
 +//
 +// THE HOST CLOSES. A release toward the edge asks the host to close, and the sheet leaves
-+// only when the dialog's open state turns false, however late that comes (a close routed
-+// through the page's history lands a task or more later). Until then the box stays where
-+// the finger left it, so a host that keeps the sheet open leaves it in the reader's reach.
++// when the dialog's open state turns false. A host that keeps it open in its answer sees
++// it spring back to the rung it left, at once; a close that comes later leaves from there.
  //
  // The scalar is a Vue ref bound through the render, not an inline style written onto a
  // live-resolved element. That is not a preference: the shipped engine wrote onto a root
-@@ -20,21 +41,30 @@
+@@ -20,21 +42,31 @@
  //
  // REGISTERS, read from the canon at construction and never as a literal: open and close
  // are room-sized growth (`bloom`), rung-to-rung travel is coordinated travel (`dock`).
@@ -589,6 +663,7 @@ index 6c6abe0..54380e5 100644
 +import {
 +    canTravel,
 +    peakOf,
++    playPath,
 +    playTravel,
 +    trackOf,
 +    type Track,
@@ -598,22 +673,14 @@ index 6c6abe0..54380e5 100644
  import type { SidePlacement } from "../motion";
  
  /** The two legs, each naming the canon row it rides. */
-@@ -52,21 +82,27 @@ export interface UseSheetDetentsOptions {
-     detent: Ref<number | null>;
-     /** Ask the host to close (routes through the consumer's `v-model:open`). */
-     requestClose: () => void;
-+    /** The elements the open and the close slide, or null where nothing slides (motion
-+     *  off). Without them a leg lands at once. */
-+    parts?: () => TravelParts | null;
-+    /** The scrim's opacity at a scalar and a floor (`floor`), for the slide's fade. */
-+    scrim?: (t: number, floor: number) => number;
+@@ -55,18 +87,16 @@ export interface UseSheetDetentsOptions {
  }
  
  export interface UseSheetDetentsReturn {
 -    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
 +    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. While the
 +     *  sheet slides in or out it is the size the box rests at, and the slide is the
-+     *  transform's. */
++     *  transform's; on its own, with no box to slide, it is how much of that box is in. */
      t: Readonly<Ref<number>>;
 -    /**
 -     * The fraction the box is sized at. While the sheet rises into place on its open leg
@@ -626,25 +693,49 @@ index 6c6abe0..54380e5 100644
      opacity: Readonly<Ref<number | null>>;
 -    /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
 -     *  the fade out under reduced motion. */
-+    /** The scrim's floor: below it the scrim scales with `t` down to 0; 0 once the sheet is
-+     *  up. While a slide runs, its keyframes carry the floor. */
-+    floor: Readonly<Ref<number>>;
 +    /** Mount hold — true until the close has run: the slide out past the edge, or the
 +     *  fade out under reduced motion. */
      present: Readonly<Ref<boolean>>;
      /** True while a pointer drag is in flight. */
      dragging: Readonly<Ref<boolean>>;
-@@ -76,9 +112,6 @@ export interface UseSheetDetentsReturn {
+@@ -76,8 +106,21 @@ export interface UseSheetDetentsReturn {
      onPointerdown(event: PointerEvent): void;
  }
  
 -/** The dismissed edge: a sheet this close to 0 shows under a pixel of itself. */
 -const EXIT_EDGE = 1e-3;
--
++/** What the sheet hands the engine beside its options: the elements the open and the
++ *  close slide (null where nothing slides; without them a leg lands at once), and the
++ *  scrim's opacity at a scalar and a floor, for the slide's fade. Not part of the
++ *  package's surface: `SheetContent` imports it from this module. */
++export interface SheetSlide {
++    parts: () => TravelParts | null;
++    scrim: (t: number, floor: number) => number;
++}
++
++/** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
++ *  with `t` down to 0; 0 once the sheet is up. While a slide runs, its keyframes carry
++ *  the floor. */
++export interface SheetSlideReturn extends UseSheetDetentsReturn {
++    floor: Readonly<Ref<number>>;
++}
+ 
  /** Controls own their gestures; a drag never starts on one. A slider is a control
-  *  with a drag of its own (its root and track are `touch-action: none`, reka captures
-  *  the pointer on them), so a press anywhere on it belongs to the slider: without these
-@@ -135,11 +168,9 @@ export function useSheetDetents(
+  *  with a drag of its own (it takes the press itself, and reka captures the pointer
+@@ -149,14 +192,22 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
+ export function useSheetDetents(
+     options: UseSheetDetentsOptions,
+ ): UseSheetDetentsReturn {
++    const { t, size, opacity, present, dragging, snapTo, onPointerdown } =
++        useSheetSlide(options, null);
++    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
++}
++
++/** The engine as the sheet runs it: `useSheetDetents` with the slide, and the floor. */
++export function useSheetSlide(
++    options: UseSheetDetentsOptions,
++    sheet: SheetSlide | null,
++): SheetSlideReturn {
      const { open, side, ladder, detent, requestClose } = options;
  
      const t = ref(0);
@@ -659,7 +750,7 @@ index 6c6abe0..54380e5 100644
      const present = ref(open.value);
      const dragging = ref(false);
      const opacity = ref<number | null>(null);
-@@ -195,22 +226,243 @@ export function useSheetDetents(
+@@ -212,22 +263,284 @@ export function useSheetDetents(
  
      function onFrame(value: number) {
          t.value = value;
@@ -794,7 +885,8 @@ index 6c6abe0..54380e5 100644
 +        spring?.stop();
 +        slideFloor = path;
 +        held.value = at;
-+        t.value = at;
++        // The scalar is the size the box rests at, or, on its own, how much of it is in.
++        t.value = sheet ? at : from * at;
 +        const row = springPreset(LEG_PRESET.travel);
 +        const leg = {
 +            side: side(),
@@ -804,11 +896,17 @@ index 6c6abe0..54380e5 100644
 +            response: row.response * tempo,
 +            dampingFraction: row.dampingFraction,
 +            scrim: (q: number, ms: number) =>
-+                options.scrim ? options.scrim(q * at, path(ms).value) : 0,
++                sheet ? sheet.scrim(q * at, path(ms).value) : 0,
 +        };
 +        const mine = { from, velocity };
 +        const start = (again: boolean) => {
-+            const parts = options.parts?.() ?? null;
++            if (!sheet && typeof requestAnimationFrame === "function") {
++                // The engine on its own has no box to slide: the path runs the scalar.
++                pending = null;
++                travel = playPath(leg, (q) => (t.value = q * at), () => land(to, at));
++                return;
++            }
++            const parts = sheet?.parts() ?? null;
 +            if (!canTravel(parts)) {
 +                // The box can come in on the next frame; it is not painted before then.
 +                if (again && typeof requestAnimationFrame === "function") {
@@ -858,38 +956,72 @@ index 6c6abe0..54380e5 100644
 +    });
 +
 +    // ── a press that is not a drag ────────────────────────────────────────────
-+    let releaseHold = () => {};
++    // The slide a press holds, or null; the pointers whose presses hold it; the frame that
++    // runs the open on once the last of them has ended; and whether a rung was written
++    // while it held.
++    let holding: Travel | null = null;
++    const pressing = new Set<number>();
++    let resume = 0;
++    let heldWrite = false;
 +
 +    /** Holds a slide where it stands under a press that is not the sheet's drag, until the
-+     *  press ends; then the open runs on from there, from rest. The click that follows the
-+     *  press comes before the next frame. */
++     *  press ends; then the open runs on from there, from rest, toward the rung the model
++     *  holds then. The click that follows the press comes before the next frame. A press
++     *  that finds the slide held joins the hold, a second finger or the same pointer
++     *  pressing again before the open has run on, and the open runs on once the last
++     *  press has ended. */
 +    function holdSlide(event: PointerEvent) {
 +        const mine = travel;
 +        if (!mine || mine.to !== 1 || typeof window === "undefined") return;
++        if (holding !== mine) {
++            releaseHold();
++            if (!mine.hold()) return;
++            holding = mine;
++            addEventListener("pointerup", endPress, true);
++            addEventListener("pointercancel", endPress, true);
++        }
++        pressing.add(event.pointerId);
++        if (resume) cancelAnimationFrame(resume);
++        resume = 0;
++    }
++
++    function endPress(event: PointerEvent) {
++        if (!pressing.delete(event.pointerId) || pressing.size > 0) return;
++        resume = requestAnimationFrame(runOn);
++    }
++
++    /** The last press has ended: the open goes on from where it held. */
++    function runOn() {
++        resume = 0;
++        const mine = holding;
++        const wrote = heldWrite;
 +        releaseHold();
-+        if (!mine.hold()) return;
-+        let frame = 0;
-+        const end = (e: PointerEvent) => {
-+            if (e.pointerId !== event.pointerId) return;
-+            removeEventListener("pointerup", end, true);
-+            removeEventListener("pointercancel", end, true);
-+            frame = requestAnimationFrame(() => {
-+                frame = 0;
-+                releaseHold = () => {};
-+                const at = held.value;
-+                if (travel !== mine || !at) return;
-+                slide(1, mine.now().q, 0, at);
-+            });
-+        };
-+        addEventListener("pointerup", end, true);
-+        addEventListener("pointercancel", end, true);
-+        releaseHold = () => {
-+            releaseHold = () => {};
-+            removeEventListener("pointerup", end, true);
-+            removeEventListener("pointercancel", end, true);
-+            if (frame) cancelAnimationFrame(frame);
-+            frame = 0;
-+        };
++        const at = held.value;
++        if (!mine || travel !== mine || !at) return;
++        const value = mine.now().q * at;
++        if (wrote) openOn(value, 0);
++        else slide(1, value / at, 0, at);
++    }
++
++    function releaseHold() {
++        holding = null;
++        heldWrite = false;
++        pressing.clear();
++        if (resume) cancelAnimationFrame(resume);
++        resume = 0;
++        if (typeof window === "undefined") return;
++        removeEventListener("pointerup", endPress, true);
++        removeEventListener("pointercancel", endPress, true);
++    }
++
++    /** The open goes on from `value`, moving at `velocity` (per second), toward the rung
++     *  the model holds: a slide at that rung's size while the box is below it, so the part
++     *  on screen holds and the rest of the box takes the new size past the edge; past it,
++     *  the rung leg from where the box stands. */
++    function openOn(value: number, velocity: number) {
++        const rung = seatedRung();
++        if (rung > 0 && value < rung) slide(1, value / rung, velocity / rung, rung);
++        else settle(rung, "rung");
      }
  
      /**
@@ -913,13 +1045,24 @@ index 6c6abe0..54380e5 100644
          s.target = fraction;
          s.play(onFrame);
          if (fraction > 0) detent.value = fraction;
-@@ -220,27 +472,52 @@ export function useSheetDetents(
+@@ -237,27 +550,61 @@ export function useSheetDetents(
          settle(nearestRung(fraction, ladder()), "rung");
      }
  
 +    /** Whether the sheet is on its way out already. */
 +    function closing(): boolean {
 +        return fadeTo === 0 || (travel !== null && travel.to === 0);
++    }
++
++    /** The end of a faded close: the scalar goes to 0 and the mount is released. */
++    function gone() {
++        stopSlide();
++        spring?.dispose();
++        spring = null;
++        leg = null;
++        held.value = null;
++        t.value = 0;
++        present.value = false;
 +    }
 +
      /**
@@ -935,22 +1078,21 @@ index 6c6abe0..54380e5 100644
       */
      function leave() {
 -        if (fadeTo === 0) return;
+-        const faded = fade(0, () => {
+-            spring?.dispose();
+-            spring = null;
+-            leg = null;
+-            rising.value = null;
+-            t.value = 0;
+-            present.value = false;
+-        });
 +        if (closing()) return;
 +        const now = sliding();
 +        const value = now ? now.value : t.value;
 +        // A sheet that has been up fades its scrim out from what it shows; one still coming
 +        // in keeps its floor.
 +        if (floorNow().value <= 0) seatFloor(Math.min(lowest(), Math.max(0, value)));
-         const faded = fade(0, () => {
-+            stopSlide();
-             spring?.dispose();
-             spring = null;
-             leg = null;
--            rising.value = null;
-+            held.value = null;
-             t.value = 0;
-             present.value = false;
-         });
++        const faded = fade(0, gone);
          if (faded) {
 +            takeOver();
              spring?.stop();
@@ -969,10 +1111,16 @@ index 6c6abe0..54380e5 100644
 +            return;
 +        }
 +        slide(0, value / at, rate / at, at);
++    }
++
++    /** A close the host refused: the sheet goes back to the rung it was seated at, on the
++     *  rung leg from where the finger left it, at the finger's speed. */
++    function springBack() {
++        settle(seatedRung(), "rung");
      }
  
      /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
-@@ -263,6 +540,12 @@ export function useSheetDetents(
+@@ -280,6 +627,12 @@ export function useSheetDetents(
      let span = 1;
  
      function onPointerdown(event: PointerEvent) {
@@ -985,8 +1133,8 @@ index 6c6abe0..54380e5 100644
          if (event.button !== 0 || pointerId !== null) return;
          const host = event.currentTarget as HTMLElement | null;
          if (!host) return;
-@@ -271,8 +554,8 @@ export function useSheetDetents(
-         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+@@ -288,8 +641,8 @@ export function useSheetDetents(
+         if (onControl(event, host)) return;
          if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
  
 +        takeOver();
@@ -995,29 +1143,22 @@ index 6c6abe0..54380e5 100644
          root = host;
          pointerId = event.pointerId;
          dragging.value = true;
-@@ -313,13 +596,16 @@ export function useSheetDetents(
-             dampingFraction: row.dampingFraction,
-             settleBand: row.settleBand,
-         });
--        // The drag wrote the scalar past the spring, so the spring is seated where the
--        // finger left the sheet, moving as the finger moved: the settle, or the close,
--        // runs on from there instead of from the rung the drag started at.
--        seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
-+        // The drag wrote the scalar past the spring, so the leg starts where the finger
-+        // left the sheet, moving as the finger moved: the settle, or the slide out, runs
-+        // on from there instead of from the rung the drag started at.
-+        seatSpring("rung", t.value, velocity);
+@@ -335,8 +688,13 @@ export function useSheetDetents(
+         // runs on from there instead of from the rung the drag started at.
+         seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
          if (target === 0) {
-+            // A release toward the edge asks the host to close and leaves the box where the
-+            // finger left it, its spring seated at the finger's speed: the close the host's
-+            // answer starts, whenever it comes, leaves at that speed, and a rung the host
-+            // writes instead settles from there with it.
++            // The host answers the close: kept, the open edge runs the leave; refused, the
++            // sheet springs back from where the finger left it to the rung it left.
              requestClose();
 -            leave();
++            if (open.value)
++                void nextTick(() => {
++                    if (open.value && !dragging.value) springBack();
++                });
              return;
          }
          settle(target, "rung");
-@@ -343,21 +629,33 @@ export function useSheetDetents(
+@@ -360,21 +718,33 @@ export function useSheetDetents(
              if (isOpen) {
                  present.value = true;
                  tempo = motionTempo();
@@ -1059,7 +1200,7 @@ index 6c6abe0..54380e5 100644
                  present.value = false;
                  return;
              }
-@@ -372,15 +670,44 @@ export function useSheetDetents(
+@@ -389,15 +759,46 @@ export function useSheetDetents(
          if (!open.value || dragging.value) return;
          if (typeof raw !== "number" || !Number.isFinite(raw)) return;
          const rung = nearestRung(raw, ladder());
@@ -1068,14 +1209,16 @@ index 6c6abe0..54380e5 100644
 +        const heading = travel?.to === 0 ? 0 : opening ? (held.value ?? 0) : spring?.target;
 +        if (heading !== undefined && Math.abs(heading - rung) <= 1e-3) return;
 +        // A rung written while the sheet slides in (a host that fits its rung to the body
-+        // as the body lays out) aims the slide at that rung's size from where the box
-+        // stands, while the box is still below it: the box takes the new size past the
-+        // edge and the part on screen holds. A box already past the new rung turns back to
-+        // it on the rung leg, from where it stands at its speed.
++        // as the body lays out) aims the open at it from where the box stands (`openOn`).
++        // Under a press that holds the slide it waits for the press to end, so the box
++        // stays where the press found it.
 +        const aimed = aimFloor();
-+        const now = opening && rung > 0 ? sliding() : null;
-+        if (now && now.value < rung)
-+            slide(1, now.value / rung, now.velocity / rung, rung);
++        if (holding) {
++            heldWrite = true;
++            return;
++        }
++        const now = opening ? sliding() : null;
++        if (now) openOn(now.value, now.velocity);
 +        else {
 +            settle(rung, "rung");
 +            if (aimed) playFloor();
@@ -1083,10 +1226,10 @@ index 6c6abe0..54380e5 100644
 +    });
 +
 +    // A lower rung set while the sheet comes in, with no rung written: a slide that brings
-+    // it in plays again from where it stands with the floor's new path, and under the
-+    // script the floor turns to it.
++    // it in plays again from where it stands with the floor's new path (once the press
++    // ends, under a press that holds it), and under the script the floor turns to it.
 +    watch(lowest, () => {
-+        if (!aimFloor()) return;
++        if (!aimFloor() || holding) return;
 +        const now = travel?.to === 1 || pending ? sliding() : null;
 +        const at = held.value;
 +        if (now && at) slide(1, now.value / at, now.velocity / at, at);
@@ -1166,7 +1309,7 @@ index 8767fe5..a1181c7 100644
  
      /* The sheet plate's own proportion — the space rungs, so the mobile transposition
 diff --git a/tests/components/sheet/sheet-floor-reopen.test.ts b/tests/components/sheet/sheet-floor-reopen.test.ts
-index 184432c..41843b5 100644
+index 184432c..d143942 100644
 --- a/tests/components/sheet/sheet-floor-reopen.test.ts
 +++ b/tests/components/sheet/sheet-floor-reopen.test.ts
 @@ -1,7 +1,7 @@
@@ -1187,7 +1330,7 @@ index 184432c..41843b5 100644
  
  describe("a lowest rung lowered while the sheet leaves, then opened again mid-exit", () => {
      let done = () => {};
-@@ -27,6 +26,7 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
+@@ -27,12 +26,13 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
              t,
              size: computed(() => t.value),
              opacity: ref<number | null>(null),
@@ -1195,6 +1338,13 @@ index 184432c..41843b5 100644
              present: ref(true),
              dragging: ref(false),
              snapTo: () => {},
+             onPointerdown: () => {},
+         };
+-        const spy = vi.spyOn(detentsModule, "useSheetDetents").mockReturnValue(stand);
++        const spy = vi.spyOn(detentsModule, "useSheetSlide").mockReturnValue(stand);
+         const open = ref(false);
+         const lowest = ref(first);
+         const Host = defineComponent({
 @@ -53,24 +53,22 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
              await nextTick();
          };
@@ -1479,31 +1629,32 @@ index ee628cc..99c686c 100644
      it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
 diff --git a/tests/components/sheet/sheet-travel.test.ts b/tests/components/sheet/sheet-travel.test.ts
 new file mode 100644
-index 0000000..4b789ea
+index 0000000..3b5ff48
 --- /dev/null
 +++ b/tests/components/sheet/sheet-travel.test.ts
-@@ -0,0 +1,693 @@
+@@ -0,0 +1,912 @@
 +// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
 +// the box holds the size it rests at and slides whole from past its edge and back, by an
 +// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
 +// close no longer shrinks the box before it slides, it goes on the frame after the one
 +// that shows it wholly past the edge, and a reopen during the close turns from where the
-+// box stands, on the next frame. A release toward the edge asks the host to close, and the
-+// sheet closes only when the host does, however late: until then the box stays where the
-+// finger left it. A close while the box still grows takes the size its path peaks at.
-+// The scrim's floor rides the slide's keyframes and goes on in the script after it, so a
-+// rung written while the sheet comes in and a finger that catches it leave the dim where
-+// it was; a press that is not a drag holds the slide where it stands until it ends.
++// box stands, on the next frame. A release toward the edge asks the host to close: closed in
++// its answer, the sheet leaves from where the finger let it go; kept open, it springs back to
++// its rung at once, and a close that comes later leaves from there. A close while the box
++// still grows takes the size its path peaks at. The scrim's floor rides the slide's
++// keyframes and goes on in the script after it, so a rung written while the sheet comes in
++// and a finger that catches it leave the dim where it was; a press that is not a drag holds
++// the slide where it stands until it ends, a rung written under it included.
 +//
 +// happy-dom has no Web Animations, so `animate` is recorded here: every call keeps its
 +// keyframes and timing, and a test finishes it or moves its clock.
 +
 +import { mount } from "@vue/test-utils";
-+import { defineComponent, effectScope, nextTick, ref } from "vue";
++import { defineComponent, effectScope, nextTick, ref, watch } from "vue";
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +import { Dialog, DialogHeader, DialogTitle } from "@glass/components/dialog";
 +import { SheetContent } from "@glass/components/sheet";
-+import { useSheetDetents } from "@glass/components/sheet/detents/use";
++import { useSheetDetents, useSheetSlide } from "@glass/components/sheet/detents/use";
 +import { peakOf, playTravel } from "@glass/components/sheet/detents/travel";
 +
 +type Played = {
@@ -1995,7 +2146,192 @@ index 0000000..4b789ea
 +    });
 +});
 +
-+describe("a release toward the edge closes only when the host does", () => {
++describe("a second press while a press holds the open joins the hold", () => {
++    /** The sheet opened, its open slide moved a third of its path, and two controls to press. */
++    async function heldOpen() {
++        const open = ref(false);
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogTitle },
++            setup: () => ({ open }),
++            template: `
++                <Dialog v-model:open="open">
++                    <SheetContent side="bottom" :detents="[0.5, 1]" :detent="1" data-sheet-test>
++                        <DialogTitle>Hold</DialogTitle>
++                        <button type="button" data-test-clear>Clear</button>
++                        <button type="button" data-test-act>Act</button>
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        open.value = true;
++        await nextTick();
++        const el = plate()!;
++        el.getBoundingClientRect = () =>
++            ({ top: REST_TOP, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - REST_TOP }) as DOMRect;
++        await flush();
++        await new Promise((r) => setTimeout(r, 40));
++        const first = slides()[0]!;
++        const step = Math.floor((first.frames.length - 1) / 3);
++        first.currentTime = step * STEP;
++        const down = (sel: string, id: number) =>
++            el.querySelector(sel)!.dispatchEvent(new PointerEvent("pointerdown", { pointerId: id, button: 0, bubbles: true }));
++        const up = (id: number) => window.dispatchEvent(new PointerEvent("pointerup", { pointerId: id, button: 0, bubbles: true }));
++        const frame = async () => {
++            await new Promise((r) => setTimeout(r, 60));
++            await flush();
++        };
++        return { wrapper, first, down, up, frame };
++    }
++
++    it("runs the open on once both presses of two pointers have ended", async () => {
++        const { wrapper, first, down, up, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            expect(first.paused).toBe(true);
++            down("[data-test-act]", 6);
++            up(6);
++            // One finger is still down: the slide holds.
++            await frame();
++            expect([first.paused, slides().length]).toEqual([true, 1]);
++            up(5);
++            await frame();
++            // The open runs on: a second slide from where the box held.
++            expect([first.paused, first.cancelled, slides().length]).toEqual([true, true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
++    it("runs the open on after one pointer's press, its end and a second press, all before a frame", async () => {
++        const { wrapper, first, down, up, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            up(5);
++            down("[data-test-clear]", 5);
++            expect(first.paused).toBe(true);
++            // The second press cancelled the first one's frame: the slide holds while it is down.
++            await frame();
++            expect([first.paused, slides().length]).toEqual([true, 1]);
++            up(5);
++            await frame();
++            expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++});
++
++describe("a rung written under a press that holds the open waits for the press to end", () => {
++    /** Home Assistant's phone sheet, [0.55, 1] at 0.55 with Clear in it, opened, its open
++     *  slide moved to `share` of its path, and Clear pressed there. */
++    async function pressedAt(share: number) {
++        const open = ref(false);
++        const ladder = ref([0.55, 1]);
++        const rung = ref<number | null>(0.55);
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogTitle },
++            setup: () => ({ open, ladder, rung }),
++            template: `
++                <Dialog v-model:open="open">
++                    <SheetContent side="bottom" :detents="ladder" v-model:detent="rung" data-sheet-test>
++                        <DialogTitle>Fit</DialogTitle>
++                        <button type="button" data-test-clear>Clear</button>
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        open.value = true;
++        await nextTick();
++        const el = plate()!;
++        el.getBoundingClientRect = () => {
++            const size = Number(el.style.getPropertyValue("--_detent-size") || 0);
++            const top = VIEW_H * (1 - size);
++            return { top, bottom: VIEW_H, left: 0, right: 390, width: 390, height: VIEW_H - top } as DOMRect;
++        };
++        await flush();
++        await new Promise((r) => setTimeout(r, 40));
++        const first = slides()[0]!;
++        const step = Math.floor((first.frames.length - 1) * share);
++        first.currentTime = step * STEP;
++        // What shows of the box: its size less the part past the edge.
++        const shown = VIEW_H * 0.55 - px(first.frames[step]!);
++        el.querySelector("[data-test-clear]")!.dispatchEvent(
++            new PointerEvent("pointerdown", { pointerId: 7, button: 0, bubbles: true }),
++        );
++        const write = async () => {
++            ladder.value = [0.3, 1];
++            rung.value = 0.3;
++            await flush();
++        };
++        const up = async () => {
++            window.dispatchEvent(new PointerEvent("pointerup", { pointerId: 7, button: 0, bubbles: true }));
++            await new Promise((r) => setTimeout(r, 40));
++            await flush();
++        };
++        return { el, first, step, shown, write, up, wrapper };
++    }
++
++    it("keeps the box where the press found it, then slides it on to the new rung's size from there", async () => {
++        const { el, first, step, shown, write, up, wrapper } = await pressedAt(1 / 5);
++        try {
++            expect(shown).toBeLessThan(VIEW_H * 0.3);
++            await write();
++            // Nothing moves under the press: no new leg, every leg still paused where it was.
++            expect(slides()).toHaveLength(1);
++            for (const p of played.filter((x) => !x.cancelled))
++                expect([p.paused, Math.abs(p.currentTime - step * STEP) < 1]).toEqual([true, true]);
++            expect(el.style.getPropertyValue("--_detent-size")).toBe("0.55");
++            await up();
++            // The press ends: the open goes on at the new rung's size, from what showed.
++            const on = slides()[1]!;
++            expect(first.cancelled).toBe(true);
++            expect(el.style.getPropertyValue("--_detent-size")).toBe("0.3");
++            expect(Math.abs(VIEW_H * 0.3 - px(on.frames[0]!) - shown)).toBeLessThan(0.5);
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++            on.finish();
++            await flush();
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
++    it("turns a box the press holds past the new rung back to it once the press ends", async () => {
++        const { el, first, write, up, shown, wrapper } = await pressedAt(3 / 4);
++        try {
++            expect(shown).toBeGreaterThan(VIEW_H * 0.3);
++            await write();
++            expect(slides()).toHaveLength(1);
++            expect(first.cancelled).toBe(false);
++            expect(first.paused).toBe(true);
++            // Every size the script writes from the release on.
++            const sizes: number[] = [];
++            const seen = new MutationObserver(() => sizes.push(VIEW_H * Number(el.style.getPropertyValue("--detent-t"))));
++            seen.observe(el, { attributes: true, attributeFilter: ["style"] });
++            await up();
++            // No slide is aimed past the box: the script takes it where it held, then settles
++            // it to the rung from there.
++            expect(slides()).toHaveLength(1);
++            expect(first.cancelled).toBe(true);
++            expect(sizes.length).toBeGreaterThan(0);
++            expect(Math.abs(sizes[0]! - shown)).toBeLessThan(1);
++            expect(sizes.at(-1)!).toBeLessThan(shown);
++            seen.disconnect();
++            await new Promise((r) => setTimeout(r, 900));
++            await flush();
++            expect(Number(el.style.getPropertyValue("--detent-t"))).toBeCloseTo(0.3, 2);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++});
++
++describe("a release toward the edge closes when the host does, and springs back when it does not", () => {
 +    /** The engine on a plate at the foot, rung 0.5 of an 800 px view, dragged by its
 +     *  header from rest to the edge and let go. */
 +    function dragged(answer: (open: { value: boolean }) => void) {
@@ -2011,14 +2347,10 @@ index 0000000..4b789ea
 +        const asks = vi.fn(() => answer(open));
 +        const scope = effectScope();
 +        const api = scope.run(() =>
-+            useSheetDetents({
-+                open,
-+                side: () => "bottom",
-+                ladder: () => [0.5, 1],
-+                detent,
-+                requestClose: asks,
-+                parts: () => ({ plate: box, halo: null, scrim: null }),
-+            }),
++            useSheetSlide(
++                { open, side: () => "bottom", ladder: () => [0.5, 1], detent, requestClose: asks },
++                { parts: () => ({ plate: box, halo: null, scrim: null }), scrim: () => 0 },
++            ),
 +        )!;
 +        box.addEventListener("pointerdown", (e) => api.onPointerdown(e as PointerEvent));
 +        const at = (type: string, y: number, on: Element) =>
@@ -2047,40 +2379,42 @@ index 0000000..4b789ea
 +    }
 +    const closes = () => played.filter((p) => p.timing.fill === "both");
 +
-+    it("stays where the finger let it go while the host keeps the sheet open", async () => {
++    it("springs back to the rung it left, at once, when the host keeps the sheet open", async () => {
 +        const { api, asks, release, done } = dragged(() => {});
 +        await flush();
 +        expect(api.present.value).toBe(true);
 +        await release();
 +        await flush();
 +        expect(asks).toHaveBeenCalledTimes(1);
-+        // No close runs, nothing moves the box, and the sheet stays mounted where it was let
-+        // go: 12 px of 800 (pressed 10 px below its top, let go 2 px above the foot).
-+        await new Promise((r) => setTimeout(r, 300));
++        // No close runs: the box goes back on the rung leg from where it was let go (12 px
++        // of 800), moving at once, and rests on its rung, still mounted.
++        await new Promise((r) => setTimeout(r, 120));
++        expect(closes()).toHaveLength(0);
++        expect(Math.abs(api.t.value - 12 / VIEW_H)).toBeGreaterThan(0.05);
++        await new Promise((r) => setTimeout(r, 900));
 +        expect(closes()).toHaveLength(0);
 +        expect(api.present.value).toBe(true);
-+        expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
++        expect(api.t.value).toBeCloseTo(0.5, 2);
 +        done();
 +    });
 +
-+    it("leaves from where it was let go, toward the edge, when the host closes later", async () => {
++    it("leaves from its rung when the host closes later", async () => {
 +        const open = { ref: null as { value: boolean } | null };
 +        const { api, release, done } = dragged((o) => (open.ref = o));
 +        await flush();
 +        await release();
 +        await flush();
-+        // The host answers 50 ms after its render, as a close routed through the page's
-+        // history or a timer does.
-+        await new Promise((r) => setTimeout(r, 50));
++        // The host answers once the sheet is back on its rung.
++        await new Promise((r) => setTimeout(r, 1000));
 +        expect(closes()).toHaveLength(0);
-+        expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
++        expect(api.t.value).toBeCloseTo(0.5, 2);
 +        open.ref!.value = false;
 +        await flush();
 +        const [close] = closes();
 +        expect(close).toBeDefined();
-+        expect(api.size.value).toBeCloseTo(12 / VIEW_H, 4);
++        expect(api.size.value).toBeCloseTo(0.5, 2);
 +        // It starts where it stood and moves toward the edge from its first frame on.
-+        expect(px(close!.frames[0]!)).toBe(0);
++        expect(px(close!.frames[0]!)).toBeLessThan(1);
 +        for (let i = 1; i < close!.frames.length; i += 1)
 +            expect(px(close!.frames[i]!)).toBeGreaterThan(px(close!.frames[i - 1]!));
 +        close!.finish();
@@ -2109,6 +2443,41 @@ index 0000000..4b789ea
 +        await flush();
 +        expect(api.present.value).toBe(false);
 +        done();
++    });
++});
++
++describe("the engine on its own runs its open and close through the scalar", () => {
++    it("rises and leaves over frames at the rung's size, and lets the mount go at the end", async () => {
++        const open = ref(false);
++        const detent = ref<number | null>(0.5);
++        const scope = effectScope();
++        const api = scope.run(() =>
++            useSheetDetents({ open, side: () => "bottom", ladder: () => [0.5, 1], detent, requestClose: () => {} }),
++        )!;
++        const seen: number[] = [];
++        scope.run(() => watch(api.t, (v) => seen.push(v), { flush: "sync" }));
++        const between = () => seen.filter((v) => v > 1e-3 && v < 0.5 - 1e-3);
++        try {
++            open.value = true;
++            await flush();
++            // Not at once: the box holds the rung's size and the scalar comes in under it.
++            expect(api.size.value).toBe(0.5);
++            expect(api.t.value).toBeLessThan(0.5);
++            await new Promise((r) => setTimeout(r, 900));
++            expect(api.t.value).toBe(0.5);
++            expect(between().length).toBeGreaterThan(3);
++            for (let i = 1; i < seen.length; i += 1) expect(seen[i]!).toBeGreaterThanOrEqual(seen[i - 1]!);
++            seen.length = 0;
++            open.value = false;
++            await flush();
++            expect(api.present.value).toBe(true);
++            expect(api.size.value).toBe(0.5);
++            await new Promise((r) => setTimeout(r, 900));
++            expect(api.present.value).toBe(false);
++            expect(between().length).toBeGreaterThan(3);
++        } finally {
++            scope.stop();
++        }
 +    });
 +});
 +

@@ -1,0 +1,25 @@
+080c6c48f1801c399342a0a29ddd8f1eb3673291dea5cca749edddeb2be6af6d  rows/mb-08.over-r203.patch
+38384053c1b94cfb1f8b9b6529d8e4d8a641b2aebeeaee946c7d1fa64bd20953  rows/mb-08.patch
+ee5b5852898bc5be6837dcf72d5721098f150faf4f632562ba52f12a213f101a  rows/r203.over-mb-08.patch
+38384053c1b94cfb1f8b9b6529d8e4d8a641b2aebeeaee946c7d1fa64bd20953  cure.patch
+  105615 rows/mb-08.over-r203.patch
+  107099 rows/mb-08.patch
+    5243 rows/r203.over-mb-08.patch
+  107099 cure.patch
+  325056 total
+ src/components/dialog/ModalScrim.vue              |   1 +
+ src/components/sheet/SheetContent.vue             | 120 ++--
+ src/components/sheet/detents/travel.ts            | 349 ++++++++++
+ src/components/sheet/detents/use.ts               | 493 +++++++++++--
+ src/components/sheet/styles.css                   |  32 +-
+ tests/components/sheet/sheet-floor-reopen.test.ts |  27 +-
+ tests/components/sheet/sheet-motion.test.ts       | 173 +----
+ tests/components/sheet/sheet-reach.test.ts        |  16 +-
+ tests/components/sheet/sheet-travel.test.ts       | 797 ++++++++++++++++++++++
+ tests/setup.ts                                    |   1 +
+ 10 files changed, 1648 insertions(+), 361 deletions(-)
+over r203:  10 files changed, 1625 insertions(+), 352 deletions(-)
+r203 over mb-08:  2 files changed, 101 insertions(+), 3 deletions(-)
+rel + mb-08: 35bbcbce490fd66a64b492105a7e24c6d2d3b372 (mb3's tree 35bbcbce490fd66a64b492105a7e24c6d2d3b372)
+rel + r203 (200cf0db) + mb-08.over-r203: 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c
+rel + mb-08 + r203.over-mb-08: 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c (mb3o's tree 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c)

@@ -1,0 +1,18 @@
+== critic3's cells at mb4
+     × runs the open on once both presses of two pointers have ended 148ms
+     × runs the open on after one pointer's press, its end and a second press, all before a frame 116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/critic3-hold-second-press.test.ts > a second press while a press holds the open (critic, round 3) > runs the open on once both presses of two pointers have ended
+AssertionError: expected [ true, 2 ] to deeply equal [ false, 2 ]
++ Received
+-   false,
++   true,
+    178|             expect([first.paused, slides().length]).toEqual([false, 2]…
+ FAIL  tests/components/sheet/critic3-hold-second-press.test.ts > a second press while a press holds the open (critic, round 3) > runs the open on after one pointer's press, its end and a second press, all before a frame
+AssertionError: expected [ true, 2 ] to deeply equal [ false, 2 ]
++ Received
+-   false,
++   true,
+    194|             expect([first.paused, slides().length]).toEqual([false, 2]…
+ Test Files  1 failed (1)
+      Tests  2 failed (2)

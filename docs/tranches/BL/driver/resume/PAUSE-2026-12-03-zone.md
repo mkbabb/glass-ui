@@ -178,3 +178,13 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - On an archive of the head, the src type-check is clean, and 23 of 24 Blob, canvas and FourierField test files pass (125 tests and 1 expected fail). The one failure is `FourierField.smoke.test.ts`, which needs a built `dist/`. Script: `~/.dev-logs/glass-1120/rc4-land-blob-2.sh`.
 - The Blob lane is done for 11.2.0. 122 goes to BM-15.
 - Clock note: the times in these two sections were first written ahead of this Mac's clock, as 08:10, 08:30 and 08:35. They were corrected at 08:20 to this Mac's clock.
+
+## 2026-12-04 08:45 to 08:50: sheet-rows round 4 closed, round 5 launched
+
+- **Sheet-rows** (`wf_8f0512a9-cae`) closed round 4 without holding.
+  - Round 3's freeze is cured: a second press joins the hold. `useSheetDetents` called alone plays its path, as ruled.
+  - New blocker B1: a landed close leaves its fill-both fade on the scrim. Under a Dialog root with unmount-on-hide false, each later open drops the dim to 0 in one frame.
+  - S1: cure.patch is the cut that must not land alone.
+  - S2: a native select keeps the release, so the hold never ends.
+- **Sheet-rows rounds 5 and 6 launched:** `bl-1120-sheet-rows-r5.js`, run `wf_1b106ab0-2e3`, task `w3jub8x3t`. MB-08 lands only over row 203. If it has not held when rc.4 is cut, it goes to the next candidate or 11.2.1.
+- CI on `908a3d985` (the Blob's last five rows) is green: run 47342523412. The wedding desk is at 0 seats.

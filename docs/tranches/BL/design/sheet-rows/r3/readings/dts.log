@@ -1,0 +1,47 @@
+rel: 523 declaration files
+mb3: 524 declaration files
+== ./sheet's modules, rel against mb3
+same: components/sheet/index.d.ts
+same: components/sheet/motion.d.ts
+same: components/sheet/detents/projection.d.ts
+differs: components/sheet/detents/use.d.ts
+1a2
+> import { type TravelParts } from "./travel";
+16c17,19
+<     /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
+---
+>     /** The live size fraction. Bound as `--detent-t`; also the scrim's input. While the
+>      *  sheet slides in or out it is the size the box rests at, and the slide is the
+>      *  transform's. */
+18,22c21
+<     /**
+<      * The fraction the box is sized at. While the sheet rises into place on its open leg
+<      * it is the rung it rises to, and `t` is how much of that box is up; at any other
+<      * time it is `t`.
+<      */
+---
+>     /** The fraction the box is sized at: the size it holds while it slides, else `t`. */
+26,27c25,26
+<     /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
+<      *  the fade out under reduced motion. */
+---
+>     /** Mount hold — true until the close has run: the slide out past the edge, or the
+>      *  fade out under reduced motion. */
+35a35,48
+> /** What the sheet hands the engine beside its options: the elements the open and the
+>  *  close slide (null where nothing slides; without them a leg lands at once), and the
+>  *  scrim's opacity at a scalar and a floor, for the slide's fade. Not part of the
+>  *  package's surface: `SheetContent` imports it from this module. */
+> export interface SheetSlide {
+>     parts: () => TravelParts | null;
+>     scrim: (t: number, floor: number) => number;
+> }
+> /** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
+>  *  with `t` down to 0; 0 once the sheet is up. While a slide runs, its keyframes carry
+>  *  the floor. */
+> export interface SheetSlideReturn extends UseSheetDetentsReturn {
+>     floor: Readonly<Ref<number>>;
+> }
+36a50,51
+> /** The engine as the sheet runs it: `useSheetDetents` with the slide, and the floor. */
+> export declare function useSheetSlide(options: UseSheetDetentsOptions, sheet: SheetSlide | null): SheetSlideReturn;

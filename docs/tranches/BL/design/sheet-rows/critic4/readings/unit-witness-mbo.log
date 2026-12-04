@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/critic4
+
+stderr | tests/components/sheet/critic4-close-lifts-scrim.test.ts > a close that has landed leaves nothing on a scrim the root keeps > lifts the close's fade from the scrim once the sheet has gone
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/critic4-close-lifts-scrim.test.ts (1 test | 1 failed) 112ms
+     × lifts the close's fade from the scrim once the sheet has gone 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/critic4-close-lifts-scrim.test.ts > a close that has landed leaves nothing on a scrim the root keeps > lifts the close's fade from the scrim once the sheet has gone
+AssertionError: the close's fade is lifted from the scrim once the sheet has gone: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/critic4-close-lifts-scrim.test.ts:176:105
+    174|             expect(scrim, "the root keeps its scrim").not.toBeNull();
+    175|             expect(fade.el).toBe(scrim);
+    176|             expect(fade.cancelled, "the close's fade is lifted from th…
+       |                                                                                                         ^
+    177|         } finally {
+    178|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:49:27
+   Duration  1.09s (transform 388ms, setup 54ms, import 580ms, tests 112ms, environment 231ms)
+

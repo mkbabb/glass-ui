@@ -1,0 +1,23 @@
+same as round 3's rel: components/sheet/index.d.ts
+same as round 3's mb3: components/sheet/index.d.ts
+same as round 3's rel: components/sheet/motion.d.ts
+same as round 3's mb3: components/sheet/motion.d.ts
+same as round 3's rel: components/sheet/detents/projection.d.ts
+same as round 3's mb3: components/sheet/detents/projection.d.ts
+same as round 3's rel: components/sheet/SheetContent.vue.d.ts
+same as round 3's mb3: components/sheet/SheetContent.vue.d.ts
+differs from round 3's rel: components/sheet/detents/use.d.ts
+differs from round 3's mb3: components/sheet/detents/use.d.ts
+19c19
+<      *  transform's. */
+---
+>      *  transform's; on its own, with no box to slide, it is how much of that box is in. */
+differs from round 3's rel: components/sheet/detents/travel.d.ts
+differs from round 3's mb3: components/sheet/detents/travel.d.ts
+54a55,60
+>  * Plays one leg on the page's frames where there is no box to hand the compositor (the
+>  * engine on its own): the same path, handed to `frame` as a progress on each frame, the
+>  * first frame's as `playTravel`'s. Calls `done` on the frame that reaches the end.
+>  */
+> export declare function playPath(leg: TravelLeg, frame: (q: number) => void, done: () => void): Travel;
+> /**

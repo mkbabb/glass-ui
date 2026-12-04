@@ -1,0 +1,26 @@
+== A. surfaces' order, then MB-08 over row 203
+rel + r85.patch(e42096c6) + r67.patch(7f808f2a) + r65.patch(367607a8) + r71.patch(635ea815) + r68.patch(b887d261) + r203.patch(200cf0db) + r167.patch(74a0a06c) + r218.patch(f68d8268) + r86.patch(3b46c9b6) + mb-08.over-r203.patch(080c6c48): FAILS: Applied patch to 'src/components/sheet/SheetContent.vue' with conflicts.;Applied patch to 'src/components/sheet/detents/use.ts' with conflicts.;
+== A2. surfaces' order, then MB-08 alone
+rel + r85.patch(e42096c6) + r67.patch(7f808f2a) + r65.patch(367607a8) + r71.patch(635ea815) + r68.patch(b887d261) + r203.patch(200cf0db) + r167.patch(74a0a06c) + r218.patch(f68d8268) + r86.patch(3b46c9b6) + mb-08.patch(38384053): FAILS: Applied patch to 'src/components/sheet/SheetContent.vue' with conflicts.;Applied patch to 'src/components/sheet/detents/use.ts' with conflicts.;
+== A3. 203 then MB-08 over it, then the rest of surfaces
+rel + r203.patch(200cf0db) + mb-08.over-r203.patch(080c6c48) + r85.patch(e42096c6)[3-way] + r67.patch(7f808f2a) + r65.patch(367607a8) + r71.patch(635ea815) + r68.patch(b887d261): FAILS: Applied patch to 'src/components/sheet/SheetContent.vue' with conflicts.;
+== B. MB-08 first, then surfaces as they stand
+mb08 + r85.patch(e42096c6)[3-way] => tree b333ec5279bf243fa09c3a0c94614d32b5e78270
+mb08 + r67.patch(7f808f2a) => tree 1dd55890ef2f8e5edbd13bc3d8e554b321a5cdda
+mb08 + r65.patch(367607a8) => tree e1e1d0993252b3463b9882801723281d5a111e60
+mb08 + r71.patch(635ea815) => tree 83a97bd75610801603ce18f85dc69883d6b79d82
+mb08 + r68.patch(b887d261): FAILS: Applied patch to 'src/components/sheet/SheetContent.vue' with conflicts.;
+mb08 + r167.patch(74a0a06c): FAILS: Applied patch to 'src/components/sheet/detents/use.ts' with conflicts.;
+mb08 + r218.patch(f68d8268) => tree 1e4c4bbbcbae786765fa456851cb22e11792ea09
+mb08 + r86.patch(3b46c9b6) => tree 9e0524cfefaa654194d27df9f39d229511f60039
+mb08 + r64c.patch(c69c8c52) => tree d6e82f16f78a16f6b52427fc2b5dfb8028daae6e
+mb08 + lf2.patch(a8b4de66) => tree 6dcd1324ac7e127b2427af99da0d6593d49f7aba
+mb08 + r203.over-mb-08.patch(ee5b5852) => tree 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c
+== C. the record's stack: MB-08, r64c, r65, r71, then the over-sheet-rows cuts (withdrawn by surfaces, copies in r2a-patches)
+mb08 + r64c.patch(c69c8c52) + r65.patch(367607a8) + r71.patch(635ea815) + r68.over-sheet-rows.patch(bdc44fdf) + r85.over-sheet-rows.patch(b3743b84) + r167.over-sheet-rows.patch(62a9d102) => tree 2da395b0f9589855a7f1f9c87b07a168d4ad7204
+== D. both orders with 203 alone
+rel + mb-08.patch(38384053) + r203.over-mb-08.patch(ee5b5852) => tree 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c
+rel + r203.patch(200cf0db) + mb-08.over-r203.patch(080c6c48) => tree 6cfe6ddd6f1726916c990eb0b985a5e9b9c0175c
+mb08 + GM-5.patch(6372b3b2) => tree f1cdccd84d94c37ee451f662fda61e7999d102ab
+mb08 + GM-12.patch(c5ed2db6) => tree 7e77661c2405214b3d9820ba2b128fecdd5f5255
+mb08 + cure.patch(c5ed2db6) => tree 7e77661c2405214b3d9820ba2b128fecdd5f5255
