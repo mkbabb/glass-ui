@@ -63,3 +63,6 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - WebKit at 390: every exit drew whole in 34 to 38 frames. The plate was gone 405 to 424 ms after Escape. Focus returned 6 of 6.
   - Chromium read the same at 390 and 1440.
   - LF-38's third close still hides its page, kept as `test.fails`. Row 85's cure should turn F2 green in `tests/frontend/unit/r15/sheet_shadow.test.ts`.
+- **Blob resumed, then parked again.** At 23:08 Blob was resumed (`w92rhohax`), because atlas and the wedding desk asked for it to keep running. It was parked again the same minute: the wedding desk asked for its seat, for new wedding work the owner had just given it (a decor vendor's quote to study and inspiration pictures to prepare). Blob resumes by `wf_14573378-b01` when the wedding desk hands the seat back.
+- **Home Assistant.** It went to two runs, then reported all four back by its 23:27. Glass holds four seats and launches nothing more, and it sends Home Assistant "seat free" as each lane ends, dock-rail first.
+- **Atlas.** Its two runs (W0's three-seat check and /svf's build) are back and wait in the guard for a free slot. It records the o29 port as sound to take: GM-5 reaches its W0 through rc.4, and S1 and S2 are filed as owed hardening rows.
