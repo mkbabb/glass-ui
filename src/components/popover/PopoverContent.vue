@@ -16,6 +16,7 @@ import type {
 import {
     outsideAttrs,
     overlayContentAttrs,
+    restingAnchor,
     useDockParticipation,
     useExitPress,
     useLeaveFinished,
@@ -187,7 +188,8 @@ const leave = useLeaveFinished({
    anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
    a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
    its content never positioned. The popover's root knows its trigger, so the content
-   reads it from there, unless a `PopoverAnchor` or a `reference` names another. */
+   reads it from there, at rest (`restingAnchor`: a press does not move it), unless a
+   `PopoverAnchor` or a `reference` names another. */
 const ownTrigger = computed<Element | undefined>(() => {
     if (props.reference) return undefined;
     if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
@@ -281,7 +283,7 @@ const leaving = useLeavingPopper({
     open: () =>
         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
         false,
-    anchor: () => props.reference ?? ownTrigger.value,
+    anchor: () => props.reference ?? restingAnchor(ownTrigger.value),
     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
     content: () => unrefElement(contentRef),
 });

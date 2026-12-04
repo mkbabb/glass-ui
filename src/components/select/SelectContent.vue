@@ -28,6 +28,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
 import { cn } from "../_shared/class-names";
 import {
     outsideAttrs,
+    restingAnchor,
     useDockParticipation,
     useExitPress,
     useLeaveFinished,
@@ -139,7 +140,9 @@ const leaving = useLeavingPopper({
     anchor: () =>
         sheet.value
             ? viewportFoot
-            : ((attrs.reference as Element | undefined) ?? selectRoot?.triggerElement.value),
+            : ((attrs.reference as Element | undefined) ??
+              // Against the trigger at rest, so a press does not move the list.
+              restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
     content: () => document.getElementById(selectRoot?.contentId ?? ""),
 });

@@ -6,6 +6,7 @@
  * denylist module. Nothing here is new machinery; it is the same three
  * contracts, stated once, beside each other, with their readers.
  */
+export { restingAnchor, type RestingAnchor } from "./anchor";
 export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
 export { useExitPress } from "./exit-press";
 export {

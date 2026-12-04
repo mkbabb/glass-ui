@@ -10,6 +10,7 @@ import type {
 import {
     outsideAttrs,
     overlayContentAttrs,
+    restingAnchor,
     useDockParticipation,
     useLeaveFinished,
     useModalShortcutBarrier,
@@ -112,7 +113,9 @@ const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRoo
 const contentRef = ref();
 const leaving = useLeavingPopper({
     open: () => menuRoot?.open.value ?? false,
-    anchor: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
+    // Against the trigger at rest, so a press does not move the menu.
+    anchor: () =>
+        (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
     trigger: () => dropdownRoot?.triggerElement.value,
     content: () => unrefElement(contentRef),
 });
