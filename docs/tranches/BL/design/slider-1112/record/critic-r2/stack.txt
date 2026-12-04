@@ -1,0 +1,35 @@
+# critic r2 apply checks, 2026-12-03 23:56; index-only (git apply --cached) on each tree's base
+## other lanes, 11.2.0 (tools/stack.sh)
+sheet-rows cure, then six:
+ok -3(149-touch-intent.1120) ok ok ok ok ok 
+six, then sheet-rows cure:
+ok ok ok ok ok ok -3(cure) 
+mb-08, then six:
+ok -3(149-touch-intent.1120) ok ok ok ok ok 
+six, then mb-08:
+ok ok ok ok ok ok -3(mb-08) 
+sheet-rows, r167.osr, r203.osr, six:
+ok ok ok -3(149-touch-intent.1120) ok ok ok ok ok 
+six, sheet-rows, r167.osr, r203.osr:
+ok ok ok ok ok ok -3(cure) ok ok 
+r167, r203, six:
+ok ok ok ok ok ok ok ok 
+six, r167, r203:
+ok ok ok ok ok ok ok ok 
+phone-register, six:
+ok ok ok ok ok ok ok 
+six, phone-register:
+ok ok ok ok ok ok ok 
+## dependencies (tools/deps.sh)
+152-cross-axis-floor-and-chip.1120.patch 150-held-fill-shape.1120.patch => ok ok
+152-cross-axis-floor-and-chip.1120.patch M-15-touch-target.1120.patch => ok ok
+149-touch-intent.1120.patch M-15-touch-target.1120.patch => ok FAIL
+149-touch-intent.1120.patch 152-cross-axis-floor-and-chip.1120.patch 150-held-fill-shape.1120.patch 219-no-carriers-disabled-press.1120.patch => ok ok ok ok
+152-cross-axis-floor-and-chip.1120.patch 150-held-fill-shape.1120.patch 219-no-carriers-disabled-press.1120.patch => ok ok FAIL
+152-cross-axis-floor-and-chip.1120.patch 148-thumb-first-frame.1120.patch 150-held-fill-shape.1120.patch M-15-touch-target.1120.patch => ok ok ok ok
+150-held-fill-shape.1112.patch 219-no-carriers-disabled-press.1112.patch => ok FAIL
+149-touch-intent.1112.patch 219-no-carriers-disabled-press.1112.patch => ok FAIL
+149-touch-intent.1112.patch 150-held-fill-shape.1112.patch 219-no-carriers-disabled-press.1112.patch => ok ok ok
+## 11.1.x over ports' order (tools/overports.sh)
+ports order: ok ok ok ok ok ok ok ok ok ok ok ok
+five over ports: ok ok ok ok ok

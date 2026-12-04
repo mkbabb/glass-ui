@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-20
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (12 tests | 1 failed | 11 skipped) 24ms
+     × leaves a second finger to the page, with the press it lands beside 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:264:48
+    262|         root.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    263|         await nextTick();
+    264|         expect(root.hasAttribute("data-held")).toBe(false);
+       |                                                ^
+    265|         // A touch's target holds its pointer, so reka would act on th…
+    266|         root.setPointerCapture(second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  00:29:50
+   Duration  764ms (transform 325ms, setup 38ms, import 494ms, tests 24ms, environment 105ms)
+

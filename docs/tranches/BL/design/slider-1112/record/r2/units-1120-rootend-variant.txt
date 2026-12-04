@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-20
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (8 tests | 1 failed) 191ms
+     × ends a press handed in during its own release, and takes the next tap 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a press handed in during its own release, and takes the next tap
+AssertionError: expected [] to deeply equal [ [ 25 ], [ 75 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     25,
+-   ],
+-   [
+-     75,
+-   ],
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:228:32
+    226|                 await frame();
+    227|             }
+    228|             expect(log.update).toEqual([[25], [75]]);
+       |                                ^
+    229|             expect(log.commit).toEqual([[25], [75]]);
+    230|             expect([log.grab, log.release]).toEqual([2, 2]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  23:10:03
+   Duration  2.18s (transform 560ms, setup 79ms, import 1.25s, tests 191ms, environment 455ms)
+

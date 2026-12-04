@@ -1,0 +1,79 @@
+148: the thumb placed from the root's rectangle
+
+For release/11.2.0 at 88bb811f3 (11.1.4 merged forward, then the ports lane's fourteen 11.2.0 rows and the demo's dep-scan fix). Apply with git apply from the repo root, in the order LANDING.md gives.
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index f9e1274..581cad8 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -451,13 +451,17 @@ const loupeShown = computed(
+     () => veiled.value && props.orientation !== "vertical",
+ );
+ 
+-function valueFraction(): number {
++/** A value's place between min and max, from 0 to 1. */
++function fractionOf(value: number): number {
+     const min = props.min ?? 0;
+     const max = props.max ?? 100;
+-    const values = own.value;
+-    const head = values[values.length - 1] ?? min;
+     if (max === min) return 0;
+-    return Math.min(1, Math.max(0, (head - min) / (max - min)));
++    return Math.min(1, Math.max(0, (value - min) / (max - min)));
++}
++
++function valueFraction(): number {
++    const values = own.value;
++    return fractionOf(values[values.length - 1] ?? props.min ?? 0);
+ }
+ 
+ function writeLoupeGeometry(): void {
+@@ -716,6 +720,7 @@ onMounted(() => {
+             :aria-errormessage="($attrs['aria-errormessage'] as string) ?? undefined"
+             :aria-invalid="props.invalid || undefined"
+             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
++            :style="{ '--slider-p': fractionOf(value as number) }"
+             class="slider-thumb"
+         />
+     </SliderRoot>
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 9279de7..fd65beb 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -272,6 +272,36 @@
+         box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
++/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
++   root plus an offset from the thumb's own measured size, and the size is read after the
++   first paint, so the thumb at either end moved on its second frame and the page logged
++   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
++   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
++   diameter), which is the place reka settles on, from the first frame. reka writes one
++   edge, the start of the travel, so the same edge is the one set. */
++.glass-slider .slider-thumb {
++    --reka-slider-thumb-transform: none;
++    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
++}
++
++.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
++.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
++    left: var(--slider-thumb-at) !important;
++}
++
++.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
++.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
++    right: var(--slider-thumb-at) !important;
++}
++
++.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
++    bottom: var(--slider-thumb-at) !important;
++}
++
++.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
++    top: var(--slider-thumb-at) !important;
++}
++
+ /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
+    same breath — the ring is beside it, on the track. */
+ .glass-slider:not([data-variant="spectrum"]) .slider-thumb:focus-visible {

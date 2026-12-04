@@ -1,0 +1,44 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit3-12
+
+ ❯ tests/components/ui/slider/zz-critic3.test.ts (6 tests | 1 failed) 494ms
+     × after a two-finger rest, a third finger's tap is read on its own and leaves no hold 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/zz-critic3.test.ts > critic r3: round 3's 149 at its edges > after a two-finger rest, a third finger's tap is read on its own and leaves no hold
+AssertionError: expected [ [ [ 15 ] ], [] ] to deeply equal [ [ [ 15 ] ], [ [ 15 ] ] ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,7 @@
+    [
+      [
+        15,
+      ],
+    ],
+-   [
+-     [
+-       15,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ tests/components/ui/slider/zz-critic3.test.ts:92:42
+     90|         pointer(root, "pointerup", 30, 10, C);
+     91|         await frame();
+     92|         expect([log.update, log.commit]).toEqual([[[15]], [[15]]]);
+       |                                          ^
+     93|         expect(await held(root)).toBe(false);
+     94|         pointer(root, "pointerup", 40, 10, B);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  01:33:07
+   Duration  1.07s (transform 437ms, setup 70ms, import 682ms, tests 518ms, environment 198ms)
+

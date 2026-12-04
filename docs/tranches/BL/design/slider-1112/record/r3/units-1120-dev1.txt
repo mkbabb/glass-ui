@@ -1,0 +1,70 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-20
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (12 tests | 2 failed) 837ms
+     × keeps a slide under way when a second finger lands on it 21ms
+       × moves the thumb over frames, never the whole gap in one, and ends on the finger 407ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it
+AssertionError: expected { update: [ [ 81 ], [ +0 ] ], …(3) } to deeply equal { update: [ [ 81 ], [ 85 ] ], …(3) }
+
+- Expected
++ Received
+
+  {
+    "commit": [
+      [
+-       85,
++       0,
+      ],
+    ],
+    "grab": 1,
+    "release": 1,
+    "update": [
+      [
+        81,
+      ],
+      [
+-       85,
++       0,
+      ],
+    ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:280:21
+    278|         pointer(root, "pointerup", 170, 11);
+    279|         await frame();
+    280|         expect(log).toEqual({ update: [[81], [85]], commit: [[85]], gr…
+       |                     ^
+    281|         wrapper.unmount();
+    282|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger
+AssertionError: expected undefined to be 56 // Object.is equality
+
+- Expected:
+56
+
++ Received:
+undefined
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:312:35
+    310|             await framesFor(400);
+    311|             const values = log.update.map(([v]) => v!);
+    312|             expect(values.at(-1)).toBe(56);
+       |                                   ^
+    313|             expect(values.length).toBeGreaterThan(2);
+    314|             const steps = values.map((v, i) => v - (values[i - 1] ?? 5…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  00:26:02
+   Duration  1.63s (transform 326ms, setup 40ms, import 532ms, tests 837ms, environment 112ms)
+

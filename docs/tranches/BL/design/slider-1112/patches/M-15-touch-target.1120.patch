@@ -2,24 +2,8 @@ M-15: the 44 px floor and a target per end of a range
 
 For release/11.2.0 at 88bb811f3 (11.1.4 merged forward, then the ports lane's fourteen 11.2.0 rows and the demo's dep-scan fix). Apply with git apply from the repo root, in the order LANDING.md gives.
 
-diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 8b48aae..7a69e65 100644
---- a/CHANGELOG.md
-+++ b/CHANGELOG.md
-@@ -5,6 +5,11 @@
- The third candidate for 11.2.0: rc.2 with the additions below. Nothing is removed or
- renamed.
- 
-+- **A slider meets the 44 px touch target.** On a coarse pointer a slider's box is 44 px
-+  on its short axis (`--slider-touch-target`, was 24 px), and each end of a range takes a
-+  44 px target of its own inside it, so a finger grabs the end it lands near. Nothing
-+  paints there, and a slider adds no width to its page.
-+
- - **A still constellation.** `StillConstellation` and its point type `StillPoint`, on
-   `/constellation`, draw a constellation from your own points as one SVG, with no canvas
-   and no frame loop. Edges take `--constellation-edge`, else the text colour; nodes take
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index fa44276..026480e 100644
+index b81b4f5..c4db8c2 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
 @@ -118,12 +118,23 @@

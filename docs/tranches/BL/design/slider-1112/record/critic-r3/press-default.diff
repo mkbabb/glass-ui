@@ -1,0 +1,12 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 2cc54a9..33341d0 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -209,6 +209,7 @@ function onPress(event: PointerEvent): void {
+     // Nothing else below the root sees the press while it is held, the root's own
+     // listeners included.
+     event.stopImmediatePropagation();
++    event.preventDefault();
+     if (!(event.target instanceof Element)) return;
+     if (intent || grabbed.value) {
+         leaveToPage(event.pointerId);

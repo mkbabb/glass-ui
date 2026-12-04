@@ -1,0 +1,10 @@
+== w-3.json: webkit 26.5 at 2026-12-04T05:52:47.498Z
+-- tap
+c3-20  first: now [23] upd 1 last [23] commit [[23]] grab 1 rel 1 | second: now [77] upd 2 last [77] commit [[23], [77]] grab 2 rel 2
+c3-12  first: now [23] upd 1 last [23] commit [[23]] grab 1 rel 1 | second: now [77] upd 2 last [77] commit [[23], [77]] grab 2 rel 2
+-- vjs
+c3-20  light: taps [[23], [77], [39]] range [[20, 50], [20, 93]] v0 commits 3 v1 commits 2 | dark: taps [[23], [77], [39]] range [[20, 50], [20, 93]] v0 commits 3 v1 commits 2
+c3-12  light: taps [[23], [77], [39]] range [[20, 50], [20, 93]] v0 commits 3 v1 commits 2 | dark: taps [[23], [77], [39]] range [[20, 50], [20, 93]] v0 commits 3 v1 commits 2
+-- veil
+c3-20  motion: held {'veil': True, 'lens': True, 'fv': True} 30ms veil True lens True fv True 500ms veil False lens False fv False 1500ms veil False lens False fv False | reduced: held {'veil': True, 'lens': True, 'fv': True} 30ms veil False lens False fv False 500ms veil False lens False fv False 1500ms veil False lens False fv False
+c3-12  motion: held {'veil': True, 'lens': True, 'fv': True} 30ms veil True lens True fv True 500ms veil False lens False fv False 1500ms veil False lens False fv False | reduced: held {'veil': True, 'lens': True, 'fv': True} 30ms veil False lens False fv False 500ms veil False lens False fv False 1500ms veil False lens False fv False

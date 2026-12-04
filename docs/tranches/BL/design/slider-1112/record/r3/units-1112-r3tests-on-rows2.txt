@@ -1,0 +1,133 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-12
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (12 tests | 4 failed) 829ms
+     × leaves a second finger to the page, with the press it lands beside 13ms
+     × keeps a slide under way when a second finger lands on it 14ms
+       × moves the thumb over frames, never the whole gap in one, and ends on the finger 407ms
+       × ends a slide released mid-glide where the thumb is 309ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside
+AssertionError: expected { …(4) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+-   "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "commit": [
++     [
++       15,
++     ],
++   ],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       0,
++     ],
++     [
++       15,
++     ],
++     [
++       0,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:276:21
+    274|         pointer(root, "pointerup", 170, 10);
+    275|         await frame();
+    276|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    277|         wrapper.unmount();
+    278|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it
+AssertionError: expected [ [ [ 81 ], [ 30 ] ], [ [ 30 ] ], 1 ] to deeply equal [ [ [ 81 ] ], [], +0 ]
+
+- Expected
++ Received
+
+  [
+    [
+      [
+        81,
+      ],
++     [
++       30,
+      ],
+-   [],
+-   0,
++   ],
++   [
++     [
++       30,
++     ],
++   ],
++   1,
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:297:55
+    295|         pointer(root, "lostpointercapture", 60, 10, "touch", second);
+    296|         await frame();
+    297|         expect([log.update, log.commit, log.release]).toEqual([[[81]],…
+       |                                                       ^
+    298|         pointer(root, "pointermove", 170, 11);
+    299|         pointer(root, "pointermove", 178, 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger
+AssertionError: expected 1 to be greater than 2
+ ❯ tests/components/ui/slider/touch-intent.test.ts:334:35
+    332|             // The finger is at 112: (112 − 10) / 180 of the range is …
+    333|             expect(values.at(-1)).toBe(57);
+    334|             expect(values.length).toBeGreaterThan(2);
+       |                                   ^
+    335|             const steps = values.map((v, i) => v - (values[i - 1] ?? 5…
+    336|             expect(Math.max(...steps)).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+    "grab": 1,
+    "release": 1,
+-   "update": [],
++   "update": [
++     [
++       57,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:349:25
+    347|             pointer(thumb, "pointerup", 112, 10);
+    348|             await framesFor(300);
+    349|             expect(log).toEqual({ update: [], commit: [], grab: 1, rel…
+       |                         ^
+    350|             wrapper.unmount();
+    351|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  00:41:08
+   Duration  1.43s (transform 229ms, setup 40ms, import 355ms, tests 829ms, environment 109ms)
+

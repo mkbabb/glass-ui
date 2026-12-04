@@ -1,0 +1,458 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit3-20
+
+ ❯ tests/components/slider.contract.test.ts (8 tests | 1 failed) 49ms
+     × reflects typed paint axes without utility-generated root classes 19ms
+ ❯ tests/components/ui/slider/Slider.loupe.test.ts (4 tests | 1 failed) 38ms
+     × closes the lens and the frost once the hold ends and their fades are done 8ms
+ ❯ tests/components/ui/slider/touch-intent.test.ts (12 tests | 10 failed) 823ms
+     × takes nothing from a press that moves across the track, the page's scroll 27ms
+     × keeps a held press's moves from reka, though its target holds the pointer 9ms
+     × takes nothing from a press that moves less than the threshold either way 9ms
+     × reads the axis of a vertical slider the other way 8ms
+     × sets the value of a tap once and commits it once 8ms
+     × takes a press a page's own lock hands on in a release, and leaves no hold 10ms
+     × leaves a second finger to the page, with the press it lands beside 5ms
+     × keeps a slide under way when a second finger lands on it 10ms
+       × moves the thumb over frames, never the whole gap in one, and ends on the finger 408ms
+       × ends a slide released mid-glide where the thumb is 308ms
+ ❯ tests/components/ui/slider/disabled-press.test.ts (2 tests | 2 failed) 45ms
+     × takes nothing from a mouse press 35ms
+     × takes nothing from a touch press 10ms
+ ❯ tests/components/a11y/coarse-target.test.ts (14 tests | 7 failed) 15ms
+     × the floor is SELF-LIMITING — max(), so lg is a no-op and nothing shrinks 4ms
+     × the SHORT axis is floored, and only it — the narrow one swaps with the orientation 1ms
+     × the floor token defaults to the 44px target 1ms
+     × the floor token is DECLARED, and the fallback literal says the same thing 1ms
+     × every rung clears the floor once the coarse rule applies 0ms
+     × each end of a range is the thumb's own target, and it paints nothing 1ms
+     × neither end's target covers the other's thumb: each reaches outward only 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.contract.test.ts > Slider > reflects typed paint axes without utility-generated root classes
+AssertionError: expected '' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+""
+
+ ❯ tests/components/slider.contract.test.ts:30:59
+     28|         // The slider's coarse floor is its own, on its short axis (st…
+     29|         // shared control floor would also set its length.
+     30|         expect(wrapper.attributes("data-control-target")).toBeUndefine…
+       |                                                           ^
+     31|     });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > the floor is SELF-LIMITING — max(), so lg is a no-op and nothing shrinks
+AssertionError: expected '\n        --slider-target-floor: max(…' to match /var\(--slider-touch-target,\s*2\.75re…/
+
+- Expected:
+/var\(--slider-touch-target,\s*2\.75rem\)/
+
++ Received:
+"
+        --slider-target-floor: max(
+            var(--slider-track-height, 0.375rem),
+            var(--slider-touch-target, 1.5rem)
+        );
+        min-block-size: var(--slider-target-floor);
+        min-inline-size: var(--slider-target-floor);
+    "
+
+ ❯ tests/components/a11y/coarse-target.test.ts:78:29
+     76|         // one arm is the rung's own height, the other the floor token
+     77|         expect(declaration).toMatch(/var\(--slider-track-height/);
+     78|         expect(declaration).toMatch(/var\(--slider-touch-target,\s*2\.…
+       |                             ^
+     79|     });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > the SHORT axis is floored, and only it — the narrow one swaps with the orientation
+AssertionError: expected '\n    .glass-slider {\n        --slid…' to match /\.glass-slider:not\(\[data-orientatio…/
+
+- Expected:
+/\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/
+
++ Received:
+"
+    .glass-slider {
+        --slider-target-floor: max(
+            var(--slider-track-height, 0.375rem),
+            var(--slider-touch-target, 1.5rem)
+        );
+        min-block-size: var(--slider-target-floor);
+        min-inline-size: var(--slider-target-floor);
+    }
+}"
+
+ ❯ tests/components/a11y/coarse-target.test.ts:90:23
+     88|         );
+     89|         const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\…
+     90|         expect(media).toMatch(
+       |                       ^
+     91|             /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\…
+     92|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > the floor token defaults to the 44px target
+AssertionError: expected 24 to be 44 // Object.is equality
+
+- Expected
++ Received
+
+- 44
++ 24
+
+ ❯ tests/components/a11y/coarse-target.test.ts:102:43
+    100|         const fallback = live.match(/var\(--slider-touch-target,\s*([\…
+    101|         expect(fallback).not.toBeNull();
+    102|         expect(Number(fallback![1]) * 16).toBe(TARGET_FLOOR_PX);
+       |                                           ^
+    103|     });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > the floor token is DECLARED, and the fallback literal says the same thing
+AssertionError: expected 24 to be 44 // Object.is equality
+
+- Expected
++ Received
+
+- 44
++ 24
+
+ ❯ tests/components/a11y/coarse-target.test.ts:116:43
+    114|         );
+    115|         expect(declared, `${SIZING} declares --slider-touch-target`).n…
+    116|         expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);
+       |                                           ^
+    117|         const fallback = live.match(/var\(--slider-touch-target,\s*([\…
+    118|         expect(Number(fallback[1])).toBe(Number(declared![1]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > every rung clears the floor once the coarse rule applies
+AssertionError: sm rung resolves to 24px: expected 24 to be greater than or equal to 44
+ ❯ tests/components/a11y/coarse-target.test.ts:129:15
+    127|                 Math.max(height, fallback),
+    128|                 `${size} rung resolves to ${Math.max(height, fallback)…
+    129|             ).toBeGreaterThanOrEqual(TARGET_FLOOR_PX);
+       |               ^
+    130|         }
+    131|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > each end of a range is the thumb's own target, and it paints nothing
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/a11y/coarse-target.test.ts:142:32
+    140|         )![1];
+    141|         const pseudos = [...media.matchAll(/([^{}]*::after)\s*\{([^}]*…
+    142|         expect(pseudos.length).toBeGreaterThan(0);
+       |                                ^
+    143|         for (const [, selector, body] of pseudos) {
+    144|             for (const part of selector.split(",")) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  tests/components/a11y/coarse-target.test.ts > G-COARSE-TARGET — the Slider's operable target clears the measured floor > neither end's target covers the other's thumb: each reaches outward only
+TypeError: Cannot read properties of null (reading '1')
+ ❯ tests/components/a11y/coarse-target.test.ts:166:16
+    164|             /\.glass-slider\[data-range\] \.slider-thumb ~ \.slider-th…
+    165|         );
+    166|         expect(lower![1]).toMatch(/--slider-end-on:\s*0px;/);
+       |                ^
+    167|         expect(upper![1]).toMatch(/--slider-end-back:\s*0px;/);
+    168|         expect(upper![1]).toMatch(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  tests/components/ui/slider/Slider.loupe.test.ts > Slider · loupe > closes the lens and the frost once the hold ends and their fades are done
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/ui/slider/Slider.loupe.test.ts:59:39
+     57|         for (let i = 0; i < 4; i++) await nextTick();
+     58|         await new Promise((r) => setTimeout(r, 0));
+     59|         expect(count(".glass-loupe")).toBe(0);
+       |                                       ^
+     60|         expect(count(".glass-focus-veil")).toBe(0);
+     61|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  tests/components/ui/slider/disabled-press.test.ts > a disabled slider > takes nothing from a mouse press
+ FAIL  tests/components/ui/slider/disabled-press.test.ts > a disabled slider > takes nothing from a touch press
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/disabled-press.test.ts:30:48
+     28|         );
+     29|         await nextTick();
+     30|         expect(root.hasAttribute("data-held")).toBe(false);
+       |                                                ^
+     31|         expect(wrapper.emitted("grab")).toBeUndefined();
+     32|         expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
++   "grab": 1,
+    "release": 0,
+-   "update": [],
++   "update": [
++     [
++       75,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:112:21
+    110|         pointer(window, "pointercancel", 153, 40);
+    111|         await frame();
+    112|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    113|         wrapper.unmount();
+    114|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       0,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:125:21
+    123|         pointer(root, "pointerup", 152, 30);
+    124|         await frame();
+    125|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    126|         wrapper.unmount();
+    127|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way
+AssertionError: expected [ [ 75 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     75,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:134:28
+    132|         pointer(window, "pointermove", 158, 10);
+    133|         await frame();
+    134|         expect(log.update).toEqual([]);
+       |                            ^
+    135|         expect(log.grab).toBe(0);
+    136|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:158:26
+    156|         pointer(window, "pointercancel", 24, 101);
+    157|         await frame();
+    158|         expect(log.grab).toBe(0);
+       |                          ^
+    159|         pointer(root, "pointerdown", 10, 100);
+    160|         pointer(window, "pointermove", 11, 88);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once
+AssertionError: expected [ [ 75 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     75,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:185:32
+    183|             pointer(root, "pointerdown", 150, 10);
+    184|             await frame();
+    185|             expect(log.update).toEqual([]);
+       |                                ^
+    186|             pointer(root, "pointerup", 151, 10);
+    187|             await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold
+AssertionError: expected [ [ 25 ], [ 75 ] ] to deeply equal [ [ 25 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      25,
+    ],
++   [
++     75,
++   ],
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:244:32
+    242|             pointer(root, "pointerdown", 150, 10);
+    243|             await frame();
+    244|             expect(log.update).toEqual([[25]]);
+       |                                ^
+    245|             pointer(root, "pointerup", 150, 10);
+    246|             await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:264:48
+    262|         root.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    263|         await nextTick();
+    264|         expect(root.hasAttribute("data-held")).toBe(false);
+       |                                                ^
+    265|         // A touch's target holds its pointer, so reka would act on th…
+    266|         root.setPointerCapture(second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it
+AssertionError: expected [ 1, [ [ 75 ] ] ] to deeply equal [ 1, [ [ 81 ] ] ]
+
+- Expected
++ Received
+
+  [
+    1,
+    [
+      [
+-       81,
++       75,
+      ],
+    ],
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:288:40
+    286|         pointer(window, "pointermove", 162, 11);
+    287|         await frame();
+    288|         expect([log.grab, log.update]).toEqual([1, [[81]]]);
+       |                                        ^
+    289|         pointer(root, "pointerdown", 40, 10, "touch", second);
+    290|         root.setPointerCapture(second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger
+AssertionError: expected 1 to be greater than 2
+ ❯ tests/components/ui/slider/touch-intent.test.ts:334:35
+    332|             // The finger is at 112: (112 − 10) / 180 of the range is …
+    333|             expect(values.at(-1)).toBe(57);
+    334|             expect(values.length).toBeGreaterThan(2);
+       |                                   ^
+    335|             const steps = values.map((v, i) => v - (values[i - 1] ?? 5…
+    336|             expect(Math.max(...steps)).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+    "grab": 1,
+    "release": 1,
+-   "update": [],
++   "update": [
++     [
++       57,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:349:25
+    347|             pointer(thumb, "pointerup", 112, 10);
+    348|             await framesFor(300);
+    349|             expect(log).toEqual({ update: [], commit: [], grab: 1, rel…
+       |                         ^
+    350|             wrapper.unmount();
+    351|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  21 failed | 19 passed (40)
+   Start at  01:32:33
+   Duration  1.89s (transform 547ms, setup 177ms, import 1.25s, tests 971ms, environment 640ms)
+

@@ -3,22 +3,22 @@
 For release/11.2.0 at 88bb811f3 (11.1.4 merged forward, then the ports lane's fourteen 11.2.0 rows and the demo's dep-scan fix). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index b57d6f7..3205783 100644
+index 5bda0e7..2cc54a9 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -301,7 +301,10 @@ onBeforeUnmount(() => {
-     listenForIntent(false);
+@@ -441,7 +441,10 @@ onBeforeUnmount(() => {
+     stopped.clear();
  });
  
--const { isHeld } = useDockHold(getRootEl, { enabled: () => intent === null });
+-const { isHeld } = useDockHold(getRootEl, { enabled: () => intent === null && !leftToPage });
 +// A disabled slider takes no hold: a press on it changes nothing it shows or reports.
 +const { isHeld } = useDockHold(getRootEl, {
-+    enabled: () => !props.disabled && intent === null,
++    enabled: () => !props.disabled && intent === null && !leftToPage,
 +});
  
  /* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
     match a script focus as `:focus-visible` unless a mouse focused something just before
-@@ -383,24 +386,6 @@ useDragVelocity({
+@@ -523,24 +526,6 @@ useDragVelocity({
      axis: () => (props.orientation === "vertical" ? "y" : "x"),
  });
  
@@ -43,7 +43,7 @@ index b57d6f7..3205783 100644
  // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
  // With `loupe` set, while this slider is held the world behind it frosts and the
  // slider stays crisp. Without it nothing outside the control changes on a grasp. The
-@@ -411,8 +396,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
+@@ -551,8 +536,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
  // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
  // not bubble from a scroller, capture still reaches it, so one listener covers every
  // scroller.
@@ -71,7 +71,7 @@ index b57d6f7..3205783 100644
  
  function writeVeilCentre(): void {
      const host = getRootEl();
-@@ -442,9 +445,9 @@ function writeVeilCentre(): void {
+@@ -582,9 +585,9 @@ function writeVeilCentre(): void {
  // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
  // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
  // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
@@ -84,7 +84,7 @@ index b57d6f7..3205783 100644
  const loupeTrackW = ref(0);
  let loupeThumbD = 0;
  const loupeShown = computed(
-@@ -504,7 +507,7 @@ function onViewportMove(): void {
+@@ -644,7 +647,7 @@ function onViewportMove(): void {
      writeLoupeGeometry();
  }
  
@@ -93,7 +93,7 @@ index b57d6f7..3205783 100644
      if (!open) {
          trackViewport(false);
          return;
-@@ -518,7 +521,7 @@ watch(grasping, async (open) => {
+@@ -658,7 +661,7 @@ watch(grasping, async (open) => {
  watch(
      own,
      () => {
@@ -102,7 +102,7 @@ index b57d6f7..3205783 100644
      },
      { deep: true },
  );
-@@ -628,9 +631,8 @@ onMounted(() => {
+@@ -768,9 +771,8 @@ onMounted(() => {
              the lens sits outside every glass stack. The clone is a SECOND RENDER of the
              track at `--s: 3`, laid out once; only its transform moves per value.
              Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
@@ -114,7 +114,7 @@ index b57d6f7..3205783 100644
          -->
          <Teleport to="body">
              <span
-@@ -669,9 +671,6 @@ onMounted(() => {
+@@ -809,9 +811,6 @@ onMounted(() => {
                  />
              </span>
              <!--
@@ -124,7 +124,7 @@ index b57d6f7..3205783 100644
                  THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                  all rather than carrying it and cancelling it: the cancel was a
                  `backdrop-filter: none` pair whose unprefixed half the build dropped,
-@@ -692,17 +691,7 @@ onMounted(() => {
+@@ -832,17 +831,7 @@ onMounted(() => {
                  <SliderRange
                      class="slider-range"
                      :class="v !== 'spectrum' && 'glass-liquid-fill'"
@@ -144,10 +144,24 @@ index b57d6f7..3205783 100644
          </SliderTrack>
          <!--
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index b18120c..fa44276 100644
+index c5beb26..b81b4f5 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
-@@ -340,16 +340,9 @@
+@@ -304,11 +304,8 @@
+    under-shadow persist by construction rather than by remembering to re-inline a leg.
+    STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
+    here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
+-   HOVER ONLY, and that is a ruling: the HELD leg's density belongs to the grasp
+-   register, which sheds the fill's ink to 0.6× while the hand is on it. Two density
+-   authorities on one channel would multiply (100% × 0.6 = 60%) and the grab would
+-   read LIGHTER than rest. Touch has no approach, and needs none — the grasp optic is
+-   its answer. */
++   HOVER ONLY. A mouse that holds the slider is over it, so its held fill keeps this
++   strength. A touch has no approach, and its held fill stays at the rest strength. */
+ .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+     --liquid-fill-strength: 100%;
+ }
+@@ -340,16 +337,9 @@
      transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
  }
  
@@ -165,7 +179,7 @@ index b18120c..fa44276 100644
          --liquid-fill-strength var(--duration-fast) var(--ease-standard),
          --liquid-fill-paint var(--duration-fast) var(--ease-standard),
          box-shadow var(--duration-fast) var(--ease-standard);
-@@ -580,15 +573,9 @@
+@@ -580,15 +570,9 @@
      transition: filter var(--duration-normal) var(--ease-standard);
  }
  

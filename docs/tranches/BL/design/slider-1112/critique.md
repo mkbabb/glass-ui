@@ -112,3 +112,218 @@ The critic's cells (`record/critic-r1/c-1.json`, Chromium 149.0.7827.55; `w-1.js
 - Firefox, and the GPU lane.
 - The whole vitest suite on a cure. The slider, chip, coarse-target, style, sheet and dock suites ran, and both halves of `npm run typecheck`.
 - The consumers' own builds and tests on the cures. Each consumer was read from source at its origin/master.
+
+## Round 2 (critic, claude-opus-5-5, 2026-12-03 from 23:32)
+
+Read whole: the brief (RELEASE-TRAIN.md §5 B25, §1.1's slider rows, §2.1 to §2.3, §7, and §8 with every amendment); RELEASE-TRAIN-CHECK.md round 2 (L9 (a) and each line naming B25, 149, 152 or M-15); the 05:52 and 07:34 lines of `driver/resume/PAUSE-2026-12-02-reboot.md` (row 210 folded into ports' 146, M-15 added); ROOT.md, SITES.md and LANDING.md as they stood at 23:31; all 13 patches, each compared with its round-1 copy in `record/r1-patches/`; `record/r2/landing-check.txt` and `tools/r2/landing.sh`; round 1's critique; the pending patches of other lanes on the same files, including those rewritten after the build seat's 23:18 check (sheet-rows' `cure.patch` and `rows/mb-08.patch` at 23:35, surfaces' `r167.patch` at 23:37 and its two over-sheet-rows cuts, phone-register's `cure.patch`, ports' 52a, 146 and 11.1.x order); reka-ui 2.10.1's `SliderImpl.js` pointer handlers; `useDockHold.ts`; each consumer's slider hooks at its origin/master by `git grep` over source files (value.js `b447e4304`, keyframes.js `64535530`, fourier-analysis `8fa4188`, daraksha `2ae018b`, gaggle `648b2b05`, sci-report `bbcbd503`, hassio-config `a820751bb`).
+
+The heads, git log read at 23:32: release/11.2.0 at `88bb811f3` and release/11.1.2 at `7d760cd54`, the heads LANDING names. Each was archived without `docs/` into its own git root (`trees/crit2-20`, `trees/crit2-12`, `node_modules` linked). Branches: `base`; `cure` (the six `.1120` cuts in LANDING's order on 11.2.0, the five bare `.1112` cuts on 11.1.2); `bite` (the base's src with the cure's test files). Both `cure` trees are byte-equal to the build seat's `rows2` trees in `src`, `tests` and `CHANGELOG.md`. Scripts, page, probe and readings: `record/critic-r2/`.
+
+### Verdict: holds after fixes
+
+152, 148 and 150 hold on their own, as round 1 found. Their added and removed lines are the same as round 1's, and they apply on both heads as LANDING says. 219 holds its own claims and gains a witness the record does not list (Reduce Motion, below), but it needs 149 under it on both lines.
+
+Round 2's three cures hold. With value.js's lock installed, the cure reads as the head in both engines, light and dark, and a third tap after the range still sets its value, so no press is left held. M-15's targets reach outward only and never cover the other thumb, in every direction, inversion and orientation. `slider.stream.test.ts` passes 10 of 10 runs on both cures.
+
+Two items block 149:
+- a second finger that lands while the first press is held slides the value with no gate, no `grab` and no `release`, and the resting finger's lift then lands as a tap over the drag;
+- a thumb drag stands still through its first 10 px and then catches up with the finger in one frame, 9.6 px, where the head's largest step on the same drag is 3.2 px.
+
+M-15 stays in review, with three owed items. 219 waits for 149.
+
+### Applies, stacks, units
+
+- **11.2.0.** The six apply in order on `88bb811f3`. 149, 152 and 148 apply alone. 150 and M-15 apply over 152 alone; 219 needs 149, 152 and 150. M-15 applies over 152 without 149 (owed item 2).
+- **11.1.x, bare.** The five apply in order on `7d760cd54`; 149, 152, 148 and 150 alone; 219 needs 149 and 150.
+- **11.1.x over ports' order** (44 to 64a): the twelve, then 149, the over-ports 152, 148, the over-ports 150 and 219, all apply.
+- **Beside other lanes, on 11.2.0, both orders each** (`record/critic-r2/stack.txt`): sheet-rows' `cure.patch` and `rows/mb-08.patch` as rewritten at 23:35: the second of the pair takes `git apply -3` on `sheet/detents/use.ts`'s comment, clean, as LANDING says. Sheet-rows, then surfaces' `r167` and `r203` over-sheet-rows cuts, then the six: clean apart from that `-3`. Surfaces' bare `r167` (23:37) and `r203`, and phone-register's `cure.patch`: no conflict.
+- **Units** (`record/critic-r2/units-*`, `--maxWorkers=2`):
+  - The slider, chip, coarse-target, style-gate and dock suites on each cure: 433 passed, 1 expected fail (the dock lattice's authored `it.fails`) and 1 skipped on 11.2.0; 380, 1 and 1 on 11.1.x.
+  - `slider.stream.test.ts`: all six cases in 10 of 10 runs on each cure.
+  - The cure's test files on the base's src: 17 of 36 fail on 11.2.0, 11 of 35 on 11.1.2. The touch-intent cases that should pass on a head ("starts the slide once it moves along", "a mouse press") pass there; the rest bite.
+  - `second-finger.test.ts` (the critic's probe, not in any patch): fails on both cures (blocking item 1).
+
+### The rows, as read here
+
+The critic's cells: `record/critic-r2/c-2.json` and `c-2b.json` (Chromium 149.0.7827.55), `w-2.json` (Playwright WebKit 26.5), on four builds of the critic's page: `b20` and `c20` (11.2.0 base and cure), `b12` and `c12` (11.1.2 base and cure). 390 × 844 with touch and a coarse pointer; 1440 × 900 with a mouse for the veil.
+
+**149.**
+- Swipe (Chromium): a vertical swipe on the track scrolls the page 184 px (`c20`) and 181 px (`c12`) and leaves the value at 50 with no update; on both heads the page stays at 0 and the value goes to 66. It bites and holds.
+- Tap: one update and one commit on both cures in Chromium and in WebKit. In WebKit both heads set the value and commit nothing, as ROOT says.
+- value.js's lock (`vjs`, its origin/master file, unchanged), in Chromium and WebKit, light and dark: taps at 25 % and 75 % read 23 and 77 on all four builds, a third tap after the range reads 39, and the range's taps read [20, 50] and [20, 93]. Commits match the head's tap for tap, with three `grab` and three `release`. Round 1's item 1 holds.
+- **A second finger** (Chromium, CDP touches): finger A rests on the track at 80 %, finger B lands at 20 % and moves 48 px along while A stays.
+  - Both cures: during B's moves the value goes 50, 53, 55, 58, 60, 63 with `grab` 0 and `release` 0, and the page does not scroll. When the two lift, A's release is read as a tap: the value jumps from 63 to 82 in one frame, and 82 is committed twice.
+  - Both heads: A's press sets 82, B's moves take it to 30 after one `grab`, and 30 stands after the lift (also committed twice).
+  - The cause: `onPress` stops a second press (`if (intent || ...) return` after `stopImmediatePropagation`), but `onHeldPointer` stops only the held pointer and `declined`. B's target holds B's pointer from its press on, and reka's `pointermove` acts on any pointer its target holds (`SliderImpl.js:53-56`), so it slides on B's moves without having seen B's press. That is the round-1 cause ROOT lists third, left open for a second pointer.
+  - In use: a palm or a resting thumb on a phone or a wall tablet, with a finger dragging on the same slider. The value streams with the hand's contract off (no `grab`, so a model written meanwhile moves the thumb under the finger, and the dock hold stays off), and the lift of the resting touch then overrides the drag.
+- **The slide's start** (Chromium; a drag from the thumb's centre at 2 px a frame, the thumb's place read every frame): on both heads the largest one-frame step is 3.2 px; on both cures the thumb stands still through the first 10 px and then moves 9.6 px in one frame. A track press jumps on both heads (67 px, at the press) and on both cures (58 px, at the slide's start), the same kind of step, from reka's track rule; that one predates this lane.
+- The round-1 owed lines (the drifting short slide, the native listeners) are in ROOT and SITES as asked.
+
+**M-15** (in review).
+- Ends in every direction (`ends2`, Chromium, light and dark): horizontal, inverted, RTL, inverted RTL, vertical and vertical inverted, at [45, 50], [95, 100], [0, 5] and [30, 70]. On `c20` every root is 44 px on its short axis; a point 12 px outward from either thumb hits that thumb wherever the box reaches that far, and never the other; the thumbs' centres hit as on the head; 6 px inward reads as on the head. On 200 px vertical sliders [45, 50] puts the thumbs' centres 8.6 px apart, so the upper thumb covers the lower centre on the head and the cure alike. The page reads 390/390. `c12` reads as `b12` (no M-15 there). WebKit reads every one of these hits as Chromium does, on all four builds, light and dark.
+- The record states the shape's cost (an end's own target is 44 px along only at its end of the travel) and SITES asks atlas. That stands as LANDING puts it.
+
+**152, 148, 150.** Unchanged since round 1 in what they add and remove; round 1's cells stand. The consumers read here set no thumb width (148 places the thumb from the track height), and value.js's channel thumbs' `position: relative` loses to reka's inline `position: absolute`.
+
+**219.**
+- A disabled press, the carriers' removal and the loupe's close: as round 1 found.
+- **A witness the record does not list, read here:** with `loupe` set, at 1440 with a mouse, a drag and release. With motion, the veil and the lens are gone by 500 ms on all four builds. Under Reduce Motion, both heads keep the veil and the lens mounted (and the root's `data-focus-veil` set) 1.5 s after the release, since the carrier's `transitionend` never comes on a zero clock; both cures close them at once. WebKit reads the same on all four builds. ROOT should add it to 219's readings.
+- **What a touch hold shows** (`engage`, Chromium): at rest, under a still finger, and held mid-slide, both cures read the same fill (ink alpha 0.88, no transform, the 14 px blur, no carriers) and the same thumb; only `data-held` changes, once the slide starts. On both heads the press sheds the ink to 0.528 and squashes the fill 1.02 × 0.94 at once. See "For the orchestrator".
+
+**Rows closed with no patch** (208, 151, 172, 204) and the routed rows (210's forced-colours half, 169, 188): the build seat's readings and routings stand. Row 210 left this lane at 05:52, folded into ports' 146.
+
+**Semver.** No fix adds an export, prop, slot, event or manifest token. What the fixes remove is not public: `--slider-range-origin` (undocumented; value.js's smoke fence is named in SITES), `data-control-target` on the Slider's root (README's attribute stays and does not name the Slider), the selected Chip's `scale`, and the grasp inputs with `--glass-veil-rest` and `--glass-veil-rung` on `.glass-liquid-fill`, which are not among `liquid-fill.css`'s four documented knobs; no consumer mounts `.glass-grasp-carrier`. M-15 moves `--slider-touch-target`'s default from 1.5rem to 2.75rem, a new default in a minor, as LANDING says.
+
+### Blocking
+
+1. **149: a second touch is held from reka but its moves are not.** Treat a touch or pen press that `onPress` stops while another is held as one left to the page: stop its moves and its release at the root, as `declined` does for one pointer (a set of stopped pointer ids in place of the one `declined`, each cleared on its own release or cancel). Then decide what the resting press does when it lifts: as built it lands as a tap at its own point. A second finger is more likely a page gesture than a choice of value, so declining the held press when a second touch lands is the simpler rule; whichever is chosen, ROOT says so.
+   - Add a unit case (the critic's `record/critic-r2/tools/second-finger.test.ts` fails on round 2's cure as it stands).
+   - Re-read the `twofinger` cell RED on round 2's cure and GREEN on the fix in Chromium. Playwright WebKit has no multi-touch; say so in ROOT.
+2. **149: the catch-up at the slide's start is a one-frame step.** The thumb stands through the 10 px the brief asks for and then jumps 9.6 px, a step the head does not have on the same drag. Either let the thumb glide to the finger at the slide's start (the grab easing from the landing point to the finger's, on the fast clock), or bring the orchestrator's ruling that the step stands as the cost of the 10 px rule. Then re-read the `catchup` cell: the largest one-frame step against the head's, and the value and commit at the end equal to the head's (63 and one commit here).
+
+### Owed
+
+1. **M-15's CHANGELOG line** goes into the 11.2.0-rc.3 section, which was tagged (`v11.2.0-rc.3`) and published. It belongs in the section the next candidate opens; LANDING's conditional ("if rc.3's section has closed") has already happened.
+2. **M-15 needs 149 to land first, though its patch applies without it.** Over 152 alone it applies clean, and a 44 px box with `touch-action: none` widens the strip that refuses a vertical scroll over each slider from 24 to 44 px, on atlas's Filters body among others. LANDING's order line ("150 and M-15 need 152 under them") should name 149 as M-15's base.
+3. **219's readings:** the Reduce Motion veil close above, RED on both heads and GREEN on both cures.
+4. **Stale comments after 150 and 219**, in their cuts: `slider/styles.css:3` still names "the weight-train", and `:360-363` gives the grasp register's ink shed and "the grasp optic" as the reason the approach is hover-only and touch needs none. Neither is on the slider after 219.
+5. **ROOT 150's design note and LANDING's held-scrubber line.** "The press on a slider shows in the tint, the hold and the loupe" does not hold for a default scrubber on touch, and the bare hold is not 11.1.x's alone: 11.2.0's tint moves only when the value leaves its bound, and the `engage` cell reads no change on either cure. Restate both lines from the reading.
+6. **LANDING, 219's row:** "ready to land once 149 lands" now waits on both blocking items.
+
+### For the orchestrator
+
+- **The touch hold paints nothing after 150 and 219, on both lines** (`engage` above). The brief orders both removals, and each row's own claim holds; together they leave a held scrubber on touch with no sign of the hand until the value moves. The breath-of-life edict reads on it. The slider's weight under the hand is the expanded view's (11.4.0); until then the choice is the orchestrator's: land both as ordered, or keep a press sign that does not move the fill's end (an ink step on its own clock, say) in one of them.
+- **The track press's jump** (67 px on the heads, 58 px on the cures, in one frame) is reka's track rule and predates this lane. The "nothing changes instantly" law reads on it as on blocking item 2; it is not this lane's to cure in a fix.
+
+### Machine and process
+
+- Every build, unit run and browser run went through `guarded`, one heavy run at a time from this seat: the units (23:42 to 23:44), the four builds, and the Chromium cells (`c-2.json` at 23:49, `c-2b.json` at 23:53). vitest ran with `--maxWorkers=2`. Each browser run launched one headless browser with a new context per cell, every context and the browser closed in a `finally`, and the page server stopped on exit.
+- The WebKit run was queued under `guarded --exclusive webkit` at about 23:45, behind other sessions' WebKit runs. It took the lock after 00:02, waited for headroom (load 44), ran from 00:10 to 00:11 (exit 0) and wrote `w-2.json`. The Chromium runs ran while it waited for the lock, one at a time.
+- The zone read 2,616 elements at 23:32, and free disk was 201 GB. The guard refused no run.
+- The critic's trees (`trees/crit2-20`, `trees/crit2-12`, `trees/crit2-dist`, 70 MB in all, `node_modules` links only): the permission check refused `rm -rf` on the two source trees at 23:56, once the units and builds were done. It was not tried again, nor on `crit2-dist`. Each has a "NOT deleted" line in `~/.dev-logs/disk-reclaim/DELETED.tsv` and is left for the owner. The build seat's trees are untouched.
+- Apart from those log lines, nothing outside `slider-1112/critique.md`, `slider-1112/record/critic-r2/` and the critic's own trees was written. Nothing was staged or committed. The release checkout and the consumers were read with `git -C`, `git log`, `git show`, `git grep` and `git archive` only.
+
+### What was not run
+
+- A real iPhone or Safari, and touch moves or multi-touch in WebKit (Playwright's WebKit has taps only), so items 1 and 2 are Chromium's readings.
+- Firefox, and the GPU lane (row 169 stays routed).
+- The whole vitest suite on a cure; the slider, chip, coarse-target, style-gate and dock suites ran.
+- The consumers' own builds and tests on the cures; each consumer was read from source at its origin/master.
+
+## Round 3 (critic, claude-opus-5-5, 2026-12-04 from 00:55)
+
+Read whole: the brief (RELEASE-TRAIN.md §5 B25 and §8 with its amendments); RELEASE-TRAIN-CHECK.md round 2 (L9 (a) and each line naming B25, 149, 152 or M-15); ROOT.md, SITES.md and LANDING.md as they stood at 00:53; all 15 patches, each compared with round 2's copy; round 2's critique; the pending patches of other lanes on the same files (ports' 52a, 52b, 146 and its 11.1.x order, sheet-rows' `cure.patch` and `rows/mb-08.patch`, surfaces' `r167` and `r203` with their over-sheet-rows cuts, phone-register's `cure.patch`), none changed on the slider files since 00:39; reka-ui 2.10.1's `SliderImpl.js` pointer handlers; `useDockHold.ts`; the dock's press tracker in `useDockState.ts`; each consumer's slider files at its origin/master by `git grep` and `git show` (value.js `b447e4304`, keyframes.js `64535530`, fourier-analysis `8fa4188`, daraksha `2ae018b`, gaggle `648b2b05`, sci-report `bbcbd503`, hassio-config `a820751bb`, all as in round 2).
+
+The heads, git log read at 00:55: release/11.2.0 at `88bb811f3` and release/11.1.2 at `7d760cd54`, the heads LANDING names. Each was archived without `docs/` into its own git root (`trees/crit3-20`, `trees/crit3-12`, `node_modules` linked). Branches: `base`; `cure` (the six `.1120` cuts in LANDING's order on 11.2.0, the five bare `.1112` cuts on 11.1.2); `ready` (152, 148 and 150 alone); `bite` (the base's src with the cure's test files); and on 11.2.0 `fix`, the cure plus the one line in `record/critic-r3/press-default.diff` (blocking item 1). Both `cure` trees equal the build seat's `rows3` trees. Scripts, page, probe and readings: `record/critic-r3/`.
+
+### Verdict: holds after fixes
+
+Round 2's two blocking items are cured on both lines, in every cell the critic could build for them. A second finger, whether it lands while the first rests or while it slides, moves nothing, and the hold and veil follow the sliding finger alone. The thumb's slide start now glides, with a largest step of 3.2 px, the same as the heads. 152, 148 and 150 hold on their own on both lines, in both engines. Round 2's six owed items are done.
+
+One item blocks 149. It is new in this round and comes from the cure: the touch press the root holds no longer has its default prevented. As a result a tap now sends the platform's compatibility mouse events, and in WebKit the tapped slider stays `:hover` with its fill at full strength. The cure is one line, read in Chromium (below). 219 and M-15 wait on 149 as LANDING says.
+
+### Applies, stacks, units
+
+- **11.2.0.** The six apply in order on `88bb811f3`. 152, 148 and 150 apply alone and in order, and M-15 applies over those three without 149, as round 2 found (LANDING names 149 as its base).
+- **11.1.x, bare.** The five apply in order on `7d760cd54`.
+- **11.1.x over ports' order** (44 to 64a): the twelve, then 149, the over-ports 152, 148, the over-ports 150 and 219, all apply. With 146's 11.1.x cut after the twelve, 149 applies with `-3` and 150 and 219 fail, as LANDING says. The over-ports 152 fails there too, where LANDING says it applies with `-3` (owed item 3). Ports keep 146 for 11.2.0, so the release seat is not given this order. The bare five, then ports' twelve, fails at 52a; LANDING puts ports first.
+- **Ports' 52b** is on `88bb811f3` already: it reverses clean there, and it touches no slider file.
+- **Beside other lanes, on 11.2.0, both orders each** (`record/critic-r3/stack.txt`). Sheet-rows' `cure.patch` and `rows/mb-08.patch` each take `-3` against 149, clean, in either order, on `sheet/detents/use.ts`'s comment, as LANDING says. Sheet-rows, then surfaces' two over-sheet-rows cuts, then the six: clean apart from that `-3`; also clean in the reverse order. Surfaces' bare `r167` and `r203`, and phone-register's `cure.patch`: no conflict. On 11.1.x the five beside sheet-rows (the same `-3`) and phone-register: clean. Both trees were left clean.
+- **Units** (`record/critic-r3/units-*`, `--maxWorkers=2`):
+  - The slider, stream, contract, coarse-target, chip, style-gate, no-overshoot, dock and sheet suites on each cure: 510 passed, 1 expected fail (the dock lattice's authored `it.fails`) and 1 skipped on 11.2.0; 457, 1 and 1 on 11.1.x.
+  - The same suites on `ready` (152, 148 and 150 alone): 495, 1 and 1 on 11.2.0; 443, 1 and 1 on 11.1.x.
+  - `slider.stream.test.ts`: all six cases in 10 of 10 runs on each cure.
+  - The cure's test files on the base's src: 21 of 40 fail on 11.2.0, 15 of 39 on 11.1.2. The cases that should pass on a head pass there.
+  - Round 2's `second-finger.test.ts` passes on both cures.
+  - The critic's `crit3.test.ts` (six cases at 149's edges): five pass on both cures. They cover a slide that keeps its hold when a second finger lands, a mouse press after a two-finger gesture taking the hold, a pen id reused after a stopped stroke with no capture loss, an unmount mid-glide, and a second finger during the glide. The sixth asserts a commit after a third finger's tap. It fails on both cures, but in that harness a lone tap commits nothing either, on the cure. So the failure belongs to the harness, not the row. Chromium reads the same gesture right (`thirdtap`, below).
+
+### The rows, as read here
+
+The critic's cells: `record/critic-r3/c-3.json`, `c-3-third.json`, `c-3-hover.json`, `c-3-fix.json` and `c-3-ready.json` (Chromium 149.0.7827.55), and `w-3.json`, `w-3-ready.json` and `w-3-hover.json` (Playwright WebKit 26.5). They ran on the critic's page across seven builds: `b20` and `c20` (11.2.0 base and cure), `b12` and `c12` (11.1.2 base and cure), `r20` and `r12` (`ready`), and `f20` (`fix`). Phones were 390 × 844 with touch and a coarse pointer; the veil, mount and held cells used 1440 × 900 with a mouse.
+
+**149.**
+- **Second finger** (Chromium, CDP touches):
+  - `twofinger` (A rests at 80 %, B lands at 20 % and moves 48 px): on both cures the value stays 50 and nothing is emitted, with no hold; a lone tap after sets 29 with one commit, one `grab`, one `release`. On both heads B's moves take the value to 30, committed twice.
+  - `twoslide` (A slides, then B lands and moves): on both cures the value holds through B, ends at 72 with one commit, one `grab` and one `release`. On both heads B pulls it to 33 and the end is committed twice.
+  - `holdtwo` (with `loupe`):
+    - A slides, then B lands. On both cures the hold, the veil and the lens stay through B; the value ignores B; after A's lift there is one commit, and the veil and lens are gone by 740 ms. Both heads jump to 28 and commit twice.
+    - A rests, then B lands. Both cures show no hold, veil or lens, and nothing moves. Both heads show all three at A's press, and B moves the value.
+  - `thirdtap` (new): A rests, B lands, A lifts alone, then C taps while B rests, then B lifts. On both cures C's tap sets 29 with one commit, one `grab`, one `release` and no hold; B's lift changes nothing; a later lone tap sets 61. On both heads the value goes to 18 at A's lift and to 29 at C's tap, with three commits.
+  - Playwright's WebKit has no multi-touch, as ROOT says.
+- **The slide's start** (Chromium):
+  - `catchup`: from the thumb, the largest step is 3.2 px on all four builds, ending on 63 with one commit.
+  - `stillglide` (the finger crosses 10 px and stops): the cures close the gap in four steps of 3.2 px, settled about 197 ms after the last move. The heads' two steps are 6.4 px.
+  - `rangeglide` (the upper end, from its centre and 12 px outward) and `vglide` (vertical range): the same largest step and end value as the heads. On `c20` the outward press lands on the thumb (M-15); elsewhere it lands on the lane, as on the heads.
+  - The two named costs read as ROOT states them. The flick's largest step is 16 px against the head's 12.8. A slide lifted within the glide commits 51 or 52 against 54, the value the thumb shows at the lift.
+- **Swipe** (Chromium): the page scrolls 178 to 191 px on the cures and the value stays 50, with nothing emitted. On the heads the page stays put and the value goes to 66.
+- **Taps and value.js's lock**: `tap` and `vjs` read as the heads in Chromium and WebKit, light and dark. In WebKit both heads set the value and commit nothing; both cures commit once.
+- **The held press's default (blocking item 1)**:
+  - `tapfocus` records every pointer, mouse and focus event of a tap on the track and on the thumb. On both cures a tap now delivers `mousedown` and `mouseup` on the thumb, in both engines. In WebKit it also delivers `click`. On the heads Chromium delivers `click` alone and WebKit delivers none of the three. Focus and the ring read as on the heads.
+  - `taphover`, in WebKit: on both cures the tapped slider is `:hover` from 60 ms to 2.16 s after the tap, and its fill sits at full strength (`--liquid-fill-strength` 100 % against 88 %). On both heads it is not `:hover` and the fill is back at 88 %.
+  - In Chromium the tapped slider stays `:hover` on heads and cures alike (a phone, and a 1280 touch laptop).
+  - The cause: reka's `pointerdown` handler calls `preventDefault()` on the press (`SliderImpl.js:49`). The cure stops the trusted press before reka sees it and later hands reka a synthetic copy. reka's `preventDefault()` then lands on the copy, and the trusted press's default (the compatibility mouse events, and in WebKit the hover they bring) runs.
+  - 219's rewritten comment on the hover rule says "A touch has no approach, and its held fill stays at the rest strength."
+  - `f20`, the cure plus `event.preventDefault()` beside the `stopImmediatePropagation()` in `onPress`, in Chromium: the event stream reads as the head's (`click` alone), and the swipe still scrolls (189 px). `tap`, `vjs`, `twofinger`, `twoslide`, `catchup`, `glide` and `holdtwo` read as `c20`. The same build in WebKit was not read: its run waited in the lock queue and was stopped (Machine and process). In WebKit the heads are the witness, since they prevent the same default through reka and read neither the mouse events nor the hover.
+
+**152, 148, 150** (ready to land). Each applies alone and in LANDING's order on both heads, and the suites pass on `ready` on both lines.
+- `mount` (Chromium and WebKit, 1440 and 390, values 0, 50 and 100): the heads paint the thumb 10 px off in the first frame and shift once; the `ready` builds paint it at rest from the first frame, at the head's rest place.
+- `held` (Chromium and WebKit, with motion and reduced): the fill's end moves 0.02 px at most on `ready`, against 42 px in Chromium and 29 to 31 px in WebKit on the heads with motion.
+- `chip`: the selected chip keeps scale `none` and pans nothing on `ready` (the heads scale 1.074 and pan 11 px).
+- `axis`: at 390 with a coarse pointer the horizontal root keeps its 160 px inline floor and gains the 24 px block floor; the heads collapse it to 92 px.
+- `width`: at 360 and 390 the page does not widen on either build.
+- 150's round-3 change is its header comment. Its stylesheet still says the `.slider-range` state legs "RIDE TINT, INSET SHADOW OR TRANSFORM" (`styles.css:358` on the 11.2.0 cure), and after 150 none rides a transform (owed item 2).
+
+**219.**
+- On both cures, under Reduce Motion, the veil, the lens and `data-focus-veil` close at once after the release. On both heads they stay 1.5 s on. With motion all four builds close by 500 ms.
+- `engage` reads as round 2: no carriers, no transform, ink 0.88 at rest, under a still finger and held mid-slide.
+- It still needs 149's hold line under it.
+
+**M-15** (in review). Unchanged in source and tests since round 2, and round 2's cells stand. Its CHANGELOG line now sits in LANDING, and its base names 149.
+
+**Rows closed with no patch** (208, 151, 172, 204) and **the routed rows** (210's forced-colours half, 169, 188): the build seat's readings and routings stand.
+
+**Semver.** No fix adds an export, prop, slot, event or manifest token, and `package.json` is unchanged. The custom properties the fixes add are inner terms of the slider's own stylesheet: `--slider-thumb-at` (148) and reka's own `--reka-slider-thumb-transform`. M-15 adds `--slider-end-slop`, `--slider-end-back` and `--slider-end-on`, and moves `--slider-touch-target` to 2.75rem, in the minor as a new default. The removals are round 2's list, none of them public.
+
+**Consumers** (read-only, origin/master). After blocking item 1 the compatibility mouse events go back to what the heads send, so the consumers' click handlers near their sliders see what they saw before. These are sci-report's filter resets, fourier's and daraksha's dock controls, keyframes' bake button and value.js's copy buttons, each on its own button and not an ancestor of a slider. The dock's press tracker (`useDockState`) follows a tap's compatibility events when they come and the next press when they do not, so it reads either stream. value.js's smoke fence on `--slider-range-origin` is in SITES.
+
+### Blocking
+
+1. **149: the held touch press's default is no longer prevented.** Call `event.preventDefault()` on the trusted touch or pen press that `onPress` holds, beside its `stopImmediatePropagation()` (`record/critic-r3/press-default.diff`, one line, in both cuts). The head prevents that default through reka, and nothing in the cure needs the default to run: neither the scroll on a swipe (which `touch-action` decides) nor the focus (which reka gives).
+   - Add a unit case: a trusted touch press on the root comes back `defaultPrevented`.
+   - Re-read `tapfocus` and `taphover` in WebKit, RED on the round-3 cure and GREEN on the fix, and `swipe`, `tap` and `vjs` in Chromium and WebKit.
+
+### Owed
+
+1. **ROOT 149 and LANDING: what a still finger shows with `loupe` set.** On touch the loupe and the veil now open at the slide's start, not at the press. A finger that rests on the thumb shows neither until it moves 10 px along or lifts (`holdtwo`, A resting: the heads show the hold, the veil and the lens at once, and both cures show none). That follows from the gate, and the swipe is why. But ROOT and LANDING say only that the loupe opens with `loupe` set; they should say when.
+2. **150's cuts: the stale comment** at `slider/styles.css:358` (11.2.0 cure), "STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM". After 150 no leg rides a transform.
+3. **LANDING's 11.1.x line with 146.** Over 146's 11.1.x cut the over-ports 152 does not apply. By context it fails at `Slider.vue:518`, where 146 sets the root's attributes. `-3` needs the preimage blob its index line names, `01dcfd3`, which is round 1's 149 result (`record/r1-patches/149-touch-intent.1112.patch`) and is not in an archive of the heads. LANDING says it applies with `-3`, and that holds only in a repo that still has round 1's objects. While 146 stays on 11.2.0, drop the line or cut a 152 over 146.
+
+### For the orchestrator
+
+- **The touch hover after a tap, in Chromium,** is on the heads and the cures alike: after a tap the slider stays `:hover` and its fill sits at full strength until the next tap elsewhere. The hover rule is not gated on `(hover: hover)`. It predates this lane and is not one of its claims. The fix for blocking item 1 keeps WebKit as the heads have it.
+- **The short-lift commit** (ROOT 149's second named cost) commits the value the thumb shows when the finger lifts, which is 2 or 3 short of the finger after a short, quick slide. The alternative is a step at the lift. The critic takes it as named.
+- **The track press's step** is 57.6 px at the slide's start on the cures, against 67.2 px at the press on the heads. It is reka's track rule and predates this lane, as round 2 said.
+- **The held scrubber after 150 and 219** stands as LANDING restates it.
+
+### Machine and process
+
+- Every build, unit run and browser run went through `guarded`, one heavy run at a time from this seat:
+  - six builds before the first cells, and the `fix` build at 01:29;
+  - the Chromium cells from 01:09 to 01:37 (`c-3`, `c-3-hover`, `c-3-fix`, two `c-3-third` runs, the first of which released the wrong finger and was rerun, and `c-3-ready`);
+  - the units from 01:31 to 01:33;
+  - two short `--light` vitest runs at 01:35 (the harness check above).
+- vitest ran with `--maxWorkers=2`. Each browser run launched one headless browser with a new context per cell, every context and the browser closed in a `finally`, and the page server stopped on exit.
+- Every WebKit run was queued under `guarded --exclusive webkit`, behind other lanes' WebKit runs:
+  - `w-3` took the lock and ran to 01:08 (exit 0);
+  - `w-3-hover` waited from 01:14 and ran at 01:27 (exit 0).
+  - The `fix` run was queued at 01:30 and stopped twice so that the units, and then the `ready` cells in Chromium, would not run beside it. Queued again at 01:37, it was still waiting at 01:51 behind another session's WebKit run, whose deadline was 80 minutes off. It was stopped there and not retried, and `w-3-fix.log` holds only the wait line. The fix's WebKit reading is in blocking item 1's re-read list.
+- The zone read 3,457 elements at 00:55, 6,042 at 01:35 and 8,284 at 01:51; free disk was 186 to 188 GB. The guard refused no run.
+- The critic's trees, `node_modules` links only, were deleted once their readings were taken: `trees/crit3-20` and `trees/crit3-12` (28 MB each) at 01:41, and `trees/crit3-dist` (22 MB) at 01:51, each with a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The `fix` branch went with `crit3-20`; its one line is `record/critic-r3/press-default.diff`. The build seat's trees, and round 2's critic trees left for the owner, are untouched.
+- Apart from those log lines, nothing outside `slider-1112/critique.md`, `slider-1112/record/critic-r3/` and the critic's own trees was written. Nothing was staged or committed. The release checkout and the consumers were read with `git -C`, `git log`, `git show`, `git grep` and `git archive` only.
+
+### What was not run
+
+- A real iPhone or Safari, and touch moves or multi-touch in WebKit (Playwright's WebKit has taps only). So the second-finger and glide cells are Chromium's readings, and blocking item 1's hover is Playwright WebKit's.
+- Firefox, and the GPU lane (row 169 stays routed).
+- The whole vitest suite on a cure; the suites listed above ran.
+- The consumers' own builds and tests on the cures; each consumer was read from source at its origin/master.

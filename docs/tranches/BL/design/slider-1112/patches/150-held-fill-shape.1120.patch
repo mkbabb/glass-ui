@@ -3,10 +3,10 @@
 For release/11.2.0 at 88bb811f3 (11.1.4 merged forward, then the ports lane's fourteen 11.2.0 rows and the demo's dep-scan fix). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 581cad8..b57d6f7 100644
+index 3c4051a..5bda0e7 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -372,10 +372,10 @@ function onPointerDown(event: PointerEvent): void {
+@@ -512,10 +512,10 @@ function onPointerDown(event: PointerEvent): void {
  
  const loupeRef = useTemplateRef<HTMLElement>("loupeRef");
  
@@ -22,9 +22,19 @@ index 581cad8..b57d6f7 100644
  useDragVelocity({
      host: () => (motionAxis.armed.value ? getRootEl() : null),
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index fd65beb..b18120c 100644
+index fd65beb..c5beb26 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
+@@ -1,7 +1,7 @@
+ /* slider/styles.css — THE ONE SLIDER LANE.
+  *
+- * The scrubber's geometry, its affordance, the weight-train and the loupe. The SFC
+- * ships no <style> block: one file authors every slider pixel.
++ * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
++ * block: one file authors every slider pixel.
+  *
+  * UNLAYERED ON PURPOSE. `track-well.css` and `liquid-fill.css` are `@layer
+  * components` registers this recipe composes; an unlayered rule outranks a layered
 @@ -23,7 +23,6 @@
  }
  
