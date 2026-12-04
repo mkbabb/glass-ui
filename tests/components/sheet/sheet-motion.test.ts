@@ -333,14 +333,14 @@ describe("SheetContent arming (SHEET-INTERRUPTIBLE-MOTION)", () => {
         wrapper.unmount();
     });
 
-    it("rides ONE curve — the spring mount takes the panel row on every side", async () => {
+    it("rides ONE curve — the spring mount takes the travel row, which lands dead, on every side", async () => {
         const spy = vi.spyOn(springMountModule, "useSpringMount");
         try {
             for (const side of ["top", "right", "bottom", "left"] as const) {
                 spy.mockClear();
                 const wrapper = mountSheet({ side });
                 expect(spy).toHaveBeenCalledWith(
-                    expect.objectContaining({ preset: "panel" }),
+                    expect.objectContaining({ preset: "bloom" }),
                 );
                 await nextTick();
                 await nextTick();

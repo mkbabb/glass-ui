@@ -148,13 +148,17 @@ useOverlayOutside(
 );
 
 // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
-// panel spring is seated only on the SLIDING arm: a detented sheet is driven end to end
+// spring is seated only on the SLIDING arm: a detented sheet is driven end to end
 // by its own engine (`detents/use.ts`) — `springStyle`, `held` and `scrimAlpha` all read
 // the rung scalar there and nothing on that path reads `springMount` at all — so its
 // open edge is gated off `detented` and the kernel never seats a second clock on the one
 // surface whose gesture gate arms G-SPRING-HONEST.
 const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
-const springMount = useSpringMount({ open: slideOpen, preset: "panel" });
+// The slide is a full travel to an edge, so it rides the travel register the detented
+// sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
+// by design, and on a surface docked to an edge the rebound carried the sheet past its
+// rest (12 to 16 px on a short sheet) and a tall sheet's top edge off the screen.
+const springMount = useSpringMount({ open: slideOpen, preset: "bloom" });
 const reducedMotion = useReducedMotion();
 
 // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
@@ -264,14 +268,15 @@ const springStyle = computed<CSSProperties | undefined>(() => {
             opacity,
         };
     }
-    // The slide rides the `translate` LONGHAND: an unclamped position drives a
-    // side-keyed off-edge offset, and `p<0` overshoot IS the liquid settle. The offset is
-    // the box and its gap to the edge it leaves by (`edgeGap`), so a sheet a site sets in
-    // from its edge is wholly past it at 1.
+    // The slide rides the `translate` LONGHAND: the position drives a
+    // side-keyed off-edge offset. The offset is the box and its gap to the edge it leaves
+    // by (`edgeGap`), so a sheet a site sets in from its edge is wholly past it at 1.
     // `animation/transition: none` make the inline values the sole source. `transform`
     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
-    const p = springMount.position.value;
+    // Held at its rest: a sheet docks to an edge and never travels past it, whatever room
+    // lies beyond (a sheet as tall as the screen has none).
+    const p = Math.max(0, springMount.position.value);
     return {
         translate: sheetSlideTransform(props.side, fade.value === null ? p : 0, edgeGap.value),
         opacity,
