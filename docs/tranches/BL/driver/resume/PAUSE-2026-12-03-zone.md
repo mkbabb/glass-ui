@@ -86,3 +86,14 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Atlas corrected.** Its o29 GM-5 port waits on B2's cure, so GM-5 is not in rc.4 until round 7 holds.
 - **Round 7 launched:** `bl-1120-dock-rail-r7.js`, run `wf_2d654806-0e5`, task `wxys8j07e`, args `{"resume": {}}`. Its base is the pushed head. The owner's capsule slot (M-26) follows it on the same files.
 - **Task ids now:** sheet-rows `w5h7mrmwk`, slider `wyq07ftvo` (at critic 3, its last), surfaces `wb3jkx1yw`, Blob `wn09uzly0`. The .runs.json is updated.
+
+## 2026-12-04 01:55 to 02:00: slider rounds 1 to 3 closed, three rows landed, round 4 launched
+
+- **Slider** (`wf_2a0989ff-41c`) ran its three rounds. Round 3 holds after one fix: onPress stops the trusted touch press before reka's preventDefault reaches it, so a tap sends compatibility mouse events, and in WebKit the slider stays :hover. Records at `4cb2223d8`.
+- **Landed on release/11.2.0 and pushed** (`64ba4a8df..1520836d4`):
+  - 152 as `57a912a60`;
+  - 148 as `bab9d9678`;
+  - 150 as `1520836d4`.
+  - On an archive of the head, the src type-check is clean and five slider and floor test files pass (36 tests). Script: `~/.dev-logs/glass-1120/rc4-land-slider.sh`.
+  - CI on `64ba4a8df` (GM-4b and GM-8) is green: run 47278019861.
+- **Slider round 4 launched:** `bl-1112-slider-r4.js`, run `wf_3f7223e8-1ff`, task `wkegavbxn`, args `{"resume": {}}`. It covers the one-line fix and its WebKit reading, three owed record items, the touch :hover rule, and value.js's two SITES lines. 149, 219 and M-15 are re-cut over the head.
