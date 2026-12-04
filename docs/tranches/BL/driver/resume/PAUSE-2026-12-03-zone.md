@@ -250,3 +250,15 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Dock-rail round 11** (`wf_ffb64325-831`) holds after fixes, with nothing blocking. GM-12 is `4fea6c25…`, and its hand-off takes up only glass's own animations.
 - **Ruling (10:28):** GM-12 takes the round-11 critic's S1 before it lands: the fade's copy runs a page's animation on the page's clock. That is the root of the residual the 09:10 ruling accepted, a step of up to about 130 ms on a quick reopen. S2 (the slow-page figure) and S3 (the capsule line shifts) go to the records.
 - **Dock-rail rounds 13 and 14 launched:** `bl-1120-dock-rail-r13.js`, run `wf_6c03b5bb-14e`, task `wq9q176g0`. GM-12 cannot land before rc.4 is tagged, so the round runs alongside the release steps.
+
+## 2026-12-04 10:29 to 11:57: rc.4 held on the slider's press sign
+
+- **rc.4's release seat stopped before tagging.** It committed the version and CHANGELOG as `0c8e590a6` and the ratchet rebind (3131947 to 3177153) as `b172fbfed`, both pushed. CI is green (run 47365761396). The unit suite, verify:package, test:browser, the pixel floors (Chrome for Testing on the GPU lane) and the demo boot all pass. gate:exits passes 15 of 16 parts.
+  - **The one red cell:** "still · a Slider holds still under reduced motion", red in both desktop engines and green on rc.3 (A-B-A). Row 150 (`1520836d4`) removed the fill's reduced-motion squash, which is what the cell films.
+  - The known-red CommandDialog cell passes on rc.4 and fails on rc.3.
+  - Record: `driver/release/rc4/RECORD.md`.
+- **Ruling (11:57):** a held slider shows its press in its fill's ink (RELEASE-TRAIN section 8). The slider-press row was launched as `bl-1120-slider-press.js`, run `wf_9a8fcf33-968`, task `w4bulspj7`. rc.4 resumes on it: the row lands, CI runs on the new head, the desktop part-4 cells and the A-B-A run again, then the tag.
+- **Capsule round 1** does not hold, with six blocking items. Round 2's build started at 10:34.
+- **Dock-rail round 13** is built (GM-12 `5d289cf5…`, the running copy, plus the copy's stylesheet restart cancelled); its critic started at 11:32.
+- **Atlas's stopgap list** for rc.4 is drafted at `driver/release/rc4/ATLAS-STOPGAPS.md`, read on atlas's `df36993`.
+- **Disk:** the blob and slider lanes' trees were deleted (1.6 GB, logged). The permission check refused the dock-rail trees from rounds 1 to 10.
