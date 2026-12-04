@@ -141,7 +141,7 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Slider rounds 6 and 7 launched:** `bl-1112-slider-r6.js`, run `wf_bc68c82b-38b`, task `wvt0a02up`. It covers the capturing wrapper, the dock held until the last finger lifts, and owed records.
 - **Dock-rail rounds 9 and 10 launched:** `bl-1120-dock-rail-r9.js`, run `wf_6a2ff87a-991`, task `wd77jlr02`. It covers B1: held times go only to running animations, and a site's animation is never finished. The capsule slot (M-26) follows once GM-12 holds.
 
-## 2026-12-04 07:58 to 08:15: slider closed, three rows landed; the capsule slot's design started; two sheet rulings
+## 2026-12-04 07:58 to 08:08: slider closed, three rows landed; the capsule slot's design started; two sheet rulings
 
 - **Slider** (`wf_bc68c82b-38b`) closed round 6 holding, with nothing blocking.
   - A tap inside a wrapper that captures the pointer now lets go.
@@ -160,12 +160,12 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Surfaces critic 3 holds after fixes, with row 85 blocked: a composed contains is needed for focus return through a web component. Rows 71, 68, 203, 65, 67, 218 (b) and 86 hold. Build 4 is running.
   - Blob critic 4 holds after fixes, with 127a blocked: a pause that parks at once stops a colour partway. Rows 209, 124, 127c and 127d's test hold. Critic 5, its last, is running.
   - Dock-rail critic 9 does not hold. B1 in GM-12: script pause() and play() take a CSS animation off its animation-play-state. Build 10, its last, is running.
-- **Rulings** (RELEASE-TRAIN section 8, amended 08:10): MB-08 lands only with or after row 203. `useSheetDetents` called alone keeps its spring.
+- **Rulings** (RELEASE-TRAIN section 8, amended 08:05): MB-08 lands only with or after row 203. `useSheetDetents` called alone keeps its spring.
 
-## 2026-12-04 08:15 to 08:35: Blob closed clean, five more rows landed
+## 2026-12-04 08:10 to 08:20: Blob closed clean, five more rows landed
 
 - **Blob** (`wf_771a3c7b-ac8`) closed round 5 clean. Round 4 cured K1: a pause set before the fall to WebGL2 now carries to the new canvas. Round 5 cured 127a's pause that parks at once.
-- **Ruled:** 127a's held frames ease on every tier (RELEASE-TRAIN section 8, 08:30). The record's three owed lines were fixed here:
+- **Ruled:** 127a's held frames ease on every tier (RELEASE-TRAIN section 8, 08:15). The record's three owed lines were fixed here:
   - LANDING: 127a lands only after 209.
   - SITES: color's load condition.
   - ROOT: the cost after a drag.
@@ -177,3 +177,4 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - 127d's test as `908a3d985`.
   - On an archive of the head, the src type-check is clean, and 23 of 24 Blob, canvas and FourierField test files pass (125 tests and 1 expected fail). The one failure is `FourierField.smoke.test.ts`, which needs a built `dist/`. Script: `~/.dev-logs/glass-1120/rc4-land-blob-2.sh`.
 - The Blob lane is done for 11.2.0. 122 goes to BM-15.
+- Clock note: the times in these two sections were first written ahead of this Mac's clock, as 08:10, 08:30 and 08:35. They were corrected at 08:20 to this Mac's clock.

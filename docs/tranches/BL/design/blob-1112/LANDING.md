@@ -43,7 +43,7 @@ A fix lands in the next 11.2.0 candidate, and otherwise in 11.2.1; each also app
 
 127a is ready to land as built either way; the second choice would be a follow-up on it.
 
-**Ruled 2026-12-04 08:30: as built.** The colour eases on every tier, under the owner's law that nothing changes instantly; that law is what 127a is for, and the pace rule would leave color's software tier, its main case, landing a pick in one frame. SITES gives color the cost and asks whether its budget carries it; if it does not, the pace rule is the follow-up. SITES gives color the cost in its terms and asks whether its budget can carry it.
+**Ruled 2026-12-04 08:15: as built.** The colour eases on every tier, under the owner's law that nothing changes instantly; that law is what 127a is for, and the pace rule would leave color's software tier, its main case, landing a pick in one frame. SITES gives color the cost and asks whether its budget carries it; if it does not, the pace rule is the follow-up. SITES gives color the cost in its terms and asks whether its budget can carry it.
 
 ## The order
 

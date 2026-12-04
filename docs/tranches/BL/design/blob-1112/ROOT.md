@@ -638,7 +638,7 @@ Round 5:
 - color's software tier itself: the held frames' cost there is estimated from the 80 ms hold in every frame and the unit cell at 83 ms frames, not read on color's software renderer.
 - The scheme flip, Reduce Motion and the running hero's `palette` cell on round 5: the settle line changes only how near a slot must come before it lands (now 0.002, the snap no larger), and the reduced path is unchanged, so they were not read again.
 - A real Safari or iPhone, a real tab switch (the hidden tab is the critic's `document.hidden` override and `visibilitychange`), color's and atlas's own pages (consumers are read-only here), the FourierField in a browser, and a WebGPU device loss in a browser.
-- The held frames' pace rule on a slow device (S1): not built; the orchestrator ruled for the ease as built (LANDING, 2026-12-04 08:30). Its cost after a drag, read by round 5's critic: after 12 picks on 80 ms frames the base draws nothing more, while the row draws 20 held frames over 3.3 s (WebKit) and 3.8 s (Chromium), then stops on the colour.
+- The held frames' pace rule on a slow device (S1): not built; the orchestrator ruled for the ease as built (LANDING, 2026-12-04 08:15). Its cost after a drag, read by round 5's critic: after 12 picks on 80 ms frames the base draws nothing more, while the row draws 20 held frames over 3.3 s (WebKit) and 3.8 s (Chromium), then stops on the colour.
 - The bundle ratchet: 209, 127a and 127c add code, measured by the release seat's `npm pack`.
 
 Round 4:
