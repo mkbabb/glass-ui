@@ -1,0 +1,28 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit4-20n
+
+ ❯ tests/components/ui/slider/crit4-release.test.ts (4 tests | 2 failed) 72ms
+   × a site's window hears the end of a swipe across, ended by the browser's cancel 35ms
+   × a site's window hears the end of a press that wanders, ended by a release 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/crit4-release.test.ts > a site's window hears the end of a swipe across, ended by the browser's cancel
+ FAIL  tests/components/ui/slider/crit4-release.test.ts > a site's window hears the end of a press that wanders, ended by a release
+AssertionError: the site's window heard the end: expected 0 to be greater than 0
+ ❯ tests/components/ui/slider/crit4-release.test.ts:75:58
+     73|     wrapper.unmount();
+     74|     expect(heard.press, "the site saw the press").toBeGreaterThan(0);
+     75|     expect(heard.end, "the site's window heard the end").toBeGreaterTh…
+       |                                                          ^
+     76| });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  04:12:33
+   Duration  974ms (transform 352ms, setup 51ms, import 583ms, tests 72ms, environment 144ms)
+

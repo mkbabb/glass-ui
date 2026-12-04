@@ -34,6 +34,16 @@ Round 4: build seat (claude-opus-5-5), 2026-12-04 from 02:00. The folder held no
 | the critic's note: a touch tap left the slider `:hover` with its fill at full strength in Chromium, on the heads and the cures | the slider's two hover rules sit under `@media (hover: hover)`, as the house's other hover rules do, in **219's cut** | row 219, "Round 4: the hover guard" |
 | SITES to value.js: confirm both installs and the smoke fence as the files stand | read at value.js `b447e4304`: both installs and `a11y-select-title.spec.ts:536-542` are there; SITES says which release brings each | SITES |
 
+Round 5: build seat (claude-opus-5-5), 2026-12-04; its first file was written at 04:22. The folder held no round-5 work. release/11.2.0 moved at 03:51 to `b3939cbb8` (five commits from the sheet and phone lanes), so round 5 cuts 149, 219 and M-15 on that head, and 149 and 219 again on release/11.1.2 at `7d760cd54`. Round 5 cures the critic's two blocking items on 149 and its three owed items:
+
+| item | cure | where |
+| --- | --- | --- |
+| 149: a finger resting on a slider inside an open dock no longer held the dock open; the dock folded under it at the idle window | while a touch or pen press is held, the slider holds its dock with a plain posture token (`keepOpen()`, not the grasp), given back when the press goes to the page, ends as a tap, or hands over to the hand's hold as the slide starts. `data-held`, the veil and the lens still wait for the slide | row 149, "Round 5: a finger on a slider in a dock" |
+| 149: the release or cancel that ends a press left to the page stopped at the slider's root, so a site that took the press in the capture phase never heard it end (daraksha's two dock scrubs) | option (a): that `pointerup` or `pointercancel` goes on to the page once the target has let the pointer's capture go. The grab (`onLetGo`), `useDockHold`'s window release and the drag's velocity window (`useDragVelocity`) each end only at their own pointer's release. Moves and the capture loss stay stopped | row 149, "Round 5: the end of a press left to the page" |
+| owed 1: SITES' tap line | a tap's press reaches the page as the finger lifts; a capture listener on or above a slider runs for the browser's press and again for the slider's own | SITES |
+| owed 2: DESIGN.md's keep-dock-open contract (`DESIGN.md:1286`) | LANDING carries the note: on touch the dock is kept open from the press, and `data-held` comes when the slide starts | LANDING |
+| owed 3: LANDING's head and stack list | `b3939cbb8` named; 149's `.1120` re-cut on it (it applies plain there); sheet-rows' and surfaces' patches as they now stand listed, with each check | LANDING, "Shared hunks" below |
+
 ## Heads and trees
 
 The heads, git log read at 23:06:
@@ -78,6 +88,47 @@ Round 3's demo builds are `trees/r3-dist/c3-20` and `c3-12` (`rows3` of each tre
 `tools/r4/rows.sh` builds them from round 3's patches (kept in `record/r3-patches/`) with round 4's in-row edits (`tools/r4/edit.py`), and `tools/r4/cut.sh` writes the changed patches: 149 and 219 on both lines, and M-15. The `.1112` files of 152, 148 and 150 and the over-ports cuts are round 3's, unchanged; they apply as they are (`record/r4/landing-check.txt`). Ports' twelve 11.1.x patches are byte-equal to the ones `ports12` was built from.
 
 Round 4's demo builds, in `trees/r4-dist` (each from the critic's round-2 page, `tools/r3/app`, with a Vite cache of its own that `tools/r4/build.sh` removes after the build): `h20` (the 11.2.0 head), `c20` (`rows3x`), `f20` (`rows4`), `c12` (`r2-12` `rows3`, round 3's 11.1.x cure) and `f12` (`r2-12` `rows4`). `b12` links to the round-2 critic's build of the 11.1.2 head (`trees/crit2-dist/b12`). Each build was checked for its code: only `f20` and `f12` carry the prevented default beside the stop and the guarded hover rule.
+
+**Round 5.** The heads, git log read at 04:20 and again at 04:59 on 2026-12-04:
+- **release/11.2.0 at `b3939cbb8`.** Over `1520836d4` it adds the sheet and phone lanes' five commits: a bottom sheet's leading header (`c454c056f`), the root scroll lock (`a40a378e9`), the caption floor (`11c92fbc3`), a sheet header's controls (`121063eec`) and a wheel on a sheet (`b3939cbb8`). None touches a slider file. The landed sheet commit rewrote the comment two lines below the one 149 edits in `sheet/detents/use.ts`, so round 4's `.1120` cut of 149 took `-3` there; round 5's cut is made on this head and applies plain.
+- **release/11.1.2 at `7d760cd54`**, unchanged.
+
+| tree | branch | commits, one per row |
+| --- | --- | --- |
+| `trees/r5-20` (new: an archive of `b3939cbb8` without `docs/`, its own git root, `node_modules` linked; `tools/r5/mktree.sh`) | `base` (`c7526c8`); `rows4n` (round 4's 149, 219 and M-15 on this head, 149's sheet comment merged by hand: round 4's cure here); `rows5` | 149 `8b25a15`, 219 `d5cd6f7`, M-15 `09bdcd4` |
+| `trees/r2-12` | `rows5`, from `base` | 149 `d537891`, 152 `724cc35`, 148 `4ee59ad`, 150 `201e05d` (round 4's files), 219 `1781d87` |
+| `trees/r2-12` | `rows5p`, from `ports12` | ports' twelve `98948fa`, 149 `fb78c7a`, 152 (over ports) `5fd70ae`, 148 `aae1770`, 150 (over ports) `483a131`, 219 `418eed7` |
+| `trees/r5-20` | `rows5-noletgo`, `rows5-nohold` | the first `rows5` with one of the two scopes taken out each (below, row 149) |
+
+`tools/r5/rows.sh` builds them from round 4's patches (kept in `record/r4-patches/`) with round 5's edits (`tools/r5/edit5.py`, which also adds `tests/components/ui/slider/dock-rest.test.ts` and `tests/composables/dom/useDragVelocity.test.ts` from `tools/r5/`), and `tools/r5/cut.sh` writes the changed patches: 149 and 219 on both lines, and M-15. 219 and M-15 change only in their context and index lines; their code and tests are round 4's. The `.1112` files of 152, 148 and 150, the over-ports cuts and the landed `.1120` files are round 4's, unchanged.
+
+`rows5` was built three times. The first build (04:25) had the posture token and the two scopes the critic named. Its new lines were then shaped to the repo's Prettier settings (print width 88); the demo builds of the first and the reshaped `rows5` are the same once the base path and chunk hashes are set aside (407 assets on 11.2.0, 405 on 11.1.x, none different). Then the drag's velocity window took the same scope (row 149, "Round 5: the end of a press left to the page"), at 05:05; its builds differ from the first in the `Slider` chunk alone, at that scope. The units, the type check, the patches and the landing check are the last build's. The Chromium cells were read on the first build and again on the last; the WebKit cells likewise (below).
+
+Round 5's demo builds, in `trees/r5-dist` (`tools/r5/build.sh`, which removes each Vite cache after its build): `g20` and `g12` (the first `rows5` of each tree), and `k20` and `k12` (the last), from the round-4 critic's first page (`record/critic-r4/tools/app`, which its probe and round 3's read); `g20d`, `g12d`, `k20d` and `k12d` from its second page (`record/critic-r4/tools/app4`, a dock mounted open with a slider in its slot, and a slider with a site's capture listener as daraksha binds it); `h20n` and `h20nd`, the same two pages on the `b3939cbb8` head. `h20`, `b12`, `f20`, `f12`, `b12d`, `f20d` and `f12d` link to the round-4 critic's builds in `trees/crit4-dist`.
+
+## Unit and type readings (round 5)
+
+The same unit set, `--maxWorkers=2`, under the guard, one phase per run (`tools/r5/units.sh`; sums in `record/r5/units.log`; the head at 04:32, the last build from 05:06).
+
+| tree | passed | failed | failing set |
+| --- | --- | --- | --- |
+| 11.2.0 head (`r5-20` `base`, `b3939cbb8`) | 1111 | 30 | the archive's 30 (`record/r5/units-1120-head.fail`), the same list as round 4's head |
+| 11.2.0 cure (`r5-20` `rows5`) | 1140 | 30 | the same 30 |
+| 11.1.2 cure (`r2-12` `rows5`) | 1068 | 30 | the same 30 |
+| over ports (`r2-12` `rows5p`) | 1087 | 30 | the same 30 |
+
+Each cure is round 4's count plus round 5's 12 slider cases: 6 in `touch-intent.test.ts` (19 cases now) and the 6 of the new `dock-rest.test.ts`. The new `useDragVelocity.test.ts` (2 cases) is outside the set; with `tests/composables/dom` and the two slider files it reads 42 of 42 on each of the three cures (`record/r5/units-*-own.txt`). On 11.2.0 the head's count rose by 9 with the five landed commits, and the round-4 critic read 1128 for round 4's cure there. `slider.stream.test.ts` passes all six cases in 8 of 8 runs on each of the three cures. The round-2 critic's `second-finger.test.ts` and the round-4 critic's `crit4-dock.test.ts` and `crit4-release.test.ts` (copied in unchanged for the run, then removed) pass 8 of 8 on each.
+
+Round 5's three files and the round-4 critic's two files, 34 cases (`record/r5/units-*-r5tests.txt`, the final reading at 05:06):
+
+| tree | failed | which |
+| --- | --- | --- |
+| round 4's cure on 11.2.0 (`r5-20` `rows4n`) | 11 | the touch and pen rests in `dock-rest`, the touch rest in `crit4-dock`, the swipe's cancel and the wanderer's release in `crit4-release`, round 5's 5 new cases in `touch-intent` (the three release cases and the two dock-hold cases), and the other finger's release in `useDragVelocity` |
+| round 4's cure on 11.1.x (`r2-12` `rows4`) | 11 | the same 11 |
+| both heads | 17 | `touch-intent` cases, which read the gate (the head holds no press), and the other finger's release in `useDragVelocity`; `dock-rest` and both critic files pass |
+| round 5's cures | 0 | |
+
+`vue-tsc` on the last `rows5` of both trees and on `rows5p` (`record/r5/tsc-r5-20*.txt`, `tsc-r5-12*.txt`, `tsc-r5-12p*.txt`): 0 errors on src; on tests, the archive's two `fourier-math` resolution errors, as on every head.
 
 ## Unit and type readings (round 4)
 
@@ -144,6 +195,14 @@ The round-2 cases on round 1's cure (`record/r2/units-*-r2tests-on-cure1.txt`): 
 ## The browser cells
 
 Engines: Chromium 149.0.7827.55 and Playwright WebKit 26.5. Each run launches one headless browser, opens a new context per cell, and closes each context and the browser in a `finally`. The page server stops on exit. Builds are served static.
+
+Round 5 (times by this Mac's clock, 2026-12-04), each run through `tools/r5/run.sh` with the critics' probes unchanged:
+- `record/r5/c-5d.json` (Chromium, 04:28 to 04:31): the round-4 critic's probe (`record/critic-r4/tools/probe4.mjs`, dock page), `dock` and `grab` on `h20nd`, `f20d`, `g20d`, `b12d`, `f12d` and `g12d`: each head, round 4's cure and round 5's cure, on each line. `c-5d.txt` lists it.
+- `record/r5/c-5r3.json` (Chromium, 04:41 to 04:43): the round-3 critic's probe, `twofinger`, `twoslide`, `thirdtap`, `holdtwo`, `catchup`, `glide`, `swipe`, `tap` and `vjs` on `h20n`, `f20`, `g20`, `b12`, `f12` and `g12`. `c-5r3.txt` and `c-5r3-glide.txt` list it.
+- `record/r5/c-5r4.json` (Chromium, 04:43 to 04:44): the round-4 critic's probe, `pdef`, `longpress`, `swipe`, `taphover` and `tap` on `h20n`, `g20`, `b12` and `g12`. `c-5r4.txt` lists it.
+- `record/r5/w-5.json` and `w-5-vjs.json` (WebKit 26.5): `pdef`, `tap` and `taphover`, then `vjs`, on `h20n`, `g20`, `b12` and `g12`. Queued under `guarded --exclusive webkit` at 04:28:24, stopped while it waited and queued again under the seat lock at 04:28:43 (see LANDING, "Machine and process"); it took the lock at 05:00:47, behind other lanes' WebKit runs, and ran to 05:01:56, exit 0 (`w-5.log`). `w-5.txt` and `w-5-vjs.txt` list it.
+- On the last build (05:11 to 05:13, `record/r5/c-5k.log`): `c-5kd.json` (`dock` and `grab` on `k20d` and `k12d`), `c-5kr3.json` (round 3's cells on `k20` and `k12`) and `c-5kr4.json` (round 4's on the same), each beside its `.txt`, with `c-5kr3-glide.txt`. The heads were not read again.
+- `record/r5/w-5k.json` and `w-5k-vjs.json` (WebKit): the same four cells on `k20` and `k12`, queued at 05:10:55; it took the lock at 05:15:20 and ran to 05:15:55, exit 0 (`w-5k.log`). `w-5k.txt` and `w-5k-vjs.txt` list it.
 
 Round 4 (times by this Mac's clock, 2026-12-04), each run the critic's round-3 probe (`record/critic-r3/tools/probe.mjs`, unchanged) through `tools/r4/run.sh`:
 - `record/r4/c-4.json` (Chromium, 02:08 to 02:13): `tapfocus`, `taphover`, `swipe`, `tap`, `vjs`, `twofinger`, `twoslide`, `catchup`, `holdtwo` and `thirdtap` on `h20`, `c20`, `f20`, `b12` and `f12`. Its `c12` column failed to load (the linked round-3 build was built under another base path); `c12` was rebuilt under its own label and read alone at 02:14 (`record/r4/c-4-c12.json`). `record/r4/c-4.txt` and `c-4-c12.txt` list them line by line.
@@ -341,6 +400,58 @@ Focus goes to the thumb on every build; the ring after the tap is off on the 11.
 
 **Round 4: when the loupe opens on touch** (the critic's owed item 1). With `loupe` set, a touch press is held until it shows its axis, so the hold, the veil and the lens open when the slide starts, 10 px along, not at the press. A finger that rests on the slider shows none of them until it slides. A tap with `loupe` set was not read. A mouse press opens them at the press, as on the heads. The `holdtwo` cell with finger A resting reads it: on both heads the hold, the veil and the lens are there at A's press; on round 3's and round 4's cures, on both lines, none of them is. With A sliding, all three open on every build. This follows from the gate, and the swipe is why: a press that may be the page's scroll cannot open a full-page blur. No site sets `loupe` on a Slider at its origin/master (value.js, keyframes.js, fourier-analysis, daraksha, gaggle, sci-report and Home Assistant searched).
 
+**Round 5: a finger on a slider in a dock** (the critic's round-4 blocking item 1).
+- **Cause.** `useDockHold` takes one token, `keepOpen("grasp")`, which does two things in the dock. It is the dock's posture: `keepOpenCount` rises, and `scheduleCollapse` returns while it is above 0, so the idle window waits. It is also the hand's grasp: `graspCount` rises, which sets `data-held` and, with `loupe`, the veil and the lens. Round 1 armed the hold only once no press was held, so a resting touch or pen press took neither. The dock's own idle window does not wait on a touch, since `pointerRests()` reads a hovering pointer only. So an open dock folded under a resting finger at its idle window, and at the lift the press, read as a tap, opened it again. DESIGN.md's contract (`DESIGN.md:1286`) has a press on the slider keep the dock open.
+- **Cure** (`Slider.vue`). Only the grasp needs to wait for the slide, since a swipe must not open a full-page blur. The slider takes its dock's context (`useOptionalDockContext`) and a posture token on it: `useHoldToken(() => dock)`, the overlay's idempotent token, whose default kind is the plain `keepOpen()`. `onPress` acquires it once a touch or pen press is held. It is given back:
+  - when the press goes to the page: a second finger (`leaveToPage`), or a press that moves across or wanders (`onIntentEnd`'s page path);
+  - when the slide starts or a tap ends the press (`takeHeldPress`), after the copy reka is handed has been dispatched. That copy reaches `useDockHold`'s native `pointerdown` on the root, and the hold is armed by then (no press is held), so the grasp is taken before the posture is given back, and the dock is held throughout.
+  Outside a dock the token has no target and does nothing. If the slider unmounts with a press held, the token's scope gives it back. A mouse press and a press made by script take the grasp at once, as before. After a tap, the grasp the copy took ends at the tap's release on the window, and the dock's grace window runs as after a mouse click. After a swipe the dock is back on its idle window from the moment the press goes to the page.
+- **The unit cases.**
+  - `dock-rest.test.ts` (new; the real GlassDock, mounted open, with a Slider in its slot, on fake timers). A touch press resting 7 s, a pen press resting 7 s, a mouse press resting 7 s, and a touch that slides and then rests each leave the dock open. With no press the dock folds within 7 s. A swipe that goes to the page gives the dock back to its idle window, and it folds. The touch and pen rests fail on round 4's cures on both lines, and pass on the heads and on round 5's cures. A first draft also asserted no `data-held` under the resting finger; that line read the gate, not the dock, and failed on the heads, so it was taken out before the readings.
+  - `touch-intent.test.ts`, "a held press keeps the slider's dock open, and shows the hand at the slide" (two cases, on a spy dock context that logs each token). A slide logs `+posture` at the press, then `+grasp` and `-posture` as the slide starts, and `-grasp` at the release. A swipe across, a second finger and a tap each give the posture back. Both fail on round 4's cures.
+- **Readings** (Chromium, `dock`, `record/r5/c-5d.txt`; the round-4 critic's dock page at 390 by touch, a dock mounted open and a finger on its slider's centre):
+
+| build | resting 7 s: the dock at 3, 6.5 and 7.5 s | `data-held` while resting | sliding 24 px, then resting | no press |
+| --- | --- | --- | --- | --- |
+| heads (`h20nd`, `b12d`) | open, open, open | set | open throughout, `data-held` set | folded by 6.5 s |
+| round 4's cures (`f20d`, `f12d`) | open, **folded, folded** | not set | open throughout, set | folded by 6.5 s |
+| round 5's cures (`g20d`, `g12d`; the last build `k20d`, `k12d`) | open, open, open | not set | open throughout, set | folded by 6.5 s |
+
+At the lift the dock is open on every build, and the value stays 50.
+- **What it does not cover.** A finger held still on any other control of a dock lets the dock fold at its idle window, on the heads and the cures alike. That is the dock lane's (the round-4 critic's note for the orchestrator).
+
+**Round 5: the end of a press left to the page** (the critic's round-4 blocking item 2; its option (a)).
+- **Cause.** Round 3 stopped every event of a pointer left to the page at the root's capture phase, its `pointerup` and `pointercancel` included, so that neither reka, nor the root's `onLetGo`, nor `useDockHold`'s window release would act on a second finger's lift. `onIntentEnd`, on the window's capture phase, puts a press that moves across or wanders into that set before its own end reaches the root. So the browser's cancel after a pan, and the release of a press that wanders, stopped at the root as well. A site that took the press in the capture phase and waits for its end on the window never heard it. daraksha binds `@pointerdown.capture="grab"` on its two dock scrubs (`NameDock.vue:130`, `PortraitsDock.vue:93`) and waits there to give back the write-in's clock and its site dock's hold.
+- **Cure** (`Slider.vue`, `useDockHold.ts`, `useDragVelocity.ts`). The release or cancel of a held press, or of a pointer left to the page, goes on to the page.
+  - If the target still holds the pointer's capture (a touch's implicit capture), the root releases it first. reka's `onPointerup` acts only where its target holds the capture, and reka has no `pointercancel` handler, so neither ends a slide.
+  - A pointer that holds no capture leaves the set at its release. One that holds it leaves the set at the capture's loss, which stays stopped, since the root's `@lostpointercapture` is `onLetGo`.
+  - The moves of those pointers stay stopped, as before.
+  - Three listeners now meet a second finger's release, so each ends only at its own pointer's release, and a press or a release with no pointer id ends as before:
+    - the grab: `onGrab` keeps the pointer that took it, and `onLetGo` returns for any other pointer;
+    - `useDockHold`'s window release, which keeps the pointer whose press took the hold (a hold taken from a `touchstart` has no pointer id, and ends at any release);
+    - `useDragVelocity`'s window release, which closes the drag's velocity window (the fill's smear under `motion="full"`, the default). The critic did not name this one. Unscoped, a second finger's lift during a slide would zero the smear for the rest of that slide, as it does on the heads.
+  - For a single pointer, which is every mouse and every press on the heads' terms, none of the three changes.
+- **Why each scope.** Without one, a second finger's lift ends the first finger's slide. `tools/r5/noscope.sh` built the first `rows5` with one scope taken out at a time. Without `onLetGo`'s (`rows5-noletgo`), "keeps a slide under way when a second finger lands on it" fails: `release` is emitted at the second finger's lift. Without `useDockHold`'s (`rows5-nohold`), the same case fails: `data-held` goes off at the second finger's lift while the first finger still slides (`record/r5/units-1120-noletgo.txt`, `units-1120-nohold.txt`). The velocity window's scope has its own file, `tests/composables/dom/useDragVelocity.test.ts`: another pointer's release and cancel leave the window open, and its own close it; a cancel of its own pointer and a release with no id close it. Its first case fails on both heads and on round 4's cures.
+- **The unit cases** (`touch-intent.test.ts`, "the end of a press left to the page reaches the page", with a site's `pointerup` and `pointercancel` listeners on the window):
+  - a swipe across, ended by the browser's cancel: the site hears `pointercancel`; nothing is emitted;
+  - a press that wanders, whose target holds the pointer at its release: the site hears `pointerup`, the capture is let go, and nothing is emitted;
+  - a second finger and the press it lands beside, each lifting: the site hears both releases, and nothing is emitted;
+  - a tap and a slide: the site hears each release, with one `grab` and one `release` each, as before.
+  - "keeps a slide under way when a second finger lands on it" now also reads `data-held` set through the second finger's release and capture loss, and off only at the first finger's lift.
+  The first three fail on round 4's cures on both lines. The round-4 critic's `crit4-release.test.ts` reads the same: its swipe and wander cases fail on round 4's cures and pass on round 5's.
+- **Readings** (Chromium, `grab`, `record/r5/c-5d.txt` and `c-5kd.txt`; a slider with daraksha's capture listener and window release, at 390 by touch):
+
+| build | vertical swipe: the page, the value, what the site hears | a press that wanders 12 px along and 5 across | a tap; a slide |
+| --- | --- | --- | --- |
+| heads (`h20nd`, `b12d`) | not scrolled, 61 (committed), `pointerup` | 64 (committed), `pointerup` | `pointerup` each; the site's listener runs once a press |
+| round 4's cures (`f20d`, `f12d`) | scrolled 184 and 190 px, 50, **nothing** | 50, **nothing** | `pointerup` each; the listener runs twice a press |
+| round 5's cures (`g20d`, `g12d`; `k20d`, `k12d`) | scrolled 185 to 197 px, 50, `pointercancel` | 50, `pointerup` | `pointerup` each; the listener runs twice a press |
+
+On the cures nothing is emitted for the swipe or the wanderer. The site's capture listener runs for the browser's press and again for the copy the slider hands reka (SITES says so).
+- **The rest re-read** on round 5's cures, both lines, the first build and the last (`c-5r3.txt`, `c-5kr3.txt`, `c-5r4.txt`, `c-5kr4.txt`). Each reads as round 4's cures in every cell: `twofinger`, `twoslide`, `thirdtap`, `holdtwo` (with A resting, no hold, veil or lens; with A sliding, all three), `catchup` (the thumb's largest step 3.2 px), `glide` (the flick's largest step 16 px; a lift mid-glide commits 51 or 52, by frame timing, as round 3 read), `swipe` (the page scrolls 178 to 204 px with nothing emitted), `tap`, `vjs`, `pdef` (`click` alone after a tap, the trusted press prevented, the copy after the browser's `pointerup`), `longpress` (`click` alone, one commit at 29) and `taphover` (88 % after a tap, light and dark). The 11.1.2 builds' spectrum ring at 60 ms after a tap reads in light on one run and in dark on the next, on the head and the cures alike: the ring's own fade.
+- **WebKit** (`record/r5/w-5.txt`, `w-5-vjs.txt`; taps only). On the first build, `pdef`, `tap`, `taphover` and `vjs` read on `g20` and `g12` as the round-4 critic read round 4's cures (`record/critic-r4/w-4c.txt`) in every line but one: the 11.1.2 spectrum ring at 60 ms in dark, which the critic read on the head and the cure, and this run reads on neither. A tap sends no mouse events and no `click`, the trusted press is prevented, the slider is not `:hover` and its fill stays at 88 %, each tap commits once (the heads commit none), and `vjs` reads 23, 77 and 39 and the range [20, 50] then [20, 93], light and dark, as on the heads.
+- **WebKit on the last build** (`record/r5/w-5k.txt`, `w-5k-vjs.txt`; queued at 05:10:55, took the lock at 05:15:20, done at 05:15:55, exit 0). `k20` and `k12` read as `g20` and `g12` in every line, and the 11.1.2 spectrum ring at 60 ms in dark is back, as the critic read it. So both WebKit runs together read every line the critic read on round 4's cures.
+
 ### 152: the coarse floor on the short axis only, and a selected Chip keeps its size
 
 Unchanged in round 2.
@@ -459,6 +570,8 @@ At rest, under a still finger and held mid-slide, both cures read the same fill 
 
 ### 219: no grasp carriers on the fill, and a disabled press takes no hold
 
+Round 5 re-cuts it over round 5's 149, on both lines; only its context and index lines change. Its hold line is round 3's: the hold is enabled when the slider is not disabled, no press is held, and the latest press did not go to the page. The posture token round 5 adds to 149 is not gated on `disabled`, and needs no gate: a disabled slider's press is passed through in `onPress` before any press is held, so it takes no token. On 11.1.x 219 applies over 149 and 150 (its `styles.css` hunk sits on 150's lines), not over 149 alone (`record/r5/landing-check.txt`).
+
 Round 4 adds two things to its cuts, on both lines: the hover guard and the state-leg comment ("Round 4: the hover guard", at the end of this row). Its other rules and tests are round 3's. Unchanged in round 2. Round 3 changes two things in its cuts, neither a rule:
 - its hold line takes round 3's 149 under it: the hold is enabled when the slider is not disabled, no press is held, and the latest press did not go to the page;
 - the hover rule's comment in `slider/styles.css` no longer gives the grasp register's ink shed and "the grasp optic" as its reason, since neither is on the slider after this row (the critic's owed item 4). It now says what holds: a mouse that holds the slider is over it, so its held fill keeps the hover strength, and a touch's held fill stays at the rest strength.
@@ -542,7 +655,7 @@ WebKit reads round 3's cures the same (`record/r3/w-3.json`), as the critic read
 
 ### M-15 (atlas): the 44 px slider target
 
-A new 11.2.0 default, built last over 149 and 152. Not for 11.1.x.
+A new 11.2.0 default, built last over 149 and 152. Not for 11.1.x. Round 5 re-cuts it on `b3939cbb8` over round 5's 149; only its context and index lines change. It applies there beside the caption floor (`11c92fbc3`) in `sizing.css`, over 149 with or without 219.
 
 **Cure:**
 - `--slider-touch-target` is 2.75rem (44 px; was 1.5rem).
@@ -578,6 +691,12 @@ A new 11.2.0 default, built last over 149 and 152. Not for 11.1.x.
 
 ## Shared hunks
 
+**Round 5** (`record/r5/landing-check.txt`, read at 05:10 against the other lanes' patches as they stood then). On `b3939cbb8` 152, 148 and 150 are landed, and so are phone-register's rows (`a40a378e9`, `11c92fbc3`) and sheet-rows' header and wheel rows (`121063eec`, `b3939cbb8`); `rows/g-hs-3.patch` and `rows/g-hf-scroll-1.patch` have left sheet-rows' folder, landed. 149's `.1120` cut is made on this head, so it applies plain.
+- Sheet-rows' `cure.patch` and `rows/mb-08.patch` (the same bytes), and their `rows/mb-08.over-r203.patch` after surfaces' `r203.patch`, still meet 149 on the comment above `INTERACTIVE` in `sheet/detents/use.ts`. Whichever lands second takes `git apply -3`, clean, in both orders; the merged comment carries both changes and leaves no conflict in the index. Their `rows/r203.over-mb-08.patch` applies plain after `mb-08.patch` either way.
+- Surfaces' eleven, re-cut at 04:06 for `b3939cbb8`: `r167`, `r203` and `lf2` apply beside the three cuts in both orders, and so does their whole order (85, 67, 65, 71, 68, 203, 167, 218, 86). `lf2` applies beside the five 11.1.x cuts as well.
+- Phone-register's `cure.patch` applies beside the five 11.1.x cuts in both orders. On 11.2.0 it is landed and no longer applies, with or without this lane's cuts.
+- The `-3` uses the head's own blob as 149's preimage, so it needs nothing outside the release history.
+
 **Round 4.** On release/11.2.0 152, 148 and 150 are landed over ports' rows, so 149, 219 and M-15 now meet them as the head, and 146 and 52a are under them. 219's two new hunks (the approach rule and the spectrum's hover ring) touch no line another lane's pending patch touches. Against the other lanes' patches as they stand (none changed since 00:39), `record/r4/landing-check.txt` reads as round 3: sheet-rows' `cure.patch` and `rows/mb-08.patch` meet 149 on the comment above `INTERACTIVE` in `sheet/detents/use.ts`, and whichever lands second takes `git apply -3`, clean, in both orders, on both lines. 149's preimage there is the head's own blob, so the `-3` needs nothing outside the release history. Surfaces' r167 and r203 (bare and over sheet-rows) and phone-register's `cure.patch` apply beside the cuts in both orders.
 
 **With ports** (11.2.0: on 88bb811f3; 11.1.x: its order, still unlanded):
@@ -599,5 +718,9 @@ A new 11.2.0 default, built last over 149 and 152. Not for 11.1.x.
 Round 1 could not remove two superseded builds (`trees/dist/c219`, `trees/dist/cm15`): the permission check refused, and per the brief it was not retried. Round 2's deletions are listed in "Machine and process" in LANDING.md, each with its line in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
 
 Round 2's "NOT deleted" trees (round 1's `b12`, `b20`, `b20p`, `bare12`, `base12`, the builds under `trees/dist`, and `trees/r2-dist`) were not tried again in round 3. Round 3's two demo builds (`trees/r3-dist/c3-20` and `c3-12`, 3.2 MB each) were to go once the cells were read: the permission check refused `rm -rf` at 00:53, so each has a "NOT deleted" line in `~/.dev-logs/disk-reclaim/DELETED.tsv` and is left for the owner. `trees/r3-dist`'s other four entries are links to the critic's builds in `trees/crit2-dist`. The build exports (`trees/r3-bld-*`) were removed by `tools/r3/build.sh` within each run. `trees/r2-20` and `trees/r2-12` stay as the lane's trees, with `rows3`, `rows3p` and the first round-3 build as `rows3-pre` and `rows3p-pre`.
+
+Round 5: the ten demo builds in `trees/r5-dist` (`g20`, `g12`, `g20d`, `g12d`, `k20`, `k12`, `k20d`, `k12d`, `h20n`, `h20nd`, 3.2 MB each) were removed at 05:18 once both WebKit runs were read, and the two comparison builds (`g20x`, `g12x`) at 04:53; each has its line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `tools/r5/build.sh` rebuilds any of them from its branch. `trees/r5-dist` keeps only its links to the round-4 critic's builds in `trees/crit4-dist`. `trees/r5-20` (`base`, `rows4n`, `rows5`, `rows5-noletgo`, `rows5-nohold`) and `trees/r2-12` (with `rows5` and `rows5p`) stay as the lane's trees for its critic, each left clean on `rows5`; the build exports and their Vite caches went within each build.
+
+The register lint (`driver/register-lint.pattern`) over ROOT.md, LANDING.md, SITES.md, `tools/r5/`, `record/r5/` and the five re-cut patches finds one line: a line M-15's patch removes from the head's `coarse-target.test.ts`, as in round 4. The lines the patches add carry no internal ids, and the two cuts of 149 add and remove the same lines.
 
 Round 4 tried once to remove the lane's own superseded trees, whose readings are all taken: round 1's `b12`, `b20`, `b20p`, `bare12`, `base12` and `dist`, round 2's `r2-dist`, round 3's `r3-dist`, and `r2-20` (rounds 2 and 3's 11.2.0 tree on `88bb811f3`, superseded by `r4-20`). Claude Code's safety check refused the removal at 02:22, first as a script and then by literal paths, and it was not tried again. Each has a "NOT deleted" line in `~/.dev-logs/disk-reclaim/DELETED.tsv` and is left for the owner. The round-2 critic's trees (`crit2-20`, `crit2-12`, `crit2-dist`) are not this seat's; `r4-dist/b12` reads `crit2-dist/b12` through a link. Round 4's builds are in "Machine and process" in LANDING.md. `trees/r4-20` and `trees/r2-12` stay as the lane's trees for its critic, with `rows4` and `rows4p`; the build exports and their Vite caches were removed by `tools/r4/build.sh` within each run.

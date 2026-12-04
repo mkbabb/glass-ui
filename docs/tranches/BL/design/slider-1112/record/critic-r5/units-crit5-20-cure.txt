@@ -1,0 +1,72 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit5-20
+
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > gives every token back when the slider unmounts under a resting finger 38ms
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > takes no token for a press on a disabled slider 12ms
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a mouse hold whose release never reached the window ends at the next press's release 14ms
+ × tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a touch hold whose release a wrapper stops ends at the next release on the page 18ms
+   → expected [ '+grasp' ] to deeply equal [ '+grasp', '-grasp' ]
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll 40ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer 13ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes 11ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way 11ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > starts the slide from where the press landed once it moves along the track 20ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way 16ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once 15ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold 19ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside 12ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it 27ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel 10ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release 10ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting 9ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a tap and a slide, as before 14ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts 11ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page or ends as a tap 10ms
+ ✓ tests/composables/dom/useDragVelocity.test.ts > closes at its own pointer's release, not at another finger's 13ms
+ ✓ tests/composables/dom/useDragVelocity.test.ts > closes at a cancel of its own pointer, and at a release with no pointer id 2ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger 415ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is 310ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a mouse press as it was: the slide starts at the press 10ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 51ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a pen press that rests 7 s on a slider in an open dock keeps the dock open 13ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 27ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 22ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > folds at its idle window with no press 15ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > gives the dock back to its idle window when a swipe goes to the page 13ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 53ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 30ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 24ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a swipe across, ended by the browser's cancel 39ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a press that wanders, ended by a release 14ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a tap 19ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a slide along 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a touch hold whose release a wrapper stops ends at the next release on the page
+AssertionError: expected [ '+grasp' ] to deeply equal [ '+grasp', '-grasp' ]
+
+- Expected
++ Received
+
+  [
+    "+grasp",
+-   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit5.test.ts:126:23
+    124|         await nextTick();
+    125|         const grasp = holds.filter((x) => x.endsWith("grasp"));
+    126|         expect(grasp).toEqual(["+grasp", "-grasp"]);
+       |                       ^
+    127|         wrapper.unmount();
+    128|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 37 passed (38)
+   Start at  05:39:41
+   Duration  3.27s (transform 997ms, setup 297ms, import 2.33s, tests 1.42s, environment 1.19s)
+

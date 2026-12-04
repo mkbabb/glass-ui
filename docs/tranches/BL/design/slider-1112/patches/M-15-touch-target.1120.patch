@@ -1,6 +1,6 @@
 M-15: the 44 px floor and a target per end of a range
 
-For release/11.2.0 at 1520836d4 (rc.3, 11.1.4 merged forward, the ports lane's 11.2.0 rows, the spring arrival clock, the pressed trigger's squish, and this lane's 152, 148 and 150). Apply with git apply from the repo root, in the order LANDING.md gives.
+For release/11.2.0 at b3939cbb8 (rc.3, 11.1.4 merged forward, the ports lane's 11.2.0 rows, the spring arrival clock, the pressed trigger's squish, this lane's 152, 148 and 150, then the sheet and phone lanes' five commits). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
 index 2bce388..252d33d 100644
@@ -82,10 +82,10 @@ index 2bce388..252d33d 100644
  
  /* The groove is COMPOSED from `.track-well`; the track owns only its sizing and
 diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
-index 88e61d3..6aa070d 100644
+index b372b8d..32514aa 100644
 --- a/src/styles/tokens/sizing.css
 +++ b/src/styles/tokens/sizing.css
-@@ -294,14 +294,12 @@
+@@ -299,14 +299,12 @@
         `--dock-touch-target`, kept distinct so the two floors retune independently. */
      --touch-target: 2.75rem; /* 44px */
  

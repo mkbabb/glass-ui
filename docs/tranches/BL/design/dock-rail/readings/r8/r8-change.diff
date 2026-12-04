@@ -1,0 +1,79 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 0b6d23e..5c5ded2 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -783,7 +783,7 @@ export function useDockExpandedSize(
+      * the plate is back, at full strength, where its copies stood. A change back to the box
+      * a running fade leaves (an open closed at once) plays that fade back from where it
+      * stands, the overlap still held and each region taking up the strength its copy there
+-     * shows. Any other change made
++     * shows and what the copy drew. Any other change made
+      * while a fade runs fades every copy out from the strength it shows and fades the new
+      * box in.
+      * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
+@@ -810,8 +810,11 @@ export function useDockExpandedSize(
+     let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
+     /** Each region's fade in where it stands, with the opacity its own style had before. */
+     let regionFades: Array<[region: HTMLElement, fade: Animation, own: string]> = [];
+-    /** The region each region copy was made from. */
+-    const regionOf = new WeakMap<HTMLElement, HTMLElement>();
++    /** The region each region copy was made from, and each animation of the region the copy
++     *  holds, with the copy's held twin. */
++    const regionOf = new WeakMap<HTMLElement, [region: HTMLElement, holds: Array<[Animation, Animation]>]>();
++    /** A region's animations a copy handed its held times to, stepped on the fade's clock. */
++    let handed: Animation[] = [];
+ 
+     /** Step a fade's paused animations together, one frame at a time, from the frame the
+      *  change is first drawn in, by `frameStep`, until each reaches its end. */
+@@ -844,6 +847,8 @@ export function useDockExpandedSize(
+             else region.style.removeProperty("opacity");
+         }
+         regionFades = [];
++        for (const animation of handed) if (animation.playState === "paused") animation.play();
++        handed = [];
+     }
+ 
+     /** Every copy the fade placed: the plate's and the carried regions'. */
+@@ -1048,6 +1053,7 @@ export function useDockExpandedSize(
+             const ghost = region.cloneNode(true) as HTMLElement;
+             const nodes = [region, ...region.querySelectorAll("*")];
+             const copies = [ghost, ...ghost.querySelectorAll("*")];
++            const holds: Array<[Animation, Animation]> = [];
+             for (const animation of region.getAnimations({ subtree: true })) {
+                 const effect = animation.effect;
+                 const time = animation.currentTime;
+@@ -1062,8 +1068,9 @@ export function useDockExpandedSize(
+                 });
+                 held.pause();
+                 held.currentTime = time;
++                holds.push([animation, held]);
+             }
+-            regionOf.set(ghost, region);
++            regionOf.set(ghost, [region, holds]);
+             ghost.setAttribute("data-copy", "region");
+             ghost.setAttribute("aria-hidden", "true");
+             ghost.inert = true;
+@@ -1078,10 +1085,21 @@ export function useDockExpandedSize(
+             else region.after(ghost);
+             fadeOut(ghost, shownNow.get(region));
+             // A copy of it still fading where it now stands (a change back) hands the region
+-            // its strength, so that place never dims.
++            // its strength, so that place never dims, and each time it held, so the place goes
++            // on from what the copy drew. A handed animation steps on the fade's clock, as the
++            // change's long frame would otherwise carry it on in one step; one that never ends
++            // keeps its own.
+             const left = running.find(
+-                (el) => regionOf.get(el) === region && near(el.getBoundingClientRect(), at),
++                (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+             );
++            for (const [animation, held] of (left && regionOf.get(left)?.[1]) || []) {
++                const end = Number(animation.effect?.getComputedTiming().endTime);
++                if (animation.playState === "idle" || !Number.isFinite(end)) continue;
++                animation.pause();
++                animation.currentTime = held.currentTime;
++                runs.push(animation);
++                handed.push(animation);
++            }
+             const kept = left ? shown(left) : 0;
+             left?.remove();
+             const own = region.style.getPropertyValue("opacity");

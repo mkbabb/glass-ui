@@ -1,0 +1,224 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-12
+
+ ❯ tests/composables/dom/useDragVelocity.test.ts (2 tests | 1 failed) 12ms
+   × closes at its own pointer's release, not at another finger's 10ms
+ ❯ tests/components/ui/slider/dock-rest.test.ts (6 tests | 2 failed) 92ms
+   × a touch press that rests 7 s on a slider in an open dock keeps the dock open 45ms
+   × a pen press that rests 7 s on a slider in an open dock keeps the dock open 10ms
+ ❯ tests/components/ui/slider/zz-crit4-dock.test.ts (3 tests | 1 failed) 50ms
+   × a touch press that rests 7 s on a slider in an open dock keeps the dock open 30ms
+ ❯ tests/components/ui/slider/touch-intent.test.ts (19 tests | 5 failed) 880ms
+       × a swipe across, which the browser ends with a cancel 9ms
+       × a press that wanders, whose target still holds the pointer at its release 6ms
+       × a second finger and the press it lands beside, each lifting 6ms
+       × holds the dock from the press, and hands it to the hand as the slide starts 5ms
+       × gives the dock back when the press goes to the page or ends as a tap 5ms
+ ❯ tests/components/ui/slider/zz-crit4-release.test.ts (4 tests | 2 failed) 46ms
+   × a site's window hears the end of a swipe across, ended by the browser's cancel 22ms
+   × a site's window hears the end of a press that wanders, ended by a release 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/dom/useDragVelocity.test.ts > closes at its own pointer's release, not at another finger's
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/composables/dom/useDragVelocity.test.ts:45:24
+     43|     pointer(window, "pointerup", 4);
+     44|     pointer(window, "pointercancel", 5);
+     45|     expect(dragging()).toBe(true);
+       |                        ^
+     46|     pointer(window, "pointerup", 3);
+     47|     expect(dragging()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/components/ui/slider/dock-rest.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open
+AssertionError: open 7 s after a touch press that rests: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/dock-rest.test.ts:101:75
+     99|         const open = expanded();
+    100|         pointer(window, "pointerup", pointerType);
+    101|         expect(open, `open 7 s after a ${pointerType} press that ${how…
+       |                                                                           ^
+    102|     },
+    103| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/components/ui/slider/dock-rest.test.ts > a pen press that rests 7 s on a slider in an open dock keeps the dock open
+AssertionError: open 7 s after a pen press that rests: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/dock-rest.test.ts:101:75
+     99|         const open = expanded();
+    100|         pointer(window, "pointerup", pointerType);
+    101|         expect(open, `open 7 s after a ${pointerType} press that ${how…
+       |                                                                           ^
+    102|     },
+    103| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel
+AssertionError: expected [] to deeply equal [ 'pointercancel' ]
+
+- Expected
++ Received
+
+- [
+-   "pointercancel",
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:370:27
+    368|             pointer(root, "pointercancel", 153, 40);
+    369|             await frame();
+    370|             expect(heard).toEqual(["pointercancel"]);
+       |                           ^
+    371|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+    372|             done();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release
+AssertionError: expected [] to deeply equal [ 'pointerup' ]
+
+- Expected
++ Received
+
+- [
+-   "pointerup",
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:383:27
+    381|             pointer(root, "pointerup", 162, 15);
+    382|             await frame();
+    383|             expect(heard).toEqual(["pointerup"]);
+       |                           ^
+    384|             expect(root.hasPointerCapture(pointerId)).toBe(false);
+    385|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting
+AssertionError: expected [] to deeply equal [ 'pointerup', 'pointerup' ]
+
+- Expected
++ Received
+
+- [
+-   "pointerup",
+-   "pointerup",
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:397:27
+    395|             pointer(root, "pointerup", 150, 10);
+    396|             await frame();
+    397|             expect(heard).toEqual(["pointerup", "pointerup"]);
+       |                           ^
+    398|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+    399|             done();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts
+AssertionError: expected [] to deeply equal [ '+posture' ]
+
+- Expected
++ Received
+
+- [
+-   "+posture",
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:447:27
+    445|             root.dispatchEvent(new Event("touchstart", { bubbles: true…
+    446|             await nextTick();
+    447|             expect(holds).toEqual(["+posture"]);
+       |                           ^
+    448|             expect(root.hasAttribute("data-held")).toBe(false);
+    449|             pointer(window, "pointermove", 162, 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page or ends as a tap
+AssertionError: expected [] to deeply equal [ '+posture', '-posture' ]
+
+- Expected
++ Received
+
+- [
+-   "+posture",
+-   "-posture",
+- ]
++ []
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:464:27
+    462|             pointer(window, "pointermove", 152, 30);
+    463|             pointer(root, "pointercancel", 152, 30);
+    464|             expect(holds).toEqual(["+posture", "-posture"]);
+       |                           ^
+    465|             pointerId++;
+    466|             pointer(root, "pointerdown", 150, 10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit4-dock.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open
+AssertionError: open 7 s after a touch press that rests: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/zz-crit4-dock.test.ts:88:71
+     86|     const open = expanded();
+     87|     pointer(window, "pointerup", pointerType);
+     88|     expect(open, `open 7 s after a ${pointerType} press that ${how}`).…
+       |                                                                       ^
+     89| });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a swipe across, ended by the browser's cancel
+ FAIL  tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a press that wanders, ended by a release
+AssertionError: the site's window heard the end: expected 0 to be greater than 0
+ ❯ tests/components/ui/slider/zz-crit4-release.test.ts:75:58
+     73|     wrapper.unmount();
+     74|     expect(heard.press, "the site saw the press").toBeGreaterThan(0);
+     75|     expect(heard.end, "the site's window heard the end").toBeGreaterTh…
+       |                                                          ^
+     76| });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  11 failed | 23 passed (34)
+   Start at  05:06:02
+   Duration  2.01s (transform 356ms, setup 179ms, import 1.07s, tests 1.08s, environment 662ms)
+

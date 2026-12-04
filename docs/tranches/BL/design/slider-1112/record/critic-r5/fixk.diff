@@ -1,0 +1,16 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index d948c8c..2bd16f2 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -461,8 +461,9 @@ function onIntentEnd(event: PointerEvent): void {
+         const target = takeHeldPress(event);
+         // Where no target holds the pointer at the release, reka ends no slide, so the
+         // tap commits here.
+-        if (target && !target.hasPointerCapture(event.pointerId) && own.value.join() !== before) {
+-            onRekaCommit([...own.value]);
++        if (target && !target.hasPointerCapture(event.pointerId)) {
++            if (own.value.join() !== before) onRekaCommit([...own.value]);
++            onLetGo(event);
+         }
+         return;
+     }

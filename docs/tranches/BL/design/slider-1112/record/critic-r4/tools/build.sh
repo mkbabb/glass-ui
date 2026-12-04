@@ -7,7 +7,7 @@ set -euo pipefail
 GU=/Users/mkbabb/Programming/glass-ui
 DIR=$GU/docs/tranches/BL/design/slider-1112
 T=$DIR/trees
-APP=$DIR/record/critic-r4/tools/app
+APP=${APP:-$DIR/record/critic-r4/tools/app}
 tree=$1; shift
 case "$tree" in "$T"/crit4-20|"$T"/crit4-12) ;; *) echo "refused: $tree" >&2; exit 9 ;; esac
 [ "$(git -C "$tree" rev-parse --show-toplevel)" = "$tree" ] || { echo "refused: not its own root" >&2; exit 9; }

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit4-20n
+
+ ❯ tests/components/ui/slider/crit4-dock.test.ts (3 tests | 1 failed) 90ms
+   × a touch press that rests 7 s on a slider in an open dock keeps the dock open 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/crit4-dock.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open
+AssertionError: open 7 s after a touch press that rests: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/crit4-dock.test.ts:88:71
+     86|     const open = expanded();
+     87|     pointer(window, "pointerup", pointerType);
+     88|     expect(open, `open 7 s after a ${pointerType} press that ${how}`).…
+       |                                                                       ^
+     89| });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  04:12:31
+   Duration  1.10s (transform 450ms, setup 53ms, import 669ms, tests 90ms, environment 160ms)
+

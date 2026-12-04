@@ -1,0 +1,74 @@
+# the round-8 critic's sums, WebKit part A (tools/critic-r8: brief.mjs, rj8sum.mjs, sitesum.mjs, sum.mjs)
+== webkit-rj8-dark.json (webkit)
+cr8-cure 0.3-1-refold2-dark reopen: 2 reads; hand-off step 0 to 0 at 0.79 to 0.79; largest step over the 9 frames after 0.163 to 0.168
+== webkit-rj8-jump2.json (webkit)
+cr8-r7 0.3-1-refold4-jump2-30 reopen: 3 reads; hand-off step 0.341 to 0.352 at 0.554 to 0.635; largest step over the 9 frames after 0.105 to 0.119
+cr8-cure 0.3-1-refold4-jump2-30 reopen: 3 reads; hand-off step 0.044 to 0.064 at 0.611 to 0.635; largest step over the 9 frames after 0.177 to 0.18
+== webkit-rj8-reclose.json (webkit)
+cr8-r7 0.3-1-refold2-reclose2 reopen: 3 reads; hand-off step 0.34 to 0.405 at 0.79 to 0.79; largest step over the 9 frames after 0.321 to 0.424
+cr8-r7 0.3-1-refold2-reclose2 reclose: 3 reads; hand-off step 0.367 to 0.464 at 0.21 to 0.21; largest step over the 9 frames after 0.131 to 0.285
+cr8-cure 0.3-1-refold2-reclose2 reopen: 3 reads; hand-off step 0 to 0 at 0.79 to 0.79; largest step over the 9 frames after 0 to 0
+cr8-cure 0.3-1-refold2-reclose2 reclose: 3 reads; hand-off step 0 to 0 at 0.21 to 0.21; largest step over the 9 frames after 0.155 to 0.173
+== webkit-rj8-refold2.json (webkit)
+cr8-base 0.3-1-refold2 reopen: 3 reads; hand-off step - at 1 to 1; largest step over the 9 frames after 0 to 0
+cr8-r7 0.3-1-refold2 reopen: 3 reads; hand-off step 0.377 to 0.396 at 0.79 to 0.79; largest step over the 9 frames after 0.347 to 0.348
+cr8-cure 0.3-1-refold2 reopen: 3 reads; hand-off step 0 to 0 at 0.79 to 0.79; largest step over the 9 frames after 0.171 to 0.18
+== webkit-rj8-refold3.json (webkit)
+cr8-r7 0.3-1-refold3 reopen: 3 reads; hand-off step 0.443 to 0.49 at 0.706 to 0.722; largest step over the 9 frames after 0.273 to 0.305
+cr8-cure 0.3-1-refold3 reopen: 3 reads; hand-off step 0 to 0 at 0.714 to 0.722; largest step over the 9 frames after 0.161 to 0.18
+== webkit-rj8-site-noreopen.json (webkit)
+== webkit-rj8-site.json (webkit)
+cr8-r7 0.3-1-refold2-site reopen: 2 reads; hand-off step 0.367 to 0.377 at 0.79 to 0.79; largest step over the 9 frames after 0.33 to 0.339
+cr8-cure 0.3-1-refold2-site reopen: 2 reads; hand-off step 0 to 0 at 0.79 to 0.79; largest step over the 9 frames after 0.166 to 0.167
+== webkit-rj8-site-noreopen.json (webkit 26.5)
+cr8-cure/rj8-0.3-1-site/1: fold 26 ms; reopen none ms; paused one (set at 300 of 1000 ms) ends paused at 300 ms; running one (600 ms from -1 ms) finished, finished at 625 ms; the fade's copies last seen 173 ms
+== webkit-rj8-site.json (webkit 26.5)
+cr8-r7/rj8-0.3-1-refold2-site/1: fold 26 ms; reopen 60 ms; paused one (set at 300 of 1000 ms) ends paused at 300 ms; running one (600 ms from -1 ms) finished, finished at 609 ms; the fade's copies last seen 241 ms
+cr8-r7/rj8-0.3-1-refold2-site/2: fold 28 ms; reopen 59 ms; paused one (set at 300 of 1000 ms) ends paused at 300 ms; running one (600 ms from 0 ms) finished, finished at 609 ms; the fade's copies last seen 242 ms
+cr8-cure/rj8-0.3-1-refold2-site/1: fold 31 ms; reopen 62 ms; paused one (set at 300 of 1000 ms) ends finished at 1000 ms; running one (600 ms from -1 ms) finished, finished at 800 ms; the fade's copies last seen 796 ms
+cr8-cure/rj8-0.3-1-refold2-site/2: fold 22 ms; reopen 54 ms; paused one (set at 300 of 1000 ms) ends finished at 1000 ms; running one (600 ms from -1 ms) finished, finished at 790 ms; the fade's copies last seen 786 ms
+== webkit-fold-refold.json (webkit 26.5)
+cr8-cure/fold-refold2/1: fold @59 reopen @90; gaps 16 18 18 35 27 33 4 19 13 19 16 19 14 17 17; face0 0.21@33 face1 0.21@33 other 0.79; hold lowest 1; face1 0->hidden @290; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+cr8-cure/fold-refold2/2: fold @66 reopen @99; gaps 17 17 19 34 29 34 4 12 17 19 16 16 15 17 18; face0 0.21@34 face1 0.21@34 other 0.79; hold lowest 1; face1 0->hidden @298; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+  fold-refold2: 2 reads; worst face0 0.21, face1 0.21, other 0.79
+== webkit-fold-kfade.json (webkit 26.5)
+cr8-cure/fold/1: fold @66; gaps 15 18 16 36 30 10 15 12 16 15 16 16 19 27 5; face0 0.21@10 face1 0.21@10 other 0.21; hold lowest 1; face0 0.034->hidden @242; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr8-cure/fold/2: fold @68; gaps 16 17 16 36 27 9 12 15 18 15 19 16 16 26 8; face0 0.21@9 face1 0.21@9 other 0.21; hold lowest 1; face0 0.013->hidden @241; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr8-cure/kfade/1 open: worst 0.139; hold lowest 1; width one frame 223 of 223; gaps 26 8 16 16 17 17 15 18 18; first faces [0,1]
+cr8-cure/kfade/1 close: worst 0.145; hold lowest 1; width one frame 223 of -223; gaps 17 17 16 16 18 17 16 17 16; first faces [1,0]
+cr8-cure/kfade/2 open: worst 0.153; hold lowest 1; width one frame 223 of 223; gaps 25 9 16 16 19 13 19 15 18; first faces [0,1]
+cr8-cure/kfade/2 close: worst 0.139; hold lowest 1; width one frame 223 of -223; gaps 18 15 17 16 18 15 17 17 16; first faces [1,0]
+  fold: 2 reads; worst face0 0.21, face1 0.21, other 0.21
+
+# per frame, the second jump (WebKit: before the reopen)
+== webkit-rj8-jump2.json (webkit 26.5)
+cr8-r7/rj8-0.3-1-refold4-jump2-30/1: jump 1; fold at 30 ms; marks jump@0 jump2@62 reopen@95
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.652@0.554* 0.615@0.554 0.525@0.554 0.42@0.592 0.33@0.644 0.3@0.702 0.3@0.759 0.3@0.824 0.3@0.881 0.3@0.933 0.3@0.981 0.3@1 0.3@1
+    reopen (frame 119 ms, next 126 ms): hand-off step 0.352 at 0.554 (copy -> real); largest step in the 9 frames after 0.105 at 158 ms; post reads 0.652@0.554 against ro 0.652@0.554; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.61@0 0.637@0.21 0.652@0.446c* 0.652@0.446c 0.652@0.446c 0.652@0.408c 0.652@0.356c 0.652@0.298c 0.652@0.241c 0.652@0.176c 0.652@0.119c 0.652@0.067c 0.652@0.019c - -
+    reopen (frame 119 ms, next 126 ms): hand-off step 0.014 at 0.446 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.652@0.446 against ro 0.652@0.446; copies at ro 8, at post 8
+cr8-r7/rj8-0.3-1-refold4-jump2-30/2: jump 1; fold at 26 ms; marks jump@0 jump2@57 reopen@75
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.651@0.635* 0.667@0.635 0.663@0.635 0.64@0.643 0.544@0.673 0.426@0.716 0.344@0.77 0.3@0.815 0.3@0.865 0.3@0.908 0.3@0.958 0.3@0.989 0.3@1
+    reopen (frame 97 ms, next 104 ms): hand-off step 0.351 at 0.635 (copy -> real); largest step in the 9 frames after 0.119 at 158 ms; post reads 0.651@0.635 against ro 0.651@0.635; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.557@0 0.63@0.21 0.651@0.365c* 0.651@0.365c 0.651@0.365c 0.651@0.357c 0.651@0.327c 0.651@0.284c 0.651@0.23c 0.651@0.185c 0.651@0.135c 0.651@0.092c 0.651@0.042c 0.651@0.011c -
+    reopen (frame 97 ms, next 104 ms): hand-off step 0.021 at 0.365 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.651@0.365 against ro 0.651@0.365; copies at ro 8, at post 8
+cr8-r7/rj8-0.3-1-refold4-jump2-30/3: jump 1; fold at 28 ms; marks jump@0 jump2@60 reopen@78
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.641@0.627* 0.655@0.627 0.652@0.627 0.627@0.635 0.531@0.67 0.426@0.716 0.339@0.765 0.3@0.814 0.3@0.865 0.3@0.914 0.3@0.957 0.3@0.994 0.3@1
+    reopen (frame 99 ms, next 106 ms): hand-off step 0.341 at 0.627 (copy -> real); largest step in the 9 frames after 0.106 at 159 ms; post reads 0.641@0.627 against ro 0.641@0.627; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.551@0 0.617@0.21 0.641@0.373c* 0.641@0.373c 0.641@0.373c 0.641@0.365c 0.641@0.33c 0.641@0.284c 0.641@0.235c 0.641@0.186c 0.641@0.135c 0.641@0.086c 0.641@0.043c 0.641@0.006c -
+    reopen (frame 99 ms, next 106 ms): hand-off step 0.024 at 0.373 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.641@0.373 against ro 0.641@0.373; copies at ro 8, at post 8
+cr8-cure/rj8-0.3-1-refold4-jump2-30/1: jump 1; fold at 23 ms; marks jump@0 jump2@56 reopen@74
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.256@0.635* 0.075@0.635 0.049@0.635 -0.034@0.643 -0.071@0.675 -0.076@0.719 -0.052@0.767 0.01@0.815 0.12@0.865 0.22@0.913 0.3@0.96 0.3@0.993 0.3@1
+    reopen (frame 96 ms, next 103 ms): hand-off step 0.044 at 0.635 (copy -> real); largest step in the 9 frames after 0.18 at 103 ms; post reads 0.256@0.635 against ro 0.256@0.635; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.564@0 0.63@0.21 0.652@0.365c* 0.652@0.365c 0.652@0.365c 0.652@0.357c 0.652@0.325c 0.652@0.281c 0.652@0.233c 0.652@0.185c 0.652@0.135c 0.652@0.087c 0.652@0.04c 0.652@0.007c -
+    reopen (frame 96 ms, next 103 ms): hand-off step 0.022 at 0.365 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.652@0.365 against ro 0.652@0.365; copies at ro 8, at post 8
+cr8-cure/rj8-0.3-1-refold4-jump2-30/2: jump 1; fold at 29 ms; marks jump@0 jump2@59 reopen@81
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.236@0.611* 0.056@0.611 0.03@0.611 -0.054@0.619 -0.097@0.654 -0.098@0.703 -0.053@0.758 0.01@0.802 0.126@0.859 0.236@0.916 0.3@0.957 0.3@0.994 0.3@1
+    reopen (frame 101 ms, next 107 ms): hand-off step 0.064 at 0.611 (copy -> real); largest step in the 9 frames after 0.18 at 107 ms; post reads 0.236@0.611 against ro 0.236@0.611; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.538@0 0.597@0.21 0.626@0.389c* 0.626@0.389c 0.626@0.389c 0.626@0.381c 0.626@0.346c 0.626@0.297c 0.626@0.242c 0.626@0.198c 0.626@0.141c 0.626@0.084c 0.626@0.043c 0.626@0.006c -
+    reopen (frame 101 ms, next 107 ms): hand-off step 0.029 at 0.389 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.626@0.389 against ro 0.626@0.389; copies at ro 8, at post 8
+cr8-cure/rj8-0.3-1-refold4-jump2-30/3: jump 1; fold at 30 ms; marks jump@0 jump2@62 reopen@81
+  open box: 0.3@1 0.3@1c 0.3@1c 0.3@0.79c 0.246@0.619* 0.069@0.619 0.043@0.619 -0.047@0.627 -0.072@0.663 -0.076@0.707 -0.069@0.754 0.016@0.81 0.12@0.859 0.209@0.904 0.3@0.956 0.3@0.992 0.3@1
+    reopen (frame 101 ms, next 108 ms): hand-off step 0.054 at 0.619 (copy -> real); largest step in the 9 frames after 0.177 at 108 ms; post reads 0.246@0.619 against ro 0.246@0.619; copies at ro 8, at post 8
+  folded box: - 0.3@0 0.551@0 0.617@0.21 0.642@0.381c* 0.642@0.381c 0.642@0.381c 0.642@0.373c 0.642@0.337c 0.642@0.293c 0.642@0.246c 0.642@0.19c 0.642@0.141c 0.642@0.096c 0.642@0.044c 0.642@0.008c -
+    reopen (frame 101 ms, next 108 ms): hand-off step 0.026 at 0.381 (real -> copy); largest step in the 9 frames after 0 at null ms; post reads 0.642@0.381 against ro 0.642@0.381; copies at ro 8, at post 8

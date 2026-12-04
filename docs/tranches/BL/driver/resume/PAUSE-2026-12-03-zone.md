@@ -127,3 +127,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - CI on `b3939cbb8` (the sheet rows) is green: run 47301542731.
 - **Blob round 4 launched:** `bl-1112-blob-r4.js`, run `wf_771a3c7b-ac8`, task `wrih17jtm`, args `{"resume": {}}`. It covers K1, S1 to S4, and re-cuts 209, 124, 127c and 127a over the head.
 - **Lanes at 05:46:** sheet-rows at critic 3, slider at critic 5 (its last), dock-rail at critic 8 (its last), and surfaces at critic 2.
+
+## 2026-12-04 06:00 to 06:10: slider and dock-rail closed their rounds, GM-5 landed, both relaunched
+
+- **Slider** (`wf_3f7223e8-1ff`) closed rounds 4 and 5, holding after fixes each time.
+  - Round 5 cures round 4's two blocking items. A finger resting on a dock slider holds the dock open with a plain keepOpen token. A press left to the page now has its end reach the page.
+  - One new item blocks 149, and 219 and M-15 with it. A tap inside a wrapper that captures the pointer at the press (keyframes.js's two scrubs) leaves the slider grabbed for good in Chromium. The critic's three-line candidate is `record/critic-r5/fixk.diff`.
+- **Dock-rail** (`wf_2d654806-0e5`) closed rounds 7 and 8, holding after fixes.
+  - GM-5 holds alone.
+  - GM-12 is blocked on B1. A change back finishes a site's own animation in a persistent seat: one paused at 300 ms is played to its end.
+- **Landed and pushed:** GM-5 as `49cc730ea` (`f9115f69a..49cc730ea`), with its five wrong-way cases in the commit body. On an archive of the head, the src type-check is clean and the rim's two test files pass 46 of 46. Script: `~/.dev-logs/glass-1120/rc4-land-gm5.sh`. CI on `f9115f69a` (the Blob rows) is green: run 47319692087.
+- **Atlas told** that GM-5 changes the rim's default: a jump glides where it used to cut. Its port is `o29/GM-5.patch` (52f0aa03).
+- **Slider rounds 6 and 7 launched:** `bl-1112-slider-r6.js`, run `wf_bc68c82b-38b`, task `wvt0a02up`. It covers the capturing wrapper, the dock held until the last finger lifts, and owed records.
+- **Dock-rail rounds 9 and 10 launched:** `bl-1120-dock-rail-r9.js`, run `wf_6a2ff87a-991`, task `wd77jlr02`. It covers B1: held times go only to running animations, and a site's animation is never finished. The capsule slot (M-26) follows once GM-12 holds.

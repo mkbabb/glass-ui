@@ -1,0 +1,31 @@
+== x20k kf errors []
+   load             now 0.23 model 0.23 follows true held false dock null 
+   load+500         now 0.28 model 0.28 follows true held false dock null 
+   tap@0.6+300      now 0.64 model 0.64 follows true held false dock null | grab 1 rel 1 start 1 end ["pointerup"] upd 1 commit [[0.61]]
+   tap@0.6+1000     now 0.71 model 0.71 follows true held false dock null 
+   tap@0.3+300      now 0.33 model 0.33 follows true held false dock null | grab 2 rel 2 start 2 end ["pointerup","pointerup"] upd 2 commit [[0.61],[0.29]]
+   tap@0.3+1000     now 0.4 model 0.4 follows true held false dock null 
+   slide@0.3+300    now 0.5 model 0.5 follows true held false dock null | grab 3 rel 3 start 3 end ["pointerup","pointerup","pointerup"] upd 14 commit [[0.61],[0.29],[0.47]]
+   slide@0.3+1000   now 0.57 model 0.57 follows true held false dock null 
+== x20k kfdock errors []
+   load             now 0.23 model 0.23 follows true held false dock true 
+   load+500         now 0.28 model 0.28 follows true held false dock true 
+   tap@0.6+300      now 0.65 model 0.65 follows true held false dock true | grab 1 rel 1 start 1 end ["pointerup"] upd 1 commit [[0.61]]
+   tap@0.6+1000     now 0.72 model 0.72 follows true held false dock true 
+   tap@0.3+300      now 0.31 model 0.31 follows true held false dock true | grab 2 rel 2 start 2 end ["pointerup","pointerup"] upd 2 commit [[0.61],[0.28]]
+   tap@0.3+1000     now 0.38 model 0.38 follows true held false dock true 
+   slide@0.3+300    now 0.72 model 0.72 follows true held false dock true | grab 3 rel 3 start 3 end ["pointerup","pointerup","pointerup"] upd 18 commit [[0.61],[0.28],[0.69]]
+   slide@0.3+1000   now 0.79 model 0.79 follows true held false dock true 
+dock rest [[3000,true,false],[6500,true,false],[7500,true,false]] lift true grab 1 rel 1
+dock slideThenRest [[3000,true,true],[6500,true,true],[7500,true,true]] lift true grab 1 rel 1
+dock noPress [[3000,true,false],[6500,false,false],[7500,false,false]] lift false 
+grab swipe scroll 185 now [50] grab 0 rel 0 press 1 end ["pointercancel"] commit []
+grab wander scroll 0 now [50] grab 0 rel 0 press 1 end ["pointerup"] commit []
+grab tap scroll 0 now [61] grab 1 rel 1 press 2 end ["pointerup"] commit [[61]]
+grab slide scroll 0 now [48] grab 1 rel 1 press 2 end ["pointerup"] commit [[48]]
+errs swipe     scroll 191 now [50] grab 0 rel 0 press 1 end ["pointercancel"] upd 0 commit [] errors []
+errs wander    scroll 0 now [50] grab 0 rel 0 press 1 end ["pointerup"] upd 0 commit [] errors []
+errs tap       scroll 0 now [61] grab 1 rel 1 press 2 end ["pointerup"] upd 1 commit [[61]] errors []
+errs slide     scroll 0 now [48] grab 1 rel 1 press 2 end ["pointerup"] upd 13 commit [[48]] errors []
+errs two       scroll 0 now [50] grab 0 rel 0 press 2 end ["pointerup"] upd 0 commit [] errors []
+errs slidetwo  scroll 0 now [42] grab 1 rel 1 press 3 end ["pointerup"] upd 8 commit [[42]] errors []

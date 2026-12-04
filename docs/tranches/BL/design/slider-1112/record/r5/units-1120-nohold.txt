@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r5-20
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts (19 tests | 1 failed) 991ms
+     × keeps a slide under way when a second finger lands on it 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:335:48
+    333|         expect([log.update, log.commit, log.release]).toEqual([[[81]],…
+    334|         // Its release reached the window, and the hand's hold is stil…
+    335|         expect(root.hasAttribute("data-held")).toBe(true);
+       |                                                ^
+    336|         pointer(root, "pointermove", 170, 11);
+    337|         pointer(root, "pointermove", 178, 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed (22)
+   Start at  04:40:11
+   Duration  2.07s (transform 1.08s, setup 128ms, import 1.76s, tests 1.07s, environment 409ms)
+
