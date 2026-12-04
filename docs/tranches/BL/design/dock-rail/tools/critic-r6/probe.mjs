@@ -177,6 +177,54 @@ function rimxFigures(raw, name) {
     };
 }
 
+// ── rjump (the round-6 critic's) ───────────────────────────────────────────────────────
+// Reduce Motion, fourier's dock shape (pdock, fold=1), open at the top: the page jumps to 50 %
+// with no wheel or touch (scrollTo instant), so the rim's value jumps (a glide) and the same
+// scroll handler folds the dock (a fade). Every frame: the real rim's opacity, stroke and box,
+// and its copy's (the fade's ghost at the old box). What the old box draws in the change's
+// first frame against the frame before.
+const DRAWN = RIM_READ.slice(RIM_READ.indexOf("const drawn = ") + 14, RIM_READ.indexOf("    const border"));
+const RJ_READ = `() => {
+    const drawn = ${DRAWN.trim().replace(/;$/, "")};
+    const root = document.querySelector('[data-testid=pd]');
+    const real = root.querySelector(':scope > .scroll-progress-rim:not([data-copy])');
+    const ghost = root.querySelector(':scope > .scroll-progress-rim[data-copy]');
+    const read = (el) => { if (!el) return null; const s = el.querySelector('.scroll-progress-rim__stroke'); const r = el.getBoundingClientRect(); return { op: +(+getComputedStyle(el).opacity).toFixed(3), s: drawn(s), x: Math.round(r.x * 10) / 10, w: Math.round(r.width * 10) / 10 }; };
+    return { collapsed: root.classList.contains('collapsed'), v: +real.getAttribute('aria-valuenow'), real: read(real), ghost: read(ghost) };
+}`;
+async function rjumpCell(page) {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.evaluate(() => window.__pd.expand());
+    await sleep(700);
+    await sample(page, RJ_READ);
+    await sleep(200);
+    await mark(page, "jump");
+    await page.evaluate(() => window.scrollTo({ top: Math.round(0.5 * (document.documentElement.scrollHeight - innerHeight)), behavior: "instant" }));
+    await sleep(600);
+    const { rows, marks } = await stop(page);
+    const w = marks[0].t;
+    const ci = rows.findIndex((r) => r.collapsed);
+    if (ci < 1) return { error: "did not fold", frames: rows.length };
+    const pre = rows[ci - 1], first = rows[ci];
+    const near = (a, b) => a && b && Math.abs(a.x - b.x) < 1 && Math.abs(a.w - b.w) < 1;
+    // what the old box draws: the real rim if it is still there, else its copy
+    const atOld = (r) => (near(r.real, pre.real) ? r.real : near(r.ghost, pre.real) ? r.ghost : null);
+    const o = atOld(first);
+    let realMost = 0;
+    const win = rows.slice(ci - 1, ci + 20);
+    for (let i = 1; i < win.length; i++) if (win[i].real && win[i - 1].real) realMost = Math.max(realMost, Math.abs(win[i].real.s - win[i - 1].real.s));
+    return {
+        jumpAfter: +(first.t - w).toFixed(1),
+        valueChange: +(first.v - pre.v).toFixed(4),
+        oldBoxBefore: { s: pre.real.s, op: pre.real.op, x: pre.real.x, w: pre.real.w },
+        oldBoxFirstFrame: o ? { who: o === first.real ? "real" : "copy", s: o.s, op: o.op } : null,
+        oldBoxStrokeStepInFirstFrame: o ? +Math.abs(o.s - pre.real.s).toFixed(4) : null,
+        realFirstFrame: first.real,
+        realLargestStrokeStep: +realMost.toFixed(4),
+        trace: win.slice(0, 14).map((r) => [+(r.t - w).toFixed(1), r.collapsed ? "C" : "E", r.v, r.real, r.ghost]),
+    };
+}
+
 // ── fold ───────────────────────────────────────────────────────────────────────────────
 async function foldCell(page) {
     if (process.env.BUSY === "1") {
@@ -211,7 +259,8 @@ async function foldCell(page) {
         const plate = root.querySelector(':scope > .dock-plate:not([data-copy])');
         const layers = [...root.querySelectorAll(':scope > .dock-controls > .dock-layers > .dock-layer')];
         const edges = [...root.querySelectorAll(':scope > .dock-plate[data-copy="edge"]')];
-        return { x: Math.round(r.x * 10) / 10, op: op(end), gop: op(ghost), glass: enter.map((e) => +getComputedStyle(e).opacity), edge: edges.map(op), hold: op(hold), plate: op(plate), rim: op(rim), rimg: op(rimGhost), faces: layers.map((e) => (getComputedStyle(e).visibility === 'hidden' ? 0 : op(e))), vis: layers.map((e) => getComputedStyle(e).visibility[0]), copies: root.querySelectorAll('[data-copy]').length, collapsed: root.classList.contains('collapsed') };
+        const regs = [...root.querySelectorAll(':scope > .dock-controls > .dock-persistent-end')].map((e) => [Math.round(e.getBoundingClientRect().x), op(e)]);
+        return { x: Math.round(r.x * 10) / 10, op: op(end), gop: op(ghost), glass: enter.map((e) => +getComputedStyle(e).opacity), edge: edges.map(op), hold: op(hold), plate: op(plate), rim: op(rim), rimg: op(rimGhost), faces: layers.map((e) => (getComputedStyle(e).visibility === 'hidden' ? 0 : op(e))), vis: layers.map((e) => getComputedStyle(e).visibility[0]), copies: root.querySelectorAll('[data-copy]').length, collapsed: root.classList.contains('collapsed'), regs };
     }`);
     await sleep(200);
     if (process.env.LONG) {
@@ -281,7 +330,18 @@ async function foldCell(page) {
         (b.faces ?? []).forEach((v, j) => put("face" + j, a.faces?.[j], v, gap));
     }
     const first = rows[ci];
-    return { foldFrameAfterWheel: +(rows[ci].t - w).toFixed(1), frameGapsAroundFold: gaps, seatOpacityLargestFrameShare: +opMost.toFixed(3), inFrameOf: +opMostGap.toFixed(1), seatLargestOneFrameMove: +xJump.toFixed(1), seatMoveWhileShown: +xMoveShown.toFixed(1), copiesMost: Math.max(...rows.map((r) => r.copies)), parts, firstFrame: { seat: first.op, seatCopy: first.gop, glass: first.glass, edge: first.edge, hold: first.hold, plate: first.plate, rim: first.rim, rimCopy: first.rimg, faces: first.faces }, reopenAt: marks.find((m) => m.n === "reopen") ? +(marks.find((m) => m.n === "reopen").t - w).toFixed(1) : null, holdLowest: Math.min(...win.map((r) => r.hold ?? 1)), trace: win.slice(0, process.env.REFOLD ? 34 : 16).map((r) => [+(r.t - w).toFixed(1), r.x, r.op, r.gop, r.glass, r.rim, r.rimg, r.faces, r.vis, r.hold, r.edge, r.collapsed ? "C" : "E"]) };
+    // per place (the round-6 critic's): the trailing seat region's strength at each x where it or
+    // a copy of it stands, composited over every one there (1 - prod(1 - opacity)), each frame;
+    // the largest one-frame step at each place
+    const placeX = [...new Set(win.flatMap((r) => (r.regs ?? []).map(([x]) => x)))];
+    const at = (r, x) => 1 - (r.regs ?? []).filter(([px]) => Math.abs(px - x) <= 1).reduce((p, [, o]) => p * (1 - (o ?? 0)), 1);
+    const places = {};
+    for (const x of placeX) {
+        let most = 0;
+        for (let i = 1; i < win.length; i++) most = Math.max(most, Math.abs(at(win[i], x) - at(win[i - 1], x)));
+        places[x] = { most: +most.toFixed(3), lowest: +Math.min(...win.slice(1).map((r) => at(r, x))).toFixed(3) };
+    }
+    return { places, foldFrameAfterWheel: +(rows[ci].t - w).toFixed(1), frameGapsAroundFold: gaps, seatOpacityLargestFrameShare: +opMost.toFixed(3), inFrameOf: +opMostGap.toFixed(1), seatLargestOneFrameMove: +xJump.toFixed(1), seatMoveWhileShown: +xMoveShown.toFixed(1), copiesMost: Math.max(...rows.map((r) => r.copies)), parts, firstFrame: { seat: first.op, seatCopy: first.gop, glass: first.glass, edge: first.edge, hold: first.hold, plate: first.plate, rim: first.rim, rimCopy: first.rimg, faces: first.faces }, reopenAt: marks.find((m) => m.n === "reopen") ? +(marks.find((m) => m.n === "reopen").t - w).toFixed(1) : null, holdLowest: Math.min(...win.map((r) => r.hold ?? 1)), trace: win.slice(0, process.env.REFOLD ? 34 : 16).map((r) => [+(r.t - w).toFixed(1), r.x, r.op, r.gop, r.glass, r.rim, r.rimg, r.faces, r.vis, r.hold, r.edge, r.collapsed ? "C" : "E", r.regs]) };
 }
 
 // ── kfade (round 6) ────────────────────────────────────────────────────────────────────
@@ -392,11 +452,18 @@ try {
                 return rimxFigures(await rimxCase(p, name), name);
             });
         }
+        // SCHEME=dark reads the fold and keyframes' shape in dark (the round-6 critic's).
+        const dark = process.env.SCHEME === "dark";
+        const sq = dark ? "&scheme=dark" : "";
+        const sk = dark ? "-dark" : "";
         if (cells.includes("fold")) {
-            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/fold${process.env.BUSY === "1" ? "-busy" : ""}${process.env.LONG ? "-long" : ""}${process.env.REFOLD ? "-refold" + process.env.REFOLD : ""}${process.env.LONG0 ? "-long0" : ""}/${i}`, "c=pdock&fold=1", "reduce", foldCell);
+            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/fold${process.env.BUSY === "1" ? "-busy" : ""}${process.env.LONG ? "-long" : ""}${process.env.REFOLD ? "-refold" + process.env.REFOLD : ""}${process.env.LONG0 ? "-long0" : ""}${sk}/${i}`, `c=pdock&fold=1${sq}`, "reduce", foldCell, dark ? "dark" : "light");
         }
         if (cells.includes("kfade")) {
-            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/kfade/${i}`, "c=kdock", "reduce", kfadeCell);
+            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/kfade${sk}/${i}`, `c=kdock${sq}`, "reduce", kfadeCell, dark ? "dark" : "light");
+        }
+        if (cells.includes("rjump")) {
+            for (let i = 1; i <= REPS; i++) await cellRun(`${tree}/rjump/${i}`, "c=pdock&fold=1", "reduce", rjumpCell);
         }
         if (cells.includes("trig")) {
             for (const scheme of ["light", "dark"]) await cellRun(`${tree}/trig/${scheme}`, `c=trig${scheme === "dark" ? "&scheme=dark" : ""}`, "no-preference", trigCell, scheme);

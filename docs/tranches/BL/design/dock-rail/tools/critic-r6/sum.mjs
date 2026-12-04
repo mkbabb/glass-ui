@@ -22,12 +22,22 @@ for (const f of process.argv.slice(2)) {
             const ff = v.firstFrame ?? {};
             const kind = k.split("/")[1];
             (worst[kind] ??= []).push([p.face0?.[0], p.face1?.[0], other]);
-            console.log(`${k}: fold @${v.foldFrameAfterWheel}${v.reopenAt != null ? ` reopen @${v.reopenAt}` : ""}; gaps ${v.frameGapsAroundFold.join(" ")}; face0 ${p.face0?.join("@")} face1 ${p.face1?.join("@")} other ${other}; hold lowest ${v.holdLowest}; ${hides.join(", ") || "no hide in trace"}; first: seat ${ff.seat}/${ff.seatCopy} glass ${JSON.stringify(ff.glass)} faces ${JSON.stringify(ff.faces)}; move-shown ${v.seatMoveWhileShown}`);
+            console.log(`${k}: fold @${v.foldFrameAfterWheel}${v.reopenAt != null ? ` reopen @${v.reopenAt}` : ""}; gaps ${v.frameGapsAroundFold.join(" ")}; face0 ${p.face0?.join("@")} face1 ${p.face1?.join("@")} other ${other}; hold lowest ${v.holdLowest}; ${hides.join(", ") || "no hide in trace"}; first: seat ${ff.seat}/${ff.seatCopy} glass ${JSON.stringify(ff.glass)} faces ${JSON.stringify(ff.faces)}; move-shown ${v.seatMoveWhileShown}${v.places ? `; per place ${JSON.stringify(v.places)}` : ""}`);
             if (process.env.TRACE && k.includes(process.env.TRACE)) for (const r of tr) console.log("   ", JSON.stringify(r));
         } else if (k.includes("/kfade/")) {
             for (const [name, x] of Object.entries(v)) console.log(`${k} ${name}: worst ${x.worst}; hold lowest ${x.holdLowest}; width one frame ${x.widthOneFrame} of ${x.widthChange}; gaps ${x.gaps?.join(" ")}; first faces ${JSON.stringify(x.first?.faces)}`);
         } else if (k.includes("/rimx/")) {
             console.log(`${k}: change ${v.change}%; largest frame share ${v.largestFrameShare}; behind ${v.behind}% (after first ${v.behindAfterFirst}%); runs on ${v.runsOn} ms`);
+        } else if (k.includes("/rjump/")) {
+            const o = v.oldBoxFirstFrame;
+            console.log(`${k}: value ${v.valueChange} in the frame ${v.jumpAfter} ms on; the old box before: stroke ${v.oldBoxBefore.s} at ${v.oldBoxBefore.op}; the old box in the first frame: ${o ? `${o.who}, stroke ${o.s} at ${o.op}` : "nothing there"}; its stroke step ${v.oldBoxStrokeStepInFirstFrame}; the real rim in the first frame: stroke ${v.realFirstFrame?.s} at ${v.realFirstFrame?.op}, x ${v.realFirstFrame?.x} w ${v.realFirstFrame?.w} (was x ${v.oldBoxBefore.x} w ${v.oldBoxBefore.w}); real largest stroke step ${v.realLargestStrokeStep}`);
+            if (process.env.TRACE && k.includes(process.env.TRACE)) for (const r of v.trace) console.log("   ", JSON.stringify(r));
+        } else if (k.includes("/chev/")) {
+            console.log(`${k}: ${v.transition.property} ${v.transition.duration}; open ${v.open.most} over ${v.open.framesMoving}; close ${v.close.most} over ${v.close.framesMoving}; listOpened ${v.listOpened}`);
+        } else if (k.includes("/trig/")) {
+            console.log(`${k}: ${Object.entries(v).map(([n, x]) => `${n} moves ${x.moves} px over ${x.frames} frames, scale down to ${x.minScale}`).join("; ")}`);
+        } else if (/\/(run|focus|kfocus)\//.test(k) || k.endsWith("/veil")) {
+            console.log(k, JSON.stringify(v).slice(0, 600));
         } else console.log(k, JSON.stringify(v).slice(0, 420));
     }
     for (const [kind, rows] of Object.entries(worst)) {

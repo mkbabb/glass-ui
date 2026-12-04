@@ -758,3 +758,169 @@ Read the face's painted strength (`visibility` as well as opacity). Witness the 
 - they hold archives with the patches applied and my witness builds, nothing of any branch, and can be removed with no loss.
 
 My tools are in `tools/critic-r5/` and my readings in `readings/critic-r5/`.
+
+## Round 6
+
+Written 2026-12-03 23:00 to 2026-12-04 00:55 by an adversarial critic seat (claude-opus-5-5). It judges round 6's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch`, the four row patches and the two ports against the brief, round 5's critique, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `88bb811f3`, where it stood when this round began and at midnight. I worked on an archive of it, docs/ left out, made its own git root (`trees/cr6-base`), with `cure.patch` applied and committed in a second archive (`trees/cr6-cure`). The record's browser reads are on `8c2edbd54`; the one commit between touches two demo stories and `vite.config.ts`, no file of this lane. Atlas's line is still at `c51ee18a6`. I archived it with both ports applied (`trees/cr6-o29`), on the line's own install.
+
+- Patch hashes this round: `cure.patch` `eaccfb28…`, `rows/GM-5.patch` `0b05682d…`, `rows/GM-12.patch` `5a13215a…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `8fd076aa…`, `o29/GM-6.patch` `26f03bc1…`. These are the files LANDING names. GM-5, GM-4b, GM-8 (round 5's `GM-8.over-leave.patch`) and both ports are byte-identical to round 5's. GM-12 differs from round 5's in the faces' adoption (`adopt`, run at `fade()` and again on the clock's first frame) and its comments.
+- The four rows applied over `88bb811f3` in turn, and in reverse, give `cure.patch`'s tree (`2e431b6e…`). LANDING's `d5e934eb…` is the same check over `8c2edbd54`.
+
+**Browser runs.** Every run went through the guard, every WebKit run through its `webkit` lock. My reads ran as five guarded runs, one after another, each engine's cells chained in one run (`tools/critic-r6/engine.sh`), and a last WebKit run for B2 (`rimflash.sh`): one browser at a time, a context per tree and read, all closed in `finally`.
+
+- The lock admitted WebKit's first run at 23:29, after 15 minutes behind other sessions. Its second waited from 23:33. At 23:56 I stopped my chain while it waited, ran Chromium's second run first (`chain-b.sh`), and queued WebKit's again at 00:00. It was admitted at 00:30, and the run for B2 at 00:48 after a minute's wait.
+- Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5. 1440 × 900 at device scale 2. Playwright's WebKit is not Safari.
+- The guard refused or stopped no run.
+
+The pages: round 5's slim page (`tools/critic-r6/slim`), built from each tree's own source; round 4's seat page (`tools/r4/slim-c`) for its cells; and the seat's round-4 page, built from my cure, for the rail and the rim tables (`tools/critic-r6/probe-r4.mjs` is the seat's probe with its GPU flags taken out). The probe (`tools/critic-r6/probe.mjs`) is round 5's, with these added:
+
+- `SCHEME=dark` for the fold and the keyboard fade;
+- `LONG0=150`: 150 ms of script in the scroll event that folds, after the change's patch and before its first frame;
+- `REFOLD=2`: the dock opened again two frames into the fold;
+- per place: the trailing seat and every copy of it, composited where each stands (1 − Π(1 − opacity)), each frame;
+- `rjump`: the rim's value jumps, by an instant `scrollTo`, in the scroll that folds the dock. Each frame it reads what the rim's old box and its new box draw (the stroke's drawn fraction) and at what opacity.
+
+**What I ran:**
+
+- **Stack on `88bb811f3`** (`tools/critic-r6/stack.sh`, `readings/critic-r6/stack.txt`), each check `git apply --cached` into a scratch index:
+  - each row and `cure.patch` apply alone, and over and under the phone-register cure (`ae79b66d…`), with one tree either way;
+  - repin-leave's `landing.patch` reverse-applies (it is in the release). Its `cure.patch` and dock-frames' two 11.1.2 forms apply neither way. Dock-frames' release form is `0f76cef5b`, an ancestor of the base, with the same patch-id as `cure-release-11.1.2.patch` (`d362ac1f…`);
+  - the surfaces lane's `r85.patch`, `r203.patch` and `r68.patch` apply with `cure.patch` in either order;
+  - the hover lane's `cure.patch` and `press-idle.patch` apply neither way on this base. That is the hover lane's matter.
+- **Type-check and unit tests** (`tools/critic-r6/units.sh`, each under `guarded --light`):
+  - on the cure the src type-check is clean;
+  - the lane's four test files with the dock's, the overlay's and the rim's directories pass: 40 files, 381 tests, 1 expected fail, 1 skipped (`green.txt`);
+  - the cure's four test files over the base's source fail 10 of 57 (`bite-base.txt`): the rim's 3, the seam's 1, the token mirror's 3 and `restingAnchor`'s 3. GM-12 has no unit test; the browser is its witness.
+- **Tokens.** On the cure `regen-spring-tokens.mjs` writes nothing (`scheme-spring.css` `f93e233f…` before and after; `regen.txt`).
+- **Semver.** Against the base, the cure's only new custom properties are GM-4b's six `--spring-<name>-arrival-duration`. `restingAnchor` is exported from `_shared/overlay/index.ts`, which neither `src/index.ts` nor the package's exports reach.
+- **Ports.** Both apply on `c51ee18a6`. With both in, the src type-check is clean, and the rim's, the seam's and the run mark's test files pass 52 of 52 (`o29-green.txt`).
+
+## The verdict
+
+GM-4b and GM-8 hold, and each can land on its own: GM-8 as `rows/GM-8.patch`. The stacks hold on `88bb811f3`.
+
+Round 5's block is cleared in both engines. The leaving face now hides in the frame its fade reaches nothing, from 0.003 to 0.139 the frame before. In 34 folds of the cure per engine (plain, busy, one long frame, a long first frame, dark), no face or copy steps more than 0.21 of its fade in a frame, or 0.263 after one 80 ms frame, and every first frame shows the seat and the glass at the old place only.
+
+GM-12 does not hold, on one new case (B1). The rim's copy is `cloneNode(true)`, which takes the rim's value and not its glide. When the value jumps in the change that folds the dock, the copy at the old box draws the whole jump, at full strength, in the fold's first frame: 3 of 3 reads in each engine. The real rim at its new box glides the same jump. Base cuts the value and the box together, so the cure is no worse than base here. But this is the cut GM-12 exists to take away under Reduce Motion, and the record says the rim fades.
+
+GM-5 does not hold in WebKit (B2). In 7 of 64 jump cells the frame the jump comes in draws the whole jump, and the next frame draws the ring back where it was before it glides. Chromium shows none in 24. The record had not read GM-5 in a browser since round 5, and round 4's WebKit jump cells showed none.
+
+`o29/GM-5.patch` is sound as written for the line's own `0s` clock under Reduce Motion. With motion allowed it carries B2's glide, so it waits on B2's cure. `o29/GM-6.patch` is sound as code, unread in a browser on the line.
+
+## Blocking
+
+### B1. GM-12 with GM-5: the rim's copy draws a jump whole at the old box
+
+`fade()` carries each region the change moved, the rim among them, by a copy at its old box: `region.cloneNode(true)`, placed, and faded out from the strength it showed (the region loop in `dockMorphMeasure.ts`). A clone takes attributes, inline style and children. It takes no Web Animation and no running CSS transition. GM-5 draws a jump as a Web Animation on the rim's root, `--_scroll-progress-rim-lag` from the step to 0, added to the value the inline style already holds. So the copy draws the value the rim is going to, with none of the lag the real rim still paints.
+
+It shows when the rim's value changes in the same flush as the posture, or while the glide of an earlier jump is still running (120 ms under Reduce Motion). A host that passes the rim its `value` from the scroll handler that also folds the dock does the first. The slim page does, folding on scroll as fourier's AppDock does. A jump is any change over 2 % with no wheel or touch in the last 100 ms: an anchor link, a `scrollTo` from the page, a route that resets its scroll.
+
+The reading: `rjump`, fourier's shape opened at the top of the page, then one instant `scrollTo` halfway down, which folds it, Reduce Motion. The slim page's ring stands at 0.6 before any scroll, so the jump is 10 % of the ring:
+
+| engine, tree | reads | old box, the frame before | old box, the fold's first frame | real rim, its first frame | real rim, largest stroke step |
+| --- | --- | --- | --- | --- | --- |
+| Chromium, base | 3 | stroke 0.6 at 1 | nothing there | stroke 0.5 at 1, at the new box | 0.1, the whole jump |
+| Chromium, cure | 3 | stroke 0.6 at 1 | **the copy: stroke 0.5 at 1** | stroke 0.6 at 0, at the new box | 0.014 to 0.017 |
+| WebKit, base | 3 | stroke 0.6 at 1 | nothing there | stroke 0.5 at 1, at the new box | 0.1, the whole jump |
+| WebKit, cure | 3 | stroke 0.6 at 1 | **the copy: stroke 0.5 at 1** | stroke 0.6 at 0, at the new box | 0.037 to 0.041 |
+
+In every cure read the copy draws 0.5 from its first frame while its opacity falls over the 140 ms (Chromium, read 1: 1, 0.952, 0.912, 0.846 … 0.196), and the real rim fades in at the new box gliding from 0.6 to 0.5 (`<engine>-rjump.json`, the trace). So the ring cuts at the old box by the whole jump, then fades, while at the new box it glides. From a ring at 30 %, End would cut 70 % of it in one frame.
+
+The record's reads could not see it: they read each copy's opacity, and the copy's opacity keeps its fade. Neither the seat's reader nor round 5's read what a copy draws.
+
+Fourier's paper writes the rim from an animation frame (`PaperView.vue`), after the fold's patch, so a fold's first frame there keeps the old value; the 120 ms case still reaches it. Atlas's line takes GM-5 and not GM-12, and its port draws in frame under Reduce Motion, so it has no copy and no glide to lose.
+
+**To clear it:** a copy should show what its region painted, and go on as the region goes on. In the region loop, carry each animation running in the region's subtree (`region.getAnimations({ subtree: true })`) onto the copy's matching node, with the same keyframes, timing and composite, at the same `currentTime`; for a running CSS transition, write its computed value inline. Witness `rjump` in both engines from a ring at 30 % or less: the old box's drawn value should move no more than a third of the jump in a frame.
+
+### B2. GM-5 in WebKit: a jump is sometimes drawn whole for a frame, then drawn back and glided
+
+The rim writes the new value in its own style and starts the glide: a Web Animation of `--_scroll-progress-rim-lag` from the step to 0, added to it. The frame the jump comes in draws where the ring was only if the engine has applied the glide by then. In Playwright's WebKit it sometimes has not. That frame computes the lag as 0, on the root and on the fill, with the glide already `running`, so the ring draws the whole jump. The next frame computes the lag near its start, and the ring goes back and glides.
+
+The reading: the seat's round-4 jump cells (a jump to 80 %, then a 40 px write 16 to 150 ms later, `jw16` to `jw150`; a jump to 80 % and another to 20 % 50 ms later, `jj`; a jump then wheel notches, `jn`, in the first run only), on pages 3000, 3930 and 9000 px tall with motion allowed and 3000 px under Reduce Motion, on the cure. My second and third WebKit runs read, each frame, the lag the root and the fill compute and the glide's state (`tools/critic-r6/rimflash.sh`):
+
+| engine, run | jump cells | drawn whole in the jump's first frame |
+| --- | --- | --- |
+| Chromium (`chromium-rim-r4.json`) | 24 | none |
+| WebKit (`webkit-rim-r4.json`) | 24 | **5**: 3930 px `jw16` and `jw50`, 9000 px `jw150` and `jj`, Reduce Motion `jw50` |
+| WebKit (`webkit-rimflash-1.json`) | 20 | **1**: Reduce Motion `jj` |
+| WebKit (`webkit-rimflash-2.json`) | 20 | **1**: 3000 px `jw16` |
+
+In the two flashes the lag was read in, the jump's first frame (18 and 19 ms on) computes the lag as 0 with the glide `running`, and draws the fill at 0.8. The next frame computes −72.6 and −76.6 and draws 0.07 and 0.05. In the other 38 cells of those runs the first frame computes −80 with the glide still pending, and draws 0. The other cells glide with a largest share of 0.131 to 0.216.
+
+What it is: a jump to 80 % fills the ring to 80 % for one frame, empties it, then fills it over 275 ms (120 ms under Reduce Motion). That is a cut out and back. With motion allowed base glides every jump on a CSS transition, which starts from what was drawn (round 4's WebKit cells on rc.3: 0.141 to 0.15), so this is new in WebKit. Under Reduce Motion base cuts every jump. Playwright's WebKit is not Safari, and the reads are computed style, as every read in this record is; Safari is unread.
+
+**To clear it:** the frame a jump comes in should draw where the ring was whether or not the engine has applied the glide. One way is to hold the step's lag in the rim's own style until the glide has drawn its first frame, so a frame the glide misses draws the old value; that would also give B1's copy the old value in the fold's first frame, though not the glide after it. Another is to start the glide with a resolved start time, so it is never pending; whether WebKit then applies it in the first frame is unread. Witness the jump cells in WebKit at least 60 times, none drawn whole, reading the computed lag in the jump's first frame.
+
+## Should fix
+
+- **S1. SITES says the rail was read in both browsers on round 5's fade.** "Earlier this week I read the rest in both browsers, on the fade as it stood before this last change … a rail with and without a run, upright and sideways". Round 5's record reads the rail in Chromium only (`r5/ROOT.md`, "not read" in WebKit's columns); WebKit's last rail read was round 4's, on the page-clock fade. This round I read it in both (Notes). Cite those reads or narrow the line.
+- **S2. SITES on the rim and on copies.**
+  - "anything you've placed in the dock's own box (fourier's reading rim) fade out where they were and in where they are" holds for the rim's strength, not for its value (B1).
+  - The list of what a copy loses names a canvas, an iframe or video and a custom element. It should name a running animation or transition, which the copy shows at its end.
+  - The rim's section says a jump glides, read in Chromium and WebKit, and eases over 120 ms under Reduce Motion. In WebKit about one jump in ten is drawn whole for a frame first (B2).
+- **S3. A reopen dims the seat where it already stands.** Open the dock again two frames into a fold. The plate's copies play back from where they stand, but the trailing seat is faded out and in again as two copies at the one place (the rim's copy is made the same way). At the seat's own place its strength falls to 0.684 to 0.706 in Chromium and 0.684 to 0.686 in WebKit (4 reads each) and comes back over 140 ms, no frame over 0.21. No frame cuts, but a seat that ends where it began dims by about a third. Play the region copies back as the plate's are, or name it. My per-part read shows this as a step of 0.79 to 0.91 in `seatCopy` in both engines; that is `querySelector` finding the reopen's new copy before the fold's, not a step at any place (`<engine>-fold-refold-places.json`, the per-place figures).
+- **S4. Parsimony.** GM-12 is +537 −30, 454 of them in `dockMorphMeasure.ts`. This round's change is 8 lines inside the clock, as round 5 asked. B1's cure belongs in the region loop, not beside it.
+
+## Notes
+
+- **Round 5's block, cleared.** The fold on scroll, Reduce Motion, cure (`<engine>-fold*.json`). Per page: the reads; the largest one-frame step of the faces' painted strength; of every other part the fade carries (the seat's and the rim's copies, each glass and edge copy, the held overlap); the leaving face's strength in the frame before it hides; the first frame.
+
+  | engine, page | reads | faces | every other part | before the hide | first frame: seat new / old, glass new / old |
+  | --- | --- | --- | --- | --- | --- |
+  | Chromium, plain | 8 | 0.138 to 0.21 | 0.21 | 0.028 to 0.089 (one read hides past the trace) | 0 / 1, 0 / 1 in all |
+  | Chromium, busy | 8 | 0.21 | 0.21 | 0.033 to 0.085 | 0 / 1, 0 / 1 in all |
+  | Chromium, one 80 ms frame | 8 | 0.254 to 0.256 | 0.256 | 0.026 to 0.049 | 0 / 1, 0 / 1 in all |
+  | Chromium, a 150 ms first frame | 6 | 0.21 | 0.21 | 0.026 to 0.092 | 0 / 1, 0 / 1 in all |
+  | Chromium, dark | 4 | 0.151 to 0.21 | 0.21 | 0.035 to 0.139 (one past the trace) | 0 / 1, 0 / 1 in all |
+  | WebKit, plain | 8 | 0.21 | 0.21 | 0.018 to 0.057 | 0 / 1, 0 / 1 in all |
+  | WebKit, busy | 8 | 0.21 | 0.21 | 0.013 to 0.088 | 0 / 1, 0 / 1 in all |
+  | WebKit, one 80 ms frame | 8 | 0.263 | 0.263 | 0.038 to 0.073 | 0 / 1, 0 / 1 in all |
+  | WebKit, a 150 ms first frame | 6 | 0.21 | 0.21 | 0.008 to 0.029 | 0 / 1, 0 / 1 in all |
+  | WebKit, dark | 4 | 0.21 | 0.21 | 0.003 to 0.094 | 0 / 1, 0 / 1 in all |
+  | Chromium, base | 2 | 0.071, 0.072 (the seats jump 139 px) | - | - | 1 / -, - |
+  | WebKit, base | 2 | 0.443, 0.451 (the seats jump 139 px) | - | - | 1 / -, - |
+
+  The held overlap stays at 1 in every read. A reopen two frames in (6 reads per engine): the faces step at most 0.157 in Chromium and 0.21 in WebKit, the face that leaves hides at 0, and per place nothing steps more than 0.21 (S3).
+- **Keyboard fade (`kfade`, keyframes' shape), open and close, cure.** Largest step of any copy or face: Chromium 0.069 to 0.087 light, 0.068 to 0.076 dark; WebKit 0.138 to 0.157 light, 0.139 to 0.147 dark. The overlap at 1 throughout; the box changes width in one frame and the copies carry it.
+- **The chevron (round 4's B1).** `opacity 0.12s` on the cure's faces in an unmarked and a marked run. Largest one-frame share, open / close:
+
+  | run | Chromium base | Chromium cure | WebKit base | WebKit cure |
+  | --- | --- | --- | --- | --- |
+  | unmarked | 0.176 / 0.226 | 0.196 / 0.224 over 14 frames | 0.36 / 0.33 | 0.309 / 0.357 over 8 |
+  | marked | **1 / 1** | 0.189 / 0.187 over 14 | **1 / 1** | 0.36 / 0.35 over 8 to 9 |
+
+  In WebKit one frame carries a little over a third of the 120 ms fade, on base's unmarked run as on the cure; round 5 read 0.25 there over 12 to 13 frames. It is a CSS transition on the page's clock, so a long frame (the list's opening) carries more of it. Not this lane's to cure, but the release notes should not say the chevron moves no more than a third in a frame in WebKit.
+- **GM-8 (`trig`).** The open list moves 0 px on the cure while the trigger squishes to 0.96, light and dark, in both engines. Base's list moves 2.06 px (Select) and 1.41 px (menu) in Chromium, and 0 px in WebKit, as SITES says. ROOT's WebKit column reads base's menu at 1.41 px in dark; I read 0 in both schemes.
+- **Round 4's seat cells on this cure** (`<engine>-c.json`), which ROOT left unread this round:
+  - a keyboard collapse hands focus to Play (keyframes' shape) and to Tools (fourier's), never to a copy;
+  - daraksha's veil keeps the plate, every copy and every region at 0;
+  - a run that gains and loses its current seat eases, the dock's width with it: largest frame 0.082 and 0.078 over 17 frames in Chromium, 0.154 and 0.15 over 9 in WebKit.
+- **The rail** (the seat's round-4 page, `rail-direct` and `rail-group`, upright and sideways, open, close and a seat change, Reduce Motion): the overlap's lowest alpha 1, never more than one backdrop, the largest one-frame share 0.146 in Chromium and 0.21 in WebKit, a seat change 0.083 and 0.201.
+- **The rim (GM-5), the rest.** On the cure:
+  - wheel notches and a flick are drawn with the page in both engines (0 % behind, 0 ms on);
+  - a page's own smooth scroll, Page Down and End trail only in their first frame: 0 % in Chromium; in WebKit 3.8 to 5.5 % for one frame, and 2 to 2.5 % at each Page Down's start, as SITES says;
+  - jumps glide and land, with a largest one-frame share of 0.069 to 0.137 with motion allowed and up to 0.15 under Reduce Motion in Chromium, 0.131 to 0.216 in WebKit, outside B2's flashes;
+  - the two named cases (`rimx`): `jj1` is drawn in one frame (share 1 in Chromium, 0.667 in WebKit, 0 % behind); `half` trails 16.63 % for 208 ms in Chromium and 9.24 % for 218 ms in WebKit, against base's 32.1 % for 258 ms and 17.22 % for 265 ms. "About half" holds.
+- **One more case GM-5 sorts the wrong way**, from the source, not read in a browser. The rim counts frames with its own animation-frame callback, asked for at a change. A page that writes the value from its own animation-frame loop, asking for its next frame before it writes, runs ahead of that callback in every frame. Its second step then reads as the same frame as its first, so the first step's glide is not dropped and runs its length, and the ring trails by that step for up to 275 ms. From the third step on it reads as a stream. No consumer here writes that way: fourier's paper writes from one animation frame per scroll event, and atlas in its scroll listener. It belongs with the two named cases in the release notes.
+- **GM-4b holds**, byte-identical to rounds 2 to 5: generated, idempotent, its tests bite and pass.
+- **GM-8 holds**, byte-identical to round 5's over-leave form; its tests bite and pass, and the list holds still in both engines, light and dark.
+- **The ports.** `o29/GM-5.patch` is the release row with the line's `0s` clock under Reduce Motion. Under Reduce Motion it draws every change in its frame, as the line does today, so B2 cannot reach it there; with motion allowed it glides as the release row does, and B2 applies. It should take B2's cure before it goes to atlas. `o29/GM-6.patch` is round 1's, sound as code, unread in a browser on the line.
+- No internal ids in any src comment of the patches. ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`.
+- Per row, for LANDING's column:
+  - GM-4b can land on its own, and first;
+  - GM-8 on its own, as `rows/GM-8.patch`;
+  - GM-5 should be held (B2);
+  - GM-12 should be held (B1). Without GM-5 the rim has no glide under Reduce Motion to lose (on base a jump cuts it, copy or no copy), so B1 shows only with both in, and it is GM-12's to cure.
+
+### Trees
+
+`trees/cr6-base` (29 MB), `trees/cr6-cure` (30 MB) and `trees/cr6-o29` (25 MB):
+
+- the permission check refused the removal of `cr6-base`, and I did not try the others or another way;
+- each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted;
+- their `node_modules` are links, to the main checkout's and to the port line's install;
+- they hold archives with the patches applied and my witness builds, nothing of any branch, and can be removed with no loss.
+
+My tools are in `tools/critic-r6/` and my readings in `readings/critic-r6/`.

@@ -1,0 +1,24 @@
+     × is a border-width stroke at the host radius, clipped along the axis, with no transition 4ms
+     × draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide 159ms
+     × glides a jump on ease-out where the engine cannot read the curve, and never throws 155ms
+     × the fill transform and the rim's glide both ride --spring-dock 4ms
+     × throws rather than silently skipping when an anchor stops matching 9ms
+     × is each row's time to within 1 % of its end, and no later than 10 ms past it 1ms
+     × is shorter than the curve's own clock on every row 0ms
+     × undoes the trigger's own press scale about its origin 4ms
+     × undoes it about an origin off the centre 1ms
+     × reads a trigger with no scale as it paints, and gives one anchor per trigger 0ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/styles/typed-track-seam.test.ts > G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring > the fill transform and the rim's glide both ride --spring-dock
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring token regen > throws rather than silently skipping when an anchor stops matching
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is each row's time to within 1 % of its end, and no later than 10 ms past it
+ FAIL  tests/composables/motion/springTokenMirror.test.ts > spring arrival clock > is shorter than the curve's own clock on every row
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > is a border-width stroke at the host radius, clipped along the axis, with no transition
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide
+ FAIL  tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts > ScrollProgressRim edge="border" > glides a jump on ease-out where the engine cannot read the curve, and never throws
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes the trigger's own press scale about its origin
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > undoes it about an origin off the centre
+ FAIL  tests/components/custom/overlay/restingAnchor.test.ts > restingAnchor > reads a trigger with no scale as it paints, and gives one anchor per trigger
+ Test Files  4 failed (4)
+      Tests  10 failed | 47 passed (57)
+rc=1
