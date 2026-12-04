@@ -27,3 +27,28 @@ Five glass lanes plus the wedding desk's invitation menu round (its four fixes a
 ## Left for the owner
 
 The surfaces lane's private Vite caches under `design/surfaces-1112/cache/` (52 MB, regenerable) and the lanes' trees under each `design/*/trees/` that the permission check would not let the seats remove.
+
+## 14:11 to 23:05: resumed, cut by the weekly limit, resumed again
+
+At 14:11 all five runs were resumed with their exact args. Mike's rule is that only a guarded REFUSED stops a run, so the 14:06 pause at 15.55M was early. Every live seat then failed on the weekly usage limit ("resets Dec 6 at 12pm (America/New_York)"): slider build 2 and critic 2, surfaces build 1 and critic 1, sheet-rows build 2 and critic 2, dock-rail critic 6, Blob build 1 and critic 1. The cached seats kept each lane's findings:
+
+- **dock-rail.** Round 5's critic does not hold, on GM-12 B1: the leaving face hides on the page's clock through settle()'s visibility transition, and WebKit cuts it. GM-4b (`dae84744`), GM-5 (`0b05682d`, with the linear() → ease-out → none fallback) and GM-8.over-leave (`08ac83a6`) hold, and each can land alone. `o29/GM-5.patch` (`8fd076aa`) is sound to port, with S1 and S2 named (critique.md 658, 743). Build 6 is cached; critic 6 is next.
+- **slider.** Round 1's critic holds after fixes with three blocking items:
+  - 149, a stuck hold under value.js's capture-phase touch install;
+  - M-15, the coarse target of the later end covers the lower thumb;
+  - a flaky slider.stream.test.ts.
+  148, 152 and 150 hold. Build 2 is next.
+- **sheet-rows.** Round 1's critic does not hold, on MB-08 B1 to B3. G-HS-3 (`21501a5b`) and G-HF-SCROLL-1 (`146a0be2`) hold and can land alone. Build 2 is next.
+- **surfaces and Blob.** Both are at build 1, with no round finished.
+
+At 23:05 on 2026-12-03, after the reboot (uptime 4 minutes, zone 1,326 raw), Mike said: "Continue. Re-deploy all workflows. The limit has been fully reset." All five runs were resumed from their run ids with the args in the .runs.json, and each started a live seat:
+
+| lane | run id | task id | live seat |
+| --- | --- | --- | --- |
+| dock-rail r5 | `wf_c76151e5-1dd` | `wis6np2yl` | critic 6 |
+| sheet-rows | `wf_562fe5a0-cbc` | `w5h7mrmwk` | build 2 |
+| slider | `wf_2a0989ff-41c` | `wyq07ftvo` | build 2 |
+| surfaces | `wf_e4d71bd5-6e8` | `wb3jkx1yw` | build 1 |
+| Blob | `wf_14573378-b01` | `wazxvp29k` | build 1 |
+
+Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The wedding desk (glass-ui-ef) and Home Assistant (hassio-config-5d) were told the seat count: glass holds five of the six, and Blob pauses first if a peer needs seats. An empty untracked `main.ts` at the repo root (0 bytes, made 02:21) was removed and logged.
