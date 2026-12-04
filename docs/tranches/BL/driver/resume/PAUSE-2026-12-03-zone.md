@@ -290,3 +290,12 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Sheet-rows round 9** (`wf_52bc6987-897`) holds after fixes, with nothing blocking. MB-08 is `5d200f87…` on `b172fbfed`; it lands in rc.5 after rc.4's tag, and its commit rebinds the ratchet (3,190,840).
   - The critic's two letter fixes are applied to SITES by the orchestrator: keyframes.js's listener sits outside the portalled sheet, and Home Assistant's tiles cancel the menu, so the hold is live there.
 - **Capsule round 2's critic** returned; its round 3 build and critic are running.
+
+## 2026-12-04 15:21 to 15:23: the capsule's three rounds; the static veil goes to GM-12
+
+- **Capsule** (`wf_975d0deb-ffc`, three rounds): round 1 did not hold (six items); round 2 held after fixes (one item); round 3 holds after fixes with two blocking items.
+  - B1: under Reduce Motion in the static backdrop mode, by day, the plate's veil steps in one frame. This is GM-12's fault, inherited: its paint record and hold do not carry the static tier's background-image veil.
+  - B2: the tracker's step 3 in SITES.
+  - The capsule is M-26 `6af83e43…` over GM-12 `5d289cf5…`. It does not apply over round 14's GM-12 (`ed6f8fa8…`), and the re-cut changes behaviour (fadeIn's start, the visibility stand-down).
+- **Ruling (15:22):** GM-12's fade carries the static tier's veil. Dock-rail build 14 was stopped and resumed with B3 added, so the veil is cured in the same round as B1 and B2 (task `wvquehs11`).
+- **Capsule round 4** (`bl-1120-capsule-slot-r4.js`) is written and queued until GM-12 holds. It re-cuts M-26 over GM-12's final fade and takes B1, B2 and the critic's README notes.
