@@ -118,6 +118,8 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
             internals.length = count;
             sources.length = count;
             orbitBlendOrigins.length = count;
+            // A satellite cut mid-split hands back the single-fissioner token.
+            if (fissioningIndex >= count) fissioningIndex = -1;
         }
     }
 
