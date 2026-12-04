@@ -14,7 +14,7 @@ export {
     type LeaveFinishedDetail,
     type LeaveKind,
 } from "./leave-finished";
-export { returnFocusQuietly } from "./focus-return";
+export { holdsFocus, returnFocusQuietly } from "./focus-return";
 export { isTeleportedTarget } from "./isTeleportedTarget";
 export { answerTap, outsideAttrs, useOverlayOutside } from "./outside";
 export {

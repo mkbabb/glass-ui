@@ -4,7 +4,6 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
-    injectDialogRootContext,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
@@ -17,12 +16,14 @@ import { surfaceClass } from "../_shared/surface/resolve";
 import { scrimOpacity } from "../sheet/motion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import {
+    holdsFocus,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
 /**
@@ -76,7 +77,7 @@ const delegatedProps = computed(() => {
 const motionAxis = useMotionAxis(() => props.motion);
 const live = computed(() => motionAxis.resolved.value !== "off");
 
-const dialogRoot = injectDialogRootContext();
+const dialogRoot = useDialogRoot();
 
 // The app's accelerators go quiet while a MODAL plate is open — reka's own `modal`
 // flag is the measurement, because that is the flag that traps focus and makes the
@@ -156,12 +157,13 @@ const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="dialog-content"]',
     ) as HTMLElement | null) ?? null;
+const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
 watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
         const active = document.activeElement;
-        if (!active || active === document.body || resolveContentEl()?.contains(active))
+        if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
     { flush: "post" },
@@ -273,7 +275,8 @@ const contentClass = computed(() =>
             :data-scroll="props.scroll ? '' : undefined"
             :data-motion="motionAxis.dataMotion.value"
             @escape-key-down="refuse"
-            @pointer-down-outside="exitPress.letThrough($event) || refuse($event)"
+            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuse($event)"
+            @focus-outside="shadow.focusOutside"
         >
             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                  via `closest`, never a Presence-transient `$el`. -->

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue";
-import { Presence, injectDialogRootContext } from "reka-ui";
+import { Presence } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { scrimZ } from "../_shared/overlay/modal-layers";
 import ModalScrim from "./ModalScrim.vue";
+import { useDialogRoot } from "../_shared/overlay/shadow-modal";
 
 /**
  * The modal scrim — DIM ONLY.
@@ -78,7 +79,7 @@ const scrimStyle = computed(() =>
 /* reka's `DialogOverlay` mounting, kept: a modal root only, present while open (or
    force-mounted through the spring exit), shown while present. The element is
    `ModalScrim`, which holds the page through the root lock rather than `body`. */
-const root = injectDialogRootContext();
+const root = useDialogRoot();
 </script>
 
 <template>

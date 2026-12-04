@@ -11,7 +11,6 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
-    injectDialogRootContext,
     useForwardPropsEmits,
 } from "reka-ui";
 import { SpringProgress } from "@mkbabb/keyframes.js";
@@ -25,12 +24,14 @@ import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
 import {
+    holdsFocus,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
 import {
     scrimDetentRamp,
     scrimOpacity,
@@ -132,7 +133,7 @@ const contentClass = computed(() =>
     cn("fixed", SIDE_BORDER[props.side], surfaceClass("floating"), props.class),
 );
 
-const dialogRoot = injectDialogRootContext();
+const dialogRoot = useDialogRoot();
 
 // A sheet is a dialog by root, so it takes the keyboard on the same terms the plate
 // does: while reka is enforcing modality, the app's accelerators are barriered off
@@ -390,12 +391,13 @@ const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="sheet-content"]',
     ) as HTMLElement | null) ?? null;
+const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
 watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
         const active = document.activeElement;
-        if (!active || active === document.body || resolveContentEl()?.contains(active))
+        if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
     { flush: "post" },
@@ -529,7 +531,8 @@ const contentStyle = computed<CSSProperties>(() => ({
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
                 @wheel="keepWheel"
-                @pointer-down-outside="exitPress.letThrough"
+                @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+                @focus-outside="shadow.focusOutside"
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
