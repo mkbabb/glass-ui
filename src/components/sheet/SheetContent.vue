@@ -429,6 +429,38 @@ const exitPress = useExitPress(
             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
 );
 
+// THE SHEET KEEPS ITS WHEEL. A wheel on the sheet that nothing in it can scroll (on its
+// header, its foot, its padding, a list that fits or a list at its end) went on to the
+// page behind a `modal={false}` sheet a mouse opened, which holds no lock.
+// `overscroll-behavior: contain` on a list holds it in WebKit only while the list
+// overflows, and holds nothing outside a list. So the sheet cancels a wheel that no box
+// from the one under it up to the sheet can take, walking the event's composed path, so a
+// scroller inside a component's open shadow root counts. A box that can take it scrolls,
+// and a pinch (a wheel with ctrl) is the browser's.
+function scrollsBy(el: Element, dx: number, dy: number): boolean {
+    const style = getComputedStyle(el);
+    const scrolls = (overflow: string) => /auto|scroll|overlay/.test(overflow);
+    const room = (at: number, client: number, total: number, d: number) =>
+        d > 0 ? at + client < total - 1 : at > 0;
+    if (dy !== 0 && scrolls(style.overflowY)) {
+        if (room(el.scrollTop, el.clientHeight, el.scrollHeight, dy)) return true;
+    }
+    if (dx === 0 || !scrolls(style.overflowX)) return false;
+    // A right-to-left box scrolls from 0 at its start to a negative left at its end.
+    const start = style.direction === "rtl" ? el.scrollWidth - el.clientWidth : 0;
+    return room(el.scrollLeft + start, el.clientWidth, el.scrollWidth, dx);
+}
+function keepWheel(event: WheelEvent) {
+    if (event.ctrlKey) return;
+    const sheet = event.currentTarget;
+    for (const el of event.composedPath()) {
+        if (!(el instanceof Element)) continue;
+        if (scrollsBy(el, event.deltaX, event.deltaY)) return;
+        if (el === sheet) break;
+    }
+    event.preventDefault();
+}
+
 // THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
 // drawer, a card inset by its family space); sliding it by its own size would stop it
 // that gap short, still on screen. The gap is read as each slide starts, once the open
@@ -496,6 +528,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-surface="props.surface"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
+                @wheel="keepWheel"
                 @pointer-down-outside="exitPress.letThrough"
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
