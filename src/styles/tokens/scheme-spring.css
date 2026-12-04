@@ -49,12 +49,12 @@
        the register text is the row's `comment` — its ONE job. This IS the which-easing-
        fits-which-job table: six rows, six jobs, no prose roster beside it to drift.
        Do not hand-edit a figure here:
-         press:   (0.20s, ζ=0.80, settle 0.12s, clock 0.28s, overshoot +1.5%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
-         present: (0.22s, ζ=1.00, settle 0.20s, clock 0.33s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
-         dock:    (0.30s, ζ=0.88, settle 0.21s, clock 0.43s, overshoot +0.3%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
-         panel:   (0.40s, ζ=0.71, settle 0.45s, clock 0.67s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
-         bloom:   (0.42s, ζ=0.90, settle 0.37s, clock 0.58s, overshoot +0.2%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
-         world:   (0.48s, ζ=1.00, settle 0.57s, clock 0.72s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
+         press:   (0.20s, ζ=0.80, settle 0.12s, arrival 0.21s, clock 0.28s, overshoot +1.5%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
+         present: (0.22s, ζ=1.00, settle 0.20s, arrival 0.24s, clock 0.33s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
+         dock:    (0.30s, ζ=0.88, settle 0.21s, arrival 0.24s, clock 0.43s, overshoot +0.3%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
+         panel:   (0.40s, ζ=0.71, settle 0.45s, arrival 0.42s, clock 0.67s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
+         bloom:   (0.42s, ζ=0.90, settle 0.37s, arrival 0.35s, clock 0.58s, overshoot +0.2%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
+         world:   (0.48s, ζ=1.00, settle 0.57s, arrival 0.51s, clock 0.72s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
 
        The SPATIAL/EFFECTS split is the one rule the table does not state for itself: a
        SPATIAL channel (the box MOVES or RESHAPES — position, size, rotation, corners)
@@ -113,7 +113,16 @@
        first sixth of the clock (a pop, then a dead-flat tail). These clocks re-time
        UNDER each register to its own settle without changing which spring fits which
        job: a `transition` pairs `--spring-<name>` with `--spring-<name>-duration`, and
-       its EXIT pairs the same curve with `--spring-<name>-exit-duration`. */
+       its EXIT pairs the same curve with `--spring-<name>-exit-duration`.
+
+       `--spring-<name>-arrival-duration` is the time the spring takes to come within 1 %
+       of its end and stay there (rounded up to 10 ms; `arrival` in the table above), for
+       work a page gates on a motion's end: content that mounts once a route's arrival has
+       played, a measure that waits for a glide. The curve's own clock runs on to 0.1 %, so
+       a gate on `-duration` also waits through the last 1 % of the travel (on the dock
+       row, 0.43 s against 0.24 s). It is a length to wait, never a curve's length: a
+       `--spring-<name>` curve played over it runs its spring faster. It is written over
+       `-settle` with its ratio, as the exit clock is, and `--motion-tempo` scales it. */
     --spring-press-settle: 0.28s;
     --spring-present-settle: 0.33s;
     --spring-dock-settle: 0.43s;
@@ -132,6 +141,12 @@
     --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.403, 0.25s) * var(--motion-tempo));
     --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.3828, 0.25s) * var(--motion-tempo));
     --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.475, 0.25s) * var(--motion-tempo));
+    --spring-press-arrival-duration: calc(var(--spring-press-settle) * 0.75 * var(--motion-tempo));
+    --spring-present-arrival-duration: calc(var(--spring-present-settle) * 0.7273 * var(--motion-tempo));
+    --spring-dock-arrival-duration: calc(var(--spring-dock-settle) * 0.5581 * var(--motion-tempo));
+    --spring-panel-arrival-duration: calc(var(--spring-panel-settle) * 0.6269 * var(--motion-tempo));
+    --spring-bloom-arrival-duration: calc(var(--spring-bloom-settle) * 0.6034 * var(--motion-tempo));
+    --spring-world-arrival-duration: calc(var(--spring-world-settle) * 0.7083 * var(--motion-tempo));
 
     /* ── Interactive-spatial transition default ─────────────────────────────────
        Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.

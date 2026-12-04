@@ -75,6 +75,20 @@ export function springSettleDurationSeconds(parameters: SpringParameters): numbe
     return Math.ceil(horizon * 100 - 1e-9) / 100;
 }
 
+/** The band a spring is seen to have arrived in: within a hundredth of its travel. */
+const ARRIVAL_BAND = 0.01;
+
+/**
+ * The time the spring takes to come within `ARRIVAL_BAND` of its end and stay there,
+ * rounded up to 10 ms: the `--spring-<name>-arrival-duration` clock, for work a page gates
+ * on a motion's end. The curve's horizon (`springSettleDurationSeconds`) runs on to 0.1 %,
+ * a tail of a few percent of the travel that nobody waits for.
+ */
+export function springArrivalSeconds(parameters: SpringParameters): number {
+    const { settleBand: _band, ...pair } = parameters;
+    return Math.ceil(lastOutOfBand(pair, ARRIVAL_BAND) * 100 - 1e-9) / 100;
+}
+
 /** Project one spring through the exact horizon and density used by CSS tokens. */
 export function springProjection(parameters: SpringParameters): SpringProjection {
     const settleSeconds = springSettleDurationSeconds(parameters);

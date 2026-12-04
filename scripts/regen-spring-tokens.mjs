@@ -22,6 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // remain direct keyframes.js imports. Node imports the pure `.ts` data directly.
 import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
 import {
+    springArrivalSeconds,
     springBandSettleSeconds,
     springProjection,
     springSettleDurationSeconds,
@@ -82,6 +83,7 @@ export function mirrorRow(preset) {
         response: preset.response,
         dampingFraction: preset.dampingFraction,
         bandSettleSeconds: springBandSettleSeconds(preset),
+        arrivalSeconds: springArrivalSeconds(preset),
         settleSeconds,
         overshootPercent,
     };
@@ -95,7 +97,7 @@ export function generateMirrorBlock() {
     return rows
         .map((row, index) => {
             const label = `${row.name}:`.padEnd(width + 1);
-            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
+            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, arrival ${row.arrivalSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
             return `         ${label} ${pair} — ${PRESETS[index].comment}`;
         })
         .join("\n");
@@ -179,6 +181,23 @@ export function generateExitDurationBlock() {
     ).join("\n");
 }
 
+// The per-spring ARRIVAL clock, generated beside the exit one. A page that gates work on
+// a motion's end (a route that mounts its content once its arrival has played) waits for
+// the time the spring comes within 1 % of its end, not for the curve's 0.1 % horizon,
+// whose last 1 % of the travel takes up to 44 % of the clock (the dock row). Like the
+// exit clock it is written over `-settle` with its ratio (arrival ÷ horizon), so a page
+// that re-declares a row's `-settle` moves it too, and `--motion-tempo` scales it.
+export function arrivalFactor(preset) {
+    const factor = springArrivalSeconds(preset) / springSettleDurationSeconds(preset);
+    return Number(factor.toFixed(4));
+}
+export function generateArrivalDurationBlock() {
+    return PRESETS.map(
+        (preset) =>
+            `    --spring-${preset.name}-arrival-duration: calc(var(--spring-${preset.name}-settle) * ${arrivalFactor(preset)} * var(--motion-tempo));`,
+    ).join("\n");
+}
+
 // BG.W-LIQUID-WEIGHT-DEFAULT (F5.2) — the interactive-spatial transition DEFAULT.
 //
 // `--transition-liquid-spatial` is the curve the base interactive-atom recipes
@@ -242,6 +261,11 @@ export const SPRING_EXIT_DURATION_LINES_RE = new RegExp(
     `(    --spring-(?:${NAME_ALTERNATION})-exit-duration: [^;\\n]+;\\n?)+`,
     "m",
 );
+// The ARRIVAL clock block, a contiguous group after the exit block, anchored the same way.
+export const SPRING_ARRIVAL_DURATION_LINES_RE = new RegExp(
+    `(    --spring-(?:${NAME_ALTERNATION})-arrival-duration: [^;\\n]+;\\n?)+`,
+    "m",
+);
 // IOS27-MICRO W-1 (SPEC-SPINE-CONDUCTOR §9 row 2, CHARTER R-4) — the header MIRROR
 // block. The prose table inside the EASING header restated each (response, ζ) pair
 // by HAND, so it was a second authority: it carried a refuted `dock: (0.68s, ζ=0.64)`
@@ -294,6 +318,12 @@ export function regenerate(source) {
                 `--spring-*-exit-duration lines may have moved or are missing from the EASING block.`,
         );
     }
+    if (!SPRING_ARRIVAL_DURATION_LINES_RE.test(source)) {
+        throw new Error(
+            `Spring ARRIVAL-duration block matched nothing — the existing ` +
+                `--spring-*-arrival-duration lines may have moved or are missing from the EASING block.`,
+        );
+    }
     if (!MIRROR_LINES_RE.test(source)) {
         throw new Error(
             `Header MIRROR block matched nothing — the generated (response, ζ) ` +
@@ -310,6 +340,7 @@ export function regenerate(source) {
     const block = generateBlock() + "\n";
     const durationBlock = generateDurationBlock() + "\n";
     const exitDurationBlock = generateExitDurationBlock() + "\n";
+    const arrivalDurationBlock = generateArrivalDurationBlock() + "\n";
     const mirrorBlock = generateMirrorBlock() + "\n";
     const interactiveSpatialBlock = generateInteractiveSpatialBlock() + "\n";
     // The replacements are idempotent when the PRESETS table is unchanged — a
@@ -319,6 +350,7 @@ export function regenerate(source) {
         .replace(MIRROR_LINES_RE, mirrorBlock)
         .replace(SPRING_LINES_RE, block)
         .replace(SPRING_EXIT_DURATION_LINES_RE, exitDurationBlock)
+        .replace(SPRING_ARRIVAL_DURATION_LINES_RE, arrivalDurationBlock)
         .replace(SPRING_DURATION_LINES_RE, durationBlock)
         .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock);
 }
@@ -327,12 +359,12 @@ export function main() {
     writeFileSync(tokensPath, regenerate(readFileSync(tokensPath, "utf8")));
 
     console.log(
-        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + the --transition-liquid-spatial default in`,
+        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + ${PRESETS.length} --spring-*-arrival-duration readers + the --transition-liquid-spatial default in`,
         tokensPath,
     );
     for (const preset of PRESETS) {
         console.log(
-            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
+            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, arrival=${springArrivalSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
         );
     }
 }
