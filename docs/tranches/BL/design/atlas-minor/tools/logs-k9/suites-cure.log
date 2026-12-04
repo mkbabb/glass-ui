@@ -1,0 +1,202 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/k9-cure
+
+stdout | tests/k9/lead-reopen.test.ts > critic r9: a reopen in mid-close after the lead ran ahead > body in mid-fade, close one frame after it lands, reopen two frames later: does the scrim stop?
+TRACE a [["held",0.133,0],["held",0.267,0],["held",0.4,0],["grow",0.533,0.092],["close",0.462,0.08],["close",0.391,0.068],["reopen",0.391,0.154],["reopen",0.391,0.325],["reopen",0.503,0.503],["reopen",0.656,0.656],["reopen",0.773,0.773],["reopen",0.858,0.858],["reopen",0.915,0.915],["reopen",0.952,0.952],["reopen",0.975,0.975],["reopen",0.988,0.988],["reopen",0.995,0.995],["reopen",0.999,0.999],["reopen",1,1.001],["reopen",1,1.001]]
+STOP a 2
+
+stdout | tests/k9/lead-reopen.test.ts > critic r9: a reopen in mid-close after the lead ran ahead > closed while held, the body lands during the close, reopened: does the scrim stop?
+TRACE b [["held",0.133,0],["held",0.267,0],["held",0.4,0],["held",0.533,0],["close",0.462,0],["close",0.391,0],["close+body",0.32,0],["reopen",0.32,0.092],["reopen",0.32,0.276],["reopen",0.467,0.467],["reopen",0.631,0.631],["reopen",0.757,0.757],["reopen",0.847,0.847],["reopen",0.909,0.909],["reopen",0.948,0.948],["reopen",0.973,0.973],["reopen",0.987,0.987],["reopen",0.995,0.995],["reopen",0.999,0.999],["reopen",1,1.001],["reopen",1,1.001]]
+STOP b 2
+
+ ❯ tests/k9/lead-reopen.test.ts (3 tests | 2 failed) 237ms
+     × body in mid-fade, close one frame after it lands, reopen two frames later: does the scrim stop? 110ms
+     × closed while held, the body lands during the close, reopened: does the scrim stop? 52ms
+ ❯ tests/public-surface.spec.ts (100 tests | 7 failed) 1869ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 6ms
+     × has a built dist/ to accept 1ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 1ms
+     × keeps side-effect stylesheet imports out of the declarations 1ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+AssertionError: dist/ is absent — run `npm run build` first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1000:83
+    998|     // here), so what it measures is exactly what `npm run verify:pack…
+    999|     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the…
+    1000|         expect(existsSync("dist"), "dist/ is absent — run `npm run bui…
+       |                                                                                   ^
+    1001|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1002|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1025:34
+    1023|
+    1024|     it("has a built dist/ to accept", () => {
+    1025|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1026|     });
+    1027|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1037:34
+    1035|
+    1036|     it("ships exactly the style closure, the chunk sheets and the two …
+    1037|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1038|         const closure = collectStyleClosure(process.cwd());
+    1039|         const sourceRoot = resolve(process.cwd(), "src");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1066:34
+    1064|
+    1065|     it("rejects packed CSS drift against the built artifact", () => {
+    1066|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1067|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1068|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1096:34
+    1094|
+    1095|     it("walks every shipped sheet from an export or a published chunk …
+    1096|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1097|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1098|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1110:34
+    1108|     // rejects it (TS2882, no declarations for the side-effect import).
+    1109|     it("keeps side-effect stylesheet imports out of the declarations",…
+    1110|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1111|         const carriers = filesUnder("dist")
+    1112|             .filter((file) => /\.d\.(?:ts|mts|cts)$/.test(file))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1118:34
+    1116|
+    1117|     it("keeps raw code-bearing sources out of the built artifact", () …
+    1118|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1119|         const files = filesUnder("dist");
+    1120|         expect(files.filter((file) => /\.vue$/.test(file))).toEqual([]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/k9/lead-reopen.test.ts > critic r9: a reopen in mid-close after the lead ran ahead > body in mid-fade, close one frame after it lands, reopen two frames later: does the scrim stop?
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/k9/lead-reopen.test.ts:121:37
+    119|         console.log("TRACE a", JSON.stringify(trace.map(([k, s, p]) =>…
+    120|         console.log("STOP a", longestStop(reopen));
+    121|         expect(longestStop(reopen)).toBe(0);
+       |                                     ^
+    122|     });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/k9/lead-reopen.test.ts > critic r9: a reopen in mid-close after the lead ran ahead > closed while held, the body lands during the close, reopened: does the scrim stop?
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/k9/lead-reopen.test.ts:137:37
+    135|         console.log("TRACE b", JSON.stringify(trace.map(([k, s, p]) =>…
+    136|         console.log("STOP b", longestStop(reopen));
+    137|         expect(longestStop(reopen)).toBe(0);
+       |                                     ^
+    138|     });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed | 36 passed (38)
+      Tests  9 failed | 389 passed (398)
+   Start at  17:02:37
+   Duration  44.54s (transform 6.16s, setup 2.43s, import 21.32s, tests 43.99s, environment 12.20s)
+

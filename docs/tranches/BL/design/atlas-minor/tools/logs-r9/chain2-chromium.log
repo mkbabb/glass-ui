@@ -1,0 +1,45 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
++ node r9-rung.mjs chromium base=5781,cure=5783 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/rung-chromium.json
+rung@base {"cell":"rung","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":250,"frames":16},"largest":{"px":60.8,"ms":18.1,"from":571.8,"to":632.6},"stall":null,"leaves":1,"errors":[]}
+rung-stall@base {"cell":"rung-stall","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":251,"frames":9},"largest":{"px":328.4,"ms":117.4,"from":443,"to":771.4},"stall":{"ms":117.4,"px":328.4,"from":443,"to":771.4},"leaves":1,"errors":[]}
+rung-busy@base {"cell":"rung-busy","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":300,"frames":7},"largest":{"px":110.8,"ms":33.4,"from":547.9,"to":658.6},"stall":null,"leaves":1,"errors":[]}
+rung@cure {"cell":"rung","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":258,"frames":15},"largest":{"px":83.4,"ms":25.3,"from":568.8,"to":652.2},"stall":null,"leaves":1,"errors":[]}
+rung-stall@cure {"cell":"rung-stall","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":376,"frames":14},"largest":{"px":77.1,"ms":23.6,"from":577.3,"to":654.4},"stall":{"ms":118.1,"px":68.4,"from":422,"to":490.4},"leaves":1,"errors":[]}
+rung-busy@cure {"cell":"rung-busy","opened":true,"rested":true,"before":{"top":422,"h":422},"end":{"top":0,"h":844},"span":{"ms":358,"frames":9},"largest":{"px":110.4,"ms":41.8,"from":548.7,"to":659.1},"stall":null,"leaves":1,"errors":[]}
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/rung-chromium.json allow33 114.3 allow17 59.7
++ node probe.mjs chromium 5783 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/builder-chromium-cure-b.json dialog-1440,dialog-390,dialog-heavy-1440,dialog-heavy-390,dialog-deep-1440,dialog-rm-1440
+dialog-1440 RED
+dialog-390 GREEN
+dialog-heavy-1440 RED
+dialog-heavy-390 RED
+dialog-deep-1440 RED
+dialog-rm-1440 RED
++ node r7-zero.mjs chromium cure=5783 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/zero-chromium.json
+zero-0-1440@cure GREEN {"firstVisible":{"at":47,"o":0.096,"centreFromOpener":67.9,"ofTravel":0.096,"w":193.9,"h":53.8},"worstOpen":{"i":7,"at":87,"ms":8.4,"centre":42.3,"w":21.1,"h":8.6,"o":0.06,"over":0.503},"worstClose":{"i":6,"at":1808,"ms":75,"centre":106.9,"w":53.4,"h":21.8,"o":0.152,"over":0.987},"bodyAfterOpen":13}
+zero-300-1440@cure GREEN {"firstVisible":{"at":488,"o":0.106,"centreFromOpener":74.9,"ofTravel":0.106,"w":197.4,"h":55.3},"worstOpen":{"i":3,"at":636,"ms":91.6,"centre":163.4,"w":81.6,"h":33.3,"o":0.232,"over":0.972},"worstClose":{"i":7,"at":2381,"ms":92.9,"centre":106.6,"w":53.2,"h":21.7,"o":0.151,"over":0.984},"bodyAfterOpen":302}
+zero-1200-1440@cure GREEN {"firstVisible":{"at":1253,"o":0.004,"centreFromOpener":3,"ofTravel":0.004,"w":161.5,"h":40.6},"worstOpen":{"i":4,"at":1305,"ms":34.3,"centre":164.5,"w":82.1,"h":33.5,"o":0.233,"over":0.979},"worstClose":{"i":7,"at":3159,"ms":81.6,"centre":107.2,"w":53.5,"h":21.8,"o":0.152,"over":0.989},"bodyAfterOpen":1204}
+zero-rm-300-1440@cure GREEN {"firstVisible":{"at":459,"o":0.071,"centreFromOpener":704.9,"ofTravel":1,"w":512,"h":183.6},"worstOpen":{"i":4,"at":558,"ms":74.4,"centre":0,"w":0,"h":0,"o":0.189,"over":0.878},"worstClose":{"i":5,"at":1740,"ms":45.6,"centre":0,"w":0,"h":0,"o":0.19,"over":0.881},"bodyAfterOpen":303}
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/zero-chromium.json
++ node r6-fold.mjs chromium 5783 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/held-chromium-cure.json dialog-held-escape-1440,dialog-held-scrim-1440,dialog-held-button-1440,dialog-held-back-1440,sheet-held-escape-390,sheet-held-scrim-390,sheet-held-button-390,sheet-held-back-390
+dialog-held-escape-1440 RED
+dialog-held-scrim-1440 RED
+dialog-held-button-1440 RED
+dialog-held-back-1440 RED
+sheet-held-escape-390 GREEN
+sheet-held-scrim-390 RED
+sheet-held-button-390 GREEN
+sheet-held-back-390 GREEN
++ node r6-fold.mjs chromium 5781 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/held-chromium-base.json dialog-held-escape-1440,dialog-held-scrim-1440,dialog-held-button-1440,dialog-held-back-1440,sheet-held-escape-390,sheet-held-scrim-390,sheet-held-button-390,sheet-held-back-390
+dialog-held-escape-1440 RED
+dialog-held-scrim-1440 RED
+dialog-held-button-1440 RED
+dialog-held-back-1440 RED
+sheet-held-escape-390 GREEN
+sheet-held-scrim-390 RED
+sheet-held-button-390 GREEN
+sheet-held-back-390 GREEN
++ node r5-probe.mjs chromium cure=5783,base=5781 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/r5-chromium.json sheet-390,sheet-heavy-390 cpu
+sheet-390@cure RED ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+sheet-390@base RED ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+sheet-heavy-390@cure RED ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+sheet-heavy-390@base RED ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)

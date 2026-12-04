@@ -1,0 +1,25 @@
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index 7f3795b..da2d278 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -256,6 +256,9 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     /** The entrance: from where the surface stands to 0, on the row read now. */
+     function enter(): void {
+         ride(presetOf());
++        // A reopen in mid-close whose lead the close carried ahead of the surface: the lead
++        // comes in again on its own clock from where it stands, until the surface passes it.
++        if (exitPosition.value !== null && leadPosition.value !== null) runLead(lead.value);
+         if (tween(0)) return;
+         if (exitPosition.value !== null) {
+             stopExit();
+@@ -274,6 +277,10 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         ride(presetOf());
+         target.value = 1;
+         springRef.value.reset(1, 0);
++        runLead(from);
++    }
++    /** The lead comes in from `from`, alone, on the row's exit clock. */
++    function runLead(from: number): void {
+         stopLead();
+         leadPosition.value = from;
+         const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);

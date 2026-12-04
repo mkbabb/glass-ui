@@ -1,0 +1,94 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r9-m5red
+
+ ❯ tests/composables/useSpring.test.ts (12 tests | 2 failed) 98ms
+       × keeps the wall clock on a page painting at 30 or 45 Hz 4ms
+       × covers at most one 30 Hz frame across a long frame 1ms
+stderr | tests/composables/useSpringMount.test.ts > useSpringMount — the row is read at each open > rides the row its preset getter names at the open, from where the surface stands
+[Vue warn]: Component is missing template or render function:  { setup: [Function: setup], components: {} } 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ tests/composables/useSpringMount.test.ts (15 tests | 1 failed) 206ms
+     × rides the row its preset getter names at the open, from where the surface stands 6ms
+ ❯ tests/components/sheet/sheet-detent-clock.test.ts (2 tests | 2 failed) 21ms
+     × plays the open on its own across a long frame by at most one 30 Hz frame 16ms
+     × steps a rung change across a long frame by at most one 30 Hz frame 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useSpring.test.ts > useSpring > the frame clock > keeps the wall clock on a page painting at 30 or 45 Hz
+AssertionError: expected 101.45676320665909 to be close to 101.24269462473065, received difference is 0.21406858192844425, but expected 5e-10
+ ❯ tests/composables/useSpring.test.ts:242:54
+    240|
+    241|         it("keeps the wall clock on a page painting at 30 or 45 Hz", a…
+    242|             expect(await after(Array(9).fill(hz30))).toBeCloseTo(analy…
+       |                                                      ^
+    243|             expect(await after(Array(9).fill(1000 / 45))).toBeCloseTo(…
+    244|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/composables/useSpring.test.ts > useSpring > the frame clock > covers at most one 30 Hz frame across a long frame
+AssertionError: expected 98.98146484425656 to be close to 42.10140230228836, received difference is 56.8800625419682, but expected 5e-10
+ ❯ tests/composables/useSpring.test.ts:252:26
+    250|             const long = await after([hz30, 200]);
+    251|             expect(steady).toBeGreaterThan(0);
+    252|             expect(long).toBeCloseTo(steady, 9);
+       |                          ^
+    253|             expect(long).toBeLessThan(analytic(233));
+    254|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — the row is read at each open > rides the row its preset getter names at the open, from where the surface stands
+TypeError: Cannot read properties of undefined (reading 'response')
+ ❯ useSpringMount src/composables/motion/spring/useSpringMount.ts:160:26
+    158|
+    159|     const spring = useSpring(target, {
+    160|         response: preset.response,
+       |                          ^
+    161|         dampingFraction: preset.dampingFraction,
+    162|         initial: 1, // start off-screen / scaled-small
+ ❯ setup tests/composables/useSpringMount.test.ts:396:17
+ ❯ callWithErrorHandling ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ ReactiveEffect.componentUpdateFn [as fn] ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6137:11
+ ❯ ReactiveEffect.run ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:268:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/sheet/sheet-detent-clock.test.ts > the detent engine's frame clock > plays the open on its own across a long frame by at most one 30 Hz frame
+AssertionError: expected 0.9308856933725381 to be close to 0.37364045692273196, received difference is 0.5572452364498062, but expected 5e-10
+ ❯ tests/components/sheet/sheet-detent-clock.test.ts:75:22
+     73|         expect(steady).toBeGreaterThan(0);
+     74|         expect(steady).toBeLessThan(1);
+     75|         expect(long).toBeCloseTo(steady, 9);
+       |                      ^
+     76|         // At 30 Hz the rise keeps its clock: six 33 ms frames land wh…
+     77|         // 60 Hz frames does.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/sheet/sheet-detent-clock.test.ts > the detent engine's frame clock > steps a rung change across a long frame by at most one 30 Hz frame
+AssertionError: expected 0.9983301918167392 to be close to 0.7802654592979476, received difference is 0.21806473251879166, but expected 5e-10
+ ❯ tests/components/sheet/sheet-detent-clock.test.ts:99:22
+     97|         expect(steady).toBeGreaterThan(0.5);
+     98|         expect(steady).toBeLessThan(1);
+     99|         expect(long).toBeCloseTo(steady, 9);
+       |                      ^
+    100|         expect(await change(Array(6).fill(hz30))).toBeCloseTo(
+    101|             await change(Array(12).fill(1000 / 60)),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  5 failed | 24 passed (29)
+   Start at  16:19:56
+   Duration  1.32s (transform 351ms, setup 216ms, import 393ms, tests 325ms, environment 695ms)
+

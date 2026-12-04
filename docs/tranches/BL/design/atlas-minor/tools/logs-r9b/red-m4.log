@@ -1,0 +1,75 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r9b-red
+
+ ❯ tests/composables/useSpringMount.test.ts (22 tests | 2 failed) 270ms
+     × comes in again on its own clock from where it stands when the open comes back before a close that carried it ends 8ms
+     × comes in again on its own clock from where it stands when the open comes back before a close that carried it ends under reduced motion 2ms
+ ❯ tests/components/dialog/dialog-spring.test.ts (15 tests | 3 failed) 574ms
+     × keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it 33ms
+     × keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited 26ms
+     × grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in again on its own clock from where it stands when the open comes back before a close that carried it ends
+ FAIL  tests/composables/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in again on its own clock from where it stands when the open comes back before a close that carried it ends under reduced motion
+AssertionError: expected 0.6088888888888895 to be close to 0.5277037037037042, received difference is 0.08118518518518525, but expected 5e-10
+ ❯ tests/composables/useSpringMount.test.ts:655:39
+    653|                 const own = Math.max(0, from * (1 - (2 * n) / 15));
+    654|                 handed ||= p <= own;
+    655|                 expect(sm.lead.value).toBeCloseTo(handed ? p : Math.mi…
+       |                                       ^
+    656|                 // It never stops in mid-fade until the surface takes …
+    657|                 if (!handed && own > 0) expect(sm.lead.value).toBeLess…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/components/dialog/dialog-spring.test.ts:481:41
+    479|             await frame();
+    480|             const at = scrimAt();
+    481|             if (last < 0.99) expect(at).toBeGreaterThan(last);
+       |                                         ^
+    482|             else expect(at).toBeGreaterThan(0.99);
+    483|             last = at;
+ ❯ tests/components/dialog/dialog-spring.test.ts:498:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited
+AssertionError: expected 0.31999999999999973 to be greater than 0.31999999999999973
+ ❯ reopenRises tests/components/dialog/dialog-spring.test.ts:481:41
+    479|             await frame();
+    480|             const at = scrimAt();
+    481|             if (last < 0.99) expect(at).toBeGreaterThan(last);
+       |                                         ^
+    482|             else expect(at).toBeGreaterThan(0.99);
+    483|             last = at;
+ ❯ tests/components/dialog/dialog-spring.test.ts:511:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits
+AssertionError: expected 'present' to be 'bloom' // Object.is equality
+
+Expected: "bloom"
+Received: "present"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:572:59
+    570|         // in-place row an opener with no rect gives.
+    571|         expect(plate()!.style.transform).toBe(OPENER);
+    572|         expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom"…
+       |                                                           ^
+    573|     });
+    574| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 32 passed (37)
+   Start at  17:27:48
+   Duration  2.50s (transform 1.01s, setup 164ms, import 1.55s, tests 844ms, environment 1.03s)
+

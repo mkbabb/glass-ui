@@ -1,0 +1,25 @@
+16:20:36 builds queued
+16:20:40 built r9-base rc=0 in 3s
+16:20:43 built r9-r8 rc=0 in 3s
+16:20:45 built r9-cure rc=0 in 2s
+16:24:40 harness: judge-fold.mjs was missing from harness-r9; r7-zero.mjs failed to load in the Chromium chain (no cell ran); copied before the probes that follow it
+16:24:43 chromium rc=1
+16:25:26 chromium rest queued (the late plate, the held closes, the phone route)
+16:21:23 webkit queued
+16:27:59 webkit rc=0
+./r9-chain-rest.sh: line 35:  3872 Terminated: 15          $G --timeout 40 -- bash -c "$SERVE; $CELLS" > "$L/chain-chromium-rest.log" 2>&1
+16:32:55 chromium rc=143
+16:32:58 this seat stopped its own queued chromium rest run before it started (it had waited 7 min for a slot), to rebuild r9-cure with the room-sized row (Q-9) first; no cell had run
+[guarded] waiting for headroom (load 42 > 36)
+16:33:56 built r9-base rc=0 in 4s
+16:33:59 built r9-cure-b rc=0 in 3s
+16:37:44 chromium pass 2 rc=0
+16:43:03 chromium pass 3 rc=0
+16:43:03 full suite on r9-stack queued
+r9-stack full rc=1  Test Files 12 failed | 326 passed | 4 skipped (342)  Tests 39 failed | 2875 passed | 5 expected fail | 14 skipped (2933) 
+16:34:29 webkit pass 2 queued
+16:47:36 webkit pass 2 rc=0
+16:47:37 the twelve failing files on r9-base queued
+r9-base tests/components/easing.contract.test.ts tests/components/fourier-field/FourierField.smoke.test.ts tests/design/drive-tokens.test.ts tests/docs/consumer-paths-exist.test.ts tests/docs/consumer-prose.test.ts tests/gates/boot-graph.test.ts tests/gates/ci-sparse-checkout.test.ts tests/gates/gate-register.test.ts tests/gates/no-orphan-lightningcss-polyfill.test.ts tests/public-surface.spec.ts tests/styles/backdrop-prefix-normalization.test.ts tests/styles/dissolve.test.ts rc=1  Tests 37 failed | 169 passed (206)
+16:47:37 webkit pass 3 queued
+16:51:35 webkit pass 3 rc=0

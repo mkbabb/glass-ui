@@ -366,3 +366,13 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Asks 6, 8 and 9 go into its run on the owner's twelve findings of today. Its dismiss rule closes on a tap outside only.
   - Checks 1 to 5, 10 and 11 run on the first build with rc.3 and those fixes.
   - If the dock jitter it is measuring is GlassDock's own (morph or spring), the frames and the file and line come to glass as one relay.
+
+## 2026-12-04 18:20 to 18:21: atlas's minor round 9 is clean; BM's design seat
+
+- **Atlas-minor round 9** (`wf_5fce86c8-4f5`, two rounds). Critic 1 held after fixes on K9-1 (the scrim stopped when a dialog was reopened mid-close after a late body). Critic 2 is clean.
+  - Ready for rc.5 after MB-08, in the order MB-08, GM-12, M-5, M-4, M-11-dialog: M-5 `e127c7d9` (needs MB-08), M-4 `d19c1a2f` and M-11-dialog `cf6dbb29`, with cure.patch `20a8344d`. The rows' tree is the same with GM-12 before or after them.
+  - Q-9 is read as bloom on a plate at least half the viewport each way, and its revert is one preset line. Q-10 and Q-7 stay on their defaults.
+- **BM's design seat B22** went to the seat atlas-minor freed: `BM/driver/bm-b22-design.js`, run `wf_f0651b37-4eb`, task `wyfcpuhb6`.
+  - One Fable design seat and one Fable review, per the owner's 12-01 rule. The designs are the discrete slider (BM-14), the Blob's body (BM-15), the spectrum line (BM-5) and haptics (O-253).
+  - Its output is `BM/design/b22/` (each design's DESIGN.md and mock.html, and OWNER.md). It goes to the owner and value.js before any code.
+- **Glass seats:** slider-press round 3, dock-rail round 15 (critic), the records seat and B22 (four). The desk holds one.

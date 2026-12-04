@@ -1,0 +1,196 @@
+diff --git a/tests/components/dialog/dialog-spring.test.ts b/tests/components/dialog/dialog-spring.test.ts
+index e20a3aa..030e608 100644
+--- a/tests/components/dialog/dialog-spring.test.ts
++++ b/tests/components/dialog/dialog-spring.test.ts
+@@ -327,6 +327,9 @@ describe("DialogContent — while a plate waits for its body", () => {
+     let queue = new Map<number, FrameRequestCallback>();
+     let id = 0;
+     let rest = NONE;
++    // An element opener, read at OPENER_BOX while it is on the page.
++    const OPENER_BOX = { x: 40, y: 60, width: 128, height: 40 };
++    let opener: Element | null = null;
+     const observers: ResizeObserverCallback[] = [];
+     let wrapper: VueWrapper | undefined;
+     const frame = async () => {
+@@ -350,12 +353,12 @@ describe("DialogContent — while a plate waits for its body", () => {
+         await nextTick();
+         await nextTick();
+     }
+-    async function openLate(): Promise<Ref<boolean>> {
++    async function openLate(origin: Element | DOMRect = new DOMRect(40, 60, 128, 40)): Promise<Ref<boolean>> {
+         const open = ref(false);
+         wrapper = mount(
+             defineComponent({
+                 setup: () => () =>
+-                    h(Dialog, { open: open.value, origin: new DOMRect(40, 60, 128, 40) }, () => [
++                    h(Dialog, { open: open.value, origin }, () => [
+                         h(DialogContent, { class: "test-dialog" }, () => [
+                             h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
+                             h(DialogDescription, { class: "sr-only" }, () => "Late body."),
+@@ -375,9 +378,14 @@ describe("DialogContent — while a plate waits for its body", () => {
+         now = 1000;
+         queue = new Map();
+         rest = NONE;
++        opener = null;
+         observers.length = 0;
+         vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+-            const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
++            const r = this.matches('[data-slot="dialog-content"]')
++                ? rest
++                : this === opener
++                  ? OPENER_BOX
++                  : { x: 0, y: 0, width: 0, height: 0 };
+             return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+         });
+         vi.spyOn(performance, "now").mockImplementation(() => now);
+@@ -402,6 +410,7 @@ describe("DialogContent — while a plate waits for its body", () => {
+     afterEach(() => {
+         wrapper?.unmount();
+         wrapper = undefined;
++        opener?.remove();
+         vi.restoreAllMocks();
+         vi.unstubAllGlobals();
+     });
+@@ -457,6 +466,51 @@ describe("DialogContent — while a plate waits for its body", () => {
+         expect(Number(plate()!.style.opacity)).toBeGreaterThan(0);
+     });
+ 
++    /** Opens the dialog again in mid-close: the scrim rises on every frame until it is in. */
++    async function reopenRises(open: Ref<boolean>): Promise<void> {
++        const before = scrimAt();
++        expect(before).toBeGreaterThan(0.2);
++        expect(before).toBeLessThan(0.8);
++        open.value = true;
++        await nextTick();
++        await nextTick();
++        let last = scrimAt();
++        for (let i = 0; i < 12; i++) {
++            await frame();
++            const at = scrimAt();
++            if (last < 0.99) expect(at).toBeGreaterThan(last);
++            else expect(at).toBeGreaterThan(0.99);
++            last = at;
++        }
++        expect(last).toBeGreaterThan(0.995);
++    }
++
++    it("keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it", async () => {
++        // The body lands in mid-fade; the dialog closes a frame later, the scrim still ahead
++        // of the plate, and opens again two frames into the close.
++        const open = await openLate();
++        for (let i = 0; i < 3; i++) await frame();
++        await lay(BOX);
++        await frame();
++        open.value = false;
++        await nextTick();
++        for (let i = 0; i < 2; i++) await frame();
++        await reopenRises(open);
++    });
++
++    it("keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited", async () => {
++        // The dialog closes while its plate waits, its body lands during the close, and it
++        // opens again before the close ends.
++        const open = await openLate();
++        for (let i = 0; i < 4; i++) await frame();
++        open.value = false;
++        await nextTick();
++        for (let i = 0; i < 2; i++) await frame();
++        await lay(BOX);
++        await frame();
++        await reopenRises(open);
++    });
++
+     it("fades the scrim out on the exit clock when the dialog closes before its body, and never shows the plate", async () => {
+         const open = await openLate();
+         for (let i = 0; i < 4; i++) await frame();
+@@ -500,4 +554,21 @@ describe("DialogContent — while a plate waits for its body", () => {
+         expect(Number(plate()!.style.opacity)).toBeLessThan(0.25);
+         expect(scrimAt()).toBe(1);
+     });
++
++    it("grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits", async () => {
++        const spy = vi.spyOn(springMountModule, "useSpringMount");
++        const button = document.createElement("button");
++        document.body.appendChild(button);
++        opener = button;
++        await openLate(button);
++        await frame();
++        // A menu item whose menu closes: the opener leaves before the body lands.
++        button.remove();
++        await lay(BOX);
++        // The frame grows the plate from the rect read at the open, and the entrance rides the
++        // row that rect and the box give (the box fills jsdom's 1,024 × 768 room), not the
++        // in-place row an opener with no rect gives.
++        expect(plate()!.style.transform).toBe(OPENER);
++        expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom");
++    });
+ });
+diff --git a/tests/composables/useSpringMount.test.ts b/tests/composables/useSpringMount.test.ts
+index 27651a9..289be5c 100644
+--- a/tests/composables/useSpringMount.test.ts
++++ b/tests/composables/useSpringMount.test.ts
+@@ -606,6 +606,64 @@ describe("useSpringMount — a held open's lead", () => {
+         wrapper.unmount();
+     });
+ 
++    it.each([
++        ["", false],
++        [" under reduced motion", true],
++    ])(
++        "comes in again on its own clock from where it stands when the open comes back before a close that carried it ends%s",
++        async (_, reduced) => {
++            if (reduced) {
++                const mql: MediaQueryList = {
++                    matches: true,
++                    media: "(prefers-reduced-motion: reduce)",
++                    onchange: null,
++                    addEventListener: vi.fn(),
++                    removeEventListener: vi.fn(),
++                    addListener: vi.fn(),
++                    removeListener: vi.fn(),
++                    dispatchEvent: vi.fn(() => true),
++                };
++                vi.stubGlobal("matchMedia", vi.fn(() => mql));
++            }
++            const { wrapper, open, hold, sm } = held();
++            open.value = true;
++            await nextTick();
++            for (let i = 0; i < 3; i++) await frame();
++            hold.value = false;
++            await nextTick();
++            await frame();
++            // The lead is still ahead of the surface, so the close carries the two on the exit's
++            // clock; the open comes back two frames into it.
++            expect(sm.lead.value).toBeLessThan(sm.position.value - 0.2);
++            open.value = false;
++            await nextTick();
++            for (let i = 0; i < 2; i++) await frame();
++            const from = sm.lead.value;
++            expect(from).toBeGreaterThan(0.5);
++            expect(from).toBeLessThan(sm.position.value - 0.2);
++
++            open.value = true;
++            await nextTick();
++            let handed = false;
++            let last = from;
++            for (let n = 1; n < 64; n++) {
++                await frame();
++                const p = sm.position.value;
++                // The lead's own clock again, from where it stood: n frames in.
++                const own = Math.max(0, from * (1 - (2 * n) / 15));
++                handed ||= p <= own;
++                expect(sm.lead.value).toBeCloseTo(handed ? p : Math.min(own, p), 9);
++                // It never stops in mid-fade until the surface takes it back.
++                if (!handed && own > 0) expect(sm.lead.value).toBeLessThan(last);
++                last = sm.lead.value;
++            }
++            expect(handed).toBe(true);
++            expect(sm.lead.value).toBe(sm.position.value);
++            expect(sm.lead.value).toBeLessThan(0.01);
++            wrapper.unmount();
++        },
++    );
++
+     it("waits again when the hold comes back while open, with the lead where it stands", async () => {
+         const { wrapper, open, hold, sm } = held();
+         hold.value = false;

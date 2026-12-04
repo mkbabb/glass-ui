@@ -1,0 +1,176 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c9b-r9a
+
+ ❯ tests/c9red/useSpringMount.test.ts (22 tests | 2 failed) 193ms
+     × comes in again on its own clock from where it stands when the open comes back before a close that carried it ends 5ms
+     × comes in again on its own clock from where it stands when the open comes back before a close that carried it ends under reduced motion 2ms
+ ❯ tests/c9red/dialog-spring.test.ts (15 tests | 3 failed) 493ms
+     × keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it 26ms
+     × keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited 25ms
+     × grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits 15ms
+ ❯ tests/c9b/lead-walk.test.ts (2 tests | 2 failed) 349ms
+     × keeps its laws on 300 runs 215ms
+     × keeps its laws on 300 runs under reduced motion 133ms
+ ❯ tests/c9b/dialog-reopen.test.ts (3 tests | 3 failed) 124ms
+     × under reduced motion: a reopen in mid-close of a plate that grew under the scrim 72ms
+     × under reduced motion: a reopen after a close while the plate waited, its body landing in the close 25ms
+     × a second close and reopen before the first reopen's scrim is taken back 27ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c9red/dialog-spring.test.ts > DialogContent — while a plate waits for its body > keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/c9red/dialog-spring.test.ts:481:41
+    479|             await frame();
+    480|             const at = scrimAt();
+    481|             if (last < 0.99) expect(at).toBeGreaterThan(last);
+       |                                         ^
+    482|             else expect(at).toBeGreaterThan(0.99);
+    483|             last = at;
+ ❯ tests/c9red/dialog-spring.test.ts:498:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/c9red/dialog-spring.test.ts > DialogContent — while a plate waits for its body > keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited
+AssertionError: expected 0.31999999999999973 to be greater than 0.31999999999999973
+ ❯ reopenRises tests/c9red/dialog-spring.test.ts:481:41
+    479|             await frame();
+    480|             const at = scrimAt();
+    481|             if (last < 0.99) expect(at).toBeGreaterThan(last);
+       |                                         ^
+    482|             else expect(at).toBeGreaterThan(0.99);
+    483|             last = at;
+ ❯ tests/c9red/dialog-spring.test.ts:511:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/c9red/dialog-spring.test.ts > DialogContent — while a plate waits for its body > grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits
+AssertionError: expected 'present' to be 'bloom' // Object.is equality
+
+Expected: "bloom"
+Received: "present"
+
+ ❯ tests/c9red/dialog-spring.test.ts:572:59
+    570|         // in-place row an opener with no rect gives.
+    571|         expect(plate()!.style.transform).toBe(OPENER);
+    572|         expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom"…
+       |                                                           ^
+    573|     });
+    574| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/c9red/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in again on its own clock from where it stands when the open comes back before a close that carried it ends
+ FAIL  tests/c9red/useSpringMount.test.ts > useSpringMount — a held open's lead > comes in again on its own clock from where it stands when the open comes back before a close that carried it ends under reduced motion
+AssertionError: expected 0.6088888888888895 to be close to 0.5277037037037042, received difference is 0.08118518518518525, but expected 5e-10
+ ❯ tests/c9red/useSpringMount.test.ts:655:39
+    653|                 const own = Math.max(0, from * (1 - (2 * n) / 15));
+    654|                 handed ||= p <= own;
+    655|                 expect(sm.lead.value).toBeCloseTo(handed ? p : Math.mi…
+       |                                       ^
+    656|                 // It never stops in mid-fade until the surface takes …
+    657|                 if (!handed && own > 0) expect(sm.lead.value).toBeLess…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > under reduced motion: a reopen in mid-close of a plate that grew under the scrim
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:138:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > under reduced motion: a reopen after a close while the plate waited, its body landing in the close
+AssertionError: expected 0.31999999999999973 to be greater than 0.31999999999999973
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:151:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > a second close and reopen before the first reopen's scrim is taken back
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:163:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false)",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 47 [2:hold 9:release 15:hold 17:release 21:open 24:release 32:hold 38:release 41:close 44:open 47:hold 50:close 53:hold 58:release 67:open]: frame 45: open, the lead stands at 0.4000 (held=false)",
++   "seed 56 [2:release 9:open 11:release 14:close 16:open 20:hold 24:release 27:close 29:open 31:release 35:close 42:hold 45:open 48:close 49:hold 50:release 56:hold 59:open]: frame 30: open, the lead stands at 0.2709 (held=false)",
++   "seed 59 [2:release 10:open 11:hold 12:release 13:close 23:hold 24:open 25:close 27:open 30:hold 35:hold 36:release 46:hold 49:hold 51:close 57:hold 58:open 64:release 66:close 67:open]: frame 68: open, the lead stands at 0.1333 (held=false)",
++   "seed 67 [3:open 5:close 8:hold 9:hold 15:release 18:release 20:open 26:hold 28:close 29:hold 32:open 34:release 35:close 36:open 40:close 41:open 46:release 47:hold 49:close 50:release 54:release 55:hold 62:release 63:release]: frame 37: open, the lead stands at 0.4147 (held=false)",
++   "seed 78 [2:hold 6:open 7:close 8:release 9:release 19:release 24:open 31:release 34:close 35:open 36:close 38:open 39:release 49:hold 57:release 58:close 59:open 65:hold 67:hold 68:hold]: frame 60: open, the lead stands at 0.1333 (held=false)",
++   "seed 86 [1:release 17:release 20:hold 21:open 24:close 27:hold 28:release 31:open 32:hold 35:close 36:open 40:close 42:release 44:open 48:release 56:hold 63:hold 65:hold]: frame 45: open, the lead stands at 0.6636 (held=false)",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs under reduced motion
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false); frame 31: open, the lead stands at 0.3644 (held=false)",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 36 [3:hold 9:hold 11:open 13:release 14:hold 19:close 21:hold 25:open 33:release 36:hold 37:close 39:open 44:release 45:release 48:close 49:release 51:open 53:hold 54:close 55:open 57:close 62:open 65:close]: frame 52: open, the lead stands at 0.4000 (held=false)",
++   "seed 47 [2:hold 9:release 15:hold 17:release 21:open 24:release 32:hold 38:release 41:close 44:open 47:hold 50:close 53:hold 58:release 67:open]: frame 45: open, the lead stands at 0.4000 (held=false)",
++   "seed 56 [2:release 9:open 11:release 14:close 16:open 20:hold 24:release 27:close 29:open 31:release 35:close 42:hold 45:open 48:close 49:hold 50:release 56:hold 59:open]: frame 30: open, the lead stands at 0.2783 (held=false); frame 32: open, the lead stands at 0.2783 (held=false)",
++   "seed 59 [2:release 10:open 11:hold 12:release 13:close 23:hold 24:open 25:close 27:open 30:hold 35:hold 36:release 46:hold 49:hold 51:close 57:hold 58:open 64:release 66:close 67:open]: frame 68: open, the lead stands at 0.1333 (held=false)",
++   "seed 67 [3:open 5:close 8:hold 9:hold 15:release 18:release 20:open 26:hold 28:close 29:hold 32:open 34:release 35:close 36:open 40:close 41:open 46:release 47:hold 49:close 50:release 54:release 55:hold 62:release 63:release]: frame 37: open, the lead stands at 0.4463 (held=false)",
++   "seed 78 [2:hold 6:open 7:close 8:release 9:release 19:release 24:open 31:release 34:close 35:open 36:close 38:open 39:release 49:hold 57:release 58:close 59:open 65:hold 67:hold 68:hold]: frame 60: open, the lead stands at 0.1333 (held=false)",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  10 failed | 32 passed (42)
+   Start at  18:12:36
+   Duration  2.64s (transform 913ms, setup 215ms, import 1.57s, tests 1.16s, environment 811ms)
+

@@ -1,0 +1,22 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+[guarded] waiting for headroom (load 37 > 36)
+16:46:56 webkit holds the lock
++ node r9-rung.mjs webkit base=5791,cure=5793 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/rung-webkit.json
+rung@base {"cell":"rung","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":252,"frames":9},"largest":{"px":111.4,"ms":51,"from":662.5,"to":773.8},"stall":null,"leaves":1,"errors":[]}
+rung-stall@base {"cell":"rung-stall","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":238,"frames":3},"largest":{"px":369.2,"ms":153,"from":443,"to":812.1},"stall":{"ms":153,"px":369.2,"from":443,"to":812.1},"leaves":1,"errors":[]}
+rung-busy@base {"cell":"rung-busy","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":278,"frames":7},"largest":{"px":150.1,"ms":48,"from":550.3,"to":700.5},"stall":null,"leaves":1,"errors":[]}
+rung@cure {"cell":"rung","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":259,"frames":13},"largest":{"px":113.4,"ms":34,"from":528,"to":641.4},"stall":null,"leaves":1,"errors":[]}
+rung-stall@cure {"cell":"rung-stall","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":401,"frames":12},"largest":{"px":97.4,"ms":45,"from":608,"to":705.4},"stall":{"ms":156,"px":87.9,"from":426.2,"to":514.1},"leaves":1,"errors":[]}
+rung-busy@cure {"cell":"rung-busy","opened":true,"rested":true,"before":{"top":422.015625,"h":421.984375},"end":{"top":0.015625,"h":843.984375},"span":{"ms":295,"frames":9},"largest":{"px":107.3,"ms":31,"from":486.1,"to":593.4},"stall":null,"leaves":1,"errors":[]}
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/rung-webkit.json allow33 114.3 allow17 59.7
++ node probe.mjs webkit 5793 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/tools/data-r9/builder-webkit-cure-b.json dialog-1440,dialog-390,dialog-heavy-1440,dialog-heavy-390,dialog-deep-1440,dialog-rm-1440
+dialog-1440 RED
+dialog-390 RED
+dialog-heavy-1440 RED
+dialog-heavy-390 RED
+dialog-deep-1440 RED
+dialog-rm-1440 GREEN
+++ date +%T
++ echo '16:47:28 webkit done'
+16:47:28 webkit done

@@ -1,0 +1,17 @@
+rows over MB-08: applies, tree 82221aba
+cure.patch over MB-08: applies, tree 82221aba
+M-5, M-4, then m1-ports 310d8f8d over MB-08: applies, tree 82221aba
+GM-12, rows over MB-08: applies, tree 53d07cb4
+rows, GM-12 over MB-08: applies, tree 53d07cb4
+M-26 on the head: FAILS at rows/M-26.patch: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+M-26 over MB-08, GM-12: FAILS at rows/M-26.patch: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+M-26 over MB-08, GM-12, rows: FAILS at rows/M-26.patch: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+r64c on the head: applies, tree 1a719c80
+r64c over MB-08: applies, tree ba5289a1
+r64c, rows over MB-08: applies, tree 3d8edefa
+rows, r64c over MB-08: applies, tree 3d8edefa
+GM-12, r64c, rows over MB-08: applies, tree 4d662f05
+M-5 on the head (no MB-08): FAILS at rows/4-M-5.patch: error: src/components/sheet/detents/travel.ts: does not exist in index error: patch failed: src/components/sheet/detents/use.ts:49 
+M-4 over MB-08 (no M-5): FAILS at rows/5-M-4.patch: error: patch failed: src/composables/motion/spring/useSpringMount.ts:32 error: src/composables/motion/spring/useSpringMount.ts: patch does not apply 
+M-11-dialog over MB-08, M-5 (no M-4): FAILS at rows/7-M-11-dialog.patch: error: patch failed: src/components/dialog/DialogContent.vue:19 error: src/components/dialog/DialogContent.vue: patch does not apply 
+M-4, M-5 order swapped: FAILS at rows/5-M-4.patch: error: patch failed: src/composables/motion/spring/useSpringMount.ts:32 error: src/composables/motion/spring/useSpringMount.ts: patch does not apply 

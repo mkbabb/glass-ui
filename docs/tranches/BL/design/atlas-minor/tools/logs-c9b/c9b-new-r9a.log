@@ -1,0 +1,114 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c9b-r9a
+
+ ❯ tests/c9b/lead-walk.test.ts (2 tests | 2 failed) 490ms
+     × keeps its laws on 300 runs 195ms
+     × keeps its laws on 300 runs under reduced motion 294ms
+ ❯ tests/c9b/dialog-reopen.test.ts (3 tests | 3 failed) 100ms
+     × under reduced motion: a reopen in mid-close of a plate that grew under the scrim 54ms
+     × under reduced motion: a reopen after a close while the plate waited, its body landing in the close 21ms
+     × a second close and reopen before the first reopen's scrim is taken back 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > under reduced motion: a reopen in mid-close of a plate that grew under the scrim
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:138:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > under reduced motion: a reopen after a close while the plate waited, its body landing in the close
+AssertionError: expected 0.31999999999999973 to be greater than 0.31999999999999973
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:151:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/c9b/dialog-reopen.test.ts > the critic's Dialog reopen cells > a second close and reopen before the first reopen's scrim is taken back
+AssertionError: expected 0.3911111111111105 to be greater than 0.3911111111111105
+ ❯ reopenRises tests/c9b/dialog-reopen.test.ts:72:45
+     70|         await frame();
+     71|         const at = scrimAt();
+     72|         if (seen.at(-1)! < 0.99) expect(at).toBeGreaterThan(seen.at(-1…
+       |                                             ^
+     73|         else expect(at).toBeGreaterThan(0.99);
+     74|         seen.push(at);
+ ❯ tests/c9b/dialog-reopen.test.ts:163:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 8 [0:open 8:hold 9:hold 12:release 16:close 24:open 26:close 27:open 30:release 31:close 32:open 34:close 39:open 43:release 48:release 49:hold 50:hold 53:release 54:hold 58:release 61:hold 63:close 66:open 68:release]: frame 49: hold moved the lead -0.0245 -> 0.0000",
++   "seed 9 [0:open 2:hold 4:release 5:close 10:release 11:hold 12:hold 17:open 24:release 29:release 31:hold 34:release 35:release 41:close 42:hold 47:release 49:release 51:open 57:close 62:hold 63:hold 64:open 65:hold 69:release]: frame 31: hold moved the lead -0.0230 -> 0.0000",
++   "seed 14 [0:hold 2:release 3:hold 7:open 9:close 10:release 13:open 24:release 37:hold 42:hold 44:hold 49:release 50:hold 51:hold 53:close 55:open 58:release 61:hold 64:close]: frame 37: hold moved the lead -0.0000 -> 0.0000",
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false)",
++   "seed 19 [0:open 3:release 5:close 9:release 14:hold 16:open 18:hold 20:release 27:release 29:hold 30:release 31:hold 33:hold 36:release 40:hold 42:release 46:hold 49:close 54:release 59:hold 61:release 69:release]: frame 29: hold moved the lead -0.0409 -> 0.0000",
++   "seed 21 [0:open 1:hold 6:release 8:close 16:hold 24:release 27:hold 28:hold 37:hold 38:hold 40:open 44:release 47:release 49:release 51:hold 54:release 58:release 61:close 63:open 65:hold 66:close]: frame 51: hold moved the lead -0.0230 -> 0.0000",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 24 [0:hold 10:open 18:close 24:release 32:release 34:release 36:open 38:hold 39:hold 40:release 42:close 43:hold 45:hold 49:open 51:release 54:release 55:release 59:release 60:release 61:hold 65:hold 69:release]: frame 61: hold moved the lead -0.0335 -> 0.0000",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs under reduced motion
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false); frame 31: open, the lead stands at 0.3644 (held=false)",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 36 [3:hold 9:hold 11:open 13:release 14:hold 19:close 21:hold 25:open 33:release 36:hold 37:close 39:open 44:release 45:release 48:close 49:release 51:open 53:hold 54:close 55:open 57:close 62:open 65:close]: frame 52: open, the lead stands at 0.4000 (held=false)",
++   "seed 47 [2:hold 9:release 15:hold 17:release 21:open 24:release 32:hold 38:release 41:close 44:open 47:hold 50:close 53:hold 58:release 67:open]: frame 45: open, the lead stands at 0.4000 (held=false)",
++   "seed 56 [2:release 9:open 11:release 14:close 16:open 20:hold 24:release 27:close 29:open 31:release 35:close 42:hold 45:open 48:close 49:hold 50:release 56:hold 59:open]: frame 30: open, the lead stands at 0.2783 (held=false); frame 32: open, the lead stands at 0.2783 (held=false)",
++   "seed 59 [2:release 10:open 11:hold 12:release 13:close 23:hold 24:open 25:close 27:open 30:hold 35:hold 36:release 46:hold 49:hold 51:close 57:hold 58:open 64:release 66:close 67:open]: frame 68: open, the lead stands at 0.1333 (held=false)",
++   "seed 67 [3:open 5:close 8:hold 9:hold 15:release 18:release 20:open 26:hold 28:close 29:hold 32:open 34:release 35:close 36:open 40:close 41:open 46:release 47:hold 49:close 50:release 54:release 55:hold 62:release 63:release]: frame 37: open, the lead stands at 0.4463 (held=false)",
++   "seed 78 [2:hold 6:open 7:close 8:release 9:release 19:release 24:open 31:release 34:close 35:open 36:close 38:open 39:release 49:hold 57:release 58:close 59:open 65:hold 67:hold 68:hold]: frame 60: open, the lead stands at 0.1333 (held=false)",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed (5)
+   Start at  17:58:26
+   Duration  1.99s (transform 1.12s, setup 180ms, import 1.78s, tests 590ms, environment 784ms)
+

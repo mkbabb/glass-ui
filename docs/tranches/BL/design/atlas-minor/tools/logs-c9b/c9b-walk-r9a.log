@@ -1,0 +1,71 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/c9b-r9a
+
+ ❯ tests/c9b/lead-walk.test.ts (2 tests | 2 failed) 469ms
+     × keeps its laws on 300 runs 271ms
+     × keeps its laws on 300 runs under reduced motion 197ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false)",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 47 [2:hold 9:release 15:hold 17:release 21:open 24:release 32:hold 38:release 41:close 44:open 47:hold 50:close 53:hold 58:release 67:open]: frame 45: open, the lead stands at 0.4000 (held=false)",
++   "seed 56 [2:release 9:open 11:release 14:close 16:open 20:hold 24:release 27:close 29:open 31:release 35:close 42:hold 45:open 48:close 49:hold 50:release 56:hold 59:open]: frame 30: open, the lead stands at 0.2709 (held=false)",
++   "seed 59 [2:release 10:open 11:hold 12:release 13:close 23:hold 24:open 25:close 27:open 30:hold 35:hold 36:release 46:hold 49:hold 51:close 57:hold 58:open 64:release 66:close 67:open]: frame 68: open, the lead stands at 0.1333 (held=false)",
++   "seed 67 [3:open 5:close 8:hold 9:hold 15:release 18:release 20:open 26:hold 28:close 29:hold 32:open 34:release 35:close 36:open 40:close 41:open 46:release 47:hold 49:close 50:release 54:release 55:hold 62:release 63:release]: frame 37: open, the lead stands at 0.4147 (held=false)",
++   "seed 78 [2:hold 6:open 7:close 8:release 9:release 19:release 24:open 31:release 34:close 35:open 36:close 38:open 39:release 49:hold 57:release 58:close 59:open 65:hold 67:hold 68:hold]: frame 60: open, the lead stands at 0.1333 (held=false)",
++   "seed 86 [1:release 17:release 20:hold 21:open 24:close 27:hold 28:release 31:open 32:hold 35:close 36:open 40:close 42:release 44:open 48:release 56:hold 63:hold 65:hold]: frame 45: open, the lead stands at 0.6636 (held=false)",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/c9b/lead-walk.test.ts > the lead on a random walk of opens, closes and holds > keeps its laws on 300 runs under reduced motion
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 18 [0:release 1:hold 3:open 4:hold 7:close 8:open 18:close 21:open 26:close 27:release 28:open 30:release 33:close 42:release 45:release 47:open 49:hold 51:close 53:hold 55:open 58:release 63:hold 66:release]: frame 29: open, the lead stands at 0.3644 (held=false); frame 31: open, the lead stands at 0.3644 (held=false)",
++   "seed 23 [0:hold 7:release 8:hold 9:release 11:open 14:hold 22:close 27:release 29:hold 31:hold 35:open 37:hold 40:hold 42:hold 44:close 45:release 46:open 50:close 60:release 69:open]: frame 47: open, the lead stands at 0.2667 (held=false)",
++   "seed 36 [3:hold 9:hold 11:open 13:release 14:hold 19:close 21:hold 25:open 33:release 36:hold 37:close 39:open 44:release 45:release 48:close 49:release 51:open 53:hold 54:close 55:open 57:close 62:open 65:close]: frame 52: open, the lead stands at 0.4000 (held=false)",
++   "seed 47 [2:hold 9:release 15:hold 17:release 21:open 24:release 32:hold 38:release 41:close 44:open 47:hold 50:close 53:hold 58:release 67:open]: frame 45: open, the lead stands at 0.4000 (held=false)",
++   "seed 56 [2:release 9:open 11:release 14:close 16:open 20:hold 24:release 27:close 29:open 31:release 35:close 42:hold 45:open 48:close 49:hold 50:release 56:hold 59:open]: frame 30: open, the lead stands at 0.2783 (held=false); frame 32: open, the lead stands at 0.2783 (held=false)",
++   "seed 59 [2:release 10:open 11:hold 12:release 13:close 23:hold 24:open 25:close 27:open 30:hold 35:hold 36:release 46:hold 49:hold 51:close 57:hold 58:open 64:release 66:close 67:open]: frame 68: open, the lead stands at 0.1333 (held=false)",
++   "seed 67 [3:open 5:close 8:hold 9:hold 15:release 18:release 20:open 26:hold 28:close 29:hold 32:open 34:release 35:close 36:open 40:close 41:open 46:release 47:hold 49:close 50:release 54:release 55:hold 62:release 63:release]: frame 37: open, the lead stands at 0.4463 (held=false)",
++   "seed 78 [2:hold 6:open 7:close 8:release 9:release 19:release 24:open 31:release 34:close 35:open 36:close 38:open 39:release 49:hold 57:release 58:close 59:open 65:hold 67:hold 68:hold]: frame 60: open, the lead stands at 0.1333 (held=false)",
++ ]
+
+ ❯ tests/c9b/lead-walk.test.ts:136:37
+    134|                 queue = new Map();
+    135|             }
+    136|             expect(bad.slice(0, 8)).toEqual([]);
+       |                                     ^
+    137|         }, 60000);
+    138|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:58:49
+   Duration  1.33s (transform 175ms, setup 67ms, import 190ms, tests 469ms, environment 355ms)
+

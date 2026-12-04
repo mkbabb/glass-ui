@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/k9-q9red
+
+ ❯ tests/components/dialog/dialog-spring.test.ts (12 tests | 1 failed) 524ms
+     × grows a plate that fills the room on bloom, and a smaller one on the panel row 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > grows a plate that fills the room on bloom, and a smaller one on the panel row
+AssertionError: expected 'panel' to be 'bloom' // Object.is equality
+
+Expected: "bloom"
+Received: "panel"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:98:37
+     96|             expect(await rowOnce()).toBe("panel");
+     97|             box = { x: 62, y: 34, width: 900, height: 700 };
+     98|             expect(await rowOnce()).toBe("bloom");
+       |                                     ^
+     99|             // Wide but short is not the room.
+    100|             box = { x: 12, y: 234, width: 1000, height: 300 };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:04:08
+   Duration  2.01s (transform 702ms, setup 66ms, import 1.04s, tests 524ms, environment 209ms)
+

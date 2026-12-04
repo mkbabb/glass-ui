@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-minor/trees/r9-r8
+
+ ❯ tests/components/dialog/dialog-spring.test.ts (12 tests | 2 failed) 515ms
+     × grows a plate that fills the room on bloom, and a smaller one on the panel row 42ms
+     × keeps the scrim coming in on its own clock when the body lands in mid-fade 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — spring entrance > grows a plate that fills the room on bloom, and a smaller one on the panel row
+AssertionError: expected 'panel' to be 'bloom' // Object.is equality
+
+Expected: "bloom"
+Received: "panel"
+
+ ❯ tests/components/dialog/dialog-spring.test.ts:98:37
+     96|             expect(await rowOnce()).toBe("panel");
+     97|             box = { x: 62, y: 34, width: 900, height: 700 };
+     98|             expect(await rowOnce()).toBe("bloom");
+       |                                     ^
+     99|             // Wide but short is not the room.
+    100|             box = { x: 12, y: 234, width: 1000, height: 300 };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/dialog/dialog-spring.test.ts > DialogContent — while a plate waits for its body > keeps the scrim coming in on its own clock when the body lands in mid-fade
+AssertionError: expected 0.399999999999999 to be greater than 0.399999999999999
+ ❯ tests/components/dialog/dialog-spring.test.ts:452:46
+    450|             await frame();
+    451|             const at = scrimAt();
+    452|             if (seen.at(-1)! < 1) expect(at).toBeGreaterThan(seen.at(-…
+       |                                              ^
+    453|             else expect(at).toBeGreaterThan(0.995);
+    454|             seen.push(at);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  16:34:37
+   Duration  2.38s (transform 738ms, setup 88ms, import 1.15s, tests 515ms, environment 437ms)
+

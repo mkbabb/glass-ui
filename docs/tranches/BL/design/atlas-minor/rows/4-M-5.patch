@@ -1,5 +1,5 @@
 diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
-index e573928..1342e8d 100644
+index 5e13555..3f90337 100644
 --- a/src/components/constellation/README.md
 +++ b/src/components/constellation/README.md
 @@ -246,7 +246,7 @@ Three properties make the warp read as a real spring chasing a real node:
@@ -11,21 +11,73 @@ index e573928..1342e8d 100644
    SECOND rAF would DEFEAT the offscreen/tab-hidden/PRM freeze the whole `useCanvas2D` substrate
    exists to provide. The `dt` is clamped (~50 ms) so a tab-throttle / offscreen-park-resume gap
    cannot teleport the mark.
+diff --git a/src/components/sheet/detents/travel.ts b/src/components/sheet/detents/travel.ts
+index b784517..665a7ff 100644
+--- a/src/components/sheet/detents/travel.ts
++++ b/src/components/sheet/detents/travel.ts
+@@ -22,6 +22,7 @@
+ // comes, so a control the slide carried on had moved out from under it.
+ 
+ import { SpringProgress } from "@mkbabb/keyframes.js";
++import { frameStep } from "../../../composables/motion/spring/exitClock";
+ import type { SidePlacement } from "../motion";
+ 
+ /** The elements a leg moves: the plate, and its frost sampler and scrim where it has them. */
+@@ -236,12 +237,15 @@ function pathAt(path: { q: number[]; v: number[] }, ms: number, held: boolean) {
+ /**
+  * Plays one leg on the page's frames where there is no box to hand the compositor (the
+  * engine on its own): the same path, handed to `frame` as a progress on each frame, the
+- * first frame's as `playTravel`'s. Calls `done` on the frame that reaches the end.
++ * first frame's as `playTravel`'s. Each later frame covers its interval held to one 30 Hz
++ * frame (`frameStep`), as the engine's spring does. Calls `done` on the frame that reaches
++ * the end.
+  */
+ export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () => void): Travel {
+     const path = samplePath(leg);
+     const end = (path.q.length - 1) * STEP_MS;
+-    let origin = leg.from > 0 ? performance.now() : null;
++    // The last frame's time, or null before a leg from past the edge has painted its first.
++    let last = leg.from > 0 ? performance.now() : null;
+     let ms = 0;
+     let raf = 0;
+     let stopped = false;
+@@ -249,8 +253,8 @@ export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () =>
+     const tick = (time: number) => {
+         raf = 0;
+         if (stopped || held) return;
+-        origin ??= time - FIRST_FRAME_MS;
+-        ms = Math.min(end, Math.max(0, time - origin));
++        ms = Math.min(end, last === null ? FIRST_FRAME_MS : ms + frameStep(time, last));
++        last = Math.max(time, last ?? time);
+         frame(pathAt(path, ms, false).q);
+         if (ms >= end) {
+             stopped = true;
+@@ -270,7 +274,7 @@ export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () =>
+         now: () => pathAt(path, ms, held),
+         hold() {
+             // Not before its first frame, as `playTravel`'s.
+-            if (stopped || held || origin === null) return false;
++            if (stopped || held || last === null) return false;
+             held = true;
+             halt();
+             return true;
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index b4feee0..fe63bb2 100644
+index ad02b3f..4244d61 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
-@@ -27,12 +27,21 @@
- // and out instead, over the travel row's exit clock held to at most `--duration-fast`,
+@@ -49,12 +49,23 @@
+ // instead, over the travel row's exit clock held to at most `--duration-fast`,
  // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
  // fades out.
 +//
-+// THE FRAME CLOCK. The engine steps its spring once per animation frame, by the time since
-+// the last frame held to one 30 Hz frame (`frameStep`), as `useSpring` and the exit clock
-+// do. A long frame (a body that mounts, a table that renders) then covers at most 33 ms of
-+// the rise and delays the rest, instead of skipping a stretch of it.
++// THE FRAME CLOCK. What script moves on the page's frames (the spring's legs, the floor's
++// spring, and the path the engine plays on its own) steps once per animation frame by the
++// time since the last frame held to one 30 Hz frame (`frameStep`), as `useSpring` and the
++// exit clock do. A long frame (a body that mounts, a table that renders) then covers at
++// most 33 ms of the motion and delays the rest, instead of skipping a stretch of it. The
++// slide the compositor plays keeps the compositor's clock.
  
- import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
+ import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
 -import { SpringProgress } from "@mkbabb/keyframes.js";
 +import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
  import { motionTempo } from "../../../composables/motion/core/motionTempo";
@@ -38,69 +90,159 @@ index b4feee0..fe63bb2 100644
 +} from "../../../composables/motion/spring/exitClock";
  import { springPreset } from "../../../composables/motion/spring/springPresets";
  import { nearestRung, resolveRelease } from "./projection";
- import type { SidePlacement } from "../motion";
-@@ -196,6 +205,26 @@ export function useSheetDetents(
-         if (!open.value && spring?.target === 0 && spring.settled) present.value = false;
-     }
+ import {
+@@ -73,6 +84,37 @@ import type { SidePlacement } from "../motion";
+ const LEG_PRESET = { travel: "bloom", rung: "dock" } as const;
+ type Leg = keyof typeof LEG_PRESET;
  
-+    // The one loop the spring advances on; the engine's own `play` loop is never armed. It
-+    // reads the live spring each frame, so a leg that re-seats it runs on without a restart.
++/**
++ * Steps the spring `live()` names once per animation frame, by the frame's interval held to
++ * one 30 Hz frame (`frameStep`), and hands each value to `frame`, until it settles or the
++ * loop stops. It reads the live spring on each frame, so a leg that re-seats it runs on
++ * without a restart. keyframes.js's own `play` loop is never armed.
++ */
++function frameLoop(
++    live: () => SpringProgress | null,
++    frame: (value: number, spring: SpringProgress) => void,
++) {
 +    const frames = new RAFPlayback();
 +    let last = 0;
-+    function run(s: SpringProgress) {
-+        if (s.settled) {
-+            onFrame(s.value);
-+            return;
-+        }
-+        if (frames.running) return;
-+        last = performance.now();
-+        frames.loop((now) => {
-+            const live = spring;
-+            if (!live) return false;
-+            onFrame(live.tickDt(frameStep(now, last)));
-+            last = Math.max(now, last);
-+            return !live.settled;
-+        });
-+    }
++    return {
++        run() {
++            const s = live();
++            if (!s) return;
++            if (s.settled) return frame(s.value, s);
++            if (frames.running) return;
++            last = performance.now();
++            frames.loop((now) => {
++                const s = live();
++                if (!s) return false;
++                frame(s.tickDt(frameStep(now, last)), s);
++                last = Math.max(now, last);
++                return !s.settled;
++            });
++        },
++        stop: () => frames.stop(),
++    };
++}
 +
-     /**
-      * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
-      * `hold`, the box keeps that rung's size while the scalar settles.
-@@ -207,7 +236,7 @@ export function useSheetDetents(
-         const s =
-             spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
+ export interface UseSheetDetentsOptions {
+     /** The reka root's open state. */
+     open: Readonly<Ref<boolean>>;
+@@ -278,6 +320,7 @@ export function useSheetSlide(
+     function onFrame(value: number) {
+         t.value = value;
+     }
++    const steps = frameLoop(() => spring, onFrame);
+ 
+     /** The ladder's lowest rung above 0. */
+     const lowest = () => Math.min(1, ...ladder().filter((rung) => rung > 0));
+@@ -287,6 +330,10 @@ export function useSheetSlide(
+     // Where the floor heads; it only ever lowers while the sheet comes in.
+     let floorAim = 0;
+     let floorSpring: SpringProgress | null = null;
++    const floorSteps = frameLoop(
++        () => floorSpring,
++        (x, s) => (floor.value = Math.max(s.target, x)),
++    );
+     // The floor's path over the running slide, by the ms since it started.
+     let slideFloor: Track | null = null;
+ 
+@@ -341,7 +388,6 @@ export function useSheetSlide(
+             return;
+         }
+         const row = springPreset(LEG_PRESET.rung);
+-        const aim = floorAim;
+         floorSpring = new SpringProgress({
+             response: row.response * tempo,
+             dampingFraction: row.dampingFraction,
+@@ -349,8 +395,8 @@ export function useSheetSlide(
+             initialVelocity: velocity,
+             respectReducedMotion: true,
+         });
+-        floorSpring.target = aim;
+-        floorSpring.play((x) => (floor.value = Math.max(aim, x)));
++        floorSpring.target = floorAim;
++        floorSteps.run();
+     }
+ 
+     // ── the slide ─────────────────────────────────────────────────────────────
+@@ -401,7 +447,7 @@ export function useSheetSlide(
+         if (to === 1) aimFloor();
+         const path = trackFloor();
+         stopSlide();
+-        spring?.stop();
++        steps.stop();
+         slideFloor = path;
+         held.value = at;
+         // The scalar is the size the box rests at, or, on its own, how much of it is in.
+@@ -592,7 +638,7 @@ export function useSheetSlide(
+                 ? spring
+                 : seatSpring(nextLeg, live, velocity);
          s.target = fraction;
 -        s.play(onFrame);
-+        run(s);
++        steps.run();
          if (fraction > 0) detent.value = fraction;
      }
  
-@@ -231,7 +260,7 @@ export function useSheetDetents(
-             present.value = false;
-         });
-         if (faded) {
--            spring?.stop();
-+            frames.stop();
-             return;
-         }
-         settle(0, "travel", rising.value);
-@@ -266,7 +295,7 @@ export function useSheetDetents(
-         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
-         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
- 
--        spring?.stop();
-+        frames.stop();
-         rising.value = null;
-         root = host;
-         pointerId = event.pointerId;
-@@ -373,6 +402,7 @@ export function useSheetDetents(
-     onScopeDispose(() => {
-         releaseDrag();
-         stopFade();
-+        frames.stop();
+@@ -608,6 +654,7 @@ export function useSheetSlide(
+     /** The end of a faded close: the scalar goes to 0 and the mount is released. */
+     function gone() {
+         stopSlide();
++        steps.stop();
          spring?.dispose();
          spring = null;
-     });
+         leg = null;
+@@ -635,11 +682,11 @@ export function useSheetSlide(
+         const faded = fade(0, gone);
+         if (faded) {
+             takeOver();
+-            spring?.stop();
++            steps.stop();
+             return;
+         }
+         const rate = now ? now.velocity : (spring?.velocity ?? 0);
+-        spring?.stop();
++        steps.stop();
+         const row = springPreset(LEG_PRESET.travel);
+         const peak = peakOf(value, rate, row.response * tempo, row.dampingFraction);
+         const at = Math.min(1, Math.max(now ? (held.value ?? 0) : value, peak));
+@@ -664,7 +711,7 @@ export function useSheetSlide(
+             settle(rung, "rung");
+             if (!fade(1, () => (opacity.value = null))) clearFade();
+         });
+-        if (faded) spring?.stop();
++        if (faded) steps.stop();
+         else settle(rung, "rung");
+     }
+ 
+@@ -720,7 +767,7 @@ export function useSheetSlide(
+      *  the press, so the point pressed stays under the finger. */
+     function beginDrag(event: PointerEvent) {
+         takeOver();
+-        spring?.stop();
++        steps.stop();
+         dragging.value = true;
+         span = dragSpan(side());
+         startCoord = pressCoord;
+@@ -811,7 +858,7 @@ export function useSheetSlide(
+                 const at = now ? (held.value ?? rung) : rung;
+                 if (fade(1, () => (opacity.value = null)) || at <= 0) {
+                     stopSlide();
+-                    spring?.stop();
++                    steps.stop();
+                     held.value = null;
+                     t.value = rung;
+                     return;
+@@ -877,6 +924,8 @@ export function useSheetSlide(
+         releaseDrag();
+         stopSlide();
+         stopFade();
++        steps.stop();
++        floorSteps.stop();
+         spring?.dispose();
+         spring = null;
+         floorSpring?.dispose();
 diff --git a/src/composables/motion/spring/useSpring.ts b/src/composables/motion/spring/useSpring.ts
 index 6048ad1..e533c6c 100644
 --- a/src/composables/motion/spring/useSpring.ts
@@ -400,74 +542,113 @@ index a99fdc5..b086f83 100644
          dragHandlers: {
 diff --git a/tests/components/sheet/sheet-detent-clock.test.ts b/tests/components/sheet/sheet-detent-clock.test.ts
 new file mode 100644
-index 0000000..3cb275f
+index 0000000..481da3b
 --- /dev/null
 +++ b/tests/components/sheet/sheet-detent-clock.test.ts
-@@ -0,0 +1,66 @@
-+// The detent engine's frame clock: each frame advances the rise by its interval held to one
-+// 30 Hz frame, as `useSpring` and the exit clock do, so a long frame covers at most 33 ms of
-+// it instead of skipping a stretch.
-+import { effectScope, ref } from "vue";
-+import { afterEach, describe, expect, it, vi } from "vitest";
+@@ -0,0 +1,105 @@
++// The detent engine's frame clock: each frame advances what script moves on the page's frames
++// by its interval held to one 30 Hz frame, as `useSpring` and the exit clock do, so a long
++// frame covers at most 33 ms of it instead of skipping a stretch. With a box the open and the
++// close slide on the compositor; the engine on its own plays the same path on the page's
++// frames, and a rung change rides the spring.
++import { effectScope, nextTick, ref } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++// A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued since the
++// last one at that timestamp. `performance.now()` reads 1000 ms.
++let queue: FrameRequestCallback[] = [];
++const frame = (at: number) => {
++    const run = queue;
++    queue = [];
++    for (const cb of run) cb(at);
++};
++const hz30 = 1000 / 30;
++
++beforeEach(() => {
++    queue = [];
++    const request = (cb: FrameRequestCallback): number => queue.push(cb);
++    vi.stubGlobal("requestAnimationFrame", request);
++    vi.stubGlobal("cancelAnimationFrame", () => undefined);
++    Object.defineProperty(window, "requestAnimationFrame", {
++        configurable: true,
++        writable: true,
++        value: request,
++    });
++    vi.spyOn(performance, "now").mockReturnValue(1000);
++});
 +
 +afterEach(() => {
 +    vi.unstubAllGlobals();
 +    vi.restoreAllMocks();
 +});
 +
-+describe("the detent engine's frame clock", () => {
-+    it("covers at most one 30 Hz frame across a long frame, and keeps the clock at 30 Hz", () => {
-+        // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued
-+        // since the last one at that timestamp; the rise sets out at 1000 ms.
-+        let queue: FrameRequestCallback[] = [];
-+        const request = (cb: FrameRequestCallback): number => queue.push(cb);
-+        vi.stubGlobal("requestAnimationFrame", request);
-+        vi.stubGlobal("cancelAnimationFrame", () => undefined);
-+        Object.defineProperty(window, "requestAnimationFrame", {
-+            configurable: true,
-+            writable: true,
-+            value: request,
++/** An engine with no box, opened at `rung` of `ladder`. */
++async function opened(ladder: number[], rung: number) {
++    const scope = effectScope();
++    const engine = scope.run(() => {
++        const open = ref(false);
++        const engine = useSheetDetents({
++            open,
++            side: () => "bottom",
++            ladder: () => ladder,
++            detent: ref<number | null>(rung),
++            requestClose: () => undefined,
 +        });
-+        vi.spyOn(performance, "now").mockReturnValue(1000);
-+        const frame = (at: number) => {
-+            const run = queue;
-+            queue = [];
-+            for (const cb of run) cb(at);
-+        };
-+        const after = (gaps: number[]) => {
-+            const scope = effectScope();
-+            const t = scope.run(() => {
-+                const open = ref(false);
-+                const engine = useSheetDetents({
-+                    open,
-+                    side: () => "bottom",
-+                    ladder: () => [1],
-+                    detent: ref<number | null>(null),
-+                    requestClose: () => undefined,
-+                });
-+                open.value = true;
-+                return engine.t;
-+            })!;
++        open.value = true;
++        return engine;
++    })!;
++    // The open waits for the render that would lay a box out.
++    await nextTick();
++    return { engine, stop: () => (scope.stop(), (queue = [])) };
++}
++
++describe("the detent engine's frame clock", () => {
++    it("plays the open on its own across a long frame by at most one 30 Hz frame", async () => {
++        const rise = async (gaps: number[]) => {
++            const { engine, stop } = await opened([1], 1);
 +            let at = 1000;
 +            frame(at);
 +            for (const gap of gaps) frame((at += gap));
-+            const value = t.value;
-+            scope.stop();
-+            queue = [];
++            const value = engine.t.value;
++            stop();
 +            return value;
 +        };
-+        const hz30 = 1000 / 30;
 +        // A 200 ms frame (a table that mounts as the sheet rises) moves the sheet as far as
 +        // one 30 Hz frame does, not six.
-+        const steady = after([hz30, hz30]);
-+        const long = after([hz30, 200]);
++        const steady = await rise([hz30, hz30]);
++        const long = await rise([hz30, 200]);
 +        expect(steady).toBeGreaterThan(0);
 +        expect(steady).toBeLessThan(1);
 +        expect(long).toBeCloseTo(steady, 9);
 +        // At 30 Hz the rise keeps its clock: six 33 ms frames land where one 200 ms span of
 +        // 60 Hz frames does.
-+        expect(after(Array(6).fill(hz30))).toBeCloseTo(after(Array(12).fill(1000 / 60)), 9);
++        expect(await rise(Array(6).fill(hz30))).toBeCloseTo(await rise(Array(12).fill(1000 / 60)), 9);
++    });
++
++    it("steps a rung change across a long frame by at most one 30 Hz frame", async () => {
++        const change = async (gaps: number[]) => {
++            const { engine, stop } = await opened([0.5, 1], 0.5);
++            // The open lands at its rung on frames before the change sets out.
++            for (let at = 0; at < 990 && engine.t.value !== 0.5; at += 1000 / 60) frame(at);
++            expect(engine.t.value).toBe(0.5);
++            engine.snapTo(1);
++            let at = 1000;
++            frame(at);
++            for (const gap of gaps) frame((at += gap));
++            const value = engine.t.value;
++            stop();
++            return value;
++        };
++        const steady = await change([hz30, hz30]);
++        const long = await change([hz30, 200]);
++        expect(steady).toBeGreaterThan(0.5);
++        expect(steady).toBeLessThan(1);
++        expect(long).toBeCloseTo(steady, 9);
++        expect(await change(Array(6).fill(hz30))).toBeCloseTo(
++            await change(Array(12).fill(1000 / 60)),
++            9,
++        );
 +    });
 +});
 diff --git a/tests/composables/useSpring.test.ts b/tests/composables/useSpring.test.ts

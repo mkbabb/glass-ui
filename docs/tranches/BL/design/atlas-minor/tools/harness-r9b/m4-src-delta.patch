@@ -1,0 +1,75 @@
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index c1d9c0d..9d5177e 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -158,8 +158,9 @@ watch(
+ // presents in place. Grown from an origin it is the fired deploy, the panel row, whose one
+ // rebound lands the grow; a plate that fills the room (half the viewport or more each way)
+ // grows on `bloom`, the room-sized growth, which lands dead, since a rebound that size reads
+-// as a wobble. The row is read at each open, from the rect the plate grows from (an opener
+-// that has left the page gives none) and the box it grows into, never chosen by a consumer.
++// as a wobble. The row is read at each open, from the rect the frame grows the plate from
++// (an opener that had left the page by the open gives none; one that leaves later keeps the
++// open's rect) and the box it grows into, never chosen by a consumer.
+ // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
+ // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
+ // meanwhile (the mount's lead), so the page shows that the press took.
+@@ -168,7 +169,7 @@ const fillsRoom = (box: Box): boolean =>
+ const springMount = useSpringMount({
+     open: dialogRoot.open,
+     preset: () =>
+-        !readOrigin() ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
++        !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
+     hold: () => from.value !== null && rest.value === null,
+ });
+ const reducedMotion = useReducedMotion();
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index 7f3795b..d735f94 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -37,7 +37,8 @@
+ // What comes in with it and needs no box of its own (a scrim) reads `lead`, which comes in
+ // by itself meanwhile, on the row's exit clock, so the page shows that the open took. When
+ // the hold lets go the surface enters from the dismissed end, and the lead keeps coming in
+-// on its own clock until the surface passes it. A close carries the two on one clock.
++// on its own clock until the surface passes it. A close carries the two on one clock, and
++// a reopen before the close ends gives the lead its own clock back from where it stands.
+ 
+ import {
+     computed,
+@@ -253,9 +254,21 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         return true;
+     }
+ 
+-    /** The entrance: from where the surface stands to 0, on the row read now. */
++    /** The lead comes in from `from`, alone, on the row's exit clock, until the surface
++     *  passes it (the handover below). */
++    function runLead(from: number): void {
++        stopLead();
++        leadPosition.value = from;
++        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
++        if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
++        stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
++    }
++    /** The entrance: from where the surface stands to 0, on the row read now. A close that
++     *  carried the lead ahead of the surface carried it on the exit's clock, which the
++     *  entrance stops; the lead comes in again on its own clock from where it stands. */
+     function enter(): void {
+         ride(presetOf());
++        if (exitPosition.value !== null && leadPosition.value !== null) runLead(lead.value);
+         if (tween(0)) return;
+         if (exitPosition.value !== null) {
+             stopExit();
+@@ -274,11 +287,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+         ride(presetOf());
+         target.value = 1;
+         springRef.value.reset(1, 0);
+-        stopLead();
+-        leadPosition.value = from;
+-        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
+-        if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
+-        stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
++        runLead(from);
+     }
+ 
+     // Arm the entrance on mount: if `open` is already true, drive target to
