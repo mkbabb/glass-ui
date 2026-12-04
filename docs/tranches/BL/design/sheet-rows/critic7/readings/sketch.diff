@@ -1,0 +1,21 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 41530c0..11b3e4d 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -530,9 +530,13 @@ export function useSheetSlide(
+     /** A context menu or a native drag has opened: the page sees neither the release nor
+      *  the click of the press it came from, and an engine may name no pointer on it, so
+      *  every press ends. */
+-    function endPresses() {
+-        pressing.clear();
+-        if (!resume) resume = requestAnimationFrame(runOn);
++    function endPresses(event: Event) {
++        const mine = holding;
++        setTimeout(() => {
++            if (event.defaultPrevented || !mine || holding !== mine) return;
++            pressing.clear();
++            if (!resume) resume = requestAnimationFrame(runOn);
++        }, 0);
+     }
+ 
+     /** The last press has ended: the open goes on from where it held. */

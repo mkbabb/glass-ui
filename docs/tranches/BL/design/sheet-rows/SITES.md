@@ -28,6 +28,10 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
      finger, or a second press before the sheet has moved on, joins that hold, and the sheet
      comes the rest of the way once the last press lifts. A detent set during the press waits
      for the press to end, and the sheet then goes on to it from where it stands;
+   - a press whose release never reaches the page ends on its click. A Control-click on a Mac,
+     which opens the context menu, and a link or an image dragged out of the sheet keep both the
+     release and the click; the menu or the drag ends the hold, and the sheet comes the rest of
+     the way;
    - a press with a mouse or a pen on a native `select` does not hold the sheet: the select's
      menu opens on the press and the sheet keeps coming in under it. A finger on a select holds
      it like any control;
@@ -39,11 +43,13 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
    sheet open, it springs back to the detent it rested at, at once. If you close it later, it
    slides out from that detent. Under reduced motion it still fades in place.
 
-The first two fixes are already on the 11.2.0 branch. The figures for the third compare it with
-that branch as it stands today, before the fix, on copies of each sheet on a test page in
-Chromium and in WebKit. The notes come from each site's code, not from running the sites.
-Atlas's is read at `df36993` (its line on 11.2.0-rc.3), Home Assistant's at its local `master`
-(`8d76c2d6e`), and the rest at `origin/master`.
+The first two fixes are already on the 11.2.0 branch, and so is 11.2.0-rc.4's own work on the
+sheet. The figures for the third compare it with that branch before the fix, on copies of each
+sheet on a test page in Chromium and in WebKit: the leave times, the timed taps, the close's size
+and the context menu and drag were read on 11.2.0-rc.4, the rest on the branch just before it.
+The notes come from each site's code, not from running the sites. Atlas's is read at `df36993`
+(its line on 11.2.0-rc.3), Home Assistant's at its local `master` (`8d76c2d6e`), and the rest at
+`origin/master`.
 
 ## atlas
 
@@ -80,11 +86,12 @@ WebKit a list that fits did too. If both bindings stay until you get to them, no
 the two listeners cancel the same wheels.
 
 **Your HF-9 spec reads the shrink.** Both sheets now close by sliding out at the size they stand
-at, on the phone: the Filters box no longer shrinks from 760 to 203 px before it goes. On a
-506 px copy at 390 the box kept its 506 px on every frame of the close in both engines, where
-today's branch takes it down to 171 px. In
-`tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts`, "HF-9: the phone Filters sheet
-leaves without a still tail" follows the close by the box's height, and the height now holds:
+at, on the phone: the Filters box no longer shrinks from 760 to 203 px before it goes. On our
+test page on 11.2.0-rc.4, the phone sheet shrank from 506 to 171 px as it closed and a side
+sheet from 717 to 42 px wide; with the fix each kept its size on every frame until it left, in
+Chromium and in WebKit. In `tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts`, "HF-9:
+the phone Filters sheet leaves without a still tail" follows the close by the box's height, and
+the height now holds:
 - line 563, "the sheet moves before it leaves", asks for a frame whose height differs from the
   rest by more than 4 px, so it fails at 320 and at 390;
 - line 565 finds where the motion starts by a change of height, so it finds none, and the
@@ -97,17 +104,20 @@ throughout" (line 370) asks for one height through the close, which the close no
 
 **The route wait's cap.** The slide makes the drawer's leave a little longer, so raise
 `LEAVE_WAIT_CAP_MS` in `src/platform/chrome/dock/site-transition.ts` (line 92) from 400 to
-about 500. On our test page at 390:
+about 500. On our test page at 390, on 11.2.0-rc.4 with the fix and without it:
 
-- After a close at rest, the drawer's `leave-finished` came 408 to 423 ms after the close in
-  Chromium and 402 to 435 in WebKit, where today's branch takes 374 to 397 and 396 to 402.
-  Under reduced motion it came at 224 to 248 ms on both.
+- After a close at rest, the drawer's `leave-finished` came 413 to 433 ms after the close in
+  Chromium and 412 to 431 in WebKit; without the fix it comes at 367 to 403 and 390 to 397. Under
+  reduced motion it came at 220 to 266 ms either way.
+- With the route wait on a close at rest, the cap ended the wait in three of the four tries under
+  normal motion, once 5 ms before the drawer's last frame (WebKit). Without the fix the drawer's
+  own event ended every one.
 - A close 70 ms into the open, so the drawer leaves from part way in, painted its last frame at
-  440 ms in Chromium and 433 in WebKit, and the 400 ms cap ended the wait at 410 and 406, before
-  it. On today's branch that close painted its last frame at 409 to 410 ms in Chromium and 404
-  to 416 in WebKit, so the cap already cut one of the two WebKit closes short there.
-- In a close, an open and a second close in a row, the second close painted its last frame 3 to
-  11 ms before the cap.
+  439 and 440 ms in Chromium and 435 and 436 in WebKit, and the cap ended the wait at 406 to 411,
+  before it. Without the fix that close painted its last frame at 409 and 414 ms in Chromium and
+  403 and 415 in WebKit, so the cap already cut one of the two short in each engine.
+- In a close, an open and a second close in a row, the second close's wait ended on the drawer's
+  event in Chromium, and at the cap in WebKit, 11 to 15 ms after the drawer's last frame.
 
 At about 500 the cap stays a ceiling and the wait ends on the drawer's own event.
 
@@ -122,15 +132,19 @@ pressed.
 - A press whose release the page never sees still ends, on its click: on our copy, with the
   release swallowed by a page listener, the drawer held under the press, Clear got its click,
   and the drawer came the rest of the way, in both engines.
+- A Control-click on a Mac opens the context menu, which keeps both the release and the click,
+  and a link dragged out of the drawer does the same. The menu or the drag ends the hold. On our
+  copy in WebKit, with nothing intercepted, a Control-click on Clear and a drag of a link in the
+  body during the open each brought the drawer to rest about half a second after the press.
 - If the drawer's detent is set during a press, the drawer still holds, and goes on to the new
   detent once the press ends. On our copy, with a detent written 60 ms into a press made 90 to
   250 ms into the open, the drawer moved 0 px under the press in every try in both engines.
-  Every press that landed on a button clicked it. Today's branch moves it up to 249 px under
-  the press and loses the click.
+  Every press that landed on a button clicked it. The branch before the fix moves it up to
+  249 px under the press and loses the click.
 
 On our test page's phone sheet, 80 timed taps on its close while it came in (20 each at 120,
-190, 250 and 400 ms) closed it every time, in two Chromium runs and one WebKit run. A finger on
-an iPhone is still not read.
+190, 250 and 400 ms) closed it every time, in Chromium and in WebKit. A finger on an iPhone is
+still not read.
 
 Thanks,
 Mike

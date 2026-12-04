@@ -1,0 +1,46 @@
+2026-12-04 10:42:48
+b172fbfed chore(build): bundle-ratchet rebind 3131947 -> 3177153 (+45206 B: rc.4's useRootScrollLock, the slider's touch target and touch intent, the sheet and Dialog fixes, the canvases' pause, park and reveal, the Blob's hue ease, the arrival clocks, the scroll ring's glide, the overlay's resting anchor, the ports' fixes, and 11.1.4's dock hold and leave fix, merged; measured by npm pack after the committed-tree build at 0c8e590a6)
+0c8e590a6 chore(release): 11.2.0-rc.4 — version and CHANGELOG entry
+a3a53575b docs(card): a Card's ::after is the consumer's
+a92e84692 fix(tokens): the dark shadow colour is written without a named colour
+f62032287 fix(sheet): in a sheet with snap points, a tap is a tap
+ead767fbb fix(sheet): a refused fling to close springs back to its snap point
+9cb4ac354 fix(sheet): a sheet on the screen's edge squares the corners on that edge
+aa180856a fix(sheet): a top or bottom sheet without snap points is never taller than the screen
+05c892185 fix(sheet): a sheet that slides in stops at its edge
+553a43b7b fix(dialog): a Dialog's corner is 24 px
+0db4bdf0d fix(dialog): a modal inside shadow roots hides only what lies outside it, and focus returns to its opener
+rel4 tree 4b2c72094eb1d54393ea7676c6942423f79ab74e (the archive's own: 3829404b192784a1a7b09c197f66bf32b3392af0 includes docs/)
+rel4 against st, the files MB-08 touches (no lines means the same):
+  src/components/dialog/ModalScrim.vue same
+  src/components/sheet/SheetContent.vue same
+  src/components/sheet/detents/travel.ts same
+  src/components/sheet/detents/use.ts same
+  src/components/sheet/styles.css same
+  tests/components/sheet/sheet-floor-reopen.test.ts same
+  tests/components/sheet/sheet-motion.test.ts same
+  tests/components/sheet/sheet-reach.test.ts same
+  tests/components/sheet/sheet-travel.test.ts same
+  tests/setup.ts same
+rel4 against st, every path under src/ and tests/ that differs:
+ tests-visual/release-11-1-1.spec.ts                |  7 ++-
+ tests/components/dialog/dialog-holds-focus.test.ts | 72 ++++++++++++++++++++++
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+mb5h: picked 7e7de83 mbs
+mb5h tree a604d556773ac60d0feabc50bf4bb8e3807b28c9
+mb8: picked 7e7de83 mbs
+mb8: picked 9b859fb a hold ends on a context menu or a native drag
+mb8 tree d72a7f3a24b971e394091dc010b98990d8716534
+  master 6dbb08d archive 908a3d985a48df8dc05194622d1f4e450105dd47
+  mb     20c9e6b mb
+  mb5h   6f10cf2 mbs
+  mb7    ec2b9c2 a hold ends on a context menu or a native drag
+  mb7o   5178f53 a hold ends on a context menu or a native drag
+  mb7s   9b859fb a hold ends on a context menu or a native drag
+* mb8    ae2efad a hold ends on a context menu or a native drag
+  mbo    9d0a5bc mbo
+  mbs    7e7de83 mbs
+  r203   480e16d r203
+  rel    6dbb08d archive 908a3d985a48df8dc05194622d1f4e450105dd47
+  rel4   e0df06a archive b172fbfedf44fcc394e6ac935fb716e2c2da26fb
+  st     581c503 st

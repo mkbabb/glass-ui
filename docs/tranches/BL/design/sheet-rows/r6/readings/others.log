@@ -1,0 +1,20 @@
+== dock-rail
+GM-12.patch 4fea6c25: rel applies; mb7 applies; mb7o applies; sheet files: 0
+GM-4b.patch dae84744: rel in it; mb7 in it; mb7o in it; sheet files: 0
+GM-5.patch 6372b3b2: rel in it; mb7 in it; mb7o in it; sheet files: 0
+GM-8.patch 08ac83a6: rel in it; mb7 in it; mb7o in it; sheet files: 2
+cure.patch 4fea6c25: rel applies; mb7 applies; mb7o applies; sheet files: 0
+== ports-1112 patches that touch a sheet, dialog or overlay file
+patches/49-sheet-slider-keeps-drag.over-repin-leave.patch b7993031: rel fails; mb7 fails
+patches/49-sheet-slider-keeps-drag.patch 1b9aaa30: rel fails; mb7 fails
+patches/55-sheet-close-whole-face.patch 2e16ac47: rel fails; mb7 fails
+patches/56-sheet-option-tap-picks.over-repin-leave.patch c1a9d2a0: rel fails; mb7 fails
+patches/56-sheet-option-tap-picks.patch 7f249989: rel fails; mb7 fails
+== phone-register and repin-leave
+phone-register/cure.patch ae79b66d: rel in it; mb7 in it; mb7o in it
+repin-leave/landing.patch 4e1fb13f: rel fails; mb7 fails; mb7o fails
+== phone-register's cure on the surfaces lane's nine (st) and the stack's cut (mb7s)
+st: reverse error: patch failed: src/components/sheet/styles.css:712 error: src/components/sheet/styles.css: patch does not apply 
+mb7s: reverse error: patch failed: src/components/sheet/styles.css:712 error: src/components/sheet/styles.css: patch does not apply 
+== capsule-slot's rows (they name no sheet, dialog or overlay file if the count is 0)
+M-26.patch 729f0796: sheet files: 0; rel fails; mb7o fails

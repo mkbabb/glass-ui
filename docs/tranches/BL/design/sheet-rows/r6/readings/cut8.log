@@ -1,0 +1,17 @@
+2026-12-04 10:43:14
+release/11.2.0 = b172fbfedf44fcc394e6ac935fb716e2c2da26fb (ls-remote b172fbfedf44fcc394e6ac935fb716e2c2da26fb)
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 rows/mb-08.patch
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 cure.patch
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 r6/rows/908a3d985/mb-08.over-surfaces.patch
+4806607be1afd136ee40f608f393f504398d922eda777f9b90bb68d3be8a615c 123761 r6/rows/908a3d985/mb-08.over-r203.patch
+945a79194aaaeca920a2b213a5941e35040de019923abc10a371200e040f965b 125245 r6/rows/908a3d985/mb-08.patch
+rows/mb-08.patch is byte for byte the over-surfaces cut over 908a3d985
+applies on the head (rel4):
+  rel4 + cure.patch -> d72a7f3a24b971e394091dc010b98990d8716534 = mb8
+  rel4 + mb-08.patch -> d72a7f3a24b971e394091dc010b98990d8716534 = mb8
+the old cuts on the head (none should apply):
+  908a3d985/mb-08.over-r203.patch: error: patch failed: src/components/sheet/SheetContent.vue:14
+  908a3d985/mb-08.patch: error: patch failed: src/components/sheet/SheetContent.vue:14
+  rows/mb-08.over-r203.patch: error: patch failed: src/components/sheet/SheetContent.vue:14
+round 6's change over round 5's cut on the head (mb5h..mb8) = mbo..mb7o:
+  the same changed lines

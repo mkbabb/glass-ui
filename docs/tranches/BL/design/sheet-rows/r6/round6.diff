@@ -1,0 +1,112 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 0902470..19aa3db 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -491,9 +491,10 @@ export function useSheetSlide(
+      *  that finds the slide held joins the hold, a second finger or the same pointer
+      *  pressing again before the open has run on, and the open runs on once the last
+      *  press has ended. A press ends on its release or on its click, whichever the page
+-     *  sees first. A mouse's or a pen's press on a native select is not held: its menu
+-     *  opens on the press and keeps the release, and the choice is made in the menu, not
+-     *  in the box. */
++     *  sees first. A context menu or a native drag keeps both from the page, so either
++     *  ends every press of the hold. A mouse's or a pen's press on a native select is not
++     *  held: its menu opens on the press and keeps the release, and the choice is made in
++     *  the menu, not in the box. */
+     function holdSlide(event: PointerEvent, sheet: EventTarget | null) {
+         const mine = travel;
+         if (!mine || mine.to !== 1 || typeof window === "undefined") return;
+@@ -505,6 +506,8 @@ export function useSheetSlide(
+             addEventListener("pointerup", endPress, true);
+             addEventListener("pointercancel", endPress, true);
+             addEventListener("click", endPress, true);
++            addEventListener("contextmenu", endPresses, true);
++            addEventListener("dragstart", endPresses, true);
+         }
+         pressing.add(event.pointerId);
+         if (resume) cancelAnimationFrame(resume);
+@@ -519,6 +522,14 @@ export function useSheetSlide(
+         resume = requestAnimationFrame(runOn);
+     }
+ 
++    /** A context menu or a native drag has opened: the page sees neither the release nor
++     *  the click of the press it came from, and an engine may name no pointer on it, so
++     *  every press ends. */
++    function endPresses() {
++        pressing.clear();
++        if (!resume) resume = requestAnimationFrame(runOn);
++    }
++
+     /** The last press has ended: the open goes on from where it held. */
+     function runOn() {
+         resume = 0;
+@@ -542,6 +553,8 @@ export function useSheetSlide(
+         removeEventListener("pointerup", endPress, true);
+         removeEventListener("pointercancel", endPress, true);
+         removeEventListener("click", endPress, true);
++        removeEventListener("contextmenu", endPresses, true);
++        removeEventListener("dragstart", endPresses, true);
+     }
+ 
+     /** The open goes on from `value`, moving at `velocity` (per second), toward the rung
+diff --git a/tests/components/sheet/sheet-travel.test.ts b/tests/components/sheet/sheet-travel.test.ts
+index bd16469..8273d7f 100644
+--- a/tests/components/sheet/sheet-travel.test.ts
++++ b/tests/components/sheet/sheet-travel.test.ts
+@@ -656,7 +656,7 @@ describe("a second press while a press holds the open joins the hold", () => {
+     });
+ });
+ 
+-describe("a press that holds the open ends on its release or its click", () => {
++describe("a press that holds the open ends on its release, its click, a context menu or a native drag", () => {
+     it("does not hold the open under a mouse's or a pen's press on a native select", async () => {
+         const { wrapper, first, down, frame } = await heldOpen();
+         try {
+@@ -708,6 +708,47 @@ describe("a press that holds the open ends on its release or its click", () => {
+             wrapper.unmount();
+         }
+     });
++
++    // A context menu (a Control-click on macOS) or a native drag keeps both the release and
++    // the click from the page, so nothing else would end the hold.
++    it("ends every press of the hold on a context menu, whatever pointer it names", async () => {
++        const { wrapper, el, first, down, up, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            down("[data-test-act]", 6);
++            expect(first.paused).toBe(true);
++            // Chromium names the mouse's pointer on it, here one that holds nothing.
++            el.querySelector("[data-test-clear]")!.dispatchEvent(
++                new PointerEvent("contextmenu", { pointerId: 1, button: 0, bubbles: true }),
++            );
++            await frame();
++            expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++            // A release that reaches the page later starts nothing.
++            up(5);
++            up(6);
++            await frame();
++            expect(slides()).toHaveLength(2);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
++    it("ends every press of the hold on a native drag, which names no pointer", async () => {
++        const { wrapper, el, first, down, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            expect(first.paused).toBe(true);
++            el.querySelector("[data-test-clear]")!.dispatchEvent(new DragEvent("dragstart", { bubbles: true }));
++            await frame();
++            expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++        } finally {
++            wrapper.unmount();
++        }
++    });
+ });
+ 
+ describe("a rung written under a press that holds the open waits for the press to end", () => {

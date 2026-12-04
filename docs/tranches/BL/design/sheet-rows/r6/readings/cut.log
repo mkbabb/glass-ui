@@ -1,0 +1,27 @@
+2026-12-04 10:22:28
+release/11.2.0 = 908a3d985a48df8dc05194622d1f4e450105dd47
+4806607be1afd136ee40f608f393f504398d922eda777f9b90bb68d3be8a615c 123761 rows/mb-08.over-r203.patch
+4806607be1afd136ee40f608f393f504398d922eda777f9b90bb68d3be8a615c 123761 cure.patch
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 rows/mb-08.over-surfaces.patch
+945a79194aaaeca920a2b213a5941e35040de019923abc10a371200e040f965b 125245 rows/mb-08.patch
+45924a80b04c3085d04ac5e838e7fe3f05d701b25d7925eb11e618b7b9bbdf7b 121153 r5/rows/mb-08.over-r203.patch
+5546273b3d85e8bd0cabce6f1aa5fc831e22add1a7ef073aa6397bca49163e19 121777 r5/rows/mb-08.over-surfaces.patch
+31d4292f674105630b378f5d7fef481499ea7f75baa82df960e9b428ad251361 122637 r5/rows/mb-08.patch
+round 5 to round 6, the changed lines of each cut (outside index and hunk lines):
+  mb-08.over-r203.patch: 62 lines differ
+  mb-08.over-surfaces.patch: 62 lines differ
+  mb-08.patch: 62 lines differ
+applies, over 908a3d985 (rel):
+  rel + r203.patch mb-08.over-r203.patch -> 7ba4ea9dadac90ca399eeef9e13d2ecfdf51b02f = mb7o
+  rel + r203.patch cure.patch -> 7ba4ea9dadac90ca399eeef9e13d2ecfdf51b02f = mb7o
+  rel + r85.patch r67.patch r65.patch r71.patch r68.patch r203.patch r167.patch r218.patch r86.patch mb-08.over-surfaces.patch -> 3f05e9836077a2f6370fe58bbfcc2f9e218055e4 = mb7s
+  rel + mb-08.patch -> 2e6cc4840c1b7dd026d70015655be38050b184df = mb7
+the over-row-203 cut on the head alone (it must not land there):
+  error: patch failed: src/components/sheet/detents/use.ts:237
+  error: src/components/sheet/detents/use.ts: patch does not apply
+the plain cut over row 203, and the stack's cut on the head (neither must apply there):
+  r203: error: patch failed: src/components/sheet/detents/use.ts:20
+  r203: error: src/components/sheet/detents/use.ts: patch does not apply
+  rel: error: patch failed: src/components/sheet/SheetContent.vue:1
+  rel: error: src/components/sheet/SheetContent.vue: patch does not apply
+the surfaces patches read: r85 362045cd  r67 7f808f2a  r65 367607a8  r71 635ea815  r68 786bedd6  r203 200cf0db  r167 7a7a8359  r218 f68d8268  r86 3b46c9b6  

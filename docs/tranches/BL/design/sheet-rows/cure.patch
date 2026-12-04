@@ -11,10 +11,10 @@ index 5d48b53..7f6eb46 100644
          :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
          @mousedown.left.self.prevent
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index 0e175bd..d18b084 100644
+index 9b16a1a..a212bed 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
-@@ -1,12 +1,5 @@
+@@ -1,23 +1,13 @@
  <script setup lang="ts">
 -import {
 -    type HTMLAttributes,
@@ -28,8 +28,7 @@ index 0e175bd..d18b084 100644
  import {
      DialogClose as RekaDialogClose,
      DialogContent as RekaDialogContent,
-@@ -14,11 +7,8 @@ import {
-     injectDialogRootContext,
+     DialogPortal as RekaDialogPortal,
      useForwardPropsEmits,
  } from "reka-ui";
 -import { SpringProgress } from "@mkbabb/keyframes.js";
@@ -40,7 +39,7 @@ index 0e175bd..d18b084 100644
  import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
  import ModalOverlay from "../dialog/ModalOverlay.vue";
  import type { Motion, Surface } from "../_shared/axes";
-@@ -39,7 +29,7 @@ import {
+@@ -40,7 +30,7 @@ import {
      sheetSlideTransform,
      type SidePlacement,
  } from "./motion";
@@ -49,7 +48,7 @@ index 0e175bd..d18b084 100644
  import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
  import type { DismissableContentEmits } from "../_shared/interaction";
  
-@@ -167,74 +157,40 @@ watch(
+@@ -172,74 +162,40 @@ watch(
  );
  watch(detentModel, (value) => emits("update:detent", value));
  
@@ -155,7 +154,7 @@ index 0e175bd..d18b084 100644
  
  // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
  // which the plate and its frost sampler both take, so the two leave as one. A detented
-@@ -254,8 +210,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+@@ -259,8 +215,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
      if (!live.value) return undefined;
      const opacity = fade.value === null ? undefined : fadeOf(fade.value);
      // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
@@ -166,7 +165,7 @@ index 0e175bd..d18b084 100644
      if (detented.value) {
          return {
              "--detent-t": String(sheetDetents.t.value),
-@@ -312,11 +268,12 @@ const closingInert = computed(() =>
+@@ -318,11 +274,12 @@ const closingInert = computed(() =>
      live.value && !dialogRoot.open.value ? "" : undefined,
  );
  // The scrim reads the SAME live scalar as the surface, so the two can never desync
@@ -181,14 +180,14 @@ index 0e175bd..d18b084 100644
                (sheetDetents.opacity.value ?? 1)
          : scrimOpacity(springMount.position.value);
  });
-@@ -533,7 +490,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -584,7 +541,6 @@ const contentStyle = computed<CSSProperties>(() => ({
                  :data-side="props.side"
                  :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                  :data-detents="detented ? '' : undefined"
 -                :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
+                 :data-flush="edgeGap < 0.5 ? '' : undefined"
                  :data-dragging="sheetDetents.dragging.value ? '' : undefined"
                  :data-scroll="props.scroll ? '' : undefined"
-                 :data-motion="motionAxis.dataMotion.value"
 diff --git a/src/components/sheet/detents/travel.ts b/src/components/sheet/detents/travel.ts
 new file mode 100644
 index 0000000..b784517
@@ -598,7 +597,7 @@ index 0000000..b784517
 +    };
 +}
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index 45e1d04..0902470 100644
+index eebc868..41530c0 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
 @@ -8,9 +8,31 @@
@@ -625,9 +624,9 @@ index 45e1d04..0902470 100644
 +// the script takes from a slide (a finger, a rung write) takes the floor where the
 +// slide had it.
 +//
-+// A PRESS THAT IS NOT A DRAG holds a slide where it stands until the press ends, then
++// A PRESS holds a slide where it stands until the press ends or becomes the drag, then
 +// the open runs on from there: a control the slide carries is where the click that
-+// follows the press finds it. A rung written under the press waits for it to end, and
++// follows the press finds it, and a drag starts from the point pressed. A rung written under the press waits for it to end, and
 +// the open then runs on toward that rung.
 +//
 +// THE HOST CLOSES. A release toward the edge asks the host to close, and the sheet leaves
@@ -731,10 +730,10 @@ index 45e1d04..0902470 100644
 +    return false;
 +}
 +
- /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
- function axisCoord(side: SidePlacement, event: PointerEvent): number {
-     switch (side) {
-@@ -149,14 +201,22 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
+ /** How far a press moves along the sheet's axis before it is the sheet's drag, in px. Short
+  *  of it the press is a tap: the sheet holds its rung and takes no pointer capture, so the
+  *  click reaches what was pressed (a label, a row, a cell) under a mouse, a pen or a finger. */
+@@ -154,14 +206,22 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
  export function useSheetDetents(
      options: UseSheetDetentsOptions,
  ): UseSheetDetentsReturn {
@@ -762,7 +761,7 @@ index 45e1d04..0902470 100644
      const present = ref(open.value);
      const dragging = ref(false);
      const opacity = ref<number | null>(null);
-@@ -212,22 +272,300 @@ export function useSheetDetents(
+@@ -217,22 +277,313 @@ export function useSheetDetents(
  
      function onFrame(value: number) {
          t.value = value;
@@ -989,9 +988,10 @@ index 45e1d04..0902470 100644
 +     *  that finds the slide held joins the hold, a second finger or the same pointer
 +     *  pressing again before the open has run on, and the open runs on once the last
 +     *  press has ended. A press ends on its release or on its click, whichever the page
-+     *  sees first. A mouse's or a pen's press on a native select is not held: its menu
-+     *  opens on the press and keeps the release, and the choice is made in the menu, not
-+     *  in the box. */
++     *  sees first. A context menu or a native drag keeps both from the page, so either
++     *  ends every press of the hold. A mouse's or a pen's press on a native select is not
++     *  held: its menu opens on the press and keeps the release, and the choice is made in
++     *  the menu, not in the box. */
 +    function holdSlide(event: PointerEvent, sheet: EventTarget | null) {
 +        const mine = travel;
 +        if (!mine || mine.to !== 1 || typeof window === "undefined") return;
@@ -1003,6 +1003,8 @@ index 45e1d04..0902470 100644
 +            addEventListener("pointerup", endPress, true);
 +            addEventListener("pointercancel", endPress, true);
 +            addEventListener("click", endPress, true);
++            addEventListener("contextmenu", endPresses, true);
++            addEventListener("dragstart", endPresses, true);
 +        }
 +        pressing.add(event.pointerId);
 +        if (resume) cancelAnimationFrame(resume);
@@ -1015,6 +1017,14 @@ index 45e1d04..0902470 100644
 +        const id = (event as Partial<PointerEvent>).pointerId;
 +        if (id === undefined || !pressing.delete(id) || pressing.size > 0) return;
 +        resume = requestAnimationFrame(runOn);
++    }
++
++    /** A context menu or a native drag has opened: the page sees neither the release nor
++     *  the click of the press it came from, and an engine may name no pointer on it, so
++     *  every press ends. */
++    function endPresses() {
++        pressing.clear();
++        if (!resume) resume = requestAnimationFrame(runOn);
 +    }
 +
 +    /** The last press has ended: the open goes on from where it held. */
@@ -1040,6 +1050,8 @@ index 45e1d04..0902470 100644
 +        removeEventListener("pointerup", endPress, true);
 +        removeEventListener("pointercancel", endPress, true);
 +        removeEventListener("click", endPress, true);
++        removeEventListener("contextmenu", endPresses, true);
++        removeEventListener("dragstart", endPresses, true);
 +    }
 +
 +    /** The open goes on from `value`, moving at `velocity` (per second), toward the rung
@@ -1073,7 +1085,7 @@ index 45e1d04..0902470 100644
          s.target = fraction;
          s.play(onFrame);
          if (fraction > 0) detent.value = fraction;
-@@ -237,30 +575,55 @@ export function useSheetDetents(
+@@ -242,30 +593,55 @@ export function useSheetDetents(
          settle(nearestRung(fraction, ladder()), "rung");
      }
  
@@ -1135,31 +1147,31 @@ index 45e1d04..0902470 100644
      }
  
      /**
-@@ -300,6 +663,13 @@ export function useSheetDetents(
-     let span = 1;
+@@ -307,6 +683,13 @@ export function useSheetDetents(
+     let pressTime = 0;
  
      function onPointerdown(event: PointerEvent) {
 +        startDrag(event);
-+        // A press that is not the sheet's drag holds a slide where it stands.
-+        if (event.button === 0 && pointerId !== event.pointerId)
-+            holdSlide(event, event.currentTarget);
++        // A press holds a slide where it stands: one that is not the sheet's drag until it
++        // ends, and an armed one until it ends or becomes the drag.
++        if (event.button === 0) holdSlide(event, event.currentTarget);
 +    }
 +
 +    function startDrag(event: PointerEvent) {
          if (event.button !== 0 || pointerId !== null) return;
          const host = event.currentTarget as HTMLElement | null;
          if (!host) return;
-@@ -308,8 +678,8 @@ export function useSheetDetents(
-         if (onControl(event, host)) return;
-         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
- 
+@@ -329,8 +712,8 @@ export function useSheetDetents(
+     /** The press has moved past the slop: from here it is the sheet's drag, measured from
+      *  the press, so the point pressed stays under the finger. */
+     function beginDrag(event: PointerEvent) {
 +        takeOver();
          spring?.stop();
 -        rising.value = null;
-         root = host;
-         pointerId = event.pointerId;
          dragging.value = true;
-@@ -385,21 +755,33 @@ export function useSheetDetents(
+         span = dragSpan(side());
+         startCoord = pressCoord;
+@@ -411,21 +794,33 @@ export function useSheetDetents(
              if (isOpen) {
                  present.value = true;
                  tempo = motionTempo();
@@ -1201,7 +1213,7 @@ index 45e1d04..0902470 100644
                  present.value = false;
                  return;
              }
-@@ -414,15 +796,46 @@ export function useSheetDetents(
+@@ -440,15 +835,46 @@ export function useSheetDetents(
          if (!open.value || dragging.value) return;
          if (typeof raw !== "number" || !Number.isFinite(raw)) return;
          const rung = nearestRung(raw, ladder());
@@ -1251,7 +1263,7 @@ index 45e1d04..0902470 100644
 +    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown };
  }
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 8767fe5..a1181c7 100644
+index 061b48d..eb38c8c 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
 @@ -59,10 +59,12 @@
@@ -1271,7 +1283,7 @@ index 8767fe5..a1181c7 100644
   *
   * NO MASKING FALLBACK: the registered initial is `0`, the DISMISSED state. An unwritten
   * scalar collapses the sheet to nothing and the dead writer is visible in one glance; a
-@@ -711,9 +713,10 @@
+@@ -748,9 +750,10 @@
       *
       * On the way in the box takes the rung it opens to on its first frame
       * (`--_detent-size`, written beside the scalar) and the same slide carries it in from
@@ -1285,7 +1297,7 @@ index 8767fe5..a1181c7 100644
      :where(
          [data-slot="sheet-content"][data-detents][data-side="bottom"],
          [data-slot="sheet-content"][data-detents][data-side="top"]
-@@ -756,22 +759,9 @@
+@@ -795,22 +798,9 @@
          [data-slot="sheet-content"][data-detents][data-side="left"],
          [data-slot="sheet-content"][data-detents][data-side="right"]
      ) {
@@ -1397,7 +1409,7 @@ index 184432c..d143942 100644
          });
  });
 diff --git a/tests/components/sheet/sheet-motion.test.ts b/tests/components/sheet/sheet-motion.test.ts
-index 55303a0..cab0258 100644
+index 083d14b..b32334b 100644
 --- a/tests/components/sheet/sheet-motion.test.ts
 +++ b/tests/components/sheet/sheet-motion.test.ts
 @@ -17,8 +17,8 @@
@@ -1630,10 +1642,10 @@ index ee628cc..99c686c 100644
      it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
 diff --git a/tests/components/sheet/sheet-travel.test.ts b/tests/components/sheet/sheet-travel.test.ts
 new file mode 100644
-index 0000000..bd16469
+index 0000000..9efc56e
 --- /dev/null
 +++ b/tests/components/sheet/sheet-travel.test.ts
-@@ -0,0 +1,1031 @@
+@@ -0,0 +1,1075 @@
 +// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
 +// the box holds the size it rests at and slides whole from past its edge and back, by an
 +// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
@@ -2115,9 +2127,12 @@ index 0000000..bd16469
 +        first.currentTime = step * STEP;
 +        const shown = Number(firstDim.frames[step]!.opacity);
 +        expect(shown).toBeLessThan(0.2);
-+        el.querySelector("[data-test-title]")!.dispatchEvent(
-+            new PointerEvent("pointerdown", { pointerId: 3, button: 0, clientY: 700, bubbles: true }),
-+        );
++        const title = el.querySelector("[data-test-title]")!;
++        title.dispatchEvent(new PointerEvent("pointerdown", { pointerId: 3, button: 0, clientY: 700, bubbles: true }));
++        // The press holds the slide; the move past the slop makes it the drag.
++        expect(first.paused).toBe(true);
++        title.dispatchEvent(new PointerEvent("pointermove", { pointerId: 3, button: 0, clientY: 690, bubbles: true }));
++        title.dispatchEvent(new PointerEvent("pointermove", { pointerId: 3, button: 0, clientY: 700, bubbles: true }));
 +        await flush();
 +        expect(first.cancelled).toBe(true);
 +        expect(el.hasAttribute("data-dragging")).toBe(true);
@@ -2292,7 +2307,7 @@ index 0000000..bd16469
 +    });
 +});
 +
-+describe("a press that holds the open ends on its release or its click", () => {
++describe("a press that holds the open ends on its release, its click, a context menu or a native drag", () => {
 +    it("does not hold the open under a mouse's or a pen's press on a native select", async () => {
 +        const { wrapper, first, down, frame } = await heldOpen();
 +        try {
@@ -2336,6 +2351,47 @@ index 0000000..bd16469
 +            expect([first.paused, slides().length]).toEqual([true, 1]);
 +            // The press's own click ends it: the open runs on from where it held.
 +            clear.dispatchEvent(new PointerEvent("click", { pointerId: 5, bubbles: true }));
++            await frame();
++            expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
++    // A context menu (a Control-click on macOS) or a native drag keeps both the release and
++    // the click from the page, so nothing else would end the hold.
++    it("ends every press of the hold on a context menu, whatever pointer it names", async () => {
++        const { wrapper, el, first, down, up, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            down("[data-test-act]", 6);
++            expect(first.paused).toBe(true);
++            // Chromium names the mouse's pointer on it, here one that holds nothing.
++            el.querySelector("[data-test-clear]")!.dispatchEvent(
++                new PointerEvent("contextmenu", { pointerId: 1, button: 0, bubbles: true }),
++            );
++            await frame();
++            expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            const on = slides()[1]!;
++            expect(px(on.frames[on.frames.length - 1]!)).toBe(0);
++            // A release that reaches the page later starts nothing.
++            up(5);
++            up(6);
++            await frame();
++            expect(slides()).toHaveLength(2);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
++    it("ends every press of the hold on a native drag, which names no pointer", async () => {
++        const { wrapper, el, first, down, frame } = await heldOpen();
++        try {
++            down("[data-test-clear]", 5);
++            expect(first.paused).toBe(true);
++            el.querySelector("[data-test-clear]")!.dispatchEvent(new DragEvent("dragstart", { bubbles: true }));
 +            await frame();
 +            expect([first.cancelled, slides().length]).toEqual([true, 2]);
 +            const on = slides()[1]!;

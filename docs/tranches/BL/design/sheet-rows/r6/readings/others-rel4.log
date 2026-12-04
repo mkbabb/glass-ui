@@ -1,0 +1,27 @@
+== dock-rail
+GM-12.patch 5d289cf5: rel4 applies; mb8 applies; mb8 applies; sheet files: 0
+GM-4b.patch dae84744: rel4 in it; mb8 in it; mb8 in it; sheet files: 0
+GM-5.patch 6372b3b2: rel4 in it; mb8 in it; mb8 in it; sheet files: 0
+GM-8.patch 08ac83a6: rel4 in it; mb8 in it; mb8 in it; sheet files: 2
+cure.patch 5d289cf5: rel4 applies; mb8 applies; mb8 applies; sheet files: 0
+== ports-1112 patches that touch a sheet, dialog or overlay file
+patches/49-sheet-slider-keeps-drag.over-repin-leave.patch b7993031: rel4 fails; mb8 fails
+patches/49-sheet-slider-keeps-drag.patch 1b9aaa30: rel4 fails; mb8 fails
+patches/55-sheet-close-whole-face.patch 2e16ac47: rel4 fails; mb8 fails
+patches/56-sheet-option-tap-picks.over-repin-leave.patch c1a9d2a0: rel4 fails; mb8 fails
+patches/56-sheet-option-tap-picks.patch 7f249989: rel4 fails; mb8 fails
+== phone-register and repin-leave
+phone-register/cure.patch ae79b66d: rel4 fails; mb8 fails; mb8 fails
+repin-leave/landing.patch 4e1fb13f: rel4 fails; mb8 fails; mb8 fails
+== phone-register's cure on the surfaces lane's nine (st) and the stack's cut (mb7s)
+st: reverse error: patch failed: src/components/sheet/styles.css:712 error: src/components/sheet/styles.css: patch does not apply 
+mb7s: reverse error: patch failed: src/components/sheet/styles.css:712 error: src/components/sheet/styles.css: patch does not apply 
+== capsule-slot's rows (they name no sheet, dialog or overlay file if the count is 0)
+M-26.patch 28efbdb6: sheet files: 0; rel4 fails; mb8 fails
+rel4: phone-register reverse: error: patch failed: src/components/sheet/styles.css:712
+mb8: phone-register reverse: error: patch failed: src/components/sheet/styles.css:712
+cure.patch 5d289cf5a0189d31 Dec  4 10:48:54 2026
+GM-12.patch 5d289cf5a0189d31 Dec  4 10:48:54 2026
+GM-4b.patch dae84744542e49c5 Dec  3 13:27:57 2026
+GM-5.patch 6372b3b2d21c42c1 Dec  4 05:16:45 2026
+GM-8.patch 08ac83a66dd64315 Dec  3 13:27:57 2026

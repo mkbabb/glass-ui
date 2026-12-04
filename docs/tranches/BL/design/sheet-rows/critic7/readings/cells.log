@@ -1,0 +1,14 @@
+== 12:03:16 sheet-travel.test.ts on mbt (aab2f48)
+     × keeps the hold under a native drag the page cancels, until the press's release 120ms
+     × keeps the hold under a context menu the page cancels, until the press's release 116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > keeps the hold under a native drag the page cancels, until the press's release
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > keeps the hold under a context menu the page cancels, until the press's release
+AssertionError: expected [ true, true, 2 ] to deeply equal [ true, false, 1 ]
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+== 12:03:27 sheet-travel.test.ts on mbx (fe8aaab)
+ Test Files  1 passed (1)
+      Tests  29 passed (29)

@@ -1220,3 +1220,220 @@ Removed once their readings were taken, each logged in `~/.dev-logs/disk-reclaim
 gate's cache `trees/.c5-vite-mbo` (10 MB). No removal was refused. The page, the scripts and the
 readings are in `critic5/`. The other trees under `trees/` are earlier rounds' and the build
 seat's; I left them.
+
+## Round 7 (2026-12-04, independent critic)
+
+Model: claude-opus-5-5 (Opus). I did not write the rows.
+
+**Verdict: holds after fixes.** The cut lands as LANDING says: `cure.patch` (`631a185f…`) applies
+on `release/11.2.0` at `b172fbfed` and gives tree `d72a7f3a`. Its units, the exits gate's sheet
+cells, the bundle figure and the surface spec read as round 6 says. Round 6's cure holds: a native
+drag that nobody cancels no longer strands the open in WebKit. I read in a browser, for the first
+time over this head, the cells round 6 left at round 5's base: `refuse`, `rev`, `flip`, `holdesc`,
+the side sheet's held press, `select`, `wheel` and `wclose`. Each holds on the cut in Chromium and
+WebKit, and so does G-HS-3 at rest. Nothing blocks.
+
+One fix before landing (S1): the new `contextmenu` and `dragstart` listeners end the hold even when
+the page cancels the event. A page that cancels either keeps the press's release, and in
+WebKit after a cancelled menu its click too. The cut then lets the box move under that press as the
+head does, where round 5's cut held it. Under Notes, three changes are asked of SITES and LANDING.
+
+### How it was read
+
+- **Base.** `release/11.2.0` read at 11:57 with `git -C ~/Programming/.glass-release-1120`: the
+  local ref, its `origin` ref and `ls-remote` all `b172fbfedf44fcc394e6ac935fb716e2c2da26fb`,
+  the head round 6 names. My tree `trees/critic7` was a `git archive` of it without the top-level
+  `docs/`, its own git root, `node_modules` a link to the main checkout's (`critic7/setup.sh`,
+  `readings/setup.log`). Branches: `rel` (the head, tree `4b2c7209`), `mb` (`cure.patch`,
+  `d72a7f3a`), `mb5` (round 5's `r5/rows/mb-08.over-surfaces.patch` on this head, `a604d556`),
+  and `mbt` and `mbx` for S1 below. Each tree is the one ROOT names. `cure.patch`,
+  `rows/mb-08.patch` and `r6/rows/908a3d985/mb-08.over-surfaces.patch` are all `631a185f…`.
+- **Stacking** (`critic7/stack.sh`, `readings/stack.log`, `git apply --check` on `rel` and `mb`):
+  phone-register's `cure.patch` (`ae79b66d…`) and repin-leave's `landing.patch` (`4e1fb13f…`)
+  neither apply nor reverse on either; dock-rail's `cure.patch` and `rows/GM-12.patch` (both
+  `5d289cf5…`) apply on both, and GM-4b, GM-5 and GM-8 reverse on both; capsule-slot's `M-26.patch`
+  (`28efbdb6…`) shares no file with the cut. The surfaces lane's nine reverse on the head; on the
+  cut rows 68, 85, 167 and 203 no longer reverse, since the cut rewrites their lines.
+- **Witness page** (`critic7/app/Page.vue`): round 6's page, with the link's click counted and
+  two page habits: `&nodrag=1` cancels every `dragstart` and `&noctx=1` every `contextmenu`, each
+  from a bubble-phase listener on the document, as a page's own handler would be.
+  `critic7/probe.mjs` is round 6's with five groups added (`dragcancel`, `linkplain`,
+  `ctxcancel`, `sideref`, `hs3`; `longpress` gave nothing, below). Built at `rel`, `mb5` and `mb`
+  (`critic7/build.sh`); one browser a run, a context a cell. Printed by `critic7/sum.py` and
+  `critic7/sum2.py`.
+- **Consumers**, from git only: atlas at `df36993` (`u/o45-atlas` and `u/dp1-atlas`; its newer
+  `u/svf-tool-t0-atlas` descends from it and leaves the files SITES names alone), Home Assistant
+  at its local `master` (`662d56d3c`), keyframes.js, value.js, daraksha, fourier-analysis and
+  gaggle at `origin/master`.
+
+### Blocking
+
+None.
+
+### Should fix
+
+**S1. A menu or a drag the page cancels still ends the hold.** Round 6 ends every press of a hold on
+`contextmenu` or `dragstart`, read in the capture phase on the window, before the page's own
+handlers. ROOT justifies it this way: "A `contextmenu` the page cancels still ends the hold … a
+Control-click sends no click to land on the box either way", and "ending too early never strands
+the sheet". The first half does not hold in WebKit, and the second misses what the hold is for. A
+page that cancels the event keeps the pointer stream, so the press's release comes, and the cut has
+already let the box run on under it.
+
+`dragcancel`: a real press on the body's link during the open, moved 40 px across and let go, on a
+page that cancels `dragstart`. The box's movement from the press to its release, and where the
+release met the sheet:
+
+| engine | lead | head | round 5's cut (`mb5`) | this cut |
+| --- | --- | --- | --- | --- |
+| Chromium | 150 | 87.36 px; the link not clicked | **0.00; the link clicked** | 98.07; the link not clicked |
+| | 220 | 35.02; not clicked | **0.00; clicked** | 30.32; not clicked |
+| | 300 | 7.89; clicked | **0.00; clicked** | 6.45; clicked |
+| WebKit | 220 | 56.53; the release met a body row | **0.00; the release met the link** | 43.74; the release met a body row |
+| | 300 | 12.97; the link | **0.00; the link** | 10.35; the link |
+
+In Chromium the link's click came where the release met the link. Playwright's WebKit sent no
+click after a cancelled drag on any build, so there the release's target is what was read. At 150
+ms in WebKit every build's press met a paragraph, not the link.
+
+`ctxcancel`: a real Control-press on Clear at 220 ms, nothing eaten, on a page that cancels
+`contextmenu` (a page with its own menu). In WebKit the page then sees the release **and a click**:
+
+| engine | head | round 5's cut | this cut |
+| --- | --- | --- | --- |
+| WebKit | 36.53 px; the release met Act, the click went to their common parent | **0.00; Clear clicked once** | 14.53; the release and the click met the header |
+| Chromium | 15.82; no click | 0.00; no click | 6.90; no click |
+
+The cut is never worse than the head in these cells. It gives back, for a page that cancels either
+event, the loss MB-08's hold was made to cure: a press during the open whose target moves away
+under it. None of the consumers read cancels either event inside a sheet (keyframes.js cancels
+`contextmenu` on its scene, outside its sheet), so no site sees this today.
+
+The cure: end the presses only when the page has not cancelled the event, read once its dispatch
+is over. A cancelled one leaves the press to its release or its click. A sketch, for the reading
+only (`critic7/sketch.py`, `readings/sketch.diff`):
+
+```ts
+function endPresses(event: Event) {
+    const mine = holding;
+    setTimeout(() => {
+        if (event.defaultPrevented || !mine || holding !== mine) return;
+        pressing.clear();
+        if (!resume) resume = requestAnimationFrame(runOn);
+    }, 0);
+}
+```
+
+Two unit cells (`critic7/cells.py`, after round 6's drag cell: a cancelled `dragstart`, and a
+cancelled `contextmenu`, each followed by the press's release) fail on the cut and pass on the
+sketch. Round 6's two cells and the other 25 pass on both (`readings/cells.log`: `mbt` 2 failed,
+27 passed; `mbx` 29 passed). Choosing between the cure and the sketch is the build seat's.
+
+### Notes
+
+- **SITES, Home Assistant.** The note reads HA at `8d76c2d6e`; HA's local `master` is now
+  `662d56d3c`, 27 commits on, and `frontend/src/tiles/sheet.ts` changed. The watch is now at lines
+  315 to 320 (was 317 to 322), the header with Back at 365 to 394 (was 367 to 396) and
+  `onUpdate:open` at 489 to 493 (was 487 to 491); the fit (263 to 277) and the observers (176,
+  182) did not move. HA now reports its close on glass-ui's `leave-finished` (`onLeaveFinished:
+  report`, line 425), and returns focus to the opener after it. On the cut that event comes later
+  than on the head in every close I read: 423 ms after a refused drag's later close against 399
+  (Chromium) and 427 against 408 (WebKit); 431 and 451 ms after a reopen's second close against 377
+  and 401. HA has no cap on it (1,200 ms only for a hidden page), so nothing breaks. The note
+  should name the new lines and say the report and the focus return come that much later.
+- **LANDING, what stacks.** The surfaces lane's `r64c.patch` (`c69c8c52…`, waiting on LF-9 there)
+  changes `sheet/styles.css` and applies on the head and on the cut, alone and with `cure.patch`;
+  LANDING names the nine and not it. ports-1112's `57-pager-end-dot-whole.patch` applies on the
+  head and the cut, so "all on the head … apply to neither" is not true of that row; it touches
+  no sheet file.
+- **The side sheet's refused drag in Chromium.** In my first run, the cut's two side-sheet
+  `refuse` cells (modal `no`, and non-modal `park`) asked the host nothing and rested at the 0.35
+  rung, where the head's asked. The machine was loaded, and the 8-step drag took 360 to 465 ms
+  instead of 112, so the release's speed varied. Four repeats each (`sideref`, every move marked):
+  the head asked in 3 of 4 and rested at 0.35 once, the cut the same. In WebKit both asked in
+  every cell. That is load, not the cut, and earlier rounds read one such cell the same way
+  (`r4/readings/c-refrev.json`, `mb4`).
+- **Long press.** A CDP touch held 800 ms on the link sent no `contextmenu` in headless Chromium,
+  so those cells read nothing about a long press (`readings/c-new.json`, `longpress`). Android's
+  long press is still not read.
+- The register lint finds nothing in ROOT, SITES or LANDING or in the cut's added lines. No id
+  sits in the cut's source comments.
+
+### What holds
+
+- **Round 6's cure** (`linkplain`, a link dragged during the open with nothing cancelled): in
+  WebKit round 5's cut strands the open at 386.72 to the end of the film, and this cut rests at
+  337.61, as the head does. In Chromium the drag sends `pointercancel` and all three rest.
+- **Over this head, the cells round 6 did not run again** (`readings/c-reg*`, `w-reg-summary.txt`;
+  Chromium 12:07 to 12:10, WebKit 12:11 to 12:17):
+  - `refuse`, bottom sheet, light, dark and Reduce Motion, modal and not, mouse and (Chromium)
+    touch: the host was asked once, and the sheet springs back to 337.61 431 to 455 ms after the
+    release (the head 428 to 455), or fades out and back in under Reduce Motion (231 to 255 ms);
+    it parks at 590.81 under `park`; and under `later` it slides out at the size it had reached
+    (in Chromium 450.5 and 440.95 px tall) where the head shrinks to 171. The dim follows the slide frame by
+    frame; its largest step (0.074) is on a frame where the box moved 38 px.
+  - `rev` and `flip` (light, dark, Reduce Motion, non-modal, side): one size on every frame (506.4,
+    the side 716.8), where the head's shrank to 214 to 367 px tall (the side sheet to 42 to 279 px
+    wide) before it turned. Each rests at 337.61 (307.2), or leaves.
+  - The side sheet's held press at 220 ms: the box moved 0 px under it and Clear was clicked once,
+    in both engines; on the head it moved 66 and 65 px and Clear was not clicked.
+  - `holdesc`: Escape under a held press closes the sheet, and it slides out under the press, in
+    both engines, as on the head.
+  - `select`: a mouse's press on the select is not held (the plate's animation runs through it).
+  - `wheel` (a non-modal right sheet at 1440): the page moves 0 px under a wheel during the open,
+    on the head, on the foot and on the list past its end (318 px in Chromium, 317 in WebKit), 200
+    px beside the sheet and 200 px once it has gone, on the head and the cut alike. `wclose` (a
+    wheel every 30 ms on the title, the host closing 150 ms in): the 5 wheels before the close
+    were kept and every wheel after it passed to the page, on both builds, since the closing
+    sheet is inert on the head too; none was kept once the plate had gone.
+- **G-HS-3 at rest on the cut** (`hs3`, Chromium mouse and CDP touch): a press on Clear dragged
+  150 px up moves the box 0 px and clicks nothing; a tap clicks Clear once; the title and the grip
+  each drag the sheet up a rung to 84.41 (0.9). Same as the head.
+- **Units** (`critic7/units.sh`, two workers, `readings/units.log`): the head 344 passed, the cut
+  364, each with the same seven `public-surface.spec.ts` cells that want a built `dist/`. Round
+  6's file over round 5's source on this head: its two new cells fail, the other 25 pass.
+- **Bytes and surface** (`critic7/bytes.sh`, `readings/bytes.log`): the cut packs 3,190,754, 13,601
+  over the committed 3,177,153, and the verifier passes it at its own figure; with that `dist/`,
+  `public-surface.spec.ts` passes 100 of 100. The commit that lands the cut must rebind the
+  ratchet, as LANDING says.
+- **The exits gate's sheet cells on the cut** (`critic7/gate.sh` on `trees/critic7g` with the
+  private Vite cache's two files, one worker, no retries; `readings/gate/`, read with
+  `r2/taps.py`): chromium-phone 3 passed (12:21 to 12:23; 120 ms 20 of 20 in 22 taps, 190, 250
+  and 400 ms 20 of 20; the rise one block size, first head 945, rest 106).
+  webkit-phone 1 passed, the two drags skipped by the spec's rule (12:42 to 12:44; 120 ms 20 of
+  20 in 21 taps, 190, 250 and 400 ms 20 of 20; the rise one block size, first head 945, rest
+  106). No cell failed, so no base turn was needed.
+- **Semver.** `sheet/index.ts` exports `useSheetDetents` by name; `useSheetSlide`, `SheetSlide` and
+  `travel.ts` are re-exported by nothing. No consumer reads `data-past-edge` or `modal-scrim`.
+  Atlas's `atRest` (`tests/browser/at-rest.ts`) reads the inline `--detent-t`, which the cut holds
+  at the rest size through the slide, but it also counts a running finite animation as motion, and
+  the slide is one, so its waits still end at rest.
+- **SITES, atlas.** Every line it gives reads as it says at `df36993`.
+
+### Not read
+
+- iOS Safari, an iPhone, an iPad, Firefox; Android's long press; macOS's own menu and drag in a
+  shipping browser.
+- The leave cells (`lf`, `wait`, `kwait`, `reopen`, `early`): not run again. The tree is byte for
+  byte the one round 6 read them on. The closes I filmed above give `leave-finished` on the cut
+  19 to 54 ms after the head's, in line with SITES' figures for atlas.
+- The typecheck and the whole unit suite.
+
+### Runs, stopped runs, and the trees
+
+- Nine guarded runs from 12:01 to 12:44, each ended 0: none was refused or stopped by the guard,
+  and none left a process for it to kill. No run of this seat overlapped another. Plain git
+  reads, the apply checks and the Python summaries ran outside the guard.
+- I stopped two WebKit runs of my own (`readings/w-new.stopped.log`) while each waited for the
+  machine's WebKit lock, at about 12:03 and 12:07. Neither had started, so the guard logged no
+  start and nothing was left behind. I stopped them so that my Chromium runs would not run beside
+  a WebKit run once the lock came free. All their cells then ran in one WebKit run from 12:11.
+  The webkit-phone gate waited from 12:23 to 12:42 for the lock, while the machine's load stood
+  at 37 to 74, then ran.
+- One light run (`critic7/cellrun.sh`, the unit cells for S1) ran at 12:03, beside no browser run.
+- My trees were removed once their readings were taken, each logged in
+  `~/.dev-logs/disk-reclaim/DELETED.tsv`: `trees/critic7` (28 MB) and `trees/critic7-dist`
+  (9.7 MB) at 12:26, `trees/critic7g` (22 MB) and its gate cache `trees/.c7-vite-mb` (10 MB) at
+  12:44 (`readings/reclaim.log`). No removal was refused. The page, the scripts and the readings
+  are in `critic7/`. The other trees under `trees/` are earlier rounds' and the build seat's; I
+  left them.

@@ -1,0 +1,31 @@
+11:49:32 start
+== 11:49:33 units rel4 (e0df06a, tree 4b2c720) tests/components/sheet tests/components/dialog tests/components/slider tests/components/_shared tests/public-surface.spec.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 37 passed (38)
+      Tests  7 failed | 344 passed (351)
+== 11:49:53 units mb8 (ae2efad, tree d72a7f3) tests/components/sheet tests/components/dialog tests/components/slider tests/components/_shared tests/public-surface.spec.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 38 passed (39)
+      Tests  7 failed | 364 passed (371)
+== 11:50:19 done
+== 11:50:19 tests/components/sheet/sheet-travel.test.ts from mb8 over mb5h (6f10cf2)
+     × ends every press of the hold on a context menu, whatever pointer it names 115ms
+     × ends every press of the hold on a native drag, which names no pointer 111ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > ends every press of the hold on a context menu, whatever pointer it names
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > ends every press of the hold on a native drag, which names no pointer
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 passed (27)
+== 11:50:28 typecheck mb8 (tree d72a7f3), changes: 0
+src exit 0
+tests/components/fourier-field/FourierField.smoke.test.ts(18,30): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+tests/components/fourier-field/FourierField.smoke.test.ts(19,66): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+test exit 2
+== 11:50:39 done
+G-BUNDLE-RATCHET: bu
+== verify with the ratchet at 3190754
+"ratchet":{"path":"/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr6/.bundle-ratchet","status":"PRESENT","mode":"later-coordinate","raw":"3190754\n","datum":"3190754","unpackedBytes":3190754,"equal":true,"increase":false}
+3
+exit 0 11:51:05

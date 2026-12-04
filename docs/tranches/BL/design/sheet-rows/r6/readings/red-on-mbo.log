@@ -1,0 +1,10 @@
+== 10:21:44 tests/components/sheet/sheet-travel.test.ts from mb7o over mbo (9d0a5bc)
+     × ends every press of the hold on a context menu, whatever pointer it names 117ms
+     × ends every press of the hold on a native drag, which names no pointer 110ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > ends every press of the hold on a context menu, whatever pointer it names
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > ends every press of the hold on a native drag, which names no pointer
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 passed (27)

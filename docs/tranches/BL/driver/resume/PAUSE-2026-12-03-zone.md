@@ -276,3 +276,4 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Then a merge into `resume/totality/TOTALITY.md`, with a deployment plan.
   - Then two adversarial critics (evidence and coverage), up to two rounds.
 - The deployment follows the ledger under the six-seat ceiling, in release order: rc.4, then rc.5, then 11.2.0, then the minors, then BM.
+- **Sheet-rows round 7** (`wf_1fdf93a4-e78`) holds after fixes, with nothing blocking. MB-08 is `631a185f…` on `b172fbfed`, and its landing rebinds the bundle ratchet (3,190,754). S1 is taken in round 9: the contextmenu and dragstart ends skip an event the page cancelled (the critic's `sketch.diff`). Round 9's driver, `bl-1120-sheet-rows-r9.js`, is queued until a seat frees (12:47). The wedding desk holds three seats (the invitation round and the tracker run for the owner's meetings today).
