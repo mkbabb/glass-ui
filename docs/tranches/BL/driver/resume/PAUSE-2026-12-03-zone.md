@@ -140,3 +140,24 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Atlas told** that GM-5 changes the rim's default: a jump glides where it used to cut. Its port is `o29/GM-5.patch` (52f0aa03).
 - **Slider rounds 6 and 7 launched:** `bl-1112-slider-r6.js`, run `wf_bc68c82b-38b`, task `wvt0a02up`. It covers the capturing wrapper, the dock held until the last finger lifts, and owed records.
 - **Dock-rail rounds 9 and 10 launched:** `bl-1120-dock-rail-r9.js`, run `wf_6a2ff87a-991`, task `wd77jlr02`. It covers B1: held times go only to running animations, and a site's animation is never finished. The capsule slot (M-26) follows once GM-12 holds.
+
+## 2026-12-04 07:58 to 08:15: slider closed, three rows landed; the capsule slot's design started; two sheet rulings
+
+- **Slider** (`wf_bc68c82b-38b`) closed round 6 holding, with nothing blocking.
+  - A tap inside a wrapper that captures the pointer now lets go.
+  - Two fingers resting on a dock slider keep the dock open until the last one lifts.
+  - Two owed record items were fixed here. SITES' palm lines now hold only for a palm read as one or two contacts. ROOT's dock-slide figure varies run to run with the model's clock.
+- **Landed on release/11.2.0 and pushed** (`49cc730ea..237e9fa69`):
+  - 149 as `48226de2a`;
+  - 219 as `0ade24dd8`;
+  - M-15 as `237e9fa69` (a new default: a 44 px touch target).
+  - On an archive of the head, the src type-check is clean and 18 slider, dom, dock, coarse-target and subtlety test files pass (135 tests). Script: `~/.dev-logs/glass-1120/rc4-land-slider-2.sh`.
+  - CI on `49cc730ea` (GM-5) is green: run 47321863552.
+  - Atlas was told of M-15's default.
+- **The capsule slot (M-26):** a Fable design seat started at 08:05 with the frontend-design skill. It writes `design/capsule-slot/` (DESIGN.md and a static mock) and touches no src. The Opus build follows once dock-rail closes.
+- **Mid-run readings:**
+  - Sheet-rows critic 3 does not hold. B1 in MB-08: a second press during the open freezes the sheet partway. Build 4, its last round, is running.
+  - Surfaces critic 3 holds after fixes, with row 85 blocked: a composed contains is needed for focus return through a web component. Rows 71, 68, 203, 65, 67, 218 (b) and 86 hold. Build 4 is running.
+  - Blob critic 4 holds after fixes, with 127a blocked: a pause that parks at once stops a colour partway. Rows 209, 124, 127c and 127d's test hold. Critic 5, its last, is running.
+  - Dock-rail critic 9 does not hold. B1 in GM-12: script pause() and play() take a CSS animation off its animation-play-state. Build 10, its last, is running.
+- **Rulings** (RELEASE-TRAIN section 8, amended 08:10): MB-08 lands only with or after row 203. `useSheetDetents` called alone keeps its spring.

@@ -1,0 +1,639 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-12
+
+stdout | tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts
+THREE-CONTACT {"afterThird":{"holds":["+grasp","-grasp"],"log":{"update":[[15]],"commit":[],"grab":1,"release":1}},"end":{"holds":["+grasp","-grasp"],"log":{"update":[[15]],"commit":[[15],[15]],"grab":1,"release":1}}}
+
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > gives the dock back when the page's pan cancels both resting fingers 27ms
+   → expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture' ]
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts 12ms
+   → the value is left alone: expected [ [ 15 ] ] to deeply equal []
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > unmounting under two resting fingers gives the dock back and leaves no window listener acting 6ms
+   → expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture', '-posture' ]
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap on the value it already shows: no commit, one grab and one release, and the thumb follows the model after 8ms
+   → expected { commit: [], grab: 1, release: +0 } to deeply equal { commit: [], grab: 1, release: 1 }
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > in a dock: the hand's hold and the posture both end with the tap 7ms
+   → expected [ '+grasp' ] to deeply equal [ '+posture' ]
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap whose release the root does see after the tap ended (no wrapper) emits release once 8ms
+   → expected { commit: [], grab: 1, release: 1 } to deeply equal { commit: [ [ 25 ] ], grab: 1, …(1) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll 28ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer 9ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes 9ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way 10ms
+   → expected [ [ 75 ] ] to deeply equal []
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > starts the slide from where the press landed once it moves along the track 11ms
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way 9ms
+   → expected 1 to be +0 // Object.is equality
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once 7ms
+   → expected [ [ 75 ] ] to deeply equal []
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a tap whose release goes to an element above the slider that holds the pointer 7ms
+   → the wrapper holds the pointer: expected <span data-slider-impl …(10)>…(4)</span> to be <div><span …(11)>…(4)</span></div> // Object.is equality
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold 11ms
+   → expected [ [ 25 ], [ 75 ] ] to deeply equal [ [ 25 ] ]
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside 5ms
+   → expected true to be false // Object.is equality
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it 9ms
+   → expected [ 1, [ [ 75 ] ] ] to deeply equal [ 1, [ [ 81 ] ] ]
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel 8ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release 7ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting 8ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a tap and a slide, as before 11ms
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts 7ms
+   → expected [ '+grasp' ] to deeply equal [ '+posture' ]
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page, as two resting fingers lift, or as a tap ends 11ms
+   → expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture', '-posture' ]
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 59ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a pen press that rests 7 s on a slider in an open dock keeps the dock open 23ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 20ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 18ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > two fingers resting 7 s on a slider in an open dock keep it open until both lift 25ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > folds at its idle window with no press 11ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > gives the dock back to its idle window when a swipe goes to the page 13ms
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger 408ms
+   → expected 1 to be greater than 2
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is 308ms
+   → expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a mouse press as it was: the slide starts at the press 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
++   "grab": 1,
+    "release": 0,
+-   "update": [],
++   "update": [
++     [
++       75,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:117:21
+    115|         pointer(window, "pointercancel", 153, 40);
+    116|         await frame();
+    117|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    118|         wrapper.unmount();
+    119|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       0,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:130:21
+    128|         pointer(root, "pointerup", 152, 30);
+    129|         await frame();
+    130|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    131|         wrapper.unmount();
+    132|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
++   "grab": 1,
+    "release": 0,
+-   "update": [],
++   "update": [
++     [
++       75,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:160:21
+    158|         pointer(window, "pointercancel", 150, 10, "pen");
+    159|         await frame();
+    160|         expect(log).toEqual({ update: [], commit: [], grab: 0, release…
+       |                     ^
+    161|         wrapper.unmount();
+    162|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way
+AssertionError: expected [ [ 75 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     75,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:169:28
+    167|         pointer(window, "pointermove", 158, 10);
+    168|         await frame();
+    169|         expect(log.update).toEqual([]);
+       |                            ^
+    170|         expect(log.grab).toBe(0);
+    171|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:193:26
+    191|         pointer(window, "pointercancel", 24, 101);
+    192|         await frame();
+    193|         expect(log.grab).toBe(0);
+       |                          ^
+    194|         pointer(root, "pointerdown", 10, 100);
+    195|         pointer(window, "pointermove", 11, 88);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once
+AssertionError: expected [ [ 75 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     75,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:220:32
+    218|             pointer(root, "pointerdown", 150, 10);
+    219|             await frame();
+    220|             expect(log.update).toEqual([]);
+       |                                ^
+    221|             pointer(root, "pointerup", 151, 10);
+    222|             await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a tap whose release goes to an element above the slider that holds the pointer
+AssertionError: the wrapper holds the pointer: expected <span data-slider-impl …(10)>…(4)</span> to be <div><span …(11)>…(4)</span></div> // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,6 +1,5 @@
+- <div>
+  <span
+    aria-disabled="false"
+    aria-label="Time"
+    class="glass-slider"
+    data-control-target=""
+@@ -125,6 +124,5 @@
+    
+    <!--v-if-->
+    
+    
+  </span>
+- </div>
+
+ ❯ tap tests/components/ui/slider/touch-intent.test.ts:300:77
+    298|             });
+    299|             pointer(root, "pointerdown", x, 10);
+    300|             expect(capture.get(pointerId), "the wrapper holds the poin…
+       |                                                                             ^
+    301|             pointer(rail, "pointerup", x, 10);
+    302|             await frame();
+ ❯ tests/components/ui/slider/touch-intent.test.ts:306:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold
+AssertionError: expected [ [ 25 ], [ 75 ] ] to deeply equal [ [ 25 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      25,
+    ],
++   [
++     75,
++   ],
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:375:32
+    373|             pointer(root, "pointerdown", 150, 10);
+    374|             await frame();
+    375|             expect(log.update).toEqual([[25]]);
+       |                                ^
+    376|             pointer(root, "pointerup", 150, 10);
+    377|             await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:395:48
+    393|         root.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    394|         await nextTick();
+    395|         expect(root.hasAttribute("data-held")).toBe(false);
+       |                                                ^
+    396|         // A touch's target holds its pointer, so reka would act on th…
+    397|         root.setPointerCapture(second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it
+AssertionError: expected [ 1, [ [ 75 ] ] ] to deeply equal [ 1, [ [ 81 ] ] ]
+
+- Expected
++ Received
+
+  [
+    1,
+    [
+      [
+-       81,
++       75,
+      ],
+    ],
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:419:40
+    417|         pointer(window, "pointermove", 162, 11);
+    418|         await frame();
+    419|         expect([log.grab, log.update]).toEqual([1, [[81]]]);
+       |                                        ^
+    420|         expect(root.hasAttribute("data-held")).toBe(true);
+    421|         pointer(root, "pointerdown", 40, 10, "touch", second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       75,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:467:25
+    465|             await frame();
+    466|             expect(heard).toEqual(["pointercancel"]);
+    467|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+       |                         ^
+    468|             done();
+    469|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       75,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:481:25
+    479|             expect(heard).toEqual(["pointerup"]);
+    480|             expect(root.hasPointerCapture(pointerId)).toBe(false);
+    481|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+       |                         ^
+    482|             done();
+    483|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+-   "grab": 0,
+-   "release": 0,
+-   "update": [],
++   "grab": 1,
++   "release": 1,
++   "update": [
++     [
++       20,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:494:25
+    492|             await frame();
+    493|             expect(heard).toEqual(["pointerup", "pointerup"]);
+    494|             expect(log).toEqual({ update: [], commit: [], grab: 0, rel…
+       |                         ^
+    495|             done();
+    496|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts
+AssertionError: expected [ '+grasp' ] to deeply equal [ '+posture' ]
+
+- Expected
++ Received
+
+  [
+-   "+posture",
++   "+grasp",
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:543:27
+    541|             root.dispatchEvent(new Event("touchstart", { bubbles: true…
+    542|             await nextTick();
+    543|             expect(holds).toEqual(["+posture"]);
+       |                           ^
+    544|             expect(root.hasAttribute("data-held")).toBe(false);
+    545|             pointer(window, "pointermove", 162, 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page, as two resting fingers lift, or as a tap ends
+AssertionError: expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture', '-posture' ]
+
+- Expected
++ Received
+
+  [
+-   "+posture",
+-   "-posture",
++   "+grasp",
++   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:560:27
+    558|             pointer(window, "pointermove", 152, 30);
+    559|             pointer(root, "pointercancel", 152, 30);
+    560|             expect(holds).toEqual(["+posture", "-posture"]);
+       |                           ^
+    561|             pointerId++;
+    562|             pointer(root, "pointerdown", 150, 10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger
+AssertionError: expected 1 to be greater than 2
+ ❯ tests/components/ui/slider/touch-intent.test.ts:611:35
+    609|             // The finger is at 112: (112 − 10) / 180 of the range is …
+    610|             expect(values.at(-1)).toBe(57);
+    611|             expect(values.length).toBeGreaterThan(2);
+       |                                   ^
+    612|             const steps = values.map((v, i) => v - (values[i - 1] ?? 5…
+    613|             expect(Math.max(...steps)).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is
+AssertionError: expected { Object (update, commit, ...) } to deeply equal { update: [], commit: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+    "grab": 1,
+    "release": 1,
+-   "update": [],
++   "update": [
++     [
++       57,
++     ],
++   ],
+  }
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:626:25
+    624|             pointer(thumb, "pointerup", 112, 10);
+    625|             await framesFor(300);
+    626|             expect(log).toEqual({ update: [], commit: [], grab: 1, rel…
+       |                         ^
+    627|             wrapper.unmount();
+    628|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > gives the dock back when the page's pan cancels both resting fingers
+AssertionError: expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture' ]
+
+- Expected
++ Received
+
+  [
+-   "+posture",
++   "+grasp",
++   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:84:23
+     82|         pointer(root, "pointerdown", 40, 10, base + 1);
+     83|         pointer(root, "pointercancel", 40, 40, base + 1);
+     84|         expect(holds).toEqual(["+posture"]);
+       |                       ^
+     85|         pointer(root, "pointercancel", 150, 40, base);
+     86|         expect(holds).toEqual(["+posture", "-posture"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts
+AssertionError: the value is left alone: expected [ [ 15 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     15,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:105:66
+    103|         // Recorded either way; the expectations are SITES' two promis…
+    104|         console.log("THREE-CONTACT", JSON.stringify({ afterThird, end:…
+    105|         expect(afterThird.log.update, "the value is left alone").toEqu…
+       |                                                                  ^
+    106|         expect(afterThird.holds.filter((x) => x.endsWith("posture")), …
+    107|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > unmounting under two resting fingers gives the dock back and leaves no window listener acting
+AssertionError: expected [ '+grasp', '-grasp' ] to deeply equal [ '+posture', '-posture' ]
+
+- Expected
++ Received
+
+  [
+-   "+posture",
+-   "-posture",
++   "+grasp",
++   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:115:23
+    113|         pointer(root, "pointerdown", 40, 10, base + 1);
+    114|         wrapper.unmount();
+    115|         expect(holds).toEqual(["+posture", "-posture"]);
+       |                       ^
+    116|         pointer(window, "pointerup", 40, 10, base + 1);
+    117|         pointer(window, "pointerup", 150, 10, base);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap on the value it already shows: no commit, one grab and one release, and the thumb follows the model after
+AssertionError: expected { commit: [], grab: 1, release: +0 } to deeply equal { commit: [], grab: 1, release: 1 }
+
+- Expected
++ Received
+
+  {
+    "commit": [],
+    "grab": 1,
+-   "release": 1,
++   "release": 0,
+  }
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:204:78
+    202|         pointer(rail, "pointerup", 150, 10, base);
+    203|         await frame();
+    204|         expect({ commit: log.commit, grab: log.grab, release: log.rele…
+       |                                                                              ^
+    205|         value.value = [40];
+    206|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > in a dock: the hand's hold and the posture both end with the tap
+AssertionError: expected [ '+grasp' ] to deeply equal [ '+posture' ]
+
+- Expected
++ Received
+
+  [
+-   "+posture",
++   "+grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:217:23
+    215|         window.addEventListener("pointerup", () => (state.released = t…
+    216|         pointer(root, "pointerdown", 50, 10, base);
+    217|         expect(holds).toEqual(["+posture"]);
+       |                       ^
+    218|         pointer(rail, "pointerup", 50, 10, base);
+    219|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap whose release the root does see after the tap ended (no wrapper) emits release once
+AssertionError: expected { commit: [], grab: 1, release: 1 } to deeply equal { commit: [ [ 25 ] ], grab: 1, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "commit": [
+-     [
+-       25,
+-     ],
+-   ],
++   "commit": [],
+    "grab": 1,
+    "release": 1,
+  }
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:237:78
+    235|         pointer(track, "lostpointercapture", 50, 10, base);
+    236|         await frame();
+    237|         expect({ commit: log.commit, grab: log.grab, release: log.rele…
+       |                                                                              ^
+    238|         wrapper.unmount();
+    239|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/23]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  23 failed | 10 passed (33)
+   Start at  07:01:38
+   Duration  1.58s (transform 609ms, setup 127ms, import 1.10s, tests 1.13s, environment 381ms)
+

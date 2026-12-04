@@ -1,0 +1,112 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20
+
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll 34ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer 13ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes 9ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way 9ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > starts the slide from where the press landed once it moves along the track 20ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 50ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a pen press that rests 7 s on a slider in an open dock keeps the dock open 9ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 24ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 15ms
+ × tests/components/ui/slider/dock-rest.test.ts > two fingers resting 7 s on a slider in an open dock keep it open until both lift 18ms
+   → open 7 s under two resting fingers: expected false to be true // Object.is equality
+ ✓ tests/components/ui/slider/dock-rest.test.ts > folds at its idle window with no press 7ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > gives the dock back to its idle window when a swipe goes to the page 8ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way 15ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once 14ms
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a tap whose release goes to an element above the slider that holds the pointer 18ms
+   → expected { update: [ [ 75 ] ], …(3) } to deeply equal { update: [ [ 75 ] ], …(3) }
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold 17ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside 13ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it 19ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel 7ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release 8ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting 6ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a tap and a slide, as before 10ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts 7ms
+ × tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page, as two resting fingers lift, or as a tap ends 6ms
+   → expected [ '+posture', '-posture' ] to deeply equal [ '+posture' ]
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger 411ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is 307ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a mouse press as it was: the slide starts at the press 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/dock-rest.test.ts > two fingers resting 7 s on a slider in an open dock keep it open until both lift
+AssertionError: open 7 s under two resting fingers: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/dock-rest.test.ts:122:56
+    120|     vi.advanceTimersByTime(7000);
+    121|     await nextTick();
+    122|     expect(open, "open 7 s under two resting fingers").toBe(true);
+       |                                                        ^
+    123|     expect(expanded(), "folded at its idle window once both have lifte…
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a tap whose release goes to an element above the slider that holds the pointer
+AssertionError: expected { update: [ [ 75 ] ], …(3) } to deeply equal { update: [ [ 75 ] ], …(3) }
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      [
+        75,
+      ],
+    ],
+    "grab": 1,
+-   "release": 1,
++   "release": 0,
+    "update": [
+      [
+        75,
+      ],
+    ],
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:307:25
+    305|         try {
+    306|             await tap(150);
+    307|             expect(log).toEqual({
+       |                         ^
+    308|                 update: [[75]],
+    309|                 commit: [[75]],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page, as two resting fingers lift, or as a tap ends
+AssertionError: expected [ '+posture', '-posture' ] to deeply equal [ '+posture' ]
+
+- Expected
++ Received
+
+  [
+    "+posture",
++   "-posture",
+  ]
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:566:36
+    564|             // Both fingers rest on the dock, which stays held until t…
+    565|             pointer(root, "pointerup", 40, 10, "touch", pointerId + 10…
+    566|             expect(holds.slice(2)).toEqual(["+posture"]);
+       |                                    ^
+    567|             pointer(root, "pointerup", 150, 10);
+    568|             expect(holds.slice(2)).toEqual(["+posture", "-posture"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 24 passed (27)
+   Start at  07:01:41
+   Duration  1.79s (transform 509ms, setup 89ms, import 1.14s, tests 1.08s, environment 254ms)
+

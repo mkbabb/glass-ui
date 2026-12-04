@@ -1,0 +1,84 @@
+2026-12-04 06:14:56 build app5: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built h6k (base, app5) in 3 s
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built c6k (rows5n, app5) in 2 s
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x20k (rows6, app5) in 3 s
+2026-12-04 06:15:43 build app5: done
+2026-12-04 06:15:43 build app5 11.1.x: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x12k (rows6, app5) in 2 s
+2026-12-04 06:15:50 build app5 11.1.x: done
+2026-12-04 06:15:50 build app4: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built h6d (base, app4) in 2 s
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built c6d (rows5n, app4) in 2 s
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x20d (rows6, app4) in 2 s
+2026-12-04 06:16:02 build app4: done
+2026-12-04 06:16:02 build app4 11.1.x: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x12d (rows6, app4) in 2 s
+2026-12-04 06:16:09 build app4 11.1.x: done
+2026-12-04 06:16:09 build app: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x20 (rows6, app) in 3 s
+2026-12-04 06:16:16 build app: done
+2026-12-04 06:16:16 build app 11.1.x: start
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built x12 (rows6, app) in 2 s
+2026-12-04 06:16:23 build app 11.1.x: done
+2026-12-04 06:16:23 linked b12k, c12k, c12d (crit5-dist) and b12d (crit4-dist)
+2026-12-04 06:16:23 webkit: start
+2026-12-04 06:16:23 chromium kf: start
+[guarded] waiting for the 'webkit' lock
+2026-12-04 06:16:24 r5 chromium start: h6k,c6k,x20k,b12k,c12k,x12k / kf
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/c-6kf.json
+2026-12-04 06:17:17 r5 chromium done
+2026-12-04 06:17:21 chromium kf: done
+2026-12-04 06:17:21 chromium dock2 dockswipe errs: start
+2026-12-04 06:17:22 r5 chromium start: h6d,c6d,x20d,b12d,c12d,x12d / dock2,dockswipe,errs
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/c-6d.json
+2026-12-04 06:19:40 r5 chromium done
+2026-12-04 06:19:45 chromium dock2 dockswipe errs: done
+2026-12-04 06:19:45 chromium r4d dock grab: start
+2026-12-04 06:20:25 r4d chromium start: x20d,x12d / dock,grab
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/c-6r4d.json
+2026-12-04 06:21:24 r4d chromium done
+2026-12-04 06:21:28 chromium r4d dock grab: done
+2026-12-04 06:21:28 chromium r3: start
+2026-12-04 06:22:10 r3 chromium start: x20,x12 / twofinger,twoslide,thirdtap,holdtwo,catchup,glide,swipe,tap,vjs
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/c-6r3.json
+2026-12-04 06:22:55 r3 chromium done
+2026-12-04 06:22:59 chromium r3: done
+2026-12-04 06:22:59 chromium r4: start
+2026-12-04 06:23:08 r4 chromium start: x20,x12 / pdef,longpress,swipe,taphover,tap
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/c-6r4.json
+2026-12-04 06:23:42 r4 chromium done
+2026-12-04 06:23:47 chromium r4: done
+2026-12-04 06:25:11 r5 webkit start: h6k,c6k,x20k,b12k,c12k,x12k / wkf
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/w-6kf.json
+2026-12-04 06:25:48 r5 webkit done
+2026-12-04 06:25:49 r5 webkit start: x20d,x12d / wtap
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/w-6tap.json
+2026-12-04 06:25:54 r5 webkit done
+2026-12-04 06:25:54 r4 webkit start: x20,x12 / pdef,tap,taphover
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/w-6r4.json
+2026-12-04 06:26:21 r4 webkit done
+2026-12-04 06:26:22 r3 webkit start: x20,x12 / vjs
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/record/r6/w-6vjs.json
+2026-12-04 06:26:29 r3 webkit done
+2026-12-04 06:26:34 webkit: done
+2026-12-04 06:26:34 chain done

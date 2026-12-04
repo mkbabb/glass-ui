@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-12
+
+ ❯ tests/components/ui/slider/zz-crit5.test.ts (4 tests | 1 failed) 45ms
+     × a touch hold whose release a wrapper stops ends at the next release on the page 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a touch hold whose release a wrapper stops ends at the next release on the page
+AssertionError: expected [ '+grasp' ] to deeply equal [ '+grasp', '-grasp' ]
+
+- Expected
++ Received
+
+  [
+    "+grasp",
+-   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit5.test.ts:126:23
+    124|         await nextTick();
+    125|         const grasp = holds.filter((x) => x.endsWith("grasp"));
+    126|         expect(grasp).toEqual(["+grasp", "-grasp"]);
+       |                       ^
+    127|         wrapper.unmount();
+    128|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:20:23
+   Duration  1.46s (transform 679ms, setup 168ms, import 1.42s, tests 185ms, environment 647ms)
+

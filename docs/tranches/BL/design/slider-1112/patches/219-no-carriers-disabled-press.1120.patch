@@ -1,12 +1,12 @@
 219: no grasp carriers on the fill; a press on a disabled slider takes no hold
 
-For release/11.2.0 at b3939cbb8 (rc.3, 11.1.4 merged forward, the ports lane's 11.2.0 rows, the spring arrival clock, the pressed trigger's squish, this lane's 152, 148 and 150, then the sheet and phone lanes' five commits). Apply with git apply from the repo root, in the order LANDING.md gives.
+For release/11.2.0 at f9115f69a (rc.3, 11.1.4 merged forward, the ports lane's 11.2.0 rows, the spring arrival clock, the pressed trigger's squish, this lane's 152, 148 and 150, the sheet and phone lanes' five commits, then the Blob, fourier-field and canvas-reveal lanes' five). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 7a829aa..d948c8c 100644
+index 7d4649e..3196fbe 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -488,7 +488,10 @@ onBeforeUnmount(() => {
+@@ -502,7 +502,10 @@ onBeforeUnmount(() => {
      stopped.clear();
  });
  
@@ -18,7 +18,7 @@ index 7a829aa..d948c8c 100644
  
  /* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
     match a script focus as `:focus-visible` unless a mouse focused something just before
-@@ -570,24 +573,6 @@ useDragVelocity({
+@@ -584,24 +587,6 @@ useDragVelocity({
      axis: () => (props.orientation === "vertical" ? "y" : "x"),
  });
  
@@ -43,7 +43,7 @@ index 7a829aa..d948c8c 100644
  // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
  // With `loupe` set, while this slider is held the world behind it frosts and the
  // slider stays crisp. Without it nothing outside the control changes on a grasp. The
-@@ -598,8 +583,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
+@@ -612,8 +597,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
  // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
  // not bubble from a scroller, capture still reaches it, so one listener covers every
  // scroller.
@@ -71,7 +71,7 @@ index 7a829aa..d948c8c 100644
  
  function writeVeilCentre(): void {
      const host = getRootEl();
-@@ -629,9 +632,9 @@ function writeVeilCentre(): void {
+@@ -643,9 +646,9 @@ function writeVeilCentre(): void {
  // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
  // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
  // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
@@ -84,7 +84,7 @@ index 7a829aa..d948c8c 100644
  const loupeTrackW = ref(0);
  let loupeThumbD = 0;
  const loupeShown = computed(
-@@ -691,7 +694,7 @@ function onViewportMove(): void {
+@@ -705,7 +708,7 @@ function onViewportMove(): void {
      writeLoupeGeometry();
  }
  
@@ -93,7 +93,7 @@ index 7a829aa..d948c8c 100644
      if (!open) {
          trackViewport(false);
          return;
-@@ -705,7 +708,7 @@ watch(grasping, async (open) => {
+@@ -719,7 +722,7 @@ watch(grasping, async (open) => {
  watch(
      own,
      () => {
@@ -102,7 +102,7 @@ index 7a829aa..d948c8c 100644
      },
      { deep: true },
  );
-@@ -815,9 +818,8 @@ onMounted(() => {
+@@ -829,9 +832,8 @@ onMounted(() => {
              the lens sits outside every glass stack. The clone is a SECOND RENDER of the
              track at `--s: 3`, laid out once; only its transform moves per value.
              Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
@@ -114,7 +114,7 @@ index 7a829aa..d948c8c 100644
          -->
          <Teleport to="body">
              <span
-@@ -856,9 +858,6 @@ onMounted(() => {
+@@ -870,9 +872,6 @@ onMounted(() => {
                  />
              </span>
              <!--
@@ -124,7 +124,7 @@ index 7a829aa..d948c8c 100644
                  THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                  all rather than carrying it and cancelling it: the cancel was a
                  `backdrop-filter: none` pair whose unprefixed half the build dropped,
-@@ -879,17 +878,7 @@ onMounted(() => {
+@@ -893,17 +892,7 @@ onMounted(() => {
                  <SliderRange
                      class="slider-range"
                      :class="v !== 'spectrum' && 'glass-liquid-fill'"

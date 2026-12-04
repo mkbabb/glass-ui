@@ -1,0 +1,214 @@
+release/11.2.0 49cc730ea, release/11.1.2 7d760cd54, read 2026-12-04 06:50:39
+  1eb735de 148-thumb-first-frame.1112.patch
+  6f84e575 148-thumb-first-frame.1120.patch
+  649e7014 149-touch-intent.1112.patch
+  9eaebf1b 149-touch-intent.1120.patch
+  35c5f03e 150-held-fill-shape.1112-over-ports.patch
+  ebe81897 150-held-fill-shape.1112.patch
+  7025dfbd 150-held-fill-shape.1120.patch
+  70e3b8de 152-cross-axis-floor-and-chip.1112-over-ports.patch
+  3e13235b 152-cross-axis-floor-and-chip.1112.patch
+  e1d501b5 152-cross-axis-floor-and-chip.1120.patch
+  25502cf6 219-no-carriers-disabled-press.1112.patch
+  34714940 219-no-carriers-disabled-press.1120.patch
+  d7409b96 M-15-touch-target.1120.patch
+== 11.2.0 in order
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  = the critic's cure tree
+== 11.2.0 each alone
+  149-touch-intent alone: applies
+  219-no-carriers-disabled-press alone: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:502
+      error: src/components/slider/Slider.vue: patch does not apply
+  M-15-touch-target alone: applies
+== 11.2.0: M-15 over 149 alone
+  149: applies
+  M-15: applies
+== 11.2.0: the landed three reverse
+  150-held-fill-shape reverses
+  148-thumb-first-frame reverses
+  152-cross-axis-floor-and-chip reverses
+== 11.1.x bare, in order
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  = the critic's cure tree
+== 11.1.x each alone
+  149-touch-intent alone: applies
+  152-cross-axis-floor-and-chip alone: applies
+  148-thumb-first-frame alone: applies
+  150-held-fill-shape alone: applies
+  219-no-carriers-disabled-press alone: DOES NOT APPLY
+      error: patch failed: src/components/slider/Slider.vue:502
+      error: src/components/slider/Slider.vue: patch does not apply
+== 11.1.x: 219 over 149 alone
+  149: applies
+  219: DOES NOT APPLY
+      error: patch failed: src/components/slider/styles.css:324
+      error: src/components/slider/styles.css: patch does not apply
+== 11.1.x over ports' 11.1.x order
+  ports 44-select-chevron-own-trigger: applies
+  ports 45-select-command-coarse-floor: applies
+  ports 47-indicator-layout-pixels: applies
+  ports 48-disclosure-armed: applies
+  ports 51-dock-cap-scroll-timeline: applies
+  ports 52a-no-overshoot-past-panel: applies
+  ports 53-static-dock-hairline: applies
+  ports 54-pager-never-run-destination: applies
+  ports 60-dock-compact-slop: applies
+  ports 61-aurora-fallback-ellipse: applies
+  ports 62-paper-grid-knob: applies
+  ports 64a-dock-holds-under-resting-pointer: applies
+  149-touch-intent.1112: applies
+  152-cross-axis-floor-and-chip.1112-over-ports: applies
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112-over-ports: applies
+  219-no-carriers-disabled-press.1112: applies
+== 11.2.0: [sheet-rows/cure.patch ] then this lane
+  sheet-rows/cure.patch: applies
+  149-touch-intent: applies with -3, clean
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [sheet-rows/cure.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  sheet-rows/cure.patch: applies with -3, clean
+== 11.2.0: [sheet-rows/rows/mb-08.patch sheet-rows/rows/r203.over-mb-08.patch ] then this lane
+  sheet-rows/rows/mb-08.patch: applies
+  sheet-rows/rows/r203.over-mb-08.patch: applies
+  149-touch-intent: applies with -3, clean
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [sheet-rows/rows/mb-08.patch sheet-rows/rows/r203.over-mb-08.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  sheet-rows/rows/mb-08.patch: applies with -3, clean
+  sheet-rows/rows/r203.over-mb-08.patch: applies
+== 11.2.0: [surfaces-1112/r203.patch sheet-rows/rows/mb-08.over-r203.patch ] then this lane
+  surfaces-1112/r203.patch: applies
+  sheet-rows/rows/mb-08.over-r203.patch: applies
+  149-touch-intent: applies with -3, clean
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [surfaces-1112/r203.patch sheet-rows/rows/mb-08.over-r203.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  surfaces-1112/r203.patch: applies
+  sheet-rows/rows/mb-08.over-r203.patch: applies with -3, clean
+== 11.2.0: [surfaces-1112/r167.patch surfaces-1112/r203.patch surfaces-1112/lf2.patch ] then this lane
+  surfaces-1112/r167.patch: applies
+  surfaces-1112/r203.patch: applies
+  surfaces-1112/lf2.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [surfaces-1112/r167.patch surfaces-1112/r203.patch surfaces-1112/lf2.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  surfaces-1112/r167.patch: applies
+  surfaces-1112/r203.patch: applies
+  surfaces-1112/lf2.patch: applies
+== 11.2.0: [surfaces-1112/r85.patch surfaces-1112/r67.patch surfaces-1112/r65.patch surfaces-1112/r71.patch surfaces-1112/r68.patch surfaces-1112/r203.patch surfaces-1112/r167.patch surfaces-1112/r218.patch surfaces-1112/r86.patch ] then this lane
+  surfaces-1112/r85.patch: applies
+  surfaces-1112/r67.patch: applies
+  surfaces-1112/r65.patch: applies
+  surfaces-1112/r71.patch: applies
+  surfaces-1112/r68.patch: applies
+  surfaces-1112/r203.patch: applies
+  surfaces-1112/r167.patch: applies
+  surfaces-1112/r218.patch: applies
+  surfaces-1112/r86.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [surfaces-1112/r85.patch surfaces-1112/r67.patch surfaces-1112/r65.patch surfaces-1112/r71.patch surfaces-1112/r68.patch surfaces-1112/r203.patch surfaces-1112/r167.patch surfaces-1112/r218.patch surfaces-1112/r86.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  surfaces-1112/r85.patch: applies
+  surfaces-1112/r67.patch: applies
+  surfaces-1112/r65.patch: applies
+  surfaces-1112/r71.patch: applies
+  surfaces-1112/r68.patch: applies
+  surfaces-1112/r203.patch: applies
+  surfaces-1112/r167.patch: applies
+  surfaces-1112/r218.patch: applies
+  surfaces-1112/r86.patch: applies
+== 11.2.0: [dock-rail/cure.patch ] then this lane
+  dock-rail/cure.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [dock-rail/cure.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  dock-rail/cure.patch: applies
+== 11.2.0: [dock-rail/rows/GM-12.patch ] then this lane
+  dock-rail/rows/GM-12.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [dock-rail/rows/GM-12.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  dock-rail/rows/GM-12.patch: applies
+== 11.2.0: [blob-1112/row-124.patch blob-1112/row-127a.patch blob-1112/row-127c.patch blob-1112/row-127d-test.patch blob-1112/row-209.patch ] then this lane
+  blob-1112/row-124.patch: applies
+  blob-1112/row-127a.patch: applies
+  blob-1112/row-127c.patch: DOES NOT APPLY
+      error: patch failed: src/composables/glass/webgl/createCanvasLifecycle.ts:226
+      error: src/composables/glass/webgl/createCanvasLifecycle.ts: patch does not apply
+  blob-1112/row-127d-test.patch: applies
+  blob-1112/row-209.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+== 11.2.0: this lane then [blob-1112/row-124.patch blob-1112/row-127a.patch blob-1112/row-127c.patch blob-1112/row-127d-test.patch blob-1112/row-209.patch ]
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  blob-1112/row-124.patch: applies
+  blob-1112/row-127a.patch: applies
+  blob-1112/row-127c.patch: DOES NOT APPLY
+      error: patch failed: src/composables/glass/webgl/createCanvasLifecycle.ts:226
+      error: src/composables/glass/webgl/createCanvasLifecycle.ts: patch does not apply
+  blob-1112/row-127d-test.patch: applies
+  blob-1112/row-209.patch: applies
+== 11.1.x: [surfaces-1112/lf2.patch ] then this lane
+  surfaces-1112/lf2.patch: applies
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+== 11.1.x: this lane then [surfaces-1112/lf2.patch ]
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  surfaces-1112/lf2.patch: applies
+== 11.1.x: [phone-register/cure.patch ] then this lane
+  phone-register/cure.patch: applies
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+== 11.1.x: this lane then [phone-register/cure.patch ]
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  phone-register/cure.patch: applies

@@ -3,10 +3,10 @@
 For release/11.1.2 at 7d760cd54 (11.1.4). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 200c73d..3120e26 100644
+index 59a39de..e871a59 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -488,7 +488,10 @@ onBeforeUnmount(() => {
+@@ -502,7 +502,10 @@ onBeforeUnmount(() => {
      stopped.clear();
  });
  
@@ -18,7 +18,7 @@ index 200c73d..3120e26 100644
  
  /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
     the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
-@@ -526,24 +529,6 @@ useDragVelocity({
+@@ -540,24 +543,6 @@ useDragVelocity({
      axis: () => (props.orientation === "vertical" ? "y" : "x"),
  });
  
@@ -43,7 +43,7 @@ index 200c73d..3120e26 100644
  // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
  // With `loupe` set, while this slider is held the world behind it frosts and the
  // slider stays crisp. Without it nothing outside the control changes on a grasp. The
-@@ -554,8 +539,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
+@@ -568,8 +553,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
  // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
  // not bubble from a scroller, capture still reaches it, so one listener covers every
  // scroller.
@@ -71,7 +71,7 @@ index 200c73d..3120e26 100644
  
  function writeVeilCentre(): void {
      const host = getRootEl();
-@@ -585,9 +588,9 @@ function writeVeilCentre(): void {
+@@ -599,9 +602,9 @@ function writeVeilCentre(): void {
  // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
  // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
  // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
@@ -84,7 +84,7 @@ index 200c73d..3120e26 100644
  const loupeTrackW = ref(0);
  let loupeThumbD = 0;
  const loupeShown = computed(
-@@ -647,7 +650,7 @@ function onViewportMove(): void {
+@@ -661,7 +664,7 @@ function onViewportMove(): void {
      writeLoupeGeometry();
  }
  
@@ -93,7 +93,7 @@ index 200c73d..3120e26 100644
      if (!open) {
          trackViewport(false);
          return;
-@@ -661,7 +664,7 @@ watch(grasping, async (open) => {
+@@ -675,7 +678,7 @@ watch(grasping, async (open) => {
  watch(
      own,
      () => {
@@ -102,7 +102,7 @@ index 200c73d..3120e26 100644
      },
      { deep: true },
  );
-@@ -768,9 +771,8 @@ onMounted(() => {
+@@ -782,9 +785,8 @@ onMounted(() => {
              the lens sits outside every glass stack. The clone is a SECOND RENDER of the
              track at `--s: 3`, laid out once; only its transform moves per value.
              Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
@@ -114,7 +114,7 @@ index 200c73d..3120e26 100644
          -->
          <Teleport to="body">
              <span
-@@ -809,9 +811,6 @@ onMounted(() => {
+@@ -823,9 +825,6 @@ onMounted(() => {
                  />
              </span>
              <!--
@@ -124,7 +124,7 @@ index 200c73d..3120e26 100644
                  THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                  all rather than carrying it and cancelling it: the cancel was a
                  `backdrop-filter: none` pair whose unprefixed half the build dropped,
-@@ -832,17 +831,7 @@ onMounted(() => {
+@@ -846,17 +845,7 @@ onMounted(() => {
                  <SliderRange
                      class="slider-range"
                      :class="v !== 'spectrum' && 'glass-liquid-fill'"

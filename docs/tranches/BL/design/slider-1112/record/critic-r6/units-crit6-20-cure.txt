@@ -1,0 +1,187 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20
+
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > gives every token back when the slider unmounts under a resting finger 22ms
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > takes no token for a press on a disabled slider 7ms
+ ✓ tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a mouse hold whose release never reached the window ends at the next press's release 7ms
+ × tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a touch hold whose release a wrapper stops ends at the next release on the page 12ms
+   → expected [ '+grasp' ] to deeply equal [ '+grasp', '-grasp' ]
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves across the track, the page's scroll 23ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a held press's moves from reka, though its target holds the pointer 9ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes 8ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes nothing from a press that moves less than the threshold either way 8ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > starts the slide from where the press landed once it moves along the track 13ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > reads the axis of a vertical slider the other way 11ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > sets the value of a tap once and commits it once 13ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > ends a tap whose release goes to an element above the slider that holds the pointer 12ms
+stdout | tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts
+THREE-CONTACT {"afterThird":{"holds":["+posture","+grasp","-posture","-grasp"],"log":{"update":[[15]],"commit":[],"grab":1,"release":1}},"end":{"holds":["+posture","+grasp","-posture","-grasp"],"log":{"update":[[15]],"commit":[],"grab":1,"release":1}}}
+
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > takes a press a page's own lock hands on in a release, and leaves no hold 15ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a second finger to the page, with the press it lands beside 12ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > keeps a slide under way when a second finger lands on it 21ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a swipe across, which the browser ends with a cancel 8ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a press that wanders, whose target still holds the pointer at its release 7ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a second finger and the press it lands beside, each lifting 7ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > the end of a press left to the page reaches the page > a tap and a slide, as before 12ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > holds the dock from the press, and hands it to the hand as the slide starts 6ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a held press keeps the slider's dock open, and shows the hand at the slide > gives the dock back when the press goes to the page, as two resting fingers lift, or as a tap ends 6ms
+ ✓ tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > gives the dock back when the page's pan cancels both resting fingers 28ms
+ × tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts 22ms
+   → the value is left alone: expected [ [ 15 ] ] to deeply equal []
+ ✓ tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > unmounting under two resting fingers gives the dock back and leaves no window listener acting 7ms
+ ✓ tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap on the value it already shows: no commit, one grab and one release, and the thumb follows the model after 14ms
+ ✓ tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > in a dock: the hand's hold and the posture both end with the tap 12ms
+ ✓ tests/components/ui/slider/zz-crit6.test.ts > round 6, a tap inside an element that holds the pointer > a tap whose release the root does see after the tap ended (no wrapper) emits release once 10ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > moves the thumb over frames, never the whole gap in one, and ends on the finger 412ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > a thumb glides to the finger when its slide starts > ends a slide released mid-glide where the thumb is 309ms
+ ✓ tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > leaves a mouse press as it was: the slide starts at the press 9ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 29ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a pen press that rests 7 s on a slider in an open dock keeps the dock open 7ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 13ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 12ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > two fingers resting 7 s on a slider in an open dock keep it open until both lift 10ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > folds at its idle window with no press 7ms
+ ✓ tests/components/ui/slider/dock-rest.test.ts > gives the dock back to its idle window when a swipe goes to the page 6ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > sorts, deduplicates, and omits invalid and endpoint marks 21ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps Reka thumb count, step updates, and commits unchanged 7ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps fractional off-step marks stationary while the thumb crosses them 5ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > leaves a range slider as two native thumbs over one shared mark rail 5ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps horizontal RTL marks on Reka's existing axis 5ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps horizontal inverted marks on Reka's existing axis 4ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps horizontal RTL and inverted marks on Reka's existing axis 3ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps vertical marks on Reka's existing axis 4ms
+ ✓ tests/components/ui/slider/Slider.marks.test.ts > Slider value marks > keeps vertical inverted marks on Reka's existing axis 3ms
+ ✓ tests/components/ui/slider/Slider.loupe.test.ts > Slider · loupe > a default Slider mounts no lens and no frost on a grasp, and is not raised 31ms
+ ✓ tests/components/ui/slider/Slider.loupe.test.ts > Slider · loupe > with loupe a horizontal scrubber mounts the lens and the frost on a grasp 8ms
+ ✓ tests/components/ui/slider/Slider.loupe.test.ts > Slider · loupe > closes the lens and the frost once the hold ends and their fades are done 12ms
+ ✓ tests/components/ui/slider/Slider.loupe.test.ts > Slider · loupe > with loupe a vertical scrubber mounts the frost and no lens 6ms
+ ✓ tests/components/ui/slider/dock-hold-contract.test.ts > dock context-driven host-native hold contract > a real pointerdown on the resolved slider host acquires keepOpen() AND lights data-held 39ms
+ ✓ tests/components/ui/slider/dock-hold-contract.test.ts > dock context-driven host-native hold contract > a real touchstart on the host drives the SAME single acquire path (no second, parallel acquire) 9ms
+ ✓ tests/components/ui/slider/dock-hold-contract.test.ts > dock context-driven host-native hold contract > end-to-end against the REAL <GlassDock> provide: pointerdown on the in-dock slider lights data-held on BOTH roots 19ms
+ ✓ tests/components/ui/slider/zz-second-finger.test.ts > critic r2: a second finger while the first is held > takes no value from a second finger's moves while the first press is held 30ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a swipe across, ended by the browser's cancel 28ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a press that wanders, ended by a release 11ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a tap 13ms
+ ✓ tests/components/ui/slider/zz-crit4-release.test.ts > a site's window hears the end of a slide along 13ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a touch press that rests 7 s on a slider in an open dock keeps the dock open 48ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a mouse press that rests 7 s on a slider in an open dock keeps the dock open 26ms
+ ✓ tests/components/ui/slider/zz-crit4-dock.test.ts > a touch press that slides 7 s on a slider in an open dock keeps the dock open 21ms
+ ✓ tests/components/ui/slider/disabled-press.test.ts > a disabled slider > takes nothing from a mouse press 22ms
+ ✓ tests/components/ui/slider/disabled-press.test.ts > a disabled slider > takes nothing from a touch press 5ms
+ ✓ tests/components/ui/slider/attrs-pointerdown-channel.test.ts > the $attrs.onPointerdown channel through reka's SliderRoot > is claimed dead by no file in the tree 2ms
+ ✓ tests/components/ui/slider/attrs-pointerdown-channel.test.ts > the $attrs.onPointerdown channel through reka's SliderRoot > lands a fallthrough listener on the resolved slider host 24ms
+ ✓ tests/composables/dom/useTokenColor.test.ts > useTokenColor — injected resolver seam > overrides the document read with an injected resolver 8ms
+ ✓ tests/composables/dom/useTokenColor.test.ts > useTokenColor — injected resolver seam > falls back when the injected resolver returns empty 1ms
+ ✓ tests/composables/dom/useTokenColor.test.ts > useTokenColor — injected resolver seam > uses the default computed-style read when no resolver is injected 4ms
+stderr | tests/composables/dom/useClipboard.test.ts > useClipboard > reports both failure channels without invoking execCommand
+[useClipboard] clipboard writeText rejected: Error: denied
+    at Object.<anonymous> (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/tests/composables/dom/useClipboard.test.ts:68:19)
+    at Object.Mock [as writeText] (file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/spy/dist/index.js:332:34)
+    at writeClipboard (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/src/composables/dom/useClipboard.ts:45:35)
+    at write (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/src/composables/dom/useClipboard.ts:88:25)
+    at Object.copy (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/src/composables/dom/useClipboard.ts:105:30)
+    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/tests/composables/dom/useClipboard.test.ts:70:32
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/composables/dom/useClipboard.test.ts > useClipboard > recovers from a failed attempt on retry
+[useClipboard] clipboard writeText rejected: Error: denied
+    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/tests/composables/dom/useClipboard.test.ts:138:36
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+stderr | tests/composables/dom/useClipboard.test.ts > useClipboard > lets only the latest active attempt publish feedback
+[useClipboard] clipboard writeText rejected: Error: stale rejection
+    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/tests/composables/dom/useClipboard.test.ts:182:22
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/composables/dom/useClipboard.test.ts > useClipboard > invalidates pending state, callbacks, and timers on scope disposal
+[useClipboard] clipboard writeText rejected: Error: after disposal
+    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit6-20/tests/composables/dom/useClipboard.test.ts:223:24
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > publishes a successful copy for the configured reset window 4ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > reports both failure channels without invoking execCommand 3ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > exposes writeClipboard as the stateless primitive 0ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > reports a timed-out write as a clipboard-api failure 1ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > reclaims the timeout watchdog on mid-flight disposal 0ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > recovers from a failed attempt on retry 1ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > lets only the latest active attempt publish feedback 0ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > invalidates feedback and ignores completion for a superseded payload 0ms
+ ✓ tests/composables/dom/useClipboard.test.ts > useClipboard > invalidates pending state, callbacks, and timers on scope disposal 1ms
+ ✓ tests/composables/dom/useDragVelocity.test.ts > closes at its own pointer's release, not at another finger's 10ms
+ ✓ tests/composables/dom/useDragVelocity.test.ts > closes at a cancel of its own pointer, and at a release with no pointer id 2ms
+ ✓ tests/composables/dom/useResizeObserver.test.ts > useResizeObserver: the first observation (O-119 g) > dispatches the platform's first observation even when it equals the laid-out box 3ms
+ ✓ tests/composables/dom/useResizeObserver.test.ts > useResizeObserver: the first observation (O-119 g) > dispatches a new element's first observation after the target changes 1ms
+ ✓ tests/composables/dom/useResizeObserver.test.ts > useResizeObserver: the first observation (O-119 g) > dispatches the first observation through the rAF batch 1ms
+ ✓ tests/components/ui/slider/hover.test.ts > a slider's hover rules > sit under (hover: hover), so a tap leaves no hover look 1ms
+ ✓ tests/components/dock/collapsed-rim-fills-pill.test.ts > the collapsed dock's progress rim > is not centred with the pill's glyph 2ms
+ ✓ tests/components/dock/collapsed-rim-fills-pill.test.ts > the collapsed dock's progress rim > comes after the rule that centres the glyph, at higher specificity 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/zz-crit5.test.ts > critic r5 > a touch hold whose release a wrapper stops ends at the next release on the page
+AssertionError: expected [ '+grasp' ] to deeply equal [ '+grasp', '-grasp' ]
+
+- Expected
++ Received
+
+  [
+    "+grasp",
+-   "-grasp",
+  ]
+
+ ❯ tests/components/ui/slider/zz-crit5.test.ts:126:23
+    124|         await nextTick();
+    125|         const grasp = holds.filter((x) => x.endsWith("grasp"));
+    126|         expect(grasp).toEqual(["+grasp", "-grasp"]);
+       |                       ^
+    127|         wrapper.unmount();
+    128|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/ui/slider/zz-crit6.test.ts > round 6, the two-finger rest > SITES: a palm of three contacts leaves the value, and keeps the dock until the last lifts
+AssertionError: the value is left alone: expected [ [ 15 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     15,
++   ],
++ ]
+
+ ❯ tests/components/ui/slider/zz-crit6.test.ts:105:66
+    103|         // Recorded either way; the expectations are SITES' two promis…
+    104|         console.log("THREE-CONTACT", JSON.stringify({ afterThird, end:…
+    105|         expect(afterThird.log.update, "the value is left alone").toEqu…
+       |                                                                  ^
+    106|         expect(afterThird.holds.filter((x) => x.endsWith("posture")), …
+    107|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  2 failed | 83 passed (85)
+   Start at  07:01:14
+   Duration  5.08s (transform 894ms, setup 601ms, import 3.39s, tests 1.63s, environment 2.36s)
+
