@@ -322,3 +322,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Ruling (17:10) on S1:** the dock's shadow dropping about 0.05 in one frame at the fade's end, only when a site turns the shadow off during the 140 ms fade, is accepted for 11.2.0 as a named residual. Its cure rides 11.2.1's reduced-motion lane.
 - **Cut rule:** if GM-12 does not hold after round 16, it moves to 11.2.1, and capsule round 4 re-cuts M-26 over the bare head, so rc.5 and 11.2.0 final keep atlas's 9 December.
 - **Dock-rail rounds 15 and 16 launched:** `bl-1120-dock-rail-r15.js`, run `wf_d0613766-a84`, task `woxvq821j`.
+
+## 2026-12-04 17:23 to 17:25: the booking seat closes; the records seat
+
+- **The booking seat** (`wf_9787dde2-02a`) placed every one of its 282 keys: 246 booked, 29 retired, 3 closed, 2 written, 1 drafted and 1 ruled.
+  - Its rows are 225 to 248 (11.2.1), T-20 to T-50 (11.3.0, T-23 withdrawn), F-19 to F-37 (11.4.0) and Z-18 to Z-28 (12.0.0), with new lanes B27 to B37 and 23 retired wave rows.
+  - Critic 2 holds after fixes with one item: owner note item 1 misstates the November restraint ruling, so the stretch's default becomes not built.
+  - The booking seat itself ruled that BL closes with 12.0.0.
+- **Merged into RELEASE-TRAIN.md (17:25):**
+  - section 9 points at `RELEASE-TRAIN-PLACEMENT.md` as part of the train;
+  - section 8 rules B27's and B28's seats (each takes a seat T-17's lane or B16 frees; a row that misses 11.3.0's cut goes to 11.4.0) and records the GM-12 shadow residual.
+- **The records seat launched:** `bl-1204-records.js`, run `wf_a4514b18-e09`, task `wahmco6b4`. It writes only, and the orchestrator commits and pushes. It never touches atlas's `.glass-port-atlas` and deletes branches only with `-d`.
+  - Its work: B16's and B17's briefs, the owed letters, the landed branches, BM's true-up, the booking critic's fixes and the private-path rewrite.
+- **keep-ports:** 4415 and 4416 were dropped. The BM study server's PID 75834 is not running and nothing listens on either port; a backup is at `~/.dev-logs/keep-ports.bak-20261204`, with a log line.

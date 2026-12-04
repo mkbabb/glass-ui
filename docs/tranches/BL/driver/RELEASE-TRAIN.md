@@ -1256,3 +1256,17 @@ Binding on every lane below. Where a brief in section 5 and this section differ,
 - **GM-12's hand-off scope** (dock-rail rounds 8 to 10, ruled 09:06): on a change back, the hand-off takes up only the animations glass made, which are the rim's glide and the fade's own. Every other animation in the region is left alone: no pause, play, finish, seek or currentTime write. Each of the three rounds found a new way the hand-off overrode a site's own animation. The cause is the scope, so the cure is the scope. A site animation in a persistent seat may step at the hand-off by what it ran during the 140 ms fade, and that residual is named in SITES.
 - **GM-12's running copy** (dock-rail round 11's S1, ruled 10:27): the fade's copy runs a page's running animation from the original's start time on the page's clock, instead of holding it at the fold. This is the root of the residual the 09:06 ruling accepted. The real region's page animations are still never written to.
 - **A held slider's press sign** (rc.4's release steps, ruled 11:57): a held slider shows its press in its fill's ink, never in its shape. Rows 150 and 219 removed the squash and the ink shed, so a held slider showed the hand only by its value moving, which the breath-of-life law rules out. Under motion the ink step eases on the press clock; under reduced motion it changes on a zero clock. The exits cell 'still · a Slider holds still under reduced motion' reads the ink instead of the transform. rc.4 is tagged with this row.
+- **GM-12's shadow residual** (dock-rail round 14's S1, ruled 17:09): the dock's shadow dropping about 0.05 in one frame at the fade's end, only when a site turns the shadow off during the 140 ms fade, is accepted for 11.2.0 as a named residual; its cure rides 11.2.1's reduced-motion lane. If GM-12 does not hold after round 16, it moves to 11.2.1 and the capsule slot re-cuts over the bare head.
+- **B27's and B28's seats** (the booking seat's train file, section 7; ruled 17:24): each takes a seat that T-17's lane or B16 frees, so glass stays at four seats. A row that misses 11.3.0's cut moves to 11.4.0, and the letters say so.
+
+## 9. The 2026-12-04 placement (the totality audit's booking seat; merged 17:24)
+
+The owner's order of 2026-12-04 (pick up the last month's tranches in totality; drop no work) produced `resume/totality/TOTALITY.md`, whose booking seat placed or retired each of its 282 dropped keys (`resume/totality/placement/PLACEMENT.md`, two critic rounds). Its train rows are part of this train, as written in `RELEASE-TRAIN-PLACEMENT.md`:
+
+- 11.2.1: rows 225 to 248, in the eight planned lanes.
+- 11.3.0: T-20 to T-50 (T-23 withdrawn), in B19, B20, B16 and T-17's lane, with two new lanes, B27 (DataTable's minor rows) and B28 (the sites' additive asks).
+- 11.4.0: F-19 to F-37 (F-11 changed), with lanes B29, B30 and B31.
+- 12.0.0: Z-18 to Z-28 (Z-2, Z-10, Z-13 and Z-15 changed), with lanes B32 to B37. BL closes with 12.0.0; its FINAL.md lands beside BM's (Z-28).
+- Retired: 23 wave rows in `waves/INDEX.md`, each with its reason.
+
+Where this section and a row above disagree, the placement file's row wins for the rows it names.
