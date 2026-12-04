@@ -8,7 +8,7 @@ import {
     FISSION_BEAT_MS,
     FISSION_PROB_AT_FULL,
 } from "../constants";
-import { easeIn, easeOut, fissionSnap } from "./easing";
+import { FISSION_GATHER_END, easeIn, easeOut, fissionSnap } from "./easing";
 // The stateless orbit/eccentricity/wobble math is the
 // colocated satelliteKinematics.ts leaf; the driver COMPOSES it (one writer of the
 // satellite state here, the pure kinematics beside it).
@@ -63,6 +63,10 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
 
     let lastMergeTime = -Infinity;
     let lastOrbitRadius = config.geometry.orbitRadius;
+    // The mood's orbit speed on the previous tick. The angle is speed × the time since
+    // the orbit began, so a new speed moves the phase by the difference over that whole
+    // time; `tick` folds it into `phaseOffset` and the angle carries on from where it is.
+    let lastSpeedScale = Number.NaN;
 
     // The SINGLE-FISSIONER token: the index of the satellite
     // currently in the `fissioning` beat, or -1 when none is splitting. AT MOST ONE
@@ -125,6 +129,15 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
         syncCount(now);
         syncOrbitRadius();
 
+        const speed = mood.orbitSpeedScale;
+        if (speed !== lastSpeedScale && Number.isFinite(lastSpeedScale)) {
+            for (const s of internals) {
+                s.phaseOffset +=
+                    s.angularSpeed * (lastSpeedScale - speed) * ((now - s.timeOrigin) / 1000);
+            }
+        }
+        lastSpeedScale = speed;
+
         const count = internals.length;
         const mergeRateScale = mood.mergeRate;
         const satelliteRadius = config.geometry.satelliteRadius;
@@ -168,17 +181,14 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
                             fissioningIndex < 0 &&
                             rng() < effFissionAmp * FISSION_PROB_AT_FULL
                         ) {
-                            // Re-base the orbit clock to NOW so the fissioning bead buds out
-                            // from its CURRENT swept angle (no phase discontinuity). The bead
-                            // still ARCS (the pertX/pertY wobble in orbitPos carries the arc);
-                            // its radius rides the fissionSnap curve in the output switch.
-                            const sweptAngle =
-                                s.angularSpeed *
-                                    mood.orbitSpeedScale *
-                                    ((now - s.timeOrigin) / 1000) +
-                                s.phaseOffset;
-                            s.phaseOffset = sweptAngle;
-                            s.timeOrigin = now;
+                            // The orbit's clock runs on through the beat, so the bead keeps
+                            // its swept angle and its arc (the pertX/pertY wobble in
+                            // orbitPos). The beat starts from where the bead is drawn: the
+                            // output switch eases its reach and size from there onto the
+                            // fissionSnap curve across the gather.
+                            const drawn = sources[i]!;
+                            s.startX = drawn.x;
+                            s.startY = drawn.y;
                             s.fissioning = true;
                             s.snapFired = false;
                             fissioningIndex = i;
@@ -207,9 +217,13 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
                     if (t >= 1) {
                         s.fissioning = false;
                         if (fissioningIndex === i) fissioningIndex = -1;
-                        // Resume the bonded orbit from the current excursion angle (no snap
-                        // back to center — the bead re-bonds smoothly).
-                        s.timeOrigin = now;
+                        // Resume the bonded orbit from where the bead is drawn: its angle
+                        // never left the orbit's clock, and the orbit blend carries it from
+                        // the apex onto the orbit's radius.
+                        const blend = orbitBlendOrigins[i]!;
+                        blend.x = sources[i]!.x;
+                        blend.y = sources[i]!.y;
+                        blend.start = now;
                         setPhase(
                             s,
                             "orbiting",
@@ -325,7 +339,15 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
                     // breathes out, so the lean stays bounded.
                     const ft = clamp01((now - s.phaseStart) / s.phaseDuration);
                     const reachT = fissionSnap(ft); // -0.06 .. ~1.12 (the snap envelope)
-                    const reach = FISSION_REACH_MIN + fissionReachSpan * reachT;
+                    // The gather eases the bead from where the beat found it onto the curve,
+                    // which it joins at the periapsis as the snap begins.
+                    const gt = clamp01(ft / FISSION_GATHER_END);
+                    const gather = gt * gt * (3 - 2 * gt);
+                    const reach = lerp(
+                        Math.hypot(s.startX, s.startY),
+                        FISSION_REACH_MIN + fissionReachSpan * reachT,
+                        gather,
+                    );
                     // Map the live orbit position onto the fission reach (the bead keeps its
                     // angular sweep but its radius rides the snap curve).
                     const orbit = orbitPos(s, now, mood.orbitSpeedScale, mood.wobbleScale);
@@ -337,7 +359,7 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
                     opacity = BASE_OPACITY;
                     // The bead shrinks a touch as it pinches free (the volume necks down
                     // through the waist), recovering at the apex hold.
-                    scale = lerp(0.78, 1.0, clamp01(reachT));
+                    scale = lerp(1, lerp(0.78, 1.0, clamp01(reachT)), gather);
 
                     // The cartoon SNAP kick — fire ONCE as the neck crosses the snap band
                     // (the steep `fissionSnap` derivative ~[0.30, 0.55]). The impulse kicks
