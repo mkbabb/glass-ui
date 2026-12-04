@@ -53,10 +53,10 @@ At 23:05 on 2026-12-03, after the reboot (uptime 4 minutes, zone 1,326 raw), Mik
 
 Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The wedding desk (glass-ui-ef) and Home Assistant (hassio-config-5d) were told the seat count: glass holds five of the six, and Blob pauses first if a peer needs seats. An empty untracked `main.ts` at the repo root (0 bytes, made 02:21) was removed and logged.
 
-### 23:12 to 23:17: the seat sum, and Blob parked
+### 23:07: the seat sum, and Blob parked
 
-- **Seats.** Home Assistant (hassio-config-5d) relaunched four runs at 23:12. The wedding desk (glass-ui-ef) resumed its invitation menu round (`wf_9d17bbbc-a2a`) at 23:16. With glass's five that made ten, against the owner's six-seat ceiling.
-- **Blob parked.** Blob (`wazxvp29k`) was stopped two minutes into build 1. Its seat had only read files: no detached process, no guarded run. It resumes by `wf_14573378-b01` with its args in the .runs.json once seats free.
+- **Seats.** Home Assistant (hassio-config-5d) relaunched four runs, and the wedding desk (glass-ui-ef) resumed its invitation menu round (`wf_9d17bbbc-a2a`), both by 23:07 on this Mac's clock (their messages give 23:12 and 23:16). With glass's five that made ten, against the owner's six-seat ceiling.
+- **Blob parked.** Blob (`wazxvp29k`) was stopped at 23:07, two minutes into build 1. Its seat had only read files: no detached process, no guarded run. It resumes by `wf_14573378-b01` with its args in the .runs.json once seats free.
 - **The ask to Home Assistant.** It was asked to run two of its four until dock-rail's last critic ends, or else to say if it would rather have surfaces parked.
 - **Home Assistant's leave-finished reading, owed to row 85's lane** (its `apx/ui-sched` at `1091243ed`, O-23):
   - The sheet's close rides `onLeaveFinished` again.
