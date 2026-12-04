@@ -28,7 +28,7 @@
 // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
 // fades out.
 
-import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
+import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
 import { SpringProgress } from "@mkbabb/keyframes.js";
 import { motionTempo } from "../../../composables/motion/core/motionTempo";
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
@@ -237,6 +237,16 @@ export function useSheetDetents(
         settle(nearestRung(fraction, ladder()), "rung");
     }
 
+    /** The end of a faded close: the scalar goes to 0 and the mount is released. */
+    function gone() {
+        spring?.dispose();
+        spring = null;
+        leg = null;
+        rising.value = null;
+        t.value = 0;
+        present.value = false;
+    }
+
     /**
      * The close. Under reduced motion the box stays where it stands and the sheet fades
      * out, then the scalar goes to 0 and the mount is released; otherwise the scalar
@@ -244,20 +254,30 @@ export function useSheetDetents(
      */
     function leave() {
         if (fadeTo === 0) return;
-        const faded = fade(0, () => {
-            spring?.dispose();
-            spring = null;
-            leg = null;
-            rising.value = null;
-            t.value = 0;
-            present.value = false;
-        });
+        const faded = fade(0, gone);
         if (faded) {
             spring?.stop();
             return;
         }
         settle(0, "travel", rising.value);
         if (spring?.settled) present.value = false;
+    }
+
+    /**
+     * A close the host refused: the sheet goes back to the rung it was seated at. Under
+     * reduced motion it fades out where the finger left it and back in on that rung, as
+     * it fades in and out on its open and close.
+     */
+    function springBack() {
+        const rung = seatedRung();
+        const faded = fade(0, () => {
+            if (!open.value) return gone();
+            if (dragging.value) return clearFade();
+            settle(rung, "rung");
+            if (!fade(1, () => (opacity.value = null))) clearFade();
+        });
+        if (faded) spring?.stop();
+        else settle(rung, "rung");
     }
 
     /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
@@ -335,8 +355,13 @@ export function useSheetDetents(
         // runs on from there instead of from the rung the drag started at.
         seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
         if (target === 0) {
+            // The host answers the close: kept, the open edge runs the leave; refused, the
+            // sheet springs back from where the finger left it to the rung it left.
             requestClose();
-            leave();
+            if (open.value)
+                void nextTick(() => {
+                    if (open.value && !dragging.value) springBack();
+                });
             return;
         }
         settle(target, "rung");
