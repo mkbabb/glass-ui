@@ -1,0 +1,316 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 6:15:59 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:15:59 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:15:59 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:00 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:00 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:16:00 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:02 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:02 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:16:02 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"chromium-phone","variant":"seven roots","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+  1) [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+
+    Error: cycle 1: the open sheet is found by role {"project":"chromium-phone","variant":"seven roots","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      89 |     for (const c of cycles as { cycle: number; open: Record<string, unknown>; closed: Record<string, unknown> }[]) {
+      90 |         const o = c.open;
+    > 91 |         expect(o.byRole, `cycle ${c.cycle}: the open sheet is found by role ${at}`).toBe(1);
+         |                                                                                     ^
+      92 |         expect(o.heading, `cycle ${c.cycle}: its heading too ${at}`).toBe(1);
+      93 |         expect(o.snapshot, `cycle ${c.cycle}: its aria snapshot is not empty ${at}`).toBeGreaterThan(0);
+      94 |         expect(o.lock, `cycle ${c.cycle}: its button ${at}`).toBe(1);
+        at holds (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:91:85)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:122:9
+
+    Error Context: tests-visual/test-results/surfaces-r3-r3-nest-·-seve-1a879-closes-leave-nothing-hidden-chromium-phone/error-context.md
+
+
+[2/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 6:16:05 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:05 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:05 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:07 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:07 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:07 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:09 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:09 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:16:09 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"chromium-phone","variant":"seven roots, dark","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+  2) [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+
+    Error: cycle 1: the open sheet is found by role {"project":"chromium-phone","variant":"seven roots, dark","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      89 |     for (const c of cycles as { cycle: number; open: Record<string, unknown>; closed: Record<string, unknown> }[]) {
+      90 |         const o = c.open;
+    > 91 |         expect(o.byRole, `cycle ${c.cycle}: the open sheet is found by role ${at}`).toBe(1);
+         |                                                                                     ^
+      92 |         expect(o.heading, `cycle ${c.cycle}: its heading too ${at}`).toBe(1);
+      93 |         expect(o.snapshot, `cycle ${c.cycle}: its aria snapshot is not empty ${at}`).toBeGreaterThan(0);
+      94 |         expect(o.lock, `cycle ${c.cycle}: its button ${at}`).toBe(1);
+        at holds (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:91:85)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:122:9
+
+    Error Context: tests-visual/test-results/surfaces-r3-r3-nest-·-seve-4a9db-closes-leave-nothing-hidden-chromium-phone/error-context.md
+
+
+[3/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 6:16:12 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+[WebServer] 6:16:12 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:16:12 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:13 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:13 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:14 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:14 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"chromium-phone","variant":"seven roots, Reduce Motion","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+  3) [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+
+    Error: cycle 1: the open sheet is found by role {"project":"chromium-phone","variant":"seven roots, Reduce Motion","cycles":[{"cycle":1,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":0,"byRoleHidden":1,"heading":0,"snapshot":0,"lock":0,"headline":0,"lights":0,"beside":0,"body":["home-assistant aria-hidden marker","action-handler aria-hidden marker"],"chain":["home-assistant"],"ariaErrors":1},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      89 |     for (const c of cycles as { cycle: number; open: Record<string, unknown>; closed: Record<string, unknown> }[]) {
+      90 |         const o = c.open;
+    > 91 |         expect(o.byRole, `cycle ${c.cycle}: the open sheet is found by role ${at}`).toBe(1);
+         |                                                                                     ^
+      92 |         expect(o.heading, `cycle ${c.cycle}: its heading too ${at}`).toBe(1);
+      93 |         expect(o.snapshot, `cycle ${c.cycle}: its aria snapshot is not empty ${at}`).toBeGreaterThan(0);
+      94 |         expect(o.lock, `cycle ${c.cycle}: its button ${at}`).toBe(1);
+        at holds (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:91:85)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:122:9
+
+    Error Context: tests-visual/test-results/surfaces-r3-r3-nest-·-seve-45cfb-closes-leave-nothing-hidden-chromium-phone/error-context.md
+
+
+[4/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 6:16:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:18 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:20 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"chromium-phone","variant":"no shadow roots","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[5/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 6:16:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:24 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:16:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"chromium-phone","variant":"no shadow roots, Reduce Motion","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[6/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:163:1 › r3 focus · the house sheet, its opener handed over: Escape returns focus to it
+
+[WebServer] 6:16:27 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:27 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:163:1 › r3 focus · the house sheet, its opener handed over: Escape returns focus to it
+READ r3-focus-pass {"project":"chromium-phone","whileOpen":"h2.sheet-title","steps":[{"t":8,"at":"h2.sheet-title"},{"t":14,"at":"body"},{"t":400,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+[7/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body
+
+[WebServer] 6:16:29 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:29 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body
+READ r3-focus-hand {"project":"chromium-phone","whileOpen":"h2.sheet-title","steps":[{"t":1,"at":"h2.sheet-title"},{"t":19,"at":"body"},{"t":402,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+  4) [chromium-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body 
+
+    Error: focus never rests on body {"project":"chromium-phone","whileOpen":"h2.sheet-title","steps":[{"t":1,"at":"h2.sheet-title"},{"t":19,"at":"body"},{"t":402,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      176 |     console.log("READ r3-focus-hand", at);
+      177 |     expect(read.end, `focus ends on the opener ${at}`).toContain("#opens-go");
+    > 178 |     expect(read.steps.map((s) => s.at).includes("body"), `focus never rests on body ${at}`).toBe(false);
+          |                                                                                             ^
+      179 | });
+      180 |
+      181 | test("r3 focus · the room sheet, its opener dropped: the host falls back to what held focus (a reading)", async ({ page }, info) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:178:93
+
+    Error Context: tests-visual/test-results/surfaces-r3-r3-focus-·-the-e32bc--at-the-close-never-to-body-chromium-phone/error-context.md
+
+
+[8/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:181:1 › r3 focus · the room sheet, its opener dropped: the host falls back to what held focus (a reading)
+
+[WebServer] 6:16:32 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:32 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:181:1 › r3 focus · the room sheet, its opener dropped: the host falls back to what held focus (a reading)
+READ r3-focus-drop {"project":"chromium-phone","whileOpen":"h2.sheet-title","steps":[{"t":7,"at":"h2.sheet-title"},{"t":15,"at":"body"},{"t":399,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+[9/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body
+
+[WebServer] 6:16:34 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:34 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 6:16:34 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body
+READ r3-focus-trigger {"project":"chromium-phone","light":false,"whileOpen":"button","steps":[{"t":6,"at":"button"},{"t":15,"at":"body"},{"t":398,"at":"button#trigger"}],"end":"button#trigger","reports":0}
+
+  5) [chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body 
+
+    Error: focus never rests on body {"project":"chromium-phone","light":false,"whileOpen":"button","steps":[{"t":6,"at":"button"},{"t":15,"at":"body"},{"t":398,"at":"button#trigger"}],"end":"button#trigger","reports":0}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      194 |         console.log("READ r3-focus-trigger", at);
+      195 |         expect(read.end, `focus ends on the trigger ${at}`).toContain("#trigger");
+    > 196 |         expect(read.steps.map((s) => s.at).includes("body"), `focus never rests on body ${at}`).toBe(false);
+          |                                                                                                 ^
+      197 |     });
+      198 |
+      199 | /** The close by Escape, filmed: where the plate is on each frame, and when the host reports. */
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-base/tests-visual/surfaces/r3.spec.ts:196:97
+
+    Error Context: tests-visual/test-results/surfaces-r3-r3-focus-·-gla-42c61--at-the-close-never-to-body-chromium-phone/error-context.md
+
+
+[10/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger, no shadow roots: focus goes to it at the close, never to body
+
+[WebServer] 6:16:36 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger, no shadow roots: focus goes to it at the close, never to body
+READ r3-focus-trigger {"project":"chromium-phone","light":true,"whileOpen":"button","steps":[{"t":2,"at":"button"},{"t":13,"at":"button#trigger"}],"end":"button#trigger","reports":0}
+
+[11/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · seven roots: the sheet plays its exit before the host hears the close
+
+[WebServer] 6:16:39 AM [vite] (client) [console.error] aria-hidden {} in not contained inside {} . Doing nothing
+
+[WebServer] 6:16:39 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 6:16:39 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · seven roots: the sheet plays its exit before the host hears the close
+READ r3-leave {"project":"chromium-phone","variant":"seven roots","frames":47,"first":{"t":6,"top":6,"o":"1","reports":0},"last":{"t":388,"top":842.5,"o":"1","reports":0},"reportAt":396,"goneAt":396,"film":[{"t":6,"top":6,"o":"1","reports":0},{"t":15,"top":22.6,"o":"1","reports":0},{"t":23,"top":46.5,"o":"1","reports":0},{"t":31,"top":77.8,"o":"1","reports":0},{"t":39,"top":113.3,"o":"1","reports":0},{"t":47,"top":147.2,"o":"1","reports":0},{"t":55,"top":184.7,"o":"1","reports":0},{"t":65,"top":234.5,"o":"1","reports":0},{"t":73,"top":273.8,"o":"1","reports":0},{"t":81,"top":315.7,"o":"1","reports":0},{"t":89,"top":355.6,"o":"1","reports":0},{"t":98,"top":394.3,"o":"1","reports":0},{"t":106,"top":431.9,"o":"1","reports":0},{"t":114,"top":467.3,"o":"1","reports":0},{"t":123,"top":500.8,"o":"1","reports":0},{"t":131,"top":530.8,"o":"1","reports":0},{"t":140,"top":562.5,"o":"1","reports":0},{"t":148,"top":589.6,"o":"1","reports":0},{"t":156,"top":615.4,"o":"1","reports":0},{"t":164,"top":636.2,"o":"1","reports":0},{"t":173,"top":659.8,"o":"1","reports":0},{"t":181,"top":680.6,"o":"1","reports":0},{"t":189,"top":698.5,"o":"1","reports":0},{"t":198,"top":715.2,"o":"1","reports":0},{"t":206,"top":730.1,"o":"1","reports":0},{"t":214,"top":743.6,"o":"1","reports":0},{"t":223,"top":756,"o":"1","reports":0},{"t":231,"top":767.1,"o":"1","reports":0},{"t":240,"top":776.8,"o":"1","reports":0},{"t":248,"top":785.5,"o":"1","reports":0},{"t":256,"top":793.6,"o":"1","reports":0},{"t":265,"top":800.5,"o":"1","reports":0},{"t":273,"top":806.7,"o":"1","reports":0},{"t":281,"top":812.1,"o":"1","reports":0},{"t":288,"top":816.4,"o":"1","reports":0},{"t":298,"top":821.3,"o":"1","reports":0},{"t":306,"top":824.8,"o":"1","reports":0},{"t":315,"top":828,"o":"1","reports":0},{"t":323,"top":830.8,"o":"1","reports":0},{"t":331,"top":833.2,"o":"1","reports":0},{"t":340,"top":835.3,"o":"1","reports":0},{"t":348,"top":837.1,"o":"1","reports":0},{"t":356,"top":838.5,"o":"1","reports":0},{"t":363,"top":839.7,"o":"1","reports":0},{"t":373,"top":841,"o":"1","reports":0},{"t":381,"top":841.9,"o":"1","reports":0},{"t":388,"top":842.5,"o":"1","reports":0},{"t":396,"top":null,"o":null,"reports":1},{"t":405,"top":null,"o":null,"reports":1},{"t":413,"top":null,"o":null,"reports":1}]}
+
+[12/12] [chromium-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · no shadow roots: the sheet plays its exit before the host hears the close
+
+[WebServer] 6:16:41 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · no shadow roots: the sheet plays its exit before the host hears the close
+READ r3-leave {"project":"chromium-phone","variant":"no shadow roots","frames":47,"first":{"t":6,"top":6.1,"o":"1","reports":0},"last":{"t":388,"top":842.7,"o":"1","reports":0},"reportAt":396,"goneAt":396,"film":[{"t":6,"top":6.1,"o":"1","reports":0},{"t":12,"top":18.7,"o":"1","reports":0},{"t":22,"top":46.8,"o":"1","reports":0},{"t":30,"top":78.2,"o":"1","reports":0},{"t":38,"top":113.3,"o":"1","reports":0},{"t":47,"top":151.4,"o":"1","reports":0},{"t":55,"top":191.5,"o":"1","reports":0},{"t":63,"top":233.1,"o":"1","reports":0},{"t":71,"top":268.9,"o":"1","reports":0},{"t":80,"top":313.7,"o":"1","reports":0},{"t":88,"top":356.1,"o":"1","reports":0},{"t":97,"top":394.3,"o":"1","reports":0},{"t":105,"top":430.2,"o":"1","reports":0},{"t":112,"top":462.7,"o":"1","reports":0},{"t":122,"top":501.2,"o":"1","reports":0},{"t":130,"top":532.7,"o":"1","reports":0},{"t":138,"top":559.4,"o":"1","reports":0},{"t":146,"top":587.7,"o":"1","reports":0},{"t":155,"top":616,"o":"1","reports":0},{"t":163,"top":638.9,"o":"1","reports":0},{"t":172,"top":660.5,"o":"1","reports":0},{"t":180,"top":680.4,"o":"1","reports":0},{"t":188,"top":698.3,"o":"1","reports":0},{"t":195,"top":712.5,"o":"1","reports":0},{"t":204,"top":727.7,"o":"1","reports":0},{"t":214,"top":744.3,"o":"1","reports":0},{"t":222,"top":756,"o":"1","reports":0},{"t":229,"top":765.6,"o":"1","reports":0},{"t":238,"top":777.2,"o":"1","reports":0},{"t":246,"top":785.6,"o":"1","reports":0},{"t":254,"top":792.6,"o":"1","reports":0},{"t":264,"top":800.8,"o":"1","reports":0},{"t":271,"top":806.6,"o":"1","reports":0},{"t":278,"top":811.2,"o":"1","reports":0},{"t":289,"top":817.1,"o":"1","reports":0},{"t":296,"top":821.1,"o":"1","reports":0},{"t":305,"top":824.7,"o":"1","reports":0},{"t":313,"top":828.1,"o":"1","reports":0},{"t":321,"top":830.6,"o":"1","reports":0},{"t":330,"top":833.3,"o":"1","reports":0},{"t":338,"top":835.3,"o":"1","reports":0},{"t":347,"top":837.1,"o":"1","reports":0},{"t":355,"top":838.6,"o":"1","reports":0},{"t":363,"top":839.9,"o":"1","reports":0},{"t":370,"top":840.8,"o":"1","reports":0},{"t":380,"top":841.9,"o":"1","reports":0},{"t":388,"top":842.7,"o":"1","reports":0},{"t":396,"top":null,"o":null,"reports":1},{"t":403,"top":null,"o":null,"reports":1},{"t":412,"top":null,"o":null,"reports":1}]}
+
+  5 failed
+    [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+    [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+    [chromium-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden 
+    [chromium-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body 
+    [chromium-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body 
+  7 passed (46.2s)
+exit 1

@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame
+
+[WebServer] 8:58:31 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 8:58:31 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame
+READ c4-layer {"project":"chromium-phone","root":"closed","kind":"dialog","hidden":"true","before":"field","leaving":24,"runs":[["field/closed",2],["body/closed",22],["body/gone",66]],"calls":["button -> button","field -> field","content -> content","x-house -> field","x-house -> body"]}
+
+  1) [chromium-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame 
+
+    Error: every leaving frame has focus on the opener {"project":"chromium-phone","root":"closed","kind":"dialog","hidden":"true","before":"field","leaving":24,"runs":[["field/closed",2],["body/closed",22],["body/gone",66]],"calls":["button -> button","field -> field","content -> content","x-house -> field","x-house -> body"]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 24
+
+      64 |             expect(hidden, `the page beside the host is hidden while open ${at}`).toBe("true");
+      65 |             expect(leaving.length, `the content leaves over several frames ${at}`).toBeGreaterThan(5);
+    > 66 |             expect(leaving.filter((r) => r.focus !== "trigger").length, `every leaving frame has focus on the opener ${at}`).toBe(0);
+         |                                                                                                                              ^
+      67 |         });
+      68 |
+      69 | for (const modal of [true, false])
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-alt/tests-visual/critic4/c4.spec.ts:66:126
+
+    Error Context: tests-visual/test-results/critic4-c4-c4-layer-·-clos-784e7-rom-the-first-leaving-frame-chromium-phone/error-context.md
+
+
+  1 failed
+    [chromium-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame 
+exit 1

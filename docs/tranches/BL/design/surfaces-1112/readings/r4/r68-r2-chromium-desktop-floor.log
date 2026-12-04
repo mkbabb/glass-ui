@@ -1,0 +1,50 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region
+
+[WebServer] 6:43:36 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:43:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region
+READ r4-floor {"project":"chromium-desktop","rung":0.12,"bare":{"pad":0,"head":{"top":813,"height":52.8},"region":{"top":813,"height":164.9},"act":{"top":937.9,"height":40},"rows":0,"plateTop":792},"bar":{"pad":34,"head":{"top":813,"height":26},"region":{"top":813,"height":130.9},"act":{"top":903.9,"height":40},"rows":0,"plateTop":792}}
+
+  1) [chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region 
+
+    Error: the head {"project":"chromium-desktop","rung":0.12,"bare":{"pad":0,"head":{"top":813,"height":52.8},"region":{"top":813,"height":164.9},"act":{"top":937.9,"height":40},"rows":0,"plateTop":792},"bar":{"pad":34,"head":{"top":813,"height":26},"region":{"top":813,"height":130.9},"act":{"top":903.9,"height":40},"rows":0,"plateTop":792}}
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "height": 52.8,
+    +   "height": 26,
+        "top": 813,
+      }
+
+      237 |         // What shows of the sheet is its rung's share either way, with the head where it was.
+      238 |         expect(bar.plateTop, `the plate's top ${at}`).toBeCloseTo(bare.plateTop, 0);
+    > 239 |         expect(bar.head, `the head ${at}`).toEqual(bare.head);
+          |                                            ^
+      240 |         expect(bar.rows, `rows past the region ${at}`).toBeLessThanOrEqual(1);
+      241 |         if (rung === 0.12)
+      242 |             expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68-r2/tests-visual/surfaces/r4.spec.ts:239:44
+
+    Error Context: tests-visual/test-results/surfaces-r4-r4-floor-·-a-f-2c0dc--leaves-its-head-and-region-chromium-desktop/error-context.md
+
+
+[2/2] [chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region
+
+[WebServer] 6:43:39 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:43:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region
+READ r4-floor {"project":"chromium-desktop","rung":0.5,"bare":{"pad":0,"head":{"top":471,"height":52.8},"region":{"top":471,"height":408},"act":{"top":839,"height":40},"rows":0,"plateTop":450},"bar":{"pad":34,"head":{"top":471,"height":52.8},"region":{"top":471,"height":374},"act":{"top":805,"height":40},"rows":0,"plateTop":450}}
+
+  1 failed
+    [chromium-desktop] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region 
+  1 passed (8.0s)
+exit 1

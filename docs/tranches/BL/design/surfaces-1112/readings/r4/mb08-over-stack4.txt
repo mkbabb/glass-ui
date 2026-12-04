@@ -1,0 +1,24 @@
+Applied patch to 'src/components/dialog/ModalScrim.vue' cleanly.
+Applied patch to 'src/components/sheet/SheetContent.vue' with conflicts.
+Falling back to direct application...
+error: repository lacks the necessary blob to perform 3-way merge.
+Falling back to direct application...
+error: patch failed: src/components/sheet/detents/use.ts:300
+error: src/components/sheet/detents/use.ts: patch does not apply
+Applied patch to 'src/components/sheet/styles.css' cleanly.
+Applied patch to 'tests/components/sheet/sheet-floor-reopen.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-motion.test.ts' cleanly.
+Applied patch to 'tests/components/sheet/sheet-reach.test.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/setup.ts' cleanly.
+
+# Per file, on the stack of 49cc730ea with the eleven round 3 patches committed (tree mbx4):
+# SheetContent.vue, --3way: one conflict, the attribute pair. MB-08 drops the data-past-edge line;
+#   row 68's data-flush line follows it. Keep data-flush. The gap block and its listeners do not meet it.
+# detents/use.ts, plain with --reject: hunks 1-8, 11 and 12 apply (6, 7, 8, 11, 12 at offsets of 5 to 20
+#   lines); hunks 9 (@@ -300) and 10 (@@ -308) are rejected: row 167's armed press beside MB-08's
+#   takeOver(); spring?.stop(); in startDrag.
+
+# Again at 07:06 on the final stack (row 68 with its edge observer), sheet-rows' mb-08.over-r203.patch
+# then 71c5bb4b: the same two meeting points, SheetContent.vue's attribute pair (one conflict) and
+# detents/use.ts hunks 9 and 10 rejected; nothing else.

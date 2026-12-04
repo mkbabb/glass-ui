@@ -1,0 +1,31 @@
+surfaces stack: r85.patch:ok r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:ok r203.patch:ok r167.patch:ok r218.patch:ok r86.patch:ok r64c.patch:ok lf2.patch:ok
+slider 149, 219, M-15, then surfaces: 149-touch-intent.1120.patch:ok 219-no-carriers-disabled-press.1120.patch:ok M-15-touch-target.1120.patch:ok r85.patch:ok r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:ok r203.patch:ok r167.patch:ok r218.patch:ok r86.patch:ok r64c.patch:ok lf2.patch:ok
+surfaces, then slider 149, 219, M-15: r85.patch:ok r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:ok r203.patch:ok r167.patch:ok r218.patch:ok r86.patch:ok r64c.patch:ok lf2.patch:ok 149-touch-intent.1120.patch:ok 219-no-carriers-disabled-press.1120.patch:ok M-15-touch-target.1120.patch:ok
+149 then r85: 149-touch-intent.1120.patch:ok r85.patch:ok
+149 then r67: 149-touch-intent.1120.patch:ok r67.patch:ok
+149 then r65: 149-touch-intent.1120.patch:ok r65.patch:ok
+149 then r71: 149-touch-intent.1120.patch:ok r71.patch:ok
+149 then r68: 149-touch-intent.1120.patch:ok r68.patch:ok
+149 then r203: 149-touch-intent.1120.patch:ok r203.patch:ok
+149 then r167: 149-touch-intent.1120.patch:ok r167.patch:ok
+149 then r218: 149-touch-intent.1120.patch:ok r218.patch:ok
+149 then r86: 149-touch-intent.1120.patch:ok r86.patch:ok
+149 then r64c: 149-touch-intent.1120.patch:ok r64c.patch:ok
+149 then lf2: 149-touch-intent.1120.patch:ok lf2.patch:ok
+r203, then mb-08.over-r203: r203.patch:ok mb-08.over-r203.patch:ok
+    conflict: src/components/sheet/SheetContent.vue
+    conflict: src/components/sheet/detents/use.ts
+surfaces stack, then mb-08.over-r203: r85.patch:ok r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:ok r203.patch:ok r167.patch:ok r218.patch:ok r86.patch:ok r64c.patch:ok lf2.patch:ok mb-08.over-r203.patch:FAILS
+    conflict: src/components/sheet/SheetContent.vue
+mb-08, then r203.over-mb-08, then the rest: mb-08.patch:ok r203.over-mb-08.patch:ok r85.patch:3way-clean r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:FAILS
+surfaces stack, then dock-rail cure, GM-5, GM-12: r85.patch:ok r67.patch:ok r65.patch:ok r71.patch:ok r68.patch:ok r203.patch:ok r167.patch:ok r218.patch:ok r86.patch:ok r64c.patch:ok lf2.patch:ok cure.patch:ok GM-5.patch:3way-clean GM-12.patch:3way-clean
+mb-08 then r85: needs -3; conflicts: none
+mb-08 then r68: needs -3; conflicts: src/components/sheet/SheetContent.vue 
+mb-08 then r167: needs -3; conflicts: src/components/sheet/detents/use.ts 
+mb-08 then r203: needs -3; conflicts: src/components/sheet/detents/use.ts 
+mb-08 then r65: plain
+mb-08 then r71: plain
+mb-08 then r64c: plain
+release/11.2.0 at 49cc730ea (06:04), read 06:12: files changed since b3939cbb8 do not meet any patched file.
+stack on 49cc730ea: r85:ok r67:ok r65:ok r71:ok r68:ok r203:ok r167:ok r218:ok r86:ok r64c:ok lf2:ok
+alone on 49cc730ea: r85:ok r67:ok r65:ok r71:ok r68:ok r203:ok r167:ok r218:ok r86:ok r64c:ok lf2:ok

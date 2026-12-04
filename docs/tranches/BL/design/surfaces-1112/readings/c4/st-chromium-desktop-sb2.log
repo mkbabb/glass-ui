@@ -1,0 +1,20 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square
+[chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square
+READ c4-bar-width {"project":"chromium-desktop-sb","modal":true,"bar":15}
+
+
+[WebServer] 9:44:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ c4-bar {"project":"chromium-desktop-sb","modal":true,"bar":0,"clientWidth":1440,"right":1440,"flush":true,"radii":[24,0,0,24]}
+
+[2/2] [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square
+[chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square
+READ c4-bar-width {"project":"chromium-desktop-sb","modal":false,"bar":15}
+
+
+[WebServer] 9:44:56 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ c4-bar {"project":"chromium-desktop-sb","modal":false,"bar":15,"clientWidth":1425,"right":1425,"flush":true,"radii":[24,0,0,24]}
+
+  2 passed (4.6s)

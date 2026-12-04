@@ -1,0 +1,37 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b3
+
+stderr | tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > leaves a press on a control in the header to the control
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-detents.test.ts (10 tests | 1 failed) 124ms
+     × leaves a press on a control in the header to the control 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-detents.test.ts > SheetContent detents — anatomy > leaves a press on a control in the header to the control
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/sheet/sheet-detents.test.ts:224:30
+    222|             await nextTick();
+    223|             // A press on the header's bare surface is the sheet's dra…
+    224|             expect(captured).toBe(0);
+       |                              ^
+    225|             move(13, 10);
+    226|             await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  04:17:07
+   Duration  914ms (transform 409ms, setup 49ms, import 542ms, tests 124ms, environment 105ms)
+
+exit 1

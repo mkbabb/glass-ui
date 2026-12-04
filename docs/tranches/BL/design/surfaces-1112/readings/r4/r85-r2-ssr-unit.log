@@ -1,0 +1,64 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85-r2
+
+stderr | tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Dialog renders
+[Vue warn]: Unhandled error during execution of render function 
+  at <Dialog> 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Dialog in a ConfigProvider renders
+[Vue warn]: Unhandled error during execution of render function 
+  at <Dialog> 
+  at <ConfigProvider> 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Sheet renders
+[Vue warn]: Unhandled error during execution of render function 
+  at <Dialog> 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Sheet in a ConfigProvider renders
+[Vue warn]: Unhandled error during execution of render function 
+  at <Dialog> 
+  at <ConfigProvider> 
+  at <App>
+
+ ❯ tests/components/dialog/dialog-ssr.test.ts (4 tests | 4 failed) 9ms
+     × a Dialog renders 6ms
+     × a Dialog in a ConfigProvider renders 1ms
+     × a Sheet renders 0ms
+     × a Sheet in a ConfigProvider renders 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Dialog renders
+ FAIL  tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Dialog in a ConfigProvider renders
+ FAIL  tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Sheet renders
+ FAIL  tests/components/dialog/dialog-ssr.test.ts > a closed Dialog and Sheet on a server > a Sheet in a ConfigProvider renders
+TypeError: Right-hand side of 'instanceof' is not an object
+ ❯ ComputedRefImpl.fn src/components/_shared/overlay/shadow-modal.ts:38:16
+     36|     return computed(() => {
+     37|         const to = config?.teleportTo?.value;
+     38|         return to instanceof Element && to.getRootNode() instanceof Sh…
+       |                ^
+     39|     });
+     40| }
+ ❯ refreshComputed ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:422:28
+ ❯ ComputedRefImpl.get value [as value] ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1743:5
+ ❯ ComputedRefImpl.fn src/components/dialog/Dialog.vue:45:92
+ ❯ refreshComputed ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:422:28
+ ❯ ComputedRefImpl.get value [as value] ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1743:5
+ ❯ unref ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1568:45
+ ❯ Object.get ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1574:64
+ ❯ Proxy._sfc_render src/components/dialog/Dialog.vue:49:44
+ ❯ renderComponentRoot ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4598:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  06:28:58
+   Duration  853ms (transform 349ms, setup 56ms, import 546ms, tests 9ms, environment 117ms)
+
+exit 1

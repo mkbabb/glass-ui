@@ -1,0 +1,650 @@
+[guarded] waiting for the 'webkit' lock
+
+Running 72 tests using 1 worker
+
+[1/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:28:9 › c2 floor › a flush bottom sheet at its lowest rung, home bar 0
+
+[WebServer] 8:59:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:28:9 › c2 floor › a flush bottom sheet at its lowest rung, home bar 0
+C2 floor inset=0 {"env":"0px","t":"0.12","flush":true,"padEnd":"12px","plate":{"top":742.7,"bottom":913.7},"region":{"top":755.7,"bottom":900.7},"rows":{"scroll":145,"client":145},"grip":{"top":743.7,"bottom":755.7},"head":{"top":755.7,"bottom":802}}
+
+[2/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:28:9 › c2 floor › a flush bottom sheet at its lowest rung, home bar 34
+[3/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:75:5 › c2 lift › flush at the open, then lifted 300 px while open
+
+[WebServer] 8:59:18 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:75:5 › c2 lift › flush at the open, then lifted 300 px while open
+C2 lift up {"before":{"flush":true,"radii":[24,24,0,0],"padEnd":"12px","gap":0},"after":{"flush":false,"radii":[24,24,24,24],"padEnd":"12px","gap":300}}
+
+[4/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:87:5 › c2 lift › lifted 300 px at the open, then down to the edge while open
+
+[WebServer] 8:59:19 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:87:5 › c2 lift › lifted 300 px at the open, then down to the edge while open
+C2 lift down {"before":{"flush":false,"radii":[24,24,24,24],"padEnd":"12px","gap":300},"after":{"flush":true,"radii":[24,24,0,0],"padEnd":"12px","gap":0}}
+
+[5/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:102:5 › c2 clip › a menu drawn above a short sheet's first row
+
+[WebServer] 8:59:21 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:102:5 › c2 clip › a menu drawn above a short sheet's first row
+C2 clip {"menu":{"top":720,"bottom":760},"plateTop":755,"region":"hidden/auto","hit":"div[]"}
+
+  1) [webkit-phone] › tests-visual/critic2/c2.spec.ts:102:5 › c2 clip › a menu drawn above a short sheet's first row 
+
+    Error: the menu takes a press where it is drawn
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "menu"
+    Received: "div[]"
+
+      123 |         say("clip", read);
+      124 |         expect(read.menu.top, "the menu reaches above the plate's top edge").toBeLessThan(read.plateTop);
+    > 125 |         expect(read.hit, "the menu takes a press where it is drawn").toBe("menu");
+          |                                                                      ^
+      126 |     });
+      127 | });
+      128 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-st/tests-visual/critic2/c2.spec.ts:125:70
+
+    Error Context: tests-visual/test-results/critic2-c2-c2-clip-a-menu--b5ec8-e-a-short-sheet-s-first-row-webkit-phone/error-context.md
+
+
+[6/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:131:9 › c2 fit › a short bottom sheet without rungs lays out as before
+
+[WebServer] 8:59:23 AM [vite] (client) [console.error] [glass-ui] <Button> was given variant="ghost", which no longer exists and paints nothing. `variant` split into `emphasis` ("primary" | "secondary" | "quiet" | "text") and `tone` ("neutral" | "destructive"); `size="icon"` is `icon-only`; `size="default"` is `size="md"`.
+
+[WebServer] 8:59:23 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:131:9 › c2 fit › a short bottom sheet without rungs lays out as before
+C2 fit bottom {"plate":[390,192.5],"close":[333,13,44,44],"head":[13,13,364,58.5],"para":[13,91.5,364,24],"foot":[13,135.5,364,44],"act":[282.8,135.5,94.2,44]}
+
+[7/72] [webkit-phone] › tests-visual/critic2/c2.spec.ts:131:9 › c2 fit › a short top sheet without rungs lays out as before
+
+[WebServer] 8:59:25 AM [vite] (client) [console.error] [glass-ui] <Button> was given variant="ghost", which no longer exists and paints nothing. `variant` split into `emphasis` ("primary" | "secondary" | "quiet" | "text") and `tone` ("neutral" | "destructive"); `size="icon"` is `icon-only`; `size="default"` is `size="md"`.
+
+[WebServer] 8:59:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic2/c2.spec.ts:131:9 › c2 fit › a short top sheet without rungs lays out as before
+C2 fit top {"plate":[390,192.5],"close":[333,13,44,44],"head":[13,13,364,58.5],"para":[13,91.5,364,24],"foot":[13,135.5,364,44],"act":[282.8,135.5,94.2,44]}
+
+[8/72] [webkit-phone] › tests-visual/critic3/c3.spec.ts:94:5 › c3 rise: a sheet set in from its edge never reads flush on its way in
+
+[WebServer] 8:59:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic3/c3.spec.ts:94:5 › c3 rise: a sheet set in from its edge never reads flush on its way in
+READ c3 rise webkit-phone {"inset":0,"frames":70,"travel":{"first":1059.7,"f5":907.3,"f15":776.5,"firstOpacity":1},"flushFrames":0,"firstFlush":null,"flips":[],"maxFooterStep":0,"at":-1,"rest":{"i":0,"flush":false,"rbl":24,"padEnd":12,"minH":171,"top":460.2,"bottom":764,"footer":237.8,"opacity":1,"gap":80}}
+
+[9/72] [webkit-phone] › tests-visual/critic3/c3.spec.ts:94:5 › c3 rise reduced: a sheet set in from its edge never reads flush on its way in
+
+[WebServer] 8:59:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic3/c3.spec.ts:94:5 › c3 rise reduced: a sheet set in from its edge never reads flush on its way in
+READ c3 rise reduced webkit-phone {"inset":0,"frames":70,"travel":{"first":764,"f5":764,"f15":764,"firstOpacity":0.1},"flushFrames":0,"firstFlush":null,"flips":[],"maxFooterStep":0,"at":-1,"rest":{"i":0,"flush":false,"rbl":24,"padEnd":12,"minH":171,"top":460.2,"bottom":764,"footer":237.8,"opacity":1,"gap":80}}
+
+[10/72] [webkit-phone] › tests-visual/critic3/c3.spec.ts:124:1 › c3 drag: a sheet set in from its edge, dragged past the edge and back, never jumps
+
+[WebServer] 8:59:33 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic3/c3.spec.ts:124:1 › c3 drag: a sheet set in from its edge, dragged past the edge and back, never jumps
+READ c3 drag webkit-phone {"inset":0,"steps":150,"deepest":87.20000000000005,"flips":[],"worst":{"at":52,"top":4.000000000000057,"bottom":0},"around":[{"dy":44,"top":504.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":48,"top":508.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":52,"top":512.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":56,"top":516.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":60,"top":520.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":60,"top":520.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":56,"top":516.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":52,"top":512.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":48,"top":508.2,"bottom":764,"flush":false,"padEnd":12,"minH":171},{"dy":44,"top":504.2,"bottom":764,"flush":false,"padEnd":12,"minH":171}]}
+
+[11/72] [webkit-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts
+
+[WebServer] 8:59:38 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts
+READ c3 wc dialog webkit-phone {"before":"INPUT","leavingFrames":13,"heldInLeaving":0,"firstTrigger":0,"firstLeaving":0,"end":{"f":59,"focus":"trigger","state":null},"sample":[{"f":0,"focus":"trigger","state":"closed"},{"f":1,"focus":"trigger","state":"closed"},{"f":2,"focus":"trigger","state":"closed"},{"f":3,"focus":"trigger","state":"closed"},{"f":4,"focus":"trigger","state":"closed"},{"f":5,"focus":"trigger","state":"closed"},{"f":6,"focus":"trigger","state":"closed"},{"f":7,"focus":"trigger","state":"closed"},{"f":8,"focus":"trigger","state":"closed"},{"f":9,"focus":"trigger","state":"closed"},{"f":10,"focus":"trigger","state":"closed"},{"f":11,"focus":"trigger","state":"closed"}]}
+
+[12/72] [webkit-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts
+
+[WebServer] 8:59:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts
+READ c3 wc sheet webkit-phone {"before":"INPUT","leavingFrames":15,"heldInLeaving":0,"firstTrigger":0,"firstLeaving":0,"end":{"f":59,"focus":"trigger","state":null},"sample":[{"f":0,"focus":"trigger","state":"closed"},{"f":1,"focus":"trigger","state":"closed"},{"f":2,"focus":"trigger","state":"closed"},{"f":3,"focus":"trigger","state":"closed"},{"f":4,"focus":"trigger","state":"closed"},{"f":5,"focus":"trigger","state":"closed"},{"f":6,"focus":"trigger","state":"closed"},{"f":7,"focus":"trigger","state":"closed"},{"f":8,"focus":"trigger","state":"closed"},{"f":9,"focus":"trigger","state":"closed"},{"f":10,"focus":"trigger","state":"closed"},{"f":11,"focus":"trigger","state":"closed"}]}
+
+[13/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame
+
+[WebServer] 8:59:43 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 8:59:43 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root dialog: Escape from a field sends focus to the opener from the first leaving frame
+READ c4-layer {"project":"webkit-phone","root":"closed","kind":"dialog","hidden":"true","before":"field","leaving":12,"runs":[["field/closed",1],["body/closed",11],["trigger/gone",78]],"calls":["button -> button","trigger -> trigger"]}
+
+[14/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root sheet: Escape from a field sends focus to the opener from the first leaving frame
+
+[WebServer] 8:59:46 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 8:59:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · closed root sheet: Escape from a field sends focus to the opener from the first leaving frame
+READ c4-layer {"project":"webkit-phone","root":"closed","kind":"sheet","hidden":"true","before":"field","leaving":15,"runs":[["field/closed",1],["body/closed",14],["trigger/gone",75]],"calls":["button -> button","trigger -> trigger"]}
+
+[15/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · open root dialog: Escape from a field sends focus to the opener from the first leaving frame
+
+[WebServer] 8:59:49 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 8:59:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · open root dialog: Escape from a field sends focus to the opener from the first leaving frame
+READ c4-layer {"project":"webkit-phone","root":"open","kind":"dialog","hidden":"true","before":"field","leaving":13,"runs":[["trigger/closed",13],["trigger/gone",77]],"calls":["button -> button","trigger -> trigger","trigger -> trigger"]}
+
+[16/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · open root sheet: Escape from a field sends focus to the opener from the first leaving frame
+
+[WebServer] 8:59:51 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 8:59:51 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/critic4/c4.spec.ts:48:9 › c4 layer · open root sheet: Escape from a field sends focus to the opener from the first leaving frame
+READ c4-layer {"project":"webkit-phone","root":"open","kind":"sheet","hidden":"true","before":"field","leaving":15,"runs":[["trigger/closed",15],["trigger/gone",75]],"calls":["button -> button","trigger -> trigger","trigger -> trigger"]}
+
+[17/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square
+[18/72] [webkit-phone] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square
+[19/72] [webkit-phone] › tests-visual/surfaces/ha-sheet.spec.ts:70:1 › ha sheet · opens at its rung, its anchored corners and its pad
+
+[WebServer] 8:59:55 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/ha-sheet.spec.ts:70:1 › ha sheet · opens at its rung, its anchored corners and its pad
+READ open {"project":"webkit-phone","vh":844,"read":{"top":379.8,"bottom":844,"corners":{"tl":"24px","tr":"24px","bl":"0px","br":"0px"},"padBottom":"12px","safeBottomRule":true,"background":"color(srgb 0.994 0.96 0.926)","surface":"opaque","bodyScrolls":true},"rest":{"t":1545,"y":379.8,"o":1,"state":"open"},"errors":[],"frames":[{"t":0,"y":null,"o":null,"state":null},{"t":12,"y":null,"o":null,"state":null},{"t":28,"y":null,"o":null,"state":null},{"t":29,"y":null,"o":null,"state":null},{"t":48,"y":844,"o":1,"state":"open"},{"t":62,"y":831.6,"o":1,"state":"open"},{"t":78,"y":806.9,"o":1,"state":"open"},{"t":94,"y":769.3,"o":1,"state":"open"},{"t":112,"y":726.8,"o":1,"state":"open"},{"t":128,"y":677.7,"o":1,"state":"open"},{"t":145,"y":635.6,"o":1,"state":"open"},{"t":160,"y":594,"o":1,"state":"open"},{"t":179,"y":560.8,"o":1,"state":"open"},{"t":194,"y":523.9,"o":1,"state":"open"},{"t":210,"y":498.8,"o":1,"state":"open"},{"t":227,"y":475.8,"o":1,"state":"open"},{"t":246,"y":455.3,"o":1,"state":"open"},{"t":261,"y":436.7,"o":1,"state":"open"},{"t":278,"y":424.8,"o":1,"state":"open"},{"t":295,"y":413.8,"o":1,"state":"open"},{"t":311,"y":405.1,"o":1,"state":"open"},{"t":327,"y":398.6,"o":1,"state":"open"},{"t":345,"y":393.5,"o":1,"state":"open"},{"t":361,"y":389.2,"o":1,"state":"open"},{"t":380,"y":386.3,"o":1,"state":"open"},{"t":396,"y":383.8,"o":1,"state":"open"},{"t":411,"y":382.2,"o":1,"state":"open"},{"t":428,"y":381.2,"o":1,"state":"open"},{"t":445,"y":380.3,"o":1,"state":"open"},{"t":461,"y":379.8,"o":1,"state":"open"},{"t":479,"y":379.8,"o":1,"state":"open"},{"t":495,"y":379.8,"o":1,"state":"open"},{"t":510,"y":379.8,"o":1,"state":"open"},{"t":529,"y":379.8,"o":1,"state":"open"},{"t":545,"y":379.8,"o":1,"state":"open"},{"t":561,"y":379.8,"o":1,"state":"open"},{"t":578,"y":379.8,"o":1,"state":"open"},{"t":595,"y":379.8,"o":1,"state":"open"},{"t":611,"y":379.8,"o":1,"state":"open"},{"t":628,"y":379.8,"o":1,"state":"open"},{"t":645,"y":379.8,"o":1,"state":"open"},{"t":661,"y":379.8,"o":1,"state":"open"},{"t":678,"y":379.8,"o":1,"state":"open"},{"t":695,"y":379.8,"o":1,"state":"open"},{"t":713,"y":379.8,"o":1,"state":"open"},{"t":728,"y":379.8,"o":1,"state":"open"},{"t":744,"y":379.8,"o":1,"state":"open"},{"t":763,"y":379.8,"o":1,"state":"open"},{"t":778,"y":379.8,"o":1,"state":"open"},{"t":794,"y":379.8,"o":1,"state":"open"}]}
+
+[20/72] [webkit-phone] › tests-visual/surfaces/ha-sheet.spec.ts:119:1 › ha sheet · a fling to 0 the host refuses springs back to its rung
+
+[WebServer] 8:59:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/ha-sheet.spec.ts:119:1 › ha sheet · a fling to 0 the host refuses springs back to its rung
+READ fling {"project":"webkit-phone","vh":844,"before":379.8125,"last":{"t":1931,"y":379.8,"o":1,"state":"open"},"maxY":756.8,"asks":[true,false],"frames":[{"t":0,"y":379.8,"o":1,"state":"open"},{"t":3,"y":379.8,"o":1,"state":"open"},{"t":14,"y":379.8,"o":1,"state":"open"},{"t":31,"y":439.8,"o":1,"state":"open"},{"t":48,"y":499.8,"o":1,"state":"open"},{"t":63,"y":559.8,"o":1,"state":"open"},{"t":81,"y":619.8,"o":1,"state":"open"},{"t":97,"y":619.8,"o":1,"state":"open"},{"t":116,"y":679.8,"o":1,"state":"open"},{"t":131,"y":739.8,"o":1,"state":"open"},{"t":148,"y":739.8,"o":1,"state":"open"},{"t":164,"y":756.8,"o":1,"state":"open"},{"t":181,"y":733.5,"o":1,"state":"open"},{"t":198,"y":687.9,"o":1,"state":"open"},{"t":216,"y":634.8,"o":1,"state":"open"},{"t":231,"y":579.7,"o":1,"state":"open"},{"t":247,"y":538.4,"o":1,"state":"open"},{"t":266,"y":500.6,"o":1,"state":"open"},{"t":279,"y":464.3,"o":1,"state":"open"},{"t":298,"y":444.6,"o":1,"state":"open"},{"t":314,"y":422.4,"o":1,"state":"open"},{"t":332,"y":408.7,"o":1,"state":"open"},{"t":348,"y":397.7,"o":1,"state":"open"},{"t":366,"y":390.8,"o":1,"state":"open"},{"t":381,"y":385.6,"o":1,"state":"open"},{"t":396,"y":382.8,"o":1,"state":"open"},{"t":415,"y":381,"o":1,"state":"open"},{"t":431,"y":379.6,"o":1,"state":"open"},{"t":447,"y":379,"o":1,"state":"open"},{"t":464,"y":378.7,"o":1,"state":"open"},{"t":480,"y":378.7,"o":1,"state":"open"},{"t":499,"y":378.8,"o":1,"state":"open"},{"t":515,"y":378.9,"o":1,"state":"open"},{"t":531,"y":379.1,"o":1,"state":"open"},{"t":548,"y":379.2,"o":1,"state":"open"},{"t":564,"y":379.3,"o":1,"state":"open"},{"t":580,"y":379.5,"o":1,"state":"open"},{"t":598,"y":379.5,"o":1,"state":"open"},{"t":614,"y":379.6,"o":1,"state":"open"},{"t":631,"y":379.7,"o":1,"state":"open"},{"t":647,"y":379.7,"o":1,"state":"open"},{"t":663,"y":379.8,"o":1,"state":"open"},{"t":682,"y":379.8,"o":1,"state":"open"},{"t":698,"y":379.8,"o":1,"state":"open"},{"t":715,"y":379.8,"o":1,"state":"open"},{"t":731,"y":379.8,"o":1,"state":"open"},{"t":748,"y":379.8,"o":1,"state":"open"},{"t":763,"y":379.8,"o":1,"state":"open"},{"t":780,"y":379.8,"o":1,"state":"open"},{"t":799,"y":379.8,"o":1,"state":"open"},{"t":814,"y":379.8,"o":1,"state":"open"},{"t":831,"y":379.8,"o":1,"state":"open"},{"t":850,"y":379.8,"o":1,"state":"open"},{"t":865,"y":379.8,"o":1,"state":"open"},{"t":879,"y":379.8,"o":1,"state":"open"},{"t":898,"y":379.8,"o":1,"state":"open"},{"t":913,"y":379.8,"o":1,"state":"open"},{"t":931,"y":379.8,"o":1,"state":"open"},{"t":946,"y":379.8,"o":1,"state":"open"},{"t":965,"y":379.8,"o":1,"state":"open"},{"t":981,"y":379.8,"o":1,"state":"open"},{"t":998,"y":379.8,"o":1,"state":"open"},{"t":1014,"y":379.8,"o":1,"state":"open"},{"t":1030,"y":379.8,"o":1,"state":"open"},{"t":1048,"y":379.8,"o":1,"state":"open"},{"t":1064,"y":379.8,"o":1,"state":"open"},{"t":1081,"y":379.8,"o":1,"state":"open"},{"t":1097,"y":379.8,"o":1,"state":"open"},{"t":1115,"y":379.8,"o":1,"state":"open"},{"t":1131,"y":379.8,"o":1,"state":"open"},{"t":1148,"y":379.8,"o":1,"state":"open"},{"t":1164,"y":379.8,"o":1,"state":"open"},{"t":1181,"y":379.8,"o":1,"state":"open"},{"t":1197,"y":379.8,"o":1,"state":"open"},{"t":1215,"y":379.8,"o":1,"state":"open"},{"t":1231,"y":379.8,"o":1,"state":"open"},{"t":1249,"y":379.8,"o":1,"state":"open"},{"t":1264,"y":379.8,"o":1,"state":"open"},{"t":1281,"y":379.8,"o":1,"state":"open"},{"t":1298,"y":379.8,"o":1,"state":"open"},{"t":1314,"y":379.8,"o":1,"state":"open"},{"t":1331,"y":379.8,"o":1,"state":"open"},{"t":1348,"y":379.8,"o":1,"state":"open"},{"t":1363,"y":379.8,"o":1,"state":"open"},{"t":1382,"y":379.8,"o":1,"state":"open"},{"t":1398,"y":379.8,"o":1,"state":"open"},{"t":1414,"y":379.8,"o":1,"state":"open"},{"t":1431,"y":379.8,"o":1,"state":"open"},{"t":1447,"y":379.8,"o":1,"state":"open"},{"t":1466,"y":379.8,"o":1,"state":"open"}]}
+
+[21/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:17:1 › r2 live · two roots deep beside live regions: the buttons beside them hidden, the regions kept
+
+[WebServer] 9:00:01 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:01 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:02 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:02 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:17:1 › r2 live · two roots deep beside live regions: the buttons beside them hidden, the regions kept
+READ r2-live {"project":"webkit-phone","rounds":[{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"live":2,"pageAfter":1,"cardAfter":1,"liveAfter":2},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"live":2,"pageAfter":1,"cardAfter":1,"liveAfter":2}]}
+
+[22/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:53:1 › r2 ring · a bottom sheet with no rungs: the last button's ring whole, the bleeding row to the plate's edge
+
+[WebServer] 9:00:03 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:53:1 › r2 ring · a bottom sheet with no rungs: the last button's ring whole, the bleeding row to the plate's edge
+READ r2-ring {"project":"webkit-phone","read":{"focusVisible":true,"region":{"l":1,"r":389,"t":684.5,"b":843,"overflowX":"hidden","overflowY":"auto","scrollW":388,"clientW":388,"scrollH":159,"clientH":159},"plate":{"l":0,"r":390,"t":683.5,"b":844},"act":{"l":13,"r":377,"t":787,"b":831},"bleed":{"l":1,"r":389,"t":735,"b":779}},"inline":{"ring":69.6,"pad":112.3},"end":{"ring":66.6,"pad":106.7}}
+
+[23/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:119:1 › r2 lift · square corners and the home-bar pad on a flush plate only
+
+[WebServer] 9:00:05 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:07 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:08 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:11 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:119:1 › r2 lift · square corners and the home-bar pad on a flush plate only
+READ r2-lift {"project":"webkit-phone","reads":[{"side":"bottom","at":0,"det":false,"corners":["24px","24px","0px","0px"],"pad":["12px","12px"],"flush":true,"gap":0},{"side":"bottom","at":80,"det":false,"corners":["24px","24px","24px","24px"],"pad":["12px","12px"],"flush":false,"gap":80},{"side":"bottom","at":0,"det":true,"corners":["24px","24px","0px","0px"],"pad":["12px","12px"],"flush":true,"gap":0},{"side":"bottom","at":64,"det":true,"corners":["24px","24px","24px","24px"],"pad":["12px","12px"],"flush":false,"gap":64},{"side":"top","at":0,"det":false,"corners":["0px","0px","24px","24px"],"pad":["12px","12px"],"flush":true,"gap":0},{"side":"right","at":0,"det":false,"corners":["24px","0px","0px","24px"],"pad":["12px","12px"],"flush":true,"gap":0},{"side":"right","at":12,"det":false,"corners":["24px","24px","24px","24px"],"pad":["12px","12px"],"flush":false,"gap":12},{"side":"left","at":12,"det":false,"corners":["24px","24px","24px","24px"],"pad":["12px","12px"],"flush":false,"gap":12}]}
+
+[24/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:202:1 › r2 reduced refused · under Reduce Motion a refused fling never moves the sheet while it shows
+
+[WebServer] 9:00:18 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:202:1 › r2 reduced refused · under Reduce Motion a refused fling never moves the sheet while it shows
+READ r2-reduced-refused {"project":"webkit-phone","rest":379.8125,"released":159,"last":{"t":1359,"y":379.8,"o":1,"state":"open"},"shownStep":0,"minO":0,"asks":[true,false],"frames":[{"t":142,"y":739.8,"o":1,"state":"open"},{"t":159,"y":739.8,"o":1,"state":"open"},{"t":176,"y":739.8,"o":0.99,"state":"open"},{"t":191,"y":739.8,"o":0.923,"state":"open"},{"t":208,"y":739.8,"o":0.853,"state":"open"},{"t":226,"y":739.8,"o":0.767,"state":"open"},{"t":242,"y":739.8,"o":0.67,"state":"open"},{"t":259,"y":739.8,"o":0.58,"state":"open"},{"t":276,"y":739.8,"o":0.483,"state":"open"},{"t":292,"y":739.8,"o":0.386,"state":"open"},{"t":309,"y":739.8,"o":0.297,"state":"open"},{"t":326,"y":739.8,"o":0.207,"state":"open"},{"t":342,"y":739.8,"o":0.123,"state":"open"},{"t":359,"y":739.8,"o":0.052,"state":"open"},{"t":376,"y":739.8,"o":0,"state":"open"},{"t":392,"y":379.8,"o":0,"state":"open"},{"t":409,"y":379.8,"o":0.048,"state":"open"},{"t":426,"y":379.8,"o":0.123,"state":"open"},{"t":442,"y":379.8,"o":0.207,"state":"open"},{"t":459,"y":379.8,"o":0.292,"state":"open"},{"t":474,"y":379.8,"o":0.386,"state":"open"},{"t":491,"y":379.8,"o":0.471,"state":"open"},{"t":509,"y":379.8,"o":0.568,"state":"open"},{"t":526,"y":379.8,"o":0.67,"state":"open"},{"t":542,"y":379.8,"o":0.762,"state":"open"},{"t":559,"y":379.8,"o":0.844,"state":"open"},{"t":576,"y":379.8,"o":0.923,"state":"open"},{"t":593,"y":379.8,"o":0.99,"state":"open"},{"t":609,"y":379.8,"o":1,"state":"open"},{"t":625,"y":379.8,"o":1,"state":"open"},{"t":642,"y":379.8,"o":1,"state":"open"},{"t":659,"y":379.8,"o":1,"state":"open"},{"t":676,"y":379.8,"o":1,"state":"open"},{"t":692,"y":379.8,"o":1,"state":"open"},{"t":709,"y":379.8,"o":1,"state":"open"},{"t":726,"y":379.8,"o":1,"state":"open"},{"t":743,"y":379.8,"o":1,"state":"open"},{"t":759,"y":379.8,"o":1,"state":"open"},{"t":776,"y":379.8,"o":1,"state":"open"},{"t":792,"y":379.8,"o":1,"state":"open"}]}
+
+[25/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:243:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot
+
+[WebServer] 9:00:21 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:243:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot
+READ r2-frost {"project":"webkit-phone","read":{"anchors":true,"plate":"none","plateBox":[98,0,293,844],"band":"blur(34px) saturate(1.5)","bandBox":[98,0,293,844]},"range":97.1}
+
+[26/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it
+
+[WebServer] 9:00:23 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it
+READ r2-touch {"project":"webkit-phone","rest":{"hover":false,"hoverMedia":false,"light":"0","bg":"color(srgb 0.203993 0.148252 0.08296 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216129 0.003491 0.005182 / 0.05)"},"tapped":{"hover":true,"hoverMedia":false,"light":"0","bg":"color(srgb 0.203993 0.148252 0.08296 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216129 0.003491 0.005182 / 0.05)"}}
+
+[27/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:311:1 › r2 chip · a pill Chip is round-ended at every size; a cell keeps the card's corner
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:311:1 › r2 chip · a pill Chip is round-ended at every size; a cell keeps the card's corner
+READ r2-chip {"project":"webkit-phone","read":[{"k":"xs","h":17.8,"w":49.7,"r":"340282346638528859811704183484516925440px","drawn":8.9},{"k":"sm","h":26.2,"w":73.1,"r":"340282346638528859811704183484516925440px","drawn":13.1},{"k":"md","h":31.6,"w":81.1,"r":"340282346638528859811704183484516925440px","drawn":15.8},{"k":"lg","h":40,"w":100.7,"r":"340282346638528859811704183484516925440px","drawn":20},{"k":"cell","h":33.8,"w":35.9,"r":"16px","drawn":16},{"k":"icon","h":48,"w":48,"r":"50%","drawn":24}]}
+
+[28/72] [webkit-phone] › tests-visual/surfaces/r2.spec.ts:330:1 › r2 pool · a light Dialog over the plain ground: the ground beside it against the far corner
+[webkit-phone] › tests-visual/surfaces/r2.spec.ts:330:1 › r2 pool · a light Dialog over the plain ground: the ground beside it against the far corner
+READ r2-pool {"project":"webkit-phone","read":{"plate":[20,354,350,137],"corner":137.3,"above":126.6,"below":124.7,"aboveFar":128.5,"side":null,"veil":{"bg":"oklab(0.28 0.011971 0.032889 / 0.11)","image":"none","filter":"blur(20px) saturate(1.5)","mask":"linear-gradient(to right, rgba(0, 0, 0, 0) calc(50% - 320px), rgb(0, 0, 0) calc(50% - 208px), rgb(0, 0, 0) calc(50% + 208px), rgba(0, 0, 0, 0) calc(50% + 320px)","opacity":"1"}}}
+
+[29/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 9:00:29 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:30 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:32 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"webkit-phone","variant":"seven roots","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[30/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 9:00:35 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:35 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:37 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:38 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:38 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, dark: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"webkit-phone","variant":"seven roots, dark","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[31/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 9:00:41 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:41 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:42 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 9:00:42 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:44 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:44 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · seven roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"webkit-phone","variant":"seven roots, Reduce Motion","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[32/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 9:00:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:47 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"webkit-phone","variant":"no shadow roots","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[33/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+
+[WebServer] 9:00:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:53 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 9:00:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:117:5 › r3 nest · no shadow roots, Reduce Motion: the sheet in the tree, the page beside it hidden, three closes leave nothing hidden
+READ r3-nest {"project":"webkit-phone","variant":"no shadow roots, Reduce Motion","cycles":[{"cycle":1,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":2,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}},{"cycle":3,"open":{"byRole":1,"byRoleHidden":1,"heading":1,"snapshot":153,"lock":1,"headline":1,"lights":0,"beside":0,"body":["home-assistant","action-handler aria-hidden marker"],"chain":[],"ariaErrors":0},"closed":{"lights":1,"beside":7,"headline":1,"body":["home-assistant","action-handler"],"chain":[]}}]}
+
+[34/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:163:1 › r3 focus · the house sheet, its opener handed over: Escape returns focus to it
+
+[WebServer] 9:00:56 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:56 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:163:1 › r3 focus · the house sheet, its opener handed over: Escape returns focus to it
+READ r3-focus-pass {"project":"webkit-phone","whileOpen":"h2.sheet-title","steps":[{"t":5,"at":"h2.sheet-title"},{"t":23,"at":"body"},{"t":394,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+[35/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body
+
+[WebServer] 9:00:59 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:00:59 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:172:1 › r3 focus · the house sheet, its opener focused by the host at the press: focus goes to it at the close, never to body
+READ r3-focus-hand {"project":"webkit-phone","whileOpen":"h2.sheet-title","steps":[{"t":17,"at":"button#opens-go"}],"end":"button#opens-go","reports":1}
+
+[36/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:181:1 › r3 focus · the room sheet, its opener dropped: the host falls back to what held focus (a reading)
+
+[WebServer] 9:01:01 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 9:01:01 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:181:1 › r3 focus · the room sheet, its opener dropped: the host falls back to what held focus (a reading)
+READ r3-focus-drop {"project":"webkit-phone","whileOpen":"h2.sheet-title","steps":[{"t":1,"at":"h2.sheet-title"},{"t":36,"at":"body"}],"end":"body","reports":1}
+
+[37/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body
+
+[WebServer] 9:01:03 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:03 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger: focus goes to it at the close, never to body
+READ r3-focus-trigger {"project":"webkit-phone","light":false,"whileOpen":"button","steps":[{"t":9,"at":"button#trigger"}],"end":"button#trigger","reports":0}
+
+[38/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger, no shadow roots: focus goes to it at the close, never to body
+
+[WebServer] 9:01:06 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:190:5 › r3 focus · glass's own trigger, no shadow roots: focus goes to it at the close, never to body
+READ r3-focus-trigger {"project":"webkit-phone","light":true,"whileOpen":"button","steps":[{"t":7,"at":"button#trigger"}],"end":"button#trigger","reports":0}
+
+[39/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · seven roots: the sheet plays its exit before the host hears the close
+
+[WebServer] 9:01:08 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:08 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · seven roots: the sheet plays its exit before the host hears the close
+READ r3-leave {"project":"webkit-phone","variant":"seven roots","frames":23,"first":{"t":13,"top":23.4,"o":"1","reports":0},"last":{"t":380,"top":842,"o":"1","reports":0},"reportAt":397,"goneAt":397,"film":[{"t":13,"top":23.4,"o":"1","reports":0},{"t":30,"top":80.6,"o":"1","reports":0},{"t":45,"top":146.7,"o":"1","reports":0},{"t":64,"top":239.5,"o":"1","reports":0},{"t":80,"top":318.6,"o":"1","reports":0},{"t":96,"top":394.3,"o":"1","reports":0},{"t":113,"top":468.5,"o":"1","reports":0},{"t":130,"top":534.9,"o":"1","reports":0},{"t":146,"top":589.6,"o":"1","reports":0},{"t":165,"top":645.1,"o":"1","reports":0},{"t":179,"top":682,"o":"1","reports":0},{"t":198,"top":717.1,"o":"1","reports":0},{"t":213,"top":744.3,"o":"1","reports":0},{"t":230,"top":767.8,"o":"1","reports":0},{"t":246,"top":785.7,"o":"1","reports":0},{"t":263,"top":800.8,"o":"1","reports":0},{"t":280,"top":812.6,"o":"1","reports":0},{"t":296,"top":821.2,"o":"1","reports":0},{"t":314,"top":828.5,"o":"1","reports":0},{"t":329,"top":833.2,"o":"1","reports":0},{"t":347,"top":837.3,"o":"1","reports":0},{"t":363,"top":840,"o":"1","reports":0},{"t":380,"top":842,"o":"1","reports":0},{"t":397,"top":null,"o":null,"reports":1},{"t":411,"top":null,"o":null,"reports":1},{"t":428,"top":null,"o":null,"reports":1},{"t":444,"top":null,"o":null,"reports":1},{"t":463,"top":null,"o":null,"reports":1},{"t":482,"top":null,"o":null,"reports":1},{"t":494,"top":null,"o":null,"reports":1},{"t":511,"top":null,"o":null,"reports":1},{"t":528,"top":null,"o":null,"reports":1},{"t":544,"top":null,"o":null,"reports":1},{"t":561,"top":null,"o":null,"reports":1},{"t":578,"top":null,"o":null,"reports":1},{"t":594,"top":null,"o":null,"reports":1},{"t":613,"top":null,"o":null,"reports":1},{"t":628,"top":null,"o":null,"reports":1},{"t":644,"top":null,"o":null,"reports":1},{"t":661,"top":null,"o":null,"reports":1},{"t":678,"top":null,"o":null,"reports":1},{"t":694,"top":null,"o":null,"reports":1},{"t":711,"top":null,"o":null,"reports":1},{"t":728,"top":null,"o":null,"reports":1},{"t":744,"top":null,"o":null,"reports":1},{"t":761,"top":null,"o":null,"reports":1},{"t":777,"top":null,"o":null,"reports":1},{"t":796,"top":null,"o":null,"reports":1},{"t":811,"top":null,"o":null,"reports":1},{"t":828,"top":null,"o":null,"reports":1}]}
+
+[40/72] [webkit-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · no shadow roots: the sheet plays its exit before the host hears the close
+
+[WebServer] 9:01:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r3.spec.ts:204:5 › r3 leave · no shadow roots: the sheet plays its exit before the host hears the close
+READ r3-leave {"project":"webkit-phone","variant":"no shadow roots","frames":23,"first":{"t":6,"top":20.9,"o":"1","reports":0},"last":{"t":374,"top":842,"o":"1","reports":0},"reportAt":391,"goneAt":391,"film":[{"t":6,"top":20.9,"o":"1","reports":0},{"t":23,"top":76.6,"o":"1","reports":0},{"t":38,"top":142,"o":"1","reports":0},{"t":57,"top":234.5,"o":"1","reports":0},{"t":73,"top":313.7,"o":"1","reports":0},{"t":92,"top":403.4,"o":"1","reports":0},{"t":106,"top":464.4,"o":"1","reports":0},{"t":123,"top":531.2,"o":"1","reports":0},{"t":139,"top":586.4,"o":"1","reports":0},{"t":157,"top":639.7,"o":"1","reports":0},{"t":173,"top":679.7,"o":"1","reports":0},{"t":190,"top":715.2,"o":"1","reports":0},{"t":206,"top":742.7,"o":"1","reports":0},{"t":222,"top":765.3,"o":"1","reports":0},{"t":240,"top":786.7,"o":"1","reports":0},{"t":256,"top":800,"o":"1","reports":0},{"t":273,"top":811.9,"o":"1","reports":0},{"t":290,"top":821.2,"o":"1","reports":0},{"t":306,"top":827.8,"o":"1","reports":0},{"t":322,"top":832.9,"o":"1","reports":0},{"t":340,"top":837.1,"o":"1","reports":0},{"t":356,"top":839.8,"o":"1","reports":0},{"t":374,"top":842,"o":"1","reports":0},{"t":391,"top":null,"o":null,"reports":1},{"t":404,"top":null,"o":null,"reports":1},{"t":420,"top":null,"o":null,"reports":1},{"t":439,"top":null,"o":null,"reports":1},{"t":454,"top":null,"o":null,"reports":1},{"t":473,"top":null,"o":null,"reports":1},{"t":487,"top":null,"o":null,"reports":1},{"t":504,"top":null,"o":null,"reports":1},{"t":521,"top":null,"o":null,"reports":1},{"t":536,"top":null,"o":null,"reports":1},{"t":553,"top":null,"o":null,"reports":1},{"t":572,"top":null,"o":null,"reports":1},{"t":587,"top":null,"o":null,"reports":1},{"t":605,"top":null,"o":null,"reports":1},{"t":621,"top":null,"o":null,"reports":1},{"t":640,"top":null,"o":null,"reports":1},{"t":654,"top":null,"o":null,"reports":1},{"t":671,"top":null,"o":null,"reports":1},{"t":688,"top":null,"o":null,"reports":1},{"t":704,"top":null,"o":null,"reports":1},{"t":723,"top":null,"o":null,"reports":1},{"t":738,"top":null,"o":null,"reports":1},{"t":754,"top":null,"o":null,"reports":1},{"t":772,"top":null,"o":null,"reports":1},{"t":788,"top":null,"o":null,"reports":1},{"t":804,"top":null,"o":null,"reports":1},{"t":821,"top":null,"o":null,"reports":1}]}
+
+[41/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:102:5 › r4 kb · a sheet without rungs, opened flush, lifted onto the keyboard and lowered off it
+
+[WebServer] 9:01:12 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:102:5 › r4 kb · a sheet without rungs, opened flush, lifted onto the keyboard and lowered off it
+READ r4-kb-from-flush {"project":"webkit-phone","det":false,"inset":0,"before":{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},"up":[{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12}],"down":[{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}]}
+
+[42/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:129:5 › r4 kb · a sheet without rungs, opened on the keyboard, lowered off it and lifted again
+
+[WebServer] 9:01:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:129:5 › r4 kb · a sheet without rungs, opened on the keyboard, lowered off it and lifted again
+READ r4-kb-from-lifted {"project":"webkit-phone","det":false,"inset":0,"before":{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},"down":[{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}],"up":[{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12}]}
+
+[43/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:102:5 › r4 kb · a sheet on Home Assistant's rungs, opened flush, lifted onto the keyboard and lowered off it
+
+[WebServer] 9:01:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:102:5 › r4 kb · a sheet on Home Assistant's rungs, opened flush, lifted onto the keyboard and lowered off it
+READ r4-kb-from-flush {"project":"webkit-phone","det":true,"inset":0,"before":{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},"up":[{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12}],"down":[{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}]}
+
+[44/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:129:5 › r4 kb · a sheet on Home Assistant's rungs, opened on the keyboard, lowered off it and lifted again
+
+[WebServer] 9:01:17 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:129:5 › r4 kb · a sheet on Home Assistant's rungs, opened on the keyboard, lowered off it and lifted again
+READ r4-kb-from-lifted {"project":"webkit-phone","det":true,"inset":0,"before":{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},"down":[{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}],"up":[{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12}]}
+
+[45/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:156:1 › r4 root · a sheet the site moves by a variable on the root, then the window resized
+
+[WebServer] 9:01:19 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:156:1 › r4 root · a sheet the site moves by a variable on the root, then the window resized
+READ r4-root {"project":"webkit-phone","inset":0,"before":{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},"up":{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},"down":{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}}
+
+[46/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region
+[47/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region
+[48/72] [webkit-phone] › tests-visual/surfaces/r4.spec.ts:254:1 › r4 silent · a sheet the site moves by a variable on the root, with no resize
+
+[WebServer] 9:01:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r4.spec.ts:254:1 › r4 silent · a sheet the site moves by a variable on the root, with no resize
+READ r4-silent {"project":"webkit-phone","inset":0,"lagUp":1,"lagDown":1,"up":[{"gap":300,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":300,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12}],"down":[{"gap":0,"flush":false,"radii":[24,24,24,24],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12},{"gap":0,"flush":true,"radii":[24,24,0,0],"padTop":12,"padEnd":12}]}
+
+[49/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:24 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"dialog","field":"x-field","reduced":false,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[50/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:26 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"dialog","field":"x-deep","reduced":false,"before":"field","leaving":12,"gone":12,"end":"trigger","runs":[["trigger",90]]}
+
+[51/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"dialog","field":"x-closed","reduced":false,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[52/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light dialog x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"dialog","field":"x-field","reduced":true,"before":"field","leaving":12,"gone":12,"end":"trigger","runs":[["trigger",90]]}
+
+[53/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · light dialog: focus moved to a web component outside the content stays there through the close
+
+[WebServer] 9:01:35 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · light dialog: focus moved to a web component outside the content stays there through the close
+READ r5-outside {"project":"webkit-phone","where":"light","kind":"dialog","out":0,"leaving":13,"gone":13,"end":"trigger","runs":[["outside",13],["trigger",77]]}
+
+[54/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"sheet","field":"x-field","reduced":false,"before":"field","leaving":15,"gone":16,"end":"trigger","runs":[["field",1],["trigger",89]]}
+
+[55/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"sheet","field":"x-deep","reduced":false,"before":"field","leaving":16,"gone":16,"end":"trigger","runs":[["trigger",90]]}
+
+[56/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:43 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"sheet","field":"x-closed","reduced":false,"before":"field","leaving":15,"gone":15,"end":"trigger","runs":[["trigger",90]]}
+
+[57/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · light sheet x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"light","kind":"sheet","field":"x-field","reduced":true,"before":"field","leaving":14,"gone":14,"end":"trigger","runs":[["trigger",90]]}
+
+[58/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · light sheet: focus moved to a web component outside the content stays there through the close
+
+[WebServer] 9:01:48 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · light sheet: focus moved to a web component outside the content stays there through the close
+READ r5-outside {"project":"webkit-phone","where":"light","kind":"sheet","out":0,"leaving":16,"gone":16,"end":"trigger","runs":[["outside",16],["trigger",74]]}
+
+[59/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:51 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:51 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"dialog","field":"x-field","reduced":false,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[60/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:54 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"dialog","field":"x-deep","reduced":false,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[61/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:57 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"dialog","field":"x-closed","reduced":false,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[62/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:01:59 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:01:59 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow dialog x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"dialog","field":"x-field","reduced":true,"before":"field","leaving":13,"gone":13,"end":"trigger","runs":[["trigger",90]]}
+
+[63/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · shadow dialog: focus moved to a web component outside the content stays there through the close
+
+[WebServer] 9:02:02 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 9:02:02 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · shadow dialog: focus moved to a web component outside the content stays there through the close
+READ r5-outside {"project":"webkit-phone","where":"shadow","kind":"dialog","out":0,"leaving":13,"gone":13,"end":"trigger","runs":[["outside",13],["trigger",77]]}
+
+[64/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:02:05 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:02:05 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-field: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"sheet","field":"x-field","reduced":false,"before":"field","leaving":16,"gone":16,"end":"trigger","runs":[["trigger",90]]}
+
+[65/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:02:08 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:02:08 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-deep: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"sheet","field":"x-deep","reduced":false,"before":"field","leaving":16,"gone":16,"end":"trigger","runs":[["trigger",90]]}
+
+[66/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:02:10 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:02:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-closed: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"sheet","field":"x-closed","reduced":false,"before":"field","leaving":16,"gone":16,"end":"trigger","runs":[["trigger",90]]}
+
+[67/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+
+[WebServer] 9:02:13 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:02:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:65:17 › r5 back · shadow sheet x-field reduced: Escape from a field in a web component sends focus to the opener from the first leaving frame
+READ r5-back {"project":"webkit-phone","where":"shadow","kind":"sheet","field":"x-field","reduced":true,"before":"field","leaving":14,"gone":14,"end":"trigger","runs":[["trigger",90]]}
+
+[68/72] [webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · shadow sheet: focus moved to a web component outside the content stays there through the close
+
+[WebServer] 9:02:16 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 9:02:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/r5.spec.ts:77:9 › r5 outside · shadow sheet: focus moved to a web component outside the content stays there through the close
+READ r5-outside {"project":"webkit-phone","where":"shadow","kind":"sheet","out":0,"leaving":15,"gone":15,"end":"trigger","runs":[["outside",15],["trigger",75]]}
+
+[69/72] [webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet
+
+[WebServer] 9:02:19 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet
+READ tap {"project":"webkit-phone","det":"1","res":{"checked":true,"rowClicks":1,"rungs":[],"focused":"field"},"field":"field","top0":84.40625,"top1":84.40625}
+
+[70/72] [webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet
+
+[WebServer] 9:02:23 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet
+READ tap {"project":"webkit-phone","det":"0","res":{"checked":true,"rowClicks":1,"rungs":[],"focused":"field"},"field":"field","top0":515.484375,"top1":515.484375}
+
+[71/72] [webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:45:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to
+
+[WebServer] 9:02:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:45:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to
+READ rise {"project":"webkit-phone","midRung":0.641,"endRung":0.9,"rungs":[]}
+
+[72/72] [webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:68:1 › sheet tap · a touch leaves no hover lit on the sheet
+
+[WebServer] 9:02:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces/sheet-tap.spec.ts:68:1 › sheet tap · a touch leaves no hover lit on the sheet
+READ touch-light {"project":"webkit-phone","hover":false,"rest":{"opacity":"0","background":"radial-gradient(36% 36%, oklch(0.947131 0.013675 84.582245 /"},"afterPlate":{"opacity":"0","background":"radial-gradient(36% 36%, oklch(0.947131 0.013675 84.582245 /"},"afterRow":{"opacity":"0","background":"radial-gradient(36% 36%, oklch(0.947131 0.013675 84.582245 /"}}
+
+  1 failed
+    [webkit-phone] › tests-visual/critic2/c2.spec.ts:102:5 › c2 clip › a menu drawn above a short sheet's first row 
+  5 skipped
+  66 passed (3.3m)
+exit 1

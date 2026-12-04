@@ -219,3 +219,27 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - MB-08 lands as cure.patch (45924a80, which is `rows/mb-08.over-r203.patch`) once the surfaces lane's row 203 lands.
 - **Should-fix S1:** a hold has no end when both the release and the click are lost (a Control-click's context menu, a native drag).
 - **Sheet-rows rounds 7 and 8 launched:** `bl-1120-sheet-rows-r7.js`, run `wf_1fdf93a4-e78`, task `wsbegnkwg`. It covers S1 (end the hold on contextmenu and dragstart) and two record lines.
+
+## 2026-12-04 10:19 to 10:24: surfaces closed, nine rows landed
+
+- **Surfaces** (`wf_e4d71bd5-6e8`) closed round 4, holding after fixes.
+  - Row 85 holds: focus inside a web component returns to the opener through open shadow roots (holdsFocus).
+  - One blocking item: row 68's square flush corner put the release exits spec's (4, 4) outside press on a top or left sheet's plate. The critic's six-line spec change cures it and was read green on both trees.
+- **Landed on release/11.2.0 and pushed** (`908a3d985..a3a53575b`):
+  - 85 as `0db4bdf0d`, with the critic's holdsFocus test;
+  - 67 as `553a43b7b`;
+  - 65 as `05c892185`;
+  - 71 as `aa180856a`;
+  - 68 as `9cb4ac354`, with the critic's spec change;
+  - 203 as `ead767fbb`;
+  - 167 as `f62032287`;
+  - 218 (b) as `a92e84692`;
+  - 86 as `a3a53575b`.
+  - On an archive of the head, the src type-check is clean. The sheet, dialog, overlay and public-surface tests pass 329 of 336; all 7 failures are public-surface's built-dist checks, as at the earlier sheet landing. Script: `~/.dev-logs/glass-1120/rc4-land-surfaces.sh`.
+  - CI on `908a3d985` is green: run 47342523412.
+- **Routed:** 64c with LF-9; LF-2 waits on the owner's look.
+- **Record changes:**
+  - SITES drops the single-blur line, which is 64c's, and names open shadow roots only for the focus return.
+  - LANDING points MB-08's cuts to sheet-rows' LANDING.
+- **Told:** Home Assistant (row 85 and the steps on its side) and atlas (the default changes).
+- MB-08 now lands over the nine as sheet-rows' over-surfaces cut, once its round 7 holds.

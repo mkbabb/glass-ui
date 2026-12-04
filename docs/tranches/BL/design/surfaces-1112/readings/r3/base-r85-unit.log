@@ -1,0 +1,92 @@
+# trimmed: the first 40 lines, every test line and summary, and the last 30 lines of a  2075813-byte log
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b3
+
+stderr | tests/components/dialog/dialog-shadow-hide.test.ts > a modal dialog two shadow roots deep > hides only what lies outside its content, at every level, and logs nothing
+aria-hidden <ref *2> HTMLDivElement {
+  Symbol(listeners): {
+    capturing: Map(3) {
+      'focus' => [Array],
+      'blur' => [Array],
+      'pointerdown' => [Array]
+    },
+    bubbling: Map(4) {
+      'keydown' => [Array],
+      'animationstart' => [Array],
+      'animationcancel' => [Array],
+      'animationend' => [Array]
+    }
+  },
+  Symbol(listenerOptions): {
+    capturing: Map(3) {
+      'focus' => [Array],
+      'blur' => [Array],
+      'pointerdown' => [Array]
+    },
+    bubbling: Map(4) {
+      'keydown' => [Array],
+      'animationstart' => [Array],
+      'animationcancel' => [Array],
+      'animationend' => [Array]
+    }
+  },
+  Symbol(isConnected): true,
+  Symbol(parentNode): <ref *5> HTMLDivElement {
+    Symbol(listeners): { capturing: Map(0) {}, bubbling: Map(0) {} },
+    Symbol(listenerOptions): { capturing: Map(0) {}, bubbling: Map(0) {} },
+    Symbol(isConnected): true,
+    Symbol(parentNode): HTMLDivElement {
+      Symbol(listeners): [Object],
+      Symbol(listenerOptions): [Object],
+      Symbol(isConnected): true,
+# ...
+     × hides only what lies outside its content, at every level, and logs nothing 60ms
+     × hides only what lies outside its content, at every level, and logs nothing 28ms
+   × one shadow root deep, the page inside it is hidden too 9ms
+     × keeps each live region and hides what lies beside it, then restores all 17ms
+     × keeps each live region and hides what lies beside it, then restores all 16ms
+     × keeps each live region and hides what lies beside it, then restores all 7ms
+     × three opens and closes: in the tree while open, the page beside it hidden, nothing left after 13ms
+     × three opens and closes: in the tree while open, the page beside it hidden, nothing left after 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal dialog two shadow roots deep > hides only what lies outside its content, at every level, and logs nothing
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal sheet two shadow roots deep > hides only what lies outside its content, at every level, and logs nothing
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > one shadow root deep, the page inside it is hidden too
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal dialog 2 shadow root(s) deep beside live regions > keeps each live region and hides what lies beside it, then restores all
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal sheet 2 shadow root(s) deep beside live regions > keeps each live region and hides what lies beside it, then restores all
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal dialog 1 shadow root(s) deep beside live regions > keeps each live region and hides what lies beside it, then restores all
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal dialog in Home Assistant's nesting > three opens and closes: in the tree while open, the page beside it hidden, nothing left after
+ FAIL  tests/components/dialog/dialog-shadow-hide.test.ts > a modal sheet in Home Assistant's nesting > three opens and closes: in the tree while open, the page beside it hidden, nothing left after
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+# ...
++     false,
++     false,
++     false,
++     false,
+    ],
+    "card": true,
+    "handler": true,
+-   "live": false,
+-   "top": false,
++   "live": true,
++   "top": true,
+  }
+
+ ❯ tests/components/dialog/dialog-shadow-hide.test.ts:282:15
+    280|                 },
+    281|                 `round ${round}`,
+    282|             ).toEqual({ top: false, handler: true, beside: HA_CHAIN.ma…
+       |               ^
+    283|             card.shown.value = false;
+    284|             await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+   Start at  04:04:18
+   Duration  1.08s (transform 354ms, setup 39ms, import 522ms, tests 178ms, environment 193ms)
+
+exit 1

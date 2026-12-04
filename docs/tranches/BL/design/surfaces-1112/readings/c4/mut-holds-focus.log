@@ -1,0 +1,54 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-mut
+
+ ❯ tests/critic4/holds-focus.test.ts (4 tests | 2 failed) 6ms
+     × a plate in the page holding a web component's field 5ms
+     × a plate inside a shadow root holding a web component's field 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic4/holds-focus.test.ts > holdsFocus > a plate in the page holding a web component's field
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/critic4/holds-focus.test.ts:35:35
+     33|         activeIn(document, f.host);
+     34|         activeIn(f.root, f.input);
+     35|         expect(holdsFocus(plate)).toBe(true);
+       |                                   ^
+     36|     });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/critic4/holds-focus.test.ts > holdsFocus > a plate inside a shadow root holding a web component's field
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/critic4/holds-focus.test.ts:58:35
+     56|         activeIn(layer, f.host);
+     57|         activeIn(f.root, f.input);
+     58|         expect(holdsFocus(plate)).toBe(true);
+       |                                   ^
+     59|     });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  09:03:29
+   Duration  268ms (transform 17ms, setup 39ms, import 8ms, tests 6ms, environment 110ms)
+
+exit 1

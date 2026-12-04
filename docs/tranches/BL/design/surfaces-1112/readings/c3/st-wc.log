@@ -1,0 +1,68 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c3-st
+
+stderr | tests/components/critic3/c3-wc.test.ts > a light-DOM dialog holding a web component > returns focus to its opener as the close starts (focus inside the web component)
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/critic3/c3-wc.test.ts > a light-DOM sheet holding a web component > returns focus to its opener as the close starts (focus inside the web component)
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/critic3/c3-wc.test.ts (4 tests | 2 failed) 98ms
+     × returns focus to its opener as the close starts (focus inside the web component) 50ms
+     × returns focus to its opener as the close starts (focus inside the web component) 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/critic3/c3-wc.test.ts > a light-DOM dialog holding a web component > returns focus to its opener as the close starts (focus inside the web component)
+ FAIL  tests/components/critic3/c3-wc.test.ts > a light-DOM sheet holding a web component > returns focus to its opener as the close starts (focus inside the web component)
+AssertionError: focus is on the field: expected <button type="button" …(1)>…(2)</button> to be <input aria-label="Name"></input> // Object.is equality
+
+- Expected
++ Received
+
+- <input
+-   aria-label="Name"
++ <button
++   data-slot="dialog-close"
++   type="button"
++ >
++   
++   <svg
++     aria-hidden="true"
++     class="w-4 h-4"
++     fill="none"
++     stroke="currentColor"
++     stroke-linecap="round"
++     stroke-linejoin="round"
++     stroke-width="2"
++     viewBox="0 0 24 24"
++   >
++     <path
++       d="M18 6 6 18M6 6l12 12"
+      />
++   </svg>
++   <span
++     class="sr-only"
++   >
++     Close
++   </span>
++   
++ </button>
+
+ ❯ tests/components/critic3/c3-wc.test.ts:62:59
+     60|                 : (document.getElementById("plain") as HTMLElement);
+     61|             field.focus();
+     62|             expect(deepActive(), "focus is on the field").toBe(field);
+       |                                                           ^
+     63|             open.value = false;
+     64|             await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  07:29:30
+   Duration  1.50s (transform 469ms, setup 64ms, import 918ms, tests 98ms, environment 272ms)
+
+exit 1

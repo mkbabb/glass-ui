@@ -1,0 +1,65 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square
+[chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square
+READ c4-bar-width {"project":"chromium-desktop-sb","modal":true,"bar":15}
+
+
+[WebServer] 9:45:04 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ c4-bar {"project":"chromium-desktop-sb","modal":true,"bar":0,"clientWidth":1440,"right":1440,"flush":false,"radii":[24,24,24,24]}
+
+  1) [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square 
+
+    Error: flush {"project":"chromium-desktop-sb","modal":true,"bar":0,"clientWidth":1440,"right":1440,"flush":false,"radii":[24,24,24,24]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       95 |         const at = JSON.stringify({ project: info.project.name, modal, ...read });
+       96 |         console.log("READ c4-bar", at);
+    >  97 |         expect(read.flush, `flush ${at}`).toBe(true);
+          |                                           ^
+       98 |         expect(read.radii[1], `top right square ${at}`).toBe(0);
+       99 |         expect(read.radii[2], `bottom right square ${at}`).toBe(0);
+      100 |         expect(read.radii[0], `top left round ${at}`).toBeGreaterThan(0);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-base/tests-visual/critic4/c4.spec.ts:97:43
+
+    Error Context: tests-visual/test-results/critic4-c4-c4-bar-·-right--2d23f-sh-its-right-corners-square-chromium-desktop-sb/error-context.md
+
+
+[2/2] [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square
+[chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square
+READ c4-bar-width {"project":"chromium-desktop-sb","modal":false,"bar":15}
+
+
+[WebServer] 9:45:06 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ c4-bar {"project":"chromium-desktop-sb","modal":false,"bar":15,"clientWidth":1425,"right":1425,"flush":false,"radii":[24,24,24,24]}
+
+  2) [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square 
+
+    Error: flush {"project":"chromium-desktop-sb","modal":false,"bar":15,"clientWidth":1425,"right":1425,"flush":false,"radii":[24,24,24,24]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       95 |         const at = JSON.stringify({ project: info.project.name, modal, ...read });
+       96 |         console.log("READ c4-bar", at);
+    >  97 |         expect(read.flush, `flush ${at}`).toBe(true);
+          |                                           ^
+       98 |         expect(read.radii[1], `top right square ${at}`).toBe(0);
+       99 |         expect(read.radii[2], `bottom right square ${at}`).toBe(0);
+      100 |         expect(read.radii[0], `top left round ${at}`).toBeGreaterThan(0);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-base/tests-visual/critic4/c4.spec.ts:97:43
+
+    Error Context: tests-visual/test-results/critic4-c4-c4-bar-·-right--ad53c-sh-its-right-corners-square-chromium-desktop-sb/error-context.md
+
+
+  2 failed
+    [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet beside a classic scrollbar: flush, its right corners square 
+    [chromium-desktop-sb] › tests-visual/critic4/c4.spec.ts:73:5 › c4 bar · right sheet not modal beside a classic scrollbar: flush, its right corners square 
+exit 1

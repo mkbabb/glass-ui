@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c2-st
+
+stdout | tests/critic2/c2-drag.test.ts > a detented sheet's drag > moves the sheet's edge with the pointer from the press
+C2 drag {"vh":768,"t0":0.538911369978487,"read":[{"pointer":3,"edge":0},{"pointer":9,"edge":0},{"pointer":20,"edge":20},{"pointer":40,"edge":40},{"pointer":70,"edge":70}]}
+
+ ✓ tests/critic2/c2-drag.test.ts > a detented sheet's drag > moves the sheet's edge with the pointer from the press 308ms
+stderr | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (confirm first) leaves nothing hidden
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (confirm first) leaves nothing hidden
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stdout | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (confirm first) leaves nothing hidden
+C2 nested confirm first {"open":{"sheet":true,"confirm":false,"page":true},"mid":{"sheet":false,"confirm":false,"page":true},"left":[],"pageAfter":false}
+
+stderr | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (sheet first) leaves nothing hidden
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (sheet first) leaves nothing hidden
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stdout | tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (sheet first) leaves nothing hidden
+C2 nested sheet first {"open":{"sheet":true,"confirm":false,"page":true},"mid":{"sheet":false,"confirm":false,"page":false},"left":[],"pageAfter":false}
+
+ ✓ tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (confirm first) leaves nothing hidden 39ms
+ ✓ tests/critic2/c2-nested.test.ts > a Dialog opened from a modal Sheet, two shadow roots deep > hides the Sheet while the Dialog is open; closing (sheet first) leaves nothing hidden 15ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  06:03:49
+   Duration  753ms (transform 317ms, setup 78ms, import 465ms, tests 363ms, environment 240ms)
+

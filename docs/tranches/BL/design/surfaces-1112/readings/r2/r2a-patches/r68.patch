@@ -1,0 +1,178 @@
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index e5e6467..4656c95 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -429,15 +429,16 @@ const exitPress = useExitPress(
+             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
+ );
+ 
+-// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
+-// drawer, a card inset by its family space); sliding it by its own size would stop it
+-// that gap short, still on screen. The gap is read as each slide starts, once the open
+-// or the close has rendered, before the frame is painted.
++// THE GAP TO THE EDGE. A site can set a sheet in from its edge (atlas's filter drawer, a
++// card inset by its family space, a phone sheet lifted above a menu bar); sliding it by
++// its own size would stop it that gap short, still on screen. The gap is read as the
++// plate mounts and as each open or close starts, once it has rendered, before the frame
++// is painted. A plate with no gap is flush (`data-flush`): the stylesheet squares its
++// corners on that edge and pads a bottom one for the home bar.
+ const edgeGap = ref(0);
+ watch(
+-    () => dialogRoot.open.value,
++    [() => dialogRoot.open.value, contentAnchorEl],
+     () => {
+-        if (detented.value || !live.value) return;
+         const el = resolveContentEl();
+         if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+     },
+@@ -501,6 +502,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                 :data-detents="detented ? '' : undefined"
+                 :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
++                :data-flush="edgeGap < 0.5 ? '' : undefined"
+                 :data-dragging="sheetDetents.dragging.value ? '' : undefined"
+                 :data-scroll="props.scroll ? '' : undefined"
+                 :data-motion="motionAxis.dataMotion.value"
+diff --git a/src/components/sheet/motion.ts b/src/components/sheet/motion.ts
+index 275ab82..70bd53e 100644
+--- a/src/components/sheet/motion.ts
++++ b/src/components/sheet/motion.ts
+@@ -31,9 +31,10 @@ export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0
+ }
+ 
+ /**
+- * The px between a sliding sheet's box at rest and the viewport edge it leaves by: 0 for
+- * a sheet flush with its edge, a site's inset for one set in from it. Read off the
+- * laid-out box with its slide and shear lifted for the read.
++ * The px between a sheet's box at rest and the viewport edge it leaves by: 0 for a sheet
++ * flush with its edge, a site's inset for one set in from it. Read off the laid-out box
++ * with its slide and shear lifted for the read. The right edge is the page's, inside a
++ * scrollbar that takes room, as a fixed box's `right: 0` is.
+  */
+ export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
+     const { translate, transform } = el.style;
+@@ -44,7 +45,7 @@ export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number
+     el.style.transform = transform;
+     const px =
+         placement === "right"
+-            ? window.innerWidth - r.right
++            ? document.documentElement.clientWidth - r.right
+             : placement === "left"
+               ? r.left
+               : placement === "bottom"
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 5fd09a2..b5f7d85 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -705,4 +705,28 @@
+         border-start-start-radius: var(--radius-3xl);
+         border-end-start-radius: var(--radius-3xl);
+     }
++
++    /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens)
++     * squares the two corners on that edge. A plate set in from its edge keeps all four. A
++     * plate rung rounds every corner with a class, so these rules carry the attributes'
++     * weight rather than `:where()`'s. */
++    [data-slot="sheet-content"][data-flush][data-side="top"] {
++        border-start-start-radius: 0;
++        border-start-end-radius: 0;
++    }
++    [data-slot="sheet-content"][data-flush][data-side="bottom"] {
++        border-end-start-radius: 0;
++        border-end-end-radius: 0;
++        /* The home bar: the last row clears the bottom safe-area inset (0 where there is
++           none). A sheet set in above the edge already clears it. */
++        padding-block-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
++    }
++    [data-slot="sheet-content"][data-flush][data-side="left"] {
++        border-start-start-radius: 0;
++        border-end-start-radius: 0;
++    }
++    [data-slot="sheet-content"][data-flush][data-side="right"] {
++        border-start-end-radius: 0;
++        border-end-end-radius: 0;
++    }
+ }
+diff --git a/tests/components/sheet/sheet-flush.test.ts b/tests/components/sheet/sheet-flush.test.ts
+new file mode 100644
+index 0000000..93501f1
+--- /dev/null
++++ b/tests/components/sheet/sheet-flush.test.ts
+@@ -0,0 +1,77 @@
++// A sheet flush with the viewport's edge says so (`data-flush`), and the stylesheet squares
++// its corners on that edge and pads a bottom one for the home bar; a sheet set in from its
++// edge (a phone sheet lifted above a menu bar, a side sheet inset by its family space) keeps
++// all four corners and its own pad.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { defineComponent, nextTick } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { Dialog, DialogTitle } from "@glass/components/dialog";
++import { SheetContent, type SidePlacement } from "@glass/components/sheet";
++
++const sheetStyles = readFileSync("src/components/sheet/styles.css", "utf8");
++
++afterEach(() => {
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++/** Lays every box out `gap` px in from the `side` edge of the viewport. */
++function layOut(side: SidePlacement, gap: number) {
++    const w = document.documentElement.clientWidth;
++    const h = window.innerHeight;
++    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => {
++        const r = { left: 100, top: 100, right: w - 100, bottom: h - 100 };
++        if (side === "bottom") r.bottom = h - gap;
++        if (side === "top") r.top = gap;
++        if (side === "left") r.left = gap;
++        if (side === "right") r.right = w - gap;
++        return { ...r, x: r.left, y: r.top, width: r.right - r.left, height: r.bottom - r.top, toJSON: () => r } as DOMRect;
++    });
++}
++
++async function open(side: SidePlacement, detents?: number[]) {
++    const Harness = defineComponent({
++        components: { Dialog, SheetContent, DialogTitle },
++        setup: () => ({ side, detents }),
++        template: `
++            <Dialog :default-open="true">
++                <SheetContent :side="side" :detents="detents" motion="off">
++                    <DialogTitle>Filters</DialogTitle>
++                </SheetContent>
++            </Dialog>
++        `,
++    });
++    const wrapper = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    for (let i = 0; i < 4; i++) await nextTick();
++    const plate = document.querySelector('[data-slot="sheet-content"]') as HTMLElement;
++    return { wrapper, plate };
++}
++
++describe("a sheet's flush edge", () => {
++    for (const side of ["bottom", "top", "left", "right"] as const)
++        for (const detents of [undefined, [0.5, 1]])
++            it(`${side}${detents ? ", detented" : ""}: flush at its edge, not when set in from it`, async () => {
++                layOut(side, 0);
++                const flush = await open(side, detents);
++                expect(flush.plate.hasAttribute("data-flush"), "flush").toBe(true);
++                flush.wrapper.unmount();
++                vi.restoreAllMocks();
++                document.body.innerHTML = "";
++                layOut(side, 80);
++                const set = await open(side, detents);
++                expect(set.plate.hasAttribute("data-flush"), "set in 80 px").toBe(false);
++                set.wrapper.unmount();
++            });
++
++    it("squares the edge's corners and pads for the home bar only on a flush plate", () => {
++        for (const side of ["top", "bottom", "left", "right"])
++            expect(sheetStyles).toMatch(
++                new RegExp(`\\n\\s*\\[data-slot="sheet-content"\\]\\[data-flush\\]\\[data-side="${side}"\\]\\s*\\{[^}]*radius:\\s*0`),
++            );
++        expect(sheetStyles).toMatch(
++            /\[data-flush\]\[data-side="bottom"\]\s*\{[^}]*padding-block-end:\s*calc\(var\(--space-family\) \+ env\(safe-area-inset-bottom, 0px\)\)/,
++        );
++        expect(sheetStyles).not.toMatch(/\n\s*\[data-slot="sheet-content"\]\[data-side="bottom"\]\s*\{[^}]*safe-area-inset-bottom/);
++    });
++});

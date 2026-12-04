@@ -1,0 +1,73 @@
+diff --git a/src/components/_shared/overlay/focus-return.ts b/src/components/_shared/overlay/focus-return.ts
+index 00e15f6..771df0c 100644
+--- a/src/components/_shared/overlay/focus-return.ts
++++ b/src/components/_shared/overlay/focus-return.ts
+@@ -24,3 +24,13 @@ export function focusedElement(): Element | null {
+     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+     return active;
+ }
++
++/** Whether focus sits inside `el`, through every shadow root between them. */
++export function holdsFocus(el: Element | null | undefined): boolean {
++    let node: Node | null | undefined = focusedElement();
++    while (node && el) {
++        if (el.contains(node)) return true;
++        node = (node.getRootNode() as ShadowRoot).host ?? null;
++    }
++    return false;
++}
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index ed7d3de..a28d6d4 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -14,7 +14,7 @@ export {
+     type LeaveFinishedDetail,
+     type LeaveKind,
+ } from "./leave-finished";
+-export { focusedElement, returnFocusQuietly } from "./focus-return";
++export { focusedElement, holdsFocus, returnFocusQuietly } from "./focus-return";
+ export { isTeleportedTarget } from "./isTeleportedTarget";
+ export { answerTap, outsideAttrs, useOverlayOutside } from "./outside";
+ export {
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index cca58d6..b1ae5b0 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -17,6 +17,7 @@ import { scrimOpacity } from "../sheet/motion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import {
+     focusedElement,
++    holdsFocus,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -163,7 +164,7 @@ watch(
+     (open) => {
+         if (!live.value || open !== false) return;
+         const active = focusedElement();
+-        if (!active || active === document.body || resolveContentEl()?.contains(active))
++        if (!active || active === document.body || holdsFocus(resolveContentEl()))
+             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+     },
+     { flush: "post" },
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index e09b5fe..dccf323 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -25,6 +25,7 @@ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+ import {
+     focusedElement,
++    holdsFocus,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -397,7 +398,7 @@ watch(
+     (open) => {
+         if (!live.value || open !== false) return;
+         const active = focusedElement();
+-        if (!active || active === document.body || resolveContentEl()?.contains(active))
++        if (!active || active === document.body || holdsFocus(resolveContentEl()))
+             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+     },
+     { flush: "post" },

@@ -233,3 +233,60 @@ test("a light-DOM dialog beside the same live regions hides the same", async () 
         cardLive: hiddenOnPath(card.live.value),
     }).toEqual({ page: true, pageLive: false, card: true, cardLive: false });
 });
+
+// Home Assistant's own nesting: the card seven shadow roots down, each level with a sibling,
+// and `body` holding the app's host, its scripts and another element. Three opens and closes
+// in one page, as its live check read them: the open plate stays in the tree, the page beside
+// it is hidden at every level, its live headline is kept, and nothing is left hidden after.
+const HA_CHAIN = ["home-assistant", "home-assistant-main", "ha-panel-lovelace", "hui-root", "hui-sections-view", "hui-grid-section", "glass-home"];
+
+function homeAssistant() {
+    const top = document.createElement(HA_CHAIN[0]!);
+    const handler = document.createElement("action-handler");
+    const script = document.createElement("script");
+    document.body.append(top, script, handler);
+    roots.push(top, script, handler);
+    const beside: Element[] = [];
+    let host: HTMLElement = top;
+    for (let i = 0; i < HA_CHAIN.length; i++) {
+        const shadow = host.attachShadow({ mode: "open" });
+        const other = document.createElement("aside");
+        const next = document.createElement(i + 1 < HA_CHAIN.length ? HA_CHAIN[i + 1]! : "div");
+        shadow.append(other, next);
+        beside.push(other);
+        host = next;
+    }
+    return { top, handler, beside, at: host };
+}
+
+describe.each(["dialog", "sheet"] as const)("a modal %s in Home Assistant's nesting", (kind) => {
+    test("three opens and closes: in the tree while open, the page beside it hidden, nothing left after", async () => {
+        const errors = vi.spyOn(console, "error");
+        const ha = homeAssistant();
+        const card = mountWithLive(ha.at, kind, true);
+        await settle();
+        for (let round = 1; round <= 3; round++) {
+            card.shown.value = true;
+            await settle();
+            const root = ha.at.getRootNode() as ShadowRoot;
+            expect(root.querySelector('[role="dialog"]'), `round ${round}: open`).not.toBeNull();
+            expect(
+                {
+                    top: hidden(ha.top),
+                    handler: hidden(ha.handler),
+                    beside: ha.beside.map(hidden),
+                    card: hiddenOnPath(card.press.value),
+                    live: hiddenOnPath(card.live.value),
+                },
+                `round ${round}`,
+            ).toEqual({ top: false, handler: true, beside: HA_CHAIN.map(() => true), card: true, live: false });
+            card.shown.value = false;
+            await settle();
+            expect(
+                [ha.top, ha.handler, ...ha.beside, card.press.value].map((el) => el?.getAttribute("aria-hidden") ?? null),
+                `round ${round}: after the close`,
+            ).toEqual([ha.top, ha.handler, ...ha.beside, card.press.value].map(() => null));
+        }
+        expect(errors.mock.calls.filter((c) => c[0] === "aria-hidden"), "aria-hidden logged nothing").toEqual([]);
+    });
+});

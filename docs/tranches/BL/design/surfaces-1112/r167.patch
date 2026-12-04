@@ -1,10 +1,10 @@
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index 6c6abe0..74b0758 100644
+index 014a822..9418e25 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
-@@ -90,6 +90,11 @@ const INTERACTIVE =
- /** The two surfaces that drag unconditionally: the grip, and the header above it. */
- const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
+@@ -107,6 +107,11 @@ function onControl(event: Event, sheet: EventTarget): boolean {
+     return control;
+ }
  
 +/** How far a press moves along the sheet's axis before it is the sheet's drag, in px. Short
 + *  of it the press is a tap: the sheet holds its rung and takes no pointer capture, so the
@@ -14,7 +14,7 @@ index 6c6abe0..74b0758 100644
  /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
  function axisCoord(side: SidePlacement, event: PointerEvent): number {
      switch (side) {
-@@ -261,6 +266,8 @@ export function useSheetDetents(
+@@ -278,6 +283,8 @@ export function useSheetDetents(
      let lastTime = 0;
      let velocity = 0; // fraction/s, toward-open positive
      let span = 1;
@@ -23,8 +23,8 @@ index 6c6abe0..74b0758 100644
  
      function onPointerdown(event: PointerEvent) {
          if (event.button !== 0 || pointerId !== null) return;
-@@ -271,25 +278,39 @@ export function useSheetDetents(
-         if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+@@ -288,25 +295,40 @@ export function useSheetDetents(
+         if (onControl(event, host)) return;
          if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
  
 -        spring?.stop();
@@ -66,13 +66,14 @@ index 6c6abe0..74b0758 100644
          if (event.pointerId !== pointerId) return;
 +        if (!dragging.value) {
 +            if (Math.abs(axisCoord(side(), event) - pressCoord) < DRAG_SLOP_PX) return;
++            // The move that crosses the slop is the drag's first: the sheet goes the whole way
++            // from the press with it.
 +            beginDrag(event);
-+            return;
 +        }
          const coord = axisCoord(side(), event);
          const dt = (event.timeStamp - lastTime) / 1000;
          if (dt > 0) velocity = (coord - lastCoord) / dt / span;
-@@ -304,7 +325,10 @@ export function useSheetDetents(
+@@ -321,7 +343,10 @@ export function useSheetDetents(
  
      function onPointerup(event: PointerEvent) {
          if (event.pointerId !== pointerId) return;
@@ -83,7 +84,7 @@ index 6c6abe0..74b0758 100644
          // The throw coasts on the register that will catch it, tempo-scaled with it —
          // so a consumer who slows the library slows the fling by the same factor.
          const row = springPreset(LEG_PRESET.rung);
-@@ -327,10 +351,11 @@ export function useSheetDetents(
+@@ -344,10 +369,11 @@ export function useSheetDetents(
  
      function releaseDrag() {
          if (pointerId === null || !root) return;
@@ -99,3 +100,102 @@ index 6c6abe0..74b0758 100644
          pointerId = null;
          dragging.value = false;
          root = null;
+diff --git a/tests/components/sheet/sheet-detents.test.ts b/tests/components/sheet/sheet-detents.test.ts
+index 7a9fbbb..fde9a3b 100644
+--- a/tests/components/sheet/sheet-detents.test.ts
++++ b/tests/components/sheet/sheet-detents.test.ts
+@@ -201,6 +201,8 @@ describe("SheetContent detents — anatomy", () => {
+                 target.dispatchEvent(
+                     new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId }),
+                 );
++            const move = (pointerId: number, clientY: number) =>
++                sheet.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerId, clientY }));
+             const lift = (pointerId: number) =>
+                 sheet.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId }));
+ 
+@@ -218,6 +220,10 @@ describe("SheetContent detents — anatomy", () => {
+ 
+             press(sheet.querySelector("[data-test-title]")!, 13);
+             await nextTick();
++            // A press on the header's bare surface is the sheet's drag once it moves.
++            expect(captured).toBe(0);
++            move(13, 10);
++            await nextTick();
+             expect(captured).toBe(1);
+             expect(sheet.hasAttribute("data-dragging")).toBe(true);
+             lift(13);
+@@ -225,6 +231,7 @@ describe("SheetContent detents — anatomy", () => {
+             expect(sheet.hasAttribute("data-dragging")).toBe(false);
+ 
+             press(sheet.querySelector('[data-slot="sheet-detent-grip"]')!, 14);
++            move(14, 10);
+             await nextTick();
+             expect(captured).toBe(2);
+             lift(14);
+diff --git a/tests/components/sheet/sheet-drag-tracking.test.ts b/tests/components/sheet/sheet-drag-tracking.test.ts
+new file mode 100644
+index 0000000..2381c26
+--- /dev/null
++++ b/tests/components/sheet/sheet-drag-tracking.test.ts
+@@ -0,0 +1,61 @@
++// Once a press on a detented sheet is its drag, the sheet's edge moves with the pointer from
++// the press, so the point pressed stays under it, from the move that crosses the slop on.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { effectScope, nextTick, ref } from "vue";
++
++vi.mock("@glass/composables/motion/spring/exitClock", async (importOriginal) => {
++    const real = await importOriginal<typeof import("@glass/composables/motion/spring/exitClock")>();
++    return { ...real, readExitClock: () => ({ ms: 80, ease: (k: number) => k }) };
++});
++
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++describe("a detented sheet's drag", () => {
++    it("moves the sheet's edge with the pointer from the press", async () => {
++        const open = ref(false);
++        const scope = effectScope();
++        const api = scope.run(() =>
++            useSheetDetents({
++                open,
++                side: () => "bottom",
++                ladder: () => [0.55, 1],
++                detent: ref<number | null>(0.55),
++                requestClose: () => {},
++            }),
++        )!;
++        const host = document.createElement("div");
++        const handle = document.createElement("div");
++        handle.dataset.slot = "sheet-detent-handle";
++        host.append(handle);
++        document.body.append(host);
++        host.addEventListener("pointerdown", api.onPointerdown);
++        open.value = true;
++        await wait(300);
++        const t0 = api.t.value;
++        const vh = window.innerHeight;
++        const at = (type: string, y: number) =>
++            handle.dispatchEvent(
++                new PointerEvent(type, { pointerId: 1, button: 0, clientX: 100, clientY: y, bubbles: true }),
++            );
++        // How far the pointer is below the press, and how far the edge is below its rest, in px.
++        const read: { pointer: number; edge: number }[] = [];
++        at("pointerdown", 400);
++        for (const y of [403, 409, 420, 440, 470]) {
++            at("pointermove", y);
++            await nextTick();
++            read.push({ pointer: y - 400, edge: Math.round((t0 - api.t.value) * vh * 10) / 10 });
++        }
++        at("pointerup", 470);
++        scope.stop();
++        // Under the slop nothing moves; from the move that crosses it, the edge is where the
++        // pointer is.
++        expect(read[0]!.edge).toBe(0);
++        for (const r of read.slice(1))
++            expect(Math.abs(r.edge - r.pointer), JSON.stringify(r)).toBeLessThanOrEqual(0.5);
++    });
++});

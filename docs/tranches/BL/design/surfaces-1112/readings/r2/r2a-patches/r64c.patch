@@ -1,0 +1,45 @@
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 5fd09a2..b13e30b 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -435,8 +435,17 @@
+         opacity: var(--sheet-fade);
+     }
+ 
+-    :where([data-slot="sheet-content"][data-surface="glass"]) {
+-        backdrop-filter: none;
++    /* The surface is no sampler where the band can stand beside it. Its rung
++       (`.glass-floating`) writes its own blur at a class's weight, which a `:where()` rule
++       cannot outrank, so the plate sampled the page under the band, on the same box; the
++       sheet's own pair of attributes says none. The band is placed by anchor positioning
++       alone, so an engine without it (Safari and iOS before 26, Chrome before 125, an older
++       Firefox) draws no band, and there the plate keeps its rung's blur: the sheet's frost,
++       ungraded. */
++    @supports (anchor-name: --a) {
++        [data-slot="sheet-content"][data-surface="glass"] {
++            backdrop-filter: none;
++        }
+     }
+ 
+     :where([data-slot="glass-graded-halo"]) {
+diff --git a/tests/components/sheet/sheet-graded-edge.test.ts b/tests/components/sheet/sheet-graded-edge.test.ts
+index 1bfa7ee..4e23b3f 100644
+--- a/tests/components/sheet/sheet-graded-edge.test.ts
++++ b/tests/components/sheet/sheet-graded-edge.test.ts
+@@ -92,10 +92,14 @@ describe("SheetContent graded edge", () => {
+                 new RegExp(`${side}:\\s*anchor\\(${side}\\)`),
+             );
+ 
+-        // the surface itself stays the non-sampler it says it is
++        // the surface itself stays the non-sampler it says it is wherever the band can be
++        // placed, on the attribute pair's weight: the plate's rung class writes its own blur,
++        // and a `:where()` rule loses to it. Without anchor positioning the band has no box,
++        // and the plate keeps its rung's blur.
+         expect(sheetStyles).toMatch(
+-            /\[data-surface="glass"\]\)\s*\{[^}]*backdrop-filter:\s*none/,
++            /@supports \(anchor-name: --a\) \{\s*\[data-slot="sheet-content"\]\[data-surface="glass"\]\s*\{[^}]*backdrop-filter:\s*none/,
+         );
++        expect(sheetStyles).not.toMatch(/:where\(\[data-slot="sheet-content"\]\[data-surface="glass"\]\)/);
+         wrapper.unmount();
+     });
+ 

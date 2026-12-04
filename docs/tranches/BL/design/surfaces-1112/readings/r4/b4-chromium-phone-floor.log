@@ -1,0 +1,73 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region
+
+[WebServer] 6:43:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:43:50 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region
+READ r4-floor {"project":"chromium-phone","rung":0.12,"bare":{"pad":0,"head":{"top":755.7,"height":46.3},"region":{"top":755.7,"height":145},"act":{"top":856.7,"height":44},"rows":0,"plateTop":742.7},"bar":{"pad":0,"head":{"top":755.7,"height":46.3},"region":{"top":755.7,"height":145},"act":{"top":856.7,"height":44},"rows":0,"plateTop":742.7}}
+
+  1) [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region 
+
+    Error: the home bar pads the foot {"project":"chromium-phone","rung":0.12,"bare":{"pad":0,"head":{"top":755.7,"height":46.3},"region":{"top":755.7,"height":145},"act":{"top":856.7,"height":44},"rows":0,"plateTop":742.7},"bar":{"pad":0,"head":{"top":755.7,"height":46.3},"region":{"top":755.7,"height":145},"act":{"top":856.7,"height":44},"rows":0,"plateTop":742.7}}
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 34
+    Received: 0
+
+    Expected precision:    1
+    Expected difference: < 0.05
+    Received difference:   34
+
+      234 |         const at = JSON.stringify({ project: info.project.name, rung, bare, bar });
+      235 |         console.log("READ r4-floor", at);
+    > 236 |         expect(bar.pad, `the home bar pads the foot ${at}`).toBeCloseTo(INSET, 1);
+          |                                                             ^
+      237 |         // What shows of the sheet is its rung's share either way, with the head where it was.
+      238 |         expect(bar.plateTop, `the plate's top ${at}`).toBeCloseTo(bare.plateTop, 0);
+      239 |         expect(bar.head, `the head ${at}`).toEqual(bare.head);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b4/tests-visual/surfaces/r4.spec.ts:236:61
+
+    Error Context: tests-visual/test-results/surfaces-r4-r4-floor-·-a-f-2c0dc--leaves-its-head-and-region-chromium-phone/error-context.md
+
+
+[2/2] [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region
+
+[WebServer] 6:43:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 6:43:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region
+READ r4-floor {"project":"chromium-phone","rung":0.5,"bare":{"pad":0,"head":{"top":435,"height":46.3},"region":{"top":435,"height":396},"act":{"top":787,"height":44},"rows":0,"plateTop":422},"bar":{"pad":0,"head":{"top":435,"height":46.3},"region":{"top":435,"height":396},"act":{"top":787,"height":44},"rows":0,"plateTop":422}}
+
+  2) [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region 
+
+    Error: the home bar pads the foot {"project":"chromium-phone","rung":0.5,"bare":{"pad":0,"head":{"top":435,"height":46.3},"region":{"top":435,"height":396},"act":{"top":787,"height":44},"rows":0,"plateTop":422},"bar":{"pad":0,"head":{"top":435,"height":46.3},"region":{"top":435,"height":396},"act":{"top":787,"height":44},"rows":0,"plateTop":422}}
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 34
+    Received: 0
+
+    Expected precision:    1
+    Expected difference: < 0.05
+    Received difference:   34
+
+      234 |         const at = JSON.stringify({ project: info.project.name, rung, bare, bar });
+      235 |         console.log("READ r4-floor", at);
+    > 236 |         expect(bar.pad, `the home bar pads the foot ${at}`).toBeCloseTo(INSET, 1);
+          |                                                             ^
+      237 |         // What shows of the sheet is its rung's share either way, with the head where it was.
+      238 |         expect(bar.plateTop, `the plate's top ${at}`).toBeCloseTo(bare.plateTop, 0);
+      239 |         expect(bar.head, `the head ${at}`).toEqual(bare.head);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b4/tests-visual/surfaces/r4.spec.ts:236:61
+
+    Error Context: tests-visual/test-results/surfaces-r4-r4-floor-·-a-f-218a9--leaves-its-head-and-region-chromium-phone/error-context.md
+
+
+  2 failed
+    [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.12: the home bar pads its foot and leaves its head and region 
+    [chromium-phone] › tests-visual/surfaces/r4.spec.ts:183:5 › r4 floor · a flush bottom sheet at 0.5: the home bar pads its foot and leaves its head and region 
+exit 1

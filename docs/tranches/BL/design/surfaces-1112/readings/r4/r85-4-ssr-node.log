@@ -1,0 +1,106 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r85-4
+
+stderr | tests/r4/ssr-node.test.ts > node, no DOM > open Dialog
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stdout | tests/r4/ssr-node.test.ts > node, no DOM > open Dialog
+R4 ssr-node Dialog open=true provider=false {"error":"ReferenceError: window is not defined","html":""}
+
+stderr | tests/r4/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+stdout | tests/r4/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+R4 ssr-node Dialog open=true provider=true {"error":"ReferenceError: window is not defined","html":""}
+
+stderr | tests/r4/ssr-node.test.ts > node, no DOM > open Sheet
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stdout | tests/r4/ssr-node.test.ts > node, no DOM > open Sheet
+R4 ssr-node Sheet open=true provider=false {"error":"ReferenceError: window is not defined","html":""}
+
+stderr | tests/r4/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+stdout | tests/r4/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+R4 ssr-node Sheet open=true provider=true {"error":"ReferenceError: window is not defined","html":""}
+
+ ❯ tests/r4/ssr-node.test.ts (8 tests | 4 failed) 16ms
+     × open Dialog 3ms
+     × open Dialog in a ConfigProvider 1ms
+     × open Sheet 1ms
+     × open Sheet in a ConfigProvider 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/r4/ssr-node.test.ts > node, no DOM > open Dialog
+ FAIL  tests/r4/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+ FAIL  tests/r4/ssr-node.test.ts > node, no DOM > open Sheet
+ FAIL  tests/r4/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+AssertionError: expected ReferenceError: window is not defined to be null
+
+- Expected:
+null
+
++ Received:
+ReferenceError {
+  "message": "window is not defined",
+}
+
+ ❯ tests/r4/ssr-node.test.ts:22:35
+     20|                     try { html = await renderToString(app); } catch (e…
+     21|                     console.log(`R4 ssr-node ${name} open=${open} prov…
+     22|                     expect(error).toBeNull();
+       |                                   ^
+     23|                 });
+     24| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  06:28:06
+   Duration  585ms (transform 304ms, setup 0ms, import 478ms, tests 16ms, environment 0ms)
+
+exit 1

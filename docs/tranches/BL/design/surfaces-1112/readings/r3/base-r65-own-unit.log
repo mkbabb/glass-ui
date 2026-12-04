@@ -1,0 +1,87 @@
+# trimmed: the first 40 lines, every test line and summary, and the last 30 lines of a  1064186-byte log
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b3
+
+ ❯ tests/components/sheet/sheet-motion.test.ts (23 tests | 5 failed) 486ms
+     × rides ONE curve — the spring mount takes the travel row, which lands dead, on every side 122ms
+     × carries the whole angle off the edge and none at rest 0ms
+     × never leans past zero on the slide's rebound 0ms
+     × mirrors on the left and top edges 0ms
+     × writes the shear inline on the full register and none on the reduced one 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > SheetContent arming (SHEET-INTERRUPTIBLE-MOTION) > rides ONE curve — the spring mount takes the travel row, which lands dead, on every side
+AssertionError: expected "useSpringMount" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st useSpringMount call:
+
+  [
+-   ObjectContaining {
+-     "preset": "bloom",
++   {
++     "open": ComputedRefImpl {
++       "__v_isReadonly": true,
++       "__v_isRef": true,
++       "_value": true,
++       "dep": Dep {
++         "__v_skip": true,
++         "activeLink": undefined,
++         "computed": [Circular],
++         "key": undefined,
++         "map": undefined,
++         "sc": 2,
++         "subs": Link {
++           "dep": [Circular],
++           "nextDep": undefined,
++           "nextSub": undefined,
++           "prevActiveLink": undefined,
++           "prevDep": Link {
+# ...
+     × rides ONE curve — the spring mount takes the travel row, which lands dead, on every side 122ms
+     × carries the whole angle off the edge and none at rest 0ms
+     × never leans past zero on the slide's rebound 0ms
+     × mirrors on the left and top edges 0ms
+     × writes the shear inline on the full register and none on the reduced one 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-motion.test.ts > SheetContent arming (SHEET-INTERRUPTIBLE-MOTION) > rides ONE curve — the spring mount takes the travel row, which lands dead, on every side
+ FAIL  tests/components/sheet/sheet-motion.test.ts > SheetContent arming (SHEET-INTERRUPTIBLE-MOTION) > rides ONE curve — the spring mount takes the travel row, which lands dead, on every side
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > carries the whole angle off the edge and none at rest
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > never leans past zero on the slide's rebound
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > mirrors on the left and top edges
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > writes the shear inline on the full register and none on the reduced one
+ Test Files  1 failed (1)
+      Tests  5 failed | 18 passed (23)
+# ...
+    344|                 );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/sheet/sheet-motion.test.ts > SheetContent arming (SHEET-INTERRUPTIBLE-MOTION) > rides ONE curve — the spring mount takes the travel row, which lands dead, on every side
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > carries the whole angle off the edge and none at rest
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > never leans past zero on the slide's rebound
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > mirrors on the left and top edges
+ FAIL  tests/components/sheet/sheet-motion.test.ts > sheetEntryShear — the opt-in entry shear on the slide's scalar > writes the shear inline on the full register and none on the reduced one
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 18 passed (23)
+   Start at  04:16:47
+   Duration  1.42s (transform 358ms, setup 38ms, import 608ms, tests 486ms, environment 138ms)
+
+exit 1

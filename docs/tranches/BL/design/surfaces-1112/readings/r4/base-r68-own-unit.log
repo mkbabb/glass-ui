@@ -1,0 +1,174 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b4
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top, detented: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left, detented: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right, detented: flush at its edge, not when set in from it
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-flush.test.ts (13 tests | 13 failed) 115ms
+     × bottom: flush at its edge, not when set in from it 31ms
+     × bottom, detented: flush at its edge, not when set in from it 5ms
+     × top: flush at its edge, not when set in from it 5ms
+     × top, detented: flush at its edge, not when set in from it 6ms
+     × left: flush at its edge, not when set in from it 6ms
+     × left, detented: flush at its edge, not when set in from it 6ms
+     × right: flush at its edge, not when set in from it 6ms
+     × right, detented: flush at its edge, not when set in from it 8ms
+     × bottom: an open sheet lifted and lowered by the site follows the viewport's resize 6ms
+     × bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize 7ms
+     × bottom: a move with no resize is read where the plate crosses its edge 7ms
+     × bottom, detented: a move with no resize is read where the plate crosses its edge 11ms
+     × stops listening once the plate is gone 11ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right, detented: flush at its edge, not when set in from it
+AssertionError: flush: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:70:73
+     68|                 layOut(side, 0);
+     69|                 const flush = await open(side, detents);
+     70|                 expect(flush.plate.hasAttribute("data-flush"), "flush"…
+       |                                                                         ^
+     71|                 flush.wrapper.unmount();
+     72|                 document.body.innerHTML = "";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > top, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > left, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > right, detented: flush at its edge, not when set in from it
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+AssertionError: opened flush: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:83:70
+     81|             layOut("bottom", 0);
+     82|             const { wrapper, plate } = await open("bottom", detents);
+     83|             expect(plate.hasAttribute("data-flush"), "opened flush").t…
+       |                                                                      ^
+     84|
+     85|             // The keyboard rises: the visual viewport resizes and the…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ tests/components/sheet/sheet-flush.test.ts:114:97
+    112|             const { wrapper, plate } = await open("bottom", detents);
+    113|             const edge = TestIntersectionObserver.instances.find((o) =…
+    114|             expect(edge?.observe, "the plate is watched against a stri…
+       |                                                                                                 ^
+    115|
+    116|             // The site sets its own variable: the plate leaves the st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+AssertionError: expected [] to deeply equal [ 'resize', 'scroll' ]
+
+- Expected
++ Received
+
+- [
+-   "resize",
+-   "scroll",
+- ]
++ []
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:135:56
+    133|         const { wrapper } = await open("bottom");
+    134|         const edge = TestIntersectionObserver.instances.find((o) => o.…
+    135|         expect(add.mock.calls.map((c) => c[0]).sort()).toEqual(["resiz…
+       |                                                        ^
+    136|         wrapper.unmount();
+    137|         expect(remove.mock.calls.map((c) => c[0]).sort()).toEqual(["re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  06:57:53
+   Duration  961ms (transform 315ms, setup 39ms, import 493ms, tests 115ms, environment 135ms)
+
+exit 1

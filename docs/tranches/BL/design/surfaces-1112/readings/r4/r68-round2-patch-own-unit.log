@@ -1,0 +1,126 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r68-r2
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/sheet/sheet-flush.test.ts (13 tests | 5 failed) 170ms
+     × bottom: an open sheet lifted and lowered by the site follows the viewport's resize 11ms
+     × bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize 9ms
+     × bottom: a move with no resize is read where the plate crosses its edge 6ms
+     × bottom, detented: a move with no resize is read where the plate crosses its edge 6ms
+     × stops listening once the plate is gone 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+AssertionError: lifted 300 px: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:89:71
+     87|             view.dispatchEvent(new Event("resize"));
+     88|             await nextFrame();
+     89|             expect(plate.hasAttribute("data-flush"), "lifted 300 px").…
+       |                                                                       ^
+     90|
+     91|             // The keyboard goes: the sheet is back on the edge.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: an open sheet lifted and lowered by the site follows the viewport's resize
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: an open sheet lifted and lowered by the site follows the viewport's resize
+AssertionError: lifted 300 px: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:89:71
+     87|             view.dispatchEvent(new Event("resize"));
+     88|             await nextFrame();
+     89|             expect(plate.hasAttribute("data-flush"), "lifted 300 px").…
+       |                                                                       ^
+     90|
+     91|             // The keyboard goes: the sheet is back on the edge.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom: a move with no resize is read where the plate crosses its edge
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > bottom, detented: a move with no resize is read where the plate crosses its edge
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ tests/components/sheet/sheet-flush.test.ts:114:97
+    112|             const { wrapper, plate } = await open("bottom", detents);
+    113|             const edge = TestIntersectionObserver.instances.find((o) =…
+    114|             expect(edge?.observe, "the plate is watched against a stri…
+       |                                                                                                 ^
+    115|
+    116|             // The site sets its own variable: the plate leaves the st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/components/sheet/sheet-flush.test.ts > a sheet's flush edge > stops listening once the plate is gone
+AssertionError: expected [] to deeply equal [ 'resize', 'scroll' ]
+
+- Expected
++ Received
+
+- [
+-   "resize",
+-   "scroll",
+- ]
++ []
+
+ ❯ tests/components/sheet/sheet-flush.test.ts:135:56
+    133|         const { wrapper } = await open("bottom");
+    134|         const edge = TestIntersectionObserver.instances.find((o) => o.…
+    135|         expect(add.mock.calls.map((c) => c[0]).sort()).toEqual(["resiz…
+       |                                                        ^
+    136|         wrapper.unmount();
+    137|         expect(remove.mock.calls.map((c) => c[0]).sort()).toEqual(["re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 8 passed (13)
+   Start at  06:58:07
+   Duration  1.12s (transform 410ms, setup 57ms, import 598ms, tests 170ms, environment 160ms)
+
+exit 1

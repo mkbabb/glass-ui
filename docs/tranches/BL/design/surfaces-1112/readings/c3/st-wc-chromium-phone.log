@@ -1,0 +1,61 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts
+
+[WebServer] 7:32:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts
+READ c3 wc dialog chromium-phone {"before":"INPUT","leavingFrames":24,"heldInLeaving":24,"firstTrigger":24,"firstLeaving":0,"end":{"f":59,"focus":"trigger","state":null},"sample":[{"f":0,"focus":"input","state":"closed"},{"f":1,"focus":"input","state":"closed"},{"f":2,"focus":"body","state":"closed"},{"f":3,"focus":"body","state":"closed"},{"f":4,"focus":"body","state":"closed"},{"f":5,"focus":"body","state":"closed"},{"f":6,"focus":"body","state":"closed"},{"f":7,"focus":"body","state":"closed"},{"f":8,"focus":"body","state":"closed"},{"f":9,"focus":"body","state":"closed"},{"f":10,"focus":"body","state":"closed"},{"f":11,"focus":"body","state":"closed"}]}
+
+  1) [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts 
+
+    Error: no frame of the exit holds focus inside the leaving content
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 24
+
+      202 |         expect(before, "the inner input took focus").toBe("INPUT");
+      203 |         expect(end.focus, "focus ends on the opener").toBe("trigger");
+    > 204 |         expect(heldInLeaving.length, "no frame of the exit holds focus inside the leaving content").toBe(0);
+          |                                                                                                     ^
+      205 |     });
+      206 | }
+      207 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c3-st/tests-visual/critic3/c3.spec.ts:204:101
+
+    Error Context: tests-visual/test-results/critic3-c3-c3-wc-dialog-fo-18931--opener-as-the-close-starts-chromium-phone/error-context.md
+
+
+[2/2] [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts
+
+[WebServer] 7:32:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts
+READ c3 wc sheet chromium-phone {"before":"INPUT","leavingFrames":29,"heldInLeaving":29,"firstTrigger":29,"firstLeaving":0,"end":{"f":59,"focus":"trigger","state":null},"sample":[{"f":0,"focus":"input","state":"closed"},{"f":1,"focus":"input","state":"closed"},{"f":2,"focus":"body","state":"closed"},{"f":3,"focus":"body","state":"closed"},{"f":4,"focus":"body","state":"closed"},{"f":5,"focus":"body","state":"closed"},{"f":6,"focus":"body","state":"closed"},{"f":7,"focus":"body","state":"closed"},{"f":8,"focus":"body","state":"closed"},{"f":9,"focus":"body","state":"closed"},{"f":10,"focus":"body","state":"closed"},{"f":11,"focus":"body","state":"closed"}]}
+
+  2) [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts 
+
+    Error: no frame of the exit holds focus inside the leaving content
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 29
+
+      202 |         expect(before, "the inner input took focus").toBe("INPUT");
+      203 |         expect(end.focus, "focus ends on the opener").toBe("trigger");
+    > 204 |         expect(heldInLeaving.length, "no frame of the exit holds focus inside the leaving content").toBe(0);
+          |                                                                                                     ^
+      205 |     });
+      206 | }
+      207 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c3-st/tests-visual/critic3/c3.spec.ts:204:101
+
+    Error Context: tests-visual/test-results/critic3-c3-c3-wc-sheet-foc-3e960--opener-as-the-close-starts-chromium-phone/error-context.md
+
+
+  2 failed
+    [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc dialog: focus inside a web component in the content goes to the opener as the close starts 
+    [chromium-phone] › tests-visual/critic3/c3.spec.ts:166:5 › c3 wc sheet: focus inside a web component in the content goes to the opener as the close starts 
+exit 1

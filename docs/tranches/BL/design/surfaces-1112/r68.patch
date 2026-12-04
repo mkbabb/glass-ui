@@ -1,10 +1,10 @@
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index e5e6467..4656c95 100644
+index 0e175bd..bbc97f0 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
-@@ -429,15 +429,16 @@ const exitPress = useExitPress(
-             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
- );
+@@ -461,20 +461,63 @@ function keepWheel(event: WheelEvent) {
+     event.preventDefault();
+ }
  
 -// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
 -// drawer, a card inset by its family space); sliding it by its own size would stop it
@@ -17,15 +17,69 @@ index e5e6467..4656c95 100644
 +// is painted. A plate with no gap is flush (`data-flush`): the stylesheet squares its
 +// corners on that edge and pads a bottom one for the home bar.
  const edgeGap = ref(0);
- watch(
+-watch(
 -    () => dialogRoot.open.value,
-+    [() => dialogRoot.open.value, contentAnchorEl],
-     () => {
+-    () => {
 -        if (detented.value || !live.value) return;
-         const el = resolveContentEl();
-         if (el) edgeGap.value = sheetEdgeGap(el, props.side);
-     },
-@@ -501,6 +502,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+-        const el = resolveContentEl();
+-        if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+-    },
+-    { flush: "post", immediate: true },
+-);
++function readEdgeGap() {
++    const el = resolveContentEl();
++    if (el) edgeGap.value = sheetEdgeGap(el, props.side);
++}
++watch([() => dialogRoot.open.value, contentAnchorEl], readEdgeGap, {
++    flush: "post",
++    immediate: true,
++});
++// An open plate can move, and the corners and the home-bar pad follow it; a closing plate
++// keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
++// a resize or a pan of the visual viewport, and a window can be resized or turned: each of
++// those reads the gap on the next frame, once the site has moved the plate, so the frame
++// that shows the move shows the corners with it. Any other move (a site's own variable,
++// set with no resize) is seen where the plate crosses its edge: an observer on a strip of
++// the viewport under a pixel deep along that edge reads the gap when the plate enters or
++// leaves it.
++const EDGE_STRIP: Record<SidePlacement, string> = {
++    bottom: "-99.9% 0px 0px 0px",
++    top: "0px 0px -99.9% 0px",
++    left: "0px -99.9% 0px 0px",
++    right: "0px 0px 0px -99.9%",
++};
++watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
++    const el = resolveContentEl();
++    if (!anchor || !el) return;
++    const readOpen = () => {
++        if (dialogRoot.open.value) readEdgeGap();
++    };
++    let frame = 0;
++    const readNextFrame = () => {
++        if (frame || !dialogRoot.open.value) return;
++        frame = requestAnimationFrame(() => {
++            frame = 0;
++            readOpen();
++        });
++    };
++    const view = window.visualViewport;
++    window.addEventListener("resize", readNextFrame);
++    view?.addEventListener("resize", readNextFrame);
++    view?.addEventListener("scroll", readNextFrame);
++    const edge = new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[side] });
++    edge.observe(el);
++    onCleanup(() => {
++        cancelAnimationFrame(frame);
++        window.removeEventListener("resize", readNextFrame);
++        view?.removeEventListener("resize", readNextFrame);
++        view?.removeEventListener("scroll", readNextFrame);
++        edge.disconnect();
++    });
++});
+ 
+ // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
+ // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
+@@ -534,6 +577,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                  :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                  :data-detents="detented ? '' : undefined"
                  :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
@@ -61,18 +115,53 @@ index 275ab82..70bd53e 100644
                ? r.left
                : placement === "bottom"
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 5fd09a2..b5f7d85 100644
+index 8767fe5..fe2e96a 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
-@@ -705,4 +705,28 @@
+@@ -166,7 +166,9 @@
+ 
+     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
+         min-block-size: 0;
+-        max-block-size: calc(100dvh - 2 * var(--space-family));
++        max-block-size: calc(
++            100dvh - var(--space-family) - var(--_sheet-pad-end)
++        );
+         overflow-y: auto;
+         /* A wheel or a swipe that reaches the end of the scrolled region stops there and
+            leaves the page, which no lock holds under a `modal={false}` sheet a mouse
+@@ -723,8 +725,10 @@
+         );
+         block-size: var(--_sheet-size);
+         --_sheet-floor: calc(
+-            /* the plate: its own padding, and the one inner edge it draws */ 2 *
+-                var(--space-family) + var(--sheet-seam-width) +
++            /* the plate: its own padding (a flush bottom plate's foot holds the home
++               bar's too), and the one inner edge it draws */
++                var(--space-family) + var(--_sheet-pad-end) +
++                var(--sheet-seam-width) +
+                 /* the grip's operable row, or the ✕'s row a header shares */
+                 var(--touch-target) +
+                 /* the region's two gutters */ 2 * var(--space-body) +
+@@ -779,8 +783,9 @@
+      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
+      * name; the anchored edges are flush with the viewport and take no corner). */
+     :where([data-slot="sheet-content"]) {
++        --_sheet-pad-end: var(--space-family);
+         padding-inline: var(--space-family);
+-        padding-block: var(--space-family);
++        padding-block: var(--space-family) var(--_sheet-pad-end);
+     }
+ 
+     :where([data-slot="sheet-content"][data-side="top"]) {
+@@ -799,4 +804,29 @@
          border-start-start-radius: var(--radius-3xl);
          border-end-start-radius: var(--radius-3xl);
      }
 +
-+    /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens)
-+     * squares the two corners on that edge. A plate set in from its edge keeps all four. A
-+     * plate rung rounds every corner with a class, so these rules carry the attributes'
-+     * weight rather than `:where()`'s. */
++    /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
++     * and as the viewport moves it) squares the two corners on that edge. A plate set in
++     * from its edge keeps all four. A plate rung rounds every corner with a class, so these
++     * rules carry the attributes' weight rather than `:where()`'s. */
 +    [data-slot="sheet-content"][data-flush][data-side="top"] {
 +        border-start-start-radius: 0;
 +        border-start-end-radius: 0;
@@ -81,8 +170,9 @@ index 5fd09a2..b5f7d85 100644
 +        border-end-start-radius: 0;
 +        border-end-end-radius: 0;
 +        /* The home bar: the last row clears the bottom safe-area inset (0 where there is
-+           none). A sheet set in above the edge already clears it. */
-+        padding-block-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
++           none). A sheet set in above the edge already clears it. The detented floor and
++           the scrolled region's bound read the same foot, so a low rung keeps its head. */
++        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
 +    }
 +    [data-slot="sheet-content"][data-flush][data-side="left"] {
 +        border-start-start-radius: 0;
@@ -95,22 +185,28 @@ index 5fd09a2..b5f7d85 100644
  }
 diff --git a/tests/components/sheet/sheet-flush.test.ts b/tests/components/sheet/sheet-flush.test.ts
 new file mode 100644
-index 0000000..93501f1
+index 0000000..b5f49b3
 --- /dev/null
 +++ b/tests/components/sheet/sheet-flush.test.ts
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,140 @@
 +// A sheet flush with the viewport's edge says so (`data-flush`), and the stylesheet squares
 +// its corners on that edge and pads a bottom one for the home bar; a sheet set in from its
 +// edge (a phone sheet lifted above a menu bar, a side sheet inset by its family space) keeps
-+// all four corners and its own pad.
-+import { readFileSync } from "node:fs";
++// all four corners and its own pad. An open sheet that the site moves, as a phone's keyboard
++// lifts it, is read again when the viewport changes or the plate crosses its edge.
 +import { mount } from "@vue/test-utils";
 +import { defineComponent, nextTick } from "vue";
-+import { afterEach, describe, expect, it, vi } from "vitest";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +import { Dialog, DialogTitle } from "@glass/components/dialog";
 +import { SheetContent, type SidePlacement } from "@glass/components/sheet";
++import { TestIntersectionObserver } from "../../setup";
 +
-+const sheetStyles = readFileSync("src/components/sheet/styles.css", "utf8");
++// The visual viewport, as a phone's keyboard moves it: an event target the sheet listens on.
++let view: EventTarget;
++beforeEach(() => {
++    view = new EventTarget();
++    Object.defineProperty(window, "visualViewport", { configurable: true, value: view });
++});
 +
 +afterEach(() => {
 +    vi.restoreAllMocks();
@@ -119,6 +215,7 @@ index 0000000..93501f1
 +
 +/** Lays every box out `gap` px in from the `side` edge of the viewport. */
 +function layOut(side: SidePlacement, gap: number) {
++    vi.restoreAllMocks();
 +    const w = document.documentElement.clientWidth;
 +    const h = window.innerHeight;
 +    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => {
@@ -149,6 +246,12 @@ index 0000000..93501f1
 +    return { wrapper, plate };
 +}
 +
++/** A frame for the sheet's read, then the render it causes. */
++async function nextFrame() {
++    await new Promise((done) => requestAnimationFrame(() => done(null)));
++    await nextTick();
++}
++
 +describe("a sheet's flush edge", () => {
 +    for (const side of ["bottom", "top", "left", "right"] as const)
 +        for (const detents of [undefined, [0.5, 1]])
@@ -157,7 +260,6 @@ index 0000000..93501f1
 +                const flush = await open(side, detents);
 +                expect(flush.plate.hasAttribute("data-flush"), "flush").toBe(true);
 +                flush.wrapper.unmount();
-+                vi.restoreAllMocks();
 +                document.body.innerHTML = "";
 +                layOut(side, 80);
 +                const set = await open(side, detents);
@@ -165,14 +267,65 @@ index 0000000..93501f1
 +                set.wrapper.unmount();
 +            });
 +
-+    it("squares the edge's corners and pads for the home bar only on a flush plate", () => {
-+        for (const side of ["top", "bottom", "left", "right"])
-+            expect(sheetStyles).toMatch(
-+                new RegExp(`\\n\\s*\\[data-slot="sheet-content"\\]\\[data-flush\\]\\[data-side="${side}"\\]\\s*\\{[^}]*radius:\\s*0`),
-+            );
-+        expect(sheetStyles).toMatch(
-+            /\[data-flush\]\[data-side="bottom"\]\s*\{[^}]*padding-block-end:\s*calc\(var\(--space-family\) \+ env\(safe-area-inset-bottom, 0px\)\)/,
-+        );
-+        expect(sheetStyles).not.toMatch(/\n\s*\[data-slot="sheet-content"\]\[data-side="bottom"\]\s*\{[^}]*safe-area-inset-bottom/);
++    for (const detents of [undefined, [0.12, 0.5, 1]])
++        it(`bottom${detents ? ", detented" : ""}: an open sheet lifted and lowered by the site follows the viewport's resize`, async () => {
++            layOut("bottom", 0);
++            const { wrapper, plate } = await open("bottom", detents);
++            expect(plate.hasAttribute("data-flush"), "opened flush").toBe(true);
++
++            // The keyboard rises: the visual viewport resizes and the site lifts the sheet.
++            layOut("bottom", 300);
++            view.dispatchEvent(new Event("resize"));
++            await nextFrame();
++            expect(plate.hasAttribute("data-flush"), "lifted 300 px").toBe(false);
++
++            // The keyboard goes: the sheet is back on the edge.
++            layOut("bottom", 0);
++            view.dispatchEvent(new Event("resize"));
++            await nextFrame();
++            expect(plate.hasAttribute("data-flush"), "back on the edge").toBe(true);
++
++            // A pan of the visual viewport and a resize of the window are read the same way.
++            layOut("bottom", 120);
++            view.dispatchEvent(new Event("scroll"));
++            await nextFrame();
++            expect(plate.hasAttribute("data-flush"), "after a pan").toBe(false);
++            layOut("bottom", 0);
++            window.dispatchEvent(new Event("resize"));
++            await nextFrame();
++            expect(plate.hasAttribute("data-flush"), "after a window resize").toBe(true);
++            wrapper.unmount();
++        });
++
++    for (const detents of [undefined, [0.12, 0.5, 1]])
++        it(`bottom${detents ? ", detented" : ""}: a move with no resize is read where the plate crosses its edge`, async () => {
++            layOut("bottom", 0);
++            const { wrapper, plate } = await open("bottom", detents);
++            const edge = TestIntersectionObserver.instances.find((o) => o.options?.rootMargin === "-99.9% 0px 0px 0px");
++            expect(edge?.observe, "the plate is watched against a strip along the bottom edge").toHaveBeenCalledWith(plate);
++
++            // The site sets its own variable: the plate leaves the strip, with no resize.
++            layOut("bottom", 300);
++            edge!.trigger(plate, false);
++            await nextTick();
++            expect(plate.hasAttribute("data-flush"), "lifted 300 px").toBe(false);
++
++            layOut("bottom", 0);
++            edge!.trigger(plate, true);
++            await nextTick();
++            expect(plate.hasAttribute("data-flush"), "back on the edge").toBe(true);
++            wrapper.unmount();
++        });
++
++    it("stops listening once the plate is gone", async () => {
++        layOut("bottom", 0);
++        const add = vi.spyOn(view, "addEventListener");
++        const remove = vi.spyOn(view, "removeEventListener");
++        const { wrapper } = await open("bottom");
++        const edge = TestIntersectionObserver.instances.find((o) => o.options?.rootMargin === "-99.9% 0px 0px 0px")!;
++        expect(add.mock.calls.map((c) => c[0]).sort()).toEqual(["resize", "scroll"]);
++        wrapper.unmount();
++        expect(remove.mock.calls.map((c) => c[0]).sort()).toEqual(["resize", "scroll"]);
++        expect(edge.disconnect).toHaveBeenCalled();
 +    });
 +});

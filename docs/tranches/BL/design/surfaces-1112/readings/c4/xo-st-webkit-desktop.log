@@ -1,0 +1,55 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth
+
+[WebServer] 10:10:53 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  1) [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth 
+
+    Error: it leaves {"painted":84,"share":0,"travel":0,"travelShare":null,"gone":false,"frames":[[-3,1],[11,1],[27,1],[44,1],[61,1],[77,1],[94,1],[111,1],[127,1],[144,1],[161,1],[177,1],[194,1],[211,1],[227,1],[244,1],[261,1],[277,1],[293,1],[311,1],[327,1],[344,1],[361,1],[377,1],[394,1],[412,1],[427,1],[444,1],[462,1],[477,1],[494,1],[510,1],[528,1],[544,1],[561,1],[577,1],[594,1],[611,1],[628,1],[644,1]]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      2012 |             await info.attach("standing", { body: JSON.stringify(read), contentType: "application/json" });
+      2013 |             const at = JSON.stringify(read);
+    > 2014 |             expect(read.gone, `it leaves ${at}`).toBe(true);
+           |                                                  ^
+      2015 |             expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+      2016 |             expect(read.share, `no frame carries more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+      2017 |             if (read.travelShare !== null) expect(read.travelShare, `no frame carries more than a fifth of the travel ${at}`).toBeLessThanOrEqual(0.2);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-st/tests-visual/release-11-1-1.spec.ts:2014:50
+
+    Error Context: test-results/release-11-1-1-standing-·--af8ec-rames-no-frame-over-a-fifth-webkit-desktop/error-context.md
+
+
+[2/2] [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth
+
+[WebServer] 10:10:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  2) [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth 
+
+    Error: it leaves {"painted":84,"share":0,"travel":0,"travelShare":null,"gone":false,"frames":[[-4,1],[13,1],[30,1],[46,1],[64,1],[80,1],[96,1],[113,1],[130,1],[146,1],[163,1],[179,1],[196,1],[212,1],[230,1],[246,1],[263,1],[280,1],[296,1],[313,1],[330,1],[346,1],[363,1],[380,1],[396,1],[413,1],[430,1],[445,1],[463,1],[480,1],[496,1],[513,1],[530,1],[546,1],[563,1],[580,1],[596,1],[613,1],[630,1],[645,1]]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      2012 |             await info.attach("standing", { body: JSON.stringify(read), contentType: "application/json" });
+      2013 |             const at = JSON.stringify(read);
+    > 2014 |             expect(read.gone, `it leaves ${at}`).toBe(true);
+           |                                                  ^
+      2015 |             expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+      2016 |             expect(read.share, `no frame carries more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+      2017 |             if (read.travelShare !== null) expect(read.travelShare, `no frame carries more than a fifth of the travel ${at}`).toBeLessThanOrEqual(0.2);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c4-st/tests-visual/release-11-1-1.spec.ts:2014:50
+
+    Error Context: test-results/release-11-1-1-standing-·--431b9-rames-no-frame-over-a-fifth-webkit-desktop/error-context.md
+
+
+  2 failed
+    [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth 
+    [webkit-desktop] › release-11-1-1.spec.ts:1971:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth 
+exit 1
