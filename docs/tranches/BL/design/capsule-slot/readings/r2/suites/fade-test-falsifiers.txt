@@ -1,0 +1,20 @@
+dockMorphMeasure.capsule-fade.test.ts, run alone on trees/cut12 (guarded --light, vitest --maxWorkers=2), 2026-12-04 11:14-11:20.
+dockMorphMeasure.ts was copied aside before each change and restored byte-identical after it (cmp).
+
+as built:
+  Test Files  1 passed (1)
+       Tests  4 passed (4)
+
+falsifier 1: the pair's cast block off (`if (pair && !returning)` -> `if (false && pair && !returning)`):
+  x cross-fades the pair's one cast between the root's old box and its new one
+    AssertionError: expected [] to have a length of 2 but got +0
+  x holds the capsule's place on a fold, where the folded dock comes to cover it
+  Tests  2 failed | 2 passed (4)
+
+falsifier 2: the capsule's plate left out of the bodies (`if (capsuleNow && capsuleIn) entering.push(`
+and `if (pair?.capsule && capsuleOut) leaving.push(` each behind `false &&`):
+  x holds the glass at full strength where the folded dock covered the capsule's plate
+    AssertionError: expected [] to have a length of 1 but got +0
+  x holds the capsule's place on a fold, where the folded dock comes to cover it
+    AssertionError: expected [] to have a length of 1 but got +0
+  Tests  2 failed | 2 passed (4)

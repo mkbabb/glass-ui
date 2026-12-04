@@ -1,0 +1,54 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-slot/trees/critic-r3
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (13 tests | 2 failed) 833ms
+     × the pair is one toolbar under the dock's name 7ms
+     × a vertical pair is a vertical toolbar 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > authored > the pair is one toolbar under the dock's name
+AssertionError: expected null to be 'toolbar' // Object.is equality
+
+- Expected:
+"toolbar"
+
++ Received:
+null
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:111:43
+    109|         });
+    110|         await nextTick();
+    111|         expect(root.getAttribute("role")).toBe("toolbar");
+       |                                           ^
+    112|         expect(root.getAttribute("aria-orientation")).toBe("horizontal…
+    113|         expect(root.getAttribute("aria-label")).toBe("Sections, search…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > authored > a vertical pair is a vertical toolbar
+AssertionError: expected null to be 'toolbar' // Object.is equality
+
+- Expected:
+"toolbar"
+
++ Received:
+null
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:123:43
+    121|         const { root } = mountDock({ collapse: "open", orientation: "v…
+    122|         await nextTick();
+    123|         expect(root.getAttribute("role")).toBe("toolbar");
+       |                                           ^
+    124|         expect(root.getAttribute("aria-orientation")).toBe("vertical");
+    125|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  14:40:51
+   Duration  1.72s (transform 414ms, setup 68ms, import 443ms, tests 833ms, environment 223ms)
+

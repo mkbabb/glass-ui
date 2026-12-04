@@ -1,0 +1,56 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-slot/trees/critic-r3
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (13 tests | 2 failed) 849ms
+     × open: one stop, the arrows cross the gap, Home and End are the pair's ends, no wrap 8ms
+     × folded: the run is inert and the stop stands among the capsule's seats 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > open: one stop, the arrows cross the gap, Home and End are the pair's ends, no wrap
+AssertionError: expected undefined to be 'c0' // Object.is equality
+
+- Expected:
+"c0"
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:161:49
+    159|             return (document.activeElement as HTMLElement | null)?.dat…
+    160|         };
+    161|         expect(await press("r2", "ArrowRight")).toBe("c0");
+       |                                                 ^
+    162|         expect(await press("c0", "ArrowLeft")).toBe("r2");
+    163|         expect(await press("r0", "End")).toBe("c1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > folded: the run is inert and the stop stands among the capsule's seats
+AssertionError: expected [] to deeply equal [ 'c0' ]
+
+- Expected
++ Received
+
+- [
+-   "c0",
+- ]
++ []
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:174:29
+    172|         await nextTick();
+    173|         expect(root.classList.contains("collapsed")).toBe(true);
+    174|         expect(stops(root)).toEqual(["c0"]);
+       |                             ^
+    175|         expect(root.querySelector('[data-seat="c1"]')!.getAttribute("t…
+    176|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  14:41:02
+   Duration  1.63s (transform 343ms, setup 62ms, import 369ms, tests 849ms, environment 206ms)
+

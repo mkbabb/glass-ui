@@ -1,0 +1,35 @@
+M-26 forward on head+GM-12: yes
+M-26 forward on the bare head: no
+with M-26 on: M-26 reverses: yes
+
+other lanes' patches sharing a file with M-26 (forward on H+G | forward on H+G+M | reverse on H+G+M):
+dock-frames/cure-11.1.2.patch 89d20ea8 | no | no | no | src/components/dock/GlassDock.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockRun.ts src/components/dock/composables/useDockState.ts src/components/dock/styles/index.css 
+dock-frames/cure-release-11.1.2.patch b4e78f6f | no | no | no | src/components/dock/GlassDock.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockRun.ts src/components/dock/composables/useDockState.ts src/components/dock/styles/index.css 
+dock-hover/cure.patch 5545b990 | no | no | no | src/components/dock/README.md src/components/dock/composables/useDockState.ts 
+dock-hover/press-idle.patch 5d5173cf | no | no | no | src/components/dock/composables/useDockState.ts 
+dock-rail/cure.patch 5d289cf5 | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md src/components/dock/composables/dockMorphMeasure.ts 
+dock-rail/rows/GM-12.patch 5d289cf5 | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md src/components/dock/composables/dockMorphMeasure.ts 
+dock-safari/cure.patch a327a0f5 | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+dock-safari/landing-11.1.3.patch a281e27d | no | no | yes | src/components/dock/composables/dockMorphMeasure.ts 
+m1-asks/M-13.over-M-10.patch 3b500563 | no | no | no | src/components/dock/README.md src/components/dock/composables/useDockState.ts 
+m1-asks/M-13.patch 02bdc913 | no | no | no | src/components/dock/README.md src/components/dock/composables/useDockState.ts 
+m1-ports/M-10.over-M-13.patch e8daf603 | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md src/components/dock/composables/useDockState.ts tests/components/custom/dock/g-dock-lattice.test.ts 
+m1-ports/M-10.over-dock-frames.patch 3c4c7bb1 | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md src/components/dock/composables/useDockState.ts tests/components/custom/dock/g-dock-lattice.test.ts 
+m1-ports/M-10.patch 27f92f2a | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md src/components/dock/composables/useDockState.ts tests/components/custom/dock/g-dock-lattice.test.ts 
+m1-ports/M-9.over-dock-frames.patch 306cee2f | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md tests/components/custom/dock/g-dock-lattice.test.ts 
+m1-ports/M-9.patch bdeefdbb | no | no | no | src/components/dock/GlassDock.vue src/components/dock/README.md tests/components/custom/dock/g-dock-lattice.test.ts 
+overflow/cure-v10.patch 2d08876a | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v11.patch 2aa00d0d | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v5.patch e2868dc8 | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v6.patch 65575c2d | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v7.patch 95de56d5 | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v8.patch 8bcd02b2 | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure-v9.patch 65aecbfb | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+overflow/cure.patch 32e67d9e | no | no | no | src/components/dock/composables/dockMorphMeasure.ts 
+
+patches that apply forward on H+G and share no file with M-26, against H+G+M:
+blob-1112/row-122.patch 9cdbc9ee | yes | yes
+sheet-rows/cure.patch 631a185f | yes | yes
+sheet-rows/rows/mb-08.patch 631a185f | yes | yes
+surfaces-1112/lf2.patch a8b4de66 | yes | yes
+surfaces-1112/r64c.patch c69c8c52 | yes | yes
