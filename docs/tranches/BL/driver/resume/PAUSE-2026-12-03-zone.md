@@ -209,3 +209,13 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Wedding desk told:** the slot's name, the adoption sections and the mock.
 - **Build launched over GM-12 as it stands:** `bl-1120-capsule-slot.js`, run `wf_975d0deb-ffc`, task `wvayhf04u`, max 3 rounds. It is re-cut over the head when GM-12 lands.
 - Clock note: the last two sections first carried times ahead of this Mac's clock (09:10 to 09:30). They were corrected at 09:09 to its clock. Two running drivers keep the early stamps in their text, left so their runs can resume from cache: dock-rail round 11's "09:10" and the capsule build's "09:25". Every record time from here is taken from `date` at the moment of writing.
+
+## 2026-12-04 10:15 to 10:17: sheet-rows round 5 holds, round 7 launched for one should-fix
+
+- **Sheet-rows** (`wf_1b106ab0-2e3`) closed round 5 holding, with nothing blocking.
+  - A landed close now lifts its scrim fade.
+  - A hold ends on its press's click.
+  - A mouse press on a native select is not held.
+  - MB-08 lands as cure.patch (45924a80, which is `rows/mb-08.over-r203.patch`) once the surfaces lane's row 203 lands.
+- **Should-fix S1:** a hold has no end when both the release and the click are lost (a Control-click's context menu, a native drag).
+- **Sheet-rows rounds 7 and 8 launched:** `bl-1120-sheet-rows-r7.js`, run `wf_1fdf93a4-e78`, task `wsbegnkwg`. It covers S1 (end the hold on contextmenu and dragstart) and two record lines.

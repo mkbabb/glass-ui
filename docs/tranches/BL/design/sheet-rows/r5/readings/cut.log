@@ -1,0 +1,21 @@
+2026-12-04 09:20:28
+45924a80b04c3085d04ac5e838e7fe3f05d701b25d7925eb11e618b7b9bbdf7b 121153 rows/mb-08.over-r203.patch
+45924a80b04c3085d04ac5e838e7fe3f05d701b25d7925eb11e618b7b9bbdf7b 121153 cure.patch
+5546273b3d85e8bd0cabce6f1aa5fc831e22add1a7ef073aa6397bca49163e19 121777 rows/mb-08.over-surfaces.patch
+31d4292f674105630b378f5d7fef481499ea7f75baa82df960e9b428ad251361 122637 rows/mb-08.patch
+41795921203a52f5e7877d4cbe952e7600cea0d994f30e97ebf3d7eafeba6f6d 113836 r4/rows/mb-08.over-r203.patch
+f0aeaef64ed2bef34956d6276c09755625d06f0e0f29d3e0378794cec68c305f 114369 r4/rows/mb-08.over-surfaces.patch
+bad1cb25b48111bff6a1f778724eef2d7425e4a895c2a81fed1da35c0caac21c 115320 r4/rows/mb-08.patch
+round 4 to round 5, the changed lines of each cut (outside index lines):
+  mb-08.over-r203.patch: 261 lines differ
+  mb-08.over-surfaces.patch: 260 lines differ
+  mb-08.patch: 261 lines differ
+applies, over 908a3d985 (rel):
+  rel + r203.patch mb-08.over-r203.patch -> e0e60f25e3385a0afbfbcfa7d9bc47de00e06a11 = mb6o
+  rel + r203.patch cure.patch -> e0e60f25e3385a0afbfbcfa7d9bc47de00e06a11 = mb6o
+  rel + r85.patch r67.patch r65.patch r71.patch r68.patch r203.patch r167.patch r218.patch r86.patch mb-08.over-surfaces.patch -> 42663c138edfa842d7a0b5c878ce19bf447add71 = mb6s
+  rel + mb-08.patch -> e8b4c1a845be5f95e6d57a5bcf9354133fc97a95 = mb6
+the over-row-203 cut on the head alone (it must not land there):
+  error: patch failed: src/components/sheet/detents/use.ts:237
+  error: src/components/sheet/detents/use.ts: patch does not apply
+the surfaces patches read: r85 362045cd  r67 7f808f2a  r65 367607a8  r71 635ea815  r68 786bedd6  r203 200cf0db  r167 7a7a8359  r218 f68d8268  r86 3b46c9b6  

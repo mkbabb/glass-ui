@@ -1,0 +1,13 @@
+== 09:10:50 tests/components/sheet/sheet-travel.test.ts from mb6o over mbo (759dc2e)
+     × lifts the close's fade once the sheet has gone, and a later open rests at its dim 57ms
+     × does not hold the open under a mouse's or a pen's press on a native select 53ms
+     × ends a press on its click when its release does not reach the page 177ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a close that has landed leaves nothing on a scrim the root keeps > lifts the close's fade once the sheet has gone, and a later open rests at its dim
+AssertionError: the close's fade is lifted once the sheet has gone: expected false to be true // Object.is equality
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release or its click > does not hold the open under a mouse's or a pen's press on a native select
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release or its click > ends a press on its click when its release does not reach the page
+AssertionError: expected [ false, 1 ] to deeply equal [ true, 2 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 22 passed (25)

@@ -1045,3 +1045,178 @@ at 09:01 and 09:03: `trees/critic4` (28 MB), `trees/critic4g` (22 MB), `trees/cr
 removal was refused. The page, the scripts (the trial cure in `critic4/try-cure.sh`) and the
 readings are in `critic4/`. The other trees under `trees/` are earlier rounds' and the build
 seat's; I left them.
+
+## Round 5 (2026-12-04, independent critic)
+
+Model: claude-opus-5-5 (Opus). I did not write the rows.
+
+**Verdict: holds after fixes.** Both of round 4's findings are cured, in both engines. A close
+that has landed leaves no fade on a scrim the root keeps: every later open rests at the dim, as on
+the head. A press whose release the page never sees ends on its click, by mouse in Chromium and
+WebKit and by touch in Chromium, and a mouse's press on a native select is not held. The cut that
+lands is `cure.patch`, byte for byte `rows/mb-08.over-r203.patch`, and it cannot land before row
+203. A reopen at the very frame a close lands, which no round read, slides in from the edge in
+both engines. The units pass, and the exits gate's sheet cells pass on the cut in chromium-phone
+and webkit-phone.
+
+One fix before landing (S1): the hold still has no end when both the press's release and its
+click are lost, as a context menu on a macOS Control-click keeps them. Nothing blocks.
+
+### How it was read
+
+- **Base.** `release/11.2.0` at `908a3d985`, read with `git -C ~/Programming/.glass-release-1120`
+  at 09:50 and again at 10:15, local and on `origin` (`ls-remote`): unchanged, the head the record
+  names. My tree `trees/critic5` was a `git archive` of it without the top-level `docs/`, its own
+  git root, `node_modules` a link to the main checkout's (`critic5/setup.sh`,
+  `readings/setup.log`). Branches: `rel` (the head, tree `b94ee249`), `mb` (`rows/mb-08.patch`,
+  `e8b4c1a8`), `r203` (the surfaces lane's `r203.patch`, `98e2fb83`), `mbo` (`r203` with
+  `cure.patch`, `e0e60f25`), `st` (the surfaces lane's nine, `ddcdc91c`), `mbs` (`st` with
+  `rows/mb-08.over-surfaces.patch`, `42663c13`), and `mbo4` (`r203` with round 4's
+  `r4/rows/mb-08.over-r203.patch`, `c35d8f2d`). Every tree is the one ROOT names. Every sha256 in
+  LANDING matches its file, and `mbo4` to `mbo` is `r5/round5.diff` to the line.
+- **Stacking** (`critic5/stack.sh`, `readings/stack.log`, each check in a private index):
+  phone-register's `cure.patch` (`ae79b66d…`) reverses on `rel`, `mb` and `mbo`; repin-leave's
+  `landing.patch` neither applies nor reverses anywhere; dock-rail's `cure.patch` and
+  `rows/GM-12.patch` (both `4fea6c25…`, as LANDING reads them) apply on all four cuts, and GM-4b,
+  GM-5 and GM-8 reverse on all four; `cure.patch` applies only over row 203, `rows/mb-08.patch`
+  only on the head, `rows/mb-08.over-surfaces.patch` only over the nine. Capsule-slot's new
+  `rows/M-26.patch` touches no sheet, dialog or overlay file.
+- **Units** (`critic5/units-br.sh`, two workers; `readings/units.log`): the sheet, dialog,
+  slider and `_shared` folders and `public-surface.spec.ts` on `mbo` (330 passed), `mb` (329),
+  `mbs` (358) and `rel` (311). Each fails the same seven: the dist arms of `public-surface.spec.ts`,
+  which want a built `dist/`. Round 5's test file over round 4's source (`critic5/red.sh mbo mbo4`,
+  `readings/red-on-mbo4.log`): its three new cells fail there (the lift, the select, the click) and
+  the other 22 pass.
+- **Witness page** (`critic5/app/Page.vue`): round 4's critic's page, with the frost sampler's
+  edge filmed beside the plate's every frame, and two reopen hooks: `&relf=1` sets the page's
+  `open` in the sheet's own `leave-finished` listener, `&remo=1` once the plate has left the
+  document. `critic5/probe.mjs` is the build seat's `r5/probe.mjs` with three groups added:
+  - `reopen`: the sheet at rest, closed, and opened again by those hooks at the close's landing;
+    the reopen filmed, then closed and opened once more and read at rest; bottom and side, the
+    root's default and `unmount-on-hide` false, light, dark and Reduce Motion;
+  - `losttouch` (Chromium, CDP touch): a tap on Clear during the open, its `pointerup` eaten by a
+    page listener ahead of the sheet's;
+  - `lostall`: a mouse press on Clear during the open whose `pointerup` and `click` the page both
+    eats, then a click on the page 1.2 s later.
+
+  Built at `rel` and `mbo` (`critic5/build.sh`); one browser a run, a context a cell. Chromium:
+  `reopen`, `losttouch`, `lostall`, `uoh`, `lost` (`readings/c-a.*`). WebKit: `reopen`, `lostall`,
+  `uoh`, `lost`, `sel2` (`readings/w-a.*`). Printed by `critic5/sum.py`.
+- **The exits gate's sheet cells** on `mbo` (`tests-visual/release-11-1-1.spec.ts -g "sheet · "`,
+  `critic5/gate.sh` on a clone with the private Vite cache's two files, one worker, no retries;
+  `readings/gate/`, read with `r2/taps.py`).
+- **Consumers**, from git only: atlas at `df36993` (`u/o45-atlas`, still its newest line;
+  `origin/master` `e46ec71`), Home Assistant at its local `master`, keyframes.js, value.js and
+  daraksha at `origin/master`.
+
+### Blocking
+
+None.
+
+### Should fix
+
+**S1. The hold has no end when the press's release and its click are both lost.** Round 5 ends a
+hold on `pointerup`, `pointercancel` or the press's `click`. Where the page sees none of the
+three, the hold stands until that pointer's next release anywhere. On macOS a Control-click is a
+left press that opens the context menu: the menu keeps the release and no click follows. The same
+can hold for a link or an image dragged off by the native drag in WebKit. Headless engines show
+neither menu nor drag, so `lostall` stands for them by eating both events:
+
+| engine | head | this cut |
+| --- | --- | --- |
+| Chromium | the box goes on under the press to 337.61 within 200 ms | **held at 377.97** for 1.2 s, the foot past the edge, until the next press on the page (which, the sheet being modal, closed it) |
+| WebKit | the same, 337.61 | **held at 385.14** for 1.2 s, the same |
+
+This is round 4's S2 narrowed: a select no longer starts a hold, and a lost release with a click
+ends one. The cure is small: end the hold whole on a `contextmenu` or a `dragstart` from the
+sheet, beside the three it reads, whatever pointer they name, since an engine may send either
+as a `MouseEvent` with no `pointerId`. Add a unit cell for each. I read the macOS menu and the native drag from the engines' documented
+behaviour, not from a run.
+
+### Notes
+
+- **The frost sampler in WebKit.** On the cut, in Playwright's WebKit, the sampler's box reads
+  2.2 to 3.0 px ahead of the plate's on the bottom sheet, and up to 4.2 px on the right sheet, in
+  the slide's fastest frames, open and close alike (`readings/order2-webkit.log`). The two
+  animations report the same start and current time, and the plate read twice in one callback
+  reads the same, so the read order is not the cause. The gap is 0 while a hold pauses them, 0 in
+  Chromium, and 0 on the head. A frame there moves the box up to 52 px (the right sheet 71), so
+  the gap is about a twentieth of one frame's travel. I did not capture paint, so whether WebKit draws the gap is not
+  read. `travel.ts` says the two "move as one"; that holds in Chromium, and in WebKit to within
+  4 px of computed style.
+- **ROOT and LANDING: "reverses clean … on every cut".** phone-register's `cure.patch` does not
+  reverse on `mbs` (`styles.css:712`). It fails the same way on `st`, the surfaces lane's nine
+  without MB-08, so the change is that lane's row, not MB-08's. Say "the head, the plain cut and
+  the cut over row 203".
+- **The surfaces lane's LANDING** (08:46) still names `71c5bb4b…` and `9e4894cc…`, which do not
+  apply over the head. This lane's LANDING says to take the hashes from here, which is right.
+- **The 150 ms `lost` cells.** In both engines the press met the header's bare surface, not Clear,
+  so it started a drag, and the page ate the drag's own release: the box stayed mid-drag (Chromium
+  435.7, WebKit 464.13; the head in WebKit 460.73). The record does not count it, and neither do
+  I: a page that eats a drag's release strands the head's drag the same way.
+- **SITES.** Every atlas line it gives reads as it says at `df36993`: `FilterPanel.vue` 25, 486,
+  495 to 497 and 503; `EntityDetail.vue` 20 and 465; `usePageHold.ts` 67 to 93;
+  `SelectionDrilldownPanel.vue` 67 and 357; the drawer spec 370, 563 and 565; the entity exit
+  spec 106; `site-transition.ts` 92 (`LEAVE_WAIT_CAP_MS = 400`). "HF-9" in the atlas note is
+  atlas's own spec title, quoted so atlas can find it; no glass id is in any note. The register
+  lint finds nothing in ROOT, SITES or LANDING, and no id or lint hit in the cut's source lines.
+
+### What holds
+
+- **B1, the landed close** (`uoh`, three opens 1.4 s apart, the scrim read after each):
+
+  | engine | cell | head | this cut |
+  | --- | --- | --- | --- |
+  | Chromium | default; `uoh` light, dark, Reduce Motion; `uoh` right sheet | 0.544 (0.588) after each open; hidden scrim 0, inline 0, no animation; dim step 0.047, 0.086, 0.047, 0.028, 0.051 | the same; 0.047, 0.049, 0.047, 0.044, 0.051 |
+  | WebKit | the same five | the same; 0.096, 0.096, 0.101, 0.053, 0.103 | the same; 0.095, 0.096, 0.100, 0.053, 0.102 |
+
+- **A reopen at the close's landing** (`reopen`, not read before): opened in the sheet's own
+  `leave-finished` (Chromium 412 to 421 ms after the close, WebKit 427 to 430), or once the plate
+  has left the document. On the cut, in both engines, light and dark, bottom and right, with the
+  root's default and `unmount-on-hide` false, the box's first frame is at the edge (844, the right
+  sheet 1024) with the dim at 0, it slides in, and it rests at 337.61 (307.2) with the dim at
+  0.544 (0.588), no animation on the scrim and the sampler on the plate. Closed and opened once
+  more, it rests the same. Under Reduce Motion it fades in place. The head's shape is the same.
+- **S2, the hold's ends.**
+  - `lost` at 220 ms, mouse: Chromium, the box held at 377.97 from the press to its click, Clear
+    clicked once, rest 337.61; WebKit, held at 383.58, Clear clicked once, rest 337.61. On the
+    head Clear got no click in either engine.
+  - `losttouch`, CDP touch in Chromium: the tap's click is a `PointerEvent` naming the touch's
+    pointer (2), and with the `pointerup` eaten the hold ends on it: Clear clicked once at 150 and
+    at 220 ms, rest 337.61. On the head the box moved under the tap, and at 220 ms its click
+    landed on Act.
+  - `sel2` in WebKit: at 300 ms the press met the select, and the plate's animation ran through
+    the press (`running` on every frame) to 337.61. At 220 ms it met the body on both builds.
+- **The exits gate's sheet cells on the cut**: chromium-phone 3 passed (10:10 to 10:12; 120 ms
+  20 of 20 in 26 taps, 190, 250 and 400 ms 20 of 20; the rise one block size, first head 945, rest
+  106); webkit-phone 1 passed and the two drags skipped by the spec's rule (10:13 to 10:14; 120 ms
+  20 of 20 in 20 taps, the others 20 of 20; the rise the same).
+- **Semver.** `sheet/index.ts` exports `useSheetDetents` from `detents/use`, as on the head;
+  `useSheetSlide`, `SheetSlide` and `travel.ts`'s names are module exports that no index
+  re-exports. No consumer reads `data-past-edge` or `modal-scrim`.
+
+### Not read
+
+- iOS Safari, an iPhone, an iPad, Firefox; a finger in WebKit; a desktop select's menu, a macOS
+  context menu and a native drag (S1).
+- Paint in WebKit for the sampler's gap (notes).
+- The leave cells (`lf`, `wait`, `kwait`, `reopen`, `early`): not run again. Round 5 sends
+  `leave-finished` where round 4 did, in `land(0)` as the mount goes, and the lift comes after it,
+  so I take the build seat's readings.
+- `mbs` in a browser, the whole unit suite, the typecheck and the bundle figure.
+
+### Runs stopped, and what overlapped
+
+- Thirteen guarded runs from 09:51 to 10:15, each ended 0: none was refused or stopped, and none
+  left a process for the guard to kill. Each WebKit run took the machine's one WebKit lock with no
+  recorded wait.
+- Two light git-only runs (the gate's clone and the stack check) ran beside the Chromium probe.
+  No two heavy runs of this seat ran at once.
+
+### The critic's trees
+
+Removed once their readings were taken, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` at
+10:15: `trees/critic5` (28 MB), `trees/critic5g` (22 MB), `trees/critic5-dist` (9.7 MB) and the
+gate's cache `trees/.c5-vite-mbo` (10 MB). No removal was refused. The page, the scripts and the
+readings are in `critic5/`. The other trees under `trees/` are earlier rounds' and the build
+seat's; I left them.
