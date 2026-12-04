@@ -401,7 +401,9 @@ export function createCanvasLifecycle(
                     try {
                         build();
                         options.onContextStateChange?.("restored");
-                        if (isRunning()) wake();
+                        // A restored context is blank: the wake repaints it, and a paused
+                        // surface paints its one held frame.
+                        wake();
                     } catch (error) {
                         hooks = null;
                         options.onContextError?.(
