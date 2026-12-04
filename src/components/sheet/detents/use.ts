@@ -84,11 +84,28 @@ const EXIT_EDGE = 1e-3;
  *  the pointer on them), so a press anywhere on it belongs to the slider: without these
  *  the sheet took pointer capture from it and a handle could not be dragged. An option
  *  is picked by its click, and capture retargets the pointerup and the click to the
- *  sheet, so an option row inside the sheet selected nothing under a pointer. */
+ *  sheet, so an option row inside the sheet selected nothing under a pointer. A control in
+ *  the header is the control's too: a button there (a Clear, a close) pressed nothing. */
 const INTERACTIVE =
     'button, a[href], input, select, textarea, [contenteditable=true], [role="slider"], [data-slot="slider"], [role="option"]';
-/** The two surfaces that drag unconditionally: the grip, and the header above it. */
-const DRAG_HANDLES = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
+/** The grip: a slider, and the one control a press on which drags the sheet. */
+const GRIP = '[data-slot="sheet-detent-handle"]';
+/** The two surfaces that drag at any scroll: the grip, and the header off its controls. */
+const DRAG_HANDLES = `${GRIP}, [data-slot="dialog-header"]`;
+
+/** Whether a press is on a control other than the grip, looked for along the event's
+ *  composed path up to the sheet: at the sheet, a press on a control inside a component's
+ *  open shadow root has the component for its target, not the control. */
+function onControl(event: Event, sheet: EventTarget): boolean {
+    let control = false;
+    for (const node of event.composedPath()) {
+        if (node === sheet) break;
+        if (!(node instanceof Element)) continue;
+        if (node.matches(GRIP)) return false;
+        if (node.matches(INTERACTIVE)) control = true;
+    }
+    return control;
+}
 
 /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
 function axisCoord(side: SidePlacement, event: PointerEvent): number {
@@ -268,7 +285,7 @@ export function useSheetDetents(
         if (!host) return;
         const from = event.target instanceof Element ? event.target : null;
         if (!from) return;
-        if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
+        if (onControl(event, host)) return;
         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
 
         spring?.stop();
