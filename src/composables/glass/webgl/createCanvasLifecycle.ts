@@ -55,6 +55,11 @@ export interface CanvasFrameHooks {
     shouldContinue: () => boolean;
     /** Frame time from elapsed seconds — the consumer owns frozen/reduced-motion. */
     time?: (elapsedSec: number) => number;
+    /**
+     * The frame draws at the wall clock, not at the field's elapsed time, so the
+     * field's eased pause cannot slow it: a pause parks it at once.
+     */
+    wallClock?: boolean;
     /** Release backend resources (program/buffers/pipelines). */
     teardown?: () => void;
 }
@@ -192,6 +197,13 @@ export const N_RESTORE_STORM = 3;
 export const T_RESTORE_STORM_MS = 2000;
 export const RESTORE_DEBOUNCE_MS = 100;
 
+// How long a pause takes to ease the field's clock to a stop, and a play to ease it back
+// to full speed.
+const RATE_EASE_MS = 400;
+// The slowest loop a pause still eases on: frames 50 ms apart (20 Hz). On a slower loop
+// an ease would draw in steps, and each frame is likely a long task.
+const EASE_FRAME_MS = 50;
+
 export function createCanvasLifecycle(
     options: CanvasLifecycleOptions,
 ): CanvasLifecycleHandle {
@@ -226,9 +238,6 @@ export function createCanvasLifecycle(
     const isRunning = (): boolean => suspended.size === 0;
 
     let raf = 0;
-    // The elapsed time of the last frame drawn, which a paused surface repaints at.
-    let lastElapsed = 0;
-    let startTime = typeof performance !== "undefined" ? performance.now() : 0;
     let hooks: CanvasFrameHooks | null = null;
     let armed = false;
     let disposed = false;
@@ -237,15 +246,87 @@ export function createCanvasLifecycle(
     const reducedPreference = respectReducedMotion ? useReducedMotion() : null;
     let reducedMotion = reducedPreference?.value ?? false;
 
+    // ── The field's clock. A frame draws at the field's own elapsed time, which
+    // advances by each frame's real interval times `rate` and stands still while the
+    // loop is parked, so a tab return, a scroll back, a wake or a play continues from
+    // the frame the park left. A pause eases `rate` to 0 before the loop parks, and a
+    // play eases it back to 1, each over RATE_EASE_MS.
+    let clockSec = 0;
+    let lastTickMs = 0; // the wall time of the last frame; 0 once the loop has parked
+    const intervals: number[] = []; // the last three frame intervals since the last park
+    let rate = 1;
+    let rateFrom = 1;
+    let rateTo = 1;
+    let rateEaseStart = 0;
+
+    function easeRate(to: number, now: number): void {
+        rateFrom = rate;
+        rateTo = to;
+        rateEaseStart = now;
+    }
+    function holdRate(value: number): void {
+        rate = rateFrom = rateTo = value;
+    }
+    function advance(now: number): number {
+        if (lastTickMs) {
+            const frameMs = Math.max(0, now - lastTickMs);
+            intervals.push(frameMs);
+            if (intervals.length > 3) intervals.shift();
+            const k = Math.min(1, (now - rateEaseStart) / RATE_EASE_MS);
+            const next = rateFrom + (rateTo - rateFrom) * k * k * (3 - 2 * k);
+            clockSec += ((rate + next) / 2) * (frameMs / 1000);
+            rate = next;
+        }
+        lastTickMs = now;
+        return clockSec;
+    }
+    // A parked loop measures no interval, and one its owner has paused holds at rest.
+    function park(): void {
+        raf = 0;
+        lastTickMs = 0;
+        intervals.length = 0;
+        if (suspended.has("manual")) holdRate(0);
+    }
+    // The loop's pace: the middle of its last three intervals (of two, the longer), so
+    // one late or early frame cannot decide for it. 0 until two frames have drawn.
+    function loopFrameMs(): number {
+        const sorted = [...intervals].sort((a, b) => a - b);
+        return sorted[sorted.length >> 1] ?? 0;
+    }
+    // A pause eases a moving field to a stop when its frames draw at the field's clock
+    // and the loop's pace is within EASE_FRAME_MS. A frame drawn at the wall clock
+    // (Canvas2D's `render(ctx, now)`) cannot slow, and a slower loop would draw the ease
+    // in long steps, so those pauses park at once, as does a field that has not moved
+    // since its last park.
+    const easesPause = (): boolean => {
+        const pace = loopFrameMs();
+        return (
+            raf !== 0 &&
+            rate > 0 &&
+            !reducedMotion &&
+            !hooks?.wallClock &&
+            pace > 0 &&
+            pace <= EASE_FRAME_MS
+        );
+    };
+    // A pause still easing the field to a stop keeps the loop running until it lands.
+    const settling = (): boolean =>
+        rateTo === 0 && rate > 0 && suspended.size === 1 && suspended.has("manual");
+
     function tick(): void {
-        if (!isRunning() || !hooks) return;
-        const elapsed = (performance.now() - startTime) / 1000;
-        lastElapsed = elapsed;
+        const easingOut = settling();
+        if ((!isRunning() && !easingOut) || !hooks) return park();
+        const elapsed = advance(performance.now());
         const t = hooks.time ? hooks.time(elapsed) : elapsed;
         hooks.frame(t);
         painted();
-        raf =
-            !reducedMotion && hooks.shouldContinue() ? requestAnimationFrame(tick) : 0;
+        const next = reducedMotion
+            ? false
+            : easingOut
+              ? rate > 0
+              : hooks.shouldContinue();
+        if (next) raf = requestAnimationFrame(tick);
+        else park();
     }
 
     function wake(): void {
@@ -290,7 +371,7 @@ export function createCanvasLifecycle(
         pausedPaint = requestAnimationFrame(() => {
             pausedPaint = 0;
             if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
-            hooks.frame(hooks.time ? hooks.time(lastElapsed) : lastElapsed);
+            hooks.frame(hooks.time ? hooks.time(clockSec) : clockSec);
             painted();
         });
     }
@@ -300,10 +381,10 @@ export function createCanvasLifecycle(
         reducedMotion = next;
         if (next) {
             cancelAnimationFrame(raf);
-            raf = 0;
+            park();
+            if (!suspended.has("manual")) holdRate(1);
             if (armed && isRunning() && hooks) tick();
         } else {
-            startTime = performance.now();
             if (armed && isRunning() && hooks?.shouldContinue()) wake();
         }
     }
@@ -312,20 +393,32 @@ export function createCanvasLifecycle(
         : () => {};
 
     function suspend(reason: CanvasSuspendReason = "manual"): void {
+        if (suspended.has(reason)) return;
         const wasRunning = isRunning();
+        const wasSettling = settling();
+        const eases = reason === "manual" && wasRunning && easesPause();
         suspended.add(reason);
-        if (wasRunning && !isRunning()) {
+        // An eased pause keeps its loop; `tick` parks it once `rate` reaches 0.
+        if (eases) easeRate(0, performance.now());
+        else if (wasRunning || wasSettling) {
             cancelAnimationFrame(raf);
-            raf = 0;
-        }
+            park();
+        } else if (reason === "manual") holdRate(0);
     }
 
     function resume(reason: CanvasSuspendReason = "manual"): void {
         const wasSuspended = !isRunning();
         suspended.delete(reason);
+        // A play eases the field back to full speed; one made while the surface is
+        // still parked for another reason is at full speed by the time it returns.
+        if (reason === "manual") {
+            if (reducedMotion) holdRate(1);
+            else easeRate(1, performance.now());
+        }
         if (!armed || !hooks) return;
         if (wasSuspended && isRunning()) {
-            startTime = performance.now() - 1000;
+            // A pause still easing out keeps its loop: the field eases back up on it.
+            if (raf) return;
             // No measure here, so a resume reads no layout: the ResizeObserver tracks
             // the box while the loop is parked, and a content-skipped or off-screen
             // surface is re-measured by its own reveal listener.
@@ -422,7 +515,7 @@ export function createCanvasLifecycle(
             () => {
                 hooks = null;
                 cancelAnimationFrame(raf);
-                raf = 0;
+                park();
                 options.onContextStateChange?.("lost");
                 clearRestoreTimer();
                 const t = nowMs();
@@ -452,7 +545,6 @@ export function createCanvasLifecycle(
         // inherits the park without per-scene wiring).
         visibility.bindPark();
         armed = true;
-        startTime = performance.now();
         // arm the one-shot entrance bloom (fires at FIRST-VISIBLE
         // via a dedicated IO, NEVER here at arm; no-op when `revealBloom` is off, under PRM).
         visibility.armRevealBloom();

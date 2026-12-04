@@ -114,7 +114,9 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
         lastTimeSec = timeSec;
         const dtMs = Math.max(0, Math.min(rawDtMs, 50));
         const reduced = deps.getReducedMotion();
-        const tempo = reduced || paused ? 0 : deps.config.tempo;
+        // A pause reaches the motion through the canvas clock, which eases to a stop
+        // before the loop parks, so the motion slows to rest rather than stopping dead.
+        const tempo = reduced ? 0 : deps.config.tempo;
         const stepMs = tempo * dtMs;
         simTimeMs += stepMs;
 
