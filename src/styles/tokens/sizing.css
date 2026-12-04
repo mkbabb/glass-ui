@@ -299,14 +299,12 @@
        `--dock-touch-target`, kept distinct so the two floors retune independently. */
     --touch-target: 2.75rem; /* 44px */
 
-    /* The Slider's coarse floor is WCAG 2.5.8 (24px), deliberately NOT the 44px above:
-       the operable target on a slider is the TRACK, not its thumb (the scrubber's
-       thumb is the fill's end, never a target of its own), and the
-       measured acquired region is
-       339.4 × 24 CSS px — 44px here would grow a control past the target that was
-       measured. `slider/styles.css` `max()`es it against the rung's own
-       `--slider-track-height`, so this knob can only RAISE a rung, never shrink one. */
-    --slider-touch-target: 1.5rem; /* 24px */
+    /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
+       slider's box is this long on its short axis, and each end of a range takes a
+       target this wide inside it (`slider/styles.css`). That file `max()`es it against
+       the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
+       shrink one. */
+    --slider-touch-target: 2.75rem; /* 44px */
 
     /* The Slider's size rungs per `data-size`. The track height is the band's one
        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's
