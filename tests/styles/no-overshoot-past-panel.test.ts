@@ -68,8 +68,8 @@ describe("no overshoot past panel", () => {
 
     it("every line that plays the loud register takes the panel's own clock", () => {
         const loud = motionItems().filter(({ item }) => item.includes("var(--ease-cartoon-punch"));
-        // the cast's travel and spread, and the slider's release
-        expect(loud.length).toBeGreaterThanOrEqual(3);
+        // the cast's travel and spread
+        expect(loud.length).toBeGreaterThanOrEqual(2);
         for (const { file, item } of loud) expect(`${file}: ${item}`).toContain("var(--spring-panel-duration)");
     });
 

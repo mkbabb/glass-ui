@@ -1,7 +1,7 @@
 /* slider/styles.css — THE ONE SLIDER LANE.
  *
- * The scrubber's geometry, its affordance, the weight-train and the loupe. The SFC
- * ships no <style> block: one file authors every slider pixel.
+ * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
+ * block: one file authors every slider pixel.
  *
  * UNLAYERED ON PURPOSE. `track-well.css` and `liquid-fill.css` are `@layer
  * components` registers this recipe composes; an unlayered rule outranks a layered
@@ -23,7 +23,6 @@
 }
 
 .glass-slider {
-    --slider-range-origin: left center;
     position: relative;
     display: flex;
     inline-size: 100%;
@@ -52,15 +51,6 @@
 
 .glass-slider[data-disabled] {
     cursor: not-allowed;
-}
-
-.glass-slider[data-inverted],
-.glass-slider:dir(rtl) {
-    --slider-range-origin: right center;
-}
-
-.glass-slider:dir(rtl)[data-inverted] {
-    --slider-range-origin: left center;
 }
 
 /* The SIZE axis. ONE HEIGHT: `--slider-track-height` (H) is the height of the track, of
@@ -334,31 +324,16 @@
     outline-offset: 2px;
 }
 
-/* THE WEIGHT-TRAIN. The fill is a column of warm glass you PULL: it compresses Y and
-   widens X on the grab, smears toward the drag by the live `--atom-drag-v`, and
-   overshoots on release. The track never moves — only the fill deforms, on the
-   compositor. The smear SATURATES (`useDragVelocity` bounds the var at 0.7), so a
-   faster pull does not rubber-band. `--motion-weight` couples the amplitude; PRM
-   zeroes it to the plain squish floor. One `:active` rule, not two — an earlier pair
-   re-declared `transform`/`transform-origin` at equal specificity and only the
-   transition survived. */
+/* THE FILL HOLDS ITS SHAPE UNDER THE HAND. Its end is the thumb's circle (the cap
+   above), so the fill is never scaled: a held fill that widened and squashed ran its
+   end past the thumb and off the finger. The tint rides along: a range that leaves its
+   bound under the hand changes ink. */
 .glass-slider[data-held] .slider-range,
 .glass-slider:active .slider-range {
-    --smear: calc(var(--atom-drag-v, 0) * var(--motion-weight, 0.618));
-    transform: scale(
-        calc(1.02 + 0.16 * var(--smear)),
-        calc(0.94 - 0.06 * var(--smear))
-    );
-    transform-origin: var(--slider-range-origin);
-    /* The tint rides along: a range that leaves its bound under the hand changes ink. */
-    transition:
-        transform var(--spring-press-duration) var(--spring-press),
-        --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+    transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
-/* FOLLOW-THROUGH. The loud register carries the overshoot-and-settle knot home, on the
-   panel spring's own clock; a monotone settle would be a dead spring.
-   IT ALSO CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
+/* THE RELEASE CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
    release window on the element the register releases on, and an unlayered rule
    outranks the register's own `transition: --glass-veil-rung`. A shorthand that
    omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
@@ -367,19 +342,10 @@
    of that same rung, so transitioning both would chase one change down two clocks. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
-        transform var(--spring-panel-duration) var(--ease-cartoon-punch),
         --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard),
         --liquid-fill-strength var(--duration-fast) var(--ease-standard),
         --liquid-fill-paint var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .glass-slider:active .slider-range,
-    .glass-slider[data-held] .slider-range {
-        --motion-weight: 0;
-        transform: scale(1, 0.97);
-    }
 }
 
 /* The disabled register dims the scrubber's whole value: the fill and the disc
@@ -459,27 +425,6 @@
 .glass-slider[data-orientation="vertical"] .slider-range {
     width: 100%;
     height: auto;
-}
-
-.glass-slider[data-orientation="vertical"]:active .slider-range,
-.glass-slider[data-orientation="vertical"][data-held] .slider-range {
-    --smear: calc(var(--atom-drag-v, 0) * var(--motion-weight, 0.618));
-    transform: scale(
-        calc(0.94 - 0.06 * var(--smear)),
-        calc(1.02 + 0.16 * var(--smear))
-    );
-    transform-origin: center bottom;
-}
-
-.glass-slider[data-orientation="vertical"][data-inverted] .slider-range {
-    transform-origin: center top;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .glass-slider[data-orientation="vertical"]:active .slider-range,
-    .glass-slider[data-orientation="vertical"][data-held] .slider-range {
-        transform: scale(0.97, 1);
-    }
 }
 
 /* Forced colours: the material band flattens, so the value must survive in system ink
