@@ -1,0 +1,205 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 7325087..2d67d01 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -135,7 +135,8 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   and a custom element runs its connected callback. Changed back before the fade ends, a
+   region back at its old place takes up each animation its copy there showed running from
+   what the copy showed, and each begun since from its start, even one that has ended since;
+-  one the page has paused is left as it is.
++  one the page pauses, before or during the fade, is left as it is, and a CSS animation
++  still answers its `animation-play-state`.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 69ab84b..b108efb 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -817,13 +817,14 @@ export function useDockExpandedSize(
+         HTMLElement,
+         [region: HTMLElement, drew: Map<Animation, number | null>]
+     >();
+-    /** A region's animations a copy handed its times to, stepped on the fade's clock for the
+-     *  fade's length and then let go on their own. */
+-    let handed: Animation[] = [];
++    /** A region's animations a copy handed its times to, each with the time the fade's
++     *  clock has carried it to. */
++    let handed: Array<[animation: Animation, at: number]> = [];
+ 
+     /** Step a fade's paused animations together, one frame at a time, from the frame the
+      *  change is first drawn in, by `frameStep`, until each reaches its end. The handed
+-     *  ones step with them but hold no fade: one about to reach its end plays it out. Each
++     *  ones are left running and set to the same clock each frame, holding no fade, until
++     *  the page pauses, finishes or cancels one or its next step reaches its end. Each
+      *  frame notes the animations a region begins while a copy of it shows, so a change back
+      *  finds one that has ended by then. */
+     function step(clock: NonNullable<typeof fading>): void {
+@@ -847,13 +848,14 @@ export function useDockExpandedSize(
+                 animation.currentTime = at;
+                 if (at < end) running = true;
+             }
+-            for (const animation of handed) {
+-                if (animation.playState !== "paused") continue;
+-                const at = (Number(animation.currentTime) || 0) + by;
++            handed = handed.filter((held) => {
++                const [animation] = held;
++                held[1] += by;
+                 const end = Number(animation.effect?.getComputedTiming().endTime);
+-                if (at < end) animation.currentTime = at;
+-                else animation.play();
+-            }
++                if (animation.playState !== "running" || !(held[1] < end)) return false;
++                animation.currentTime = held[1];
++                return true;
++            });
+             if (running) requestAnimationFrame(tick);
+             else clock.done();
+         };
+@@ -868,7 +870,6 @@ export function useDockExpandedSize(
+             else region.style.removeProperty("opacity");
+         }
+         regionFades = [];
+-        for (const animation of handed) if (animation.playState === "paused") animation.play();
+         handed = [];
+     }
+ 
+@@ -1110,10 +1111,10 @@ export function useDockExpandedSize(
+             // its strength, so that place never dims, and the time of each animation the copy
+             // drew running, so the place goes on from what the copy drew; one begun since the
+             // copy was made goes on from its start. Either, though it has ended since, so
+-            // glides that add up stay in step. Those step on the fade's clock for its length,
+-            // as the change's long frame would otherwise carry them on in one step, then go on
+-            // on their own. One the copy held still, and one the page has paused or cancelled,
+-            // is left as it is.
++            // glides that add up stay in step. Those are set to the fade's clock each frame for
++            // its length, as the change's long frame would otherwise carry them on in one step,
++            // and never paused or played, so a CSS animation still answers its play state. One
++            // the copy held still, and one the page pauses, finishes or cancels, is left as it is.
+             const left = running.find(
+                 (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+             );
+@@ -1126,9 +1127,8 @@ export function useDockExpandedSize(
+                 if (time == null || state === "paused" || state === "idle") continue;
+                 if (animation.playbackRate !== 1 || !(time < end)) continue;
+                 if (typeof animation.currentTime !== "number") continue;
+-                animation.pause();
+                 animation.currentTime = time;
+-                handed.push(animation);
++                handed.push([animation, time]);
+             }
+             const kept = left ? shown(left) : 0;
+             left?.remove();
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 42deb4a..10c97da 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -7,8 +7,10 @@ import { mountComposable } from "../../../utils/mountComposable";
+  * The reduced-motion fade hands a region coming back to its place the times its copy
+  * there drew. happy-dom has no Web Animations, so this file runs the fade over a small
+  * model of them: one page clock, the play states, a paused animation's held time,
+- * `play()` rewinding an animation at its end, and `getAnimations()` leaving out one that
+- * has ended with no fill forwards, as the engines do.
++ * `play()` rewinding an animation at its end, `getAnimations()` leaving out one that
++ * has ended with no fill forwards, and a CSS animation's `animation-play-state`, which
++ * no longer reaches it once a script has called its `pause()` or `play()`, as the
++ * engines do.
+  */
+ 
+ let now = 0;
+@@ -38,6 +40,8 @@ class FakeKeyframeEffect {
+ class FakeAnimation {
+     playbackRate = 1;
+     finishes = 0;
++    /** Script calls to `pause()` and `play()`. */
++    calls = 0;
+     private start: number | null = now;
+     private hold: number | null = null;
+     private gone = false;
+@@ -59,9 +63,15 @@ class FakeAnimation {
+         return Number(this.currentTime) >= this.end ? "finished" : "running";
+     }
+     pause() {
++        this.calls++;
+         this.hold = this.currentTime ?? 0;
+     }
++    /** `animation-play-state: paused` from a stylesheet. */
++    styledPause() {
++        if (this.calls === 0) this.hold = this.currentTime ?? 0;
++    }
+     play() {
++        this.calls++;
+         let time = this.hold ?? this.currentTime ?? 0;
+         if (time >= this.end || time < 0) time = 0;
+         this.hold = null;
+@@ -94,6 +104,8 @@ function getAnimations(this: Element, options?: GetAnimationsOptions) {
+     return shown as unknown as Animation[];
+ }
+ 
++const fake = (animation: Animation) => animation as unknown as FakeAnimation;
++
+ /** Run one animation frame `ms` after the last. */
+ function frame(ms = 16) {
+     now += ms;
+@@ -198,7 +210,27 @@ describe("the reduced-motion fade on a change back", () => {
+         for (let i = 0; i < 20; i++) frame();
+         expect(paused.playState).toBe("paused");
+         expect(paused.currentTime).toBe(300);
+-        expect((paused as unknown as FakeAnimation).finishes).toBe(0);
++        expect(fake(paused).finishes).toBe(0);
++        expect(fake(paused).calls).toBe(1);
++        expect(copies(d.root)).toBe(0);
++    });
++
++    it("leaves an animation the page pauses during the fade where the page paused it", () => {
++        const d = fold();
++        const long = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 600 });
++        frame();
++        d.change("folded");
++        frame();
++        frame();
++        d.change("open");
++        frame();
++        frame();
++        long.pause();
++        const at = long.currentTime;
++        for (let i = 0; i < 20; i++) frame();
++        expect(long.playState).toBe("paused");
++        expect(long.currentTime).toBe(at);
++        expect(fake(long).calls).toBe(1);
+         expect(copies(d.root)).toBe(0);
+     });
+ 
+@@ -227,9 +259,16 @@ describe("the reduced-motion fade on a change back", () => {
+         // A loop has no end: it steps with the fade and goes on after it.
+         expect(looped).toBe(held);
+         expect(loop.playState).toBe("running");
+-        expect((long as unknown as FakeAnimation).finishes).toBe(0);
++        expect(fake(long).finishes).toBe(0);
+         frame();
+         expect(Number(long.currentTime)).toBeGreaterThan(held + 140);
++        // Neither was paused or played by script, so the page's stylesheet still pauses them.
++        expect(fake(long).calls + fake(loop).calls).toBe(0);
++        fake(loop).styledPause();
++        const stopped = loop.currentTime;
++        frame();
++        expect(loop.playState).toBe("paused");
++        expect(loop.currentTime).toBe(stopped);
+     });
+ 
+     it("carries on an animation its copy drew running, though it has ended since", () => {
+@@ -241,11 +280,12 @@ describe("the reduced-motion fade on a change back", () => {
+         frame();
+         expect(short.playState).toBe("finished");
+         d.change("open");
+-        expect(short.playState).toBe("paused");
++        expect(short.playState).toBe("running");
+         expect(short.currentTime).toBe(16);
+         for (let i = 0; i < 4; i++) frame();
+         expect(short.playState).toBe("finished");
+-        expect((short as unknown as FakeAnimation).finishes).toBe(0);
++        expect(fake(short).finishes).toBe(0);
++        expect(fake(short).calls).toBe(0);
+     });
+ 
+     it("starts an animation begun since the copy was made from its start, in step with the held ones", () => {

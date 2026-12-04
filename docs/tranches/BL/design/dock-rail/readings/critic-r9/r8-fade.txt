@@ -1,0 +1,27 @@
+     × leaves an animation the page paused where the page left it 21ms
+     × ends at its own length while a running animation longer than it goes on 6ms
+     × carries on an animation its copy drew running, though it has ended since 5ms
+     × starts an animation begun since the copy was made from its start, in step with the held ones 5ms
+     × starts one begun since from its start though it has ended, in step with a held one 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > leaves an animation the page paused where the page left it
+AssertionError: expected 604 to be 300 // Object.is equality
+- Expected
++ Received
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > ends at its own length while a running animation longer than it goes on
+AssertionError: expected 60 to be less than or equal to 11
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > carries on an animation its copy drew running, though it has ended since
+AssertionError: expected 'paused' to be 'finished' // Object.is equality
+Expected: "finished"
+Received: "paused"
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > starts an animation begun since the copy was made from its start, in step with the held ones
+AssertionError: expected 16 to be +0 // Object.is equality
+- Expected
++ Received
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > starts one begun since from its start though it has ended, in step with a held one
+AssertionError: expected 48 to be +0 // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+rc=1

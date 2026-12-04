@@ -1,0 +1,356 @@
+######## chromium
+## a page's own write to its animation during the fade (sumx.mjs)
+== chromium-x-rev-lead.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-rev/1: reopen 27.9 ms, the write 39.5 ms (5 ms after the reopen); copies last null; reversed at 841.7; frames still moving forward 0; furthest 841.7 (+0.0 ms past the reverse); first frame moving back 10.6 ms after
+   trace 1:841.7 11:831.8r 19:823.5r 27:815.2r 36:806.9r 44:798.5r 52:790.2r 61:781.8r 69:773.5r 77:765.5r 86:756.7r 94:748.5r 102:740.1r 111:731.8r 119:723.5r 127:715.1r 135:706.8r 144:698.5r 152:690.1r 159:683.1r 169:673.5r 177:665.2r
+cr10-base/rj8-0.3-1-refold2-site-rev/2: reopen 28 ms, the write 40.7 ms (5.9 ms after the reopen); copies last null; reversed at 841.7; frames still moving forward 0; furthest 841.7 (+0.0 ms past the reverse); first frame moving back 9.0 ms after
+   trace 1:841.7 9:833.4r 16:825.9r 25:817.1r 34:808.3r 42:800.1r 51:791.7r 59:783.4r 67:775r 76:766.7r 84:758.4r 92:750.1r 101:741.8r 109:733.4r 116:726.6r 126:716.4r 133:709.1r 142:700.4r 151:691.6r 159:683.4r 167:675.1r 176:666.7r
+cr10-r9/rj8-0.3-1-refold2-site-rev/1: reopen 19.3 ms, the write 37.8 ms (2.2 ms after the reopen); copies last 162.6; reversed at 807.6; frames still moving forward 0; furthest 807.6 (+0.0 ms past the reverse); first frame moving back 25.8 ms after
+   trace 0:807.6c 9:807.6c 17:807.6c 26:799.3rc 34:790.9rc 42:782.7rc 51:774.3rc 59:767rc 66:759.2rc 76:749.3rc 84:741rc 93:732.6rc 101:724.6rc 109:716rc 117:707.6rc 125:700.6rc 136:690.6r 142:682.7r 150:674.3r 158:666.2r 167:657.6r 175:649.2r
+cr10-r9/rj8-0.3-1-refold2-site-rev/2: reopen 17.5 ms, the write 41.8 ms (9.7 ms after the reopen); copies last 161.5; reversed at 808.5; frames still moving forward 0; furthest 808.5 (+0.0 ms past the reverse); first frame moving back 14.7 ms after
+   trace 0:808.5c 7:808.5c 15:800.2rc 22:791.9rc 29:783.5rc 36:775.2rc 45:766.9rc 53:758.6rc 61:750.2rc 70:741.9rc 78:733.5rc 86:725.2rc 94:717.7rc 103:708.4rc 111:700.3rc 120:691.9rc 129:683.6r 136:675.2r 144:666.9r 152:659.5r 161:650r 170:641.9r
+cr10-cure/rj8-0.3-1-refold2-site-rev/1: reopen 23.9 ms, the write 51.2 ms (11.6 ms after the reopen); copies last 175.1; reversed at 816.2; frames still moving forward 16; furthest 949.6 (+133.4 ms past the reverse); first frame moving back 140.0 ms after
+   trace 0:816.2c 9:824.6rc 17:833rc 25:841.3rc 34:849.6rc 42:857.9rc 49:866.3rc 57:874.6rc 66:882.9rc 74:891.2rc 82:899.6rc 90:907.9rc 99:916.2rc 107:924.6rc 115:932.9rc 124:941.2rc 134:949.6r 140:941.3r 148:933r 157:924.6r 165:916.3r 173:908r
+cr10-cure/rj8-0.3-1-refold2-site-rev/2: reopen 17 ms, the write 36.2 ms (4.9 ms after the reopen); copies last 161; reversed at 809.6; frames still moving forward 16; furthest 941.6 (+132.0 ms past the reverse); first frame moving back 141.4 ms after
+   trace 0:809.6c 8:817.7rc 17:826.1rc 25:834.4rc 33:842.8rc 42:851rc 50:859.4rc 58:867.8rc 67:876.1rc 75:884.5rc 83:892.7rc 91:900.4rc 100:909.6rc 108:917.7rc 116:926rc 125:934.5rc 133:941.6r 141:931.8r 150:923.8r 158:915.4r 165:908.3r 175:898.5r
+== chromium-x-seek-lead.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-seek/1: reopen 29.9 ms, the write 44.7 ms (7 ms after the reopen); copies last null; before ["running",849.9], after the write ["running",0]; first painted frame 0.8 ms after: 0; 150 ms after: 151.4 at 152.0 ms; finished not in the trace; end ["running",1551.3]
+   trace 1:0 10:9.3 19:17.8 26:25 35:34.6 44:43 51:50 61:60 69:67.9 77:76.3 85:84.6 93:93 102:101.3 110:109.6 118:117.9 127:126.3 135:134.6 143:142.6 152:151.4 160:159.6 168:167.3 177:176.4
+cr10-base/rj8-0.3-1-refold2-site-seek/2: reopen 28 ms, the write 40.9 ms (6.2 ms after the reopen); copies last null; before ["running",843.6], after the write ["running",0]; first painted frame 0.8 ms after: 0; 150 ms after: 149.7 at 150.1 ms; finished not in the trace; end ["running",1558]
+   trace 1:0 9:7.9 17:16.3 25:24.7 34:33 42:41.3 50:49.7 59:58 67:66.4 75:74.2 84:83.1 92:91.3 100:99.7 109:108 117:116.3 125:124.7 133:133 142:141.3 150:149.7 159:158 166:165.1 175:175
+cr10-r9/rj8-0.3-1-refold2-site-seek/1: reopen 20.9 ms, the write 49.6 ms (11.6 ms after the reopen); copies last 174.4; before ["paused",808.3], after the write ["paused",0]; first painted frame 8.7 ms after: 8.3; 150 ms after: 150.4 at 153.6 ms; finished not in the trace; end ["running",1550.7]
+   trace 0:0c 9:8.3c 17:15.8c 26:25.3c 34:33.3c 42:41.7c 50:50c 58:58.3c 67:66.7c 75:75c 83:82.6c 91:90.7c 100:100.3c 108:108.3c 116:116.7c 125:123.9c 134:133.6 139:133.6 145:142 154:150.4 161:157.8 170:167.2
+cr10-r9/rj8-0.3-1-refold2-site-seek/2: reopen 23.4 ms, the write 50.7 ms (11.2 ms after the reopen); copies last 175.2; before ["paused",817.6], after the write ["paused",0]; first painted frame 7.9 ms after: 8.1; 150 ms after: 149.8 at 157.4 ms; finished not in the trace; end ["running",1541.4]
+   trace 0:0c 8:8.1c 16:16.5c 25:24.3c 33:33.1c 41:41.5c 50:49.9c 58:58.1c 66:66.5c 74:74.8c 83:83.2c 91:91.5c 99:99.8c 108:108.2c 116:115.9c 124:124.9c 134:133.1 141:133.1 149:141.4 157:149.8 164:156.5 174:166.7
+cr10-cure/rj8-0.3-1-refold2-site-seek/1: reopen 27.1 ms, the write 54.3 ms (10.9 ms after the reopen); copies last 175.4; before ["running",818.3], after the write ["running",0]; first painted frame 7.4 ms after: 826.5; 150 ms after: 976.6 at 153.8 ms; finished not in the trace; end ["running",2368.2]
+   trace 0:0c 7:826.5c 15:834.9c 22:843.2c 29:851.6c 36:858.9c 46:868.5c 54:876.6c 63:884.9c 71:893.2c 79:901.6c 87:909.9c 94:916.9c 104:926.9c 112:933.3c 121:943.6c 130:951.5 137:959.9 146:968.3 154:976.6 162:984.4 171:993.4
+cr10-cure/rj8-0.3-1-refold2-site-seek/2: reopen 22.5 ms, the write 41.1 ms (3 ms after the reopen); copies last 166.4; before ["running",818], after the write ["running",0]; first painted frame 10.0 ms after: 826.3; 150 ms after: 976.3 at 158.0 ms; finished not in the trace; end ["running",2376.4]
+   trace 0:0c 10:826.3c 18:833.3c 26:843c 35:851.3c 42:859.7c 50:868c 59:876.4c 68:884.7c 76:893c 85:900c 93:909.6c 101:918.1c 109:925.6c 117:934.7c 125:943c 135:951.3 141:959.7 149:967.3 158:976.3 165:983.4 175:993.3
+== chromium-x-restart-lead.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-restart/1: reopen 24.8 ms, the write 35.9 ms (4.4 ms after the reopen); copies last null; before ["running",831.7], after the write ["running",0]; first painted frame 0.9 ms after: 0; 150 ms after: 141.4 at 152.4 ms; finished not in the trace; end ["running",1549.8]
+   trace 1:0 11:0 19:7.9 27:16.4 36:24.7 44:33 53:41.3 61:49.6 69:57.9 77:66.3 84:73.2 94:83.3 102:91.2 110:98.4 119:108 127:116.3 136:124.7 144:133 152:141.4 161:149.6 169:158 177:166.3
+cr10-base/rj8-0.3-1-refold2-site-restart/2: reopen 23.6 ms, the write 36 ms (5.8 ms after the reopen); copies last null; before ["running",833.4], after the write ["running",0]; first painted frame 0.7 ms after: 0; 150 ms after: 141.7 at 150.6 ms; finished not in the trace; end ["running",1558.3]
+   trace 1:0 9:0 16:7.3 26:16.6 34:25 42:33.3 49:40.1 59:49.5 68:58.5 76:66.6 84:75 92:83.4 101:91.7 109:100 118:108.3 126:116.7 134:125 142:133.3 151:141.7 159:150 166:157 176:167
+cr10-r9/rj8-0.3-1-refold2-site-restart/1: reopen 22.7 ms, the write 47.8 ms (10 ms after the reopen); copies last 167.2; before ["paused",816.3], after the write ["running",0]; first painted frame 8.2 ms after: 0; 150 ms after: 150.1 at 152.0 ms; finished not in the trace; end ["running",1550.1]
+   trace 0:0c 8:0c 16:8.3c 23:16.7c 31:25c 38:32.8c 45:41.8c 53:50c 61:58.4c 69:66.7c 77:75c 86:82.3c 94:92c 102:99.3c 111:108.6c 119:116.6c 129:125.1 135:133.1 144:141.8 152:150.1 160:158.4 169:166.7
+cr10-r9/rj8-0.3-1-refold2-site-restart/2: reopen 19.1 ms, the write 43.7 ms (10.1 ms after the reopen); copies last 169; before ["paused",807.3], after the write ["running",0]; first painted frame 7.6 ms after: 0; 150 ms after: 151.6 at 152.7 ms; finished not in the trace; end ["running",1551.5]
+   trace 1:0c 8:0c 15:10.2c 23:18.2c 31:24.9c 39:35.3c 48:42.1c 57:51.6c 65:59.9c 74:68.3c 83:76.6c 91:83.2c 100:93.5c 108:101.5c 117:109.9c 125:117c 133:126.1 138:135 144:143.3 153:151.6 161:159.9 169:168.2
+cr10-cure/rj8-0.3-1-refold2-site-restart/1: reopen 22.1 ms, the write 40.6 ms (3.8 ms after the reopen); copies last 165.6; before ["running",816.6], after the write ["running",0]; first painted frame 10.0 ms after: 825; 150 ms after: 967.1 at 158.0 ms; finished not in the trace; end ["running",2366.3]
+   trace 0:0c 10:825c 19:833.3c 27:841.3c 35:850.1c 43:858.3c 50:866.7c 58:875c 67:883.3c 75:891.6c 84:900c 92:908.3c 100:916.6c 108:924.9c 117:933.3c 125:940c 135:950.3 141:950.3 150:958.7 158:967.1 166:975.1 175:983.8
+cr10-cure/rj8-0.3-1-refold2-site-restart/2: reopen 24.1 ms, the write 48.3 ms (9.9 ms after the reopen); copies last 168.2; before ["running",816.6], after the write ["running",0]; first painted frame 7.4 ms after: 824.9; 150 ms after: 966.5 at 152.7 ms; finished not in the trace; end ["running",2366.6]
+   trace 1:0c 7:824.9c 15:833.3c 22:841.6c 30:849.9c 37:858.2c 45:866.5c 53:874.9c 62:883.2c 70:891.5c 78:899.9c 87:908.3c 95:916.6c 103:924.9c 112:933.2c 120:941.6c 130:949.9 136:949.9 145:958.2 153:966.5 161:974.8 169:983.2
+== chromium-x-rev.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-rev/1: reopen 29.1 ms, the write 39.1 ms (3 ms after the reopen); copies last null; reversed at 40.2; frames still moving forward 0; furthest 40.2 (+0.0 ms past the reverse); first frame moving back 11.0 ms after
+   trace 1:40.2 11:30r 19:22.1r 27:13.9r 36:5.4r 44:0r 52:0r 59:0r 69:0r 77:0r 86:0r 94:0r 102:0r 110:0r 119:0r 127:0r 136:0r 144:0r 152:0r 160:0r 169:0r 177:0r
+cr10-base/rj8-0.3-1-refold2-site-rev/2: reopen 25.5 ms, the write 35.1 ms (2.7 ms after the reopen); copies last null; reversed at 17; frames still moving forward 0; furthest 17 (+0.0 ms past the reverse); first frame moving back 8.8 ms after
+   trace 1:17 9:8.9r 17:0.5r 25:0r 34:0r 42:0r 50:0r 59:0r 67:0r 75:0r 84:0r 92:0r 100:0r 109:0r 117:0r 125:0r 134:0r 142:0r 150:0r 159:0r 167:0r 175:0r
+cr10-r9/rj8-0.3-1-refold2-site-rev/1: reopen 21.9 ms, the write 47.2 ms (10.3 ms after the reopen); copies last 169.2; reversed at 16.7; frames still moving forward 0; furthest 16.7 (+0.0 ms past the reverse); first frame moving back 14.5 ms after
+   trace 0:16.7c 7:16.7c 15:8.4rc 22:0.1rc 29:0rc 37:0rc 45:0rc 54:0rc 62:0rc 70:0rc 79:0rc 87:0rc 95:0rc 104:0rc 112:0rc 122:0rc 132:0r 137:0r 145:0r 153:0r 161:0r 170:0r
+cr10-r9/rj8-0.3-1-refold2-site-rev/2: reopen 18.3 ms, the write 36.1 ms (2.2 ms after the reopen); copies last 163; reversed at 8; frames still moving forward 0; furthest 8 (+0.0 ms past the reverse); first frame moving back 25.1 ms after
+   trace 0:8c 8:8c 17:8c 25:0rc 33:0rc 42:0rc 49:0rc 59:0rc 66:0rc 76:0rc 84:0rc 93:0rc 101:0rc 109:0rc 118:0rc 127:0rc 138:0r 144:0r 151:0r 158:0r 166:0r 175:0r
+cr10-cure/rj8-0.3-1-refold2-site-rev/1: reopen 18.1 ms, the write 35.2 ms (2.9 ms after the reopen); copies last 160.4; reversed at 8.4; frames still moving forward 16; furthest 141.8 (+133.4 ms past the reverse); first frame moving back 141.4 ms after
+   trace 0:8.4c 8:16.7rc 17:25rc 25:33.4rc 33:41.7rc 42:50rc 49:57.3rc 59:67rc 66:73.9rc 75:83.6rc 83:91.7rc 92:100.1rc 100:108.4rc 108:116.7rc 117:125rc 125:133.3rc 135:141.8r 141:133.5r 150:125.2r 158:116.9r 167:108.6r 175:100.2r
+cr10-cure/rj8-0.3-1-refold2-site-rev/2: reopen 16.8 ms, the write 43.5 ms (11.5 ms after the reopen); copies last 175.3; reversed at 9.6; frames still moving forward 16; furthest 142.8 (+133.2 ms past the reverse); first frame moving back 142.7 ms after
+   trace 0:9.6c 9:16.3rc 17:25.7rc 25:34.4rc 33:42.6rc 42:51.1rc 50:58.1rc 59:67.5rc 67:74.7rc 78:84.7rc 87:92.6rc 96:101.1rc 104:107.8rc 113:117.9rc 122:126rc 132:133.9rc 142:142.8r 143:136r 148:127.5r 158:117.6r 166:109.6r 174:101.2r
+== chromium-x-seek.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-seek/1: reopen 23.1 ms, the write 33.1 ms (2.8 ms after the reopen); copies last null; before ["running",16.8], after the write ["running",0]; first painted frame 0.6 ms after: 0; 150 ms after: 149.9 at 150.5 ms; finished 609.1 ms after the write; end ["finished",600]
+   trace 1:0 9:8.3 17:16 26:25 34:33.3 42:41 51:50 59:58.2 67:66.6 76:74.9 83:81.7 93:91.9 99:98.5 109:108.5 117:116.5 126:125 134:133.2 142:141.6 151:149.9 159:158.3 166:165.4 174:173.5
+cr10-base/rj8-0.3-1-refold2-site-seek/2: reopen 26.2 ms, the write 35.5 ms (2.1 ms after the reopen); copies last null; before ["running",16.8], after the write ["running",0]; first painted frame 0.6 ms after: 0; 150 ms after: 158.7 at 159.4 ms; finished 600.8 ms after the write; end ["finished",600]
+   trace 1:0 9:8 18:16.7 26:24.9 33:32 43:41.9 51:49.9 58:57.1 66:65.6 76:75.2 84:83.3 93:91.7 101:100 108:107 118:117 125:124 134:133.2 142:141.7 149:148.3 159:158.7 166:165.3 176:175.3
+cr10-r9/rj8-0.3-1-refold2-site-seek/1: reopen 18.9 ms, the write 46.9 ms (11.9 ms after the reopen); copies last 171.2; before ["paused",9.4], after the write ["paused",0]; first painted frame 8.2 ms after: 8.1; 150 ms after: 150.1 at 152.9 ms; finished 604.2 ms after the write; end ["finished",600]
+   trace 0:0c 8:8.1c 16:16.5c 24:24.6c 33:33.2c 41:41.5c 49:49.8c 58:58.2c 66:65.8c 75:75c 83:83.1c 91:91.5c 99:99.9c 108:108.1c 116:115.9c 124:124.9c 134:133.2 140:133.2 146:143.1 153:150.1 163:159.8 171:167.7
+cr10-r9/rj8-0.3-1-refold2-site-seek/2: reopen 17.2 ms, the write 47.7 ms (12.9 ms after the reopen); copies last 175.8; before ["paused",9.3], after the write ["paused",0]; first painted frame 8.7 ms after: 8.2; 150 ms after: 150 at 152.5 ms; finished 611.0 ms after the write; end ["finished",600]
+   trace 0:0c 9:8.2c 17:16.6c 26:24.9c 34:33.2c 43:41.5c 51:49.9c 60:58.2c 69:66.5c 77:74.9c 86:83.2c 94:91.5c 103:99.9c 111:108.2c 119:116.5c 128:124.9c 131:133.3 136:133.3 144:141.6 153:150 161:158.3 169:166.6
+cr10-cure/rj8-0.3-1-refold2-site-seek/1: reopen 15.7 ms, the write 42.3 ms (11.3 ms after the reopen); copies last 160.7; before ["running",8.3], after the write ["running",0]; first painted frame 8.3 ms after: 16.6; 150 ms after: 166.3 at 150.2 ms; finished 583.7 ms after the write; end ["finished",600]
+   trace 0:0c 8:16.6c 17:24.9c 25:33.3c 33:41.7c 42:50c 50:58.3c 58:66.6c 67:75c 75:83.3c 84:91.6c 86:99.9c 93:107.2c 101:116.9c 109:124c 118:133.6c 128:141.6 134:150 142:157.2 150:166.3 159:175.1 167:183.3
+cr10-cure/rj8-0.3-1-refold2-site-seek/2: reopen 17.4 ms, the write 42.8 ms (10.3 ms after the reopen); copies last 159.3; before ["running",16.6], after the write ["running",0]; first painted frame 8.6 ms after: 25; 150 ms after: 173.8 at 156.8 ms; finished 583.0 ms after the write; end ["finished",600]
+   trace 0:0c 9:25c 17:33.3c 25:40.4c 34:50.4c 42:58.3c 50:66.7c 58:75c 67:83.4c 75:91.7c 83:100.1c 92:108.4c 100:116.7c 108:125.1c 117:133.4c 126:141.7 133:150 141:158.4 150:166.7 157:173.8 167:183.7 175:191.6
+== chromium-x-restart.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-restart/1: reopen 23 ms, the write 34.2 ms (5.1 ms after the reopen); copies last null; before ["running",16.7], after the write ["running",0]; first painted frame 0.6 ms after: 0; 150 ms after: 141.6 at 150.5 ms; finished 608.6 ms after the write; end ["finished",600]
+   trace 1:0 9:0 17:8.3 25:16.6 34:25 41:32.4 51:41.9 59:49.9 67:58.3 76:66.6 84:75 92:83.3 101:91.6 108:98.9 116:106.8 126:117 134:124.8 142:133.3 151:141.6 159:150 167:158.3 176:166.6
+cr10-base/rj8-0.3-1-refold2-site-restart/2: reopen 23 ms, the write 35.5 ms (5.5 ms after the reopen); copies last null; before ["running",16.7], after the write ["running",0]; first painted frame 0.8 ms after: 0; 150 ms after: 141.7 at 150.5 ms; finished 609.0 ms after the write; end ["finished",600]
+   trace 1:0 9:0 17:7.4 26:17 34:25 42:33.2 51:41.7 59:50.1 67:58.4 76:66.7 84:75 92:83.3 101:91.7 109:100.1 117:108.4 126:116.7 133:124.2 143:133.5 151:141.7 159:150 167:158.4 176:166.7
+cr10-r9/rj8-0.3-1-refold2-site-restart/1: reopen 17.4 ms, the write 43.3 ms (10.9 ms after the reopen); copies last 163.7; before ["paused",8.3], after the write ["running",0]; first painted frame 7.2 ms after: 0; 150 ms after: 150 at 151.0 ms; finished 600.9 ms after the write; end ["finished",600]
+   trace 0:0c 7:0c 15:8.3c 23:16.6c 30:24.9c 38:33.4c 46:41.7c 56:50c 65:58.3c 73:66.7c 81:75c 90:83.3c 97:91.7c 105:99.9c 113:108.3c 120:116.7c 128:124.5 134:133.3 143:141.7 151:150 159:158.3 168:166.6
+cr10-r9/rj8-0.3-1-refold2-site-restart/2: reopen 16.4 ms, the write 33.9 ms (3.1 ms after the reopen); copies last 159.2; before ["paused",8.4], after the write ["running",0]; first painted frame 8.6 ms after: 0; 150 ms after: 143.3 at 158.1 ms; finished 616.5 ms after the write; end ["finished",600]
+   trace 0:0c 9:0c 18:0c 26:10.3c 34:18.3c 42:26.6c 51:34.9c 59:43.4c 67:51.7c 75:60c 84:68.3c 92:76c 100:85.2c 109:93.2c 117:101.6c 125:109.9c 135:118.3 141:126.7 150:135 158:143.3 166:151.6 175:159.9
+cr10-cure/rj8-0.3-1-refold2-site-restart/1: reopen 23.8 ms, the write 42.7 ms (3.5 ms after the reopen); copies last 167.7; before ["running",16.9], after the write ["running",0]; first painted frame 8.5 ms after: 25.2; 150 ms after: 166.9 at 158.1 ms; finished 591.2 ms after the write; end ["finished",600]
+   trace 0:0c 9:25.2c 17:33.5c 25:41.9c 33:50.2c 42:58.6c 50:66.8c 59:75.2c 67:83.6c 75:91.9c 84:100.2c 92:108.5c 100:116.9c 108:124.5c 117:133.7c 125:141.8c 135:150.2 141:150.2 150:158.6 158:166.9 166:175.2 175:183.6
+cr10-cure/rj8-0.3-1-refold2-site-restart/2: reopen 23.7 ms, the write 40.9 ms (2.9 ms after the reopen); copies last 165.6; before ["running",8.3], after the write ["running",0]; first painted frame 8.5 ms after: 16.6; 150 ms after: 141.5 at 150.0 ms; finished 616.6 ms after the write; end ["finished",600]
+   trace 0:0c 9:16.6c 17:25c 25:33.4c 34:41.7c 42:50c 50:58.3c 59:66.6c 67:75c 75:83.3c 84:91.7c 92:100c 100:108.3c 109:116.7c 116:124.4c 125:132.8c 135:141.5 140:141.5 150:141.5 157:148.3 167:158 174:164.9
+## the builder's site cells (sitesum10.mjs)
+== chromium-site-css.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-css/1: reopen 28.2 ms; copies last null; paused by the page's stylesheet at 400.9 ms after the reopen; loop [["paused",741.7]] -> [["paused",741.7]]; once [["paused",741.7]] -> [["paused",741.7]]
+cr10-base/rj8-0.3-1-refold2-site-css/2: reopen 27.9 ms; copies last null; paused by the page's stylesheet at 400.8 ms after the reopen; loop [["paused",742.4]] -> [["paused",742.4]]; once [["paused",742.4]] -> [["paused",742.4]]
+cr10-r9/rj8-0.3-1-refold2-site-css/1: reopen 23.1 ms; copies last 167; paused by the page's stylesheet at 401.8 ms after the reopen; loop [["running",999.9]] -> [["running",1100]]; once [["running",999.9]] -> [["running",1100]]
+cr10-r9/rj8-0.3-1-refold2-site-css/2: reopen 22.8 ms; copies last 169.9; paused by the page's stylesheet at 401.8 ms after the reopen; loop [["running",991.6]] -> [["running",1090.7]]; once [["running",991.6]] -> [["running",1090.7]]
+cr10-cure/rj8-0.3-1-refold2-site-css/1: reopen 16.8 ms; copies last 161.9; paused by the page's stylesheet at 402 ms after the reopen; loop [["paused",716.8]] -> [["paused",716.8]]; once [["paused",716.8]] -> [["paused",716.8]]
+cr10-cure/rj8-0.3-1-refold2-site-css/2: reopen 22.3 ms; copies last 177.3; paused by the page's stylesheet at 401.5 ms after the reopen; loop [["paused",717.3]] -> [["paused",717.3]]; once [["paused",717.3]] -> [["paused",717.3]]
+== chromium-site-css30.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-css/1: reopen 28.9 ms; copies last null; paused by the page's stylesheet at 32.4 ms after the reopen; loop [["paused",375.1]] -> [["paused",375.1]]; once [["paused",375.1]] -> [["paused",375.1]]
+cr10-base/rj8-0.3-1-refold2-site-css/2: reopen 21.9 ms; copies last null; paused by the page's stylesheet at 31.8 ms after the reopen; loop [["paused",357.3]] -> [["paused",357.3]]; once [["paused",357.3]] -> [["paused",357.3]]
+cr10-r9/rj8-0.3-1-refold2-site-css/1: reopen 22.4 ms; copies last 165.8; paused by the page's stylesheet at 32.8 ms after the reopen; loop [["running",1000.4]] -> [["running",1100.4]]; once [["running",1000.4]] -> [["running",1100.4]]
+cr10-r9/rj8-0.3-1-refold2-site-css/2: reopen 22.2 ms; copies last 172.7; paused by the page's stylesheet at 31.5 ms after the reopen; loop [["running",1000.1]] -> [["running",1100.1]]; once [["running",1000.1]] -> [["running",1100.1]]
+cr10-cure/rj8-0.3-1-refold2-site-css/1: reopen 23.3 ms; copies last 175.7; paused by the page's stylesheet at 30.4 ms after the reopen; loop [["paused",341.8]] -> [["paused",341.8]]; once [["paused",341.8]] -> [["paused",341.8]]
+cr10-cure/rj8-0.3-1-refold2-site-css/2: reopen 22.3 ms; copies last 166; paused by the page's stylesheet at 30.5 ms after the reopen; loop [["paused",350.2]] -> [["paused",350.2]]; once [["paused",350.2]] -> [["paused",350.2]]
+== chromium-site-pause.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold2-site-pause/1: reopen 28 ms; copies last null; paused by the page at 2.6 ms after the reopen, then ["paused",16.9]; end ["paused",16.9]
+cr10-base/rj8-0.3-1-refold2-site-pause/2: reopen 25.7 ms; copies last null; paused by the page at 3.5 ms after the reopen, then ["paused",16.7]; end ["paused",16.7]
+cr10-r9/rj8-0.3-1-refold2-site-pause/1: reopen 18.8 ms; copies last 172.8; paused by the page at 12 ms after the reopen, then ["paused",8.4]; end ["finished",600]
+cr10-r9/rj8-0.3-1-refold2-site-pause/2: reopen 22.3 ms; copies last 165.8; paused by the page at 4.1 ms after the reopen, then ["paused",18]; end ["finished",600]
+cr10-cure/rj8-0.3-1-refold2-site-pause/1: reopen 21.1 ms; copies last 165.6; paused by the page at 10.8 ms after the reopen, then ["paused",8.5]; end ["paused",8.5]
+cr10-cure/rj8-0.3-1-refold2-site-pause/2: reopen 16.7 ms; copies last 161.6; paused by the page at 3.3 ms after the reopen, then ["paused",8.2]; end ["paused",8.2]
+== chromium-site-fin.json (chromium 149.0.7827.55)
+cr10-base/rj8-0.3-1-refold12-site-fin/1: reopen 101.3 ms; copies last null; finish events 1, finished promises 1; at the reopen ["finished",60]; end ["finished",60]
+cr10-base/rj8-0.3-1-refold12-site-fin/2: reopen 101.1 ms; copies last null; finish events 1, finished promises 1; at the reopen ["finished",60]; end ["finished",60]
+cr10-r9/rj8-0.3-1-refold12-site-fin/1: reopen 117.1 ms; copies last 269.5; finish events 2, finished promises 1; at the reopen ["paused",0]; end ["finished",60]
+cr10-r9/rj8-0.3-1-refold12-site-fin/2: reopen 108.6 ms; copies last 251.6; finish events 2, finished promises 1; at the reopen ["paused",0]; end ["finished",60]
+cr10-cure/rj8-0.3-1-refold12-site-fin/1: reopen 102.2 ms; copies last 244.3; finish events 2, finished promises 1; at the reopen ["running",0]; end ["finished",60]
+cr10-cure/rj8-0.3-1-refold12-site-fin/2: reopen 111.3 ms; copies last 254.1; finish events 2, finished promises 1; at the reopen ["running",0]; end ["finished",60]
+== chromium-rj8-site.json (chromium 149.0.7827.55)
+cr10-r9/rj8-0.3-1-refold2-site/1: reopen 18.5 ms; copies last 160.9; paused one ["paused",300]; 600 ms one ["finished",600] finished at 635.4
+cr10-r9/rj8-0.3-1-refold2-site/2: reopen 17.6 ms; copies last 161.4; paused one ["paused",300]; 600 ms one ["finished",600] finished at 635.9
+cr10-cure/rj8-0.3-1-refold2-site/1: reopen 17 ms; copies last 160.6; paused one ["paused",300]; 600 ms one ["finished",600] finished at 634.5
+cr10-cure/rj8-0.3-1-refold2-site/2: reopen 23 ms; copies last 166; paused one ["paused",300]; 600 ms one ["finished",600] finished at 623.4
+## the rim's hand-off, painted (sum9.mjs)
+== chromium-rj8-site.json (chromium 149.0.7827.55)
+cr10-r9 0.3-1-refold2-site: 2 reads; at the open box: hand-off step 0 of the jump at 0.947 to 0.956; largest step over the 9 frames after 0.079 to 0.081; drawn from 0.3 (lowest) to 0.986 to 0.987 (highest)
+cr10-cure 0.3-1-refold2-site: 2 reads; at the open box: hand-off step 0 of the jump at 0.956 to 0.959; largest step over the 9 frames after 0.079 to 0.112; drawn from 0.3 (lowest) to 0.987 to 1 (highest)
+== chromium-rj8-refold2.json (chromium 149.0.7827.55)
+cr10-base 0.3-1-refold2: 3 reads; at the open box: hand-off step 0 of the jump at 1; largest step over the 9 frames after 0.078 to 0.079; drawn from 0.3 (lowest) to 0.957 to 0.992 (highest)
+cr10-r9 0.3-1-refold2: 3 reads; at the open box: hand-off step 0 of the jump at 0.95 to 0.956; largest step over the 9 frames after 0.079 to 0.091; drawn from 0.3 (lowest) to 0.986 to 0.987 (highest)
+cr10-cure 0.3-1-refold2: 3 reads; at the open box: hand-off step 0 of the jump at 0.956; largest step over the 9 frames after 0.079 to 0.08; drawn from 0.3 (lowest) to 0.986 to 0.987 (highest)
+== chromium-rj8-refold3.json (chromium 149.0.7827.55)
+cr10-r9 0.3-1-refold3: 3 reads; at the open box: hand-off step 0 of the jump at 0.848 to 0.908; largest step over the 9 frames after 0.079 to 0.079; drawn from 0.3 (lowest) to 0.986 to 0.987 (highest)
+cr10-cure 0.3-1-refold3: 3 reads; at the open box: hand-off step 0 of the jump at 0.849 to 0.913; largest step over the 9 frames after 0.079 to 0.08; drawn from 0.3 (lowest) to 0.986 to 0.988 (highest)
+== chromium-rj8-j2after3.json (chromium 149.0.7827.55)
+cr10-r9 0.3-1-refold2-jump2f3: 3 reads; at the open box: hand-off step 0 of the jump at 0.914 to 0.956; largest step over the 9 frames after 0.03 to 0.037; drawn from 0.3 (lowest) to 0.347 to 0.356 (highest)
+cr10-cure 0.3-1-refold2-jump2f3: 3 reads; at the open box: hand-off step 0 of the jump at 0.949 to 0.965; largest step over the 9 frames after 0.036 to 0.041; drawn from 0.3 (lowest) to 0.355 to 0.362 (highest)
+## the fold, a reopen, keyframes' shape, dark (sum.mjs)
+== chromium-fold-refold.json (chromium 149.0.7827.55)
+cr10-r9/fold-refold2/1: fold @42.7 reopen @48; gaps 6.8 8.9 8.1 29.8 4.8 16.3 11.1 8 8.1 7.9 7.7 8 7.7 7.7 8; face0 0.15@16.3 face1 0.15@16.3 other 0.85; hold lowest 1; face1 0->hidden @212.9; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.15,"lowest":0},"885":{"most":0.15,"lowest":0.85}}
+cr10-r9/fold-refold2/2: fold @44.9 reopen @50.5; gaps 9.5 8.7 7 31.2 5.1 15.3 9.3 9.1 8.2 7.8 7.7 7.6 7.4 7.8 8.2; face0 0.151@15.3 face1 0.151@15.3 other 0.849; hold lowest 1; face1 0->hidden @213.5; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0.849}}
+cr10-cure/fold-refold2/1: fold @45.4 reopen @51.4; gaps 8.3 8.6 8.1 31.2 5.7 14.7 9.8 7.8 7.4 7.9 8 8 8 8.9 8; face0 0.15@14.7 face1 0.15@14.7 other 0.85; hold lowest 1; face1 0->hidden @214.2; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.15,"lowest":0},"885":{"most":0.15,"lowest":0.85}}
+cr10-cure/fold-refold2/2: fold @43.1 reopen @49.3; gaps 8.3 9.9 7 32.1 5.8 17 11.3 8.8 0.7 8.2 9.1 8.4 8 8.7 8.3; face0 0.151@17 face1 0.151@17 other 0.849; hold lowest 1; face1 0->hidden @211.2; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0.849}}
+  fold-refold2: 4 reads; worst face0 0.151, face1 0.151, other 0.85
+== chromium-fold-kfade.json (chromium 149.0.7827.55)
+cr10-base/fold/1: fold @45.1; gaps 8.4 8.6 8 32.4 8.7 9.1 8.2 6.8 10.2 7.9 7.7 9 8.3 8.3 8.4; face0 0.072@10.2 face1 0.072@10.2 other -Infinity; hold lowest 1; no hide in trace; first: seat 1/null glass [] faces [1,0]; move-shown 139; per place {"746":{"most":1,"lowest":1},"885":{"most":1,"lowest":0}}
+cr10-base/fold/2: fold @48; gaps 8.3 8.7 9.1 32.6 8.9 15.7 8.4 8.3 8.1 8.6 8.3 8.4 8.2 8.4 8.4; face0 0.079@10.1 face1 0.079@10.1 other -Infinity; hold lowest 1; no hide in trace; first: seat 1/null glass [] faces [1,0]; move-shown 139; per place {"746":{"most":1,"lowest":1},"885":{"most":1,"lowest":0}}
+cr10-base/kfade/1 open: worst 0.073; hold lowest 1; width one frame 223 of 223; gaps 10.3 6.3 8.3 7.9 9 8.1 8.4 8.3 8.4; first faces [0,1]
+cr10-base/kfade/1 close: worst 0.069; hold lowest 1; width one frame 223 of -223; gaps 7.6 8.4 6.7 10.3 7.9 8.4 8.3 8.4 8.3; first faces [1,0]
+cr10-base/kfade/2 open: worst 0.076; hold lowest 1; width one frame 223 of 223; gaps 8.9 8.2 8.4 8.3 6.8 10.2 7.9 8.4 7.8; first faces [0,1]
+cr10-base/kfade/2 close: worst 0.068; hold lowest 1; width one frame 223 of -223; gaps 8.7 8 8.3 8.4 8.3 8.3 8.3 8.4 8.3; first faces [1,0]
+cr10-r9/fold/1: fold @44.3; gaps 8.8 10.6 6 30.7 5.5 6.8 11.4 10.3 9.4 9.6 0.8 8.5 9.4 9.7 9.4; face0 0.15@6.8 face1 0.15@6.8 other 0.15; hold lowest 1; no hide in trace; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.15,"lowest":0},"885":{"most":0.15,"lowest":0}}
+cr10-r9/fold/2: fold @43.8; gaps 8.7 8.8 8.8 29.9 4.8 5.7 9.9 10.1 9.4 9.3 9.3 9.3 9.3 0.8 8.5; face0 0.151@5.7 face1 0.151@5.7 other 0.151; hold lowest 1; no hide in trace; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0}}
+cr10-r9/kfade/1 open: worst 0.068; hold lowest 1; width one frame 223 of 223; gaps 11.4 6 8.7 8.5 8.5 7.6 8.2 8.5 8.4; first faces [0,1]
+cr10-r9/kfade/1 close: worst 0.069; hold lowest 1; width one frame 223 of -223; gaps 9.5 5.2 8.4 8.5 8.7 8.6 8.6 7.2 8.3; first faces [1,0]
+cr10-r9/kfade/2 open: worst 0.074; hold lowest 1; width one frame 223 of 223; gaps 10.2 6.3 8.3 8.3 8.3 7.4 9.6 8.1 8.3; first faces [0,1]
+cr10-r9/kfade/2 close: worst 0.068; hold lowest 1; width one frame 223 of -223; gaps 10.1 4.4 8.1 9 9.5 6.9 8 8.4 8.3; first faces [1,0]
+cr10-cure/fold/1: fold @46.4; gaps 10 7.3 8.8 31.6 5.2 8.7 13.8 1 9.7 10.4 10.4 10.2 10.1 10.1 10; face0 0.149@8.7 face1 0.149@8.7 other 0.149; hold lowest 1; face0 0.035->hidden @186.1; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.149,"lowest":0},"885":{"most":0.149,"lowest":0}}
+cr10-cure/fold/2: fold @43.9; gaps 6.4 8.6 8 30.7 5.3 5.9 12.3 11.8 11.5 0.8 8.9 9.7 9.8 10.9 19.8; face0 0.149@5.9 face1 0.149@5.9 other 0.149; hold lowest 1; face0 0.035->hidden @180.4; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.149,"lowest":0},"885":{"most":0.149,"lowest":0}}
+cr10-cure/kfade/1 open: worst 0.077; hold lowest 1; width one frame 223 of 223; gaps 15.1 1.4 8.4 7.6 9.5 7.8 7.5 9.6 8.7; first faces [0,1]
+cr10-cure/kfade/1 close: worst 0.081; hold lowest 1; width one frame 223 of -223; gaps 8.5 10 8.4 8.2 7.8 8.3 7.7 8.3 7.7; first faces [1,0]
+cr10-cure/kfade/2 open: worst 0.068; hold lowest 1; width one frame 223 of 223; gaps 9.9 6.8 8.3 8.8 7.9 8.3 8.4 8.3 8.3; first faces [0,1]
+cr10-cure/kfade/2 close: worst 0.078; hold lowest 1; width one frame 223 of -223; gaps 10.4 4.3 8.2 8.3 8.4 8.3 8.4 8.2 8.4; first faces [1,0]
+  fold: 6 reads; worst face0 0.151, face1 0.151, other 0.151
+== chromium-fold-dark.json (chromium 149.0.7827.55)
+cr10-r9/fold-dark/1: fold @43.4; gaps 9.2 7.8 10 29.5 6.3 6.7 11.7 9.9 10 0.8 9 10 10.2 10.1 10; face0 0.151@6.7 face1 0.151@6.7 other 0.151; hold lowest 1; no hide in trace; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0}}
+cr10-r9/fold-dark/2: fold @39.4; gaps 9.1 7.8 7.9 30.5 4.9 6.6 12 10.5 10.2 10.3 1 9 10.2 10.1 10; face0 0.151@6.6 face1 0.151@6.6 other 0.151; hold lowest 1; face0 0.037->hidden @174.9; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0}}
+cr10-r9/kfade-dark/1 {"open":{"worst":0.069,"parts":{"plate":[1,8.9],"faces0":[0.069,7.9],"faces1":[0.069,7.9],"seat0":[1,8.9],"hold":[0,7.7],"seatCopy0":[0.069,7.9],"glass0":[0.069,7.9],"glass1":[0.069,7.9],"edge0":[0.069,7.9],"edge1":[0.069,7.9]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[8.9,7.7,9.4,8.9,8.3,7.9,8.4,7.
+cr10-r9/kfade-dark/2 {"open":{"worst":0.068,"parts":{"plate":[1,11.2],"faces0":[0.068,7.8],"faces1":[0.068,7.8],"seat0":[1,11.2],"hold":[0,5.7],"seatCopy0":[0.068,7.8],"glass0":[0.068,7.8],"glass1":[0.068,7.8],"edge0":[0.068,7.8],"edge1":[0.068,7.8]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[11.2,5.7,9.4,8.3,8.2,9,8.8,8
+cr10-cure/fold-dark/1: fold @47; gaps 9.9 7 8 32.2 5.3 7.7 12.9 10.5 1 9.7 12.2 10.4 21.2 10.5 0.9; face0 0.15@7.7 face1 0.15@7.7 other 0.15; hold lowest 1; face0 0.034->hidden @182; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.15,"lowest":0},"885":{"most":0.15,"lowest":0}}
+cr10-cure/fold-dark/2: fold @49.1; gaps 8.3 8.6 8 33 5.4 6.9 10.6 10.6 10.7 0.8 9.9 10.9 11.9 11.5 10.6; face0 0.15@6.9 face1 0.15@6.9 other 0.15; hold lowest 1; face0 0.035->hidden @189; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.15,"lowest":0},"885":{"most":0.15,"lowest":0}}
+cr10-cure/kfade-dark/1 {"open":{"worst":0.078,"parts":{"plate":[1,10.3],"faces0":[0.078,8.1],"faces1":[0.078,8.1],"seat0":[1,10.3],"hold":[0,7.9],"seatCopy0":[0.078,8.1],"glass0":[0.078,8.1],"glass1":[0.078,8.1],"edge0":[0.078,8.1],"edge1":[0.078,8.1]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[10.3,7.9,9.5,8.8,8.2,8.4,8.2
+cr10-cure/kfade-dark/2 {"open":{"worst":0.074,"parts":{"plate":[1,9.7],"faces0":[0.074,8.2],"faces1":[0.074,8.2],"seat0":[1,9.7],"hold":[0,6.8],"seatCopy0":[0.074,8.2],"glass0":[0.074,8.2],"glass1":[0.074,8.2],"edge0":[0.074,8.2],"edge1":[0.074,8.2]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[9.7,6.8,8.7,8.4,8.4,8.4,8.5,8.
+  fold-dark: 4 reads; worst face0 0.151, face1 0.151, other 0.151
+## the chevron
+cr10-base/chev/chev-u/reduce opacity 0.12s open 0.185 14 close 0.17 14
+cr10-base/chev/chev-m/reduce background-color 0.2s open 1 1 close 1 1
+cr10-base/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-base/chev/chev-m/no-preference all 0s open 0 0 close 0 0
+cr10-r9/chev/chev-u/reduce opacity 0.12s open 0.187 14 close 0.198 14
+cr10-r9/chev/chev-m/reduce opacity 0.12s open 0.184 14 close 0.185 14
+cr10-r9/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-r9/chev/chev-m/no-preference all 0s open 0 0 close 0 0
+cr10-cure/chev/chev-u/reduce opacity 0.12s open 0.185 14 close 0.19 14
+cr10-cure/chev/chev-m/reduce opacity 0.12s open 0.184 14 close 0.185 14
+cr10-cure/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-cure/chev/chev-m/no-preference all 0s open 0 0 close 0 0
+######## webkit
+## a page's own write to its animation during the fade (sumx.mjs)
+== webkit-x-rev-lead.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-rev/1: reopen 70 ms, the write 110 ms (20 ms after the reopen); copies last null; reversed at 900; frames still moving forward 0; furthest 900 (+0.0 ms past the reverse); first frame moving back 18.0 ms after
+   trace 1:900 18:883r 34:867r 49:852r 67:834r 85:815r 101:800r 117:783r 134:767r 152:748r 167:733r 184:717r 202:699r 217:683r 236:665r 250:651r 269:632r 282:618r 301:600r 317:583r 336:565r 350:550r
+cr10-base/rj8-0.3-1-refold2-site-rev/2: reopen 62 ms, the write 91 ms (8 ms after the reopen); copies last null; reversed at 883; frames still moving forward 0; furthest 883 (+0.0 ms past the reverse); first frame moving back 16.0 ms after
+   trace 0:883 16:868r 33:851r 48:836r 65:818r 84:800r 99:784r 116:768r 132:751r 151:732r 166:717r 181:702r 199:684r 217:667r 231:652r 250:633r 265:618r 284:599r 299:584r 317:567r 331:552r 349:535r
+cr10-r9/rj8-0.3-1-refold2-site-rev/1: reopen 60 ms, the write 93 ms (14 ms after the reopen); copies last 225; reversed at 785; frames still moving forward 0; furthest 785 (+0.0 ms past the reverse); first frame moving back 15.0 ms after
+   trace 1:785c 15:771rc 32:754rc 47:739rc 65:721rc 81:705rc 99:687rc 115:671rc 132:654rc 154:639r 162:622r 180:603r 196:588r 212:571r 229:554r 246:538r 263:521r 286:497r 299:485r 311:472r 329:454r 348:436r
+cr10-r9/rj8-0.3-1-refold2-site-rev/2: reopen 53 ms, the write 93 ms (20 ms after the reopen); copies last 212; reversed at 793; frames still moving forward 0; furthest 793 (+0.0 ms past the reverse); first frame moving back 18.0 ms after
+   trace 1:793c 18:777rc 36:758rc 51:743rc 67:727rc 84:710rc 101:693rc 119:675rc 141:660r 150:642r 165:627r 181:610r 198:593r 215:577r 232:560r 247:544r 266:526r 281:510r 298:494r 314:477r 331:460r 346:445r
+cr10-cure/rj8-0.3-1-refold2-site-rev/1: reopen 57 ms, the write 95 ms (19 ms after the reopen); copies last 212; reversed at 811; frames still moving forward 8; furthest 944 (+133.0 ms past the reverse); first frame moving back 148.0 ms after
+   trace 1:811c 17:828rc 35:845rc 50:861rc 67:878rc 86:896rc 101:912rc 117:928rc 140:944r 148:927r 164:911r 180:895r 198:877r 214:861r 232:842r 248:827r 263:811r 282:793r 298:777r 314:760r 333:741r 348:727r
+cr10-cure/rj8-0.3-1-refold2-site-rev/2: reopen 51 ms, the write 92 ms (22 ms after the reopen); copies last 208; reversed at 794; frames still moving forward 8; furthest 927 (+133.0 ms past the reverse); first frame moving back 146.0 ms after
+   trace 0:794c 16:810rc 35:828rc 50:844rc 67:860rc 85:878rc 100:894rc 116:910rc 140:927r 146:911r 162:895r 179:878r 198:860r 214:844r 230:827r 249:808r 263:795r 282:776r 297:760r 315:742r 331:727r 349:708r
+== webkit-x-seek-lead.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-seek/1: reopen 94 ms, the write 128 ms (12 ms after the reopen); copies last null; before ["running",916], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 150.0 ms; finished not in the trace; end ["running",1467]
+   trace 1:0 20:19 34:34 51:50 68:67 84:83 102:101 118:117 136:135 150:150 167:167 184:183 200:200 217:217 234:233 250:250 267:267 284:283 299:299 317:317 335:334 349:349
+cr10-base/rj8-0.3-1-refold2-site-seek/2: reopen 68 ms, the write 107 ms (19 ms after the reopen); copies last null; before ["running",900], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 150.0 ms; finished not in the trace; end ["running",1502]
+   trace 1:0 18:17 35:34 51:50 67:67 84:84 101:100 117:117 134:134 150:150 167:167 185:185 201:200 217:217 234:234 251:251 267:267 284:284 299:299 317:317 333:333 352:351
+cr10-r9/rj8-0.3-1-refold2-site-seek/1: reopen 68 ms, the write 113 ms (26 ms after the reopen); copies last 231; before ["paused",817], after the write ["paused",0]; first painted frame 1.0 ms after: 0; 150 ms after: 168 at 166.0 ms; finished not in the trace; end ["running",1486]
+   trace 1:0c 19:19c 34:34c 53:53c 68:68c 85:84c 102:101c 118:118c 141:133 149:151 166:168 182:184 200:203 214:217 232:235 248:251 265:268 282:284 298:301 315:318 334:336 348:350
+cr10-r9/rj8-0.3-1-refold2-site-seek/2: reopen 56 ms, the write 92 ms (17 ms after the reopen); copies last 210; before ["paused",789], after the write ["paused",0]; first painted frame 1.0 ms after: 0; 150 ms after: 168 at 166.0 ms; finished not in the trace; end ["running",1499]
+   trace 1:0c 20:18c 36:34c 52:50c 68:67c 85:84c 102:100c 118:117c 142:134 149:150 166:168 180:182 199:200 217:218 232:234 249:250 265:267 282:284 299:300 314:316 333:335 349:350
+cr10-cure/rj8-0.3-1-refold2-site-seek/1: reopen 61 ms, the write 97 ms (16 ms after the reopen); copies last 230; before ["running",804], after the write ["running",0]; first painted frame 17.0 ms after: 821; 150 ms after: 956 at 158.0 ms; finished not in the trace; end ["running",2304]
+   trace 0:0c 17:821c 36:840c 52:856c 67:871c 86:890c 101:906c 118:922c 133:938c 158:956 167:973 182:989 199:1006 215:1022 232:1038 250:1057 265:1072 281:1088 299:1106 315:1122 332:1139 349:1156
+cr10-cure/rj8-0.3-1-refold2-site-seek/2: reopen 51 ms, the write 91 ms (22 ms after the reopen); copies last 208; before ["running",795], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 947 at 150.0 ms; finished not in the trace; end ["running",2293]
+   trace 1:0c 17:811c 35:828c 51:845c 69:863c 84:878c 101:895c 117:911c 145:930 150:947 165:961 181:978 198:995 215:1011 233:1030 247:1044 264:1061 281:1078 298:1095 315:1112 332:1128 348:1145
+== webkit-x-restart-lead.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-restart/1: reopen 86 ms, the write 123 ms (17 ms after the reopen); copies last null; before ["running",917], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 150.0 ms; finished not in the trace; end ["running",1466]
+   trace 1:0 17:17 34:33 51:50 67:67 83:83 100:100 117:117 136:135 150:150 167:167 184:183 203:202 216:216 235:234 251:250 269:268 284:283 300:300 317:317 336:335 350:350
+cr10-base/rj8-0.3-1-refold2-site-restart/2: reopen 73 ms, the write 110 ms (17 ms after the reopen); copies last null; before ["running",901], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 151.0 ms; finished not in the trace; end ["running",1484]
+   trace 1:0 20:19 35:34 51:50 67:67 84:84 101:100 118:117 132:132 151:150 168:167 183:183 202:202 221:221 236:236 251:250 267:267 284:284 301:300 316:316 335:335 351:350
+cr10-r9/rj8-0.3-1-refold2-site-restart/1: reopen 55 ms, the write 94 ms (21 ms after the reopen); copies last 211; before ["paused",793], after the write ["running",0]; first painted frame 17.0 ms after: 17; 150 ms after: 168 at 165.0 ms; finished not in the trace; end ["running",1500]
+   trace 0:0c 17:17c 34:33c 50:50c 67:67c 83:83c 100:100c 117:117c 140:133 146:149 165:168 179:182 197:200 213:215 231:234 247:250 264:267 280:283 297:300 316:319 331:333 347:350
+cr10-r9/rj8-0.3-1-refold2-site-restart/2: reopen 55 ms, the write 96 ms (23 ms after the reopen); copies last 215; before ["paused",797], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 151 at 150.0 ms; finished not in the trace; end ["running",1499]
+   trace 1:0c 16:15c 35:33c 51:50c 66:65c 85:84c 101:100c 119:118c 145:137 150:151 163:165 181:183 197:198 215:217 231:233 248:250 264:266 281:283 298:300 315:316 333:335 350:351
+cr10-cure/rj8-0.3-1-refold2-site-restart/1: reopen 51 ms, the write 91 ms (21 ms after the reopen); copies last 208; before ["running",811], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 978 at 164.0 ms; finished not in the trace; end ["running",2326]
+   trace 1:0c 17:828c 34:844c 50:861c 69:879c 84:895c 102:913c 117:928c 140:945 148:961 164:978 181:994 197:1010 214:1028 231:1044 247:1061 264:1077 282:1096 297:1111 312:1126 331:1144 349:1163
+cr10-cure/rj8-0.3-1-refold2-site-restart/2: reopen 53 ms, the write 94 ms (21 ms after the reopen); copies last 211; before ["running",795], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 962 at 164.0 ms; finished not in the trace; end ["running",2295]
+   trace 1:0c 17:812c 34:829c 50:845c 65:860c 84:879c 100:895c 117:912c 140:929 148:945 164:962 181:979 197:995 214:1012 231:1028 249:1047 264:1062 281:1079 297:1095 316:1114 329:1127 348:1146
+== webkit-x-rev.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-rev/1: reopen 82 ms, the write 114 ms (10 ms after the reopen); copies last null; reversed at 99; frames still moving forward 0; furthest 99 (+0.0 ms past the reverse); first frame moving back 17.0 ms after
+   trace 0:99 17:82r 34:65r 51:49r 67:32r 83:15r 100:0r 117:0r 133:0r 150:0r 166:0r 183:0r 200:0r 216:0r 233:0r 250:0r 266:0r 283:0r 300:0r 316:0r 333:0r 350:0r
+cr10-base/rj8-0.3-1-refold2-site-rev/2: reopen 78 ms, the write 110 ms (8 ms after the reopen); copies last null; reversed at 101; frames still moving forward 0; furthest 101 (+0.0 ms past the reverse); first frame moving back 17.0 ms after
+   trace 1:101 17:86r 33:69r 53:49r 68:34r 83:19r 101:1r 117:0r 133:0r 148:0r 166:0r 184:0r 199:0r 216:0r 233:0r 250:0r 264:0r 283:0r 299:0r 315:0r 334:0r 349:0r
+cr10-r9/rj8-0.3-1-refold2-site-rev/1: reopen 62 ms, the write 111 ms (26 ms after the reopen); copies last 230; reversed at 12; frames still moving forward 0; furthest 12 (+0.0 ms past the reverse); first frame moving back 17.0 ms after
+   trace 0:12c 17:0rc 34:0rc 50:0rc 66:0rc 84:0rc 100:0rc 119:0rc 141:0r 146:0r 164:0r 180:0r 197:0r 213:0r 230:0r 247:0r 264:0r 280:0r 297:0r 313:0r 330:0r 348:0r
+cr10-r9/rj8-0.3-1-refold2-site-rev/2: reopen 64 ms, the write 112 ms (25 ms after the reopen); copies last 229; reversed at 13; frames still moving forward 0; furthest 13 (+0.0 ms past the reverse); first frame moving back 18.0 ms after
+   trace 1:13c 18:0rc 33:0rc 50:0rc 67:0rc 84:0rc 101:0rc 117:0rc 140:0r 148:0r 166:0r 181:0r 197:0r 214:0r 231:0r 247:0r 264:0r 280:0r 299:0r 314:0r 331:0r 349:0r
+cr10-cure/rj8-0.3-1-refold2-site-rev/1: reopen 60 ms, the write 99 ms (16 ms after the reopen); copies last 229; reversed at 5; frames still moving forward 0; furthest 5 (+0.0 ms past the reverse); first frame moving back 14.0 ms after
+   trace 0:5c 14:0rc 31:0rc 47:0rc 63:0rc 82:0rc 97:0rc 113:0rc 130:0rc 154:0r 162:0r 177:0r 193:0r 212:0r 225:0r 244:0r 260:0r 277:0r 293:0r 310:0r 327:0r 343:0r
+cr10-cure/rj8-0.3-1-refold2-site-rev/2: reopen 60 ms, the write 97 ms (16 ms after the reopen); copies last 230; reversed at 4; frames still moving forward 0; furthest 4 (+0.0 ms past the reverse); first frame moving back 15.0 ms after
+   trace 1:4c 15:0rc 34:0rc 48:0rc 65:0rc 82:0rc 98:0rc 115:0rc 133:0rc 156:0r 162:0r 178:0r 195:0r 212:0r 227:0r 244:0r 263:0r 277:0r 296:0r 312:0r 329:0r 345:0r
+== webkit-x-seek.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-seek/1: reopen 78 ms, the write 117 ms (16 ms after the reopen); copies last null; before ["running",117], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 150.0 ms; finished 617.0 ms after the write; end ["finished",600]
+   trace 1:0 17:16 36:35 50:50 67:66 83:83 100:100 116:115 133:133 150:150 167:166 183:183 202:202 215:215 232:232 251:250 267:266 283:283 300:300 318:317 333:333 350:350
+cr10-base/rj8-0.3-1-refold2-site-seek/2: reopen 70 ms, the write 109 ms (17 ms after the reopen); copies last null; before ["running",100], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 167 at 168.0 ms; finished 600.0 ms after the write; end ["finished",600]
+   trace 1:0 17:16 34:33 50:50 65:65 84:83 100:100 119:118 133:133 149:149 168:167 183:183 200:200 216:216 233:233 250:250 267:266 283:283 300:300 316:316 333:333 352:352
+cr10-r9/rj8-0.3-1-refold2-site-seek/1: reopen 60 ms, the write 98 ms (16 ms after the reopen); copies last 229; before ["paused",4], after the write ["paused",0]; first painted frame 14.0 ms after: 13; 150 ms after: 148 at 157.0 ms; finished 611.0 ms after the write; end ["finished",600]
+   trace 0:0c 14:13c 31:30c 47:47c 64:63c 81:80c 96:96c 114:113c 131:130c 157:148 161:164 177:180 194:197 211:213 227:230 244:247 261:263 277:280 296:298 311:313 327:330 344:347
+cr10-r9/rj8-0.3-1-refold2-site-seek/2: reopen 61 ms, the write 99 ms (16 ms after the reopen); copies last 230; before ["paused",3], after the write ["paused",0]; first painted frame 1.0 ms after: 0; 150 ms after: 147 at 155.0 ms; finished 612.0 ms after the write; end ["finished",600]
+   trace 1:0c 15:14c 32:31c 49:49c 65:64c 81:81c 98:97c 115:114c 131:131c 155:147 163:165 178:181 197:200 211:214 228:231 245:247 261:264 280:283 295:297 310:313 329:331 344:346
+cr10-cure/rj8-0.3-1-refold2-site-seek/1: reopen 59 ms, the write 96 ms (16 ms after the reopen); copies last 213; before ["running",5], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 172 at 164.0 ms; finished 598.0 ms after the write; end ["finished",600]
+   trace 1:0c 17:22c 35:39c 51:55c 69:74c 84:89c 101:105c 117:122c 143:141 148:155 164:172 181:189 199:206 214:222 231:239 248:255 264:272 283:291 298:305 314:322 331:339 348:355
+cr10-cure/rj8-0.3-1-refold2-site-seek/2: reopen 58 ms, the write 96 ms (17 ms after the reopen); copies last 229; before ["running",5], after the write ["running",0]; first painted frame 18.0 ms after: 23; 150 ms after: 155 at 157.0 ms; finished 597.0 ms after the write; end ["finished",600]
+   trace 0:0c 18:23c 34:38c 50:55c 67:71c 83:88c 100:105c 117:121c 133:138c 157:155 164:171 180:188 197:205 214:221 230:238 249:256 264:271 280:288 297:305 313:321 330:338 347:355
+== webkit-x-restart.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-restart/1: reopen 78 ms, the write 114 ms (13 ms after the reopen); copies last null; before ["running",100], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 151.0 ms; finished 600.0 ms after the write; end ["finished",600]
+   trace 1:0 17:16 35:33 49:49 67:66 83:83 100:100 119:118 132:132 151:150 167:166 183:183 200:200 219:218 233:233 250:250 267:266 283:283 301:301 315:315 334:334 349:349
+cr10-base/rj8-0.3-1-refold2-site-restart/2: reopen 70 ms, the write 110 ms (18 ms after the reopen); copies last null; before ["running",99], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 150 at 150.0 ms; finished 600.0 ms after the write; end ["finished",600]
+   trace 1:0 17:16 34:33 50:50 67:66 83:83 101:100 117:116 133:133 150:150 166:165 184:184 200:200 218:218 233:233 252:252 267:266 283:283 300:300 317:316 332:331 350:350
+cr10-r9/rj8-0.3-1-refold2-site-restart/1: reopen 62 ms, the write 113 ms (29 ms after the reopen); copies last 230; before ["paused",16], after the write ["running",0]; first painted frame 18.0 ms after: 16; 150 ms after: 166 at 164.0 ms; finished 615.0 ms after the write; end ["finished",600]
+   trace 0:0c 18:16c 33:33c 48:48c 67:67c 84:83c 100:100c 117:116c 141:133 147:150 164:166 180:183 197:200 214:216 230:233 246:249 263:266 280:283 297:300 313:316 330:333 347:350
+cr10-r9/rj8-0.3-1-refold2-site-restart/2: reopen 58 ms, the write 95 ms (17 ms after the reopen); copies last 212; before ["paused",5], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 167 at 165.0 ms; finished 598.0 ms after the write; end ["finished",600]
+   trace 1:0c 18:17c 36:35c 51:51c 70:69c 85:84c 101:101c 117:116c 143:135 148:151 165:167 181:184 198:201 215:217 230:233 248:251 267:269 282:284 297:300 316:319 331:334 348:351
+cr10-cure/rj8-0.3-1-refold2-site-restart/1: reopen 57 ms, the write 95 ms (18 ms after the reopen); copies last 213; before ["running",7], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 176 at 166.0 ms; finished 598.0 ms after the write; end ["finished",600]
+   trace 1:0c 18:24c 35:41c 51:57c 67:74c 86:93c 101:107c 118:124c 143:143 148:157 166:176 181:191 198:207 214:224 231:241 248:257 264:274 283:293 297:307 313:323 331:340 348:357
+cr10-cure/rj8-0.3-1-refold2-site-restart/2: reopen 57 ms, the write 95 ms (17 ms after the reopen); copies last 212; before ["running",5], after the write ["running",0]; first painted frame 1.0 ms after: 0; 150 ms after: 172 at 164.0 ms; finished 598.0 ms after the write; end ["finished",600]
+   trace 1:0c 19:24c 35:39c 51:55c 67:72c 84:89c 101:105c 117:122c 142:140 148:156 164:172 181:189 198:205 213:221 231:239 248:256 264:272 281:289 297:304 314:322 333:341 348:355
+## the builder's site cells (sitesum10.mjs)
+== webkit-site-css.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-css/1: reopen 64 ms; copies last null; paused by the page's stylesheet at 402 ms after the reopen; loop [["paused",783]] -> [["paused",783]]; once [["paused",783]] -> [["paused",783]]
+cr10-base/rj8-0.3-1-refold2-site-css/2: reopen 69 ms; copies last null; paused by the page's stylesheet at 401 ms after the reopen; loop [["paused",800]] -> [["paused",800]]; once [["paused",800]] -> [["paused",800]]
+cr10-r9/rj8-0.3-1-refold2-site-css/1: reopen 58 ms; copies last 226; paused by the page's stylesheet at 402 ms after the reopen; loop [["running",967]] -> [["running",1069]]; once [["running",967]] -> [["running",1069]]
+cr10-r9/rj8-0.3-1-refold2-site-css/2: reopen 57 ms; copies last 227; paused by the page's stylesheet at 400 ms after the reopen; loop [["running",972]] -> [["running",1072]]; once [["running",972]] -> [["running",1072]]
+cr10-cure/rj8-0.3-1-refold2-site-css/1: reopen 56 ms; copies last 225; paused by the page's stylesheet at 401 ms after the reopen; loop [["paused",687]] -> [["paused",687]]; once [["paused",687]] -> [["paused",687]]
+cr10-cure/rj8-0.3-1-refold2-site-css/2: reopen 61 ms; copies last 225; paused by the page's stylesheet at 402 ms after the reopen; loop [["paused",684]] -> [["paused",684]]; once [["paused",684]] -> [["paused",684]]
+== webkit-site-css30.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-css/1: reopen 64 ms; copies last null; paused by the page's stylesheet at 32 ms after the reopen; loop [["paused",419]] -> [["paused",419]]; once [["paused",419]] -> [["paused",419]]
+cr10-base/rj8-0.3-1-refold2-site-css/2: reopen 69 ms; copies last null; paused by the page's stylesheet at 30 ms after the reopen; loop [["paused",416]] -> [["paused",416]]; once [["paused",416]] -> [["paused",416]]
+cr10-r9/rj8-0.3-1-refold2-site-css/1: reopen 62 ms; copies last 230; paused by the page's stylesheet at 30 ms after the reopen; loop [["running",984]] -> [["running",1084]]; once [["running",984]] -> [["running",1084]]
+cr10-r9/rj8-0.3-1-refold2-site-css/2: reopen 58 ms; copies last 227; paused by the page's stylesheet at 31 ms after the reopen; loop [["running",967]] -> [["running",1070]]; once [["running",967]] -> [["running",1070]]
+cr10-cure/rj8-0.3-1-refold2-site-css/1: reopen 55 ms; copies last 226; paused by the page's stylesheet at 33 ms after the reopen; loop [["paused",320]] -> [["paused",320]]; once [["paused",320]] -> [["paused",320]]
+cr10-cure/rj8-0.3-1-refold2-site-css/2: reopen 55 ms; copies last 227; paused by the page's stylesheet at 31 ms after the reopen; loop [["paused",308]] -> [["paused",308]]; once [["paused",308]] -> [["paused",308]]
+== webkit-site-pause.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold2-site-pause/1: reopen 69 ms; copies last null; paused by the page at 20 ms after the reopen, then ["paused",100]; end ["paused",100]
+cr10-base/rj8-0.3-1-refold2-site-pause/2: reopen 67 ms; copies last null; paused by the page at 20 ms after the reopen, then ["paused",100]; end ["paused",100]
+cr10-r9/rj8-0.3-1-refold2-site-pause/1: reopen 59 ms; copies last 215; paused by the page at 18 ms after the reopen, then ["paused",7]; end ["finished",600]
+cr10-r9/rj8-0.3-1-refold2-site-pause/2: reopen 60 ms; copies last 229; paused by the page at 15 ms after the reopen, then ["paused",4]; end ["finished",600]
+cr10-cure/rj8-0.3-1-refold2-site-pause/1: reopen 57 ms; copies last 215; paused by the page at 20 ms after the reopen, then ["paused",9]; end ["paused",9]
+cr10-cure/rj8-0.3-1-refold2-site-pause/2: reopen 58 ms; copies last 213; paused by the page at 17 ms after the reopen, then ["paused",6]; end ["paused",6]
+== webkit-site-fin.json (webkit 26.5)
+cr10-base/rj8-0.3-1-refold6-site-fin/1: reopen 132 ms; copies last null; finish events 1, finished promises 1; at the reopen ["finished",60]; end ["finished",60]
+cr10-base/rj8-0.3-1-refold6-site-fin/2: reopen 124 ms; copies last null; finish events 1, finished promises 1; at the reopen ["finished",60]; end ["finished",60]
+cr10-r9/rj8-0.3-1-refold6-site-fin/1: reopen 112 ms; copies last 277; finish events 2, finished promises 1; at the reopen ["paused",0]; end ["finished",60]
+cr10-r9/rj8-0.3-1-refold6-site-fin/2: reopen 112 ms; copies last 277; finish events 2, finished promises 1; at the reopen ["paused",0]; end ["finished",60]
+cr10-cure/rj8-0.3-1-refold6-site-fin/1: reopen 113 ms; copies last 277; finish events 2, finished promises 1; at the reopen ["running",0]; end ["finished",60]
+cr10-cure/rj8-0.3-1-refold6-site-fin/2: reopen 111 ms; copies last 278; finish events 2, finished promises 1; at the reopen ["running",0]; end ["finished",60]
+== webkit-rj8-site.json (webkit 26.5)
+cr10-r9/rj8-0.3-1-refold2-site/1: reopen 57 ms; copies last 230; paused one ["paused",300]; 600 ms one ["finished",600] finished at 692
+cr10-r9/rj8-0.3-1-refold2-site/2: reopen 57 ms; copies last 215; paused one ["paused",300]; 600 ms one ["finished",600] finished at 696
+cr10-cure/rj8-0.3-1-refold2-site/1: reopen 58 ms; copies last 213; paused one ["paused",300]; 600 ms one ["finished",600] finished at 695
+cr10-cure/rj8-0.3-1-refold2-site/2: reopen 62 ms; copies last 217; paused one ["paused",300]; 600 ms one ["finished",600] finished at 698
+## the rim's hand-off, painted (sum9.mjs)
+== webkit-rj8-site.json (webkit 26.5)
+cr10-r9 0.3-1-refold2-site: 2 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.158 to 0.161; drawn from 0.3 (lowest) to 1 (highest)
+cr10-cure 0.3-1-refold2-site: 2 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.161 to 0.18; drawn from 0.3 (lowest) to 1 (highest)
+== webkit-rj8-refold2.json (webkit 26.5)
+cr10-base 0.3-1-refold2: 3 reads; at the open box: hand-off step 0.471 to 0.49 of the jump at 1; largest step over the 9 frames after 0.243 to 0.262; drawn from 0.63 to 0.643 (lowest) to 1 (highest)
+cr10-r9 0.3-1-refold2: 3 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.163 to 0.179; drawn from 0.3 (lowest) to 1 (highest)
+cr10-cure 0.3-1-refold2: 3 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.161 to 0.179; drawn from 0.3 (lowest) to 1 (highest)
+== webkit-rj8-refold3.json (webkit 26.5)
+cr10-r9 0.3-1-refold3: 3 reads; at the open box: hand-off step 0 of the jump at 0.714 to 0.722; largest step over the 9 frames after 0.157 to 0.161; drawn from 0.3 (lowest) to 1 (highest)
+cr10-cure 0.3-1-refold3: 3 reads; at the open box: hand-off step 0 of the jump at 0.714 to 0.722; largest step over the 9 frames after 0.16 to 0.175; drawn from 0.3 (lowest) to 1 (highest)
+== webkit-rj8-j2after3.json (webkit 26.5)
+cr10-r9 0.3-1-refold2-jump2f3: 3 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.035 to 0.044; drawn from 0.258 to 0.264 (lowest) to 0.353 to 0.366 (highest)
+cr10-cure 0.3-1-refold2-jump2f3: 3 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.03 to 0.064; drawn from 0.3 (lowest) to 0.347 to 0.393 (highest)
+## the fold, a reopen, keyframes' shape, dark (sum.mjs)
+== webkit-fold-refold.json (webkit 26.5)
+cr10-r9/fold-refold2/1: fold @54 reopen @83; gaps 17 17 17 33 25 29 12 17 18 15 17 17 16 18 16; face0 0.21@29 face1 0.21@29 other 0.79; hold lowest 1; face1 0->hidden @270; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+cr10-r9/fold-refold2/2: fold @58 reopen @86; gaps 16 17 17 34 24 28 14 16 16 18 16 18 16 16 17; face0 0.21@28 face1 0.21@28 other 0.79; hold lowest 1; face1 0->hidden @274; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+cr10-cure/fold-refold2/1: fold @67 reopen @95; gaps 17 16 17 36 24 29 11 16 19 15 17 17 16 17 17; face0 0.21@29 face1 0.21@29 other 0.79; hold lowest 1; face1 0->hidden @281; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+cr10-cure/fold-refold2/2: fold @66 reopen @95; gaps 17 15 19 34 25 29 11 17 15 19 16 18 15 17 15; face0 0.21@29 face1 0.21@29 other 0.79; hold lowest 1; face1 0->hidden @282; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0.79}}
+  fold-refold2: 4 reads; worst face0 0.21, face1 0.21, other 0.79
+== webkit-fold-kfade.json (webkit 26.5)
+cr10-base/fold/1: fold @73; gaps 19 16 16 51 23 9 19 15 16 17 15 19 16 16 17; face0 0.41@23 face1 0.41@23 other -Infinity; hold lowest 1; face0 0.025->hidden @187; first: seat 1/null glass [] faces [1,0]; move-shown 139; per place {"746":{"most":1,"lowest":1},"885":{"most":1,"lowest":0}}
+cr10-base/fold/2: fold @77; gaps 17 15 18 53 22 8 17 17 16 17 18 15 17 17 16; face0 0.394@22 face1 0.394@22 other -Infinity; hold lowest 1; face0 0.048->hidden @192; first: seat 1/null glass [] faces [1,0]; move-shown 139; per place {"746":{"most":1,"lowest":1},"885":{"most":1,"lowest":0}}
+cr10-base/kfade/1 open: worst 0.154; hold lowest 1; width one frame 223 of 223; gaps 26 7 17 17 19 14 17 16 19; first faces [0.083635,0.916365]
+cr10-base/kfade/1 close: worst 0.144; hold lowest 1; width one frame 223 of -223; gaps 22 11 15 15 18 17 16 17 16; first faces [0.979986,0.020014]
+cr10-base/kfade/2 open: worst 0.138; hold lowest 1; width one frame 223 of 223; gaps 23 10 17 16 17 17 16 17 18; first faces [0.083635,0.916365]
+cr10-base/kfade/2 close: worst 0.138; hold lowest 1; width one frame 223 of -223; gaps 35 11 4 16 17 17 16 17 18; first faces [0.985165,0.014835]
+cr10-r9/fold/1: fold @65; gaps 17 16 17 32 27 8 16 17 17 16 19 15 27 6 17; face0 0.21@8 face1 0.21@8 other 0.21; hold lowest 1; face0 0.075->hidden @227; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-r9/fold/2: fold @58; gaps 19 14 17 33 26 8 16 17 17 16 16 18 25 8 17; face0 0.21@8 face1 0.21@8 other 0.21; hold lowest 1; face0 0.094->hidden @217; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-r9/kfade/1 open: worst 0.138; hold lowest 1; width one frame 223 of 223; gaps 24 9 17 16 17 17 16 17 17; first faces [0,1]
+cr10-r9/kfade/1 close: worst 0.137; hold lowest 1; width one frame 223 of -223; gaps 16 17 18 15 17 17 16 17 17; first faces [1,0]
+cr10-r9/kfade/2 open: worst 0.139; hold lowest 1; width one frame 223 of 223; gaps 23 10 17 17 16 17 17 16 17; first faces [0,1]
+cr10-r9/kfade/2 close: worst 0.154; hold lowest 1; width one frame 223 of -223; gaps 16 17 15 18 19 14 17 18 16; first faces [1,0]
+cr10-cure/fold/1: fold @66; gaps 17 16 17 34 27 9 13 19 15 16 17 19 26 5 19; face0 0.21@9 face1 0.21@9 other 0.21; hold lowest 1; face0 0.101->hidden @227; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-cure/fold/2: fold @67; gaps 17 17 16 43 29 12 18 15 17 15 18 16 26 8 17; face0 0.21@12 face1 0.21@12 other 0.21; hold lowest 1; face0 0.063->hidden @233; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-cure/kfade/1 open: worst 0.149; hold lowest 1; width one frame 223 of 223; gaps 31 10 9 19 14 17 15 19 16; first faces [0,1]
+cr10-cure/kfade/1 close: worst 0.155; hold lowest 1; width one frame 223 of -223; gaps 23 15 11 18 14 19 15 19 15; first faces [1,0]
+cr10-cure/kfade/2 open: worst 0.146; hold lowest 1; width one frame 223 of 223; gaps 30 11 9 16 17 17 18 15 16; first faces [0,1]
+cr10-cure/kfade/2 close: worst 0.142; hold lowest 1; width one frame 223 of -223; gaps 27 22 6 12 18 15 17 17 16; first faces [1,0]
+  fold: 6 reads; worst face0 0.41, face1 0.41, other 0.21
+== webkit-fold-dark.json (webkit 26.5)
+cr10-r9/fold-dark/1: fold @64; gaps 15 18 17 35 24 8 16 17 16 17 17 16 26 8 18; face0 0.21@8 face1 0.21@8 other 0.21; hold lowest 1; face0 0.088->hidden @221; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-r9/fold-dark/2: fold @61; gaps 17 15 17 37 25 9 13 18 16 19 14 16 18 25 8; face0 0.21@9 face1 0.21@9 other 0.21; hold lowest 1; face0 0.008->hidden @234; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-r9/kfade-dark/1 {"open":{"worst":0.149,"parts":{"plate":[1,28],"faces0":[0.149,16],"faces1":[0.149,16],"seat0":[1,28],"hold":[0,8],"seatCopy0":[0.149,16],"glass0":[0.149,16],"glass1":[0.149,16],"edge0":[0.149,16],"edge1":[0.149,16]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[28,8,15,15,19,16,15,19,15],"trace":[[-10,
+cr10-r9/kfade-dark/2 {"open":{"worst":0.145,"parts":{"plate":[1,25],"faces0":[0.145,16],"faces1":[0.145,16],"seat0":[1,25],"hold":[0,9],"seatCopy0":[0.145,16],"glass0":[0.145,16],"glass1":[0.145,16],"edge0":[0.145,16],"edge1":[0.145,16]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[25,9,16,17,17,15,18,16,18],"trace":[[-10,
+cr10-cure/fold-dark/1: fold @66; gaps 15 19 15 34 23 9 19 14 18 15 19 16 24 9 15; face0 0.21@9 face1 0.21@9 other 0.21; hold lowest 1; face0 0.069->hidden @223; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-cure/fold-dark/2: fold @64; gaps 17 16 17 34 24 9 16 19 15 16 17 17 24 9 17; face0 0.21@9 face1 0.21@9 other 0.21; hold lowest 1; face0 0.082->hidden @221; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+cr10-cure/kfade-dark/1 {"open":{"worst":0.138,"parts":{"plate":[1,25],"faces0":[0.138,14],"faces1":[0.138,14],"seat0":[1,25],"hold":[0,8],"seatCopy0":[0.138,14],"glass0":[0.138,14],"glass1":[0.138,14],"edge0":[0.138,14],"edge1":[0.138,14]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[25,8,19,14,17,16,17,18,14],"trace":[[-9,[
+cr10-cure/kfade-dark/2 {"open":{"worst":0.143,"parts":{"plate":[1,24],"faces0":[0.143,15],"faces1":[0.143,15],"seat0":[1,24],"hold":[0,9],"seatCopy0":[0.143,15],"glass0":[0.143,15],"glass1":[0.143,15],"edge0":[0.143,15],"edge1":[0.143,15]},"widthOneFrame":223,"widthChange":223,"holdLowest":1,"copiesMost":6,"first":{"faces":[0,1],"seat":[0],"seatCopy":[1],"glass":[1,0],"edge":[1,0],"hold":1},"gaps":[24,9,17,17,18,15,15,17,18],"trace":[[-8,[
+  fold-dark: 4 reads; worst face0 0.21, face1 0.21, other 0.21
+## the chevron
+cr10-base/chev/chev-u/reduce opacity 0.12s open 0.34 8 close 0.376 8
+cr10-base/chev/chev-m/reduce background-color 0.2s open 1 1 close 1 1
+cr10-base/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-base/chev/chev-m/no-preference all 0s open 0 0 close 0 0
+cr10-r9/chev/chev-u/reduce opacity 0.12s open 0.309 8 close 0.315 8
+cr10-r9/chev/chev-m/reduce opacity 0.12s open 0.345 8 close 0.359 8
+cr10-r9/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-r9/chev/chev-m/no-preference all 0s open 0 0 close 0 0
+cr10-cure/chev/chev-u/reduce opacity 0.12s open 0.323 8 close 0.33 7
+cr10-cure/chev/chev-m/reduce opacity 0.12s open 0.314 8 close 0.346 7
+cr10-cure/chev/chev-u/no-preference all 0s open 0 0 close 0 0
+cr10-cure/chev/chev-m/no-preference all 0s open 0 0 close 0 0

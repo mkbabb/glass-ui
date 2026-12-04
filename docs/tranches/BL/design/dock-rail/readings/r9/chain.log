@@ -1,0 +1,30 @@
+06:13:12 start chromium
+06:15:26 end chromium rc=0
+06:15:26 start webkit
+06:25:10 end webkit rc=0
+06:25:13 start chromium-B
+06:25:33 end chromium-B rc=0
+06:25:33 start suites b9-cure
+06:26:36 stopped the after-run during suites b9-cure (the code was about to change); not retried as is
+07:04:12 the cure's rebuild (heavy) waited in the guard's heavy queue from 06:27:54, first in line, with every heavy slot held; stopped at 07:04:12 and run as a light run (a 4 s page build, no browser)
+07:04:22 start pass-2 chromium
+07:06:11 end pass-2 chromium rc=0
+07:06:11 start pass-2 webkit
+07:08:20 end pass-2 webkit rc=0
+07:08:20 start suites b9-cure
+07:15:29 stopped the pass-2 suites run while it waited in the guard's heavy queue (from 07:08:20, second in line, no slot taken, nothing run): the hand-off was about to change again; queued again after it
+07:15:54 start busy chromium (b9-r8, b9-cure as pass 2)
+07:16:43 end busy chromium rc=0
+07:19:44 start pass-3 chromium
+07:22:19 end pass-3 chromium rc=0
+07:22:19 start pass-3 webkit
+07:25:32 end pass-3 webkit rc=0
+07:25:34 start pass-3 chromium again, alone
+07:28:10 end pass-3 chromium again rc=0
+07:28:10 start suites b9-cure
+07:31:23 end suites b9-cure rc=0
+07:31:23 start suites b9-base
+07:33:06 end suites b9-base rc=0
+07:33:06 pass-3 chain done
+07:33:07 start side-by-side chromium (b9-r8, b9-cure)
+07:34:45 end side-by-side chromium rc=0

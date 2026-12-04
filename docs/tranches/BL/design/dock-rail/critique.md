@@ -1179,3 +1179,223 @@ From the source, not read: an animation that has finished since the copy was mad
 ### Trees
 
 `trees/cr8-base` (29 MB), `trees/cr8-cure` (29 MB) and `trees/cr8-r7` (28 MB) hold archives of the release with the patches applied and my witness builds, nothing of any branch. Their `node_modules` were links to the main checkout's install. I deleted all three at 06:02, after their readings were taken, and logged each in `~/.dev-logs/disk-reclaim/DELETED.tsv`. My tools are in `tools/critic-r8/` and my readings in `readings/critic-r8/` (the `sums-*.txt` files hold every figure above).
+
+## Round 9
+
+Written 2026-12-04 07:37 to 07:58 by an adversarial critic seat (claude-opus-5-5). It judges round 9's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch` (GM-12), the three landed rows and the two ports against the brief, round 8's critique, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `49cc730ea` (GM-5), read with `git log` in `~/Programming/.glass-release-1120` at 07:37 and again at 07:52: unchanged. My trees: `trees/cr9-base` (an archive of `49cc730ea`, docs/ left out, its own git root), `trees/cr9-cure` (the same with `cure.patch` committed; its src and tests are the builder's `b9-cure` by `diff -r`) and `trees/cr9-r8` (the same with round 8's `rows/GM-12.patch`, `faf525ae…`).
+
+- Patch hashes, as LANDING names them: `cure.patch` and `rows/GM-12.patch` `68aabc97…` (+903 −30, 9 files); unchanged since round 7, `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…`.
+- Each landed row has the patch-id of its commit outside docs/: GM-5 `49cc730ea`, GM-4b `2f2050b53`, GM-8 `64ba4a8df`.
+
+**Browser runs.** Every browser run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per run, each context and the browser closed in `finally`. A first Chromium try of my site cell (07:44, `readings/critic-r9/try/`); then `tools/critic-r9/chain.sh`: Chromium 07:45 to 07:47, WebKit 07:47 to 07:51 (the lock admitted it at once); then `chain2.sh`: Chromium 07:51, WebKit 07:51. The guard refused or stopped no run. One deviation, below. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2.
+
+The page is the one round 8's critic and the builder used (`tools/critic-r9/slim`, a copy of `tools/critic-r8/slim`), built from each tree's own source under `guarded --light` (each bundle carries its tree's hand-off, checked by a string from it). The probes are the round-8 critic's `probe.mjs`, `probe-p.mjs` and `probe-j.mjs` and the builder's `probe-jb.mjs`, unchanged, and two of mine:
+
+- `probe-s.mjs` (`RJ_SITE`): `probe-p.mjs` with three cells of a site's own animations in the dock's persistent seats. Reduce Motion, fourier's shape, a ring at 30 % that jumps to the end in the scroll that folds the dock, the dock opened again n frames in:
+  - `css`: an unlayered stylesheet gives the trailing seat's icon a CSS loop (1000 ms, infinite) and the leading seat's icon a CSS animation that runs once (3000 ms). 400 ms after a reopen two frames in, the page sets `animation-play-state: paused` on both. Each one's state 700 and 800 ms after the reopen;
+  - `fin`: a 60 ms Web Animation on the trailing seat's icon, begun with the jump, its `finish` events counted; the reopen after it has ended (6 frames in WebKit, 12 in Chromium);
+  - `pause`: a 600 ms Web Animation on the trailing seat, begun with the jump, which the page pauses 2 to 21 ms after a reopen two frames in, while the fade runs. Its state at 1.6 s;
+- `playstate.mjs`: a plain page with no glass. Four CSS loops: one given `pause()` then `play()`, one its `currentTime`, one its `startTime`, one left alone; then `animation-play-state: paused` on all four.
+
+Summed with `sum9.mjs` (the builder's), `sum.mjs` (the round-6 critic's) and `sitesum9.mjs` (mine). Readings in `readings/critic-r9/`.
+
+**What I ran:**
+
+- **Stack** (`tools/critic-r9/stack.sh`, a copy of the builder's; `readings/critic-r9/stack.txt`), each check `git apply --cached` into a scratch index over `cr9-base`: line for line LANDING's. GM-4b, GM-8, GM-5, the phone-register cure and dock-safari's `landing-11.1.3.patch` reverse-apply; `cure.patch` applies alone and over and under the surfaces lane's `r85`, `r203`, `r68` and `r167` and the sheet lane's `cure.patch` (the same hashes LANDING names), sharing no file; in one order only the sheet lane's patch fails, over the surfaces lane's; dock-frames' `cure-11.1.2.patch` (`89d20ea8…`) shares the hunks LANDING lists, and its release form `0f76cef5b` is an ancestor of the base.
+- **Type-check and unit tests** (`tools/critic-r9/units.sh`, each under `guarded --light`): on the cure the src type-check is clean and the test type-check has the base's 2 `FourierField.smoke.test.ts` errors, none in the new file. The lane's test files (the rim's, the seam's, the dock's and the overlay's directories and the token mirror): the cure 41 files, 386 passed, 1 expected fail, 1 skipped; round 8's row and the base 40 files, 381, 1, 1. The fade test on round 8's row fails 5 of 5 with ROOT's figures (604 for 300, 60 frames for 11, `paused` for `finished`, 16 and 48 for 0).
+- **Tokens.** On the base, `regen-spring-tokens.mjs` writes nothing.
+- **Semver.** Every custom property the cure names is on the base already; it adds no export. `fade` is on `UseDockExpandedSizeReturn`, which the package does not export, and `[data-copy]` is in the README.
+- **Ports.** Atlas's line is still at `c51ee18a6`. Both ports apply on it, alone and together, in a scratch index of the line (no tree written). Unchanged since round 7, whose critic read them on the line.
+- **Consumers**, read-only from each `origin/master` (fourier `8fa4188`, keyframes `64535530`, daraksha `2ae018b`, value.js `b447e4304`): what their persistent seats and rims run under Reduce Motion (B1, S2).
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no src comment in the patch carries an internal id.
+
+## The verdict
+
+Round 8's block and its S3 are cured in both engines, as ROOT says (Notes): a page's paused animation stays paused at 300 through a reopen, the fade's copies go at its own length (171 to 174 ms after the jump in Chromium, 240 to 243 in WebKit, against 729 to 807 on round 8), the rim hands off at 0 from two to seven frames in, and a second jump back before the reopen holds the old place at 30 % throughout, on the busy page too.
+
+GM-12 does not hold, on one block (B1). The hand-off holds a page's animation with `pause()` and lets it go with `play()`. For a CSS animation those two calls take it off its `animation-play-state` for the rest of its life, so after one change back a site can no longer pause it from its stylesheet. And a pause the page makes while the fade still runs is undone at the fade's end. Both read in both engines.
+
+GM-5, GM-4b and GM-8 are in the release byte for byte and hold. The ports are as round 7's critic held them.
+
+## Blocking
+
+### B1. GM-12: the hand-off takes a site's animation by `pause()` and `play()`, so its stylesheet can no longer pause a CSS animation, and a pause the page makes during the fade is undone
+
+**What happens.** On a change back, the hand-off (`dockMorphMeasure.ts`, the region loop) calls `pause()` on each animation it takes up and sets its time. `step()` moves it on the fade's clock and calls `play()` on one about to reach its end, and `letGo()` calls `play()` on the rest at the fade's end. Two things follow.
+
+- A script call to `pause()` or `play()` on a CSS animation overrides `animation-play-state` from then on (CSS Animations Level 2). My plain page reads it in both engines: a loop given `pause()` then `play()` keeps running when its play state is set to `paused`; a loop whose `currentTime` or `startTime` is set pauses, as one left alone does (`<engine>-playstate.json`). So after one change back, a site's CSS animation in a persistent seat or a rim no longer answers its own `animation-play-state`, for as long as it lives. A loop is new this round ("An animation that never ends (a loop) is now taken up as any other running one"); a CSS animation that runs once was taken in round 8 too.
+- While the fade runs, the animation is already paused by glass, so a `pause()` the page makes then changes nothing, and at the fade's end glass plays it on. ROOT names this from the source ("the fade's tick still steps it and lets it go"); not read there.
+
+**The reading** (`<engine>-site-css.json`, `-site-pause.json`; `tools/critic-r9/sitesum9.mjs`; 2 reads per tree):
+
+| cell | engine | release | round 8 | the cure |
+| --- | --- | --- | --- | --- |
+| `css`, the loop, paused by the page's stylesheet 400 ms after a reopen two frames in: 700 → 800 ms after the reopen | Chromium | paused, 742 → 742 | paused, 750 → 750 and 760 → 760 | **running, 998 → 1100 and 1000 → 1100** |
+| | WebKit | paused, 784 → 784 and 794 → 794 | paused, 780 → 780 and 786 → 786 | **running, 965 → 1065 and 972 → 1070** |
+| `css`, the once-through (3000 ms), the same | Chromium | paused, 742 → 742 | held paused by the fade and stepped, 1017 → 1116 and 1025 → 1126, its copies kept to 1.6 s (round 8's block) | **running, 998 → 1100** |
+| | WebKit | paused, 784 → 784 | held and stepped, 968 → 1067 and 975 → 1075, copies to 1.6 s | **running, 965 → 1065** |
+| `pause`, a 600 ms animation the page pauses 2 to 21 ms after a reopen two frames in: its state at 1.6 s | Chromium | paused at 16.7 and 16.8 | finished at 600 | **finished at 600** (the copies gone at 176 and 181 ms) |
+| | WebKit | paused at 99 and 100 | finished at 600 | **finished at 600** (the copies gone at 225 and 226 ms) |
+
+**Why it blocks.** It is round 8's block in another form: the reduced-motion fade overrides a site's own animation (the brief's rule, `a11y-overrides.css`'s promise), playing one the site has paused. Here the override outlasts the fade. The record says the opposite: the README's new sentence ("one the page has paused is left as it is"), LANDING's release-note line ("one the page paused is left as it is"), and SITES ("Your own transitions and animations on a seat keep their clock under Reduce Motion … Anything you'd paused … stays as you left it"). No line names the CSS play state. No consumer reaches it today: daraksha's one play-state loop (the SiteDock stir) runs only with motion allowed and in a face; MotionPage's Play and Throw in `#dock-persistent-end` run a once-through fade with no play-state switch (S2); fourier's, keyframes' and value.js's persistent seats and rims run no CSS animation. As round 8's critic weighed its block: new this round for loops, against the record's own lines, and a small fix in the same hand-off.
+
+**To clear it,** at the root, in the hand-off: take a page's animation by its time, not its play state. Leave it running, and each frame set its `currentTime` to the copy's time plus what the fade's clock has carried (kept by glass, not read back); stop as soon as its `playState` is no longer `running` (the page paused, finished or cancelled it), and at the fade's end; call neither `pause()` nor `play()` on it. In both engines a seek leaves a CSS animation on its play state (`playstate.mjs`), and by the Web Animations specification a finished animation set before its end runs again, so the ended-since case needs no `play()`. That replaces the pause-and-play hold in `step()`, `letGo()` and the region loop rather than adding beside it. Witness `probe-s.mjs` `css` and `pause` in both engines beside round 8's cells (`RJ_PAUSED=1` with `RJ_REFOLD=2`; `RJ_REFOLD=2`, `3` and `7`; the second jumps; the busy page), and have the unit model count `pause()` and `play()` on the page's animations (none).
+
+## Should fix
+
+- **S1. A second jump just after the reopen, as SITES and ROOT put it.** SITES: "the ring there can dip by up to 5 % of the sweep below its value and come back"; ROOT: "dips the old place by up to 0.045 of the sweep … in Chromium's reads". That is read only in Chromium, with the second jump about 15 ms after the reopen. With it one or two frames later (`-rj8-j2after3`, `-j2after4`, `probe-j.mjs` with `RJ_REFOLD=2` and `RJ_JUMP2F=3` and `4`, 3 reads each), the old place, whose value is 30 % before and after, draws:
+
+  | engine | second jump after the reopen | round 8 | the cure | the cure, largest step after the hand-off, share of the jump |
+  | --- | --- | --- | --- | --- |
+  | Chromium | 14 to 19 ms | 0.289 to 0.309 | 0.287 to 0.312 | 0.001 to 0.024 |
+  | | 24 to 25 ms | 0.3 up to 0.356 to 0.365 | 0.3 up to 0.358 to 0.366 | 0.036 to 0.037 |
+  | WebKit | 30 to 31 ms | 0.3 down to 0.207 to 0.269 | 0.3 down to 0.209 to 0.253 | 0.036 to 0.064 |
+  | | 34 to 38 ms | 0.3 up to 0.333 to 0.413 | 0.3 up to 0.325 to 0.373 | 0.012 to 0.044 |
+
+  No frame carries a third, and the cure is no worse than round 8. But the ring there moves up to about 9 % of the sweep below its value in WebKit and 7 % above it, either way. Correct the figure and the direction in SITES and ROOT.
+- **S2. SITES to daraksha.** "Your veil's 233 ms fade on the persistent seats is the one thing of yours I found that the exception above could reach". MotionPage teleports Play and Throw into SiteDock's `#dock-persistent-end` (`src/pages/MotionPage.vue`): under Reduce Motion each face that comes in runs `kf-fade`, a 144 ms CSS animation, and the fill under Play fades on a 144 ms transition. Both are in the region the hand-off reaches. SiteDock lingers about 6 s before it folds, so a change back within 140 ms is unlikely there, but the line should name them.
+
+## Notes
+
+- **Round 8's block, cured** (`<engine>-rj8-site.json`, the round-8 critic's `probe-p.mjs` with `RJ_PAUSED=1` and `RJ_REFOLD=2`, 2 reads each; times from the jump):
+
+  | engine | tree | the paused one | the 600 ms one's `finished` | the fade's copies last seen |
+  | --- | --- | --- | --- | --- |
+  | Chromium | round 8 | finished at 1000 | 730, 749 ms | 729, 748 ms |
+  | | the cure | paused at 300 | 647, 647 ms | 174, 171 ms |
+  | WebKit | round 8 | finished at 1000 | 807, 798 ms | 803, 792 ms |
+  | | the cure | paused at 300 | 688, 694 ms | 240, 243 ms |
+
+- **The rim's hand-off** (`-rj8-refold2.json`, `-refold7.json`; `sum9.mjs`; per painted frame at the open box, a share of the 0.7 jump): Chromium, two frames in, 0 at 0.947 to 0.958, then at most 0.08 to 0.091; seven frames in, 0 at 0.65 to 0.662 (round 8 0 at 0.604 to 0.661), then 0.08. WebKit, two frames in, 0 at 0.79, then 0.161 to 0.167; seven frames in (128 and 129 ms after the jump, at the end of the rim's 120 ms glide), 0 at 0.198, then 0.158 to 0.169 (round 8 0 at 0.227 to 0.25).
+- **Round 8's S3, cured** (`-rj8-jump2f.json`, `-rj8-busy.json`): a second jump back to 30 % two frames after the fold, a reopen four frames in: the hand-off 0, every step after 0, the old place at 0.3 throughout, in both engines. The busy page (40 ms of script a frame, the second jump one frame after the fold, a reopen four frames in, 234 to 243 ms after the jump in WebKit): round 8 hands off at 0.503 to 0.58 of the jump and draws the old place down to −0.4; the cure 0, 0, and 0.3 throughout, in both engines.
+- **The finish event, read** (`-site-fin.json`, `chromium-site-fin12.json`): a 60 ms animation that ended before the reopen (the reopen 106 to 134 ms after the jump in Chromium, 110 to 139 ms in WebKit) fires `finish` once on the release and twice on round 8 and the cure, in both engines. ROOT and SITES name it; SITES' "the finished case I've only checked in a unit test" can cite this.
+- **What the change could reach** (`-fold-refold.json`, `-fold-kfade.json`; `sum.mjs`; 2 reads each, the cure): the fold, largest step per place 0.15 to 0.21 in Chromium and 0.21 in WebKit, the overlap at 1, the first frame the seat 0 at its new place and 1 at its old and the glass 0 new and 1 old; a reopen two frames in, per place 0.21 in both, the seat's place lowest 0.79, the overlap at 1; keyframes' shape, open and close, 0.068 to 0.079 in Chromium and 0.138 to 0.14 in WebKit, the overlap at 1, the box's width in one frame with the copies carrying it.
+- **Parsimony.** GM-12 is +903 −30: 531 lines in `dockMorphMeasure.ts`, 286 in the new test. This round changes 60 lines of `dockMorphMeasure.ts` against round 8. B1's cure should swap the hold, not add one.
+- **Not re-read by me this round:** the rail, the chevron, GM-8's trigger and GM-5's cells. GM-5, GM-8 and GM-4b are in the base, and round 9 changes none of the rail's, the chevron's or the trigger's code.
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is not ready on its own until B1 is cured and `probe-s.mjs` `css` and `pause` read in both engines beside round 8's cells;
+  - `cure.patch` is GM-12.
+
+### Deviations
+
+- My Chromium `playstate.mjs` run (a plain page, one browser, about 3 s, under `guarded`) ran while my chain's Chromium run was going, between 07:45 and 07:48, so two browser runs of this seat overlapped for those seconds.
+
+### Trees
+
+`trees/cr9-base` (29 MB), `trees/cr9-cure` (29 MB) and `trees/cr9-r8` (28 MB) hold archives of the release, with GM-12 or round 8's row or neither, and my witness builds, nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal (once by variable, once by literal path), and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r9/` and my readings in `readings/critic-r9/`.
+
+## Round 10
+
+Written 2026-12-04 08:39 to 09:15 by an adversarial critic seat (claude-opus-5-5). It judges round 10's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch` (GM-12), the three landed rows and the two ports against the brief, round 9's critique, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `908a3d985`, read with `git log` in `~/Programming/.glass-release-1120` at 08:39 and again at 09:03: unchanged. The builder cut on `49cc730ea` and read its browser cells there. The eight commits between touch none of GM-12's nine files, and the patch's CSS and orchestration hunks (`run.css`, `layers.css`, `GlassDock.vue`, `useDockMorph.ts`) are byte for byte round 5's. My trees, each an archive with docs/ left out, its own git root and `node_modules` a link (`tools/critic-r10/tree.sh`):
+
+- `trees/cr10-base`: `908a3d985`;
+- `trees/cr10-cure`: the same with `cure.patch` committed;
+- `trees/cr10-r9`: the same with round 9's `rows/GM-12.patch` (`68aabc97…`) committed.
+
+Patch hashes, as LANDING names them: `cure.patch` and `rows/GM-12.patch` `e13f30fb…` (+944 −30, 9 files), and unchanged `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…`. Against round 9 the change is 17 lines of the hand-off in `dockMorphMeasure.ts`, a README sentence and the fade's test.
+
+**Browser runs.** Every run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and read, each closed in `finally`. One Chromium trial of my new cell (08:43, `readings/critic-r10/try/`), then `tools/critic-r10/chain.sh`: Chromium 08:44 to 08:49, WebKit 08:49 to 08:55 (the lock admitted it at once); then `chain2.sh`: Chromium 08:55 to 08:56, WebKit 08:56 to 08:59. The guard refused or stopped no run, and no two of my browser runs overlapped. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2.
+
+The page is the builder's (`tools/r10/slim`), built from each tree's own source under `guarded --light` with its Vite cache inside the tree; each bundle carries its tree's hand-off, checked by a string from it. The probes are the builder's painted probes (`tools/r10/painted/probe-s.mjs`, `probe-p.mjs`, `probe.mjs`, `probe-j.mjs`) and `tools/r10/probe.mjs`, unchanged, and one of mine:
+
+- `probe-x.mjs`: the builder's painted `probe-s.mjs` with three more modes. A Web Animation on the trailing persistent seat (translate 0 to 6 px, `fill: both`); a ring at 30 % jumps to the end in the scroll that folds the dock; the dock is opened again two frames in; two frames after that, while the fade runs, the page:
+  - `rev`: calls `reverse()` on its animation;
+  - `seek`: sets its `currentTime` to 0;
+  - `restart`: calls `cancel()` then `play()`, the common restart.
+
+  Each painted frame reads the animation's play state, time and rate. With `RJ_DUR=3000 RJ_LEAD=800` (the `-lead` cells) the animation is 3000 ms long and has run 800 ms before the jump; without them it is 600 ms long, begun with the jump.
+
+Summed with `sumx.mjs` (mine) and the builder's `sitesum10.mjs`, `sum9.mjs` and `sum.mjs`. Every figure below is in `readings/critic-r10/sums.txt` (`tools/critic-r10/sums.sh`).
+
+**What I ran:**
+
+- **Stack** (`tools/critic-r10/stack.sh`, the builder's over `cr10-base`; `readings/critic-r10/stack.txt`), each check `git apply --cached` into a scratch index:
+  - GM-4b, GM-8 and GM-5 reverse-apply, each with the patch-id of its commit outside docs/ (`2f2050b53`, `64ba4a8df`, `49cc730ea`); so do the phone-register cure and dock-safari's `landing-11.1.3.patch`;
+  - `cure.patch` (= `rows/GM-12.patch`) applies alone, and over and under the surfaces lane's `r85`, `r203`, `r68` and `r167` and the sheet lane's `cure.patch`, sharing no file with any. The sheet lane's patch is now `bad1cb25…` (LANDING's table names `48d8f424…`, its `stack-head.txt` the new one); it stacks either way;
+  - the slider lane's `149-touch-intent.1120.patch` is in the release in an amended form and applies neither way, as LANDING says;
+  - in one order only the sheet lane's patch fails, over the surfaces lane's, as LANDING says;
+  - `cure.patch`, `rows/GM-12.patch` and `cr10-cure`'s src and tests give one tree (`b2d0e848…`);
+  - dock-frames' `cure-11.1.2.patch` (`89d20ea8…`) shares the hunks LANDING lists; its release form `0f76cef5b` is an ancestor of `908a3d985`.
+- **Type-checks and units** (`tools/critic-r10/units.sh`, each under `guarded --light`):
+  - the src type-check on the cure is clean, and the test type-check has the base's 2 `FourierField.smoke.test.ts` errors;
+  - the lane's test files (the rim's, the seam's, the dock's and the overlay's directories and the token mirror): the cure 41 files, 387 passed, 1 expected fail, 1 skipped; round 9's row 41, 386, 1, 1; the base 40, 381, 1, 1;
+  - the cure's fade test over round 9's source fails 3 of 6, as ROOT says (`bite-r9.txt`).
+- **Whole suite** (`tools/suites.sh` under `guarded`, two workers, 08:59 to 09:02; `readings/suites/critic-r10-*`, `readings/critic-r10/suite-diff.txt`): the base 2841 tests, 39 failed, 42 failing names; the cure 2847, 39, the same 42. The 6 more are the fade's.
+- **Semver.** The cure names no custom property the base lacks and adds no export. `fade` is on `UseDockExpandedSizeReturn`, which the package does not export; `[data-copy]` is in the README.
+- **Ports.** Atlas's line is still at `c51ee18a6`. Both ports apply on it, alone and in turn, in a scratch index (no tree written). Unchanged since round 7, whose critic read them on the line.
+- **Consumers**, read-only from each `origin/master` (fourier `8fa4188`, keyframes `64535530`, daraksha `2ae018b`, value.js `b447e4304`, atlas `bbcbd503`, gaggle `648b2b05`, Home Assistant `a820751bb`): where a page seeks, restarts or reverses an animation of its own (B1). daraksha's veil reverses its film (`src/veil/index.ts`) and keyframes' channel controls reverse a keyframes.js animation (`usePlaybackToggle.ts`); neither is a Web Animation in a dock region. I found none that is.
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no added src comment carries an internal id.
+
+## The verdict
+
+Round 9's block is cured in both engines, as ROOT says: after a change back a site's CSS animation in a seat pauses from the page's stylesheet, inside the fade and after it, and a Web Animation the page pauses while the fade runs stays where the page paused it (Notes). The rim's hand-off, the second jumps, the fold, keyframes' shape, dark and the chevron read as round 9 did.
+
+GM-12 does not hold, on one block (B1), new this round. The hand-off now keeps its own clock for each animation it takes and writes it each frame, so a page's own seek, restart or `reverse()` of that animation while the fade runs is written over: the page's restart shows for one frame and the next frame cuts the animation forward by the 810 to 830 ms it had already run, and it never restarts; a reverse runs on forward for 133 ms first. Round 9 and the release leave all three as the page set them. Both engines.
+
+GM-5, GM-4b and GM-8 are in the release byte for byte and hold. The ports are as round 7's critic held them.
+
+## Blocking
+
+### B1. GM-12: a page's seek, restart or reverse of a taken animation during the fade is written over, and a seek or restart is lost for good
+
+**What happens.** On a change back the hand-off keeps, beside each animation it takes, the time the fade's clock has carried it to (`handed: Array<[animation, at]>`). Each frame, `step()` adds the fade's step to that kept time and, while the animation's `playState` is `running` and the time is short of its end, sets `currentTime` to it. It never reads the animation back. A page's seek (`currentTime = 0`), its restart (`cancel()` then `play()` in one task) and its `reverse()` all leave the animation `running`, so the next frame puts it back on the fade's clock, and when the fade ends it runs on from there. Round 9 read the time back each frame (`currentTime + by`) and stepped only what it had paused, so a seek moved on from where the page put it and a restart or a reverse (each one running, not paused) was left alone. ROOT names the seek from the source ("the next frame sets it back to the fade's"). It does not say the seek is lost after the fade, and it does not name a restart or a reverse. SITES and LANDING name none of them.
+
+**The reading** (`probe-x.mjs`, the `-lead` cells: a 3000 ms animation that has run 800 ms before the jump; the page writes 3 to 22 ms after a reopen two frames into the fold, while the fade runs; painted read, 2 reads per tree; `readings/critic-r10/<engine>-x-*-lead.json`):
+
+| cell | engine | the release | round 9 | the cure |
+| --- | --- | --- | --- | --- |
+| `seek`: the animation's time in the frame of the write → the next frame; 150 ms after the write; at 1.6 s | Chromium | 0 → 9 and 8; 151 and 150; 1551 and 1558 | 0 → 8 and 8; 150 and 150; 1551 and 1541 | **0 → 827 and 826; 977 and 976; 2368 and 2376** |
+| | WebKit | 0 → 19 and 17; 150; 1467 and 1502 | 0 → 19 and 18; 168; 1486 and 1499 | **0 → 821 and 811; 956 and 947; 2304 and 2293** |
+| `restart`: the same | Chromium | 0 → 0; 141 and 142; 1550 and 1558 | 0 → 0; 150 and 152; 1550 and 1552 | **0 → 825 and 825; 967 and 967; 2366 and 2367** |
+| | WebKit | 0 → 17 and 19; 150; 1466 and 1484 | 0 → 17 and 15; 168 and 151; 1500 and 1499 | **0 → 828 and 812; 978 and 962; 2326 and 2295** |
+| `rev`: frames that still move forward after `reverse()`, and how far past the point of the reverse | Chromium | 0 | 0 | **16 frames, 133 and 132 ms** |
+| | WebKit | 0 | 0 | **8 frames, 133 ms** |
+
+In each of the 8 cure reads of `seek` and `restart`, the frame the page writes in draws its 0, and the next frame draws the animation 811 to 828 ms on (the traces in `sums.txt`). So glass cuts a site's own animation forward by most of a second in one frame, and the restart the page asked for never happens: at 1.6 s the animation stands about 800 ms further on than the page put it. A reverse is held off for the fade's length and runs on 133 ms of the animation's own time first. The 600 ms cells (begun with the jump, so the copy held only 4 to 17 ms of it) show the same at that size: `seek` and `restart` read 17 to 25 ms in Chromium and 22 to 24 ms in WebKit the frame after the page wrote 0, and `rev` in Chromium 16 frames forward, 133 ms past. In WebKit that reverse reached 0 in one frame and ended, so it read clean.
+
+The unit model reads the same: a seek and a `cancel()` with `play()` two frames after the change back, then 20 frames, read 1136 on the cure where the page's restart gives 320 (`readings/critic-r10/page-writes.test.ts`, `page-writes-cr10-cure.txt`).
+
+**Why it blocks.** It is round 9's block in its last form: the reduced-motion fade overrides a site's own animation (the brief's rule, `a11y-overrides.css`'s promise), here a write the page makes while the fade runs, and the override outlasts the fade. Round 9's B1 counted "a pause the page makes during the fade is undone" in the same class; this round cured the pause and opened the seek, the restart and the reverse, which round 9 left alone. In both engines the restart is drawn as a cut, against the owner's law that nothing changes instantly. SITES tells the sites "Your own transitions and animations on a seat keep their clock under Reduce Motion", with the one exception that a seat takes up what its copy showed; the release note says the fade "never pauses or plays one". No consumer reaches it today (above): it needs a page that writes its own Web Animation in a persistent seat or a rim within 140 ms of a change back that itself came within 140 ms of a change. As round 8's and round 9's critics weighed theirs: new this round, against the record's lines, and a small fix in the same hand-off.
+
+**To clear it,** in the same filter, with no new mechanism: keep beside each taken animation the start time the fade last gave it (`[animation, at, start]`, `start` read back as `animation.startTime` after each write), and drop it, as a paused, finished or cancelled one is dropped now, as soon as its `startTime` or its `playbackRate` is not what the fade left. A seek or a restart changes the start time (a restart leaves it unresolved until its play task runs), and a reverse or a rate change the rate. Then every script write a page can make to a taken animation (pause, play, finish, cancel, a seek, a reverse, a rate) takes it out of the hand-off. The fade's own write is the only one that resets `start`. Witness `probe-x.mjs`'s `-lead` cells (`rev`, `seek`, `restart`) in both engines beside round 9's and this round's cells (`site-css`, `site-css30`, `site-pause`, `site-fin`, `RJ_PAUSED=1`, `RJ_REFOLD=2` and `3`, `j2after3`), and add the seek and the restart to the unit model. That model's `cancel()` keeps a paused hold, so a `play()` after it resumes there where the engines start from 0 (my restart case fails on round 9's row in the model, where both engines restart it): its `cancel()` should clear the hold.
+
+## Should fix
+
+- **S1. The residual list.** ROOT's "if the page sets the time of a taken animation itself during the fade, the next frame sets it back to the fade's" understates it (B1): the page's time is drawn for one frame, then cut back, and the seek is lost for good. It goes with B1's cure; if any write is left to the hand-off, name it in SITES and the release note too.
+- **S2. The compositor, unread by both seats.** ROOT names that a taken opacity or transform animation runs on the page's clock between the fade's frames, so where the engine runs it off the main thread a late frame can draw it ahead and the next frame set it back. Neither the builder nor I read a compositor frame; the probes read the page's style. A back step is bounded by what a frame runs over 1/30 s (up to 33 ms of the animation's time in Chromium and 55 ms in WebKit in the builder's busy reopen), so it is a residual, not a block, but the claim that a seat takes up its animation with no step rests on main-thread reads only.
+- **S3. LANDING's other-lane hash.** The sheet lane's `cure.patch` in the table is `48d8f424…`; the file is now `bad1cb25…` (the builder's own `stack-head.txt` reads it), and it still stacks with GM-12 either way.
+
+## Notes
+
+- **Round 9's block, cured** (the builder's painted `probe-s.mjs`, `probe-p.mjs`; 2 reads per tree; ms after the reopen unless named):
+
+  | cell | engine | the release | round 9 | the cure |
+  | --- | --- | --- | --- | --- |
+  | `css`, paused by the stylesheet 400 ms after the reopen: 700 → 800 ms | Chromium | paused, 741.7 and 742.4 | running, 999.9 → 1100 and 991.6 → 1090.7 | paused, 716.8 and 717.3 |
+  | | WebKit | paused, 783 and 800 | running, 967 → 1069 and 972 → 1072 | paused, 687 and 684 |
+  | `css30`, paused 30 to 33 ms after the reopen, inside the fade | Chromium | paused, 375.1 and 357.3 | running, 1000.4 → 1100.4 and 1000.1 → 1100.1 | paused, 341.8 and 350.2 |
+  | | WebKit | paused, 419 and 416 | running, 984 → 1084 and 967 → 1070 | paused, 320 and 308 |
+  | `pause`, the page pauses a 600 ms one 3 to 20 ms after the reopen; at 1.6 s | Chromium | paused at 16.9 and 16.7 | finished at 600 | paused at 8.5 and 8.2 |
+  | | WebKit | paused at 100 | finished at 600 | paused at 9 and 6 |
+  | `fin`, a 60 ms one ended before the reopen: `finish` events | both | 1 | 2 | 2 |
+  | `RJ_PAUSED=1`: the paused one; the 600 ms one's `finished`, from the jump | Chromium | – | paused at 300; 635.4 and 635.9 | paused at 300; 634.5 and 623.4 |
+  | | WebKit | – | paused at 300; 692 and 696 | paused at 300; 695 and 698 |
+
+- **The rim's hand-off** (painted, `sum9.mjs`, 3 reads, the site cell 2): Chromium, a reopen two frames in, 0 at 0.956 on the cure, then at most 0.079 to 0.08 of the jump a frame (0.079 to 0.112 with the site's animations, against round 9's 0.079 to 0.081); three frames in, 0, then 0.079 to 0.08. WebKit, two frames in, 0 at 0.79, then 0.161 to 0.179 (0.161 to 0.18 in the site cell); three frames in, 0 at 0.714 to 0.722, then 0.16 to 0.175. The release in WebKit draws the rim back 0.471 to 0.49 of the jump in one frame at full strength. A second jump one frame after a reopen two frames in (`j2after3`): the old place from 0.3 up to 0.355 to 0.362 in Chromium and 0.347 to 0.393 in WebKit, no frame over 0.064 of the jump; ROOT's and SITES' "up to about 12 % … and 20 %" holds.
+- **What the change could reach, read again** (`sum.mjs`, 2 reads each): the fold, per place at most 0.149 to 0.151 in Chromium and 0.21 in WebKit, light and dark, the first frame the seat 0 at its new place and 1 at its old and the glass 0 new and 1 old, the overlap at 1 throughout; a reopen two frames in, 0.15 and 0.21, the seat's place lowest 0.85 and 0.79; keyframes' shape, open and close, 0.068 to 0.081 in Chromium and 0.138 to 0.155 in WebKit, light and dark, the overlap at 1. The release's fold jumps the seat 139 px.
+- **The chevron** (Reduce Motion, open / close, largest one-frame share): Chromium, the cure 0.185 / 0.19 unmarked and 0.184 / 0.185 marked over 14 frames, the release 0.185 / 0.17 unmarked and a cut marked; WebKit, the cure 0.323 / 0.33 and 0.314 / 0.346 over 7 to 8 frames, the release 0.34 / 0.376 unmarked and a cut marked. SITES' "about a third … in WebKit" holds.
+- **Parsimony.** GM-12 is +944 −30: 531 lines in `dockMorphMeasure.ts` and 326 in the test. This round's change swapped the hold, as asked, in 17 lines. B1's cure is one more field and one more test in the same filter.
+- **Not read by me this round:** GM-5's cells, GM-8's trigger, the rail, the focus hand-off and daraksha's veil and name seat. GM-5, GM-8 and GM-4b are in the base unchanged, and GM-12's CSS and orchestration hunks are round 5's, which rounds 5 and 6 read in both engines.
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is not ready on its own until B1 is cured and `probe-x.mjs`'s `-lead` cells are read in both engines beside this round's;
+  - `cure.patch` is GM-12.
+
+### Trees
+
+`trees/cr10-base`, `trees/cr10-cure` and `trees/cr10-r9` (29 MB each) hold archives of the release with round 10's GM-12, round 9's or neither, and my witness builds, nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal, once by variable and once by literal path, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r10/` and my readings in `readings/critic-r10/`.

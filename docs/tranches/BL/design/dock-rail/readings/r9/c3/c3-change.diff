@@ -1,0 +1,35 @@
+813,814c813,815
+<     /** The region each region copy was made from, and each animation of the region the copy
+<      *  holds, with the time it holds one that was running at (`null` for one held still). */
+---
+>     /** The region each region copy was made from, and each animation the region has run
+>      *  since: the time the copy holds one that was running at, `0` for one begun after the
+>      *  copy was made, `null` for one the copy holds still. */
+825c826,828
+<      *  ones step with them but hold no fade: one about to reach its end plays it out. */
+---
+>      *  ones step with them but hold no fade: one about to reach its end plays it out. Each
+>      *  frame notes the animations a region begins while a copy of it shows, so a change back
+>      *  finds one that has ended by then. */
+832a836,841
+>             for (const copy of rootEl.value ? allCopies(rootEl.value) : []) {
+>                 const [region, drew] = regionOf.get(copy) ?? [];
+>                 for (const animation of region?.getAnimations({ subtree: true }) ?? []) {
+>                     if (!drew?.has(animation)) drew?.set(animation, 0);
+>                 }
+>             }
+1071a1081
+>                 holds.set(animation, null);
+1101,1105c1111,1116
+<             // drew running, so the place goes on from what the copy drew, even one that has
+<             // ended since; one begun since the copy was made goes on from its start. Those
+<             // step on the fade's clock for its length, as the change's long frame would
+<             // otherwise carry them on in one step, then go on on their own. One the copy held
+<             // still, and one the page has paused or cancelled, is left as it is.
+---
+>             // drew running, so the place goes on from what the copy drew; one begun since the
+>             // copy was made goes on from its start. Either, though it has ended since, so
+>             // glides that add up stay in step. Those step on the fade's clock for its length,
+>             // as the change's long frame would otherwise carry them on in one step, then go on
+>             // on their own. One the copy held still, and one the page has paused or cancelled,
+>             // is left as it is.

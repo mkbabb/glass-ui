@@ -1,0 +1,16 @@
+     × leaves an animation the page pauses during the fade where the page paused it 9ms
+     × ends at its own length while a running animation longer than it goes on 7ms
+     × carries on an animation its copy drew running, though it has ended since 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'running' to be 'paused' // Object.is equality
+Expected: "paused"
+Received: "running"
+AssertionError: expected 4 to be +0 // Object.is equality
+- Expected
++ Received
+AssertionError: expected 'paused' to be 'running' // Object.is equality
+Expected: "running"
+Received: "paused"
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+rc=1
