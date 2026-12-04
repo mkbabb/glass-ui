@@ -1,0 +1,56 @@
+== 13:22:21 heavy
+== 13:22:21 units rel (419996f, tree 4b2c720)
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 4ms
+     × has a built dist/ to accept 1ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+ Test Files  1 failed | 37 passed (38)
+      Tests  7 failed | 344 passed (351)
+== 13:22:51 units mb9 (ccfd1f5, tree 7ad07dc)
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 5ms
+     × has a built dist/ to accept 1ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+ Test Files  1 failed | 38 passed (39)
+      Tests  7 failed | 366 passed (373)
+== 13:23:24 typecheck mb9 (tree 7ad07dc)
+src exit 0
+tests/components/fourier-field/FourierField.smoke.test.ts(18,30): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+tests/components/fourier-field/FourierField.smoke.test.ts(19,66): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+test exit 2
+== 13:23:45 bytes mb9: build @ ccfd1f5
+declaration entries: projected 64 public entries
+gen-component-styles: wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr9/.glass-generation-QttWMW/component-styles.css
+{"type":"glass-ui:ready","generation":"97b02a1c5d1056e4d7d3c242380fc0b7c172e95a50bc38af59aaef797ca0f930","output":"/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr9/dist","tuple":"js/sfc-css/declarations/relays/styles/fonts/utilities/component-styles"}
+== verify against the committed ratchet (3177153)
+verify failed
+G-BUNDLE-RATCHET: bundle ratchet increase forbidden: ${unpackedBytes} > ${datum}`);
+== verify with the ratchet at 3190840
+"ratchet":{"path":"/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr9/.bundle-ratchet","status":"PRESENT","mode":"later-coordinate","raw":"3190840\n","datum":"3190840","unpackedBytes":3190840,"equal":true,"increase":false}
+== 13:24:29 public-surface.spec.ts with dist/
+ Test Files  1 passed (1)
+      Tests  100 passed (100)
+== 13:24:38 done
+exit 0

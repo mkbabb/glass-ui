@@ -597,7 +597,7 @@ index 0000000..b784517
 +    };
 +}
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index eebc868..41530c0 100644
+index eebc868..ad02b3f 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
 @@ -8,9 +8,31 @@
@@ -761,7 +761,7 @@ index eebc868..41530c0 100644
      const present = ref(open.value);
      const dragging = ref(false);
      const opacity = ref<number | null>(null);
-@@ -217,22 +277,313 @@ export function useSheetDetents(
+@@ -217,22 +277,320 @@ export function useSheetDetents(
  
      function onFrame(value: number) {
          t.value = value;
@@ -989,9 +989,10 @@ index eebc868..41530c0 100644
 +     *  pressing again before the open has run on, and the open runs on once the last
 +     *  press has ended. A press ends on its release or on its click, whichever the page
 +     *  sees first. A context menu or a native drag keeps both from the page, so either
-+     *  ends every press of the hold. A mouse's or a pen's press on a native select is not
-+     *  held: its menu opens on the press and keeps the release, and the choice is made in
-+     *  the menu, not in the box. */
++     *  ends every press of the hold, unless the page cancels it: then neither opens, and
++     *  the release and the click still come. A mouse's or a pen's press on a native
++     *  select is not held: its menu opens on the press and keeps the release, and the
++     *  choice is made in the menu, not in the box. */
 +    function holdSlide(event: PointerEvent, sheet: EventTarget | null) {
 +        const mine = travel;
 +        if (!mine || mine.to !== 1 || typeof window === "undefined") return;
@@ -1021,10 +1022,16 @@ index eebc868..41530c0 100644
 +
 +    /** A context menu or a native drag has opened: the page sees neither the release nor
 +     *  the click of the press it came from, and an engine may name no pointer on it, so
-+     *  every press ends. */
-+    function endPresses() {
-+        pressing.clear();
-+        if (!resume) resume = requestAnimationFrame(runOn);
++     *  every press ends. A page that cancels the event keeps the menu or the drag from
++     *  opening, and the press's release still comes, so the event is read once its
++     *  dispatch is over, after the page's own handlers. */
++    function endPresses(event: Event) {
++        const mine = holding;
++        setTimeout(() => {
++            if (event.defaultPrevented || !mine || holding !== mine) return;
++            pressing.clear();
++            if (!resume) resume = requestAnimationFrame(runOn);
++        }, 0);
 +    }
 +
 +    /** The last press has ended: the open goes on from where it held. */
@@ -1085,7 +1092,7 @@ index eebc868..41530c0 100644
          s.target = fraction;
          s.play(onFrame);
          if (fraction > 0) detent.value = fraction;
-@@ -242,30 +593,55 @@ export function useSheetDetents(
+@@ -242,30 +600,55 @@ export function useSheetDetents(
          settle(nearestRung(fraction, ladder()), "rung");
      }
  
@@ -1147,7 +1154,7 @@ index eebc868..41530c0 100644
      }
  
      /**
-@@ -307,6 +683,13 @@ export function useSheetDetents(
+@@ -307,6 +690,13 @@ export function useSheetDetents(
      let pressTime = 0;
  
      function onPointerdown(event: PointerEvent) {
@@ -1161,7 +1168,7 @@ index eebc868..41530c0 100644
          if (event.button !== 0 || pointerId !== null) return;
          const host = event.currentTarget as HTMLElement | null;
          if (!host) return;
-@@ -329,8 +712,8 @@ export function useSheetDetents(
+@@ -329,8 +719,8 @@ export function useSheetDetents(
      /** The press has moved past the slop: from here it is the sheet's drag, measured from
       *  the press, so the point pressed stays under the finger. */
      function beginDrag(event: PointerEvent) {
@@ -1171,7 +1178,7 @@ index eebc868..41530c0 100644
          dragging.value = true;
          span = dragSpan(side());
          startCoord = pressCoord;
-@@ -411,21 +794,33 @@ export function useSheetDetents(
+@@ -411,21 +801,33 @@ export function useSheetDetents(
              if (isOpen) {
                  present.value = true;
                  tempo = motionTempo();
@@ -1213,7 +1220,7 @@ index eebc868..41530c0 100644
                  present.value = false;
                  return;
              }
-@@ -440,15 +835,46 @@ export function useSheetDetents(
+@@ -440,15 +842,46 @@ export function useSheetDetents(
          if (!open.value || dragging.value) return;
          if (typeof raw !== "number" || !Number.isFinite(raw)) return;
          const rung = nearestRung(raw, ladder());
@@ -1642,10 +1649,10 @@ index ee628cc..99c686c 100644
      it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
 diff --git a/tests/components/sheet/sheet-travel.test.ts b/tests/components/sheet/sheet-travel.test.ts
 new file mode 100644
-index 0000000..9efc56e
+index 0000000..cca8274
 --- /dev/null
 +++ b/tests/components/sheet/sheet-travel.test.ts
-@@ -0,0 +1,1075 @@
+@@ -0,0 +1,1101 @@
 +// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
 +// the box holds the size it rests at and slides whole from past its edge and back, by an
 +// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
@@ -2400,6 +2407,32 @@ index 0000000..9efc56e
 +            wrapper.unmount();
 +        }
 +    });
++
++    // A page that cancels the drag or the menu keeps the pointer stream, so the press's
++    // release and its click still come to the page, and the hold waits for them.
++    for (const [kind, make] of [
++        ["native drag", () => new DragEvent("dragstart", { bubbles: true, cancelable: true })],
++        ["context menu", () => new MouseEvent("contextmenu", { bubbles: true, cancelable: true })],
++    ] as const) {
++        it(`keeps the hold under a ${kind} the page cancels, until the press's release`, async () => {
++            const { wrapper, el, first, down, up, frame } = await heldOpen();
++            const cancel = (e: Event) => e.preventDefault();
++            document.addEventListener(make().type, cancel);
++            try {
++                down("[data-test-clear]", 5);
++                expect(first.paused).toBe(true);
++                el.querySelector("[data-test-clear]")!.dispatchEvent(make());
++                await frame();
++                expect([first.paused, first.cancelled, slides().length]).toEqual([true, false, 1]);
++                up(5);
++                await frame();
++                expect([first.cancelled, slides().length]).toEqual([true, 2]);
++            } finally {
++                document.removeEventListener(make().type, cancel);
++                wrapper.unmount();
++            }
++        });
++    }
 +});
 +
 +describe("a rung written under a press that holds the open waits for the press to end", () => {

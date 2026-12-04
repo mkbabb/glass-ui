@@ -1437,3 +1437,292 @@ sketch. Round 6's two cells and the other 25 pass on both (`readings/cells.log`:
   12:44 (`readings/reclaim.log`). No removal was refused. The page, the scripts and the readings
   are in `critic7/`. The other trees under `trees/` are earlier rounds' and the build seat's; I
   left them.
+
+## Round 9 (2026-12-04, independent critic)
+
+Model: claude-opus-5-5 (Opus). I did not write the rows.
+
+**Verdict: holds after fixes, and the fixes are two lines of SITES.** `cure.patch`
+(`5d200f87…`) lands as it is. It applies on `release/11.2.0` at `b172fbfed` (unchanged from
+14:11 to 14:42) and gives tree `7ad07dc8`. The change from round 6's cut is `r9/round9.diff` byte
+for byte. Its two unit cells fail over round 6's source and pass on the cut. The bytes, the
+surface spec and the typecheck read as ROOT says. The exits gate's sheet cells pass in both
+engines. The round-7 critique's S1 change (a menu or a drag the page cancels leaves the press to
+its release) holds in Chromium and WebKit, in more places than the build seat read:
+- the menu at 150 and 300 ms;
+- dark, and not modal;
+- the side sheet, modal and not;
+- a control that cancels its own menu;
+- a window listener that cancels the menu before the sheet hears it;
+- the drag cancelled dark, not modal and on the side sheet.
+
+In every one of these the box moved 0.00 px under the press and the release met what was
+pressed. An uncancelled menu or drag still ends the hold, in both engines. Round 5's and round 6's
+cells, G-HS-3 at rest and G-HF-SCROLL-1's wheel cells all hold on the cut. Nothing blocks.
+
+Two letters in SITES should change before they go out (L1, L2): keyframes.js's says something
+about its scene that cannot happen, and Home Assistant's leaves out that its own sheets hold
+controls that cancel the menu. Neither touches the cut.
+
+### How it was read
+
+- **Base.** `release/11.2.0` read at 14:11 and again at 14:42 with
+  `git -C ~/Programming/.glass-release-1120`. The local ref, the `origin` ref and `ls-remote` all
+  gave `b172fbfedf44fcc394e6ac935fb716e2c2da26fb`. My tree `trees/critic9` was a `git archive`
+  of it without the top-level `docs/`, its own git root, with `node_modules` a link to the main
+  checkout's (`critic9/setup.sh`, `readings/setup.log`). Its branches:
+  - `rel`, the head, tree `4b2c7209`;
+  - `mb6`, round 6's cut `r6/rows/b172fbfed/mb-08.patch` (`631a185f…`), tree `d72a7f3a`;
+  - `mb9`, `cure.patch`, tree `7ad07dc8`.
+
+  Each tree is the one ROOT names. `git diff mb6 mb9` equals `r9/round9.diff`. `cure.patch` and
+  `rows/mb-08.patch` are both `5d200f87…`, 126,222 bytes.
+- **Stacking** (`critic9/stack.sh`, `stack2.sh`, `readings/stack.log`; `git apply --cached
+  --check` in a private index):
+  - phone-register's `cure.patch` (`ae79b66d…`) and repin-leave's `landing.patch` (`4e1fb13f…`)
+    neither apply nor reverse on the head or the cut.
+  - The slider press row (`b83fefdf…`), dock-rail's `cure.patch` and `rows/GM-12.patch`
+    (`5d289cf5…`), the surfaces lane's `r64c.patch` and `lf2.patch`, and ports-1112's `57` apply
+    on both, and the cut applies over each.
+  - The surfaces lane's rows 68, 85, 167 and 203 reverse on the head and not on the cut; 65, 67,
+    71, 86 and 218 reverse on both.
+  - slider-1112's `149-touch-intent` (both forms) touches `use.ts` and neither applies nor
+    reverses. Its change is a comment, landed on the head as `48226de2a`, which the cut carries
+    as context.
+  - capsule-slot's `M-26.patch` now reads `6af83e43…` (written 14:07; LANDING names `28efbdb6…`).
+    It still shares no file with the cut, and neither applies nor reverses.
+- **Units** (`critic9/cells.sh`, light, two workers, `readings/cells.log`):
+  - `sheet-travel.test.ts` on the cut: 29 of 29 pass.
+  - The same file over round 6's source: the two new cells fail (`[true, true, 2]`); the other
+    27 pass.
+  - The sheet and dialog folders: 188 pass on the cut and 166 on the head.
+- **Bytes and surface** (`critic9/bytes.sh` inside one heavy run, `readings/allheavy.log`). The
+  cut packs 3,190,840, with the build's generation `97b02a1c…`, the same as round 9's. The
+  verifier fails it at the committed 3,177,153 and passes it at 3,190,840. With that `dist/`,
+  `public-surface.spec.ts` passes 100 of 100. `vue-tsc --noEmit` on the source exits 0.
+- **Witness cells** (`critic9/app/Page.vue`, the build seat's `r9/app` with two more page habits,
+  and `critic9/probe.mjs`, `r9/probe.mjs` with two more groups). The habits:
+  - `&ctxbtn=1`: Clear cancels its own `contextmenu`, as `@contextmenu.prevent` would.
+  - `&ctxwin=cancel`: a window capture listener, added at load and so before any the sheet adds,
+    cancels every menu and stops it there.
+  - `&ctxwin=stop`: the same listener stops the menu without cancelling it.
+
+  The groups: `ctxmore`, the Control-press at 150 and 300 ms, and at 220 ms dark, under Reduce
+  Motion, not modal, on the side sheet modal and not, and under each habit above; and `dragmore`,
+  the cancelled drag dark, under Reduce Motion, not modal and on the side sheet.
+
+  Built at `rel`, `mb6` and `mb9`, one browser a run and a context a cell. Chromium ran 14:24 to
+  14:30 and WebKit 14:35 to 14:40, the WebKit run under `--exclusive webkit`. They gave 42 S1
+  cells, 42 more cells, and on the cut the regression groups (55 cells in Chromium, 47 in WebKit).
+  No cell errored and no page threw. Tables: `readings/c-s1-table.txt`, `c-more-table.txt`,
+  `w-s1-table.txt`, `w-more-table.txt` (`critic9/s1tab.py`, round 9's table made side-aware),
+  and `c-reg-summary.txt`, `w-reg-summary.txt` (`sum2.py`).
+- **The exits gate's sheet cells** on `trees/critic9g` at `mb9` through the private Vite cache,
+  one worker, no retries (`critic9/gate.sh`, `readings/gate/`, read with `r2/taps.py`).
+- **Consumers**, from git only:
+  - atlas at `2a548b3` (`u/svf-tool-t0-atlas`, its newest ref, which descends from `df36993`);
+  - Home Assistant at its local `master` (`e149ce61e`);
+  - value.js (`b447e4304`), keyframes.js (`fae4b7c4`), daraksha (`2ae018b`), fourier-analysis
+    (`8fa4188`) and gaggle (`648b2b05`) at `origin/master`.
+
+### Blocking
+
+None.
+
+### Should fix
+
+These are record fixes only: `cure.patch` and its hash do not change.
+
+**L1. SITES, keyframes.js: the scene's menu.** The letter says: "Your scene cancels the context
+menu (`OrbitalDrag.vue` line 425). A press on a control in the sheet while it slides in still
+holds it until that press lifts; a menu your scene cancels does not cut that hold short." The
+listener at line 425 is on the scene's own surface (`useEventListener(surface, "contextmenu",
+…)`, the surface CubeTarget hands it). The controls sheet is a `SheetContent` in
+`ControlsPaneWrapper.vue` (line 252), and its plate is portalled to the body, outside that
+surface. So the scene never sees, and never cancels, a menu raised in the sheet. A Control-click
+on a control in the sheet while it slides in opens an uncancelled menu, which ends the hold as
+on any page. The sentence suggests the scene's habit reaches the sheet; it does not. Either drop
+the bullet or say that the scene's listener sits outside the sheet and plays no part in it.
+
+**L2. SITES, Home Assistant: its sheets hold controls that cancel the menu.** The round-7 critique
+said no consumer cancels either event inside a sheet. Home Assistant's do:
+- `frontend/src/tiles/gesture.ts` lines 125 to 128: `onContextmenu` calls `preventDefault()` and
+  runs the tile's `hold`.
+- The plant group sheet renders `PlainTile` rows (`frontend/src/cards/glass-plant/group_sheet.ts`
+  line 297), which bind those listeners (`frontend/src/tiles/capsule.ts` line 73).
+- The light sheet renders `ControlRow` (`frontend/src/tiles/light_sheet.ts` line 298;
+  `frontend/src/tiles/tile.ts` line 225).
+
+On the cut, a press on such a row while the phone sheet slides in holds the sheet. If the press
+becomes a Control-click (a mouse in a window 600 px wide or less) or an Android long press, the
+menu that follows is cancelled by HA, so the sheet keeps holding until the finger or button
+lifts. HA's own `hold` opens its sheet in the meantime. Round 6's cut would have let the sheet
+run on at the menu. Nothing breaks, but this is the one site where the round's change is live.
+The HA letter should say so in a line.
+
+### Notes
+
+- **LANDING, capsule-slot.** `M-26.patch` is `6af83e43…` now, not `28efbdb6…`; it still shares no
+  file with the cut. Name the new hash, or "as read at 13:02" as now.
+- **A menu the page stops at the window before the sheet hears it** (`&ctxwin=stop`). A page
+  listener added before the hold, at window capture, that stops the menu without cancelling it
+  hides the menu from the sheet. In WebKit the release never comes, so the hold lasts until the
+  next press: the box held at 390.71 (round 6's cut 385.93) until the page click, about 1.4 s
+  later. In Chromium the release came and ended it. Round 6's cut does the same, so this round did
+  not cause it, and it needs a page that both stops the menu at the window and leaves it
+  uncancelled. With `&ctxwin=cancel` (stopped and cancelled) both cuts hold at 0.00 and the
+  release ends the hold in both engines. The 11.2.1 item in LANDING about the armed press is the
+  same family; this one could go beside it.
+- **Uncancelled Control-press in headless Chromium.** With nothing cancelled, the menu ends the
+  hold and the box runs on, and headless Chromium still sends the release. At 150 and 220 ms the
+  release met Act or the header (round 6's cut the same), and Chromium sent no click. A shipping
+  Chrome on a Mac keeps that release for its menu. That is the design, and it is not a defect.
+- The register lint finds nothing in ROOT, SITES or LANDING, or in the cut's added lines. No id
+  sits in the cut's source comments.
+
+### What holds
+
+**The round-7 S1 cells over the head**, the box's movement from the press to the release, in px
+(my runs; the build seat's figures agree within a few px):
+
+`dragcancel` (the body's link pressed during the open, moved 40 px across, on a page that cancels
+every `dragstart`):
+
+| engine | lead | head | round 6's cut | this cut |
+| --- | --- | --- | --- | --- |
+| Chromium | 150 | 98.10; the release met a paragraph | 98.08; a paragraph | **0.00; the link, clicked** |
+| | 220 | 30.32; a paragraph | 34.96; a paragraph | **0.00; the link, clicked** |
+| | 300 | 5.21; the link, clicked | 7.91; the link, clicked | **0.00; the link, clicked** |
+| WebKit | 150 | 128.09; the press met a paragraph | 0.00; the press met a paragraph | 0.00; the same |
+| | 220 | 52.25; a paragraph | 44.87; a paragraph | **0.00; the link** |
+| | 300 | 10.46; the link | 8.73; the link | **0.00; the link** |
+
+`ctxcancel` (a real Control-press on Clear at 220 ms, on a page that cancels every menu):
+
+| engine | head | round 6's cut | this cut |
+| --- | --- | --- | --- |
+| Chromium | 15.89; the release met Act, no click | 7.95; Clear, no click | **0.00; Clear, no click** |
+| WebKit | 33.56; Act, the click on their parent | 13.79; the header, the header clicked | **0.00; Clear, Clear clicked** |
+
+The further cells (`ctxmore`, `dragmore`), each on the cut. Where a figure shows the head or
+round 6's cut moving, it is the box's movement under the same press there.
+- The menu at 150 and 300 ms: 0.00 in both engines (the head 44.17 and 6.39 in Chromium, 86.33
+  and 8.90 in WebKit). At 150 the press met Act in Chromium and a bare part of the sheet in
+  WebKit, and the release met the same.
+- Dark, and not modal: 0.00 in both engines. The release met Clear, and in WebKit Clear was
+  clicked. The head moved 20 to 35 px.
+- The side sheet, modal and not: 0.00, measured on its left edge, in both engines; the release
+  met Clear. The head moved 37 to 61 px, and round 6's cut up to 19.
+- Clear cancelling its own menu (`ctxbtn`): 0.00 in both engines (round 6's cut 9.70 and 14.53).
+- A window listener that cancels and stops the menu (`ctxwin=cancel`): 0.00 on both cuts, since
+  the sheet never hears the menu, and the release ended the hold.
+- The drag cancelled dark, not modal and on the side sheet: 0.00 in both engines, where the head
+  moved 10 to 71 px and round 6's cut 30 to 63.
+- Under Reduce Motion nothing slides, so the hold never starts: the box stood at its rest on all
+  three builds, and in WebKit Clear was clicked.
+
+Every open came to rest at 337.61 (the side sheet at 307.2). The cancelled menus on the cut
+rested 441 to 531 ms after the press in Chromium and 481 to 516 in WebKit, and the cancelled
+drags 791 to 867 and 766 to 797. The press is held to its release, about 85 ms in for the menu
+and 400 ms for the drag.
+
+**An uncancelled menu or drag still ends the hold.** In Chromium, `ctrlfree` at 150, 220 and 300
+ms rested at 337.61 442, 423 and 369 ms after the press (round 6's cut 414, 432 and 372), and
+`lostall` with the menu, the drag and a real Control-press 431, 463 and 427. In WebKit, which
+sends no release after the menu, the box rested 431, 414 and 480 ms after the press (round 6's
+cut 432, 414 and 464), and a link dragged at 220 rested at 548 (the same). `lostall` as the
+round-7 critic wrote it (release and click eaten, nothing else) holds until the page click on
+both cuts, as round 9 reads.
+
+**Over the cut, the cells this round's change does not reach** (`*-reg-summary.txt`):
+- `freeze`, `sidehold`, `lost`, `losttouch`: the box moved 0.00 under every press that met
+  Clear, Clear was clicked where it was pressed, and in `two` the second pointer's Act was
+  clicked in Chromium. A press that met the header's bare surface and moved 150 px up dragged
+  the sheet, in WebKit at 150 ms (135 px), as ROOT says.
+- `holdesc`: Escape under the press closes the sheet, and it slides out.
+- `select` (Chromium): a mouse's press on the select is not held. In WebKit the press met a
+  paragraph, so that cell read nothing there.
+- `refuse`: the host was asked once. The bottom sheet sprang back to 337.61 428 to 455 ms after
+  the release in Chromium and 439 to 450 in WebKit, and the side sheet to 307.2 at 470 and 421.
+  It parked at 590.81 under `park`, and under `later` it slid out. Under Reduce Motion the one 497 px jump lands on a frame at opacity 0, as
+  on the head.
+- `rev` and `flip`, light, dark, Reduce Motion, not modal and on the side sheet: one size on every
+  frame (506.4; the side sheet 716.8).
+- **G-HS-3 at rest** (`hs3`, by mouse in both engines and by CDP touch in Chromium): Clear dragged
+  150 px up moves the box 0 px and clicks nothing, and a tap clicks Clear once. The title and the
+  grip each drag the sheet up a rung, to 84.41 (0.9).
+- **G-HF-SCROLL-1** (`wheel`, a non-modal right sheet at 1440, light and dark): the page moved
+  0 px under a wheel during the open, on the head and on the foot. The list scrolled to its end
+  (318 px in Chromium, 317 in WebKit) and then the page held still. A wheel beside the sheet, and
+  one once it had gone, moved the page 200 px.
+- `wclose` (a wheel every 30 ms while the host closes the sheet, Reduce Motion too): 5 wheels
+  kept before the close, 45 passed after it, and none kept once the plate had gone.
+
+The largest one-frame steps in Chromium's side-sheet cells (178 to 295 px) are the head's and
+round 6's cut's too under this load (`critic7/readings/c-reg-summary.txt`: 179 to 422). WebKit's
+are 70 to 112.
+
+**The exits gate's sheet cells on the cut:**
+- chromium-phone, 14:30 to 14:32: 3 passed. The 120 ms presses closed the sheet 20 of 20 in 25
+  taps; at 190, 250 and 400 ms 20 of 20 each; the rise kept one block size (first head 945, rest
+  106).
+- webkit-phone, 14:40 to 14:42: 1 passed and 2 skipped by the spec's own rule. 120 ms 20 of 20 in
+  21 taps, 190, 250 and 400 ms 20 of 20, and the same rise.
+
+No cell failed, so no base turn was needed.
+
+**Semver.** `sheet/index.ts` exports `useSheetDetents` by name only. The package's 70 exports
+reach `sheet` through `./sheet` alone, so `useSheetSlide`, `SheetSlide`, `SheetSlideReturn` and
+`travel.ts` are reachable by no import. No consumer's source reads `data-past-edge`,
+`modal-scrim` or either name; Home Assistant's hits are its built bundle under `www/glass/`.
+
+**SITES, the rest.**
+- Every atlas line it names reads as it says at `2a548b3`, as at `df36993`:
+  - `FilterPanel.vue` 25, 486 and 495 to 503;
+  - `EntityDetail.vue` 20 and 465;
+  - `usePageHold.ts` 67 to 93 (`src/platform/chrome/surfaces/`);
+  - `SelectionDrilldownPanel.vue` 67 and 357;
+  - `site-transition.ts` 92;
+  - the drawer spec's 370, 563 and 565, and `EntityDetail.exit.browser.spec.ts` 106.
+- Atlas's `src` cancels neither event, so "your drawer cancels neither" holds.
+- Home Assistant's lines (176, 182, 199, 263 to 277, 315 to 320, 365 to 394, 404 to 409, 425, 489
+  to 493) read as SITES gives them at `e149ce61e`. Its `leave-finished` still comes before reka's
+  close-auto-focus on the cut: `useHeldLeaveFinished` sends it from a synchronous watch on
+  `present`, before the render that unmounts the content. So HA's `reported` guard is set when
+  focus goes back.
+- value.js's and daraksha's sheets are modal and have no detents.
+
+### Not read
+
+- iOS Safari, an iPhone, an iPad, Firefox; Android's long press; a shipping browser's own menu
+  and drag.
+- The leave cells (`lf`, `wait`, `kwait`, `reopen`, `early`). The tree is byte for byte the one
+  round 9 read them on, and they close with no press held, so the change cannot reach them.
+- The whole unit suite, and the test project's typecheck.
+- Prettier on the two changed files (not in `node_modules`, as round 9 found).
+
+### Runs, stopped runs, and the trees
+
+- Five guarded runs, each ended 0. None was refused or stopped, and none left a process for the
+  guard to kill (`~/.claude/guard/log/guarded.log`). No two of them overlapped:
+  - 14:15 to 14:16 `critic9/cells.sh` (light);
+  - 14:22 to 14:23 `critic9/allheavy.sh` (heavy: the witness builds, the bytes, the surface spec,
+    the typecheck);
+  - 14:24 to 14:30 the Chromium cells (browser);
+  - 14:30 to 14:32 the chromium-phone gate (browser);
+  - 14:35 to 14:42 `critic9/wk.sh` under `--exclusive webkit`: the WebKit cells and the
+    webkit-phone gate. It waited for the lock from 14:32.
+- The guard printed its zone warning on the WebKit run (in use 60,185, far below its line); it
+  refused nothing. No run of mine was stopped.
+- Plain git reads, the private-index apply checks, the consumer reads and the summaries ran
+  outside the guard. One shell line that removed a private index file was refused by the
+  permission check. I wrote the check again as `critic9/stack2.sh`, which rewrites the index with
+  `read-tree` and removes nothing.
+- My trees were removed once their readings were taken, each logged in
+  `~/.dev-logs/disk-reclaim/DELETED.tsv` (`critic9/reclaim.sh`, `readings/reclaim.log`):
+  - `trees/critic9` (29 MB) at 14:32;
+  - `trees/critic9g` (22 MB), `trees/critic9-dist` (9.7 MB) and `trees/.c9-vite-mb9` (10 MB) at
+    14:42.
+
+  No removal was refused. The page, the scripts and the readings are in `critic9/`. The other
+  trees under `trees/` belong to earlier rounds and the build seat; I left them.

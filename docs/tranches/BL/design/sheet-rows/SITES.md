@@ -31,7 +31,8 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
    - a press whose release never reaches the page ends on its click. A Control-click on a Mac,
      which opens the context menu, and a link or an image dragged out of the sheet keep both the
      release and the click; the menu or the drag ends the hold, and the sheet comes the rest of
-     the way;
+     the way. A page that cancels the menu (to show its own, say) or the drag keeps the release,
+     so the press holds the sheet until it lifts, like any other press;
    - a press with a mouse or a pen on a native `select` does not hold the sheet: the select's
      menu opens on the press and the sheet keeps coming in under it. A finger on a select holds
      it like any control;
@@ -48,8 +49,8 @@ sheet. The figures for the third compare it with that branch before the fix, on 
 sheet on a test page in Chromium and in WebKit: the leave times, the timed taps, the close's size
 and the context menu and drag were read on 11.2.0-rc.4, the rest on the branch just before it.
 The notes come from each site's code, not from running the sites. Atlas's is read at `df36993`
-(its line on 11.2.0-rc.3), Home Assistant's at its local `master` (`8d76c2d6e`), and the rest at
-`origin/master`.
+(its line on 11.2.0-rc.3), Home Assistant's at its local `master` (`e149ce61e`, whose sheet is
+the one merged at `662d56d3c`), and the rest at `origin/master`.
 
 ## atlas
 
@@ -104,16 +105,16 @@ throughout" (line 370) asks for one height through the close, which the close no
 
 **The route wait's cap.** The slide makes the drawer's leave a little longer, so raise
 `LEAVE_WAIT_CAP_MS` in `src/platform/chrome/dock/site-transition.ts` (line 92) from 400 to
-about 500. On our test page at 390, on 11.2.0-rc.4 with the fix and without it:
+about 500. On our test page at 390, on 11.2.0-rc.4 with the fix (two runs) and without it:
 
-- After a close at rest, the drawer's `leave-finished` came 413 to 433 ms after the close in
-  Chromium and 412 to 431 in WebKit; without the fix it comes at 367 to 403 and 390 to 397. Under
-  reduced motion it came at 220 to 266 ms either way.
-- With the route wait on a close at rest, the cap ended the wait in three of the four tries under
-  normal motion, once 5 ms before the drawer's last frame (WebKit). Without the fix the drawer's
-  own event ended every one.
+- After a close at rest, the drawer's `leave-finished` came 411 to 433 ms after the close in
+  Chromium and 402 to 431 in WebKit; without the fix it comes at 367 to 403 and 390 to 397. Under
+  reduced motion it came at 220 to 276 ms with the fix or without it.
+- With the route wait on a close at rest, the cap ended the wait in one to three of the four
+  tries under normal motion, once 5 ms before the drawer's last frame (WebKit). Without the fix
+  the drawer's own event ended every one.
 - A close 70 ms into the open, so the drawer leaves from part way in, painted its last frame at
-  439 and 440 ms in Chromium and 435 and 436 in WebKit, and the cap ended the wait at 406 to 411,
+  435 to 443 ms in Chromium and 419 to 436 in WebKit, and the cap ended the wait at 406 to 417,
   before it. Without the fix that close painted its last frame at 409 and 414 ms in Chromium and
   403 and 415 in WebKit, so the cap already cut one of the two short in each engine.
 - In a close, an open and a second close in a row, the second close's wait ended on the drawer's
@@ -135,7 +136,9 @@ pressed.
 - A Control-click on a Mac opens the context menu, which keeps both the release and the click,
   and a link dragged out of the drawer does the same. The menu or the drag ends the hold. On our
   copy in WebKit, with nothing intercepted, a Control-click on Clear and a drag of a link in the
-  body during the open each brought the drawer to rest about half a second after the press.
+  body during the open each brought the drawer to rest about half a second after the press. If
+  a page cancels the menu or the drag, the release still comes, so the press holds the drawer
+  until it lifts and the click lands where it was pressed; your drawer cancels neither.
 - If the drawer's detent is set during a press, the drawer still holds, and goes on to the new
   detent once the press ends. On our copy, with a detent written 60 ms into a press made 90 to
   250 ms into the open, the drawer moved 0 px under the press in every try in both engines.
@@ -154,7 +157,7 @@ Mike
 Hi,
 
 **Back in the phone sheet's head.** Your phone sheet's `DialogHeader` holds Back while a member
-is the subject (`frontend/src/tiles/sheet.ts` lines 367 to 396). On 11.2.0-rc.3 a click on Back
+is the subject (`frontend/src/tiles/sheet.ts` lines 365 to 394). On 11.2.0-rc.3 a click on Back
 there did nothing under a mouse, in a desktop window 600 px wide or less. A tap in Chromium
 worked, and Safari on a phone was not read. From 11.2.0 Back takes its press either way, and
 a drag from the title still moves the sheet. Nothing to change on your side.
@@ -172,13 +175,29 @@ then goes on to the fitted detent, so the press keeps its target. Nothing to cha
 side.
 
 **A sheet pulled shut while an act is in flight.** While `held` is set, your `onUpdate:open`
-turns a close into `closeAsked` (lines 487 to 491), and the watch at lines 317 to 322 closes the
+turns a close into `closeAsked` (lines 489 to 493), and the watch at lines 315 to 320 closes the
 sheet once the act has landed. Today a drag let go toward the edge in that state leaves the
 sheet past the bottom of the screen, still open, until the act lands. From 11.2.0 the sheet
 springs back to the detent it rested at as soon as your handler answers, and slides out from
-there when the watch closes it. On our test page, that close sent `leave-finished` about 420 ms
-after it in Chromium and about 445 ms in WebKit, about what a close from rest takes. Nothing to
-change on your side.
+there when the watch closes it. Nothing to change on your side.
+
+**Your close report comes a little later.** Your sheet reports its close on glass-ui's
+`leave-finished` (`onLeaveFinished: report`, line 425), and focus goes back to the opener after
+that (lines 404 to 409). The slide out at full size takes a little longer than the old shrink,
+so on our test page the event came 19 to 54 ms later than before, in every close we read:
+- the late close after a refused drag: 423 ms after the close against 399 in Chromium, and 427
+  against 408 in WebKit;
+- the second close of a close, a reopen and a close: 431 and 451 ms against 377 and 401;
+- a close from rest: 411 to 431 ms against 378 to 400.
+
+Your only wait on that event is the 1,200 ms timer for a hidden page (line 199), so nothing
+breaks; the report and the focus return just land that much later.
+
+**A long press on a row while the sheet slides in.** Your tiles cancel the context menu
+(`gesture.ts` lines 125 to 128, bound by PlainTile and ControlRow, which your group and light
+sheets show). So a Control-click, or a long press on Android, on one of those rows while the
+phone sheet slides in holds the sheet where it is until the finger lifts, and the press keeps
+its row. Nothing to change on your side.
 
 **The wheel.** Your sheets are modal, so the page was already held and nothing changes.
 
@@ -200,6 +219,10 @@ reach it. A desktop window narrower than 1024 px shows it under a mouse.
   finger left it straight to the peek, without first dropping to its 42 px strip. On the
   upright phone the sheet fades out on your own clock before glass closes it, so its slide out
   is not seen. I read both from your code and have not run them.
+- A press on a control in the sheet while it slides in holds the sheet until the press lifts.
+  A Control-click there opens the browser's menu and ends that hold, because your scene's
+  context-menu listener (`OrbitalDrag.vue` line 425) sits on the scene's own surface and the
+  sheet is placed outside it (`ControlsPaneWrapper.vue` line 252).
 
 The sheet's header is a hidden `DialogTitle` with no controls, so the header fix does not reach
 it. Nothing to change on your side.

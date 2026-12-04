@@ -1,0 +1,13 @@
+2026-12-04 12:50:57
+release/11.2.0 = b172fbfedf44fcc394e6ac935fb716e2c2da26fb (ls-remote b172fbfedf44fcc394e6ac935fb716e2c2da26fb)
+5d200f87f8275a43cc07507cbb20779316c3e133e5b7b8f61979c03f8a2d4107 126222 rows/mb-08.patch
+5d200f87f8275a43cc07507cbb20779316c3e133e5b7b8f61979c03f8a2d4107 126222 cure.patch
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 r6/rows/b172fbfed/mb-08.patch
+applies on the head (rel):
+  rel + cure.patch -> 7ad07dc8f0c8c4e968d5ae4171462766f3e04a1c = mb9
+  rel + rows/mb-08.patch -> 7ad07dc8f0c8c4e968d5ae4171462766f3e04a1c = mb9
+  rel + r6/rows/b172fbfed/mb-08.patch -> d72a7f3a24b971e394091dc010b98990d8716534 = mb
+round 9's change alone (mb..mb9):
+ src/components/sheet/detents/use.ts         | 21 ++++++++++++++-------
+ tests/components/sheet/sheet-travel.test.ts | 26 ++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 7 deletions(-)

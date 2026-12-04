@@ -1,0 +1,19 @@
+== 12:50:05 tests/components/sheet/sheet-travel.test.ts on mb9 (ccfd1f5)
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+== 12:50:17 prettier --check on mb9's two changed files
+  requireStack: []
+}
+
+Node.js v26.0.0
+== 12:50:17 tests/components/sheet/sheet-travel.test.ts from mb9 over mb (8c6679b)
+     × keeps the hold under a native drag the page cancels, until the press's release 122ms
+     × keeps the hold under a context menu the page cancels, until the press's release 116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > keeps the hold under a native drag the page cancels, until the press's release
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a press that holds the open ends on its release, its click, a context menu or a native drag > keeps the hold under a context menu the page cancels, until the press's release
+AssertionError: expected [ true, true, 2 ] to deeply equal [ true, false, 1 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+== 12:50:28 done
+(12:50, note) the prettier step above found no prettier in node_modules (module not found) and was dropped from cells.sh; the repo carries no prettier.

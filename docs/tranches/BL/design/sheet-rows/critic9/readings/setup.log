@@ -1,0 +1,23 @@
+2026-12-04 14:14:20 EST
+release/11.2.0 = b172fbfedf44fcc394e6ac935fb716e2c2da26fb (origin ref b172fbfedf44fcc394e6ac935fb716e2c2da26fb; ls-remote b172fbfedf44fcc394e6ac935fb716e2c2da26fb)
+b172fbfed chore(build): bundle-ratchet rebind 3131947 -> 3177153 (+45206 B: rc.4's useRootScrollLock, the slider's touch target and touch intent, the sheet and Dialog fixes, the canvases' pause, park and reveal, the Blob's hue ease, the arrival clocks, the scroll ring's glide, the overlay's resting anchor, the ports' fixes, and 11.1.4's dock hold and leave fix, merged; measured by npm pack after the committed-tree build at 0c8e590a6)
+0c8e590a6 chore(release): 11.2.0-rc.4 — version and CHANGELOG entry
+a3a53575b docs(card): a Card's ::after is the consumer's
+a92e84692 fix(tokens): the dark shadow colour is written without a named colour
+5d200f87f8275a43cc07507cbb20779316c3e133e5b7b8f61979c03f8a2d4107 126222 cure.patch
+5d200f87f8275a43cc07507cbb20779316c3e133e5b7b8f61979c03f8a2d4107 126222 rows/mb-08.patch
+631a185f2b71356060f5a913d9d9e85a1281925f68346aa4fa37ef6dbca98cbd 124385 r6/rows/b172fbfed/mb-08.patch
+rel tree 4b2c72094eb1d54393ea7676c6942423f79ab74e
+  mb6: r6/rows/b172fbfed/mb-08.patch applies
+mb6 tree d72a7f3a24b971e394091dc010b98990d8716534
+  mb9: cure.patch applies
+mb9 tree 7ad07dc8f0c8c4e968d5ae4171462766f3e04a1c
+mb6..mb9:
+ src/components/sheet/detents/use.ts         | 21 ++++++++++++++-------
+ tests/components/sheet/sheet-travel.test.ts | 26 ++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 7 deletions(-)
+mb6..mb9 = r9/round9.diff
+  master 05ae150 archive b172fbfedf44fcc394e6ac935fb716e2c2da26fb
+  mb6    8d753e7 mb6
+* mb9    7d531fd mb9
+  rel    05ae150 archive b172fbfedf44fcc394e6ac935fb716e2c2da26fb

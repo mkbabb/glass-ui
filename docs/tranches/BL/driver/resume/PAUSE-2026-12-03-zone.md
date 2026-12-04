@@ -277,3 +277,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Then two adversarial critics (evidence and coverage), up to two rounds.
 - The deployment follows the ledger under the six-seat ceiling, in release order: rc.4, then rc.5, then 11.2.0, then the minors, then BM.
 - **Sheet-rows round 7** (`wf_1fdf93a4-e78`) holds after fixes, with nothing blocking. MB-08 is `631a185f…` on `b172fbfed`, and its landing rebinds the bundle ratchet (3,190,754). S1 is taken in round 9: the contextmenu and dragstart ends skip an event the page cancelled (the critic's `sketch.diff`). Round 9's driver, `bl-1120-sheet-rows-r9.js`, is queued until a seat frees (12:47). The wedding desk holds three seats (the invitation round and the tracker run for the owner's meetings today).
+- **Sheet-rows round 9 launched** in the seat round 7 freed: run `wf_52bc6987-897`, task `w8kny8yh8`.
+- **keyframes.js 6.6.1 on npm (12:49, from value-js-b4 through the wedding desk):** springs a rounding error off critical damping now sample and settle as critical ones, and there is no API change. glass peers on `^6.0.0` and calls none of the spring sampling functions (`durationToSpringOptions`, `springKeyframes`, `settleTime`), so nothing is owed. Sites pick it up in range. 6.6.2 brings solver precision just above critical damping.
+
+## 2026-12-04 13:51 to 14:46: a usage limit stopped two seats; MB-08 holds
+
+- **13:51:** the dock-rail build 14 seat and the slider-press build 1 seat each ended on "You've hit your weekly limit", and neither workflow recorded it. Seats started later ran: the sheet round 9 from 12:48 to 14:42, the capsule critic 3, and the audit's merge. At 14:46 both runs were stopped and resumed from their run IDs, each build seat told to read its partial work first: dock-rail as task `wq41bfnoi`, slider-press as task `wll6qbknd`.
+- **Dock-rail round 13's critic** does not hold, on two older blocks:
+  - B1: a copy's animations outlive the copy. The cure is `alt-drop.diff`, which was read.
+  - B2: a site's opacity fade on the dock is held off and then cut, as with daraksha's veil.
+  Build 14 takes both.
+- **Sheet-rows round 9** (`wf_52bc6987-897`) holds after fixes, with nothing blocking. MB-08 is `5d200f87…` on `b172fbfed`; it lands in rc.5 after rc.4's tag, and its commit rebinds the ratchet (3,190,840).
+  - The critic's two letter fixes are applied to SITES by the orchestrator: keyframes.js's listener sits outside the portalled sheet, and Home Assistant's tiles cancel the menu, so the hold is live there.
+- **Capsule round 2's critic** returned; its round 3 build and critic are running.
