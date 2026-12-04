@@ -63,7 +63,7 @@ Each run named here is described in section 4 (its brief, base, script, wait and
 
 **Slider press sign, live.** Run `wf_9a8fcf33-968` (`bl-1120-slider-press.js`). Build 1 wrote `cure.patch` `b83fefdf` (five files, +99 −24) at 12:17 on b172fbfed; its seat died at 13:51 on the weekly limit, the run was resumed at 14:46 (task `wll6qbknd`), and build 1 returned at 14:48. Critic 1 (agent `a36f5533e9d6d8bd9`) returned at 15:31 "holds after fixes" with two blocking items: B1, on sites whose thumb paints the fill's colour (value.js, keyframes.js, fourier-analysis) the held fill steps and the thumb does not, a seam of 26.9 in light and 30.1 in dark in both engines; B2, a right-button press takes the hold (`useDockHold.ts:138-151`) and in Playwright WebKit the press sign stays set after the release. Build 2 (agent `a287bfdde93f2e687`) runs from 15:31:26: by its ROOT.md (15:48) it gives the thumb the same step on the press clock and gates useDockHold's onPress to the main button, one patch in six files; its SITES (15:42) adds fourier-analysis, and its agent file last wrote at 15:59. `cure.patch` is still round 1's `b83fefdf` (12:17) until build 2 writes it. Critic 2 follows. rc.4's tag waits on round 2 holding (ruling 11:57, RELEASE-TRAIN section 8).
 
-- `SLIDER-PRESS` A held slider's press sign in its fill's ink (live; BL/driver/RELEASE-TRAIN.md:1258; readers bm/lanesB/resume/train)
+- `SLIDER-PRESS` A held slider's press sign in its fill's ink (live; BL/driver/RELEASE-TRAIN.md:1288; readers bm/lanesB/resume/train)
 - `lanesB:slider-press/thumb-ask` slider-press: value.js and keyframes asked whether glass should carry the thumb along with the fill's press step (live; BL/design/slider-press/SITES.md:5; readers lanesB; round 2: critic 1's B1 (15:31) makes the thumb step the cure, and build 2 takes it (ROOT.md round 2); SITES (15:42) tells value.js, keyframes.js and fourier-analysis that the thumb steps with the fill. It is no longer an owner question: critic 2 decides, or the orchestrator rules the seam acceptable and SITES says so)
 - `git/wc/slider-press` Main checkout: slider-press' untracked folder (live; git status --short (14:15); readers git)
 - `slider-press/B1-thumb-seam` Critic 1's B1: on sites whose thumb paints the fill's colour (value.js foundation.css:495-507, keyframes.js … (live; BL/design/slider-press/critique.md (round 1, 15:30); readers merge)
@@ -72,7 +72,7 @@ Each run named here is described in section 4 (its brief, base, script, wait and
 
 **11.2.0-rc.4 release seat** — run `rc4-release`, order 1 in section 4.2. Script: none; a release seat on `release/rc4/RECORD.md` step 4. Waits on: slider-press round 2 (`wf_9a8fcf33-968`: build 2 from 15:31:26, then critic 2) holding.
 
-- `D9` D9's owed letter: atlas is told the 11.1.2 phone steps are unread on a device (needs-run; BL/driver/RELEASE-TRAIN.md:818, :1214; readers train; round 1: D9's own terms owe atlas a letter that the phone steps are unread (RELEASE-TRAIN.md:818, :1214); no record names it sent)
+- `D9` D9's owed letter: atlas is told the 11.1.2 phone steps are unread on a device (needs-run; BL/driver/RELEASE-TRAIN.md:818, :1244; readers train; round 1: D9's own terms owe atlas a letter that the phone steps are unread (RELEASE-TRAIN.md:818, :1244); no record names it sent)
 - `version/11.2.0-rc.4` glass-ui 11.2.0-rc.4 (needs-run; BL/driver/release/rc4/RECORD.md:91; readers git/resume/train)
 - `lanesB:slider-1112/letters` slider: SITES letters (value.js's touch locks and its smoke fence at a11y-select-title.spec.ts:536-542, which goes red … (needs-run; BL/design/slider-1112/LANDING.md:111; readers lanesB)
 - `lanesB:surfaces/letters` surfaces: SITES letters (value.js, fourier, gaggle, daraksha, keyframes) (needs-run; BL/design/surfaces-1112/SITES.md:1; readers lanesB)
@@ -81,7 +81,7 @@ Each run named here is described in section 4 (its brief, base, script, wait and
 
 **Dock-rail rounds 13 and 14 (GM-12), live.** Run `wf_6c03b5bb-14e` (`bl-1120-dock-rail-r13.js`). Critic 13 (13:07) does not hold: B1, a removed copy's animations are never cancelled; B2, a site's own opacity fade is held 140 ms at the new place then cut. Build 14's seat died at 13:51 on the weekly limit and the run was resumed at 14:46 (task `wq41bfnoi`); build 14 rewrote `cure.patch` to `ed6f8fa8` at 14:55. At 15:22 the orchestrator ruled that GM-12's fade carries the static tier's veil, stopped build 14 and resumed it with B3, the static veil, added (task `wvquehs11`; PAUSE-2026-12-03-zone.md:294-302). Build 14 wrote `cure.patch` and `rows/GM-12.patch` again at 15:36 (`5c45888f`), its agent file still writing at 16:01. Critic 14 follows. GM-12 lands alone in rc.5; capsule round 4 follows it.
 
-- `GM-12` GM-12: a dock never cuts under Reduce Motion (the hand-off scope and the running copy) (live; BL/driver/RELEASE-TRAIN.md:1257; readers lanesA/resume/train)
+- `GM-12` GM-12: a dock never cuts under Reduce Motion (the hand-off scope and the running copy) (live; BL/driver/RELEASE-TRAIN.md:1287; readers lanesA/resume/train)
 - `git/wc/dock-rail` Main checkout: dock-rail's modified LANDING, ROOT, SITES, critique, cure.patch and rows/GM-12.patch, and untracked r11/, r12/, readings r12/, r14/, critic-r13/, suites r12-* and r14-cure.*, tools r12/, r14/, critic-r13/ (live; git status --short (15:05, 15:24); readers git)
 - `GM-12/static-veil` GM-12's fade copies drop a static plate's veil under Reduce Motion (backdrop-mode="static"): every copy paints the open … (live; BL/driver/resume/PAUSE-2026-12-03-zone.md:294-302; readers merge)
 
@@ -121,8 +121,8 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 **The 11.2.0 close (B18)** — run `close-1120`, order 6 in section 4.2. Script: new `glass-11.2.0-close.js`. Waits on: rc.5 published and read by atlas (atlas needs 11.2.0 before 9 December); the owner's word on `--type-caption-floor` and LF-2, or their defaults.
 
 - `Q-4` The table's fold under P5: name it in P5 with DESIGN §9's text, or move it to a FLIP of (needs-run; BL/driver/RELEASE-TRAIN.md:836; readers train)
-- `D7` name the table's fold in P5 (precepts commit and submodule bump) (needs-run; BL/driver/RELEASE-TRAIN.md:1213; readers lanesA/train)
-- `N/merge-1112` Merge release/11.1.2 into master; remove its worktree (needs-run; BL/driver/RELEASE-TRAIN.md:1113; readers git/train)
+- `D7` name the table's fold in P5 (precepts commit and submodule bump) (needs-run; BL/driver/RELEASE-TRAIN.md:1243; readers lanesA/train)
+- `N/merge-1112` Merge release/11.1.2 into master; remove its worktree (needs-run; BL/driver/RELEASE-TRAIN.md:1143; readers git/train)
 - `N/11.1.5` 11.1.5: whether the ready 11.1.x cuts ship (needs-run; BL/design/ports-1112/LANDING.md:21; readers lanesA/lanesB/train; round 2: slider-press critic 1 (15:31): the slider lane's 11.1.x cuts of 150 and 219 would reopen the red still cell on 11.1.x (11.1.2's reduce spec :481 still films the transform), and 11.1.x has no registered --liquid-fill-paint, so slider-press has no 11.1.x cut. If 11.1.5 ships, 150 and 219 stay out of it, or ship only with a press sign built for 11.1.x. useDockHold's any-button hold is on release/11.1.2 too (read in the code only))
 - `N/slider-docs` DESIGN.md slider lines after rows 149 and 150 (needs-run; BL/design/slider-1112/LANDING.md:85; readers lanesB/train)
 - `lane/B18` Lane brief B18 (needs-run; BL/driver/RELEASE-TRAIN.md:1008; readers train)
@@ -136,7 +136,7 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `lanesA:mp/pagerdots-readme` m1-ports: PagerDots README still says the name shows "above the rail" (dropped; BL/design/m1-ports/critique.md:290-292; readers lanesA; was: Round 3 should-fix not taken: release/11.2.0 src/components/pager-dots/README.md:81 says "above the rail"; a vertical rail puts it to the …)
 - `lanesB:overflow/v12-letter` overflow: the v12 critic's letter and record items (N1 the widening and nested cure, N2 keyframes' ChannelOptions … (dropped; BL/design/overflow/critique-sci.md:808; readers lanesB; was: SITES.md (20:56, 11-28) has no N2 line for keyframes (no 'ChannelOptions' or 'drill-in'); 11.1.2 published 12-01; no later record takes them)
 - `lanesB:repin-leave/r8-sites` repin-leave round 8 should-fix: SITES' frame counts ('one or two frames' should read one to three, most often two) (dropped; BL/design/repin-leave/critique.md:1215; readers lanesB; was: SITES.md:72 and :188 still read 'one or two frames' / 'now and then two'; 11.1.4 shipped)
-- `N/site-notes` Notices to dns-analysis and slides (routed; BL/driver/RELEASE-TRAIN.md:1111; readers bm/train)
+- `N/site-notes` Notices to dns-analysis and slides (routed; BL/driver/RELEASE-TRAIN.md:1141; readers bm/train)
 - `lanesA:am/check-boxes` atlas-minor: atlas check:boxes on the candidate (routed; BL/design/atlas-minor/LANDING.md:43; readers lanesA)
 - `lanesA:blob/sites` Blob SITES notes to color and atlas (software-tier cost question, chroma check, hover diff, WebKit mask) (routed; BL/design/blob-1112/SITES.md:32-45; readers lanesA)
 - `lanesA:mp/P2A-04` m1-ports: atlas's P2A-04 floors (150 ms, 10 sizes) against the family exit (about 130 ms) (routed; BL/design/m1-ports/LANDING.md (For the orchestrator); readers lanesA)
@@ -238,8 +238,8 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `118` The Tooltip ignores non-keyboard focus. (needs-run; BL/driver/RELEASE-TRAIN.md:352; readers train)
 - `119` CommandDialog forwards its attributes to its inner Command. (needs-run; BL/driver/RELEASE-TRAIN.md:353; readers train)
 - `120` Every :has() rule carries a subject compound. (needs-run; BL/driver/RELEASE-TRAIN.md:354; readers train)
-- `L6/LF13` LF-13, the light menu's dark band (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/train)
-- `RI/ink` Repin-ink route: menu row ink over a light page (needs-run; BL/driver/RELEASE-TRAIN.md:1234; readers lanesB/train)
+- `L6/LF13` LF-13, the light menu's dark band (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/train)
+- `RI/ink` Repin-ink route: menu row ink over a light page (needs-run; BL/driver/RELEASE-TRAIN.md:1264; readers lanesB/train)
 - `lane/B6` Lane brief B6 (needs-run; BL/driver/RELEASE-TRAIN.md:952; readers resume/train)
 - `O:O-336` pager-dots: the restyle (short pill, ends that shrink), with O-336's #count slot and --pager-text-ink (needs-run; BL/audit/INBOUND.md:311; readers inbound/lanesB)
 - `BL-W-R.1-patch` W-R.1's moved-out cures: G2, G7, G8, K2 and O-225's paint (every `--focus-ring-shadow` reader to the outline recipe) (needs-run; BL/waves/W-R.1.md:11; readers blplan)
@@ -347,9 +347,9 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `66` The Sheet rows of value.js's review, without the new prop (M-19). (needs-run; BL/driver/RELEASE-TRAIN.md:202; readers train)
 - `72` MB-14: an open Sheet paints above every glass dock. (needs-run; BL/driver/RELEASE-TRAIN.md:184; readers lanesB/train)
 - `189` O-292a 10: in light the glass and control fills take the ground's hue. Read the token (needs-run; BL/driver/RELEASE-TRAIN.md:204; readers train)
-- `L6/R01` O-297a R-01, the Accordion's tall open (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers train)
-- `L6/LF9` LF-9, a glass Sheet's lens without anchor positioning (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers train)
-- `L6/O341pad` O-341, the disclosure row's inline padding (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/train)
+- `L6/R01` O-297a R-01, the Accordion's tall open (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers train)
+- `L6/LF9` LF-9, a glass Sheet's lens without anchor positioning (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers train)
+- `L6/O341pad` O-341, the disclosure row's inline padding (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/train)
 - `N/nonmodal-focus` Non-modal overlay steals focus back at unmount (needs-run; BL/design/surfaces-1112/LANDING.md:37; readers lanesB/train)
 - `N/ssr` Server render of an open Dialog or Sheet throws (needs-run; BL/design/surfaces-1112/LANDING.md:38; readers lanesB/train)
 - `surfaces/not-reached` surfaces: B4 rows not reached (69, 73, 74, 82, 83, 84, 160, 181, 170, 185, 78 to 81, 66; reads 187, 77, 189; clocks 182, 180) (needs-run; BL/design/surfaces-1112/ROOT.md:81; readers lanesB)
@@ -380,8 +380,8 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `77` The side sheet without GPU raster. Read first: name what paints. (needs-run; BL/driver/RELEASE-TRAIN.md:203; readers train)
 - `169` O-353 (9): no full-page blur layer or per-frame paint during a Slider drag (needs-run; BL/driver/RELEASE-TRAIN.md:252; readers lanesB/train)
 - `D15` detents.patch and O-353 (8)'s flick halves (needs-run; BL/driver/RELEASE-TRAIN.md:824; readers lanesA/train)
-- `L6/G1` O-434 G-1's two contexts (MB-09) (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers train)
-- `L6/foot` CLASSIFY row 39's foot-dock seating read (O-352) (needs-run; BL/driver/RELEASE-TRAIN.md:1219; readers train)
+- `L6/G1` O-434 G-1's two contexts (MB-09) (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers train)
+- `L6/foot` CLASSIFY row 39's foot-dock seating read (O-352) (needs-run; BL/driver/RELEASE-TRAIN.md:1249; readers train)
 - `N/sheet-wheel` The sheet's wheel listener on modal sheets (needs-run; BL/design/sheet-rows/LANDING.md:92; readers lanesB/train)
 - `N/armed-ctx` Row 167's armed press and a context menu (needs-run; BL/design/sheet-rows/LANDING.md:96; readers lanesB/train)
 - `O:O-349` (1) SheetContent [F08, F09]: the open is a script slide of 650 to 710 ms with 15 to 21 dropped frames (longest 50 to 60 … (needs-run; BL/audit/INBOUND.md:328; readers inbound; round 2: (1)'s swipe to dismiss rides O:O-348 (6))
@@ -406,13 +406,13 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `162` O-350's rest: view-transition's reduced block. If it is not green by its cut, it (needs-run; BL/driver/RELEASE-TRAIN.md:377; readers train)
 - `171` O-353 (16): view transitions on one clock. (needs-run; BL/driver/RELEASE-TRAIN.md:378; readers train)
 - `163` An OS colour-scheme flip finishes in one frame (today one long task of 51 to 68 ms). (needs-run; BL/driver/RELEASE-TRAIN.md:379; readers train)
-- `L5` O-350's reduced-motion half (row 162) owned by B11 (needs-run; BL/driver/RELEASE-TRAIN.md:1218; readers bm/lanesA/train)
-- `RI/fades` Repin-ink route: reduced fades over 150 ms (needs-run; BL/driver/RELEASE-TRAIN.md:1234; readers lanesB/train)
+- `L5` O-350's reduced-motion half (row 162) owned by B11 (needs-run; BL/driver/RELEASE-TRAIN.md:1248; readers bm/lanesA/train)
+- `RI/fades` Repin-ink route: reduced fades over 150 ms (needs-run; BL/driver/RELEASE-TRAIN.md:1264; readers lanesB/train)
 - `lane/B11` Lane brief B11 (needs-run; BL/driver/RELEASE-TRAIN.md:970; readers resume/train)
 - `O:O-350` (1) Reduced motion cuts everywhere, and a consumer cannot override it: a11y-overrides.css:46-52 sets ... (from atlas's … (needs-run; BL/audit/INBOUND.md:329; readers inbound; round 2: (6), the mouse-drag path, is split out (O:O-350 (6)))
 - `O:O-400` An OS colour-scheme flip runs one long task of 51 to 68 ms (2 to 6 frames dropped) while glass surfaces re-resolve ... … (needs-run; BL/audit/INBOUND.md:390; readers inbound)
 - `O:G-MB128-1` atlas hotfix: a modal sheet has no fade under reduced motion (restates R-131) (needs-run; BL/audit/INBOUND.md:470; readers inbound)
-- `RI/comment` Repin-ink route: sheet-animate's unbacked 150 ms comment (dropped; BL/driver/RELEASE-TRAIN.md:1234; readers lanesB/train; was: "The 11.1.2 close corrects the comment or reads the clock"; no close lane ran; a11y-overrides.css:23-24 on release/11.2.0 still states the …)
+- `RI/comment` Repin-ink route: sheet-animate's unbacked 150 ms comment (dropped; BL/driver/RELEASE-TRAIN.md:1264; readers lanesB/train; was: "The 11.1.2 close corrects the comment or reads the clock"; no close lane ran; a11y-overrides.css:23-24 on release/11.2.0 still states the …)
 - `lanesB:repin-ink/should-fix` repin-ink round 2 should-fix 1 and 4 to 7 (where the shortcut rises, the space-sheet ambient, the S8 scope line, … (dropped; BL/design/repin-ink/critique.md:189; readers lanesB; was: the lane landed at 07:11 (952126cf2) and the record was not amended; the two 'name it' items (the submenu for the minor, the fade-less …)
 - `lanesB:specular/disabled-cut` specular: a disabled held state still cuts (transition: none) (dropped; BL/design/specular/ROOT.md:346; readers lanesB; was: named in 'Not run', as on v11.1.1; no row)
 - `Q-7` The Dialog's fade under Reduce Motion: the shared 200 ms hold, or P6's 150 ms. (routed; BL/driver/RELEASE-TRAIN.md:839; readers train)
@@ -454,12 +454,12 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 
 ### 2.6 11.3.0, the dock-redesign minor
 
-**B19, the tenth dock pass and rulings-10** — run `b19-dock-pass-10`, order 18 in section 4.2. Script: new `dock-pass-10.js` and `dock-rulings-10.js` (B19, RELEASE-TRAIN.md:1018). Waits on: a seat after 11.2.0's lanes (L8); the reading may start before the master merge.
+**B19, the tenth dock pass and rulings-10** — run `b19-dock-pass-10`, order 18 in section 4.2. Script: new `dock-pass-10.js` and `dock-rulings-10.js` (B19, RELEASE-TRAIN.md:1048). Waits on: a seat after 11.2.0's lanes (L8); the reading may start before the master merge.
 
 - `T-1` W-I.8, the dock redesign on bl/dock/wi8 (254b3f501, ninth pass). The tenth pass runs H1 (needs-run; BL/driver/RELEASE-TRAIN.md:484; readers blplan/git/lanesA/train)
 - `T-2` Rulings-10, and question 26 with the tenth pass's count. On code lines the release (needs-run; BL/driver/RELEASE-TRAIN.md:485; readers train)
-- `L8` the three later releases' fallback (needs-run; BL/driver/RELEASE-TRAIN.md:1224; readers train)
-- `lane/B19` Lane brief B19 (needs-run; BL/driver/RELEASE-TRAIN.md:1018; readers resume/train)
+- `L8` the three later releases' fallback (needs-run; BL/driver/RELEASE-TRAIN.md:1254; readers train)
+- `lane/B19` Lane brief B19 (needs-run; BL/driver/RELEASE-TRAIN.md:1048; readers resume/train)
 - `O:tracker sweep (1)(2)` the tracker's sweep: a shape="tab" seat set in the run loses its content size when current; worded runs cut the last word … (dropped; BL/audit/INBOUND.md:475; readers inbound; was: design/dock-hover/FROM-TRACKER.md; not in W-I.8's LEDGER.md or RULINGS-9 (RULINGS-9:971 sets tab seat height only) and no train row)
 - `199` O-337a: .dock-tab-button sizes a direct svg to the dock's glyph token and owns its gap. (routed; BL/driver/RELEASE-TRAIN.md:285; readers train)
 - `T-6` O-430 items 3, 11 (a) and (c), and 12. (routed; BL/driver/RELEASE-TRAIN.md:489; readers train)
@@ -474,7 +474,7 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `T-18` O-330's frames for W-I.8, (a) to (d). (routed; BL/driver/RELEASE-TRAIN.md:501; readers train)
 - `T-12` GL-9: overflowing seats fold into a menu (question 27, default no). (routed; BL/driver/RELEASE-TRAIN.md:495; readers train)
 - `T-19` W-R.1's paint half of O-221, booked "11.2.0" under the old numbering. (routed; BL/driver/RELEASE-TRAIN.md:502; readers blplan/train)
-- `L6/O341rim` O-341, the scroll-progress rim through the morph (routed; BL/driver/RELEASE-TRAIN.md:1219; readers train)
+- `L6/O341rim` O-341, the scroll-progress rim through the morph (routed; BL/driver/RELEASE-TRAIN.md:1249; readers train)
 - `lanesA:dock/OQ-1` W-I.8 OQ-1: content exchange (A) or timed fade (B); strip B never shot (routed; BL/design/dock/LANDING.md:17-24; readers lanesA)
 - `T-1-cluster` Dock cluster survivors: face-swap width glide (O-202) and O-224 (Play in the collapsed face) (routed; BL/design/dock-cluster/orchestrator-note-fable-review.md:items 5-6; readers lanesA)
 - `lanesA:df/hard-cells` Dock frames hard cells 1 to 9 for the dock redesign's measure (layout box, no seat rides the edge, no edge jump, end … (routed; BL/design/dock-frames/ROOT.md:278-288,870-872; readers lanesA)
@@ -560,16 +560,16 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `O:O-430` Fourteen items for glass. Placed in design/dock-frames/inbound/value-js-2026-11-24-four-sites.md: covered by the 11.1.2 … (routed; BL/audit/INBOUND.md:420; readers inbound)
 - `O:O-448 (later minors)` O-448's placed readings with no train row (G-HF-MAP-2, G-O29 readings 1-2, GM-7, GM-11) (routed; BL/audit/INBOUND.md:438; readers asks/inbound)
 - `O:G-RC1-8` atlas rc.1: an open dock's content change grows it in one frame (GS-03) (routed; BL/audit/INBOUND.md:450; readers inbound)
-- `O:tracker sweep (3)(4)` the tracker's sweep (3) the #search slot's second row, one-frame height step, empty run row and open dock after disarmSearch(); (4) useDockSearch asks for a dockState no consumer can get (routed; BL/audit/INBOUND.md:475; BL/design/dock-hover/FROM-TRACKER.md:54-63; readers inbound; round 1: D11 (RELEASE-TRAIN.md:1215): keeping the 17 names means rebuilding #search on the redesign; the tracker uses the slot through 11.2 to 11.4 (FROM-TRACKER.md:54-63); Z-15 deletes it only in 12.0.0)
+- `O:tracker sweep (3)(4)` the tracker's sweep (3) the #search slot's second row, one-frame height step, empty run row and open dock after disarmSearch(); (4) useDockSearch asks for a dockState no consumer can get (routed; BL/audit/INBOUND.md:475; BL/design/dock-hover/FROM-TRACKER.md:54-63; readers inbound; round 1: D11 (RELEASE-TRAIN.md:1245): keeping the 17 names means rebuilding #search on the redesign; the tracker uses the slot through 11.2 to 11.4 (FROM-TRACKER.md:54-63); Z-15 deletes it only in 12.0.0)
 - `O:GO-1` atlas: GO-1, the dock minor with GM-11 (routed; BL/audit/INBOUND.md:484; readers inbound)
 - `O:G-SD5` atlas: G-SD5, a design question for the dock minor (routed; BL/audit/INBOUND.md:484; readers inbound)
 - `O:HA fold on scroll and idle only` Home Assistant: a dock option to fold on scroll and idle only (routed; BL/audit/INBOUND.md:499; readers asks/inbound)
 
-**B20: BM-1 and BM-2** — run `b20-bm1-bm2`, order 20 in section 4.2. Script: new `bl-dm-bm1-bm2.js` (B20, RELEASE-TRAIN.md:1024). Waits on: B19's tip.
+**B20: BM-1 and BM-2** — run `b20-bm1-bm2`, order 20 in section 4.2. Script: new `bl-dm-bm1-bm2.js` (B20, RELEASE-TRAIN.md:1054). Waits on: B19's tip.
 
 - `T-3` BM-1: the toggle's new face, and the theme's one crossfade. This includes O-353, O-333 (needs-run; BL/driver/RELEASE-TRAIN.md:486; readers bm/train)
 - `T-4` BM-2: the plate's strengths, with W-B.17's plate and O-376 (a)'s dock ink at 4.5:1 for (needs-run; BL/driver/RELEASE-TRAIN.md:487; readers blplan/bm/git/lanesA/train)
-- `lane/B20` Lane brief B20 (needs-run; BL/driver/RELEASE-TRAIN.md:1024; readers train)
+- `lane/B20` Lane brief B20 (needs-run; BL/driver/RELEASE-TRAIN.md:1054; readers train)
 - `O:O-278` Intent-first motion: a design study, and a law (from owner) (needs-run; BL/audit/INBOUND.md:253; readers asks/inbound)
 - `O:O-286` ToggleGroup item: the radial hover glow reads as an effect, not an affordance (from keyframes round) (needs-run; BL/audit/INBOUND.md:261; readers inbound)
 - `O:O-333` The theme flip. The page's ink and canvas change in one frame while glass surfaces tween for 120 ms, so for three ... … (needs-run; BL/audit/INBOUND.md:308; readers inbound)
@@ -586,8 +586,8 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `depth/precepts` Depth's precept text: seven edits to restraint.md (Motion drops 'no parallax' and gains the depth rule; a Shading line; a … (needs-run; BL/design/depth/PRECEPTS-ADDENDUM.md; readers merge)
 - `M-12/held` M-12's held height while open (atlas's G8), behind W-B.17's layout-cost reading (routed; BL/driver/RELEASE-TRAIN.md:500; BL/audit/triage-1119/PLACED.md:15; readers lanesA/train; round 1: T-17 names atlas's G8 (RELEASE-TRAIN.md:500); triage-1119/PLACED.md:15 places it with W-B.17's follow, held behind a layout-cost reading)
 - `T-17` Rows booked as "11.2.0" before 2026-11-24: Home Assistant's LF-14, LF-21, LF-29 and (routed; BL/driver/RELEASE-TRAIN.md:500; readers train)
-- `L6/C28` O-297a C-28, Input paints one edge (routed; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/train)
-- `L6/LF7` LF-7, a token to turn off a held scrubber's grasp blur (routed; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/train)
+- `L6/C28` O-297a C-28, Input paints one edge (routed; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/train)
+- `L6/LF7` LF-7, a token to turn off a held scrubber's grasp blur (routed; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/train)
 - `bj-f34` F34 handmark looks awful (routed; BJ/FEEDBACK-LEDGER.md:68; readers bj)
 - `bj-f35` F35 handmark should be pen-like (routed; BJ/FEEDBACK-LEDGER.md:69; readers bj)
 - `bj-f36` F36 handmark does not work (routed; BJ/FEEDBACK-LEDGER.md:70; readers bj)
@@ -608,32 +608,32 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `version/11.3.0` glass-ui 11.3.0, the dock-redesign minor (bl/dock/wi8) (needs-run; BL/driver/RELEASE-TRAIN.md:480; readers asks/bm/train)
 - `ask/week-goal` The owner's week goal: every version by 2026-12-05 (needs-run; BL/driver/RELEASE-TRAIN.md:3; readers train)
 - `Q-22` The defaults he sees with their candidate (BM FINAL §6): the theme crossfade with (routed; BL/driver/RELEASE-TRAIN.md:854; readers bm/train)
-- `BM:bm-daraksha-occasion` daraksha runs e2e/veil-webkit.spec.ts on each candidate (the occasion-mode crash) (routed; BM/BM.md:201; readers bm)
+- `BM:bm-daraksha-occasion` daraksha runs e2e/veil-webkit.spec.ts on each candidate (the occasion-mode crash) (routed; BM/BM.md §10; readers bm)
 - `BM:bm-g4-readings` each site's budget reading at each candidate (gaggle's vendor build, Home Assistant's entry, daraksha's route, atlas's boxes) (routed; BM/FINAL.md:67; readers bm)
 - `BM:bm-site-own-steps` The sites' own steps before the candidates: view-transition rules scoped (daraksha, fourier, keyframes), fourier's two … (routed; BM/answers/value-js-2026-11-27.md:5; readers bm)
 
 ### 2.7 11.4.0, BM's parts minor
 
-**B21: BM-13, FourierField on fourier 0.2.0** — run `b21-bm13-field`, order 23 in section 4.2. Script: new `bm-13-field.js` (B21, RELEASE-TRAIN.md:1032). Waits on: any spare seat now (no BM dependency).
+**B21: BM-13, FourierField on fourier 0.2.0** — run `b21-bm13-field`, order 23 in section 4.2. Script: new `bm-13-field.js` (B21, RELEASE-TRAIN.md:1062). Waits on: any spare seat now (no BM dependency).
 
 - `F-6` BM-13: FourierField on @mkbabb/fourier 0.2.0 (689fa22b9). (needs-run; BL/driver/RELEASE-TRAIN.md:530; readers bm/train)
-- `lane/B21` Lane brief B21 (needs-run; BL/driver/RELEASE-TRAIN.md:1032; readers train)
+- `lane/B21` Lane brief B21 (needs-run; BL/driver/RELEASE-TRAIN.md:1062; readers train)
 
-**B22: the parts minor's design loop** — run `b22-design`, order 24 in section 4.2. Script: new `bm-design-14-15.js` (B22, RELEASE-TRAIN.md:1038). Waits on: any spare seat now.
+**B22: the parts minor's design loop** — run `b22-design`, order 24 in section 4.2. Script: new `bm-design-14-15.js` (B22, RELEASE-TRAIN.md:1068). Waits on: any spare seat now.
 
 - `F-7` BM-14: the discrete slider. Design first; it is shown to the owner before code. (needs-run; BL/driver/RELEASE-TRAIN.md:531; readers bm/train)
 - `F-8` BM-15: the Blob's body. Design first, after row 121's reading; shown before code. (needs-run; BL/driver/RELEASE-TRAIN.md:532; readers bm/train)
 - `F-9` BM-5's spectrum thin line, shown before building. (needs-run; BL/driver/RELEASE-TRAIN.md:533; readers bm/train)
-- `lane/B22` Lane brief B22 (needs-run; BL/driver/RELEASE-TRAIN.md:1038; readers train)
+- `lane/B22` Lane brief B22 (needs-run; BL/driver/RELEASE-TRAIN.md:1068; readers train)
 - `O:O-360` Adoption read: WebKit 2287 loads all 9 views at 390 and 1440 on 11.0.1 and 11.0.2 with 0 crashes; slider thumbs are ... … (needs-run; BL/audit/INBOUND.md:340; readers inbound)
 - `O:O-438` (1) The hero Blob: "more substantial, larger satellites, less jittery." It is glass's Blob (11.1.0 on color), which ... … (needs-run; BL/audit/INBOUND.md:428; readers asks/inbound)
 - `122` The idle chroma at hue 150. (routed; BL/driver/RELEASE-TRAIN.md:261; readers lanesA/train)
 - `O:O-373` Color is LIVE on 11.1.0: nothing worse than 11.0.2; o21's rail test passes unmarked (the resize loop cured); WebKit ... … (routed; BL/audit/INBOUND.md:360; readers inbound)
 
-**B23: BM-3, springs Safari's compositor takes** — run `b23-bm3-steps`, order 25 in section 4.2. Script: new `bm-3-steps.js` (B23, RELEASE-TRAIN.md:1044). Waits on: the 11.1.x and 11.2.0 merges to master (the 11.2.0 close).
+**B23: BM-3, springs Safari's compositor takes** — run `b23-bm3-steps`, order 25 in section 4.2. Script: new `bm-3-steps.js` (B23, RELEASE-TRAIN.md:1074). Waits on: the 11.1.x and 11.2.0 merges to master (the 11.2.0 close).
 
 - `F-1` BM-3: springs on curves Safari's compositor takes. Step 1 is the tokens, step 2 the (needs-run; BL/driver/RELEASE-TRAIN.md:525; readers bm/train)
-- `lane/B23` Lane brief B23 (needs-run; BL/driver/RELEASE-TRAIN.md:1044; readers train)
+- `lane/B23` Lane brief B23 (needs-run; BL/driver/RELEASE-TRAIN.md:1074; readers train)
 - `BM:BM-3-step2` BM-3 step 2: the settle player on keyframes.js's sampler (needs-run; BM/waves/BM-3.md:38; readers bm)
 
 **BM-5: the slider while held** — run `bm5-slider`, order 26 in section 4.2. Script: new `bm-5-slider.js`. Waits on: slider-press landed; release/11.2.0's slider merged to master.
@@ -697,10 +697,10 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 
 ### 2.8 12.0.0
 
-**B24: 12.0.0's census** — run `b24-census`, order 31 in section 4.2. Script: new `bl-1200-census.js` (B24, RELEASE-TRAIN.md:1052), read-only. Waits on: any spare seat now.
+**B24: 12.0.0's census** — run `b24-census`, order 31 in section 4.2. Script: new `bl-1200-census.js` (B24, RELEASE-TRAIN.md:1082), read-only. Waits on: any spare seat now.
 
 - `Z-2` BM-9, the removals, each with its census and MIGRATION row. The Slider's loupe prop (needs-run; BL/driver/RELEASE-TRAIN.md:555; readers bm/train)
-- `lane/B24` Lane brief B24 (needs-run; BL/driver/RELEASE-TRAIN.md:1052; readers train)
+- `lane/B24` Lane brief B24 (needs-run; BL/driver/RELEASE-TRAIN.md:1082; readers train)
 - `lanesB:specular/deprecations` specular: .glass-capsule-hover outside a dock and the Button's --glass-btn-press-t write, deprecated until 12.0.0 (dropped; BL/design/specular/ROOT.md:323; readers lanesB; was: the 11.1.2 CHANGELOG lists both as deprecated until 12.0.0, but BM's documents never name them, so BM-9's removal list (Z-2) does not carry …)
 - `bj-colo-w2` COLOCATION W2 COLO-2: the ./sidebar demotion (dropped; BJ/waves/BAND-COLOCATION.md:261; readers bj; was: never landed: ./sidebar is still exported on master; docs/tranches/BL/design/structure/PORTFOLIO.md:72 (L13-01) holds it as a decided row …)
 - `BL-W-L.6` W-L.6: the P-6 census, every published symbol has a reader or leaves (dropped; BL/waves/INDEX.md:118; readers blplan; was: BM-9 and B24's census remove named symbols only; no wave counts every export. INDEX release column 'unplaced'; no commit under src names …)
@@ -839,8 +839,8 @@ No items of its own: it would carry whatever critic 14 leaves blocking on `GM-12
 - `Q-24` O-2, the toast's vanish. O-1 is closed on the law, and he is told. (owner-decision; BL/driver/RELEASE-TRAIN.md:856; readers bm/train)
 - `Q-25` W-R.1's OQ-1: a held control moves with the page, or glides. (owner-decision; BL/driver/RELEASE-TRAIN.md:857; readers lanesA/train)
 - `Q-26` W-R.1's OQ-2: the blur register (u/dp or master's rungs). (owner-decision; BL/driver/RELEASE-TRAIN.md:858; readers train)
-- `L6/LF15` LF-15 / O-390 (e), the light Dialog's dark pool (owner-decision; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/train)
-- `L6/LF2` LF-2, a Chip past 32 px is not a capsule (owner-decision; BL/driver/RELEASE-TRAIN.md:1219; readers lanesB/resume/train)
+- `L6/LF15` LF-15 / O-390 (e), the light Dialog's dark pool (owner-decision; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/train)
+- `L6/LF2` LF-2, a Chip past 32 px is not a capsule (owner-decision; BL/driver/RELEASE-TRAIN.md:1249; readers lanesB/resume/train)
 - `N/S7` O-442 S7, read on a device (owner-decision; BL/driver/RELEASE-TRAIN.md:385; readers train)
 - `ask-disk-residue` Trees and caches the permission check would not let the seats delete (owner-decision; BL/driver/resume/PAUSE-2026-12-03-zone.md:27; readers asks/resume)
 - `lanesA:cm/webkit-report` Colour-mix WebKit report (reduced.html) for bugs.webkit.org (owner-decision; BL/design/colormix-crash/WEBKIT-REPORT.md:5-7; readers lanesA)
@@ -1128,9 +1128,9 @@ Rider titles, for the booking seat:
 - `117` MB-28's arrow: only the sorted column carries a sort arrow. A new default of. Last seen: BL/driver/RELEASE-TRAIN.md:282: moved to "the next minor with DataTable work; B13 takes it only if round 5 has room"; B13's rows hold no 117 (design/atlas-minor/LANDING.md) and no later release lists it. Taken by: `placement-1204`.
 - `164` The floating Configurator takes the card's radius. The owner's order of a value ("not. Last seen: BL/driver/RELEASE-TRAIN.md:283: moved to "the next minor, named by its work"; no T, F or Z row and no brief carries it. Taken by: `placement-1204`.
 - `216` O-334 (h): SegmentedTabs ships no panel, so a consumer's panel swaps whole. A panel is. Last seen: BL/driver/RELEASE-TRAIN.md:286: moved to "a minor, named by its work, design first (unspecified)"; no design or brief exists. Taken by: `placement-1204`.
-- `L6/R02` O-297a R-02 and R-03, EasingPicker's selected curve. Last seen: BL/driver/RELEASE-TRAIN.md:1219: "moved ... it goes with O-341 (10), the picker that replaces it" (docs/tranches/BL/design/surfaces-1112/r2a/ROOT.md:133); no release names that picker. Taken by: `placement-1204`.
-- `L6/O341lattice` O-341, the lattice in the pane. Last seen: BL/driver/RELEASE-TRAIN.md:1219: routed to specular (docs/tranches/BL/design/surfaces-1112/r2a/ROOT.md:138), which had closed at round 4 on 11-29 and has no later round. Taken by: `placement-1204`.
-- `RI/comment` Repin-ink route: sheet-animate's unbacked 150 ms comment. Last seen: BL/driver/RELEASE-TRAIN.md:1234: "The 11.1.2 close corrects the comment or reads the clock"; no close lane ran; a11y-overrides.css:23-24 on release/11.2.0 still states the 150 ms clock for sheet-animate. Taken by: `b11-reduced`.
+- `L6/R02` O-297a R-02 and R-03, EasingPicker's selected curve. Last seen: BL/driver/RELEASE-TRAIN.md:1249: "moved ... it goes with O-341 (10), the picker that replaces it" (docs/tranches/BL/design/surfaces-1112/r2a/ROOT.md:133); no release names that picker. Taken by: `placement-1204`.
+- `L6/O341lattice` O-341, the lattice in the pane. Last seen: BL/driver/RELEASE-TRAIN.md:1249: routed to specular (docs/tranches/BL/design/surfaces-1112/r2a/ROOT.md:138), which had closed at round 4 on 11-29 and has no later round. Taken by: `placement-1204`.
+- `RI/comment` Repin-ink route: sheet-animate's unbacked 150 ms comment. Last seen: BL/driver/RELEASE-TRAIN.md:1264: "The 11.1.2 close corrects the comment or reads the clock"; no close lane ran; a11y-overrides.css:23-24 on release/11.2.0 still states the 150 ms clock for sheet-animate. Taken by: `b11-reduced`.
 - `N/private-paths` Private log paths out of the committed docs. Last seen: BL/driver/resume/LIVE-2026-11-29.md:75: "those paths come out of the docs in a cleanup commit on master" (LIVE-2026-11-29.md:75); master still holds docs/release-11.1.1/critic-8/chain.sh and part.sh naming the folder. Taken by: `records-1204`.
 - `N/dock-safari` Dock-safari's 11.2.0 dock list (a) to (e) and the blur cure. Last seen: BL/driver/resume/LIVE-2026-11-29.md:85: "11.2.0's dock list from the hotfix (owed, with the dock lanes when they resume)": the softening while the dock moves (the blur cure), the current seat brought into view, the …. Taken by: `b5-dock`.
 - `N/flip-tween` Row 68's edge flip in one step. Last seen: BL/design/surfaces-1112/LANDING.md:39: row 68's corner and pad flip in one step when a plate reaches its edge; "it goes to a later minor" (docs/tranches/BL/design/surfaces-1112/LANDING.md:39); no release names it. Taken by: `placement-1204`.
@@ -1235,20 +1235,20 @@ Two runs stopped today and were resumed: slider-press and dock-rail, whose seats
 | 15 | `release-1121` | none; a release seat | 11.2.1 | 11.2.0 `latest` and the 11.2.1 lanes landed | 1 | 1 |
 | 16 | `placement-1204` | new `bl-placement-1204.js` | records; bookings into 11.2.1, 11.3.0, 11.4.0, 12.0.0 | any free seat (no code; it may start before the 11.2.0 close) | 1 | 282 |
 | 17 | `records-1204` | none; a records seat (or the orchestrator by hand) | master | none for the first three steps; M-26 landed for the BM-12 fold | 1 | 17 |
-| 18 | `b19-dock-pass-10` | new `dock-pass-10.js` and `dock-rulings-10.js` (B19, RELEASE-TRAIN.md:1018) | 11.3.0 | a seat after 11.2.0's lanes (L8); the reading may start before the master merge | 1 | 108 |
+| 18 | `b19-dock-pass-10` | new `dock-pass-10.js` and `dock-rulings-10.js` (B19, RELEASE-TRAIN.md:1048) | 11.3.0 | a seat after 11.2.0's lanes (L8); the reading may start before the master merge | 1 | 108 |
 | 19 | `t17-marks-depth` | new `bl-1130-marks-depth.js` | 11.3.0 | master after 11.2.0 merges | 1 | 22 |
-| 20 | `b20-bm1-bm2` | new `bl-dm-bm1-bm2.js` (B20, RELEASE-TRAIN.md:1024) | 11.3.0 | B19's tip | 1 | 10 |
+| 20 | `b20-bm1-bm2` | new `bl-dm-bm1-bm2.js` (B20, RELEASE-TRAIN.md:1054) | 11.3.0 | B19's tip | 1 | 10 |
 | 21 | `b16-next-minor` | new B16 `bl-m1-api.js` and B17 `bl-m1-avatar-stack.js`, from the briefs `records-1204` copies into RELEASE-TRAIN.md | the first minor after 11.2.0 (11.3.0 unless the orchestrator names another) | master after 11.2.0 merges, and the two briefs on disk (`records-1204`, step 1) | 1 | 16 |
 | 22 | `release-1130` | none; a release seat | 11.3.0 | B19, B20, T-17 and B16 landed on the 11.3.0 branch | 1 | 6 |
-| 23 | `b21-bm13-field` | new `bm-13-field.js` (B21, RELEASE-TRAIN.md:1032) | 11.4.0 | any spare seat now (no BM dependency) | 1 | 2 |
-| 24 | `b22-design` | new `bm-design-14-15.js` (B22, RELEASE-TRAIN.md:1038) | 11.4.0 | any spare seat now | 1 | 8 |
-| 25 | `b23-bm3-steps` | new `bm-3-steps.js` (B23, RELEASE-TRAIN.md:1044) | 11.4.0 | the 11.1.x and 11.2.0 merges to master (the 11.2.0 close) | 1 | 3 |
+| 23 | `b21-bm13-field` | new `bm-13-field.js` (B21, RELEASE-TRAIN.md:1062) | 11.4.0 | any spare seat now (no BM dependency) | 1 | 2 |
+| 24 | `b22-design` | new `bm-design-14-15.js` (B22, RELEASE-TRAIN.md:1068) | 11.4.0 | any spare seat now | 1 | 8 |
+| 25 | `b23-bm3-steps` | new `bm-3-steps.js` (B23, RELEASE-TRAIN.md:1074) | 11.4.0 | the 11.1.x and 11.2.0 merges to master (the 11.2.0 close) | 1 | 3 |
 | 26 | `bm5-slider` | new `bm-5-slider.js` | 11.4.0 | slider-press landed; release/11.2.0's slider merged to master | 1 | 19 |
 | 27 | `bm6-presentations` | new `bm-6-presentations.js` | 11.4.0 | M-4 landed (rc.5) | 1 | 6 |
 | 28 | `f-rows-1140` | new `bl-1140-rows.js` | 11.4.0 | a free seat after 11.3.0's lanes | 1 | 12 |
 | 29 | `bm4-bm7` | new `bm-4-7.js` | 11.4.0 | B23's step 2 and 11.3.0's run and rim | 1 | 5 |
 | 30 | `release-1140` | none; a release seat | 11.4.0 | 11.3.0 published; BM-3 to BM-7, BM-13 and the design-approved waves landed | 1 | 2 |
-| 31 | `b24-census` | new `bl-1200-census.js` (B24, RELEASE-TRAIN.md:1052), read-only | 12.0.0 | any spare seat now | 1 | 10 |
+| 31 | `b24-census` | new `bl-1200-census.js` (B24, RELEASE-TRAIN.md:1082), read-only | 12.0.0 | any spare seat now | 1 | 10 |
 | 32 | `v1200-lanes` | new drivers, written after 11.4.0 | 12.0.0 | 11.4.0 published | 1 | 38 |
 
 **1. `rc4-release`** (11.2.0-rc.4; 1 seat). Resume rc.4 at its release record's step 4 once slider-press round 2 holds. Land the round-2 `slider-press/cure.patch` (the fill's step, the thumb's matching step and useDockHold's main-button gate) on release/11.2.0 at b172fbfed (the base it was cut on) with its bundle-ratchet rebind; take CI green; re-run the two desktop part-4 exits cells (`-g "still"`) and the A-B-A against rc.3 (the new cell reads the fill's ink, so rc.3 reads red there by the 11:57 ruling, not as a regression); tag v11.2.0-rc.4 by hand and publish under `next`. Then send atlas `ATLAS-STOPGAPS.md` with D9's owed line: 11.1.2 shipped without the iPhone gate's read (`audit/phone-scroll/ROOT.md:727`, 15 steps), so its phone steps are unread on a device. In the same letter tell atlas that two halves its PLAN R-191 expects from 11.2.0 are not in it: the drag-to-close sheet with a grip (O-348 (6)) and the carousel's mouse drag (O-350 (6)); the booking seat names their release, and rc.5's letter carries it. Send the rc.4 letters: the slider lane's (value.js's touch locks and its smoke fence at a11y-select-title.spec.ts:536-542, which goes red with 11.2.0; keyframes' two scrubs), the surfaces lane's to value.js, fourier, gaggle, daraksha and keyframes, and slider-press's SITES as round 2 left them (value.js, keyframes.js, daraksha, atlas and fourier-analysis; the thumb now steps with the fill, so the question value.js asked is answered by the build). Commit the slider-press records with the landing, `critique.md` included (the PAUSE pointer and sheet-rows' round 9 are already in 6d1ae2b84). Opus.
@@ -1557,14 +1557,14 @@ Round 1's two critics (evidence and coverage, `critique.md` beside this file, 15
 - **State moved again while this revision was written (15:21 to 15:23; PAUSE-2026-12-03-zone.md:294-302, commits 9b2efce5c and 7764fcd14).** The capsule run closed at 15:21 (round 3 holds after fixes, with B1 the static veil and B2 SITES' tracker step 3 blocking); at 15:22 the orchestrator ruled the veil into GM-12 and resumed dock-rail build 14 with it as B3 (task `wvquehs11`); capsule round 4 (`bl-1120-capsule-slot-r4.js`) is written and queued until GM-12 holds. So `GM-12/static-veil` is live in the dock-rail run, `M-26`, `M-26/static-veil` and the new `capsule/B2-tracker-step3` are needs-run in `capsule-r4`, `git/wc/capsule-slot` is done, master is 7764fcd14 (119 ahead), and the round-15 run this revision first added for the veil (`dock-rail-r15`) now runs only if critic 14 does not hold.
 - **The weekly-limit stop and the liveness test (coverage 1, E1). Taken.** The last line of `agent-a845b5bd78cf2c273.jsonl` and `agent-ad37478b008b76223.jsonl` reads "You've hit your weekly limit · resets 5am (America/New_York)" (13:51:33, 13:51:25) and neither journal has a failed line. Section 4.3 now reads each seat's agent file (last write and last line) before calling a run live or launching into a seat, and states the limit as the first risk to the dates, with the 12-03 cut (PAUSE-2026-12-03-zone.md:31-33).
 - **The static veil, GM-12's (E1). Taken; the run that carries it changed while this revision was written.** Capsule build 3's result (journal of `wf_975d0deb-ffc`) names it; dock-rail's round 14 records it as "not in this round's brief and is not cured or read here" (`design/dock-rail/LANDING.md:66`), and the r13 driver runs only rounds 13 and 14. This revision first added a round 15 for it; the 15:22 ruling (the "State moved again" entry above) put the veil into build 14 instead, so `GM-12/static-veil` is live there, `M-26/static-veil` goes to capsule round 4, and `dock-rail-r15` stays in the plan only for the case where critic 14 does not hold. `rc5-release` waits on GM-12 and capsule round 4.
-- **D9 and Q-1 (E3). Taken.** RELEASE-TRAIN.md:818 and :1214 owe atlas "the phone steps are unread"; no resume pointer or release record names it sent. `D9` is now needs-run, carried by `rc4-release` with atlas's ATLAS-STOPGAPS letter, the next letter atlas gets (the critic proposed rc.5's letters; rc.4's comes first). `Q-1` is owner-decision: the 15-step gate (`audit/phone-scroll/ROOT.md:727`) joins section 6.6's iPhone read.
+- **D9 and Q-1 (E3). Taken.** RELEASE-TRAIN.md:818 and :1244 owe atlas "the phone steps are unread"; no resume pointer or release record names it sent. `D9` is now needs-run, carried by `rc4-release` with atlas's ATLAS-STOPGAPS letter, the next letter atlas gets (the critic proposed rc.5's letters; rc.4's comes first). `Q-1` is owner-decision: the 15-step gate (`audit/phone-scroll/ROOT.md:727`) joins section 6.6's iPhone read.
 - **B16's and B17's briefs (E6). Taken.** `git log -S "bl-m1-api"` finds no commit; the one copy is `wf_8e1e5d2c-85f/agent-a33e0bfc127c9c8e0.jsonl`. New item `lane/B16-B17-briefs` in `records-1204` (step 1), and `b16-next-minor` waits on it.
 - **T-17's riders (E7). Taken.** RELEASE-TRAIN.md:452 and :500. `M-12/held` moves from dropped to routed (`t17-marks-depth`; triage-1119/PLACED.md:15). `O:O-375` moves from `b12-demo` to T-17 (L1 and L3; L2 is row 126, done as c6a73a157). `O:O-388 (e)` and `O:O-382 (b)` are split out to T-17; (a) to (d) and (f) of O-388 stay in `surfaces-1121`, O-382 (a) and (c) in `b9-rings`. `t17-marks-depth`'s brief now lists T-17 in full, including LF-33, G9, G12 and the study's G2, G3, G4 and G14, which the round-0 brief also left out.
 - **Halves of rows routed whole to B19 (E8). Taken, with one correction.** Twelve halves are split out as dropped riders under their waves in section 3.1 and named in `placement-1204`'s brief: O-55 R-1 and R-2 (W-0.8; LEDGER.md:889-890), O-56 G-2 (W-0.1), O-60's non-dock rows (W-G.3, W-F.7, W-F.6, W-G.4), O-63's ring reserve (W-I.7), O-65 P-2 (W-L.1), O-66 §1 (W-0.1), O-67's edges (W-I.1), O-81 (4) (W-0.4) and (5) (W-0.6), O-122 G-15 (W-0.1) and G-16 (W-E.11), and O-100 R-3 (W-0.1). Correction: O-56 G-4 is consumer-side (INBOUND-MAP.md:540, F-71, "maroon, never black"), so it is not a glass half.
 - **O-107, O-94a, O-100 (E9). Taken, O-107 placed differently.** W-R.1's OQ-12 (W-R.1.md:194, ruled 11-11) and PLAN.md:416 send W-G.7's aurora derive subpath after W-G.1 into 13.0.0, so `O:O-107` is routed to the blob run, not dropped; `O:O-53` (R-1, the same ask) moves with it. `O:O-94a` is owner-decision ("PLACEMENT OWED (owner)", INBOUND.md:56), asked in 6.5. `O:O-100` is needs-run: R-2's one line (`overflow-anchor: none`; scroll.css:40-48 on release/11.2.0 has none) goes to `surfaces-1121` beside rows 82 and 83; R-1 is O-350's; R-3 rides W-0.1.
 - **bm/study (E2). Taken.** BM-10.md:39 and BM/study/DESIGN.md:214, :878 run BM-10's sheet check on it. `bm-branch-study` and `git/branch/bm-study` are one item, routed to `v1200-lanes` (Z-3), kept off every deletion list.
 - **G-C2-1 (E4). Changed.** The critic found no definition. Atlas's relay defines it (`sci-report/atlas/docs/tranches/U/design/o45-1201/GLASS-RELAY.md:56`): "No ask. Atlas no longer needs a host-asked collapse with a focus hand-off ... Glass keeps the row for other hosts or closes it". It is glass's call, not the owner's, so it is dropped (kept, with no row) and given to `placement-1204` to keep a row or close it.
-- **Tracker sweep (3)(4) (E4). Taken.** D11 (RELEASE-TRAIN.md:1215) rebuilds `#search` on the redesign while the 17 names stay; the tracker uses the slot until then (FROM-TRACKER.md:54-63). Routed to `b19-dock-pass-10`, whose brief now carries (1) to (4).
+- **Tracker sweep (3)(4) (E4). Taken.** D11 (RELEASE-TRAIN.md:1245) rebuilds `#search` on the redesign while the 17 names stay; the tracker uses the slot until then (FROM-TRACKER.md:54-63). Routed to `b19-dock-pass-10`, whose brief now carries (1) to (4).
 - **O-295's citation (E5). Taken.** It stays done on `065ae4240` and `1a99c064c` (v11.0.2); section 10 corrects the `f9c58b03f` cite, which is only on atlas's u/* lines.
 - **Counts (E10). Taken.** The rider and wave counts in `placement-1204`'s brief are now computed from the ledger (section 1.2 and 3 give the same numbers). Section 2.10 and section 3 now say how many dropped items `placement-1204` takes and which runs take the rest, so the two add up. `ask-full-auth`'s "eleven" tags is corrected in section 10 (fourteen since 11-01, thirteen after 11-04).
 - **Wedding desk run `wf_04e6e4d4-d0b` (coverage 2). Taken.** Added to section 8 with `wf_581c47a6-2d2`'s current step; the desk's seats in section 4.3 are named by run.

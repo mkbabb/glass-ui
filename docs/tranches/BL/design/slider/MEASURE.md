@@ -164,7 +164,7 @@ So Apple's geometry is: **a thin track, a fill of exactly the track's height and
 
 ### 2.2 The ChatGPT app
 
-`~/.dev-logs/owner-1112/` and `~/.dev-logs/owner-1111/` hold no ChatGPT frames. I listed both folders and their immediate subfolders, and contact-sheeted the `shots/` PNGs (`measure/scratch/owner-shots-contact.png`). They are all daraksha and glass frames. `owner-1111/shots/3.png` is daraksha's transport slider.
+Neither of the owner's two review folders holds ChatGPT frames. I listed both folders and their immediate subfolders, and contact-sheeted the `shots/` PNGs (`measure/scratch/owner-shots-contact.png`). They are all daraksha and glass frames. `shots/3.png` in the second folder is daraksha's transport slider.
 
 What I could see: OpenAI's own animation of the ChatGPT iOS thinking-level slider. It is published as `Chatgpt-thinking-level-slider-anim.gif` (credited to OpenAI) on androidauthority.com/p-3695577/, from the August 2026 GPT-5.6 Sol release. It is a five-detent slider (Instant, Medium, High, Extra High, Pro) that opens from the speedometer icon in the composer. I did not sign in to chatgpt.com, and I have no screenshots of the app itself. The GIF is a promotional render, so its timing may not be the app's.
 

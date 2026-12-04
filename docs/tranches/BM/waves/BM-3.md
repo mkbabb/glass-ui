@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | BM's parts minor |
-| status | planned. Step 1 (the tokens) and step 3 (the reduced-motion rule) depend on nothing of another repo's; step 2 (the settle player) lands when keyframes.js's sampler does |
+| status | planned (trued 2026-12-04): 11.4.0, BM's parts minor, in lane B23 (`bm-3-steps.js`, not yet written), whose base is master after the 11.2.0 close merges 11.1.x and 11.2.0. Step 2's condition is met: keyframes.js 6.6.0's spring sampler has been on npm since 2026-12-01 (6.6.1, 2026-12-04, changes no API) |
 | rests on | choice 4 B (Q6), ratified under IN O-426; `motion-canon.md` P5, P6 and P7 as BM-0 amended them; O-350's ruling on reduced motion (P6) |
 | DESIGN | §4.1, §4.2; with §10.6 |
 | starts from | `SPRING_PRESETS` and `scripts/regen-spring-tokens.mjs`; the fits in `study/pass-2/delivery/curves.json` (`tokenReplacement`) and D§4.2's refitted panel; the player sketches `study/pass-2/delivery/sketch/playSpring.ts` and `study/pass-6/fold/sketch/playSpring.ts` |

@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | the dock-redesign minor (BL's W-I.8, with W-B.17's plate) |
-| status | planned |
+| status | planned (trued 2026-12-04): 11.3.0, the dock-redesign minor, in lane B20 (`bl-dm-bm1-bm2.js`, not yet written), on the tip of B19's tenth dock pass |
 | order | IN O-428, the owner on glass.babb.dev, 2026-11-23 23:03 to 23:06: "we should re-design the darkmode toggle to be more like daraksha's for glass-ui, but slightly less ornate, but coloured too." BM's decision is letter B, the coloured design (D§9, D§14.1 item 3). The theme flip as one crossfade is O-353's ruling on P0 ("the theme flip cross-fades: ground, text and glass change together over at most 200 ms through a view transition where the engine has one and a colour transition where it does not; under reduced motion a plain fade; `disableTransitions` keeps its meaning for layout but no longer makes the flip a cut", S112's O-353 row), placed with this face by O-430 item 9's second half and O-436 (6) |
 | DESIGN | §9; with §5.1, §5.3, §10.1, §10.3 and §10.6 |
 | sketch | `study/pass-10/toggle/sketch/DarkModeToggle.next.vue` and `dark-mode-toggle.next.css`, as amended by the final fold (A10-1, A10-2, A10-9, B10-1, B10-4) and by BM part 3's two folds (below) |

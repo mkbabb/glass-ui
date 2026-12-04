@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | the dock-redesign minor (BL's W-I.8, with W-B.17's plate) for the two rungs, the plates that ship there and the on-mark attribute. The dock's own seats take the plate only in the release that puts `DockControl` on `.plate`, which BL places in 12.0.0 (`W-B.17.md:513`, `W-I.8.md:36`; `W-B.17.md:534` leaves the dock's per-control fills at "11.2.0 or 12.0.0"); BM.md §8 asks BL to place it in the dock-redesign minor |
-| status | planned |
+| status | planned (trued 2026-12-04): 11.3.0, in lane B20 with BM-1, on B19's tip; the seats' values ride T-5 in B19, and their move onto `.plate` is 12.0.0's (Z-12) |
 | rests on | choice 5, C: recommended by the study's final pass, and it ships under the owner's ratification (IN O-426) unless he sends another letter (D§6.2; D§14.1 item 1; A10-4, B10-13) |
 | DESIGN | §6.2; with §5.1 (the press), §7.3 (the seat's plate) and §10.6 |
 | starts from | W-B.17's `src/styles/glass/plate.css` on `bl/intent/proto`, and its two tokens, `src/styles/tokens/color-radius.css:156-157` there (`--fill-hover: 0.05`, `--fill-selected: 0.12`) |

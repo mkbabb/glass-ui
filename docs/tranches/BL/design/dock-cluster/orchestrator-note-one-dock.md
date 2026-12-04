@@ -1,6 +1,6 @@
 # Orchestrator note for the fold seat: the owner's new shape (O-200, owner 2026-11-09 17:15 via value-js-63)
 
-The owner's frame is `~/.dev-logs/owner-1109/shots2/2.png`. It shows daraksha's two docks side by side: pages (Name, Colour, Motion, Qur'an), and the reader's controls with the theme moon. His words:
+The owner's frame is `<private-logs>/shots2/2.png`. It shows daraksha's two docks side by side: pages (Name, Colour, Motion, Qur'an), and the reader's controls with the theme moon. His words:
 
 - "why is darkmode not split out in fission to the side, and why are these docks not rounded, and why are they not animated and have collapse states"
 - "We should likely have ONE dock, not two, with layers of controls."
@@ -19,7 +19,7 @@ This changes W-I.8's consumer half, and it conflicts with **R-8 (members do not 
 
 **Rounding is ruled: "Rounded. Inform atlas always."** In 11.1.0 the dock rests as a full capsule, with its corner at half the cross extent in px (O-199). R-4 now resolves to that, and the cluster's silhouette is a capsule run, so never write a 16 px literal.
 
-**The layer swap is a first-class case (O-202).** On color.babb.dev, the owner watched value's dock go from "Tools →" into a tool view, and from the tool view back. Frame: `~/.dev-logs/owner-1109/shots3/3-dock-tools.png`. His words: "the dock animations from tools to the tool view is not well defined, glassy, eased, and smooth. glass-ui needs to modify this--it should appear as ONE dock with many layers that are smoothly eased and grow, fission, fuse, and animate." This sits beside daraksha's "ONE dock, not two, with layers of controls."
+**The layer swap is a first-class case (O-202).** On color.babb.dev, the owner watched value's dock go from "Tools →" into a tool view, and from the tool view back. Frame: `<private-logs>/shots3/3-dock-tools.png`. His words: "the dock animations from tools to the tool view is not well defined, glassy, eased, and smooth. glass-ui needs to modify this--it should appear as ONE dock with many layers that are smoothly eased and grow, fission, fuse, and animate." This sits beside daraksha's "ONE dock, not two, with layers of controls."
 
 So W-I.8 has a second canonical case besides the theme fission: **the DockLayerGroup face swap**, where a page layer becomes a tool layer and back. The fold must:
 1. Specify the swap as one dock whose silhouette grows or shrinks on the dock spring, and whose content cross-fades inside it. Any part of the incoming layer that sits in its own plate (the tool's own control run, say) fissions out of, or fuses into, the dock on the same join spring. The A/B harness must measure it: the silhouette continuous, no % radius, the backdrop live mid-swap, and O-198 under PRM.

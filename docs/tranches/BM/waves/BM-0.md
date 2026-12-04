@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | none: docs, before every wave |
-| status | complete, unjudged: on precepts branch `bm/precepts-wip`, which descends from `origin/main` (`51edb59`). `afe49d9` landed the amendments; BM part 3's first fold amended them, committed as `d58c980` (it matches `fold-part3-precepts.patch` line for line) and pushed (`origin/bm/precepts-wip` is `d58c980`). The second fold's amendments are `docs/tranches/BM/fold-part3b-precepts.patch`, made on `d58c980` and not committed. Precepts `main` is unchanged at `51edb59`. The orchestrator applies the second patch on the branch and commits it, then, once the amendments are judged, fast-forwards precepts `main` to the branch, pushes both, and bumps the submodule in glass |
+| status | landed (trued 2026-12-04): precepts `main` at `2daa6ac` (2026-11-27 20:53, pushed) carries both folds' amendments, and glass's submodule was bumped to it in `1d5b5a3d0`. `bm/precepts-wip` (`d58c980` and the second fold's patch) is history |
 | DESIGN | §12 |
 | starts from | `study/pass-10/precepts.md`, as amended by the final fold |
 | rests on | the owner's ratification of 2026-11-23 (IN O-426), his order on the toggle (IN O-428), O-171 (the menu's grow), choice 24 C (the goo) |

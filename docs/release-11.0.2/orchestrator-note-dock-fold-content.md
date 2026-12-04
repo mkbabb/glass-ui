@@ -2,7 +2,7 @@
 
 The owner on daraksha: "there's a bug with the slider if you interact with it and the dock collapses, the slider doesn't too. All should animate."
 
-daraksha measured the cause on 11.0.1 (frames `~/.dev-logs/owner-1112/frames-4th/`): it is the fold itself. The dock's content holds full strength for about the first 45 % of the fold (`--child-reveal` stays at 1) and the plate clips only its own glass, so a wide control stands 13 px past the closing plate's edge at 1440 at full opacity, then drops from 1 to 0 in one frame.
+daraksha measured the cause on 11.0.1 (frames `<private-logs>/frames-4th/`): it is the fold itself. The dock's content holds full strength for about the first 45 % of the fold (`--child-reveal` stays at 1) and the plate clips only its own glass, so a wide control stands 13 px past the closing plate's edge at 1440 at full opacity, then drops from 1 to 0 in one frame.
 
 BINDING, joins this release; the next free build or fix seat takes it; a critic that finds it absent files a blocking defect.
 

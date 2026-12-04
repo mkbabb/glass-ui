@@ -10,7 +10,7 @@ These are the questions the three spec seats of 2026-11-10 left for you. Questio
 
 **2. With the bare seat outside the plate, what is centred: the plate and the seat together, or the plate alone?** (W-I.8 OQ-4) This is daraksha's theme control, which sits inside the plate when the dock is collapsed and steps out beside it, bare, when it expands.
 - Default: the two together. The seat stays in the layout, so a host's centring, overflow and height see the true width, and the plate's own centre moves by half the seat's room when it expands.
-- Look at: your frame `~/.dev-logs/owner-1110/shots/2.png`. The build's step 3 fixture (daraksha's one dock with the seat) captures the rest gap for you.
+- Look at: your frame `<private-logs>/shots/2.png`. The build's step 3 fixture (daraksha's one dock with the seat) captures the rest gap for you.
 
 **3. May the landed dock make the boot payload any larger?** (W-I.8 OQ-8)
 - Default: no. The landed dock's boot graph is no larger than master's at the cut; if it is, you rule the ceiling before the merge.

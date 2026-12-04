@@ -6,7 +6,7 @@ branch `bl/ro-loop` from `v11.0.2`. Nothing shipped.
 ## Amendment, round 2: reproduced, attributed and cured
 
 value.js ran the probe's wrapper in its o21 spec
-(`~/.dev-logs/owner-1112/LAST-TEN/color/ro-loop/`). The writer was glass's
+(`<private-logs>/LAST-TEN/color/ro-loop/`). The writer was glass's
 `useDockExpandedSize` observer. A morph had just started, and the delivery held the
 root's parent (value.js's dock host div) and the layers' children. Those are outside
 the callback's `own` list, so `capture()` ran inside the callback and wrote

@@ -25,7 +25,7 @@ Written 2026-12-04 13:47 EST by the inbound seat (claude-opus-5-5), read-only. T
 
 - `audit/REGISTRY.md` (505 KB): used through INBOUND-MAP's family table only.
 - INBOUND-MAP's row-by-row sections, and the full bodies of the longest register rows (read to their placement lines).
-- The owner-review PNGs (not opened), and nothing under `~/.dev-logs/owner-1112/O41` or `O62`.
+- The owner-review PNGs (not opened), and nothing under `<private-logs>/O41` or `O62`.
 - Beyond their indexes: phone-scroll's ROOT and VERIFY, exits' TABLE, dock-usage, hover-shift, last-ten, demo-site, demo-error-1123 and inbound-critiques.
 - `audit/atlas-speed/PLACED.md`: its table did not parse; O-418 is booked from the register's own placement line.
 - A grep over all of `design/` stopped at its timeout (the folder holds worktrees); I searched only the top-level notes after that.

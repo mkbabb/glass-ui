@@ -1,6 +1,6 @@
 # Input to the dock loop: daraksha's controls seat (O-357, 2026-11-15)
 
-Binding input for any seat of the second loop that has not finished. A consumer built the per-page controls dock from today's GlassDock pieces. Reference frames: `~/.dev-logs/owner-1112/frames-pages-19/seat-*.png` (read them).
+Binding input for any seat of the second loop that has not finished. A consumer built the per-page controls dock from today's GlassDock pieces. Reference frames: `<private-logs>/frames-pages-19/seat-*.png` (read them).
 
 What it showed:
 1. Escape on a dock control whose own popover is open also folds the dock.

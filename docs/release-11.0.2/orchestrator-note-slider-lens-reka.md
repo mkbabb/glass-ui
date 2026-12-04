@@ -4,7 +4,7 @@ Two rows join 11.0.2 by the orchestrator's ruling, 2026-11-14. Both are defects 
 
 ## 1. The Slider's held-drag lens does not show unless asked for
 
-On 11.0.1 every horizontal Slider raises the lens on grasp (`loupeShown` in `Slider.vue`: grasping and not vertical). In a consumer's layout it mis-renders: the row fades almost out, the track disappears, and a split capsule with no thumb, ticks or value floats about 90 px from the value, half-clipped in light. Frames: `~/.dev-logs/owner-1112/frames-o16/color/slider-lens.png`, `slider-lens-crop.png`, `slider-lens-light-crop.png`. There is no prop or token to switch it off.
+On 11.0.1 every horizontal Slider raises the lens on grasp (`loupeShown` in `Slider.vue`: grasping and not vertical). In a consumer's layout it mis-renders: the row fades almost out, the track disappears, and a split capsule with no thumb, ticks or value floats about 90 px from the value, half-clipped in light. Frames: `<private-logs>/frames-o16/color/slider-lens.png`, `slider-lens-crop.png`, `slider-lens-light-crop.png`. There is no prop or token to switch it off.
 
 Cure, smallest at the root: add a boolean prop `loupe` (default `false`); the lens mounts and shows only when it is `true`; the row's fade-out while grasping happens only with the lens. Nothing is removed or renamed; the lens's classes and tokens stay. The lens itself is repaired or deleted later, not here.
 

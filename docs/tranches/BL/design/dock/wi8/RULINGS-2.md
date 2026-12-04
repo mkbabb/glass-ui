@@ -102,7 +102,7 @@ Built twice, it overprinted and fit by accident, served no coarse pointer, verti
 
 ## The second pass
 
-**What I read.** `INPUT-controls-seat-2026-11-15.md` and two of its frames (`~/.dev-logs/owner-1112/frames-pages-19/seat-open-colour-390-light-mode.png`, `seat-closed-colour-390-light-mode.png`: one round seat at the page's top end corner, the control when open and a palette glyph when folded). The worktree's `git log` from `a46a20906` to `d609c44b4`. The second build's logs in the worktree under `docs/tranches/BL/design/dock/wi8/measure/logs/`, by name in each evidence line. `useDockState.ts`, `dockContext.ts` and `styles/layers.css` at `d609c44b4`, read only.
+**What I read.** `INPUT-controls-seat-2026-11-15.md` and two of its frames (`<private-logs>/frames-pages-19/seat-open-colour-390-light-mode.png`, `seat-closed-colour-390-light-mode.png`: one round seat at the page's top end corner, the control when open and a palette glyph when folded). The worktree's `git log` from `a46a20906` to `d609c44b4`. The second build's logs in the worktree under `docs/tranches/BL/design/dock/wi8/measure/logs/`, by name in each evidence line. `useDockState.ts`, `dockContext.ts` and `styles/layers.css` at `d609c44b4`, read only.
 
 **What the record was when I read it.** MEASURE.md on master was mid-rewrite by the prototype seat: its commit table and its two findings are written, its gate table is the placeholder `__GATE_TABLE__`. `side-webkit.log` holds one line, a wait on the WebKit lock, and no process of that run was alive: the WebKit clock and the WebKit G-13 never ran on the second build. So the evidence lines below quote logs, not MEASURE.md, and W-I.8's table says which engine each number is from.
 

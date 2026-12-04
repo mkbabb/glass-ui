@@ -215,7 +215,7 @@ Readings are the computed corners (`border-*-radius`) and the layout box. Captur
 crops of the dock or the seat, banked by the spec (`OWNER_OUT`).
 
 **A wide label seat's hover and active plate is a capsule** (his "Focus" frame,
-`~/.dev-logs/owner-1111/shots/10.png`, and "Name ›", `~/.dev-logs/owner-1110/shots/1.png`).
+`<private-logs>/shots/10.png`, and "Name ›", `<private-logs>/shots/1.png`).
 
 | cell | merged (both engines) | v11.0.0 (both engines) |
 |---|---|---|
@@ -227,7 +227,7 @@ Captures: `runs/owner-merged-ch/o1-focus-hover-chromium-headless-new.png`,
 pair under `runs/owner-merged-wk/`; v11.0.0: `runs/owner-v1100-ch/` and `runs/owner-v1100-wk/`,
 same names.
 
-**The dock's end is round** (his frame `~/.dev-logs/owner-1111/shots/1.png`). Plate
+**The dock's end is round** (his frame `<private-logs>/shots/1.png`). Plate
 corners, then the box's own; 56 px tall, so half is 28.
 
 | cell | merged (both engines) | v11.0.0 Chromium | v11.0.0 WebKit |

@@ -1,6 +1,6 @@
 # Orchestrator note: the theme member is a bare icon (O-222, owner 2026-11-10 19:40 via value-js-65)
 
-Frame: `~/.dev-logs/owner-1110/shots/2.png`. The owner's words: "darkmode toggle should be fissioned animated, in an adjacent icon in the dock container but not with the dock bg, like ios27".
+Frame: `<private-logs>/shots/2.png`. The owner's words: "darkmode toggle should be fissioned animated, in an adjacent icon in the dock container but not with the dock bg, like ios27".
 
 This sharpens the canonical two-member cluster (one dock plus the theme member, from orchestrator-note-one-dock.md):
 

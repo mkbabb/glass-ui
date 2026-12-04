@@ -4,7 +4,7 @@ Written 2026-11-12 from the owner's orders of that day, his standing canon and t
 
 Sources, in order of authority (latest word wins):
 
-1. `~/.dev-logs/owner-1112/ORDER.md` and `KF-ORDER.md` (2026-11-12, verbatim).
+1. `<private-logs>/ORDER.md` and `KF-ORDER.md` (2026-11-12, verbatim).
 2. `~/Programming/glass-ui/docs/precepts/` at `d5fb05c`: `motion-canon.md` P0, `affordance-map.md` "Intent first", `restraint.md` and its closing section "Restraint never means an instant change". `design-idioms.md` is implementation law (tokens, utilities) and matters here only for check E3.
 3. `~/.dev-logs/feedback-canon/CANON.md` (C-1 to C-101, harvested 2026-11-09) and the `feedback*` memory notes.
 

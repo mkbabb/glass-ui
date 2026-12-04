@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | BM's parts minor |
-| status | planned |
+| status | planned (trued 2026-12-04): 11.4.0, in lane bm4-bm7, on 11.3.0's rim; it re-reads the rim's glide on release/11.2.0 (`49cc730ea`) first |
 | rests on | choice 26 B, ratified under IN O-426; the owner's order that scroll progress sits on the dock's own border, edge to edge (`docs/precepts/README.md:105-108`) |
 | DESIGN | §4.3; §3 (the window); §4.2 rule 4 |
 | sketch | `study/pass-2/delivery/sketch/scroll-progress-rim.next.css` |

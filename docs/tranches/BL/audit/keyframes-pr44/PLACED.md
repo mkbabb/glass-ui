@@ -1,6 +1,6 @@
 # keyframes PR #44: four asks placed (O-416)
 
-Relayed by value.js on 2026-11-20 from keyframes' PR #44 repair seat (`~/.dev-logs/owner-1112/O41/keyframes/repair/GLASS-RELAY.md`). Placed by triage `wf_026dccf8-16c` (`triage.js` here), one adversarial verify per group, read-only, on Opus. The full items are in `tokens-tooltip.json` and `reduced-motion-detent-exit.json`.
+Relayed by value.js on 2026-11-20 from keyframes' PR #44 repair seat (`<private-logs>/O41/keyframes/repair/GLASS-RELAY.md`). Placed by triage `wf_026dccf8-16c` (`triage.js` here), one adversarial verify per group, read-only, on Opus. The full items are in `tokens-tooltip.json` and `reduced-motion-detent-exit.json`.
 
 | Ask | Verdict | Release | Booked with | Placement |
 |---|---|---|---|---|

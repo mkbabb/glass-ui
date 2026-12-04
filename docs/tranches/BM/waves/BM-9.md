@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | 12.0.0 |
-| status | planned |
+| status | planned (trued 2026-12-04): 12.0.0; its census is B24 (`bl-1200-census.js`, read-only, any spare seat now), and the removals ride the 12.0.0 lanes after 11.4.0 publishes |
 | rests on | choices 2 A and 26 B, ratified under IN O-426; the release rule (a removal goes in a major); the owner's standing law that a consumer's dependence never keeps an obsolete API |
 | DESIGN | §4.3, §7.5, §8.1, §6.5 |
 | starts from | the census of each removed name at the sites' refs of the day; `study/pass-2/delivery/sketch/fading-scroll.next.css`, `scroll-chrome.next.css` and `useScrollChrome.next.ts` |

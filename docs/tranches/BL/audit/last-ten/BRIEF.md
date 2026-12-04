@@ -10,7 +10,7 @@
 
 ## What this pass adds (AUDIT.md section 7 lists what that audit could not reach)
 
-The shared rubric is `~/.dev-logs/owner-1112/LAST-TEN/RUBRIC.md` (value.js's; four site audits use it). This pass covers the rubric's items the first audit did not:
+The shared rubric is `<private-logs>/LAST-TEN/RUBRIC.md` (value.js's; four site audits use it). This pass covers the rubric's items the first audit did not:
 
 1. **Frame budget under a 4x CPU throttle** at phone sizes, for every open, close, drag and morph: dropped frames, longest frame, percent over 16.7 and 33 ms.
 2. **Interruption and reversal.** For every component that opens and closes or travels (Select, DropdownMenu, Popover, Tooltip, Dialog, Sheet and its detents, Accordion, Collapsible, the dock's collapse and layer change, Tabs indicator, Switch, Toast, Carousel, Pager): trigger the reverse at 25, 50 and 75 % of the travel and read whether it reverses from its current position with no restart and no jump (sample the animated property per frame across the reversal). State, per component, whether glass guarantees it.

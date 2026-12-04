@@ -1,6 +1,6 @@
 # atlas G3 to G15 and value.js's design study G1 to G17, placed (2026-11-19)
 
-Read against glass-ui 11.1.0, release/11.1.1 (a476d0cba), the 11.1.2 scope, the dock rulings (11.2.0), the Home Assistant placements (11.3.0) and PLAN.md (12.0.0). One Opus placer per group, each placement checked by an adversarial Opus verifier (`triage.js`; the verified JSON per group beside this file, with every citation). Sources: `sci-report/atlas/docs/tranches/U/design/OWNER-1117-GLASS-ROWS.md` (INBOUND O-413) and `~/.dev-logs/owner-1112/O41/study/STUDY.md` section 6 (O-414; two private photographs in its frames were not opened). Ids repeat across the two sources: atlas G4 is not the study's G4.
+Read against glass-ui 11.1.0, release/11.1.1 (a476d0cba), the 11.1.2 scope, the dock rulings (11.2.0), the Home Assistant placements (11.3.0) and PLAN.md (12.0.0). One Opus placer per group, each placement checked by an adversarial Opus verifier (`triage.js`; the verified JSON per group beside this file, with every citation). Sources: `sci-report/atlas/docs/tranches/U/design/OWNER-1117-GLASS-ROWS.md` (INBOUND O-413) and `<private-logs>/O41/study/STUDY.md` section 6 (O-414; two private photographs in its frames were not opened). Ids repeat across the two sources: atlas G4 is not the study's G4.
 
 | Source | Ask | Verdict | Release | Same as | Reading |
 |---|---|---|---|---|---|
@@ -43,4 +43,4 @@ Read against glass-ui 11.1.0, release/11.1.1 (a476d0cba), the 11.1.2 scope, the 
 
 ## Consumer witness for study G4 (2026-11-21, relayed by value-js-f3)
 
-fourier PR #33 (merged 2026-11-21) removed its own rule that widened the stage dock's triggers, because it was a shim. Its width check now stays red until fourier moves to 11.2.0 (test TRIGGER-CELL-WIDTH, O-414). At 390 the triggers measure 38 px against the dock's control cell. Frame: `~/.dev-logs/owner-1112/FRONTS/fourier/final/R-G4-trigger-width-390.jpg`. That red test is G4 part (1)'s consumer check in 11.2.0: the painted trigger takes the seat's size in the persistent regions as well as in the run. If the build seat limits the default to the run, fourier's test stays red, so the README must say so.
+fourier PR #33 (merged 2026-11-21) removed its own rule that widened the stage dock's triggers, because it was a shim. Its width check now stays red until fourier moves to 11.2.0 (test TRIGGER-CELL-WIDTH, O-414). At 390 the triggers measure 38 px against the dock's control cell. Frame: `<private-logs>/FRONTS/fourier/final/R-G4-trigger-width-390.jpg`. That red test is G4 part (1)'s consumer check in 11.2.0: the painted trigger takes the seat's size in the persistent regions as well as in the run. If the build seat limits the default to the run, fourier's test stays red, so the README must say so.

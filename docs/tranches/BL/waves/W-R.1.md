@@ -23,8 +23,8 @@ Two of the precept's budgets cannot be built from their text. "One shadow layer 
 4. **The blur value.** This one is the owner's (O-226 (c)): is the u/dp register (wash 4 px, quiet 6, resting 8, floating and overlay 0, saturate 1, control blur none) the library default, or atlas's preset over master's (10, 14, 16, 20, 22, saturate 1.5; `src/styles/tokens/glass.css:69-79`)? He answers on two captures of the same value.js popover and dock, one per register. The pass writes his answer as the one `backdrop-filter` value. If no answer has come when the pass runs, OQ-2 says what waits.
 
 **Fixtures.** One scratch page, built once, each scene captured at 1440 and 390 in light and dark:
-- frame 9's geometry: a card over gold ink on cream (`~/.dev-logs/owner-1110/shots/9.png`, the surah title card), at rest and mid-enter. It serves questions 1 and 4, G6 (§2.6) and the enter grammar (§2.2);
-- frame 2's geometry: a control inside a glass capsule (`~/.dev-logs/owner-1110/shots/2.png`, a glass disc inside the dock's plate), for question 2, beside a Card holding a Select trigger and a ToggleGroup, and a popover holding a listbox;
+- frame 9's geometry: a card over gold ink on cream (`<private-logs>/shots/9.png`, the surah title card), at rest and mid-enter. It serves questions 1 and 4, G6 (§2.6) and the enter grammar (§2.2);
+- frame 2's geometry: a control inside a glass capsule (`<private-logs>/shots/2.png`, a glass disc inside the dock's plate), for question 2, beside a Card holding a Select trigger and a ToggleGroup, and a popover holding a listbox;
 - value.js's popover and dock, for question 4;
 - one elevation strip: a Card, a popover, a Dialog and the dock on the same ground, for question 3.
 

@@ -393,3 +393,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Read:** 11.2.0 folds every dock after one fixed idle window (`DOCK_COLLAPSE_DELAY_MS = 6000`, constants.ts:61). Atlas's own line folded by dwell (G-03, `bd82a5425`: clamp(0.5 x dwell, 400 ms, 2.4 s)), from the owner's ask O-275 of 11-12. The booking had it in 11.3.0 (T-7).
 - **Ruling (18:45):** the dwell fold moves to rc.5. Its driver, `bl-1120-dock-linger.js`, is written and queued for the next free glass seat, and is cut over MB-08 and atlas-minor's rows.
   - Atlas was told, will not work around the hold, and asks for word when rc.5 is built and when it publishes. Every site with a dock gets a SITES note.
+- **Wedding desk at four seats (18:46):** the owner sent new invitation asks at 18:38. The desk runs four seats for about an hour (fix, Fable design, contract reader, tracker), so glass and the desk hold eight. Glass keeps its four mid-seat runs and refills no seat, holding the queued dwell fold too, until the desk is back to two.
+
+## 2026-12-04 18:55 to 18:57: the records seat closes
+
+- **Records seat** (`wf_a4514b18-e09`, two rounds, holds after fixes):
+  - B16's and B17's briefs are in RELEASE-TRAIN.md below line 1014, which moved the train's later lines by 30; TOTALITY.md's 47 citations are re-pointed by `records/totality-repoint.patch`, applied.
+  - The booking critic's items are fixed: owner note item 1 quotes the November restraint ruling, and the stretch is not built by default.
+  - Four letters went out at 17:53, to atlas, value.js (with keyframes', fourier's and daraksha's sections), Home Assistant and gaggle.
+  - 592 landed branches were deleted with `-d` and logged. Refused: backup/release-11.1.0-fix2-attempt and worktree-wf_ca1b0f4b-227-71 (not merged), and the bl/demo worktree (untracked files). These go to the owner's housekeeping question.
+  - The register word is fixed. BM's PROGRESS, BM.md and each wave's status line are trued. The BM-12 fold waits for M-26.
+  - The private log paths in 57 docs are rewritten to a placeholder.
+- **Critic 2's item, corrected by the orchestrator** (RECORD.md section 10): rc.1's DataTable rows reached fourier and gaggle, not atlas, so close-1120's notes send them to atlas. That step also says the dwell fold moves to rc.5 and that the long-press name shows outside a folded dock.
+- **The master push is held.** Six of master's 124 unpushed commits name owner folders in path strings, the O62 folder among them, and the repository is public. The tip rewrite cures five of the six; `BM/driver/bm-b22-design.js:13` is cured once B22 ends. History still holds the old lines, so the push waits for the owner's word on a history rewrite. No release depends on master.

@@ -92,7 +92,7 @@ Sources: `design/intent-motion/BRIEF.md`, `STUDY.md`, `OWNER-READ.md`, `challeng
 
 **What it proposed.** The collapse study ran fourteen passes and closed on 10 November. It handed the redesign its carrier: one body that steps every part of the dock on the dock spring, the plate moved with no scale, its edge the only clip. Its content exchange was not built. The redesign has run nine build-and-measure passes since 13 November. What you will see when it ships, by its owner page: rounded in every frame; width and height glide together; the old controls fade under the closing edge and the folded face fades in after them; the dock stays 6 s after you leave (3 s for a controls dock); a scroll never opens it; a press elsewhere closes it; a menu or dialog opened from the dock holds it open; a layer change is one movement; a small round controls dock for a page's own controls; names above icons on hover; icons at nine tenths of their seat; a firmer plate; 17 names no site uses deleted. The theme toggle ships as its own round dock in 11.2.0; fusing waits for 12.0.0.
 
-**What you chose.** "ONE dock", "Rounded.", a longer dwell (12 Nov, 21:48), icons "2x bigger with not so much padding" and "the dock is a bit too transparent. Smooth out the animations" (both 15 Nov). None of the 22 questions on the owner page has an answer, and the collapse study's one question (the content exchange or the timed fade) took its default, the fade. Recorded in `audit/INBOUND.md` and `~/.dev-logs/owner-1112/ORDER.md` (the 25th and 26th orders).
+**What you chose.** "ONE dock", "Rounded.", a longer dwell (12 Nov, 21:48), icons "2x bigger with not so much padding" and "the dock is a bit too transparent. Smooth out the animations" (both 15 Nov). None of the 22 questions on the owner page has an answer, and the collapse study's one question (the content exchange or the timed fade) took its default, the fade. Recorded in `audit/INBOUND.md` and `<private-logs>/ORDER.md` (the 25th and 26th orders).
 
 **What landed.**
 
@@ -170,7 +170,7 @@ The study ran the same day.
 
 **What it proposed.** One geometry rule: the track, the fill's end and the knob are circles of one size on one line at every value. The knob fills the band's height. The fill is the colour of the text beside it at full strength. The knob takes the page's colour. The magnifier and the frost behind a held slider go. The expanded view: on a press, on Tab or when the mouse rests, a rounded shell grows out of the track, the knob grows inside it, and the value shows above while you change it. It is bigger, not finer. Planned: the geometry in a patch, the expanded view behind a setting in 11.2.0, then the default in 12.0.0.
 
-**What you chose.** The three questions (knob colour, the light theme and colour slider's ring, bigger not finer) have no reply. Your later orders overtook the knob. On 19 November: "the thumbs should not be so fully rounded--though they should be capped and invisible, like your's just pulling the track". The same evening you said "yes" to a thin capped line for colour ramps. Both are in `~/.dev-logs/owner-1112/ORDER.md` (the 42nd and 43rd orders) and placed in 11.3.0.
+**What you chose.** The three questions (knob colour, the light theme and colour slider's ring, bigger not finer) have no reply. Your later orders overtook the knob. On 19 November: "the thumbs should not be so fully rounded--though they should be capped and invisible, like your's just pulling the track". The same evening you said "yes" to a thin capped line for colour ramps. Both are in `<private-logs>/ORDER.md` (the 42nd and 43rd orders) and placed in 11.3.0.
 
 **What landed.** 11.0.2 (15 Nov): one height and one radius, so the thumb fills the track and every end is concentric; the colour slider's handle became a ring; the held magnifier and its frost became opt-in; a thumb colour token; a focus outline under forced colours. One difference from the study: the release paints the thumb in the text colour, not the page's colour, so it reads on the track at the minimum.
 
@@ -271,7 +271,7 @@ Sources: `design/marks/OWNER-READ.md`, `AB.md`, `challenge.md`, `fold.md`, `inbo
 
 **With the new glass study.** Agrees, and folds it in: the new study refuses every specular, sheen and glow and credits their deletion to 12.0.0. It does not mention this 11.1.2 patch, which takes the light off controls sooner.
 
-Sources: `design/specular/BRIEF.md`, `STUDY.md`, `SPEC.md`, `OWNER-READ.md`, `RULING.md`, `PROTOTYPE.md`; `driver/glass-11.1.1-scope.md` (the 11.1.2 scope, "Added 2026-11-16: the specular change"); `audit/INBOUND.md` rows O-339, O-367, O-367a; `~/.dev-logs/owner-1112/ORDER.md` (the 24th order); branch `bl/specular/proto` @ `3795843de`; new study `BM/study/UNION.md` rows L8 and G4.
+Sources: `design/specular/BRIEF.md`, `STUDY.md`, `SPEC.md`, `OWNER-READ.md`, `RULING.md`, `PROTOTYPE.md`; `driver/glass-11.1.1-scope.md` (the 11.1.2 scope, "Added 2026-11-16: the specular change"); `audit/INBOUND.md` rows O-339, O-367, O-367a; `<private-logs>/ORDER.md` (the 24th order); branch `bl/specular/proto` @ `3795843de`; new study `BM/study/UNION.md` rows L8 and G4.
 
 ## 9. The engagement register
 

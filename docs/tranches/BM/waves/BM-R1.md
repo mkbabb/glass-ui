@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | BM's parts minor, after the dock-redesign minor; its number is the next minor free when it cuts (IN O-429) |
-| status | planned |
+| status | planned (trued 2026-12-04): 11.4.0's candidate, cut by its release seat (release-1140) after 11.3.0 publishes and BM-3 to BM-7, BM-13 and the design-approved waves land |
 | rests on | the release rule (a changed default look goes in a minor; nothing a site calls is removed); D§11 |
 | DESIGN | §11; §15.3 |
 | gates | G-1, G-2, G-3 and G-5 re-read on the candidate; G-4's reading on every site's built entry |

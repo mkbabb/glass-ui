@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | BM's parts minor, with BM-3's settle player; if keyframes.js's sampler has not shipped when that minor cuts, the next minor, named by its work. `:draggable` keeps today's drag on today's indicator through this minor, and it, the two exports the drag path calls and DockLayerGroup's switcher leave in 12.0.0 (BM-9) |
-| status | planned; lands with BM-3's step 2 |
+| status | planned (trued 2026-12-04): 11.4.0, in lane bm4-bm7 with BM-7, after BM-3's step 2 (keyframes.js 6.6.0 is on npm) and 11.3.0's run |
 | rests on | choices 15 A, 16 A, 17 A, 18 C, 19 B, 20 A and 21 A (Q3, Q4, Q5, Q8, Q15, Q16, Q21), ratified under IN O-426; O-4 ("one object moves, at its own size") |
 | DESIGN | §8.1, §7.2; with §5.3, §10.1, §10.3, §10.4 |
 | starts from | `study/pass-6/fold/sketch/selectionMark.next.ts`, `mark.next.css` and `playSpring.ts`; the readings `pass-6/fold/fold.json` and `forced-colors.json` |

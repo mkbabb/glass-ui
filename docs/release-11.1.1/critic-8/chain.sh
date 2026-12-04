@@ -13,7 +13,7 @@ from=${1:-1}
 echo "CHAIN-START $(date +%T) from step $from head $(git -C $W rev-parse --short HEAD) load $(sysctl -n vm.loadavg)" >> $L/runs.out
 
 if (( from <= 1 )); then bash $D/gates.sh; fi
-wait_power() { while ! ~/.dev-logs/owner-1112/power-ok.sh 2>>$L/power.txt; do sleep 60; done; }
+wait_power() { while ! ${PRIVATE_LOGS:?}/power-ok.sh 2>>$L/power.txt; do sleep 60; done; }
 
 if (( from <= 2 )); then
   for project in chromium-phone chromium-desktop webkit-phone webkit-desktop; do

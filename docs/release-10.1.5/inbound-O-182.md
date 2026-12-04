@@ -2,7 +2,7 @@
 
 **The owner's order, 2026-11-06 09:26, verbatim:** "globally all dock items are far too blurred with a halo effect."
 - **Relayed by:** sci-report-ef.
-- **Frame:** `~/.dev-logs/owner-2026-11-06-dock-halo/atlas-dock-halo.png`.
+- **Frame:** `<private-logs>/atlas-dock-halo.png`.
   - It shows atlas's side GlassDock in dark mode.
   - A bright white glow, about 10–20 px wide, runs around the whole plate outline and spills onto the page, so the edge reads blurred.
   - Gregg's page dock shows a milder version of it.

@@ -27,7 +27,7 @@ The superseded model rules (Fable for orchestration on 11-10, "No fable usage fo
 
 ## What I did not read
 
-- The owner's frames and screenshots (none opened), and nothing under `~/.dev-logs/owner-1112/O41` or `O62`.
+- The owner's frames and screenshots (none opened), and nothing under `<private-logs>/O41` or `O62`.
 - The full bodies of the longest INBOUND rows past their placement lines. For each owner row I took the inbound reader's booking trace and checked the commits and tags it cites for the done claims I kept.
 - The wedding desk's own records (`~/Documents/wedding-venue-scout`, `~/Programming/wedding`) beyond what BL quotes, so the capsule placement answer, if the owner gave one there, is not seen.
 - BJ's records: a grep for owner lines dated November found none outside its audit corpus; the bj reader covers BJ.

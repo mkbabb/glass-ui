@@ -210,7 +210,7 @@ Prod measurements from one run, with the second run owed (headless shell, ANGLE 
 - Dark: field L p05/p50/p95 of 0.31/0.34/0.43, C p50 of 0.09–0.11, L sd of 0.046–0.065, and hue sd of 7.2° (default seed) or 1.2° (145).
 - Light: L p50 of 0.74–0.75 and L sd of 0.025–0.031.
 
-The evidence, on the value host, is `~/.dev-logs/o1105/aurora/` (r1.json, grid.json, sweep.json, frames).
+The evidence, on the value host, is `<private-logs>/aurora/` (r1.json, grid.json, sweep.json, frames).
 
 **(2) Perceptual-amplitude-invariant modulation (provisional).** valueVariance, breath and the swirl lean multiply in linear light. Their visible ΔL is about L·((1+k)^⅓ − 1), so the breath reads weaker in dark: an inferred 0.38× light at the old dark mean, and 0.62× at value's new dark p50 of 0.49.
 

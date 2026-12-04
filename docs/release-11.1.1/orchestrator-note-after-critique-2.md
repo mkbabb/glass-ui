@@ -14,7 +14,7 @@ Items 2 to 4 are defects with their cures stated in the critique; they need no r
 
 # Added: an outside witness for rows 1 and 2 (value.js's production check of color.babb.dev on 11.1.0, 2026-11-16)
 
-value.js filmed the dock's Select as a phone sheet at 390x844 with touch, on the GPU lane, two runs. On 11.1.0 every close path empties the sheet between two painted frames (6.4 to 26.1 ms after the input) and a 192x326 plate appears under the trigger and recedes there: rows 1 and 2's fault, from `sheet-width.ts:24-35`. Frame data: `~/.dev-logs/owner-1112/PROD-1116/color/data/leave-screencast-presence.json`; strips `~/.dev-logs/owner-1112/PROD-1116/color/films/strip-m390t-pages-*.png`.
+value.js filmed the dock's Select as a phone sheet at 390x844 with touch, on the GPU lane, two runs. On 11.1.0 every close path empties the sheet between two painted frames (6.4 to 26.1 ms after the input) and a 192x326 plate appears under the trigger and recedes there: rows 1 and 2's fault, from `sheet-width.ts:24-35`. Frame data: `<private-logs>/PROD-1116/color/data/leave-screencast-presence.json`; strips `<private-logs>/PROD-1116/color/films/strip-m390t-pages-*.png`.
 
 Two things its film adds to row 1's witness, which drives pick, press outside and Escape:
 - **Five close paths, not three:** tap outside, Escape, a tap on the trigger, a tap on the current item, a tap on another item. Row 1's witness covers all five, both engines.

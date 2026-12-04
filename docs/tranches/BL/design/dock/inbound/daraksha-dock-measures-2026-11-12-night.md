@@ -1,6 +1,6 @@
 # daraksha's dock measurements, 2026-11-12 night (via value.js)
 
-Production master 793bed5, glass 11.0.1, the dock on its defaults (collapse default, opens on hover, fit-content). Data: `~/.dev-logs/owner-1112/ship/dock-5th/`; filmstrips: `~/.dev-logs/owner-1112/frames-6th/dock/`.
+Production master 793bed5, glass 11.0.1, the dock on its defaults (collapse default, opens on hover, fit-content). Data: `<private-logs>/ship/dock-5th/`; filmstrips: `<private-logs>/frames-6th/dock/`.
 
 | Reading | Value |
 | --- | --- |
@@ -14,6 +14,6 @@ Production master 793bed5, glass 11.0.1, the dock on its defaults (collapse defa
 | The layer swap | the dock's width changes in one frame; the controls pass through fully transparent |
 | The end of an unfold | edge content pops in late |
 | Content against the closing plate | the Portraits "terms" content sat 11 px outside at 0.84 opacity at 1800 px |
-| The options panel | 13 px padding all round, so the owner's "contained properly" may be the ToggleGroup chips' heights (frame `~/.dev-logs/owner-1112/shots/35.png`) |
+| The options panel | 13 px padding all round, so the owner's "contained properly" may be the ToggleGroup chips' heights (frame `<private-logs>/shots/35.png`) |
 
 Asked of glass: the dock's open and close progress published as a custom property so siblings can follow it; the three timings as tokens (60 ms, 3.6 s, 840 ms); a fission seat; a hover-label seat variant; popovers closing with the fold.

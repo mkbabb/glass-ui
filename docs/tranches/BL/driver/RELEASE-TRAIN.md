@@ -1011,7 +1011,37 @@ The base is a `git archive` of the named ref, excluding `docs/`, in `DIR/trees/`
 - Witnesses: as B8, each lane's witness RED on v11.1.1 (v11.1.2 once tagged) and GREEN on the stack in both engines; atlas's /sci at mount, its phone route and its box suites.
 - Stacks: section 6.2's order.
 
-**B16 and B17** (the API rows and AvatarStack) move with their rows to the next minor (D13). Their round-1 briefs stand, with base "master after 11.2.0 merges".
+**B16 and B17** (the API rows and AvatarStack) move with their rows to the next minor (D13). Their round-1 briefs stand, with base "master after 11.2.0 merges". They are copied here from the round-1 plan (`wf_8e1e5d2c-85f`) on 2026-12-04 with five changes: the base; B17's convergence date, which was Dec 2 12:00 and is now "when the minor cuts"; and three notes added since the plan: "(M-22 is dropped)" and section 9's T-29 to T-33 in B16, and "(M-16)" after LF-55 in B17.
+
+**B16. `bl-m1-api.js`**
+- Folder: `design/m1-api/`.
+- Base: master after 11.2.0 merges.
+- Rounds: 1 to 3.
+- Builds rows M-17 to M-23 (M-22 is dropped): the room corner, whose name this seat sets, and each name moved out of 11.1.2. Section 9's placement adds T-29 to T-33.
+- Witnesses:
+  - each prop, attribute, token and event in vitest, plus one browser cell each where it paints;
+  - FourierField without WebGPU sets its attribute and sends its event;
+  - the room corner at 24 px on a floating Card over the page.
+- Stacks: over surfaces (Dialog, Sheet), menus (Tooltip), dock-rows (the reserve attribute) and B14.
+
+**B17. `bl-m1-avatar-stack.js`**
+- Folder: `design/avatar-stack/`.
+- Base: master after 11.2.0 merges.
+- Rounds: one design loop (a pass, a critique against the laws, a fold, repeated until two critiques in a row find nothing blocking), then build rounds 1 to 3.
+- Builds LF-55 (M-16) as `audit/hassio-r14/PLACED.md` specifies it:
+  - an overlap and a ring as tokens;
+  - `max` with "+N", named "and N more";
+  - status marks whole and above;
+  - the consumer's group name;
+  - it seats in a DockControl at the glyph size without changing the seat's size.
+- Witnesses:
+  - the stack at each Avatar size;
+  - the "+N" name read by the accessibility tree;
+  - the seat's box unchanged with the stack in it;
+  - the status marks unclipped;
+  - a list row.
+- Stacks: over dock-frames (the DockControl).
+- If the design has not converged when the minor cuts, see D6.
 
 ### 11.3.0
 

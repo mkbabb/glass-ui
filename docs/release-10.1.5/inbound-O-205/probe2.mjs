@@ -1,13 +1,13 @@
 // L2-dock falsifier probe. One Chromium per run, a context per cell, all closed in finally.
 // usage: node probe.mjs <baseURL> <tag> [legs=icons,collapsed,ellipse,overlap,axe,prm]
-import { chromium } from "/Users/mkbabb/.dev-logs/owner-1109/L2-dock/wt/node_modules/playwright/index.mjs";
-import AxeBuilder from "/Users/mkbabb/.dev-logs/owner-1109/L2-dock/wt/node_modules/@axe-core/playwright/dist/index.mjs";
+import { chromium } from "<private-logs>/L2-dock/wt/node_modules/playwright/index.mjs";
+import AxeBuilder from "<private-logs>/L2-dock/wt/node_modules/@axe-core/playwright/dist/index.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const base = process.argv[2] ?? "https://daraksha.babb.dev";
 const tag = process.argv[3] ?? "run";
 const legs = new Set((process.argv[4] ?? "one,icons,collapsed,rounded,layers,animated,side,ellipse,overlap,axe,prm").split(","));
-const out = `/Users/mkbabb/.dev-logs/owner-1109/L2-dock/runs/${tag}`;
+const out = `<private-logs>/L2-dock/runs/${tag}`;
 mkdirSync(out, { recursive: true });
 const WIDTHS = [360, 390, 430, 820, 1440];
 const SCHEMES = ["light", "dark"];

@@ -25,7 +25,7 @@ case $2 in webkit-*) EX=(--exclusive webkit) ;; *) EX=() ;; esac
 # A queued probe (hook.sh) runs before the part, one heavy run at a time.
 D=$W/docs/release-11.1.1/critic-8
 if [ -f $D/hook.sh ]; then mv $D/hook.sh $D/hook.ran.sh; bash $D/hook.ran.sh >> $L/hook.out 2>&1; fi
-while ! ~/.dev-logs/owner-1112/power-ok.sh 2>>$L/power.txt; do sleep 60; done
+while ! ${PRIVATE_LOGS:?}/power-ok.sh 2>>$L/power.txt; do sleep 60; done
 start=$(date +%s)
 lstart=$(sysctl -n vm.loadavg)
 cd $T/tests-visual && GLASS_UI_DEMO_OWN=1 GLASS_UI_DEMO_PORT=$P GLASS_UI_DEMO_URL=http://localhost:$P PI_REPORT=$L/$4.json \

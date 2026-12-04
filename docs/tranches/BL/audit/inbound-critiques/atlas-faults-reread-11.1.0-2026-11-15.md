@@ -3,7 +3,7 @@
 To the glass-ui maintainers, 15 November 2026.
 
 Two audits of the Connectivity Atlas listed faults we attributed to glass:
-`~/.dev-logs/owner-1112/LAST-TEN/atlas/GLASS-FAULTS.md` (rows GF-1 to GF-9 below, by section number) with
+`<private-logs>/LAST-TEN/atlas/GLASS-FAULTS.md` (rows GF-1 to GF-9 below, by section number) with
 its wider list `FINDINGS.md` (L-rows and the folded PA rows), and
 `sci-report/atlas/docs/tranches/U/design/PHONE-AUDIT-GLASS-2026-11-15.md` (rows 1 to 8, which are G-1 to G-8
 in its wider list `PHONE-AUDIT-2026-11-15.md`). Both audits ran on the Atlas's own glass line

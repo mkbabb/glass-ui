@@ -1,6 +1,6 @@
 # Input to the dock loop: daraksha's dock at the owner's 2x (value.js, 2026-11-15)
 
-A measured data point for O-368 (glyphs twice as big, less padding) and O-370 (the dock a bit too transparent). Site PR #63, not yet live. Frames, read-only: `~/.dev-logs/owner-1112/frames-dock-2x/` (`compare-119-before-after-1440-dark.png`; hover and press crops `after-1440-*-hover-crop2x.png`, `*-press-crop2x.png`). It extends `INPUT-glyph-ratio-2026-11-15.md` and `INPUT-plate-opacity-2026-11-15.md`.
+A measured data point for O-368 (glyphs twice as big, less padding) and O-370 (the dock a bit too transparent). Site PR #63, not yet live. Frames, read-only: `<private-logs>/frames-dock-2x/` (`compare-119-before-after-1440-dark.png`; hover and press crops `after-1440-*-hover-crop2x.png`, `*-press-crop2x.png`). It extends `INPUT-glyph-ratio-2026-11-15.md` and `INPUT-plate-opacity-2026-11-15.md`.
 
 ## What the site settled on
 - Glyph box 40 px in a 44 px seat (0.91 of the seat; each drawing fills 0.73 to 0.87 of the seat's height). His frame had 20 px; master had 30.

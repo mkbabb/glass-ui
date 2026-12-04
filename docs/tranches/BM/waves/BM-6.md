@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | BM's parts minor |
-| status | planned |
+| status | planned (trued 2026-12-04): 11.4.0, in lane bm6-presentations, after M-4 (the Dialog that enters from its opener) lands in 11.2.0-rc.5 |
 | rests on | choices 10 C (today's grow, O-171), 11 B, 12 B and 14 B (Q9, Q11, Q22), ratified under IN O-426; 11.1.1's exits (IN O-434); the owner's opening order (IN O-410: "menus and popovers open from their trigger on a spring and settle") |
 | DESIGN | §5.2, §6.3, §6.5; with §4.4, §5.3, §10.6, §10.7 |
 | starts from | 11.1.1's exits (`release/11.1.1`); `study/pass-9/fold/sketch/usePresent.next.ts`, `dialog-veil.next.css` and `bud.next.css`; `study/pass-4/shape/sketch/bud-bloom.next.css` |

@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | release | 12.0.0, with BL's 12.0.0 rows (W-R.1's register, the luminance clamp's removal) and W-I.8's `beside` slot |
-| status | planned |
+| status | planned (trued 2026-12-04): 12.0.0's candidate, cut after the 12.0.0 lanes, which start when 11.4.0 publishes |
 | rests on | the release rule (a removed or renamed public name, or one whose meaning changes, goes in a major; a changed default look, boxes included, goes in a minor); D§11 |
 | DESIGN | §11; §15.3 |
 | gates | G-6 (BM-12 ships only if it holds); G-7; G-1, G-2, G-3 and G-5 re-read on the candidate; G-4's reading on every site's built entry; the goo's frame-gap reading recorded |

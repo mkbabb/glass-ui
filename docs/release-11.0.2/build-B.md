@@ -160,7 +160,7 @@ RED on v11.0.0, not on v11.0.1: the row was closed before this branch. No CHANGE
   (`uBodyRadius + |uPulseAmp| + uNoiseAmp`, value's own metric, canvas UV) had no bound; both
   upload legs now read one `resolveBodyBreath()` (`composables/bodyBreath.ts`), which holds
   the breath to the room `BODY_BOX_HALF` (0.5 body units, 0.3125 UV) leaves after the radius
-  and the noise. The edge trigger alone is value's own trial (`~/.dev-logs/o1110/D1-blob`,
+  and the noise. The edge trigger alone is value's own trial (`<private-logs>/D1-blob`,
   fix-r1: sweep 0.318, still past the box), and the bound alone would leave the kick stacking.
 - **Witness.** `tests/components/custom/blob/blob-breath.test.ts`, vitest over the real
   pointer, mood, satellites and simulation, a pointer driven through `pointermove` on a 200 px
