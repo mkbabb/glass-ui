@@ -189,16 +189,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Sheet-rows rounds 5 and 6 launched:** `bl-1120-sheet-rows-r5.js`, run `wf_1b106ab0-2e3`, task `w3jub8x3t`. MB-08 lands only over row 203. If it has not held when rc.4 is cut, it goes to the next candidate or 11.2.1.
 - CI on `908a3d985` (the Blob's last five rows) is green: run 47342523412. The wedding desk is at 0 seats.
 
-## 2026-12-04 09:05 to 09:15: dock-rail rounds 9 and 10 closed, a scope ruling, round 11 launched
+## 2026-12-04 09:05 to 09:06: dock-rail rounds 9 and 10 closed, a scope ruling, round 11 launched
 
 - **Dock-rail** (`wf_6a2ff87a-991`) closed rounds 9 and 10 without holding on GM-12. Each round cured the last one's block and found a new way the hand-off overrides a site's own animation:
   - round 8: `finish()`;
   - round 9: `pause()` and `play()` take a CSS animation off its play state;
   - round 10: a per-frame time write over a page's seek, restart or reverse.
-- **Ruled** (RELEASE-TRAIN section 8, 09:10): the hand-off takes up only glass's own animations (the rim's glide and the fade's) and leaves every site animation alone.
+- **Ruled** (RELEASE-TRAIN section 8, 09:06): the hand-off takes up only glass's own animations (the rim's glide and the fade's) and leaves every site animation alone.
 - **Dock-rail rounds 11 and 12 launched:** `bl-1120-dock-rail-r11.js`, run `wf_ffb64325-831`, task `wckl8e799`. The capsule slot's build waits on it.
 
-## 2026-12-04 09:15 to 09:30: the capsule slot designed, its build launched
+## 2026-12-04 09:06 to 09:08: the capsule slot designed, its build launched
 
 - **Design** (Fable, frontend-design skill): `design/capsule-slot/DESIGN.md` and `mock.html`, commits `381acc625` and `fcd6714bc`.
   - The slot is one `#capsule` with no prop, one token (`--dock-capsule-gap`), and `data-capsule` on the root when the slot is authored.
@@ -208,3 +208,4 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Placement is the invitation's CSS. The wedding desk put it to Mike with the recommendation that the capsule hold still. Until he answers, the build lets a site choose either placement.
 - **Wedding desk told:** the slot's name, the adoption sections and the mock.
 - **Build launched over GM-12 as it stands:** `bl-1120-capsule-slot.js`, run `wf_975d0deb-ffc`, task `wvayhf04u`, max 3 rounds. It is re-cut over the head when GM-12 lands.
+- Clock note: the last two sections first carried times ahead of this Mac's clock (09:10 to 09:30). They were corrected at 09:09 to its clock. Two running drivers keep the early stamps in their text, left so their runs can resume from cache: dock-rail round 11's "09:10" and the capsule build's "09:25". Every record time from here is taken from `date` at the moment of writing.

@@ -456,7 +456,7 @@ The lane shares `GlassDock.vue`, `useDockState.ts` and the morph with the dock-r
 2. **The fold on the invitation's centred layout.** M-26 puts the two seats inside the folded face, so where the dock is centred something has to travel when it folds. As designed and as the example in 6.1 lays it out, the folded dock sits centred and the two seats travel to it: about 270 px at 1440 and 68 at 390. The other choice holds the capsule still and lets the folded dock rest at the right end of the open footprint, beside where the capsule stood. The invitation's own check reads the capsule moving 0 px through a fold today; only the second choice keeps that reading. Either is the site's CSS (the second keeps the reserve the site has, with the dock at its end). Which should the invitation have?
 
 
-**The orchestrator's calls (2026-12-04 09:20), standing until Mike says otherwise.**
+**The orchestrator's calls (2026-12-04 09:07), standing until Mike says otherwise.**
 - Question 1, the library's look: one shadow cast by the root, as the mock draws it. A site that wants two can put a shadow on `.dock-plate` in its own CSS.
 - Question 2 is the invitation's CSS, so the wedding desk asks Mike. The recommendation is the second choice: the capsule holds still and the folded dock rests at the right end of the open footprint. It keeps the invitation's 0 px reading of the capsule through a fold, where the centred layout moves the seats about 270 px at 1440.
 
