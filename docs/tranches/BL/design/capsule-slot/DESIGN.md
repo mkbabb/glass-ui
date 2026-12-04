@@ -458,7 +458,7 @@ The lane shares `GlassDock.vue`, `useDockState.ts` and the morph with the dock-r
 
 **The orchestrator's calls (2026-12-04 09:20), standing until Mike says otherwise.**
 - Question 1, the library's look: one shadow cast by the root, as the mock draws it. A site that wants two can put a shadow on `.dock-plate` in its own CSS.
-- Question 2 is the invitation's CSS, so the wedding desk asks Mike. The recommendation is the second choice: the capsule holds still and the folded dock rests at the right end of the open footprint. It keeps the invitation's 0 px reading, and the seats then travel only the neck's width instead of 270 px.
+- Question 2 is the invitation's CSS, so the wedding desk asks Mike. The recommendation is the second choice: the capsule holds still and the folded dock rests at the right end of the open footprint. It keeps the invitation's 0 px reading of the capsule through a fold, where the centred layout moves the seats about 270 px at 1440.
 
 ---
 
