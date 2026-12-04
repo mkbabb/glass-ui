@@ -26,11 +26,14 @@
 //                       (the engine-without-content-visibility path).
 // Both gate the same empty-`Set` `isRunning()` check, so the loop runs only when both
 // agree the surface is visible.
+// "validating" is the WebGPU substrate's own park across its pipeline probe, so the
+// probe's play never lifts the owner's "manual" pause. No consumer handle takes it.
 export type CanvasSuspendReason =
     | "tab-hidden"
     | "off-screen"
     | "off-screen-io"
-    | "manual";
+    | "manual"
+    | "validating";
 
 // The backing-store sizer and its `BackingSize`/`DprPolicy` types live in the
 // colocated `backingSize` leaf and ship from THERE — this module consumes the sizer and
@@ -203,8 +206,17 @@ export function createCanvasLifecycle(
     // function, every call-site (presize, RO, CV-reveal, IO-reveal, wake) routes through
     // it so the backing can NEVER drift to the 300×150 default behind a stuck consumer
     // closure.
-    function sizeAndUpload(): void {
-        options.resize(sizeBacking(canvas, dprPolicy));
+    // The last layout box the ResizeObserver delivered. Once there is one, every size
+    // is taken from it, so a re-measure reads no layout and never takes a transformed
+    // rect; until then the sizer measures the canvas.
+    let observedBox: { w: number; h: number } | undefined;
+    function sizeAndUpload(observed?: { w: number; h: number }): void {
+        if (observed) observedBox = observed;
+        const size = sizeBacking(canvas, dprPolicy, observedBox);
+        options.resize(size);
+        // A new backing size clears the buffer. A running loop paints it on its next
+        // frame; a parked or paused surface is repainted here.
+        if (size.changed && armed && hooks) wake();
     }
     const resize = sizeAndUpload;
 
@@ -214,6 +226,8 @@ export function createCanvasLifecycle(
     const isRunning = (): boolean => suspended.size === 0;
 
     let raf = 0;
+    // The elapsed time of the last frame drawn, which a paused surface repaints at.
+    let lastElapsed = 0;
     let startTime = typeof performance !== "undefined" ? performance.now() : 0;
     let hooks: CanvasFrameHooks | null = null;
     let armed = false;
@@ -226,17 +240,59 @@ export function createCanvasLifecycle(
     function tick(): void {
         if (!isRunning() || !hooks) return;
         const elapsed = (performance.now() - startTime) / 1000;
+        lastElapsed = elapsed;
         const t = hooks.time ? hooks.time(elapsed) : elapsed;
         hooks.frame(t);
-        announceFieldPaint(canvas);
+        painted();
         raf =
             !reducedMotion && hooks.shouldContinue() ? requestAnimationFrame(tick) : 0;
     }
 
     function wake(): void {
-        if (!armed || !isRunning() || raf || !hooks) return;
+        if (!armed || raf || !hooks) return;
+        if (!isRunning()) {
+            owesFrame = true;
+            return paintPaused();
+        }
         if (reducedMotion) tick();
         else raf = requestAnimationFrame(tick);
+    }
+
+    // A surface its owner paused still answers a change (a colour, a size, a restored
+    // context): a wake paints one frame at the time the pause held, on the next
+    // animation frame, and schedules nothing after it. It reads no layout. A change
+    // that lands while the surface is also parked off screen or in a hidden tab is
+    // kept, and painted when the surface returns (`resume`). The first frame is owed
+    // from the start.
+    let owesFrame = true;
+    // The frame a field paint last landed in, by the document timeline's frame time, so
+    // a resume in a frame a held paint has drawn (a colour change, then a consumer's
+    // resume and pause) does not draw it again.
+    let paintedFrame: number | null = null;
+    function painted(): void {
+        announceFieldPaint(canvas);
+        paintedFrame = frameTime();
+        owesFrame = false;
+    }
+    const frameTime = (): number | null => {
+        const t = typeof document !== "undefined" ? document.timeline?.currentTime : null;
+        return typeof t === "number" ? t : null;
+    };
+    const paintedThisFrame = (): boolean => {
+        const t = frameTime();
+        return t !== null && t === paintedFrame;
+    };
+    let pausedPaint = 0;
+    const onlyPaused = (): boolean =>
+        suspended.size === 1 && suspended.has("manual") && options.mode !== "capture";
+    function paintPaused(): void {
+        if (pausedPaint || !onlyPaused()) return;
+        pausedPaint = requestAnimationFrame(() => {
+            pausedPaint = 0;
+            if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
+            hooks.frame(hooks.time ? hooks.time(lastElapsed) : lastElapsed);
+            painted();
+        });
     }
 
     function onReducedMotionChange(next: boolean): void {
@@ -267,17 +323,16 @@ export function createCanvasLifecycle(
     function resume(reason: CanvasSuspendReason = "manual"): void {
         const wasSuspended = !isRunning();
         suspended.delete(reason);
-        if (wasSuspended && isRunning() && armed && hooks) {
+        if (!armed || !hooks) return;
+        if (wasSuspended && isRunning()) {
             startTime = performance.now() - 1000;
-            // Re-measure on wake: a surface that was content-skipped (or scrolled
-            // offscreen) may have changed box while parked, and the ResizeObserver
-            // does not fire for a skipped subtree. Without this the buffer keeps the
-            // size it last had — a stale/zero buffer paints as a black band over the
-            // re-shown box. resize() is idempotent (no-op when the buffer already
-            // matches), so a same-size wake costs nothing.
-            resize();
-            tick();
-        }
+            // No measure here, so a resume reads no layout: the ResizeObserver tracks
+            // the box while the loop is parked, and a content-skipped or off-screen
+            // surface is re-measured by its own reveal listener.
+            // A frame already painted in this animation frame stands for this one.
+            if (paintedThisFrame()) raf = requestAnimationFrame(tick);
+            else tick();
+        } else if (owesFrame) paintPaused();
     }
 
     // ── Visibility, parking, and reveal observers ─────────────────────
@@ -292,7 +347,11 @@ export function createCanvasLifecycle(
         suspend,
         resume,
         resize,
-        wake,
+        // The reveal paths wake a running loop. A paused surface paints on its return
+        // only a change it owes (`resume`).
+        wake: () => {
+            if (isRunning()) wake();
+        },
         isArmed: () => armed,
         hasHooks: () => hooks !== null,
         isDisposed: () => disposed,
@@ -408,7 +467,7 @@ export function createCanvasLifecycle(
         if (isRunning()) {
             if (reducedMotion) tick();
             else raf = requestAnimationFrame(tick);
-        }
+        } else paintPaused();
     }
 
     function renderAt(timeSec: number): void {
@@ -421,7 +480,9 @@ export function createCanvasLifecycle(
     function dispose(): void {
         disposed = true;
         cancelAnimationFrame(raf);
+        cancelAnimationFrame(pausedPaint);
         raf = 0;
+        pausedPaint = 0;
         clearRestoreTimer();
         stopReducedMotionWatch();
         // Detach every DOM observer/listener owned by the visibility leaf (the

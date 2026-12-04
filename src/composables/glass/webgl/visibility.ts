@@ -25,7 +25,8 @@ export interface CanvasVisibilityDeps {
     canvas: HTMLCanvasElement;
     suspend: (reason: CanvasSuspendReason) => void;
     resume: (reason: CanvasSuspendReason) => void;
-    resize: () => void;
+    /** Size the backing; `observed` is a ResizeObserver's layout box, read with no layout. */
+    resize: (observed?: { w: number; h: number }) => void;
     wake: () => void;
     isArmed: () => boolean;
     hasHooks: () => boolean;
@@ -157,6 +158,7 @@ export function createCanvasVisibility(
     // via the ONE sizer. Built in `presize()` BEFORE the async device acquire so the
     // backing is sharp from frame 0 even while no GPU device exists yet.
     let ro: ResizeObserver | null = null;
+    let roDelivered = false;
     let presized = false;
     let settleRaf = 0;
     function presize(): void {
@@ -171,20 +173,28 @@ export function createCanvasVisibility(
         // a same-box reveal fires no RO tick — the double-rAF re-measures after layout.
         // This is the cure for the live intermittent arm-time stuck-300×150 race (the
         // DELTA-ASSAY §1 concentric+blob defect) that today only aurora survives.
+        // Once the observer has delivered a box it is the authority: a settle measure
+        // after it would read the transformed rect and undo it.
         if (typeof requestAnimationFrame !== "undefined") {
             settleRaf = requestAnimationFrame(() => {
                 settleRaf = 0;
-                if (deps.isDisposed()) return;
+                if (deps.isDisposed() || roDelivered) return;
                 deps.resize();
                 settleRaf = requestAnimationFrame(() => {
                     settleRaf = 0;
-                    if (!deps.isDisposed()) deps.resize();
+                    if (!deps.isDisposed() && !roDelivered) deps.resize();
                 });
             });
         }
+        // The observer sizes from the layout box it delivers, which it reads before any
+        // transform and without a layout read of its own, so a canvas inside a scaled
+        // ancestor (an entrance pose) is sized for its laid-out box.
         if (typeof ResizeObserver !== "undefined" && !ro) {
-            ro = new ResizeObserver(() => {
-                if (!deps.isDisposed()) deps.resize();
+            ro = new ResizeObserver((entries) => {
+                if (deps.isDisposed()) return;
+                const box = entries?.[entries.length - 1]?.contentRect;
+                roDelivered = true;
+                deps.resize(box ? { w: box.width, h: box.height } : undefined);
             });
             ro.observe(canvas);
         }

@@ -72,9 +72,9 @@ export function probeWebGL2Renderer(): string | null {
     }
 }
 
-// Lockstep with createCanvasLifecycle's CanvasSuspendReason. `off-screen-io` is
-// the IntersectionObserver fallback's own reason, distinct from
-// the content-visibility path's "off-screen").
+// Lockstep with createCanvasLifecycle's CanvasSuspendReason, less the WebGPU probe's own
+// "validating". `off-screen-io` is the IntersectionObserver fallback's own reason,
+// distinct from the content-visibility path's "off-screen".
 export type WebGLSuspendReason =
     | "tab-hidden"
     | "off-screen"
