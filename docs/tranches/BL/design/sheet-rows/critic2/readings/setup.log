@@ -1,0 +1,43 @@
+2026-12-04 01:10:13
+release/11.2.0 = 64ba4a8dfdf1ff3c6ab4bb2fbadb98a0e52870c8
+64ba4a8df fix(overlay): a pressed trigger keeps its squish, and the list it opens holds still
+2f2050b53 feat(motion): each spring publishes its arrival clock, the time to 1 % of the end
+88bb811f3 fix(demo): the dep scan starts from index.html, and the alert and skeleton samples import from the package root
+8c2edbd54 feat(slider): a two-value range rings its focused end on keyboard focus only, and the command field's ring sits inside its row
+phone-register ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/phone-register/cure.patch
+ok phone-register on rel
+hs3 6a84707a1ea45929ac74cc16b48a669c04301afee9fda86a016158db904c6b9e
+ok hs3 alone on base
+hs3 tree 72d891dfa37c6d2865d6bdaa9984ae7fa0f5d94a
+wheel 146a0be2647423aa5e0258ea3ac3ddfd366eca033d1cd55f184b575710d774fb
+ok wheel alone on base
+wheel tree de0fce3af2765aafc782465aae9b3a46b1ee781f
+mb08 f7703dd153899750c2b62f8c4ed04143ea632655d43f9a46dfe8ffb733c325d0
+ok mb08 alone on base
+mb08 tree 3d6eceb875ae0736798c4716c13c26b71359c6a3
+cure b857b0106d4e9fd7d448eb3cb0855d98cd4a510713061e1c0570e8bbb0043157
+ok cure alone on base
+cure tree 067cb4ddc560e5cbb6be1775dc7277decb53c354
+cure.patch on base88: tree 43beb3fd7513c6b71e3680ed1207cc0edc0ec14d (record: 43beb3fd7513c6b71e3680ed1207cc0edc0ec14d)
+== base88 vs base, sheet/dialog/overlay/tests/gate:
+ src/components/_shared/overlay/anchor.ts          | 48 +++++++++++++++++++++++
+ src/components/_shared/overlay/index.ts           |  1 +
+ src/composables/motion/spring/springProjection.ts | 14 +++++++
+ 3 files changed, 63 insertions(+)
+== apply orders on base
+order g-hs-3.patch g-hf-scroll-1.patch mb-08.patch(-3) : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+order mb-08.patch g-hf-scroll-1.patch g-hs-3.patch(-3) : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+order g-hf-scroll-1.patch mb-08.patch g-hs-3.patch(-3) : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+order g-hs-3.patch mb-08.patch(-3) g-hf-scroll-1.patch : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+order g-hf-scroll-1.patch g-hs-3.patch mb-08.patch(-3) : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+order mb-08.patch g-hs-3.patch(-3) g-hf-scroll-1.patch : 067cb4ddc560e5cbb6be1775dc7277decb53c354
+cure tree on base: 067cb4ddc560e5cbb6be1775dc7277decb53c354
+c1d7484 cure88
+4972c13 phone-register
+9cfd9f6 archive 88bb811f3
+293250a cure: cure.patch
+6c1ce5f mb08: mb-08.patch
+46b791b phone-register/cure.patch
+ff85486 hs3: g-hs-3.patch
+47f8b28 wheel: g-hf-scroll-1.patch
+63869f5 archive 64ba4a8dfdf1ff3c6ab4bb2fbadb98a0e52870c8

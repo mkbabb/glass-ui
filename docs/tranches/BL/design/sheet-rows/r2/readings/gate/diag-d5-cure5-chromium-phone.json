@@ -1,0 +1,222 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/node_modules/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=chromium-phone",
+      "--workers=1",
+      "-g",
+      "rises into place",
+      "--reporter=list,json"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 54701",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/",
+      "url": "http://localhost:54701",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sheet · a detented Sheet rises into place at its rung's size",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 112616,
+                  "error": {
+                    "message": "Error: at open plus 120 ms twenty presses land where the frame draws the button [{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:18px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:15px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":337.7,\"events\":\"pointerdown:00:f1:9px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":343.9,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:16px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374.8,\"events\":\"pointerdown:00:f1:8px click:00:f1:8px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":338.1,\"events\":\"pointerdown:00:f1:8px click:00:f1:7px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":374.8,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":370,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":339.2,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":126,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":344.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:16px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":340,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":121,\"dy\":374.4,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":373.2,\"events\":\"pointerdown:00:f1:12px click:00:f1:11px\",\"hit\":false,\"closed\":false}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m8\u001b[39m",
+                    "stack": "Error: at open plus 120 ms twenty presses land where the frame draws the button [{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:18px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:15px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":337.7,\"events\":\"pointerdown:00:f1:9px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":343.9,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:16px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374.8,\"events\":\"pointerdown:00:f1:8px click:00:f1:8px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":338.1,\"events\":\"pointerdown:00:f1:8px click:00:f1:7px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":374.8,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":370,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":339.2,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":126,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":344.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:16px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":340,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":121,\"dy\":374.4,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":373.2,\"events\":\"pointerdown:00:f1:12px click:00:f1:11px\",\"hit\":false,\"closed\":false}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m8\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/release-11-1-1.spec.ts:903:119",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/release-11-1-1.spec.ts",
+                      "column": 119,
+                      "line": 903
+                    },
+                    "snippet": "  901 |         const these = taps.filter((r) => r.after === after && r.aimed);\n  902 |         const said = JSON.stringify(taps.filter((r) => r.after === after && (!r.aimed || !r.hit || !r.closed)));\n> 903 |         expect(these.length, `at open plus ${after} ms twenty presses land where the frame draws the button ${said}`).toBe(20);\n      |                                                                                                                       ^\n  904 |         expect(these.filter((r) => r.hit).length, `at open plus ${after} ms the tap hits the button, twenty in twenty ${said}`).toBe(20);\n  905 |         expect(these.filter((r) => r.closed).length, `and closes the sheet, twenty in twenty ${said}`).toBe(20);\n  906 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/release-11-1-1.spec.ts",
+                        "column": 119,
+                        "line": 903
+                      },
+                      "message": "Error: at open plus 120 ms twenty presses land where the frame draws the button [{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:18px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:15px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":337.7,\"events\":\"pointerdown:00:f1:9px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":343.9,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":124,\"dy\":380.3,\"events\":\"pointerdown:00:f1:16px click:00:f1:17px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374.8,\"events\":\"pointerdown:00:f1:8px click:00:f1:8px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":338.1,\"events\":\"pointerdown:00:f1:8px click:00:f1:7px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":374.8,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":370,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":123,\"dy\":374,\"events\":\"pointerdown:00:f1:13px click:00:f1:13px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":122,\"dy\":375.7,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":339.2,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":126,\"dy\":376.1,\"events\":\"pointerdown:00:f1:11px click:00:f1:11px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":127,\"dy\":344.3,\"events\":\"pointerdown:00:f1:15px click:00:f1:16px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":128,\"dy\":340,\"events\":\"pointerdown:00:f1:10px click:00:f1:9px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":121,\"dy\":374.4,\"events\":\"pointerdown:00:f1:12px click:00:f1:12px\",\"hit\":false,\"closed\":false},{\"after\":120,\"aimed\":false,\"at\":125,\"dy\":373.2,\"events\":\"pointerdown:00:f1:12px click:00:f1:11px\",\"hit\":false,\"closed\":false}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m8\u001b[39m\n\n  901 |         const these = taps.filter((r) => r.after === after && r.aimed);\n  902 |         const said = JSON.stringify(taps.filter((r) => r.after === after && (!r.aimed || !r.hit || !r.closed)));\n> 903 |         expect(these.length, `at open plus ${after} ms twenty presses land where the frame draws the button ${said}`).toBe(20);\n      |                                                                                                                       ^\n  904 |         expect(these.filter((r) => r.hit).length, `at open plus ${after} ms the tap hits the button, twenty in twenty ${said}`).toBe(20);\n  905 |         expect(these.filter((r) => r.closed).length, `and closes the sheet, twenty in twenty ${said}`).toBe(20);\n  906 |     }\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/release-11-1-1.spec.ts:903:119"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:16:08.303Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sheet",
+                      "contentType": "application/json",
+                      "body": "eyJyaXNlIjp7ImhlaWdodFNwcmVhZCI6MCwiZmlyc3RIZWFkIjo5NDUsInJlc3RIZWFkIjoxMDYsInNoYXJlIjowLjA5OSwiZnJhbWVzIjpbWy01LDkzMixudWxsXSxbMTEsOTQ1LDgzOV0sWzIwLDkzOSw4MzldLFsyOCw5MjIsODM5XSxbMzUsOTAyLDgzOV0sWzUzLDgzMSw4MzldLFs2MSw3OTcsODM5XSxbNzAsNzUzLDgzOV0sWzc4LDcxMyw4MzldLFs4Niw2NzIsODM5XSxbOTUsNjMxLDgzOV0sWzEwMyw1OTEsODM5XSxbMTExLDU1Myw4MzldLFsxMjAsNTE1LDgzOV0sWzEyOCw0ODAsODM5XSxbMTM2LDQ0Nyw4MzldLFsxNDUsNDE2LDgzOV0sWzE1MSwzOTIsODM5XSxbMTYwLDM2NCw4MzldLFsxNjgsMzM4LDgzOV0sWzE3OCwzMDksODM5XSxbMTg2LDI4OCw4MzldLFsxOTQsMjcwLDgzOV0sWzIwMiwyNTIsODM5XSxbMjEyLDIzNCw4MzldLFsyMjAsMjE5LDgzOV0sWzIyOCwyMDYsODM5XSxbMjM1LDE5NSw4MzldLFsyNDUsMTgzLDgzOV0sWzI1MywxNzMsODM5XSxbMjYwLDE2NSw4MzldLFsyNzAsMTU2LDgzOV0sWzI3OCwxNDksODM5XSxbMjg2LDE0Myw4MzldLFsyOTUsMTM4LDgzOV0sWzMwMiwxMzQsODM5XSxbMzExLDEyOSw4MzldLFszMjAsMTI1LDgzOV0sWzMyOCwxMjIsODM5XSxbMzM1LDEyMCw4MzldLFszNDQsMTE3LDgzOV0sWzM1MywxMTUsODM5XSxbMzYwLDExMyw4MzldLFszNjksMTEyLDgzOV0sWzM3OCwxMTAsODM5XSxbMzg2LDEwOSw4MzldLFszOTQsMTA4LDgzOV0sWzQwMywxMDgsODM5XSxbNDExLDEwNyw4MzldLFs0MTksMTA2LDgzOV1dfSwidGFwcyI6W3siYWZ0ZXIiOjEyMCwiYWltZWQiOnRydWUsImF0IjoxMjIsImR5IjozNzQuNCwiZXZlbnRzIjoicG9pbnRlcmRvd246MTA6ZjE6NXB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjp0cnVlLCJhdCI6MTMwLCJkeSI6MzQxLjEsImV2ZW50cyI6InBvaW50ZXJkb3duOjEwOmYxOjlweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjMsImR5IjozNzQsImV2ZW50cyI6InBvaW50ZXJkb3duOjAwOmYxOjE4cHggY2xpY2s6MDA6ZjE6MTdweCIsImhpdCI6ZmFsc2UsImNsb3NlZCI6ZmFsc2V9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOmZhbHNlLCJhdCI6MTI0LCJkeSI6MzgwLjMsImV2ZW50cyI6InBvaW50ZXJkb3duOjAwOmYxOjE1cHggY2xpY2s6MDA6ZjE6MTVweCIsImhpdCI6ZmFsc2UsImNsb3NlZCI6ZmFsc2V9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOmZhbHNlLCJhdCI6MTI3LCJkeSI6MzM3LjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjAwOmYxOjlweCBjbGljazowMDpmMTo5cHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyNywiZHkiOjM0My45LCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMToxMnB4IGNsaWNrOjAwOmYxOjEycHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjp0cnVlLCJhdCI6MTI3LCJkeSI6MzM5LjYsImV2ZW50cyI6InBvaW50ZXJkb3duOjEwOmYxOjdweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjUsImR5IjozNzYuMSwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTFweCBjbGljazowMDpmMToxMXB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjQsImR5IjozODAuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTZweCBjbGljazowMDpmMToxN3B4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6dHJ1ZSwiYXQiOjEyMSwiZHkiOjM2OC44LCJldmVudHMiOiJwb2ludGVyZG93bjoxMDpmMTo2cHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOmZhbHNlLCJhdCI6MTIzLCJkeSI6Mzc0LjgsImV2ZW50cyI6InBvaW50ZXJkb3duOjAwOmYxOjhweCBjbGljazowMDpmMTo4cHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyOCwiZHkiOjMzOC4xLCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMTo4cHggY2xpY2s6MDA6ZjE6N3B4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjIsImR5IjozNzUuNywiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTJweCBjbGljazowMDpmMToxMnB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjIsImR5IjozNzQuOCwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTFweCBjbGljazowMDpmMToxMXB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6dHJ1ZSwiYXQiOjEyOSwiZHkiOjMzOS4yLCJldmVudHMiOiJwb2ludGVyZG93bjoxMDpmMTo4cHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOnRydWUsImF0IjoxMjYsImR5IjozNjguNCwiZXZlbnRzIjoicG9pbnRlcmRvd246MTA6ZjE6NnB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyNywiZHkiOjM3MCwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTNweCBjbGljazowMDpmMToxM3B4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6dHJ1ZSwiYXQiOjEzMCwiZHkiOjMzNi4yLCJldmVudHMiOiJwb2ludGVyZG93bjoxMDpmMTo4cHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOmZhbHNlLCJhdCI6MTIzLCJkeSI6Mzc0LCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMToxM3B4IGNsaWNrOjAwOmYxOjEzcHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyNSwiZHkiOjM3Ni4xLCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMToxMXB4IGNsaWNrOjAwOmYxOjExcHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyMiwiZHkiOjM3NS43LCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMToxMnB4IGNsaWNrOjAwOmYxOjEycHgiLCJoaXQiOmZhbHNlLCJjbG9zZWQiOmZhbHNlfSx7ImFmdGVyIjoxMjAsImFpbWVkIjpmYWxzZSwiYXQiOjEyNywiZHkiOjMzOS4yLCJldmVudHMiOiJwb2ludGVyZG93bjowMDpmMToxMHB4IGNsaWNrOjAwOmYxOjlweCIsImhpdCI6ZmFsc2UsImNsb3NlZCI6ZmFsc2V9LHsiYWZ0ZXIiOjEyMCwiYWltZWQiOnRydWUsImF0IjoxMjgsImR5IjozMzkuNiwiZXZlbnRzIjoicG9pbnRlcmRvd246MTA6ZjE6MTBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjYsImR5IjozNzYuMSwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTFweCBjbGljazowMDpmMToxMXB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjcsImR5IjozNDQuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTVweCBjbGljazowMDpmMToxNnB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjgsImR5IjozNDAsImV2ZW50cyI6InBvaW50ZXJkb3duOjAwOmYxOjEwcHggY2xpY2s6MDA6ZjE6OXB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjEsImR5IjozNzQuNCwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTJweCBjbGljazowMDpmMToxMnB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTIwLCJhaW1lZCI6ZmFsc2UsImF0IjoxMjUsImR5IjozNzMuMiwiZXZlbnRzIjoicG9pbnRlcmRvd246MDA6ZjE6MTJweCBjbGljazowMDpmMToxMXB4IiwiaGl0IjpmYWxzZSwiY2xvc2VkIjpmYWxzZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjE5NywiZHkiOjE0NS4xLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoyMDAsImR5IjoxNDUuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MjAwLCJkeSI6MTQ1LjMsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjIwMCwiZHkiOjE0NS4xLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTUsImR5IjoxNTksImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjE5MywiZHkiOjE2My40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTgsImR5IjoxNDQuNiwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MjAxLCJkeSI6MTQzLjgsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjE5MSwiZHkiOjE1OS40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTgsImR5IjoxNDQuNiwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MjAxLCJkeSI6MTQ1LjEsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjE5MywiZHkiOjE2My40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTMsImR5IjoxNjEuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MTkzLCJkeSI6MTYzLjQsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjE5NiwiZHkiOjE0MS45LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTIsImR5IjoxNjIuNiwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MTkzLCJkeSI6MTYzLjQsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MTkwLCJhaW1lZCI6dHJ1ZSwiYXQiOjIwMSwiZHkiOjE0NC40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjE5MCwiYWltZWQiOnRydWUsImF0IjoxOTQsImR5IjoxNjIuMiwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoxOTAsImFpbWVkIjp0cnVlLCJhdCI6MTkzLCJkeSI6MTYwLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MjUwLCJhaW1lZCI6dHJ1ZSwiYXQiOjI2MCwiZHkiOjU4LjMsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MjUwLCJhaW1lZCI6dHJ1ZSwiYXQiOjI2MCwiZHkiOjU4LjMsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MjUwLCJhaW1lZCI6dHJ1ZSwiYXQiOjI1OSwiZHkiOjU3LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNjAsImR5Ijo1OC4xLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNTgsImR5Ijo1OC4zLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNjAsImR5Ijo1OC4xLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNjAsImR5Ijo1OC40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNTksImR5Ijo2MCwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjUxLCJkeSI6NjYuNywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjU3LCJkeSI6NTkuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjUxLCJkeSI6NjYuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjU4LCJkeSI6NTkuMSwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjU4LCJkeSI6NTguNCwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjU3LCJkeSI6NTguMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjoyNTAsImFpbWVkIjp0cnVlLCJhdCI6MjU5LCJkeSI6NTgsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6MjUwLCJhaW1lZCI6dHJ1ZSwiYXQiOjI1NywiZHkiOjU3LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNTksImR5Ijo1OC40LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNjAsImR5Ijo1Ny4zLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNTcsImR5Ijo1OC44LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjI1MCwiYWltZWQiOnRydWUsImF0IjoyNjAsImR5Ijo1OC4zLCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDYsImR5IjowLjgsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwOSwiZHkiOjAuNywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDEwLCJkeSI6MC43LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDgsImR5IjowLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwMiwiZHkiOjEuMywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDA4LCJkeSI6MC44LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDYsImR5IjowLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQxMCwiZHkiOjAuNywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDA3LCJkeSI6MC43LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDYsImR5IjowLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYyOjBweCBjbGljazoxMTpmMjowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwMSwiZHkiOjEuNCwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDA2LCJkeSI6MC45LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDgsImR5IjowLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwNiwiZHkiOjAuNywiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDA5LCJkeSI6MC44LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDcsImR5IjowLjgsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwNywiZHkiOjAuOSwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfSx7ImFmdGVyIjo0MDAsImFpbWVkIjp0cnVlLCJhdCI6NDA3LCJkeSI6MC44LCJldmVudHMiOiJwb2ludGVyZG93bjoxMTpmMTowcHggY2xpY2s6MTE6ZjE6MHB4IiwiaGl0Ijp0cnVlLCJjbG9zZWQiOnRydWV9LHsiYWZ0ZXIiOjQwMCwiYWltZWQiOnRydWUsImF0Ijo0MDksImR5IjowLjcsImV2ZW50cyI6InBvaW50ZXJkb3duOjExOmYxOjBweCBjbGljazoxMTpmMTowcHgiLCJoaXQiOnRydWUsImNsb3NlZCI6dHJ1ZX0seyJhZnRlciI6NDAwLCJhaW1lZCI6dHJ1ZSwiYXQiOjQwOCwiZHkiOjAuOSwiZXZlbnRzIjoicG9pbnRlcmRvd246MTE6ZjE6MHB4IGNsaWNrOjExOmYxOjBweCIsImhpdCI6dHJ1ZSwiY2xvc2VkIjp0cnVlfV19"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/test-results/release-11-1-1-sheet-·-a-d-cc72f-to-place-at-its-rung-s-size-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/sheet-rows/trees/sr/tests-visual/release-11-1-1.spec.ts",
+                    "column": 119,
+                    "line": 903
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f7524e160deeab7a2726",
+          "file": "release-11-1-1.spec.ts",
+          "line": 752,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T04:16:05.640Z",
+    "duration": 115713.66600000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

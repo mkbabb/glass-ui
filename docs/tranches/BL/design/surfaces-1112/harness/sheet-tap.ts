@@ -12,7 +12,7 @@ import { DialogTrigger } from "reka-ui";
 const params = new URLSearchParams(location.search);
 const detented = params.get("det") !== "0";
 const rung = ref(0.9);
-const state = { checked: false, rowClicks: 0, rungs: [] as number[] };
+const state = { checked: false, rowClicks: 0, rungs: [] as number[], focused: "" };
 (window as unknown as { __tap: typeof state }).__tap = state;
 document.body.style.cssText = "margin:0;min-height:100vh;background:#f4f1ea";
 const btn = "padding:10px 14px;background:#fff;color:#000;border-radius:8px;font:14px sans-serif";
@@ -59,6 +59,13 @@ createApp({
                             },
                             "Monday",
                         ),
+                        h("input", {
+                            type: "text",
+                            "data-k": "field",
+                            placeholder: "Label",
+                            style: "display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px;font:16px sans-serif",
+                            onFocus: () => (state.focused = "field"),
+                        }),
                         h("p", { "data-k": "text", style: "padding:24px 0;font:16px sans-serif" }, "Alarms ring on the days you pick."),
                     ],
                 ),

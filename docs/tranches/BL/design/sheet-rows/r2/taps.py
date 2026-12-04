@@ -25,6 +25,8 @@ for path in sys.argv[1:]:
                 if a.get("name") != "sheet" or "body" not in a:
                     continue
                 read = json.loads(base64.b64decode(a["body"]))
+                if "rise" not in read:
+                    continue
                 print(f"{path.split('/')[-1]}: {res.get('status')}; rise {json.dumps({k: v for k, v in read['rise'].items() if k != 'frames'})}")
                 for after in (120, 190, 250, 400):
                     taps = [t for t in read["taps"] if t["after"] == after]

@@ -1,9 +1,9 @@
 diff --git a/src/components/_shared/overlay/shadow-modal.ts b/src/components/_shared/overlay/shadow-modal.ts
 new file mode 100644
-index 0000000..5947cbe
+index 0000000..e6023f4
 --- /dev/null
 +++ b/src/components/_shared/overlay/shadow-modal.ts
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,143 @@
 +import {
 +    computed,
 +    inject,
@@ -24,9 +24,10 @@ index 0000000..5947cbe
 + * document, where a focus inside a shadow root reads as the host, so there it traps nothing.
 + *
 + * So where the content will land in a shadow root, the root hands reka a non-modal dialog
-+ * and the content hides the page itself, at every level: in each shadow root on the way up,
-+ * everything beside the path to the content; then everything in `body` beside the path's
-+ * outermost host. The modal's own reads (the scrim, `aria-modal`, the shortcut barrier, the
++ * and the content hides the page itself, at every level, as aria-hidden hides one: in each
++ * shadow root on the way up, everything beside the path to the content; then everything in
++ * `body` beside the path's outermost host. A live region and a script stay at every level,
++ * with their ancestors. The modal's own reads (the scrim, `aria-modal`, the shortcut barrier, the
 + * outside press) take the declared modality from `useDialogRoot`.
 + */
 +
@@ -77,32 +78,39 @@ index 0000000..5947cbe
 +    if (!already.delete(el)) el.removeAttribute("aria-hidden");
 +}
 +
-+// A live region and a script stay, as aria-hidden keeps them.
-+const kept = (el: Element) =>
-+    el.matches("[aria-live], script") || el.querySelector("[aria-live]") !== null;
++/**
++ * aria-hidden's hide within one tree (`scope`, a shadow root or `body`): `target`, each live
++ * region and each script in it stay whole, their ancestors stay and are descended into, and
++ * every other element is hidden.
++ */
++function hideBeside(scope: ParentNode, target: Element, hidden: Element[]): void {
++    const whole = new Set<Element>([target, ...Array.from(scope.querySelectorAll("[aria-live], script"))]);
++    const kept = new Set<Node>();
++    for (const el of whole)
++        for (let n: Node | null = el; n && n !== scope && !kept.has(n); n = n.parentNode) kept.add(n);
++    const descend = (parent: ParentNode) => {
++        for (const el of Array.from(parent.children)) {
++            if (!kept.has(el)) {
++                hold(el);
++                hidden.push(el);
++            } else if (!whole.has(el)) descend(el);
++        }
++    };
++    descend(scope);
++}
 +
 +/**
-+ * Hides from assistive tech everything outside `content`: at each level, from the shadow root
-+ * the content sits in up to `body`, every element beside the path to it. Returns the undo.
++ * Hides from assistive tech everything outside `content`, at each level from the shadow root
++ * the content sits in up to `body`, beside the path to it. Returns the undo.
 + */
 +export function hideOutside(content: Element): () => void {
 +    const hidden: Element[] = [];
-+    let node: Element = content;
-+    for (;;) {
-+        const root = node.getRootNode();
-+        const top: Node = root instanceof ShadowRoot ? root : node.ownerDocument.body;
-+        for (let at: Element = node; at !== top && at.parentNode; ) {
-+            const parent: ParentNode = at.parentNode;
-+            for (const el of Array.from(parent.children))
-+                if (el !== at && !kept(el)) {
-+                    hold(el);
-+                    hidden.push(el);
-+                }
-+            if (parent === top || !(parent instanceof Element)) break;
-+            at = parent;
-+        }
-+        if (!(root instanceof ShadowRoot)) break;
-+        node = root.host;
++    for (let target: Element = content; ; ) {
++        const root = target.getRootNode();
++        const inShadow = root instanceof ShadowRoot;
++        hideBeside(inShadow ? root : target.ownerDocument.body, target, hidden);
++        if (!inShadow) break;
++        target = root.host;
 +    }
 +    return () => hidden.splice(0).forEach(release);
 +}
@@ -291,10 +299,10 @@ index 4363290..8674031 100644
                  :data-detents="detented ? '' : undefined"
 diff --git a/tests/components/dialog/dialog-shadow-hide.test.ts b/tests/components/dialog/dialog-shadow-hide.test.ts
 new file mode 100644
-index 0000000..61b5f81
+index 0000000..8def8a6
 --- /dev/null
 +++ b/tests/components/dialog/dialog-shadow-hide.test.ts
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,235 @@
 +// A modal Dialog or Sheet whose layer sits inside nested shadow roots hides only what lies
 +// outside its content, at every level, and logs nothing (Home Assistant's sheets live two
 +// shadow roots deep). A light-DOM dialog keeps reka's own hide.
@@ -438,4 +446,95 @@ index 0000000..61b5f81
 +    shown.value = false;
 +    await settle();
 +    expect(hidden(page)).toBe(false);
++});
++
++// A live region stays where aria-hidden keeps one, with its ancestors, and what lies beside it
++// is hidden (Home Assistant's tiles carry live state lines beside the layer, and the page
++// behind carries its own).
++const hiddenOnPath = (el: Element | null | undefined) => {
++    for (let n: Node | null | undefined = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode)
++        if (n instanceof Element && n.getAttribute("aria-hidden") === "true") return true;
++    return false;
++};
++
++function mountWithLive(at: HTMLElement, kind: Kind, teleport: boolean) {
++    const shown = shallowRef(false);
++    const layer = shallowRef<HTMLElement>();
++    const press = shallowRef<HTMLElement>();
++    const live = shallowRef<HTMLElement>();
++    const content = () =>
++        kind === "dialog"
++            ? h(DialogContent, { motion: "off" }, () => h(DialogTitle, () => "People"))
++            : h(SheetContent, { side: "bottom", motion: "off" }, () => h(DialogTitle, () => "People"));
++    const app = createApp({
++        render: () =>
++            h(ConfigProvider, teleport && layer.value ? { teleportTo: layer.value } : {}, () =>
++                h("div", { class: "glass-root" }, [
++                    h("section", [
++                        h("button", { ref: press }, "Card behind"),
++                        h("p", { ref: live, "aria-live": "polite" }, "3 people home"),
++                        h(Dialog, { open: shown.value, "onUpdate:open": (v: boolean) => (shown.value = v) }, () =>
++                            shown.value ? content() : null,
++                        ),
++                    ]),
++                    h("div", { ref: layer, class: "glass-layer" }),
++                ]),
++            ),
++    });
++    apps.push(app);
++    app.mount(at);
++    return { shown, press, live };
++}
++
++function pageWithLive() {
++    const page = document.createElement("main");
++    page.innerHTML = '<button>Page behind</button><p aria-live="polite">Saved</p>';
++    document.body.append(page);
++    roots.push(page);
++    return { press: page.querySelector("button")!, live: page.querySelector("p")! };
++}
++
++describe.each([
++    ["dialog", 2],
++    ["sheet", 2],
++    ["dialog", 1],
++] as const)("a modal %s %i shadow root(s) deep beside live regions", (kind, depth) => {
++    test("keeps each live region and hides what lies beside it, then restores all", async () => {
++        const page = pageWithLive();
++        const { at } = nested(depth);
++        const card = mountWithLive(at, kind, true);
++        await settle();
++        for (let round = 1; round <= 2; round++) {
++            card.shown.value = true;
++            await settle();
++            const read = {
++                page: hiddenOnPath(page.press),
++                pageLive: hiddenOnPath(page.live),
++                card: hiddenOnPath(card.press.value),
++                cardLive: hiddenOnPath(card.live.value),
++            };
++            expect(read, `round ${round}`).toEqual({ page: true, pageLive: false, card: true, cardLive: false });
++            card.shown.value = false;
++            await settle();
++            for (const el of [page.press, page.live, card.press.value, card.live.value])
++                expect(hiddenOnPath(el), `round ${round}: after the close`).toBe(false);
++        }
++    });
++});
++
++test("a light-DOM dialog beside the same live regions hides the same", async () => {
++    const page = pageWithLive();
++    const at = document.createElement("div");
++    document.body.append(at);
++    roots.push(at);
++    const card = mountWithLive(at, "dialog", false);
++    await settle();
++    card.shown.value = true;
++    await settle();
++    expect({
++        page: hiddenOnPath(page.press),
++        pageLive: hiddenOnPath(page.live),
++        card: hiddenOnPath(card.press.value),
++        cardLive: hiddenOnPath(card.live.value),
++    }).toEqual({ page: true, pageLive: false, card: true, cardLive: false });
 +});

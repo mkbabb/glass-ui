@@ -21,7 +21,8 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
    one case the sheet cannot see into: its wheel stops at the sheet.
 3. **A detented sheet slides in and out whole.** On closing, a sheet with detents first shrank
    toward its lowest height and then slid away. Now it keeps its size and slides out, and it
-   comes in the same way, with the dimmed backdrop fading as it moves. While it comes in:
+   comes in the same way, with the dimmed backdrop fading as it moves. It comes in at the pace it
+   had before. While it comes in:
    - a press on a control in the sheet holds the sheet where it stands until the press ends, so
      the click lands on what was pressed, and then the sheet comes the rest of the way;
    - a detent you set (for one, fitting the sheet to its body as the body lays out) moves the
@@ -33,7 +34,8 @@ Three fixes to the Sheet land in 11.2.0. They add no name and change no prop, sl
    it still fades in place.
 
 The notes below come from each site's code, not from running the sites. Atlas's is read at its
-`u/o45-atlas` line, Home Assistant's at its local `master`, and the rest at `origin/master`.
+`u/o45-atlas` line (`f8687f0`), Home Assistant's at its local `master` (`91316be36`), and the rest
+at `origin/master`.
 The figures come from copies of each sheet on a test page, in Chromium and in WebKit.
 
 ## atlas
@@ -70,12 +72,23 @@ the two listeners cancel the same wheels.
 Filters box no longer shrinks from 760 to 203 px before it goes. On a 506 px copy at 390 the box
 kept its 506 px on every frame of the close in both engines, where rc.3 took it down to 171 px.
 
-PENDING-CAP
+**The route wait's cap.** The slide makes the drawer's leave a little longer, so raise
+`LEAVE_WAIT_CAP_MS` in `src/platform/chrome/dock/site-transition.ts` (line 92) from 400 to
+about 500. On our test page at 390 the drawer sent `leave-finished` 403 to 431 ms after a close
+at rest, where today's sheet sends it at 373 to 409 ms, and up to 451 ms after a close made while
+it was still opening. With the cap at 400 your wait ended before the drawer's last frame now and
+then after a close at rest (in one dark run in each engine, 412 ms against a last frame at 414,
+and 406 against 415), and about 25 to 35 ms early after a close made during the open. Today's
+sheet already outlasts your cap in that second case, by a few milliseconds. At about 500 the cap
+stays a ceiling.
 
 **A press while the drawer comes in.** A press on a control in the drawer while it is still
 sliding in now holds the drawer where it stands until the press ends, then the drawer comes the
 rest of the way. So a tap on the close or on Clear during the open lands on the button you
-pressed. PENDING-TAP
+pressed. Last time I wrote that a test tap on the close 120 ms into the open missed in WebKit on a
+Mac in up to 12 of 20 tries. It no longer does: on our test sheet, every one of 60 such taps that
+landed on the close closed the sheet, in WebKit and in Chromium alike, as with today's sheet. A
+finger on an iPhone is still not read.
 
 Thanks,
 Mike
@@ -85,14 +98,18 @@ Mike
 Hi,
 
 **Back in the phone sheet's head.** Your phone sheet's `DialogHeader` holds Back while a member
-is the subject (`frontend/src/tiles/sheet.ts` lines 365 to 393). On 11.2.0-rc.3 a click on Back
+is the subject (`frontend/src/tiles/sheet.ts` lines 366 to 394). On 11.2.0-rc.3 a click on Back
 there did nothing under a mouse, in a desktop window 600 px wide or less. A tap in Chromium
 worked, and Safari on a phone was not read. From 11.2.0 Back takes its press either way, and
 a drag from the title still moves the sheet. Nothing to change on your side.
 
 **The open and the close.** The phone sheet slides in and out at the size it stands at instead
 of shrinking first. Your sheet fits its detents to its body's height once the body has laid out
-(lines 256 to 274), which can come while the open is still running. PENDING-HA
+(`fit`, lines 261 to 275, run from the observers at 174 and 180), which can come while the open
+is still running. The new detents now take the sheet and the dimmed backdrop on from where they
+are. On a copy of your sheet with the fit landing 6 or 12 frames into the open, the backdrop
+changed by at most 0.044 of its opacity in a frame in Chromium and 0.051 in WebKit, about what
+today's sheet does (0.042 and 0.051), and the sheet never jumped. Nothing to change on your side.
 
 **The wheel.** Your sheets are modal, so the page was already held and nothing changes.
 

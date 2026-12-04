@@ -1,191 +1,3 @@
-diff --git a/README.md b/README.md
-index 34f2e62..b5c57c5 100644
---- a/README.md
-+++ b/README.md
-@@ -203,7 +203,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
- 
- ## Design Tokens
- 
--`src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
-+`src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks, and `--spring-<name>-arrival-duration`, the time to within 1 % of the end, for work that waits on a motion to land), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
- 
- **Every other rule the package ships sits in `@layer components`**, and `./styles.css` opens with `@layer theme, base, components, utilities;` (the same order `./styles` declares), so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
- 
-diff --git a/scripts/regen-spring-tokens.mjs b/scripts/regen-spring-tokens.mjs
-index 883bc71..104f692 100644
---- a/scripts/regen-spring-tokens.mjs
-+++ b/scripts/regen-spring-tokens.mjs
-@@ -22,6 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
- // remain direct keyframes.js imports. Node imports the pure `.ts` data directly.
- import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
- import {
-+    springArrivalSeconds,
-     springBandSettleSeconds,
-     springProjection,
-     springSettleDurationSeconds,
-@@ -82,6 +83,7 @@ export function mirrorRow(preset) {
-         response: preset.response,
-         dampingFraction: preset.dampingFraction,
-         bandSettleSeconds: springBandSettleSeconds(preset),
-+        arrivalSeconds: springArrivalSeconds(preset),
-         settleSeconds,
-         overshootPercent,
-     };
-@@ -95,7 +97,7 @@ export function generateMirrorBlock() {
-     return rows
-         .map((row, index) => {
-             const label = `${row.name}:`.padEnd(width + 1);
--            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
-+            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, arrival ${row.arrivalSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
-             return `         ${label} ${pair} — ${PRESETS[index].comment}`;
-         })
-         .join("\n");
-@@ -179,6 +181,23 @@ export function generateExitDurationBlock() {
-     ).join("\n");
- }
- 
-+// The per-spring ARRIVAL clock, generated beside the exit one. A page that gates work on
-+// a motion's end (a route that mounts its content once its arrival has played) waits for
-+// the time the spring comes within 1 % of its end, not for the curve's 0.1 % horizon,
-+// whose last 1 % of the travel takes up to 44 % of the clock (the dock row). Like the
-+// exit clock it is written over `-settle` with its ratio (arrival ÷ horizon), so a page
-+// that re-declares a row's `-settle` moves it too, and `--motion-tempo` scales it.
-+export function arrivalFactor(preset) {
-+    const factor = springArrivalSeconds(preset) / springSettleDurationSeconds(preset);
-+    return Number(factor.toFixed(4));
-+}
-+export function generateArrivalDurationBlock() {
-+    return PRESETS.map(
-+        (preset) =>
-+            `    --spring-${preset.name}-arrival-duration: calc(var(--spring-${preset.name}-settle) * ${arrivalFactor(preset)} * var(--motion-tempo));`,
-+    ).join("\n");
-+}
-+
- // BG.W-LIQUID-WEIGHT-DEFAULT (F5.2) — the interactive-spatial transition DEFAULT.
- //
- // `--transition-liquid-spatial` is the curve the base interactive-atom recipes
-@@ -242,6 +261,11 @@ export const SPRING_EXIT_DURATION_LINES_RE = new RegExp(
-     `(    --spring-(?:${NAME_ALTERNATION})-exit-duration: [^;\\n]+;\\n?)+`,
-     "m",
- );
-+// The ARRIVAL clock block, a contiguous group after the exit block, anchored the same way.
-+export const SPRING_ARRIVAL_DURATION_LINES_RE = new RegExp(
-+    `(    --spring-(?:${NAME_ALTERNATION})-arrival-duration: [^;\\n]+;\\n?)+`,
-+    "m",
-+);
- // IOS27-MICRO W-1 (SPEC-SPINE-CONDUCTOR §9 row 2, CHARTER R-4) — the header MIRROR
- // block. The prose table inside the EASING header restated each (response, ζ) pair
- // by HAND, so it was a second authority: it carried a refuted `dock: (0.68s, ζ=0.64)`
-@@ -294,6 +318,12 @@ export function regenerate(source) {
-                 `--spring-*-exit-duration lines may have moved or are missing from the EASING block.`,
-         );
-     }
-+    if (!SPRING_ARRIVAL_DURATION_LINES_RE.test(source)) {
-+        throw new Error(
-+            `Spring ARRIVAL-duration block matched nothing — the existing ` +
-+                `--spring-*-arrival-duration lines may have moved or are missing from the EASING block.`,
-+        );
-+    }
-     if (!MIRROR_LINES_RE.test(source)) {
-         throw new Error(
-             `Header MIRROR block matched nothing — the generated (response, ζ) ` +
-@@ -310,6 +340,7 @@ export function regenerate(source) {
-     const block = generateBlock() + "\n";
-     const durationBlock = generateDurationBlock() + "\n";
-     const exitDurationBlock = generateExitDurationBlock() + "\n";
-+    const arrivalDurationBlock = generateArrivalDurationBlock() + "\n";
-     const mirrorBlock = generateMirrorBlock() + "\n";
-     const interactiveSpatialBlock = generateInteractiveSpatialBlock() + "\n";
-     // The replacements are idempotent when the PRESETS table is unchanged — a
-@@ -319,6 +350,7 @@ export function regenerate(source) {
-         .replace(MIRROR_LINES_RE, mirrorBlock)
-         .replace(SPRING_LINES_RE, block)
-         .replace(SPRING_EXIT_DURATION_LINES_RE, exitDurationBlock)
-+        .replace(SPRING_ARRIVAL_DURATION_LINES_RE, arrivalDurationBlock)
-         .replace(SPRING_DURATION_LINES_RE, durationBlock)
-         .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock);
- }
-@@ -327,12 +359,12 @@ export function main() {
-     writeFileSync(tokensPath, regenerate(readFileSync(tokensPath, "utf8")));
- 
-     console.log(
--        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + the --transition-liquid-spatial default in`,
-+        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + ${PRESETS.length} --spring-*-arrival-duration readers + the --transition-liquid-spatial default in`,
-         tokensPath,
-     );
-     for (const preset of PRESETS) {
-         console.log(
--            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
-+            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, arrival=${springArrivalSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
-         );
-     }
- }
-diff --git a/src/components/_shared/overlay/anchor.ts b/src/components/_shared/overlay/anchor.ts
-new file mode 100644
-index 0000000..bf9143f
---- /dev/null
-+++ b/src/components/_shared/overlay/anchor.ts
-@@ -0,0 +1,48 @@
-+/**
-+ * A trigger's box at rest, for the overlay it opens to be placed against.
-+ *
-+ * A press shrinks a dock trigger about its centre (`scale`, controls/triggers.css), and a
-+ * Select, a menu or a popover opens on that press. Placed against the trigger's painted
-+ * box, the overlay moved with the press and again when it let go. The box at rest is the
-+ * painted box with the trigger's own `scale` undone about its `transform-origin`, so the
-+ * overlay holds still through the press and the trigger keeps its squish. A trigger with
-+ * no scale is read as it paints. One object per trigger, so the overlay is not re-placed
-+ * for a new reference on every render.
-+ */
-+export interface RestingAnchor {
-+    readonly contextElement: Element;
-+    getBoundingClientRect(): DOMRect;
-+}
-+
-+const anchors = new WeakMap<Element, RestingAnchor>();
-+
-+export function restingAnchor(trigger: Element | null | undefined): RestingAnchor | undefined {
-+    if (!trigger) return undefined;
-+    let anchor = anchors.get(trigger);
-+    if (!anchor) {
-+        anchor = { contextElement: trigger, getBoundingClientRect: () => restBox(trigger) };
-+        anchors.set(trigger, anchor);
-+    }
-+    return anchor;
-+}
-+
-+function restBox(el: Element): DOMRect {
-+    const box = el.getBoundingClientRect();
-+    const style = getComputedStyle(el);
-+    const [sx = 1, sy = sx] = (style.scale ?? "none").split(" ").map(Number);
-+    if (!(sx > 0 && sy > 0) || (sx === 1 && sy === 1)) return box;
-+    // The origin as a share of the border box, which `transform-origin` is measured in.
-+    const [ox, oy] = style.transformOrigin.split(" ").map(Number.parseFloat);
-+    const width = Number.parseFloat(style.width) || box.width / sx;
-+    const height = Number.parseFloat(style.height) || box.height / sy;
-+    const fx = style.boxSizing === "border-box" && width > 0 ? ox / width : 0.5;
-+    const fy = style.boxSizing === "border-box" && height > 0 ? oy / height : 0.5;
-+    const restWidth = box.width / sx;
-+    const restHeight = box.height / sy;
-+    return new DOMRect(
-+        box.left - (restWidth - box.width) * fx,
-+        box.top - (restHeight - box.height) * fy,
-+        restWidth,
-+        restHeight,
-+    );
-+}
-diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
-index 514bf69..3f260e1 100644
---- a/src/components/_shared/overlay/index.ts
-+++ b/src/components/_shared/overlay/index.ts
-@@ -6,6 +6,7 @@
-  * denylist module. Nothing here is new machinery; it is the same three
-  * contracts, stated once, beside each other, with their readers.
-  */
-+export { restingAnchor, type RestingAnchor } from "./anchor";
- export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
- export { useExitPress } from "./exit-press";
- export {
 diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
 index f20e9d2..e5a51d8 100644
 --- a/src/components/dock/GlassDock.vue
@@ -209,7 +21,7 @@ index f20e9d2..e5a51d8 100644
          : summaryEl.value;
      if (!target || target.hasAttribute("inert")) return;
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index 0ef0bc0..cb8f311 100644
+index 0ef0bc0..d36da6c 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
 @@ -123,8 +123,16 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
@@ -225,14 +37,14 @@ index 0ef0bc0..cb8f311 100644
 +  and in where they are, the run's selected plate fades from the seat it leaves to the
 +  seat it reaches, and the open seat's width eases on the same clock, as does a run that
 +  gains its first current seat or loses it. What fades out at its old place is a deep
-+  clone, held for the fade, with its ids and names dropped: a `<canvas>` in it copies
-+  blank, an `<iframe>` or `<video>` loads again, and a custom element runs its connected
-+  callback.
++  clone, held for the fade, with its ids and names dropped and each animation in it held
++  where it stood: a `<canvas>` in it copies blank, an `<iframe>` or `<video>` loads again,
++  and a custom element runs its connected callback.
  - Interactive controls preserve a 44px coarse-pointer target floor and a complete
    focus-visible ring.
  
 diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
-index f8bccbd..f4963da 100644
+index f8bccbd..0b6d23e 100644
 --- a/src/components/dock/composables/dockMorphMeasure.ts
 +++ b/src/components/dock/composables/dockMorphMeasure.ts
 @@ -1,5 +1,6 @@
@@ -362,7 +174,7 @@ index f8bccbd..f4963da 100644
      function first(): void {
          const root = rootEl.value;
          if (!root) return;
-@@ -650,10 +742,370 @@ export function useDockExpandedSize(
+@@ -650,10 +742,399 @@ export function useDockExpandedSize(
          firstBoxes = new Map(
              [root, ...rigidRegions(root), ...panes()].map((el) => [el, span(el, a)] as const),
          );
@@ -401,11 +213,13 @@ index f8bccbd..f4963da 100644
 +     *   new box's fades in, each with its own shadow.
 +     * - The two edges cross-fade, the old one out and the new one in.
 +     * Each persistent region, and anything a host placed in the dock's box (a border rim),
-+     * that the change moved fades out at the box it painted, as a copy, as the region
-+     * itself fades in where it now stands. The face that left fades out (layers.css) at the
-+     * box it painted. At the end the plate is back, at full strength, where its copies
-+     * stood. A change back to the box a running fade leaves (an open closed at once) plays
-+     * that fade back from where it stands, the overlap still held. Any other change made
++     * that the change moved fades out at the box it painted, as a copy that holds each
++     * animation in it where it stood (a rim's glide), as the region itself fades in where it
++     * now stands. The face that left fades out (layers.css) at the box it painted. At the end
++     * the plate is back, at full strength, where its copies stood. A change back to the box
++     * a running fade leaves (an open closed at once) plays that fade back from where it
++     * stands, the overlap still held and each region taking up the strength its copy there
++     * shows. Any other change made
 +     * while a fade runs fades every copy out from the strength it shows and fades the new
 +     * box in.
 +     * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
@@ -432,6 +246,8 @@ index f8bccbd..f4963da 100644
 +    let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
 +    /** Each region's fade in where it stands, with the opacity its own style had before. */
 +    let regionFades: Array<[region: HTMLElement, fade: Animation, own: string]> = [];
++    /** The region each region copy was made from. */
++    const regionOf = new WeakMap<HTMLElement, HTMLElement>();
 +
 +    /** Step a fade's paused animations together, one frame at a time, from the frame the
 +     *  change is first drawn in, by `frameStep`, until each reaches its end. */
@@ -596,7 +412,9 @@ index f8bccbd..f4963da 100644
 +            const from = shown(el);
 +            const now = getComputedStyle(el);
 +            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter };
-+            for (const animation of el.getAnimations()) animation.cancel();
++            for (const animation of el.getAnimations()) {
++                if (fading?.runs.includes(animation)) animation.cancel();
++            }
 +            if (returning && el.dataset.copy === "hold") {
 +                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }]);
 +            } else if (returning && back.includes(el)) {
@@ -658,15 +476,30 @@ index f8bccbd..f4963da 100644
 +        for (const region of carried(root)) {
 +            const from = paint.boxes.get(region);
 +            const at = region.getBoundingClientRect();
-+            if (!from || from.width < 1 || from.height < 1) continue;
-+            const moved = Math.max(
-+                Math.abs(at.left - from.left),
-+                Math.abs(at.top - from.top),
-+                Math.abs(at.right - from.right),
-+                Math.abs(at.bottom - from.bottom),
-+            );
-+            if (moved < 0.5) continue;
++            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
++            // A clone takes no animation: each one in the region (a rim's glide, a transition)
++            // is set on the copy and held where it stands, so the copy paints what the region
++            // painted, and nothing moves at the old place while it fades. One on a scroll's
++            // timeline (its time a percentage) is left out.
 +            const ghost = region.cloneNode(true) as HTMLElement;
++            const nodes = [region, ...region.querySelectorAll("*")];
++            const copies = [ghost, ...ghost.querySelectorAll("*")];
++            for (const animation of region.getAnimations({ subtree: true })) {
++                const effect = animation.effect;
++                const time = animation.currentTime;
++                if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
++                if (typeof time !== "number") continue;
++                const twin = copies[nodes.indexOf(effect.target)];
++                if (!twin) continue;
++                const held = twin.animate(effect.getKeyframes(), {
++                    ...effect.getTiming(),
++                    composite: effect.composite,
++                    pseudoElement: effect.pseudoElement,
++                });
++                held.pause();
++                held.currentTime = time;
++            }
++            regionOf.set(ghost, region);
 +            ghost.setAttribute("data-copy", "region");
 +            ghost.setAttribute("aria-hidden", "true");
 +            ghost.inert = true;
@@ -680,8 +513,16 @@ index f8bccbd..f4963da 100644
 +            if (region.classList.contains("dock-persistent-start")) region.before(ghost);
 +            else region.after(ghost);
 +            fadeOut(ghost, shownNow.get(region));
++            // A copy of it still fading where it now stands (a change back) hands the region
++            // its strength, so that place never dims.
++            const left = running.find(
++                (el) => regionOf.get(el) === region && near(el.getBoundingClientRect(), at),
++            );
++            const kept = left ? shown(left) : 0;
++            left?.remove();
 +            const own = region.style.getPropertyValue("opacity");
-+            regionFades.push([region, fadeIn(region, shown(region)), own]);
++            const rise = start(region, [{ opacity: kept }, { opacity: shown(region) }]);
++            regionFades.push([region, rise, own]);
 +        }
 +
 +        // The face that left fades out where it painted (a run keeps the scroll it showed).
@@ -733,7 +574,7 @@ index f8bccbd..f4963da 100644
      function release(): void {
          const root = rootEl.value;
          if (!root) return;
-@@ -814,5 +1266,5 @@ export function useDockExpandedSize(
+@@ -814,5 +1295,5 @@ export function useDockExpandedSize(
          }
      }
  
@@ -801,31 +642,6 @@ index 5aa75ee..1ba3a38 100644
   *
   * THE CLOCK IS CAPPED AT ONE 30 HZ FRAME. The spring is ticked here, on each animation
   * frame, by the time since the frame before it, held to one 30 Hz frame (`frameStep`,
-diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
-index 11547e8..3931eb7 100644
---- a/src/components/dock/styles/controls/triggers.css
-+++ b/src/components/dock/styles/controls/triggers.css
-@@ -84,16 +84,16 @@
-         }
-     }
- 
--    /* The iOS press darken-plus-shrink (see the icon-button). */
-+    /* The iOS press darken-plus-shrink (see the icon-button). The list, menu or popover
-+       that opens on the press is placed against the trigger at rest, not the shrunken box
-+       (`restingAnchor`, _shared/overlay/anchor.ts), so it holds still through the press. */
-     .dock-trigger:active:not([aria-disabled="true"]) {
-         background: var(--dock-control-press-bg);
-         scale: var(--scale-press-dock);
-     }
- 
-     /* Under reduced motion a press darkens the trigger and does not shrink it, as
--       `.tap-squish` does. There the scale would land at once, and the list, menu or
--       popover that opens on the press would be placed against the pressed box and then
--       move to the trigger at rest when the press lets go. */
-+       `.tap-squish` does: there the scale would land at once. */
-     @media (prefers-reduced-motion: reduce) {
-         .dock-trigger:active:not([aria-disabled="true"]) {
-             scale: 1;
 diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
 index 1b88668..bc6ca6a 100644
 --- a/src/components/dock/styles/layers.css
@@ -952,62 +768,8 @@ index ed47ba8..bd58fc4 100644
 +        }
 +    }
 +}
-diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
-index 1e8916a..978b4ea 100644
---- a/src/components/menu/DropdownMenuContent.vue
-+++ b/src/components/menu/DropdownMenuContent.vue
-@@ -10,6 +10,7 @@ import type {
- import {
-     outsideAttrs,
-     overlayContentAttrs,
-+    restingAnchor,
-     useDockParticipation,
-     useLeaveFinished,
-     useModalShortcutBarrier,
-@@ -112,7 +113,9 @@ const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRoo
- const contentRef = ref();
- const leaving = useLeavingPopper({
-     open: () => menuRoot?.open.value ?? false,
--    anchor: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
-+    // Against the trigger at rest, so a press does not move the menu.
-+    anchor: () =>
-+        (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
-     trigger: () => dropdownRoot?.triggerElement.value,
-     content: () => unrefElement(contentRef),
- });
-diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
-index f703194..dad565e 100644
---- a/src/components/popover/PopoverContent.vue
-+++ b/src/components/popover/PopoverContent.vue
-@@ -16,6 +16,7 @@ import type {
- import {
-     outsideAttrs,
-     overlayContentAttrs,
-+    restingAnchor,
-     useDockParticipation,
-     useExitPress,
-     useLeaveFinished,
-@@ -187,7 +188,8 @@ const leave = useLeaveFinished({
-    anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
-    a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
-    its content never positioned. The popover's root knows its trigger, so the content
--   reads it from there, unless a `PopoverAnchor` or a `reference` names another. */
-+   reads it from there, at rest (`restingAnchor`: a press does not move it), unless a
-+   `PopoverAnchor` or a `reference` names another. */
- const ownTrigger = computed<Element | undefined>(() => {
-     if (props.reference) return undefined;
-     if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
-@@ -281,7 +283,7 @@ const leaving = useLeavingPopper({
-     open: () =>
-         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
-         false,
--    anchor: () => props.reference ?? ownTrigger.value,
-+    anchor: () => props.reference ?? restingAnchor(ownTrigger.value),
-     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
-     content: () => unrefElement(contentRef),
- });
 diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
-index 8f7c8ce..481bf46 100644
+index 8f7c8ce..c171460 100644
 --- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
 +++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
 @@ -1,5 +1,39 @@
@@ -1051,7 +813,7 @@ index 8f7c8ce..481bf46 100644
  import type { ScrollProgressRimProps } from "./types";
  
  defineOptions({ name: "ScrollProgressRim" });
-@@ -71,6 +105,69 @@ const marks = computed(() => {
+@@ -71,6 +105,71 @@ const marks = computed(() => {
  
  const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
  
@@ -1080,7 +842,9 @@ index 8f7c8ce..481bf46 100644
 +
 +/** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. An
 + *  engine that cannot read the stylesheet's curve (`linear()` came in Safari 17.2) glides
-+ *  on `ease-out`; one that refuses the glide draws the change in its frame. */
++ *  on `ease-out`; one that refuses the glide draws the change in its frame. The glide
++ *  fills backwards: an engine can draw the change's first frame at a time before the
++ *  glide's start (WebKit does), and that frame then draws where the ring stood. */
 +function glide(by: number): Animation | null {
 +    const el = rim.value;
 +    if (!el || typeof el.animate !== "function") return null;
@@ -1093,7 +857,7 @@ index 8f7c8ce..481bf46 100644
 +        try {
 +            return el.animate(
 +                { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
-+                { duration, easing, composite: "add" },
++                { duration, easing, composite: "add", fill: "backwards" },
 +            );
 +        } catch {
 +            // The next curve, else none.
@@ -1121,7 +885,7 @@ index 8f7c8ce..481bf46 100644
  const style = computed<CSSProperties>(() =>
      props.edge === "border"
          ? {}
-@@ -96,6 +193,7 @@ const strokeStyle = computed<CSSProperties>(
+@@ -96,6 +195,7 @@ const strokeStyle = computed<CSSProperties>(
  
  <template>
      <div
@@ -1284,166 +1048,8 @@ index 76ebf95..473d174 100644
          }
      }
  }
-diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
-index 6430c25..43811e6 100644
---- a/src/components/select/SelectContent.vue
-+++ b/src/components/select/SelectContent.vue
-@@ -28,6 +28,7 @@ import SelectScrollButton from "./SelectScrollButton.vue";
- import { cn } from "../_shared/class-names";
- import {
-     outsideAttrs,
-+    restingAnchor,
-     useDockParticipation,
-     useExitPress,
-     useLeaveFinished,
-@@ -139,7 +140,9 @@ const leaving = useLeavingPopper({
-     anchor: () =>
-         sheet.value
-             ? viewportFoot
--            : ((attrs.reference as Element | undefined) ?? selectRoot?.triggerElement.value),
-+            : ((attrs.reference as Element | undefined) ??
-+              // Against the trigger at rest, so a press does not move the list.
-+              restingAnchor(selectRoot?.triggerElement.value)),
-     trigger: () => selectRoot?.triggerElement.value,
-     content: () => document.getElementById(selectRoot?.contentId ?? ""),
- });
-diff --git a/src/composables/motion/spring/springProjection.ts b/src/composables/motion/spring/springProjection.ts
-index ec4d2e2..9ebdd7f 100644
---- a/src/composables/motion/spring/springProjection.ts
-+++ b/src/composables/motion/spring/springProjection.ts
-@@ -75,6 +75,20 @@ export function springSettleDurationSeconds(parameters: SpringParameters): numbe
-     return Math.ceil(horizon * 100 - 1e-9) / 100;
- }
- 
-+/** The band a spring is seen to have arrived in: within a hundredth of its travel. */
-+const ARRIVAL_BAND = 0.01;
-+
-+/**
-+ * The time the spring takes to come within `ARRIVAL_BAND` of its end and stay there,
-+ * rounded up to 10 ms: the `--spring-<name>-arrival-duration` clock, for work a page gates
-+ * on a motion's end. The curve's horizon (`springSettleDurationSeconds`) runs on to 0.1 %,
-+ * a tail of a few percent of the travel that nobody waits for.
-+ */
-+export function springArrivalSeconds(parameters: SpringParameters): number {
-+    const { settleBand: _band, ...pair } = parameters;
-+    return Math.ceil(lastOutOfBand(pair, ARRIVAL_BAND) * 100 - 1e-9) / 100;
-+}
-+
- /** Project one spring through the exact horizon and density used by CSS tokens. */
- export function springProjection(parameters: SpringParameters): SpringProjection {
-     const settleSeconds = springSettleDurationSeconds(parameters);
-diff --git a/src/styles/tokens/scheme-spring.css b/src/styles/tokens/scheme-spring.css
-index 0872d00..5266c88 100644
---- a/src/styles/tokens/scheme-spring.css
-+++ b/src/styles/tokens/scheme-spring.css
-@@ -49,12 +49,12 @@
-        the register text is the row's `comment` — its ONE job. This IS the which-easing-
-        fits-which-job table: six rows, six jobs, no prose roster beside it to drift.
-        Do not hand-edit a figure here:
--         press:   (0.20s, ζ=0.80, settle 0.12s, clock 0.28s, overshoot +1.5%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
--         present: (0.22s, ζ=1.00, settle 0.20s, clock 0.33s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
--         dock:    (0.30s, ζ=0.88, settle 0.21s, clock 0.43s, overshoot +0.3%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
--         panel:   (0.40s, ζ=0.71, settle 0.45s, clock 0.67s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
--         bloom:   (0.42s, ζ=0.90, settle 0.37s, clock 0.58s, overshoot +0.2%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
--         world:   (0.48s, ζ=1.00, settle 0.57s, clock 0.72s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
-+         press:   (0.20s, ζ=0.80, settle 0.12s, arrival 0.21s, clock 0.28s, overshoot +1.5%) — A responsive press that lands dead. The liveliness is the squish, and the light is the acknowledgement.
-+         present: (0.22s, ζ=1.00, settle 0.20s, arrival 0.24s, clock 0.33s, overshoot +0.0%) — The anchored materialization — a menu, plate, toast, or orb born from its anchor: front-loaded attack, monotone decay, dead landing.
-+         dock:    (0.30s, ζ=0.88, settle 0.21s, arrival 0.24s, clock 0.43s, overshoot +0.3%) — The coordinated travel — member FLIP, the selection lens, indicator glide: fast attack, dead landing.
-+         panel:   (0.40s, ζ=0.71, settle 0.45s, arrival 0.42s, clock 0.67s, overshoot +4.2%) — The fired deploy — the long axis of an anisotropic stroke, the extent morph; the one row whose rebound is intrinsic, arriving mid-clock.
-+         bloom:   (0.42s, ζ=0.90, settle 0.37s, arrival 0.35s, clock 0.58s, overshoot +0.2%) — The room-sized growth — a surface expanding to fill a sheet or a screen: big, patient, dead-landing.
-+         world:   (0.48s, ζ=1.00, settle 0.57s, arrival 0.51s, clock 0.72s, overshoot +0.0%) — The world's recession — under-layer travel and scroll choreography, critically damped; a world that rings reads as an earthquake.
- 
-        The SPATIAL/EFFECTS split is the one rule the table does not state for itself: a
-        SPATIAL channel (the box MOVES or RESHAPES — position, size, rotation, corners)
-@@ -113,7 +113,16 @@
-        first sixth of the clock (a pop, then a dead-flat tail). These clocks re-time
-        UNDER each register to its own settle without changing which spring fits which
-        job: a `transition` pairs `--spring-<name>` with `--spring-<name>-duration`, and
--       its EXIT pairs the same curve with `--spring-<name>-exit-duration`. */
-+       its EXIT pairs the same curve with `--spring-<name>-exit-duration`.
-+
-+       `--spring-<name>-arrival-duration` is the time the spring takes to come within 1 %
-+       of its end and stay there (rounded up to 10 ms; `arrival` in the table above), for
-+       work a page gates on a motion's end: content that mounts once a route's arrival has
-+       played, a measure that waits for a glide. The curve's own clock runs on to 0.1 %, so
-+       a gate on `-duration` also waits through the last 1 % of the travel (on the dock
-+       row, 0.43 s against 0.24 s). It is a length to wait, never a curve's length: a
-+       `--spring-<name>` curve played over it runs its spring faster. It is written over
-+       `-settle` with its ratio, as the exit clock is, and `--motion-tempo` scales it. */
-     --spring-press-settle: 0.28s;
-     --spring-present-settle: 0.33s;
-     --spring-dock-settle: 0.43s;
-@@ -132,6 +141,12 @@
-     --spring-panel-exit-duration: calc(clamp(0.12s, var(--spring-panel-settle) * 0.403, 0.25s) * var(--motion-tempo));
-     --spring-bloom-exit-duration: calc(clamp(0.12s, var(--spring-bloom-settle) * 0.3828, 0.25s) * var(--motion-tempo));
-     --spring-world-exit-duration: calc(clamp(0.12s, var(--spring-world-settle) * 0.475, 0.25s) * var(--motion-tempo));
-+    --spring-press-arrival-duration: calc(var(--spring-press-settle) * 0.75 * var(--motion-tempo));
-+    --spring-present-arrival-duration: calc(var(--spring-present-settle) * 0.7273 * var(--motion-tempo));
-+    --spring-dock-arrival-duration: calc(var(--spring-dock-settle) * 0.5581 * var(--motion-tempo));
-+    --spring-panel-arrival-duration: calc(var(--spring-panel-settle) * 0.6269 * var(--motion-tempo));
-+    --spring-bloom-arrival-duration: calc(var(--spring-bloom-settle) * 0.6034 * var(--motion-tempo));
-+    --spring-world-arrival-duration: calc(var(--spring-world-settle) * 0.7083 * var(--motion-tempo));
- 
-     /* ── Interactive-spatial transition default ─────────────────────────────────
-        Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
-diff --git a/tests/components/custom/overlay/restingAnchor.test.ts b/tests/components/custom/overlay/restingAnchor.test.ts
-new file mode 100644
-index 0000000..c846733
---- /dev/null
-+++ b/tests/components/custom/overlay/restingAnchor.test.ts
-@@ -0,0 +1,50 @@
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+
-+import { restingAnchor } from "@glass/components/_shared/overlay";
-+
-+/* A dock trigger shrinks to 0.96 about its centre on a press. The overlay it opens is
-+   placed against the box the trigger rests in, so the overlay holds still through the
-+   press. */
-+describe("restingAnchor", () => {
-+    afterEach(() => vi.restoreAllMocks());
-+
-+    const trigger = (scale: string, origin = "50px 22px") => {
-+        const el = document.createElement("button");
-+        const painted = scale === "none" ? new DOMRect(100, 50, 100, 44) : new DOMRect(102, 50.88, 96, 42.24);
-+        vi.spyOn(el, "getBoundingClientRect").mockReturnValue(painted);
-+        const real = window.getComputedStyle;
-+        vi.spyOn(window, "getComputedStyle").mockImplementation((node, pseudo) =>
-+            node === el
-+                ? ({ scale, transformOrigin: origin, width: "100px", height: "44px", boxSizing: "border-box" } as CSSStyleDeclaration)
-+                : real(node, pseudo),
-+        );
-+        return el;
-+    };
-+
-+    it("undoes the trigger's own press scale about its origin", () => {
-+        const rest = restingAnchor(trigger("0.96"))!.getBoundingClientRect();
-+        expect(rest.x).toBeCloseTo(100);
-+        expect(rest.y).toBeCloseTo(50);
-+        expect(rest.width).toBeCloseTo(100);
-+        expect(rest.height).toBeCloseTo(44);
-+    });
-+
-+    it("undoes it about an origin off the centre", () => {
-+        // Scaled about the top-left corner, the painted box keeps that corner.
-+        const el = trigger("0.96", "0px 0px");
-+        vi.mocked(el.getBoundingClientRect).mockReturnValue(new DOMRect(100, 50, 96, 42.24));
-+        const rest = restingAnchor(el)!.getBoundingClientRect();
-+        expect(rest.x).toBeCloseTo(100);
-+        expect(rest.y).toBeCloseTo(50);
-+        expect(rest.width).toBeCloseTo(100);
-+    });
-+
-+    it("reads a trigger with no scale as it paints, and gives one anchor per trigger", () => {
-+        const el = trigger("none");
-+        const anchor = restingAnchor(el)!;
-+        expect(anchor.getBoundingClientRect()).toEqual(new DOMRect(100, 50, 100, 44));
-+        expect(anchor.contextElement).toBe(el);
-+        expect(restingAnchor(el)).toBe(anchor);
-+        expect(restingAnchor(null)).toBeUndefined();
-+    });
-+});
 diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
-index b63dcba..cf9a703 100644
+index b63dcba..72e18b3 100644
 --- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 +++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
 @@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
@@ -1535,7 +1141,7 @@ index b63dcba..cf9a703 100644
 +            expect(glides).toHaveLength(1);
 +            expect(glides[0].by).toBeCloseTo(-3);
 +            expect(glides[0].cancelled).toBe(true);
-+            expect(glides[0].timing).toMatchObject({ easing: "linear(0, 1)", composite: "add" });
++            expect(glides[0].timing).toMatchObject({ easing: "linear(0, 1)", composite: "add", fill: "backwards" });
 +            expect(glides[0].timing.duration).toBeCloseTo(430);
 +            // An ease-out the page writes back up, from 80 % to 10 %, its first step the
 +            // largest: the same.
@@ -1624,79 +1230,6 @@ index b63dcba..cf9a703 100644
      });
  
      it("strokes at the dock plate's own border width inside a GlassDock", () => {
-diff --git a/tests/composables/motion/springTokenMirror.test.ts b/tests/composables/motion/springTokenMirror.test.ts
-index ed68c79..3bee244 100644
---- a/tests/composables/motion/springTokenMirror.test.ts
-+++ b/tests/composables/motion/springTokenMirror.test.ts
-@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
- // EASING header. (The header carries no `§2` ordinal — borrowing one from the file
- // this partial was carved out of is the drift the marker guard exists to catch.)
- // (IOS27-MICRO W-1 · SPEC-SPINE-CONDUCTOR §9 row 2 · CHARTER R-4.)
-+import { SpringProgress } from "@mkbabb/keyframes.js";
- import {
-     BLOCK_START_MARKER,
-     MIRROR_LINES_RE,
-@@ -57,6 +58,11 @@ describe("spring token regen", () => {
-                 tokens.replace(/    --spring-[a-z-]+-exit-duration: /g, "    --x: "),
-             ),
-         ).toThrow(/EXIT-duration/);
-+        expect(() =>
-+            regenerate(
-+                tokens.replace(/    --spring-[a-z-]+-arrival-duration: /g, "    --x: "),
-+            ),
-+        ).toThrow(/ARRIVAL-duration/);
-         expect(() =>
-             regenerate(tokens.replace(MIRROR_LINES_RE, "         (moved)\n")),
-         ).toThrow(/mirror rows/);
-@@ -117,3 +123,48 @@ describe("spring token header mirror", () => {
-         expect(mirrorRow(world).overshootPercent).toBeLessThan(0.05);
-     });
- });
-+
-+describe("spring arrival clock", () => {
-+    /** The spring's position at `t` seconds, sampled as the token generator samples it. */
-+    function sampler(preset: (typeof PRESETS)[number]) {
-+        const spring = new SpringProgress({
-+            response: preset.response,
-+            dampingFraction: preset.dampingFraction,
-+        });
-+        spring.target = 1;
-+        return spring;
-+    }
-+
-+    /** A token's seconds as the stylesheet resolves it at the identity tempo. */
-+    function tokenSeconds(name: string): number {
-+        const settle = new RegExp(`--spring-${name}-settle: ([\\d.]+)s;`).exec(tokens);
-+        const arrival = new RegExp(
-+            `--spring-${name}-arrival-duration: calc\\(var\\(--spring-${name}-settle\\) \\* ([\\d.]+) \\* var\\(--motion-tempo\\)\\);`,
-+        ).exec(tokens);
-+        if (!settle || !arrival) throw new Error(`no arrival clock for ${name}`);
-+        return Number(settle[1]) * Number(arrival[1]);
-+    }
-+
-+    it("is each row's time to within 1 % of its end, and no later than 10 ms past it", () => {
-+        for (const preset of PRESETS) {
-+            const seconds = tokenSeconds(preset.name);
-+            const spring = sampler(preset);
-+            let lastOut = 0;
-+            for (let t = 0.0005; t < 3; t += 0.0005) {
-+                if (Math.abs(1 - spring.tickToTime(t)) >= 0.01) lastOut = t;
-+            }
-+            spring.dispose();
-+            // Within the band from the token's moment on, and the token no more than one
-+            // 10 ms rounding step past the last moment outside it.
-+            expect(lastOut, preset.name).toBeLessThanOrEqual(seconds + 1e-6);
-+            expect(seconds - lastOut, preset.name).toBeLessThan(0.0105);
-+            expect(mirrorRow(preset).arrivalSeconds, preset.name).toBeCloseTo(seconds, 3);
-+        }
-+    });
-+
-+    it("is shorter than the curve's own clock on every row", () => {
-+        for (const preset of PRESETS) {
-+            expect(tokenSeconds(preset.name)).toBeLessThan(mirrorRow(preset).settleSeconds);
-+        }
-+    });
-+});
 diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
 index 73f05d6..b39b65c 100644
 --- a/tests/styles/typed-track-seam.test.ts

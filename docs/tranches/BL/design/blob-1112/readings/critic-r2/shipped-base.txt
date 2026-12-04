@@ -1,0 +1,229 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/crit2-base
+
+ ❯ tests/__bl/blob-fission-jitter.test.ts (2 tests | 2 failed) 88ms
+   × splits with no jump at a split's start or end 76ms
+   × keeps each satellite's angle through a mood change 11ms
+ ❯ tests/__bl/blob-fission-count.test.ts (1 test | 1 failed) 154ms
+   × keeps splitting after a count change cuts the satellite mid-split 153ms
+ ❯ tests/__bl/fieldClock.test.ts (5 tests | 3 failed) 9ms
+   × carries the field's time on across a park 5ms
+   × eases a pause to a stop, and a play back to full speed 1ms
+   × holds a field paused off screen at rest, so its play eases in 1ms
+stderr | tests/__bl/blob-palette-ease.test.ts > eases a colour across the wheel along its hue, keeping its chroma
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.test.ts > moves no frame more than a fifth of the way on a slow loop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ❯ tests/__bl/blob-palette-ease.test.ts (3 tests | 2 failed) 37ms
+   × eases a colour across the wheel along its hue, keeping its chroma 20ms
+   × moves no frame more than a fifth of the way on a slow loop 3ms
+ ❯ tests/__bl/pausedPaint.test.ts (4 tests | 3 failed) 10ms
+   × a wake on a paused surface paints one frame and schedules nothing after it 6ms
+   × a resume reads no layout 1ms
+   × a change while the tab is hidden is painted when the tab returns 1ms
+ ❯ tests/__bl/restorePaint.test.ts (1 test | 1 failed) 9ms
+   × draws a paused surface again after its context is restored 8ms
+ ❯ tests/__bl/revealHold.test.ts (2 tests | 1 failed) 6ms
+   × holds the canvas at 0 until its entrance starts 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__bl/blob-fission-count.test.ts > keeps splitting after a count change cuts the satellite mid-split
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/__bl/blob-fission-count.test.ts:43:25
+     41|     }
+     42|     expect(cutAt).toBeGreaterThan(0);
+     43|     expect(splitsAfter).toBeGreaterThan(0);
+       |                         ^
+     44| });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/__bl/blob-fission-jitter.test.ts > splits with no jump at a split's start or end
+AssertionError: expected 74.29207514308699 to be less than 3
+ ❯ tests/__bl/blob-fission-jitter.test.ts:51:21
+     49|     const { largest, splits } = largestStep(120);
+     50|     expect(splits).toBeGreaterThan(1);
+     51|     expect(largest).toBeLessThan(3);
+       |                     ^
+     52| });
+     53|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/__bl/blob-fission-jitter.test.ts > keeps each satellite's angle through a mood change
+AssertionError: expected 104.91721397202645 to be less than 3
+ ❯ tests/__bl/blob-fission-jitter.test.ts:61:21
+     59|         [30, "idle"],
+     60|     ]);
+     61|     expect(largest).toBeLessThan(3);
+       |                     ^
+     62| });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/__bl/blob-palette-ease.test.ts > eases a colour across the wheel along its hue, keeping its chroma
+AssertionError: expected 0.32538777158603427 to be less than 0.06507755431720685
+ ❯ tests/__bl/blob-palette-ease.test.ts:71:34
+     69|     const chroma = s.path.map((p) => lch(p).C);
+     70|     expect(Math.min(...chroma)).toBeGreaterThan(0.13);
+     71|     expect(Math.max(...s.steps)).toBeLessThan(0.2 * s.travel);
+       |                                  ^
+     72|     expect(s.path.at(-1)).toEqual(s.end);
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/__bl/blob-palette-ease.test.ts > moves no frame more than a fifth of the way on a slow loop
+AssertionError: expected 0.32538777158603427 to be less than 0.06507755431720685
+ ❯ tests/__bl/blob-palette-ease.test.ts:77:34
+     75| it("moves no frame more than a fifth of the way on a slow loop", () =>…
+     76|     const s = swing("oklch(0.62 0.15 250)", "oklch(0.72 0.17 40)", 83);
+     77|     expect(Math.max(...s.steps)).toBeLessThan(0.2 * s.travel);
+       |                                  ^
+     78|     expect(s.path.at(-1)).toEqual(s.end);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/__bl/fieldClock.test.ts > carries the field's time on across a park
+AssertionError: expected 1.0166666666666662 to be close to 4.016666666666669, received difference is 3.000000000000003, but expected 5e-7
+ ❯ tests/__bl/fieldClock.test.ts:92:27
+     90|     life.resume("tab-hidden");
+     91|     frame(2);
+     92|     expect(times.at(-2)!).toBeCloseTo(before + 1 / 60, 6);
+       |                           ^
+     93|     life.dispose();
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/__bl/fieldClock.test.ts > eases a pause to a stop, and a play back to full speed
+AssertionError: expected 0 to be greater than 15
+ ❯ tests/__bl/fieldClock.test.ts:103:24
+    101|     frame(60);
+    102|     const out = steps(times.slice(atPause - 1));
+    103|     expect(out.length).toBeGreaterThan(15);
+       |                        ^
+    104|     expect(out[0]!).toBeGreaterThan(0.9 / 60);
+    105|     expect(out.at(-1)!).toBeLessThan(0.05 / 60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/__bl/fieldClock.test.ts > holds a field paused off screen at rest, so its play eases in
+AssertionError: expected 0.016666666666666607 to be less than 0.0016666666666666668
+ ❯ tests/__bl/fieldClock.test.ts:131:20
+    129|     frame(30);
+    130|     const up = steps(times.slice(atPlay));
+    131|     expect(up[0]!).toBeLessThan(0.1 / 60);
+       |                    ^
+    132|     life.dispose();
+    133| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/__bl/pausedPaint.test.ts > a wake on a paused surface paints one frame and schedules nothing after it
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/__bl/pausedPaint.test.ts:96:30
+     94|     life.wake();
+     95|     frame(10);
+     96|     expect(draws() - before).toBe(1);
+       |                              ^
+     97|     expect(life.running).toBe(false);
+     98|     life.dispose();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/__bl/pausedPaint.test.ts > a resume reads no layout
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/__bl/pausedPaint.test.ts:108:34
+    106|     life.resume("manual");
+    107|     life.suspend("manual");
+    108|     expect(layoutReads - before).toBe(0);
+       |                                  ^
+    109|     life.dispose();
+    110| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/__bl/pausedPaint.test.ts > a change while the tab is hidden is painted when the tab returns
+AssertionError: expected 10 to be 11 // Object.is equality
+
+- Expected
++ Received
+
+- 11
++ 10
+
+ ❯ tests/__bl/pausedPaint.test.ts:122:21
+    120|     setTabHidden(false);
+    121|     frame(5);
+    122|     expect(draws()).toBe(hidden + 1);
+       |                     ^
+    123|     life.dispose();
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/__bl/restorePaint.test.ts > draws a paused surface again after its context is restored
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/__bl/restorePaint.test.ts:89:28
+     87|     const before = draws;
+     88|     frame(5);
+     89|     expect(draws - before).toBe(1);
+       |                            ^
+     90|     life.dispose();
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/__bl/revealHold.test.ts > holds the canvas at 0 until its entrance starts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/__bl/revealHold.test.ts:43:53
+     41| it("holds the canvas at 0 until its entrance starts", () => {
+     42|     const { attrs, frames, visibility } = canvasWithEntrance(false);
+     43|     expect(attrs.has("data-substrate-reveal-held")).toBe(true);
+       |                                                     ^
+     44|     visibility.armRevealBloom();
+     45|     for (const f of frames.splice(0)) f(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  7 failed (7)
+      Tests  13 failed | 5 passed (18)
+   Start at  02:54:29
+   Duration  1.91s (transform 223ms, setup 334ms, import 256ms, tests 312ms, environment 1.57s)
+

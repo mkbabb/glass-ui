@@ -215,10 +215,10 @@ index e5e6467..4363290 100644
                  :data-motion="motionAxis.dataMotion.value"
 diff --git a/src/components/sheet/detents/travel.ts b/src/components/sheet/detents/travel.ts
 new file mode 100644
-index 0000000..760a6a3
+index 0000000..5365d39
 --- /dev/null
 +++ b/src/components/sheet/detents/travel.ts
-@@ -0,0 +1,341 @@
+@@ -0,0 +1,349 @@
 +// The detented sheet's open and close, played by the compositor.
 +//
 +// The whole box slides past its edge and back at the size it holds, by a transform run
@@ -282,6 +282,9 @@ index 0000000..760a6a3
 +/** One sample of the path every 120th of a second, up to three seconds. */
 +const STEP_MS = 1000 / 120;
 +const MAX_STEPS = 360;
++/** How far into its path an open from past the edge shows on the frame that first paints
++ *  the box: one frame at 60 Hz. */
++const FIRST_FRAME_MS = 1000 / 60;
 +
 +/** The spring's path from `from` to `to`, held inside [0, 1]: the box never rises past
 + *  its rest or sinks past the edge. The path ends where the spring first reaches its end,
@@ -469,26 +472,31 @@ index 0000000..760a6a3
 +    let held = false;
 +    let landed = false;
 +    let frame = 0;
-+    // A leg that starts wholly past its edge holds its first sample until the next frame
-+    // and runs from there: in WebKit an animation's clock can start a frame or more before
-+    // the box is first painted, so a slide played at once opened with part of its path
-+    // gone. A leg that starts from a box on screen (a close, a turn, a re-aim) has been
-+    // painted, so its clock starts now and the next frame shows it on its way.
-+    let kick = 0;
-+    if (leg.from > 0) {
++    // A leg that starts wholly past its edge waits for the next frame, the one that first
++    // paints the box, and that frame shows the path a sixtieth of a second in, as the
++    // scalar's spring did (its first tick is a 60 Hz frame): the clock is set to start that
++    // long before it. Played at once, in WebKit the clock could start a frame or more
++    // before the box was first painted, and the slide opened with part of its path gone;
++    // played in that frame, Chromium started the clock a frame later still. Either way the
++    // rise ran one or two frames behind the scalar's, and a tap aimed where a frame drew
++    // the close met a box further on than the scalar's would have been. A leg that starts
++    // from a box on screen (a close, a turn, a re-aim) has been painted, so its clock starts
++    // now and the next frame shows it on its way.
++    const startAt = (lead: number) => {
 +        const now = document.timeline?.currentTime;
-+        if (typeof now === "number") {
-+            plate.startTime = now;
-+            for (const a of others) a.startTime = now;
++        for (const a of [plate, ...others]) {
++            if (typeof now === "number") a.startTime = now - lead;
++            else a.play();
 +        }
-+    } else if (typeof requestAnimationFrame === "function") {
++    };
++    let kick = 0;
++    if (leg.from > 0) startAt(0);
++    else if (typeof requestAnimationFrame === "function") {
 +        plate.pause();
 +        for (const a of others) a.pause();
 +        kick = requestAnimationFrame(() => {
 +            kick = 0;
-+            if (stopped) return;
-+            plate.play();
-+            for (const a of others) a.play();
++            if (!stopped) startAt(FIRST_FRAME_MS);
 +        });
 +    }
 +
@@ -1625,10 +1633,10 @@ index ee628cc..99c686c 100644
      it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
 diff --git a/tests/components/sheet/sheet-travel.test.ts b/tests/components/sheet/sheet-travel.test.ts
 new file mode 100644
-index 0000000..f5b62c6
+index 0000000..4b789ea
 --- /dev/null
 +++ b/tests/components/sheet/sheet-travel.test.ts
-@@ -0,0 +1,676 @@
+@@ -0,0 +1,693 @@
 +// The detented sheet's open and close are a slide the compositor runs (`detents/travel.ts`):
 +// the box holds the size it rests at and slides whole from past its edge and back, by an
 +// `Element.animate` transform, with the scrim fading on the same keyframes' clock. The
@@ -1701,8 +1709,10 @@ index 0000000..f5b62c6
 +            get startTime() {
 +                return rec.startTime;
 +            },
-+            set startTime(at: number) {
++            set startTime(at: number | null) {
++                // A start time set on a paused animation runs it from there.
 +                rec.startTime = at;
++                if (at !== null) rec.paused = false;
 +            },
 +            cancel: () => (rec.cancelled = true),
 +            pause: () => (rec.paused = true),
@@ -1904,7 +1914,7 @@ index 0000000..f5b62c6
 +        wrapper.unmount();
 +    });
 +
-+    it("starts a leg from a box on screen at once, and holds only one from past the edge", () => {
++    it("starts a leg from a box on screen at once, and one from past the edge on the next frame, a 60 Hz frame in", () => {
 +        Object.defineProperty(document, "timeline", { configurable: true, value: { currentTime: 1234 } });
 +        try {
 +            const box = document.createElement("div");
@@ -1913,12 +1923,27 @@ index 0000000..f5b62c6
 +            const halo = document.createElement("div");
 +            const leg = { side: "bottom" as const, velocity: 0, response: 0.42, dampingFraction: 0.9, scrim: () => 0 };
 +            const parts = { plate: box, halo, scrim: null };
-+            // An open from wholly past the edge: its first sample waits for the next frame.
-+            playTravel(parts, { ...leg, from: 0, to: 1 }, () => {}).stop();
++            // An open from wholly past the edge waits for the next frame.
++            let kick: FrameRequestCallback | null = null;
++            const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
++                kick = cb;
++                return 1;
++            });
++            const open = playTravel(parts, { ...leg, from: 0, to: 1 }, () => {});
 +            expect(played.slice(-2).map((p) => [p.paused, p.startTime])).toEqual([
 +                [true, null],
 +                [true, null],
 +            ]);
++            // That frame shows the path a sixtieth of a second in: the clock starts that long before.
++            (document.timeline as { currentTime: number }).currentTime = 1250;
++            kick!(1250);
++            for (const p of played.slice(-2)) {
++                expect(p.paused).toBe(false);
++                expect(p.startTime).toBeCloseTo(1250 - 1000 / 60, 6);
++            }
++            open.stop();
++            raf.mockRestore();
++            (document.timeline as { currentTime: number }).currentTime = 1234;
 +            // A turn, a re-aim and a close start from a painted box: their clocks start now.
 +            for (const [from, to] of [[0.4, 0], [0.4, 1], [1, 0]] as const) {
 +                playTravel(parts, { ...leg, from, to }, () => {}).stop();

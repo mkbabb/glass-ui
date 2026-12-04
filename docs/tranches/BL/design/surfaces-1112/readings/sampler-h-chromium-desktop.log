@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+[WebServer] 12:53:28 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ sampler {"project":"chromium-desktop","plate":{"filter":"blur(20px) saturate(1.5)"},"band":{"filter":"blur(34px) saturate(1.5)"},"amp":1}
+  ✘  1 [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:148:1 › reads · a glass sheet samples the page once (1.5s)
+
+
+  1) [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:148:1 › reads · a glass sheet samples the page once 
+
+    Error: {"project":"chromium-desktop","plate":{"filter":"blur(20px) saturate(1.5)"},"band":{"filter":"blur(34px) saturate(1.5)"},"amp":1}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      168 |     const read = { project: info.project.name, ...filters, amp };
+      169 |     console.log("READ sampler", JSON.stringify(read));
+    > 170 |     expect(read.plate?.filter, JSON.stringify(read)).toBe("none");
+          |                                                      ^
+      171 |     expect(read.band?.filter, JSON.stringify(read)).not.toBe("none");
+      172 | });
+      173 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:170:54
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-a-glass-sheet-samples-the-page-once-chromium-desktop/error-context.md
+
+  1 failed
+    [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:148:1 › reads · a glass sheet samples the page once 
+exit 1

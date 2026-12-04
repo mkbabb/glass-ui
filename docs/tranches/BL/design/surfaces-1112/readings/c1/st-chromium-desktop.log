@@ -1,0 +1,312 @@
+
+Running 29 tests using 1 worker
+
+[1/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:16:1 › c1 live · two roots deep with live regions beside it, the page and the card are hidden
+
+[WebServer] 1:27:34 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:27:34 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:16:1 › c1 live · two roots deep with live regions beside it, the page and the card are hidden
+READ c1-live {"project":"chromium-desktop","read":{"dialog":1,"done":1,"pageBehind":1,"cardBehind":1,"liveKept":1}}
+
+  1) [chromium-desktop] › tests-visual/critic/c1.spec.ts:16:1 › c1 live · two roots deep with live regions beside it, the page and the card are hidden 
+
+    Error: the page behind is hidden {"project":"chromium-desktop","read":{"dialog":1,"done":1,"pageBehind":1,"cardBehind":1,"liveKept":1}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      29 |     console.log("READ c1-live", at);
+      30 |     expect(read.dialog, `the dialog is in the tree ${at}`).toBe(1);
+    > 31 |     expect(read.pageBehind, `the page behind is hidden ${at}`).toBe(0);
+         |                                                                ^
+      32 |     expect(read.cardBehind, `the card beside the layer is hidden ${at}`).toBe(0);
+      33 | });
+      34 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c1-st/tests-visual/critic/c1.spec.ts:31:64
+
+    Error Context: tests-visual/test-results/critic-c1-c1-live-·-two-ro-fd06c-age-and-the-card-are-hidden-chromium-desktop/error-context.md
+
+
+[2/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:35:1 › c1 ring · a full-width button's ring and a bleeding row in a bottom sheet with no rungs
+
+[WebServer] 1:27:35 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:35:1 › c1 ring · a full-width button's ring and a bleeding row in a bottom sheet with no rungs
+READ c1-ring {"project":"chromium-desktop","read":{"focused":true,"focusVisible":true,"outline":"solid 2px offset 2px","region":{"l":21,"r":1419,"t":731.6,"b":879,"overflowX":"auto","overflowY":"auto","scrollW":1418,"clientW":1398},"plate":{"l":0,"r":1440,"t":710.6,"b":900},"act":{"l":21,"r":1419,"t":839,"b":879},"bleed":{"l":1,"r":1439,"t":779.1,"b":827}},"ringBand":114.4,"padRef":114.4,"ringContrast":0}
+
+  2) [chromium-desktop] › tests-visual/critic/c1.spec.ts:35:1 › c1 ring · a full-width button's ring and a bleeding row in a bottom sheet with no rungs 
+
+    Error: the ring paints left of the button {"project":"chromium-desktop","read":{"focused":true,"focusVisible":true,"outline":"solid 2px offset 2px","region":{"l":21,"r":1419,"t":731.6,"b":879,"overflowX":"auto","overflowY":"auto","scrollW":1418,"clientW":1398},"plate":{"l":0,"r":1440,"t":710.6,"b":900},"act":{"l":21,"r":1419,"t":839,"b":879},"bleed":{"l":1,"r":1439,"t":779.1,"b":827}},"ringBand":114.4,"padRef":114.4,"ringContrast":0}
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 8
+    Received:   0
+
+      79 |     console.log("READ c1-ring", at);
+      80 |     expect(read.focusVisible, `the button shows its ring ${at}`).toBe(true);
+    > 81 |     expect(Math.abs(ringBand - padRef), `the ring paints left of the button ${at}`).toBeGreaterThan(8);
+         |                                                                                     ^
+      82 |     expect(read.region.scrollW <= read.region.clientW || read.region.overflowX === "visible", `no sideways scroll ${at}`).toBe(true);
+      83 | });
+      84 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c1-st/tests-visual/critic/c1.spec.ts:81:85
+
+    Error Context: tests-visual/test-results/critic-c1-c1-ring-·-a-full-fbfc0--bottom-sheet-with-no-rungs-chromium-desktop/error-context.md
+
+
+[3/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:85:1 › c1 lift · a bottom sheet off the screen's edge, and a side sheet set in from its edge
+
+[WebServer] 1:27:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:27:39 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:85:1 › c1 lift · a bottom sheet off the screen's edge, and a side sheet set in from its edge
+READ c1-lift {"project":"chromium-desktop","reads":[{"side":"bottom","gapToEdge":{"bottom":80,"right":0},"corners":"24px 24px 0px 0px","padBottom":"20px"},{"side":"right","gapToEdge":{"bottom":-12,"right":12},"corners":"24px 0px 0px 24px","padBottom":"20px"}]}
+
+[4/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:108:1 › c1 nested · an Alert and a resting Surface inside a Dialog
+
+[WebServer] 1:27:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:108:1 › c1 nested · an Alert and a resting Surface inside a Dialog
+READ c1-nested {"project":"chromium-desktop","read":{"plate":"24px","alert":"16px","surface":"24px"}}
+
+[5/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:195:1 › c1 kept fling · a fling to 0 the host keeps leaves at the finger's speed and unmounts
+
+[WebServer] 1:27:42 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:195:1 › c1 kept fling · a fling to 0 the host keeps leaves at the finger's speed and unmounts
+READ c1-kept {"project":"chromium-desktop","rest":405,"asks":[true,false],"up":0,"stall":5,"step":120,"unmounted":true,"frames":[{"t":-8,"y":405,"x":0,"o":1,"state":"open"},{"t":9,"y":405,"x":0,"o":1,"state":"open"},{"t":17,"y":405,"x":0,"o":1,"state":"open"},{"t":26,"y":405,"x":0,"o":1,"state":"open"},{"t":34,"y":405,"x":0,"o":1,"state":"open"},{"t":42,"y":405,"x":0,"o":1,"state":"open"},{"t":51,"y":405,"x":0,"o":1,"state":"open"},{"t":59,"y":525,"x":0,"o":1,"state":"open"},{"t":67,"y":525,"x":0,"o":1,"state":"open"},{"t":76,"y":525,"x":0,"o":1,"state":"open"},{"t":84,"y":585,"x":0,"o":1,"state":"open"},{"t":92,"y":585,"x":0,"o":1,"state":"open"},{"t":101,"y":585,"x":0,"o":1,"state":"open"},{"t":109,"y":645,"x":0,"o":1,"state":"open"},{"t":117,"y":645,"x":0,"o":1,"state":"open"},{"t":126,"y":645,"x":0,"o":1,"state":"open"},{"t":134,"y":705,"x":0,"o":1,"state":"open"},{"t":142,"y":705,"x":0,"o":1,"state":"open"},{"t":151,"y":705,"x":0,"o":1,"state":"open"},{"t":159,"y":765,"x":0,"o":1,"state":"open"},{"t":167,"y":765,"x":0,"o":1,"state":"open"},{"t":176,"y":765,"x":0,"o":1,"state":"open"},{"t":184,"y":765,"x":0,"o":1,"state":"closed"},{"t":191,"y":799.9,"x":0,"o":1,"state":"closed"},{"t":199,"y":812.3,"x":0,"o":1,"state":"closed"},{"t":208,"y":824.7,"x":0,"o":1,"state":"closed"},{"t":217,"y":836.7,"x":0,"o":1,"state":"closed"},{"t":225,"y":847.6,"x":0,"o":1,"state":"closed"},{"t":233,"y":855.9,"x":0,"o":1,"state":"closed"},{"t":242,"y":863.1,"x":0,"o":1,"state":"closed"},{"t":251,"y":870.6,"x":0,"o":1,"state":"closed"},{"t":259,"y":876.2,"x":0,"o":1,"state":"closed"},{"t":266,"y":881,"x":0,"o":1,"state":"closed"},{"t":276,"y":884.3,"x":0,"o":1,"state":"closed"},{"t":284,"y":888.6,"x":0,"o":1,"state":"closed"},{"t":292,"y":891.4,"x":0,"o":1,"state":"closed"},{"t":301,"y":893.9,"x":0,"o":1,"state":"closed"},{"t":309,"y":895.9,"x":0,"o":1,"state":"closed"},{"t":317,"y":897.6,"x":0,"o":1,"state":"closed"},{"t":325,"y":899,"x":0,"o":1,"state":"closed"},{"t":334,"y":null,"x":null,"o":null,"state":null},{"t":342,"y":null,"x":null,"o":null,"state":null},{"t":351,"y":null,"x":null,"o":null,"state":null},{"t":359,"y":null,"x":null,"o":null,"state":null},{"t":367,"y":null,"x":null,"o":null,"state":null},{"t":375,"y":null,"x":null,"o":null,"state":null},{"t":384,"y":null,"x":null,"o":null,"state":null},{"t":392,"y":null,"x":null,"o":null,"state":null},{"t":401,"y":null,"x":null,"o":null,"state":null},{"t":409,"y":null,"x":null,"o":null,"state":null},{"t":417,"y":null,"x":null,"o":null,"state":null},{"t":426,"y":null,"x":null,"o":null,"state":null},{"t":434,"y":null,"x":null,"o":null,"state":null},{"t":442,"y":null,"x":null,"o":null,"state":null},{"t":451,"y":null,"x":null,"o":null,"state":null},{"t":459,"y":null,"x":null,"o":null,"state":null},{"t":467,"y":null,"x":null,"o":null,"state":null},{"t":476,"y":null,"x":null,"o":null,"state":null},{"t":484,"y":null,"x":null,"o":null,"state":null},{"t":492,"y":null,"x":null,"o":null,"state":null}]}
+
+[6/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:213:1 › c1 reduced refused · under Reduce Motion, a refused fling to 0
+
+[WebServer] 1:27:45 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:213:1 › c1 reduced refused · under Reduce Motion, a refused fling to 0
+READ c1-reduced-refused {"project":"chromium-desktop","rest":405,"last":{"t":1678,"y":405,"x":0,"o":1,"state":"open"},"up":360,"stall":179,"step":360,"unmounted":false,"frames":[{"t":-5,"y":405,"x":0,"o":1,"state":"open"},{"t":12,"y":405,"x":0,"o":1,"state":"open"},{"t":20,"y":405,"x":0,"o":1,"state":"open"},{"t":28,"y":405,"x":0,"o":1,"state":"open"},{"t":36,"y":405,"x":0,"o":1,"state":"open"},{"t":45,"y":405,"x":0,"o":1,"state":"open"},{"t":53,"y":405,"x":0,"o":1,"state":"open"},{"t":61,"y":525,"x":0,"o":1,"state":"open"},{"t":70,"y":525,"x":0,"o":1,"state":"open"},{"t":78,"y":525,"x":0,"o":1,"state":"open"},{"t":86,"y":585,"x":0,"o":1,"state":"open"},{"t":95,"y":585,"x":0,"o":1,"state":"open"},{"t":103,"y":585,"x":0,"o":1,"state":"open"},{"t":111,"y":645,"x":0,"o":1,"state":"open"},{"t":120,"y":645,"x":0,"o":1,"state":"open"},{"t":128,"y":645,"x":0,"o":1,"state":"open"},{"t":136,"y":705,"x":0,"o":1,"state":"open"},{"t":144,"y":705,"x":0,"o":1,"state":"open"},{"t":153,"y":705,"x":0,"o":1,"state":"open"},{"t":161,"y":765,"x":0,"o":1,"state":"open"},{"t":170,"y":765,"x":0,"o":1,"state":"open"},{"t":178,"y":765,"x":0,"o":1,"state":"open"},{"t":186,"y":405,"x":0,"o":1,"state":"open"},{"t":195,"y":405,"x":0,"o":1,"state":"open"},{"t":203,"y":405,"x":0,"o":1,"state":"open"},{"t":210,"y":405,"x":0,"o":1,"state":"open"},{"t":220,"y":405,"x":0,"o":1,"state":"open"},{"t":228,"y":405,"x":0,"o":1,"state":"open"},{"t":236,"y":405,"x":0,"o":1,"state":"open"},{"t":245,"y":405,"x":0,"o":1,"state":"open"},{"t":253,"y":405,"x":0,"o":1,"state":"open"},{"t":261,"y":405,"x":0,"o":1,"state":"open"},{"t":270,"y":405,"x":0,"o":1,"state":"open"},{"t":278,"y":405,"x":0,"o":1,"state":"open"},{"t":285,"y":405,"x":0,"o":1,"state":"open"},{"t":295,"y":405,"x":0,"o":1,"state":"open"},{"t":303,"y":405,"x":0,"o":1,"state":"open"},{"t":311,"y":405,"x":0,"o":1,"state":"open"},{"t":320,"y":405,"x":0,"o":1,"state":"open"},{"t":328,"y":405,"x":0,"o":1,"state":"open"},{"t":336,"y":405,"x":0,"o":1,"state":"open"},{"t":345,"y":405,"x":0,"o":1,"state":"open"},{"t":352,"y":405,"x":0,"o":1,"state":"open"},{"t":362,"y":405,"x":0,"o":1,"state":"open"},{"t":370,"y":405,"x":0,"o":1,"state":"open"},{"t":378,"y":405,"x":0,"o":1,"state":"open"},{"t":386,"y":405,"x":0,"o":1,"state":"open"},{"t":394,"y":405,"x":0,"o":1,"state":"open"},{"t":403,"y":405,"x":0,"o":1,"state":"open"},{"t":411,"y":405,"x":0,"o":1,"state":"open"},{"t":420,"y":405,"x":0,"o":1,"state":"open"},{"t":428,"y":405,"x":0,"o":1,"state":"open"},{"t":436,"y":405,"x":0,"o":1,"state":"open"},{"t":445,"y":405,"x":0,"o":1,"state":"open"},{"t":453,"y":405,"x":0,"o":1,"state":"open"},{"t":461,"y":405,"x":0,"o":1,"state":"open"},{"t":470,"y":405,"x":0,"o":1,"state":"open"},{"t":478,"y":405,"x":0,"o":1,"state":"open"},{"t":486,"y":405,"x":0,"o":1,"state":"open"},{"t":495,"y":405,"x":0,"o":1,"state":"open"},{"t":503,"y":405,"x":0,"o":1,"state":"open"},{"t":511,"y":405,"x":0,"o":1,"state":"open"},{"t":520,"y":405,"x":0,"o":1,"state":"open"},{"t":528,"y":405,"x":0,"o":1,"state":"open"},{"t":536,"y":405,"x":0,"o":1,"state":"open"},{"t":545,"y":405,"x":0,"o":1,"state":"open"},{"t":553,"y":405,"x":0,"o":1,"state":"open"},{"t":561,"y":405,"x":0,"o":1,"state":"open"},{"t":570,"y":405,"x":0,"o":1,"state":"open"},{"t":578,"y":405,"x":0,"o":1,"state":"open"}]}
+
+[7/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the right slide's close
+
+[WebServer] 1:27:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the right slide's close
+READ c1-exits {"project":"chromium-desktop","side":"right","reduced":false,"key":"x","travel":384,"movingFrames":27,"stepPx":19.700000000000045,"stepOfTravel":0.051,"fadeStep":0,"frames":[{"t":-3,"y":0,"x":1056,"o":1,"state":"open"},{"t":14,"y":0,"x":1056,"o":1,"state":"closed"},{"t":22,"y":0,"x":1070.2,"o":1,"state":"closed"},{"t":30,"y":0,"x":1081.9,"o":1,"state":"closed"},{"t":39,"y":0,"x":1094.6,"o":1,"state":"closed"},{"t":47,"y":0,"x":1108,"o":1,"state":"closed"},{"t":55,"y":0,"x":1122.1,"o":1,"state":"closed"},{"t":62,"y":0,"x":1136.7,"o":1,"state":"closed"},{"t":72,"y":0,"x":1148.8,"o":1,"state":"closed"},{"t":80,"y":0,"x":1167.4,"o":1,"state":"closed"},{"t":89,"y":0,"x":1183.2,"o":1,"state":"closed"},{"t":97,"y":0,"x":1199.4,"o":1,"state":"closed"},{"t":105,"y":0,"x":1215.8,"o":1,"state":"closed"},{"t":114,"y":0,"x":1232,"o":1,"state":"closed"},{"t":122,"y":0,"x":1248.6,"o":1,"state":"closed"},{"t":130,"y":0,"x":1265,"o":1,"state":"closed"},{"t":137,"y":0,"x":1281.5,"o":1,"state":"closed"},{"t":147,"y":0,"x":1294.6,"o":1,"state":"closed"},{"t":155,"y":0,"x":1314.3,"o":1,"state":"closed"},{"t":162,"y":0,"x":1329.3,"o":1,"state":"closed"},{"t":172,"y":0,"x":1342.7,"o":1,"state":"closed"},{"t":179,"y":0,"x":1360.7,"o":1,"state":"closed"},{"t":187,"y":0,"x":1372,"o":1,"state":"closed"},{"t":197,"y":0,"x":1387,"o":1,"state":"closed"},{"t":205,"y":0,"x":1402.7,"o":1,"state":"closed"},{"t":214,"y":0,"x":1414.8,"o":1,"state":"closed"},{"t":222,"y":0,"x":1426.6,"o":1,"state":"closed"},{"t":230,"y":0,"x":1437.1,"o":1,"state":"closed"},{"t":239,"y":0,"x":1440,"o":1,"state":"closed"}]}
+
+[8/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the bottom slide's close
+
+[WebServer] 1:27:51 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the bottom slide's close
+READ c1-exits {"project":"chromium-desktop","side":"bottom","reduced":false,"key":"y","travel":377.5,"movingFrames":27,"stepPx":18.100000000000023,"stepOfTravel":0.048,"fadeStep":0,"frames":[{"t":-8,"y":522.5,"x":0,"o":1,"state":"open"},{"t":9,"y":522.5,"x":0,"o":1,"state":"closed"},{"t":17,"y":531.1,"x":0,"o":1,"state":"closed"},{"t":26,"y":540.9,"x":0,"o":1,"state":"closed"},{"t":33,"y":554.1,"x":0,"o":1,"state":"closed"},{"t":43,"y":565,"x":0,"o":1,"state":"closed"},{"t":49,"y":580.9,"x":0,"o":1,"state":"closed"},{"t":59,"y":592,"x":0,"o":1,"state":"closed"},{"t":68,"y":609.1,"x":0,"o":1,"state":"closed"},{"t":76,"y":624.3,"x":0,"o":1,"state":"closed"},{"t":84,"y":639.6,"x":0,"o":1,"state":"closed"},{"t":93,"y":655.3,"x":0,"o":1,"state":"closed"},{"t":101,"y":671.3,"x":0,"o":1,"state":"closed"},{"t":109,"y":687.6,"x":0,"o":1,"state":"closed"},{"t":117,"y":703.5,"x":0,"o":1,"state":"closed"},{"t":125,"y":719.6,"x":0,"o":1,"state":"closed"},{"t":133,"y":734.5,"x":0,"o":1,"state":"closed"},{"t":143,"y":749.8,"x":0,"o":1,"state":"closed"},{"t":151,"y":767.9,"x":0,"o":1,"state":"closed"},{"t":159,"y":783.6,"x":0,"o":1,"state":"closed"},{"t":167,"y":799.1,"x":0,"o":1,"state":"closed"},{"t":176,"y":813.7,"x":0,"o":1,"state":"closed"},{"t":184,"y":828.9,"x":0,"o":1,"state":"closed"},{"t":193,"y":842.8,"x":0,"o":1,"state":"closed"},{"t":201,"y":856.4,"x":0,"o":1,"state":"closed"},{"t":209,"y":869.1,"x":0,"o":1,"state":"closed"},{"t":218,"y":881,"x":0,"o":1,"state":"closed"},{"t":226,"y":892.1,"x":0,"o":1,"state":"closed"},{"t":234,"y":900,"x":0,"o":1,"state":"closed"}]}
+
+[9/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the right slide's close under Reduce Motion
+
+[WebServer] 1:27:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the right slide's close under Reduce Motion
+READ c1-exits {"project":"chromium-desktop","side":"right","reduced":true,"key":"x","travel":384,"movingFrames":24,"stepPx":0,"stepOfTravel":0,"fadeStep":0.05,"frames":[{"t":-6,"y":0,"x":1056,"o":1,"state":"open"},{"t":10,"y":0,"x":1056,"o":1,"state":"closed"},{"t":19,"y":0,"x":1056,"o":0.973,"state":"closed"},{"t":28,"y":0,"x":1056,"o":0.936,"state":"closed"},{"t":36,"y":0,"x":1056,"o":0.899,"state":"closed"},{"t":44,"y":0,"x":1056,"o":0.86,"state":"closed"},{"t":53,"y":0,"x":1056,"o":0.819,"state":"closed"},{"t":61,"y":0,"x":1056,"o":0.776,"state":"closed"},{"t":69,"y":0,"x":1056,"o":0.732,"state":"closed"},{"t":78,"y":0,"x":1056,"o":0.687,"state":"closed"},{"t":86,"y":0,"x":1056,"o":0.64,"state":"closed"},{"t":94,"y":0,"x":1056,"o":0.593,"state":"closed"},{"t":103,"y":0,"x":1056,"o":0.546,"state":"closed"},{"t":111,"y":0,"x":1056,"o":0.498,"state":"closed"},{"t":119,"y":0,"x":1056,"o":0.451,"state":"closed"},{"t":128,"y":0,"x":1056,"o":0.403,"state":"closed"},{"t":136,"y":0,"x":1056,"o":0.356,"state":"closed"},{"t":144,"y":0,"x":1056,"o":0.31,"state":"closed"},{"t":153,"y":0,"x":1056,"o":0.267,"state":"closed"},{"t":160,"y":0,"x":1056,"o":0.22,"state":"closed"},{"t":170,"y":0,"x":1056,"o":0.185,"state":"closed"},{"t":177,"y":0,"x":1056,"o":0.135,"state":"closed"},{"t":186,"y":0,"x":1056,"o":0.102,"state":"closed"},{"t":194,"y":0,"x":1056,"o":0.061,"state":"closed"},{"t":203,"y":0,"x":1056,"o":0.032,"state":"closed"},{"t":211,"y":0,"x":1056,"o":0,"state":"closed"}]}
+
+[10/29] [chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the bottom slide's close under Reduce Motion
+
+[WebServer] 1:27:56 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/critic/c1.spec.ts:236:9 › c1 exits · the bottom slide's close under Reduce Motion
+READ c1-exits {"project":"chromium-desktop","side":"bottom","reduced":true,"key":"y","travel":377.5,"movingFrames":25,"stepPx":0,"stepOfTravel":0,"fadeStep":0.056,"frames":[{"t":-8,"y":522.5,"x":0,"o":1,"state":"open"},{"t":8,"y":522.5,"x":0,"o":1,"state":"closed"},{"t":17,"y":522.5,"x":0,"o":0.981,"state":"closed"},{"t":24,"y":522.5,"x":0,"o":0.949,"state":"closed"},{"t":33,"y":522.5,"x":0,"o":0.916,"state":"closed"},{"t":41,"y":522.5,"x":0,"o":0.875,"state":"closed"},{"t":50,"y":522.5,"x":0,"o":0.837,"state":"closed"},{"t":58,"y":522.5,"x":0,"o":0.792,"state":"closed"},{"t":67,"y":522.5,"x":0,"o":0.749,"state":"closed"},{"t":73,"y":522.5,"x":0,"o":0.703,"state":"closed"},{"t":83,"y":522.5,"x":0,"o":0.667,"state":"closed"},{"t":92,"y":522.5,"x":0,"o":0.611,"state":"closed"},{"t":100,"y":522.5,"x":0,"o":0.564,"state":"closed"},{"t":108,"y":522.5,"x":0,"o":0.516,"state":"closed"},{"t":116,"y":522.5,"x":0,"o":0.469,"state":"closed"},{"t":125,"y":522.5,"x":0,"o":0.422,"state":"closed"},{"t":133,"y":522.5,"x":0,"o":0.374,"state":"closed"},{"t":142,"y":522.5,"x":0,"o":0.327,"state":"closed"},{"t":150,"y":522.5,"x":0,"o":0.281,"state":"closed"},{"t":158,"y":522.5,"x":0,"o":0.237,"state":"closed"},{"t":167,"y":522.5,"x":0,"o":0.193,"state":"closed"},{"t":175,"y":522.5,"x":0,"o":0.152,"state":"closed"},{"t":183,"y":522.5,"x":0,"o":0.112,"state":"closed"},{"t":192,"y":522.5,"x":0,"o":0.075,"state":"closed"},{"t":200,"y":522.5,"x":0,"o":0.041,"state":"closed"},{"t":207,"y":522.5,"x":0,"o":0.01,"state":"closed"},{"t":217,"y":522.5,"x":0,"o":0,"state":"closed"}]}
+
+[11/29] [chromium-desktop] › tests-visual/surfaces/ha-sheet.spec.ts:70:1 › ha sheet · opens at its rung, its anchored corners and its pad
+
+[WebServer] 1:27:59 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/ha-sheet.spec.ts:70:1 › ha sheet · opens at its rung, its anchored corners and its pad
+READ open {"project":"chromium-desktop","vh":900,"read":{"top":405,"bottom":900,"corners":{"tl":"24px","tr":"24px","bl":"0px","br":"0px"},"padBottom":"20px","safeBottomRule":true,"background":"color(srgb 0.994 0.96 0.926)","surface":"opaque","bodyScrolls":true},"rest":{"t":1541,"y":405,"o":1,"state":"open"},"errors":[],"frames":[{"t":-8,"y":null,"o":null,"state":null},{"t":9,"y":null,"o":null,"state":null},{"t":17,"y":null,"o":null,"state":null},{"t":25,"y":900,"o":1,"state":"open"},{"t":42,"y":886.7,"o":1,"state":"open"},{"t":50,"y":854.4,"o":1,"state":"open"},{"t":59,"y":833.6,"o":1,"state":"open"},{"t":67,"y":811.3,"o":1,"state":"open"},{"t":75,"y":787.8,"o":1,"state":"open"},{"t":84,"y":763.4,"o":1,"state":"open"},{"t":92,"y":739.2,"o":1,"state":"open"},{"t":99,"y":715.2,"o":1,"state":"open"},{"t":109,"y":695.4,"o":1,"state":"open"},{"t":117,"y":668,"o":1,"state":"open"},{"t":124,"y":647.8,"o":1,"state":"open"},{"t":134,"y":629.2,"o":1,"state":"open"},{"t":142,"y":605.7,"o":1,"state":"open"},{"t":150,"y":587.9,"o":1,"state":"open"},{"t":159,"y":570.4,"o":1,"state":"open"},{"t":167,"y":554.3,"o":1,"state":"open"},{"t":175,"y":539.3,"o":1,"state":"open"},{"t":184,"y":525.5,"o":1,"state":"open"},{"t":192,"y":512.7,"o":1,"state":"open"},{"t":200,"y":501.2,"o":1,"state":"open"},{"t":208,"y":490.3,"o":1,"state":"open"},{"t":216,"y":480.9,"o":1,"state":"open"},{"t":226,"y":473.1,"o":1,"state":"open"},{"t":234,"y":463.5,"o":1,"state":"open"},{"t":242,"y":456.7,"o":1,"state":"open"},{"t":250,"y":450.1,"o":1,"state":"open"},{"t":259,"y":444.4,"o":1,"state":"open"},{"t":267,"y":439.2,"o":1,"state":"open"},{"t":275,"y":434.6,"o":1,"state":"open"},{"t":284,"y":430.5,"o":1,"state":"open"},{"t":292,"y":426.9,"o":1,"state":"open"},{"t":300,"y":423.7,"o":1,"state":"open"},{"t":307,"y":420.9,"o":1,"state":"open"},{"t":316,"y":418.8,"o":1,"state":"open"},{"t":324,"y":416.6,"o":1,"state":"open"},{"t":334,"y":414.7,"o":1,"state":"open"},{"t":342,"y":412.7,"o":1,"state":"open"},{"t":350,"y":411.3,"o":1,"state":"open"},{"t":358,"y":410.1,"o":1,"state":"open"},{"t":366,"y":409.1,"o":1,"state":"open"},{"t":375,"y":408.2,"o":1,"state":"open"},{"t":384,"y":407.4,"o":1,"state":"open"},{"t":392,"y":406.8,"o":1,"state":"open"},{"t":400,"y":406.2,"o":1,"state":"open"},{"t":409,"y":405.8,"o":1,"state":"open"},{"t":417,"y":405.4,"o":1,"state":"open"}]}
+
+[12/29] [chromium-desktop] › tests-visual/surfaces/ha-sheet.spec.ts:119:1 › ha sheet · a fling to 0 the host refuses springs back to its rung
+
+[WebServer] 1:28:01 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/ha-sheet.spec.ts:119:1 › ha sheet · a fling to 0 the host refuses springs back to its rung
+READ fling {"project":"chromium-desktop","vh":900,"before":405,"last":{"t":1974,"y":405,"o":1,"state":"open"},"maxY":773.4,"asks":[true,false],"frames":[{"t":-1,"y":405,"o":1,"state":"open"},{"t":7,"y":405,"o":1,"state":"open"},{"t":16,"y":405,"o":1,"state":"open"},{"t":24,"y":405,"o":1,"state":"open"},{"t":32,"y":405,"o":1,"state":"open"},{"t":41,"y":405,"o":1,"state":"open"},{"t":49,"y":405,"o":1,"state":"open"},{"t":57,"y":525,"o":1,"state":"open"},{"t":66,"y":525,"o":1,"state":"open"},{"t":74,"y":525,"o":1,"state":"open"},{"t":82,"y":585,"o":1,"state":"open"},{"t":90,"y":585,"o":1,"state":"open"},{"t":97,"y":585,"o":1,"state":"open"},{"t":108,"y":645,"o":1,"state":"open"},{"t":116,"y":645,"o":1,"state":"open"},{"t":124,"y":645,"o":1,"state":"open"},{"t":132,"y":705,"o":1,"state":"open"},{"t":141,"y":705,"o":1,"state":"open"},{"t":148,"y":705,"o":1,"state":"open"},{"t":157,"y":765,"o":1,"state":"open"},{"t":166,"y":765,"o":1,"state":"open"},{"t":174,"y":765,"o":1,"state":"open"},{"t":182,"y":765,"o":1,"state":"open"},{"t":191,"y":773.4,"o":1,"state":"open"},{"t":199,"y":762.3,"o":1,"state":"open"},{"t":206,"y":745.6,"o":1,"state":"open"},{"t":215,"y":726,"o":1,"state":"open"},{"t":224,"y":699.9,"o":1,"state":"open"},{"t":232,"y":672.6,"o":1,"state":"open"},{"t":241,"y":647.2,"o":1,"state":"open"},{"t":249,"y":621.9,"o":1,"state":"open"},{"t":257,"y":597.4,"o":1,"state":"open"},{"t":266,"y":574.6,"o":1,"state":"open"},{"t":274,"y":553.4,"o":1,"state":"open"},{"t":281,"y":533.7,"o":1,"state":"open"},{"t":289,"y":518.3,"o":1,"state":"open"},{"t":299,"y":502.9,"o":1,"state":"open"},{"t":307,"y":486,"o":1,"state":"open"},{"t":316,"y":473.4,"o":1,"state":"open"},{"t":324,"y":462.3,"o":1,"state":"open"},{"t":332,"y":452.7,"o":1,"state":"open"},{"t":341,"y":444.4,"o":1,"state":"open"},{"t":349,"y":437.2,"o":1,"state":"open"},{"t":357,"y":431.1,"o":1,"state":"open"},{"t":366,"y":425.9,"o":1,"state":"open"},{"t":374,"y":421.6,"o":1,"state":"open"},{"t":382,"y":418,"o":1,"state":"open"},{"t":391,"y":415,"o":1,"state":"open"},{"t":399,"y":412.5,"o":1,"state":"open"},{"t":407,"y":410.5,"o":1,"state":"open"},{"t":415,"y":408.8,"o":1,"state":"open"},{"t":424,"y":407.6,"o":1,"state":"open"},{"t":432,"y":406.5,"o":1,"state":"open"},{"t":441,"y":405.7,"o":1,"state":"open"},{"t":449,"y":405.1,"o":1,"state":"open"},{"t":457,"y":404.7,"o":1,"state":"open"},{"t":466,"y":404.4,"o":1,"state":"open"},{"t":474,"y":404.1,"o":1,"state":"open"},{"t":482,"y":404,"o":1,"state":"open"},{"t":491,"y":403.9,"o":1,"state":"open"},{"t":499,"y":403.9,"o":1,"state":"open"},{"t":508,"y":403.9,"o":1,"state":"open"},{"t":516,"y":404,"o":1,"state":"open"},{"t":522,"y":404,"o":1,"state":"open"},{"t":532,"y":404.1,"o":1,"state":"open"},{"t":541,"y":404.1,"o":1,"state":"open"},{"t":549,"y":404.2,"o":1,"state":"open"},{"t":557,"y":404.3,"o":1,"state":"open"},{"t":566,"y":404.4,"o":1,"state":"open"},{"t":574,"y":404.4,"o":1,"state":"open"},{"t":582,"y":404.5,"o":1,"state":"open"},{"t":591,"y":404.6,"o":1,"state":"open"},{"t":599,"y":404.6,"o":1,"state":"open"},{"t":607,"y":404.7,"o":1,"state":"open"},{"t":615,"y":404.7,"o":1,"state":"open"},{"t":624,"y":404.8,"o":1,"state":"open"},{"t":632,"y":404.8,"o":1,"state":"open"},{"t":639,"y":404.8,"o":1,"state":"open"},{"t":649,"y":404.9,"o":1,"state":"open"},{"t":657,"y":404.9,"o":1,"state":"open"},{"t":666,"y":404.9,"o":1,"state":"open"},{"t":674,"y":404.9,"o":1,"state":"open"},{"t":682,"y":405,"o":1,"state":"open"},{"t":691,"y":405,"o":1,"state":"open"},{"t":699,"y":405,"o":1,"state":"open"},{"t":707,"y":405,"o":1,"state":"open"},{"t":716,"y":405,"o":1,"state":"open"},{"t":724,"y":405,"o":1,"state":"open"},{"t":732,"y":405,"o":1,"state":"open"},{"t":741,"y":405,"o":1,"state":"open"}]}
+
+[13/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:15:1 › reads · row 67 · the Dialog's corner, a nested Card and a bare plate
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:15:1 › reads · row 67 · the Dialog's corner, a nested Card and a bare plate
+READ r67-dialog {"project":"chromium-desktop","plate":"24px","card":"16px","quiet":"24px"}
+
+[14/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:30:1 › reads · row 67 · CommandDialog's corner
+
+[WebServer] 1:28:05 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 1:28:05 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:30:1 › reads · row 67 · CommandDialog's corner
+READ r67-command {"project":"chromium-desktop","plate":"24px"}
+
+[15/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · light
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · light
+READ r200 {"project":"chromium-desktop","dark":"0","color":"rgb(91, 70, 51)","ink":[91,70,51],"plate":[223,220,215],"ratio":6.48}
+
+[16/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · dark
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · dark
+READ r200 {"project":"chromium-desktop","dark":"1","color":"rgb(213, 208, 200)","ink":[213,208,200],"plate":[13,10,7],"ratio":12.87}
+
+[17/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:81:1 › reads · row 218 · the dark shadow's colour
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:81:1 › reads · row 218 · the dark shadow's colour
+READ r218 {"project":"chromium-desktop","cast":"oklab(0.072959 0.000685029 0.00104631) 0px 0px 0px 4px"}
+
+[18/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest
+
+[WebServer] 1:28:09 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest
+READ r65 {"project":"chromium-desktop","side":"right","tall":"0","rest":{"t":1453,"x":1056,"y":0,"w":384,"h":900},"past":0,"topMin":0,"region":{"overflowY":"visible","scrollHeight":858,"clientHeight":858,"scrolled":0},"frames":171}
+
+[19/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest
+
+[WebServer] 1:28:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest
+READ r65 {"project":"chromium-desktop","side":"bottom","tall":"0","rest":{"t":1448,"x":0,"y":522.5,"w":1440,"h":377.5},"past":0,"topMin":522.5,"region":{"overflowY":"auto","scrollHeight":336,"clientHeight":336,"scrolled":0},"frames":171}
+
+[20/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest
+
+[WebServer] 1:28:12 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest
+READ r65 {"project":"chromium-desktop","side":"bottom","tall":"1","rest":{"t":1446,"x":0,"y":0,"w":360,"h":740},"past":0,"topMin":0,"region":{"overflowY":"auto","scrollHeight":2027,"clientHeight":714,"scrolled":1313},"frames":170}
+
+[21/29] [chromium-desktop] › tests-visual/surfaces/reads.spec.ts:148:1 › reads · a glass sheet samples the page once
+
+[WebServer] 1:28:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/reads.spec.ts:148:1 › reads · a glass sheet samples the page once
+READ sampler {"project":"chromium-desktop","plate":{"filter":"none"},"band":{"filter":"blur(34px) saturate(1.5)"},"amp":3.2}
+
+[22/29] [chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · dialog 1 deep hides only what lies outside it
+
+[WebServer] 1:28:15 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:15 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:17 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 1:28:17 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:18 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:18 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · dialog 1 deep hides only what lies outside it
+READ shadow {"project":"chromium-desktop","depth":1,"kind":"dialog","rounds":[{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1}],"logged":[]}
+
+[23/29] [chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · sheet 1 deep hides only what lies outside it
+
+[WebServer] 1:28:20 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:20 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:21 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:21 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:22 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · sheet 1 deep hides only what lies outside it
+READ shadow {"project":"chromium-desktop","depth":1,"kind":"sheet","rounds":[{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1}],"logged":[]}
+
+[24/29] [chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · dialog 2 deep hides only what lies outside it
+
+[WebServer] 1:28:24 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:24 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:25 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:27 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · dialog 2 deep hides only what lies outside it
+READ shadow {"project":"chromium-desktop","depth":2,"kind":"dialog","rounds":[{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1}],"logged":[]}
+
+[25/29] [chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · sheet 2 deep hides only what lies outside it
+
+[WebServer] 1:28:28 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:28 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:30 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+[WebServer] 1:28:31 AM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+
+[WebServer] 1:28:31 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/shadow-modal.spec.ts:7:9 › shadow modal · sheet 2 deep hides only what lies outside it
+READ shadow {"project":"chromium-desktop","depth":2,"kind":"sheet","rounds":[{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1},{"dialog":1,"done":1,"pageBehind":0,"cardBehind":0,"pageAfter":1,"cardAfter":1}],"logged":[]}
+
+[26/29] [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet
+
+[WebServer] 1:28:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet
+READ tap {"project":"chromium-desktop","det":"1","res":{"checked":true,"rowClicks":1,"rungs":[],"focused":"field"},"field":"field","top0":90,"top1":90}
+
+[27/29] [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet
+
+[WebServer] 1:28:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet
+READ tap {"project":"chromium-desktop","det":"0","res":{"checked":true,"rowClicks":1,"rungs":[],"focused":"field"},"field":"field","top0":534.5,"top1":534.5}
+
+[28/29] [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:45:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to
+
+[WebServer] 1:28:41 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:45:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to
+READ rise {"project":"chromium-desktop","midRung":0.629,"endRung":0.9,"rungs":[]}
+
+[29/29] [chromium-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:68:1 › sheet tap · a touch leaves no hover lit on the sheet
+  2 failed
+    [chromium-desktop] › tests-visual/critic/c1.spec.ts:16:1 › c1 live · two roots deep with live regions beside it, the page and the card are hidden 
+    [chromium-desktop] › tests-visual/critic/c1.spec.ts:35:1 › c1 ring · a full-width button's ring and a bleeding row in a bottom sheet with no rungs 
+  1 skipped
+  26 passed (1.2m)
+exit 1

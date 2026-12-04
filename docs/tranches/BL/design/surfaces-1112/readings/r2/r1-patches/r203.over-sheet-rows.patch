@@ -1,0 +1,16 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index ec71621..c33f62b 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -623,6 +623,11 @@ export function useSheetDetents(
+             // answer starts, whenever it comes, leaves at that speed, and a rung the host
+             // writes instead settles from there with it.
+             requestClose();
++            // Refused, the sheet springs back from there to the rung it left.
++            if (open.value)
++                void nextTick(() => {
++                    if (open.value && !dragging.value) settle(seatedRung(), "rung");
++                });
+             return;
+         }
+         settle(target, "rung");

@@ -1,0 +1,122 @@
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 6dd2808..b0e6b8c 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -17,6 +17,12 @@
+ // and draws `start + (L(t) − start) · p(t)`, where p is the dock spring from 0 to 1. At
+ // p = 1 it is exactly on the seat, whatever the seat's own transition did meanwhile.
+ //
++// THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
++// coordinates and then carried by every transform and zoom above the run, so they are
++// measured in those coordinates too (`layoutBoxOf`). A viewport rect would carry the
++// scale twice: under a zoom or a scaled stage, a pressed seat, or a dialog still
++// blooming in when the mark first lands.
++//
+ // THE FIRST MEASURE WAITS ONE FRAME. Reading a seat's box in the mount task would force
+ // the new dock's layout there; the first animation frame runs before the first paint, so
+ // the mark is still on its seat in the first frame anyone sees.
+@@ -73,14 +79,38 @@ const px = (value: string): number => {
+     return Number.isFinite(n) ? n : 0;
+ };
+ 
++/**
++ * The seat's border box in the run's scrolled content coordinates, in the run's own
++ * layout px: offsets summed up the offset-parent chain to the run (the run is always
++ * positioned, layers.css, so the chain reaches it). A layout box carries no transform
++ * and no zoom of any ancestor or of the seat itself, so the plate written from it is
++ * scaled once, by whatever scales the run, and a box read mid-entrance (a dialog that
++ * blooms in) is already the box at rest.
++ */
++function layoutBoxOf(run: HTMLElement, seat: HTMLElement) {
++    let left = 0;
++    let top = 0;
++    for (let node: HTMLElement = seat; node !== run; ) {
++        left += node.offsetLeft;
++        top += node.offsetTop;
++        const parent = node.offsetParent as HTMLElement | null;
++        if (!parent) break;
++        if (parent !== run) {
++            left += parent.clientLeft;
++            top += parent.clientTop;
++        }
++        node = parent;
++    }
++    return { left, top, width: seat.offsetWidth, height: seat.offsetHeight };
++}
++
+ /**
+  * The seat's PAINTED plate in the run's scrolled content coordinates: the box its own
+  * selected background would fill (its `background-clip` box), at the corner that box
+  * takes from the seat's radius.
+  */
+ function plateOf(run: HTMLElement, seat: HTMLElement): Box {
+-    const port = run.getBoundingClientRect();
+-    const rect = seat.getBoundingClientRect();
++    const rect = layoutBoxOf(run, seat);
+     const style = getComputedStyle(seat);
+     const clip = style.backgroundClip;
+     const border = clip === "border-box" ? 0 : 1;
+@@ -92,9 +122,10 @@ function plateOf(run: HTMLElement, seat: HTMLElement): Box {
+     const radius = style.borderTopLeftRadius.endsWith("%")
+         ? (px(style.borderTopLeftRadius) / 100) * rect.width
+         : px(style.borderTopLeftRadius);
++    // Offsets ignore scrolling and run from the padding box's edge at the scroll origin.
+     return {
+-        x: rect.left - port.left - run.clientLeft + run.scrollLeft + left,
+-        y: rect.top - port.top - run.clientTop + run.scrollTop + top,
++        x: rect.left + left,
++        y: rect.top + top,
+         w: Math.max(0, rect.width - left - right),
+         h: Math.max(0, rect.height - top - bottom),
+         r: Math.max(0, radius - Math.max(left, top)),
+diff --git a/tests/components/custom/dock/GlassDock.run-mark.test.ts b/tests/components/custom/dock/GlassDock.run-mark.test.ts
+index 025a145..65f2629 100644
+--- a/tests/components/custom/dock/GlassDock.run-mark.test.ts
++++ b/tests/components/custom/dock/GlassDock.run-mark.test.ts
+@@ -89,6 +89,46 @@ describe("the run's active mark", () => {
+         );
+     });
+ 
++    it("measures layout boxes, so a zoom or a transform above the run scales the plate once", async () => {
++        // The dock sits in a stage scaled by 1.25: every viewport rect is the layout box
++        // times 1.25, and the run lays out and then scales the mark's lengths itself. So
++        // the lengths written on the run are the seat's layout box, not its rect.
++        const K = 1.25;
++        const seatBox = { left: 40, top: 4, width: 100, height: 36 };
++        const proto = HTMLElement.prototype;
++        const saved = new Map<PropertyKey, PropertyDescriptor | undefined>();
++        const stub = (key: string, get: (el: HTMLElement) => unknown) => {
++            saved.set(key, Object.getOwnPropertyDescriptor(proto, key));
++            Object.defineProperty(proto, key, { configurable: true, get() { return get(this); } });
++        };
++        const current = (el: HTMLElement) => el.matches('[aria-current="page"]');
++        stub("offsetParent", (el) => (current(el) ? el.closest(".dock-run") : null));
++        stub("offsetLeft", (el) => (current(el) ? seatBox.left : 0));
++        stub("offsetTop", (el) => (current(el) ? seatBox.top : 0));
++        stub("offsetWidth", (el) => (current(el) ? seatBox.width : 0));
++        stub("offsetHeight", (el) => (current(el) ? seatBox.height : 0));
++        const rect = Element.prototype.getBoundingClientRect;
++        Element.prototype.getBoundingClientRect = function (this: Element) {
++            const b = current(this as HTMLElement) ? seatBox : { left: 0, top: 0, width: 0, height: 0 };
++            return DOMRect.fromRect({ x: b.left * K, y: b.top * K, width: b.width * K, height: b.height * K });
++        };
++        try {
++            const wrapper = navDock(ref<number | null>(1));
++            await settle();
++            await nextTick();
++            const run = wrapper.find(".dock-run").element as HTMLElement;
++            const read = (k: string) => run.style.getPropertyValue(`--dock-run-mark-${k}`);
++            expect([read("x"), read("y"), read("w"), read("h")]).toEqual(["40px", "4px", "100px", "36px"]);
++            wrapper.unmount();
++        } finally {
++            Element.prototype.getBoundingClientRect = rect;
++            for (const [key, desc] of saved) {
++                if (desc) Object.defineProperty(proto, key, desc);
++                else delete (proto as unknown as Record<PropertyKey, unknown>)[key];
++            }
++        }
++    });
++
+     it("glides on the dock spring preset, never a literal", () => {
+         const src = readFileSync(
+             resolve(process.cwd(), "src/components/dock/composables/useDockRunMark.ts"),

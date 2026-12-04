@@ -1,0 +1,59 @@
+
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:
+[WebServer]   /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43/index.html
+[WebServer] 
+[WebServer]   Build failed with 2 errors:
+[WebServer] 
+[WebServer] [plugin vite:dep-scan:resolve]
+[WebServer] Error: "./alert" is not exported under the conditions ["module", "browser", "development", "import"] from package /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43 (see exports field in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43/package.json)
+[WebServer]     at async EnvironmentPluginContainer.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30117:19)
+[WebServer]     at async resolve (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30814:16)
+[WebServer]     at async PluginContextImpl.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30945:23)
+[WebServer]     at async plugin (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1418:16)
+[WebServer]     at async plugin.<computed> (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)
+[WebServer] [plugin vite:dep-scan:resolve]
+[WebServer] Error: "./skeleton" is not exported under the conditions ["module", "browser", "development", "import"] from package /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43 (see exports field in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43/package.json)
+[WebServer]     at async EnvironmentPluginContainer.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30117:19)
+[WebServer]     at async resolve (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30814:16)
+[WebServer]     at async PluginContextImpl.resolveId (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30945:23)
+[WebServer]     at async plugin (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1418:16)
+[WebServer]     at async plugin.<computed> (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)
+[WebServer]     at aggregateBindingErrorsIntoJsError (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+[WebServer]     at unwrapBindingResult (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+[WebServer]     at scan (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/experimental-index.mjs:187:3)
+[WebServer]     at async Object.build (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30762:3)
+[WebServer]     at async scan (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:30701:4)
+[WebServer]     at async file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 1 test using 1 worker
+
+[1/1] [chromium-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it
+
+[WebServer] 2:45:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it
+READ r2-touch {"project":"chromium-phone","rest":{"hover":false,"hoverMedia":false,"light":"0","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216128 0.00350075 0.00518669 / 0.05)"},"tapped":{"hover":true,"hoverMedia":false,"light":"0.1","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216128 0.00350075 0.00518669 / 0.05)"}}
+
+  1) [chromium-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it 
+
+    Error: no light on the tapped plate {"project":"chromium-phone","rest":{"hover":false,"hoverMedia":false,"light":"0","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216128 0.00350075 0.00518669 / 0.05)"},"tapped":{"hover":true,"hoverMedia":false,"light":"0.1","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.22)","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.04) 1px 0px 0px 0px inset, oklch(0 0 0 / 0.12) -3px 8px 32px -4px, color(srgb 0.11 0.098 0.09 / 0.14) 0px 8px 24px 0px, color(srgb 0.11 0.098 0.09 / 0.05) 0px 0px 0px 0.5px","border":"oklab(0.216128 0.00350075 0.00518669 / 0.05)"}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0"
+    Received: "0.1"
+
+      305 |     const at = JSON.stringify({ project: info.project.name, rest, tapped });
+      306 |     console.log("READ r2-touch", at);
+    > 307 |     expect(tapped.light, `no light on the tapped plate ${at}`).toBe("0");
+          |                                                                ^
+      308 |     expect({ ...tapped, hover: rest.hover }, `the tapped plate looks as it did ${at}`).toEqual(rest);
+      309 | });
+      310 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/pre43/tests-visual/surfaces/r2.spec.ts:307:64
+
+    Error Context: tests-visual/test-results/surfaces-r2-r2-touch-·-a-t-749ab-ok-with-no-light-left-on-it-chromium-phone/error-context.md
+
+
+  1 failed
+    [chromium-phone] › tests-visual/surfaces/r2.spec.ts:280:1 › r2 touch · a tapped sheet keeps its look, with no light left on it 
+exit 1

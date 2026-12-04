@@ -1,0 +1,63 @@
+== 2026-12-03 23:35:07 release/11.2.0 at 88bb811f3; phone-register cure.patch ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf
+ src/components/sheet/detents/travel.ts      | 36 ++++++++++++++++++-----------
+ tests/components/sheet/sheet-travel.test.ts | 23 +++++++++++++++---
+ 2 files changed, 42 insertions(+), 17 deletions(-)
+mb08e 15a8236
+rows/g-hs-3.patch 6303 6a84707a1ea45929ac74cc16b48a669c04301afee9fda86a016158db904c6b9e
+rows/g-hf-scroll-1.patch 8391 146a0be2647423aa5e0258ea3ac3ddfd366eca033d1cd55f184b575710d774fb
+rows/mb-08.patch 99094 69cecf7957515b51a49d0fe5223e482bac72674bdd7991ec5eda3f7fab08c6ee
+cure.patch 112730 ded6d08cf53fb629ecee259bb3255bcf3b4fe98c915389fad73e423c98818672
+cure7 tree 6c97918f6669b58698d533541233217e241c74ff
+== on base2 (8192ca3)
+ok    cure.patch alone
+ok    g-hs-3.patch alone
+ok    g-hf-scroll-1.patch alone
+ok    mb-08.patch alone
+cure.patch on base2: tree 6c97918f6669b58698d533541233217e241c74ff
+   mb-08.patch needs -3 after g-hs-3.patch g-hf-scroll-1.patch 
+   order g-hs-3.patch g-hf-scroll-1.patch mb-08.patch : 6c97918f6669b58698d533541233217e241c74ff
+   g-hs-3.patch needs -3 after mb-08.patch g-hf-scroll-1.patch 
+   order mb-08.patch g-hf-scroll-1.patch g-hs-3.patch : 6c97918f6669b58698d533541233217e241c74ff
+   g-hs-3.patch needs -3 after g-hf-scroll-1.patch mb-08.patch 
+   order g-hf-scroll-1.patch mb-08.patch g-hs-3.patch : 6c97918f6669b58698d533541233217e241c74ff
+== on rc4 (115f772)
+ok    cure.patch alone
+ok    g-hs-3.patch alone
+ok    g-hf-scroll-1.patch alone
+ok    mb-08.patch alone
+cure.patch on rc4: tree 34483071e4efca22106c149f68d1c208d4b6f758
+   mb-08.patch needs -3 after g-hs-3.patch g-hf-scroll-1.patch 
+   order g-hs-3.patch g-hf-scroll-1.patch mb-08.patch : 34483071e4efca22106c149f68d1c208d4b6f758
+   g-hs-3.patch needs -3 after mb-08.patch g-hf-scroll-1.patch 
+   order mb-08.patch g-hf-scroll-1.patch g-hs-3.patch : 34483071e4efca22106c149f68d1c208d4b6f758
+   g-hs-3.patch needs -3 after g-hf-scroll-1.patch mb-08.patch 
+   order g-hf-scroll-1.patch mb-08.patch g-hs-3.patch : 34483071e4efca22106c149f68d1c208d4b6f758
+== on base (c1a4863)
+ok    cure.patch alone
+ok    g-hs-3.patch alone
+ok    g-hf-scroll-1.patch alone
+ok    mb-08.patch alone
+cure.patch on base: tree b3d2163797ec7c1fbb0f1ac676359c1ab8358230
+   mb-08.patch needs -3 after g-hs-3.patch g-hf-scroll-1.patch 
+   order g-hs-3.patch g-hf-scroll-1.patch mb-08.patch : b3d2163797ec7c1fbb0f1ac676359c1ab8358230
+   g-hs-3.patch needs -3 after mb-08.patch g-hf-scroll-1.patch 
+   order mb-08.patch g-hf-scroll-1.patch g-hs-3.patch : b3d2163797ec7c1fbb0f1ac676359c1ab8358230
+   g-hs-3.patch needs -3 after g-hf-scroll-1.patch mb-08.patch 
+   order g-hf-scroll-1.patch mb-08.patch g-hs-3.patch : b3d2163797ec7c1fbb0f1ac676359c1ab8358230
+== the other order of the two lanes: rc4, cure.patch, then phone-register's cure.patch
+ok    phone-register cure.patch after cure.patch
+that tree 6c97918f6669b58698d533541233217e241c74ff = cure7
+== slide.patch on base2
+FAIL  phone-scroll slide.patch on base2: error: patch failed: src/components/sheet/SheetContent.vue:32 error: src/components/sheet/SheetContent.vue: patch does not apply 
+== the other lanes' patches that touch these files
+shares  ports-1112/patches/49-sheet-slider-keeps-drag.over-repin-leave.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/49-sheet-slider-keeps-drag.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/55-sheet-close-whole-face.patch: src/components/sheet/styles.css 
+shares  ports-1112/patches/56-sheet-option-tap-picks.over-repin-leave.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+shares  ports-1112/patches/56-sheet-option-tap-picks.patch: src/components/sheet/detents/use.ts tests/components/sheet/sheet-detents.test.ts 
+(any dock-rail or ports-1112 patch not listed shares no file)
+== hunks
+cure.patch: src/components/dialog/ModalScrim.vue -29,6; src/components/sheet/SheetContent.vue -1,12; src/components/sheet/SheetContent.vue -14,11; src/components/sheet/SheetContent.vue -167,6; src/components/sheet/SheetContent.vue -175,66; src/components/sheet/SheetContent.vue -254,8; src/components/sheet/SheetContent.vue -312,11; src/components/sheet/SheetContent.vue -429,6; src/components/sheet/SheetContent.vue -496,11; src/components/sheet/detents/travel.ts -0,0; src/components/sheet/detents/use.ts -8,9; src/components/sheet/detents/use.ts -20,21; src/components/sheet/detents/use.ts -52,21; src/components/sheet/detents/use.ts -76,19; src/components/sheet/detents/use.ts -135,11; src/components/sheet/detents/use.ts -195,22; src/components/sheet/detents/use.ts -220,27; src/components/sheet/detents/use.ts -263,16; src/components/sheet/detents/use.ts -313,13; src/components/sheet/detents/use.ts -343,21; src/components/sheet/detents/use.ts -372,15; src/components/sheet/styles.css -59,10; src/components/sheet/styles.css -711,9; src/components/sheet/styles.css -756,22; tests/components/sheet/sheet-detents.test.ts -166,6; tests/components/sheet/sheet-floor-reopen.test.ts -1,7; tests/components/sheet/sheet-floor-reopen.test.ts -12,7; tests/components/sheet/sheet-floor-reopen.test.ts -27,6; tests/components/sheet/sheet-floor-reopen.test.ts -53,24; tests/components/sheet/sheet-floor-reopen.test.ts -84,17; tests/components/sheet/sheet-motion.test.ts -17,8; tests/components/sheet/sheet-motion.test.ts -27,7; tests/components/sheet/sheet-motion.test.ts -111,174; tests/components/sheet/sheet-reach.test.ts -85,26; tests/components/sheet/sheet-travel.test.ts -0,0; tests/components/sheet/sheet-wheel.test.ts -0,0; tests/setup.ts -141,6; 
+g-hs-3.patch: src/components/sheet/detents/use.ts -84,11; src/components/sheet/detents/use.ts -268,7; tests/components/sheet/sheet-detents.test.ts -166,6; 
+g-hf-scroll-1.patch: src/components/sheet/SheetContent.vue -429,6; src/components/sheet/SheetContent.vue -496,6; tests/components/sheet/sheet-wheel.test.ts -0,0; 
+mb-08.patch: src/components/dialog/ModalScrim.vue -29,6; src/components/sheet/SheetContent.vue -1,12; src/components/sheet/SheetContent.vue -14,11; src/components/sheet/SheetContent.vue -167,6; src/components/sheet/SheetContent.vue -175,66; src/components/sheet/SheetContent.vue -254,8; src/components/sheet/SheetContent.vue -312,11; src/components/sheet/SheetContent.vue -500,7; src/components/sheet/detents/travel.ts -0,0; src/components/sheet/detents/use.ts -8,9; src/components/sheet/detents/use.ts -20,21; src/components/sheet/detents/use.ts -52,21; src/components/sheet/detents/use.ts -76,9; src/components/sheet/detents/use.ts -135,11; src/components/sheet/detents/use.ts -195,22; src/components/sheet/detents/use.ts -220,27; src/components/sheet/detents/use.ts -263,6; src/components/sheet/detents/use.ts -271,8; src/components/sheet/detents/use.ts -313,13; src/components/sheet/detents/use.ts -343,21; src/components/sheet/detents/use.ts -372,15; src/components/sheet/styles.css -59,10; src/components/sheet/styles.css -711,9; src/components/sheet/styles.css -756,22; tests/components/sheet/sheet-floor-reopen.test.ts -1,7; tests/components/sheet/sheet-floor-reopen.test.ts -12,7; tests/components/sheet/sheet-floor-reopen.test.ts -27,6; tests/components/sheet/sheet-floor-reopen.test.ts -53,24; tests/components/sheet/sheet-floor-reopen.test.ts -84,17; tests/components/sheet/sheet-motion.test.ts -17,8; tests/components/sheet/sheet-motion.test.ts -27,7; tests/components/sheet/sheet-motion.test.ts -111,174; tests/components/sheet/sheet-reach.test.ts -85,26; tests/components/sheet/sheet-travel.test.ts -0,0; tests/setup.ts -141,6; 

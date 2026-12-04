@@ -1,5 +1,5 @@
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index 6c6abe0..252d2b0 100644
+index 6c6abe0..74b0758 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
 @@ -90,6 +90,11 @@ const INTERACTIVE =
@@ -14,15 +14,16 @@ index 6c6abe0..252d2b0 100644
  /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
  function axisCoord(side: SidePlacement, event: PointerEvent): number {
      switch (side) {
-@@ -261,6 +266,7 @@ export function useSheetDetents(
+@@ -261,6 +266,8 @@ export function useSheetDetents(
      let lastTime = 0;
      let velocity = 0; // fraction/s, toward-open positive
      let span = 1;
 +    let pressCoord = 0;
++    let pressTime = 0;
  
      function onPointerdown(event: PointerEvent) {
          if (event.button !== 0 || pointerId !== null) return;
-@@ -271,10 +277,20 @@ export function useSheetDetents(
+@@ -271,25 +278,39 @@ export function useSheetDetents(
          if (from.closest(INTERACTIVE) && !from.closest(DRAG_HANDLES)) return;
          if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
  
@@ -32,21 +33,26 @@ index 6c6abe0..252d2b0 100644
          root = host;
          pointerId = event.pointerId;
 +        pressCoord = axisCoord(side(), event);
++        pressTime = event.timeStamp;
 +        const doc = host.ownerDocument;
 +        doc.addEventListener("pointermove", onPointermove, true);
 +        doc.addEventListener("pointerup", onPointerup, true);
 +        doc.addEventListener("pointercancel", onPointerup, true);
 +    }
 +
-+    /** The press has moved past the slop: from here it is the sheet's drag. */
++    /** The press has moved past the slop: from here it is the sheet's drag, measured from
++     *  the press, so the point pressed stays under the finger. */
 +    function beginDrag(event: PointerEvent) {
 +        spring?.stop();
 +        rising.value = null;
          dragging.value = true;
          span = dragSpan(side());
-         startCoord = axisCoord(side(), event);
-@@ -282,14 +298,16 @@ export function useSheetDetents(
-         lastTime = event.timeStamp;
+-        startCoord = axisCoord(side(), event);
+-        lastCoord = startCoord;
+-        lastTime = event.timeStamp;
++        startCoord = pressCoord;
++        lastCoord = pressCoord;
++        lastTime = pressTime;
          startT = t.value;
          velocity = 0;
 -        host.setPointerCapture?.(event.pointerId);
@@ -66,7 +72,7 @@ index 6c6abe0..252d2b0 100644
          const coord = axisCoord(side(), event);
          const dt = (event.timeStamp - lastTime) / 1000;
          if (dt > 0) velocity = (coord - lastCoord) / dt / span;
-@@ -304,7 +322,10 @@ export function useSheetDetents(
+@@ -304,7 +325,10 @@ export function useSheetDetents(
  
      function onPointerup(event: PointerEvent) {
          if (event.pointerId !== pointerId) return;
@@ -77,7 +83,7 @@ index 6c6abe0..252d2b0 100644
          // The throw coasts on the register that will catch it, tempo-scaled with it —
          // so a consumer who slows the library slows the fling by the same factor.
          const row = springPreset(LEG_PRESET.rung);
-@@ -327,10 +348,11 @@ export function useSheetDetents(
+@@ -327,10 +351,11 @@ export function useSheetDetents(
  
      function releaseDrag() {
          if (pointerId === null || !root) return;

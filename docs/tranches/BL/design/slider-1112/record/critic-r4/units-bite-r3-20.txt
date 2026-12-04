@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/crit4-20
+
+ ❯ tests/components/ui/slider/hover.test.ts (1 test | 1 failed) 5ms
+     × sit under (hover: hover), so a tap leaves no hover look 4ms
+ ❯ tests/components/ui/slider/touch-intent.test.ts (13 tests | 1 failed) 886ms
+     × prevents the default of the press it holds, as reka does of a press it takes 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/hover.test.ts > a slider's hover rules > sit under (hover: hover), so a tap leaves no hover look
+AssertionError: expected '' to contain ':hover .slider-range'
+
+- Expected
++ Received
+
+- :hover .slider-range
+
+ ❯ tests/components/ui/slider/hover.test.ts:32:25
+     30|     it("sit under (hover: hover), so a tap leaves no hover look", () =…
+     31|         const { guarded, rest } = split(live);
+     32|         expect(guarded).toContain(":hover .slider-range");
+       |                         ^
+     33|         expect(guarded).toContain(":hover .slider-thumb");
+     34|         expect(rest).not.toContain(":hover");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/ui/slider/touch-intent.test.ts > a touch press on a slider shows its axis first > prevents the default of the press it holds, as reka does of a press it takes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/ui/slider/touch-intent.test.ts:147:39
+    145|             return event.defaultPrevented;
+    146|         };
+    147|         expect(press(pointerId, 150)).toBe(true);
+       |                                       ^
+    148|         // A second finger, left to the page with the press it lands b…
+    149|         expect(press(pointerId + 1000, 40)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 12 passed (14)
+   Start at  02:53:15
+   Duration  2.29s (transform 486ms, setup 127ms, import 887ms, tests 891ms, environment 637ms)
+

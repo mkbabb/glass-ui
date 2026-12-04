@@ -1,0 +1,175 @@
+== 11.2.0: 152, 148 and 150 as landed (each .1120 cut reverses clean on 1520836d4, in reverse order)
+  150-held-fill-shape: reverses
+  148-thumb-first-frame: reverses
+  152-cross-axis-floor-and-chip: reverses
+== 11.2.0, in order on release/11.2.0 at 1520836d4
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  the result is rows4's tree, the tree the units and cells read
+== 11.2.0, each alone on 1520836d4
+  149-touch-intent: applies alone
+  219-no-carriers-disabled-press: needs an earlier row
+  M-15-touch-target: applies alone
+== 11.2.0, M-15 over 149 without 219
+  149: applies
+  M-15: applies
+== 11.1.x, in order on release/11.1.2 at 7d760cd54
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  the result is rows4's tree, the tree the units and cells read
+== 11.1.x, each alone on 7d760cd54
+  149-touch-intent: applies alone
+  152-cross-axis-floor-and-chip: applies alone
+  148-thumb-first-frame: applies alone
+  150-held-fill-shape: applies alone
+  219-no-carriers-disabled-press: needs an earlier row
+== 11.1.x over ports' 11.1.x order (44 to 64a, from ports-1112/patches as they stand), with the over-ports cuts of 152 and 150
+  ports 44-select-chevron-own-trigger: applies
+  ports 45-select-command-coarse-floor: applies
+  ports 47-indicator-layout-pixels: applies
+  ports 48-disclosure-armed: applies
+  ports 51-dock-cap-scroll-timeline: applies
+  ports 52a-no-overshoot-past-panel: applies
+  ports 53-static-dock-hairline: applies
+  ports 54-pager-never-run-destination: applies
+  ports 60-dock-compact-slop: applies
+  ports 61-aurora-fallback-ellipse: applies
+  ports 62-paper-grid-knob: applies
+  ports 64a-dock-holds-under-resting-pointer: applies
+  ports' twelve give ports12's tree
+  149-touch-intent.1112: applies
+  152-cross-axis-floor-and-chip.1112-over-ports: applies
+  148-thumb-first-frame.1112: applies
+  150-held-fill-shape.1112-over-ports: applies
+  219-no-carriers-disabled-press.1112: applies
+  the result is rows4p's tree, the tree the units and cells read
+== 11.2.0: sheet-rows/cure.patch and this lane's 1120 cuts
+ sheet-rows/cure.patch first:
+  sheet-rows/cure.patch: applies
+  149-touch-intent: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:80
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  149-touch-intent: applies with -3
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  sheet-rows/cure.patch: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:76
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  sheet-rows/cure.patch: applies with -3
+== 11.2.0: rows/mb-08.patch and this lane's 1120 cuts
+ rows/mb-08.patch first:
+  rows/mb-08.patch: applies
+  149-touch-intent: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:80
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  149-touch-intent: applies with -3
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  rows/mb-08.patch: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:76
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  rows/mb-08.patch: applies with -3
+== 11.2.0: surfaces-1112/r167.patch and this lane's 1120 cuts
+ surfaces-1112/r167.patch first:
+  surfaces-1112/r167.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  surfaces-1112/r167.patch: applies
+== 11.2.0: surfaces-1112/r203.patch and this lane's 1120 cuts
+ surfaces-1112/r203.patch first:
+  surfaces-1112/r203.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  surfaces-1112/r203.patch: applies
+== 11.2.0: phone-register/cure.patch and this lane's 1120 cuts
+ phone-register/cure.patch first:
+  phone-register/cure.patch: applies
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  phone-register/cure.patch: applies
+== 11.1.x: sheet-rows/cure.patch and this lane's 1112 cuts
+ sheet-rows/cure.patch first:
+  sheet-rows/cure.patch: applies
+  149-touch-intent: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:80
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  149-touch-intent: applies with -3
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+ this lane first:
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  sheet-rows/cure.patch: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:76
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  sheet-rows/cure.patch: applies with -3
+== 11.1.x: phone-register/cure.patch and this lane's 1112 cuts
+ phone-register/cure.patch first:
+  phone-register/cure.patch: applies
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+ this lane first:
+  149-touch-intent: applies
+  152-cross-axis-floor-and-chip: applies
+  148-thumb-first-frame: applies
+  150-held-fill-shape: applies
+  219-no-carriers-disabled-press: applies
+  phone-register/cure.patch: applies
+== 11.2.0: sheet-rows' cure.patch, surfaces' r167 and r203 over-sheet-rows cuts, and this lane's 1120 cuts
+ theirs first:
+  sheet-rows/cure.patch: applies
+  surfaces-1112/r167.over-sheet-rows.patch: applies
+  surfaces-1112/r203.over-sheet-rows.patch: applies
+  149-touch-intent: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:80
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  149-touch-intent: applies with -3
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+ this lane first:
+  149-touch-intent: applies
+  219-no-carriers-disabled-press: applies
+  M-15-touch-target: applies
+  sheet-rows/cure.patch: DOES NOT APPLY
+      error: patch failed: src/components/sheet/detents/use.ts:76
+      error: src/components/sheet/detents/use.ts: patch does not apply
+  sheet-rows/cure.patch: applies with -3
+  surfaces-1112/r167.over-sheet-rows.patch: applies
+  surfaces-1112/r203.over-sheet-rows.patch: applies
+== r4-20 left clean
+== r2-12 left clean

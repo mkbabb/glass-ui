@@ -2,13 +2,15 @@
 
 Hi all,
 
-The Slider is getting a set of fixes in 11.2.0, plus one new default there. The fixes may reach you sooner in an 11.1 patch, and I'll tell you the number on the day it's cut. None of this adds or renames a prop, and `loupe` still works as it does today. Below is what changes, then a short note for each site with what I'd like you to check.
+The Slider is getting a set of fixes in 11.2.0, plus one new default there. Four of the fixes are already on the 11.2.0 branch: the width floor, the chip, the thumb's first frame and the fill's shape. The touch change, the disabled press and the tap's hover look follow, in 11.2.0 if they're ready in time and in the patch after it if not. I'll tell you which on the day. The fixes may also reach the 11.1 line in a patch. None of this adds or renames a prop. Below is what changes, then a short note for each site with what I'd like you to check.
 
 ## What changes, on both lines
 
 - **A swipe that lands on a slider scrolls the page.** A vertical swipe on a horizontal slider now scrolls the page and leaves the value where it was. A slide starts once your finger has moved about 10 px further along the track than across it. If you took the thumb, it keeps the spot you took it by and glides the last few pixels to your finger over a fifth of a second, rather than jumping there. If you let go during that glide, the value is the one the thumb shows. The slider sets `touch-action: pan-y` (`pan-x` when it's vertical). A mouse press works as before, and so does a press your own script dispatches: the slider takes it at once.
+- **With `loupe` on, the loupe opens when a touch slide starts.** A finger resting on the slider doesn't open it until it slides; a mouse press opens it at once, as today.
 - **A second finger leaves the slider alone.** If a second finger lands while the first is still resting on the slider, the slider treats the pair as a page gesture: neither finger changes the value, and lifting them doesn't count as a tap. If you're already sliding when another finger or a palm touches it, your slide carries on, and the other touch is ignored.
-- **A tap sets the value once and commits it once.** In Safari a tap used to set the value and never send `valueCommit`. Now it does, once, in every browser.
+- **A tap sets the value once and commits it once.** In Safari a tap used to set the value and never send `valueCommit`. Now it does, once, in every browser. A tap sends the same pointer and mouse events it does today.
+- **A tap no longer leaves the slider looking pointed at.** On a phone or tablet the fill keeps its resting strength after a tap, instead of staying at its hover strength until you tap somewhere else. A laptop with both a touch screen and a trackpad may still show it after a tap.
 - **A short drag that wanders does nothing.** If your finger moves about 10 px but never clearly along the track or across it, letting go leaves the value as it was.
 - **The touch floor no longer takes your width.** On a touch screen, the slider's minimum now applies to its height (its width when vertical) and leaves its length to you. Before, a slider with `min-w-40` in a row could shrink to 92 px on a phone. It now stays 160 px.
 - **A selected chip keeps its size.** It no longer grows or pops when you pick it; its fill and border show the selection. A full-width chip in a scroller no longer grows past its box and nudges the scroller sideways.
@@ -26,26 +28,26 @@ The Slider is getting a set of fixes in 11.2.0, plus one new default there. The 
 
 **atlas.** The touch targets for range ends are the ones you asked for, and they arrive with 11.2.0. Could you try the enrollment range and the two band ranges at 390 once you're on it? I'm most interested in two ends that sit close together. Each end's own target reaches outward, toward its end of the track, so a press on either thumb takes that thumb. A press in the gap between them takes the nearer end and moves it to your finger, rather than picking it up where it sits. Tell me if that feels wrong in use. Your filters' `min-w-*` also hold on a phone now.
 
-**value.js.** Your touch-intent lock says it goes when glass ships one, and this is that release.
-- **Please remove both installs for glass sliders in the same bump,** so every slider on the site waits for its direction by one rule:
+**value.js.** Your touch-intent lock says it goes when glass ships one, and the touch change is that one. I checked both installs and the smoke test against your master as it stands today.
+- **Please remove both installs for glass sliders in the bump that brings the touch change,** so every slider on the site waits for its direction by one rule:
   - the app root's: drop the glass sliders from `TOUCH_INTENT_CONTROLS` in `demo/shared/touch-intent/controls.ts`, and their rule from `controls.css`. Keep the gradient rail's.
   - the picker's channel sliders: the `attachTouchIntent` call on each wrapper in `useSliderTouchIntent.ts`. The capture recovery beside it is separate, so keep it if you still want it.
-- **Until they're gone, nothing changes for you.** Your lock holds the browser's press and hands the slider one of its own, and the slider takes a press from script at once. So your lock decides, exactly as today: a slide starts at your 6 px, and a tap sets the value where the finger landed. My last note said a slide would start late; it doesn't.
+- **Until they're gone, nothing changes for you.** Your lock holds the browser's press and hands the slider one of its own, and the slider takes a press from script at once. So your lock decides, exactly as today: a slide starts at your 6 px, and a tap sets the value where the finger landed.
 - **Once they're gone,** a slide starts when the finger is about 10 px further along the track than across it, from where it landed, and a tap sets the value once when you lift. Your channel sliders keep their own `touch-action: pan-y`, so a vertical move still scrolls the page there.
-- **One smoke test will go red.** `--slider-range-origin` is gone from the slider's stylesheet, since the fill no longer scales from an origin. The "slider seam" check in `e2e/smoke/a11y-select-title.spec.ts` (lines 536 to 542) asserts the stylesheet still declares it. Please drop that assertion when you take the update.
+- **One smoke test goes red with 11.2.0,** whichever release brings the touch change, because the fill's shape fix is already on the branch. `--slider-range-origin` is gone from the slider's stylesheet, since the fill no longer scales from an origin. The "slider seam" check in `e2e/smoke/a11y-select-title.spec.ts` (lines 536 to 542) asserts the stylesheet still declares it. Please drop that assertion when you take 11.2.0.
 - **Your needle `::after` on the thumb is untouched.** The new end targets are only on two-value ranges under a coarse pointer.
 - **In 11.2.0, the `--slider-touch-target: 2.75rem` in `foundation.css` matches the default,** so it can go then. The picker's 2.875rem stays yours.
 
-**keyframes.** The scrub's `--slider-touch-target: 2.75rem` matches the 11.2.0 default, so you can drop it when you move to 11.2.0. Your 44 px band test passes either way. A touch drag on the scrub now starts after about 10 px along the track instead of at the touch, and the thumb then glides to your finger over a fifth of a second. Could you give the timeline a few drags on a phone and tell me if that start reads as a lag?
+**keyframes.** The scrub's `--slider-touch-target: 2.75rem` matches the 11.2.0 default, so you can drop it when you move to 11.2.0. Your 44 px band test passes either way. With the touch change, a touch drag on the scrub starts after about 10 px along the track instead of at the touch, and the thumb then glides to your finger over a fifth of a second. Could you give the timeline a few drags on a phone and tell me if that start reads as a lag?
 
 **daraksha.**
-- **The fold spec still slides.** In the dock, a touch drag on the slider starts after about 10 px along the run. The fold spec's drag moves 5 % of the width per step.
+- **The fold spec still slides.** With the touch change, a touch drag on the slider in the dock starts after about 10 px along the run. The fold spec's drag moves 5 % of the width per step.
 - **Please rerun the plate-height check after 11.2.0.** The slider in the dock is 44 px tall on a phone there, the same as its seat, and the check is 44 + 12 + 2.5.
 - **The plate's veil is unchanged.** The dock plate's `--glass-veil-rung` reads as before. Only the slider's fill stopped reading it.
 
 **fourier.** At rest nothing moves. A held measurement of the fill now equals its resting one, because the fill no longer scales. The thumb is placed by its inline offset rather than by reka's transform. None of your specs reads the thumb's transform, but anything new that does will find `none`.
 
-**Home Assistant.** The touch, the floor, the tap and the disabled changes come with 11.2.0, and may reach the 11.1 line first in a patch. Either way your rails get them without a change on your side. On a wall tablet, two touches on a rail at once leave it where it is: a palm resting on it won't move it, and neither will a finger that lands beside the palm, until the palm lifts and you touch again. A slide you've already started keeps going if a palm or another finger lands. The 44 px height comes with 11.2.0 only.
+**Home Assistant.** The touch, the floor, the tap and the disabled changes come with 11.2.0 or the patch after it, and may reach the 11.1 line first. Either way your rails get them without a change on your side. On a wall tablet, two touches on a rail at once leave it where it is: a palm resting on it won't move it, and neither will a finger that lands beside the palm, until the palm lifts and you touch again. A slide you've already started keeps going if a palm or another finger lands. A tap no longer leaves a rail at its hover strength. The 44 px height comes with 11.2.0 only.
 
 Thanks,
 Mike

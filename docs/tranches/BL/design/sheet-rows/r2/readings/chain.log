@@ -54,3 +54,86 @@
 13:58:23 start c-film4
 14:00:57 end c-film4: exit 0
 14:00:57 start c-tap4
+23:14:50 chain6 start
+23:14:50 start build5
+23:15:57 end build5: exit 0
+23:15:57 start rl-build5
+23:16:04 end rl-build5: exit 0
+23:16:04 start diag-d5-cure5
+23:18:05 end diag-d5-cure5: exit 1
+23:18:05 start diag-d5-base2
+23:18:51 stopped chain6 (bash pid 57374) after diag-d5-cure5 read the same 120 ms misses as cure3: the cure is cut again before the WebKit block; diag-d5-base2 runs on to its end
+23:19:33 diag-d5-base2 was stopped by the guard when chain6 ended (KILLED: caller died), part way through; the tree stood at base2, clean; not run again
+23:22:26 start diag-d7-cure6
+23:24:19 end diag-d7-cure6: exit 0
+23:24:19 start diag-d7-base2
+23:26:03 end diag-d7-base2: exit 0
+23:28:44 start diag-d8-cure7
+23:30:35 end diag-d8-cure7: exit 0
+23:30:35 start diag-d8-base2
+23:32:20 end diag-d8-base2: exit 0
+23:32:20 start diag-d8-cure6
+23:34:25 end diag-d8-cure6: exit 0
+23:35:00 cure5 and cure6 read in Chromium (c-phase, c-phase6, c-phase7; diag d5, d7, d8): cure7 is the cut; chain7 follows
+23:35:00 chain7 start
+23:35:00 start rl-build7
+23:35:40 end rl-build7: exit 0
+23:35:40 start webkit7
+23:49:55 chain7c start
+23:49:55 start c-gate-t7-cure7
+23:51:54 end c-gate-t7-cure7: exit 0
+23:51:54 start c-gate-t7-base2
+23:53:48 end c-gate-t7-base2: exit 0
+23:53:48 start c-gate-t8-cure7
+23:55:39 end c-gate-t8-cure7: exit 0
+23:55:39 start c-gate-t8-base2
+23:57:35 end c-gate-t8-base2: exit 0
+23:57:35 start c-gate-t9-cure7
+00:02:15 end c-gate-t9-cure7: exit 0
+00:02:15 start c-gate-t9-base2
+00:05:32 end c-gate-t9-base2: exit 0
+00:05:32 start c-film7c
+00:07:31 stopped chain7 (its WebKit block had waited for the lock since 23:35:40 and ran nothing; its Chromium steps run in chain7c): the WebKit steps go as short holds in chain8w
+00:07:34 chain8w start
+00:07:34 queue wk8-gate1
+00:10:36 end c-film7c: exit 0
+00:10:36 start c-rev7c
+00:12:54 end c-rev7c: exit 0
+00:12:54 start c-rl7c
+00:18:06 end c-rl7c: exit 0
+00:18:06 start post7c
+00:22:22 end post7c: exit 0
+00:22:22 chain7c done
+00:23:45 start check8
+00:24:25 end check8: src exit 0 test exit 0  Test Files 21 passed (21); Tests 142 passed (142);
+00:35:44 wk hold: gate:cure7:t1 gate:base2:t1
+00:35:44 start wk-gate-t1-cure7
+00:37:19 end wk-gate-t1-cure7: exit 0
+00:37:19 start wk-gate-t1-base2
+00:38:50 end wk-gate-t1-base2: exit 0
+00:38:55 end wk8-gate1: exit 0
+00:38:55 queue wk8-gate2
+00:45:12 wk hold: gate:cure7:t2 gate:base2:t2
+00:45:12 start wk-gate-t2-cure7
+00:46:46 end wk-gate-t2-cure7: exit 0
+00:46:46 start wk-gate-t2-base2
+00:48:18 end wk-gate-t2-base2: exit 0
+00:48:22 end wk8-gate2: exit 0
+00:48:22 queue wk8-gate3
+00:53:11 wk hold: gate:cure7:t3
+00:53:11 start wk-gate-t3-cure7
+00:54:47 end wk-gate-t3-cure7: exit 0
+00:54:52 end wk8-gate3: exit 0
+00:54:52 queue wk8-film
+00:55:36 wk hold: film
+00:55:36 start wk-film7
+00:57:46 end wk-film7: exit 0
+00:57:46 start wk-film7b
+00:59:04 end wk-film7b: exit 0
+00:59:10 end wk8-film: exit 0
+00:59:10 queue wk8-rl
+00:59:10 wk hold: rl
+00:59:10 start wk-rl-cure7
+01:04:24 end wk-rl-cure7: exit 0
+01:04:29 end wk8-rl: exit 0
+01:04:29 chain8w done

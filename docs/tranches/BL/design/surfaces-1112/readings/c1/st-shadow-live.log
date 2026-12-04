@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/c1-st
+
+stderr | tests/components/dialog/c1-shadow-live.test.ts > two shadow roots deep, with live regions beside it, the page and the card are hidden
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stdout | tests/components/dialog/c1-shadow-live.test.ts > two shadow roots deep, with live regions beside it, the page and the card are hidden
+READ c1-shadow-live deep {"page":false,"card":false}
+
+ ❯ tests/components/dialog/c1-shadow-live.test.ts (2 tests | 1 failed) 42ms
+   × two shadow roots deep, with live regions beside it, the page and the card are hidden 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/c1-shadow-live.test.ts > two shadow roots deep, with live regions beside it, the page and the card are hidden
+AssertionError: the page behind is hidden: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dialog/c1-shadow-live.test.ts:77:52
+     75|     const read = { page: hidden(pageBehind), card: hidden(card.value) …
+     76|     console.log("READ c1-shadow-live deep", JSON.stringify(read));
+     77|     expect(read.page, "the page behind is hidden").toBe(true);
+       |                                                    ^
+     78|     expect(read.card, "the card beside the layer is hidden").toBe(true…
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  01:06:19
+   Duration  731ms (transform 298ms, setup 44ms, import 443ms, tests 42ms, environment 111ms)
+
+exit 1

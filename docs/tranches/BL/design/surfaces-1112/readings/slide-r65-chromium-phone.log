@@ -1,0 +1,37 @@
+
+Running 3 tests using 1 worker
+
+[WebServer] 11:22:59 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"chromium-phone","side":"right","tall":"0","rest":{"t":1464,"x":97.5,"y":0,"w":292.5,"h":844},"past":0,"topMin":0,"frames":170}
+  ✓  1 [chromium-phone] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest (2.0s)
+[WebServer] 11:23:00 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"chromium-phone","side":"bottom","tall":"0","rest":{"t":1452,"x":0,"y":491.5,"w":390,"h":352.5},"past":0,"topMin":491.5,"frames":171}
+  ✓  2 [chromium-phone] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest (1.9s)
+[WebServer] 11:23:02 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"chromium-phone","side":"bottom","tall":"1","rest":{"t":1451,"x":0,"y":-1312.5,"w":360,"h":2052.5},"past":0,"topMin":-1312.5,"frames":170}
+  ✘  3 [chromium-phone] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest (1.9s)
+
+
+  1) [chromium-phone] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest 
+
+    Error: the top edge stays on the screen {"project":"chromium-phone","side":"bottom","tall":"1","rest":{"t":1451,"x":0,"y":-1312.5,"w":360,"h":2052.5},"past":0,"topMin":-1312.5,"frames":170}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -1312.5
+
+      130 |         console.log("READ r65", JSON.stringify(read));
+      131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);
+    > 132 |         if (tall === "1") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);
+          |                                                                                                      ^
+      133 |     });
+      134 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:132:102
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-05f3a-ds-without-passing-its-rest-chromium-phone/error-context.md
+
+  1 failed
+    [chromium-phone] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest 
+  2 passed (7.5s)
+exit 1

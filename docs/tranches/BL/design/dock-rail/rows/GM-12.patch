@@ -21,7 +21,7 @@ index f20e9d2..e5a51d8 100644
          : summaryEl.value;
      if (!target || target.hasAttribute("inert")) return;
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index 0ef0bc0..cb8f311 100644
+index 0ef0bc0..d36da6c 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
 @@ -123,8 +123,16 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
@@ -37,14 +37,14 @@ index 0ef0bc0..cb8f311 100644
 +  and in where they are, the run's selected plate fades from the seat it leaves to the
 +  seat it reaches, and the open seat's width eases on the same clock, as does a run that
 +  gains its first current seat or loses it. What fades out at its old place is a deep
-+  clone, held for the fade, with its ids and names dropped: a `<canvas>` in it copies
-+  blank, an `<iframe>` or `<video>` loads again, and a custom element runs its connected
-+  callback.
++  clone, held for the fade, with its ids and names dropped and each animation in it held
++  where it stood: a `<canvas>` in it copies blank, an `<iframe>` or `<video>` loads again,
++  and a custom element runs its connected callback.
  - Interactive controls preserve a 44px coarse-pointer target floor and a complete
    focus-visible ring.
  
 diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
-index f8bccbd..f4963da 100644
+index f8bccbd..0b6d23e 100644
 --- a/src/components/dock/composables/dockMorphMeasure.ts
 +++ b/src/components/dock/composables/dockMorphMeasure.ts
 @@ -1,5 +1,6 @@
@@ -174,7 +174,7 @@ index f8bccbd..f4963da 100644
      function first(): void {
          const root = rootEl.value;
          if (!root) return;
-@@ -650,10 +742,370 @@ export function useDockExpandedSize(
+@@ -650,10 +742,399 @@ export function useDockExpandedSize(
          firstBoxes = new Map(
              [root, ...rigidRegions(root), ...panes()].map((el) => [el, span(el, a)] as const),
          );
@@ -213,11 +213,13 @@ index f8bccbd..f4963da 100644
 +     *   new box's fades in, each with its own shadow.
 +     * - The two edges cross-fade, the old one out and the new one in.
 +     * Each persistent region, and anything a host placed in the dock's box (a border rim),
-+     * that the change moved fades out at the box it painted, as a copy, as the region
-+     * itself fades in where it now stands. The face that left fades out (layers.css) at the
-+     * box it painted. At the end the plate is back, at full strength, where its copies
-+     * stood. A change back to the box a running fade leaves (an open closed at once) plays
-+     * that fade back from where it stands, the overlap still held. Any other change made
++     * that the change moved fades out at the box it painted, as a copy that holds each
++     * animation in it where it stood (a rim's glide), as the region itself fades in where it
++     * now stands. The face that left fades out (layers.css) at the box it painted. At the end
++     * the plate is back, at full strength, where its copies stood. A change back to the box
++     * a running fade leaves (an open closed at once) plays that fade back from where it
++     * stands, the overlap still held and each region taking up the strength its copy there
++     * shows. Any other change made
 +     * while a fade runs fades every copy out from the strength it shows and fades the new
 +     * box in.
 +     * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
@@ -244,6 +246,8 @@ index f8bccbd..f4963da 100644
 +    let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
 +    /** Each region's fade in where it stands, with the opacity its own style had before. */
 +    let regionFades: Array<[region: HTMLElement, fade: Animation, own: string]> = [];
++    /** The region each region copy was made from. */
++    const regionOf = new WeakMap<HTMLElement, HTMLElement>();
 +
 +    /** Step a fade's paused animations together, one frame at a time, from the frame the
 +     *  change is first drawn in, by `frameStep`, until each reaches its end. */
@@ -408,7 +412,9 @@ index f8bccbd..f4963da 100644
 +            const from = shown(el);
 +            const now = getComputedStyle(el);
 +            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter };
-+            for (const animation of el.getAnimations()) animation.cancel();
++            for (const animation of el.getAnimations()) {
++                if (fading?.runs.includes(animation)) animation.cancel();
++            }
 +            if (returning && el.dataset.copy === "hold") {
 +                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }]);
 +            } else if (returning && back.includes(el)) {
@@ -470,15 +476,30 @@ index f8bccbd..f4963da 100644
 +        for (const region of carried(root)) {
 +            const from = paint.boxes.get(region);
 +            const at = region.getBoundingClientRect();
-+            if (!from || from.width < 1 || from.height < 1) continue;
-+            const moved = Math.max(
-+                Math.abs(at.left - from.left),
-+                Math.abs(at.top - from.top),
-+                Math.abs(at.right - from.right),
-+                Math.abs(at.bottom - from.bottom),
-+            );
-+            if (moved < 0.5) continue;
++            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
++            // A clone takes no animation: each one in the region (a rim's glide, a transition)
++            // is set on the copy and held where it stands, so the copy paints what the region
++            // painted, and nothing moves at the old place while it fades. One on a scroll's
++            // timeline (its time a percentage) is left out.
 +            const ghost = region.cloneNode(true) as HTMLElement;
++            const nodes = [region, ...region.querySelectorAll("*")];
++            const copies = [ghost, ...ghost.querySelectorAll("*")];
++            for (const animation of region.getAnimations({ subtree: true })) {
++                const effect = animation.effect;
++                const time = animation.currentTime;
++                if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
++                if (typeof time !== "number") continue;
++                const twin = copies[nodes.indexOf(effect.target)];
++                if (!twin) continue;
++                const held = twin.animate(effect.getKeyframes(), {
++                    ...effect.getTiming(),
++                    composite: effect.composite,
++                    pseudoElement: effect.pseudoElement,
++                });
++                held.pause();
++                held.currentTime = time;
++            }
++            regionOf.set(ghost, region);
 +            ghost.setAttribute("data-copy", "region");
 +            ghost.setAttribute("aria-hidden", "true");
 +            ghost.inert = true;
@@ -492,8 +513,16 @@ index f8bccbd..f4963da 100644
 +            if (region.classList.contains("dock-persistent-start")) region.before(ghost);
 +            else region.after(ghost);
 +            fadeOut(ghost, shownNow.get(region));
++            // A copy of it still fading where it now stands (a change back) hands the region
++            // its strength, so that place never dims.
++            const left = running.find(
++                (el) => regionOf.get(el) === region && near(el.getBoundingClientRect(), at),
++            );
++            const kept = left ? shown(left) : 0;
++            left?.remove();
 +            const own = region.style.getPropertyValue("opacity");
-+            regionFades.push([region, fadeIn(region, shown(region)), own]);
++            const rise = start(region, [{ opacity: kept }, { opacity: shown(region) }]);
++            regionFades.push([region, rise, own]);
 +        }
 +
 +        // The face that left fades out where it painted (a run keeps the scroll it showed).
@@ -545,7 +574,7 @@ index f8bccbd..f4963da 100644
      function release(): void {
          const root = rootEl.value;
          if (!root) return;
-@@ -814,5 +1266,5 @@ export function useDockExpandedSize(
+@@ -814,5 +1295,5 @@ export function useDockExpandedSize(
          }
      }
  

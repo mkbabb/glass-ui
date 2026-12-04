@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/x2
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (16 tests | 1 failed | 15 skipped) 9ms
+     × starts a leg from a box on screen at once, and one from past the edge at the next frame's time 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the detented sheet slides whole on the compositor > starts a leg from a box on screen at once, and one from past the edge at the next frame's time
+AssertionError: expected [ [ false, 1233.3333333333333 ], …(1) ] to deeply equal [ [ false, 1250 ], [ false, 1250 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      false,
+-     1250,
++     1233.3333333333333,
+    ],
+    [
+      false,
+-     1250,
++     1233.3333333333333,
+    ],
+  ]
+
+ ❯ tests/components/sheet/sheet-travel.test.ts:301:74
+    299|             (document.timeline as { currentTime: number }).currentTime…
+    300|             kick!(1250);
+    301|             expect(played.slice(-2).map((p) => [p.paused, p.startTime]…
+       |                                                                          ^
+    302|                 [false, 1250],
+    303|                 [false, 1250],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  23:40:31
+   Duration  1.10s (transform 435ms, setup 60ms, import 707ms, tests 9ms, environment 179ms)
+

@@ -1,0 +1,36 @@
+01:12:57 start webkit A
+01:25:56 end webkit A rc=0
+01:25:56 start chromium A
+01:30:28 end chromium A rc=0
+01:30:28 start chromium B
+01:32:26 end chromium B rc=0
+01:32:26 start webkit B
+01:38:14 webkit B stopped while waiting for the webkit lock (no browser started); reordered: rebuild, chromium C, then webkit B and C
+01:38:24 build b7-cure r6
+build r6 rc=0
+01:38:28 build b7-cure r4
+build r4 rc=0
+01:38:33 build b7-cure c
+build c rc=0
+01:38:37 start chromium C
+01:39:44 end chromium C rc=0
+01:39:44 start webkit B
+01:40:58 webkit B stopped again while waiting for the webkit lock (held by another lane's run to 01:54 at the latest; no browser started); the suites run first
+01:41:02 start suites
+01:42:49 suites stopped at their start to rename a variable in the cure (behaviour unchanged); rebuild, suites, then webkit B and C
+01:42:53 build b7-cure r6
+build r6 rc=0
+01:42:57 build b7-cure r4
+build r4 rc=0
+01:43:01 build b7-cure c
+build c rc=0
+01:43:06 start suites
+01:48:58 end suites
+01:48:58 start webkit B
+02:11:12 webkit B stopped while waiting for the webkit lock (flock, not first come first served; held since 01:41 by another session's run with a 90 min deadline); requeued with part C first
+02:11:14 start webkit C
+02:37:06 end webkit C rc=0
+02:37:06 start webkit B
+02:49:01 end webkit B rc=0
+02:49:01 chain done
+02:49:01 after done

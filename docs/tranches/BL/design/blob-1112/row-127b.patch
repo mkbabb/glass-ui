@@ -1,0 +1,130 @@
+diff --git a/src/composables/glass/webgl/visibility.ts b/src/composables/glass/webgl/visibility.ts
+index c406007..bdacc59 100644
+--- a/src/composables/glass/webgl/visibility.ts
++++ b/src/composables/glass/webgl/visibility.ts
+@@ -266,6 +266,20 @@ export function createCanvasVisibility(
+     let revealFired = false;
+     let revealIo: IntersectionObserver | null = null;
+     let revealRaf = 0;
++    // The canvas waits at opacity 0 for its entrance (`data-substrate-reveal-held`,
++    // viz-reveal.css), set here before any frame is drawn, so the frames painted before
++    // the first-visible callback never show at full strength ahead of the fade.
++    let holdsReveal =
++        deps.revealBloom &&
++        !deps.isReducedMotion() &&
++        typeof canvas.setAttribute === "function" &&
++        typeof canvas.removeAttribute === "function";
++    if (holdsReveal) canvas.setAttribute("data-substrate-reveal-held", "");
++    function releaseReveal(): void {
++        if (!holdsReveal) return;
++        holdsReveal = false;
++        canvas.removeAttribute("data-substrate-reveal-held");
++    }
+     function fireRevealBloom(): void {
+         if (revealFired) return;
+         revealFired = true;
+@@ -274,10 +288,16 @@ export function createCanvasVisibility(
+         if (deps.isDisposed() || typeof canvas.setAttribute !== "function")
+             return;
+         canvas.setAttribute("data-substrate-reveal", "");
++        releaseReveal();
+     }
+     function armRevealBloom(): void {
+-        if (!deps.revealBloom || revealFired || deps.isReducedMotion()) return;
++        if (!deps.revealBloom || revealFired) return;
+         if (typeof canvas.setAttribute !== "function") return;
++        if (deps.isReducedMotion()) {
++            // No entrance runs under reduced motion: the canvas shows from its first frame.
++            releaseReveal();
++            return;
++        }
+         // Gate the bloom on the FIRST-VISIBLE transition. A dedicated one-shot IO at the
+         // real viewport edge (threshold 0, no pre-warm margin), distinct from the
+         // park IO (which pre-warms at 256px). On the first intersection it fires + self-
+@@ -319,6 +339,7 @@ export function createCanvasVisibility(
+         unbindIntersectionPark();
+         revealIo?.disconnect();
+         revealIo = null;
++        releaseReveal();
+         ro?.disconnect();
+         ro = null;
+     }
+diff --git a/src/styles/viz-reveal.css b/src/styles/viz-reveal.css
+index 0f384f3..766e760 100644
+--- a/src/styles/viz-reveal.css
++++ b/src/styles/viz-reveal.css
+@@ -57,6 +57,11 @@
+ 
+ @layer components {
+     @media (prefers-reduced-motion: no-preference) {
++        /* Until the canvas is first visible it waits at the entrance's own start, so the
++           frames drawn before the reveal fires never show at full strength first. */
++        canvas[data-substrate-reveal-held] {
++            opacity: 0;
++        }
+         canvas[data-substrate-reveal] {
+             animation: substrate-reveal-bloom var(--substrate-reveal-duration)
+                 var(--ease-out);
+diff --git a/tests/composables/glass/webgl/revealHold.test.ts b/tests/composables/glass/webgl/revealHold.test.ts
+new file mode 100644
+index 0000000..4f8ec72
+--- /dev/null
++++ b/tests/composables/glass/webgl/revealHold.test.ts
+@@ -0,0 +1,57 @@
++// With its entrance armed, a canvas waits at opacity 0 from before its first frame until
++// the entrance starts; under reduced motion it shows from its first frame.
++import { afterEach, expect, it, vi } from "vitest";
++import { createCanvasVisibility } from "@glass/composables/glass/webgl/visibility";
++
++afterEach(() => vi.unstubAllGlobals());
++
++function canvasWithEntrance(reduced: boolean) {
++    const frames: FrameRequestCallback[] = [];
++    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));
++    vi.stubGlobal("cancelAnimationFrame", vi.fn());
++    vi.stubGlobal("IntersectionObserver", undefined);
++    vi.stubGlobal("ResizeObserver", undefined);
++    vi.stubGlobal("document", {
++        hidden: false,
++        addEventListener: vi.fn(),
++        removeEventListener: vi.fn(),
++    });
++    const attrs = new Set<string>();
++    const canvas = {
++        parentElement: null,
++        setAttribute: (name: string) => void attrs.add(name),
++        removeAttribute: (name: string) => void attrs.delete(name),
++    } as unknown as HTMLCanvasElement;
++    const visibility = createCanvasVisibility({
++        canvas,
++        suspend: vi.fn(),
++        resume: vi.fn(),
++        resize: vi.fn(),
++        wake: vi.fn(),
++        isArmed: () => true,
++        hasHooks: () => true,
++        isDisposed: () => false,
++        isReducedMotion: () => reduced,
++        composeIntersectionPark: false,
++        revealBloom: true,
++    });
++    return { attrs, frames, visibility };
++}
++
++it("holds the canvas at 0 until its entrance starts", () => {
++    const { attrs, frames, visibility } = canvasWithEntrance(false);
++    expect(attrs.has("data-substrate-reveal-held")).toBe(true);
++    visibility.armRevealBloom();
++    for (const f of frames.splice(0)) f(0);
++    expect(attrs.has("data-substrate-reveal")).toBe(true);
++    expect(attrs.has("data-substrate-reveal-held")).toBe(false);
++    visibility.dispose();
++});
++
++it("holds nothing under reduced motion", () => {
++    const { attrs, visibility } = canvasWithEntrance(true);
++    visibility.armRevealBloom();
++    expect(attrs.has("data-substrate-reveal-held")).toBe(false);
++    expect(attrs.has("data-substrate-reveal")).toBe(false);
++    visibility.dispose();
++});

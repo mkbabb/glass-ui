@@ -1,0 +1,28 @@
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 6c6abe0..d5f226c 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -28,7 +28,7 @@
+ // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+ // fades out.
+ 
+-import { computed, onScopeDispose, ref, watch, type Ref } from "vue";
++import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
+ import { SpringProgress } from "@mkbabb/keyframes.js";
+ import { motionTempo } from "../../../composables/motion/core/motionTempo";
+ import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+@@ -318,8 +318,13 @@ export function useSheetDetents(
+         // runs on from there instead of from the rung the drag started at.
+         seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
+         if (target === 0) {
++            // The host answers the close: kept, the open edge runs the leave; refused, the
++            // sheet springs back from where the finger left it to the rung it left.
+             requestClose();
+-            leave();
++            if (open.value)
++                void nextTick(() => {
++                    if (open.value && !dragging.value) settle(seatedRung(), "rung");
++                });
+             return;
+         }
+         settle(target, "rung");

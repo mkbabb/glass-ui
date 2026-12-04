@@ -11,5 +11,5 @@ test "$(git -C "$TREE" rev-parse --show-toplevel)" = "$TREE"
 mkdir -p "$LANE/readings" "$TREE/$DEST"
 cp "$LANE/harness/$FILE" "$TREE/$DEST/$FILE"
 cd "$TREE"
-~/.claude/guard/guarded --light --timeout 10 -- npx vitest run "$DEST/$FILE" --maxWorkers=2 > "$LANE/readings/$TAG.log" 2>&1 || echo "exit $?" >> "$LANE/readings/$TAG.log"
-grep -E "✓|×|FAIL|Tests |Test Files|exit [0-9]" "$LANE/readings/$TAG.log" | head -40
+~/.claude/guard/guarded --light --timeout 10 -- npx vitest run "$DEST/$FILE" --maxWorkers=2 > "$LANE/readings/r2/$TAG.log" 2>&1 || echo "exit $?" >> "$LANE/readings/r2/$TAG.log"
+grep -E "✓|×|FAIL|Tests |Test Files|exit [0-9]" "$LANE/readings/r2/$TAG.log" | head -40

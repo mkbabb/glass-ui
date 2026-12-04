@@ -3,10 +3,10 @@
 For release/11.1.2 at 7d760cd54 (11.1.4). Apply with git apply from the repo root, in the order LANDING.md gives.
 
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index ccaf47b..b452bca 100644
+index f5b0b92..3cd2d5d 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -441,7 +441,10 @@ onBeforeUnmount(() => {
+@@ -444,7 +444,10 @@ onBeforeUnmount(() => {
      stopped.clear();
  });
  
@@ -18,7 +18,7 @@ index ccaf47b..b452bca 100644
  
  /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
     the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
-@@ -479,24 +482,6 @@ useDragVelocity({
+@@ -482,24 +485,6 @@ useDragVelocity({
      axis: () => (props.orientation === "vertical" ? "y" : "x"),
  });
  
@@ -43,7 +43,7 @@ index ccaf47b..b452bca 100644
  // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
  // With `loupe` set, while this slider is held the world behind it frosts and the
  // slider stays crisp. Without it nothing outside the control changes on a grasp. The
-@@ -507,8 +492,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
+@@ -510,8 +495,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
  // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
  // not bubble from a scroller, capture still reaches it, so one listener covers every
  // scroller.
@@ -71,7 +71,7 @@ index ccaf47b..b452bca 100644
  
  function writeVeilCentre(): void {
      const host = getRootEl();
-@@ -538,9 +541,9 @@ function writeVeilCentre(): void {
+@@ -541,9 +544,9 @@ function writeVeilCentre(): void {
  // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
  // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
  // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
@@ -84,7 +84,7 @@ index ccaf47b..b452bca 100644
  const loupeTrackW = ref(0);
  let loupeThumbD = 0;
  const loupeShown = computed(
-@@ -600,7 +603,7 @@ function onViewportMove(): void {
+@@ -603,7 +606,7 @@ function onViewportMove(): void {
      writeLoupeGeometry();
  }
  
@@ -93,7 +93,7 @@ index ccaf47b..b452bca 100644
      if (!open) {
          trackViewport(false);
          return;
-@@ -614,7 +617,7 @@ watch(grasping, async (open) => {
+@@ -617,7 +620,7 @@ watch(grasping, async (open) => {
  watch(
      own,
      () => {
@@ -102,7 +102,7 @@ index ccaf47b..b452bca 100644
      },
      { deep: true },
  );
-@@ -721,9 +724,8 @@ onMounted(() => {
+@@ -724,9 +727,8 @@ onMounted(() => {
              the lens sits outside every glass stack. The clone is a SECOND RENDER of the
              track at `--s: 3`, laid out once; only its transform moves per value.
              Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
@@ -114,7 +114,7 @@ index ccaf47b..b452bca 100644
          -->
          <Teleport to="body">
              <span
-@@ -762,9 +764,6 @@ onMounted(() => {
+@@ -765,9 +767,6 @@ onMounted(() => {
                  />
              </span>
              <!--
@@ -124,7 +124,7 @@ index ccaf47b..b452bca 100644
                  THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                  all rather than carrying it and cancelling it: the cancel was a
                  `backdrop-filter: none` pair whose unprefixed half the build dropped,
-@@ -785,17 +784,7 @@ onMounted(() => {
+@@ -788,17 +787,7 @@ onMounted(() => {
                  <SliderRange
                      class="slider-range"
                      :class="v !== 'spectrum' && 'glass-liquid-fill'"
@@ -144,24 +144,36 @@ index ccaf47b..b452bca 100644
          </SliderTrack>
          <!--
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index d27af8c..98dd7cd 100644
+index d27af8c..f81aa17 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
-@@ -304,11 +304,8 @@
+@@ -302,15 +302,16 @@
+    tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
+    fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
     under-shadow persist by construction rather than by remembering to re-inline a leg.
-    STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
-    here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
+-   STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
+-   here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
 -   HOVER ONLY, and that is a ruling: the HELD leg's density belongs to the grasp
 -   register, which sheds the fill's ink to 0.6× while the hand is on it. Two density
 -   authorities on one channel would multiply (100% × 0.6 = 60%) and the grab would
 -   read LIGHTER than rest. Touch has no approach, and needs none — the grasp optic is
 -   its answer. */
-+   HOVER ONLY. A mouse that holds the slider is over it, so its held fill keeps this
-+   strength. A touch has no approach, and its held fill stays at the rest strength. */
- .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
-     --liquid-fill-strength: 100%;
+-.glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+-    --liquid-fill-strength: 100%;
++   STATE LEGS ON `.slider-range` RIDE TINT OR INSET SHADOW — an outer shadow here is a
++   dead channel, clipped on three edges by the well's `overflow: hidden`.
++   HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
++   held fill keeps this strength. A touch has no approach, but a tap leaves the slider
++   `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
++   rule is off and the fill stays at the rest strength. */
++@media (hover: hover) {
++    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
++        --liquid-fill-strength: 100%;
++    }
  }
-@@ -324,16 +321,9 @@
+ 
+ /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
+@@ -324,16 +325,9 @@
  /* THE FILL HOLDS ITS SHAPE UNDER THE HAND. Its end is the thumb's circle (the cap
     above), so the fill is never scaled: a held fill that widened and squashed ran its
     end past the thumb and off the finger.
@@ -179,7 +191,25 @@ index d27af8c..98dd7cd 100644
          --liquid-fill-strength var(--duration-fast) var(--ease-standard),
          box-shadow var(--duration-fast) var(--ease-standard);
  }
-@@ -560,15 +550,9 @@
+@@ -387,10 +381,13 @@
+     box-shadow: var(--shadow-sm);
+ }
+ 
+-.glass-slider[data-variant="spectrum"]:hover .slider-thumb {
+-    box-shadow:
+-        0 0 0 4px var(--surface-tint-8),
+-        var(--shadow-sm);
++/* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
++@media (hover: hover) {
++    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
++        box-shadow:
++            0 0 0 4px var(--surface-tint-8),
++            var(--shadow-sm);
++    }
+ }
+ 
+ /* The house ring is the ONE focus mark, so the UA outline must be suppressed IN THE
+@@ -560,15 +557,9 @@
      transition: filter var(--duration-normal) var(--ease-standard);
  }
  
@@ -413,6 +443,48 @@ index 0000000..139b1d6
 +        expect(wrapper.emitted("grab")).toBeUndefined();
 +        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
 +        wrapper.unmount();
++    });
++});
+diff --git a/tests/components/ui/slider/hover.test.ts b/tests/components/ui/slider/hover.test.ts
+new file mode 100644
+index 0000000..c8bdf09
+--- /dev/null
++++ b/tests/components/ui/slider/hover.test.ts
+@@ -0,0 +1,36 @@
++// A slider's hover rules apply only where the pointer hovers. A tap leaves the page's
++// last pointer over the slider, and `:hover` keeps matching until the next tap lands
++// elsewhere, so an unguarded rule would hold its hover look after every tap.
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++const live = readFileSync("src/components/slider/styles.css", "utf8").replace(
++    /\/\*[\s\S]*?\*\//g,
++    "",
++);
++
++/** The stylesheet split into its `@media (hover: hover)` blocks and the rest. */
++function split(css: string): { guarded: string; rest: string } {
++    let guarded = "";
++    let rest = css;
++    for (let at = rest.indexOf("@media (hover: hover)"); at >= 0; at = rest.indexOf("@media (hover: hover)")) {
++        let depth = 0;
++        let end = rest.indexOf("{", at);
++        for (; end < rest.length; end++) {
++            if (rest[end] === "{") depth++;
++            else if (rest[end] === "}" && --depth === 0) break;
++        }
++        guarded += rest.slice(at, end + 1);
++        rest = rest.slice(0, at) + rest.slice(end + 1);
++    }
++    return { guarded, rest };
++}
++
++describe("a slider's hover rules", () => {
++    it("sit under (hover: hover), so a tap leaves no hover look", () => {
++        const { guarded, rest } = split(live);
++        expect(guarded).toContain(":hover .slider-range");
++        expect(guarded).toContain(":hover .slider-thumb");
++        expect(rest).not.toContain(":hover");
 +    });
 +});
 diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts

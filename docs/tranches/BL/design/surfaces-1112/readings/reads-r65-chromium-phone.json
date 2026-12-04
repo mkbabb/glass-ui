@@ -1,0 +1,542 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/surf.config.ts",
+      "--project=chromium-phone",
+      "--workers=1",
+      "-g",
+      "reads"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surf.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/readings/reads-r65-chromium-phone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 5392",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/",
+      "url": "http://localhost:5392",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "surfaces/reads.spec.ts",
+      "file": "surfaces/reads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reads · row 67 · the Dialog's corner, a nested Card and a bare plate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1095,
+                  "error": {
+                    "message": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\",\"card\":\"16px\",\"quiet\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m",
+                    "stack": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\",\"card\":\"16px\",\"quiet\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:26:46",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                      "column": 46,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     };\n  25 |     console.log(\"READ r67-dialog\", JSON.stringify(read));\n> 26 |     expect(read.plate, JSON.stringify(read)).toBe(\"24px\");\n     |                                              ^\n  27 |     expect(read.card, JSON.stringify(read)).toBe(\"16px\");\n  28 | });\n  29 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                        "column": 46,
+                        "line": 26
+                      },
+                      "message": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\",\"card\":\"16px\",\"quiet\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m\n\n  24 |     };\n  25 |     console.log(\"READ r67-dialog\", JSON.stringify(read));\n> 26 |     expect(read.plate, JSON.stringify(read)).toBe(\"24px\");\n     |                                              ^\n  27 |     expect(read.card, JSON.stringify(read)).toBe(\"16px\");\n  28 | });\n  29 |\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:26:46"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ r67-dialog {\"project\":\"chromium-phone\",\"plate\":\"16px\",\"card\":\"16px\",\"quiet\":\"16px\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:44.087Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results/surfaces-reads-reads-·-row-1d731-ested-Card-and-a-bare-plate-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                    "column": 46,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-c25d9d271182fb432ed3",
+          "file": "surfaces/reads.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "reads · row 67 · CommandDialog's corner",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1008,
+                  "error": {
+                    "message": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m",
+                    "stack": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:36:46",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                      "column": 46,
+                      "line": 36
+                    },
+                    "snippet": "  34 |     const read = { project: info.project.name, plate: await radius(page, '[data-slot=\"dialog-content\"]') };\n  35 |     console.log(\"READ r67-command\", JSON.stringify(read));\n> 36 |     expect(read.plate, JSON.stringify(read)).toBe(\"24px\");\n     |                                              ^\n  37 | });\n  38 |\n  39 | // WCAG relative luminance and contrast, on 0..255 sRGB."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                        "column": 46,
+                        "line": 36
+                      },
+                      "message": "Error: {\"project\":\"chromium-phone\",\"plate\":\"16px\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m24\u001b[27mpx\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m16\u001b[27mpx\"\u001b[39m\n\n  34 |     const read = { project: info.project.name, plate: await radius(page, '[data-slot=\"dialog-content\"]') };\n  35 |     console.log(\"READ r67-command\", JSON.stringify(read));\n> 36 |     expect(read.plate, JSON.stringify(read)).toBe(\"24px\");\n     |                                              ^\n  37 | });\n  38 |\n  39 | // WCAG relative luminance and contrast, on 0..255 sRGB.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:36:46"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ r67-command {\"project\":\"chromium-phone\",\"plate\":\"16px\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:45.638Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results/surfaces-reads-reads-·-row-67-·-CommandDialog-s-corner-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                    "column": 46,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-7cdfdc0512a6c4761334",
+          "file": "surfaces/reads.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "reads · row 200 · CardDescription's ink on a resting plate · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 838,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ r200 {\"project\":\"chromium-phone\",\"dark\":\"0\",\"color\":\"rgb(91, 70, 51)\",\"ink\":[91,70,51],\"plate\":[223,220,215],\"ratio\":6.48}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:47.086Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-3640bcc1d03a10c3d40e",
+          "file": "surfaces/reads.spec.ts",
+          "line": 53,
+          "column": 5
+        },
+        {
+          "title": "reads · row 200 · CardDescription's ink on a resting plate · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 783,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ r200 {\"project\":\"chromium-phone\",\"dark\":\"1\",\"color\":\"rgb(213, 208, 200)\",\"ink\":[213,208,200],\"plate\":[13,10,7],\"ratio\":12.87}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:48.037Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-94da39cc8043672a90be",
+          "file": "surfaces/reads.spec.ts",
+          "line": 53,
+          "column": 5
+        },
+        {
+          "title": "reads · row 218 · the dark shadow's colour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 440,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ r218 {\"project\":\"chromium-phone\",\"cast\":\"oklab(0.072959 0.000685029 0.00104631) 0px 0px 0px 4px\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:48.829Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-505f452505d26299a4b4",
+          "file": "surfaces/reads.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "reads · rows 65 and 207 · the right slide lands without passing its rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1910,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ r65 {\"project\":\"chromium-phone\",\"side\":\"right\",\"tall\":\"0\",\"rest\":{\"t\":1450,\"x\":97.5,\"y\":0,\"w\":292.5,\"h\":844},\"past\":0.4,\"topMin\":0,\"frames\":171}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:49.275Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-0448578d2b872aecd1e4",
+          "file": "surfaces/reads.spec.ts",
+          "line": 120,
+          "column": 5
+        },
+        {
+          "title": "reads · rows 65 and 207 · the bottom slide lands without passing its rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1913,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ r65 {\"project\":\"chromium-phone\",\"side\":\"bottom\",\"tall\":\"0\",\"rest\":{\"t\":1453,\"x\":0,\"y\":491.5,\"w\":390,\"h\":352.5},\"past\":0.6,\"topMin\":490.9,\"frames\":171}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:51.191Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-67be68cb540494e6ef52",
+          "file": "surfaces/reads.spec.ts",
+          "line": 120,
+          "column": 5
+        },
+        {
+          "title": "reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1899,
+                  "error": {
+                    "message": "Error: past rest {\"project\":\"chromium-phone\",\"side\":\"bottom\",\"tall\":\"1\",\"rest\":{\"t\":1442,\"x\":0,\"y\":-1312.5,\"w\":360,\"h\":2052.5},\"past\":3.2,\"topMin\":-1315.7,\"frames\":170}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m3.2\u001b[39m",
+                    "stack": "Error: past rest {\"project\":\"chromium-phone\",\"side\":\"bottom\",\"tall\":\"1\",\"rest\":{\"t\":1442,\"x\":0,\"y\":-1312.5,\"w\":360,\"h\":2052.5},\"past\":3.2,\"topMin\":-1315.7,\"frames\":170}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m3.2\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:131:64",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                      "column": 64,
+                      "line": 131
+                    },
+                    "snippet": "  129 |         const read = { project: info.project.name, side, tall, rest, past: +past.toFixed(1), topMin, frames: frames.length };\n  130 |         console.log(\"READ r65\", JSON.stringify(read));\n> 131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);\n      |                                                                ^\n  132 |         if (tall === \"1\") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);\n  133 |     });\n  134 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                        "column": 64,
+                        "line": 131
+                      },
+                      "message": "Error: past rest {\"project\":\"chromium-phone\",\"side\":\"bottom\",\"tall\":\"1\",\"rest\":{\"t\":1442,\"x\":0,\"y\":-1312.5,\"w\":360,\"h\":2052.5},\"past\":3.2,\"topMin\":-1315.7,\"frames\":170}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m3.2\u001b[39m\n\n  129 |         const read = { project: info.project.name, side, tall, rest, past: +past.toFixed(1), topMin, frames: frames.length };\n  130 |         console.log(\"READ r65\", JSON.stringify(read));\n> 131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);\n      |                                                                ^\n  132 |         if (tall === \"1\") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);\n  133 |     });\n  134 |\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts:131:64"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ r65 {\"project\":\"chromium-phone\",\"side\":\"bottom\",\"tall\":\"1\",\"rest\":{\"t\":1442,\"x\":0,\"y\":-1312.5,\"w\":360,\"h\":2052.5},\"past\":3.2,\"topMin\":-1315.7,\"frames\":170}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:20:53.111Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/test-results/surfaces-reads-reads-·-row-05f3a-ds-without-passing-its-rest-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/r65/tests-visual/surfaces/reads.spec.ts",
+                    "column": 64,
+                    "line": 131
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "91919dfd69b1d27fe926-db2a1d364e85f11f923b",
+          "file": "surfaces/reads.spec.ts",
+          "line": 120,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T04:20:42.736Z",
+    "duration": 12316.972,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

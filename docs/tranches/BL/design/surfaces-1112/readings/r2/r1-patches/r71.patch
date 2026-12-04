@@ -1,0 +1,37 @@
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 5fd09a2..330c738 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -554,6 +554,32 @@
+         bottom: 0;
+     }
+ 
++    /* A top or bottom sheet with no rungs is as tall as its content and never taller than
++       the screen: past that its region scrolls inside it, and the sheet's edge, its ✕ and
++       its first row stay on the screen. A bottom sheet stops under the top safe-area inset,
++       as its full rung does. */
++    :where(
++        [data-slot="sheet-content"][data-side="top"]:not([data-detents]),
++        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents])
++    ) {
++        display: flex;
++        flex-direction: column;
++        max-block-size: 100dvh;
++    }
++    :where([data-slot="sheet-content"][data-side="bottom"]:not([data-detents])) {
++        max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
++    }
++    :where(
++        [data-slot="sheet-content"][data-side="top"]:not([data-detents])
++            > [data-slot="sheet-content-region"],
++        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents])
++            > [data-slot="sheet-content-region"]
++    ) {
++        min-block-size: 0;
++        overflow-y: auto;
++        overscroll-behavior: contain;
++    }
++
+     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
+     :where([data-slot="sheet-content"][data-side="left"]) {
+         top: 0;

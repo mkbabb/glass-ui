@@ -1,0 +1,31 @@
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 5fd09a2..7dbe68c 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -705,4 +705,26 @@
+         border-start-start-radius: var(--radius-3xl);
+         border-end-start-radius: var(--radius-3xl);
+     }
++
++    /* The anchored edge is flush with the viewport, so its two corners are square. A plate
++     * rung rounds all four corners with a class, so these rules carry the attribute pair's
++     * weight rather than `:where()`'s. */
++    [data-slot="sheet-content"][data-side="top"] {
++        border-start-start-radius: 0;
++        border-start-end-radius: 0;
++    }
++    [data-slot="sheet-content"][data-side="bottom"] {
++        border-end-start-radius: 0;
++        border-end-end-radius: 0;
++        /* The home bar: the last row clears the bottom safe-area inset (0 where there is none). */
++        padding-block-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
++    }
++    [data-slot="sheet-content"][data-side="left"] {
++        border-start-start-radius: 0;
++        border-end-start-radius: 0;
++    }
++    [data-slot="sheet-content"][data-side="right"] {
++        border-start-end-radius: 0;
++        border-end-end-radius: 0;
++    }
+ }

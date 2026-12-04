@@ -1,0 +1,10 @@
+ded6d08cf53fb629ecee259bb3255bcf3b4fe98c915389fad73e423c98818672  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/cache/sheet-rows-cure.snapshot.patch
+== none
+      Tests  91 passed (91)
+== r167.over-sheet-rows
+      Tests  1 failed | 90 passed (91)
+ FAIL  tests/components/sheet/sheet-travel.test.ts > the detented sheet slides whole on the compositor > starts a leg from a box on screen at once, and one from past the edge at the next frame's time
+== r203.over-sheet-rows
+      Tests  2 failed | 89 passed (91)
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where it was let go, toward the edge, when the host closes later
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > stays where the finger let it go while the host keeps the sheet open

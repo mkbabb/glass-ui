@@ -1,0 +1,76 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/ov2
+
+ ❯ tests/styles/dissolve.test.ts (22 tests | 1 failed) 99ms
+     × owns the root's OWN reduced-motion exit — the material release and the fade survive 4ms
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts (4 tests | 1 failed) 12ms
+     × ships every backdrop-filter as an adjacent -webkit-/standard pair 4ms
+ ❯ tests/components/sheet/sheet-travel.test.ts (16 tests | 2 failed) 2833ms
+     × stays where the finger let it go while the host keeps the sheet open 352ms
+     × leaves from where it was let go, toward the edge, when the host closes later 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/ov2/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > stays where the finger let it go while the host keeps the sheet open
+AssertionError: expected 0.501552620278601 to be close to 0.015, received difference is 0.486552620278601, but expected 0.00005
+ ❯ tests/components/sheet/sheet-travel.test.ts:579:29
+    577|         expect(closes()).toHaveLength(0);
+    578|         expect(api.present.value).toBe(true);
+    579|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+       |                             ^
+    580|         done();
+    581|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where it was let go, toward the edge, when the host closes later
+AssertionError: expected -0.03192834103414821 to be close to 0.015, received difference is 0.04692834103414821, but expected 0.00005
+ ❯ tests/components/sheet/sheet-travel.test.ts:593:29
+    591|         await new Promise((r) => setTimeout(r, 50));
+    592|         expect(closes()).toHaveLength(0);
+    593|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+       |                             ^
+    594|         open.ref!.value = false;
+    595|         await flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 88 passed | 4 skipped (95)
+      Tests  4 failed | 819 passed | 2 expected fail | 13 skipped (838)
+   Start at  02:34:12
+   Duration  40.76s (transform 1.79s, setup 3.55s, import 10.94s, tests 38.93s, environment 15.43s)
+
+exit 1

@@ -1,0 +1,54 @@
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 3d7a122..9f7c987 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -17,7 +17,8 @@ independent from geometry:
+   default; selectable uses Toggle and `aria-pressed`; action is a native button;
+   removable is static content with one separately named remove button.
+ - `shape: pill | cell | icon` — geometry only. It never changes role, focus, state,
+-  or events.
++  or events. A pill is round-ended at every size; a cell takes the card's corner; an
++  icon is a circle.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index fb3e6e4..9cce11c 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -49,6 +49,13 @@
+         transition: opacity var(--duration-normal) var(--ease-out) 60ms;
+     }
+ 
++    /* A pill is a stadium at every size, its corner half its height, as a Button's is.
++       The capsule's own corner is a stadium only up to 32 px, so `md` and `lg` drew a
++       16 px corner. */
++    .glass-chip.glass-capsule {
++        border-radius: var(--radius-stadium);
++    }
++
+     .glass-chip--cell,
+     .glass-chip--cell.glass-capsule {
+         border-radius: var(--radius-card);
+diff --git a/tests/components/chip-stadium.test.ts b/tests/components/chip-stadium.test.ts
+new file mode 100644
+index 0000000..a8656d0
+--- /dev/null
++++ b/tests/components/chip-stadium.test.ts
+@@ -0,0 +1,16 @@
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++const css = readFileSync("src/styles/glass/glass-chip.css", "utf8");
++const at = (sel: string) => css.indexOf(sel);
++
++describe("a pill Chip is round-ended at every size", () => {
++    it("takes the stadium corner over the capsule's 32 px pill", () => {
++        expect(css).toMatch(/\.glass-chip\.glass-capsule\s*\{\s*border-radius:\s*var\(--radius-stadium\);/);
++    });
++    it("leaves the cell's card corner and the icon's circle in force after it", () => {
++        expect(at(".glass-chip.glass-capsule {")).toBeGreaterThan(-1);
++        expect(at(".glass-chip.glass-capsule {")).toBeLessThan(at(".glass-chip--cell.glass-capsule"));
++        expect(at(".glass-chip.glass-capsule {")).toBeLessThan(at(".glass-chip--icon.glass-capsule"));
++    });
++});

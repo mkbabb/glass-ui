@@ -1,26 +1,30 @@
 # Sheet rows: landing
 
 Every patch applies with `git apply` from the repo root on this lane's base: `release/11.2.0`
-as it stood at 13:53 on 2026-12-03, `88bb811f3` (the 11.1.4 merge landed at 13:08 as
-`8a6228b55`), with phone-register's `cure.patch` (sha256
-`ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf`, round 4). They also apply
-on `88bb811f3` alone, and on round 2's first base (rc.3, `d515ec44b`, with repin-leave's
+as it stood at 13:53 on 2026-12-03 and still stood at 23:04, `88bb811f3` (the 11.1.4 merge
+landed at 13:08 as `8a6228b55`), with phone-register's `cure.patch` (sha256
+`ae79b66d2487f8914a8d0a98f6cbf6532ab7c3e8be1fa20e47b5d4c6ff655cdf`, round 4, the same at 00:23
+on 2026-12-04). They also apply on `88bb811f3` alone, and on round 2's first base (rc.3, `d515ec44b`, with repin-leave's
 `landing.patch` and phone-register's `cure.patch`), whose sheet is the same to the line. Source
 and tests only. The readings behind each state are in ROOT.md; every apply check is in
-`r2/readings/apply.log` (the first base) and `r2/readings/rebase.log` (this one), through a
-throwaway index.
+`r2/readings/cut8.log` (this base, `88bb811f3` alone, and the first base), through a throwaway
+index.
 
 | row | patch | sha256 | state |
 | --- | --- | --- | --- |
-| G-HS-3 | `rows/g-hs-3.patch` (6,303 B) | `6a84707a1ea45929ac74cc16b48a669c04301afee9fda86a016158db904c6b9e` | round 2. A press on a control in a detented sheet's header is the control's, looked for along the composed path, so a button in a component's open shadow root is too. PENDING-HS3 |
+| G-HS-3 | `rows/g-hs-3.patch` (6,303 B) | `6a84707a1ea45929ac74cc16b48a669c04301afee9fda86a016158db904c6b9e` | round 2. A press on a control in a detented sheet's header is the control's, looked for along the composed path, so a button in a component's open shadow root is too. Holds: on copies of atlas's head at 320, 390 and 430 a button, the shadow root's button and the close take their press by mouse in Chromium and WebKit and by touch in Chromium, and the title and grip still drag. |
 | G-HF-SCROLL-1 | `rows/g-hf-scroll-1.patch` (8,391 B) | `146a0be2647423aa5e0258ea3ac3ddfd366eca033d1cd55f184b575710d774fb` | unchanged since round 1, where it held and the critic read it holding. The sheet cancels a wheel that nothing in it can take: the page 0 px at 1440 on every part of eight sheet shapes in Chromium and WebKit, and under a swipe at 390; a list, one inside an open shadow root too, scrolls to its ends. |
-| MB-08 | `rows/mb-08.patch` (97,601 B) | `5ada1380272e6f336c66eca8bf741f1ebd0cdfee1ddc3bce823d26143ecf4e2a` | round 2. phone-scroll's `slide.patch` re-cut over the landing form, with the scrim's floor carried by the slide and the script, a rung written past the box handed to the rung leg, and the open held under a press that is not a drag. PENDING-MB08 |
-| all | `cure.patch` (111,237 B) | `cf3e1a3c1033904808e2429f62f61312ec3378d27c8869dec08011777334159f` | the three rows together, 12 files; on this base the tree `6aa7a063…` (branch `cure4`), on the first base `a4e2d910…` (`cure3`) |
+| MB-08 | `rows/mb-08.patch` (99,118 B) | `f7703dd153899750c2b62f8c4ed04143ea632655d43f9a46dfe8ffb733c325d0` | round 2. phone-scroll's `slide.patch` re-cut over the landing form, with the scrim's floor carried by the slide and the script, a rung written past the box handed to the rung leg, and the open held under a press that is not a drag; resumed, the open's clock matched to the base's rise. Holds: the exits gate's sheet cells pass 3 of 3 turns in chromium-phone and webkit-phone with the base passing beside them; the dim glides through a rung written during the open and holds under a press, in both engines; the leave cells match the base's but for atlas's 400 ms cap (SITES.md). |
+| all | `cure.patch` (112,754 B) | `b857b0106d4e9fd7d448eb3cb0855d98cd4a510713061e1c0570e8bbb0043157` | the three rows together, 12 files; on this base the tree `43beb3fd…` (branch `cure8`), on `88bb811f3` alone `c54c886e…`, on the first base `f4bc0070…` |
 
 Round 1's patches (`21501a5b…`, `146a0be2…`, `d99af1e4…`, `45d4b7a8…`) are replaced; copies are
-in `r2/readings/round1-*.patch`. So is this round's first cut of MB-08 and `cure.patch`
+in `r2/readings/round1-*.patch`. So are this round's first cut of MB-08 and `cure.patch`
 (`c9beab8d…`, `b8291198…`), whose hold took the page's clock (ROOT.md, "Which time the hold
-takes").
+takes"), and the cut standing when the round was stopped for the reboot (`5ada1380…`,
+`cf3e1a3c…`, kept as `r2/readings/cure4-mb-08.patch` and `cure4-cure.patch`), whose open ran
+behind the base's (ROOT.md, "The rise's clock"). The resumed round's first cut (`69cecf79…`,
+`ded6d08c…`, `cure7`) differs from this one only in a type in `sheet-travel.test.ts`'s mock,
+which the test project's typecheck read as an error.
 
 ## Order, and the shared lines
 
@@ -33,8 +37,8 @@ takes").
   271 to 278) without changing it. Either applies alone; the second fails plain `git apply` in
   either order and goes in with `git apply -3`, which merges clean. In all three orders
   (G-HS-3, G-HF-SCROLL-1, MB-08; MB-08, G-HF-SCROLL-1, G-HS-3; G-HF-SCROLL-1, MB-08, G-HS-3)
-  the result is `cure.patch`'s tree, on either base. Landing `cure.patch` whole avoids the
-  three-way step.
+  the result is `cure.patch`'s tree, on this base, on `88bb811f3` alone and on the first base.
+  Landing `cure.patch` whole avoids the three-way step.
 
 ## What it stacks with
 
@@ -42,7 +46,7 @@ takes").
   two lanes share is `sheet/styles.css`, through MB-08's three hunks there (59, 711 and 756 on
   the base). Every row and `cure.patch` also apply on `88bb811f3` without phone-register's
   patch, and phone-register's patch applied after `cure.patch` there gives the same tree,
-  `6aa7a063…`: the two lanes land in either order. The same held on the first base.
+  `43beb3fd…`: the two lanes land in either order. The same held on the first base.
 - **The 11.1.4 merge** (`8a6228b55`): in the base. It carries the leave fix as it landed on
   11.1.2 (`c55b2add5`), so repin-leave's `landing.patch` is no longer applied: on the first base
   it stood in for the merge, and the sheet's, the dialog's and the overlay's files read the same
@@ -64,7 +68,13 @@ takes").
 
 ## The bundle ratchet
 
-PENDING-BYTES
+The package verifier's unpacked figure (`tools/lib-bytes.sh`, `r2/readings/bytes-base2.log`,
+`bytes-cure7.log`; `cure8` differs from `cure7` only in a test): the base 3,152,294, the cure
+3,163,999, so the rows add 11,705 (round 1's added 7,489; the floor, the hold and the clock are
+the rest). `88bb811f3`'s committed `.bundle-ratchet` reads 3,131,947, and the verifier fails it
+on the base already (this lane did not read `88bb811f3` without phone-register's patch). With
+the ratchet at each tree's own figure, both pass. Whoever lands the last row of
+11.2.0 sets the ratchet to that tree's figure; these rows bring no figure of their own to it.
 
 ## Semver
 
@@ -109,6 +119,7 @@ lanes' entries at its head.
 
 - iOS Safari, an iPhone, an iPad, Firefox: no device; every engine reading is Playwright's
   headless Chromium 149 or WebKit 26.5.
-- A tree with the 11.1.4 merge (`953beac7`): read by `git apply --check` only, not built or run.
+- dock-hover's earlier merge tree (`953beac7`): read by `git apply --check` in round 1 only;
+  the merge that landed (`8a6228b55`) is in this base, built and run.
 - A tree with the dock-rail rows or the other ports rows: they share no file with these.
 - The consumers' own pages: copies of their sheets stand for them (ROOT.md).

@@ -1,16 +1,167 @@
 diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
-index ec71621..c33f62b 100644
+index ec71621..b8b1ff8 100644
 --- a/src/components/sheet/detents/use.ts
 +++ b/src/components/sheet/detents/use.ts
-@@ -623,6 +623,11 @@ export function useSheetDetents(
+@@ -494,6 +494,17 @@ export function useSheetDetents(
+         return fadeTo === 0 || (travel !== null && travel.to === 0);
+     }
+ 
++    /** The end of a faded close: the scalar goes to 0 and the mount is released. */
++    function gone() {
++        stopSlide();
++        spring?.dispose();
++        spring = null;
++        leg = null;
++        held.value = null;
++        t.value = 0;
++        present.value = false;
++    }
++
+     /**
+      * The close. Under reduced motion the box stays where it stands and the sheet fades
+      * out, then the scalar goes to 0 and the mount is released; otherwise the box slides
+@@ -510,15 +521,7 @@ export function useSheetDetents(
+         // A sheet that has been up fades its scrim out from what it shows; one still coming
+         // in keeps its floor.
+         if (floorNow().value <= 0) seatFloor(Math.min(lowest(), Math.max(0, value)));
+-        const faded = fade(0, () => {
+-            stopSlide();
+-            spring?.dispose();
+-            spring = null;
+-            leg = null;
+-            held.value = null;
+-            t.value = 0;
+-            present.value = false;
+-        });
++        const faded = fade(0, gone);
+         if (faded) {
+             takeOver();
+             spring?.stop();
+@@ -537,6 +540,23 @@ export function useSheetDetents(
+         slide(0, value / at, rate / at, at);
+     }
+ 
++    /**
++     * A close the host refused: the sheet goes back to the rung it was seated at. Under
++     * reduced motion it fades out where the finger left it and back in on that rung, as
++     * it fades in and out on its open and close.
++     */
++    function springBack() {
++        const rung = seatedRung();
++        const faded = fade(0, () => {
++            if (!open.value) return gone();
++            if (dragging.value) return clearFade();
++            settle(rung, "rung");
++            if (!fade(1, () => (opacity.value = null))) clearFade();
++        });
++        if (faded) spring?.stop();
++        else settle(rung, "rung");
++    }
++
+     /** The rung an open sheet seats at: the model's, else the ladder's fullest. */
+     function seatedRung(): number {
+         const rungs = ladder();
+@@ -623,6 +643,10 @@ export function useSheetDetents(
              // answer starts, whenever it comes, leaves at that speed, and a rung the host
              // writes instead settles from there with it.
              requestClose();
-+            // Refused, the sheet springs back from there to the rung it left.
 +            if (open.value)
 +                void nextTick(() => {
-+                    if (open.value && !dragging.value) settle(seatedRung(), "rung");
++                    if (open.value && !dragging.value) springBack();
 +                });
              return;
          }
          settle(target, "rung");
+diff --git a/tests/components/sheet/sheet-refused.test.ts b/tests/components/sheet/sheet-refused.test.ts
+new file mode 100644
+index 0000000..2d8e0cf
+--- /dev/null
++++ b/tests/components/sheet/sheet-refused.test.ts
+@@ -0,0 +1,87 @@
++// A fling to 0 that the host refuses: the sheet goes back to the rung it left. Under Reduce
++// Motion it never moves while it shows: it fades out where the finger let it go, takes its
++// rung while it shows nothing, and fades back in there.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { effectScope, nextTick, ref, watch } from "vue";
++
++vi.mock("@glass/composables/motion/spring/exitClock", async (importOriginal) => {
++    const real = await importOriginal<typeof import("@glass/composables/motion/spring/exitClock")>();
++    return { ...real, readExitClock: () => ({ ms: 80, ease: (k: number) => k }) };
++});
++
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
++
++afterEach(() => {
++    vi.unstubAllGlobals();
++    document.body.innerHTML = "";
++});
++
++function reduce() {
++    vi.stubGlobal("matchMedia", (query: string) => ({
++        matches: query.includes("reduce"),
++        media: query,
++        addEventListener: () => {},
++        removeEventListener: () => {},
++        addListener: () => {},
++        removeListener: () => {},
++    }));
++}
++
++async function flingRefused() {
++    const open = ref(false);
++    const detent = ref<number | null>(0.55);
++    const asks: boolean[] = [];
++    const scope = effectScope();
++    const api = scope.run(() =>
++        useSheetDetents({
++            open,
++            side: () => "bottom",
++            ladder: () => [0.55, 1],
++            detent,
++            requestClose: () => asks.push(false),
++        }),
++    )!;
++    const host = document.createElement("div");
++    const handle = document.createElement("div");
++    handle.dataset.slot = "sheet-detent-handle";
++    host.append(handle);
++    document.body.append(host);
++    host.addEventListener("pointerdown", api.onPointerdown);
++    const seen: { t: number; o: number }[] = [];
++    scope.run(() =>
++        watch([api.t, api.opacity], ([t, o]) => seen.push({ t, o: o ?? 1 }), { flush: "sync" }),
++    );
++    open.value = true;
++    await wait(250);
++    const rested = api.t.value;
++    seen.length = 0;
++    const at = (type: string, y: number) =>
++        handle.dispatchEvent(new PointerEvent(type, { pointerId: 1, button: 0, clientX: 100, clientY: y, bubbles: true }));
++    at("pointerdown", 400);
++    for (let y = 420; y <= 1000; y += 60) at("pointermove", y);
++    at("pointerup", 1000);
++    await nextTick();
++    await wait(400);
++    const end = { t: api.t.value, o: api.opacity.value ?? 1, open: open.value, present: api.present.value };
++    scope.stop();
++    return { rested, seen, end, asks };
++}
++
++describe("a refused fling to 0", () => {
++    it("under Reduce Motion, fades out where it was let go and in on its rung, never moving while it shows", async () => {
++        reduce();
++        const { rested, seen, end, asks } = await flingRefused();
++        expect(rested).toBeCloseTo(0.55, 3);
++        expect(asks, "the host was asked once").toEqual([false]);
++        expect(end, "open, back on its rung, shown").toEqual({ t: 0.55, o: 1, open: true, present: true });
++        // The drag moves the box while it shows; after the release, any move is made unseen.
++        const release = seen.findIndex((s, i) => i > 0 && s.o < 1);
++        expect(release, "it fades").toBeGreaterThan(0);
++        for (let i = release + 1; i < seen.length; i++)
++            if (Math.abs(seen[i]!.t - seen[i - 1]!.t) > 1e-3)
++                expect(seen[i]!.o, `moved ${JSON.stringify(seen.slice(i - 1, i + 1))} while it showed`).toBeLessThanOrEqual(0.001);
++        expect(Math.min(...seen.slice(release).map((s) => s.o)), "wholly out before it moves").toBeLessThanOrEqual(0.001);
++    });
++});

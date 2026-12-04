@@ -1,0 +1,724 @@
+149: a touch press shows its axis before it takes a value
+
+For release/11.1.2 at 7d760cd54 (11.1.4). Apply with git apply from the repo root, in the order LANDING.md gives.
+
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 6c6abe0..71218d0 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -80,8 +80,8 @@ export interface UseSheetDetentsReturn {
+ const EXIT_EDGE = 1e-3;
+ 
+ /** Controls own their gestures; a drag never starts on one. A slider is a control
+- *  with a drag of its own (its root and track are `touch-action: none`, reka captures
+- *  the pointer on them), so a press anywhere on it belongs to the slider: without these
++ *  with a drag of its own (it takes the press itself, and reka captures the pointer
++ *  on it), so a press anywhere on it belongs to the slider: without these
+  *  the sheet took pointer capture from it and a handle could not be dragged. An option
+  *  is picked by its click, and capture retargets the pointerup and the click to the
+  *  sheet, so an option row inside the sheet selected nothing under a pointer. */
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 77530bd..e8afd3b 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -19,6 +19,7 @@ import {
+ } from "reka-ui";
+ import { useDragVelocity } from "../../composables/dom/useDragVelocity";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
++import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useDockHold } from "../dock/composables/useDockHold";
+ import { resolveValueMarks } from "../_shared/field/valueDomain";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+@@ -157,7 +158,290 @@ function getRootEl(): HTMLElement | null {
+     return (ref.$el as HTMLElement | undefined) ?? null;
+ }
+ 
+-const { isHeld } = useDockHold(getRootEl);
++/* A FINGER SHOWS ITS AXIS BEFORE IT TAKES A VALUE. On a touch screen a press that lands
++   on a slider is as often the start of a page scroll as a change of value. The root lets
++   a scroll across the track through (`touch-action: pan-y` on a horizontal slider,
++   `pan-x` on a vertical one, styles.css), and a touch or pen press is held here, before
++   reka and the hold see it, until it shows its axis:
++   - 10 px more along the track than across it starts the slide. The track is handed the
++     press where the finger is, so the value there is set under it. A thumb is handed it
++     where it landed, so it keeps its grab, and then glides to the finger (below);
++   - 10 px across it first is the page's: the browser's pan cancels the pointer, and the
++     slider takes nothing;
++   - a release before either is a tap: reka is handed the press at the release point,
++     which sets the value once, and the release then ends the slide and commits it.
++   A second finger makes the touch the page's (a pinch, a two-finger scroll), not a
++   choice of value. It is left to the page, and so is a press still held when it lands,
++   so neither finger sets a value. A slide already under way keeps its own finger.
++   A touch's target holds its pointer from the press on, so reka would slide on the
++   moves of a press it never saw. The moves and release of a held press, and of every
++   press left to the page, stop at the root, and so does the loss of its capture, which
++   would end a slide under way.
++   A mouse press starts the slide at once, and so does a press made by script: a page's
++   own touch lock holds the browser's press and hands on one of its own once it has read
++   the touch (a tap's from inside its release), so that press is read already, and one
++   handed on from here would be the lock's to hold again.
++   The root's listeners are native, as the hold's are: Vue stamps an event at the first
++   of its own listeners that sees it and skips any later one attached no earlier than
++   that stamp, so a Vue capture listener here made the root's own release listeners miss
++   a release that came in the millisecond the slider mounted. */
++const INTENT_PX = 10;
++let intent: { press: PointerEvent; target: Element; across: boolean; moved: boolean } | null =
++    null;
++/** The pointers left to the page. Each leaves the set when it loses its capture, after
++ *  its release, or when it presses again. */
++const stopped = new Set<number>();
++/** Whether the latest press went to the page. The hold waits on it: a second finger's
++ *  `touchstart` reaches the hold, and neither finger's release reaches the window. */
++let leftToPage = false;
++let replaying = false;
++let pressHost: HTMLElement | null = null;
++const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
++
++function onPress(event: PointerEvent): void {
++    stopped.delete(event.pointerId);
++    leftToPage = false;
++    const finger = event.pointerType === "touch" || event.pointerType === "pen";
++    if (replaying || !finger || props.disabled || !event.isTrusted) {
++        onGrab(event);
++        return;
++    }
++    // Nothing else below the root sees the press while it is held, the root's own
++    // listeners included.
++    event.stopImmediatePropagation();
++    if (!(event.target instanceof Element)) return;
++    if (intent || grabbed.value) {
++        leaveToPage(event.pointerId);
++        return;
++    }
++    intent = { press: event, target: event.target, across: false, moved: false };
++    listenForIntent(true);
++}
++
++/** A second finger: it goes to the page, with the press it found still held. */
++function leaveToPage(pointerId: number): void {
++    stopped.add(pointerId);
++    leftToPage = true;
++    if (!intent) return;
++    stopped.add(intent.press.pointerId);
++    intent = null;
++    listenForIntent(false);
++}
++
++function onHeldPointer(event: PointerEvent): void {
++    if (replaying) return;
++    const id = event.pointerId;
++    const g = glide;
++    if (g && id === g.pointerId) {
++        if (event.type !== "pointermove") {
++            stopGlide();
++            return;
++        }
++        g.x = event.clientX;
++        g.y = event.clientY;
++        event.stopImmediatePropagation();
++        return;
++    }
++    if (id !== intent?.press.pointerId && !stopped.has(id)) return;
++    event.stopImmediatePropagation();
++    if (event.type === "lostpointercapture") stopped.delete(id);
++}
++
++/* THE THUMB GLIDES TO THE FINGER. When a thumb's slide starts, the finger is 10 px or
++   more past the point it took the thumb at. The thumb closes that gap on the fast clock
++   (`--duration-fast`), an even share each frame, rather than all of it in one: an even
++   share is the least the thumb need move past the finger in any frame. Until the gap is
++   closed the root stops the finger's own moves and hands reka one each frame, at the
++   finger's point less the part of the gap still open. The finger's travel closes it as
++   well, by the time the finger has gone three gaps on, so a quick slide does not leave
++   the thumb behind. A release meanwhile ends the slide where the thumb is and commits
++   the value it shows. The clock steps by `frameStep`, as glass's other clocks do. */
++interface Glide {
++    target: Element;
++    pointerId: number;
++    pointerType: string;
++    isPrimary: boolean;
++    /** The finger's latest point. */
++    x: number;
++    y: number;
++    /** The gap at the slide's start: the finger's point less the press point. */
++    gapX: number;
++    gapY: number;
++    /** The finger's place along the track at the start, and the travel that closes the gap. */
++    from: number;
++    reach: number;
++    ms: number;
++    elapsed: number;
++    last: number;
++    /** How much of the gap is closed, from 0 to 1. */
++    k: number;
++    frame: number;
++}
++let glide: Glide | null = null;
++
++const msOf = (duration: string): number =>
++    duration.trim().endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
++
++function startGlide(target: Element, press: PointerEvent, at: PointerEvent): void {
++    const vertical = props.orientation === "vertical";
++    const gapX = at.clientX - press.clientX;
++    const gapY = at.clientY - press.clientY;
++    stopGlide();
++    glide = {
++        target,
++        pointerId: press.pointerId,
++        pointerType: press.pointerType,
++        isPrimary: press.isPrimary,
++        x: at.clientX,
++        y: at.clientY,
++        gapX,
++        gapY,
++        from: vertical ? at.clientY : at.clientX,
++        reach: 3 * Math.abs(vertical ? gapY : gapX),
++        ms: pressHost ? msOf(getComputedStyle(pressHost).getPropertyValue("--duration-fast")) : 0,
++        elapsed: 0,
++        last: performance.now(),
++        k: 0,
++        frame: requestAnimationFrame(glideFrame),
++    };
++}
++
++function glideFrame(now: number): void {
++    const g = glide;
++    if (!g) return;
++    g.elapsed += frameStep(now, g.last);
++    g.last = Math.max(now, g.last);
++    const travel = Math.abs((props.orientation === "vertical" ? g.y : g.x) - g.from);
++    const byClock = g.ms > 0 ? g.elapsed / g.ms : 1;
++    const byTravel = g.reach > 0 ? travel / g.reach : 1;
++    g.k = Math.min(1, Math.max(g.k, byClock, byTravel));
++    const open = 1 - g.k;
++    replaying = true;
++    try {
++        g.target.dispatchEvent(
++            new PointerEvent("pointermove", {
++                bubbles: true,
++                cancelable: true,
++                composed: true,
++                pointerId: g.pointerId,
++                pointerType: g.pointerType,
++                isPrimary: g.isPrimary,
++                clientX: g.x - g.gapX * open,
++                clientY: g.y - g.gapY * open,
++                buttons: 1,
++            }),
++        );
++    } finally {
++        replaying = false;
++    }
++    if (g.k < 1) g.frame = requestAnimationFrame(glideFrame);
++    else glide = null;
++}
++
++function stopGlide(): void {
++    if (glide) cancelAnimationFrame(glide.frame);
++    glide = null;
++}
++
++function listenForIntent(on: boolean): void {
++    if (typeof window === "undefined") return;
++    window.removeEventListener("pointermove", onIntentMove, true);
++    window.removeEventListener("pointerup", onIntentEnd, true);
++    window.removeEventListener("pointercancel", onIntentEnd, true);
++    if (!on) return;
++    window.addEventListener("pointermove", onIntentMove, true);
++    window.addEventListener("pointerup", onIntentEnd, true);
++    window.addEventListener("pointercancel", onIntentEnd, true);
++}
++
++/** Hands reka, the hold and the grab the held press, at `at`'s point. */
++function takeHeldPress(at: PointerEvent): Element | null {
++    const held = intent;
++    intent = null;
++    listenForIntent(false);
++    if (!held) return null;
++    const { press } = held;
++    replaying = true;
++    try {
++        held.target.dispatchEvent(
++            new PointerEvent("pointerdown", {
++                bubbles: true,
++                cancelable: true,
++                composed: true,
++                pointerId: press.pointerId,
++                pointerType: press.pointerType,
++                isPrimary: press.isPrimary,
++                clientX: at.clientX,
++                clientY: at.clientY,
++                screenX: at.screenX,
++                screenY: at.screenY,
++                width: press.width,
++                height: press.height,
++                pressure: press.pressure,
++                button: 0,
++                buttons: 1,
++            }),
++        );
++    } finally {
++        replaying = false;
++    }
++    return held.target;
++}
++
++function onIntentMove(event: PointerEvent): void {
++    const held = intent;
++    if (!held || event.pointerId !== held.press.pointerId || held.across) return;
++    const dx = Math.abs(event.clientX - held.press.clientX);
++    const dy = Math.abs(event.clientY - held.press.clientY);
++    const [along, across] = props.orientation === "vertical" ? [dy, dx] : [dx, dy];
++    if (along - across >= INTENT_PX) {
++        const onThumb = held.target.closest(".slider-thumb") !== null;
++        takeHeldPress(onThumb ? held.press : event);
++        // Once reka has the press the thumb holds the pointer, and glides to the finger.
++        if (onThumb && held.target.hasPointerCapture(event.pointerId)) {
++            startGlide(held.target, held.press, event);
++        }
++        return;
++    }
++    if (across >= INTENT_PX) held.across = true;
++    if (Math.max(dx, dy) >= INTENT_PX) held.moved = true;
++}
++
++function onIntentEnd(event: PointerEvent): void {
++    const held = intent;
++    if (!held || event.pointerId !== held.press.pointerId) return;
++    if (event.type === "pointerup" && !held.moved) {
++        const before = own.value.join();
++        const target = takeHeldPress(event);
++        // Where no target holds the pointer at the release, reka ends no slide, so the
++        // tap commits here.
++        if (target && !target.hasPointerCapture(event.pointerId) && own.value.join() !== before) {
++            onRekaCommit([...own.value]);
++        }
++        return;
++    }
++    stopped.add(held.press.pointerId);
++    intent = null;
++    listenForIntent(false);
++}
++
++onMounted(() => {
++    pressHost = getRootEl();
++    pressHost?.addEventListener("pointerdown", onPress, true);
++    for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
++});
++
++onBeforeUnmount(() => {
++    pressHost?.removeEventListener("pointerdown", onPress, true);
++    for (const type of HELD_EVENTS) pressHost?.removeEventListener(type, onHeldPointer, true);
++    pressHost = null;
++    intent = null;
++    listenForIntent(false);
++    stopGlide();
++    stopped.clear();
++});
++
++const { isHeld } = useDockHold(getRootEl, { enabled: () => intent === null && !leftToPage });
+ 
+ /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
+    the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
+@@ -407,7 +691,6 @@ onMounted(() => {
+         :model-value="own"
+         @update:model-value="onRekaUpdate"
+         @value-commit="onRekaCommit"
+-        @pointerdown.capture="onGrab"
+         @pointerup="onLetGo"
+         @pointercancel="onLetGo"
+         @lostpointercapture="onLetGo"
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 4ca6634..17bdcf3 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -28,11 +28,18 @@
+     display: flex;
+     inline-size: 100%;
+     align-items: center;
+-    touch-action: none;
++    /* A scroll across the track is the page's: a touch or pen press waits to show its
++       axis before it takes a value (Slider.vue), and the browser pans the page meanwhile.
++       touch-action governs only touch and pen, so a mouse is unchanged. */
++    touch-action: pan-y;
+     user-select: none;
+     transition: color var(--duration-fast) var(--ease-standard);
+ }
+ 
++.glass-slider[data-orientation="vertical"] {
++    touch-action: pan-x;
++}
++
+ /* THE DRAG AFFORDANCE. The scrubber is the library's most-consumed dragging surface and
+    was the only one rendering the default arrow — the whole published sheet carried 47
+    cursor rules and none of them matched a slider selector. The idiom is the house one,
+diff --git a/tests/components/ui/slider/touch-intent.test.ts b/tests/components/ui/slider/touch-intent.test.ts
+new file mode 100644
+index 0000000..ea80408
+--- /dev/null
++++ b/tests/components/ui/slider/touch-intent.test.ts
+@@ -0,0 +1,363 @@
++// A touch or pen press on a slider waits to show its axis before it takes a value: a
++// move across the track is the page's scroll, a move along it is a slide, and a
++// release before either is a tap that sets the value once and commits once. A mouse
++// press, and a press made by script, are unchanged. The browser half (the page's pan, a
++// tap whose capture fails at the release) is read in the engines; this file holds the
++// component's half. The browser's own events are trusted, so the helper marks its
++// events so; an event made by script is not.
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick, ref } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const RECT = { x: 0, y: 0, left: 0, top: 0, right: 200, bottom: 20, width: 200, height: 20 };
++
++/** Two frames, so the coalesced stream delivers. */
++const frame = async () => {
++    for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r));
++    await nextTick();
++};
++
++/** One pointer per test. */
++let pointerId = 0;
++
++function pointer(
++    el: EventTarget,
++    type: string,
++    x: number,
++    y: number,
++    pointerType = "touch",
++    id = pointerId,
++): void {
++    const event = new PointerEvent(type, {
++        bubbles: true,
++        cancelable: true,
++        pointerId: id,
++        pointerType,
++        clientX: x,
++        clientY: y,
++        button: 0,
++        buttons: type === "pointerup" ? 0 : 1,
++    });
++    Object.defineProperty(event, "isTrusted", { value: true });
++    el.dispatchEvent(event);
++}
++
++async function mountSlider(orientation: "horizontal" | "vertical" = "horizontal") {
++    const log = { update: [] as number[][], commit: [] as number[][], grab: 0, release: 0 };
++    const value = ref([50]);
++    const Host = defineComponent({
++        setup() {
++            return () =>
++                h(Slider, {
++                    modelValue: value.value,
++                    orientation,
++                    "aria-label": "Volume",
++                    "onUpdate:modelValue": (v: number[] | undefined) => {
++                        if (!v) return;
++                        value.value = v;
++                        log.update.push([...v]);
++                    },
++                    onValueCommit: (v: number[]) => log.commit.push([...v]),
++                    onGrab: () => log.grab++,
++                    onRelease: () => log.release++,
++                });
++        },
++    });
++    const wrapper = mount(Host, { attachTo: document.body });
++    const root = wrapper.element.matches?.('[data-slot="slider"]')
++        ? (wrapper.element as HTMLElement)
++        : (wrapper.element.querySelector('[data-slot="slider"]') as HTMLElement);
++    // Vue skips an event stamped in the millisecond its listener was attached in.
++    await frame();
++    return { wrapper, root, log };
++}
++
++
++/** Gives the thumb a box (its left edge and width) in place of the track's, since reka
++ *  reads the thumb's box for the grab. */
++function placeThumb(root: HTMLElement, left: number, width: number): void {
++    const thumb = root.querySelector(".slider-thumb") as HTMLElement;
++    Object.defineProperty(thumb, "clientWidth", { value: width, configurable: true });
++    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
++        this: Element,
++    ) {
++        return (
++            this === thumb
++                ? { ...RECT, x: left, left, right: left + width, width }
++                : RECT
++        ) as DOMRect;
++    });
++}
++
++describe("a touch press on a slider shows its axis first", () => {
++    beforeEach(() => {
++        pointerId++;
++        vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
++            RECT as DOMRect,
++        );
++    });
++    afterEach(() => {
++        vi.restoreAllMocks();
++        document.body.innerHTML = "";
++    });
++
++    it("takes nothing from a press that moves across the track, the page's scroll", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        pointer(root, "pointerdown", 150, 10);
++        pointer(window, "pointermove", 152, 22);
++        pointer(window, "pointermove", 153, 40);
++        pointer(window, "pointercancel", 153, 40);
++        await frame();
++        expect(log).toEqual({ update: [], commit: [], grab: 0, release: 0 });
++        wrapper.unmount();
++    });
++
++    it("keeps a held press's moves from reka, though its target holds the pointer", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        pointer(root, "pointerdown", 150, 10);
++        // A touch's target holds its pointer from the press on.
++        root.setPointerCapture(pointerId);
++        pointer(root, "pointermove", 156, 10);
++        pointer(root, "pointermove", 152, 30);
++        pointer(root, "pointerup", 152, 30);
++        await frame();
++        expect(log).toEqual({ update: [], commit: [], grab: 0, release: 0 });
++        wrapper.unmount();
++    });
++
++    it("takes nothing from a press that moves less than the threshold either way", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        pointer(root, "pointerdown", 150, 10);
++        pointer(window, "pointermove", 158, 10);
++        await frame();
++        expect(log.update).toEqual([]);
++        expect(log.grab).toBe(0);
++        wrapper.unmount();
++    });
++
++    it("starts the slide from where the press landed once it moves along the track", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        pointer(root, "pointerdown", 150, 10);
++        pointer(window, "pointermove", 162, 11);
++        await frame();
++        expect(log.grab).toBe(1);
++        expect(log.update.length).toBeGreaterThan(0);
++        pointer(root, "pointerup", 162, 11);
++        await frame();
++        expect(log.release).toBe(1);
++        wrapper.unmount();
++    });
++
++    it("reads the axis of a vertical slider the other way", async () => {
++        const { wrapper, root, log } = await mountSlider("vertical");
++        pointer(root, "pointerdown", 10, 100);
++        pointer(window, "pointermove", 24, 101);
++        pointer(window, "pointercancel", 24, 101);
++        await frame();
++        expect(log.grab).toBe(0);
++        pointer(root, "pointerdown", 10, 100);
++        pointer(window, "pointermove", 11, 88);
++        await frame();
++        expect(log.grab).toBe(1);
++        wrapper.unmount();
++    });
++
++    it("sets the value of a tap once and commits it once", async () => {
++        // A pointer that is up takes no capture: the press handed over at the release
++        // holds none, as in the engines.
++        const capture = new Set<number>();
++        const set = vi.spyOn(Element.prototype, "setPointerCapture").mockImplementation(function (
++            this: Element,
++            id: number,
++        ) {
++            if (!released) capture.add(id);
++        });
++        const has = vi.spyOn(Element.prototype, "hasPointerCapture").mockImplementation((id: number) =>
++            capture.has(id),
++        );
++        let released = false;
++        window.addEventListener("pointerup", () => (released = true), { capture: true, once: true });
++        const { wrapper, root, log } = await mountSlider();
++        try {
++            pointer(root, "pointerdown", 150, 10);
++            await frame();
++            expect(log.update).toEqual([]);
++            pointer(root, "pointerup", 151, 10);
++            await frame();
++            await nextTick();
++            expect(log.update.length).toBe(1);
++            expect(log.commit.length).toBe(1);
++            expect(log.commit[0]).toEqual(log.update[0]);
++            expect(log.update[0]![0]).not.toBe(50);
++            expect([log.grab, log.release]).toEqual([1, 1]);
++        } finally {
++            set.mockRestore();
++            has.mockRestore();
++            wrapper.unmount();
++        }
++    });
++
++    it("takes a press a page's own lock hands on in a release, and leaves no hold", async () => {
++        // A page's own touch lock on the document holds the browser's press and, for a
++        // tap, hands on one of its own from inside the release's capture phase.
++        const replayed = new WeakSet<Event>();
++        const heldByPage = new Map<number, { target: EventTarget; x: number; y: number }>();
++        const onDown = (e: PointerEvent) => {
++            if (replayed.has(e) || e.pointerType !== "touch") return;
++            heldByPage.set(e.pointerId, { target: e.target!, x: e.clientX, y: e.clientY });
++            e.stopPropagation();
++        };
++        const onUp = (e: PointerEvent) => {
++            const press = heldByPage.get(e.pointerId);
++            if (!press) return;
++            heldByPage.delete(e.pointerId);
++            const down = new PointerEvent("pointerdown", {
++                bubbles: true,
++                cancelable: true,
++                pointerId: e.pointerId,
++                pointerType: e.pointerType,
++                clientX: press.x,
++                clientY: press.y,
++                button: 0,
++                buttons: 1,
++            });
++            Object.defineProperty(down, "isTrusted", { value: false });
++            replayed.add(down);
++            press.target.dispatchEvent(down);
++        };
++        document.addEventListener("pointerdown", onDown, true);
++        document.addEventListener("pointerup", onUp, true);
++        const { wrapper, root, log } = await mountSlider();
++        try {
++            pointer(root, "pointerdown", 50, 10);
++            pointer(root, "pointerup", 50, 10);
++            await frame();
++            expect(log.update).toEqual([[25]]);
++            expect([log.grab, log.release]).toEqual([1, 1]);
++            // The page's lock goes; the next tap is the slider's own, and nothing holds it.
++            document.removeEventListener("pointerdown", onDown, true);
++            document.removeEventListener("pointerup", onUp, true);
++            pointerId++;
++            pointer(root, "pointerdown", 150, 10);
++            await frame();
++            expect(log.update).toEqual([[25]]);
++            pointer(root, "pointerup", 150, 10);
++            await frame();
++            expect(log.update).toEqual([[25], [75]]);
++            expect([log.grab, log.release]).toEqual([2, 2]);
++        } finally {
++            document.removeEventListener("pointerdown", onDown, true);
++            document.removeEventListener("pointerup", onUp, true);
++            wrapper.unmount();
++        }
++    });
++
++    it("leaves a second finger to the page, with the press it lands beside", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        const second = pointerId + 1000;
++        pointer(root, "pointerdown", 150, 10);
++        pointer(root, "pointerdown", 40, 10, "touch", second);
++        // The second finger's touchstart reaches the hold, whose release would never come.
++        root.dispatchEvent(new Event("touchstart", { bubbles: true }));
++        await nextTick();
++        expect(root.hasAttribute("data-held")).toBe(false);
++        // A touch's target holds its pointer, so reka would act on the second finger's moves.
++        root.setPointerCapture(second);
++        pointer(root, "pointermove", 60, 10, "touch", second);
++        pointer(root, "pointermove", 90, 10, "touch", second);
++        await frame();
++        pointer(root, "pointerup", 90, 10, "touch", second);
++        pointer(root, "lostpointercapture", 90, 10, "touch", second);
++        // The first finger's lift is no tap, and its later moves start no slide.
++        pointer(root, "pointermove", 170, 10);
++        pointer(root, "pointerup", 170, 10);
++        await frame();
++        expect(log).toEqual({ update: [], commit: [], grab: 0, release: 0 });
++        wrapper.unmount();
++    });
++
++    it("keeps a slide under way when a second finger lands on it", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        // The slide's first move takes the grab from the thumb, which then sits at 81.
++        placeThumb(root, 162, 0);
++        const second = pointerId + 1000;
++        pointer(root, "pointerdown", 150, 10);
++        pointer(window, "pointermove", 162, 11);
++        await frame();
++        expect([log.grab, log.update]).toEqual([1, [[81]]]);
++        pointer(root, "pointerdown", 40, 10, "touch", second);
++        root.setPointerCapture(second);
++        pointer(root, "pointermove", 60, 10, "touch", second);
++        await frame();
++        pointer(root, "pointerup", 60, 10, "touch", second);
++        // Its capture's loss would end the slide under way.
++        pointer(root, "lostpointercapture", 60, 10, "touch", second);
++        await frame();
++        expect([log.update, log.commit, log.release]).toEqual([[[81]], [], 0]);
++        pointer(root, "pointermove", 170, 11);
++        pointer(root, "pointermove", 178, 11);
++        await frame();
++        pointer(root, "pointerup", 178, 11);
++        await frame();
++        expect(log).toEqual({ update: [[81], [85]], commit: [[85]], grab: 1, release: 1 });
++        wrapper.unmount();
++    });
++
++    describe("a thumb glides to the finger when its slide starts", () => {
++        /** A slider at 50 whose 20 px thumb spans 90 to 110 on the 200 px track, so a
++         *  point x past the grab maps to (x − 10) / 180 of the range; on the fast clock. */
++        async function mountAtFifty() {
++            const mounted = await mountSlider();
++            placeThumb(mounted.root, 90, 20);
++            mounted.root.style.setProperty("--duration-fast", "0.2s");
++            const thumb = mounted.root.querySelector(".slider-thumb") as HTMLElement;
++            return { ...mounted, thumb };
++        }
++
++        /** Frames until `ms` have passed. */
++        async function framesFor(ms: number): Promise<void> {
++            const end = performance.now() + ms;
++            while (performance.now() < end) await frame();
++        }
++
++        it("moves the thumb over frames, never the whole gap in one, and ends on the finger", async () => {
++            const { wrapper, thumb, log } = await mountAtFifty();
++            pointer(thumb, "pointerdown", 100, 10);
++            pointer(thumb, "pointermove", 106, 10);
++            pointer(thumb, "pointermove", 112, 10);
++            expect([log.grab, log.update]).toEqual([1, []]);
++            await framesFor(400);
++            const values = log.update.map(([v]) => v!);
++            // The finger is at 112: (112 − 10) / 180 of the range is 56.7, on a step of 1.
++            expect(values.at(-1)).toBe(57);
++            expect(values.length).toBeGreaterThan(2);
++            const steps = values.map((v, i) => v - (values[i - 1] ?? 50));
++            expect(Math.max(...steps)).toBeLessThanOrEqual(2);
++            pointer(thumb, "pointerup", 112, 10);
++            await frame();
++            expect([log.commit, log.release]).toEqual([[[57]], 1]);
++            wrapper.unmount();
++        });
++
++        it("ends a slide released mid-glide where the thumb is", async () => {
++            const { wrapper, thumb, log } = await mountAtFifty();
++            pointer(thumb, "pointerdown", 100, 10);
++            pointer(thumb, "pointermove", 112, 10);
++            pointer(thumb, "pointerup", 112, 10);
++            await framesFor(300);
++            expect(log).toEqual({ update: [], commit: [], grab: 1, release: 1 });
++            wrapper.unmount();
++        });
++    });
++
++    it("leaves a mouse press as it was: the slide starts at the press", async () => {
++        const { wrapper, root, log } = await mountSlider();
++        pointer(root, "pointerdown", 150, 10, "mouse");
++        await frame();
++        expect(log.grab).toBe(1);
++        expect(log.update.length).toBe(1);
++        pointer(root, "pointerup", 150, 10, "mouse");
++        wrapper.unmount();
++    });
++});

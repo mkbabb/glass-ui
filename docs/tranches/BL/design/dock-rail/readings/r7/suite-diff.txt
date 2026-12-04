@@ -1,0 +1,15 @@
+== the release (a) against the cure (b)
+a: 2747 tests, 39 failed, 42 failing names
+b: 2749 tests, 39 failed, 42 failing names
+in both: 42
+only in a:
+only in b:
+== atlas's line without the ports (a, round 5's run) against with this round's ports (b)
+a: 2677 tests, 37 failed, 39 failing names
+b: 2680 tests, 35 failed, 38 failing names
+in both: 37
+only in a:
+  tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) REPO-WIDE ≤20% AND zero tranche/wave/round names — OWED AT BATCH CLOSE
+  tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) the census is internally consistent — comment + code = non-blank
+only in b:
+  tests/docs/consumer-paths-exist.test.ts (the file failed: ENOENT: no such file or directory, open 'docs/audits/overfitting-audit.md')

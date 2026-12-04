@@ -1,0 +1,322 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/surf.config.ts",
+      "--project=webkit-desktop",
+      "--workers=1",
+      "-g",
+      "sheet tap"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surf.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "surfaces/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/readings/r2-base-r167-webkit-desktop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 5391",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/",
+      "url": "http://localhost:5391",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "surfaces/sheet-tap.spec.ts",
+      "file": "surfaces/sheet-tap.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sheet tap · a label and a role=button row respond inside a detented sheet",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4808,
+                  "error": {
+                    "message": "Error: the label turns the checkbox on {\"project\":\"webkit-desktop\",\"det\":\"1\",\"res\":{\"checked\":false,\"rowClicks\":0,\"rungs\":[],\"focused\":\"field\"},\"field\":\"field\",\"top0\":90,\"top1\":90}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: the label turns the checkbox on {\"project\":\"webkit-desktop\",\"det\":\"1\",\"res\":{\"checked\":false,\"rowClicks\":0,\"rungs\":[],\"focused\":\"field\"},\"field\":\"field\",\"top0\":90,\"top1\":90}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts:38:96",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                      "column": 96,
+                      "line": 38
+                    },
+                    "snippet": "  36 |         const at = JSON.stringify({ project: info.project.name, det, res, field, top0, top1 });\n  37 |         console.log(\"READ tap\", at);\n> 38 |         expect((res as { checked: boolean }).checked, `the label turns the checkbox on ${at}`).toBe(true);\n     |                                                                                                ^\n  39 |         expect((res as { rowClicks: number }).rowClicks, `the row's handler runs once ${at}`).toBe(1);\n  40 |         expect(field, `a press on the field focuses it ${at}`).toBe(\"field\");\n  41 |         expect(Math.abs(top1 - top0), `the sheet holds its rung through the presses and a focus move ${at}`).toBeLessThanOrEqual(1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                        "column": 96,
+                        "line": 38
+                      },
+                      "message": "Error: the label turns the checkbox on {\"project\":\"webkit-desktop\",\"det\":\"1\",\"res\":{\"checked\":false,\"rowClicks\":0,\"rungs\":[],\"focused\":\"field\"},\"field\":\"field\",\"top0\":90,\"top1\":90}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  36 |         const at = JSON.stringify({ project: info.project.name, det, res, field, top0, top1 });\n  37 |         console.log(\"READ tap\", at);\n> 38 |         expect((res as { checked: boolean }).checked, `the label turns the checkbox on ${at}`).toBe(true);\n     |                                                                                                ^\n  39 |         expect((res as { rowClicks: number }).rowClicks, `the row's handler runs once ${at}`).toBe(1);\n  40 |         expect(field, `a press on the field focuses it ${at}`).toBe(\"field\");\n  41 |         expect(Math.abs(top1 - top0), `the sheet holds its rung through the presses and a focus move ${at}`).toBeLessThanOrEqual(1);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts:38:96"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ tap {\"project\":\"webkit-desktop\",\"det\":\"1\",\"res\":{\"checked\":false,\"rowClicks\":0,\"rungs\":[],\"focused\":\"field\"},\"field\":\"field\",\"top0\":90,\"top1\":90}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:09:04.351Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results/surfaces-sheet-tap-sheet-t-23a42-ond-inside-a-detented-sheet-webkit-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                    "column": 96,
+                    "line": 38
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4cd1de0a24bbdd046b03-096e82badf5ea630fff6",
+          "file": "surfaces/sheet-tap.spec.ts",
+          "line": 15,
+          "column": 5
+        },
+        {
+          "title": "sheet tap · a label and a role=button row respond inside a plain sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4695,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "READ tap {\"project\":\"webkit-desktop\",\"det\":\"0\",\"res\":{\"checked\":true,\"rowClicks\":1,\"rungs\":[],\"focused\":\"field\"},\"field\":\"field\",\"top0\":534.515625,\"top1\":534.515625}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:09:10.011Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4cd1de0a24bbdd046b03-eb1ba1eb69b209b0df89",
+          "file": "surfaces/sheet-tap.spec.ts",
+          "line": 15,
+          "column": 5
+        },
+        {
+          "title": "sheet tap · a tap on the sheet during its rise leaves the rung it rises to",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2088,
+                  "error": {
+                    "message": "Error: it settles on the 0.9 rung it opened to {\"project\":\"webkit-desktop\",\"midRung\":0.654,\"endRung\":0.5,\"rungs\":[0.5]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0.01\u001b[39m\nReceived:    \u001b[31m0.4\u001b[39m",
+                    "stack": "Error: it settles on the 0.9 rung it opened to {\"project\":\"webkit-desktop\",\"midRung\":0.654,\"endRung\":0.5,\"rungs\":[0.5]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0.01\u001b[39m\nReceived:    \u001b[31m0.4\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts:62:94",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                      "column": 94,
+                      "line": 62
+                    },
+                    "snippet": "  60 |     const at = JSON.stringify({ project: info.project.name, midRung: +((vh - mid) / vh).toFixed(3), endRung: +((vh - end) / vh).toFixed(3), rungs: res.rungs });\n  61 |     console.log(\"READ rise\", at);\n> 62 |     expect(Math.abs((vh - end) / vh - 0.9), `it settles on the 0.9 rung it opened to ${at}`).toBeLessThanOrEqual(0.01);\n     |                                                                                              ^\n  63 | });\n  64 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                        "column": 94,
+                        "line": 62
+                      },
+                      "message": "Error: it settles on the 0.9 rung it opened to {\"project\":\"webkit-desktop\",\"midRung\":0.654,\"endRung\":0.5,\"rungs\":[0.5]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0.01\u001b[39m\nReceived:    \u001b[31m0.4\u001b[39m\n\n  60 |     const at = JSON.stringify({ project: info.project.name, midRung: +((vh - mid) / vh).toFixed(3), endRung: +((vh - end) / vh).toFixed(3), rungs: res.rungs });\n  61 |     console.log(\"READ rise\", at);\n> 62 |     expect(Math.abs((vh - end) / vh - 0.9), `it settles on the 0.9 rung it opened to ${at}`).toBeLessThanOrEqual(0.01);\n     |                                                                                              ^\n  63 | });\n  64 |\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts:62:94"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "READ rise {\"project\":\"webkit-desktop\",\"midRung\":0.654,\"endRung\":0.5,\"rungs\":[0.5]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:09:14.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/test-results/surfaces-sheet-tap-sheet-t-a3bfb-leaves-the-rung-it-rises-to-webkit-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/base/tests-visual/surfaces/sheet-tap.spec.ts",
+                    "column": 94,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4cd1de0a24bbdd046b03-68de4c6870d688eafc2b",
+          "file": "surfaces/sheet-tap.spec.ts",
+          "line": 45,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T04:09:02.297Z",
+    "duration": 14753.096,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

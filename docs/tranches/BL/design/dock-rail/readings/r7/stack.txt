@@ -1,0 +1,60 @@
+base: 5bb90c1 64ba4a8df fix(overlay): a pressed trigger keeps its squish, , docs/ left
+89d20ea86351162f  design/dock-frames/cure-11.1.2.patch
+b4e78f6fbdeaba77  design/dock-frames/cure-release-11.1.2.patch
+cb71ba28bf3cfe6f  design/repin-leave/cure.patch
+4e1fb13f2041653a  design/repin-leave/landing.patch
+6bc97806d45bd2e8  audit/phone-scroll/cure.patch
+15da229802d153b4  audit/phone-scroll/landing-1112.patch
+ae79b66d2487f891  design/phone-register/cure.patch
+5d5173cf511cd2b6  design/dock-hover/press-idle.patch
+5545b99070c7b3d1  design/dock-hover/cure.patch
+dae84744542e49c5  design/dock-rail/rows/GM-4b.patch
+08ac83a66dd64315  design/dock-rail/rows/GM-8.patch
+997e1da43b529424  design/dock-rail/cure.patch
+6372b3b2d21c42c1  design/dock-rail/rows/GM-5.patch
+f5b8b78cca679216  design/dock-rail/rows/GM-12.patch
+== in the release? (reverse-applies)
+  design/dock-rail/rows/GM-4b.patch: in it
+  design/dock-rail/rows/GM-8.patch: in it
+  design/dock-frames/cure-11.1.2.patch: neither way
+  design/dock-frames/cure-release-11.1.2.patch: neither way
+  audit/phone-scroll/landing-1112.patch: neither way
+  design/repin-leave/landing.patch: neither way
+  design/repin-leave/cure.patch: neither way
+  audit/phone-scroll/cure.patch: neither way
+  design/phone-register/cure.patch: not in it (applies forward)
+  design/dock-hover/press-idle.patch: neither way
+  design/dock-hover/cure.patch: neither way
+== each of mine alone, then over and under each other lane's patch that applies forward
+  cure.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-5.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+  rows/GM-12.patch alone: applies
+    over design/phone-register/cure.patch: applies; under it: theirs applies
+== one order: the release, then each other lane's patch that applies forward, then GM-5 and GM-12 in turn
+  all apply
+== the rows in turn, and in reverse, give cure.patch's tree
+  in turn: b7a4c65f3a74efd46ba26bfe85754ac34feb2efa; in reverse: b7a4c65f3a74efd46ba26bfe85754ac34feb2efa; cure.patch: b7a4c65f3a74efd46ba26bfe85754ac34feb2efa
+== shared hunks (a hunk of mine within 3 lines of one of theirs)
+== design/phone-register/cure.patch: 0 shared file(s)
+== audit/phone-scroll/cure.patch: 0 shared file(s)
+== design/repin-leave/cure.patch: 0 shared file(s)
+== design/dock-frames/cure-11.1.2.patch: 7 shared file(s)
+  src/components/dock/GlassDock.vue: 2 hunks of mine, 7 of theirs, 0 within 3 lines
+  src/components/dock/composables/dockMorphMeasure.ts: 6 hunks of mine, 4 of theirs, 2 within 3 lines
+    mine 1-5 / theirs 7-13  ''
+    mine 146-151 / theirs 151-156  'export interface UseDockExpandedSizeReturn {'
+  src/components/dock/composables/useDockMorph.ts: 3 hunks of mine, 1 of theirs, 1 within 3 lines
+    mine 100-107 / theirs 95-100  'export function useDockMorphOrchestrator('
+  src/components/dock/composables/useDockSpring.ts: 1 hunks of mine, 5 of theirs, 1 within 3 lines
+    mine 11-21 / theirs 9-23  'import { frameStep } from "../../../composables/mo'
+  src/components/dock/styles/layers.css: 2 hunks of mine, 5 of theirs, 2 within 3 lines
+    mine 149-157 / theirs 148-167  ''
+    mine 208-215 / theirs 176-206  ''
+  src/components/dock/styles/morph.css: 1 hunks of mine, 8 of theirs, 0 within 3 lines
+  src/components/dock/styles/run.css: 3 hunks of mine, 5 of theirs, 1 within 3 lines
+    mine 609-617 / theirs 609-620  ''
+== design/dock-hover/press-idle.patch: 0 shared file(s)
+== design/dock-hover/cure.patch: 1 shared file(s)
+  src/components/dock/README.md: 1 hunks of mine, 1 of theirs, 0 within 3 lines

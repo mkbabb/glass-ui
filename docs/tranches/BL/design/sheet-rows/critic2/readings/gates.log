@@ -1,0 +1,19 @@
+01:41:37 chromium-phone gate t1 base
+== 01:41:37 t1 base (46b791b) chromium-phone port 57853
+01:43:31 t1 base chromium-phone:  3 passed (1.9m);
+01:43:35 chromium-phone gate t2 cure
+== 01:43:35 t2 cure (293250a) chromium-phone port 59341
+01:45:37 t2 cure chromium-phone:  3 passed (2.0m);
+01:45:43 chromium-phone gate t3 base
+== 01:45:44 t3 base (46b791b) chromium-phone port 59893
+01:47:37 t3 base chromium-phone:  3 passed (1.9m);
+01:47:42 chromium-phone gate t4 cure
+== 01:47:43 t4 cure (293250a) chromium-phone port 60488
+01:49:38 t4 cure chromium-phone:  3 passed (1.9m);
+01:49:42 webkit-phone gate
+[guarded] waiting for the 'webkit' lock
+== 02:30:59 t1 base (46b791b) webkit-phone port 59156
+02:32:32 t1 base webkit-phone:  2 skipped; 1 passed (1.5m);
+== 02:32:32 t1 cure (293250a) webkit-phone port 59624
+02:34:06 t1 cure webkit-phone:  2 skipped; 1 passed (1.6m);
+02:34:11 gates done

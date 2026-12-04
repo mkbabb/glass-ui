@@ -1,0 +1,59 @@
+diff --git a/src/components/blob/shaders/metaball-noise.wgsl.ts b/src/components/blob/shaders/metaball-noise.wgsl.ts
+index c3196a5..e6b1aa8 100644
+--- a/src/components/blob/shaders/metaball-noise.wgsl.ts
++++ b/src/components/blob/shaders/metaball-noise.wgsl.ts
+@@ -16,6 +16,8 @@
+ export const METABALL_NOISE_WGSL = /* wgsl */ `
+ const FBM_LACUNARITY: f32 = 1.8;
+ const FBM_GAIN: f32 = 0.42;
++// The full scale of a three-octave fbm: 0.5 * (1 + gain + gain^2).
++const FBM3_SPAN: f32 = 0.5 * (1.0 + FBM_GAIN + FBM_GAIN * FBM_GAIN);
+ 
+ // ── Noise (blob-LOCAL 3D-p3 hash + IQ analytic-derivative gradient noise) ──
+ fn hash21(p: vec2<f32>) -> f32 {
+diff --git a/src/components/blob/shaders/metaball.frag.ts b/src/components/blob/shaders/metaball.frag.ts
+index a656f7d..6c8152f 100644
+--- a/src/components/blob/shaders/metaball.frag.ts
++++ b/src/components/blob/shaders/metaball.frag.ts
+@@ -320,7 +320,10 @@ void main() {
+     // → OKLCh; perturb L/C/h; OKLCh → OKLab → linear; hue-preserving gamut clamp.
+     // The base is the multi-stop palette sample — distributed across the
+     // body/satellites by the color noise field — or uBaseColor when single-stop.
+-    float colorNoise = fbm(uv * uColorNoiseFreq + uTime * uColorNoiseSpeed, 3);
++    // Divided by its full scale, the noise centres on 0.5 and spans the whole ramp, so
++    // the palette's middle paints the body, its lightest stop is reached, and the hue
++    // and chroma swings centre on zero.
++    float colorNoise = fbm(uv * uColorNoiseFreq + uTime * uColorNoiseSpeed, 3) / FBM3_SPAN;
+     vec3 oklch = samplePaletteOklch(colorNoise);
+     // per-satellite explicit shade (default no-op at uSatColorActive == 0).
+     oklch = blendSatColor(oklch, uv);
+diff --git a/src/components/blob/shaders/metaball.wgsl.ts b/src/components/blob/shaders/metaball.wgsl.ts
+index fc8f436..fff744f 100644
+--- a/src/components/blob/shaders/metaball.wgsl.ts
++++ b/src/components/blob/shaders/metaball.wgsl.ts
+@@ -378,8 +378,9 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
+     return vec4<f32>(0.0);
+   }
+ 
+-  // Edit #4 — perceptually-uniform OKLCh variation.
+-  let colorNoise = fbm(uv * uColorNoiseFreq + uTime * uColorNoiseSpeed, 3);
++  // Edit #4 — perceptually-uniform OKLCh variation. Divided by its full scale, the
++  // noise centres on 0.5 and spans the ramp.
++  let colorNoise = fbm(uv * uColorNoiseFreq + uTime * uColorNoiseSpeed, 3) / FBM3_SPAN;
+   var oklch = samplePaletteOklch(colorNoise);
+ 
+   oklch.z = oklch.z + (colorNoise - 0.5) * uHueRange * (PI / 180.0);
+diff --git a/src/components/blob/shaders/watercolor-edges.glsl.ts b/src/components/blob/shaders/watercolor-edges.glsl.ts
+index 16c2417..a7d3a41 100644
+--- a/src/components/blob/shaders/watercolor-edges.glsl.ts
++++ b/src/components/blob/shaders/watercolor-edges.glsl.ts
+@@ -88,6 +88,9 @@ export const METABALL_EDGE_NOISE_POST_GLSL = /* glsl */ `float fbm(vec2 p, int o
+     return value;
+ }
+ 
++// The full scale of a three-octave fbm: 0.5 * (1 + gain + gain^2).
++const float FBM3_SPAN = ${(0.5 * (1 + FBM_GAIN + FBM_GAIN * FBM_GAIN)).toFixed(4)};
++
+ // FBM with analytic gradient. Returns vec3(value, ∂/∂x, ∂/∂y). The
+ // gradient accumulates noised()'s analytic gradient per octave, chain-ruled
+ // through the per-octave frequency scale AND the FBM_ROT rotation: octave i samples

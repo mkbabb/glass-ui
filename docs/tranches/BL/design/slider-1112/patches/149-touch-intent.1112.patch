@@ -18,7 +18,7 @@ index 6c6abe0..71218d0 100644
   *  is picked by its click, and capture retargets the pointerup and the click to the
   *  sheet, so an option row inside the sheet selected nothing under a pointer. */
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 77530bd..e8afd3b 100644
+index 77530bd..bbfb8ba 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
 @@ -19,6 +19,7 @@ import {
@@ -29,7 +29,7 @@ index 77530bd..e8afd3b 100644
  import { useDockHold } from "../dock/composables/useDockHold";
  import { resolveValueMarks } from "../_shared/field/valueDomain";
  import { useMotionAxis } from "../_shared/useMotionAxis";
-@@ -157,7 +158,290 @@ function getRootEl(): HTMLElement | null {
+@@ -157,7 +158,293 @@ function getRootEl(): HTMLElement | null {
      return (ref.$el as HTMLElement | undefined) ?? null;
  }
  
@@ -83,8 +83,11 @@ index 77530bd..e8afd3b 100644
 +        return;
 +    }
 +    // Nothing else below the root sees the press while it is held, the root's own
-+    // listeners included.
++    // listeners included. reka prevents the default of each press it takes, but it takes
++    // a copy of this one, so the browser's press is prevented here: its default is the
++    // mouse events a touch sends after it, and the hover they leave on the slider.
 +    event.stopImmediatePropagation();
++    event.preventDefault();
 +    if (!(event.target instanceof Element)) return;
 +    if (intent || grabbed.value) {
 +        leaveToPage(event.pointerId);
@@ -321,7 +324,7 @@ index 77530bd..e8afd3b 100644
  
  /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
     the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
-@@ -407,7 +691,6 @@ onMounted(() => {
+@@ -407,7 +694,6 @@ onMounted(() => {
          :model-value="own"
          @update:model-value="onRekaUpdate"
          @value-commit="onRekaCommit"
@@ -355,10 +358,10 @@ index 4ca6634..17bdcf3 100644
     cursor rules and none of them matched a slider selector. The idiom is the house one,
 diff --git a/tests/components/ui/slider/touch-intent.test.ts b/tests/components/ui/slider/touch-intent.test.ts
 new file mode 100644
-index 0000000..ea80408
+index 0000000..2472e62
 --- /dev/null
 +++ b/tests/components/ui/slider/touch-intent.test.ts
-@@ -0,0 +1,363 @@
+@@ -0,0 +1,393 @@
 +// A touch or pen press on a slider waits to show its axis before it takes a value: a
 +// move across the track is the page's scroll, a move along it is a slide, and a
 +// release before either is a tap that sets the value once and commits once. A mouse
@@ -482,6 +485,36 @@ index 0000000..ea80408
 +        pointer(root, "pointermove", 156, 10);
 +        pointer(root, "pointermove", 152, 30);
 +        pointer(root, "pointerup", 152, 30);
++        await frame();
++        expect(log).toEqual({ update: [], commit: [], grab: 0, release: 0 });
++        wrapper.unmount();
++    });
++
++    it("prevents the default of the press it holds, as reka does of a press it takes", async () => {
++        // The default is the mouse events a touch sends after it, and the hover they bring.
++        const { wrapper, root, log } = await mountSlider();
++        const press = (id: number, x: number, pointerType = "touch") => {
++            const event = new PointerEvent("pointerdown", {
++                bubbles: true,
++                cancelable: true,
++                pointerId: id,
++                pointerType,
++                clientX: x,
++                clientY: 10,
++                button: 0,
++                buttons: 1,
++            });
++            Object.defineProperty(event, "isTrusted", { value: true });
++            root.dispatchEvent(event);
++            return event.defaultPrevented;
++        };
++        expect(press(pointerId, 150)).toBe(true);
++        // A second finger, left to the page with the press it lands beside.
++        expect(press(pointerId + 1000, 40)).toBe(true);
++        pointer(window, "pointercancel", 150, 10);
++        pointerId++;
++        expect(press(pointerId, 150, "pen")).toBe(true);
++        pointer(window, "pointercancel", 150, 10, "pen");
 +        await frame();
 +        expect(log).toEqual({ update: [], commit: [], grab: 0, release: 0 });
 +        wrapper.unmount();

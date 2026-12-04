@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/ov
+
+ ❯ tests/components/sheet/sheet-travel.test.ts (16 tests | 2 failed) 2841ms
+     × stays where the finger let it go while the host keeps the sheet open 344ms
+     × leaves from where it was let go, toward the edge, when the host closes later 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > stays where the finger let it go while the host keeps the sheet open
+AssertionError: expected 0.5014367288768415 to be close to 0.015, received difference is 0.48643672887684153, but expected 0.00005
+ ❯ tests/components/sheet/sheet-travel.test.ts:579:29
+    577|         expect(closes()).toHaveLength(0);
+    578|         expect(api.present.value).toBe(true);
+    579|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+       |                             ^
+    580|         done();
+    581|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/sheet/sheet-travel.test.ts > a release toward the edge closes only when the host does > leaves from where it was let go, toward the edge, when the host closes later
+AssertionError: expected -0.04114442672816576 to be close to 0.015, received difference is 0.05614442672816576, but expected 0.00005
+ ❯ tests/components/sheet/sheet-travel.test.ts:593:29
+    591|         await new Promise((r) => setTimeout(r, 50));
+    592|         expect(closes()).toHaveLength(0);
+    593|         expect(api.t.value).toBeCloseTo(12 / VIEW_H, 4);
+       |                             ^
+    594|         open.ref!.value = false;
+    595|         await flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 38 passed (39)
+      Tests  2 failed | 269 passed (271)
+   Start at  23:41:59
+   Duration  28.97s (transform 1.86s, setup 1.84s, import 11.90s, tests 28.95s, environment 8.64s)
+
+exit 1

@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium-noanchor] › tests-visual/surfaces/r2.spec.ts:244:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot
+
+[WebServer] 2:42:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-noanchor] › tests-visual/surfaces/r2.spec.ts:244:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot
+READ r2-frost {"project":"chromium-noanchor","read":{"anchors":true,"plate":"blur(20px) saturate(1.5)","plateBox":[1056,0,384,900],"band":"blur(34px) saturate(1.5)","bandBox":[1056,0,384,900]},"range":2.4}
+
+  1) [chromium-noanchor] › tests-visual/surfaces/r2.spec.ts:244:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot 
+
+    Error: and the plate samples nothing {"project":"chromium-noanchor","read":{"anchors":true,"plate":"blur(20px) saturate(1.5)","plateBox":[1056,0,384,900],"band":"blur(34px) saturate(1.5)","bandBox":[1056,0,384,900]},"range":2.4}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      273 |     if (read.anchors) {
+      274 |         expect(read.bandBox, `the band takes the plate's box ${at}`).toEqual(read.plateBox);
+    > 275 |         expect(read.plate, `and the plate samples nothing ${at}`).toBe("none");
+          |                                                                   ^
+      276 |     } else {
+      277 |         expect(read.plate, `with no band, the plate frosts ${at}`).not.toBe("none");
+      278 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/b2/tests-visual/surfaces/r2.spec.ts:275:67
+
+    Error Context: tests-visual/test-results/surfaces-r2-r2-frost-·-a-g-7753c-y-its-plate-where-it-cannot-chromium-noanchor/error-context.md
+
+
+  1 failed
+    [chromium-noanchor] › tests-visual/surfaces/r2.spec.ts:244:1 › r2 frost · a glass sheet frosts once where the band stands, and by its plate where it cannot 
+exit 1

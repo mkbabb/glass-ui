@@ -1,0 +1,418 @@
+diff --git a/src/components/blob/composables/useMetaballRenderer.ts b/src/components/blob/composables/useMetaballRenderer.ts
+index cf6f195..8e22eeb 100644
+--- a/src/components/blob/composables/useMetaballRenderer.ts
++++ b/src/components/blob/composables/useMetaballRenderer.ts
+@@ -132,6 +132,9 @@ export function useMetaballRenderer(
+     } = options;
+ 
+     let canvasHandle: ReturnType<typeof createGpuSubstrate> | null = null;
++    // A pause set before the canvas exists (a Blob mounted `paused`) is applied to the
++    // canvas when it is made, so it paints its first frame and holds.
++    let paused = false;
+     const rendererStatus = shallowRef<RendererStatus>(pendingRenderer("webgpu"));
+     const simulation = createBlobSimulation({
+         color,
+@@ -232,6 +235,7 @@ export function useMetaballRenderer(
+             },
+             onStatus: (status) => (rendererStatus.value = status),
+         });
++        if (paused) canvasHandle.suspend("manual");
+ 
+         // The WebGPU path needs the async device-acquire (`armAsync`); the WebGL2
+         // fallback's `armAsync` resolves immediately off the synchronous `arm()`, so this
+@@ -249,7 +253,7 @@ export function useMetaballRenderer(
+     );
+ 
+     // Repaint on a color change while parked (reduced-motion, paused) so the new
+-    // color lands without a perpetual loop. Palette stops
++    // color lands without a perpetual loop: a paused canvas paints one held frame. Palette stops
+     // wake the loop too, so a seed/harmony-driven `paletteStops` change repaints the
+     // hero body even when the demand loop has parked at rest.
+     watch(color, () => canvasHandle?.wake());
+@@ -267,10 +271,12 @@ export function useMetaballRenderer(
+ 
+     return {
+         pause: () => {
++            paused = true;
+             simulation.pause();
+             canvasHandle?.suspend("manual");
+         },
+         resume: () => {
++            paused = false;
+             simulation.resume();
+             canvasHandle?.resume("manual");
+         },
+diff --git a/src/composables/glass/webgl/backingSize.ts b/src/composables/glass/webgl/backingSize.ts
+index 250278e..956331c 100644
+--- a/src/composables/glass/webgl/backingSize.ts
++++ b/src/composables/glass/webgl/backingSize.ts
+@@ -43,8 +43,14 @@ export type DprPolicy = number | ((box: { w: number; h: number }) => number);
+ export function sizeBacking(
+     canvas: HTMLCanvasElement,
+     dprPolicy: DprPolicy,
++    observed?: { w: number; h: number },
+ ): BackingSize {
+-    const rect = canvas.getBoundingClientRect();
++    // A ResizeObserver's box is taken as delivered: no layout read, and the box before
++    // any transform.
++    const rect =
++        observed && observed.w > 0 && observed.h > 0
++            ? { width: observed.w, height: observed.h }
++            : canvas.getBoundingClientRect();
+     let cw = rect.width;
+     let ch = rect.height;
+     let el = canvas.parentElement;
+diff --git a/src/composables/glass/webgl/createCanvasLifecycle.ts b/src/composables/glass/webgl/createCanvasLifecycle.ts
+index 4ec921e..42326be 100644
+--- a/src/composables/glass/webgl/createCanvasLifecycle.ts
++++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
+@@ -203,8 +203,17 @@ export function createCanvasLifecycle(
+     // function, every call-site (presize, RO, CV-reveal, IO-reveal, wake) routes through
+     // it so the backing can NEVER drift to the 300×150 default behind a stuck consumer
+     // closure.
+-    function sizeAndUpload(): void {
+-        options.resize(sizeBacking(canvas, dprPolicy));
++    // The last layout box the ResizeObserver delivered. Once there is one, every size
++    // is taken from it, so a re-measure reads no layout and never takes a transformed
++    // rect; until then the sizer measures the canvas.
++    let observedBox: { w: number; h: number } | undefined;
++    function sizeAndUpload(observed?: { w: number; h: number }): void {
++        if (observed) observedBox = observed;
++        const size = sizeBacking(canvas, dprPolicy, observedBox);
++        options.resize(size);
++        // A new backing size clears the buffer. A running loop paints it on its next
++        // frame; a parked or paused surface is repainted here.
++        if (size.changed && armed && hooks) wake();
+     }
+     const resize = sizeAndUpload;
+ 
+@@ -214,6 +223,8 @@ export function createCanvasLifecycle(
+     const isRunning = (): boolean => suspended.size === 0;
+ 
+     let raf = 0;
++    // The elapsed time of the last frame drawn, which a paused surface repaints at.
++    let lastElapsed = 0;
+     let startTime = typeof performance !== "undefined" ? performance.now() : 0;
+     let hooks: CanvasFrameHooks | null = null;
+     let armed = false;
+@@ -226,19 +237,61 @@ export function createCanvasLifecycle(
+     function tick(): void {
+         if (!isRunning() || !hooks) return;
+         const elapsed = (performance.now() - startTime) / 1000;
++        lastElapsed = elapsed;
+         const t = hooks.time ? hooks.time(elapsed) : elapsed;
+         hooks.frame(t);
+-        announceFieldPaint(canvas);
++        painted();
+         raf =
+             !reducedMotion && hooks.shouldContinue() ? requestAnimationFrame(tick) : 0;
+     }
+ 
+     function wake(): void {
+-        if (!armed || !isRunning() || raf || !hooks) return;
++        if (!armed || raf || !hooks) return;
++        if (!isRunning()) {
++            owesFrame = true;
++            return paintPaused();
++        }
+         if (reducedMotion) tick();
+         else raf = requestAnimationFrame(tick);
+     }
+ 
++    // A surface its owner paused still answers a change (a colour, a size, a restored
++    // context): a wake paints one frame at the time the pause held, on the next
++    // animation frame, and schedules nothing after it. It reads no layout. A change
++    // that lands while the surface is also parked off screen or in a hidden tab is
++    // kept, and painted when the surface returns (`resume`). The first frame is owed
++    // from the start.
++    let owesFrame = true;
++    // The frame a field paint last landed in, by the document timeline's frame time, so
++    // a resume in a frame a held paint has drawn (a colour change, then a consumer's
++    // resume and pause) does not draw it again.
++    let paintedFrame: number | null = null;
++    function painted(): void {
++        announceFieldPaint(canvas);
++        paintedFrame = frameTime();
++        owesFrame = false;
++    }
++    const frameTime = (): number | null => {
++        const t = typeof document !== "undefined" ? document.timeline?.currentTime : null;
++        return typeof t === "number" ? t : null;
++    };
++    const paintedThisFrame = (): boolean => {
++        const t = frameTime();
++        return t !== null && t === paintedFrame;
++    };
++    let pausedPaint = 0;
++    const onlyPaused = (): boolean =>
++        suspended.size === 1 && suspended.has("manual") && options.mode !== "capture";
++    function paintPaused(): void {
++        if (pausedPaint || !onlyPaused()) return;
++        pausedPaint = requestAnimationFrame(() => {
++            pausedPaint = 0;
++            if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
++            hooks.frame(hooks.time ? hooks.time(lastElapsed) : lastElapsed);
++            painted();
++        });
++    }
++
+     function onReducedMotionChange(next: boolean): void {
+         if (next === reducedMotion) return;
+         reducedMotion = next;
+@@ -267,17 +320,16 @@ export function createCanvasLifecycle(
+     function resume(reason: CanvasSuspendReason = "manual"): void {
+         const wasSuspended = !isRunning();
+         suspended.delete(reason);
+-        if (wasSuspended && isRunning() && armed && hooks) {
++        if (!armed || !hooks) return;
++        if (wasSuspended && isRunning()) {
+             startTime = performance.now() - 1000;
+-            // Re-measure on wake: a surface that was content-skipped (or scrolled
+-            // offscreen) may have changed box while parked, and the ResizeObserver
+-            // does not fire for a skipped subtree. Without this the buffer keeps the
+-            // size it last had — a stale/zero buffer paints as a black band over the
+-            // re-shown box. resize() is idempotent (no-op when the buffer already
+-            // matches), so a same-size wake costs nothing.
+-            resize();
+-            tick();
+-        }
++            // No measure here, so a resume reads no layout: the ResizeObserver tracks
++            // the box while the loop is parked, and a content-skipped or off-screen
++            // surface is re-measured by its own reveal listener.
++            // A frame already painted in this animation frame stands for this one.
++            if (paintedThisFrame()) raf = requestAnimationFrame(tick);
++            else tick();
++        } else if (owesFrame) paintPaused();
+     }
+ 
+     // ── Visibility, parking, and reveal observers ─────────────────────
+@@ -292,7 +344,11 @@ export function createCanvasLifecycle(
+         suspend,
+         resume,
+         resize,
+-        wake,
++        // The reveal paths wake a running loop. A paused surface paints on its return
++        // only a change it owes (`resume`).
++        wake: () => {
++            if (isRunning()) wake();
++        },
+         isArmed: () => armed,
+         hasHooks: () => hooks !== null,
+         isDisposed: () => disposed,
+@@ -408,7 +464,7 @@ export function createCanvasLifecycle(
+         if (isRunning()) {
+             if (reducedMotion) tick();
+             else raf = requestAnimationFrame(tick);
+-        }
++        } else paintPaused();
+     }
+ 
+     function renderAt(timeSec: number): void {
+@@ -421,7 +477,9 @@ export function createCanvasLifecycle(
+     function dispose(): void {
+         disposed = true;
+         cancelAnimationFrame(raf);
++        cancelAnimationFrame(pausedPaint);
+         raf = 0;
++        pausedPaint = 0;
+         clearRestoreTimer();
+         stopReducedMotionWatch();
+         // Detach every DOM observer/listener owned by the visibility leaf (the
+diff --git a/src/composables/glass/webgl/visibility.ts b/src/composables/glass/webgl/visibility.ts
+index 9a76779..c406007 100644
+--- a/src/composables/glass/webgl/visibility.ts
++++ b/src/composables/glass/webgl/visibility.ts
+@@ -25,7 +25,8 @@ export interface CanvasVisibilityDeps {
+     canvas: HTMLCanvasElement;
+     suspend: (reason: CanvasSuspendReason) => void;
+     resume: (reason: CanvasSuspendReason) => void;
+-    resize: () => void;
++    /** Size the backing; `observed` is a ResizeObserver's layout box, read with no layout. */
++    resize: (observed?: { w: number; h: number }) => void;
+     wake: () => void;
+     isArmed: () => boolean;
+     hasHooks: () => boolean;
+@@ -157,6 +158,7 @@ export function createCanvasVisibility(
+     // via the ONE sizer. Built in `presize()` BEFORE the async device acquire so the
+     // backing is sharp from frame 0 even while no GPU device exists yet.
+     let ro: ResizeObserver | null = null;
++    let roDelivered = false;
+     let presized = false;
+     let settleRaf = 0;
+     function presize(): void {
+@@ -171,20 +173,28 @@ export function createCanvasVisibility(
+         // a same-box reveal fires no RO tick — the double-rAF re-measures after layout.
+         // This is the cure for the live intermittent arm-time stuck-300×150 race (the
+         // DELTA-ASSAY §1 concentric+blob defect) that today only aurora survives.
++        // Once the observer has delivered a box it is the authority: a settle measure
++        // after it would read the transformed rect and undo it.
+         if (typeof requestAnimationFrame !== "undefined") {
+             settleRaf = requestAnimationFrame(() => {
+                 settleRaf = 0;
+-                if (deps.isDisposed()) return;
++                if (deps.isDisposed() || roDelivered) return;
+                 deps.resize();
+                 settleRaf = requestAnimationFrame(() => {
+                     settleRaf = 0;
+-                    if (!deps.isDisposed()) deps.resize();
++                    if (!deps.isDisposed() && !roDelivered) deps.resize();
+                 });
+             });
+         }
++        // The observer sizes from the layout box it delivers, which it reads before any
++        // transform and without a layout read of its own, so a canvas inside a scaled
++        // ancestor (an entrance pose) is sized for its laid-out box.
+         if (typeof ResizeObserver !== "undefined" && !ro) {
+-            ro = new ResizeObserver(() => {
+-                if (!deps.isDisposed()) deps.resize();
++            ro = new ResizeObserver((entries) => {
++                if (deps.isDisposed()) return;
++                const box = entries?.[entries.length - 1]?.contentRect;
++                roDelivered = true;
++                deps.resize(box ? { w: box.width, h: box.height } : undefined);
+             });
+             ro.observe(canvas);
+         }
+diff --git a/tests/composables/glass/webgl/pausedPaint.test.ts b/tests/composables/glass/webgl/pausedPaint.test.ts
+new file mode 100644
+index 0000000..8475c14
+--- /dev/null
++++ b/tests/composables/glass/webgl/pausedPaint.test.ts
+@@ -0,0 +1,137 @@
++// A paused canvas answers a change with one held frame, reads no layout to do it, and a
++// change that lands while it is also parked (a hidden tab) is painted when it returns.
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { createCanvasLifecycle } from "@glass/composables/glass/webgl/createCanvasLifecycle";
++
++let clock = 1000;
++let frames: Array<() => void> = [];
++let listeners: Record<string, Array<() => void>> = {};
++let doc: { hidden: boolean };
++let layoutReads = 0;
++
++beforeEach(() => {
++    clock = 1000;
++    frames = [];
++    listeners = {};
++    layoutReads = 0;
++    let id = 0;
++    const pending = new Map<number, () => void>();
++    vi.stubGlobal("requestAnimationFrame", (cb: () => void) => {
++        const mine = ++id;
++        pending.set(mine, cb);
++        frames.push(() => {
++            const f = pending.get(mine);
++            pending.delete(mine);
++            f?.();
++        });
++        return mine;
++    });
++    vi.stubGlobal("cancelAnimationFrame", (h: number) => pending.delete(h));
++    vi.stubGlobal("ResizeObserver", undefined);
++    vi.stubGlobal("IntersectionObserver", undefined);
++    vi.stubGlobal("performance", { now: () => clock });
++    doc = {
++        hidden: false,
++        addEventListener: (t: string, cb: () => void) => void (listeners[t] ??= []).push(cb),
++        removeEventListener: vi.fn(),
++    } as unknown as { hidden: boolean };
++    vi.stubGlobal("document", doc);
++    vi.stubGlobal("window", {
++        devicePixelRatio: 1,
++        matchMedia: () => ({
++            matches: false,
++            addEventListener: vi.fn(),
++            removeEventListener: vi.fn(),
++        }),
++    });
++});
++afterEach(() => vi.unstubAllGlobals());
++
++/** One display frame at 60 Hz: every callback queued before it runs. */
++function frame(n = 1): void {
++    for (let i = 0; i < n; i++) {
++        clock += 1000 / 60;
++        for (const f of frames.splice(0)) f();
++    }
++}
++
++function setTabHidden(hidden: boolean): void {
++    doc.hidden = hidden;
++    for (const f of listeners.visibilitychange ?? []) f();
++}
++
++function surface() {
++    let draws = 0;
++    const canvas = {
++        width: 0,
++        height: 0,
++        parentElement: null,
++        getBoundingClientRect: () => {
++            layoutReads += 1;
++            return { width: 100, height: 50, left: 0, top: 0 };
++        },
++        dispatchEvent: () => true,
++    } as unknown as HTMLCanvasElement;
++    const life = createCanvasLifecycle({
++        canvas,
++        dprPolicy: 1,
++        resize: () => {},
++        buildContext: () => ({
++            frame: () => void (draws += 1),
++            shouldContinue: () => true,
++        }),
++    });
++    life.arm();
++    frame(10);
++    return { life, draws: () => draws };
++}
++
++it("a wake on a paused surface paints one frame and schedules nothing after it", () => {
++    const { life, draws } = surface();
++    life.suspend("manual");
++    frame(30);
++    const before = draws();
++    life.wake();
++    frame(10);
++    expect(draws() - before).toBe(1);
++    expect(life.running).toBe(false);
++    life.dispose();
++});
++
++it("a resume reads no layout", () => {
++    const { life } = surface();
++    life.suspend("manual");
++    frame(30);
++    const before = layoutReads;
++    life.resume("manual");
++    life.suspend("manual");
++    expect(layoutReads - before).toBe(0);
++    life.dispose();
++});
++
++it("a change while the tab is hidden is painted when the tab returns", () => {
++    const { life, draws } = surface();
++    life.suspend("manual");
++    frame(30);
++    setTabHidden(true);
++    life.wake();
++    frame(5);
++    const hidden = draws();
++    setTabHidden(false);
++    frame(5);
++    expect(draws()).toBe(hidden + 1);
++    life.dispose();
++});
++
++it("a tab return with no change paints nothing on a paused surface", () => {
++    const { life, draws } = surface();
++    life.suspend("manual");
++    frame(30);
++    setTabHidden(true);
++    frame(5);
++    const before = draws();
++    setTabHidden(false);
++    frame(5);
++    expect(draws()).toBe(before);
++    life.dispose();
++});

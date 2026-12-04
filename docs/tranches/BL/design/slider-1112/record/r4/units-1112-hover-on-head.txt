@@ -1,0 +1,32 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-1112/trees/r2-12
+
+ ❯ tests/components/ui/slider/hover.test.ts (1 test | 1 failed) 6ms
+     × sit under (hover: hover), so a tap leaves no hover look 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/hover.test.ts > a slider's hover rules > sit under (hover: hover), so a tap leaves no hover look
+AssertionError: expected '' to contain ':hover .slider-range'
+
+- Expected
++ Received
+
+- :hover .slider-range
+
+ ❯ tests/components/ui/slider/hover.test.ts:32:25
+     30|     it("sit under (hover: hover), so a tap leaves no hover look", () =…
+     31|         const { guarded, rest } = split(live);
+     32|         expect(guarded).toContain(":hover .slider-range");
+       |                         ^
+     33|         expect(guarded).toContain(":hover .slider-thumb");
+     34|         expect(rest).not.toContain(":hover");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:19:15
+   Duration  370ms (transform 22ms, setup 54ms, import 10ms, tests 6ms, environment 159ms)
+

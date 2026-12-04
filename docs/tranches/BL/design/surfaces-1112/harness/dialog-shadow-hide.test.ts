@@ -142,3 +142,94 @@ test("a light-DOM dialog keeps reka's hide", async () => {
     await settle();
     expect(hidden(page)).toBe(false);
 });
+
+// A live region stays where aria-hidden keeps one, with its ancestors, and what lies beside it
+// is hidden (Home Assistant's tiles carry live state lines beside the layer, and the page
+// behind carries its own).
+const hiddenOnPath = (el: Element | null | undefined) => {
+    for (let n: Node | null | undefined = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode)
+        if (n instanceof Element && n.getAttribute("aria-hidden") === "true") return true;
+    return false;
+};
+
+function mountWithLive(at: HTMLElement, kind: Kind, teleport: boolean) {
+    const shown = shallowRef(false);
+    const layer = shallowRef<HTMLElement>();
+    const press = shallowRef<HTMLElement>();
+    const live = shallowRef<HTMLElement>();
+    const content = () =>
+        kind === "dialog"
+            ? h(DialogContent, { motion: "off" }, () => h(DialogTitle, () => "People"))
+            : h(SheetContent, { side: "bottom", motion: "off" }, () => h(DialogTitle, () => "People"));
+    const app = createApp({
+        render: () =>
+            h(ConfigProvider, teleport && layer.value ? { teleportTo: layer.value } : {}, () =>
+                h("div", { class: "glass-root" }, [
+                    h("section", [
+                        h("button", { ref: press }, "Card behind"),
+                        h("p", { ref: live, "aria-live": "polite" }, "3 people home"),
+                        h(Dialog, { open: shown.value, "onUpdate:open": (v: boolean) => (shown.value = v) }, () =>
+                            shown.value ? content() : null,
+                        ),
+                    ]),
+                    h("div", { ref: layer, class: "glass-layer" }),
+                ]),
+            ),
+    });
+    apps.push(app);
+    app.mount(at);
+    return { shown, press, live };
+}
+
+function pageWithLive() {
+    const page = document.createElement("main");
+    page.innerHTML = '<button>Page behind</button><p aria-live="polite">Saved</p>';
+    document.body.append(page);
+    roots.push(page);
+    return { press: page.querySelector("button")!, live: page.querySelector("p")! };
+}
+
+describe.each([
+    ["dialog", 2],
+    ["sheet", 2],
+    ["dialog", 1],
+] as const)("a modal %s %i shadow root(s) deep beside live regions", (kind, depth) => {
+    test("keeps each live region and hides what lies beside it, then restores all", async () => {
+        const page = pageWithLive();
+        const { at } = nested(depth);
+        const card = mountWithLive(at, kind, true);
+        await settle();
+        for (let round = 1; round <= 2; round++) {
+            card.shown.value = true;
+            await settle();
+            const read = {
+                page: hiddenOnPath(page.press),
+                pageLive: hiddenOnPath(page.live),
+                card: hiddenOnPath(card.press.value),
+                cardLive: hiddenOnPath(card.live.value),
+            };
+            expect(read, `round ${round}`).toEqual({ page: true, pageLive: false, card: true, cardLive: false });
+            card.shown.value = false;
+            await settle();
+            for (const el of [page.press, page.live, card.press.value, card.live.value])
+                expect(hiddenOnPath(el), `round ${round}: after the close`).toBe(false);
+        }
+    });
+});
+
+test("a light-DOM dialog beside the same live regions hides the same", async () => {
+    const page = pageWithLive();
+    const at = document.createElement("div");
+    document.body.append(at);
+    roots.push(at);
+    const card = mountWithLive(at, "dialog", false);
+    await settle();
+    card.shown.value = true;
+    await settle();
+    expect({
+        page: hiddenOnPath(page.press),
+        pageLive: hiddenOnPath(page.live),
+        card: hiddenOnPath(card.press.value),
+        cardLive: hiddenOnPath(card.live.value),
+    }).toEqual({ page: true, pageLive: false, card: true, cardLive: false });
+});

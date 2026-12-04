@@ -1,0 +1,171 @@
+[guarded] waiting for the 'webkit' lock
+
+Running 12 tests using 1 worker
+
+READ r67-dialog {"project":"webkit-desktop","plate":"16px","card":"16px","quiet":"16px"}
+  ✘   1 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:15:1 › reads · row 67 · the Dialog's corner, a nested Card and a bare plate (1.6s)
+[WebServer] 11:31:23 PM [vite] (client) [console.warn] Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+[WebServer] 
+[WebServer] If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+[WebServer] 
+[WebServer] For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+[WebServer] 11:31:23 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r67-command {"project":"webkit-desktop","plate":"16px"}
+  ✘   2 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:30:1 › reads · row 67 · CommandDialog's corner (1.4s)
+READ r200 {"project":"webkit-desktop","dark":"0","color":"rgb(91, 70, 51)","ink":[91,70,51],"plate":[223,220,216],"ratio":6.49}
+  ✓   3 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · light (1.2s)
+READ r200 {"project":"webkit-desktop","dark":"1","color":"rgb(213, 208, 200)","ink":[213,208,200],"plate":[13,10,7],"ratio":12.87}
+  ✓   4 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:53:5 › reads · row 200 · CardDescription's ink on a resting plate · dark (1.1s)
+READ r218 {"project":"webkit-desktop","cast":"oklab(0.072959 0.000682 0.001045) 0px 0px 0px 4px"}
+  ✓   5 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:81:1 › reads · row 218 · the dark shadow's colour (729ms)
+[WebServer] 11:31:29 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"webkit-desktop","side":"right","tall":"0","rest":{"t":1474,"x":1056,"y":0,"w":384,"h":900},"past":16.1,"topMin":0,"frames":87}
+  ✘   6 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest (2.2s)
+[WebServer] 11:31:32 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"webkit-desktop","side":"bottom","tall":"0","rest":{"t":1470,"x":0,"y":522.5,"w":1440,"h":377.5},"past":15.9,"topMin":506.6,"frames":85}
+  ✘   7 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest (2.5s)
+[WebServer] 11:31:35 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ r65 {"project":"webkit-desktop","side":"bottom","tall":"1","rest":{"t":1464,"x":0,"y":-1312.5,"w":360,"h":2052.5},"past":86.4,"topMin":-1398.9,"frames":86}
+  ✘   8 [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest (2.4s)
+[WebServer] 11:31:38 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ tap {"project":"webkit-desktop","det":"1","res":{"checked":false,"rowClicks":0,"rungs":[],"focused":"field"},"field":"field","top0":90,"top1":90}
+  ✘   9 [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet (4.8s)
+[WebServer] 11:31:43 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ tap {"project":"webkit-desktop","det":"0","res":{"checked":true,"rowClicks":1,"rungs":[],"focused":"field"},"field":"field","top0":534.515625,"top1":534.515625}
+  ✓  10 [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a plain sheet (4.7s)
+[WebServer] 11:31:48 PM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+READ rise {"project":"webkit-desktop","midRung":0.666,"endRung":0.9,"rungs":[]}
+  ✓  11 [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:45:1 › sheet tap · a tap on the sheet during its rise leaves the rung it rises to (2.1s)
+  -  12 [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:68:1 › sheet tap · a touch leaves no hover lit on the sheet
+
+
+  1) [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:15:1 › reads · row 67 · the Dialog's corner, a nested Card and a bare plate 
+
+    Error: {"project":"webkit-desktop","plate":"16px","card":"16px","quiet":"16px"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "24px"
+    Received: "16px"
+
+      24 |     };
+      25 |     console.log("READ r67-dialog", JSON.stringify(read));
+    > 26 |     expect(read.plate, JSON.stringify(read)).toBe("24px");
+         |                                              ^
+      27 |     expect(read.card, JSON.stringify(read)).toBe("16px");
+      28 | });
+      29 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:26:46
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-1d731-ested-Card-and-a-bare-plate-webkit-desktop/error-context.md
+
+  2) [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:30:1 › reads · row 67 · CommandDialog's corner 
+
+    Error: {"project":"webkit-desktop","plate":"16px"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "24px"
+    Received: "16px"
+
+      34 |     const read = { project: info.project.name, plate: await radius(page, '[data-slot="dialog-content"]') };
+      35 |     console.log("READ r67-command", JSON.stringify(read));
+    > 36 |     expect(read.plate, JSON.stringify(read)).toBe("24px");
+         |                                              ^
+      37 | });
+      38 |
+      39 | // WCAG relative luminance and contrast, on 0..255 sRGB.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:36:46
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-67-·-CommandDialog-s-corner-webkit-desktop/error-context.md
+
+  3) [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest 
+
+    Error: past rest {"project":"webkit-desktop","side":"right","tall":"0","rest":{"t":1474,"x":1056,"y":0,"w":384,"h":900},"past":16.1,"topMin":0,"frames":87}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   16.1
+
+      129 |         const read = { project: info.project.name, side, tall, rest, past: +past.toFixed(1), topMin, frames: frames.length };
+      130 |         console.log("READ r65", JSON.stringify(read));
+    > 131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);
+          |                                                                ^
+      132 |         if (tall === "1") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);
+      133 |     });
+      134 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:131:64
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-2007e-ds-without-passing-its-rest-webkit-desktop/error-context.md
+
+  4) [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest 
+
+    Error: past rest {"project":"webkit-desktop","side":"bottom","tall":"0","rest":{"t":1470,"x":0,"y":522.5,"w":1440,"h":377.5},"past":15.9,"topMin":506.6,"frames":85}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   15.9
+
+      129 |         const read = { project: info.project.name, side, tall, rest, past: +past.toFixed(1), topMin, frames: frames.length };
+      130 |         console.log("READ r65", JSON.stringify(read));
+    > 131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);
+          |                                                                ^
+      132 |         if (tall === "1") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);
+      133 |     });
+      134 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:131:64
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-a4465-ds-without-passing-its-rest-webkit-desktop/error-context.md
+
+  5) [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest 
+
+    Error: past rest {"project":"webkit-desktop","side":"bottom","tall":"1","rest":{"t":1464,"x":0,"y":-1312.5,"w":360,"h":2052.5},"past":86.4,"topMin":-1398.9,"frames":86}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   86.4
+
+      129 |         const read = { project: info.project.name, side, tall, rest, past: +past.toFixed(1), topMin, frames: frames.length };
+      130 |         console.log("READ r65", JSON.stringify(read));
+    > 131 |         expect(read.past, `past rest ${JSON.stringify(read)}`).toBeLessThan(1);
+          |                                                                ^
+      132 |         if (tall === "1") expect(topMin, `the top edge stays on the screen ${JSON.stringify(read)}`).toBeGreaterThanOrEqual(0);
+      133 |     });
+      134 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/reads.spec.ts:131:64
+
+    Error Context: tests-visual/test-results/surfaces-reads-reads-·-row-05f3a-ds-without-passing-its-rest-webkit-desktop/error-context.md
+
+  6) [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet 
+
+    Error: the label turns the checkbox on {"project":"webkit-desktop","det":"1","res":{"checked":false,"rowClicks":0,"rungs":[],"focused":"field"},"field":"field","top0":90,"top1":90}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      36 |         const at = JSON.stringify({ project: info.project.name, det, res, field, top0, top1 });
+      37 |         console.log("READ tap", at);
+    > 38 |         expect((res as { checked: boolean }).checked, `the label turns the checkbox on ${at}`).toBe(true);
+         |                                                                                                ^
+      39 |         expect((res as { rowClicks: number }).rowClicks, `the row's handler runs once ${at}`).toBe(1);
+      40 |         expect(field, `a press on the field focuses it ${at}`).toBe("field");
+      41 |         expect(Math.abs(top1 - top0), `the sheet holds its rung through the presses and a focus move ${at}`).toBeLessThanOrEqual(1);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1112/trees/h/tests-visual/surfaces/sheet-tap.spec.ts:38:96
+
+    Error Context: tests-visual/test-results/surfaces-sheet-tap-sheet-t-23a42-ond-inside-a-detented-sheet-webkit-desktop/error-context.md
+
+  6 failed
+    [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:15:1 › reads · row 67 · the Dialog's corner, a nested Card and a bare plate 
+    [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:30:1 › reads · row 67 · CommandDialog's corner 
+    [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the right slide lands without passing its rest 
+    [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide lands without passing its rest 
+    [webkit-desktop] › tests-visual/surfaces/reads.spec.ts:120:5 › reads · rows 65 and 207 · the bottom slide (tall, 360 x 740) lands without passing its rest 
+    [webkit-desktop] › tests-visual/surfaces/sheet-tap.spec.ts:15:5 › sheet tap · a label and a role=button row respond inside a detented sheet 
+  1 skipped
+  5 passed (31.3s)
+exit 1
