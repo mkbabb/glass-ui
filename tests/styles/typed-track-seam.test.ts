@@ -276,13 +276,14 @@ describe("G-PR-PRM-HONEST — reduced motion never paints a determinate lie", ()
 });
 
 describe("G-PR-TRAVEL-DOCK — every value-travel leg names the dock spring", () => {
-    it("the fill transform and the rim clip-path both ride --spring-dock", () => {
+    it("the fill transform and the rim's glide both ride --spring-dock", () => {
         // RED at HEAD: `:140` was a 0.3s cubic. Mutation: put the cubic back.
         expect(stripComments(PROGRESS)).toMatch(
             /transition:\s*transform var\(--spring-dock-duration\) var\(--spring-dock\)/,
         );
+        // The rim draws a scroll in its frame; only a jump glides, on this clock.
         expect(stripComments(RIM_STYLES)).toMatch(
-            /transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/,
+            /--_scroll-progress-rim-glide:\s*var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease:\s*var\(--spring-dock\)/,
         );
     });
 
