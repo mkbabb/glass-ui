@@ -1,5 +1,227 @@
 # Changelog
 
+## 11.2.0-rc.4 — 2026-12-04
+
+The fourth candidate for 11.2.0: rc.3 with the additions below. Nothing is removed or
+renamed.
+
+- **A page's own hold on the root.** `useRootScrollLock(active)`, on `/dom` and the root
+  barrel, holds the page still while `active()` is true, through the one counted lock that
+  glass's modal scrim, `ExpandableContainer` and touch-opened surfaces take, so a site's
+  hold and glass's never undo each other. When the last hold lets go while a finger is
+  down, the page waits for the lift, so a press that closes a view mid-swipe does not
+  scroll the page under it. Inside a component the hold also ends when it unmounts.
+
+- **Each spring publishes its arrival clock.** `--spring-<name>-arrival-duration`, beside
+  the `--spring-<name>-duration` clocks for press, present, dock, panel, bloom and world,
+  is the time the spring takes to come within 1 % of its end. A page that waits on a
+  motion to land no longer waits out its last 1 %.
+
+- **A slider meets the 44 px touch target.** On a coarse pointer a slider's box is 44 px
+  on its short axis: `--slider-touch-target` is now 2.75rem (it was 1.5rem, 24 px). The
+  floor sets the short axis only, the height of a horizontal slider and the width of a
+  vertical one, so a `min-w-*` you set holds. Each end of a range is a target as tall as
+  the box, reaching out from its thumb toward its own end of the track, and a press
+  between the two ends takes the nearer one, so a finger takes the end it lands on, even
+  where the two sit close. Nothing paints there, and a slider adds no width to its page.
+
+- **A touch on a slider waits for its direction.** A swipe up or down that lands on a
+  slider scrolls the page and leaves the value alone, and the page still hears the touch
+  end. A slide starts once the finger moves along the track; a thumb keeps the point it
+  was taken by and glides to the finger on the fast clock. A tap sets the value once and
+  commits it once, in Safari as well, and ends with its `release` even where an element
+  around the slider holds the pointer. A finger resting on a slider in a dock keeps the
+  dock open, and so do two, until the last lifts. A second finger that lands on a held
+  slider makes the touch the page's, and a slide under way keeps its own finger. With
+  `loupe` set, the loupe opens when a touch slide starts. A mouse press, and a press a
+  page dispatches from script, are unchanged. `useDragVelocity` closes its window at the
+  release of the pointer that opened it; another pointer's release or cancel no longer
+  ends it, and a release with no pointer id still does.
+
+- **A slider's thumb and fill hold their shape.** The thumb is in place on its first
+  frame, at 0 and 100 as well as between. A held fill is never scaled, so it no longer
+  stretches, squashes or swings past the thumb, and its end stays at the thumb. A press on
+  a disabled slider holds, changes and animates nothing, and a held fill no longer frosts
+  and thins under the finger. On a screen that does not hover, the fill keeps its rest
+  strength after a tap, and the spectrum's thumb takes no hover ring.
+
+- **A range rings its focused end, on keyboard focus only.** On a two-value range the end
+  with keyboard focus shows a ring, in `Highlight` under forced colours. A mouse press, a
+  pen or a tap on a slider, a single one or either end of a range, leaves no ring after
+  the release, and the first key brings it back. In a `CommandDialog` the search row draws
+  its field's keyboard ring inside itself, concentric with the palette's corner.
+
+- **Captions and small controls read 14 px on touch.** Under a coarse pointer the caption
+  step floors at 14 px (`--type-caption-floor`, 12 px under a mouse), and the `-sm`
+  control rung is the caption step. So `sm` and `xs` Buttons, Badge `sm`, menu
+  secondaries and shortcuts read 14 px at the least. Under a mouse nothing changes.
+
+- **A Dialog's corner is 24 px.** A Dialog and a `CommandDialog` paint the 24 px corner
+  their stylesheet names; they painted 16. A `Surface` inside a Dialog rounds to 24, as it
+  does inside a Sheet, and a Card or an Alert inside keeps its 16. A site that set a
+  Dialog's corner to 24 itself can drop that.
+
+- **A sheet on the screen's edge squares the corners on that edge.** A bottom sheet
+  squares its two bottom corners and adds the home-bar inset to its bottom padding; a
+  top, left or right sheet squares the corners on its own edge. A sheet set in from the
+  edge keeps all four corners round and its own padding. A site that pads a flush bottom
+  sheet's content for the home bar itself can drop that, or it pads twice. At a low snap
+  point a sheet keeps its header and rows their size.
+
+- **A sheet that slides in stops at its edge.** The slide runs on the bloom spring and is
+  held at its edge, so a sheet no longer travels 12 to 16 px past its rest and back. It
+  settles in about 0.58 s (0.67 before) and leaves in about 0.22 s (0.25 before), on the
+  same curve.
+
+- **A top or bottom sheet without snap points is never taller than the screen.** Taller
+  content scrolls inside the sheet, so its top edge, its close button and its first rows
+  stay reachable. A focus ring on a full-width button and a row run edge to edge show
+  whole, and nothing scrolls sideways. A sheet whose content fits looks as before, except
+  that anything it draws above its own top edge, such as an absolutely placed menu in its
+  first row, is now cut there. Glass's own menus, popovers and tooltips sit outside the
+  sheet.
+
+- **In a sheet with snap points, a tap is a tap.** A press starts a drag only once it has
+  moved about 6 px, so a label, a row with a click handler and a text field answer a mouse
+  or a pen as they answer a finger, and a tap while the sheet rises no longer drops it a
+  snap point. Once a drag starts, the point pressed stays under the finger. A button, link
+  or field in a detented sheet's `DialogHeader`, one in an open shadow root included,
+  takes its own press instead of starting the drag; the grip and the rest of the header
+  still drag.
+
+- **A refused fling to close springs back** to the snap point it came from, where it used
+  to slide off the screen and stay open. Under reduced motion it fades out where it was
+  let go and back in at its snap point. A yes given later closes the sheet from its snap
+  point.
+
+- **A bottom sheet's leading header shares the close button's row.** On a bottom sheet
+  with snap points whose region does not scroll and whose first child is a `DialogHeader`
+  that shows, the grip moves into the plate's top padding, the header keeps the close
+  button's gutter at its end, and a title that leads the header is centred on the
+  button's 44 px row. Every other bottom sheet keeps the grip's row, as does every sheet
+  in a browser without `:has()`.
+
+- **A wheel on a sheet stays in the sheet.** A wheel that nothing in the sheet can scroll
+  (its head, its foot, its padding, a list at its end or one that fits) no longer moves
+  the page behind a non-modal sheet. A list in the sheet, one in an open shadow root too,
+  still scrolls to its ends, and a pinch is the browser's.
+
+- **A modal inside shadow roots hides only what lies outside it.** A Dialog or Sheet
+  inside nested shadow roots hides the rest of the page at every level and stays in the
+  accessibility tree itself, with live regions beside it kept readable. Two roots deep it
+  no longer hides the whole page with an error on every open, and one root deep it no
+  longer hides nothing. Inside a shadow root, `body` no longer takes `pointer-events:
+  none` while it is open. As it starts to close, focus goes back to its opener wherever
+  focus sat in it, a field inside a web component in an open shadow root included.
+
+- **A pressed trigger keeps its squish, and the list it opens holds still.** A Select, a
+  DropdownMenu or a Popover places its content against the trigger's box at rest, so the
+  content no longer moves with the press.
+
+- **Nothing overshoots past the panel spring.** `--ease-cartoon-punch` is now the panel
+  spring's easing (`var(--spring-panel)`): a line that plays it lands about 4 % past its
+  rest with no dip first, where it used to dip back and swing about a fifth past. Glass's
+  own lines that played it take the panel's clock, or `--ease-out` at their own length.
+  A line of yours that plays it over a shorter length runs the spring faster than its
+  clock, so pair it with `--spring-panel-duration`, or use `--ease-out`. A disclosure
+  chevron, a Select's or an accordion's, turns on the present spring in about a third of
+  a second and stops at the turn, where it took about 0.2 s.
+
+- **A selected Chip keeps its size.** It no longer grows or pops on a pick; its fill and
+  border show the selection, and a full-width Chip no longer grows past its box.
+
+- **A selected toggle-group item fills at 20 % with a 55 % rim** (24 % on hover), up from
+  12 % on the shared rim, in both themes; its label still reads above 8:1. On a pick the
+  rim and the label ease in with the fill, where the label changed in one frame. Under
+  reduced motion all three change in one frame.
+
+- **A Select's chevron turns on its own state.** A closed Select inside an open popover
+  or sheet keeps its chevron down. On a coarse pointer a Select trigger set smaller than
+  44 px, such as a compact `h-8`, is 44 px tall; under a mouse it keeps the size you set.
+
+- **Tabs and disclosures.** The tab indicator measures layout pixels, so it lands on its
+  first placement without a glide, under a scaled parent too. A collapsible or accordion
+  section that stays mounted while closed (`force-mount`) no longer plays its close on
+  load; a section animates only on a change after mount.
+
+- **The scroll ring keeps up with the page.** `ScrollProgressRim` draws a change in the
+  frame it arrives when it follows a change the same way in the frame before, when a
+  wheel or a touch moved the page in the last 100 ms, or when it is within 2 % of the
+  sweep. Any other change, such as a new route, glides there on the dock spring, or under
+  reduced motion over the control clock, where it used to cut. The glide is the rim's own
+  animation, so a transition a host sets on the rim no longer reaches it. Five cases read
+  the wrong way: a jump followed in the very next frame by a further move the same way is
+  drawn whole in that frame; a ring written every other frame, with no wheel or touch,
+  trails, about half as far as before; a page that writes the ring from its own
+  animation-frame loop, asking for its next frame before it writes, sees its first step
+  glide, landing in about a quarter second; Page Down or End with smooth scrolling off
+  glides for about 0.4 s instead of landing with the page; and a jump that lands while a
+  wheel, a finger or a trackpad's coast is still moving the page is drawn in one frame.
+
+- **A dock holds open under a resting pointer.** A dock that opens on hover stays open
+  while the mouse rests on it, even after a menu or popover in it closes under the
+  pointer. A dock that opens on press keeps its idle fold.
+
+- **A folded dock stays folded while the pointer rests on its persistent end** (from
+  11.1.4). A pointer on its seats, the gaps between them or the plate around them leaves
+  it folded, so the seat takes the first click where it stands. A hover anywhere else
+  opens the dock after the usual wait, and a move from the persistent end onto the face
+  starts the wait at that move.
+
+- **A dock's other fixes.** A static dock keeps its own hairline. A pager in a dock is
+  never where the run's highlight travels to, and a pager given less room than its dots
+  shrinks each dot and its target alike. A glass `Button` or toggle chip placed in a dock
+  fills its whole face, as it does outside one. On a phone the dock's compact icon
+  buttons take a 44 px tall press, as wide as the room beside them allows, with no change
+  to their look and no scroll width added to the dock. In an engine without scroll-driven
+  animations (Firefox today) the run's leading end no longer holds its cut corner whatever
+  the scroll; the run and the plate take their still corner there.
+
+- **Lists, menus, popovers and sheets leave cleanly** (from 11.1.4). A leaving list, menu
+  or popover takes no keys or presses, and focus returns to its trigger as soon as the
+  close has painted. A leaving popper holds its place against its trigger. A Select or a
+  modal menu lifts its screen-reader hide from the trigger as focus lands on it.
+  `leave-finished` fires one to three frames after the content's last painted frame on a
+  Dialog, a Sheet, a Popover, a menu, a Select, a Tooltip and a Toast. A detented Sheet's
+  halo fades with its plate through `--sheet-fade`.
+
+- **A canvas's first frame waits for its reveal.** With the bloom armed, the first frame
+  is held at opacity 0 until the reveal starts, in WebKit and on Chromium's WebGL2 path as
+  on WebGPU. Under reduced motion nothing is held.
+
+- **A paused or parked canvas paints what changes.** A colour or config change on a
+  parked Blob, Aurora or field paints its frame, and a change made while the tab is
+  hidden is painted when it returns. A parked surface whose GPU context is lost and
+  restored paints one frame at the restore, or at the tab's return. A pause set before a
+  WebGPU canvas falls to WebGL2 carries to the WebGL2 canvas, so a Blob mounted paused
+  draws again when it is played.
+
+- **A pause brings a canvas to rest.** Its time continues across parks and plays. A pause
+  eases to rest over 0.4 s where the loop runs at 50 ms a frame or quicker, and parks at
+  once on a slower loop, on a Canvas2D surface and under reduced motion. A play eases in
+  from rest. A `FourierField`'s clock no longer stops for 13 to 15 frames, or lurches,
+  when the pointer enters.
+
+- **A Blob's colour and its satellites.** A new colour or palette travels along the hue,
+  with no frame below the end's chroma, and a token palette eases across a light or dark
+  flip; when the seed and the harmony change together, each stop takes its own shorter
+  way round. A paused Blob's new colour eases over held frames with the body still. Under
+  reduced motion a colour still lands in one frame. A satellite's split no longer jumps at
+  its start or its end, a new config object with a larger body or more satellites redraws
+  a paused or resting Blob on the same canvas, and lowering the satellite count mid-split
+  no longer stops every later split.
+
+- **The aurora's still fallback paints its gradients**, which the browser rejected. The
+  paper grid's opacity knob, `--paper-grid-opacity`, works when set on the ruled element
+  itself.
+
+- **A Card's `::after` is yours.** Card's README in the repository says glass draws
+  nothing in a Card's `::after`, `::before` carries the plate's light, and the default
+  plate clips its children and pseudo-elements to its rounded box, not the Card's own
+  border, `border-image` or shadow. The dark theme's shadow colour is now written without
+  a named colour; it computes the same. The demo's Alert and Skeleton samples import from
+  the package root.
+
 ## 11.2.0-rc.3 — 2026-12-02
 
 The third candidate for 11.2.0: rc.2 with the additions below. Nothing is removed or
