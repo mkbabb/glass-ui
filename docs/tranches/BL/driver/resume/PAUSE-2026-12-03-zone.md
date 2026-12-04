@@ -113,3 +113,17 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Surfaces resumed** (task `w5a49ksgp`) at build 2. Its args gained a `surfaces-build-2` note: the 203 ruling, the moved head, Home Assistant's live LF-38 evidence for row 85 (the sheet hidden inside its own host, the third close, WebKit's focus return to body), and 64c routed with LF-9. Those args are in the .runs.json and in `surfaces-build-2.args.json`.
 - **Task ids now:** dock-rail r7 `wzdn4e9cc` (critic 7), slider r4 `w6cjxw6ck` (critic 4), Blob `wnh5c5bcq` (critic 2), surfaces `w5a49ksgp` (build 2), sheet-rows r3 `wzymm45te` (build 3).
 - Records at `a1f6aaa14`.
+
+## 2026-12-04 05:40 to 05:50: Blob round 3 closed, five rows landed, round 4 launched
+
+- **Blob** (`wf_14573378-b01`) closed round 3, holding after fixes with one blocking item. K1: a Blob mounted paused stays frozen after its play when the substrate falls from WebGPU to WebGL2, which is Playwright's default Chromium path. The critic's trial cure is `tools/critic-r3/fall-cure.patch`. Should fix: S1, the shorter hue turn; S2, a paused colour eased; S3, ROOT's validation line; S4, 127d's test.
+- **Landed on release/11.2.0 and pushed** (`b3939cbb8..f9115f69a`):
+  - 121 as `ac59cf4db`;
+  - 127b as `c0583ccaf`;
+  - 127d as `6fc76cd5b`;
+  - 126 as `c6a73a157`;
+  - 126b as `f9115f69a`.
+  - On an archive of the head, the src type-check is clean, and 12 of 13 Blob, WebGL and FourierField test files pass (67 tests and 1 expected fail). The one failure is `FourierField.smoke.test.ts`, which needs a built `dist/`. Script: `~/.dev-logs/glass-1120/rc4-land-blob.sh`.
+  - CI on `b3939cbb8` (the sheet rows) is green: run 47301542731.
+- **Blob round 4 launched:** `bl-1112-blob-r4.js`, run `wf_771a3c7b-ac8`, task `wrih17jtm`, args `{"resume": {}}`. It covers K1, S1 to S4, and re-cuts 209, 124, 127c and 127a over the head.
+- **Lanes at 05:46:** sheet-rows at critic 3, slider at critic 5 (its last), dock-rail at critic 8 (its last), and surfaces at critic 2.

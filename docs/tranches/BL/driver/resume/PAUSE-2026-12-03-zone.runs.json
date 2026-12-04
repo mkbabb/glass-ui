@@ -20,7 +20,8 @@
         "blob-build-1": "WHERE THINGS STAND (orchestrator, 2026-12-03 13:34); this brief was written on Nov 29 and these lines override it where they differ. 11.1.2 to 11.1.4 shipped without this lane (11.1.4, release/11.1.2 at 7d760cd54, is latest on npm). release/11.2.0 is at 88bb811f3 and pushed (CI green): 11.2.0-rc.3 with 11.1.4 merged in, the ports lane's 14 rows and a demo fix; rc.4 is being assembled there. BASE: a git archive of release/11.2.0 as it stands when your round starts (read its git log first; read it in the worktree ~/Programming/.glass-release-1120 with git -C, git log, git show and git archive only). Rows that are fixes and ready in time land in 11.2.0's rc.4 or a later candidate, the rest in 11.2.1; a fix that also applies to release/11.1.2's head may ride an 11.1.x patch, so say for each fix whether it does. ORDER: row 121's reading first (the Blob at rest at 1440, Chromium on the GPU lane and Playwright WebKit, glass's defaults and colour's hero values, fission amplitude 0.8 and morphT 0.3; name the jitter's source), written to ROOT.md and to BM-15's file as the brief says, since BM-15 waits on it; then rows 122 to 127 and 209 at their roots, and row 212 as a reading. Frame timings need the GPU lane (default headless Chromium paints on SwiftShader): run those with full Chrome for Testing and cite that need in the file, one browser per run, closed in a finally. No other running lane touches the Blob or its canvas lifecycle; the dock-rail, sheet-rows, slider and surfaces lanes are live on dock, sheet and slider files, so name any file you share with them. Give each of your trees' dev servers its own Vite cacheDir (driver/private-vite-cache/). The kernel zone is near 14.6M and rising about 1.3M an hour; the guard refuses runs at 16M and a reboot may stop this round: write your records as you go so a resumed seat can continue from them. Machine law added 2026-12-03 (at 01:55 a lane script's skipped cd let its git checkout -- . reset every lane's uncommitted tracked records in the main checkout): run every multi-line script in bash under set -euo pipefail (a script file or bash -c), never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root (git -C <path> rev-parse --show-toplevel prints <path>); never a bare git after a cd.",
         "blob-critic-1": "The build seat's brief was brought up to date at 13:34 (orchestrator): base release/11.2.0 as it stands (88bb811f3 at launch), row 121's reading first for BM-15, frame timings on the GPU lane, each fix marked for rc.4, 11.2.1 or an 11.1.x patch. Hold it to each. Machine law added 2026-12-03: run every multi-line script in bash under set -euo pipefail, never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root; never a bare git after a cd."
       }
-    }
+    },
+    "state": "done 2026-12-04 05:40 (round 3 holds after fixes; round 4 follows)"
   },
   "bl-1120-dock-rail-r7.js": {
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r7.js",
@@ -42,6 +43,14 @@
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r3.js",
     "runId": "wf_8f0512a9-cae",
     "taskId": "wzymm45te",
+    "args": {
+      "resume": {}
+    }
+  },
+  "bl-1112-blob-r4.js": {
+    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-blob-r4.js",
+    "runId": "wf_771a3c7b-ac8",
+    "taskId": "wrih17jtm",
     "args": {
       "resume": {}
     }
