@@ -1,0 +1,441 @@
+[
+ {
+  "id": "git/branch/bl-dock-wi8",
+  "title": "bl/dock/wi8: W-I.8, the dock redesign (the dock-redesign minor's build line)",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:31; docs/tranches/BL/driver/RELEASE-TRAIN.md:484 (T-1)",
+  "state": "needs-run",
+  "target": "11.3.0",
+  "evidence": "eeda4cc64 = origin/bl/dock/wi8 (pushed, 0/0). 216 commits outside master and origin/release/11.2.0 since the merge base aeb6f3ee7 (11-19): 82 proto(W-I.8), 27 dock(W-I.8), 7 test(W-I.8), 95 docs MEASURE records, 1 merge (18f543021, master into wi8 on 11-19). git log --cherry-mark marks none of the 216 as patch-equal in master or the release line; no subject matches. 110 of the 216 touch src; the src diff against the merge base is 62 files, +2678 -3415. RELEASE-TRAIN.md:484 T-1 'specified, no lane (B19)'; driver/ has dock-pass-7/8/9.js and no dock-pass-10.js or dock-rulings-10.js.",
+  "next_action": "Write B19 (dock-pass-10.js and dock-rulings-10.js) and run H1 to H10; its M0 merges every dock change on release/11.2.0 since 11-19 (11.1.1 to 11.1.4, dock-rail's GM rows, M-26's capsule slot) into wi8 before S1."
+ },
+ {
+  "id": "git/branch/bm-study",
+  "title": "bm/study: BM pass 6's slider byte-reading prototype (2 commits)",
+  "tranche": "BM",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:39; docs/tranches/BM/study/pass-10/DESIGN.before-pass10.md:1052, :1211",
+  "state": "obsolete",
+  "evidence": "fbf21f1fc and 83d2331c1 (11-22), pushed (origin/bm/study 0/0); not patch-equal or same-subject anywhere. DESIGN.before-pass10.md:1211: 'it reproduces BL's W-B.18 removals to read their bytes; it does not build W-B.18's mechanism'. The bytes are recorded in the study (§8.2). The branch is cited as the base for BM-10's sheet-in-Dialog proof (DESIGN.md:878), which the train books as Z-3 in 12.0.0 (RELEASE-TRAIN.md:556).",
+  "next_action": "None for the two commits (never merge). Keep the branch while Z-3 (BM-10, 12.0.0) still names it as the proof's base."
+ },
+ {
+  "id": "git/branch/bl-slider-proto",
+  "title": "bl/slider/proto: W-B.18's slider prototype (geometry cure and expanded view)",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:93; docs/tranches/BL/design/slider-1112/LANDING.md; docs/tranches/BL/driver/RELEASE-TRAIN.md:534, :600",
+  "state": "routed",
+  "target": "11.4.0",
+  "evidence": "4 commits, pushed (0/0). 87b3d259c's geometry cure landed as 0e3cbfb3d (first tag v11.0.2). fcea8de25, 576c9b99a and fe30f9882 (the expanded view: shell, grown thumb, top-layer readout, spectrum ring) are in no release; the train books W-B.18's removals as F-10 and the slider rows as 11.4.0's BM-5 (RELEASE-TRAIN.md:534, :600); the owner kept the expanded view on 11-23, on by default.",
+  "next_action": "BM-5's lane in 11.4.0 builds the expanded view from these commits; delete the branch after it lands."
+ },
+ {
+  "id": "git/branch/bl-specular-proto",
+  "title": "bl/specular/proto: V-A (no pointer light) and the glass Button's hover",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:57",
+  "state": "obsolete",
+  "evidence": "14583ba7b, f6fe1efb3, 3795843de (11-15/16), pushed. Landed by another commit: 697e7b750 'fix(glass): no light follows the pointer on a control, card or pane; a held state keeps a still light, and hover fades' (11-29, first tag v11.1.2; on release/11.2.0). Ruling 1e7c634ad: V-A plus a plain hover; bab06dead booked the dark hover for 11.1.2.",
+  "next_action": "None; the branch can be deleted."
+ },
+ {
+  "id": "git/branch/bl-specular-proto-b",
+  "title": "bl/specular/proto-b: V-B (the rim's lit leg with the dock hover fill)",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:59",
+  "state": "obsolete",
+  "evidence": "1c535b69e and 14583ba7b (11-15), pushed. 1e7c634ad records the ruling 'V-A plus a plain hover; V-B dropped'. 14583ba7b's V-A landed as 697e7b750 (v11.1.2).",
+  "next_action": "None; the branch can be deleted."
+ },
+ {
+  "id": "git/branch/bl-intent-proto",
+  "title": "bl/intent/proto: W-B.17's prototype bank (presence, plate, glyph, press, no-snap)",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:45; docs/tranches/BL/design/intent-motion/PROTOTYPE.md:3; docs/tranches/BL/driver/RELEASE-TRAIN.md:487, :525, :528, :560",
+  "state": "routed",
+  "target": "11.3.0 (plate), 11.4.0 (presence, fades), 12.0.0 (press)",
+  "evidence": "16b94912f (11-16) banks the prototype tree (29 files, +2237: composables/motion/presence/follow.ts, styles/glass/plate.css, glyph.css, presence.css, engage/press.ts, src/testing/no-snap, the intent-motion harness); pushed. None of those paths exists on origin/release/11.2.0. Train: T-4 W-B.17's plate with BM-2 in 11.3.0 'specified, no lane (B20)' (:487); F-1 and F-4 in 11.4.0 (:525, :528); Z-7 the press spring deleted in 12.0.0 (:560).",
+  "next_action": "B20 (11.3.0, not written) builds W-B.17's plate from this branch with BM-2; F-1/F-4 and Z-7 read it in their releases."
+ },
+ {
+  "id": "git/branch/bl-depth-proto",
+  "title": "bl/depth/proto: W-B.19's depth and parallax prototype",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:83; docs/tranches/BL/driver/RELEASE-TRAIN.md:500 (T-17)",
+  "state": "routed",
+  "target": "11.3.0",
+  "evidence": "d6a3c9398 and e4275ac40 (11-15), pushed (origin/bl/depth/proto). src/styles/depth.css is absent on origin/release/11.2.0. T-17 carries 'O-382 (b) with W-B.19' as 'specified, no lane (D10)'.",
+  "next_action": "The 11.3.0 lane that takes T-17 builds W-B.19 from waves/W-B.19.md with this prototype as reference."
+ },
+ {
+  "id": "git/branch/bank-segmented-tabs-8.0.2",
+  "title": "bank/segmented-tabs-8.0.2: an idle 8.0.2 seat's uncommitted fixes, banked 11-16",
+  "tranche": "BK",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:43",
+  "state": "dropped",
+  "target": "none",
+  "evidence": "67f8f34cf (11-16) banks a tree idle since 2026-08-11 (parent e73ec80c0, the 8.0.0 publish); pushed. 8.0.2 was never tagged (tags v8.0.0, v9.0.0). Landed later by other commits: Collapsible's open: undefined, the segmented tab's touch floor (95c3c22f2, G14), tests/styles/material-css-syntax.test.ts. Not on origin/release/11.2.0: SegmentedTabs' drag interrupt (a newer click or key selection cancels a late fling settle; no 'interrupt' in SegmentedTabs.vue there), Input's enterkeyhint typed as its own enum for Vue 3.5 pins older than the attribute (release still indexes InputHTMLAttributes['enterkeyhint'] under peer vue ^3.5), the verify-export-types and flatten-subpath-types changes, and their specs (tabs-std, disclosure-rotate, tabs-seam, public-surface, collapsible and input contracts). No record names the branch or 8.0.2 (docs/tranches/BL, BM; BK/FINAL.md).",
+  "next_action": "A controls seat reads the fling-then-click race on SegmentedTabs and the enterkeyhint declaration against the oldest Vue 3.5 on release/11.2.0, books what reproduces to 11.2.1 (one commit per row), and records the rest as retired."
+ },
+ {
+  "id": "git/branch/atlas-fixes-on-11.1.0",
+  "title": "inbound/atlas-fixes-on-11.1.0 = u/glass-fixes-on-11.1.0 (3c24e5b4c): atlas's 15 fixes on v11.1.0 (O-372), 14 placed",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:73, :75; docs/tranches/BL/design/ports-1112/LANDING.md; docs/tranches/BL/audit/sp-integ/CLASSIFY.md:124-145",
+  "state": "done",
+  "evidence": "Same sha, local only. None same-subject; two patch-equal on the release line. Each landed by another commit: ef3f0ff3d->8cf140658, c50bbb47a->0b90e33a1 (CommandInput's floor is M-12's own field, rc.3), b4a9086be->9d02f4ae9 (v11.1.2), ec0898700->2891db7b0, 0232e664b->bb885e958, 910154b7c->a91a0fcfa (v11.1.2), 2d263a48c->c61bad04b (v11.1.2), a78517012->74793245b (patch-equal), 14739bca9->5239d467e and e9af5121b (52a, 52b), 30f28f478->d853acd8d, 5faa23e80->3b342164e, adab94c91->fded56da7 (patch-equal, v11.1.2), d7ad3de21->07b6dbe3f (v11.1.2). b1bd7d088 is folded into the carousel cure 980ecba68 (v11.1.2; carousel ROOT.md:808). The nine landed after rc.3 are on release/11.2.0 at b172fbfed, unpublished until rc.4 is tagged. 3c24e5b4c is the open item git/row/57.",
+  "next_action": "None beyond rc.4's tag (held on slider-press, live) and git/row/57."
+ },
+ {
+  "id": "git/row/57",
+  "title": "Row 57: 3c24e5b4c, a ring-off pager's active end dot drawn whole",
+  "tranche": "BL",
+  "kind": "row",
+  "source": "docs/tranches/BL/design/ports-1112/LANDING.md:55 (Routed); docs/tranches/BL/driver/RELEASE-TRAIN.md:156",
+  "state": "needs-run",
+  "target": "B5, riding 11.2.0 as a fix or 11.2.1",
+  "script": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-dock.js",
+  "evidence": "The worm layer still has contain: layout paint on origin/release/11.2.0 (PagerDots.vue:612) and release/11.1.2 (:514); tests/components/pager-dots/worm-containment.test.ts is absent on release/11.2.0. Ports routed it to the dock lane B5 ('No RED on either head ... Land it against a page that shows the cut'). B5's driver bl-1112-dock.js was written 11-29 (fc76e0c4d) and queued in resume/LIVE-2026-11-29.md:18; no run of it exists.",
+  "next_action": "Launch bl-1112-dock.js (B5) with its base moved to release/11.2.0; it lands patches/57-pager-end-dot-whole.patch against a page that shows the cut, or retires the row with that reading."
+ },
+ {
+  "id": "git/branch/release-10.1.6",
+  "title": "release/10.1.6: the 10.1.x patch with the forced-colours Slider focus",
+  "tranche": "BL",
+  "kind": "version",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:91; memory project_glassui_1016_published.md",
+  "state": "done",
+  "target": "10.1.6",
+  "evidence": "Tip eac224950 = tag v10.1.6; npm release-10 = 10.1.6 (census-git.txt:1398). The fix c496246f5 is patch-equal in master and release/11.2.0; the other five commits are the version, ratchet, a WebKit config and the release records (docs/release-10.1.6/, on the tag only). The memory: 'Master merge is not owed separately: 11.0.2 carries the cure.'",
+  "next_action": "None."
+ },
+ {
+  "id": "git/branch/backup-release-11.1.0-fix2",
+  "title": "backup/release-11.1.0-fix2-attempt: the one-commit fix 2 for 11.1.0",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:117",
+  "state": "obsolete",
+  "evidence": "bccb55a8b (11-10), local only. Redone one commit per row in v11.1.0: 617d62f73 (O-212), b6393d385 (O-214), 78db57edf (Collapsible), dd734080e (G13), 95c3c22f2 (G14), 46234f513 (O-179); the fix-2 record 3b7ca18c1. Its switcherless DockLayerGroup (O-211) and playing Slider (K12) moved out of 11.1.0 (2bf4ab813) and stand as INBOUND O-211 and O-236.",
+  "next_action": "None; delete the backup branch. O-211 and O-236 are the inbound ledger's."
+ },
+ {
+  "id": "git/u-lines/ported",
+  "title": "atlas's u/* lines: what glass took from them",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:33, :89 and the u/* rows; docs/tranches/BL/audit/sp-integ/CLASSIFY.md",
+  "state": "done",
+  "evidence": "All 18 local u/* lines (u/dp1..6-glass, u/dp-integ-glass, u/hero-glass, u/fl-G1/G2/RG, u/tp-integ-glass, u/ow-*, u/b7-glass, u/b7-glass-perf) are ancestors of u/sp-integ-glass @ 8b4d8f82b, whose 75 commits CLASSIFY sorts as 3 landed, 3 replaced, 29 port, 40 drop. The 11.1.2 ports landed (git/branch/atlas-fixes-on-11.1.0, and CLASSIFY's found-here rows 60, 61, 62, 64a and 146 as 15a4a4862, 61af93289, 020bbd042, f75b7585f and 8c2edbd54 on release/11.2.0). The M1 ports landed in rc.3: 733e52296 StillConstellation, 8f74af564 run=plain, c8740ebb0 hoverIntent, 0b0db9b70 ExpandableContainer origin, e25bcad7d named dots, 0aa2253f3 --hm-ink (ratchet d515ec44b). u/sp-integ-glass-carousel = u/sp-integ-glass-o29 @ c51ee18a6 adds one commit: glass's carousel cure 980ecba68 ported onto atlas's line (worktree .glass-port-atlas, clean).",
+  "next_action": "None for these halves."
+ },
+ {
+  "id": "git/u-lines/owed",
+  "title": "atlas's u/* lines: the halves glass still owes",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/audit/sp-integ/CLASSIFY.md §2 (DM, PM, 12.0.0); docs/tranches/BL/design/ports-1112/LANDING.md (Routed); docs/tranches/BL/driver/resume/PAUSE-2026-12-03-zone.md:21",
+  "state": "routed",
+  "target": "11.3.0 (DM), 11.4.0 (PM), 12.0.0 (register); rc.4 publish (atlas's note)",
+  "evidence": "CLASSIFY §2: DM inputs (the cut cap, the one-scalar growth, the dwell linger and the first-move intent, rows 12, 64, 66, 74) go to W-I.8 (11.3.0, git/branch/bl-dock-wi8); PM's untouched range and per-end target go to BM's parts minor (11.4.0); the low-blur register (O-260) to 12.0.0. Ports' read-first rows 64 (b), (c), (d) and 146's rings are routed to B6, B4, B9/B10. Atlas waits for word and the stopgap list when rc.4 publishes (PAUSE:21; driver/release/rc4/ATLAS-STOPGAPS.md written at 361a22881). Row 57 is git/row/57.",
+  "next_action": "Each half rides its release's lane; send atlas the rc.4 note with ATLAS-STOPGAPS.md when rc.4 is tagged."
+ },
+ {
+  "id": "git/branch/worktree-agent-ad45af8a",
+  "title": "worktree-agent-ad45af8a27c9ce531: the --glass-engage engaged-material prototype (9 commits, 07-17)",
+  "tranche": "BJ",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:173",
+  "state": "obsolete",
+  "evidence": "224024c3b..8e15fba70 (07-17), local only; --glass-engage exists in no commit of master or origin/release/11.2.0. BL's D5 engagement loop replaced it (dd203cd24 'R-C banked (engagement scalar ...)', b98b89345 'one engage primitive'; design/engagement/).",
+  "next_action": "None; the branch can be deleted."
+ },
+ {
+  "id": "git/branch/worktree-wf_ca1b0f4b-227-71",
+  "title": "worktree-wf_ca1b0f4b-227-71: BG-WS12 P2 prototype (1 commit, 06-28)",
+  "tranche": "BG",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:999",
+  "state": "obsolete",
+  "evidence": "23e8ee690 (06-28). BG is closed (docs/tranches/BG/FINAL.md on master).",
+  "next_action": "None; the branch can be deleted."
+ },
+ {
+  "id": "git/branches/merged",
+  "title": "The other local and remote branches: no commit outside master",
+  "tranche": "BL",
+  "kind": "branch",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:23-1338, :1339-1378",
+  "state": "done",
+  "evidence": "621 local branches besides master (575 of them worktree-*), among them release/10.1..11.1.1, bl/demo and bl/demo-*, bl/ro-loop, ci/*, infra/glass-babb-dev, tranche/BG, tranche/BI and origin/infra/deploy-asset-miss each have 0 commits in master..<branch> (rev-list, 14:15). No remote branch outside master lacks a local copy.",
+  "next_action": "None owed; they can be pruned at will."
+ },
+ {
+  "id": "git/merge/release-11.1.2-to-master",
+  "title": "Merge release/11.1.2 (v11.1.2 to v11.1.4) into master; remove its worktree",
+  "tranche": "BL",
+  "kind": "version",
+  "source": "docs/tranches/BL/driver/RELEASE-TRAIN.md:1113-1114 (section 6.1 steps 9, 10); docs/tranches/BL/driver/resume/totality/census-git.txt:4, :29",
+  "state": "needs-run",
+  "target": "11.1.x close / before 11.2.0 final",
+  "evidence": "release/11.1.2 @ 7d760cd54 has 25 commits outside master and 0 outside release/11.2.0 (rev-list 14:15). Master's last release merge is 1483be54e (v11.1.1, 11-28). ~/Programming/.glass-release-1112 is still a worktree, clean at 7d760cd54. The ports lane's 11.1.x order (rows 44 to 64a) and blob's ten patches have no 11.1.5 booked (ports LANDING 'Ready to land'; lanesA blob/1111x), so the line may still take a patch.",
+  "next_action": "Merge release/11.1.2 into master, then master into release/11.2.0 (D12 counts the second as part of 11.2.0's final); remove the worktree once the orchestrator rules that no 11.1.5 is cut."
+ },
+ {
+  "id": "git/push/master",
+  "title": "Local master is 116 commits ahead of origin/master",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "git -C glass-ui rev-list --count origin/master..master (14:15)",
+  "state": "needs-run",
+  "target": "none",
+  "evidence": "origin/master is 468f382cf (2026-12-01 12:01); master is fac22777a with 116 local commits (all docs: the lane records, drivers and resume pointers of 12-01 to 12-04, 7,756 changed paths, no file over 20 MB). A push to master runs no workflow (ci.yml runs on pull_request; release.yml on v*.*.* tags; deploy-demo on release runs). Every other active branch is level with its origin copy.",
+  "next_action": "Push master (publishing and ssh-add are pre-authorized), so the 12-01 to 12-04 records exist off this Mac."
+ },
+ {
+  "id": "git/merge/release-11.2.0-to-master",
+  "title": "Merge release/11.2.0 into master at 11.2.0 final",
+  "tranche": "BL",
+  "kind": "version",
+  "source": "docs/tranches/BL/driver/RELEASE-TRAIN.md:1126 (section 6.2 step 9); docs/tranches/BL/driver/resume/totality/census-git.txt:27",
+  "state": "routed",
+  "target": "11.2.0",
+  "evidence": "release/11.2.0 @ b172fbfed (rc.4 cut, untagged) has 98 commits outside master. The close lane B18 (glass-11.2.0-close.js) is not written.",
+  "next_action": "B18's close merges it after the 11.2.0 tag."
+ },
+ {
+  "id": "git/stash/0",
+  "title": "stash@{0} (2026-07-30): BK row 5 cure 26: import-dag-v3 build and test (+9736 -1751)",
+  "tranche": "BK",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:12",
+  "state": "obsolete",
+  "evidence": "BK closed at 10.0.0 (docs/tranches/BK/FINAL.md on master); the import-dag-v3 fence was its row's.",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/1",
+  "title": "stash@{1} (2026-07-28): codex 2026-07-28 governance instrument, rejected with salvage (31 files)",
+  "tranche": "BK",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:13",
+  "state": "obsolete",
+  "evidence": "Owner-ratified rejection; its salvage was booked to BK's Phi0 row 1, and BK closed at 10.0.0 (BK/FINAL.md).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/2",
+  "title": "stash@{2} (2026-07-28): codex revert bank: vitest include-union and a truncated motion-probe dump",
+  "tranche": "BK",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:14",
+  "state": "obsolete",
+  "evidence": "A revert bank adjudicated by BK's lane A; BK closed (BK/FINAL.md).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/3",
+  "title": "stash@{3} (2026-07-15): value.js V-formation inbox kept during the Glass 6 publish (untracked file)",
+  "tranche": "BI",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:15",
+  "state": "obsolete",
+  "evidence": "The file landed as docs/tranches/BI/coordination/valuejs-inbox-2026-07-15-v-formation.md (c181f0a78, 07-16).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/4",
+  "title": "stash@{4} (2026-07-15): value.js V-formation inbox kept during the Glass 6 cut (untracked file)",
+  "tranche": "BI",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:16",
+  "state": "obsolete",
+  "evidence": "Same file, landed at c181f0a78 (07-16).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/5",
+  "title": "stash@{5} (2026-06-29): wf_e0ea4250-5e2 mid-integrate state: B4a archive renames staged",
+  "tranche": "BH",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:17",
+  "state": "obsolete",
+  "evidence": "Stashed to clean the tree for a resume; the archive moves then landed as 9724960f3 (BH B4a, 06-29 07:56), flipped DONE at d7ce9bfc4.",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/6",
+  "title": "stash@{6} (2026-06-29): wf_e0ea4250-5e2 mid-integrate state: B4a archive moves partial",
+  "tranche": "BH",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:18",
+  "state": "obsolete",
+  "evidence": "As stash@{5}: B4a landed as 9724960f3 (06-29).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/7",
+  "title": "stash@{7} (2026-06-29): wf_e5647d9f-bbc mid-integrate state: B4a renames staged",
+  "tranche": "BH",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:19",
+  "state": "obsolete",
+  "evidence": "Its message: 'B4a re-does the moves'; B4a landed as 9724960f3 (06-29).",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/8",
+  "title": "stash@{8} (2026-06-28): BG Stage0/WS10 gate scaffolds (proof decoders, routeSeeds)",
+  "tranche": "BG",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:20",
+  "state": "obsolete",
+  "evidence": "BG closed (docs/tranches/BG/FINAL.md); the owner later abrogated most proof gates.",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/stash/9",
+  "title": "stash@{9} (2026-06-28): BG-WS12 animation-congruence prototype residue",
+  "tranche": "BG",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:21",
+  "state": "obsolete",
+  "evidence": "BG closed (BG/FINAL.md); kept only as build-phase reference.",
+  "next_action": "None; droppable with the owner's leave."
+ },
+ {
+  "id": "git/worktree/glass-release-1120",
+  "title": "~/Programming/.glass-release-1120: the release/11.2.0 worktree",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:5",
+  "state": "live",
+  "run_id": "wf_9a8fcf33-968",
+  "target": "11.2.0",
+  "evidence": "Clean at b172fbfed (rc.4 cut, CHANGELOG 0c8e590a6), level with origin. rc.4's tag waits on the slider press sign row being built by slider-press.",
+  "next_action": "None until slider-press lands its row; then rc.4's tag."
+ },
+ {
+  "id": "git/worktree/glass-port-atlas",
+  "title": "~/Programming/.glass-port-atlas: the carousel port onto atlas's line",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:3",
+  "state": "done",
+  "evidence": "Clean at c51ee18a6 on u/sp-integ-glass-carousel (= origin, = u/sp-integ-glass-o29); the port is delivered and atlas recorded the o29 port as sound (PAUSE-2026-12-03-zone.md:54, :68).",
+  "next_action": "None; the worktree can be removed."
+ },
+ {
+  "id": "git/worktree/bl-demo",
+  "title": "glass-ui/.claude/worktrees/bl/demo: the demo site's worktree",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:8",
+  "state": "done",
+  "evidence": "bl/demo @ 8eefeb6dc is in master (22c4ea976) and release/11.2.0; demo P17 closed live (ea78d4015, 11-22). Untracked in it: .p13 to .p17 scratch, .vite-cache, dist-demo.preview.txt and two local-cache configs, all regenerable.",
+  "next_action": "None; the worktree and its scratch can be removed."
+ },
+ {
+  "id": "git/worktree/u-build",
+  "title": "~/Programming/.u-build/b7-glass-perf and sp-integ-glass: atlas's glass worktrees",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:6, :7",
+  "state": "done",
+  "evidence": "sp-integ-glass is clean at 8b4d8f82b; b7-glass-perf (6884554cb, 10-20) holds six modified audit images and JSON under docs/tranches/BA and BI written 10-20 23:09 by a test run. Both are atlas's; glass owes nothing on them.",
+  "next_action": "None for glass."
+ },
+ {
+  "id": "git/worktree/value-js-glass-ui-pinned",
+  "title": "value.js/.claude/worktrees/glass-ui-pinned: a glass tree pinned for value.js at 2e559f7a3 (BI, 07-12)",
+  "tranche": "BI",
+  "kind": "note",
+  "source": "docs/tranches/BL/driver/resume/totality/census-git.txt:9",
+  "state": "obsolete",
+  "evidence": "Detached at 2e559f7a3 with six uncommitted edits from 07-13 (value.js's renamed colour functions: srgbToOKLab -> srgb2oklab and kin, in aurora and glass colour files). The tree is five months behind; it is value.js's pin.",
+  "next_action": "None for glass; value.js removes it when it no longer builds against that pin."
+ },
+ {
+  "id": "git/wc/dock-rail",
+  "title": "Main checkout: dock-rail's modified records and untracked r11/, readings r12/r14/critic-r13, tools r12/r14/critic-r13, suites r12-*",
+  "tranche": "BL",
+  "kind": "lane",
+  "source": "git status --short (14:15)",
+  "state": "live",
+  "run_id": "wf_6c03b5bb-14e",
+  "evidence": "Modified: LANDING.md, ROOT.md (round 12 build, base b172fbfed), SITES.md, critique.md (round 13 critic, 13:06), cure.patch, rows/GM-12.patch. Untracked files dated 10:32 to 13:51 today. r11/ is round 11's record archived by the round-12 seat (ROOT.md: 'Round 11's record and patches are under r11/'). trees/ is gitignored.",
+  "next_action": "The orchestrator commits them with the dock-rail round 13/14 landing."
+ },
+ {
+  "id": "git/wc/sheet-rows",
+  "title": "Main checkout: sheet-rows' modified records and untracked r6/ (LANDING, ROOT, SITES, rows/b172fbfed), r9/, critic9/",
+  "tranche": "BL",
+  "kind": "lane",
+  "source": "git status --short (14:15); resume/PAUSE-2026-12-03-zone.runs.json (uncommitted edit)",
+  "state": "live",
+  "run_id": "wf_52bc6987-897",
+  "script": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r9.js",
+  "evidence": "ROOT.md now heads 'round 9: the detented sheet's whole slide', from 12:47. Round 7's run wf_1fdf93a4-e78 returned its result at 12:46 (journal, 5 lines); round 9 runs as wf_52bc6987-897 (task w8kny8yh8; sheet-rows-critic-9 started 14:11), recorded only in the uncommitted PAUSE edit. fac22777a committed r6's scripts and readings; r6/LANDING.md, ROOT.md, SITES.md (13:04) and rows/b172fbfed/mb-08.patch (12:48) are the round-6/7 records the round-9 seat archived.",
+  "next_action": "Count wf_52bc6987-897 as sheet-rows' live run in place of wf_1fdf93a4-e78; commit these with round 9's landing."
+ },
+ {
+  "id": "git/wc/capsule-slot",
+  "title": "Main checkout: capsule-slot's untracked LANDING, ROOT, SITES, critique, r1/, r2/, readings/, rows/, tools/",
+  "tranche": "BL",
+  "kind": "lane",
+  "source": "git status --short (14:15)",
+  "state": "live",
+  "run_id": "wf_975d0deb-ffc",
+  "evidence": "All untracked; files dated 09:09 to 14:18 today (ROOT.md 14:12). DESIGN.md is tracked (693f99f01, the M-26 driver). trees/ and readings/r2 pictures are gitignored.",
+  "next_action": "Commit with M-26's landing."
+ },
+ {
+  "id": "git/wc/slider-press",
+  "title": "Main checkout: slider-press' untracked folder",
+  "tranche": "BL",
+  "kind": "lane",
+  "source": "git status --short (14:15)",
+  "state": "live",
+  "run_id": "wf_9a8fcf33-968",
+  "evidence": "LANDING.md (13:15), ROOT.md (13:36), SITES.md, cure.patch, readings/ (to 13:47), tools/; trees/ (dist, vite caches) is gitignored. The driver bl-1120-slider-press.js was committed at 361a22881.",
+  "next_action": "Commit with the slider press sign row's landing; rc.4's tag follows."
+ },
+ {
+  "id": "git/wc/resume-pointer",
+  "title": "Main checkout: PAUSE-2026-12-03-zone.md and .runs.json uncommitted",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "git diff docs/tranches/BL/driver/resume/",
+  "state": "live",
+  "evidence": "Two additions after fac22777a: 'Sheet-rows round 9 launched ... wf_52bc6987-897, task w8kny8yh8', and keyframes.js 6.6.1 on npm (12:49) with nothing owed by glass; the runs file gains round 9's runId.",
+  "next_action": "The orchestrator commits it with its next driver commit."
+ },
+ {
+  "id": "git/wc/totality-readers",
+  "title": "Main checkout: totality/readers/ (this audit's ledgers)",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "git status --short (14:15)",
+  "state": "live",
+  "evidence": "The readers' JSON and markdown files written today from 12:33, this one included.",
+  "next_action": "The audit's merge seat commits them with its result."
+ },
+ {
+  "id": "git/wc/surfaces-cache",
+  "title": "Main checkout: surfaces-1112/cache/, 16 empty lock files",
+  "tranche": "BL",
+  "kind": "note",
+  "source": "git status --short (14:15)",
+  "state": "obsolete",
+  "evidence": "Zero-byte .critic*/.seat*.lock files dated 06:01 to 10:17; the surfaces lane closed rounds 2 to 4 at 085694d1b (10:24). They hold no record.",
+  "next_action": "Delete them; nothing to commit."
+ }
+]

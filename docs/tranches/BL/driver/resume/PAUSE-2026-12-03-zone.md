@@ -299,3 +299,16 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - The capsule is M-26 `6af83e43…` over GM-12 `5d289cf5…`. It does not apply over round 14's GM-12 (`ed6f8fa8…`), and the re-cut changes behaviour (fadeIn's start, the visibility stand-down).
 - **Ruling (15:22):** GM-12's fade carries the static tier's veil. Dock-rail build 14 was stopped and resumed with B3 added, so the veil is cured in the same round as B1 and B2 (task `wvquehs11`).
 - **Capsule round 4** (`bl-1120-capsule-slot-r4.js`) is written and queued until GM-12 holds. It re-cuts M-26 over GM-12's final fade and takes B1, B2 and the critic's README notes.
+
+## 2026-12-04 16:04 to 16:09: the totality ledger; the first two of its runs
+
+- **The totality audit** (`wf_1a745893-1d8`, 17 agents) wrote `resume/totality/TOTALITY.md` and `TOTALITY.json`. It holds 1,620 distinct items over BJ, BL and BM: 596 done, 74 obsolete, 12 live, 341 needs-run, 235 routed, 49 owner-decision and 313 dropped. No item is resumable that is not already live.
+  - Neither critic round converged: round 2's critics found 9 missed and 11 wrong, the second revision took them, and no critic read that revision. So the ledger is the working plan, and each run reads its own sources first.
+  - The plan is 32 runs in release order, with glass peaking at four seats: rc.4, rc.5 and 11.2.0 final; eight 11.2.1 lanes; the booking and records seats; then 11.3.0, 11.4.0 and 12.0.0 (BM).
+  - The dates (L8): 11.2.0 this week, ahead of atlas's 9 December. 11.3.0 about Dec 12 to 18, 11.4.0 about Dec 22 to Jan 5, and 12.0.0 in mid-January, each with candidates under `next` as its lanes close. The week goal does not hold for those three; this is put to the owner.
+  - The owner's list is 40 questions with defaults (section 6).
+- **Launched into the free seats (16:09):** atlas's minor round 9 (`bl-1120-atlas-minor-r9.js`, run `wf_5fce86c8-4f5`, task `w3o88vdy7`) and the booking seat (`bl-1204-placement.js`, run `wf_9787dde2-02a`, task `wgai8sbdm`).
+  - The booking seat writes train rows to `RELEASE-TRAIN-PLACEMENT.md` for the orchestrator to merge, and its account to `resume/totality/placement/`.
+- **Glass seats:** slider-press round 2, dock-rail build 14, atlas-minor and the booking seat (four). The desk holds two.
+- **Queued:** rc4-release (after slider-press round 2), capsule round 4 (after GM-12 holds), dock-rail round 15 (only if critic 14 blocks), rc5-release, close-1120, and the records seat once a seat frees.
+  - The records seat never removes atlas's `~/Programming/.glass-port-atlas`, deletes branches only with `-d`, and pushes master only after the private-path rewrite.
