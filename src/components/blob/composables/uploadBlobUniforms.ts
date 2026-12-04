@@ -63,7 +63,7 @@ export function uploadBlobUniforms(
         trailRadLocs,
         paletteLocs,
     } = locs;
-    const { params, rgb, simTimeMs, timeSec, resolveColor, rimColor, paletteStops } = frame;
+    const { params, rgb, simTimeMs, timeSec, rim, stops, satColors } = frame;
 
     // BlobConfig atom destructure. The flat ~50-knob
     // surface collapsed to eight cohesive atoms (types.ts); the per-frame
@@ -88,18 +88,14 @@ export function uploadBlobUniforms(
     gl.uniform3f(U.uBaseColor, rgb[0], rgb[1], rgb[2]);
 
     // Multi-stop palette — 2-4 in-family stops. EMPTY falls
-    // back to uBaseColor (uStopCount <= 1). The stops arrive ALREADY
-    // CONCRETE (the SFC un-wrapped any var()-token via resolveTokenColor
-    // before the renderer resolves them through the `resolveColor`
-    // memo (the `/color` leaf), never the DOM.
-    const stops = paletteStops;
+    // back to uBaseColor (uStopCount <= 1). The stops arrive resolved and eased by the
+    // simulation (the `/color` leaf), never the DOM.
     const stopCount = Math.min(stops.length, MAX_BLOB_STOPS);
     gl.uniform1i(U.uStopCount, stopCount);
     for (let i = 0; i < MAX_BLOB_STOPS; i++) {
         const loc = paletteLocs[i] ?? null;
-        const css = stops[i];
-        if (css) {
-            const p = resolveColor(css);
+        const p = stops[i];
+        if (p) {
             gl.uniform3f(loc, p[0], p[1], p[2]);
         } else {
             gl.uniform3f(loc, rgb[0], rgb[1], rgb[2]);
@@ -112,16 +108,14 @@ export function uploadBlobUniforms(
     // explicit shades (index-aligned to the satellite array), upload each + the per-
     // satellite blend weight (1 where a shade is set, 0 where the satellite stays on the
     // derived palette). The shade strings arrive CONCRETE (the SFC un-wrapped any
-    // var()-token), resolved through the SAME `resolveColor` memo as uBaseColor/uPalette.
-    const satColors = frame.satColors ?? [];
+    // var()-token), resolved and eased by the simulation as uBaseColor/uPalette are.
     const satColorActive = satColors.some((c) => !!c) ? 1 : 0;
     gl.uniform1i(U.uSatColorActive, satColorActive);
     for (let i = 0; i < MAX_SATS; i++) {
         const colLoc = satColorLocs[i] ?? null;
         const amtLoc = satColorAmtLocs[i] ?? null;
-        const css = satColors[i];
-        if (css) {
-            const c = resolveColor(css);
+        const c = satColors[i];
+        if (c) {
             gl.uniform3f(colLoc, c[0], c[1], c[2]);
             gl.uniform1f(amtLoc, 1.0);
         } else {
@@ -325,9 +319,8 @@ export function uploadBlobUniforms(
 
     // Lit glass surface — Blinn-Phong glint + Fresnel rim.
     // `uRimColor` arrives ALREADY CONCRETE (the SFC un-wrapped any
-    // var()-token via resolveTokenColor) and resolves through
-    // the SAME `resolveColor` memo (the `/color` leaf) as `uBaseColor`,
-    // never the DOM. Gated behind `uLit` (default lit).
+    // var()-token via resolveTokenColor) and is resolved and eased with `uBaseColor`
+    // by the simulation (the `/color` leaf), never the DOM. Gated behind `uLit` (default lit).
     // Dressing uniforms flip on for any morph in progress
     // (morphT > 0), so an intermediate morph
     // frame HAS the dressed surface to LERP toward (the shader's `mix(flatRgb, rgb,
@@ -335,7 +328,6 @@ export function uploadBlobUniforms(
     // lit/shadow blocks (zero cost), so leaving uLit/uShadow on for morphT == 0 is moot,
     // but we gate them off there anyway for clarity + a true byte-identical blob upload.
     gl.uniform1f(U.uLit, isDressed && cSurf.lit ? 1.0 : 0.0);
-    const rim = resolveColor(rimColor);
     gl.uniform3f(U.uRimColor, rim[0], rim[1], rim[2]);
     gl.uniform3f(
         U.uLightDir,

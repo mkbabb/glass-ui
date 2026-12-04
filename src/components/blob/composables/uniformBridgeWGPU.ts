@@ -109,7 +109,7 @@ export function packBlobWGPUUniforms(
     frame: BlobFrameState,
 ): BlobWGPUUniformScratch {
     const { f32, i32 } = scratch;
-    const { params, rgb, simTimeMs, timeSec, resolveColor, rimColor, paletteStops } = frame;
+    const { params, rgb, simTimeMs, timeSec, rim, stops } = frame;
 
     const {
         geometry: cGeo,
@@ -227,8 +227,7 @@ export function packBlobWGPUUniforms(
     f32[OFF.base + 2] = rgb[2];
     f32[OFF.base + 3] = morphT;
 
-    // rim: uRimColor.rgb (resolved through the SAME /color memo as uBaseColor)
-    const rim = resolveColor(rimColor);
+    // rim: uRimColor.rgb (resolved and eased with uBaseColor)
     f32[OFF.rim + 0] = rim[0];
     f32[OFF.rim + 1] = rim[1];
     f32[OFF.rim + 2] = rim[2];
@@ -250,13 +249,11 @@ export function packBlobWGPUUniforms(
     f32[OFF.res + 3] = cSurf.shadowSoftness;
 
     // ── palette — write rgb into the vec4 lanes (a=0); empty → uBaseColor. ──
-    const stops = paletteStops;
     const stopCount = Math.min(stops.length, MAX_BLOB_STOPS);
     for (let i = 0; i < MAX_BLOB_STOPS; i++) {
         const base = OFF.palette + i * 4;
-        const css = stops[i];
-        if (css) {
-            const p = resolveColor(css);
+        const p = stops[i];
+        if (p) {
             f32[base + 0] = p[0];
             f32[base + 1] = p[1];
             f32[base + 2] = p[2];
