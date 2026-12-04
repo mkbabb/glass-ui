@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The dock's capsule slot (M-26): mock</title>
+<style>
+/* One scalar draws every dock on this page: --t, 0 folded and 1 open (the dock's --dock-expand-t). */
+@property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Tokens copied by value from release/11.2.0 at 908a3d985. The glass-ui name is beside each. */
+:root, [data-theme="light"] {
+    color-scheme: light;
+    --bg: hsl(40 30% 98%);               /* --background */
+    --fg: hsl(24 10% 10%);               /* --foreground */
+    --veil-ink: oklch(0.28 0.035 70);    /* --glass-veil-ink */
+    --veil-wash: 0.06;                   /* folded plate: --glass-veil-base 0.14 less two --glass-veil-step of 0.04 */
+    --veil-dock: 0.10;                   /* open plate: the base less one step */
+    --shadow-color: hsl(24 10% 10%);     /* --shadow-color: var(--foreground) */
+    --ring: hsl(24 10% 10%);             /* --focus-ring-color */
+    --lens: blur(16px) saturate(1.2);    /* --dock-surface-blur */
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --bg: hsl(24 9% 4%);
+        --fg: hsl(30 14% 90%);
+        --veil-ink: oklch(0.17 0.03 70);
+        --veil-wash: 0.10;
+        --veil-dock: 0.14;
+        --shadow-color: color-mix(in oklab, hsl(24 9% 4%), black 50%);
+        --ring: hsl(48 10% 70%);
+        --lens: blur(16px) saturate(1.3) brightness(1.14);
+    }
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: hsl(24 9% 4%);                 /* --neutral-0 */
+    --fg: hsl(30 14% 90%);
+    --veil-ink: oklch(0.17 0.03 70);
+    --veil-wash: 0.10;                   /* base 0.18 less two steps */
+    --veil-dock: 0.14;
+    --shadow-color: color-mix(in oklab, hsl(24 9% 4%), black 50%);
+    --ring: hsl(48 10% 70%);
+    --lens: blur(16px) saturate(1.3) brightness(1.14);
+}
+
+html {
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+main { max-inline-size: 92rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem; }
+h1 { margin: 0 0 0.75rem; max-inline-size: 20ch; font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+h2 { margin: 0 0 0.875rem; font-size: 1.125rem; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.lede { max-inline-size: 62ch; margin-block-end: 2rem; font-size: 1.0625rem; }
+code { font: inherit; font-weight: 600; }
+
+/* A band is one theme's sheet. */
+.band {
+    margin-block-start: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+    border-radius: 1.25rem;
+    background: var(--bg);
+    color: var(--fg);
+}
+.band.is-turning, .band.is-turning :is(.stage, .pill, .body, .seat, .face, .bars i, .words) {
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;   /* --duration-normal */
+}
+
+.phases { display: grid; gap: 1.25rem 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 44rem) { .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 88rem) { .phases.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+figure { margin: 0; }
+figcaption { max-inline-size: 44ch; margin-block-start: 0.625rem; font-size: 0.875rem; line-height: 1.45; }
+figcaption b { font-weight: 600; }
+
+/* A stage is a piece of page for a dock to float over. The bars are its content: they run
+   under both bodies and show sharp in the cut between them. */
+.stage {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    block-size: 9.5rem;
+    padding: 0 0.25rem 1.25rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+    border-radius: 1rem;
+    background: var(--bg);
+}
+.bars { position: absolute; inset-inline: 0.75rem; inset-block-end: 1.75rem; display: grid; gap: 0.625rem; }
+.bars i { display: block; block-size: 0.5rem; border-radius: 0.25rem; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.bars i:nth-child(2) { inline-size: 88%; justify-self: end; }
+.bars i:nth-child(3) { inline-size: 94%; }
+
+/* ── The dock ────────────────────────────────────────────────────────────────────────────
+   The root's box is the pair's box. It carries the one cast. The two bodies lie in it:
+   .main (the dock's own plate) and .capsule (the capsule's plate), each with the whole
+   material. At rest folded one plate (.pill) paints in their place. */
+.dock {
+    --bw: 1.5px;         /* --dock-plate-border-width */
+    --seat: 40px;        /* --dock-control-size, 2.5rem */
+    --pad-b: 8px;        /* --dock-padding-block, 0.5rem */
+    --pad-i: 12px;       /* --dock-padding-inline, 0.75rem */
+    --pad-c: 8px;        /* --dock-pad-collapsed: the capsule's own pad, both sides */
+    --run-gap: 8px;      /* --dock-run-gap, 0.5rem */
+    --layer-gap: 6px;    /* --dock-layer-gap, 0.375rem: between the capsule's seats */
+    --gap: 8px;          /* --dock-capsule-gap, 0.5rem: the new token */
+    --w: 0.55;           /* --dock-fade-window */
+    --n: 3;              /* run seats in this specimen */
+    --face: 104px;       /* the folded face's inline size in this specimen */
+
+    --cross: calc(var(--seat) + 2 * var(--pad-b));
+    --cap: calc(var(--cross) / 2);                                    /* --dock-cap-rest */
+    --me: calc(2 * var(--pad-i) + var(--n) * var(--seat) + (var(--n) - 1) * var(--run-gap));
+    --mc: calc(var(--pad-c) + var(--face));
+    --k: calc(2 * var(--pad-c) + 2 * var(--seat) + var(--layer-gap));
+    --grow: calc(var(--me) + var(--gap) - var(--mc));                 /* the pair's open size less its folded size */
+
+    /* The two windows on the one scalar. */
+    --neck: clamp(0, calc(var(--t) / var(--w)), 1);
+    --part: clamp(0, calc(1 - (1 - var(--t)) / var(--w)), 1);
+
+    --m: calc(var(--mc) + var(--grow) * var(--t) - var(--gap) * var(--part));   /* the main body's size */
+    --seam: calc(var(--neck) * var(--cap));
+    --edge: rgb(from var(--fg) r g b / calc(5% + 3% * var(--t)));     /* --glass-edge-floating to --glass-edge-dock */
+    --seam-edge: rgb(from var(--fg) r g b / calc((5% + 3% * var(--t)) * var(--neck)));
+    --veil: oklch(from var(--veil-ink) l c h / calc(var(--veil-wash) + (var(--veil-dock) - var(--veil-wash)) * var(--t)));
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    inline-size: max-content;
+    border-radius: 999px;                                             /* --radius-dock: the stadium */
+    box-shadow: 0 0 20px color-mix(in srgb, var(--shadow-color) 14%, transparent);      /* --shadow-dock */
+    color: var(--fg);
+}
+.dock[data-posture="folded"] {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--shadow-color) 12%, transparent);      /* --shadow-dock-collapsed */
+}
+.dock[data-posture="open"] { --t: 1; }
+
+.pill, .body {
+    border: var(--bw) solid var(--edge);
+    background: var(--veil);
+    -webkit-backdrop-filter: var(--lens);
+    backdrop-filter: var(--lens);
+}
+.pill { position: absolute; inset: 0; visibility: hidden; border-radius: inherit; }
+.body { position: relative; z-index: 1; flex: none; block-size: var(--cross); }
+.dock.is-rest[data-posture="folded"] > .pill { visibility: visible; }
+.dock.is-rest[data-posture="folded"] > .body {
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.main {
+    inline-size: var(--m);
+    overflow: hidden;
+    border-inline-end-color: var(--seam-edge);
+    border-start-start-radius: var(--cap);
+    border-end-start-radius: var(--cap);
+    border-start-end-radius: var(--seam);
+    border-end-end-radius: var(--seam);
+}
+.capsule {
+    display: flex;
+    align-items: center;
+    gap: var(--layer-gap);
+    inline-size: var(--k);
+    margin-inline-start: calc(var(--gap) * var(--part));
+    padding-inline: calc(var(--pad-c) - var(--bw));
+    border-inline-start-color: var(--seam-edge);
+    border-start-start-radius: var(--seam);
+    border-end-start-radius: var(--seam);
+    border-start-end-radius: var(--cap);
+    border-end-end-radius: var(--cap);
+}
+
+/* The two faces. Each holds the place it rests at while the body grows about the pair's
+   centre, and fades on the dock's window: the face is gone by 55 % of the travel and the
+   run starts at 45 %. */
+.face, .run { position: absolute; inset-block: 0; margin-block: auto; block-size: var(--seat); display: flex; align-items: center; }
+.face {
+    inset-inline-start: calc(var(--pad-c) - var(--bw) + var(--grow) * var(--t) / 2);
+    inline-size: var(--face);
+    justify-content: center;
+    gap: 6px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: clamp(0, calc(1 - var(--t) / var(--w)), 1);
+}
+.run {
+    inset-inline-start: calc(var(--pad-i) - var(--bw) - var(--grow) * (1 - var(--t)) / 2);
+    gap: var(--run-gap);
+    opacity: var(--part);
+}
+
+button.seat, button.face { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.seat { margin: 0; }
+button.face { margin-inline: 0; margin-block: auto; font-size: 0.875rem; font-weight: 600; }
+.seat {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--seat);
+    block-size: var(--seat);
+    border-radius: 999px;
+    transition: background-color 0.2s;                                /* --duration-fast */
+}
+.seat svg, .face svg { inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+button.seat:not([aria-current], [aria-pressed="true"]):hover, button.face:hover { background-color: color-mix(in srgb, var(--fg) 7%, transparent); }
+.seat.is-current, .seat[aria-current] { background-color: color-mix(in srgb, var(--fg) 10%, transparent); }
+.seat[aria-pressed="true"] { background-color: color-mix(in srgb, var(--fg) 12%, transparent); }
+button.seat:active { background-color: color-mix(in srgb, var(--fg) 15%, transparent); }
+:is(button.seat, button.face, input):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ring) 48%, transparent);                /* the dock's ring */
+    outline-offset: 2px;
+}
+button.face:focus-visible { outline-offset: -2px; }
+[data-theme="light"] .moon, [data-theme="dark"] .sun { display: none; }
+.seat[aria-pressed="true"] .note, .seat:not([aria-pressed="true"]) .bars-glyph { display: none; }
+
+/* 390 wide, open, a coarse pointer: the seats take the 44 px floor, the pair fills its
+   host, and the run gives way under the main body's cut cap. */
+.host { inline-size: min(358px, 100%); }
+.dock.is-narrow { --seat: 44px; --n: 6; inline-size: 100%; }
+.dock.is-narrow > .main { flex: 1 1 0; inline-size: auto; min-inline-size: 0; border-start-end-radius: 16px; border-end-end-radius: 16px; }   /* --dock-cap-cut: --radius-card */
+
+/* ── The live dock ─────────────────────────────────────────────────────────────────────── */
+.live .stage { block-size: clamp(16rem, 38vw, 22rem); padding-block-end: 1.5rem; }
+.words {
+    position: absolute;
+    inset: auto 1.5rem 0.875rem;
+    font-size: clamp(1.5rem, 3.6vw, 2.75rem);
+    line-height: 1.14;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: color-mix(in srgb, var(--fg) 26%, transparent);
+}
+.dock.is-live { --n: 5; }
+.dock.is-live {
+    /* The dock spring, springPreset("dock"): response 0.3, damping 0.88, --spring-dock-settle 0.43s. */
+    transition: --t 430ms linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+}
+.dock.is-live.is-scrubbing { transition: none; }
+@media (max-width: 30rem) {
+    .dock.is-live { --n: 3; }
+    .dock.is-live .run .seat:nth-child(n + 4) { display: none; }
+}
+/* Reduced motion: nothing travels. The new posture lands in one frame and fades in where
+   it stands over --dock-fade-reduced on --exit-curve. (The build's arm also fades the old
+   posture out where it stood.) */
+@media (prefers-reduced-motion: reduce) {
+    .dock.is-live { transition: none; }
+    .dock.is-live.is-landing > * { animation: land 140ms cubic-bezier(0.3, 0.2, 0.7, 0.8); }
+    .band.is-turning, .band.is-turning * { transition: none; }
+}
+@keyframes land { from { opacity: 0; } }
+
+.note-line { max-inline-size: 70ch; margin-block-start: 0.875rem; font-size: 0.9375rem; }
+.instrument { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-block-start: 1rem; font-size: 0.9375rem; }
+.instrument label { font-weight: 600; }
+.instrument input { flex: 1 1 14rem; max-inline-size: 28rem; margin: 0; accent-color: var(--fg); }
+.instrument output { min-inline-size: 24ch; font-variant-numeric: tabular-nums; }
+
+table { border-collapse: collapse; margin-block-start: 0.5rem; font-size: 0.875rem; line-height: 1.45; }
+th, td { padding: 0.3rem 1.25rem 0.3rem 0; border-block-end: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); text-align: start; vertical-align: top; }
+th { font-weight: 600; white-space: nowrap; }
+td { font-variant-numeric: tabular-nums; }
+.tokens { margin-block-start: 2.5rem; overflow-x: auto; }
+.tokens p { max-inline-size: 70ch; font-size: 0.875rem; margin-block-start: 0.75rem; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></symbol>
+    <symbol id="i-details" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13" rx="2.5"/><path d="M4.5 10.5h15M9 4v4M15 4v4"/></symbol>
+    <symbol id="i-kids" viewBox="0 0 24 24"><path d="m12 4.5 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 7.5h12M6 12h12M6 16.5h8"/></symbol>
+    <symbol id="i-rsvp" viewBox="0 0 24 24"><rect x="4" y="6.5" width="16" height="11" rx="2.5"/><path d="m5 8 7 5.5L19 8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.5 7.5 0 0 1 9.8 5a7.5 7.5 0 1 0 9.2 9.2z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9.5 17.5v-11l9-2v11"/><circle cx="7.3" cy="17.5" r="2.2"/><circle cx="16.3" cy="15.5" r="2.2"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M7 15v-4M12 17V7M17 15v-5"/></symbol>
+</svg>
+
+<main>
+    <h1>The dock's capsule slot</h1>
+    <p class="lede">Seats written in the dock's <code>#capsule</code> slot sit inside its folded face. When the dock opens they part from it into a capsule of their own, 8&nbsp;px off its trailing end, and when it folds they join it again. The two seats drawn here are the invitation's: day and night, and the song.</p>
+
+    <!-- The live dock: one instance, first. -->
+    <section class="band live" data-theme="light" data-live>
+        <div class="stage">
+            <p class="words" aria-hidden="true">Folded, the two seats sit inside the dock's face. Open, they stand in a capsule of their own. A press on them never folds or moves the dock.</p>
+            <div class="dock is-live is-rest" data-posture="folded" role="toolbar" aria-orientation="horizontal" aria-label="Cards, day and night, and the song">
+                <span class="pill"></span>
+                <div class="body main">
+                    <button class="face" type="button" aria-expanded="false" aria-label="Open the dock. On top: Details"><svg aria-hidden="true"><use href="#i-details"/></svg><span>Details</span></button>
+                    <div class="run" inert>
+                        <button class="seat" type="button" tabindex="-1" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></button>
+                        <button class="seat" type="button" tabindex="-1" aria-label="Details" aria-current="page"><svg aria-hidden="true"><use href="#i-details"/></svg></button>
+                        <button class="seat" type="button" tabindex="-1" aria-label="RSVP"><svg aria-hidden="true"><use href="#i-rsvp"/></svg></button>
+                        <button class="seat" type="button" tabindex="-1" aria-label="Kids"><svg aria-hidden="true"><use href="#i-kids"/></svg></button>
+                        <button class="seat" type="button" tabindex="-1" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+                    </div>
+                </div>
+                <div class="body capsule">
+                    <button class="seat" type="button" tabindex="-1" data-seat="theme" aria-label="Dark mode" aria-pressed="false"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+                    <button class="seat" type="button" tabindex="-1" data-seat="song" aria-label="The song" aria-pressed="false"><svg class="note" aria-hidden="true"><use href="#i-note"/></svg><svg class="bars-glyph" aria-hidden="true"><use href="#i-bars"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <p class="note-line">Rest the pointer on the face, or press it, to open the dock. A press elsewhere or Escape folds it, and so do six seconds with the pointer away. The pointer resting on the two capsule seats leaves a folded dock folded. Pressing them, in either posture, changes neither body's size or place.</p>
+        <div class="instrument">
+            <label for="scrub">Scrub the split</label>
+            <input id="scrub" type="range" min="0" max="1" step="0.005" value="0">
+            <output id="readout" for="scrub">T 0.00, seam radius 0 px, gap 0.0 px</output>
+        </div>
+    </section>
+
+    <!-- The four phases, light. Each dock below is a picture: the caption carries it. -->
+    <section class="band" data-theme="light">
+        <h2>The four phases, light</h2>
+        <div class="phases is-four">
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock is-rest" data-posture="folded" style="--t: 0" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat"><svg><use href="#i-sun"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Folded, at rest.</b> One plate, one edge, one cast. The two seats sit 8&nbsp;px after the face with no seam between.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock" data-posture="open" style="--t: 0.3" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat"><svg><use href="#i-sun"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Opening, 50&nbsp;ms in.</b> The plate has pinched at the seam: its corners there have rounded to 15&nbsp;px of 28, and the two bodies still touch along 26&nbsp;px. The face is at 0.46.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock is-rest" data-posture="open" style="--t: 1" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat"><svg><use href="#i-sun"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Open, at rest.</b> Two bodies of one material, 8&nbsp;px apart, under the pair's one cast. The page shows sharp in the cut.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock" data-posture="folded" style="--t: 0.7" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat"><svg><use href="#i-sun"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Folding, 50&nbsp;ms in.</b> The cut has closed to 3.7&nbsp;px and the run is at 0.46. The bodies touch at 80&nbsp;ms, and the seam's corners square off over the 180&nbsp;ms after.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- The four phases, dark. -->
+    <section class="band" data-theme="dark">
+        <h2>The four phases, dark</h2>
+        <div class="phases is-four">
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock is-rest" data-posture="folded" style="--t: 0" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat" aria-pressed="true"><svg><use href="#i-moon"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Folded, at rest.</b> The same box as by day: the switch changes the inks and no length.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock" data-posture="open" style="--t: 0.3" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat" aria-pressed="true"><svg><use href="#i-moon"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Opening, 50&nbsp;ms in.</b> Seam corners at 15&nbsp;px, contact along 26&nbsp;px. The seam's edge comes up with the corners.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock is-rest" data-posture="open" style="--t: 1" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat" aria-pressed="true"><svg><use href="#i-moon"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Open, at rest.</b> The capsule 8&nbsp;px off the dock's end, on the dark veil and the dark lens.</figcaption>
+            </figure>
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="dock" data-posture="folded" style="--t: 0.7" aria-hidden="true">
+                        <span class="pill"></span>
+                        <div class="body main">
+                            <span class="face"><svg><use href="#i-details"/></svg><span>Details</span></span>
+                            <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span></div>
+                        </div>
+                        <div class="body capsule"><span class="seat" aria-pressed="true"><svg><use href="#i-moon"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                    </div>
+                </div>
+                <figcaption><b>Folding, 50&nbsp;ms in.</b> The cut at 3.7&nbsp;px, the run at 0.46.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Short on space. -->
+    <section class="band" data-theme="light">
+        <h2>Short on space: 390 wide, open</h2>
+        <div class="phases">
+            <figure>
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="host">
+                        <div class="dock is-narrow is-rest" data-posture="open" style="--t: 1" aria-hidden="true">
+                            <span class="pill"></span>
+                            <div class="body main">
+                                <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span><span class="seat"><svg><use href="#i-kids"/></svg></span><span class="seat"><svg><use href="#i-menu"/></svg></span><span class="seat"><svg><use href="#i-home"/></svg></span></div>
+                            </div>
+                            <div class="body capsule"><span class="seat"><svg><use href="#i-sun"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                        </div>
+                    </div>
+                </div>
+                <figcaption><b>Light.</b> The host is 358&nbsp;px. The capsule keeps its two 44&nbsp;px seats (110&nbsp;px) and its 8&nbsp;px. The run takes the 240&nbsp;px left and scrolls; the main body's trailing cap is cut to 16&nbsp;px to say more seats lie that way.</figcaption>
+            </figure>
+            <figure data-theme="dark">
+                <div class="stage"><div class="bars"><i></i><i></i><i></i></div>
+                    <div class="host">
+                        <div class="dock is-narrow is-rest" data-posture="open" style="--t: 1" aria-hidden="true">
+                            <span class="pill"></span>
+                            <div class="body main">
+                                <div class="run"><span class="seat"><svg><use href="#i-home"/></svg></span><span class="seat is-current"><svg><use href="#i-details"/></svg></span><span class="seat"><svg><use href="#i-rsvp"/></svg></span><span class="seat"><svg><use href="#i-kids"/></svg></span><span class="seat"><svg><use href="#i-menu"/></svg></span><span class="seat"><svg><use href="#i-home"/></svg></span></div>
+                            </div>
+                            <div class="body capsule"><span class="seat" aria-pressed="true"><svg><use href="#i-moon"/></svg></span><span class="seat"><svg><use href="#i-note"/></svg></span></div>
+                        </div>
+                    </div>
+                </div>
+                <figcaption><b>Dark.</b> The same boxes. The capsule never wraps, stacks or hides: the run is the one member that gives way.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="tokens">
+        <h2>What is copied, and what is not drawn</h2>
+        <table>
+            <tr><th scope="row">The dock spring</th><td>response 0.3, damping 0.88, settles in 0.43&nbsp;s; the morph lands at about 265&nbsp;ms</td></tr>
+            <tr><th scope="row">The two windows</th><td>each 0.55 of the travel (<code>--dock-fade-window</code>): the seam's corners over the first, the cut over the last</td></tr>
+            <tr><th scope="row">The cut</th><td>8&nbsp;px (<code>--dock-capsule-gap</code>, new; the gap both sites set between their two docks today)</td></tr>
+            <tr><th scope="row">Seats and pads</th><td>seat 40&nbsp;px (44 on a coarse pointer); block pad 8; inline pad 12; the capsule's own pad 8; 8 between run seats, 6 between capsule seats</td></tr>
+            <tr><th scope="row">Veil</th><td>light <code>oklch(0.28 0.035 70)</code> at 0.06 folded and 0.10 open; dark <code>oklch(0.17 0.03 70)</code> at 0.10 and 0.14</td></tr>
+            <tr><th scope="row">Lens</th><td>light <code>blur(16px) saturate(1.2)</code>; dark <code>blur(16px) saturate(1.3) brightness(1.14)</code></td></tr>
+            <tr><th scope="row">Edge</th><td>1.5&nbsp;px of the foreground at 5&nbsp;% folded and 8&nbsp;% open</td></tr>
+            <tr><th scope="row">Cast</th><td>open <code>0 0 20px</code> of the shadow colour at 14&nbsp;%; folded <code>0 0 12px</code> at 12&nbsp;%</td></tr>
+            <tr><th scope="row">Reduced motion</th><td>a fade of 140&nbsp;ms on <code>cubic-bezier(0.3, 0.2, 0.7, 0.8)</code>, nothing travelling</td></tr>
+        </table>
+        <p>Not drawn: the veil's added ink over a bright backdrop, the plate's grain (2.5&nbsp;%), and the morph's scale (each body here is laid out at the size the dock paints it). Seat faces and glyphs are schematic; the slot does not change them. From <code>release/11.2.0</code> at <code>908a3d985</code>.</p>
+    </section>
+</main>
+
+<script>
+(() => {
+    const band = document.querySelector("[data-live]");
+    if (!band) return;
+    const dock = band.querySelector(".dock");
+    const face = dock.querySelector(".face");
+    const run = dock.querySelector(".run");
+    const capsule = dock.querySelector(".capsule");
+    const theme = dock.querySelector("[data-seat='theme']");
+    const song = dock.querySelector("[data-seat='song']");
+    const scrub = document.querySelector("#scrub");
+    const out = document.querySelector("#readout");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const INTENT = 60;      // HOVER_INTENT_MS
+    const IDLE = 6000;      // DOCK_COLLAPSE_DELAY_MS
+    const W = 0.55;         // --dock-fade-window
+    let intent = 0;
+    let idle = 0;
+    let resting = 0;
+    let frame = 0;
+    let handoff = false;
+    let foldedAt = -Infinity;
+
+    const isOpen = () => dock.dataset.posture === "open";
+    const now = () => Math.min(1, Math.max(0, Number.parseFloat(getComputedStyle(dock).getPropertyValue("--t")) || 0));
+
+    function read(T = now()) {
+        const neck = Math.min(1, T / W);
+        const part = Math.max(0, 1 - (1 - T) / W);
+        scrub.value = String(T);
+        out.textContent = `T ${T.toFixed(2)}, seam radius ${Math.round(neck * 28)} px, gap ${(part * 8).toFixed(1)} px`;
+    }
+
+    function follow() {
+        cancelAnimationFrame(frame);
+        const until = performance.now() + 520;
+        const step = () => {
+            read();
+            if (performance.now() < until) frame = requestAnimationFrame(step);
+        };
+        step();
+    }
+
+    function rest() {
+        clearTimeout(resting);
+        dock.classList.add("is-rest");
+        read();
+    }
+
+    // The toolbar's seats: the run's, then the capsule's. Folded, the run is inert.
+    const seats = () => [...(run.inert ? [] : run.querySelectorAll(".seat")), ...capsule.querySelectorAll(".seat")]
+        .filter((seat) => seat.offsetParent !== null);
+
+    function rove(to) {
+        const all = seats();
+        const stop = to ?? all.find((seat) => seat === document.activeElement)
+            ?? all.find((seat) => seat.hasAttribute("aria-current")) ?? all[0];
+        for (const seat of dock.querySelectorAll(".seat")) seat.tabIndex = seat === stop ? 0 : -1;
+    }
+
+    function set(open) {
+        clearTimeout(intent);
+        clearTimeout(idle);
+        if (isOpen() === open && !dock.style.getPropertyValue("--t")) return;
+        dock.classList.remove("is-rest", "is-scrubbing", "is-landing");
+        dock.style.removeProperty("--t");
+        dock.dataset.posture = open ? "open" : "folded";
+        run.inert = !open;
+        face.inert = open;
+        face.setAttribute("aria-expanded", String(open));
+        if (!open) foldedAt = performance.now();
+        rove();
+        clearTimeout(resting);
+        if (reduced.matches) {
+            void dock.offsetWidth;
+            dock.classList.add("is-landing");
+            rest();
+        } else {
+            resting = setTimeout(rest, 520);
+            follow();
+        }
+    }
+
+    dock.addEventListener("transitionend", (event) => {
+        if (event.target === dock && event.propertyName === "--t") rest();
+    });
+
+    // A pointer that stays on the face opens the dock; one on the capsule's seats does not.
+    face.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || performance.now() - foldedAt < 600) return;
+        clearTimeout(intent);
+        intent = setTimeout(() => set(true), INTENT);
+    });
+    face.addEventListener("pointerleave", () => clearTimeout(intent));
+    const toStop = () => {
+        rove();
+        run.querySelector(".seat[tabindex='0']")?.focus({ preventScroll: true });
+    };
+    face.addEventListener("click", (event) => {
+        set(true);
+        if (event.detail === 0) toStop();
+    });
+    // Keyboard focus on the folded face opens the dock and hands focus to its stop. The fold's
+    // own hand-off back to the face does not.
+    face.addEventListener("focus", () => {
+        if (handoff || isOpen() || !face.matches(":focus-visible")) return;
+        set(true);
+        toStop();
+    });
+
+    dock.addEventListener("pointerenter", () => clearTimeout(idle));
+    dock.addEventListener("pointerleave", (event) => {
+        clearTimeout(idle);
+        if (!isOpen() || event.pointerType !== "mouse") return;
+        idle = setTimeout(() => {
+            if (!dock.matches(":hover")) set(false);
+        }, IDLE);
+    });
+    document.addEventListener("pointerdown", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && (dock.contains(target) || target.closest(".instrument"))) return;
+        set(false);
+    });
+
+    // Keyboard focus on a capsule seat opens a folded dock, as focus on any persistent seat does.
+    capsule.addEventListener("focusin", (event) => {
+        if (!isOpen() && event.target instanceof Element && event.target.matches(":focus-visible")) set(true);
+    });
+
+    dock.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            const inRun = run.contains(document.activeElement);
+            set(false);
+            if (inRun) {
+                handoff = true;
+                face.focus({ preventScroll: true });
+                handoff = false;
+            }
+            return;
+        }
+        const all = seats();
+        const from = all.indexOf(document.activeElement);
+        if (from < 0) return;
+        const to =
+            event.key === "ArrowRight" ? from + 1
+            : event.key === "ArrowLeft" ? from - 1
+            : event.key === "Home" ? 0
+            : event.key === "End" ? all.length - 1
+            : -1;
+        if (to < 0 || to >= all.length || to === from) return;
+        event.preventDefault();
+        rove(all[to]);
+        all[to].focus({ preventScroll: true });
+    });
+
+    // The capsule's seats. Neither changes a length: the dock stays as it is.
+    theme.addEventListener("click", () => {
+        const dark = band.dataset.theme !== "dark";
+        band.classList.add("is-turning");
+        band.dataset.theme = dark ? "dark" : "light";
+        theme.setAttribute("aria-pressed", String(dark));
+        setTimeout(() => band.classList.remove("is-turning"), 340);
+    });
+    song.addEventListener("click", () => {
+        song.setAttribute("aria-pressed", String(song.getAttribute("aria-pressed") !== "true"));
+    });
+
+    scrub.addEventListener("input", () => {
+        clearTimeout(intent);
+        clearTimeout(idle);
+        clearTimeout(resting);
+        cancelAnimationFrame(frame);
+        const T = Number(scrub.value);
+        dock.classList.add("is-scrubbing");
+        dock.classList.remove("is-landing");
+        dock.classList.toggle("is-rest", T === 0 || T === 1);
+        dock.style.setProperty("--t", String(T));
+        dock.dataset.posture = T > 0 ? "open" : "folded";
+        run.inert = T < 1;
+        face.inert = T > 0;
+        face.setAttribute("aria-expanded", String(T > 0));
+        rove();
+        read(T);
+    });
+
+    if (matchMedia("(prefers-color-scheme: dark)").matches) {
+        band.dataset.theme = "dark";
+        theme.setAttribute("aria-pressed", "true");
+    }
+    rove();
+    read(0);
+})();
+</script>
+</body>
+</html>
