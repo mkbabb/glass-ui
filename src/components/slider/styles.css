@@ -265,6 +265,36 @@
         box-shadow var(--duration-fast) var(--ease-standard);
 }
 
+/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
+   root plus an offset from the thumb's own measured size, and the size is read after the
+   first paint, so the thumb at either end moved on its second frame and the page logged
+   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
+   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
+   diameter), which is the place reka settles on, from the first frame. reka writes one
+   edge, the start of the travel, so the same edge is the one set. */
+.glass-slider .slider-thumb {
+    --reka-slider-thumb-transform: none;
+    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
+}
+
+.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
+.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
+    left: var(--slider-thumb-at) !important;
+}
+
+.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
+.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
+    right: var(--slider-thumb-at) !important;
+}
+
+.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
+    bottom: var(--slider-thumb-at) !important;
+}
+
+.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
+    top: var(--slider-thumb-at) !important;
+}
+
 /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
    same breath — the ring is beside it, on the track. */
 .glass-slider:not([data-variant="spectrum"]) .slider-thumb:focus-visible {

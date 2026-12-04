@@ -307,13 +307,17 @@ const loupeShown = computed(
     () => veiled.value && props.orientation !== "vertical",
 );
 
-function valueFraction(): number {
+/** A value's place between min and max, from 0 to 1. */
+function fractionOf(value: number): number {
     const min = props.min ?? 0;
     const max = props.max ?? 100;
-    const values = own.value;
-    const head = values[values.length - 1] ?? min;
     if (max === min) return 0;
-    return Math.min(1, Math.max(0, (head - min) / (max - min)));
+    return Math.min(1, Math.max(0, (value - min) / (max - min)));
+}
+
+function valueFraction(): number {
+    const values = own.value;
+    return fractionOf(values[values.length - 1] ?? props.min ?? 0);
 }
 
 function writeLoupeGeometry(): void {
@@ -573,6 +577,7 @@ onMounted(() => {
             :aria-errormessage="($attrs['aria-errormessage'] as string) ?? undefined"
             :aria-invalid="props.invalid || undefined"
             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
+            :style="{ '--slider-p': fractionOf(value as number) }"
             class="slider-thumb"
         />
     </SliderRoot>
