@@ -24,8 +24,10 @@ describe("Slider", () => {
         expect(wrapper.attributes()).toMatchObject({
             "data-variant": "spectrum",
             "data-size": "lg",
-            "data-control-target": "",
         });
+        // The slider's coarse floor is its own, on its short axis (styles.css): the
+        // shared control floor would also set its length.
+        expect(wrapper.attributes("data-control-target")).toBeUndefined();
     });
 
     it("links label, invalid state, and description to every semantic thumb", () => {

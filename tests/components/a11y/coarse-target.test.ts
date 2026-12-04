@@ -93,20 +93,22 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         expect(declaration).toMatch(/var\(--slider-touch-target,\s*1\.5rem\)/);
     });
 
-    it("BOTH axes are floored — the narrow one swaps with the orientation", () => {
+    it("the SHORT axis is floored, and only it — the narrow one swaps with the orientation", () => {
         // `[data-orientation="vertical"]` puts the 12/20/28px rung on the INLINE
-        // axis (`width: var(--slider-track-height)`) and 12rem on the block axis, so
-        // a block-only floor would leave the vertical slider exactly as thin as the
-        // finding forbids. Asserted against the vertical rule that creates the swap,
-        // so this reds if that geometry ever changes underneath the floor.
+        // axis (`width: var(--slider-track-height)`), so the floor follows it there. The
+        // length is the site's: a floor on it replaced a site's `min-w-*` and ran a
+        // Filters body wider than the phone.
         expect(live).toMatch(
             /\.glass-slider\[data-orientation="vertical"\]\s*\{[^}]*width:\s*var\(--slider-track-height/,
         );
-        const rule = live.match(
-            /@media \(pointer: coarse\)[\s\S]*?\.glass-slider\s*\{([\s\S]*?)\}/,
-        )![1];
-        expect(rule).toMatch(/min-block-size:\s*var\(--slider-target-floor\)/);
-        expect(rule).toMatch(/min-inline-size:\s*var\(--slider-target-floor\)/);
+        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
+        expect(media).toMatch(
+            /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/,
+        );
+        expect(media).toMatch(
+            /\.glass-slider\[data-orientation="vertical"\]\s*\{\s*min-inline-size:\s*var\(--slider-target-floor\);\s*\}/,
+        );
+        expect(media.match(/min-(block|inline)-size/g)).toHaveLength(2);
     });
 
     it("the floor token defaults to the measured 24px, not to the overruled 44px", () => {

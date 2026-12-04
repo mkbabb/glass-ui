@@ -119,15 +119,22 @@
    the ROOT's own box: the root paints nothing and centres its children, the track keeps
    its authored 12/20/28px, and the acquired region is the element reka binds its
    pointer handler to. `max()` is self-limiting, so it can never shrink a target.
-   BOTH AXES, because the narrow one swaps with the orientation: a horizontal slider's
-   short axis is BLOCK, a vertical one's is INLINE. */
+   The floor sets the SHORT axis only, the block size of a horizontal slider and the
+   inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
+   holds. */
 @media (pointer: coarse) {
     .glass-slider {
         --slider-target-floor: max(
             var(--slider-track-height, 0.375rem),
             var(--slider-touch-target, 1.5rem)
         );
+    }
+
+    .glass-slider:not([data-orientation="vertical"]) {
         min-block-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-orientation="vertical"] {
         min-inline-size: var(--slider-target-floor);
     }
 }

@@ -437,7 +437,6 @@ onMounted(() => {
         data-slot="slider"
         ref="sliderRootRef"
         class="glass-slider"
-        data-control-target
         :class="props.class"
         :data-variant="v"
         :data-range="isRange || undefined"
