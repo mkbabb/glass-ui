@@ -1521,3 +1521,304 @@ GM-5, GM-4b and GM-8 are in the release byte for byte and hold. The ports are as
 ### Trees
 
 `trees/cr11-base`, `cr11-r10`, `cr11-cure` (with the library's `dist/`), `cr11-alt` and `cr11-head` (28 to 34 MB each) hold archives of the release with GM-12, round 10's GM-12, my alternative or neither, and my witness builds, nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal by literal path, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r11/` and my readings in `readings/critic-r11/`; the alternative's change is `readings/critic-r11/alt-running-copy.diff`.
+
+## Round 13
+
+Written 2026-12-04 11:35 to 13:08 by an adversarial critic seat (claude-opus-5-5). It judges round 12's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch` (GM-12), the three landed rows and the two ports against the brief, the orchestrator's ruling of 10:27 (`driver/bl-1120-dock-rail-r13.js`: take round 11's S1 into GM-12), round 11's critique, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `b172fbfed`, read with `git log` in `~/Programming/.glass-release-1120` at 11:35, 12:21 and 13:06: unchanged, and rc.4 not yet tagged (the tags run to `v11.2.0-rc.3`). My trees, each an archive with docs/ left out, its own git root and `node_modules` a link (`tools/critic-r13/tree.sh`):
+
+- `trees/cr13-base`: `b172fbfed`;
+- `trees/cr13-r11`: the same with round 11's `rows/GM-12.patch` (`4fea6c25…`) committed;
+- `trees/cr13-cure`: the same with `cure.patch` committed;
+- `trees/cr13-alt`: `cr13-cure` with an 8-line change of mine (B1 below; `readings/critic-r13/alt-drop.diff`), to read a cure. It is a reading, not a patch of this lane's;
+- `trees/cr13-o29`: an archive of atlas's line at `c51ee18a6` with both ports committed.
+
+Patch hashes, as LANDING names them: `cure.patch` and `rows/GM-12.patch` `5d289cf5…` (+1082 −34, 11 files), and unchanged `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…`.
+
+**Browser runs.** Every run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and read, each closed in `finally`; no two of my browser runs overlapped (`tools/critic-r13/chain.sh`, then `chain2.sh` and `idle2.sh`; `readings/critic-r13/chain.log`). `chain.sh` ran the attacks, the leak cells and the hand-off cells, WebKit and Chromium in turn, 11:46 to 11:58. `chain2.sh` ran Chromium 12:09 to 12:14 (the builder's other cells, the first idle read, and the alternative's leak, fade and veil cells), then WebKit 12:38 to 12:42 (the same, in one run), which had waited from 12:14 on the machine's WebKit lock behind other lanes' runs and then for load headroom. `idle2.sh` ran Chromium 12:51 to 12:55, and the veil cell three frames after the fold again 12:56 to 12:57 (Deviations); WebKit read that cell 13:05 to 13:06, after waiting on the lock and for headroom from 12:57. The guard refused or stopped no run. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2, Reduce Motion on.
+
+The page is the builder's (`tools/r10/slim`, fourier's dock shape `pdock`), built from each tree's own source under `guarded --light` (`tools/critic-r13/build-all.sh`, `readings/critic-r13/build.log`). The probes are the builder's `tools/r12/probe-xh.mjs` and `probe-xe.mjs` and round 10's painted probes, unchanged, and two of mine:
+
+- `tools/critic-r13/probe-c13.mjs`, painted read, with modes:
+  - `pseudo`: an unlayered entrance on each persistent seat's `::after`, ended before the fold;
+  - `restyle`: daraksha's `kf-fade` shape ended on each seat's icon, then two frames into the fold the page changes the icons' colour, their `animation-duration` or their `animation-play-state`;
+  - `rate`: a page's Web Animation at rate 2 on the seat and one the page reversed on its icon, folded and reopened two frames in;
+  - `trans`: a page's CSS transition running on the seat's icon at the fold, also reopened two frames in;
+  - `veil`: the witness page's `pd-veil` rules (daraksha's veil on its controls dock: the plate and both seat regions to opacity 0 on their own 233 ms transition) set 60 ms before the fold, or three frames after it (`C13_VEIL_AFTER=3`);
+  - `leak`: 6 folds and opens by script with a page's loop (`inf`), a page's 3000 ms animation begun before each change (`fin`) or the ring's glide (`glide`); then, after two forced collections in Chromium, every live `Animation` and every element out of the document inside a `[data-copy]`, by `Runtime.queryObjects`.
+- `tools/critic-r13/probe-idle.mjs` (Chromium): 12 folds and opens with a page's infinite Web Animation on the seat (and with `C13_CSS=1` an unlayered CSS loop on its icon), then the page cancels its own, and over 2 s the main thread's task time (`Performance.getMetrics` `TaskDuration`), read three times, at about 1, 7 and 13 s; after two forced collections, every live `Animation` and Blink's count of live DOM nodes.
+
+Every read below is the painted read. Every figure is in `readings/critic-r13/sums.txt` (`tools/critic-r13/sums.sh`).
+
+**What I ran:**
+
+- **Stack** (`tools/critic-r13/stack.sh`, the builder's over `cr13-base`; `readings/critic-r13/stack.txt`), each check `git apply --cached` into a scratch index: line for line LANDING's.
+  - GM-4b, GM-8 and GM-5 reverse-apply, each with the patch-id of its commit outside docs/; so do the surfaces lane's four and dock-safari's `landing-11.1.3.patch`;
+  - `cure.patch` (= `rows/GM-12.patch`) applies alone, and over and under the sheet lane's `cure.patch` (`631a185f…`), the one other lane's patch that applies forward, sharing no file; in one order (the release, every forward patch, then GM-12) nothing fails;
+  - `cure.patch`, `rows/GM-12.patch` and `cr13-cure`'s src and tests give one tree (`421527da…`);
+  - dock-frames' `cure-11.1.2.patch` (`89d20ea8…`) shares the hunks LANDING lists, and its release form `0f76cef5b` is an ancestor of `b172fbfed`;
+  - the capsule lane's `M-26.patch` (`28efbdb6…`) applies over GM-12, as LANDING says.
+- **Type-checks and units** (`tools/critic-r13/units.sh`, each under `guarded --light`):
+  - the src type-check on the cure is clean; the test type-check has the release's 2 `FourierField.smoke.test.ts` errors (an unbuilt checkout's self-import, as round 11's critic found);
+  - the lane's test files: the cure 41 files, 388 passed, 1 expected fail, 1 skipped; round 11's row 41, 387, 1, 1; the release 40, 381, 1, 1;
+  - the fade's test: 7 of 7 on the cure; over round 11's source the new case fails at its first check (`expected 'paused' to be 'running'`) and the six before pass, as ROOT says.
+- **Semver.** The cure names no custom property the base lacks and adds no export; `fade` is on `UseDockExpandedSizeReturn`, which the package does not export; `[data-copy]` is in the README.
+- **Ports.** Atlas's line is still at `c51ee18a6`. Both ports are byte-identical to round 7's and apply on an archive of the line alone and in turn; there the src type-check is clean and the ports' three test files pass, 52 of 52 (`readings/critic-r13/o29-*.txt`).
+- **Consumers**, read-only from `origin/master` (daraksha `2ae018b` and fourier `8fa4188`, the heads round 11's critic read): daraksha's veil (`src/veil/veil.css`) fades its controls dock's plate and seat regions on a 233 ms opacity transition and keeps it under Reduce Motion with a layered `!important`; its `ControlsSeat.vue` leaves the dock's outside press to glass, which folds it (B2). Fourier's dock carries the scroll ring (B1).
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no added src comment carries an internal id.
+
+## The verdict
+
+The ruling is built as it reads, and each cell it names that I read holds. The copy runs a page's running animation on the page's clock, so the hand-off of a page's animation is the frame's own advance: behind by 0 in every read, a step of 8.3 to 17.3 ms in Chromium (13.2 and 17.3 two frames in, 8.3 late in the fade where round 11 stepped 99.9, 41.7 on the busy page where round 11 stepped 133.3), and 16 to 73 ms in WebKit (58 and 73 two frames in, 16 late in the fade where round 11 stepped 116, 46 on the busy page where round 11 stepped 182), each the page's own advance over the reopen's frame. The copy's own CSS animations are cancelled, so an entrance the page has ended stays ended in the copy: the largest step at the old place is 0.149 in Chromium and 0.21 in WebKit, whose frames are longer, where round 11's is 1.000. I tried to break the copy with five more kinds of page animation, and it held in both engines (Notes): an ended entrance on a seat's `::after`; an ended `kf-fade` restyled during the fade (colour, duration, play state); a rate of 2; a reversed one; a running CSS transition. The rim keeps a hand-off step of 0 and at most 0.154 to 0.157 of the jump a frame in Chromium, and 0.161 to 0.162 in WebKit (the release, with no fade, steps 0.812 to 0.885 of the jump in one frame there). The page's own seek, restart, reverse, stylesheet pause and script pause stand as the page made them.
+
+GM-12 does not hold, on two blocks, both older than this round and neither read before:
+
+- **B1.** The copies' animations outlive the copies. Every removed copy that carried a held or running animation stays in memory with it, one more per change, and with this round's change a page's loop runs on in each removed copy for the page's life, keeping the page's frame clock going after the page has stopped all its own animation.
+- **B2.** At the place a region moves to, the fade holds the dock's own opacity and rises to the value of the change's frame. If the site fades the dock just then (daraksha's veil, which a desk click on its star starts while the press folds the controls dock), the dock comes up against the site's fade for 140 ms and then drops in one frame. With the veil set just after the fold it drops from 0.97 to 0 in Chromium and from 0.92 or more to 0 in WebKit; with it set just before, from 0.57 to 0.033 in Chromium and from 0.38 or more to 0 in WebKit.
+
+B1 has an 8-line cure that I read (`alt-drop.diff`). B2 needs a change to how the rise ends; I give its direction, unread.
+
+GM-5, GM-4b and GM-8 are in the release byte for byte and hold. The ports are as round 7's critic held them, read again on the line.
+
+## Blocking
+
+### B1. GM-12: a copy's animations outlive the copy; this round's change makes a page's loop run on in every removed copy
+
+**What happens.** For each animation in a moved region, the region loop sets a twin on the copy (`twin.animate(…)`). Round 11's row held every twin paused; this round's runs a page's running one on the page's clock and holds the rest. A copy goes in two places, on a change back (`left?.remove()`) and when the fade ends (`for (const el of allCopies(root)) el.remove()`), and neither cancels what was set on it. A paused animation, or a running one that has not finished, stays on the document's timeline after its target leaves the document, and it keeps its target. So the removed copy, its subtree and its twins stay alive: a held twin (glass's glide, or any page animation that was not running) for the page's life, a running finite one until it reaches its end on a copy nobody sees, and a running infinite one for good. ROOT's table says the copy shows each kind "for the fade's 140 ms". The patch never ends them.
+
+**The reading.** `probe-c13.mjs`'s `leak` cells, Chromium. Each cell is 6 folds and 6 opens by script, 450 ms apart. Then two forced collections (CDP `HeapProfiler.collectGarbage`), and by `Runtime.queryObjects` every live `Animation` whose target is out of the document, and every element out of the document that is a `[data-copy]` region copy (`readings/critic-r13/chromium-c13-leak-*.json`, `alt/chromium-c13-leak-*.json`):
+
+| cell | the release | round 11 | the cure | `cr13-alt` (the cure below) |
+| --- | --- | --- | --- | --- |
+| `inf`: a page's infinite Web Animation on the trailing seat, and an unlayered CSS loop on its icon | 0; 0 | 24 twins, paused; 12 removed copies | **24 twins, running; 12 removed copies** | 0; 0 |
+| `fin`: a page's 3000 ms Web Animation begun 100 ms before each change; read 3.4 s after the last | 0; 0 | 63, paused; 12 | 6, paused; 6 (the 57 that ran on have reached their end) | 0; 0 |
+| `glide`: no page animation; the scroll that folds the dock glides the ring | 0; 0 | 5 of the rim's, paused; 5 removed rim copies | 5, paused; 5 | 0; 0 |
+
+WebKit gives a script no way to force a collection, so its cells (`webkit-c13-leak-*.json`) keep a `WeakRef` to each animation made on an element out of the document and read them after allocating about 100 MB. The same twins were still alive at the read: on the cure the 24 `inf` twins running, 6 `fin` paused and 57 finished, 5 `glide` paused. I count those as alive at the read, not as shown to be kept.
+
+**What it costs while the page rests** (`probe-idle.mjs`, Chromium; 12 folds and opens with the page's loop on the seat, then the page cancels its loop, so `document.getAnimations()` is empty and nothing on screen moves; the main thread's task time over 2 s, read at about 1, 7 and 13 s after the cancel; then, after two forced collections, live animations and Blink's count of live DOM nodes; `readings/critic-r13/alt/chromium-idle2-*.json`):
+
+| tree | the page's loop alone: task time over 2 s at about 2.5, 8.6 and 14.6 s; live DOM nodes after the collection | with a CSS loop on the icon beside it: the same |
+| --- | --- | --- |
+| the release | 0.1, 0.1, 0.1 ms; 141 | 0.1, 0.1, 0.1 ms; 141 |
+| round 11 | 0, 0.1, 0.1 ms; **358** | 0, 0.1, 0.1 ms; **358** |
+| the cure | **26.7, 26.8, 29.4 ms; 358** | **36.4, 23.7, 27.9 ms; 358** |
+| `cr13-alt` | 0.1, 0.1, 0.1 ms; 142 | 0.1, 0.1, 0.1 ms; 142 |
+
+No style recalculation and no layout ran in any of those windows: the cure's time is the page's animation clock serving animations on copies that are no longer in the document. `Runtime.queryObjects` found 2 and 8 of the cure's running there, and 3 and 8 of round 11's paused; it counts only the script wrappers still alive, so those are a floor, and the node count, which is Blink's own, is the measure. The 217 nodes over the release's on round 11 and the cure are removed copies and their subtrees, after 24 changes.
+
+**Why it blocks.** It grows with use and has no bound. Under Reduce Motion each change keeps one copy of each moved region that carried a held or running animation, with its subtree and twins. Fourier's dock carries the scroll ring (`AppDock.vue`, `edge="border"`), and the scroll that folds the dock is the one that glides the ring, so each such fold keeps one more copy of the rim (the `glide` cell). A site loop in a seat (a Web Animation, or an unlayered CSS loop, which `a11y-overrides.css` leaves on its clock) is kept running in every removed copy from this round on. The page then keeps drawing frames after it has stopped everything of its own, so it does work and draws power with nothing moving on screen. The release does none of this. The twins came in at round 7 (`r7/ROOT.md`, the cure of its B1), and I found no reading in the record of a copy after its removal. The retention is round 7's; this round's change makes the retained twins run.
+
+**To clear it** (`readings/critic-r13/alt-drop.diff`, 8 lines, read in `trees/cr13-alt`; a reading, not this lane's patch): take a copy away with every animation set on it.
+
+```ts
+/** Take a copy away with every animation set on it, so none outlives it. */
+function drop(copy: HTMLElement): void {
+    for (const animation of copy.getAnimations({ subtree: true })) animation.cancel();
+    copy.remove();
+}
+```
+
+`drop(left)` on a change back, and `drop(el)` for each of `allCopies(root)` when the fade ends. On `cr13-alt` every leak cell reads 0 and 0 (above), and the resting page's task time is the release's (above). The fade's own cells read as on the cure. In Chromium: the rim's hand-off 0 at 0.85 to 0.903, then at most 0.149 to 0.158 (the cure in the same run: 0 at 0.849 to 0.905, then 0.079 to 0.157); a page's animation behind by 0 and stepping its own advance (25 ms over a 35.6 ms frame; the cure 33.3 over 39.5); the ended entrance at most 0.150 a frame (the cure 0.149); the fold in dark at most 0.134 a place with the overlap at 1 (the cure 0.136). In WebKit, from one read each: the rim 0 at 0.79, then 0.168 to 0.18 (the cure in that run 0.161 to 0.162; the 0.18 came over a 22 ms frame, at the same pace a millisecond); a page's animation behind by 0, stepping 61 ms over a 50 ms frame (the cure 52 over 42); the ended entrance and the fold in dark at most 0.21 a frame, as on the cure. In WebKit's leak cells (no forced collection) the cure's twins read `running` and `paused` at the end, and `cr13-alt`'s `idle`, cancelled. The src type-check is clean, and the dock's and the rim's test directories pass (38 files, 346 passed, 1 expected fail, 1 skipped; `alt-units.txt`). The fade's unit test should gain the case: after the fade ends, and after a change back, every twin made for a copy is cancelled. ROOT's table, the README's sentence on the copy and SITES' line on the copy's clock then hold as written.
+
+### B2. GM-12: a site's own opacity fade on the dock is held off at the new place for the fade's length, then cut to in one frame
+
+**What happens.** At the place a region moves to, the fade starts the region at 0 and raises it to `shown(region)`, and the plate's glass copy there to `strength` (`shown(plate)`); each target is the computed opacity in the change's task. `start()` also writes each animation's first keyframe into the element's own style (`opacity: 0` on the region; the plate is set to `opacity: 0` for the fade), and the fade's script animations composite above the site's. So for the fade's 140 ms the site's own opacity on the plate and the seat regions does not show at the new place:
+
+- a site's transition already running at the change (the veil set just before the fold) goes on underneath, while the dock rises toward the change's value, and shows again when the fade ends: one frame from the fade's value to the site's;
+- a site's change made during the fade (the veil set just after the fold) starts no transition at all, since the element's own opacity is the fade's inline 0 both before and after it. The dock rises to full strength, and when the fade ends it takes the site's end value in one frame.
+
+At the old place nothing is wrong: the copies carry a running transition as a twin and fade out.
+
+**The reading** (`probe-c13.mjs`'s `veil` cell, 2 reads per tree; `readings/critic-r13/alt/<engine>-c13-veil.json` and `<engine>-c13-veil-after3.json`; `sum-veil2.py`). The witness page's `pd-veil` rules are daraksha's veil rules for its controls dock: the plate and both seat regions go to opacity 0 on their own 233 ms ease-out transition. The values are the trailing seat region at the folded place, where the plate's glass reads the same in Chromium; ms from the jump that folds the dock:
+
+| cell | engine | the release | round 11 | the cure | `cr13-alt` (B1's cure) |
+| --- | --- | --- | --- | --- | --- |
+| the veil set 60 ms before the fold | Chromium | a steady fall, 0.57 and 0.62 at the fold, 0 by 177 ms; at most 0.18 a frame | rises from 0 to 0.57 and 0.6, then **0.57 → 0.033 and 0.599 → 0.033 in one frame** at 158 and 160 ms | rises to 0.57, then **0.57 → 0.033 and 0.569 → 0.034** at 158 and 155 ms | the same, 0.569 → 0.033 and 0.551 → 0.019 |
+| | WebKit | a steady fall, at most 0.043 to 0.048 a frame | rises from 0 to 0.386 and 0.384 (the glass to 0.468 and 0.478), then **to 0 in one frame** at 233 and 247 ms | rises to 0.438 and 0.38 (the glass 0.506 and 0.462), then **to 0 in one frame** at 226 and 229 ms | the same, from 0.493 and 0.428 |
+| the veil set three frames after the fold (14 to 21 ms after it) | Chromium | 1 at the fold, then a steady fall, 0.39 at 147 ms; at most 0.06 a frame | rises from 0 to 0.916 and 0.922, then **to 0 in one frame** at 153 and 160 ms | rises to 0.965 and 0.969, then **to 0 in one frame** at 159 and 166 ms | the same, from 0.962 and 0.96 |
+| | WebKit (three frames: 43 to 86 ms after the fold) | 1 at the fold, then a steady fall; at most 0.137 to 0.149 a frame | rises from 0 to 0.943 and 0.976, then **to 0 in one frame** at 229 and 232 ms | rises to 0.992 and 0.918, then **to 0 in one frame** at 273 and 256 ms | the same, from 0.937 and 0.997 |
+
+**Why it blocks.** The owner's law is that nothing changes instantly. Here the dock at its new place comes up while the site is taking it away, and then most or all of it goes in one frame: in the order a click makes, nearly the whole dock (0.97 → 0 in Chromium, up to 0.99 → 0 in WebKit), with the site's 233 ms fade lost. The release fades it as the site asked, at most 0.06 a frame in that order in Chromium and 0.15 in WebKit. daraksha reaches this cell. Its veil keeps the 233 ms fade under Reduce Motion by a layered `!important` (`veil.css`: "the dock steps out as a film begins"). Its controls dock (`ControlsSeat.vue`) leaves the outside press to glass, which folds the dock on `pointerdown` (`useDockState.ts`, `onPointerDownOutside`). Once a word has opened the payload in a tab, a press on the star enters the mode at once (`Star.vue`), so on a desk a click on the star while the controls dock is open folds the dock on the press and starts the veil on the click, tens of ms later, inside the fade: the second row. SITES tells daraksha "Your veil's 233 ms fade on the persistent seats … run on in the copy on your clock", and line 40 says that while the veil hides the dock "the fade stays hidden with it". Both hold for the copy, and for a veil already at rest. They do not hold for the seat and the plate at the new place, which is what the eye follows.
+
+**To clear it** (a direction; I did not read a cure). At the new place the fade should end on the site's live value and leave the element's own style to the site. For a region, the rise can compose with what lies under it instead of pinning it: no inline write, and an additive rise (`composite: "add"`) whose offset runs from `kept − shown(region)` to 0, so that its last frame is the site's own value and a site transition, running or started meanwhile, shows through. The plate's glass copy at the new box takes no twin of the plate's own animations, and the plate is set to 0 for the fade, so it needs the same. Witness `veil` in both orders and both engines, and the fold, the hand-offs and the fold in dark beside it.
+
+## Should fix
+
+- **S1. SITES' veil lines.** Line 40 ("if your page hides the dock (daraksha's veil while a film plays), the fade stays hidden with it") and the daraksha paragraph's "Your veil's 233 ms fade on the persistent seats … run on in the copy on your clock" hold for a veil at rest and for the copy. They do not hold while the veil is fading the dock (B2). They go with B2's cure, and its reading should be named there.
+- **S2. ROOT's table, "for the fade's 140 ms".** The copies' twins outlive the copies (B1). With B1's cure the line holds; the README's sentence on the copy and the table's rows on a held twin should say that the copy's animations end with it.
+- **S3. The leak cells for the record.** The fade's witnesses read each frame of the fade and nothing after it, so nothing in the record could see B1 or the resting page. The `leak` cells and `probe-idle.mjs` (mine, in `tools/critic-r13/`) or the builder's own should stand beside the fade's cells from now on.
+
+## Notes
+
+- **The ruling's cells** (`probe-xh.mjs`; a 3000 ms animation run 800 ms before the jump unless named; ms of the animation's time; 1 or 2 reads per tree):
+
+  | cell | engine | round 11: behind; step | the cure: behind; step (the page's advance over that frame, the frame's length) |
+  | --- | --- | --- | --- |
+  | reopen two frames in | Chromium | 0, 0; 8.4, 8.4 | 0, 0; 17.3, 13.2 (17.3, 13.2; 19.3, 18.1 ms) |
+  | | WebKit | 16, 0; 74, 57 | 0, 0; 58, 73 (58, 73; 47, 60 ms) |
+  | late in the fade (12 frames in in Chromium) | Chromium | 91.7; 99.9 | 0; 8.3 (8.3; 29.3 ms) |
+  | late (6 frames in in WebKit) | WebKit | 100; 116 | 0; 16 (16; 40 ms) |
+  | a busy page (40 ms of script a frame), four frames in | Chromium | 91.5; 133.3 | 0; 41.7 (41.7; 61.4 ms) |
+  | | WebKit | 138; 182 | 0; 46 (46; 72 ms) |
+  | the same move as a CSS animation, two frames in | Chromium | 0; 25.1 | 0; 25 (25; 37.9 ms) |
+  | | WebKit | −1; 76 | 0; 68 (68; 57 ms) |
+
+  The page's own writes (`-lead`): after a seek to 0, 8.5 ms in the next painted frame and 158.5 at 153 ms, against the release's 0 and 150 (Chromium); a reverse moves back from its first frame, with no frame forward. The site's CSS loop and once-through, paused from the stylesheet 400 ms after the reopen, stop at 775.1 against the release's 775 (Chromium). The page's script pause holds where the page paused it (41.6, paused 15.6 ms after the reopen; the release 25, paused 9.7 ms after). WebKit: after the seek 0 in the next painted frame and 166 at 164 ms (the release 0 and 150 at 150); the reverse moves back from its first frame; the stylesheet pause stops at 833, the release's 833 (round 11's 824); the script pause holds at 142, paused 28 ms after the reopen (the release 155, paused 15 ms after).
+- **The rim** (`RJ_REFOLD=2`, 2 reads): Chromium, the cure 0 at 0.85, then at most 0.154 to 0.157 of the jump a frame; round 11's row 0 at 0.844 to 0.85, then 0.113 to 0.158. These are within the ruling's "about a sixth", at the top of it. WebKit, the cure 0 at 0.79, then 0.161 to 0.162; round 11's 0.17 to 0.171; the release, with no fade, steps 0.812 to 0.885 of the jump in one frame.
+- **The ended entrance** (`probe-xe.mjs ended`, 2 reads): Chromium, the cure's copy at the old place falls from 1 with at most 0.149 a frame, its icon at 1 and no CSS animation on it; round 11's drops to 0 in the fold's first frame; WebKit, the cure at most 0.21 a frame, round 11's drops to 0.
+- **The fold in dark** (2 reads): Chromium, round 11's row and the cure at most 0.199 to 0.2 a place, the overlap's glass never below 1, the first frame the seat 0 at its new place and 1 at its old; WebKit 0.21 a place on both, with the same first frame.
+- **What I tried against the copy, and how it held** (`probe-c13.mjs`; 1 or 2 reads per tree in each engine; the copy's paint at the old place, largest one-frame step):
+  - an unlayered entrance on each seat's `::after`, ended before the fold: the cure 0.123 to 0.128 in Chromium and 0.21 in WebKit, a steady fall from 1; round 11's restarts it (1 to 0 in the first frame in Chromium; the copy starts at 0 in WebKit);
+  - daraksha's `kf-fade` ended on each icon, and the page restyling the icons two frames into the fold (their colour, their `animation-duration`, their `animation-play-state: paused`): the cure 0.133 to 0.156 in Chromium and 0.21 in WebKit for all three, so a cancelled CSS animation stays cancelled when the page restyles it; round 11's 0.37 to 1;
+  - a page's Web Animation at rate 2 on the seat and one the page reversed on its icon, folded, and reopened two frames in: the copy's time equals the page's in every frame in both engines (largest gap 0.0 ms; round 11's 234.8 to 267.4 in Chromium, 290 to 338 in WebKit);
+  - a page's CSS transition running on the icon at the fold: the copy's transition equals the page's in every frame in Chromium, folded and reopened. In WebKit, the copy made by the reopen drew its first frame one frame behind (2.130 px where the seat drew 2.475, at the copy's opacity 0.21) and was in step after it. ROOT's table had the transition "from the source"; it is now read.
+- **Records.** LANDING's line table for the capsule slot matches the patch. ROOT's figures that I read again match within a frame.
+- **Parsimony.** This round's change is `dockMorphMeasure.ts` +23 −6, with the test. B1's cure is +8 −2.
+- **Not read by me this round:** the frame read; `probe-p` (`RJ_PAUSED=1`); `RJ_REFOLD=3`; the 600 ms and not-yet-started cells; keyframes' shape; the chevron; GM-8's trigger; the rail; G-HF-CAR-1. GM-5, GM-8 and GM-4b are in the base unchanged.
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is not ready until B1 and B2 are cured and read in both engines: the leak cells and the resting page beside the fade's own, and the veil in both orders;
+  - `cure.patch` is GM-12.
+
+### Deviations
+
+- The first chain's WebKit `rest` part waited on the machine's WebKit lock from 11:58 behind other lanes' runs. At 12:09, before its browser had started, I stopped that chain and the one queued behind it by hand, checked that no process of either was left, and ran `chain2.sh`: every Chromium part first, then every WebKit part in one `guarded --exclusive webkit` run. `chain2.sh`'s WebKit part then waited again, from 12:14 to 12:38.
+- I changed my own probes between parts: `probe-c13.mjs` gained the `veil` mode before its first veil run and `C13_VEIL_AFTER` before the second; `probe-idle.mjs` was first run with one read (`alt/chromium-idle.json`: the release, round 11 and `cr13-alt` 0.1 ms over 2 s, the cure 34.4 ms) and then with three reads and the node count after the collection (`alt/chromium-idle2-*.json`).
+- `idle2.sh`'s first launch (12:44) named no browser in its command, so the guard queued it for a heavy slot. At 12:51, unadmitted, I stopped it and launched it again with `chromium` in its command, which the guard admits from the browser pool, as a browser run should be.
+- The veil cell three frames after the fold first read "did not fold" on every tree (`idle2.sh`, 12:55): the variant skipped the 60 ms before the jump, so there was no frame before the fold to read from. One Chromium read of the cure showed it (`alt/chromium-c13-veil-after3-why.json`: the dock folded at 24 ms). I added 60 ms of frames before the jump and read the cell again (12:56 to 12:57); that reading replaced the first file.
+- The ports were read on an archive of atlas's line in my own tree (`git archive` reads the line's objects only); no file of atlas's worktree was written.
+- `trees/cr13-alt` holds a change of mine to the cure. It is a reading for B1, in my own tree, and no lane's patch.
+
+### Trees
+
+`trees/cr13-base`, `cr13-r11`, `cr13-cure` and `cr13-alt` (29 MB each) hold archives of the release with round 11's GM-12, this round's, B1's reading or neither, with my witness builds; `trees/cr13-o29` (25 MB) holds an archive of atlas's line with the two ports. None holds anything of a branch, and their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal by literal path, `cr13-o29` at 12:59 and the other four at 13:06, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r13/` and my readings in `readings/critic-r13/`; B1's cure is `readings/critic-r13/alt-drop.diff`.
+
+## Round 14
+
+Written 2026-12-04 16:06 to 17:15 by an adversarial critic seat (claude-opus-5-5). It judges round 14's `ROOT.md`, `SITES.md`, `LANDING.md` and `cure.patch` (GM-12) against round 13's critique (B1, B2, S1 to S3), the item the orchestrator added at 15:22 (the static plate's veil, B3 in ROOT), the brief, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `b172fbfed`, read with `git log` in `~/Programming/.glass-release-1120` at 16:06 and 17:06: unchanged, the tags running to `v11.1.4` and `v11.2.0-rc.3`. My trees, each an archive with docs/ left out, its own git root and `node_modules` a link (`tools/critic-r14/tree.sh`):
+
+- `trees/cr14-base`: `b172fbfed`;
+- `trees/cr14-r12`: the same with round 12's `rows/GM-12.patch` (`5d289cf5…`) committed;
+- `trees/cr14-cure`: the same with `cure.patch` as I read it at 16:06 (`5c45888f…`, kept as `readings/critic-r14/cure-as-read.patch`) committed;
+- `trees/cr14-alt`: `cr14-cure` with a 15-line change of mine (B1 and B2 below; `readings/critic-r14/alt-faces.diff`). It is a reading, not a patch of this lane's.
+
+`cure.patch` and `rows/GM-12.patch` were `5c45888f…` at 16:06 and at 17:06. `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…` are unchanged, and the two ports are byte-identical to `r12/o29/`.
+
+**Browser runs.** Every run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and cell, each closed in `finally`; no two of my browser runs overlapped (`tools/critic-r14/chain.sh`, then with `PARTS=rt` and `PARTS=alt`; `readings/critic-r14/chain.log`). WebKit's parts waited on the machine's WebKit lock behind other lanes' runs (16:22 to 16:28, 16:30 to 16:40, 16:40 to 16:49, 16:56 to 16:59) and ran 16:28 to 16:30, 16:40, 16:49 to 16:50, 16:59 to 17:00 and 17:04 to 17:05; Chromium's ran 16:53 to 16:56, 17:00 and 17:05. The guard refused or stopped no run. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2, Reduce Motion on.
+
+The page is the builder's (`tools/r10/slim`, fourier's dock shape `pdock`), built from each tree's own source under `guarded --light` (`tools/critic-r14/build-all.sh`, `readings/critic-r14/build.log`). The probes are the builder's `tools/r14/probe-veil.mjs`, the round-13 critic's `probe-c13.mjs` (`leak`), and two of mine:
+
+- `tools/critic-r14/probe-c14.mjs`: a red 20 px dot is put in the trailing persistent region, and the dock is opened, then folded, by script on Playwright's held page clock (one 16 ms step a frame, which steps the fade, since it runs on the dock's frame clock). Each step is read twice: by **pixels**, a screenshot of the dot's box where the real region now puts it and where it stood before the change (the mean of R − G, as a share of the dot's at rest; the glass under an empty box reads 0.04 to 0.05); and by a **model**, the product from the dot up to the dock's root of each element's opacity and every `opacity()` in its filter, where an element with `display: contents` counts 1, since it has no box. Modes, by what the region holds:
+  - `direct`: the dot, a direct child of the region (a seat whose root is the seat; the control);
+  - `contents`: the dot inside a `display: contents` wrapper (daraksha's SiteDock, below);
+  - `pseudo`: the region's own `::before` painted as the dot (a divider a site draws on the region);
+  - `tfilter` and `tall`: the dot as `direct`, with a site's unlayered `transition: filter 200ms ease-out`, or `transition: all 150ms ease`.
+- `tools/critic-r14/probe-c14rt.mjs`: the same set-up and model on the page's own clock, each frame read after its animation-frame callbacks, style and layout (the painted read), 2 reads per tree.
+
+Every figure below is in `readings/critic-r14/sums.txt` (`tools/critic-r14/sums.sh`, with `sum-c14.py`, `sum-c14rt.py` and the builder's `tools/r14/sumveil.py`).
+
+**What I ran besides:**
+
+- **Stack** (`tools/critic-r14/stack.sh`, the builder's over `cr14-base`; `readings/critic-r14/stack.txt`): line for line LANDING's. GM-4b, GM-8 and GM-5 reverse-apply with the patch-ids of `2f2050b53`, `64ba4a8df` and `49cc730ea`; so do the surfaces lane's four and dock-safari's `landing-11.1.3.patch`. `cure.patch` (= `rows/GM-12.patch`) applies alone, over and under the sheet lane's `cure.patch` (`5d200f87…`), sharing no file; in one order nothing fails. `cure.patch`, `rows/GM-12.patch` and `cr14-cure`'s src and tests give one tree (`4034c81b…`). Dock-frames' `cure-11.1.2.patch` is `89d20ea8…` and its release form `0f76cef5b` is an ancestor of `b172fbfed`.
+- **Type-check and units** (`tools/critic-r14/units.sh`, each under `guarded --light`): the src type-check on the cure is clean. The fade's test file: 10 of 10 on the cure; over round 12's source the three new cases fail (`expected 'running' to be 'idle'`, `expected '0' to be '0.4'`, `expected '' to be '1'`) and the seven before pass, as ROOT says. The lane's test files on the cure: 41 files, 391 passed, 1 expected fail, 1 skipped.
+- **Semver.** The cure names no custom property, export or attribute the base and round 12 lack. `--dock-t` is read by the plate's own clip (dock.css:88 and 91) and the crossfade faces' own opacity; the hold sets its own `clip-path`, so easing it there reaches nothing else.
+- **Ports.** Atlas's line is still at `c51ee18a6`. Each port applies on an archive of the line alone, and GM-6 over GM-5 (in my scratchpad, removed after). I did not type-check or unit-run them again: the bytes are unchanged and the round-13 critic ran them there (52 of 52).
+- **Consumers**, read-only from `origin/master`: daraksha `2ae018b`, fourier `8fa4188`, keyframes `fae4b7c4`, sci-report `bbcbd503`, value.js `b447e4304`.
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no added src comment carries an internal id.
+
+## The verdict
+
+Round 13's two blocks are cured as read. B1: in Chromium, after two forced collections, the cure leaves no twin and no removed copy alive (round 12: 24 twins running, 12 removed copies of 24 nodes), and in WebKit every twin made for a copy reads `idle` (round 12: 24 `running`). B2, daraksha's veil as round 13 read it: with the veil set 60 ms before the fold, the seat where the dock goes steps at most 0.067 in Chromium and 0.014 in WebKit, and the glass 0.13 in Chromium (round 12: 0.537 and 0.374, the glass 0.671); with it set three frames after, at most 0.151 in Chromium, the fade's own rise, and 0.289 over a 72 ms frame in WebKit, where the host's own value falls about as far (round 12: 0.862 and 0.954 at the fade's end). B3's unit case bites on round 12's source and its code reads as ROOT says; I did not read its band in a browser.
+
+GM-12 does not hold, on two blocks, both new with this round's move of the fade's strength from the region's opacity to a filter on each of its children:
+
+- **B1.** A seat inside a `display: contents` wrapper takes no fade at its new place: the filter is set on the wrapper, which paints nothing. daraksha's SiteDock wraps its `#persistent-end` that way, and its Motion page puts Play and Throw there. They land at full strength in the change's first frame beside their copy, also at full strength, at the old place, in both engines, light and dark.
+- **B2.** In WebKit, the fade's inline first keyframe on a seat starts a site's own transition of the seat's filter (`transition: all`, or one naming `filter`), and when the fade ends the seat drops to that transition's value, 0, in one frame, then comes back over about 0.1 s.
+
+Both clear with a 15-line change that I read in both engines (`alt-faces.diff`, below). GM-5, GM-4b and GM-8 are in the release byte for byte, and the ports are unchanged.
+
+## Blocking
+
+### B1. GM-12: a seat inside a `display: contents` wrapper lands at full strength at its new place, beside its copy
+
+**What happens.** At the place a persistent region moves to, the fade sets its `opacity()` filter on each element child of the region (`facesOf`), so that a rim in the slot keeps the dock's box as its containing block. A `display: contents` child generates no box, so a filter on it paints nothing, and what it holds paints at full strength from the change's first frame. Round 12 faded the region's own opacity, which covered whatever the region holds. At the old place the copy is a whole clone, placed absolutely, and fades out. So in the change's first frame the seat shows at full strength at both places, and at the new place it never fades. The same goes for whatever the region paints itself (its `::before` or `::after`, a background or border a site gives it), and for a bare text node, which ROOT names.
+
+**Who meets it.** daraksha's SiteDock (`src/shell/SiteDock.vue`) fills `#persistent-end` with `<div id="dock-persistent-end" class="contents"></div>`, and its Motion page (`src/pages/MotionPage.vue`) teleports Play and Throw into it. SiteDock folds after its linger and opens under the pointer, so under Reduce Motion each change on the Motion page shows two Plays for the fade's length, one of them at full strength throughout. ROOT says otherwise ("What the filter brings with it": "No consumer places one there (fourier's `#persistent-end`, keyframes' `#persistent` and daraksha's seats each hold a component whose root is the seat)"); so does SITES ("the seats that stay on both faces (`#persistent`, `#persistent-end`) … fade out where they were and in where they are, instead of jumping"), and the README's and LANDING's release-note line.
+
+**Why the record did not see it.** The builder's probes read what a persistent region paints as its opacity times "its first child's" `opacity()`, which on daraksha's shape reads the wrapper's filter though it paints nothing, and the witness page puts each `DockControl` straight in the slot.
+
+**The reading** (`probe-c14.mjs`, the held clock, pixels; the dot where the region now puts it: its share in the change's first frame, then its largest one-frame step; an open and a fold each; `readings/critic-r14/<engine>-c14.json`, `-c14-dark.json`):
+
+| cell | engine | the release | round 12 | the cure | `cr14-alt` |
+| --- | --- | --- | --- | --- | --- |
+| `direct` (the control) | Chromium | 1.00 and 0.93 in the first frame: the dot moves in one frame | 0.05, then 0.124 a frame at most | the same as round 12 | the same |
+| | WebKit | 1.00 and 0.96 | 0.05; 0.124 | 0.05; 0.124 | 0.05; 0.124 |
+| `contents` | Chromium | 1.00 and 0.93 | 0.05; 0.124 | **1.00 in the first frame, open and fold, the copy at the old place 1.00 too** | 0.05; 0.124 |
+| | WebKit | 1.00 and 0.97 | 0.05; 0.124 | **1.00, the copy 1.00** | 0.05; 0.124 |
+| `pseudo` | Chromium | 1.00 and 0.93 | 0.05; 0.124 | **1.00, the copy 1.00** | not read |
+| | WebKit | 1.00 and 0.96 | 0.05; 0.124 | **1.00, the copy 1.00** | not read |
+
+In dark (`contents` and `pseudo`, both engines): round 12 0.04 in the first frame and at most 0.129 a frame; the cure 1.00 in the first frame in all eight cells. On the page's own clock (`probe-c14rt.mjs`, `contents`, 2 reads, open and fold; `<engine>-c14rt-<n>.json`): the cure's dot is at 1 in the first painted frame after the change in all eight cells; round 12's starts at 0 and steps at most 0.13 to 0.16 a frame in Chromium and 0.21 to 0.26 in WebKit, whose frames there are 27 to 48 ms; `cr14-alt`'s starts at 0 and steps at most 0.14 to 0.21 in Chromium and 0.21 in WebKit.
+
+**Why it blocks.** Under Reduce Motion a seat that sat in one place appears whole in another in one frame while its copy still stands where it was: the cut the brief's GM-12 exists to end, made worse than the release's, which at least moved one seat. It reaches a shipped consumer, and the record tells that consumer the opposite.
+
+**To clear it** (`alt-faces.diff`, read in `trees/cr14-alt`; a reading, not this lane's patch): set the fade on each box the region's content generates, going through a `display: contents` child to its children.
+
+```ts
+const boxes = (el: Element): Array<HTMLElement | SVGElement> =>
+    getComputedStyle(el).display === "contents"
+        ? [...el.children].flatMap(boxes)
+        : el instanceof HTMLElement || el instanceof SVGElement ? [el] : [];
+return [...region.children].flatMap(boxes);
+```
+
+That leaves the region's own paint and a bare text node uncovered, which no consumer has today; ROOT and SITES should say so, or the region should take the filter itself when nothing in it is placed against the dock's box. The witness should read a `contents` wrapper, and a model that counts such a wrapper as 1 or a pixel read, beside the fade's own cells.
+
+### B2. GM-12 in WebKit: the fade's inline write starts a site's own filter transition on a seat, and the seat drops to it when the fade ends
+
+**What happens.** `start()` writes each animation's first keyframe into the element's own style, so that the change's first frame paints the start in WebKit. This round moved that write from the region's opacity to each seat's `filter` (`filter: … opacity(0)`). On a seat to which a site gives an unlayered transition that covers `filter` (`transition: all …` or one naming it; unlayered, so `a11y-overrides.css` leaves its clock), the write is a change of the seat's own filter, and WebKit starts the site's transition toward `opacity(0)` underneath the fade. When the fade ends, `letGo` cancels the fade and gives the seat its filter back: the seat shows that transition's value, about 0, in one frame, and a reverse transition brings it back. Chromium starts no transition of a property a script animation is running, and reads clean. Round 12 wrote the region's opacity, which a site rarely transitions, and read clean in both.
+
+**The reading** (`probe-c14rt.mjs`, WebKit, the page's own clock, the model; the dot where the region now puts it; 2 reads, an open and a fold each):
+
+| cell | round 12 | the cure | `cr14-alt` |
+| --- | --- | --- | --- |
+| `tfilter` (`transition: filter 200ms ease-out`) | rises from 0 to 1, at most 0.16 to 0.21 a frame | rises to 0.91, 0.987, 0.969 and 0.997, then **0 in one frame** at 205, 267, 227 and 254 ms after the change (frames of 35 to 60 ms), back above 0.9 about 100 to 130 ms later | rises from 0 to 1, at most 0.154 to 0.21 a frame |
+| `tall` (`transition: all 150ms ease`) | the same, at most 0.14 to 0.21 | rises to 0.899, 0.912, 0.949 and 0.937, then **0 in one frame** at 222, 264, 247 and 257 ms, back above 0.9 about 45 to 75 ms later | at most 0.21 to 0.219 |
+
+On the held clock the same dip shows by pixels, shallower because the clock holds the fade but not the site's transition: `tfilter` 0.94 → 0.47 and 0.45 → 0.93 and 0.95 by day, 0.94 → 0.46 and 0.50 by night; `tall` 0.94 → 0.67 and 0.70 → 1.00. Chromium, both clocks and both trees: no dip (on its own clock the largest step after the first frame is 0.11 to 0.2).
+
+**Why it blocks.** It is an instant change of the whole seat, twice, made by glass in the engine Safari runs, and new this round. No consumer's persistent seat carries such a transition today (fourier's, keyframes' and daraksha's transition opacity, scale and colour), but `transition: all` in a site's own stylesheet is a common way to write one, and the README and SITES promise the site's own transitions are left as they are.
+
+**To clear it** (in the same `alt-faces.diff`): give each seat its own filter back on the fade's second frame, once the fade's paused animation has painted, not at its end. The site's transition then turns back at once under the fade and is done long before it ends, so nothing changes in the seat's own style when the fade lets go. The fade's own first frame stays the start in both engines (the `direct` cells above). The fade's unit test reads the seat's inline filter in the case this round added for B2 ("leaves the plate's and a seat's opacity to the host…": `expected '' to match /opacity\(/` on `cr14-alt`, the other nine passing; `readings/critic-r14/alt-fade-unit.txt`) and would read the seat's animation instead; the src type-check is clean (`alt.tsc-src.txt`). On `cr14-alt` daraksha's veil reads as on the cure: set before the fold, the seat where the dock goes at most 0.064 in Chromium and 0.01 in WebKit; set three frames after, 0.21 over a 4 ms row in Chromium (the fade's own rise) and 0.243 over a 58 ms frame in WebKit.
+
+## Should fix
+
+- **S1. The dock's shadow when a site turns it off during the fade.** Read again: with daraksha's veil set three frames after the fold, the shadow at the folded box rises with the incoming glass to 0.054 and 0.055 and then drops 0.051 (Chromium, 22 ms frame) and 0.049 (WebKit, 72 ms frame) in one frame at the fade's end, its whole remaining value; round 12 dropped 0.103 and 0.114 there. Against the shadow's 0.12 to 0.14 at rest that is about 0.4 of its change in one frame, over the brief's third, where the release follows the site's 233 ms fade (at most 0.015 a frame, the builder's figure). ROOT and SITES state it. One thing I found: Chromium starts no CSS transition of a property a script animation is running, so holding the root's shadow off with an animation in place of the inline `none` would not let the site's transition run underneath either. Curing it or accepting it as a residual needs a ruling.
+- **S2. The records' seat claims.** ROOT's "No consumer places one there" and the daraksha seats line, SITES' line on the persistent seats, the README's sentence and LANDING's release-note line go with B1's cure and should name what it leaves (the region's own paint, a bare text node). The witness's model reads a `contents` wrapper as painting; it should count it as 1, or read pixels.
+- **S3. A change made during a fade that is not a change back** (ROOT, "What it leaves"; unread by the builder and by me). The hold's ease is cancelled and the hold falls back to its inline first keyframe, the old posture's tint and now the old veil tier, as it fades out: by day on a static dock up to the whole 9.46 levels the overlap had eased, in one frame. Writing the look it showed (`look`, already read in that loop) into the hold's style before its fade out would keep it, as the glass and edge copies already do on a change back.
+
+## Notes
+
+- **B1 (the leak), read again** (`probe-c13.mjs leak`, `inf`, 6 folds and opens; `readings/critic-r14/<engine>-leak-inf.json`): Chromium, after two forced collections, round 12 holds 24 twins running on copies out of the document and 12 removed copies (24 nodes); the cure 0 and 0, the page's own 2 running and 3 finished animations as on both. WebKit: 24 twins made on each, `running` on round 12 and `idle` on the cure.
+- **B2 (the veil), read again** (`probe-veil.mjs`, 1 read per tree; `<engine>-veil-before.json`, `-veil-after3.json`): as in the verdict. With the veil set before the fold in WebKit the copy at the old place falls 0.489 over the fold's 99 ms frame (round 12 0.239 over 92 ms); the builder read 0.404 and 0.341 over 78 and 64 ms frames there. It is the site's fade over a long frame, as ROOT says, and the seat where the dock goes steps 0.014.
+- **The plate's `visibility: hidden`.** I looked for what it changes against round 12's `opacity: 0`. A press on the hidden plate falls to the dock's root, which takes pointer events (also under `[data-reserve]`, dock.css:264 to 267), so the dock still absorbs it. No glass rule sets `visibility` on the plate or its pseudo-elements.
+- **`fadeBy` and a site's own filter.** A seat whose own filter holds a `url()` reference would have its fade's two keyframes interpolate discretely (Filter Effects interpolates lists of filter functions only), cutting from 0 to 1 halfway (from the spec; not read). No consumer has one; it belongs with ROOT's "A host's own filter on a seat".
+- **Not read by me this round:** B3's band in a browser (the capsule critic's `veil` cell); keyframes' shape; the rim's hand-off; the ended entrance; the resting page (`probe-idle.mjs`); the fold in dark on the builder's probe (my dark cells read the dot); GM-5, GM-8 and GM-4b (in the release unchanged); G-HF-CAR-1; the ports' units.
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is not ready until B1 and B2 are cured and read in both engines, with a `contents` wrapper and a seat with a site's filter transition beside the fade's own cells;
+  - `cure.patch` is GM-12.
+
+### Deviations
+
+- My first runs of `cr14-alt` (WebKit 17:02 to 17:03, Chromium 17:03) ran on a build made before a fix to my own change: its first version did not type-check, and its build threw in the fade's frame callback. I moved those readings to `readings/critic-r14/stale-alt/`, rebuilt the page at 17:03:54, checked that the build carries both changes, and ran the part again (17:04 to 17:05). Every `cr14-alt` figure above is from that run.
+- The ports were checked on an archive of atlas's line in my scratchpad, removed after; no file of atlas's worktree was written.
+- `trees/cr14-alt` holds a change of mine to the cure. It is a reading for B1 and B2, in my own tree, and no lane's patch.
+
+### Trees
+
+`trees/cr14-base`, `cr14-r12`, `cr14-cure` and `cr14-alt` (29 MB each) hold archives of the release with round 12's GM-12, this round's, this round's with my reading, or none, with my witness builds; none holds anything of a branch, and their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal by literal path at 17:06, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r14/` and my readings in `readings/critic-r14/`; the reading for B1 and B2 is `readings/critic-r14/alt-faces.diff`.

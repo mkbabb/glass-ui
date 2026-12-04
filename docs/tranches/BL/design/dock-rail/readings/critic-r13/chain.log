@@ -1,0 +1,37 @@
+11:46:20 start webkit attack
+11:51:09 end webkit attack rc=0
+11:51:09 start chromium attack
+11:52:22 end chromium attack rc=0
+11:52:22 start webkit leak
+11:53:56 end webkit leak rc=0
+11:53:56 start chromium leak
+11:55:28 end chromium leak rc=0
+11:55:28 start webkit hold
+11:56:57 end webkit hold rc=0
+11:56:57 start chromium hold
+11:58:19 end chromium hold rc=0
+11:58:19 start webkit rest
+12:09:16 chain2 (the first chain stopped by me while its webkit rest part waited on the lock)
+12:09:16 start chromium rest
+12:10:40 end chromium rest rc=0
+12:10:40 start chromium idle
+12:11:48 end chromium idle rc=0
+12:11:48 start chromium leak
+12:12:55 end chromium leak rc=0
+12:12:55 start chromium fade
+12:13:36 end chromium fade rc=0
+12:13:36 start chromium veil
+12:14:03 end chromium veil rc=0
+12:14:03 start webkit rest, alt leak, fade, veil
+12:42:34 end webkit all rc=0
+12:42:34 chain2 done
+12:44:29 start chromium idle2 (idle2.sh)
+12:51:50 the guarded idle2 run stopped by me while it waited, unadmitted, in the heavy pool (its command named no browser); started again as a browser run
+12:51:53 start chromium idle2 (idle2.sh chromium)
+12:55:56 end chromium idle2 rc=0
+12:56:30 start chromium veil-after debug read (cr13-cure)
+12:56:37 end
+12:56:47 start chromium veil-after (60 ms of frames before the jump)
+12:57:36 end chromium veil-after
+12:57:53 start webkit veil-after
+13:05:59 end webkit veil-after rc=0

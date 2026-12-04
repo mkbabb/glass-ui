@@ -1,0 +1,82 @@
+{
+ "engine": "chromium",
+ "version": "149.0.7827.55",
+ "when": "2026-12-04T16:44:07.506Z",
+ "env": {
+  "C13_REFOLD": 0,
+  "C13_RESTYLE": null,
+  "C13_CYCLES": "6"
+ },
+ "cells": {
+  "cr13-base/leak-fin/1": {
+   "kind": "fin",
+   "cycles": 6,
+   "twins": {
+    "made": 0,
+    "alive": 0,
+    "by": {},
+    "copiesNow": 0,
+    "collapsed": true
+   },
+   "heap": {
+    "total": 0,
+    "by": {},
+    "notAnimations": 0
+   },
+   "copies": {
+    "detachedCopies": 0,
+    "detachedCopyNodes": 0
+   }
+  },
+  "cr13-r11/leak-fin/1": {
+   "kind": "fin",
+   "cycles": 6,
+   "twins": {
+    "made": 63,
+    "alive": 63,
+    "by": {
+     "paused/out": 63
+    },
+    "copiesNow": 0,
+    "collapsed": true
+   },
+   "heap": {
+    "total": 67,
+    "by": {
+     "paused/out/fin": 63,
+     "finished/in/fin": 3
+    },
+    "notAnimations": 1
+   },
+   "copies": {
+    "detachedCopies": 12,
+    "detachedCopyNodes": 24
+   }
+  },
+  "cr13-cure/leak-fin/1": {
+   "kind": "fin",
+   "cycles": 6,
+   "twins": {
+    "made": 63,
+    "alive": 6,
+    "by": {
+     "paused/out": 6
+    },
+    "copiesNow": 0,
+    "collapsed": true
+   },
+   "heap": {
+    "total": 10,
+    "by": {
+     "paused/out/fin": 6,
+     "finished/in/fin": 3
+    },
+    "notAnimations": 1
+   },
+   "copies": {
+    "detachedCopies": 6,
+    "detachedCopyNodes": 12
+   }
+  }
+ }
+}

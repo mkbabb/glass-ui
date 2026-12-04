@@ -1,0 +1,17 @@
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > never writes to the page's own animations, whatever their state 33ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > runs the page's running animations on in a copy, on the page's clock, and holds the rest 15ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > leaves the page's own pause, seek, restart and reverse during the fade as it made them 13ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > hands glass's own glide back from what its copy drew, on the fade's clock 11ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > hands glass's own glide back though it has ended since 10ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > starts glass's own glide begun since the copy from its start, in step with a held one 8ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > starts one begun since from its start though it has ended, in step with a held one 8ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > takes a copy away with every animation set on it, on a change back and at the end 9ms
+ ✓ tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > leaves the plate's and a seat's opacity to the host, the plate's copies following it 7ms
+ × tests/components/custom/dock/dockMorphMeasure.fade-veil.test.ts > the reduced-motion fade on a change back > keeps the veil's tier each plate copy was cut at, and eases the overlap's 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '' to be '1' // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+rc=1

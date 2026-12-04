@@ -1,0 +1,29 @@
+16:22:50 queue webkit c14
+16:30:06 webkit c14 rc=0
+16:30:06 queue webkit veil
+16:40:55 webkit veil rc=0
+16:40:55 queue webkit leak
+16:50:04 webkit leak rc=0
+16:50:04 queue chromium c14
+16:55:07 chromium c14 rc=0
+16:55:07 queue chromium veil
+16:56:23 chromium veil rc=0
+16:56:23 queue chromium leak
+16:56:46 chromium leak rc=0
+16:56:46 chain done
+16:56:46 queue webkit rt
+17:00:08 webkit rt rc=0
+17:00:08 queue chromium rt
+17:00:49 chromium rt rc=0
+17:00:49 chain done
+17:02:28 queue webkit alt
+17:03:10 webkit alt rc=0
+17:03:10 queue chromium alt
+17:03:46 chromium alt rc=0
+17:03:46 chain done
+17:04:01 the alt reads before 17:03:54 ran on a stale build of cr14-alt (its first version, which did not type-check); moved to readings/critic-r14/stale-alt/ and run again
+17:04:01 queue webkit alt
+17:05:01 webkit alt rc=0
+17:05:01 queue chromium alt
+17:05:50 chromium alt rc=0
+17:05:50 chain done

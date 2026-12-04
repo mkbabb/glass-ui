@@ -1,0 +1,173 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 36a2222..af7958c 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -125,7 +125,8 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   context and retain their own focus and dismissal semantics.
+ - Collapse, resize, and layer transitions share the dock spring. Under reduced motion the
+   dock lands in its new posture at once and fades over 140 ms: the plate holds its glass
+-  where its two boxes overlap and cross-fades outside it, the faces, the persistent
++  where its two boxes overlap, its tint (a static plate's veil too) easing across, and
++  cross-fades outside it, each box in its own tint, the faces, the persistent
+   regions and anything placed in the dock's box (a border rim) fade out where they were
+   and in where they are, the run's selected plate fades from the seat it leaves to the
+   seat it reaches, and the open seat's width eases on the same clock, as does a run that
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 78f347c..47912e3 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -765,7 +765,7 @@ export function useDockExpandedSize(
+             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
+             shadow: style.boxShadow,
+             plate: Object.fromEntries(
+-                ["background-color", "border-color", "backdrop-filter"].map(
++                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+                     (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
+                 ),
+             ),
+@@ -780,10 +780,11 @@ export function useDockExpandedSize(
+      * the root's shadow stand down, and copies of the plate (`[data-copy]`) carry the
+      * change over `--dock-fade-reduced` on `--exit-curve`:
+      * - Where the two boxes overlap, one copy holds the glass at full strength throughout,
+-     *   its ink eased from the old posture's to the new's. So the plate there never thins
++     *   its ink eased from the old posture's to the new's, the veil's tier with it (a static
++     *   plate paints its veil as an image, on that tier). So the plate there never thins
+      *   and no second backdrop stacks on it.
+-     * - Outside the overlap, the old box's glass fades out, in the paint it showed, and the
+-     *   new box's fades in, each with its own shadow.
++     * - Outside the overlap, the old box's glass fades out, in the paint and the tier it
++     *   showed, and the new box's fades in, each with its own shadow.
+      * - The two edges cross-fade, the old one out and the new one in.
+      * Each persistent region, and anything a host placed in the dock's box (a border rim),
+      * that the change moved fades out at the box it painted, as a copy that holds glass's
+@@ -812,6 +813,8 @@ export function useDockExpandedSize(
+      * fade, and WebKit could paint the first frame before the fade had started.
+      * [2026-12-04 · 11.2.0] ~~the fade set the plate's and each region's opacity~~: a host's
+      * fade of the dock was held off where the dock went and cut to when the fade ended.
++     * ~~The copies took the veil's tier from the dock~~: a static plate's veil changed tier
++     * in the change's first frame.
+      */
+     let firstPaint: {
+         boxes: Map<HTMLElement, DOMRect>;
+@@ -941,6 +944,7 @@ export function useDockExpandedSize(
+         const style = getComputedStyle(root);
+         const shadow = style.boxShadow;
+         const ink = getComputedStyle(plate);
++        const tier = ink.getPropertyValue("--dock-expand-t").trim();
+         const timing = {
+             duration: milliseconds(style.getPropertyValue("--dock-fade-reduced"), 140),
+             easing: style.getPropertyValue("--exit-curve").trim() || "ease-out",
+@@ -985,9 +989,10 @@ export function useDockExpandedSize(
+             el.style.setProperty("width", `${box.width / k}px`);
+             el.style.setProperty("height", `${box.height / k}px`);
+         };
+-        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). The
+-        // copy that leaves keeps the paint it showed, so a host rule keyed on the posture's
+-        // class does not restyle it while it fades.
++        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). Each
++        // keeps the veil's tier it was cut at, and the copy that leaves the paint it showed,
++        // so neither the dock's next change nor a host rule keyed on the posture's class
++        // restyles it while it fades.
+         const old = { radius: paint.radius, shadow: paint.shadow, plate: paint.plate };
+         const copy = (part: "glass" | "edge", box: DOMRect, look?: typeof old) => {
+             const el = plate.cloneNode(false) as HTMLElement;
+@@ -997,6 +1002,7 @@ export function useDockExpandedSize(
+             el.style.setProperty("transition", "none", "important");
+             el.style.setProperty("pointer-events", "none");
+             el.style.setProperty("clip-path", "none");
++            el.style.setProperty("--dock-expand-t", tier);
+             if (look) {
+                 el.style.setProperty("border-radius", look.radius);
+                 for (const [property, value] of Object.entries(look.plate)) {
+@@ -1035,13 +1041,13 @@ export function useDockExpandedSize(
+         for (const el of running) {
+             const from = fadeOf(el);
+             const now = getComputedStyle(el);
+-            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter };
++            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter, "--dock-t": now.getPropertyValue("--dock-t") };
+             for (const animation of el.getAnimations()) {
+                 if (fading?.runs.includes(animation)) animation.cancel();
+             }
+             el.style.removeProperty("filter");
+             if (returning && el.dataset.copy === "hold") {
+-                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }]);
++                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter, "--dock-t": tier }]);
+             } else if (returning && back.includes(el)) {
+                 const animation = fadeIn(el, from);
+                 if (el.dataset.copy === "glass") returned = animation;
+@@ -1063,8 +1069,9 @@ export function useDockExpandedSize(
+         const enterGlass = returning ? null : copy("glass", base);
+         const enterEdge = returning ? null : copy("edge", base);
+         if (enterGlass && enterEdge && running.length === 0) {
+-            // The overlap, held by one copy at full strength whose ink eases to the new
+-            // posture's; outside it, each box's glass has its own fade.
++            // The overlap, held by one copy at full strength whose ink and veil's tier ease to
++            // the new posture's (the tier on `--dock-t`, a registered number, as the dock's
++            // own does not interpolate); outside it, each box's glass has its own fade.
+             const overlap = overlapOf(was, cornersOf(paint.corners, was, k), base, cornersOf(CORNERS.map((c) => ink.getPropertyValue(c)), base, k));
+             const leaveGlass = copy("glass", was, old);
+             const leaveEdge = copy("edge", was, old);
+@@ -1078,10 +1085,11 @@ export function useDockExpandedSize(
+                 holding.setAttribute("data-copy", "hold");
+                 holding.style.setProperty("box-shadow", "none");
+                 holding.style.setProperty("clip-path", `path("${roundedPath(overlap, base, k)}")`);
++                holding.style.setProperty("--dock-expand-t", "var(--dock-t)");
+                 leaveEdge.before(holding);
+                 start(holding, [
+-                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter },
+-                    { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter },
++                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter, "--dock-t": paint.plate["--dock-expand-t"] || tier },
++                    { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter, "--dock-t": tier },
+                 ]);
+             }
+         } else if (enterGlass && enterEdge) {
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 2769d1b..49ca120 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -14,7 +14,8 @@ import { mountComposable } from "../../../utils/mountComposable";
+  * `cancel()` dropping its hold, and `getAnimations()` leaving out one that has ended with
+  * no fill forwards, as the engines do. Each animation counts the script writes made to it.
+  * A copy goes with every animation set on it, and the fade leaves the opacity of the plate
+- * and of each seat to the host.
++ * and of each seat to the host. Each plate copy keeps the veil's tier it was cut at, and
++ * the overlap's eases on the fade's clock.
+  */
+ 
+ let now = 0;
+@@ -182,6 +183,7 @@ function dock() {
+         box = to === "open" ? OPEN : FOLDED;
+         rects.set(root, box);
+         rects.set(plate, { ...box, left: 0, top: 0 });
++        plate.style.setProperty("--dock-expand-t", to === "open" ? "1" : "0");
+         rects.set(seat, to === "open" ? SEAT_OPEN : SEAT_FOLDED);
+     };
+     at("open");
+@@ -465,4 +467,27 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(d.seat.style.getPropertyValue("opacity")).toBe("0.4");
+         expect(d.icon.style.getPropertyValue("filter")).toBe("");
+     });
++
++    it("keeps the veil's tier each plate copy was cut at, and eases the overlap's", () => {
++        const d = fold();
++        frame();
++        d.change("folded");
++        const plate = (kind: string, left: number, width: number) =>
++            [...d.root.querySelectorAll<HTMLElement>(`[data-copy="${kind}"]`)].find(
++                (el) => el.style.getPropertyValue("left") === `${left}px` && el.style.getPropertyValue("width") === `${width}px`,
++            );
++        // The glass that leaves keeps the open tier, the glass that comes the folded one.
++        expect(plate("glass", OPEN.left, OPEN.width)?.style.getPropertyValue("--dock-expand-t")).toBe("1");
++        expect(plate("glass", FOLDED.left, FOLDED.width)?.style.getPropertyValue("--dock-expand-t")).toBe("0");
++        // The overlap's tier rides `--dock-t`, from the open tier to the folded one.
++        const hold = d.root.querySelector<HTMLElement>('[data-copy="hold"]');
++        expect(hold?.style.getPropertyValue("--dock-expand-t")).toBe("var(--dock-t)");
++        expect(hold?.style.getPropertyValue("--dock-t")).toBe("1");
++        const [ease] = hold?.getAnimations() ?? [];
++        expect(ease?.effect instanceof FakeKeyframeEffect && ease.effect.getKeyframes().map((k) => k["--dock-t"])).toEqual(["1", "0"]);
++        frame();
++        frame();
++        expect(Number(ease?.currentTime)).toBe(16);
++        expect(ease?.playState).toBe("paused");
++    });
+ });

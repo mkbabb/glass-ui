@@ -1,0 +1,193 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 0ffcd43..dbd77df 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -130,14 +130,14 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   and in where they are, the run's selected plate fades from the seat it leaves to the
+   seat it reaches, and the open seat's width eases on the same clock, as does a run that
+   gains its first current seat or loses it. What fades out at its old place is a deep
+-  clone, held for the fade, with its ids and names dropped and each animation in it held
+-  where it stood: a `<canvas>` in it copies blank, an `<iframe>` or `<video>` loads again,
+-  and a custom element runs its connected callback. Changed back before the fade ends, a
+-  region back at its old place takes up glass's own animation in it (a rim's glide) from
+-  what its copy there showed, or from its start if it began since. The page's own
+-  animations are never paused, played, finished or set to a time: they keep the page's
+-  clock, so at the change back one moves from what the copy held to where that clock has
+-  it.
++  clone, kept for the fade, with its ids and names dropped. In it glass's own animations
++  (a rim's glide) and any not running hold where they stood; the page's running ones run
++  on, on the page's clock. A `<canvas>` in it copies blank, an `<iframe>` or `<video>`
++  loads again, and a custom element runs its connected callback. Changed back before the
++  fade ends, a region back at its old place takes up glass's own animation in it from
++  what its copy there showed, or from its start if it began since. The page's own are
++  never paused, played, finished or set to a time; the region shows them where the
++  page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 9aad156..c39e747 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -778,8 +778,8 @@ export function useDockExpandedSize(
+      *   new box's fades in, each with its own shadow.
+      * - The two edges cross-fade, the old one out and the new one in.
+      * Each persistent region, and anything a host placed in the dock's box (a border rim),
+-     * that the change moved fades out at the box it painted, as a copy that holds each
+-     * animation in it where it stood (a rim's glide), as the region itself fades in where it
++     * that the change moved fades out at the box it painted, as a copy that holds glass's
++     * own animations (a rim's glide) and runs the page's, as the region fades in where it
+      * now stands. The face that left fades out (layers.css) at the box it painted. At the end
+      * the plate is back, at full strength, where its copies stood. A change back to the box
+      * a running fade leaves (an open closed at once) plays that fade back from where it
+@@ -1071,9 +1071,12 @@ export function useDockExpandedSize(
+             const at = region.getBoundingClientRect();
+             if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
+             // A clone takes no animation: each one in the region (a rim's glide, a transition)
+-            // is set on the copy and held where it stands, so the copy paints what the region
+-            // painted, and nothing moves at the old place while it fades. One on a scroll's
+-            // timeline (its time a percentage) is left out. Only glass's own are noted.
++            // is set on the copy, so the copy paints what the region painted. Glass's own, and
++            // any that is not running, are held where they stand, so nothing of glass's moves
++            // at the old place while it fades. A page's own that runs on the document's clock
++            // runs on in the copy from its start time at its rate (from its time, before it
++            // has a start), so the copy shows the page's time. One on a scroll's timeline (its
++            // time a percentage) is left out. Only glass's own are noted.
+             const ghost = region.cloneNode(true) as HTMLElement;
+             const nodes = [region, ...region.querySelectorAll("*")];
+             const copies = [ghost, ...ghost.querySelectorAll("*")];
+@@ -1091,6 +1094,13 @@ export function useDockExpandedSize(
+                     composite: effect.composite,
+                     pseudoElement: effect.pseudoElement,
+                 });
++                const runs = animation.playState === "running" && !holds.has(animation);
++                if (runs && animation.timeline === held.timeline) {
++                    held.playbackRate = animation.playbackRate;
++                    if (animation.startTime === null) held.currentTime = time;
++                    else held.startTime = animation.startTime;
++                    continue;
++                }
+                 held.pause();
+                 held.currentTime = time;
+                 if (!holds.has(animation)) continue;
+@@ -1109,6 +1119,13 @@ export function useDockExpandedSize(
+             place(ghost, from);
+             if (region.classList.contains("dock-persistent-start")) region.before(ghost);
+             else region.after(ghost);
++            // The copy's stylesheet starts its CSS animations afresh (an entrance the region
++            // has ended would run again): the copy keeps only those set above, and its own on
++            // a scroll's timeline, which it was not given.
++            const page = ghost.ownerDocument.timeline;
++            for (const css of ghost.getAnimations({ subtree: true })) {
++                if ("animationName" in css && css.timeline === page) css.cancel();
++            }
+             fadeOut(ghost, shownNow.get(region));
+             // A copy of it still fading where it now stands (a change back) hands the region
+             // its strength, so that place never dims, and the time of each of glass's own
+@@ -1117,7 +1134,7 @@ export function useDockExpandedSize(
+             // though it has ended since, so glides that add up stay in step. Those are set to
+             // the fade's clock each frame for its length, as the change's long frame would
+             // otherwise carry them on in one step. A page's own animations are never touched:
+-            // the region keeps them on the page's clock.
++            // the region keeps them on the page's clock, as its copy did.
+             const left = running.find(
+                 (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+             );
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 3271648..a8f0846 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -5,13 +5,14 @@ import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorp
+ import { mountComposable } from "../../../utils/mountComposable";
+ 
+ /*
+- * On a change back the reduced-motion fade hands a region coming back to its place the
+- * times its copy there drew of glass's own animations (a rim's glide), and never writes
+- * to the page's own. happy-dom has no Web Animations, so this file runs the fade over a
+- * small model of them: one page clock, the play states, a paused animation's held time,
+- * the playback rate, `play()` rewinding an animation at its end, `cancel()` dropping its
+- * hold, and `getAnimations()` leaving out one that has ended with no fill forwards, as
+- * the engines do. Each animation counts the script writes made to it.
++ * A region's copy runs the page's running animations on, on the page's clock, and holds
++ * glass's own. On a change back the reduced-motion fade hands a region coming back to its
++ * place the times its copy there drew of glass's own animations (a rim's glide), and never
++ * writes to the page's own. happy-dom has no Web Animations, so this file runs the fade
++ * over a small model of them: one page clock, the play states, a paused animation's held
++ * time, the start time and the playback rate, `play()` rewinding an animation at its end,
++ * `cancel()` dropping its hold, and `getAnimations()` leaving out one that has ended with
++ * no fill forwards, as the engines do. Each animation counts the script writes made to it.
+  */
+ 
+ let now = 0;
+@@ -53,6 +54,21 @@ class FakeAnimation {
+     get playbackRate() {
+         return this.rate;
+     }
++    set playbackRate(rate: number) {
++        this.writes++;
++        const time = this.currentTime;
++        this.rate = rate;
++        if (time !== null && this.hold === null) this.start = now - time / rate;
++    }
++    get startTime(): number | null {
++        return this.gone || this.hold !== null ? null : this.start;
++    }
++    set startTime(time: number | null) {
++        this.writes++;
++        this.gone = false;
++        this.hold = null;
++        this.start = time;
++    }
+     get currentTime(): number | null {
+         if (this.gone) return null;
+         return this.hold ?? (now - (this.start ?? now)) * this.rate;
+@@ -244,6 +260,49 @@ describe("the reduced-motion fade on a change back", () => {
+         for (const animation of [long, loop, short, since]) expect(fake(animation).writes).toBe(0);
+     });
+ 
++    it("runs the page's running animations on in a copy, on the page's clock, and holds the rest", () => {
++        const d = fold();
++        const run = (to: string, timing: KeyframeEffectOptions) =>
++            d.seat.animate({ translate: ["0px", to] }, timing);
++        const long = run("1px", { duration: 3000 });
++        const back = run("2px", { duration: 3000 });
++        const paused = run("3px", { duration: 3000 });
++        const ended = run("4px", { duration: 40, fill: "forwards" });
++        const glide = ownAnimation(run("5px", { duration: 1000 }));
++        for (let i = 0; i < 10; i++) frame();
++        back.reverse();
++        paused.pause();
++        frame();
++        d.change("folded");
++        const [glideAt, endedAt] = [glide.currentTime, ended.currentTime];
++        expect(ended.playState).toBe("finished");
++        const copy = d.root.querySelector<HTMLElement>('[data-copy="region"]');
++        const frames = (a: Animation) => (a.effect as KeyframeEffect | null)?.getKeyframes();
++        const twin = (a: Animation) =>
++            copy?.getAnimations({ subtree: true }).find((t) => frames(t) === frames(a));
++        for (let i = 0; i < 4; i++) {
++            // The copy shows the page's running ones at the page's time, each frame.
++            expect(twin(long)?.playState).toBe("running");
++            expect(twin(long)?.currentTime).toBe(long.currentTime);
++            expect(twin(back)?.playbackRate).toBe(-1);
++            expect(twin(back)?.currentTime).toBe(back.currentTime);
++            // A paused one, an ended one and glass's own hold where they stood.
++            expect(twin(paused)?.playState).toBe("paused");
++            expect(twin(paused)?.currentTime).toBe(paused.currentTime);
++            expect(twin(ended)?.playState).toBe("paused");
++            expect(twin(ended)?.currentTime).toBe(endedAt);
++            expect(twin(glide)?.playState).toBe("paused");
++            expect(twin(glide)?.currentTime).toBe(glideAt);
++            frame();
++        }
++        // On a change back the seat takes up the page's time where its copy showed it.
++        const shown = twin(long)?.currentTime;
++        d.change("open");
++        expect(long.currentTime).toBe(shown);
++        // The page's own writes (the reverse, the pause), and none by the fade.
++        expect([long, back, paused, ended].map((a) => fake(a).writes)).toEqual([0, 1, 1, 0]);
++    });
++
+     it("leaves the page's own pause, seek, restart and reverse during the fade as it made them", () => {
+         const d = fold();
+         const timing = { duration: 3000 };

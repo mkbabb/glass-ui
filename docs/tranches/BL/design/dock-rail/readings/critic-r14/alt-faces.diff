@@ -1,0 +1,42 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 47912e3..201cb5f 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -741,7 +741,11 @@ export function useDockExpandedSize(
+      *  its slot is placed in. */
+     function facesOf(region: HTMLElement): Array<HTMLElement | SVGElement> {
+         if (!region.matches(".dock-persistent")) return [region];
+-        return [...region.children].filter((el) => el instanceof HTMLElement || el instanceof SVGElement);
++        const boxes = (el: Element): Array<HTMLElement | SVGElement> =>
++            getComputedStyle(el).display === "contents"
++                ? [...el.children].flatMap(boxes)
++                : el instanceof HTMLElement || el instanceof SVGElement ? [el] : [];
++        return [...region.children].flatMap(boxes);
+     }
+ 
+     function first(): void {
+@@ -824,7 +828,7 @@ export function useDockExpandedSize(
+         shadow: string;
+         plate: Record<string, string>;
+     } | null = null;
+-    let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
++    let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void; lifted?: boolean } | null = null;
+     /** Each fade in where a region stands, with the filter its own style had before. */
+     let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string]> = [];
+     /** The region each region copy was made from, and each of glass's own animations the
+@@ -849,6 +853,15 @@ export function useDockExpandedSize(
+         const tick = (now: number) => {
+             if (fading !== clock) return;
+             if (last === null) clock.adopt();
++            // From the second frame the fade's own animation paints the start; a face's own
++            // style goes back to what it was, so no transition of the host's runs on it.
++            else if (!clock.lifted) {
++                clock.lifted = true;
++                for (const [el, , own] of regionFades) {
++                    if (own) el.style.setProperty("filter", own);
++                    else el.style.removeProperty("filter");
++                }
++            }
+             clock.follow();
+             const by = last === null ? 0 : frameStep(now, last);
+             last = now;

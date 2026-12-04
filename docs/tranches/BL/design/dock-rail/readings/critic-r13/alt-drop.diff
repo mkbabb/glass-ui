@@ -1,0 +1,35 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index c39e747..273c3bd 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -875,6 +875,12 @@ export function useDockExpandedSize(
+         handed = [];
+     }
+ 
++    /** Take a copy away with every animation set on it, so none outlives it. */
++    function drop(copy: HTMLElement): void {
++        for (const animation of copy.getAnimations({ subtree: true })) animation.cancel();
++        copy.remove();
++    }
++
+     /** Every copy the fade placed: the plate's and the carried regions'. */
+     function allCopies(root: HTMLElement): HTMLElement[] {
+         return [
+@@ -1151,7 +1157,7 @@ export function useDockExpandedSize(
+                 handed.push([animation, time]);
+             }
+             const kept = left ? shown(left) : 0;
+-            left?.remove();
++            if (left) drop(left);
+             const own = region.style.getPropertyValue("opacity");
+             const rise = start(region, [{ opacity: kept }, { opacity: shown(region) }]);
+             regionFades.push([region, rise, own]);
+@@ -1192,7 +1198,7 @@ export function useDockExpandedSize(
+                 for (const animation of runs) {
+                     if (animation.playState === "paused") animation.finish();
+                 }
+-                for (const el of allCopies(root)) el.remove();
++                for (const el of allCopies(root)) drop(el);
+                 letGo();
+                 plate.style.removeProperty("opacity");
+                 root.style.removeProperty("box-shadow");

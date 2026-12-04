@@ -1,0 +1,38 @@
+M-26 729f079658450118; GM-12 this round 5d289cf5a0189d31, round 11 4fea6c252047af3b; trees: b12-r11 = release/11.2.0 at b172fbfed with round 11 GM-12; this round = the same with readings/r12/r12-change.diff
+== M-26 over this round GM-12, context 3:
+error: while searching for:
+error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:1069
+error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply
+== M-26 over this round GM-12, context 1:
+Hunk #12 succeeded at 1144 (offset 4 lines).
+error: while searching for:
+error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:1106
+error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply
+== M-26 over round 11 GM-12 (as cut): applies
+== this round change over round 11 GM-12 with M-26, context 1:
+Hunk #1 succeeded at 159 (offset 29 lines).
+Hunk #1 succeeded at 835 (offset 57 lines).
+Hunk #2 succeeded at 1162 (offset 93 lines).
+Hunk #3 succeeded at 1183 (offset 89 lines).
+Hunk #4 succeeded at 1213 (offset 96 lines).
+Hunk #5 succeeded at 1227 (offset 93 lines).
+== the merge: M-26 as cut over round 11 GM-12, then this round change with -C1: tree 68cc1dada0fd12ac67863cc99052efddf6cbb01a
+1151:                if (!showsNow) continue;
+1186:                const runs = animation.playState === "running" && !holds.has(animation);
+1208:            for (const [property, value] of Object.entries(capsulePlate?.look ?? {})) {
+1213:            else region.after(ghost);
+1217:            const page = ghost.ownerDocument.timeline;
+1221:            fadeOut(ghost, shownNow.get(region));
+1222:            if (!showsNow) continue;
+== 11:21:17 M-26 now 28efbdb683a18a66 (11:20:14)
+over GM-12 this round: applies; tree e1c8e943f43c057128ccc34c43077454de27bce8
+  1322:            else region.after(ghost);
+  1328:                if ("animationName" in css && css.timeline === page) css.cancel();
+  1330:            fadeOut(ghost, shownNow.get(region));
+over GM-12 round 11: applies; tree 567ca63cdafa0fc7226d9e747edc810e288600fb
+== 11:31:04 M-26 now 28efbdb683a18a66 (11:20:14)
+over GM-12 this round: applies; tree e1c8e943f43c057128ccc34c43077454de27bce8
+  1322:            else region.after(ghost);
+  1328:                if ("animationName" in css && css.timeline === page) css.cancel();
+  1330:            fadeOut(ghost, shownNow.get(region));
+over GM-12 round 11: applies; tree 567ca63cdafa0fc7226d9e747edc810e288600fb

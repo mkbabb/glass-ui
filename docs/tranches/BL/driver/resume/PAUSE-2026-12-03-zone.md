@@ -312,3 +312,13 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Glass seats:** slider-press round 2, dock-rail build 14, atlas-minor and the booking seat (four). The desk holds two.
 - **Queued:** rc4-release (after slider-press round 2), capsule round 4 (after GM-12 holds), dock-rail round 15 (only if critic 14 blocks), rc5-release, close-1120, and the records seat once a seat frees.
   - The records seat never removes atlas's `~/Programming/.glass-port-atlas`, deletes branches only with `-d`, and pushes master only after the private-path rewrite.
+
+## 2026-12-04 17:07 to 17:10: GM-12 round 14 does not hold; round 15
+
+- **Dock-rail round 14** (`wf_6c03b5bb-14e`) does not hold. Round 13's leak and daraksha's veil are cured, and B3, the static veil, is built, though its band was not read in a browser. Two blocks are new from moving the fade's strength to a filter on each child:
+  - B1: a seat in a `display: contents` wrapper, daraksha's `#persistent-end`, gets no fade at its new place.
+  - B2: in WebKit the fade's inline filter starts a site's own filter or `all` transition, and the seat drops to 0 for a frame at the fade's end.
+  - The critic read a 15-line cure for both, `readings/critic-r14/alt-faces.diff`.
+- **Ruling (17:10) on S1:** the dock's shadow dropping about 0.05 in one frame at the fade's end, only when a site turns the shadow off during the 140 ms fade, is accepted for 11.2.0 as a named residual. Its cure rides 11.2.1's reduced-motion lane.
+- **Cut rule:** if GM-12 does not hold after round 16, it moves to 11.2.1, and capsule round 4 re-cuts M-26 over the bare head, so rc.5 and 11.2.0 final keep atlas's 9 December.
+- **Dock-rail rounds 15 and 16 launched:** `bl-1120-dock-rail-r15.js`, run `wf_d0613766-a84`, task `woxvq821j`.
