@@ -1399,3 +1399,125 @@ The unit model reads the same: a seek and a `cancel()` with `play()` two frames 
 ### Trees
 
 `trees/cr10-base`, `trees/cr10-cure` and `trees/cr10-r9` (29 MB each) hold archives of the release with round 10's GM-12, round 9's or neither, and my witness builds, nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal, once by variable and once by literal path, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r10/` and my readings in `readings/critic-r10/`.
+
+## Round 11
+
+Written 2026-12-04 10:00 to 10:27 by an adversarial critic seat (claude-opus-5-5). It judges round 11's `ROOT.md`, `SITES.md`, `LANDING.md`, `cure.patch` (GM-12), the three landed rows and the two ports against the brief, the orchestrator's ruling on the hand-off's scope (09:10), round 10's critique, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `908a3d985`, read with `git log` in `~/Programming/.glass-release-1120` at 10:00, 10:22 and 10:25. At 10:22 the branch had moved to `a3a53575b` (the next paragraph), and it was there at 10:25. Every browser read below ran on `908a3d985`. My trees, each an archive with docs/ left out, its own git root and `node_modules` a link (`tools/critic-r11/tree.sh`):
+
+- `trees/cr11-base`: `908a3d985`;
+- `trees/cr11-cure`: the same with `cure.patch` committed;
+- `trees/cr11-r10`: the same with round 10's `rows/GM-12.patch` (`e13f30fb…`) committed;
+- `trees/cr11-head`: `a3a53575b` with `cure.patch` (below);
+- `trees/cr11-alt`: `cr11-cure` with a 7-line change of mine (S1 below; `readings/critic-r11/alt-running-copy.diff`), to read an alternative. It is not a proposed patch of this lane's, only a reading.
+
+**The head moved during the round.** At 10:22 nine commits landed on `release/11.2.0`, `0db4bdf0d` to `a3a53575b`: the dialog's shadow-root modal and corner, five sheet fixes, a Card README and the dark shadow token (`--shadow-color`'s `black` in `dark-arm.css` written `oklch(0 0 0)`, the same colour). None touches a file of GM-12's. On an archive of `a3a53575b` (`trees/cr11-head`), `cure.patch` applies, the src type-check is clean, and the lane's test files pass (41 files, 387 passed, 1 expected fail, 1 skipped; `readings/critic-r11/cr11-head-units.txt`). I did not read the browser cells again there.
+
+Patch hashes, as LANDING names them: `cure.patch` and `rows/GM-12.patch` `4fea6c25…` (+1006 −34, 11 files), and unchanged `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…`. Between `cr11-r10` and `cr11-cure` the change is what LANDING counts: `dockMorphMeasure.ts` +22 −19 (line for line `readings/r11/r11-change.diff`), the rim +8 −4, `ownAnimation.ts` +18, the README +5 −4, the fade's test +100 −68.
+
+**Browser runs.** Every run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and read, each closed in `finally`; no two of my browser runs overlapped (`tools/critic-r11/chain.sh`, then `chain-alt.sh`; `readings/critic-r11/chain.log`). Chromium 10:07 to 10:11, WebKit 10:11 to 10:18 (its `hold` part waited on the machine's WebKit lock behind two other lanes' runs from 10:13 to 10:15, and its `rest` part briefly at 10:16); then the alternative's cells, Chromium 10:19 to 10:20 and WebKit 10:20 to 10:22. The guard refused or stopped no run. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2.
+
+The page is the builder's (`tools/r10/slim`), built from each tree's own source under `guarded --light` (`tools/critic-r11/build-all.sh`, `readings/critic-r11/build.log`). The cure's bundle has the `ownAnimation-*.js` chunk, imported by the rim's chunk and the dock's, and `getAnimations({subtree:!0}).filter(` in the region loop; round 10's and the release's have neither. The probes are the round-10 critic's `probe-x.mjs`, the builder's `probe-xh.mjs` and round 10's painted probes, unchanged, and one of mine, `tools/critic-r11/probe-xb.mjs`: `probe-xh.mjs` with `RJ_BUSY=ms`, which burns ms of script in every animation frame for 600 ms from the fold (as round 10's `probe-jb.mjs` does), so the fade's frames come slower than 30 a second. Every read below is the painted read. Every figure is in `readings/critic-r11/sums.txt` and `sums-alt.txt` (`tools/critic-r11/sums.sh`, `sums-alt.sh`).
+
+**What I ran:**
+
+- **Stack** (`tools/critic-r11/stack.sh` and `sheet.sh`, the builder's over `cr11-base`; `readings/critic-r11/stack.txt`, `sheet.txt`), each check `git apply --cached` into a scratch index: line for line LANDING's.
+  - GM-4b, GM-8 and GM-5 reverse-apply, each with the patch-id of its commit outside docs/; so do the phone-register cure and dock-safari's `landing-11.1.3.patch`;
+  - `cure.patch` (= `rows/GM-12.patch`) applies alone and over and under the surfaces lane's `r85`, `r203`, `r68` and `r167`, sharing no file; with the sheet lane's `cure.patch` (`45924a80…`), which is cut over `r203`, it applies before both, between them and after both;
+  - `cure.patch`, `rows/GM-12.patch` and `cr11-cure`'s src and tests give one tree (`8a63e981…`);
+  - dock-frames' `cure-11.1.2.patch` (`89d20ea8…`) shares the hunks LANDING lists, and its release form `0f76cef5b` is an ancestor of `908a3d985`.
+- **Type-checks and units** (`tools/critic-r11/units.sh`, each under `guarded --light`):
+  - the src type-check on the cure is clean. The test type-check is clean too on my tree, where the builder's and round 10's critic's had the release's 2 `FourierField.smoke.test.ts` errors: those are the test's self-import `@mkbabb/glass-ui/fourier-math`, which resolves once `dist/` is built, as it is in my cure tree (below). They belong to an unbuilt checkout, not to the cure;
+  - the lane's test files: the cure 41 files, 388 passed, 1 expected fail; round 10's row 41, 387, 1, 1 skipped; the release 40, 381, 1, 1 skipped. The skip on the other two trees is `dock-trigger-subpath.test.ts`'s `skipIf(!existsSync(dist/dock.js))`, which ran and passed over my cure tree's `dist/`;
+  - the cure's fade test over round 10's source (the cure's `ownAnimation.ts` copied in for the read, then removed) fails 2 of 6 with ROOT's figures (160 for 208, 1136 for 320) and passes the four glide cases (`bite-r10.txt`).
+- **The package's own build** (`tools/critic-r11/libbuild.sh`: `vite build` in `cr11-cure` under `guarded`, 10:05 to 10:07, `readings/critic-r11/libbuild-cure.log`). The mark works only if the rim and the dock share one `WeakSet`, and a site may import them from two subpaths: fourier's AppDock takes `GlassDock` from `@mkbabb/glass-ui/dock` and `ScrollProgressRim` from `@mkbabb/glass-ui/scroll-progress-rim`. The witness page is an app build from source, so it cannot show this. In `dist/` there is one chunk, `ownAnimation-BgLR5tO-.js`, with one `WeakSet`. `dist/scroll-progress-rim.js` imports the mark from it and `dist/dock.js` the test, and the root `glass-ui.js` re-exports both components from those two files. So every import path meets on one set. `ownAnimation.d.ts` is emitted at `dist/composables/motion/core/`, but no `exports` or `typesVersions` entry reaches it, and the `/motion-core` barrel does not re-export it (nor `asElement.ts` and `motionTempo.ts` beside it). No new public name.
+- **Semver.** The cure names no custom property the base lacks and adds no export; `fade` is on `UseDockExpandedSizeReturn`, which the package does not export; `[data-copy]` is in the README.
+- **Ports.** Atlas's line is still at `c51ee18a6`: `u/sp-integ-glass-o29` and the worktree's checked-out `u/sp-integ-glass-carousel` both point there. Both ports are byte-identical to round 7's, and apply on the line alone and in either order in a scratch index (`readings/critic-r11/o29-apply.txt`). Round 7's critic read them on an archive of the line; I did not run the line's suites again.
+- **Consumers**, read-only from each `origin/master`, at the heads round 10's critic read (fourier `8fa4188`, keyframes `64535530`, daraksha `2ae018b`, value.js `b447e4304`, atlas `bbcbd503`, gaggle `648b2b05`, Home Assistant `a820751bb`):
+  - no site reads `[data-copy]`;
+  - value.js's `useDockArrival.ts` reads the dock's animations only with motion allowed (under Reduce Motion it reveals the dock at mount);
+  - daraksha's `HeadDock.vue` styles the two panes (`.dock-layer--full`, `--summary`) with no transition;
+  - fourier imports the dock and the rim from the two subpaths above.
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no added src comment and no line of SITES carries an internal id. G-HF-CAR-1: no carousel or deck file changed between `d515ec44b` and `908a3d985` (`git log` over those paths is empty), so the reading stands, as ROOT says.
+
+## The verdict
+
+Round 10's block is cured in both engines, and the ruling is built as it reads. The hand-off takes up only the rim's glide, which glass marks where it starts it. A page's seek, restart and reverse during the fade stand as the page made them, as on the release. A CSS animation paused from the page's stylesheet stops at the release's time. A page's pause holds where the page paused it. The rim keeps round 8's hand-off: a step of 0, then at most 0.08 of the jump a frame in Chromium and 0.185 in WebKit. The fold in dark holds the overlap at 1 in both engines. The package's own build puts the mark in one shared chunk, so the two subpaths a site imports meet on one set.
+
+GM-12 holds. Nothing blocks. It is ready to land on its own on `908a3d985`, and on `a3a53575b`, where it applies and the lane's tests pass.
+
+Three items should be fixed, none in the patch's behaviour as ruled:
+
+- S1 offers a 7-line change that removes the residual the ruling accepted. The fade's copy runs a page's running animation on the page's clock instead of holding it at the fold. I read it in both engines: the hand-off then moves a page's animation by one frame's time and no more, and the rim and the site cells read as on the cure. It is the orchestrator's to rule on.
+- S2: the residual's bound on a slow page.
+- S3: LANDING's line on the capsule slot's references.
+
+GM-5, GM-4b and GM-8 are in the release byte for byte and hold. The ports are as round 7's critic held them.
+
+## Should fix
+
+- **S1. The ruling's residual has a root cure inside the ruling (for the orchestrator).**
+  - *What the ruling leaves.* When a region moves, the fade clones it for the old place and holds every animation in the clone at the time it had in the frame of the change (`held.pause(); held.currentTime = time`). On a change back the real region returns to that place and shows the page's animation where the page's clock has it. So the animation jumps by what it ran since the change, in one frame (ROOT, SITES).
+  - *The ruling.* It allows this ("The copy may still show a site's animation held at the fold, because it is a clone"). The hold is needed for the rim's glide, so the copy at the old place draws what the ring drew and no jump is drawn whole there (rounds 6 to 8). Nothing the record names needs it for a page's own animation.
+  - *The alternative.* For an animation glass does not own that is running, the clone takes the original's start time (and its rate, where that is not 1) and runs on: `if (!holds.has(animation) && animation.playState === "running" && animation.startTime !== null) { …; held.startTime = animation.startTime; continue; }` before the hold (`readings/critic-r11/alt-running-copy.diff`, 7 lines with the comment). The page's animation is still never written to. Only the clone, which glass made, is set. Glass's own glide is held as now.
+  - *The reading* (`engine-alt.sh`; the same probes, the cure and `cr11-alt` side by side; the step from the copy at the open place in the last frame before the reopen to the seat in the reopen's frame, in ms of the animation's time, against one frame's time there):
+
+    | cell | engine | the cure | the alternative | one frame there |
+    | --- | --- | --- | --- | --- |
+    | 3000 ms, run 800 ms before the jump, a reopen two frames in | Chromium | 16.7 and 16.7 | 16.6 and 16.8 | about 16.7 |
+    | | WebKit | 45 and 68 | 44 and 51 | the reopen's frame comes 34 to 41 ms after the one before |
+    | the same, a reopen late in the fade (12 frames in in Chromium, 6 in WebKit) | Chromium | 116.6 and 124.6 | **16.7 and 8.4** | 8 to 17 |
+    | | WebKit | 116 and 115 | **17 and 16** | 10 to 17 |
+    | the same on a busy page (40 ms of script a frame), a reopen four frames in | Chromium | 141.6 and 141.5 | **41.8 and 41.2** | about 42 |
+    | | WebKit | 180 and 188 | **44 and 44** | about 44 to 50 |
+
+    With the alternative, the copy at the open place keeps the page's time while the dock is folded (in Chromium's late cell it reads 800 at the fold and 883.6 to 891.7 in the frame before the reopen). So the step at the hand-off is the frame's own advance, as on every other frame. The rim's hand-off reads as on the cure (Chromium 0 at 0.901 to 0.956, then at most 0.08; WebKit 0 at 0.79, then at most 0.16 to 0.161 on both trees). The site's CSS loop and once-through, paused from the stylesheet 400 ms after the reopen, stop at the release's time on both trees (Chromium 733.2 and 750.1 on the alternative, 750 and 750.1 on the cure; WebKit 783 and 784 on the alternative, 785 and 801 on the cure, against the release's 784). The fade's unit test passes on it (37 dock files, 330 passed, `cr11-alt-dock-units.txt`). In the model the clone's rate is a read-only getter, so the change sets the rate only where it is not 1.
+  - *What it changes.* At the old place a page's own animation keeps moving in the fading copy instead of freezing there. A page's later write to its animation (a pause, a seek) is not mirrored in the copy, which is gone 140 ms later.
+  - *Why it matters.* The owner's law is that nothing changes instantly. Under the ruling, a site's short fade in a persistent seat, such as daraksha's 144 ms `kf-fade` under Reduce Motion, can be drawn most of the way in one frame on a quick reopen (SITES names this). The alternative removes that step at its cause, with no write to the page's animation. If the orchestrator takes it, SITES' and ROOT's residual paragraphs, the README sentence ("so at the change back one moves from what the copy held to where that clock has it") and LANDING's release-note line go with it.
+- **S2. The residual's bound on a slow page.** The ruling expected the step to be "at most the fade's 140 ms". SITES gives "no more than about the fade's 140 ms while the page draws 30 frames a second or more". ROOT gives "where frames come slower the fade runs longer on the page's clock, and the step with it", with no figure. On a page drawing about 24 frames a second (`probe-xb.mjs`, 40 ms of script a frame from the fold), the step at the hand-off is:
+
+  | the reopen | Chromium | WebKit |
+  | --- | --- | --- |
+  | two frames in | 50 and 50 ms | 102 and 103 ms |
+  | four frames in | 141.6 and 133.3 ms; 141.6 and 141.5 in the S1 run | **193 and 172 ms; 180 and 188 in the S1 run** |
+
+  (`x-hold-busy`, `x-hold-busy4`; the animation is 3000 ms long, so 0.39 px at most of its 6 px. `sumh.mjs` prints px for a 600 ms animation for these two files, so read px as 6 × ms / 3000.) The record's lines are conditioned correctly. With S1 none of this applies. Without it, the slow page's figure should be named beside the condition in ROOT and SITES, as the ruling asked for "a reading".
+- **S3. LANDING on the capsule slot.** LANDING says the capsule design's references to the row's lines "hold, shifted by the one import line in `dockMorphMeasure.ts`'s first hunk". The design (`capsule-slot/DESIGN.md`, "GM-12" table) cites round 10's patch lines 169 to 197 and 348 to 360. In this round's patch those are 171 to 199 (2 on: the new import, and the README sentence one line longer) and 351 to 363 (3 on: the frame tick's note is now two lines). A reader rebasing the slot by LANDING's sentence lands a line short. Name the shift as 2 and 3, or cite source lines.
+
+## Notes
+
+- **Round 10's block, cured** (`probe-x.mjs`, `-lead`: a 3000 ms animation run 800 ms before the jump, the page writing two frames after a reopen two frames into the fold; 2 reads per tree):
+
+  | cell | engine | the release | round 10 | the cure |
+  | --- | --- | --- | --- | --- |
+  | `seek`: the next painted frame; 150 ms after the write; at 1.6 s | Chromium | 0 and 0; 150 and 150; 1549.1 and 1558.3 | 816.7 and 825.5; 966.7 and 975.8; 2358.4 and 2367.4 | 7.9 and 8.3; 157.8 and 158.3 (at 154 ms); 1549.9 and 1545.7 |
+  | | WebKit | 0 and 0; 150 and 150; 1483 and 1483 | 833 and 0; 983 and 950; 2300 and 2299 | 0 and 0; 166 and 166 (at 164 ms); 1483 and 1483 |
+  | `restart` (`cancel()`, `play()`): the same | Chromium | 0 and 0; 141.7 and 141.7; 1558.3 and 1533.4 | 824.3 and 816.5; 965.9 and 958.3; 2348.6 and 2349.9 | 0 and 0; 150 and 150.9; 1541.7 and 1546.6 |
+  | | WebKit | 0 and 0; 150 and 150; 1483 and 1479 | 0 and 0; 935 and 938; 2285 and 2288 | 17 (17 ms on) and 0; 168 and 166; 1484 and 1500 |
+  | `rev`: frames still moving forward after `reverse()` | Chromium | 0 | 16 and 16, 133.4 ms past | 0, back from 9.0 and 8.5 ms |
+  | | WebKit | 0 | 9 and 8, 149 and 134 ms past | 0, back from 16 and 15 ms |
+
+- **The site cells** (`probe-s.mjs`; 2 reads per tree):
+  - `css` (paused from the page's stylesheet 400 ms after the reopen): Chromium, the release 733.8 and 733.9, round 10 699.8 and 716.9, the cure 750 and 741.6; WebKit, the release 784 and 784, round 10 676 and 687, the cure 784 and 784;
+  - `pause` (the page pauses its 600 ms animation just after the reopen; its time at the end): Chromium, the release 42.2 and 50, round 10 8.4 and 16.7, the cure 33.3 and 49.9; WebKit, the release 100 and 99, round 10 6 and 6, the cure 100 and 86. Each is the page's clock where the page paused it, as ROOT says.
+- **The ruling's residual, as built** (`probe-xh.mjs`, `hold`; the step at the hand-off in ms of the animation's time): Chromium, two frames in, 16.8 and 9, late in the fade 99.9 and 100; WebKit, two frames in, 50 and 63, late 117 and 117. These are ROOT's figures within a frame.
+- **The rim's hand-off** (`probe.mjs`, `RJ_REFOLD=2`): Chromium, the cure 0 at 0.956, then at most 0.079 to 0.08 (round 10 0.079 to 0.083; the release, with no fade, cuts back in at 1); WebKit, the cure 0 at 0.79, then 0.16 to 0.185 (round 10 0.16 to 0.171; the release steps 0.481 to 0.5 of the jump at full strength). The ruling's "about a sixth" holds, at 0.185 in one WebKit read.
+- **The fold in dark** (`probe.mjs fold`, `SCHEME=dark`; round 10 and the cure, 2 reads each): the overlap's glass never below 1; per place at most 0.106 to 0.128 in Chromium and 0.21 in WebKit; the first frame shows the seat 0 at its new place and 1 at its old, and the glass 0 new and 1 old.
+- **"The fade's own."** The ruling names the rim's glide and the fade's own. The builder marks only the glide, on the ground that the fade's own never reach the hand-off. That holds in the source: `letGo()` cancels each region's fade in before the region loop reads `getAnimations()` (the patch's lines 509 and 510), and the copies' fades run on copies, which `carried()` excludes. The faces' fades are taken by `adopt`, which reads only CSS transitions on the two panes. Under Reduce Motion the panes' `transition` is set by layers.css's layered `!important` rules, which no unlayered site rule can override, so `adopt` reaches only glass's own transitions there.
+- **The ownAnimation leaf.** It has two call sites (the rim marks, the dock reads) and sits beside the other private leaves of `motion/core`. Its comment's "glass never pauses, plays, finishes or seeks one" is true of every `getAnimations()` read in src (the dock's three and `ExpandableContainer`'s, which only waits on the overlay's transitions).
+- **Parsimony.** This round's change is a scope filter and an 18-line leaf, and it removes writes rather than adding them. The `handed` list and the per-frame write stay only for the glide, which round 8's result needs.
+- **Not read by me this round:** the frame read, `site-fin`, `site-css30`, `RJ_PAUSED=1`, the fold reopened, keyframes' shape, the chevron, the rail, GM-5's cells and GM-8's trigger. GM-5, GM-8 and GM-4b are in the base unchanged; GM-12's CSS and orchestration hunks are round 5's; and this round's change reaches only animations in a carried region on a change back.
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is ready to land on its own, on `908a3d985` or on `a3a53575b`. If the orchestrator takes S1, it is a 7-line change to it, with the record's residual lines;
+  - `cure.patch` is GM-12.
+
+### Deviations
+
+- The ports' apply check used `git apply --cached` with a scratch index on atlas's worktree, as the builder and earlier critics did. It writes no file of the worktree and no ref, but stores the patched blobs, unreferenced, in that repository's object store.
+- `trees/cr11-alt` holds a change of mine to the cure. It is a reading for S1, in my own tree, and no lane's patch.
+
+### Trees
+
+`trees/cr11-base`, `cr11-r10`, `cr11-cure` (with the library's `dist/`), `cr11-alt` and `cr11-head` (28 to 34 MB each) hold archives of the release with GM-12, round 10's GM-12, my alternative or neither, and my witness builds, nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused their removal by literal path, and I did not try another way. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. My tools are in `tools/critic-r11/` and my readings in `readings/critic-r11/`; the alternative's change is `readings/critic-r11/alt-running-copy.diff`.

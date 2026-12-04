@@ -1,0 +1,489 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 2d67d01..0ffcd43 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -133,10 +133,11 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   clone, held for the fade, with its ids and names dropped and each animation in it held
+   where it stood: a `<canvas>` in it copies blank, an `<iframe>` or `<video>` loads again,
+   and a custom element runs its connected callback. Changed back before the fade ends, a
+-  region back at its old place takes up each animation its copy there showed running from
+-  what the copy showed, and each begun since from its start, even one that has ended since;
+-  one the page pauses, before or during the fade, is left as it is, and a CSS animation
+-  still answers its `animation-play-state`.
++  region back at its old place takes up glass's own animation in it (a rim's glide) from
++  what its copy there showed, or from its start if it began since. The page's own
++  animations are never paused, played, finished or set to a time: they keep the page's
++  clock, so at the change back one moves from what the copy held to where that clock has
++  it.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index b108efb..9aad156 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -1,5 +1,6 @@
+ import { onScopeDispose, watch, type Ref } from "vue";
+ 
++import { isOwnAnimation } from "../../../composables/motion/core/ownAnimation";
+ import { frameStep } from "../../../composables/motion/spring/exitClock";
+ import { isRunSeat } from "./useDockRunMark";
+ 
+@@ -783,7 +784,7 @@ export function useDockExpandedSize(
+      * the plate is back, at full strength, where its copies stood. A change back to the box
+      * a running fade leaves (an open closed at once) plays that fade back from where it
+      * stands, the overlap still held and each region taking up the strength its copy there
+-     * shows and what the copy drew. Any other change made
++     * shows and, of glass's own animations, what the copy drew. Any other change made
+      * while a fade runs fades every copy out from the strength it shows and fades the new
+      * box in.
+      * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
+@@ -810,23 +811,23 @@ export function useDockExpandedSize(
+     let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
+     /** Each region's fade in where it stands, with the opacity its own style had before. */
+     let regionFades: Array<[region: HTMLElement, fade: Animation, own: string]> = [];
+-    /** The region each region copy was made from, and each animation the region has run
+-     *  since: the time the copy holds one that was running at, `0` for one begun after the
+-     *  copy was made, `null` for one the copy holds still. */
++    /** The region each region copy was made from, and each of glass's own animations the
++     *  region has run since (a rim's glide): the time the copy holds one that was running
++     *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
+     const regionOf = new WeakMap<
+         HTMLElement,
+         [region: HTMLElement, drew: Map<Animation, number | null>]
+     >();
+-    /** A region's animations a copy handed its times to, each with the time the fade's
++    /** Glass's own animations a copy handed its times to, each with the time the fade's
+      *  clock has carried it to. */
+     let handed: Array<[animation: Animation, at: number]> = [];
+ 
+     /** Step a fade's paused animations together, one frame at a time, from the frame the
+      *  change is first drawn in, by `frameStep`, until each reaches its end. The handed
+      *  ones are left running and set to the same clock each frame, holding no fade, until
+-     *  the page pauses, finishes or cancels one or its next step reaches its end. Each
+-     *  frame notes the animations a region begins while a copy of it shows, so a change back
+-     *  finds one that has ended by then. */
++     *  one stops running or its next step reaches its end. Each frame notes glass's own
++     *  animations a region begins while a copy of it shows, so a change back finds one that
++     *  has ended by then. */
+     function step(clock: NonNullable<typeof fading>): void {
+         let last: number | null = null;
+         const tick = (now: number) => {
+@@ -837,7 +838,8 @@ export function useDockExpandedSize(
+             for (const copy of rootEl.value ? allCopies(rootEl.value) : []) {
+                 const [region, drew] = regionOf.get(copy) ?? [];
+                 for (const animation of region?.getAnimations({ subtree: true }) ?? []) {
+-                    if (!drew?.has(animation)) drew?.set(animation, 0);
++                    if (!isOwnAnimation(animation) || drew?.has(animation)) continue;
++                    drew?.set(animation, 0);
+                 }
+             }
+             let running = false;
+@@ -1071,7 +1073,7 @@ export function useDockExpandedSize(
+             // A clone takes no animation: each one in the region (a rim's glide, a transition)
+             // is set on the copy and held where it stands, so the copy paints what the region
+             // painted, and nothing moves at the old place while it fades. One on a scroll's
+-            // timeline (its time a percentage) is left out.
++            // timeline (its time a percentage) is left out. Only glass's own are noted.
+             const ghost = region.cloneNode(true) as HTMLElement;
+             const nodes = [region, ...region.querySelectorAll("*")];
+             const copies = [ghost, ...ghost.querySelectorAll("*")];
+@@ -1079,7 +1081,7 @@ export function useDockExpandedSize(
+             for (const animation of region.getAnimations({ subtree: true })) {
+                 const effect = animation.effect;
+                 const time = animation.currentTime;
+-                holds.set(animation, null);
++                if (isOwnAnimation(animation)) holds.set(animation, null);
+                 if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
+                 if (typeof time !== "number") continue;
+                 const twin = copies[nodes.indexOf(effect.target)];
+@@ -1091,6 +1093,7 @@ export function useDockExpandedSize(
+                 });
+                 held.pause();
+                 held.currentTime = time;
++                if (!holds.has(animation)) continue;
+                 holds.set(animation, animation.playState === "running" ? time : null);
+             }
+             regionOf.set(ghost, [region, holds]);
+@@ -1108,18 +1111,18 @@ export function useDockExpandedSize(
+             else region.after(ghost);
+             fadeOut(ghost, shownNow.get(region));
+             // A copy of it still fading where it now stands (a change back) hands the region
+-            // its strength, so that place never dims, and the time of each animation the copy
+-            // drew running, so the place goes on from what the copy drew; one begun since the
+-            // copy was made goes on from its start. Either, though it has ended since, so
+-            // glides that add up stay in step. Those are set to the fade's clock each frame for
+-            // its length, as the change's long frame would otherwise carry them on in one step,
+-            // and never paused or played, so a CSS animation still answers its play state. One
+-            // the copy held still, and one the page pauses, finishes or cancels, is left as it is.
++            // its strength, so that place never dims, and the time of each of glass's own
++            // animations (a rim's glide) the copy drew running, so the place goes on from what
++            // the copy drew; one begun since the copy was made goes on from its start. Either,
++            // though it has ended since, so glides that add up stay in step. Those are set to
++            // the fade's clock each frame for its length, as the change's long frame would
++            // otherwise carry them on in one step. A page's own animations are never touched:
++            // the region keeps them on the page's clock.
+             const left = running.find(
+                 (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+             );
+             const drew = left && regionOf.get(left)?.[1];
+-            const now = region.getAnimations({ subtree: true });
++            const now = region.getAnimations({ subtree: true }).filter(isOwnAnimation);
+             for (const animation of drew ? new Set([...drew.keys(), ...now]) : []) {
+                 const time = drew?.has(animation) ? drew.get(animation) : 0;
+                 const end = Number(animation.effect?.getComputedTiming().endTime);
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+index c171460..fc7ba8f 100644
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -34,6 +34,7 @@ function frameOfChange(): number {
+ 
+ <script setup lang="ts">
+ import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
++import { ownAnimation } from "../../composables/motion/core/ownAnimation";
+ import type { ScrollProgressRimProps } from "./types";
+ 
+ defineOptions({ name: "ScrollProgressRim" });
+@@ -132,7 +133,8 @@ onMounted(listenForTheReader);
+  *  engine that cannot read the stylesheet's curve (`linear()` came in Safari 17.2) glides
+  *  on `ease-out`; one that refuses the glide draws the change in its frame. The glide
+  *  fills backwards: an engine can draw the change's first frame at a time before the
+- *  glide's start (WebKit does), and that frame then draws where the ring stood. */
++ *  glide's start (WebKit does), and that frame then draws where the ring stood. The glide
++ *  is marked as glass's own, so a dock's reduced-motion fade may take it up. */
+ function glide(by: number): Animation | null {
+     const el = rim.value;
+     if (!el || typeof el.animate !== "function") return null;
+@@ -143,9 +145,11 @@ function glide(by: number): Animation | null {
+     const curve = style.getPropertyValue("--_scroll-progress-rim-ease").trim();
+     for (const easing of [curve || "ease-out", "ease-out"]) {
+         try {
+-            return el.animate(
+-                { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
+-                { duration, easing, composite: "add", fill: "backwards" },
++            return ownAnimation(
++                el.animate(
++                    { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
++                    { duration, easing, composite: "add", fill: "backwards" },
++                ),
+             );
+         } catch {
+             // The next curve, else none.
+diff --git a/src/composables/motion/core/ownAnimation.ts b/src/composables/motion/core/ownAnimation.ts
+new file mode 100644
+index 0000000..ba533f8
+--- /dev/null
++++ b/src/composables/motion/core/ownAnimation.ts
+@@ -0,0 +1,18 @@
++/*
++ * The animations glass makes itself, marked where it makes them. Code that takes up an
++ * animation it did not start in the same place (the dock's reduced-motion fade, on a change
++ * back) takes up only these. A page's own animations keep the page's clock: glass never
++ * pauses, plays, finishes or seeks one.
++ */
++const own = new WeakSet<Animation>();
++
++/** Mark an animation as glass's own, and return it. */
++export function ownAnimation<T extends Animation | null>(animation: T): T {
++    if (animation) own.add(animation);
++    return animation;
++}
++
++/** Whether glass made the animation. */
++export function isOwnAnimation(animation: Animation): boolean {
++    return own.has(animation);
++}
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 10c97da..3271648 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -1,16 +1,17 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { ref } from "vue";
++import { ownAnimation } from "@glass/composables/motion/core/ownAnimation";
+ import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorphMeasure";
+ import { mountComposable } from "../../../utils/mountComposable";
+ 
+ /*
+- * The reduced-motion fade hands a region coming back to its place the times its copy
+- * there drew. happy-dom has no Web Animations, so this file runs the fade over a small
+- * model of them: one page clock, the play states, a paused animation's held time,
+- * `play()` rewinding an animation at its end, `getAnimations()` leaving out one that
+- * has ended with no fill forwards, and a CSS animation's `animation-play-state`, which
+- * no longer reaches it once a script has called its `pause()` or `play()`, as the
+- * engines do.
++ * On a change back the reduced-motion fade hands a region coming back to its place the
++ * times its copy there drew of glass's own animations (a rim's glide), and never writes
++ * to the page's own. happy-dom has no Web Animations, so this file runs the fade over a
++ * small model of them: one page clock, the play states, a paused animation's held time,
++ * the playback rate, `play()` rewinding an animation at its end, `cancel()` dropping its
++ * hold, and `getAnimations()` leaving out one that has ended with no fill forwards, as
++ * the engines do. Each animation counts the script writes made to it.
+  */
+ 
+ let now = 0;
+@@ -38,10 +39,10 @@ class FakeKeyframeEffect {
+ }
+ 
+ class FakeAnimation {
+-    playbackRate = 1;
+     finishes = 0;
+-    /** Script calls to `pause()` and `play()`. */
+-    calls = 0;
++    /** Script writes: a time set, `pause()`, `play()`, `finish()`, `cancel()`, `reverse()`. */
++    writes = 0;
++    private rate = 1;
+     private start: number | null = now;
+     private hold: number | null = null;
+     private gone = false;
+@@ -49,42 +50,53 @@ class FakeAnimation {
+     private get end() {
+         return this.effect.getComputedTiming().endTime;
+     }
++    get playbackRate() {
++        return this.rate;
++    }
+     get currentTime(): number | null {
+         if (this.gone) return null;
+-        return this.hold ?? now - (this.start ?? now);
++        return this.hold ?? (now - (this.start ?? now)) * this.rate;
+     }
+     set currentTime(time: number | null) {
++        this.writes++;
++        this.gone = false;
+         if (this.hold !== null) this.hold = Number(time);
+-        else this.start = now - Number(time);
++        else this.start = now - Number(time) / this.rate;
+     }
+     get playState(): AnimationPlayState {
+         if (this.gone) return "idle";
+         if (this.hold !== null) return "paused";
+-        return Number(this.currentTime) >= this.end ? "finished" : "running";
++        const time = Number(this.currentTime);
++        return (this.rate > 0 ? time >= this.end : time <= 0) ? "finished" : "running";
+     }
+     pause() {
+-        this.calls++;
++        this.writes++;
+         this.hold = this.currentTime ?? 0;
+     }
+-    /** `animation-play-state: paused` from a stylesheet. */
+-    styledPause() {
+-        if (this.calls === 0) this.hold = this.currentTime ?? 0;
+-    }
+     play() {
+-        this.calls++;
++        this.writes++;
+         let time = this.hold ?? this.currentTime ?? 0;
+         if (time >= this.end || time < 0) time = 0;
+         this.hold = null;
+         this.gone = false;
+-        this.start = now - time;
++        this.start = now - time / this.rate;
+     }
+     finish() {
++        this.writes++;
+         this.finishes++;
+         this.hold = null;
+         this.start = now - this.end;
+     }
+     cancel() {
++        this.writes++;
+         this.gone = true;
++        this.hold = null;
++    }
++    reverse() {
++        this.writes++;
++        const time = Number(this.currentTime);
++        this.rate = -this.rate;
++        this.start = now - time / this.rate;
+     }
+ }
+ 
+@@ -198,107 +210,127 @@ describe("the reduced-motion fade on a change back", () => {
+ 
+     const copies = (root: HTMLElement) => root.querySelectorAll("[data-copy]").length;
+ 
+-    it("leaves an animation the page paused where the page left it", () => {
++    it("never writes to the page's own animations, whatever their state", () => {
+         const d = fold();
+         const paused = d.icon.animate({ opacity: [1, 0.2] }, { duration: 1000, fill: "both" });
+         paused.pause();
+         paused.currentTime = 300;
++        const long = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 1000 });
++        const loop = d.icon.animate({ opacity: [1, 0.6] }, { duration: 500, iterations: Infinity });
++        const short = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 40 });
++        frame();
+         d.change("folded");
+         frame();
++        const since = d.seat.animate({ translate: ["6px", "0px"] }, { duration: 400 });
+         frame();
++        expect(short.playState).toBe("finished");
+         d.change("open");
+-        for (let i = 0; i < 20; i++) frame();
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        // 140 ms in 16 ms frames, from the change's first frame, which carries none.
++        expect(frameCount).toBeLessThanOrEqual(11);
++        // Each keeps the page's clock: its time is what the page's clock gives it.
+         expect(paused.playState).toBe("paused");
+         expect(paused.currentTime).toBe(300);
+-        expect(fake(paused).finishes).toBe(0);
+-        expect(fake(paused).calls).toBe(1);
+-        expect(copies(d.root)).toBe(0);
++        expect(long.currentTime).toBe(now);
++        expect(loop.currentTime).toBe(now);
++        expect(since.currentTime).toBe(now - 32);
++        expect(short.playState).toBe("finished");
++        // The page's two writes to the paused one, and none by the fade.
++        expect(fake(paused).writes).toBe(2);
++        for (const animation of [long, loop, short, since]) expect(fake(animation).writes).toBe(0);
+     });
+ 
+-    it("leaves an animation the page pauses during the fade where the page paused it", () => {
++    it("leaves the page's own pause, seek, restart and reverse during the fade as it made them", () => {
+         const d = fold();
+-        const long = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 600 });
+-        frame();
++        const timing = { duration: 3000 };
++        const [paused, sought, restarted, reversed] = [0, 1, 2, 3].map(() =>
++            d.seat.animate({ translate: ["0px", "6px"] }, timing),
++        );
++        for (let i = 0; i < 50; i++) frame();
+         d.change("folded");
+         frame();
+         frame();
+         d.change("open");
+         frame();
+         frame();
+-        long.pause();
+-        const at = long.currentTime;
++        paused.pause();
++        const pausedAt = paused.currentTime;
++        sought.currentTime = 0;
++        restarted.cancel();
++        restarted.play();
++        const turned = Number(reversed.currentTime);
++        reversed.reverse();
+         for (let i = 0; i < 20; i++) frame();
+-        expect(long.playState).toBe("paused");
+-        expect(long.currentTime).toBe(at);
+-        expect(fake(long).calls).toBe(1);
+         expect(copies(d.root)).toBe(0);
++        expect(paused.currentTime).toBe(pausedAt);
++        // 20 frames of 16 ms on from where the page put each, on the page's clock.
++        expect(sought.currentTime).toBe(320);
++        expect(restarted.currentTime).toBe(320);
++        expect(reversed.currentTime).toBe(turned - 320);
++        // The page's own writes, and none by the fade.
++        expect([paused, sought, restarted, reversed].map((a) => fake(a).writes)).toEqual([1, 1, 2, 1]);
+     });
+ 
+-    it("ends at its own length while a running animation longer than it goes on", () => {
++    it("hands glass's own glide back from what its copy drew, on the fade's clock", () => {
+         const d = fold();
+-        const long = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 1000 });
+-        const loop = d.icon.animate({ opacity: [1, 0.6] }, { duration: 500, iterations: Infinity });
++        const glide = ownAnimation(d.seat.animate({ translate: ["0px", "6px"] }, { duration: 1000 }));
+         frame();
+         d.change("folded");
+-        const held = Number(long.currentTime);
++        const held = Number(glide.currentTime);
+         frame();
+         frame();
+         d.change("open");
+         // The seat goes on from what its copy at this place drew.
+-        expect(long.currentTime).toBe(held);
+-        const looped = loop.currentTime;
++        expect(glide.currentTime).toBe(held);
++        // The change's first frame carries none of the fade, a long frame a 30-a-second one.
++        frame();
++        expect(glide.currentTime).toBe(held);
++        frame(40);
++        expect(glide.currentTime).toBeCloseTo(held + 1000 / 30);
+         let frameCount = 0;
+         while (copies(d.root) > 0 && frameCount < 60) {
+             frame();
+             frameCount++;
+         }
+-        // 140 ms in 16 ms frames, from the change's first frame, which carries none.
+         expect(frameCount).toBeLessThanOrEqual(11);
+-        expect(long.playState).toBe("running");
+-        expect(Number(long.currentTime)).toBeLessThan(1000);
+-        // A loop has no end: it steps with the fade and goes on after it.
+-        expect(looped).toBe(held);
+-        expect(loop.playState).toBe("running");
+-        expect(fake(long).finishes).toBe(0);
+-        frame();
+-        expect(Number(long.currentTime)).toBeGreaterThan(held + 140);
+-        // Neither was paused or played by script, so the page's stylesheet still pauses them.
+-        expect(fake(long).calls + fake(loop).calls).toBe(0);
+-        fake(loop).styledPause();
+-        const stopped = loop.currentTime;
++        // Then on its own, on the page's clock.
++        expect(glide.playState).toBe("running");
++        const after = Number(glide.currentTime);
+         frame();
+-        expect(loop.playState).toBe("paused");
+-        expect(loop.currentTime).toBe(stopped);
++        expect(glide.currentTime).toBe(after + 16);
++        expect(fake(glide).finishes).toBe(0);
+     });
+ 
+-    it("carries on an animation its copy drew running, though it has ended since", () => {
++    it("hands glass's own glide back though it has ended since", () => {
+         const d = fold();
+-        const short = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 40 });
++        const glide = ownAnimation(d.seat.animate({ translate: ["0px", "6px"] }, { duration: 40 }));
+         frame();
+         d.change("folded");
+         frame();
+         frame();
+-        expect(short.playState).toBe("finished");
++        expect(glide.playState).toBe("finished");
+         d.change("open");
+-        expect(short.playState).toBe("running");
+-        expect(short.currentTime).toBe(16);
++        expect(glide.playState).toBe("running");
++        expect(glide.currentTime).toBe(16);
+         for (let i = 0; i < 4; i++) frame();
+-        expect(short.playState).toBe("finished");
+-        expect(fake(short).finishes).toBe(0);
+-        expect(fake(short).calls).toBe(0);
++        expect(glide.playState).toBe("finished");
++        expect(fake(glide).finishes).toBe(0);
+     });
+ 
+-    it("starts an animation begun since the copy was made from its start, in step with the held ones", () => {
++    it("starts glass's own glide begun since the copy from its start, in step with a held one", () => {
+         const d = fold();
+-        const first = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 400 });
++        const first = ownAnimation(d.seat.animate({ translate: ["0px", "6px"] }, { duration: 400 }));
+         d.change("folded");
+         frame();
+-        const second = d.seat.animate({ translate: ["6px", "0px"] }, { duration: 400 });
++        const second = ownAnimation(d.seat.animate({ translate: ["6px", "0px"] }, { duration: 400 }));
+         frame();
+         d.change("open");
+         expect(first.currentTime).toBe(0);
+         expect(second.currentTime).toBe(0);
+-        // The change's first frame carries none of the fade, a long frame a 30-a-second one.
+         frame();
+         frame(40);
+         expect(first.currentTime).toBe(second.currentTime);
+@@ -307,10 +339,10 @@ describe("the reduced-motion fade on a change back", () => {
+ 
+     it("starts one begun since from its start though it has ended, in step with a held one", () => {
+         const d = fold();
+-        const first = d.seat.animate({ translate: ["0px", "6px"] }, { duration: 60 });
++        const first = ownAnimation(d.seat.animate({ translate: ["0px", "6px"] }, { duration: 60 }));
+         d.change("folded");
+         frame();
+-        const second = d.seat.animate({ translate: ["6px", "0px"] }, { duration: 40 });
++        const second = ownAnimation(d.seat.animate({ translate: ["6px", "0px"] }, { duration: 40 }));
+         for (let i = 0; i < 3; i++) frame();
+         // Both have ended on the page's clock while the copy still shows.
+         expect(first.playState).toBe("finished");

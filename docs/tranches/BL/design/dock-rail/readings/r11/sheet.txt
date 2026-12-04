@@ -1,0 +1,13 @@
+base: a18c3b1
+  45924a80 sheet-rows/cure.patch; 200cf0db surfaces-1112/r203.patch; 4fea6c25 dock-rail/rows/GM-12.patch
+== alone, over r203, and with GM-12 in each place
+  fails at sheet-rows/cure.patch: error: patch failed: src/components/sheet/detents/use.ts:237
+  applies: surfaces-1112/r203.patch sheet-rows/cure.patch
+  applies: surfaces-1112/r203.patch sheet-rows/cure.patch dock-rail/rows/GM-12.patch
+  applies: dock-rail/rows/GM-12.patch surfaces-1112/r203.patch sheet-rows/cure.patch
+  applies: surfaces-1112/r203.patch dock-rail/rows/GM-12.patch sheet-rows/cure.patch
+== the surfaces lane's four, the sheet lane's, then GM-12
+  fails at sheet-rows/cure.patch: error: patch failed: src/components/sheet/SheetContent.vue:14
+  fails at surfaces-1112/r85.patch: error: patch failed: src/components/sheet/SheetContent.vue:11
+== files the sheet lane's patch shares with GM-12
+  (end)

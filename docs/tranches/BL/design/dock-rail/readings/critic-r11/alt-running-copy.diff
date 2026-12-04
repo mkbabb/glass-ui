@@ -1,0 +1,18 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 9aad156..11eee70 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -1091,6 +1091,13 @@ export function useDockExpandedSize(
+                     composite: effect.composite,
+                     pseudoElement: effect.pseudoElement,
+                 });
++                // Glass's own (a rim's glide) holds still at the old place. A page's own that
++                // runs runs on with the page's clock, so the copy shows what the region shows.
++                if (!holds.has(animation) && animation.playState === "running" && animation.startTime !== null) {
++                    if (animation.playbackRate !== 1) held.playbackRate = animation.playbackRate;
++                    held.startTime = animation.startTime;
++                    continue;
++                }
+                 held.pause();
+                 held.currentTime = time;
+                 if (!holds.has(animation)) continue;

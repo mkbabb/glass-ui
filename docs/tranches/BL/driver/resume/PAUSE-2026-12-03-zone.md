@@ -243,3 +243,10 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - LANDING points MB-08's cuts to sheet-rows' LANDING.
 - **Told:** Home Assistant (row 85 and the steps on its side) and atlas (the default changes).
 - MB-08 now lands over the nine as sheet-rows' over-surfaces cut, once its round 7 holds.
+
+## 2026-12-04 10:24 to 10:28: rc.4 cut started; GM-12 holds, takes S1
+
+- **rc.4:** an Opus release seat is cutting 11.2.0-rc.4 from `a3a53575b` (54 commits past rc.3). It writes the CHANGELOG section, the version and the ratchet rebind, runs release.sh's steps one by one, then tags by hand. Its record goes to `driver/release/rc4/RECORD.md`. MB-08, GM-12 and the capsule slot ride rc.5.
+- **Dock-rail round 11** (`wf_ffb64325-831`) holds after fixes, with nothing blocking. GM-12 is `4fea6c25…`, and its hand-off takes up only glass's own animations.
+- **Ruling (10:28):** GM-12 takes the round-11 critic's S1 before it lands: the fade's copy runs a page's animation on the page's clock. That is the root of the residual the 09:10 ruling accepted, a step of up to about 130 ms on a quick reopen. S2 (the slow-page figure) and S3 (the capsule line shifts) go to the records.
+- **Dock-rail rounds 13 and 14 launched:** `bl-1120-dock-rail-r13.js`, run `wf_6c03b5bb-14e`, task `wq9q176g0`. GM-12 cannot land before rc.4 is tagged, so the round runs alongside the release steps.
