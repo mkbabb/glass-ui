@@ -97,3 +97,19 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - On an archive of the head, the src type-check is clean and five slider and floor test files pass (36 tests). Script: `~/.dev-logs/glass-1120/rc4-land-slider.sh`.
   - CI on `64ba4a8df` (GM-4b and GM-8) is green: run 47278019861.
 - **Slider round 4 launched:** `bl-1112-slider-r4.js`, run `wf_3f7223e8-1ff`, task `wkegavbxn`, args `{"resume": {}}`. It covers the one-line fix and its WebKit reading, three owed record items, the touch :hover rule, and value.js's two SITES lines. 149, 219 and M-15 are re-cut over the head.
+
+## 2026-12-04 02:57 to 04:05: the login lapse, five rows landed, two rulings
+
+- **The login lapse.** At about 02:57 every live seat failed with "Login reached its time limit · Please run /login". The seats were dock-rail critic 7, slider critic 4, surfaces build 2 and critic 2, and Blob critic 2. Sheet-rows had already finished both its rounds. At 03:44 a one-line test seat answered, so seats were starting again. Dock-rail, slider and Blob resumed by run id with the same args. Each re-ran only its failed critic.
+- **Sheet-rows** (`wf_562fe5a0-cbc`) closed round 2, holding after fixes with nothing blocking. phone-register's round 4 holds with nothing blocking (one paragraph break in SITES).
+- **Landed on release/11.2.0 and pushed** (`1520836d4..b3939cbb8`):
+  - phone-register's G-HS-2 `c454c056f`, G-HF-SCROLL-2 `a40a378e9` (useRootScrollLock, a new public export) and the touch captions `11c92fbc3`;
+  - sheet-rows' G-HS-3 `121063eec` and G-HF-SCROLL-1 `b3939cbb8`.
+  - On an archive of the head the src type-check is clean, and the sheet, dialog, overlay and public-surface tests pass 293 of 300. All 7 failures are in `public-surface.spec.ts` and assert a built `dist/`; the roster tracks theme tokens and utilities only. Script: `~/.dev-logs/glass-1120/rc4-land-sheets.sh`.
+  - CI on `1520836d4` (the slider rows) is green: run 47285671363.
+- **Ruling on surfaces row 203 against MB-08.** Row 203's spring back wins. A release the host refuses springs back to its rung at once, and a later yes closes the sheet from the rung. No close request that answers "later" is added. MB-08 drops its hold-where-left and the two tests that hold for a late answer.
+- **Ruling on sheet-rows S4.** useSheetDetents' new options (parts, scrim) and its return member (floor) stay off the public surface.
+- **Sheet-rows round 3 launched:** `bl-1120-sheet-rows-r3.js`, run `wf_8f0512a9-cae`, task `wzymm45te`, args `{"resume": {}}`. It covers MB-08 alone, its S1 (a rung write keeps the open hold), both rulings, and the record.
+- **Surfaces resumed** (task `w5a49ksgp`) at build 2. Its args gained a `surfaces-build-2` note: the 203 ruling, the moved head, Home Assistant's live LF-38 evidence for row 85 (the sheet hidden inside its own host, the third close, WebKit's focus return to body), and 64c routed with LF-9. Those args are in the .runs.json and in `surfaces-build-2.args.json`.
+- **Task ids now:** dock-rail r7 `wzdn4e9cc` (critic 7), slider r4 `w6cjxw6ck` (critic 4), Blob `wnh5c5bcq` (critic 2), surfaces `w5a49ksgp` (build 2), sheet-rows r3 `wzymm45te` (build 3).
+- Records at `a1f6aaa14`.
