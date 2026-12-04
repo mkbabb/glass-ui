@@ -80,8 +80,8 @@ export interface UseSheetDetentsReturn {
 const EXIT_EDGE = 1e-3;
 
 /** Controls own their gestures; a drag never starts on one. A slider is a control
- *  with a drag of its own (its root and track are `touch-action: none`, reka captures
- *  the pointer on them), so a press anywhere on it belongs to the slider: without these
+ *  with a drag of its own (it takes the press itself, and reka captures the pointer
+ *  on it), so a press anywhere on it belongs to the slider: without these
  *  the sheet took pointer capture from it and a handle could not be dragged. An option
  *  is picked by its click, and capture retargets the pointerup and the click to the
  *  sheet, so an option row inside the sheet selected nothing under a pointer. A control in

@@ -27,9 +27,16 @@
     display: flex;
     inline-size: 100%;
     align-items: center;
-    touch-action: none;
+    /* A scroll across the track is the page's: a touch or pen press waits to show its
+       axis before it takes a value (Slider.vue), and the browser pans the page meanwhile.
+       touch-action governs only touch and pen, so a mouse is unchanged. */
+    touch-action: pan-y;
     user-select: none;
     transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.glass-slider[data-orientation="vertical"] {
+    touch-action: pan-x;
 }
 
 /* THE DRAG AFFORDANCE. The scrubber is the library's most-consumed dragging surface and

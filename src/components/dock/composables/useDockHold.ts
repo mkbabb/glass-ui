@@ -44,9 +44,10 @@ import { useOptionalDockContext } from "./dockContext";
  *
  * The release window is window-scoped `pointerup`/`pointercancel`: reka
  * `setPointerCapture`-retargets the move/up to the captured element, which
- * bubbles to `window`, so a release anywhere ends the hold. The touch parity
- * folds onto the SAME single acquire — one owner, one acquire path (no second
- * hold path, no parallel `touchGate` watch).
+ * bubbles to `window`, so a release anywhere ends the hold. It is the release of
+ * the pointer that took the hold: another finger's lift is not this press's end.
+ * The touch parity folds onto the SAME single acquire — one owner, one acquire
+ * path (no second hold path, no parallel `touchGate` watch).
  *
  * DI: consumes the EXISTING typed `DockContext` via `useOptionalDockContext()`
  * through the `keepOpen` and `release` pair. A control rendered OUTSIDE a
@@ -111,11 +112,22 @@ export function useDockHold(
 
     const release = token.release;
 
+    // The pointer whose press took the hold. A hold taken from a `touchstart` (no
+    // pointer id), and a release with no id, end as before: at any release.
+    let owner: number | null = null;
+    const pointerOf = (event: Event): number | null => {
+        const id = (event as Partial<PointerEvent>).pointerId;
+        return typeof id === "number" ? id : null;
+    };
+
     // Window-scoped release: reka retargets the captured pointer's up/cancel to
     // the captured element, which bubbles to `window` — so a release wherever the
     // gesture ends still fires. Installed once on the first press, removed on the
     // matching release (kept off `window` at rest).
-    function onWindowRelease(): void {
+    function onWindowRelease(event: Event): void {
+        const id = pointerOf(event);
+        if (owner !== null && id !== null && id !== owner) return;
+        owner = null;
         release();
         if (typeof window === "undefined") return;
         window.removeEventListener("pointerup", onWindowRelease);
@@ -123,8 +135,10 @@ export function useDockHold(
         window.removeEventListener("blur", onWindowRelease);
     }
 
-    function onPress(): void {
+    function onPress(event: Event): void {
+        const free = !held.value;
         acquire();
+        if (free && held.value) owner = pointerOf(event);
         if (typeof window === "undefined") return;
         // Idempotent re-add: removing first avoids a duplicate listener if a press
         // re-fires before a release (e.g. a touch then a synthesized pointer).
