@@ -647,6 +647,41 @@
         bottom: 0;
     }
 
+    /* A top or bottom sheet with no rungs is as tall as its content and never taller than
+       the screen: past that its region scrolls inside it, and the sheet's edge, its ✕ and
+       its first row stay on the screen. A bottom sheet stops under the top safe-area inset,
+       as its full rung does. */
+    :where(
+        [data-slot="sheet-content"][data-side="top"]:not([data-detents]),
+        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents])
+    ) {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 100dvh;
+    }
+    :where([data-slot="sheet-content"][data-side="bottom"]:not([data-detents])) {
+        max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+    }
+    /* The region is the scroller, and it scrolls across the plate's whole padding box: it
+       stands out by the plate's padding and pads itself by as much, so every row keeps its
+       place, and what reaches into that padding (a control's focus ring, a row that bleeds
+       to the plate's edge) stays inside the scroller, as the detented arm's region stands
+       the ring's reach. A sheet whose content fits paints as before. `scroll` keeps its own
+       bound. */
+    :where(
+        [data-slot="sheet-content"][data-side="top"]:not([data-detents]):not([data-scroll])
+            > [data-slot="sheet-content-region"],
+        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents]):not([data-scroll])
+            > [data-slot="sheet-content-region"]
+    ) {
+        min-block-size: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: calc(-1 * var(--space-family));
+        padding: var(--space-family);
+    }
+
     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
     :where([data-slot="sheet-content"][data-side="left"]) {
         top: 0;
