@@ -97,10 +97,10 @@
        rungs below (--type-subheading/-heading/-title + the --type-display-* ladder)
        are EXCLUDED — a hero/title is a typographic identity, not a control. */
     --type-caption: clamp(
-        0.75rem,
+        var(--type-caption-floor),
         0.71rem + 0.21vw,
         1rem
-    ); /* 12px floor — --control-text-sm source */
+    ); /* 12px floor, 14px under a coarse pointer (tokens/sizing.css) — --control-text-sm source */
     --type-small: clamp(
         0.875rem,
         0.8rem + 0.25vw,

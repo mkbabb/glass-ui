@@ -47,6 +47,11 @@
        text field can zoom the page
        while the `-sm` control rung keeps its ratio for every non-field reader. */
     --field-text-floor: 0px;
+    /* THE CAPTION FLOOR: the least size the caption step (`--type-caption`,
+       typography/scale.css) paints. 12px on a fine pointer; the coarse arm
+       (light-dark.css) lifts it to 14px. Declared here, ahead
+       of the coarse arm, so the arm's value is the one a touch screen reads. */
+    --type-caption-floor: 0.75rem;
     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
        `:not([class*=size-])` host-sized-icon escape intact. */
