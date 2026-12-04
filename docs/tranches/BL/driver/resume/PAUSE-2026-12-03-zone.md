@@ -262,3 +262,17 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Dock-rail round 13** is built (GM-12 `5d289cf5…`, the running copy, plus the copy's stylesheet restart cancelled); its critic started at 11:32.
 - **Atlas's stopgap list** for rc.4 is drafted at `driver/release/rc4/ATLAS-STOPGAPS.md`, read on atlas's `df36993`.
 - **Disk:** the blob and slider lanes' trees were deleted (1.6 GB, logged). The permission check refused the dock-rail trees from rounds 1 to 10.
+- **Atlas production moves to rc.3 (11:58, from sci-report-6e):** on the owner's order to deploy all partial progress, atlas.friday.institute moves to W0's partial line on glass 11.2.0-rc.3 (run `wf_0d2e9370-925`, rollback `39a9b5a2`). From that deploy on, reports from the live site are rc.3's behaviour. Atlas adopts rc.4 and retires the four stopgaps on the publish word.
+- **Atlas deploys moved to today (12:07, from sci-report-6e):** dp1 (W0 and /svf) deploys once its privacy gate passes; dp2 (the /svf change-tracking tool) tonight, rolling back to dp1. Production is still `39a9b5a2` on glass `c51ee18a6` until dp1. rc.4 adoption unchanged.
+- **Wedding desk run (12:15):** new invitation notes from the owner, run `wf_581c47a6-2d2`, 2 seats for its first step, then 1. With atlas's deploy checks, the shared count is over six until that step ends; glass launches nothing new until then. The owner saw the capsule missing on the live site ("this doesn't fission into the main dock"), so the rc.5 capsule slot is wanted.
+
+## 2026-12-04 12:18 to 12:23: login expiry; the owner's totality order
+
+- **Login expiry, about 12:18.** The capsule's round-2 critic failed on "Not logged in". The other three runs kept going (their transcripts advanced at 12:19). The capsule run was resumed from `wf_975d0deb-ffc` (task `wpq1i2978`): build 1, critic 1 and build 2 replay from cache, and critic 2 runs again.
+- **The owner (about 12:20):** "Continue. Re-deploy all workflows. Ensure that we pick up our tranches from the last month in totality, too. Ensure no work is dropped."
+- **The census** is in `resume/totality/`. `census-runs.json` holds 470 runs, 197 of them since Nov 4. `census-git.txt` holds the worktrees, stashes, branches, tags and dist-tags.
+- **The totality audit was launched:** `driver/totality-audit-2026-12-04.js`, run `wf_1a745893-1d8`, task `wi93wp2er`.
+  - Ten readers, two at a time: BJ, BM, the BL train, the BL runs, BL's inbound rows, the BL lanes in two halves, BL's own plan, git, and the owner's asks.
+  - Then a merge into `resume/totality/TOTALITY.md`, with a deployment plan.
+  - Then two adversarial critics (evidence and coverage), up to two rounds.
+- The deployment follows the ledger under the six-seat ceiling, in release order: rc.4, then rc.5, then 11.2.0, then the minors, then BM.
