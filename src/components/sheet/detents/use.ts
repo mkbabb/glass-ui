@@ -107,6 +107,11 @@ function onControl(event: Event, sheet: EventTarget): boolean {
     return control;
 }
 
+/** How far a press moves along the sheet's axis before it is the sheet's drag, in px. Short
+ *  of it the press is a tap: the sheet holds its rung and takes no pointer capture, so the
+ *  click reaches what was pressed (a label, a row, a cell) under a mouse, a pen or a finger. */
+const DRAG_SLOP_PX = 6;
+
 /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
 function axisCoord(side: SidePlacement, event: PointerEvent): number {
     switch (side) {
@@ -298,6 +303,8 @@ export function useSheetDetents(
     let lastTime = 0;
     let velocity = 0; // fraction/s, toward-open positive
     let span = 1;
+    let pressCoord = 0;
+    let pressTime = 0;
 
     function onPointerdown(event: PointerEvent) {
         if (event.button !== 0 || pointerId !== null) return;
@@ -308,25 +315,40 @@ export function useSheetDetents(
         if (onControl(event, host)) return;
         if (!from.closest(DRAG_HANDLES) && !scrollIsAtLeadingEdge(from, host)) return;
 
-        spring?.stop();
-        rising.value = null;
+        // Armed, not yet a drag: the document hears the press out wherever it goes.
         root = host;
         pointerId = event.pointerId;
+        pressCoord = axisCoord(side(), event);
+        pressTime = event.timeStamp;
+        const doc = host.ownerDocument;
+        doc.addEventListener("pointermove", onPointermove, true);
+        doc.addEventListener("pointerup", onPointerup, true);
+        doc.addEventListener("pointercancel", onPointerup, true);
+    }
+
+    /** The press has moved past the slop: from here it is the sheet's drag, measured from
+     *  the press, so the point pressed stays under the finger. */
+    function beginDrag(event: PointerEvent) {
+        spring?.stop();
+        rising.value = null;
         dragging.value = true;
         span = dragSpan(side());
-        startCoord = axisCoord(side(), event);
-        lastCoord = startCoord;
-        lastTime = event.timeStamp;
+        startCoord = pressCoord;
+        lastCoord = pressCoord;
+        lastTime = pressTime;
         startT = t.value;
         velocity = 0;
-        host.setPointerCapture?.(event.pointerId);
-        host.addEventListener("pointermove", onPointermove);
-        host.addEventListener("pointerup", onPointerup);
-        host.addEventListener("pointercancel", onPointerup);
+        root?.setPointerCapture?.(event.pointerId);
     }
 
     function onPointermove(event: PointerEvent) {
         if (event.pointerId !== pointerId) return;
+        if (!dragging.value) {
+            if (Math.abs(axisCoord(side(), event) - pressCoord) < DRAG_SLOP_PX) return;
+            // The move that crosses the slop is the drag's first: the sheet goes the whole way
+            // from the press with it.
+            beginDrag(event);
+        }
         const coord = axisCoord(side(), event);
         const dt = (event.timeStamp - lastTime) / 1000;
         if (dt > 0) velocity = (coord - lastCoord) / dt / span;
@@ -341,7 +363,10 @@ export function useSheetDetents(
 
     function onPointerup(event: PointerEvent) {
         if (event.pointerId !== pointerId) return;
+        const dragged = dragging.value;
         releaseDrag();
+        // A press that never moved past the slop was a tap: the sheet stays where it was.
+        if (!dragged) return;
         // The throw coasts on the register that will catch it, tempo-scaled with it —
         // so a consumer who slows the library slows the fling by the same factor.
         const row = springPreset(LEG_PRESET.rung);
@@ -369,10 +394,11 @@ export function useSheetDetents(
 
     function releaseDrag() {
         if (pointerId === null || !root) return;
-        root.releasePointerCapture?.(pointerId);
-        root.removeEventListener("pointermove", onPointermove);
-        root.removeEventListener("pointerup", onPointerup);
-        root.removeEventListener("pointercancel", onPointerup);
+        if (root.hasPointerCapture?.(pointerId)) root.releasePointerCapture(pointerId);
+        const doc = root.ownerDocument;
+        doc.removeEventListener("pointermove", onPointermove, true);
+        doc.removeEventListener("pointerup", onPointerup, true);
+        doc.removeEventListener("pointercancel", onPointerup, true);
         pointerId = null;
         dragging.value = false;
         root = null;

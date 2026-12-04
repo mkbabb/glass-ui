@@ -201,6 +201,8 @@ describe("SheetContent detents — anatomy", () => {
                 target.dispatchEvent(
                     new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId }),
                 );
+            const move = (pointerId: number, clientY: number) =>
+                sheet.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerId, clientY }));
             const lift = (pointerId: number) =>
                 sheet.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId }));
 
@@ -218,6 +220,10 @@ describe("SheetContent detents — anatomy", () => {
 
             press(sheet.querySelector("[data-test-title]")!, 13);
             await nextTick();
+            // A press on the header's bare surface is the sheet's drag once it moves.
+            expect(captured).toBe(0);
+            move(13, 10);
+            await nextTick();
             expect(captured).toBe(1);
             expect(sheet.hasAttribute("data-dragging")).toBe(true);
             lift(13);
@@ -225,6 +231,7 @@ describe("SheetContent detents — anatomy", () => {
             expect(sheet.hasAttribute("data-dragging")).toBe(false);
 
             press(sheet.querySelector('[data-slot="sheet-detent-grip"]')!, 14);
+            move(14, 10);
             await nextTick();
             expect(captured).toBe(2);
             lift(14);
