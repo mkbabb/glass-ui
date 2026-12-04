@@ -181,6 +181,28 @@ the root barrel; `useClipboard` returns `{ status, copy, invalidate }`, where `s
 `ComputedRef<ClipboardStatus>` — the `copied` boolean was removed at 7.0.0, and the
 equivalent is `status.value === "success"`.
 
+`useRootScrollLock(active)` also ships on `/dom` and on the root barrel. It holds the page
+still while `active()` is true, through the one counted lock glass's own holders take: the
+modal scrim, `ExpandableContainer`, and, opened by touch, a menu, a select, a popover or a
+non-modal Sheet or Dialog. So a site's hold and glass's never undo each other: the page moves
+again once the last hold lets go. If a finger is on the screen then, the page waits for it to
+lift, so a press that closes a view mid-swipe does not scroll the page under it. Inside a
+component the hold also ends when the component unmounts.
+
+Two presses do not wait, and the page lets go under the finger as it did before:
+- a press the lock hears too late. A site's own `pointerdown` listener on `window`, in the
+  capture phase and put on before the page's hold began, runs before the lock's, so a view
+  it closes lets go before the lock knows of the finger;
+- a press inside a closed shadow root whose pressed element leaves the page on the press.
+  The lock cannot follow an element inside a closed root. If that element leaves once the
+  touch has begun, the page stays held after the lift until the next touch begins.
+
+```ts
+import { useRootScrollLock } from "@mkbabb/glass-ui/dom";
+
+useRootScrollLock(() => filtersOpen.value);
+```
+
 The v0.9.x nested subpaths `@mkbabb/glass-ui/composables/dark` and
 `.../composables/keyboard` were flattened to `/dark` and `/keyboard` at v1.0.
 The demo-only `/pagination` and `/virtual` subpaths are retired. The 5.0.0 export
