@@ -376,3 +376,20 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - One Fable design seat and one Fable review, per the owner's 12-01 rule. The designs are the discrete slider (BM-14), the Blob's body (BM-15), the spectrum line (BM-5) and haptics (O-253).
   - Its output is `BM/design/b22/` (each design's DESIGN.md and mock.html, and OWNER.md). It goes to the owner and value.js before any code.
 - **Glass seats:** slider-press round 3, dock-rail round 15 (critic), the records seat and B22 (four). The desk holds one.
+- **The owner, relayed by hassio-config-5d (about 18:35):** "Communicate to all sessions to resume." At 18:42 glass's four runs were all live, each seat writing within minutes: slider-press build 3 (in a WebKit run under the exclusive lock), dock-rail critic 16, records critic 2 and B22's design seat. Nothing needed resuming.
+- **value-js-b4** filed the per-site notes, one id each, and routed them:
+  - c21 (value.js #21, c62g) keeps the firm-plate form;
+  - k51 (keyframes #51) carries the embed bound and the reduced-motion film;
+  - f39 (fourier #39) checks the equation layers and the featured row;
+  - daraksha's shell and motion lanes take the dot, the budget re-measure and glide.ts's hand-over jump;
+  - the 11.2.0 spec moves wait for each site's adoption;
+  - the fourier carousel question (one clickable card or all) goes to the owner.
+- **gaggle (gaggle-fd, 18:42):** filed the 11.2.0 notes in its site branch (rw6, commit `24ea5b3a`). It is pinned at 11.1.1; when the pin moves it scopes page.css's reach-row rule to `td:not(:first-child)` and adds the mouse.move before dock hovers. Nothing is owed.
+
+## 2026-12-04 18:40 to 18:45: atlas live on rc.3; the dock's dwell fold moves to rc.5
+
+- **Atlas production is on 11.2.0-rc.3** (sci-report-6e): Cloudflare deployment 7773f33f, live since 18:19, entry index-CvGaAD8H.js, atlas 8.0.0-rc.1 (`df36993`), sci `580cc701`. This is the build to film the home deck on.
+  - One behaviour change was seen: the 1440 figure dock stays open about 6 s after the pointer leaves.
+- **Read:** 11.2.0 folds every dock after one fixed idle window (`DOCK_COLLAPSE_DELAY_MS = 6000`, constants.ts:61). Atlas's own line folded by dwell (G-03, `bd82a5425`: clamp(0.5 x dwell, 400 ms, 2.4 s)), from the owner's ask O-275 of 11-12. The booking had it in 11.3.0 (T-7).
+- **Ruling (18:45):** the dwell fold moves to rc.5. Its driver, `bl-1120-dock-linger.js`, is written and queued for the next free glass seat, and is cut over MB-08 and atlas-minor's rows.
+  - Atlas was told, will not work around the hold, and asks for word when rc.5 is built and when it publishes. Every site with a dock gets a SITES note.
