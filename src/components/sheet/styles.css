@@ -89,7 +89,9 @@
  * remainder, which is what the region always meant — and the `0` is deliberate: an
  * intrinsic minimum here would make the region's own natural height a hard floor on the
  * track, and the rung would overflow the sheet it is supposed to fit inside. What keeps
- * the chrome whole is the sheet's own floor (below), not this track. */
+ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
+ * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
+ * below). */
 @layer components {
     :where([data-slot="sheet-content"][data-detents]) {
         /* How far a focus ring reaches past its control: its width and the recipe's 2px
@@ -310,7 +312,8 @@
      * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
      * button that is not there is dead inline space. On a detented sheet the ✕ shares its
      * row with the 44px grip handle above the region, so it never reaches the header at all;
-     * reserving 52px there would be dead space on every rung. */
+     * reserving 52px there would be dead space on every rung. A bottom sheet's leading header
+     * shares the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
     :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
         :where([data-slot="dialog-header"]) {
         /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
@@ -320,12 +323,12 @@
         padding-inline-end: calc(var(--touch-target) + var(--space-atom));
     }
 
-    /* THE ✕ ON ITS OWN RUNG. On a sheet with no grip the ✕ shares the header's row, and
-     * a positioned child of the region (a `position: relative` header, a sticky title)
-     * paints over it later in tree order, so part of its face did not take the press.
-     * One rung above the region: the whole 44px face is the button's. */
-    :where([data-slot="sheet-content"]:not(:has(> [data-slot="sheet-detent-handle"])))
-        > :where([data-slot="dialog-close"]) {
+    /* THE ✕ ON ITS OWN RUNG. Where the ✕ shares the header's row (a sheet with no grip, a
+     * bottom sheet's shared row), a positioned child of the region (a `position: relative`
+     * header, a sticky title) paints over it later in tree order, so part of its face did
+     * not take the press. One rung above the region: the whole 44px face is the button's.
+     * Where the grip has a row of its own the rung changes nothing. */
+    :where([data-slot="sheet-content"]) > :where([data-slot="dialog-close"]) {
         z-index: 2;
     }
 
@@ -395,6 +398,96 @@
         :where([data-slot="sheet-detent-grip"]) {
             transition: none;
         }
+    }
+
+    /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────
+     *
+     * A bottom sheet's header shares the ✕'s row: the title at the start, the ✕ at the end,
+     * the grip over the middle. The grip's own 44px row above the region put the title
+     * 64px down the sheet (56 on a phone) before a line of it showed. Here the handle
+     * leaves the grid for the plate's top padding, the region starts at the content's top
+     * where the ✕ does, and the header reserves the ✕'s gutter as a sheet with no grip
+     * does. A title that leads the header sits centred on the ✕'s 44px row. The header
+     * drags as the grip does, so the two are one drag surface from the edge down.
+     *
+     * Only for the header the region pins, its first child, only while it shows, and only
+     * while the region does not scroll. A header inside a block of the site's own scrolls
+     * with that block, and a header in a region that scrolls (`scroll`) scrolls with the
+     * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
+     * row, as a sheet with no header does. A selector cannot see whether a box renders, so
+     * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
+     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
+     * hides with a class of its own still takes the row.
+     *
+     * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
+     * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
+     * row, which is the ✕'s row here. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+    ) {
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-detent-handle"]
+    ) {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        min-block-size: 0;
+        block-size: var(--space-family);
+    }
+
+    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-content-region"]
+            > [data-slot="dialog-header"]:first-child
+    ) {
+        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
+    }
+
+    /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-content-region"]
+            > [data-slot="dialog-header"]:first-child
+            > [data-slot="dialog-title"]:first-child
+    ) {
+        margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2);
     }
 
     /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
@@ -632,7 +725,8 @@
         --_sheet-floor: calc(
             /* the plate: its own padding, and the one inner edge it draws */ 2 *
                 var(--space-family) + var(--sheet-seam-width) +
-                /* the grip's operable row */ var(--touch-target) +
+                /* the grip's operable row, or the ✕'s row a header shares */
+                var(--touch-target) +
                 /* the region's two gutters */ 2 * var(--space-body) +
                 /* the crown's seam — its content yields, its rule does not */
                 var(--space-body) + var(--sheet-seam-width) + /* the body's last line */
