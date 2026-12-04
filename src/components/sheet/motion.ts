@@ -31,9 +31,10 @@ export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0
 }
 
 /**
- * The px between a sliding sheet's box at rest and the viewport edge it leaves by: 0 for
- * a sheet flush with its edge, a site's inset for one set in from it. Read off the
- * laid-out box with its slide and shear lifted for the read.
+ * The px between a sheet's box at rest and the viewport edge it leaves by: 0 for a sheet
+ * flush with its edge, a site's inset for one set in from it. Read off the laid-out box
+ * with its slide and shear lifted for the read. The right edge is the page's, inside a
+ * scrollbar that takes room, as a fixed box's `right: 0` is.
  */
 export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
     const { translate, transform } = el.style;
@@ -44,7 +45,7 @@ export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number 
     el.style.transform = transform;
     const px =
         placement === "right"
-            ? window.innerWidth - r.right
+            ? document.documentElement.clientWidth - r.right
             : placement === "left"
               ? r.left
               : placement === "bottom"

@@ -166,7 +166,9 @@
 
     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
         min-block-size: 0;
-        max-block-size: calc(100dvh - 2 * var(--space-family));
+        max-block-size: calc(
+            100dvh - var(--space-family) - var(--_sheet-pad-end)
+        );
         overflow-y: auto;
         /* A wheel or a swipe that reaches the end of the scrolled region stops there and
            leaves the page, which no lock holds under a `modal={false}` sheet a mouse
@@ -758,8 +760,10 @@
         );
         block-size: var(--_sheet-size);
         --_sheet-floor: calc(
-            /* the plate: its own padding, and the one inner edge it draws */ 2 *
-                var(--space-family) + var(--sheet-seam-width) +
+            /* the plate: its own padding (a flush bottom plate's foot holds the home
+               bar's too), and the one inner edge it draws */
+                var(--space-family) + var(--_sheet-pad-end) +
+                var(--sheet-seam-width) +
                 /* the grip's operable row, or the ✕'s row a header shares */
                 var(--touch-target) +
                 /* the region's two gutters */ 2 * var(--space-body) +
@@ -814,8 +818,9 @@
      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
      * name; the anchored edges are flush with the viewport and take no corner). */
     :where([data-slot="sheet-content"]) {
+        --_sheet-pad-end: var(--space-family);
         padding-inline: var(--space-family);
-        padding-block: var(--space-family);
+        padding-block: var(--space-family) var(--_sheet-pad-end);
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
@@ -833,5 +838,30 @@
     :where([data-slot="sheet-content"][data-side="right"]) {
         border-start-start-radius: var(--radius-3xl);
         border-end-start-radius: var(--radius-3xl);
+    }
+
+    /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
+     * and as the viewport moves it) squares the two corners on that edge. A plate set in
+     * from its edge keeps all four. A plate rung rounds every corner with a class, so these
+     * rules carry the attributes' weight rather than `:where()`'s. */
+    [data-slot="sheet-content"][data-flush][data-side="top"] {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+    [data-slot="sheet-content"][data-flush][data-side="bottom"] {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        /* The home bar: the last row clears the bottom safe-area inset (0 where there is
+           none). A sheet set in above the edge already clears it. The detented floor and
+           the scrolled region's bound read the same foot, so a low rung keeps its head. */
+        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
+    }
+    [data-slot="sheet-content"][data-flush][data-side="left"] {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+    [data-slot="sheet-content"][data-flush][data-side="right"] {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
     }
 }

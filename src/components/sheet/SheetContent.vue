@@ -468,20 +468,63 @@ function keepWheel(event: WheelEvent) {
     event.preventDefault();
 }
 
-// THE GAP TO THE EDGE. A site can set a sliding sheet in from its edge (atlas's filter
-// drawer, a card inset by its family space); sliding it by its own size would stop it
-// that gap short, still on screen. The gap is read as each slide starts, once the open
-// or the close has rendered, before the frame is painted.
+// THE GAP TO THE EDGE. A site can set a sheet in from its edge (atlas's filter drawer, a
+// card inset by its family space, a phone sheet lifted above a menu bar); sliding it by
+// its own size would stop it that gap short, still on screen. The gap is read as the
+// plate mounts and as each open or close starts, once it has rendered, before the frame
+// is painted. A plate with no gap is flush (`data-flush`): the stylesheet squares its
+// corners on that edge and pads a bottom one for the home bar.
 const edgeGap = ref(0);
-watch(
-    () => dialogRoot.open.value,
-    () => {
-        if (detented.value || !live.value) return;
-        const el = resolveContentEl();
-        if (el) edgeGap.value = sheetEdgeGap(el, props.side);
-    },
-    { flush: "post", immediate: true },
-);
+function readEdgeGap() {
+    const el = resolveContentEl();
+    if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+}
+watch([() => dialogRoot.open.value, contentAnchorEl], readEdgeGap, {
+    flush: "post",
+    immediate: true,
+});
+// An open plate can move, and the corners and the home-bar pad follow it; a closing plate
+// keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
+// a resize or a pan of the visual viewport, and a window can be resized or turned: each of
+// those reads the gap on the next frame, once the site has moved the plate, so the frame
+// that shows the move shows the corners with it. Any other move (a site's own variable,
+// set with no resize) is seen where the plate crosses its edge: an observer on a strip of
+// the viewport under a pixel deep along that edge reads the gap when the plate enters or
+// leaves it.
+const EDGE_STRIP: Record<SidePlacement, string> = {
+    bottom: "-99.9% 0px 0px 0px",
+    top: "0px 0px -99.9% 0px",
+    left: "0px -99.9% 0px 0px",
+    right: "0px 0px 0px -99.9%",
+};
+watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
+    const el = resolveContentEl();
+    if (!anchor || !el) return;
+    const readOpen = () => {
+        if (dialogRoot.open.value) readEdgeGap();
+    };
+    let frame = 0;
+    const readNextFrame = () => {
+        if (frame || !dialogRoot.open.value) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            readOpen();
+        });
+    };
+    const view = window.visualViewport;
+    window.addEventListener("resize", readNextFrame);
+    view?.addEventListener("resize", readNextFrame);
+    view?.addEventListener("scroll", readNextFrame);
+    const edge = new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[side] });
+    edge.observe(el);
+    onCleanup(() => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("resize", readNextFrame);
+        view?.removeEventListener("resize", readNextFrame);
+        view?.removeEventListener("scroll", readNextFrame);
+        edge.disconnect();
+    });
+});
 
 // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
 // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
@@ -542,6 +585,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
                 :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
+                :data-flush="edgeGap < 0.5 ? '' : undefined"
                 :data-dragging="sheetDetents.dragging.value ? '' : undefined"
                 :data-scroll="props.scroll ? '' : undefined"
                 :data-motion="motionAxis.dataMotion.value"
