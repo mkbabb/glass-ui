@@ -1,0 +1,164 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c4-r3
+
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > useGpuSubstrate — the transparent picker degrade contract > degrades to the WebGL2 backend when navigator.gpu is absent (jsdom) 5ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > useGpuSubstrate — the transparent picker degrade contract > exposes a uniform handle shape regardless of backend 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createWebGPUCanvas — the async device-acquisition prelude > picks the WebGPU backend + runs the consumer setup over the resolved device 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createWebGPUCanvas — the async device-acquisition prelude > projects device loss and recovery through the existing renderer status 3ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createWebGPUCanvas — the async device-acquisition prelude > armAsync is idempotent — a second call does not re-acquire the device 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createWebGPUCanvas — the async device-acquisition prelude > keeps a pause made before the device resolves across the pipeline probe 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createWebGPUCanvas — the async device-acquisition prelude > a no-adapter init failure REJECTS with the typed WebGPUInitError + does NOT fire onInitError 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > FALLS to the WebGL2 net SILENTLY when navigator.gpu exists but requestAdapter returns null 1ms
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > attributes WebGPU setup failure without painting through WebGL2 1ms
+ × tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > plays a surface mounted paused on the WebGL2 net it fell to 3ms
+   → expected 0 to be greater than 10
+ × tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds a pause made before arm on the WebGL2 net it fell to 1ms
+   → expected 27 to be less than or equal to 1
+ × tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds every reason its owner set before arm on the WebGL2 net it fell to 2ms
+   → expected 27 to be +0 // Object.is equality
+ ✓ tests/__c4/useWebGPUCanvas.test.ts > useGpuSubstrate — prepare runs before the resolved backend's setup > awaits prepare('webgl2') before the GL setup runs 1ms
+stderr | tests/__c4/blob-palette-ease.test.ts > eases a colour across the wheel along its hue, keeping its chroma
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > moves no frame more than a fifth of the way on a slow loop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > eases out of grey without a turn
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > turns every stop the base colour's way on a swing of half the wheel
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > turns each stop its own shorter arc when the seed and the harmony change together
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > eases a paused Blob's new colour over held frames, the body still
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c4/blob-palette-ease.test.ts > eases a colour changed during a pause's ease on through the held frames
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__c4/blob-palette-ease.test.ts > eases a colour across the wheel along its hue, keeping its chroma 18ms
+ ✓ tests/__c4/blob-palette-ease.test.ts > moves no frame more than a fifth of the way on a slow loop 3ms
+ ✓ tests/__c4/blob-palette-ease.test.ts > eases out of grey without a turn 11ms
+ ✓ tests/__c4/blob-palette-ease.test.ts > turns every stop the base colour's way on a swing of half the wheel 5ms
+ × tests/__c4/blob-palette-ease.test.ts > turns each stop its own shorter arc when the seed and the harmony change together 9ms
+   → expected 187.81467278157265 to be less than or equal to 180
+ × tests/__c4/blob-palette-ease.test.ts > eases a paused Blob's new colour over held frames, the body still 3ms
+   → expected 1 to be greater than 10
+ × tests/__c4/blob-palette-ease.test.ts > eases a colour changed during a pause's ease on through the held frames 2ms
+   → expected 1 to be greater than 1
+ ✓ tests/__c4/blob-surface.test.ts > Blob surface axis > clamps one morph value and derives dressing from that same decision 2ms
+ ✓ tests/__c4/blob-surface.test.ts > Blob surface axis > packs clamped morph, stage, light, and shadow coherently 1ms
+ ✓ tests/__c4/blob-surface.test.ts > Blob surface axis > preserves the calibrated body radius in the packed geometry 0ms
+ ✓ tests/__c4/blob-surface.test.ts > Blob settled frame > stays absent until a drawn frame and lifecycle-owned backing size both exist 0ms
+ ✓ tests/__c4/pausedPaint.test.ts > a wake on a paused surface paints one frame and schedules nothing after it 4ms
+ ✓ tests/__c4/pausedPaint.test.ts > a resume reads no layout 1ms
+ ✓ tests/__c4/pausedPaint.test.ts > a change while the tab is hidden is painted when the tab returns 1ms
+ ✓ tests/__c4/pausedPaint.test.ts > a tab return with no change paints nothing on a paused surface 0ms
+ ✓ tests/__c4/fieldClock.test.ts > carries the field's time on across a park 4ms
+ ✓ tests/__c4/fieldClock.test.ts > eases a pause to a stop, and a play back to full speed 1ms
+ ✓ tests/__c4/fieldClock.test.ts > holds a field paused off screen at rest, so its play eases in 1ms
+ ✓ tests/__c4/fieldClock.test.ts > parks a pause at once on a loop slower than 20 Hz 0ms
+ ✓ tests/__c4/fieldClock.test.ts > eases a pause at 30 Hz whichever side of 33.3 ms its last frame falls 0ms
+ ✓ tests/__c4/fieldClock.test.ts > eases a pause after one late frame at 60 Hz and at 120 Hz 0ms
+ ✓ tests/__c4/fieldClock.test.ts > parks a pause at once on a 12 Hz loop after one quick frame 0ms
+ ✓ tests/__c4/fieldClock.test.ts > parks a Canvas2D pause at once, since its frame draws at the wall clock 1ms
+ ✓ tests/__c4/restorePaint.test.ts > draws a paused surface again after its context is restored 5ms
+ ✓ tests/__c4/blob-fission-jitter.test.ts > splits with no jump at a split's start or end 72ms
+ ✓ tests/__c4/blob-fission-jitter.test.ts > keeps each satellite's angle through a mood change 11ms
+ ✓ tests/__c4/blob-fission-count.test.ts > keeps splitting after a count change cuts the satellite mid-split 145ms
+ ✓ tests/__c4/fourier-enter.test.ts > keeps the clock running when the pointer enters behind the drawing 8ms
+ ✓ tests/__c4/fourier-enter.test.ts > does not lurch the clock when the pointer enters ahead of the drawing 2ms
+ ✓ tests/__c4/revealHold.test.ts > holds the canvas at 0 until its entrance starts 3ms
+ ✓ tests/__c4/revealHold.test.ts > holds nothing under reduced motion 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c4/blob-palette-ease.test.ts > turns each stop its own shorter arc when the seed and the harmony change together
+AssertionError: expected 187.81467278157265 to be less than or equal to 180
+ ❯ tests/__c4/blob-palette-ease.test.ts:159:38
+    157|         }
+    158|         swept.forEach((travel, j) => {
+    159|             expect(Math.abs(travel)).toBeLessThanOrEqual(180);
+       |                                      ^
+    160|             expect(Math.abs(travel - turn(start[j]!, prev[j]!))).toBeL…
+    161|         });
+ ❯ tests/__c4/blob-palette-ease.test.ts:158:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/__c4/blob-palette-ease.test.ts > eases a paused Blob's new colour over held frames, the body still
+AssertionError: expected 1 to be greater than 10
+ ❯ tests/__c4/blob-palette-ease.test.ts:196:25
+    194|     const steps = path.slice(1).map((p, i) => dist(lab(p), lab(path[i]…
+    195|     const travel = steps.reduce((sum, d) => sum + d, 0);
+    196|     expect(held.length).toBeGreaterThan(10);
+       |                         ^
+    197|     expect(Math.max(...steps)).toBeLessThan(0.2 * travel);
+    198|     for (const f of held) expect(f.simTimeMs).toBe(rest.simTimeMs);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/__c4/blob-palette-ease.test.ts > eases a colour changed during a pause's ease on through the held frames
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/__c4/blob-palette-ease.test.ts:225:25
+    223|     // colour lands; none moves it more than a fifth of the way.
+    224|     const held = heldFrames(b, 1000 / 30);
+    225|     expect(held.length).toBeGreaterThan(1);
+       |                         ^
+    226|     for (const f of held) {
+    227|         expect(dist(lab(f.rgb), lab(prev))).toBeLessThan(0.2 * chord);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > plays a surface mounted paused on the WebGL2 net it fell to
+AssertionError: expected 0 to be greater than 10
+ ❯ tests/__c4/useWebGPUCanvas.test.ts:573:52
+    571|         paused = false;
+    572|         substrate.resume("manual");
+    573|         expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+       |                                                    ^
+    574|         substrate.dispose();
+    575|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds a pause made before arm on the WebGL2 net it fell to
+AssertionError: expected 27 to be less than or equal to 1
+ ❯ tests/__c4/useWebGPUCanvas.test.ts:580:52
+    578|         // A surface with no pause of its own, as the Aurora is.
+    579|         const { substrate, drawn } = await fallen(() => true, ["manual…
+    580|         expect(pumpFrames(() => drawn.frames, 30)).toBeLessThanOrEqual…
+       |                                                    ^
+    581|         substrate.resume("manual");
+    582|         expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/__c4/useWebGPUCanvas.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds every reason its owner set before arm on the WebGL2 net it fell to
+AssertionError: expected 27 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 27
+
+ ❯ tests/__c4/useWebGPUCanvas.test.ts:589:52
+    587|         // Paused, and parked off screen by its own observer (the Auro…
+    588|         const { substrate, drawn } = await fallen(() => true, ["manual…
+    589|         expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+       |                                                    ^
+    590|         substrate.resume("manual");
+    591|         expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  6 failed | 38 passed (44)
+   Start at  06:35:13
+   Duration  1.96s (transform 257ms, setup 397ms, import 357ms, tests 343ms, environment 1.54s)
+

@@ -1,0 +1,15 @@
+diff --git a/src/components/blob/composables/blobSimulation.ts b/src/components/blob/composables/blobSimulation.ts
+index ccae07d..9533eb5 100644
+--- a/src/components/blob/composables/blobSimulation.ts
++++ b/src/components/blob/composables/blobSimulation.ts
+@@ -328,7 +328,9 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+         },
+         pause: () => {
+             paused = true;
+-            clearWake();
++            // A colour still on its way lands on held frames, however the pause parks.
++            if (paletteSettled()) clearWake();
++            else scheduleWake(simTimeMs);
+         },
+         resume: () => {
+             paused = false;

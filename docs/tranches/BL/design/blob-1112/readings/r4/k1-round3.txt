@@ -1,0 +1,71 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/r4work
+
+ ✓ tests/__bl/k1-substrate.test.ts > useGpuSubstrate — the transparent picker degrade contract > degrades to the WebGL2 backend when navigator.gpu is absent (jsdom) 5ms
+ ✓ tests/__bl/k1-substrate.test.ts > useGpuSubstrate — the transparent picker degrade contract > exposes a uniform handle shape regardless of backend 1ms
+ ✓ tests/__bl/k1-substrate.test.ts > createWebGPUCanvas — the async device-acquisition prelude > picks the WebGPU backend + runs the consumer setup over the resolved device 2ms
+ ✓ tests/__bl/k1-substrate.test.ts > createWebGPUCanvas — the async device-acquisition prelude > projects device loss and recovery through the existing renderer status 4ms
+ ✓ tests/__bl/k1-substrate.test.ts > createWebGPUCanvas — the async device-acquisition prelude > armAsync is idempotent — a second call does not re-acquire the device 1ms
+ ✓ tests/__bl/k1-substrate.test.ts > createWebGPUCanvas — the async device-acquisition prelude > keeps a pause made before the device resolves across the pipeline probe 1ms
+ ✓ tests/__bl/k1-substrate.test.ts > createWebGPUCanvas — the async device-acquisition prelude > a no-adapter init failure REJECTS with the typed WebGPUInitError + does NOT fire onInitError 1ms
+ ✓ tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > FALLS to the WebGL2 net SILENTLY when navigator.gpu exists but requestAdapter returns null 1ms
+ ✓ tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > attributes WebGPU setup failure without painting through WebGL2 1ms
+ × tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > plays a surface mounted paused on the WebGL2 net it fell to 3ms
+   → expected 0 to be greater than 10
+ × tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds a pause made before arm on the WebGL2 net it fell to 1ms
+   → expected 27 to be less than or equal to 1
+ × tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds every reason its owner set before arm on the WebGL2 net it fell to 2ms
+   → expected 27 to be +0 // Object.is equality
+ ✓ tests/__bl/k1-substrate.test.ts > useGpuSubstrate — prepare runs before the resolved backend's setup > awaits prepare('webgl2') before the GL setup runs 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > plays a surface mounted paused on the WebGL2 net it fell to
+AssertionError: expected 0 to be greater than 10
+ ❯ tests/__bl/k1-substrate.test.ts:573:52
+    571|         paused = false;
+    572|         substrate.resume("manual");
+    573|         expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+       |                                                    ^
+    574|         substrate.dispose();
+    575|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds a pause made before arm on the WebGL2 net it fell to
+AssertionError: expected 27 to be less than or equal to 1
+ ❯ tests/__bl/k1-substrate.test.ts:580:52
+    578|         // A surface with no pause of its own, as the Aurora is.
+    579|         const { substrate, drawn } = await fallen(() => true, ["manual…
+    580|         expect(pumpFrames(() => drawn.frames, 30)).toBeLessThanOrEqual…
+       |                                                    ^
+    581|         substrate.resume("manual");
+    582|         expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/__bl/k1-substrate.test.ts > createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker > holds every reason its owner set before arm on the WebGL2 net it fell to
+AssertionError: expected 27 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 27
+
+ ❯ tests/__bl/k1-substrate.test.ts:589:52
+    587|         // Paused, and parked off screen by its own observer (the Auro…
+    588|         const { substrate, drawn } = await fallen(() => true, ["manual…
+    589|         expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+       |                                                    ^
+    590|         substrate.resume("manual");
+    591|         expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  05:58:50
+   Duration  463ms (transform 73ms, setup 53ms, import 74ms, tests 26ms, environment 154ms)
+

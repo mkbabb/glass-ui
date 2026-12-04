@@ -1,0 +1,67 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c5-base
+
+stdout | tests/__c5/c5-cells.test.ts > E1: colour then pause in one task on an 83 ms loop
+[c5] E1 {"pausedPaints":0,"restLeft":1,"playLargestStepOfChord":1,"playLargestStepOfPath":1,"playEndLeft":0}
+
+stderr | tests/__c5/c5-cells.test.ts > E1: colour then pause in one task on an 83 ms loop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c5/c5-cells.test.ts > E2: pause then colour in one task on an 83 ms loop
+[c5] E2 {"pausedPaints":0,"restLeft":1}
+
+stderr | tests/__c5/c5-cells.test.ts > E2: pause then colour in one task on an 83 ms loop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c5/c5-cells.test.ts > E3: color's pair with the renderer's resume, a browser frame clock
+[c5] E3 {"paints":1,"restLeft":0,"timers":0}
+
+stderr | tests/__c5/c5-cells.test.ts > E3: color's pair with the renderer's resume, a browser frame clock
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c5/c5-cells.test.ts > E4: a drag of 12 picks on a parked hero at 83 ms, the pair after each
+[c5] E4 {"duringDrag":12,"afterDrag":0,"tailMs":0,"restLeft":0,"timers":0}
+
+stderr | tests/__c5/c5-cells.test.ts > E4: a drag of 12 picks on a parked hero at 83 ms, the pair after each
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c5/c5-cells.test.ts > E5: dispose while held frames are owed leaves no timer and no frame
+[c5] E5 {"timers":0,"paintsAfter":0}
+
+stderr | tests/__c5/c5-cells.test.ts > E5: dispose while held frames are owed leaves no timer and no frame
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c5/c5-cells.test.ts > E6: Reduce Motion lands a pick in one frame and its pause leaves no timer
+[c5] E6 {"paints":0,"leftAfterOne":1,"timers":0}
+
+stderr | tests/__c5/c5-cells.test.ts > E6: Reduce Motion lands a pick in one frame and its pause leaves no timer
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__c5/c5-cells.test.ts > E1: colour then pause in one task on an 83 ms loop 7ms
+ × tests/__c5/c5-cells.test.ts > E2: pause then colour in one task on an 83 ms loop 2ms
+   → expected 0.9860308434822648 to be less than 0.009860308434822648
+ ✓ tests/__c5/c5-cells.test.ts > E3: color's pair with the renderer's resume, a browser frame clock 1ms
+ ✓ tests/__c5/c5-cells.test.ts > E4: a drag of 12 picks on a parked hero at 83 ms, the pair after each 2ms
+ ✓ tests/__c5/c5-cells.test.ts > E5: dispose while held frames are owed leaves no timer and no frame 1ms
+ ✓ tests/__c5/c5-cells.test.ts > E6: Reduce Motion lands a pick in one frame and its pause leaves no timer 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c5/c5-cells.test.ts > E2: pause then colour in one task on an 83 ms loop
+AssertionError: expected 0.9860308434822648 to be less than 0.009860308434822648
+ ❯ tests/__c5/c5-cells.test.ts:182:36
+    180|     r.frame(80, 83);
+    181|     log("E2", { pausedPaints: r.paints() - p0, restLeft: +(gapTo(r.pai…
+    182|     expect(gapTo(r.painted(), TO)).toBeLessThan(0.01 * chord);
+       |                                    ^
+    183| });
+    184|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:53:43
+   Duration  364ms (transform 66ms, setup 48ms, import 65ms, tests 15ms, environment 139ms)
+

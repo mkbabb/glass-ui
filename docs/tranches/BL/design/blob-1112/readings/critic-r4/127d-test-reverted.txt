@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c4-stack
+
+ × tests/components/fourier-field/fourier-enter.test.ts > keeps the clock running when the pointer enters behind the drawing 8ms
+   → expected 0 to be greater than 0
+ × tests/components/fourier-field/fourier-enter.test.ts > does not lurch the clock when the pointer enters ahead of the drawing 2ms
+   → expected 0.5355550749158189 to be less than 0.1875
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/fourier-field/fourier-enter.test.ts > keeps the clock running when the pointer enters behind the drawing
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/fourier-field/fourier-enter.test.ts:98:36
+     96|     for (const drift of [0.3, 0]) {
+     97|         const rates = await enter(0.02, drift);
+     98|         expect(Math.min(...rates)).toBeGreaterThan(0);
+       |                                    ^
+     99|         expect(Math.max(...rates)).toBeLessThan(3 * REST);
+    100|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/fourier-field/fourier-enter.test.ts > does not lurch the clock when the pointer enters ahead of the drawing
+AssertionError: expected 0.5355550749158189 to be less than 0.1875
+ ❯ tests/components/fourier-field/fourier-enter.test.ts:106:32
+    104|     const rates = await enter(0.98, -0.3);
+    105|     expect(Math.min(...rates)).toBeGreaterThan(0);
+    106|     expect(Math.max(...rates)).toBeLessThan(3 * REST);
+       |                                ^
+    107| });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:35:24
+   Duration  381ms (transform 55ms, setup 53ms, import 52ms, tests 10ms, environment 140ms)
+

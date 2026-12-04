@@ -1,0 +1,81 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/r4work
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > eases a colour across the wheel along its hue, keeping its chroma
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > moves no frame more than a fifth of the way on a slow loop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > eases out of grey without a turn
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > turns every stop the base colour's way on a swing of half the wheel
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > turns each stop its own shorter arc when the seed and the harmony change together
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > eases a paused Blob's new colour over held frames, the body still
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__bl/blob-palette-ease.r4.test.ts > eases a colour changed during a pause's ease on through the held frames
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__bl/blob-palette-ease.r4.test.ts > eases a colour across the wheel along its hue, keeping its chroma 12ms
+ ✓ tests/__bl/blob-palette-ease.r4.test.ts > moves no frame more than a fifth of the way on a slow loop 2ms
+ ✓ tests/__bl/blob-palette-ease.r4.test.ts > eases out of grey without a turn 7ms
+ ✓ tests/__bl/blob-palette-ease.r4.test.ts > turns every stop the base colour's way on a swing of half the wheel 4ms
+ × tests/__bl/blob-palette-ease.r4.test.ts > turns each stop its own shorter arc when the seed and the harmony change together 8ms
+   → expected 187.81467278157265 to be less than or equal to 180
+ × tests/__bl/blob-palette-ease.r4.test.ts > eases a paused Blob's new colour over held frames, the body still 2ms
+   → expected 1 to be greater than 10
+ × tests/__bl/blob-palette-ease.r4.test.ts > eases a colour changed during a pause's ease on through the held frames 2ms
+   → expected 1 to be greater than 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__bl/blob-palette-ease.r4.test.ts > turns each stop its own shorter arc when the seed and the harmony change together
+AssertionError: expected 187.81467278157265 to be less than or equal to 180
+ ❯ tests/__bl/blob-palette-ease.r4.test.ts:159:38
+    157|         }
+    158|         swept.forEach((travel, j) => {
+    159|             expect(Math.abs(travel)).toBeLessThanOrEqual(180);
+       |                                      ^
+    160|             expect(Math.abs(travel - turn(start[j]!, prev[j]!))).toBeL…
+    161|         });
+ ❯ tests/__bl/blob-palette-ease.r4.test.ts:158:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/__bl/blob-palette-ease.r4.test.ts > eases a paused Blob's new colour over held frames, the body still
+AssertionError: expected 1 to be greater than 10
+ ❯ tests/__bl/blob-palette-ease.r4.test.ts:196:25
+    194|     const steps = path.slice(1).map((p, i) => dist(lab(p), lab(path[i]…
+    195|     const travel = steps.reduce((sum, d) => sum + d, 0);
+    196|     expect(held.length).toBeGreaterThan(10);
+       |                         ^
+    197|     expect(Math.max(...steps)).toBeLessThan(0.2 * travel);
+    198|     for (const f of held) expect(f.simTimeMs).toBe(rest.simTimeMs);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/__bl/blob-palette-ease.r4.test.ts > eases a colour changed during a pause's ease on through the held frames
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/__bl/blob-palette-ease.r4.test.ts:225:25
+    223|     // colour lands; none moves it more than a fifth of the way.
+    224|     const held = heldFrames(b, 1000 / 30);
+    225|     expect(held.length).toBeGreaterThan(1);
+       |                         ^
+    226|     for (const f of held) {
+    227|         expect(dist(lab(f.rgb), lab(prev))).toBeLessThan(0.2 * chord);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  06:00:38
+   Duration  453ms (transform 69ms, setup 64ms, import 68ms, tests 38ms, environment 133ms)
+

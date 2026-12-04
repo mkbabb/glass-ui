@@ -1,0 +1,77 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c5-127a
+
+stderr | tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when a slow loop's pause parks at once
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when the pause is made in a hidden tab, once the tab returns
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/__c5/blob-palette-pause.test.ts > lands a pick on a parked Blob repainted with a resume and a pause in the next frame
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ × tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when a slow loop's pause parks at once 10ms
+   → expected 0.6840861467747685 to be +0 // Object.is equality
+ × tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when the pause is made in a hidden tab, once the tab returns 2ms
+   → expected 0.6840861467747685 to be +0 // Object.is equality
+ × tests/__c5/blob-palette-pause.test.ts > lands a pick on a parked Blob repainted with a resume and a pause in the next frame 2ms
+   → expected 1 to be greater than 5
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when a slow loop's pause parks at once
+AssertionError: expected 0.6840861467747685 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.6840861467747685
+
+ ❯ tests/__c5/blob-palette-pause.test.ts:131:30
+    129|     r.pause();
+    130|     r.frame(80, 83);
+    131|     expect(gap(r.painted())).toBe(0);
+       |                              ^
+    132| });
+    133|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/__c5/blob-palette-pause.test.ts > lands a colour on its way when the pause is made in a hidden tab, once the tab returns
+AssertionError: expected 0.6840861467747685 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.6840861467747685
+
+ ❯ tests/__c5/blob-palette-pause.test.ts:147:30
+    145|     setHidden(false);
+    146|     r.frame(180, 1000 / 60);
+    147|     expect(gap(r.painted())).toBe(0);
+       |                              ^
+    148| });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/__c5/blob-palette-pause.test.ts > lands a pick on a parked Blob repainted with a resume and a pause in the next frame
+AssertionError: expected 1 to be greater than 5
+ ❯ tests/__c5/blob-palette-pause.test.ts:165:33
+    163|     });
+    164|     r.frame(80, 83);
+    165|     expect(r.paints() - atPick).toBeGreaterThan(5);
+       |                                 ^
+    166|     expect(gap(r.painted())).toBe(0);
+    167| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  07:54:18
+   Duration  345ms (transform 67ms, setup 37ms, import 74ms, tests 14ms, environment 113ms)
+

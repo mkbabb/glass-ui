@@ -1,0 +1,59 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c4-r3
+
+stdout | tests/__c4/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour
+A: 0.306 of the way at the pause; paints after it 0; rests 0.694 of the chord from the colour
+
+stderr | tests/__c4/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c4/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns
+B: 0.306 of the way at the hide; paints after the return 0; rests 0.694 of the chord from the colour
+
+stderr | tests/__c4/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__c4/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour
+C: paints after the pause 25; rests 0.000 of the chord from the colour
+
+stderr | tests/__c4/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ × tests/__c4/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour 10ms
+   → expected 0.6840861467747685 to be less than 0.001
+ × tests/__c4/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns 3ms
+   → expected 0.6840861467747685 to be less than 0.001
+ ✓ tests/__c4/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c4/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour
+AssertionError: expected 0.6840861467747685 to be less than 0.001
+ ❯ tests/__c4/c4-cells.test.ts:139:30
+    137|         `A: ${(1 - mid).toFixed(3)} of the way at the pause; paints af…
+    138|     );
+    139|     expect(gap(r.painted())).toBeLessThan(1e-3);
+       |                              ^
+    140|     r.life.dispose();
+    141| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/__c4/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns
+AssertionError: expected 0.6840861467747685 to be less than 0.001
+ ❯ tests/__c4/c4-cells.test.ts:158:30
+    156|         `B: ${(1 - mid).toFixed(3)} of the way at the hide; paints aft…
+    157|     );
+    158|     expect(gap(r.painted())).toBeLessThan(1e-3);
+       |                              ^
+    159|     r.life.dispose();
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:37:06
+   Duration  354ms (transform 78ms, setup 46ms, import 87ms, tests 16ms, environment 102ms)
+

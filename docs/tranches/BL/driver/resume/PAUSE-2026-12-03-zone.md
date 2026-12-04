@@ -161,3 +161,19 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Blob critic 4 holds after fixes, with 127a blocked: a pause that parks at once stops a colour partway. Rows 209, 124, 127c and 127d's test hold. Critic 5, its last, is running.
   - Dock-rail critic 9 does not hold. B1 in GM-12: script pause() and play() take a CSS animation off its animation-play-state. Build 10, its last, is running.
 - **Rulings** (RELEASE-TRAIN section 8, amended 08:10): MB-08 lands only with or after row 203. `useSheetDetents` called alone keeps its spring.
+
+## 2026-12-04 08:15 to 08:35: Blob closed clean, five more rows landed
+
+- **Blob** (`wf_771a3c7b-ac8`) closed round 5 clean. Round 4 cured K1: a pause set before the fall to WebGL2 now carries to the new canvas. Round 5 cured 127a's pause that parks at once.
+- **Ruled:** 127a's held frames ease on every tier (RELEASE-TRAIN section 8, 08:30). The record's three owed lines were fixed here:
+  - LANDING: 127a lands only after 209.
+  - SITES: color's load condition.
+  - ROOT: the cost after a drag.
+- **Landed on release/11.2.0 and pushed** (`237e9fa69..908a3d985`):
+  - 209 as `70ed19f20`;
+  - 124 as `ce82ae7ee`;
+  - 127c as `430f9f037`;
+  - 127a as `6609c921f`;
+  - 127d's test as `908a3d985`.
+  - On an archive of the head, the src type-check is clean, and 23 of 24 Blob, canvas and FourierField test files pass (125 tests and 1 expected fail). The one failure is `FourierField.smoke.test.ts`, which needs a built `dist/`. Script: `~/.dev-logs/glass-1120/rc4-land-blob-2.sh`.
+- The Blob lane is done for 11.2.0. 122 goes to BM-15.

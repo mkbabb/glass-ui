@@ -1,0 +1,37 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/r5land
+
+stdout | tests/__bl/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour
+A: 0.306 of the way at the pause; paints after it 23; rests 0.000 of the chord from the colour
+
+stderr | tests/__bl/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__bl/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns
+B: 0.306 of the way at the hide; paints after the return 45; rests 0.000 of the chord from the colour
+
+stderr | tests/__bl/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__bl/c4-cells.test.ts > D: color's parked repaint (a resume and a pause in the frame after a pick) rests on the pick
+D: paints after the pick 26; rests 0.000 of the chord from the colour
+
+stderr | tests/__bl/c4-cells.test.ts > D: color's parked repaint (a resume and a pause in the frame after a pick) rests on the pick
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__bl/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour
+C: paints after the pause 46; rests 0.000 of the chord from the colour
+
+stderr | tests/__bl/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__bl/c4-cells.test.ts > A: a pause on a slow loop, made while the colour is on its way, rests on the colour 8ms
+ ✓ tests/__bl/c4-cells.test.ts > B: a pause made in a hidden tab, while the colour is on its way, rests on the colour once the tab returns 3ms
+ ✓ tests/__bl/c4-cells.test.ts > D: color's parked repaint (a resume and a pause in the frame after a pick) rests on the pick 2ms
+ ✓ tests/__bl/c4-cells.test.ts > C (control): a pause on a 60 Hz loop, made while the colour is on its way, rests on the colour 2ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:55:01
+   Duration  397ms (transform 67ms, setup 40ms, import 69ms, tests 15ms, environment 142ms)
+
