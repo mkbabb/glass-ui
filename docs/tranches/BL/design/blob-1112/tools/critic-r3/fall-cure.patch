@@ -1,0 +1,37 @@
+diff --git a/src/composables/glass/webgpu/useGpuSubstrate.ts b/src/composables/glass/webgpu/useGpuSubstrate.ts
+index cd6583e..36453c3 100644
+--- a/src/composables/glass/webgpu/useGpuSubstrate.ts
++++ b/src/composables/glass/webgpu/useGpuSubstrate.ts
+@@ -198,6 +198,7 @@ export function createGpuSubstrate(
+     let webgl2: ReturnType<typeof createWebGLCanvas> | null = null;
+     let backend: GpuBackend = attemptWebGPU ? "webgpu" : "webgl2";
+     let disposed = false;
++    let ownerPaused = false;
+     const emitStatus = (status: RendererStatus): void => options.onStatus?.(status);
+     const emitRendererContextState = (
+         state: "lost" | "restored",
+@@ -267,6 +268,8 @@ export function createGpuSubstrate(
+             await options.prepare?.("webgl2");
+             if (disposed) return;
+             webgl2 = buildWebGL2(canvas, options);
++            // The owner's pause, made on the leaf this net replaces, holds on the net.
++            if (ownerPaused) webgl2.suspend("manual");
+             webgl2.arm();
+             emitStatus({
+                 phase: "ready",
+@@ -368,11 +371,13 @@ export function createGpuSubstrate(
+         armAsync,
+         arm,
+         presize,
+-        suspend: (reason) => {
++        suspend: (reason = "manual") => {
++            if (reason === "manual") ownerPaused = true;
+             webgpu?.suspend(reason);
+             webgl2?.suspend(reason);
+         },
+-        resume: (reason) => {
++        resume: (reason = "manual") => {
++            if (reason === "manual") ownerPaused = false;
+             webgpu?.resume(reason);
+             webgl2?.resume(reason);
+         },

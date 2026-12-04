@@ -27,10 +27,10 @@ index be6d481..ac08012 100644
              // ripple state lives in its closure, the substrate does not demand-gate
              // it. So the loop runs until something suspends it (the core's reduced-
 diff --git a/src/composables/glass/webgl/createCanvasLifecycle.ts b/src/composables/glass/webgl/createCanvasLifecycle.ts
-index 205a340..59d9de8 100644
+index a993d22..0ce30b7 100644
 --- a/src/composables/glass/webgl/createCanvasLifecycle.ts
 +++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
-@@ -52,6 +52,11 @@ export interface CanvasFrameHooks {
+@@ -55,6 +55,11 @@ export interface CanvasFrameHooks {
      shouldContinue: () => boolean;
      /** Frame time from elapsed seconds — the consumer owns frozen/reduced-motion. */
      time?: (elapsedSec: number) => number;
@@ -42,21 +42,21 @@ index 205a340..59d9de8 100644
      /** Release backend resources (program/buffers/pipelines). */
      teardown?: () => void;
  }
-@@ -189,6 +194,13 @@ export const N_RESTORE_STORM = 3;
+@@ -192,6 +197,13 @@ export const N_RESTORE_STORM = 3;
  export const T_RESTORE_STORM_MS = 2000;
  export const RESTORE_DEBOUNCE_MS = 100;
  
 +// How long a pause takes to ease the field's clock to a stop, and a play to ease it back
 +// to full speed.
 +const RATE_EASE_MS = 400;
-+// The longest frame a pause still eases on: one 30 Hz frame, the cap of the frame clock
-+// glass ticks itself.
-+const EASE_FRAME_MS = 1000 / 30;
++// The slowest loop a pause still eases on: frames 50 ms apart (20 Hz). On a slower loop
++// an ease would draw in steps, and each frame is likely a long task.
++const EASE_FRAME_MS = 50;
 +
  export function createCanvasLifecycle(
      options: CanvasLifecycleOptions,
  ): CanvasLifecycleHandle {
-@@ -223,9 +235,6 @@ export function createCanvasLifecycle(
+@@ -226,9 +238,6 @@ export function createCanvasLifecycle(
      const isRunning = (): boolean => suspended.size === 0;
  
      let raf = 0;
@@ -66,7 +66,7 @@ index 205a340..59d9de8 100644
      let hooks: CanvasFrameHooks | null = null;
      let armed = false;
      let disposed = false;
-@@ -234,15 +243,75 @@ export function createCanvasLifecycle(
+@@ -237,15 +246,87 @@ export function createCanvasLifecycle(
      const reducedPreference = respectReducedMotion ? useReducedMotion() : null;
      let reducedMotion = reducedPreference?.value ?? false;
  
@@ -77,7 +77,7 @@ index 205a340..59d9de8 100644
 +    // play eases it back to 1, each over RATE_EASE_MS.
 +    let clockSec = 0;
 +    let lastTickMs = 0; // the wall time of the last frame; 0 once the loop has parked
-+    let frameMs = 0; // the last frame's interval; 0 until two frames have drawn
++    const intervals: number[] = []; // the last three frame intervals since the last park
 +    let rate = 1;
 +    let rateFrom = 1;
 +    let rateTo = 1;
@@ -93,7 +93,9 @@ index 205a340..59d9de8 100644
 +    }
 +    function advance(now: number): number {
 +        if (lastTickMs) {
-+            frameMs = Math.max(0, now - lastTickMs);
++            const frameMs = Math.max(0, now - lastTickMs);
++            intervals.push(frameMs);
++            if (intervals.length > 3) intervals.shift();
 +            const k = Math.min(1, (now - rateEaseStart) / RATE_EASE_MS);
 +            const next = rateFrom + (rateTo - rateFrom) * k * k * (3 - 2 * k);
 +            clockSec += ((rate + next) / 2) * (frameMs / 1000);
@@ -106,21 +108,31 @@ index 205a340..59d9de8 100644
 +    function park(): void {
 +        raf = 0;
 +        lastTickMs = 0;
-+        frameMs = 0;
++        intervals.length = 0;
 +        if (suspended.has("manual")) holdRate(0);
 +    }
++    // The loop's pace: the middle of its last three intervals (of two, the longer), so
++    // one late or early frame cannot decide for it. 0 until two frames have drawn.
++    function loopFrameMs(): number {
++        const sorted = [...intervals].sort((a, b) => a - b);
++        return sorted[sorted.length >> 1] ?? 0;
++    }
 +    // A pause eases a moving field to a stop when its frames draw at the field's clock
-+    // and come at least as often as EASE_FRAME_MS. A frame drawn at the wall clock
-+    // (Canvas2D's `render(ctx, now)`) cannot slow, and on a slower loop every frame is a
-+    // long task and an ease would draw in steps, so those pauses park at once, as does
-+    // a field that has not moved since its last park.
-+    const easesPause = (): boolean =>
-+        raf !== 0 &&
-+        rate > 0 &&
-+        !reducedMotion &&
-+        !hooks?.wallClock &&
-+        frameMs > 0 &&
-+        frameMs <= EASE_FRAME_MS;
++    // and the loop's pace is within EASE_FRAME_MS. A frame drawn at the wall clock
++    // (Canvas2D's `render(ctx, now)`) cannot slow, and a slower loop would draw the ease
++    // in long steps, so those pauses park at once, as does a field that has not moved
++    // since its last park.
++    const easesPause = (): boolean => {
++        const pace = loopFrameMs();
++        return (
++            raf !== 0 &&
++            rate > 0 &&
++            !reducedMotion &&
++            !hooks?.wallClock &&
++            pace > 0 &&
++            pace <= EASE_FRAME_MS
++        );
++    };
 +    // A pause still easing the field to a stop keeps the loop running until it lands.
 +    const settling = (): boolean =>
 +        rateTo === 0 && rate > 0 && suspended.size === 1 && suspended.has("manual");
@@ -147,7 +159,7 @@ index 205a340..59d9de8 100644
      }
  
      function wake(): void {
-@@ -287,7 +356,7 @@ export function createCanvasLifecycle(
+@@ -290,7 +371,7 @@ export function createCanvasLifecycle(
          pausedPaint = requestAnimationFrame(() => {
              pausedPaint = 0;
              if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
@@ -156,7 +168,7 @@ index 205a340..59d9de8 100644
              painted();
          });
      }
-@@ -297,10 +366,10 @@ export function createCanvasLifecycle(
+@@ -300,10 +381,10 @@ export function createCanvasLifecycle(
          reducedMotion = next;
          if (next) {
              cancelAnimationFrame(raf);
@@ -169,7 +181,7 @@ index 205a340..59d9de8 100644
              if (armed && isRunning() && hooks?.shouldContinue()) wake();
          }
      }
-@@ -309,20 +378,32 @@ export function createCanvasLifecycle(
+@@ -312,20 +393,32 @@ export function createCanvasLifecycle(
          : () => {};
  
      function suspend(reason: CanvasSuspendReason = "manual"): void {
@@ -206,7 +218,7 @@ index 205a340..59d9de8 100644
              // No measure here, so a resume reads no layout: the ResizeObserver tracks
              // the box while the loop is parked, and a content-skipped or off-screen
              // surface is re-measured by its own reveal listener.
-@@ -419,7 +500,7 @@ export function createCanvasLifecycle(
+@@ -422,7 +515,7 @@ export function createCanvasLifecycle(
              () => {
                  hooks = null;
                  cancelAnimationFrame(raf);
@@ -215,7 +227,7 @@ index 205a340..59d9de8 100644
                  options.onContextStateChange?.("lost");
                  clearRestoreTimer();
                  const t = nowMs();
-@@ -449,7 +530,6 @@ export function createCanvasLifecycle(
+@@ -452,7 +545,6 @@ export function createCanvasLifecycle(
          // inherits the park without per-scene wiring).
          visibility.bindPark();
          armed = true;
@@ -225,13 +237,14 @@ index 205a340..59d9de8 100644
          visibility.armRevealBloom();
 diff --git a/tests/composables/glass/webgl/fieldClock.test.ts b/tests/composables/glass/webgl/fieldClock.test.ts
 new file mode 100644
-index 0000000..1d41ce9
+index 0000000..614c76c
 --- /dev/null
 +++ b/tests/composables/glass/webgl/fieldClock.test.ts
-@@ -0,0 +1,158 @@
+@@ -0,0 +1,185 @@
 +// The field's clock: its time carries on across a park, a pause eases it to a stop and
 +// a play eases it back, and a pause parks at once where an ease cannot reach or would
-+// cost a long task per frame (a Canvas2D frame, a loop slower than 30 Hz).
++// cost a long task per frame (a Canvas2D frame, a loop slower than 20 Hz). The pace is
++// the loop's, so one late or early frame does not decide it.
 +import { afterEach, beforeEach, expect, it, vi } from "vitest";
 +import { ref } from "vue";
 +import { createCanvasLifecycle } from "@glass/composables/glass/webgl/createCanvasLifecycle";
@@ -363,7 +376,7 @@ index 0000000..1d41ce9
 +    life.dispose();
 +});
 +
-+it("parks a pause at once on a loop slower than 30 Hz", () => {
++it("parks a pause at once on a loop slower than 20 Hz", () => {
 +    const { life, times } = field();
 +    frame(12, 83);
 +    const atPause = times.length;
@@ -371,6 +384,32 @@ index 0000000..1d41ce9
 +    frame(12, 83);
 +    expect(times.length).toBe(atPause);
 +    life.dispose();
++});
++
++/** Frames drawn after a pause made right after one frame of `lastMs` on a loop of `ms`. */
++function framesAfterPause(ms: number, lastMs: number): number {
++    const { life, times } = field();
++    frame(30, ms);
++    frame(1, lastMs);
++    const atPause = times.length;
++    life.suspend("manual");
++    frame(40, ms);
++    life.dispose();
++    return times.length - atPause;
++}
++
++it("eases a pause at 30 Hz whichever side of 33.3 ms its last frame falls", () => {
++    expect(framesAfterPause(1000 / 30, 33.0)).toBeGreaterThan(5);
++    expect(framesAfterPause(1000 / 30, 33.7)).toBeGreaterThan(5);
++});
++
++it("eases a pause after one late frame at 60 Hz and at 120 Hz", () => {
++    expect(framesAfterPause(1000 / 60, 34)).toBeGreaterThan(5);
++    expect(framesAfterPause(1000 / 120, 33.5)).toBeGreaterThan(5);
++});
++
++it("parks a pause at once on a 12 Hz loop after one quick frame", () => {
++    expect(framesAfterPause(83, 16)).toBe(0);
 +});
 +
 +it("parks a Canvas2D pause at once, since its frame draws at the wall clock", () => {

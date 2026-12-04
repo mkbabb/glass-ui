@@ -138,7 +138,7 @@ index edb4d24..919f7dd 100644
                      // (the steep `fissionSnap` derivative ~[0.30, 0.55]). The impulse kicks
 diff --git a/tests/components/custom/blob/blob-fission-jitter.test.ts b/tests/components/custom/blob/blob-fission-jitter.test.ts
 new file mode 100644
-index 0000000..53418cd
+index 0000000..a31f6cc
 --- /dev/null
 +++ b/tests/components/custom/blob/blob-fission-jitter.test.ts
 @@ -0,0 +1,62 @@
@@ -183,7 +183,7 @@ index 0000000..53418cd
 +            if (p?.on && s.opacity > 0)
 +                largest = Math.max(largest, Math.hypot(s.x - p.x, s.y - p.y) * 180);
 +            if (s.fissioning && !p?.split) splits += 1;
-+            prev[i] = { x: s.x, y: s.y, on: s.opacity > 0, split: s.fissioning };
++            prev[i] = { x: s.x, y: s.y, on: s.opacity > 0, split: s.fissioning === true };
 +        });
 +    }
 +    return { largest, splits };

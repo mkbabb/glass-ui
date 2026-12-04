@@ -1,0 +1,51 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c3-stack
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > plays a Blob mounted paused on the WebGL2 net it fell to
+fall: {"backend":"webgl2","whilePaused":1,"afterPlay":30}
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > control: plays a Blob mounted paused on WebGPU
+webgpu: {"backend":"webgpu","whilePaused":1,"afterPlay":30}
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > holds a pause made before arm on the WebGL2 net it fell to
+aurora-like fall: {"backend":"webgl2","whilePaused":1}
+
+stdout | tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel
+stops: {"case":"oklch(0.62 0.15 250) analogous -> oklch(0.62 0.15 340) tetradic","baseSwept":90,"swept":[114,188,262,-24],"ownShorterArc":[114,-172,-98,-24]}
+stops: {"case":"oklch(0.62 0.15 250) analogous -> oklch(0.62 0.15 340) triad","baseSwept":90,"swept":[114,178,242,-54],"ownShorterArc":[114,178,-118,-54]}
+stops: {"case":"oklch(0.62 0.15 250) triad -> oklch(0.62 0.15 200) analogous","baseSwept":-46,"swept":[-74,-138,-202,94],"ownShorterArc":[-74,-138,158,94]}
+stops: {"case":"oklch(0.7 0.15 150) analogous -> oklch(0.7 0.15 230) complementary","baseSwept":82,"swept":[104,28,-48,236],"ownShorterArc":[104,28,-48,-124]}
+largest stop travel: 262
+
+stderr | tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > plays a Blob mounted paused on the WebGL2 net it fell to 6ms
+ ✓ tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > control: plays a Blob mounted paused on WebGPU 1ms
+ ✓ tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > holds a pause made before arm on the WebGL2 net it fell to 1ms
+ × tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel 53ms
+   → expected 262 to be less than or equal to 185
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel
+AssertionError: expected 262 to be less than or equal to 185
+ ❯ tests/__c3/c3-cells.test.ts:229:23
+    227|         const worst = Math.max(...out.flatMap((o) => o.swept.map(Math.…
+    228|         console.log("largest stop travel:", worst);
+    229|         expect(worst).toBeLessThanOrEqual(185);
+       |                       ^
+    230|     });
+    231| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  05:26:16
+   Duration  477ms (transform 109ms, setup 46ms, import 119ms, tests 62ms, environment 124ms)
+

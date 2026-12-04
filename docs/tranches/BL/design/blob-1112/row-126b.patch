@@ -13,7 +13,7 @@ index 919f7dd..f5652e3 100644
  
 diff --git a/tests/components/custom/blob/blob-fission-count.test.ts b/tests/components/custom/blob/blob-fission-count.test.ts
 new file mode 100644
-index 0000000..ab3c804
+index 0000000..cd1f544
 --- /dev/null
 +++ b/tests/components/custom/blob/blob-fission-count.test.ts
 @@ -0,0 +1,44 @@
@@ -47,7 +47,7 @@ index 0000000..ab3c804
 +        sats.tick(now, mood.params.value);
 +        sats.sources.forEach((s, i) => {
 +            if (cutAt >= 0 && s.fissioning && !was[i]) splitsAfter += 1;
-+            was[i] = s.fissioning;
++            was[i] = s.fissioning === true;
 +        });
 +        if (cutAt < 0) {
 +            const i = sats.sources.findIndex((s) => s.fissioning);

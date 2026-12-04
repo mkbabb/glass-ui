@@ -1,0 +1,84 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/c3-base
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > plays a Blob mounted paused on the WebGL2 net it fell to
+fall: {"backend":"webgl2","whilePaused":1,"afterPlay":0}
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > control: plays a Blob mounted paused on WebGPU
+webgpu: {"backend":"webgpu","whilePaused":0,"afterPlay":0}
+
+stdout | tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > holds a pause made before arm on the WebGL2 net it fell to
+aurora-like fall: {"backend":"webgl2","whilePaused":27}
+
+stderr | tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ × tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > plays a Blob mounted paused on the WebGL2 net it fell to 5ms
+   → expected 0 to be greater than 10
+ × tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > control: plays a Blob mounted paused on WebGPU 1ms
+   → expected 0 to be greater than 10
+ × tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > holds a pause made before arm on the WebGL2 net it fell to 1ms
+   → expected 27 to be less than or equal to 1
+ × tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel 5ms
+   → Cannot read properties of undefined (reading 'map')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > plays a Blob mounted paused on the WebGL2 net it fell to
+AssertionError: expected 0 to be greater than 10
+ ❯ tests/__c3/c3-cells.test.ts:113:29
+    111|         expect(r.backend).toBe("webgl2");
+    112|         expect(r.whilePaused).toBeLessThanOrEqual(1);
+    113|         expect(r.afterPlay).toBeGreaterThan(10);
+       |                             ^
+    114|     });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > control: plays a Blob mounted paused on WebGPU
+AssertionError: expected 0 to be greater than 10
+ ❯ tests/__c3/c3-cells.test.ts:121:29
+    119|         expect(r.backend).toBe("webgpu");
+    120|         expect(r.whilePaused).toBeLessThanOrEqual(1);
+    121|         expect(r.afterPlay).toBeGreaterThan(10);
+       |                             ^
+    122|     });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/__c3/c3-cells.test.ts > the fall to WebGL2 after a pause made before arm > holds a pause made before arm on the WebGL2 net it fell to
+AssertionError: expected 27 to be less than or equal to 1
+ ❯ tests/__c3/c3-cells.test.ts:139:29
+    137|         console.log("aurora-like fall:", JSON.stringify({ backend: s.b…
+    138|         s.dispose();
+    139|         expect(whilePaused).toBeLessThanOrEqual(1);
+       |                             ^
+    140|     });
+    141| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/__c3/c3-cells.test.ts > 127a: the seed and the harmony changed together > turns no stop more than half the wheel
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ tests/__c3/c3-cells.test.ts:192:35
+    190|             let f = frame();
+    191|             for (let i = 0; i < 10; i++) f = frame();
+    192|             const start = f.stops.map(hueOf);
+       |                                   ^
+    193|             const baseStart = hueOf(f.rgb);
+    194|             color.value = to;
+ ❯ EffectScope.run ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:96:16
+ ❯ travel tests/__c3/c3-cells.test.ts:169:22
+ ❯ tests/__c3/c3-cells.test.ts:225:91
+ ❯ tests/__c3/c3-cells.test.ts:225:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  05:17:47
+   Duration  383ms (transform 82ms, setup 36ms, import 92ms, tests 13ms, environment 145ms)
+

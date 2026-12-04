@@ -1,5 +1,5 @@
 diff --git a/src/components/blob/composables/blobSimulation.ts b/src/components/blob/composables/blobSimulation.ts
-index 4b157c7..afa9957 100644
+index 4b157c7..effc633 100644
 --- a/src/components/blob/composables/blobSimulation.ts
 +++ b/src/components/blob/composables/blobSimulation.ts
 @@ -1,24 +1,52 @@
@@ -62,18 +62,29 @@ index 4b157c7..afa9957 100644
  /** The exact terminal frame last drawn while the Blob engine was quiescent. */
  export interface BlobSettledFrame {
      readonly timeSec: number;
-@@ -81,7 +109,84 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+@@ -64,6 +92,7 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+     const settledFrame = shallowRef<BlobSettledFrame | null>(null);
+     const colorCache = new Map<string, [number, number, number]>();
+     let lastTimeSec = 0;
++    let lastWallMs = 0;
+     let simTimeMs = 0;
+     let paused = false;
+     let lastDrawnFrame: BlobFrameState | null = null;
+@@ -81,7 +110,95 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
          colorCache.set(css, rgb);
          return rgb;
      };
 +
 +    // ── The palette's ease. Every colour the frame paints eases from where the last
-+    // frame left it toward its resolved value, on the frame clock, settling in about
-+    // three PALETTE_EASE_MS. It eases in OKLCh, lightness and chroma straight and the
++    // frame left it toward its resolved value, settling in about three PALETTE_EASE_MS.
++    // It is a tween of its own, on the wall clock, so it keeps its pace while a pause or
++    // a play eases the motion's clock. It eases in OKLCh, lightness and chroma straight and the
 +    // hue along the shorter arc, so a colour across the wheel keeps its chroma on the
 +    // way rather than passing through grey. Where either end is near grey, whose hue
-+    // is undefined, it eases in OKLab. A paused or reduced-motion Blob paints its one
-+    // frame at the new colour. A settled slot paints its resolved colour exactly.
++    // is undefined, it eases in OKLab. The stops turn the base colour's way, so a swing
++    // of half the wheel moves the ramp as one. A reduced-motion Blob, and a paused one's
++    // held frame, paint the new colour at once. A settled slot paints its resolved
++    // colour exactly.
 +    const lchCache = new Map<string, OklchStop>();
 +    const lchOf = (css: string): OklchStop => {
 +        const cached = lchCache.get(css);
@@ -84,7 +95,12 @@ index 4b157c7..afa9957 100644
 +        return lch;
 +    };
 +    const slot = (css: string): ColorSlot => ({ css, lch: { ...lchOf(css) }, settled: true });
-+    function easeSlot(s: ColorSlot, css: string, k: number): void {
++    // The base colour's turn toward its target, which the stops follow; null near grey.
++    function leadTurn(s: ColorSlot, css: string): number | null {
++        const to = lchOf(css);
++        return Math.min(s.lch.C, to.C) < NEAR_GREY_C ? null : hueTurn(s.lch.h, to.h);
++    }
++    function easeSlot(s: ColorSlot, css: string, k: number, lead: number | null = null): void {
 +        if (s.settled && s.css === css) return;
 +        s.css = css;
 +        const to = lchOf(css);
@@ -99,7 +115,9 @@ index 4b157c7..afa9957 100644
 +            if (at.C > 1e-9) at.h = (Math.atan2(nb, na) / RAD + 360) % 360;
 +        } else {
 +            at.C += (to.C - at.C) * k;
-+            at.h = (at.h + hueTurn(at.h, to.h) * k + 360) % 360;
++            let turn = hueTurn(at.h, to.h);
++            if (lead !== null) turn += 360 * Math.round((lead - turn) / 360);
++            at.h = (((at.h + turn * k) % 360) + 360) % 360;
 +        }
 +        const [a, b] = abOf(at);
 +        const [ta, tb] = abOf(to);
@@ -116,6 +134,7 @@ index 4b157c7..afa9957 100644
 +    function easePalette(stepMs: number, snap: boolean): void {
 +        // The first frame paints the palette as resolved.
 +        const k = snap || !base ? 1 : 1 - Math.exp(-stepMs / PALETTE_EASE_MS);
++        const lead = base ? leadTurn(base, deps.color.value) : null;
 +        if (!base) base = slot(deps.color.value);
 +        else easeSlot(base, deps.color.value, k);
 +        if (!rim) rim = slot(deps.rimColor.value);
@@ -126,7 +145,7 @@ index 4b157c7..afa9957 100644
 +            // A stop added to the palette starts from the stop before it.
 +            const from = stops[i] ?? stops[i - 1] ?? base!;
 +            if (!stops[i]) stops[i] = { css, lch: { ...from.lch }, settled: false };
-+            easeSlot(stops[i]!, css, k);
++            easeSlot(stops[i]!, css, k, lead);
 +        });
 +        const satCss = deps.satelliteColors?.value ?? [];
 +        sats.length = Math.min(sats.length, satCss.length);
@@ -147,20 +166,29 @@ index 4b157c7..afa9957 100644
          deps.mood.isSettled() &&
          deps.pointer.isAtRest() &&
          deps.satellites.isQuiescent();
-@@ -111,6 +216,8 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+@@ -110,7 +227,13 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+     };
  
      const resolveFrame = (timeSec: number): BlobFrameState => {
++        // A held frame repaints a paused Blob at the time its clock stopped.
++        const held = paused && timeSec === lastTimeSec;
          const rawDtMs = lastTimeSec ? (timeSec - lastTimeSec) * 1000 : 16;
-+        // The palette steps by the frame clock's own step, held to one 30 Hz frame.
-+        const paletteMs = frameStep(timeSec * 1000, lastTimeSec * 1000);
++        // The palette steps by the frame's wall interval, held to one 30 Hz frame.
++        const wallMs = performance.now();
++        const paletteMs = frameStep(wallMs, lastWallMs);
++        lastWallMs = wallMs;
          lastTimeSec = timeSec;
          const dtMs = Math.max(0, Math.min(rawDtMs, 50));
          const reduced = deps.getReducedMotion();
-@@ -153,16 +260,16 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+@@ -153,16 +276,20 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
          if (reduced) deps.pointer.rest();
          else deps.pointer.tick(stepMs);
          deps.satellites.tick(simTimeMs, deps.mood.params.value);
-+        easePalette(paletteMs, reduced || paused);
++        easePalette(paletteMs, reduced || held);
++        // A pause eases the motion to a stop over a few frames. A colour still easing
++        // when those frames end lands on the held frame this wake asks for; each frame of
++        // the pause's ease pushes it back.
++        if (paused && !held && !paletteSettled()) scheduleWake(simTimeMs);
  
          return {
              params: deps.mood.params.value,
@@ -314,53 +342,68 @@ index 6b228cf..fe36626 100644
  // frequency, zeta < 1 the bounce. Integrated semi-implicit (symplectic) Euler.
 diff --git a/tests/components/custom/blob/blob-palette-ease.test.ts b/tests/components/custom/blob/blob-palette-ease.test.ts
 new file mode 100644
-index 0000000..ff3427c
+index 0000000..1aa931b
 --- /dev/null
 +++ b/tests/components/custom/blob/blob-palette-ease.test.ts
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,163 @@
 +// A new colour eases in: no frame moves it more than a fifth of its way, a colour across
-+// the wheel keeps its chroma on the way (no pass through grey), and the ease lands on the
-+// resolved colour exactly.
++// the wheel keeps its chroma on the way (no pass through grey), the palette's stops turn
++// with the base colour, a change during a pause's ease eases while the body moves and
++// lands on the held frame, and the ease lands on the resolved colour exactly.
 +import { effectScope, ref } from "vue";
-+import { afterEach, expect, it } from "vitest";
++import { afterEach, expect, it, vi } from "vitest";
 +import { BLOB_CONFIG_DEFAULTS } from "@glass/components/blob/types";
 +import { createBlobSimulation } from "@glass/components/blob/composables/blobSimulation";
 +import { useBlobMood } from "@glass/components/blob/composables/useBlobMood";
 +import { useBlobPointer } from "@glass/components/blob/composables/useBlobPointer";
 +import { useBlobSatellites } from "@glass/components/blob/composables/useBlobSatellites";
-+import { cssToOklch, oklchToGammaRgb } from "@glass/composables/color";
++import {
++    cssToOklch,
++    deriveBlobPalette,
++    oklchStopToHex,
++    oklchToGammaRgb,
++} from "@glass/composables/color";
 +
 +const scopes: ReturnType<typeof effectScope>[] = [];
 +afterEach(() => {
 +    for (const s of scopes.splice(0)) s.stop();
 +    document.body.innerHTML = "";
++    vi.useRealTimers();
++    vi.restoreAllMocks();
 +});
 +
-+function blob(from: string) {
++function blob(from: string, stops: string[] = []) {
 +    const scope = effectScope();
 +    scopes.push(scope);
 +    const host = document.createElement("div");
 +    document.body.append(host);
 +    return scope.run(() => {
 +        const color = ref(from);
++        const paletteStops = ref(stops);
++        const wake = vi.fn();
 +        const sim = createBlobSimulation({
 +            color,
 +            rimColor: ref("#ffffff"),
-+            paletteStops: ref([]),
++            paletteStops,
 +            mood: useBlobMood(),
 +            pointer: useBlobPointer(ref(host)),
 +            satellites: useBlobSatellites(BLOB_CONFIG_DEFAULTS, from),
 +            config: BLOB_CONFIG_DEFAULTS,
 +            getReducedMotion: () => false,
-+            wake: () => {},
++            wake,
 +        });
++        // The palette eases on the wall clock, the motion on the frame's time: a frame
++        // advances the wall by `ms` and the frame's time by `fieldMs`.
++        let wall = 1000;
++        vi.spyOn(performance, "now").mockImplementation(() => wall);
 +        let t = 1;
++        const frame = (ms = 1000 / 60, fieldMs = ms) => {
++            wall += ms;
++            return sim.resolveFrame((t += fieldMs / 1000));
++        };
 +        const run = (n: number, ms = 1000 / 60) =>
-+            Array.from({ length: n }, () => {
-+                t += ms / 1000;
-+                return sim.resolveFrame(t).rgb;
-+            });
-+        return { color, run };
++            Array.from({ length: n }, () => frame(ms).rgb);
++        return { color, paletteStops, sim, wake, frame, run };
 +    })!;
 +}
 +
@@ -406,6 +449,65 @@ index 0000000..ff3427c
 +    const hues = s.path.filter((p) => lch(p).C > 0.02).map((p) => lch(p).h);
 +    for (const h of hues) expect(Math.abs(h - 250)).toBeLessThan(3);
 +    expect(s.path.at(-1)).toEqual(s.end);
++});
++
++const ramp = (css: string) => {
++    const seed = cssToOklch(css);
++    return deriveBlobPalette(css, {
++        stopCount: 4,
++        harmony: "analogous",
++        chromaCeiling: Math.max(0.16, seed.C),
++        bodyLightness: seed.L,
++    }).map(oklchStopToHex);
++};
++const turn = (a: number, b: number) => ((b - a + 540) % 360) - 180;
++
++it("turns every stop the base colour's way on a swing of half the wheel", () => {
++    for (const [from, to] of [
++        ["oklch(0.62 0.15 250)", "oklch(0.62 0.15 70)"],
++        ["oklch(0.7 0.2 150)", "oklch(0.7 0.2 330)"],
++    ] as const) {
++        const b = blob(from, ramp(from));
++        const start = b.frame();
++        b.color.value = to;
++        b.paletteStops.value = ramp(to);
++        let f = start;
++        for (let i = 0; i < 10; i++) f = b.frame();
++        const way = Math.sign(turn(lch(start.rgb).h, lch(f.rgb).h));
++        const ways = f.stops.map((p, i) => Math.sign(turn(lch(start.stops[i]!).h, lch(p).h)));
++        expect(way).not.toBe(0);
++        for (const w of ways) expect(w).toBe(way);
++    }
++});
++
++it("eases a colour changed during a pause's ease, and lands it on the held frame", () => {
++    vi.useFakeTimers();
++    const from = "oklch(0.62 0.15 250)";
++    const to = "oklch(0.72 0.17 40)";
++    const b = blob(from);
++    const start = b.run(30).at(-1)!;
++    b.sim.pause();
++    b.color.value = to;
++    const end = oklchToGammaRgb(cssToOklch(to));
++    const chord = dist(lab(start), lab(end));
++    // The pause's ease: the motion's clock slows to a stop over 24 frames, and the colour
++    // keeps its own pace.
++    let prev = start;
++    let t = 0;
++    for (let i = 24; i > 0; i--) {
++        const f = b.frame(1000 / 60, ((1000 / 60) * i) / 24);
++        expect(dist(lab(f.rgb), lab(prev))).toBeLessThan(0.2 * chord);
++        prev = f.rgb;
++        t = f.timeSec;
++    }
++    expect(prev).not.toEqual(end);
++    // The colour kept its pace, so what is left for the held frame is under a fifth.
++    expect(dist(lab(end), lab(prev))).toBeLessThan(0.2 * chord);
++    // When those frames end, the Blob asks for its held frame, which lands the colour.
++    expect(b.wake).not.toHaveBeenCalled();
++    vi.advanceTimersByTime(20);
++    expect(b.wake).toHaveBeenCalledTimes(1);
++    expect(b.sim.resolveFrame(t).rgb).toEqual(end);
 +});
 diff --git a/tests/components/custom/blob/blob-surface.test.ts b/tests/components/custom/blob/blob-surface.test.ts
 index 8412f7b..b454582 100644

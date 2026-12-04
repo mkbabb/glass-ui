@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112/trees/r3work
+
+stdout | tests/__crit2/crit2-palette.test.ts > a palette that drops or gains a stop
+CRIT2 stop-count {"4 to 3":{"countBefore":4,"countAfterOneFrame":3,"lastStopBefore":[0.612,0.631,1],"lastStopAfter":[0.396,0.616,0.984]},"4 to 0":{"countBefore":4,"countAfterOneFrame":0,"lastStopBefore":[0.612,0.631,1]},"3 to 4":{"countBefore":3,"countAfterOneFrame":4,"lastStopBefore":[0.396,0.616,0.984],"lastStopAfter":[0.42,0.62,0.992]}}
+
+stderr | tests/__crit2/crit2-palette.test.ts > a palette that drops or gains a stop
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stdout | tests/__crit2/crit2-palette.test.ts > a colour change inside the eased pause
+CRIT2 colour-in-pause {"before":[0.184,0.541,0.863],"after":[0.357,0.518,0.894]}
+
+stderr | tests/__crit2/crit2-palette.test.ts > a colour change inside the eased pause
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__crit2/crit2-palette.test.ts > a palette that drops or gains a stop 12ms
+ ✓ tests/__crit2/crit2-palette.test.ts > a colour change inside the eased pause 1ms
+stdout | tests/__crit2/crit2-opposite.test.ts > four stops swung by about half the wheel
+CRIT2 opposite {"oklch(0.62 0.15 250) -> oklch(0.62 0.15 70)":{"turns":[-180,180,180,180],"stopsAt10Frames":[[103,0.131],[119,0.158],[135,0.148],[151,0.134]]},"oklch(0.62 0.15 250) -> oklch(0.62 0.15 72)":{"turns":[-178,-178,-178,-178],"stopsAt10Frames":[[104,0.131],[121,0.155],[137,0.148],[153,0.134]]},"oklch(0.62 0.15 250) -> oklch(0.62 0.15 68)":{"turns":[178,178,178,178],"stopsAt10Frames":[[347,0.139],[3,0.159],[20,0.149],[37,0.125]]},"oklch(0.7 0.2 150) -> oklch(0.7 0.2 330)":{"turns":[-180,180,180,179],"stopsAt10Frames":[[3,0.194],[18,0.173],[39,0.127],[57,0.088]]}}
+
+stderr | tests/__crit2/crit2-opposite.test.ts > four stops swung by about half the wheel
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ tests/__crit2/crit2-opposite.test.ts > four stops swung by about half the wheel 18ms
+stdout | tests/__crit2/crit2-clock.test.ts > reads the pause at 30 Hz with a frame's jitter either side of 33.3 ms
+CRIT2 pause-edge {"30 Hz, last 33.0 ms":13,"30 Hz, last 33.7 ms":13,"60 Hz, last frame 34 ms (one dropped)":24,"120 Hz, last frame 33.5 ms":40}
+
+stdout | tests/__crit2/crit2-clock.test.ts > an owner's pause made before arm, then a park and play across a probe (as the WebGPU validation probe does)
+CRIT2 probe-pause {"runningAfterProbe":true,"drawnSoFar":3,"drawnAfter20Frames":23}
+
+ ✓ tests/__crit2/crit2-clock.test.ts > reads the pause at 30 Hz with a frame's jitter either side of 33.3 ms 4ms
+ ✓ tests/__crit2/crit2-clock.test.ts > an owner's pause made before arm, then a park and play across a probe (as the WebGPU validation probe does) 1ms
+
+ Test Files  3 passed (3)
+      Tests  5 passed (5)
+   Start at  04:27:53
+   Duration  894ms (transform 314ms, setup 144ms, import 348ms, tests 37ms, environment 489ms)
+

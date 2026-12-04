@@ -1,6 +1,10 @@
 # The Blob lane (B7): ROOT
 
-Build seat, round 1 (claude-opus-5-5), 2026-12-03 from 13:35 to 2026-12-04 01:00. Build seat, round 2 (claude-opus-5-5), 2026-12-04, after the critic's round 1 (saved 01:54): it cures the critic's four blocking items (critique.md, round 1) at their roots, takes its should-fix items, and keeps what the critic found holds.
+Build seat, round 1 (claude-opus-5-5), 2026-12-03 from 13:35 to 2026-12-04 01:00. Build seat, round 2 (claude-opus-5-5), 2026-12-04, after the critic's round 1 (saved 01:54): it cures the critic's four blocking items (critique.md, round 1) at their roots, takes its should-fix items, and keeps what the critic found holds. Build seat, round 3 (claude-opus-5-5), 2026-12-04 from 04:11, after the critic's round 2 (saved 04:10): it cures that round's three blocking items at their roots, takes its should-fix items S2 to S5, states S1 as a cut, and keeps what the critic found holds.
+
+**Base, round 3.** A git archive of release/11.2.0 at `b3939cbb8`, as it stood at 04:11 (read with `git -C ~/Programming/.glass-release-1120 log`), excluding docs/, in `trees/r3base`, its own git root. It is five commits past round 2's `1520836d4` (`c454c056f`, `a40a378e9`, `11c92fbc3`, `121063eec`, `b3939cbb8`: sheet, type and the root scroll lock); none touches a file in this lane, and every patch of round 2 applied on it unchanged. release/11.1.2's head is still `7d760cd54`, and the ports lane's patches have not changed since round 2 (latest Dec 3 08:21), so `trees/b1112p`'s two heads stand.
+
+**Trees, round 3.** `trees/r3base` (the base), `trees/r3work` (the base with the ten row commits, from which the patches are exported), `trees/r3red` (round 2's ten patches on the same base, for the cells that read round 2 against round 3), `trees/r3alone` (each row alone with its own tests), `trees/r3-1112p` (release/11.1.2's head over the ports lane's order with round 3's ten rows), and the build trees `trees/r3pbase` and `trees/r3land` (the nine rows without 122), built in place into `trees/dist/r3base`, `trees/dist/r3land` (the first build of the nine, before S2's wall clock) and `trees/dist/r3land2` (the landing build). Round 2's critic's page build `trees/dist/c2land` (round 2's nine rows) is served beside them as round 2's reading. The permission check refused this seat's removal of round 2's trees again (04:13, by a variable and by a literal path), so no tree was deleted and the new trees are left beside the old for the owner (about 28 MB each with `node_modules` linked; the page builds 3.2 MB each). Round 3's scripts are in `tools/r3/` (`tree.sh`, `export.sh`, `applycheck.sh`, `alone.sh`, `red.sh`, `build.sh`, `probe-r3.mjs`), with no removal in any of them, and its readings in `readings/r3/`.
 
 **Base, round 2.** A git archive of release/11.2.0 at `1520836d4`, as it stood at 02:16 (read with `git -C ~/Programming/.glass-release-1120 log`), excluding docs/, in `trees/base`, its own git root. It is five commits past round 1's `88bb811f3`: GM-4b (`2f2050b53`), GM-8 (`64ba4a8df`) and the slider's 152, 148 and 150 (`57a912a60`, `bab9d9678`, `1520836d4`). None touches a file in this lane. `src/components/blob` has not changed since v11.1.0 on it, and neither has `createCanvasLifecycle.ts` or `visibility.ts` beyond 52a's comments (`5239d467e`). release/11.1.2's head is `7d760cd54` (11.1.4).
 
@@ -9,6 +13,50 @@ Build seat, round 1 (claude-opus-5-5), 2026-12-03 from 13:35 to 2026-12-04 01:00
 The harness is in `tools/`: `mktree.sh` (a tree from a ref), `rowtree.sh` (a tree with patches applied), `export.sh <stack-tree> <base-tree>...` (writes the patches and checks each on each base, alone and in order), `check.sh` (the same check on one reused tree: the 11.2.0 base, release/11.1.2's head, and that head over the ports lane's order; `readings/r2/export.txt`), `ports1112.sh` (the ports lane's 11.1.x order on a tree of release/11.1.2's head), `alone.sh` (each row alone with its own test), `suites.sh`, `build.sh` and `app/` (the page), `run.sh` and `serve.mjs`, `probe.mjs` (round 1's cells), `probe-r2.mjs` (round 2's cells), `film.mjs`, `analyze-film.mjs`, `sim.sh` and `sim/` (the math film). Round 2's readings are in `readings/r2/`.
 
 "color's hero values" are the register value.js's `demo/picker/visual/HeroBlob.vue` builds on its origin/master (`b447e4304`): body 0.29, orbit 0.40, satellites 0.15, eccentricity 0.03, four satellites, fission amplitude 0.8 (`:186`), `morphT` 0.3 of the app's (`:196`, `:266`), no contact shadow, and the membrane's edge noise at 0.7 of its reach, 0.6 of its speed and the warp at 0.7 (`:203`). The hero's footprint is `--blob-fp`, about 180 px at 1440 (`demo/picker/seat.css:57`); every px figure below is at a 180 px Blob.
+
+---
+
+## Round 3: the critic's items, and how each was cured
+
+**K1, rows 121 and 126b: their tests failed `npm run typecheck`.** `MetaballSource.fissioning` is optional (`types.ts:44`), and both tests stored it in a `boolean`. They now read `s.fissioning === true` (`blob-fission-jitter.test.ts:42`, `blob-fission-count.test.ts:31`). `npm run typecheck`, both configs as ci.yml, release.yml and `prepublishOnly` run it, now reports on the stack only the two errors the base reports too: `FourierField.smoke.test.ts` imports `@mkbabb/glass-ui/fourier-math`, which resolves to a built `dist/` this machine's trees do not have. Round 2's rows on the same base add the two TS2322 lines; round 3's add none. The same holds on release/11.1.2's head over the ports lane's order with the ten rows (`readings/r3/typecheck-{base,round2,stack,1112p}.txt`).
+
+**K2, row 127c: one frame's interval decided whether a pause eased.**
+- Cause: `easesPause` compared the last frame's interval alone with exactly 1000/30 ms. So at 30 Hz the frame's own jitter decided it, and at 60 or 120 Hz one late frame before the pause brought back the base's dead stop.
+- Cure: the lifecycle keeps the last three frame intervals since the loop last parked, and takes their middle (of two, the longer) as the loop's pace. A pause eases where that pace is 50 ms or less (20 Hz or faster), and parks at once on a slower loop, where the ease would draw in steps and each frame is likely a long task. The middle rather than the shortest, so that one quick frame on a slow loop does not start an ease drawn in 83 ms steps either. color's 83 ms tier still parks at once.
+- Readings: the critic's own cells (`tools/critic-r2/unit/crit2-clock.test.ts`) on the stack, frames drawn after the pause:
+
+| loop | the frame before the pause | round 2 | round 3 |
+| --- | --- | --- | --- |
+| 30 Hz | 33.0 ms | 13 (eased) | 13 (eased) |
+| 30 Hz | 33.7 ms | **0** | 13 (eased) |
+| 60 Hz | 34 ms (one dropped) | **0** | 24 (eased) |
+| 120 Hz | 33.5 ms (one late) | **0** | 40 (eased) |
+
+  `fieldClock.test.ts` now carries those four cells and a fifth, an 83 ms loop whose last frame came in 16 ms, which parks at once (round 2 eased it). All three new tests are red on round 2's rows (`readings/r3/red-round2.txt`). On the GPU lane the hero's pause eases as before: 49 frames to 403 ms at 8.3 ms frames, and the play rises from 0. SITES now says "frames more than 50 ms apart (slower than 20 frames a second)", read over the last few frames.
+
+**K3, row 209: a Blob mounted `paused` froze after its play on the WebGPU path.**
+- Cause: the WebGPU substrate parked the loop across its pipeline-validation probe with the owner's own reason, `suspend("manual")`, and played it with `resume("manual")`. The play lifted the pause that 209 applies when the canvas is made, and also any pause an owner made while the probe ran (reachable on the base). That breaks the lifecycle's own rule, stated in its header: each reason is cleared only by its owner.
+- Cure, at that root: the probe parks under a reason of its own, `"validating"`, which only the substrate writes (`createCanvasLifecycle.ts`'s internal `CanvasSuspendReason`; the WebGPU, WebGL2, Canvas2D and Aurora handles still take the four reasons they took, and their lockstep comments now say so). The capture-mode exception the probe needed is gone, since its play can no longer lift capture's pause. With 127c over it, the probe's park is no longer an owner's pause, so a WebGPU boot no longer eases in from rest.
+- Readings, Chromium on the GPU lane (Chrome for Testing, `engine: webgpu`, `apple · metal-3`), a Blob mounted `paused`, then played, paused and played again (`mountPaused`):
+
+| build | paints while mounted paused | paints in the 1.5 s after the play | paints in the 0.8 s after the second pause | after the second play |
+| --- | --- | --- | --- | --- |
+| base `r3base` | 1 | **0** | 0 | 122 |
+| round 2 `c2land` | 2 | **0** | 0 | 123 |
+| round 3 `r3land2` | 1 | 182 | 49 (eased) | 122 |
+
+  The boot (`boot`, the summed edge motion per frame in the first 250 ms against 1 to 1.5 s later): base 4.80 against 3.98, round 2 0.89 against 2.89 (eased in from rest), round 3 4.92 against 4.03.
+- Unit cell (`useWebGPUCanvas.test.ts`, "keeps a pause made before the device resolves across the pipeline probe"): at most one held frame while paused, none after, and frames after the play. Red on the base and on round 2.
+- The critic's own probe cell (`crit2-clock.test.ts`, second cell) still reads `running: true`: it stands in for the old probe by calling `suspend("manual")` and `resume("manual")` itself, which the probe no longer does.
+
+**The should-fix items.**
+- **S1, a change of stop count.** Stated as a cut, not built: the shader spaces its ramp over the count, so a count change re-spaces it in one frame, and easing it means a new blend in both shader legs. color always derives four stops, so it does not reach color. ROOT 127a and SITES say so.
+- **S2, a colour changed during the pause's ease.** The snap now keys on a held frame (the Blob paused and its time unchanged), not on the pause alone, so a colour changed while the pause is still easing the body to a stop eases on those frames. The palette's ease now steps by the frame's wall interval rather than the motion's clock, so it keeps its pace while the motion slows. What is left when those frames end lands on the held frame the Blob asks for: a wake 16 ms after the last of them, pushed back by each one. On the GPU lane, the hero paused and given `oklch(0.72 0.17 40)` 120 ms later (`pauseColor`, light and dark): round 2 moves the whole 0.256 in one frame while the body moves; round 3 moves at most 0.024 a frame while the body moves, and lands the last 0.050 (19 % of the chord, 13 % of the 0.37 path) on the held frame, 25 ms after the pause's last eased frame, when the body has stopped, at the colour the playing hero rests at (0.001 apart). A first build that kept the motion's clock for the palette left 0.178 for the held frame (`chromium-gpu.json`, `r3land`), which is why the palette left it.
+- **S3, a swing of half the wheel split the ramp.** The stops now take the base colour's turn: each stop's turn is the one nearest the base's, so all four go the same way. Near grey, where the base has no hue, each stop takes its own shorter arc. Unit cell: color's ramp swung 250° to 70° and 150° to 330°, every stop turns the base's way (red on round 2, whose stops sat at 103°, 4°, 21° and 38° ten frames in).
+- **S4, the landing build** is named: `r3land2`, the nine rows without 122, read against `r3base`, with `c2land` (the critic's round 2 build) for round 2.
+- **S5, LANDING** names `b3939cbb8` and `npm run typecheck` (both configs).
+
+**Found under S2: 127a stacks over 209 for a paused Blob.** On the base lifecycle a paused Blob draws only through color's resume-and-pause pair, whose frame is not a held one, so 127a's ease alone would leave a parked hero's colour short of its target; 209's held frame lands it. This was so in round 2 too, where the snap keyed on a pause the pair had just lifted. It is read from the code, not run; LANDING's stack column now says "over 209".
 
 ---
 
@@ -115,7 +163,37 @@ The beat's start and end no longer move anything in one frame. What the line sti
 
 ## How rows 122 to 127, 209 and 212 were read
 
-Each row is built at its root as its own commit on `trees/work` and exported as `row-*.patch` by `tools/export.sh`, which checks every patch on the base (`1520836d4`), on release/11.1.2's head (`7d760cd54`) and on that head over the ports lane's 11.1.x order, alone and in LANDING's order. Ten patches: 121, 209, 124, 127c, 127b, 127a, 127d, 126, 126b and 122. `readings/r2/export.txt` holds the check: every patch applies alone on all three heads except 127c, which is cut over 209 and 124, and all ten apply in order on all three.
+**Round 3.** Each row is its own commit on `trees/r3work` over `b3939cbb8`, exported by `tools/r3/export.sh`. `tools/r3/applycheck.sh` reads every patch with `git apply --cached --check` against a scratch index on the 11.2.0 base, on release/11.1.2's head (`7d760cd54`) and on that head over the ports lane's 11.1.x order (`readings/r3/applycheck.txt`): every patch applies alone on all three except 127c (cut over 209 and 124), and all ten apply in order on all three.
+
+Round 3's unit cells, each read on the row with only the rows it stacks on (`tools/r3/alone.sh`, `readings/r3/alone.txt`: all pass), on the base and on round 2's ten rows (`tools/r3/red.sh`, `readings/r3/red-{base,round2}.txt`):
+
+| test (row) | cells | red on the base | red on round 2 | green on the row |
+| --- | --- | --- | --- | --- |
+| `blob-fission-jitter` (121) | 2 | 2 | 0 (its fault was the typecheck, K1) | 2 |
+| `pausedPaint` (209) | 4 | 3 (the fourth is the no-change control) | 0 | 4 |
+| `useWebGPUCanvas` (209), one new cell | 1 | 1 | 1 (the probe lifts the pause) | 1 |
+| `restorePaint` (124) | 1 | 1 | 0 | 1 |
+| `fieldClock` (127c) | 8 | 5 (three controls: the slow loop, Canvas2D, the quick frame on a slow loop) | 3 (the 30 Hz jitter, the late frame, the quick frame on a slow loop) | 8 |
+| `revealHold` (127b) | 2 | 1 (the other is the reduced-motion control) | 0 | 2 |
+| `blob-palette-ease` (127a) | 5 | 4 (the control: out of grey) | 2 (the half-wheel turn, the pause's ease) | 5 |
+| `blob-fission-count` (126b) | 1 | 1 | 0 (its fault was the typecheck, K1) | 1 |
+
+On release/11.1.2's head over the ports lane's order with the ten rows (`trees/r3-1112p`), the 33 cells of the eight files pass (`readings/r3/shipped-1112p.txt`).
+
+**Typecheck and the whole suite, round 3.** `npm run typecheck` (both configs): the stack and the 11.1.2 tree report only the base's own two `fourier-math` lines (K1 above). The whole vitest suite with `--maxWorkers=2` (`tools/critic-r2/full.sh`, `readings/r3/full-{base,stack}.txt`): the base passes 2,714 and fails 39; the stack passes 2,738 (the 24 cells the rows ship) and fails the same 39, test for test (dist-, docs- and build-bound, as rounds 1 and 2 read them).
+
+**Browser cells, round 3.** `tools/r3/probe-r3.mjs` (`mountPaused`, `boot`, `pause`, `pauseColor`) and the critic's `palette` cell, on `r3base`, `c2land` (round 2) and `r3land2` (round 3, the nine rows without 122), in Chromium on the GPU lane (Chrome for Testing, ANGLE on Metal, the WebGPU path at 120 Hz, `readings/r3/chromium-gpu*.json`) and in Playwright WebKit (`guarded --exclusive webkit`, the WebGL2 path at 60 Hz, `readings/r3/webkit.json`; it waited 23 minutes for the lock behind two other lanes' runs and ran at 05:02). Each row's section gives its Chromium reading. WebKit, light:
+
+| cell | base `r3base` | round 2 `c2land` | round 3 `r3land2` |
+| --- | --- | --- | --- |
+| `mountPaused`: paints after the play, and after a second pause | **0**, 0 | 91, 25 | 91, 25 |
+| `pause`: frames after the pause; the play's first frame | 0; 89.6 px | 26 to 419 ms; 0 | 25 to 416 ms; 0 |
+| `boot`: motion in the first 250 ms against later | 10.03 against 7.90 | 9.98 against 7.89 | 10.00 against 7.89 |
+| `pauseColor`: largest step while the body moves; the held frame | **no paint**, the hue stays at 241° | **0.257 of 0.257** in the first frame; 0 | 0.045; 0.046 at 317 ms |
+
+On WebKit's WebGL2 path the probe never runs, so round 2 already played a Blob mounted paused (K3 was the WebGPU path's alone) and booted at full speed; round 3 reads the same there. In every round 3 cell the colour rests within 0.0012 of the colour the playing hero shows.
+
+**Round 2.** Each row is built at its root as its own commit on `trees/work` and exported as `row-*.patch` by `tools/export.sh`, which checks every patch on the base (`1520836d4`), on release/11.1.2's head (`7d760cd54`) and on that head over the ports lane's 11.1.x order, alone and in LANDING's order. Ten patches: 121, 209, 124, 127c, 127b, 127a, 127d, 126, 126b and 122. `readings/r2/export.txt` holds the check: every patch applies alone on all three heads except 127c, which is cut over 209 and 124, and all ten apply in order on all three.
 
 **Unit cells.** Each shipped test is read on its row alone with only the rows it stacks on (`tools/alone.sh`, `readings/r2/alone.txt`: all pass), on the base, and where the base already had the behaviour, on round 1's stack (`trees/stack`):
 
@@ -148,13 +226,14 @@ Round 1's browser readings for rows 121, 124, 125, 123, 126 and 127b are in `rea
 - **A paused surface could not repaint.** `wake()` on a paused surface did nothing, though the renderer's own comment says a colour change repaints while parked. So color's HeroBlob repaints its parked hero with `resume()` and then `pause()`.
 - **`resume()` measured the canvas.** It called `resize()`, a `getBoundingClientRect`, and color writes its register into the root's style just before. So every colour move forced a style and layout pass in the input path (color measured 417 ms inclusive per drag).
 
-A third, smaller fault: a Blob mounted `paused` never suspended its canvas, because the pause ran before the canvas existed (`useMetaballRenderer.ts`).
+A third, smaller fault: a Blob mounted `paused` never suspended its canvas, because the pause ran before the canvas existed (`useMetaballRenderer.ts`). A fourth, under it on the WebGPU path (round 3, K3): the substrate parked and played the loop across its pipeline-validation probe with the owner's own reason, so the probe's play lifted any pause the owner had made, the one the third fault's cure applies at construction among them (`useWebGPUCanvas.ts`).
 
 **Cure** (`row-209.patch`):
 - A wake on a surface its owner paused paints one held frame on the next animation frame, at the time the pause held, and schedules nothing after it.
 - A change that lands while the surface is also parked (a hidden tab, `content-visibility`, the intersection park) is kept, and `resume()` paints it when the surface returns from that park (round 2, K3). A return with no change paints nothing. The reveal paths' own wake reaches only a running loop.
 - `resume()` reads no layout. The ResizeObserver sizes the backing from the `contentRect` it delivers, the layout box before transforms. Once it has delivered, every size comes from that box and the settle measures stand down, so a transformed ancestor (color's emerge pose) no longer sizes the backing low. A size change repaints a parked or paused surface.
 - A pause set before the canvas exists is applied when the canvas is made.
+- The WebGPU probe parks under its own internal reason, `"validating"`, so its play never lifts an owner's pause (round 3, K3). No handle a consumer holds takes that reason.
 - A resume in an animation frame a held paint has already drawn schedules its frame instead of drawing again, so color's pair costs no second frame.
 
 **Readings.** On a parked hero, 30 colour moves, each with the root's style dirtied (round 1, `probe-chromium-gpu-3.json`, `probe-webkit.json`, cell `layout`; the code path is unchanged this round):
@@ -179,7 +258,9 @@ A parked hero's colour changed while its tab is hidden, then the tab returns (ro
 | base, WebKit light (Apple GPU) | 0 | 0 | 241° | 0 |
 | cure, WebKit light (Apple GPU) | 0 | 1 | 38° | 0 |
 
-**Not run.** color's own page and its drag, and a trace of the forced layouts' time (the witness counts the canvas's layout reads). A real tab switch: headless browsers do not hide a page, so the cell sends the event the lifecycle reads.
+A Blob mounted `paused`, then played (round 3, `mountPaused`, Chromium on the GPU lane, WebGPU): the base and round 2 draw 0 frames in the 1.5 s after the play, round 3 draws 182. Round 2's WebGL2 reading (100 in Chromium, 91 in WebKit, against 0 on the base) stands, and WebKit reads 91 again on round 3 (under "How rows were read"). Unit cell: `useWebGPUCanvas.test.ts`, red on the base and on round 2.
+
+**Not run.** color's own page and its drag, and a trace of the forced layouts' time (the witness counts the canvas's layout reads). A real tab switch: headless browsers do not hide a page, so the cell sends the event the lifecycle reads. A WebGPU probe that fails validation while the owner has paused: the park is then left in place, as before, since the substrate falls to WebGL2.
 
 ## Row 124: the repaint after a context loss (O-342 (10), color's o29 j3)
 
@@ -210,7 +291,7 @@ Four patches, one per fault, each at its own root.
 
 **Cause.** The renderer resolved each colour per frame straight from the CSS value (`resolveColor`), so a new colour or palette landed in one frame.
 
-**Cure** (`row-127a.patch`). The simulation keeps a slot per colour (base, rim, each stop, each explicit satellite shade). Each frame eases a slot toward its resolved value by `1 - exp(-step / 160 ms)`, where the step is the frame clock's own (`frameStep`, held to one 30 Hz frame), so no frame moves a colour more than a fifth of its way. The ease runs in OKLCh: lightness and chroma straight, the hue along the shorter arc, so a colour across the wheel keeps its chroma rather than passing through grey (round 2, K1). Where either end's chroma is under 0.02, whose hue is undefined, the frame's step runs in OKLab. A settled slot paints its resolved colour exactly. A new stop starts from the stop before it. The loop stays awake while a slot is easing. A paused or reduced-motion Blob, and the first frame, paint the resolved colour. Both upload legs read the eased colours from the frame, so `BlobFrameState` (internal) carries RGB in place of CSS. Nothing public changes.
+**Cure** (`row-127a.patch`). The simulation keeps a slot per colour (base, rim, each stop, each explicit satellite shade). Each frame eases a slot toward its resolved value by `1 - exp(-step / 160 ms)`, where the step is the frame's wall interval held to one 30 Hz frame (`frameStep`), so no frame moves a colour more than a fifth of its way. The step is the wall's rather than the motion's clock (round 3, S2), so the colour keeps its pace while a pause or a play eases the motion. The ease runs in OKLCh: lightness and chroma straight, the hue along the shorter arc, so a colour across the wheel keeps its chroma rather than passing through grey (round 2, K1). Where either end's chroma is under 0.02, whose hue is undefined, the frame's step runs in OKLab. The stops take the base colour's turn, the one of each stop's turns nearest the base's, so a swing of half the wheel moves the ramp one way (round 3, S3). A settled slot paints its resolved colour exactly. A new stop starts from the stop before it. The loop stays awake while a slot is easing. A reduced-motion Blob, a paused Blob's held frame (its time unchanged), and the first frame paint the resolved colour. A colour changed while a pause still eases the motion to a stop eases on those frames, and what is left lands on the held frame the Blob asks for when they end (round 3, S2). A change of stop count lands in one frame: the shader spaces its ramp over the count, and easing it is a new blend in both legs. color always has four stops; it is stated in SITES (round 3, S1). Both upload legs read the eased colours from the frame, so `BlobFrameState` (internal) carries RGB in place of CSS. Nothing public changes.
 
 **Readings.** The hero, running, given `oklch(0.72 0.17 40)` and its palette in one call from `oklch(0.62 0.15 250)` (`palette`): the body's mean chroma on each drawn frame, and the largest step of its mean colour (OKLab) against the path it takes.
 
@@ -232,7 +313,9 @@ Under Reduce Motion a colour change lands in one frame on base and cure alike (`
 
 A token palette across a scheme flip (`schemeFlip`): a Blob whose colour and stops are tokens (`var(--foreground)`, `var(--primary)`) re-resolves when the page's `.dark` class flips. On the base the new colour lands in one frame (a step of 0.537 on a 0.539 path). On the cure it eases over 33 frames with a largest step of 0.055 (10 %), and the chroma never drops below its start (`chromium-light-flip.json`).
 
-**Not run.** WebKit in dark, and the scheme flip in WebKit. A real display-p3 screen.
+Round 3 (`r3land2`, Chromium on the GPU lane, WebGPU): the running hero's `palette` cell reads as round 2 did, chroma 0.147 to 0.097 with no frame below the end and a largest step of 0.025 on a 0.381 path (base: 0.256 of 0.258 in one frame). A colour changed 120 ms into a pause (`pauseColor`, light and dark): at most 0.024 a frame while the body moves, and the last 0.050 of the 0.256 chord on the held frame once it has stopped (round 2: the whole 0.256 in one frame on a moving body). Unit cells (`blob-palette-ease.test.ts`): the half-wheel swing turns every stop the base's way, and the pause's ease moves no frame more than a fifth and leaves the held frame less than a fifth; both red on round 2.
+
+**Not run.** WebKit in dark, and the scheme flip in WebKit. A real display-p3 screen. The round 3 palette cells in WebKit beyond `pauseColor` (see "How rows were read").
 
 ### 127c, the field's clock across parks, pauses and plays (O-324 (b), (c))
 
@@ -241,7 +324,7 @@ A token palette across a scheme flip (`schemeFlip`): a Blob whose colour and sto
 **Cure** (`row-127c.patch`, over 209 and 124):
 - The lifecycle keeps the field's own elapsed time. It advances by each frame's real interval times a rate, and stands still while the loop is parked, so every return continues from the frame the park left.
 - A pause on a moving field eases the rate to 0 over 400 ms, and then the loop parks; a play eases it back to 1 over 400 ms. Under reduced motion both are immediate.
-- A pause parks at once (round 2, K2): on a frame that draws at the wall clock (Canvas2D, whose public `render(ctx, now)` receives `performance.now()`); on a loop whose last frame took longer than one 30 Hz frame, where each frame is a long task; and on a field that has not moved since its last park, so color's resume-and-pause repaint costs one frame.
+- A pause parks at once (round 2, K2): on a frame that draws at the wall clock (Canvas2D, whose public `render(ctx, now)` receives `performance.now()`); on a loop whose pace is slower than 50 ms a frame, where the ease would draw in steps and each frame is likely a long task; and on a field that has not moved since its last park, so color's resume-and-pause repaint costs one frame. The pace is the middle of the last three frame intervals since the loop last parked (round 3, K2), so one late or early frame does not decide it.
 - A parked loop its owner has paused holds its rate at 0 however it parked, so a pause set off screen still eases the play in (round 2).
 - A play made while the surface is still parked for another reason is at full speed by the time the surface returns.
 - The Blob's tempo is no longer zeroed by its pause: the motion rides the eased clock.
@@ -273,7 +356,7 @@ color's software-tier park (`swpark`): the running hero paused 2 s after mount, 
 
 CPU throttling does not reach SwiftShader's raster, which runs in the GPU process (a throttle of 8 left the frames at 17 ms), so the slow tier is made by holding the main thread 80 ms in every animation frame, which is what color measured its tier's raster to cost (about 83 ms a frame). The 27 long tasks and 2.25 s in the held runs are the hold's own, the same on base and cure.
 
-Unit cells (`fieldClock.test.ts`): the field's time after a 5 s park continues one frame on (the base restarts at 1 s); a pause eases over about 24 frames at 60 Hz, each frame's step smaller than the last, then parks; a play rises from under a tenth of a frame's step to the full step; a pause set off screen eases the play in; a pause on a 12 Hz loop parks at once; a Canvas2D pause parks at once (0 renders; round 1: 24).
+Unit cells (`fieldClock.test.ts`): the field's time after a 5 s park continues one frame on (the base restarts at 1 s); a pause eases over about 24 frames at 60 Hz, each frame's step smaller than the last, then parks; a play rises from under a tenth of a frame's step to the full step; a pause set off screen eases the play in; a pause on a 12 Hz loop parks at once; a Canvas2D pause parks at once (0 renders; round 1: 24). Round 3 adds: a pause at 30 Hz eases whether its last frame took 33.0 or 33.7 ms; a pause after one late frame at 60 Hz (34 ms) and at 120 Hz (33.5 ms) eases; a pause on an 83 ms loop whose last frame came in 16 ms parks at once (all three red on round 2).
 
 **Not run.** The FourierField and Aurora's pause in a browser; their clocks run on the same lifecycle and their suites pass. A real software-raster device.
 
@@ -408,6 +491,16 @@ The residual is the shadow's tween when the witness's first shot lands inside it
 
 ## Not run this round
 
+Round 3:
+- No run was refused or stopped. The one WebKit run waited for the lock and then ran whole.
+- Deleting any tree. The permission check refused the removal of round 2's `trees/stack` at 04:13, first by a variable path and then by its literal path, so no tree was deleted this round; `DELETED.tsv` carries a NOT-deleted line for each of this seat's 18 trees and builds (04:43), as other lanes' seats logged theirs. Round 3's trees (`r3base`, `r3work`, `r3red`, `r3alone`, `r3-1112p`, `r3pbase`, `r3land`; about 28 MB each, `node_modules` linked) and page builds (`dist/r3base`, `dist/r3land`, `dist/r3land2`; 3.2 MB each) are left for the owner beside the earlier ones. The critic's cells copied into `r3work/tests/__crit2` for one read were moved out to the session scratchpad (not deleted) so the tests config would not read them.
+- WebKit under Reduce Motion, WebKit in dark and the scheme flip in WebKit: round 2's critic found the page's paint listener misses the one frame a reduced Blob draws at arm, and this round did not rebuild the harness for it.
+- A WebGPU path in WebKit: Playwright WebKit draws WebGL2, so the probe's park (K3) was read in Chromium only.
+- A real Safari or iPhone, a real tab switch, a real software-raster device, color's and atlas's own pages (consumers are read-only here), the FourierField in a browser, and a WebGPU device loss in a browser.
+- Easing a change of stop count (S1): stated as a cut.
+- The bundle ratchet: 127a and 127c add code, measured by the release seat's `npm pack`.
+
+Round 2:
 - Deleting the trees. The permission check refused the seat's `rm -rf` (the same refusal round 1's critic met), so `trees/` stays for the owner: `base`, `work`, `stack`, `alone`, `b1112`, `b1112p`, `dist/r2base` and `dist/r2cure` are this seat's; `crit-1112`, `crit-base`, `crit-stack`, `dist/critbase` and `dist/critcure` are the critic's. No line was added to `DELETED.tsv`.
 - WebKit's 30 s base film (S5), WebKit in dark, the scheme flip in WebKit, and WebKit under Reduce Motion. The one WebKit run waited for the lock behind other lanes' runs and was kept to four cells.
 - Splitting the fission snap from the reach curve (S6). It is BM-15's to read, with the lead above.

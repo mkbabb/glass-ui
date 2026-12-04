@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# applycheck.sh: git apply --check of each row patch on three heads, alone and in
+# LANDING's order, against a scratch index (no working tree is touched). Heads: the
+# 11.2.0 base (trees/r3base), release/11.1.2's head and that head over the ports lane's
+# 11.1.x order (both commits of trees/b1112p).
+set -euo pipefail
+D=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/blob-1112
+T=$D/trees
+SCR=/private/tmp/claude-504/s/988127592248/scratchpad
+mkdir -p "$SCR"
+ORDER="121 209 124 127c 127b 127a 127d 126 126b 122"
+check() { # tree base-commit label
+    local tree=$1 c=$2 label=$3
+    [ "$(git -C "$tree" rev-parse --show-toplevel)" = "$tree" ] || exit 9
+    echo "== $label ($(git -C "$tree" log -1 --format='%h %s' "$c"))"
+    export GIT_INDEX_FILE=$SCR/idx-r3-$label
+    local alone="" inorder=""
+    for r in $ORDER; do
+        git -C "$tree" read-tree "$c"
+        if git -C "$tree" apply --cached --check "$D/row-$r.patch" 2>/dev/null; then alone="$alone $r:ok"; else alone="$alone $r:NO"; fi
+    done
+    echo "alone:$alone"
+    git -C "$tree" read-tree "$c"
+    for r in $ORDER; do
+        if git -C "$tree" apply --cached "$D/row-$r.patch" 2>/dev/null; then inorder="$inorder $r:ok"; else inorder="$inorder $r:NO"; fi
+    done
+    echo "in order:$inorder"
+    unset GIT_INDEX_FILE
+}
+check "$T/r3base" "$(git -C "$T/r3base" rev-parse HEAD)" r1120
+check "$T/b1112p" "$(git -C "$T/b1112p" log --format=%h --grep='^base 7d760cd54' -1)" r1112
+check "$T/b1112p" "$(git -C "$T/b1112p" log --format=%h --grep='^ports 64a' -1)" r1112-ports
