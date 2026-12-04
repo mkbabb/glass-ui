@@ -70,3 +70,19 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Blob lent again (23:47).** The wedding desk asked for a second seat, for the owner's notes from tonight (design and bug-fixing side by side). Blob (`wtojziqaf`) was stopped 26 minutes into build 1. Its records are on disk for the resumed seat: `design/blob-1112/row-121.patch`, `ROOT.md`, `readings/`, and the trees `life` and `reveal`. It resumes by `wf_14573378-b01` when the seat comes back.
 - **The owner's dock ask (23:44, via the wedding desk).** "darkmode and now playing should fission out of the dock on expand" is placed as M-26 in RELEASE-TRAIN.md section 1.2. It starts when dock-rail closes.
 - **Blob back (23:48).** The wedding desk's round runs one seat at a time, so it returned the seat. Blob resumed as task `wn09uzly0`, by `wf_14573378-b01`, with the same args.
+
+## 2026-12-04 00:51 to 01:00: dock-rail round 6 closed, two rows landed, round 7 launched
+
+- **Round 6** (`wf_c76151e5-1dd`, ended at its two-round cap) does not hold:
+  - **B1:** the fold's copy at the old box draws a rim jump whole, because cloneNode does not carry GM-5's running glide.
+  - **B2:** in WebKit, 7 of 64 jump cells draw the fill whole for one frame, then draw back. That holds GM-5 as well as GM-12.
+  - GM-4b and GM-8 hold and land alone. Records at `a5287f236`.
+- **Landed on release/11.2.0 and pushed** (`88bb811f3..64ba4a8df`):
+  - GM-4b as `2f2050b53` (each spring publishes its arrival clock);
+  - GM-8 as `64ba4a8df` (a pressed trigger's list holds still).
+  - On an archive of the head, both rows' test files pass (11 tests) and the spring-token generator writes nothing.
+  - The src type-check's two errors are in `FourierField.smoke.test.ts`, which imports `@mkbabb/glass-ui/fourier-math`. That resolves into `dist/`, which the archive does not build, and neither row touches it.
+  - Script: `~/.dev-logs/glass-1120/rc4-land-dock-rail.sh`.
+- **Atlas corrected.** Its o29 GM-5 port waits on B2's cure, so GM-5 is not in rc.4 until round 7 holds.
+- **Round 7 launched:** `bl-1120-dock-rail-r7.js`, run `wf_2d654806-0e5`, task `wxys8j07e`, args `{"resume": {}}`. Its base is the pushed head. The owner's capsule slot (M-26) follows it on the same files.
+- **Task ids now:** sheet-rows `w5h7mrmwk`, slider `wyq07ftvo` (at critic 3, its last), surfaces `wb3jkx1yw`, Blob `wn09uzly0`. The .runs.json is updated.
