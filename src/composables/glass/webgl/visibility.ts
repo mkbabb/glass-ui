@@ -256,6 +256,20 @@ export function createCanvasVisibility(
     let revealFired = false;
     let revealIo: IntersectionObserver | null = null;
     let revealRaf = 0;
+    // The canvas waits at opacity 0 for its entrance (`data-substrate-reveal-held`,
+    // viz-reveal.css), set here before any frame is drawn, so the frames painted before
+    // the first-visible callback never show at full strength ahead of the fade.
+    let holdsReveal =
+        deps.revealBloom &&
+        !deps.isReducedMotion() &&
+        typeof canvas.setAttribute === "function" &&
+        typeof canvas.removeAttribute === "function";
+    if (holdsReveal) canvas.setAttribute("data-substrate-reveal-held", "");
+    function releaseReveal(): void {
+        if (!holdsReveal) return;
+        holdsReveal = false;
+        canvas.removeAttribute("data-substrate-reveal-held");
+    }
     function fireRevealBloom(): void {
         if (revealFired) return;
         revealFired = true;
@@ -264,10 +278,16 @@ export function createCanvasVisibility(
         if (deps.isDisposed() || typeof canvas.setAttribute !== "function")
             return;
         canvas.setAttribute("data-substrate-reveal", "");
+        releaseReveal();
     }
     function armRevealBloom(): void {
-        if (!deps.revealBloom || revealFired || deps.isReducedMotion()) return;
+        if (!deps.revealBloom || revealFired) return;
         if (typeof canvas.setAttribute !== "function") return;
+        if (deps.isReducedMotion()) {
+            // No entrance runs under reduced motion: the canvas shows from its first frame.
+            releaseReveal();
+            return;
+        }
         // Gate the bloom on the FIRST-VISIBLE transition. A dedicated one-shot IO at the
         // real viewport edge (threshold 0, no pre-warm margin), distinct from the
         // park IO (which pre-warms at 256px). On the first intersection it fires + self-
@@ -309,6 +329,7 @@ export function createCanvasVisibility(
         unbindIntersectionPark();
         revealIo?.disconnect();
         revealIo = null;
+        releaseReveal();
         ro?.disconnect();
         ro = null;
     }
