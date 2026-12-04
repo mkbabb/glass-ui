@@ -1,0 +1,64 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r1
+
+ ❯ tests/components/ui/slider/press-ink.test.ts (4 tests | 3 failed) 11ms
+     × takes the press step of the page's ink while held 6ms
+     × steps under data-held only, never on :active 1ms
+     × eases the step in and out on the press clock 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's fill > takes the press step of the page's ink while held
+AssertionError: expected 'transition: --liquid-fill-paint var(-…' to match /--liquid-fill-paint: color-mix\( ?in …/
+
+- Expected:
+/--liquid-fill-paint: color-mix\( ?in oklab, var\(--liquid-fill-tint\), var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\) ?\)/
+
++ Received:
+"transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard); transition-duration: 0s;"
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:24:22
+     22|     it("takes the press step of the page's ink while held", () => {
+     23|         const step = rules.filter((r) => r.parts.includes(HELD)).map((…
+     24|         expect(step).toMatch(
+       |                      ^
+     25|             /--liquid-fill-paint: color-mix\( ?in oklab, var\(--liquid…
+     26|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's fill > steps under data-held only, never on :active
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/ui/slider/press-ink.test.ts:31:33
+     29|     it("steps under data-held only, never on :active", () => {
+     30|         const painters = rules.filter((r) => r.body.includes("--liquid…
+     31|         expect(painters.length).toBeGreaterThan(0);
+       |                                 ^
+     32|         for (const r of painters) for (const part of r.parts) expect(p…
+     33|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's fill > eases the step in and out on the press clock
+AssertionError: expected 'transition: --liquid-fill-paint var(-…' to contain '--liquid-fill-paint var(--spring-pres…'
+
+Expected: "--liquid-fill-paint var(--spring-press-duration) var(--spring-press)"
+Received: "transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);"
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:38:29
+     36|         const clock = (part: string) =>
+     37|             rules.filter((r) => r.parts.includes(part) && r.body.start…
+     38|         expect(clock(HELD)).toContain(PRESS_CLOCK);
+       |                             ^
+     39|         expect(clock(RELEASED)).toContain(PRESS_CLOCK);
+     40|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  14:56:59
+   Duration  1.03s (transform 54ms, setup 109ms, import 17ms, tests 11ms, environment 678ms)
+

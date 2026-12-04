@@ -1,0 +1,15 @@
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index dd2a3bb..e6f8189 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -422,8 +422,8 @@
+     .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb {
+         --liquid-fill-paint: color-mix(
+             in oklab,
+-            var(--slider-thumb-bg),
+-            var(--foreground) calc(var(--fill-selected) * 100%)
++            var(--foreground) calc(var(--fill-selected) * 100%),
++            transparent
+         );
+     }
+ }

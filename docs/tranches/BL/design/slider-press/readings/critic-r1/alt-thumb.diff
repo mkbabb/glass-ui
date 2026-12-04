@@ -1,0 +1,32 @@
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 7bb3283..a9acc65 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -312,6 +312,7 @@
+     /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
+     transition:
+         transform var(--spring-press-duration) var(--spring-press),
++        background-color var(--spring-press-duration) var(--spring-press),
+         box-shadow var(--duration-fast) var(--ease-standard);
+ }
+ 
+@@ -406,6 +407,19 @@
+     transition: --liquid-fill-paint var(--spring-press-duration) var(--spring-press);
+ }
+ 
++/* The thumb takes the same step, so a thumb a site paints in the fill's colour stays the
++   fill's end under the hand. Glass's own thumb is the page's ink, which the step leaves as
++   it is. Forced colours keep the system thumb. */
++@media not (forced-colors: active) {
++    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb {
++        background: color-mix(
++            in oklab,
++            var(--slider-thumb-bg, var(--foreground)),
++            var(--foreground) calc(var(--fill-selected) * 100%)
++        );
++    }
++}
++
+ /* THE RELEASE. The approach strength eases home on the fast clock, the ink on the
+    press clock. */
+ .glass-slider:not(:active):not([data-held]) .slider-range {

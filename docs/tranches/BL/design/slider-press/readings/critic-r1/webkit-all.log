@@ -1,0 +1,6 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+base webkit-desktop start=15:11:10 end=15:11:16 rc=1 load=28.15  1 failed; (one webkit lock hold)
+cure webkit-desktop start=15:11:16 end=15:11:21 rc=0 load=27.10  1 passed (4.6s); (one webkit lock hold)
+cure webkit-phone start=15:11:22 end=15:11:26 rc=0 load=27.09  1 passed (3.5s); (one webkit lock hold)
+probe rc=0

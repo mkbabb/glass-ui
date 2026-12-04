@@ -1,0 +1,16 @@
+2026-12-04 16:23:28 queued
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+{"variant":"asBuilt","scheme":"light","p":"error: Error: page.evaluate: Target crashed ","v":"page already gone","crashed":true}
+{"variant":"asBuilt","scheme":"dark","p":"error: Error: mouse.down: Target page, context or browser has been closed\nBrowser logs:","v":"page already gone","crashed":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newContext: Target page, context or browser has been closed
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/tools/r2/iso.mjs:31:25 {
+  log: []
+}
+
+Node.js v26.0.0
+2026-12-04 16:41:25 the run sat idle at 0 % CPU after its first crash (asBuilt, light) until 16:41; the seat stopped it, and since the guard's parent was gone stopped its five processes by pid (iso.sh 9900, serve.mjs 9905, iso.mjs 9923, pw_run.sh 9946, Playwright 9954); none left

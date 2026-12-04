@@ -1,0 +1,7 @@
+start 17:26:23
+base chromium-desktop start=17:26:24 end=17:26:35 rc=1 load=30.21  1 failed;
+base webkit-desktop start=17:26:35 end=17:29:21 rc=1 load=32.41  1 failed;
+cure chromium-desktop start=17:29:21 end=17:29:48 rc=0 load=35.73  1 passed (6.6s);
+cure webkit-desktop start=17:29:48 end=17:35:39 rc=0 load=52.69  1 passed (7.1s);
+cure chromium-phone start=17:35:39 end=17:40:23 rc=0 load=39.74  1 passed (6.7s);
+chain rc=1 end 17:45:36

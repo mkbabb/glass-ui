@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# webkit-all.sh: every round 2 Playwright WebKit run on the final cure in one hold of the webkit
+# lock. Run as: guarded --exclusive webkit --timeout 40 -- webkit-all.sh
+#   1. probe.mjs on the built cure: every cell but touch and forced, and right.mjs
+#   2. the still cell: the cure's spec on the base (webkit-desktop), the cure (webkit-desktop,
+#      webkit-phone)
+# Each server stops on exit.
+set -uo pipefail
+DIR=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press
+R=$DIR/readings/r2
+"$DIR/tools/r2/run.sh" webkit "$R/w-cure.json" cure ink,seam,seamfilm,thumbs,vert,range,disabled,right,ctrl,tint "$R/w-right.json"
+echo "probe cure rc=$?"
+"$DIR/tools/r2/cells.sh" base webkit-desktop
+"$DIR/tools/r2/cells.sh" cure webkit-desktop webkit-phone
+echo "cells done"

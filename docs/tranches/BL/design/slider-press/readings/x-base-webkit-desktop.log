@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion (2.5s)
+
+
+  1) [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion 
+
+    Error: the fill's ink holds rest, then the press, then rest, and no value between {"clocks":{"root":"0s","track":"0s","fill":"0s","thumb":"0s"},"transforms":["none"],"runs":[{"value":"oklab(0.88 0.025882 0.096593)","frames":68}]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 1
+
+      536 |     if (runs) {
+      537 |         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
+    > 538 |         expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+          |                                                                                                                 ^
+      539 |         expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
+      540 |         expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
+      541 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r1/tests-visual/release-11-1-1-reduce.spec.ts:538:113
+
+    Error Context: test-results/release-11-1-1-reduce-stil-3c2d8--still-under-reduced-motion-webkit-desktop/error-context.md
+
+  1 failed
+    [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion 

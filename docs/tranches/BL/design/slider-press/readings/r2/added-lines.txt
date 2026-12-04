@@ -1,0 +1,211 @@
++  stretches, squashes or swings past the thumb, and its end stays at the thumb. While the
++  slider is held, it shows the hand in its colour instead: its fill, and a thumb painted
++  a colour of its own, take one step toward the text colour, from a press of the main
++  mouse button and once the slide starts with a finger, eased in and out on the press
++  spring, or at once under reduced motion. A press on
++    // matching release (kept off `window` at rest). A context menu takes the press's
++    // release (WebKit sends none after it, for a Control-click as for a right press), so
++    // its opening ends the hold too.
++        window.removeEventListener("contextmenu", onWindowRelease);
++        // Only a primary press is the hand, as for the slider's own grab. A `touchstart`
++        // has no button.
++        if (((event as Partial<PointerEvent>).button ?? 0) !== 0) return;
++        window.removeEventListener("contextmenu", onWindowRelease);
++        window.addEventListener("contextmenu", onWindowRelease);
++            window.removeEventListener("contextmenu", onWindowRelease);
++    /* The ring a hover or a hold draws on the thumb tweens on the fast clock, the held
++       step (below) on the press clock, as the fill's. */
++        --liquid-fill-paint var(--spring-press-duration) var(--spring-press),
++   end past the thumb and off the finger. The hand shows in the ink instead: the held
++   fill takes `--fill-selected` of the page's ink, the press step of a quiet Button and
++   of a Dialog's close plate, on the press clock both ways. It follows `data-held`, which
++   a mouse's main button sets at the press and a finger once its slide starts, and which
++   a disabled slider never takes. The tint rides along: a range that leaves its bound
++   under the hand changes ink. */
++.glass-slider[data-held] .slider-range {
++    --liquid-fill-paint: color-mix(
++        in oklab,
++        var(--liquid-fill-tint),
++        var(--foreground) calc(var(--fill-selected) * 100%)
++    );
++}
++
++    transition: --liquid-fill-paint var(--spring-press-duration) var(--spring-press);
++}
++
++/* The thumb is the fill's end, so a thumb a site paints takes the same step over its own
++   colour, and one painted in the fill's colour stays one with the fill under the hand.
++   The step rides the fill's paint channel, a registered colour that tweens and is clear
++   on the thumb at rest. Glass's own thumb is the page's ink and takes none: with no
++   `--slider-thumb-bg` the mix is invalid and the channel stays clear, so the ink is
++   never mixed with itself. Forced colours keep the system thumb. */
++@media not (forced-colors: active) {
++    .glass-slider:not([data-variant="spectrum"]) .slider-thumb {
++        background-image: linear-gradient(var(--liquid-fill-paint), var(--liquid-fill-paint));
++    }
++
++    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb {
++        --liquid-fill-paint: color-mix(
++            in oklab,
++            var(--slider-thumb-bg),
++            var(--foreground) calc(var(--fill-selected) * 100%)
++        );
++    }
++/* THE RELEASE. The approach strength eases home on the fast clock, the ink on the
++   press clock. */
++        --liquid-fill-paint var(--spring-press-duration) var(--spring-press),
++//            clock, and with the mouse its fill takes no transform through a held press
++//            and its release, and its ink holds three runs of one value, rest, pressed,
++//            rest, with no value between
++    // A held press and its release, filmed on the fill from rest to rest. The fill keeps
++    // its shape, so its transform is none on every frame, and the press shows in its ink,
++    // its background colour. The ink is judged by the order of the values it holds, with
++    // no mark on the input: the frames fall into runs of one value each, and a still press
++    // is three runs, rest, pressed, rest. A held press needs a mouse; at the phone form the
++    // clocks are the read.
++    let transforms: string[] | null = null;
++            const w = window as unknown as { __fill: { t0: number; frames: { t: number; value: string; transform: string }[]; stop: boolean } };
++            const film = { t0: performance.now(), frames: [] as { t: number; value: string; transform: string }[], stop: false };
++                const style = getComputedStyle(fill);
++                film.frames.push({ t: now - film.t0, value: style.backgroundColor, transform: style.transform });
++        const film = await page.evaluate(() => {
++            const f = (window as unknown as { __fill: { frames: { value: string; transform: string }[]; stop: boolean } }).__fill;
++            return f.frames;
++        transforms = [...new Set(film.map((x) => x.transform))];
++        for (const { value } of film) {
++    const at = JSON.stringify({ clocks, transforms, runs });
++        expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
++        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
++        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
++        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
++// read the other motion tokens too, and one unset token voids a whole list. The held
++// fill's ink reads the page's ink and the press step.
++    --foreground: hsl(24 10% 10%); --fill-selected: 0.12;
++        // The held step settles first, so the colours between are the tint's.
++        await page.waitForTimeout(400);
++// A held slider shows the hand in its fill's ink, never in its shape. While held, the fill
++// takes the press step of glass's fill ladder, `--fill-selected` of the page's ink, and it
++// eases in and out on the press clock. The thumb is the fill's end and takes the same step,
++// so a thumb a site paints in the fill's colour stays one with the fill. The step rides
++// `data-held`, which a mouse's main button sets at the press and a finger once its slide
++// starts, and which a disabled slider never takes; `:active` also matches a disabled press
++// and a finger that has not yet moved. A press of another button is not the hand, and a
++// context menu, which takes the press's release, ends the hold.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "")
++    .replace(/\s+/g, " ");
++const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
++    parts: selector.split(",").map((s) => s.trim()),
++    body: body.trim(),
++}));
++const HELD = ".glass-slider[data-held] .slider-range";
++const RELEASED = ".glass-slider:not(:active):not([data-held]) .slider-range";
++const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
++const STEP = "var(--foreground) calc(var(--fill-selected) * 100%)";
++const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++
++describe("a held slider's fill", () => {
++    it("takes the press step of the page's ink while held", () => {
++        const step = rules.filter((r) => r.parts.includes(HELD)).map((r) => r.body).join(" ");
++        expect(step).toMatch(
++            new RegExp(`--liquid-fill-paint: color-mix\\( ?in oklab, var\\(--liquid-fill-tint\\), ${esc(STEP)} ?\\)`),
++        );
++    });
++
++    it("steps under data-held only, never on :active", () => {
++        const painters = rules.filter((r) => /--liquid-fill-paint:|background-color:/.test(r.body));
++        expect(painters.length).toBeGreaterThan(0);
++        for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
++    });
++
++    it("eases the step in and out on the press clock", () => {
++        const clock = (part: string) =>
++            rules.filter((r) => r.parts.includes(part) && r.body.startsWith("transition:")).map((r) => r.body).join(" ");
++        expect(clock(HELD)).toContain(`--liquid-fill-paint ${PRESS_CLOCK}`);
++        expect(clock(RELEASED)).toContain(`--liquid-fill-paint ${PRESS_CLOCK}`);
++    });
++
++    it("keeps its shape: no rule on the fill moves it", () => {
++        for (const r of rules) {
++            if (!r.parts.some((part) => part.endsWith(".slider-range"))) continue;
++            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++        }
++    });
++
++    it("carries its end along: a site's thumb takes the same step on the same clock, outside forced colours", () => {
++        // The step rides the fill's paint channel, laid over the thumb's own colour. Glass's
++        // own thumb names no colour, so its mix is invalid and the channel stays clear.
++        const thumb = ".glass-slider:not([data-variant=\"spectrum\"]) .slider-thumb";
++        const held = ".glass-slider[data-held]:not([data-variant=\"spectrum\"]) .slider-thumb";
++        expect(css).toMatch(
++            new RegExp(
++                `@media not \\(forced-colors: active\\) \\{ ?${esc(thumb)} \\{ ?background-image: linear-gradient\\(var\\(--liquid-fill-paint\\), var\\(--liquid-fill-paint\\)\\); ?\\} ?${esc(held)} \\{ ?--liquid-fill-paint: color-mix\\( ?in oklab, var\\(--slider-thumb-bg\\), ${esc(STEP)} ?\\);`,
++            ),
++        );
++        const base = rules.find((r) => r.parts.length === 1 && r.parts[0] === ".slider-thumb" && r.body.includes("transition:"));
++        expect(base?.body).toContain(`--liquid-fill-paint ${PRESS_CLOCK}`);
++    });
++});
++
++describe("the hold the step rides", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    const press = (target: EventTarget, type: string, button: number) =>
++        target.dispatchEvent(
++            new PointerEvent(type, {
++                bubbles: true,
++                cancelable: true,
++                pointerId: 1,
++                pointerType: "mouse",
++                button,
++                buttons: type === "pointerdown" ? (button === 2 ? 2 : 1) : 0,
++            }),
++        );
++
++    it("is not taken by a right-button press, where the main button takes it", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Volume" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const root = wrapper.element as HTMLElement;
++
++        press(root, "pointerdown", 2);
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "a right-button press holds nothing").toBe(false);
++        press(window, "pointerup", 2);
++
++        press(root, "pointerdown", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "the main button holds").toBe(true);
++        press(window, "pointerup", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held")).toBe(false);
++        wrapper.unmount();
++    });
++
++    it("ends when a context menu opens, which takes the press's release", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Volume" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const root = wrapper.element as HTMLElement;
++        press(root, "pointerdown", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held")).toBe(true);
++        window.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 0, ctrlKey: true }));
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "the menu's opening ends the hold").toBe(false);
++        press(window, "pointerup", 0);
++        wrapper.unmount();
++    });
++});

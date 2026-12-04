@@ -335,3 +335,34 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **The records seat launched:** `bl-1204-records.js`, run `wf_a4514b18-e09`, task `wahmco6b4`. It writes only, and the orchestrator commits and pushes. It never touches atlas's `.glass-port-atlas` and deletes branches only with `-d`.
   - Its work: B16's and B17's briefs, the owed letters, the landed branches, BM's true-up, the booking critic's fixes and the private-path rewrite.
 - **keep-ports:** 4415 and 4416 were dropped. The BM study server's PID 75834 is not running and nothing listens on either port; a backup is at `~/.dev-logs/keep-ports.bak-20261204`, with a log line.
+
+## 2026-12-04 17:35 to 17:54: the records seat's letters and git housekeeping
+
+- **17:53, sent to atlas (sci-report-6e):** one letter for the notes that never went: the carousel's (11.1.2), specular's atlas section (11.1.2), atlas-rows' and phone-scroll's atlas notes (11.1.2), and what rc.1 to rc.3 brought from m1-ports and m1-asks, with sp-integ's settings that still apply until 12.0.0 and eleven asks. Left out as answered or superseded: the carousel cure (GL-2, O-448), the P2A-04 floors (12-02 04:49), the toggle's name (BM answers 11-27), and sp-integ's lines that M-13, M-14 and M-15 overtook. Text: `resume/totality/records/letters/atlas.md`.
+- **17:53, sent to value.js (value-js-b4):** one letter with a section each for value.js and colour, keyframes.js, fourier and daraksha, from the carousel's, specular's and repin-ink's SITES (11.1.2), atlas-minor's SITES for rc.1 to rc.3 (fourier's tables), and m1-ports' and m1-asks' SITES, the latter with its WebKit hover() sentence corrected (SITES.md:7 corrected to match). Text: `records/letters/value-js.md`.
+- **17:53, sent to Home Assistant (hassio-config-5d):** specular's Home Assistant section (11.1.2) and m1-ports' and m1-asks' (11.2.0). Text: `records/letters/home-assistant.md`.
+- **17:53, sent to gaggle (gaggle-fd):** atlas-minor's gaggle section for rc.1's DataTable, and m1-ports' and m1-asks' gaggle lines. Specular's gaggle section said nothing changes on its origin/master and was not sent. Text: `records/letters/gaggle.md`.
+- **Not sent:** daraksha, keyframes.js and fourier have no listed session, so nothing went to them directly; their sections ride value.js's letter for value.js to pass on, as value.js moved those sites to 11.1.4 on 12-02. atlas-minor's rows that have not shipped (M-4's opener and M-5's spring clock) were left for rc.5's notes. The wedding desk (glass-ui-ef) is owed nothing from these lanes.
+- **Git housekeeping (17:35):** 592 branches deleted with `git branch -d`: 575 worktree-*, bl/demo-* (11), bl/ro-loop, ci/no-playwright, ci/sparse-checkout, prototype/liquid-dock, and bl/specular/proto and proto-b, whose tips stay on origin. Refused and put to the owner's housekeeping question: backup/release-11.1.0-fix2-attempt and worktree-wf_ca1b0f4b-227-71 (not fully merged), and the `.claude/worktrees/bl/demo` worktree (untracked files; no --force). Kept: master, the release/*, tranche/*, u/* and infra lines, bm/study, the unlanded proto branches, and atlas's `~/Programming/.glass-port-atlas`. One line each in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+
+## 2026-12-04 17:52 to 17:55: the slider press sign, round 3; two site notes
+
+- **Slider-press** (`wf_9a8fcf33-968`, rounds 1 and 2):
+  - Round 1 held after fixes on two items: the seam on sites whose thumb paints the fill's colour, and a right press taking the hold.
+  - Round 2 cured both: a thumb layer over the site's thumb, and useDockHold taking the main button only and ending on contextmenu. Its critic holds after fixes on two items in that thumb layer:
+    - B1: every thumb's computed background-image is now a clear gradient at rest, which fails keyframes.js's and fourier-analysis's thumb specs and erases image thumbs;
+    - B2: a translucent thumb steps 2.6 times the fill.
+  - The build named two residues: a WebKit crash when a site sets `--foreground` to a color-mix() and holds a slider in dark (no consumer does), and a 5.5 gap while the press spring settles.
+- **Ruling (17:55), round 3:**
+  - the thumb's own background stays as the site set it;
+  - the held step goes on a layer that is not the thumb's background, or through the fill's paint channel;
+  - translucent thumbs step no more than the fill;
+  - the crash is cured with a private registered colour if one resolves it, or else caught by the colour-mix gate with a README line;
+  - a cancelled menu keeps the hold, as in the sheet lane.
+  - The 5.5 settle gap is accepted as a named residual.
+  - Launched as `bl-1120-slider-press-r3.js`, run `wf_bce5e991-870`, task `wcyukg2ki`. rc.4 waits on it.
+- **Home Assistant (hassio-config-5d):** filed the 11.1.2 and rc.3 notes for its round 16 (UI-R16), which adopts 11.2.0 when it publishes. Its round 15 Schedule went live on 11.1.4.
+- **Atlas (sci-report-6e), a correction:** production is still `39a9b5a2` on glass `c51ee18a6`. The first production on rc.3 is dp1b (atlas `df36993`), deploying tonight, and atlas will say when it is live (the build to film the deck on).
+  - Asks 6, 8 and 9 go into its run on the owner's twelve findings of today. Its dismiss rule closes on a tap outside only.
+  - Checks 1 to 5, 10 and 11 run on the first build with rc.3 and those fixes.
+  - If the dock jitter it is measuring is GlassDock's own (morph or spring), the frames and the file and line come to glass as one relay.
