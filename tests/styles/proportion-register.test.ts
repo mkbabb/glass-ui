@@ -246,7 +246,11 @@ describe("PROPORTION §1.1 — the library space series", () => {
                 .map(([, prelude]) => `${relative(".", file)}: @media ${prelude.trim()}`);
         });
 
-        expect(widthConditional).toEqual(["src/styles/tokens/sizing.css: @media (max-width: 768px)"]);
+        // The caption floor's arm is type, not spacing: the one other width query here.
+        expect(widthConditional).toEqual([
+            "src/styles/tokens/light-dark.css: @media (pointer: coarse), (width < 768px)",
+            "src/styles/tokens/sizing.css: @media (max-width: 768px)",
+        ]);
     });
 
     it("does NOT alias the demo ladder LAYOUT R3 fences off", () => {
