@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "vue";
+import {
+    type HTMLAttributes,
+    computed,
+    type CSSProperties,
+    inject,
+    ref,
+    shallowRef,
+    watch,
+} from "vue";
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
@@ -10,6 +18,8 @@ import { cn } from "../_shared/class-names";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "./ModalOverlay.vue";
+import { DIALOG_ORIGIN } from "./origin";
+import { useResizeObserver } from "../../composables/dom";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
@@ -92,18 +102,84 @@ useOverlayOutside(
     () => dialogRoot.modal.value,
 );
 
-// ONE mount spring, ONE curve. MOTION-CANON gives the MODAL a single row, so the curve
-// is named here once and the consumer chooses nothing — and the knob that used to offer
-// the choice took its bug with it: it was captured non-reactively at setup, so a live
-// `prefers-reduced-motion` flip lost both the bloom AND the spring.
-const springMount = useSpringMount({ open: dialogRoot.open, preset: "present" });
+// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
+// frame lerps the plate's centre and size between that rect and its own resting box on the
+// mount position. Both rects are read at each edge, the opener's at the open and again at
+// the close (it keeps the open's rect if it has left the page), the plate's own once it is
+// laid out. Without one, the plate blooms in place.
+type Box = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
+const origin = inject(DIALOG_ORIGIN, () => null);
+const from = shallowRef<Box | null>(null);
+const rest = shallowRef<Box | null>(null);
+
+function readOrigin(): Box | null {
+    const source = origin();
+    if (!source) return null;
+    const rect =
+        source instanceof Element
+            ? source.isConnected
+                ? source.getBoundingClientRect()
+                : null
+            : source;
+    return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
+}
+
+/** The plate's own box, without the frame this component writes on `transform`. */
+function restRect(el: HTMLElement): Box | null {
+    const written = el.style.transform;
+    el.style.transform = "none";
+    const rect = el.getBoundingClientRect();
+    el.style.transform = written;
+    return rect.width >= 1 && rect.height >= 1 ? rect : null;
+}
+
+const contentAnchorEl = ref<HTMLElement | null>(null);
+const resolveContentEl = (): HTMLElement | null =>
+    (contentAnchorEl.value?.closest(
+        '[data-slot="dialog-content"]',
+    ) as HTMLElement | null) ?? null;
+
+// Each edge is read in the flush the open changes in, before anything renders and before
+// the mount spring sees the open: the opener while the page under the plate is as it was,
+// the plate (on a close or a reopen) where its last frame stands.
+watch(
+    () => dialogRoot.open.value,
+    (open, was) => {
+        if (!open && was === undefined) return;
+        const el = resolveContentEl();
+        const opener = readOrigin();
+        if (open || opener) from.value = opener;
+        rest.value = from.value && el ? restRect(el) : null;
+    },
+    { flush: "pre", immediate: true },
+);
+
+// ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
+// presents in place. Grown from an origin it is the fired deploy, the panel row, whose one
+// rebound lands the grow; a plate that fills the room (half the viewport or more each way)
+// grows on `bloom`, the room-sized growth, which lands dead, since a rebound that size reads
+// as a wobble. The row is read at each open, from the rect the frame grows the plate from
+// (an opener that had left the page by the open gives none; one that leaves later keeps the
+// open's rect) and the box it grows into, never chosen by a consumer.
+// Grown from an origin, the entrance waits at the opener until the plate has a box to grow
+// into, so a plate whose body lays out late still grows from its opener; the scrim comes in
+// meanwhile (the mount's lead), so the page shows that the press took.
+const fillsRoom = (box: Box): boolean =>
+    box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
+const springMount = useSpringMount({
+    open: dialogRoot.open,
+    preset: () =>
+        !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
+    hold: () => from.value !== null && rest.value === null,
+});
 const reducedMotion = useReducedMotion();
 
-// The entrance is UNTOUCHED — anisotropic squish into a small overshoot, then settle.
-// The centring rides `translate:` (authored in styles.css so it survives motion="off")
-// and the squish rides `scale:`, each its OWN longhand: a `transform: translate()
-// scale()` composes ONE matrix, so the squish would re-derive the −50% offset off the
-// scaled box and drift the plate off centre mid-bloom.
+// In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
+// (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
+// `transform: translate() scale()` holding the centring would re-derive the −50% offset
+// off the scaled box and drift the plate off centre mid-bloom. From an origin, the frame
+// is a `transform` laid over that centring, centre-origin like every FLIP the library
+// writes: its translate moves the plate's centre and its scale sizes the box about it.
 //
 // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
 // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
@@ -111,10 +187,31 @@ const reducedMotion = useReducedMotion();
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
-    // Under reduced motion the position is a fade's clock: the plate keeps its size.
+    // Under reduced motion the position is a fade's clock: the plate keeps its size and
+    // its place, origin or not.
+    if (reducedMotion.value)
+        return { transform: "none", scale: "1", opacity: String(1 - p), transition: "none" };
+    if (from.value) {
+        // Until the plate is laid out its resting box is unknown, and it paints nothing.
+        if (!rest.value)
+            return { transform: "none", scale: "1", opacity: "0", transition: "none" };
+        const a = from.value;
+        const b = rest.value;
+        const x = (a.x + a.width / 2 - (b.x + b.width / 2)) * p;
+        const y = (a.y + a.height / 2 - (b.y + b.height / 2)) * p;
+        const sx = 1 - p + (a.width / b.width) * p;
+        const sy = 1 - p + (a.height / b.height) * p;
+        return {
+            transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`,
+            transformOrigin: "50% 50%",
+            scale: "1",
+            opacity: String(1 - p),
+            transition: "none",
+        };
+    }
     return {
         transform: "none",
-        scale: reducedMotion.value ? "1" : String(1 - 0.05 * p),
+        scale: String(1 - 0.05 * p),
         opacity: String(1 - p),
         transition: "none",
     };
@@ -129,11 +226,12 @@ const contentForceMount = computed(() =>
 const closingInert = computed(() =>
     live.value && !dialogRoot.open.value ? "" : undefined,
 );
-// CO-TERMINATION, not a re-timed exit. Scrim and plate read the SAME live scalar, so
-// they cannot desync through an interrupt and they land together; the exit stays
-// fade-led at 150ms, which is already correct, and the plate mints no literal.
+// CO-TERMINATION, not a re-timed exit. The scrim reads the mount's lead, which is the
+// plate's own position except while a plate with no box yet waits at its opener: then the
+// scrim comes in by itself, and the plate takes it back once it has grown past it. A close
+// carries both on one exit clock, so they land together, and the plate mints no literal.
 const scrimAlpha = computed(() =>
-    live.value ? scrimOpacity(springMount.position.value) : null,
+    live.value ? scrimOpacity(springMount.lead.value) : null,
 );
 const scrimForceMount = computed(() =>
     live.value ? springMount.present.value || dialogRoot.open.value : undefined,
@@ -152,11 +250,6 @@ const layer = useModalLayer(
 // then reka's focus trap still holds the plate and pulls a focus moved out of it straight
 // back in. By then focus is still in the plate, or on `<body>` if the inert plate has
 // already dropped it.
-const contentAnchorEl = ref<HTMLElement | null>(null);
-const resolveContentEl = (): HTMLElement | null =>
-    (contentAnchorEl.value?.closest(
-        '[data-slot="dialog-content"]',
-    ) as HTMLElement | null) ?? null;
 const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
 watch(
     () => dialogRoot.open.value,
@@ -169,6 +262,49 @@ watch(
     { flush: "post" },
 );
 const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
+
+// A plate mounted by the open is measured once it is laid out, before it first paints.
+watch(
+    [() => dialogRoot.open.value, contentAnchorEl],
+    ([open]) => {
+        if (!open || !from.value || rest.value) return;
+        const el = resolveContentEl();
+        if (el) rest.value = restRect(el);
+    },
+    { flush: "post" },
+);
+// Content that arrives after the open (an async body) grows the plate. It stays centred,
+// so its resting box keeps its centre and takes the new size from the observer's entry.
+// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
+// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
+// a plate whose body goes (a loading state swapped in) holds again at its opener.
+const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
+useResizeObserver(
+    contentEl,
+    (_rect, entry) => {
+        const box = rest.value;
+        const size = entry.borderBoxSize?.[0];
+        if (!size) return;
+        if (size.inlineSize < 1 || size.blockSize < 1) {
+            if (box) rest.value = null;
+            return;
+        }
+        if (!box) {
+            const el = contentEl.value;
+            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
+            return;
+        }
+        const cx = box.x + box.width / 2;
+        const cy = box.y + box.height / 2;
+        rest.value = {
+            x: cx - size.inlineSize / 2,
+            y: cy - size.blockSize / 2,
+            width: size.inlineSize,
+            height: size.blockSize,
+        };
+    },
+    { box: "border-box", rafBatch: false },
+);
 
 // THE REBUFF. `locked` refuses Esc and outside-press, and the refusal is PERCEPTIBLE:
 // a monotonically-increasing count drives the rung the portaled node carries, so every

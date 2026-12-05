@@ -32,6 +32,13 @@
 // interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
 // reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
 // entrance's spring steps on the same cap (`useSpring`).
+//
+// A HELD OPEN (`hold`): a surface with no box to grow into yet waits at the dismissed end.
+// What comes in with it and needs no box of its own (a scrim) reads `lead`, which comes in
+// by itself meanwhile, on the row's exit clock, so the page shows that the open took. When
+// the hold lets go the surface enters from the dismissed end, and the lead keeps coming in
+// on its own clock until the surface passes it. A close carries the two on one clock, and
+// a reopen before the close ends gives the lead its own clock back from where it stands.
 
 import {
     computed,
@@ -80,6 +87,13 @@ export interface UseSpringMountOptions {
     open: Readonly<Ref<boolean>>;
     /** The row the entrance rides, or a getter read at each open (default `panel`). */
     preset?: MaybeRefOrGetter<SpringPreset>;
+    /**
+     * While true, an open waits at the dismissed end and its entrance starts from there
+     * once this turns false: a surface that has no box to grow into yet. A hold that comes
+     * back while open (the box has gone) sends the surface back to the dismissed end.
+     * Meanwhile `lead` comes in on its own. Default false.
+     */
+    hold?: MaybeRefOrGetter<boolean>;
     /** Honor `prefers-reduced-motion`. Default true. */
     respectReducedMotion?: boolean;
     /**
@@ -95,6 +109,13 @@ export interface UseSpringMountOptions {
 export interface SpringMountRef {
     /** Position 0 (mounted) → 1 (dismissed). Bind to `transform: translateY` or scale. */
     position: SpringRef["value"];
+    /**
+     * The position of what comes in with the surface and needs no box (its scrim): the
+     * surface's own, except from a held open until the surface passes it, when it comes in
+     * by itself on the row's exit clock. It leaves on the surface's exit clock, so the two
+     * land together.
+     */
+    lead: SpringRef["value"];
     /**
      * Mount-hold: true while the surface must stay rendered — logically open, OR
      * exiting (the spring still riding toward the dismissed endpoint). Bind to
@@ -192,6 +213,13 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     // The exit tween's position while it runs; null when the spring owns the position.
     const exitPosition = ref<number | null>(null);
     let stopExit = () => {};
+    const position = computed(() => exitPosition.value ?? springRef.value.value.value);
+    // The lead's own position while it is ahead of the surface; null when it is the surface's.
+    const leadPosition = ref<number | null>(null);
+    let stopLead = () => {};
+    const lead = computed(() =>
+        leadPosition.value === null ? position.value : Math.min(leadPosition.value, position.value),
+    );
     const reducedMotion = () =>
         options.respectReducedMotion !== false &&
         typeof window !== "undefined" &&
@@ -207,27 +235,66 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
         stopExit();
         const from = exitPosition.value ?? springRef.value.value.value;
         exitPosition.value = from;
+        // A lead still ahead of the surface leaves on the same clock.
+        const leadFrom = to === 1 && leadPosition.value !== null ? lead.value : null;
         // The spring heads for the same end underneath, so a reversal retargets it.
         target.value = to;
         stopExit = runExitClock(
             exit,
-            (k) => (exitPosition.value = from + (to - from) * k),
+            (k) => {
+                exitPosition.value = from + (to - from) * k;
+                if (leadFrom !== null) leadPosition.value = leadFrom + (1 - leadFrom) * k;
+            },
             () => {
                 springRef.value.reset(to, 0);
                 exitPosition.value = null;
+                if (leadFrom !== null) leadPosition.value = null;
             },
         );
         return true;
+    }
+
+    /** The lead comes in from `from`, alone, on the row's exit clock, until the surface
+     *  passes it (the handover below). */
+    function runLead(from: number): void {
+        stopLead();
+        leadPosition.value = from;
+        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
+        if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
+        stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
+    }
+    /** The entrance: from where the surface stands to 0, on the row read now. A close that
+     *  carried the lead ahead of the surface carried it on the exit's clock, which the
+     *  entrance stops; the lead comes in again on its own clock from where it stands. */
+    function enter(): void {
+        ride(presetOf());
+        if (exitPosition.value !== null && leadPosition.value !== null) runLead(lead.value);
+        if (tween(0)) return;
+        if (exitPosition.value !== null) {
+            stopExit();
+            springRef.value.reset(exitPosition.value, 0);
+            exitPosition.value = null;
+        }
+        target.value = 0;
+    }
+    const held = (): boolean => toValue(options.hold) === true;
+    /** A held open: the surface waits at the dismissed end, and the lead comes in from
+     *  where it stands, alone, on the row's exit clock. */
+    function wait(): void {
+        const from = Math.min(1, Math.max(0, lead.value));
+        stopExit();
+        exitPosition.value = null;
+        ride(presetOf());
+        target.value = 1;
+        springRef.value.reset(1, 0);
+        runLead(from);
     }
 
     // Arm the entrance on mount: if `open` is already true, drive target to
     // 0 across the next tick (the spring integrates from 1 → 0).
     onMounted(() => {
         if (options.open.value) {
-            void nextTick(() => {
-                ride(presetOf());
-                if (!tween(0)) target.value = 0;
-            });
+            void nextTick(() => (held() ? wait() : enter()));
         }
     });
 
@@ -240,19 +307,41 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
             if (next) present.value = true; // mount before anything else can early-return
             if (isDragging.value) return; // drag owns the target while active
             if (next) {
-                ride(presetOf());
-                if (tween(0)) return;
-                if (exitPosition.value !== null) {
-                    stopExit();
-                    springRef.value.reset(exitPosition.value, 0);
-                    exitPosition.value = null;
-                }
-                target.value = 0;
+                if (held()) wait();
+                else enter();
                 return;
             }
-            if (pendingDismiss || !tween(1)) target.value = 1;
+            stopLead();
+            if (pendingDismiss || !tween(1)) {
+                leadPosition.value = null;
+                target.value = 1;
+            }
         },
         { immediate: false },
+    );
+    // A held open enters when the hold lets go, from the dismissed end, while the lead keeps
+    // coming in on its own clock. A hold that comes back while open waits again.
+    const stopHoldWatch = watch(held, (now) => {
+        if (!options.open.value || isDragging.value) return;
+        if (now) {
+            wait();
+            return;
+        }
+        enter();
+    });
+    // The surface takes the lead back once its position has passed it, and the lead's own
+    // clock stops there.
+    const stopHandoverWatch = watch(
+        () =>
+            leadPosition.value !== null &&
+            options.open.value &&
+            !held() &&
+            position.value <= leadPosition.value,
+        (passed) => {
+            if (!passed) return;
+            stopLead();
+            leadPosition.value = null;
+        },
     );
 
     // On-settle dismiss hook: consumes the one-shot `pendingDismiss` flag.
@@ -327,13 +416,17 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     onScopeDispose(() => {
         springScope.stop();
         stopExit();
+        stopLead();
         stopOpenWatch();
+        stopHoldWatch();
+        stopHandoverWatch();
         stopSettleWatch();
         stopPresentWatch();
     });
 
     return {
-        position: computed(() => exitPosition.value ?? springRef.value.value.value),
+        position,
+        lead,
         present: readonly(present),
         isDragging: computed(() => isDragging.value),
         dragHandlers: {
