@@ -406,3 +406,8 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - The private log paths in 57 docs are rewritten to a placeholder.
 - **Critic 2's item, corrected by the orchestrator** (RECORD.md section 10): rc.1's DataTable rows reached fourier and gaggle, not atlas, so close-1120's notes send them to atlas. That step also says the dwell fold moves to rc.5 and that the long-press name shows outside a folded dock.
 - **The master push is held.** Six of master's 124 unpushed commits name owner folders in path strings, the O62 folder among them, and the repository is public. The tip rewrite cures five of the six; `BM/driver/bm-b22-design.js:13` is cured once B22 ends. History still holds the old lines, so the push waits for the owner's word on a history rewrite. No release depends on master.
+- **Atlas's relay (19:37, sci-report-6e):**
+  - Two rows owed since W0's repair 2 are on production on rc.3: G-1 (the open reserve moves a figure dock's persistent seats) and G-2 (the detented sheet's exit ignores the host's inset).
+  - About twenty never-sent rows; its answers to the 12-04 notes; and its question of which of G1 to G16 and GL-5, GL-9, GL-10 and GL-15 are in rc.4 or rc.5.
+  - Filed whole in `audit/INBOUND.md`'s new section. A triage run, `bl-1204-atlas-relay.js`, is written and queued for the next free seat, ahead of the dwell fold: it reads G-1 and G-2 for rc.5, books every row and drafts the answer. Atlas was told.
+- **Gregg pass 45 (19:37, sci-report-09):** four rows, filed in `audit/INBOUND.md`. Gregg is on 11.1.0 and re-pins to 11.1.4 after its pass.
