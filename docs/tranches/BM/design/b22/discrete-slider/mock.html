@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The discrete slider (glass-ui design mock)</title>
+<style>
+/* glass-ui's tokens, copied in as values from release/11.2.0 (b172fbfed):
+   tokens/color-radius.css, dark-arm.css, glass-fx.css, sizing.css, scheme-motion.css,
+   scheme-spring.css, typography/scale.css. Nothing here loads from a network. */
+:root {
+    color-scheme: light;
+    --background: hsl(40 30% 98%);
+    --foreground: hsl(24 10% 10%);
+    --card: hsl(30 85% 96%);
+    --muted: hsl(38 26% 95%);
+    --muted-foreground: hsl(30 22% 40%);
+    --secondary: hsl(34 28% 90%);
+    --border: hsl(32 26% 70%);
+    --glass-capsule-warm: oklch(0.88 0.1 75);
+    --focus-ring-color: hsl(24 10% 10%);
+    --shadow-color: hsl(24 10% 10%);
+    --section-color-5: oklch(0.530 0.124 69.6);
+    --section-color-7: oklch(0.532 0.180 317.5);
+    --section-color-4: oklch(0.521 0.088 171.1);
+    --ink-seam: 0.08;
+    --ink-edge: 0.16;
+    --ink-perimeter: 0.48;
+    --fill-hover: 0.05;
+    --fill-selected: 0.12;
+    --opacity-disabled: 0.5;
+    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    --radius-card: 1rem;
+    --slider-track-height-sm: 0.75rem;
+    --slider-track-height-md: 1.25rem;
+    --slider-track-height-lg: 1.75rem;
+    --slider-thumb-size-sm: 0.5rem;
+    --slider-thumb-size-md: 1rem;
+    --slider-thumb-size-lg: 1.5rem;
+    --slider-touch-target: 2.75rem;
+    --slider-expand-outset: 0.5rem;
+    --duration-control: 0.12s;
+    --duration-fast: 0.2s;
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --exit-curve: cubic-bezier(0.3, 0.2, 0.7, 0.8);
+        --spring-press: linear(0, 0.01464 2.041%, 0.05315 4.082%, 0.10850 6.122%, 0.17493 8.163%, 0.24783 10.204%, 0.32354 12.245%, 0.39925 14.286%, 0.47284 16.327%, 0.54279 18.367%, 0.60804 20.408%, 0.66795 22.449%, 0.72219 24.490%, 0.77064 26.531%, 0.81340 28.571%, 0.85070 30.612%, 0.88286 32.653%, 0.91027 34.694%, 0.93333 36.735%, 0.95250 38.776%, 0.96822 40.816%, 0.98089 42.857%, 0.99094 44.898%, 0.99873 46.939%, 1.00461 48.980%, 1.00890 51.020%, 1.01186 53.061%, 1.01376 55.102%, 1.01479 57.143%, 1.01516 59.184%, 1.01501 61.224%, 1.01448 63.265%, 1.01367 65.306%, 1.01269 67.347%, 1.01159 69.388%, 1.01045 71.429%, 1.00930 73.469%, 1.00818 75.510%, 1.00711 77.551%, 1.00610 79.592%, 1.00518 81.633%, 1.00434 83.673%, 1.00359 85.714%, 1.00293 87.755%, 1.00235 89.796%, 1.00185 91.837%, 1.00143 93.878%, 1.00106 95.918%, 1.00076 97.959%, 1);
+        --spring-present: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
+        --spring-dock: linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+    --spring-press-duration: 0.28s;
+    --spring-present-duration: 0.33s;
+    --spring-dock-duration: 0.43s;
+    --type-caption: 0.8125rem;
+    --type-small: 0.875rem;
+    --type-body: 1rem;
+    --type-subheading: 1.272rem;
+    --type-heading: 1.618rem;
+    --type-title: 2.058rem;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(24 9% 4%);
+    --foreground: hsl(30 14% 90%);
+    --card: hsl(26 22% 17%);
+    --muted: hsl(28 12% 11%);
+    --muted-foreground: hsl(34 14% 62%);
+    --secondary: hsl(28 14% 16%);
+    --border: hsl(30 16% 34%);
+    --glass-capsule-warm: oklch(0.42 0.06 75);
+    --focus-ring-color: hsl(48 10% 70%);
+    --shadow-color: hsl(24 9% 2%);
+    --section-color-5: oklch(0.813 0.109 78.2);
+    --section-color-7: oklch(0.739 0.134 318.1);
+    --section-color-4: oklch(0.776 0.105 172.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 var(--type-body) / 1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+main { max-inline-size: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 7rem; }
+h1 { font-size: clamp(var(--type-title), 1.4rem + 2.6vw, 3.33rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 0.75rem; text-wrap: balance; }
+h2 { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -0.01em; font-weight: 500; margin: 4.5rem 0 0.5rem; }
+h3 { font-size: var(--type-body); font-weight: 500; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; max-inline-size: 38rem; }
+.lede { font-size: var(--type-subheading); line-height: 1.4; color: var(--muted-foreground); }
+.note { font-size: var(--type-small); line-height: 1.45; color: var(--muted-foreground); max-inline-size: 36rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.plate {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent), var(--shadow-sm);
+    padding: 2rem;
+}
+.bar { position: fixed; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; display: flex; gap: 0.25rem; z-index: 10; }
+.quiet {
+    appearance: none; border: 0; border-radius: 999px; cursor: pointer;
+    min-block-size: 2.25rem; padding: 0 0.875rem;
+    font: 500 var(--type-small) / 1 var(--font-sans); color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) calc(var(--tone, 0) * 100%), transparent);
+    transition: background-color var(--duration-control) var(--ease-standard);
+}
+@media (hover: hover) { .quiet:hover { --tone: var(--fill-hover); } }
+.quiet:active, .quiet[aria-pressed="true"] { --tone: var(--fill-selected); }
+.quiet:focus-visible, a:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 0.2em; }
+/* The page's own chrome: a press on the theme toggle tweens every painted colour on one clock,
+   and on a finger every button is a finger tall. */
+:root[data-theming] *, :root[data-theming] *::before, :root[data-theming] *::after {
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard), outline-color var(--duration-fast) var(--ease-standard) !important;
+}
+@media (pointer: coarse) { .quiet { min-block-size: 2.75rem; } }
+
+/* ── The slider. A stand-in drawn from glass's tokens and the held-slider construction
+   (the track's own ground grows round the fill; no knob by default; the fill's cap is
+   the grip). Only the rules under "THE DISCRETE FORM" are new. ─────────────────────── */
+.gs {
+    --hc: var(--slider-track-height-md);      /* the size's own rung */
+    --g: min(var(--slider-expand-outset), calc(var(--hc) * 2 / 3));
+    --h: var(--hc);                            /* the band as drawn */
+    --r: calc(var(--h) / 2);
+    --fill: var(--slider-range-bg, var(--foreground));
+    --ground: color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--h);
+    touch-action: pan-y;
+}
+.gs[data-size="sm"] { --hc: var(--slider-track-height-sm); }
+.gs[data-size="lg"] { --hc: var(--slider-track-height-lg); }
+
+.gs-ground {
+    --open: 0px;
+    --in: calc(var(--g) - var(--open));
+    position: absolute;
+    inset: calc(-1 * var(--g));
+    border-radius: calc(var(--r) + var(--g));
+    background: var(--glass-slider-track-background, var(--ground));
+    clip-path: inset(var(--in) calc(var(--in) + var(--tail, 0px)) var(--in) var(--in) round calc(var(--r) + var(--open)));
+    transition: clip-path var(--duration-fast) var(--spring-present);
+    pointer-events: none;
+}
+@media (hover: hover) {
+    .gs[data-expand]:hover .gs-ground { --open: calc(var(--g) / 2); transition-delay: 120ms; }
+}
+.gs[data-expand][data-held] .gs-ground,
+.gs[data-expand]:has(input:focus-visible) .gs-ground { --open: var(--g); transition-delay: 0s; }
+
+.gs-track {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r);
+    overflow: hidden;
+    outline: 2px solid transparent;
+    outline-offset: max(2px, var(--g));
+    transition: outline-color var(--duration-fast) var(--ease-standard);
+}
+.gs:has(input:focus-visible) .gs-track { outline-color: var(--focus-ring-color); }
+
+.gs-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r);
+    background: var(--fill);
+    translate: calc((var(--p, 0) - 1) * (100% - var(--h)));
+    transition:
+        translate var(--spring-press-duration) var(--spring-press),
+        background-color var(--spring-press-duration) var(--spring-press);
+}
+.gs[data-live] .gs-fill { transition-property: background-color; }
+/* 11.2.0's held press: the fill steps toward the text colour by --fill-selected. */
+.gs[data-held] .gs-fill {
+    background: color-mix(in oklab, var(--fill), var(--foreground) calc(var(--fill-selected) * 100%));
+}
+
+.gs-knob {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--p, 0) * (100% - var(--h)));
+    inline-size: var(--h);
+    block-size: var(--h);
+    border-radius: 50%;
+    background: var(--slider-thumb-bg, var(--background));
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+    transition:
+        inset-inline-start var(--spring-press-duration) var(--spring-press),
+        scale var(--duration-fast) var(--spring-present);
+}
+.gs[data-expand][data-held] .gs-knob,
+.gs[data-expand]:has(input:focus-visible) .gs-knob { scale: calc((var(--h) + var(--g)) / var(--h)); }
+
+.gs input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    inline-size: 100%;
+    block-size: calc(var(--h) + 2 * var(--g));
+    margin: 0;
+    opacity: 0;
+    cursor: grab;
+}
+@media (pointer: coarse) { .gs input { block-size: max(var(--slider-touch-target), var(--h)); } }
+.gs[data-held] input { cursor: grabbing; }
+.gs input::-webkit-slider-thumb { -webkit-appearance: none; inline-size: var(--h); block-size: 2.75rem; }
+.gs input::-moz-range-thumb { inline-size: var(--h); block-size: 2.75rem; border: 0; }
+
+/* ── THE DISCRETE FORM ───────────────────────────────────────────────────────────── */
+.gs[data-discrete] {
+    --h: calc(var(--hc) + var(--slider-expand-outset));  /* thicker by the grow's own step: 20, 28, 36 */
+    --d: 0.375rem;                                        /* the dot: 4, 6, 8 px */
+    /* A stop every half band plus one dot (14, 20, 26 px), so the first dot ahead of the
+       fill stands half a dot clear of its cap. */
+    --pitch: calc(var(--h) / 2 + var(--d));
+    inline-size: calc(var(--h) + (var(--n) - 1) * var(--pitch));
+    max-inline-size: 100%;
+}
+.gs[data-discrete][data-size="sm"] { --d: 0.25rem; }
+.gs[data-discrete][data-size="lg"] { --d: 0.5rem; }
+.gs[data-discrete="fill"] { inline-size: 100%; }
+
+.gs-dots { position: absolute; inset: 0; pointer-events: none; }
+.gs-dots i {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--h) / 2 + var(--k) * (100% - var(--h)) / (var(--n) - 1));
+    inline-size: var(--d);
+    block-size: var(--d);
+    translate: -50% -50%;
+    border-radius: 50%;
+    /* The perimeter ink plus the ground's own share: 64 %, 3.7:1 or better on the ground. */
+    background: var(--value-mark-color,
+        color-mix(in oklab, var(--foreground) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%), transparent));
+    transition: opacity 150ms var(--ease-standard), background-color 167ms var(--ease-standard);
+}
+.gs-dots i[data-passed], .gs-dots i[data-leaving] { opacity: 0; }
+/* The other answer to the one open choice: passed stops stay, in the page's colour. */
+.gs[data-keep] .gs-dots i[data-passed]:not([data-current]) { opacity: 1; background: color-mix(in oklab, var(--background) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%), transparent); }
+.gs-dots i[data-near] { background: var(--foreground); }
+/* A stop under the fill shows while the pointer is on it, in the page's colour, so the
+   stop a press would go back to answers first as well. */
+.gs-dots i[data-passed][data-near]:not([data-current]) { opacity: 1; background: color-mix(in oklab, var(--background) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%), transparent); }
+/* Where passed stops are kept, the one under the pointer takes the page colour whole, as a
+   stop ahead takes the text colour whole. */
+.gs[data-keep] .gs-dots i[data-passed][data-near]:not([data-current]) { background: var(--background); }
+
+.gs[data-labels] { margin-block-end: calc(var(--g) + 1.75rem); }
+.gs-labels { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--g) + 0.375rem); block-size: 1.25rem; pointer-events: none; }
+.gs-labels span {
+    position: absolute;
+    inset-inline-start: calc(var(--h) / 2 + var(--k) * (100% - var(--h)) / (var(--n) - 1));
+    translate: -50% 0;
+    font: 400 var(--type-caption) / 1.25rem var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    transition: color 150ms var(--ease-standard);
+}
+.gs-labels span[data-now] { color: var(--foreground); }
+/* The end labels sit flush with the track's ends, so none overhangs the row. */
+.gs-labels span[data-end="start"] { translate: calc(var(--h) / -2) 0; }
+.gs-labels span[data-end="end"] { translate: calc(-100% + var(--h) / 2) 0; }
+
+/* color's stand-in today: glass's large size with a mark at each count between the ends. */
+.gs[data-skin="marks"] { --ground: color-mix(in srgb, var(--muted) 50%, transparent); max-inline-size: 16rem; }
+.gs[data-skin="marks"] .gs-ground { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent); }
+.gs[data-skin="marks"] .gs-dots i {
+    --d: 0.375rem;
+    inset-inline-start: calc(var(--h) / 2 + var(--k) * (100% - var(--h)) / (var(--n) - 1));
+    background: color-mix(in srgb, var(--foreground) 34%, transparent);
+}
+.gs[data-skin="plain"] { --ground: color-mix(in srgb, var(--muted) 50%, transparent); }
+.gs[data-skin="plain"] .gs-ground { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent); }
+
+/* ── Reduce Motion: nothing grows or travels. The grown margin fades in where it stands,
+   a step's travel is a 120 ms length change, and the dots keep their fade. ────────── */
+:root[data-rm] .gs-ground { --open: 0px !important; transition: clip-path 167ms var(--ease-out); }
+:root[data-rm] .gs-track { box-shadow: 0 0 0 var(--g) transparent; transition: box-shadow 150ms var(--ease-out), outline-color 150ms var(--ease-out); }
+:root[data-rm] .gs[data-expand][data-held] .gs-track,
+:root[data-rm] .gs[data-expand]:has(input:focus-visible) .gs-track { box-shadow: 0 0 0 var(--g) var(--ground); }
+:root[data-rm] .gs-fill { transition: translate 120ms var(--ease-out), background-color 150ms var(--ease-out); }
+:root[data-rm] .gs-knob { scale: 1 !important; transition: inset-inline-start 120ms var(--ease-out); }
+
+@media (forced-colors: active) {
+    .gs-ground { background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+    .gs-fill { forced-color-adjust: none; background: Highlight; }
+    .gs-dots i { forced-color-adjust: none; background: CanvasText; }
+    .gs[data-keep] .gs-dots i[data-passed]:not([data-current]) { background: HighlightText; }
+    .gs-knob { forced-color-adjust: none; background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+}
+@media (prefers-contrast: more) {
+    .gs-dots i { background: var(--foreground); }
+    .gs[data-keep] .gs-dots i[data-passed]:not([data-current]) { background: var(--background); }
+}
+
+/* ── The page ─────────────────────────────────────────────────────────────────────── */
+.hero { display: grid; justify-items: start; margin-block: 2.5rem 1rem; }
+.hero .plate { padding: 2rem 2rem 2.5rem; }
+.field { display: grid; gap: 0.75rem; inline-size: fit-content; max-inline-size: 100%; }
+.field[data-wide] { inline-size: 100%; }
+.field > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: var(--type-small); }
+.field > header output { font-size: var(--type-body); }
+.hero .field > header { font-size: var(--type-subheading); }
+.hero .field > header output { font-size: var(--type-heading); }
+.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-block: 1.75rem 0; }
+.rows h3 { font-weight: 400; font-size: var(--type-small); color: var(--muted-foreground); margin-block-end: 0.75rem; }
+.sizes { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: 1.5rem 1rem; margin-block: 1.75rem 0; }
+.sizes > span { font-size: var(--type-small); color: var(--muted-foreground); }
+.stepper { display: inline-flex; align-items: center; gap: 0.25rem; margin-block-end: 1.25rem; }
+.stepper output { min-inline-size: 5.5rem; text-align: center; font-size: var(--type-small); }
+.gold { --slider-range-bg: var(--section-color-5); }
+.frames { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* The frame's right edge is the phone's bezel in the source animation; it is cropped off. */
+.frames img { display: block; inline-size: 14rem; max-inline-size: 100%; block-size: auto; aspect-ratio: 346 / 110; object-fit: cover; object-position: left center; border-radius: 0.5rem; }
+.violet { --slider-range-bg: var(--section-color-7); }
+</style>
+</head>
+<body>
+<div class="bar">
+    <button class="quiet" id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    <button class="quiet" id="theme" type="button" aria-pressed="false">Dark</button>
+</div>
+<main>
+    <h1>The discrete slider</h1>
+    <p class="lede">A slider with a small set of steps is drawn short and thick, with a dot at every stop.</p>
+
+    <div class="hero">
+        <div class="plate">
+            <div class="field">
+                <header><span id="hero-label">Colors</span><output class="num" id="hero-out">5</output></header>
+                <div class="gs" data-discrete data-expand data-min="1" data-max="12" data-step="1" data-value="5" data-out="#hero-out" data-name="Number of colors"></div>
+            </div>
+        </div>
+    </div>
+    <p class="note">Drag it, press a stop, or use the arrow keys. Its ground grows while it's in use and goes back when you let go.</p>
+
+    <h2>Where it starts</h2>
+    <p>The count on color.babb.dev three ways: as it was on 23 November, as color draws it today out of glass's own parts, and as glass would draw every slider like it. Under them is the ChatGPT app's slider, the one the grow on use follows, which is short and thick with a dot at every stop.</p>
+    <div class="rows">
+        <div>
+            <h3>23 November: glass's small slider with a step of 1, the row's full width</h3>
+            <div class="gs" data-skin="plain" data-size="sm" data-min="1" data-max="12" data-step="1" data-value="5" data-name="Number of colors, as it was"></div>
+        </div>
+        <div>
+            <h3>color today: the large size, a mark at each count, 16rem at most</h3>
+            <div class="gs" data-skin="marks" data-size="lg" data-marks data-min="1" data-max="12" data-step="1" data-value="5" data-name="Number of colors, color's stand-in"></div>
+        </div>
+        <div>
+            <h3>The discrete form: one size up, a stop every 20 px, the dots at 3:1 or better on the ground, the growth on</h3>
+            <div class="gs" data-discrete data-expand data-min="1" data-max="12" data-step="1" data-value="5" data-name="Number of colors, the discrete form"></div>
+        </div>
+        <div>
+            <h3>The ChatGPT app's slider at its first and last stops, from OpenAI's own animation: grey dots ahead of the fill, lighter dots inside it</h3>
+            <div class="frames">
+                <img alt="The ChatGPT app's five-stop slider at its first stop: a ring at the start and four grey dots on a short, thick track." width="370" height="110" src="data:image/jpeg;base64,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">
+                <img alt="The same slider at its last stop: the track filled, four lighter dots inside the fill and a white knob at the end." width="370" height="110" src="data:image/jpeg;base64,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">
+            </div>
+        </div>
+    </div>
+
+    <h2>The one choice left</h2>
+    <p>Whether a stop the fill has passed still shows. The references part here. iOS 27's slider absorbs each dot as its pill reaches it, and color's stand-in does the same: the dots count what is left and the fill says the rest. The ChatGPT app's slider keeps them, lighter, inside the fill, so every stop shows at every value.</p>
+    <div class="rows">
+        <div>
+            <h3>Swallowed by the fill, as iOS 27's slider and color's stand-in do</h3>
+            <div class="gs" data-discrete data-expand data-min="1" data-max="12" data-step="1" data-value="8" data-name="Passed stops swallowed"></div>
+        </div>
+        <div>
+            <h3>Kept, in the page's colour on the fill, as the ChatGPT app's slider does</h3>
+            <div class="gs" data-discrete data-expand data-keep data-min="1" data-max="12" data-step="1" data-value="8" data-name="Passed stops kept"></div>
+        </div>
+    </div>
+
+    <h2>Three sizes</h2>
+    <p>The band is the size's own height plus 8 px, and a stop sits every half band plus one dot (14, 20 and 26 px), so the length follows the number of stops: 5, 12 and 16 here.</p>
+    <div class="sizes">
+        <span>sm</span><div class="gs" data-discrete data-expand data-size="sm" data-min="1" data-max="5" data-step="1" data-value="2" data-name="Small, five stops"></div>
+        <span>md</span><div class="gs" data-discrete data-expand data-size="md" data-min="1" data-max="12" data-step="1" data-value="7" data-name="Medium, twelve stops"></div>
+        <span>lg</span><div class="gs" data-discrete data-expand data-size="lg" data-min="1" data-max="16" data-step="1" data-value="4" data-name="Large, sixteen stops"></div>
+    </div>
+
+    <h2>When the number of stops changes</h2>
+    <p>The track's length is tweened over 200 ms and the dots that come or go fade. Nothing beside the slider is pushed mid-tween: the box takes its new length before a grow and after a shrink.</p>
+    <div class="stepper">
+        <button class="quiet" id="fewer" type="button" aria-label="One stop fewer">Fewer</button>
+        <output class="num" id="stops-out">8 stops</output>
+        <button class="quiet" id="more" type="button" aria-label="One stop more">More</button>
+    </div>
+    <div class="gs" id="stops" data-discrete data-expand data-min="1" data-max="8" data-step="1" data-value="3" data-name="A slider whose stop count changes"></div>
+
+    <h2>Full width, with a site's labels</h2>
+    <p>Where a row's labels have to line up with the stops, the same form runs the row's whole width and glass seats each label on its stop's centre.</p>
+    <div class="gs" data-discrete="fill" data-expand data-labels="2016,,2018,,2020,,2022,,2024,,2026" data-min="2016" data-max="2026" data-step="1" data-value="2021" data-name="Year"></div>
+
+    <h2>In a site's colour</h2>
+    <p>The fill takes the site's colour as every slider does, and steps toward the text colour while it's held.</p>
+    <div class="rows">
+        <div class="gs gold" data-discrete data-expand data-min="0" data-max="10" data-step="1" data-value="6" data-name="Magnet radius"></div>
+        <div class="gs violet" data-discrete data-expand data-min="1" data-max="7" data-step="1" data-value="3" data-name="Levels"></div>
+    </div>
+
+    <h2>With a knob</h2>
+    <p>A site that asks for a knob gets one on the stop, in the page's colour. It grows with the ground on a press or on Tab.</p>
+    <div class="gs" data-discrete data-expand data-knob data-min="1" data-max="9" data-step="1" data-value="4" data-name="A discrete slider with a knob"></div>
+
+    <h2>A slider that stays as it is</h2>
+    <p>More than 16 stops is no longer a small set: this one has 101 and keeps the continuous form. A site can also keep any slider continuous itself.</p>
+    <div class="gs" data-expand data-live data-min="0" data-max="100" data-step="1" data-value="62" data-name="A continuous slider"></div>
+</main>
+<script>
+// Page chrome only: the theme and a Reduce Motion stand-in for a reviewer who has not
+// set the system preference. The designs below read [data-rm] and the media query alike.
+(() => {
+    const root = document.documentElement;
+    const q = (s) => document.querySelector(s);
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const params = new URLSearchParams(location.search);
+    const theme = params.get("theme") || (dark ? "dark" : "light");
+    let theming = 0;
+    const setTheme = (t, tween) => {
+        // A press on the toggle tweens every colour; the page's first paint does not.
+        if (tween) { root.dataset.theming = ""; clearTimeout(theming); theming = setTimeout(() => { delete root.dataset.theming; }, 260); }
+        root.dataset.theme = t; const b = q("#theme"); if (b) b.setAttribute("aria-pressed", String(t === "dark"));
+    };
+    const setRm = (on) => { if (on) root.dataset.rm = ""; else delete root.dataset.rm; const b = q("#rm"); if (b) b.setAttribute("aria-pressed", String(on)); };
+    setTheme(theme);
+    setRm(params.has("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    q("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+    q("#rm")?.addEventListener("click", () => setRm(!("rm" in root.dataset)));
+})();
+
+// The stand-in slider. A native range input lies over each one, so the pointer, touch and
+// keys are the browser's own; its thumb is as wide as the band, which puts value k's
+// centre at H/2 + k * (W - H) / (n - 1), the fill's cap.
+const THRESHOLD = 16;
+const hoverable = matchMedia("(hover: hover)").matches;
+
+function mount(root) {
+    const min = +root.dataset.min, step = +root.dataset.step || 1;
+    let max = +root.dataset.max;
+    const count = () => Math.round((max - min) / step) + 1;
+    if (!("discrete" in root.dataset) && count() <= THRESHOLD && !root.dataset.skin) root.dataset.discrete = "";
+    const dotted = "discrete" in root.dataset || "marks" in root.dataset;
+    const labels = root.dataset.labels ? root.dataset.labels.split(",") : null;
+
+    root.innerHTML = '<span class="gs-ground"></span><span class="gs-track"><span class="gs-fill"></span></span>'
+        + (dotted ? '<span class="gs-dots"></span>' : "")
+        + ("knob" in root.dataset ? '<span class="gs-knob"></span>' : "")
+        + (labels ? '<span class="gs-labels" aria-hidden="true"></span>' : "");
+    const input = document.createElement("input");
+    input.type = "range";
+    input.min = min; input.max = max; input.step = step; input.value = root.dataset.value;
+    input.setAttribute("aria-label", root.dataset.name || "Slider");
+    root.append(input);
+    const dots = root.querySelector(".gs-dots");
+    const out = root.dataset.out ? document.querySelector(root.dataset.out) : null;
+
+    const index = () => Math.round((+input.value - min) / step);
+    const makeDot = (k) => { const i = document.createElement("i"); i.style.setProperty("--k", k); i.dataset.k = k; return i; };
+    function drawDots() {
+        if (!dots) return;
+        dots.replaceChildren();
+        const n = count(), skipEnds = "marks" in root.dataset;
+        for (let k = skipEnds ? 1 : 0; k < (skipEnds ? n - 1 : n); k++) dots.append(makeDot(k));
+    }
+    function drawLabels() {
+        const row = root.querySelector(".gs-labels");
+        if (!row) return;
+        row.replaceChildren(...labels.map((text, k) => {
+            const s = document.createElement("span");
+            s.style.setProperty("--k", k); s.dataset.k = k; s.textContent = text;
+            if (k === 0) s.dataset.end = "start"; else if (k === labels.length - 1) s.dataset.end = "end";
+            return s;
+        }).filter((s) => s.textContent));
+    }
+    function paint() {
+        const n = count(), i = index();
+        root.style.setProperty("--n", n);
+        root.style.setProperty("--p", n > 1 ? i / (n - 1) : 0);
+        dots?.querySelectorAll("i").forEach((d) => { d.toggleAttribute("data-passed", +d.dataset.k <= i); d.toggleAttribute("data-current", +d.dataset.k === i); });
+        root.querySelectorAll(".gs-labels span").forEach((s) => s.toggleAttribute("data-now", +s.dataset.k === i));
+        if (out) out.textContent = input.value;
+    }
+
+    input.addEventListener("input", paint);
+    input.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        root.dataset.held = "";
+        const end = () => { delete root.dataset.held; removeEventListener("pointerup", end); removeEventListener("pointercancel", end); removeEventListener("blur", end); };
+        addEventListener("pointerup", end); addEventListener("pointercancel", end); addEventListener("blur", end);
+    });
+    // Intent first: the stop a press would take darkens. In glass this is a :hover on the
+    // stop's own cell, with no listener; the mock's input overlay needs the pointer's place.
+    if (hoverable && "discrete" in root.dataset) {
+        const near = (e) => {
+            const box = root.getBoundingClientRect(), h = parseFloat(getComputedStyle(root).getPropertyValue("block-size"));
+            const n = count(), k = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - box.left - h / 2) / (box.width - h)) * (n - 1))));
+            dots.querySelectorAll("i").forEach((d) => d.toggleAttribute("data-near", +d.dataset.k === k));
+        };
+        input.addEventListener("pointermove", near);
+        input.addEventListener("pointerleave", () => dots.querySelectorAll("[data-near]").forEach((d) => d.removeAttribute("data-near")));
+    }
+
+    drawDots(); drawLabels(); paint();
+
+    // A new stop count. The paint tweens on the ground's own clip (--tail); the box takes
+    // its new length before a grow and after a shrink, so the paint never leaves its box.
+    const ground = root.querySelector(".gs-ground");
+    const fill = root.querySelector(".gs-fill");
+    // The fill's end stays on its stop while the count changes: its travel is cut for the one
+    // frame its own length changes, or the cap would lurch by a quarter of a stop and return.
+    const inPlace = (change) => { fill.style.transition = "none"; change(); void fill.offsetWidth; fill.style.transition = ""; };
+    const pitch = () => parseFloat(getComputedStyle(root).getPropertyValue("--pitch")) || 20;
+    const settle = (ms) => new Promise((r) => setTimeout(r, ms));
+    let busy = false;
+    async function setCount(next) {
+        const n0 = count();
+        if (busy || next === n0 || next < 2) return;
+        busy = true;
+        const delta = Math.abs(next - n0) * pitch();
+        const still = "rm" in document.documentElement.dataset;
+        if (next > n0) {
+            ground.style.transition = "none";
+            ground.style.setProperty("--tail", delta + "px");
+            inPlace(() => {
+                max = min + (next - 1) * step; input.max = max;
+                root.style.setProperty("--n", next);
+                for (let k = n0; k < next; k++) { const d = makeDot(k); d.dataset.leaving = ""; dots.append(d); }
+                paint();
+            });
+            void ground.offsetWidth;
+            ground.style.transition = "";
+            ground.style.setProperty("--tail", "0px");
+            dots.querySelectorAll("[data-leaving]").forEach((d) => d.removeAttribute("data-leaving"));
+            await settle(still ? 167 : 200);
+        } else {
+            if (index() > next - 1) { input.value = min + (next - 1) * step; paint(); }
+            dots.querySelectorAll("i").forEach((d) => { if (+d.dataset.k >= next) d.dataset.leaving = ""; });
+            ground.style.setProperty("--tail", delta + "px");
+            await settle(still ? 167 : 200);
+            ground.style.transition = "none";
+            inPlace(() => { max = min + (next - 1) * step; input.max = max; drawDots(); paint(); });
+            ground.style.setProperty("--tail", "0px");
+            void ground.offsetWidth;
+            ground.style.transition = "";
+        }
+        busy = false;
+    }
+    return { root, input, count, setCount };
+}
+
+const all = [...document.querySelectorAll(".gs")].map(mount);
+const stops = all.find((s) => s.root.id === "stops");
+const say = () => { document.querySelector("#stops-out").textContent = stops.count() + " stops"; };
+document.querySelector("#more").addEventListener("click", async () => { await stops.setCount(Math.min(16, stops.count() + 1)); say(); });
+document.querySelector("#fewer").addEventListener("click", async () => { await stops.setCount(Math.max(3, stops.count() - 1)); say(); });
+</script>
+</body>
+</html>

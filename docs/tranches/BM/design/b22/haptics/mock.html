@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haptics (glass-ui design mock)</title>
+<style>
+/* glass-ui's tokens, copied in as values from release/11.2.0 (b172fbfed):
+   tokens/color-radius.css, dark-arm.css, glass-fx.css, sizing.css, scheme-motion.css,
+   scheme-spring.css, typography/scale.css. Nothing here loads from a network. */
+:root {
+    color-scheme: light;
+    --background: hsl(40 30% 98%);
+    --foreground: hsl(24 10% 10%);
+    --card: hsl(30 85% 96%);
+    --muted: hsl(38 26% 95%);
+    --muted-foreground: hsl(30 22% 40%);
+    --secondary: hsl(34 28% 90%);
+    --border: hsl(32 26% 70%);
+    --glass-capsule-warm: oklch(0.88 0.1 75);
+    --focus-ring-color: hsl(24 10% 10%);
+    --shadow-color: hsl(24 10% 10%);
+    --section-color-5: oklch(0.530 0.124 69.6);
+    --section-color-7: oklch(0.532 0.180 317.5);
+    --section-color-4: oklch(0.521 0.088 171.1);
+    --ink-seam: 0.08;
+    --ink-edge: 0.16;
+    --ink-perimeter: 0.48;
+    --fill-hover: 0.05;
+    --fill-selected: 0.12;
+    --opacity-disabled: 0.5;
+    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    --radius-card: 1rem;
+    --slider-track-height-sm: 0.75rem;
+    --slider-track-height-md: 1.25rem;
+    --slider-track-height-lg: 1.75rem;
+    --slider-thumb-size-sm: 0.5rem;
+    --slider-thumb-size-md: 1rem;
+    --slider-thumb-size-lg: 1.5rem;
+    --slider-touch-target: 2.75rem;
+    --slider-expand-outset: 0.5rem;
+    --duration-control: 0.12s;
+    --duration-fast: 0.2s;
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --exit-curve: cubic-bezier(0.3, 0.2, 0.7, 0.8);
+        --spring-press: linear(0, 0.01464 2.041%, 0.05315 4.082%, 0.10850 6.122%, 0.17493 8.163%, 0.24783 10.204%, 0.32354 12.245%, 0.39925 14.286%, 0.47284 16.327%, 0.54279 18.367%, 0.60804 20.408%, 0.66795 22.449%, 0.72219 24.490%, 0.77064 26.531%, 0.81340 28.571%, 0.85070 30.612%, 0.88286 32.653%, 0.91027 34.694%, 0.93333 36.735%, 0.95250 38.776%, 0.96822 40.816%, 0.98089 42.857%, 0.99094 44.898%, 0.99873 46.939%, 1.00461 48.980%, 1.00890 51.020%, 1.01186 53.061%, 1.01376 55.102%, 1.01479 57.143%, 1.01516 59.184%, 1.01501 61.224%, 1.01448 63.265%, 1.01367 65.306%, 1.01269 67.347%, 1.01159 69.388%, 1.01045 71.429%, 1.00930 73.469%, 1.00818 75.510%, 1.00711 77.551%, 1.00610 79.592%, 1.00518 81.633%, 1.00434 83.673%, 1.00359 85.714%, 1.00293 87.755%, 1.00235 89.796%, 1.00185 91.837%, 1.00143 93.878%, 1.00106 95.918%, 1.00076 97.959%, 1);
+        --spring-present: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
+        --spring-dock: linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+    --spring-press-duration: 0.28s;
+    --spring-present-duration: 0.33s;
+    --spring-dock-duration: 0.43s;
+    --type-caption: 0.8125rem;
+    --type-small: 0.875rem;
+    --type-body: 1rem;
+    --type-subheading: 1.272rem;
+    --type-heading: 1.618rem;
+    --type-title: 2.058rem;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(24 9% 4%);
+    --foreground: hsl(30 14% 90%);
+    --card: hsl(26 22% 17%);
+    --muted: hsl(28 12% 11%);
+    --muted-foreground: hsl(34 14% 62%);
+    --secondary: hsl(28 14% 16%);
+    --border: hsl(30 16% 34%);
+    --glass-capsule-warm: oklch(0.42 0.06 75);
+    --focus-ring-color: hsl(48 10% 70%);
+    --shadow-color: hsl(24 9% 2%);
+    --section-color-5: oklch(0.813 0.109 78.2);
+    --section-color-7: oklch(0.739 0.134 318.1);
+    --section-color-4: oklch(0.776 0.105 172.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 var(--type-body) / 1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+main { max-inline-size: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 7rem; }
+h1 { font-size: clamp(var(--type-title), 1.4rem + 2.6vw, 3.33rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 0.75rem; text-wrap: balance; }
+h2 { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -0.01em; font-weight: 500; margin: 4.5rem 0 0.5rem; }
+h3 { font-size: var(--type-body); font-weight: 500; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; max-inline-size: 38rem; }
+.lede { font-size: var(--type-subheading); line-height: 1.4; color: var(--muted-foreground); }
+.note { font-size: var(--type-small); line-height: 1.45; color: var(--muted-foreground); max-inline-size: 36rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.plate {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent), var(--shadow-sm);
+    padding: 2rem;
+}
+.bar { position: fixed; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; display: flex; gap: 0.25rem; z-index: 10; }
+.quiet {
+    appearance: none; border: 0; border-radius: 999px; cursor: pointer;
+    min-block-size: 2.25rem; padding: 0 0.875rem;
+    font: 500 var(--type-small) / 1 var(--font-sans); color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) calc(var(--tone, 0) * 100%), transparent);
+    transition: background-color var(--duration-control) var(--ease-standard);
+}
+@media (hover: hover) { .quiet:hover { --tone: var(--fill-hover); } }
+.quiet:active, .quiet[aria-pressed="true"] { --tone: var(--fill-selected); }
+.quiet:focus-visible, a:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 0.2em; }
+/* The page's own chrome: a press on the theme toggle tweens every painted colour on one clock,
+   and on a finger every button is a finger tall. */
+:root[data-theming] *, :root[data-theming] *::before, :root[data-theming] *::after {
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard), outline-color var(--duration-fast) var(--ease-standard) !important;
+}
+@media (pointer: coarse) { .quiet { min-block-size: 2.75rem; } }
+
+/* ── The score: the six patterns drawn to time, two pixels to the millisecond. A bar is
+   the motor on; a gap is the motor off. Each row is a button, and the row that fires
+   lights its bars in time. ─────────────────────────────────────────────────────────── */
+.score { display: grid; gap: 0.125rem; padding: 0.75rem; margin-block: 2.5rem 0.75rem; }
+.voice { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; inline-size: 100%; block-size: auto;
+    padding: 0.625rem 0.875rem; border-radius: 0.75rem; text-align: start; }
+.voice b { display: block; font-weight: 500; font-size: var(--type-body); line-height: 1.3; }
+.voice small { display: block; font: 400 var(--type-caption) / 1.35 var(--font-sans); color: var(--muted-foreground); }
+.voice .ms { font: 400 var(--type-caption) / 1 var(--font-mono); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.bars { position: relative; block-size: 1.25rem; }
+.bars i { position: absolute; inset-block: 0; inset-inline-start: calc(var(--at) * 2px); inline-size: calc(var(--len) * 2px);
+    border-radius: 999px; background: var(--foreground); opacity: 0.28; }
+.voice[data-lit] .bars i { animation: lit 520ms var(--ease-standard) calc(var(--at) * 1ms) both; }
+@keyframes lit { 0% { opacity: 0.28; scale: 1 0.7; } 12% { opacity: 1; scale: 1 1; } 55% { opacity: 1; } 100% { opacity: 0.28; } }
+:root[data-rm] .voice[data-lit] .bars i { animation: none; }
+:root[data-rm] .voice[data-lit] .bars i:first-child { animation: lit-still 400ms var(--ease-out) both; }
+@keyframes lit-still { 0% { opacity: 0.28; } 25% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0.28; } }
+@media (max-width: 34rem) {
+    .voice { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
+    .voice .bars { grid-column: 1 / -1; grid-row: 2; }
+}
+.said { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--type-small); color: var(--muted-foreground); min-block-size: 1.5em; }
+.said b { font-weight: 500; color: var(--foreground); }
+.switches { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-block: 1rem 1.25rem; }
+.parts { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: 1.5rem 1.25rem; margin-block: 1.75rem 0; }
+@media (max-width: 34rem) { .parts { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } .parts > span { margin-block-start: 1rem; } }
+.parts > span { font-size: var(--type-small); color: var(--muted-foreground); }
+/* The press: an even shrink to 0.97 on the press clock, and a fade in its place under Reduce Motion. */
+.solid { --tone: 1; color: var(--background); background: var(--foreground);
+    transition: background-color var(--duration-control) var(--ease-standard), scale var(--duration-control) var(--spring-press), opacity var(--duration-control) var(--ease-standard); }
+.solid:active { scale: 0.97; }
+:root[data-rm] .solid:active { scale: 1; opacity: 0.86; }
+
+/* Segmented tabs: one mark that glides. */
+.seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0.1875rem; border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent); }
+.seg::before { content: ""; position: absolute; inset-block: 0.1875rem; inset-inline-start: 0.1875rem; inline-size: calc((100% - 0.375rem) / 3);
+    border-radius: 999px; background: var(--background); box-shadow: var(--shadow-sm); translate: calc(var(--at, 0) * 100%) 0;
+    transition: translate var(--spring-dock-duration) var(--spring-dock); }
+/* Reduce Motion fades and never cuts: the mark dips, out where it is, across while hidden,
+   in where it lands, 100 ms each way. */
+:root[data-rm] .seg::before { transition: translate 0s linear 100ms; }
+:root[data-rm] .seg[data-dip]::before { animation: dip 200ms var(--ease-standard); }
+@keyframes dip { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.seg button { position: relative; appearance: none; border: 0; background: none; cursor: pointer; padding: 0.5rem 1rem; border-radius: 999px;
+    font: 500 var(--type-small) / 1 var(--font-sans); color: var(--muted-foreground); transition: color var(--duration-fast) var(--ease-standard); }
+.seg button[aria-selected="true"] { color: var(--foreground); }
+.seg button:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+
+/* The two sliders (the discrete form and a continuous one with marks), cut down. */
+.gs { --h: 1.75rem; --n: 8; --ground: color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
+    position: relative; display: block; block-size: var(--h); inline-size: calc(var(--h) + (var(--n) - 1) * 1.25rem); max-inline-size: 100%; touch-action: pan-y; }
+.gs[data-wide] { --h: 1.25rem; inline-size: 100%; }
+.gs-track { position: absolute; inset: 0; border-radius: 999px; overflow: hidden; background: var(--ground); }
+.gs-fill { position: absolute; inset: 0; border-radius: 999px; background: var(--foreground); translate: calc((var(--p, 0) - 1) * (100% - var(--h)));
+    transition: translate var(--spring-press-duration) var(--spring-press); }
+.gs[data-wide] .gs-fill { transition: none; }
+:root[data-rm] .gs-fill { transition: translate 120ms var(--ease-out); }
+.gs i { position: absolute; inset-block-start: 50%; inset-inline-start: calc(var(--h) / 2 + var(--k) * (100% - var(--h))); inline-size: 0.375rem; block-size: 0.375rem;
+    translate: -50% -50%; border-radius: 50%; pointer-events: none;
+    background: color-mix(in oklab, var(--foreground) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%), transparent); transition: opacity 150ms var(--ease-standard); }
+.gs i[data-passed] { opacity: 0; }
+.gs input { -webkit-appearance: none; appearance: none; position: absolute; inset-inline: 0; inset-block-start: 50%; translate: 0 -50%;
+    inline-size: 100%; block-size: 2.75rem; margin: 0; opacity: 0; cursor: grab; }
+.gs input::-webkit-slider-thumb { -webkit-appearance: none; inline-size: var(--h); block-size: 2.75rem; }
+.gs input::-moz-range-thumb { inline-size: var(--h); block-size: 2.75rem; border: 0; }
+.gs:has(input:focus-visible) .gs-track { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+label.native { display: inline-flex; align-items: center; gap: 0.75rem; font-size: var(--type-small); }
+/* Where the browser draws no switch of its own, the checkbox is drawn as one. Where it
+   does (Safari), it is left alone: the system's tick belongs to the control as drawn. */
+label.native input:not([data-native]) { -webkit-appearance: none; appearance: none; position: relative; flex: none; inline-size: 2.75rem; block-size: 1.625rem; margin: 0;
+    border-radius: 999px; cursor: pointer; background: color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent);
+    transition: background-color var(--duration-fast) var(--ease-standard); }
+label.native input:not([data-native])::before { content: ""; position: absolute; inset: 0.1875rem auto 0.1875rem 0.1875rem; aspect-ratio: 1; border-radius: 50%;
+    background: var(--background); box-shadow: var(--shadow-sm); transition: translate var(--spring-press-duration) var(--spring-press); }
+label.native input:not([data-native]):checked { background: var(--foreground); }
+label.native input:not([data-native]):checked::before { translate: 1.125rem 0; }
+:root[data-rm] label.native input:not([data-native])::before { transition: translate 0s linear 100ms; }
+:root[data-rm] label.native input[data-dip]:not([data-native])::before { animation: dip 200ms var(--ease-standard); }
+/* The borrowed tick, for a reading on an iPhone: a clear label over the button passes the
+   finger's own tap to a hidden switch. The design does not use it. */
+.borrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.borrow .tap { position: relative; display: inline-block; }
+.borrow label { position: absolute; inset: 0; border-radius: 999px; cursor: pointer; }
+.borrow input { position: absolute; inset: 50% auto auto 50%; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.borrow .tap:has(label:active) .quiet { --tone: var(--fill-selected); }
+.borrow .note { margin: 0; flex: 1 1 14rem; }
+label.native input:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="bar">
+    <button class="quiet" id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    <button class="quiet" id="theme" type="button" aria-pressed="false">Dark</button>
+</div>
+<main>
+    <h1>Haptics</h1>
+    <p class="lede">Six short patterns, each fired once when a control commits. Drawn here to time: a bar is the motor on, a gap is the motor off.</p>
+
+    <div class="plate score" id="score"></div>
+    <div class="said" aria-live="polite"><span id="said">Press a pattern, or any control below.</span><span id="can"></span></div>
+    <div class="switches">
+        <button class="quiet" id="haptics" type="button" aria-pressed="true">Haptics</button>
+        <button class="quiet" id="sound" type="button" aria-pressed="false">Sound</button>
+    </div>
+    <p class="note">The web gives a page the motor's on and off times and nothing else, so each pattern is told apart by its length and its count. A phone that can vibrate from a web page feels them; anywhere else the bars stand in, and the sound if you turn it on.</p>
+
+    <h2>On the controls</h2>
+    <p>Each fires once, at the moment the control commits. A drag ticks at each stop it crosses, sixteen times a second at most.</p>
+    <div class="parts">
+        <span>A discrete slider</span>
+        <div class="gs" data-stops="8" data-value="3" data-name="A discrete slider"></div>
+        <span>A slider with marks</span>
+        <div class="gs" data-wide data-marks="0,25,50,75,100" data-value="40" data-name="A slider with marks"></div>
+        <span>Tabs</span>
+        <div><div class="seg" role="tablist" aria-label="View"><button role="tab" type="button" aria-selected="true">Day</button><button role="tab" type="button" aria-selected="false">Week</button><button role="tab" type="button" aria-selected="false">Month</button></div></div>
+        <span>A switch</span>
+        <label class="native"><input type="checkbox" switch id="switch" aria-label="A switch"><span id="switch-says"></span></label>
+        <span>A borrowed tick</span>
+        <div class="borrow">
+            <span class="tap"><button class="quiet" type="button" id="borrow-button" style="--tone: var(--fill-hover)">Tap on an iPhone</button><label for="borrowed" aria-hidden="true"></label><input type="checkbox" switch id="borrowed" tabindex="-1" aria-hidden="true"></span>
+            <span class="note">A hidden switch takes this tap. Glass doesn't do this: it's here so an iPhone can show whether iOS still lets a button borrow the switch's tick.</span>
+        </div>
+        <span>Buttons</span>
+        <div class="switches" style="margin: 0">
+            <button class="quiet solid" type="button" data-fire="impactLight">Press</button>
+            <button class="quiet" type="button" data-fire="impactMedium" style="--tone: var(--fill-hover)">Open a sheet</button>
+            <button class="quiet" type="button" data-fire="success" style="--tone: var(--fill-hover)">Save</button>
+            <button class="quiet" type="button" data-fire="warning" style="--tone: var(--fill-hover)">Delete</button>
+        </div>
+    </div>
+</main>
+<script>
+// Page chrome only: the theme and a Reduce Motion stand-in for a reviewer who has not
+// set the system preference. The designs below read [data-rm] and the media query alike.
+(() => {
+    const root = document.documentElement;
+    const q = (s) => document.querySelector(s);
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const params = new URLSearchParams(location.search);
+    const theme = params.get("theme") || (dark ? "dark" : "light");
+    let theming = 0;
+    const setTheme = (t, tween) => {
+        // A press on the toggle tweens every colour; the page's first paint does not.
+        if (tween) { root.dataset.theming = ""; clearTimeout(theming); theming = setTimeout(() => { delete root.dataset.theming; }, 260); }
+        root.dataset.theme = t; const b = q("#theme"); if (b) b.setAttribute("aria-pressed", String(t === "dark"));
+    };
+    const setRm = (on) => { if (on) root.dataset.rm = ""; else delete root.dataset.rm; const b = q("#rm"); if (b) b.setAttribute("aria-pressed", String(on)); };
+    setTheme(theme);
+    setRm(params.has("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    q("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+    q("#rm")?.addEventListener("click", () => setRm(!("rm" in root.dataset)));
+})();
+
+// The facility, in small. Names, patterns (ms on, off, on), priorities and the two limits
+// are the design's; the drawing on the strip is this page's own.
+const PATTERNS = {
+    selection: [8], detent: [5], impactLight: [12], impactMedium: [18],
+    success: [12, 80, 18], warning: [24, 70, 24],
+};
+const MEANING = {
+    selection: ["Selection", "A choice landed"], detent: ["Detent", "A drag crossed a stop or an end"],
+    impactLight: ["Light impact", "A press committed"], impactMedium: ["Medium impact", "A surface arrived"],
+    success: ["Success", "A task finished"], warning: ["Warning", "Refused, or destructive"],
+};
+const RANK = { detent: 0, selection: 1, impactLight: 2, impactMedium: 2, success: 3, warning: 3 };
+// Sound, for a device with no motor a page can reach: one short voice per name.
+const VOICES = {
+    selection: [[2400, 6]], detent: [[3200, 4]], impactLight: [[1600, 10]], impactMedium: [[320, 24]],
+    success: [[1600, 10], [2400, 14, 92]], warning: [[520, 22], [390, 22, 94]],
+};
+const root = document.documentElement;
+const coarse = matchMedia("(pointer: coarse)").matches;
+const hasMotor = typeof navigator.vibrate === "function" && coarse;
+let enabled = true, sound = false, audio = null, lastAt = 0, lastRank = -1, busyUntil = 0;
+
+function play(name) {
+    if (!audio) return;
+    for (const [freq, ms, at = 0] of VOICES[name]) {
+        const t = audio.currentTime + at / 1000, osc = audio.createOscillator(), gain = audio.createGain();
+        osc.type = "sine"; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.06, t + 0.002);          // about -24 dBFS
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t); osc.stop(t + ms / 1000 + 0.01);
+    }
+}
+function fire(name) {
+    const now = performance.now(), still = "rm" in root.dataset;
+    if (!enabled) return say(name, "off");
+    if (still && name === "detent") return;                          // Reduce Motion: no stream of ticks
+    if (now < busyUntil && RANK[name] < lastRank) return;            // a pattern in flight outranks a lesser one
+    if (now - lastAt < (name === "detent" ? 60 : 40)) return;        // 16 a second for detents, 25 for the rest
+    const pattern = still ? PATTERNS[name].slice(0, 1) : PATTERNS[name];
+    lastAt = now; lastRank = RANK[name]; busyUntil = now + pattern.reduce((a, b) => a + b, 0);
+    if (hasMotor) navigator.vibrate(pattern);
+    if (sound) play(name);
+    light(name);
+    say(name, pattern.join(", ") + " ms");
+}
+// The score: one row a pattern, its bars placed by their start and length.
+const score = document.getElementById("score");
+for (const [name, pattern] of Object.entries(PATTERNS)) {
+    const row = document.createElement("button");
+    row.type = "button"; row.className = "quiet voice"; row.dataset.fire = name;
+    let at = 0;
+    const bars = pattern.map((len, i) => { const bar = i % 2 === 0 ? `<i style="--at:${at};--len:${len}"></i>` : ""; at += len; return bar; }).join("");
+    row.innerHTML = `<span><b>${MEANING[name][0]}</b><small>${MEANING[name][1]}</small></span><span class="bars" aria-hidden="true">${bars}</span><span class="ms">${pattern.join(", ")} ms</span>`;
+    score.append(row);
+}
+function light(name) {
+    const row = score.querySelector(`[data-fire="${name}"]`);
+    row.removeAttribute("data-lit");
+    void row.offsetWidth;                                             // restart the bars' animation
+    row.setAttribute("data-lit", "");
+    // The mark goes when its bars have played, so a later change of Reduce Motion cannot replay them.
+    clearTimeout(row._lit);
+    row._lit = setTimeout(() => row.removeAttribute("data-lit"), 560 + PATTERNS[name].reduce((a, b) => a + b, 0));
+}
+function say(name, text) { document.getElementById("said").innerHTML = `<b>${name}</b> ${text}`; }
+
+document.getElementById("can").textContent = hasMotor ? "This phone's motor is in reach." : typeof navigator.vibrate === "function" ? "No motor here: the bars stand in." : "This browser gives a page no motor: the bars stand in.";
+document.querySelectorAll("[data-fire]").forEach((b) => b.addEventListener("click", () => fire(b.dataset.fire)));
+document.getElementById("haptics").addEventListener("click", (e) => { enabled = !enabled; e.currentTarget.setAttribute("aria-pressed", String(enabled)); });
+document.getElementById("sound").addEventListener("click", (e) => {
+    sound = !sound; e.currentTarget.setAttribute("aria-pressed", String(sound));
+    if (sound && !audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (sound) { audio.resume(); play("selection"); }
+});
+const sw = document.getElementById("switch");
+// Safari draws a switch control and ticks it itself; elsewhere the page draws one.
+if ("switch" in HTMLInputElement.prototype) { sw.dataset.native = ""; document.getElementById("switch-says").textContent = "The browser's own switch: on an iPhone its tick is the system's"; }
+const dip = (el) => { if (!("rm" in root.dataset)) return; el.removeAttribute("data-dip"); void el.offsetWidth; el.setAttribute("data-dip", ""); };
+sw.addEventListener("change", () => { dip(sw); fire("impactLight"); });
+// The borrowed tick: the label's tap toggles the hidden switch, and the button's own click
+// serves the keyboard. Either way the page fires the same pattern, so the bars show it.
+document.querySelector('label[for="borrowed"]').addEventListener("click", () => fire("impactLight"));
+document.getElementById("borrow-button").addEventListener("click", () => fire("impactLight"));
+document.querySelectorAll(".seg").forEach((seg) => {
+    const tabs = [...seg.querySelectorAll("button")];
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+        if (tab.getAttribute("aria-selected") === "true") return;
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        seg.style.setProperty("--at", i);
+        dip(seg);
+        fire("selection");
+    }));
+});
+document.querySelectorAll(".gs").forEach((el) => {
+    const wide = "wide" in el.dataset, n = wide ? 101 : +el.dataset.stops;
+    const marks = wide ? el.dataset.marks.split(",").map(Number) : [...Array(n).keys()];
+    el.style.setProperty("--n", n);
+    el.innerHTML = '<span class="gs-track"><span class="gs-fill"></span></span>' + marks.map((m) => `<i style="--k:${wide ? m / 100 : m / (n - 1)}" data-at="${m}"></i>`).join("");
+    const input = document.createElement("input");
+    input.type = "range"; input.min = 0; input.max = n - 1; input.step = 1; input.value = el.dataset.value;
+    input.setAttribute("aria-label", el.dataset.name);
+    el.append(input);
+    let was = +input.value;
+    const paint = () => {
+        el.style.setProperty("--p", input.value / (n - 1));
+        el.querySelectorAll("i").forEach((d) => d.toggleAttribute("data-passed", +d.dataset.at <= +input.value));
+    };
+    input.addEventListener("input", () => {
+        const v = +input.value;
+        // A stop crossed, a mark crossed, or an end reached: (was, v] going up, [v, was) going down.
+        if (!wide || marks.some((m) => (v > was ? m > was && m <= v : m >= v && m < was))) fire("detent");
+        was = v; paint();
+    });
+    paint();
+});
+</script>
+</body>
+</html>

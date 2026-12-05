@@ -423,3 +423,12 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - The critic's note that a page's new filter lands in one frame at the fade's end is accepted as a named residual for 11.2.1.
 - **Queue for free glass seats, in order:** rc4-release (once slider-press round 3 holds), `bl-1120-dock-rail-r17.js`, capsule round 4 (over GM-12's final form), the atlas relay triage, and the dwell fold.
 - **Seats:** glass runs slider-press round 3 and B22. The desk holds four until it reports two.
+- **The desk is back to two seats (20:38).** Launched: GM-12 round 17 (`wf_8f0fb4a6-1c7`, task `wp5s1kylv`) and the atlas relay triage (`wf_5506397d-2dd`, task `wcb0z7ag1`). Glass holds four: slider-press round 3, B22, GM-12 round 17 and the relay. Still queued: rc4-release (on slider-press), capsule round 4 (on GM-12), and the dwell fold.
+
+## 2026-12-04 20:43 to 20:45: BM's four designs are ready for the owner
+
+- **B22** (`wf_f0651b37-4eb`): the Fable design seat wrote four designs, each with a DESIGN.md and a mock.html, plus ACCEPTANCE.md (his verbatim asks) and OWNER.md (four questions with defaults). The Fable review rated them ready after fixes and made every fix in place: the mocks' own instant cuts were tweened, the discrete slider's question names both references (iOS 27 swallows passed dots; the ChatGPT app keeps them), and the haptics question became whether glass should borrow the switch tick on an iPhone (default no).
+- **Follow-ups** went into `RELEASE-TRAIN-PLACEMENT.md` section 8: row 249 (the Blob's breath clock replays on every mood change; 11.2.1, the Blob lane), F-35 (haptics, waits on the owner and a device reading), F-36 (slide-to-confirm, a second B22 pass), and BM-5's note on the held step over a `currentColor` fill.
+- **The owner was given the four questions** with the mock paths.
+- `bm-b22-design.js`'s private-path line is rewritten now that its run has ended.
+- **The dwell fold launched** in B22's seat: `wf_193a8e0c-75e`, task `wwvd20vr5`. Glass holds four: slider-press critic 3, GM-12 round 17, the atlas relay and the dwell fold.

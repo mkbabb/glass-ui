@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The thin line on a colour ramp (glass-ui design mock)</title>
+<style>
+/* glass-ui's tokens, copied in as values from release/11.2.0 (b172fbfed):
+   tokens/color-radius.css, dark-arm.css, glass-fx.css, sizing.css, scheme-motion.css,
+   scheme-spring.css, typography/scale.css. Nothing here loads from a network. */
+:root {
+    color-scheme: light;
+    --background: hsl(40 30% 98%);
+    --foreground: hsl(24 10% 10%);
+    --card: hsl(30 85% 96%);
+    --muted: hsl(38 26% 95%);
+    --muted-foreground: hsl(30 22% 40%);
+    --secondary: hsl(34 28% 90%);
+    --border: hsl(32 26% 70%);
+    --glass-capsule-warm: oklch(0.88 0.1 75);
+    --focus-ring-color: hsl(24 10% 10%);
+    --shadow-color: hsl(24 10% 10%);
+    --section-color-5: oklch(0.530 0.124 69.6);
+    --section-color-7: oklch(0.532 0.180 317.5);
+    --section-color-4: oklch(0.521 0.088 171.1);
+    --ink-seam: 0.08;
+    --ink-edge: 0.16;
+    --ink-perimeter: 0.48;
+    --fill-hover: 0.05;
+    --fill-selected: 0.12;
+    --opacity-disabled: 0.5;
+    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    --radius-card: 1rem;
+    --slider-track-height-sm: 0.75rem;
+    --slider-track-height-md: 1.25rem;
+    --slider-track-height-lg: 1.75rem;
+    --slider-thumb-size-sm: 0.5rem;
+    --slider-thumb-size-md: 1rem;
+    --slider-thumb-size-lg: 1.5rem;
+    --slider-touch-target: 2.75rem;
+    --slider-expand-outset: 0.5rem;
+    --duration-control: 0.12s;
+    --duration-fast: 0.2s;
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --exit-curve: cubic-bezier(0.3, 0.2, 0.7, 0.8);
+        --spring-press: linear(0, 0.01464 2.041%, 0.05315 4.082%, 0.10850 6.122%, 0.17493 8.163%, 0.24783 10.204%, 0.32354 12.245%, 0.39925 14.286%, 0.47284 16.327%, 0.54279 18.367%, 0.60804 20.408%, 0.66795 22.449%, 0.72219 24.490%, 0.77064 26.531%, 0.81340 28.571%, 0.85070 30.612%, 0.88286 32.653%, 0.91027 34.694%, 0.93333 36.735%, 0.95250 38.776%, 0.96822 40.816%, 0.98089 42.857%, 0.99094 44.898%, 0.99873 46.939%, 1.00461 48.980%, 1.00890 51.020%, 1.01186 53.061%, 1.01376 55.102%, 1.01479 57.143%, 1.01516 59.184%, 1.01501 61.224%, 1.01448 63.265%, 1.01367 65.306%, 1.01269 67.347%, 1.01159 69.388%, 1.01045 71.429%, 1.00930 73.469%, 1.00818 75.510%, 1.00711 77.551%, 1.00610 79.592%, 1.00518 81.633%, 1.00434 83.673%, 1.00359 85.714%, 1.00293 87.755%, 1.00235 89.796%, 1.00185 91.837%, 1.00143 93.878%, 1.00106 95.918%, 1.00076 97.959%, 1);
+        --spring-present: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
+        --spring-dock: linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+    --spring-press-duration: 0.28s;
+    --spring-present-duration: 0.33s;
+    --spring-dock-duration: 0.43s;
+    --type-caption: 0.8125rem;
+    --type-small: 0.875rem;
+    --type-body: 1rem;
+    --type-subheading: 1.272rem;
+    --type-heading: 1.618rem;
+    --type-title: 2.058rem;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(24 9% 4%);
+    --foreground: hsl(30 14% 90%);
+    --card: hsl(26 22% 17%);
+    --muted: hsl(28 12% 11%);
+    --muted-foreground: hsl(34 14% 62%);
+    --secondary: hsl(28 14% 16%);
+    --border: hsl(30 16% 34%);
+    --glass-capsule-warm: oklch(0.42 0.06 75);
+    --focus-ring-color: hsl(48 10% 70%);
+    --shadow-color: hsl(24 9% 2%);
+    --section-color-5: oklch(0.813 0.109 78.2);
+    --section-color-7: oklch(0.739 0.134 318.1);
+    --section-color-4: oklch(0.776 0.105 172.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 var(--type-body) / 1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+main { max-inline-size: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 7rem; }
+h1 { font-size: clamp(var(--type-title), 1.4rem + 2.6vw, 3.33rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 0.75rem; text-wrap: balance; }
+h2 { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -0.01em; font-weight: 500; margin: 4.5rem 0 0.5rem; }
+h3 { font-size: var(--type-body); font-weight: 500; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; max-inline-size: 38rem; }
+.lede { font-size: var(--type-subheading); line-height: 1.4; color: var(--muted-foreground); }
+.note { font-size: var(--type-small); line-height: 1.45; color: var(--muted-foreground); max-inline-size: 36rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.plate {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent), var(--shadow-sm);
+    padding: 2rem;
+}
+.bar { position: fixed; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; display: flex; gap: 0.25rem; z-index: 10; }
+.quiet {
+    appearance: none; border: 0; border-radius: 999px; cursor: pointer;
+    min-block-size: 2.25rem; padding: 0 0.875rem;
+    font: 500 var(--type-small) / 1 var(--font-sans); color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) calc(var(--tone, 0) * 100%), transparent);
+    transition: background-color var(--duration-control) var(--ease-standard);
+}
+@media (hover: hover) { .quiet:hover { --tone: var(--fill-hover); } }
+.quiet:active, .quiet[aria-pressed="true"] { --tone: var(--fill-selected); }
+.quiet:focus-visible, a:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 0.2em; }
+/* The page's own chrome: a press on the theme toggle tweens every painted colour on one clock,
+   and on a finger every button is a finger tall. */
+:root[data-theming] *, :root[data-theming] *::before, :root[data-theming] *::after {
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard), outline-color var(--duration-fast) var(--ease-standard) !important;
+}
+@media (pointer: coarse) { .quiet { min-block-size: 2.75rem; } }
+:root { --surface-tint-8: color-mix(in srgb, var(--foreground) 8%, transparent); --surface-tint-15: color-mix(in srgb, var(--foreground) 15%, transparent); }
+
+/* ── The spectrum slider: the ramp is the track, nothing fills it, and one mark says the
+   value. A stand-in drawn from glass's tokens; only "THE LINE" is new. ───────────────── */
+.sp {
+    --ts: var(--slider-thumb-size-md);
+    --h: calc(var(--ts) * 1.5);                 /* the spectrum's band: 12, 24, 36 */
+    --g: min(var(--slider-expand-outset), calc(var(--h) * 2 / 3));
+    --w: 3px;                                   /* the line: 2, 3, 4 */
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--h);
+    touch-action: pan-y;
+}
+.sp[data-size="sm"] { --ts: var(--slider-thumb-size-sm); --w: 2px; }
+/* A key's step or a press on the ramp travels on the press spring, as any slider's value
+   does; once a drag is under way the mark keeps the finger. */
+.sp { --travel: var(--spring-press-duration); }
+.sp[data-live] { --travel: 0s; }
+.sp[data-size="lg"] { --ts: var(--slider-thumb-size-lg); --w: 4px; }
+.sp-track {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--h) / 2);
+    background: var(--glass-slider-track-background, var(--secondary));
+    outline: 2px solid transparent;
+    outline-offset: max(2px, var(--g));
+    transition: outline-color var(--duration-fast) var(--ease-standard);
+}
+.sp:has(input:focus-visible) .sp-track { outline-color: var(--focus-ring-color); }
+.sp input {
+    -webkit-appearance: none; appearance: none;
+    position: absolute; inset-inline: 0; inset-block-start: 50%; translate: 0 -50%;
+    inline-size: 100%; block-size: calc(var(--h) + 2 * var(--g)); margin: 0; opacity: 0; cursor: grab;
+}
+@media (pointer: coarse) { .sp input { block-size: max(var(--slider-touch-target), var(--h)); } }
+.sp[data-held] input { cursor: grabbing; }
+.sp input::-webkit-slider-thumb { -webkit-appearance: none; inline-size: var(--h); block-size: 2.75rem; }
+.sp input::-moz-range-thumb { inline-size: var(--h); block-size: 2.75rem; border: 0; }
+
+.sp-mark {
+    position: absolute;
+    inset-block-start: 0;
+    /* Its centre runs between the two end caps' centres, as the ring's does. */
+    inset-inline-start: calc(var(--h) / 2 + var(--p, 0) * (100% - var(--h)));
+    block-size: var(--h);
+    pointer-events: none;
+}
+
+/* Today: a ring of the band's height, with a flat halo on hover and while held. */
+.sp[data-mark="ring"] .sp-mark {
+    inline-size: var(--h);
+    translate: -50% 0;
+    border-radius: 50%;
+    border: 2px solid var(--slider-thumb-border-color, var(--background));
+    box-shadow: var(--shadow-sm);
+    transition:
+        inset-inline-start var(--travel) var(--spring-press),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) { .sp[data-mark="ring"]:hover .sp-mark { box-shadow: 0 0 0 4px var(--surface-tint-8), var(--shadow-sm); } }
+.sp[data-mark="ring"][data-held] .sp-mark { box-shadow: 0 0 0 6px var(--surface-tint-15), var(--shadow-sm); }
+/* color's own addition today: a 1 px needle at the ring's centre, 42 % of the band. */
+.sp[data-needle] .sp-mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 42%; border-radius: 1px; transform: translate(-50%, -50%); background: var(--slider-thumb-border-color, var(--background)); }
+
+/* ── THE LINE: a capped line the band's height, the page's colour, which a site re-inks
+   through the ring's own token. One shadow, always. Under the pointer its edge thickens by
+   a pixel, the ring's own answer on BL's slider build; held or on Tab it also grows as a
+   knob does, to the band plus g. ───────────────────────────────────────────────────── */
+.sp[data-mark="line"] .sp-mark {
+    --ink: var(--slider-thumb-border-color, var(--background));
+    inline-size: var(--w);
+    translate: -50% 0;
+    border-radius: 999px;
+    background: var(--ink);
+    outline: 0 solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    /* A site's ink that follows the ramp changes on a tween too, never in one frame. */
+    transition:
+        inset-inline-start var(--travel) var(--spring-press),
+        scale var(--duration-fast) var(--spring-present),
+        outline-width var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        outline-color var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) { .sp[data-mark="line"]:hover .sp-mark { outline-width: 1px; } }
+.sp[data-mark="line"][data-held] .sp-mark,
+.sp[data-mark="line"]:has(input:focus-visible) .sp-mark {
+    outline-width: 1px;
+    scale: calc((var(--h) + var(--g)) / var(--h));
+}
+/* Reduce Motion: the line neither scales nor travels. Its edge still thickens, and a key's
+   step or a press dips it: out where it is, across while hidden, in where it lands, 100 ms
+   each way. A drag keeps the finger. */
+:root[data-rm] .sp[data-mark="line"] .sp-mark { scale: 1 !important; }
+:root[data-rm] .sp[data-mark] .sp-mark {
+    transition: inset-inline-start 0s linear 100ms, outline-width 150ms var(--ease-out), background-color 150ms var(--ease-out),
+        outline-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+:root[data-rm] .sp[data-mark][data-live] .sp-mark { transition-delay: 0s; }
+:root[data-rm] .sp[data-dip] .sp-mark { animation: sp-dip 200ms var(--ease-standard); }
+@keyframes sp-dip { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+@media (forced-colors: active) {
+    .sp-track { background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+    .sp-mark { forced-color-adjust: none; background: Highlight !important; border-color: CanvasText !important; }
+}
+
+/* ── The page ─────────────────────────────────────────────────────────────────────── */
+.console { display: grid; gap: 1.25rem; margin-block: 2.5rem 1rem; }
+.row { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 1rem; }
+.row > span { font-size: var(--type-small); color: var(--muted-foreground); }
+.row > output { font-size: var(--type-small); text-align: end; }
+.pair { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 1.25rem 1rem; margin-block: 1.75rem 0; }
+.pair > span { font-size: var(--type-small); color: var(--muted-foreground); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.hue { --glass-slider-track-background: linear-gradient(90deg in oklch longer hue, oklch(0.72 0.16 0), oklch(0.72 0.16 360)); }
+.light { --glass-slider-track-background: linear-gradient(90deg in oklab, oklch(0.12 0.02 264), oklch(0.55 0.2 264), oklch(0.98 0.01 264)); }
+.chroma { --glass-slider-track-background: linear-gradient(90deg in oklch, oklch(0.62 0 264), oklch(0.62 0.26 264)); }
+.alpha { --glass-slider-track-background: linear-gradient(90deg, oklch(0.55 0.2 264 / 0), oklch(0.55 0.2 264)),
+    repeating-conic-gradient(color-mix(in oklab, var(--foreground) 14%, var(--background)) 0 25%, var(--background) 0 50%) 0 0 / 12px 12px; }
+</style>
+</head>
+<body>
+<div class="bar">
+    <button class="quiet" id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    <button class="quiet" id="theme" type="button" aria-pressed="false">Dark</button>
+</div>
+<main>
+    <h1>The thin line on a colour ramp</h1>
+    <p class="lede">A colour slider's ramp is its scale, so nothing fills it. A thin capped line marks the value in place of the ring.</p>
+
+    <div class="plate console">
+        <div class="row"><span>L</span><div class="sp light" data-mark="line" data-ink data-value="62" data-out="#out-l" data-name="Lightness"></div><output class="num" id="out-l">62%</output></div>
+        <div class="row"><span>C</span><div class="sp chroma" data-mark="line" data-value="48" data-out="#out-c" data-unit="" data-scale="0.004" data-fixed="3" data-name="Chroma"></div><output class="num" id="out-c">0.192</output></div>
+        <div class="row"><span>h</span><div class="sp hue" data-mark="line" data-value="58" data-out="#out-h" data-unit="°" data-scale="3.6" data-fixed="0" data-name="Hue"></div><output class="num" id="out-h">209°</output></div>
+        <div class="row"><span>α</span><div class="sp alpha" data-mark="line" data-value="100" data-out="#out-a" data-name="Alpha"></div><output class="num" id="out-a">100%</output></div>
+    </div>
+    <p class="note">Drag a ramp, or Tab to one and use the arrows. The line thickens under the pointer and grows while it's held, and it stands a whole band tall at both ends.</p>
+
+    <h2>Where it starts</h2>
+    <p>The ring glass ships on a colour ramp today, the ring with the 1 px needle color adds inside it, and the line, each at 0, 50 and 100. The line is that needle made the whole mark.</p>
+    <div class="pair">
+        <span>The ring</span>
+        <div class="trio">
+            <div class="sp hue" data-mark="ring" data-value="0" data-name="Hue, the ring at 0"></div>
+            <div class="sp hue" data-mark="ring" data-value="50" data-name="Hue, the ring at 50"></div>
+            <div class="sp hue" data-mark="ring" data-value="100" data-name="Hue, the ring at 100"></div>
+        </div>
+        <span>color today</span>
+        <div class="trio">
+            <div class="sp hue" data-mark="ring" data-needle data-value="0" data-name="Hue, ring and needle at 0"></div>
+            <div class="sp hue" data-mark="ring" data-needle data-value="50" data-name="Hue, ring and needle at 50"></div>
+            <div class="sp hue" data-mark="ring" data-needle data-value="100" data-name="Hue, ring and needle at 100"></div>
+        </div>
+        <span>The line</span>
+        <div class="trio">
+            <div class="sp hue" data-mark="line" data-value="0" data-name="Hue, the line at 0"></div>
+            <div class="sp hue" data-mark="line" data-value="50" data-name="Hue, the line at 50"></div>
+            <div class="sp hue" data-mark="line" data-value="100" data-name="Hue, the line at 100"></div>
+        </div>
+    </div>
+
+    <h2>Three sizes</h2>
+    <p>The line is an eighth of the band, and never under 2 px: 2, 3 and 4.</p>
+    <div class="pair">
+        <span>sm</span><div class="sp hue" data-size="sm" data-mark="line" data-value="30" data-name="Small"></div>
+        <span>md</span><div class="sp hue" data-size="md" data-mark="line" data-value="55" data-name="Medium"></div>
+        <span>lg</span><div class="sp hue" data-size="lg" data-mark="line" data-value="75" data-name="Large"></div>
+    </div>
+
+    <h2>A site's own ink</h2>
+    <p>On a ramp that runs to white the page's colour would vanish, so a site inks the line through the token it already sets for the ring. This one goes dark where the ramp is light, as color's does.</p>
+    <div class="pair">
+        <span>Lightness</span><div class="sp light" data-mark="line" data-ink data-value="92" data-name="Lightness, a site's ink"></div>
+    </div>
+</main>
+<script>
+// Page chrome only: the theme and a Reduce Motion stand-in for a reviewer who has not
+// set the system preference. The designs below read [data-rm] and the media query alike.
+(() => {
+    const root = document.documentElement;
+    const q = (s) => document.querySelector(s);
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const params = new URLSearchParams(location.search);
+    const theme = params.get("theme") || (dark ? "dark" : "light");
+    let theming = 0;
+    const setTheme = (t, tween) => {
+        // A press on the toggle tweens every colour; the page's first paint does not.
+        if (tween) { root.dataset.theming = ""; clearTimeout(theming); theming = setTimeout(() => { delete root.dataset.theming; }, 260); }
+        root.dataset.theme = t; const b = q("#theme"); if (b) b.setAttribute("aria-pressed", String(t === "dark"));
+    };
+    const setRm = (on) => { if (on) root.dataset.rm = ""; else delete root.dataset.rm; const b = q("#rm"); if (b) b.setAttribute("aria-pressed", String(on)); };
+    setTheme(theme);
+    setRm(params.has("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    q("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+    q("#rm")?.addEventListener("click", () => setRm(!("rm" in root.dataset)));
+})();
+
+function mount(root) {
+    root.innerHTML = '<span class="sp-track"></span><span class="sp-mark"></span>';
+    const input = document.createElement("input");
+    input.type = "range"; input.min = 0; input.max = 100; input.step = 1; input.value = root.dataset.value;
+    input.setAttribute("aria-label", root.dataset.name || "Slider");
+    root.append(input);
+    const out = root.dataset.out ? document.querySelector(root.dataset.out) : null;
+    const scale = +(root.dataset.scale || 1), fixed = +(root.dataset.fixed || 0), unit = root.dataset.unit ?? "%";
+    function paint() {
+        const p = input.value / 100;
+        root.style.setProperty("--p", p);
+        if ("ink" in root.dataset) root.style.setProperty("--slider-thumb-border-color", p > 0.6 ? "rgb(0 0 0 / 0.55)" : "rgb(255 255 255 / 0.85)");
+        if (out) out.textContent = (input.value * scale).toFixed(fixed) + unit;
+    }
+    // A key's step and a press on the ramp travel; a drag keeps the finger. The press's own
+    // travel has its time first, so a finger that moves at once turns the line, not cuts it.
+    let downAt = 0, downX = 0, moved = false;
+    const still = () => "rm" in document.documentElement.dataset;
+    const dip = () => { root.removeAttribute("data-dip"); void root.offsetWidth; root.setAttribute("data-dip", ""); };
+    input.addEventListener("input", () => {
+        const dragging = "held" in root.dataset && moved && performance.now() - downAt > 280;
+        root.toggleAttribute("data-live", dragging);
+        if (!dragging && still()) dip();
+        paint();
+    });
+    input.addEventListener("pointermove", (e) => { if ("held" in root.dataset && Math.abs(e.clientX - downX) > 2) moved = true; });
+    root.addEventListener("animationend", () => root.removeAttribute("data-dip"));
+    input.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        root.dataset.held = ""; downAt = performance.now(); downX = e.clientX; moved = false;
+        const end = () => { delete root.dataset.held; root.removeAttribute("data-live"); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); removeEventListener("blur", end); };
+        addEventListener("pointerup", end); addEventListener("pointercancel", end); addEventListener("blur", end);
+    });
+    paint();
+}
+document.querySelectorAll(".sp").forEach(mount);
+</script>
+</body>
+</html>

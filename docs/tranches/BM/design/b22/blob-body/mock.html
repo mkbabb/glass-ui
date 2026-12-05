@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blob's body (glass-ui design mock)</title>
+<style>
+/* glass-ui's tokens, copied in as values from release/11.2.0 (b172fbfed):
+   tokens/color-radius.css, dark-arm.css, glass-fx.css, sizing.css, scheme-motion.css,
+   scheme-spring.css, typography/scale.css. Nothing here loads from a network. */
+:root {
+    color-scheme: light;
+    --background: hsl(40 30% 98%);
+    --foreground: hsl(24 10% 10%);
+    --card: hsl(30 85% 96%);
+    --muted: hsl(38 26% 95%);
+    --muted-foreground: hsl(30 22% 40%);
+    --secondary: hsl(34 28% 90%);
+    --border: hsl(32 26% 70%);
+    --glass-capsule-warm: oklch(0.88 0.1 75);
+    --focus-ring-color: hsl(24 10% 10%);
+    --shadow-color: hsl(24 10% 10%);
+    --section-color-5: oklch(0.530 0.124 69.6);
+    --section-color-7: oklch(0.532 0.180 317.5);
+    --section-color-4: oklch(0.521 0.088 171.1);
+    --ink-seam: 0.08;
+    --ink-edge: 0.16;
+    --ink-perimeter: 0.48;
+    --fill-hover: 0.05;
+    --fill-selected: 0.12;
+    --opacity-disabled: 0.5;
+    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    --radius-card: 1rem;
+    --slider-track-height-sm: 0.75rem;
+    --slider-track-height-md: 1.25rem;
+    --slider-track-height-lg: 1.75rem;
+    --slider-thumb-size-sm: 0.5rem;
+    --slider-thumb-size-md: 1rem;
+    --slider-thumb-size-lg: 1.5rem;
+    --slider-touch-target: 2.75rem;
+    --slider-expand-outset: 0.5rem;
+    --duration-control: 0.12s;
+    --duration-fast: 0.2s;
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --exit-curve: cubic-bezier(0.3, 0.2, 0.7, 0.8);
+        --spring-press: linear(0, 0.01464 2.041%, 0.05315 4.082%, 0.10850 6.122%, 0.17493 8.163%, 0.24783 10.204%, 0.32354 12.245%, 0.39925 14.286%, 0.47284 16.327%, 0.54279 18.367%, 0.60804 20.408%, 0.66795 22.449%, 0.72219 24.490%, 0.77064 26.531%, 0.81340 28.571%, 0.85070 30.612%, 0.88286 32.653%, 0.91027 34.694%, 0.93333 36.735%, 0.95250 38.776%, 0.96822 40.816%, 0.98089 42.857%, 0.99094 44.898%, 0.99873 46.939%, 1.00461 48.980%, 1.00890 51.020%, 1.01186 53.061%, 1.01376 55.102%, 1.01479 57.143%, 1.01516 59.184%, 1.01501 61.224%, 1.01448 63.265%, 1.01367 65.306%, 1.01269 67.347%, 1.01159 69.388%, 1.01045 71.429%, 1.00930 73.469%, 1.00818 75.510%, 1.00711 77.551%, 1.00610 79.592%, 1.00518 81.633%, 1.00434 83.673%, 1.00359 85.714%, 1.00293 87.755%, 1.00235 89.796%, 1.00185 91.837%, 1.00143 93.878%, 1.00106 95.918%, 1.00076 97.959%, 1);
+        --spring-present: linear(0, 0.01629 2.041%, 0.05749 4.082%, 0.11440 6.122%, 0.18024 8.163%, 0.25016 10.204%, 0.32071 12.245%, 0.38952 14.286%, 0.45506 16.327%, 0.51635 18.367%, 0.57287 20.408%, 0.62442 22.449%, 0.67101 24.490%, 0.71280 26.531%, 0.75003 28.571%, 0.78303 30.612%, 0.81213 32.653%, 0.83769 34.694%, 0.86006 36.735%, 0.87957 38.776%, 0.89653 40.816%, 0.91125 42.857%, 0.92399 44.898%, 0.93498 46.939%, 0.94445 48.980%, 0.95260 51.020%, 0.95960 53.061%, 0.96560 55.102%, 0.97074 57.143%, 0.97513 59.184%, 0.97888 61.224%, 0.98208 63.265%, 0.98481 65.306%, 0.98713 67.347%, 0.98911 69.388%, 0.99078 71.429%, 0.99221 73.469%, 0.99341 75.510%, 0.99444 77.551%, 0.99530 79.592%, 0.99604 81.633%, 0.99666 83.673%, 0.99718 85.714%, 0.99763 87.755%, 0.99800 89.796%, 0.99832 91.837%, 0.99858 93.878%, 0.99881 95.918%, 0.99900 97.959%, 1);
+        --spring-dock: linear(0, 0.01517 2.041%, 0.05448 4.082%, 0.11015 6.122%, 0.17604 8.163%, 0.24743 10.204%, 0.32075 12.245%, 0.39336 14.286%, 0.46336 16.327%, 0.52945 18.367%, 0.59083 20.408%, 0.64701 22.449%, 0.69783 24.490%, 0.74330 26.531%, 0.78359 28.571%, 0.81897 30.612%, 0.84979 32.653%, 0.87641 34.694%, 0.89923 36.735%, 0.91865 38.776%, 0.93504 40.816%, 0.94877 42.857%, 0.96018 44.898%, 0.96958 46.939%, 0.97726 48.980%, 0.98347 51.020%, 0.98844 53.061%, 0.99237 55.102%, 0.99543 57.143%, 0.99778 59.184%, 0.99954 61.224%, 1.00083 63.265%, 1.00174 65.306%, 1.00235 67.347%, 1.00272 69.388%, 1.00291 71.429%, 1.00297 73.469%, 1.00292 75.510%, 1.00280 77.551%, 1.00264 79.592%, 1.00244 81.633%, 1.00223 83.673%, 1.00201 85.714%, 1.00180 87.755%, 1.00159 89.796%, 1.00139 91.837%, 1.00121 93.878%, 1.00104 95.918%, 1.00089 97.959%, 1);
+    --spring-press-duration: 0.28s;
+    --spring-present-duration: 0.33s;
+    --spring-dock-duration: 0.43s;
+    --type-caption: 0.8125rem;
+    --type-small: 0.875rem;
+    --type-body: 1rem;
+    --type-subheading: 1.272rem;
+    --type-heading: 1.618rem;
+    --type-title: 2.058rem;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(24 9% 4%);
+    --foreground: hsl(30 14% 90%);
+    --card: hsl(26 22% 17%);
+    --muted: hsl(28 12% 11%);
+    --muted-foreground: hsl(34 14% 62%);
+    --secondary: hsl(28 14% 16%);
+    --border: hsl(30 16% 34%);
+    --glass-capsule-warm: oklch(0.42 0.06 75);
+    --focus-ring-color: hsl(48 10% 70%);
+    --shadow-color: hsl(24 9% 2%);
+    --section-color-5: oklch(0.813 0.109 78.2);
+    --section-color-7: oklch(0.739 0.134 318.1);
+    --section-color-4: oklch(0.776 0.105 172.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 var(--type-body) / 1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+main { max-inline-size: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 7rem; }
+h1 { font-size: clamp(var(--type-title), 1.4rem + 2.6vw, 3.33rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 0.75rem; text-wrap: balance; }
+h2 { font-size: var(--type-heading); line-height: 1.2; letter-spacing: -0.01em; font-weight: 500; margin: 4.5rem 0 0.5rem; }
+h3 { font-size: var(--type-body); font-weight: 500; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; max-inline-size: 38rem; }
+.lede { font-size: var(--type-subheading); line-height: 1.4; color: var(--muted-foreground); }
+.note { font-size: var(--type-small); line-height: 1.45; color: var(--muted-foreground); max-inline-size: 36rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.plate {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent), var(--shadow-sm);
+    padding: 2rem;
+}
+.bar { position: fixed; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; display: flex; gap: 0.25rem; z-index: 10; }
+.quiet {
+    appearance: none; border: 0; border-radius: 999px; cursor: pointer;
+    min-block-size: 2.25rem; padding: 0 0.875rem;
+    font: 500 var(--type-small) / 1 var(--font-sans); color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) calc(var(--tone, 0) * 100%), transparent);
+    transition: background-color var(--duration-control) var(--ease-standard);
+}
+@media (hover: hover) { .quiet:hover { --tone: var(--fill-hover); } }
+.quiet:active, .quiet[aria-pressed="true"] { --tone: var(--fill-selected); }
+.quiet:focus-visible, a:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 0.2em; }
+/* The page's own chrome: a press on the theme toggle tweens every painted colour on one clock,
+   and on a finger every button is a finger tall. */
+:root[data-theming] *, :root[data-theming] *::before, :root[data-theming] *::after {
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard), outline-color var(--duration-fast) var(--ease-standard) !important;
+}
+@media (pointer: coarse) { .quiet { min-block-size: 2.75rem; } }
+
+.panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 2.5rem 1rem; }
+@media (max-width: 40rem) { .panes { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; }
+.pane { display: grid; justify-items: center; gap: 1rem; padding: 1.5rem 1rem 1.25rem; }
+/* The hero's seat on color: the goo is cut at the wrapper's box, and the canvas is 1.6 boxes wide. */
+.box { position: relative; inline-size: var(--fp, 15rem); aspect-ratio: 1; overflow: hidden; border-radius: 0.5rem; cursor: pointer; touch-action: manipulation; }
+.box canvas { position: absolute; inset: -30%; inline-size: 160%; block-size: 160%; transition: opacity 150ms var(--ease-standard); }
+figcaption { display: grid; gap: 0.125rem; justify-items: center; text-align: center; }
+figcaption h3 { margin: 0; }
+figcaption span { font-size: var(--type-small); color: var(--muted-foreground); min-block-size: 2.6em; max-inline-size: 18rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; margin-block-end: 0.5rem; }
+.tools .gap { inline-size: 1rem; }
+.chip { inline-size: 1.5rem; block-size: 1.5rem; padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--c);
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px transparent; transition: box-shadow var(--duration-control) var(--ease-standard); margin-inline: 0.375rem; position: relative; }
+/* A finger's reach round each swatch. */
+.chip::after { content: ""; position: absolute; inset: -0.625rem; }
+@media (pointer: coarse) { .chip { margin-inline: 0.625rem; } }
+.chip[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground); }
+.chip:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 5px; }
+.stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-block: 1.75rem 0; }
+@media (max-width: 40rem) { .stills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stills .box { --fp: 100%; cursor: default; }
+.stills figcaption { justify-items: start; text-align: start; margin-block-start: 0.75rem; }
+.stills figcaption span { min-block-size: 0; }
+.ramps { display: grid; gap: 1.25rem; margin-block: 1.75rem 0; max-inline-size: 30rem; }
+/* The ramp's seven samples are registered colours, so a change of seed tweens the bar. */
+@property --r0 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r4 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r5 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --r6 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.rampbar { position: relative; block-size: 1.75rem; border-radius: 999px; background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6));
+    transition: --r0 var(--duration-fast) var(--ease-standard), --r1 var(--duration-fast) var(--ease-standard), --r2 var(--duration-fast) var(--ease-standard), --r3 var(--duration-fast) var(--ease-standard), --r4 var(--duration-fast) var(--ease-standard), --r5 var(--duration-fast) var(--ease-standard), --r6 var(--duration-fast) var(--ease-standard); }
+.rampbar i { position: absolute; inset-block: -0.375rem; inset-inline-start: var(--from); inline-size: var(--span);
+    border-radius: 999px; box-shadow: inset 0 0 0 2px var(--foreground); }
+.rampbar b { position: absolute; inset-block: -0.375rem; inset-inline-start: var(--mean); inline-size: 2px; translate: -1px 0; background: var(--foreground); }
+.ramps p { margin: 0.5rem 0 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+    <button class="quiet" id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    <button class="quiet" id="theme" type="button" aria-pressed="false">Dark</button>
+</div>
+<main>
+    <h1>The Blob's body</h1>
+    <p class="lede">color's hero as it moves today, and as glass would ship it: the same body, wider satellites, and a split that parts without a shudder.</p>
+
+    <div class="panes">
+        <figure class="plate pane">
+            <div class="box" data-blob="color"><canvas aria-label="color's hero Blob as it moves today"></canvas></div>
+            <figcaption><h3>On color today</h3><span data-reading="color">Waiting for a split.</span></figcaption>
+        </figure>
+        <figure class="plate pane">
+            <div class="box" data-blob="design"><canvas aria-label="The designed hero Blob"></canvas></div>
+            <figcaption><h3>The design</h3><span data-reading="design">Waiting for a split.</span></figcaption>
+        </figure>
+    </div>
+    <div class="tools">
+        <button class="quiet" id="split" type="button">Split now</button>
+        <button class="quiet" id="slow" type="button" aria-pressed="false">Quarter speed</button>
+        <button class="quiet" id="aged" type="button" aria-pressed="false">Page open five minutes</button>
+        <span class="gap"></span>
+        <button class="chip" type="button" data-seed="green" aria-pressed="true" aria-label="Green seed" style="--c: oklch(0.65 0.24 150)"></button>
+        <button class="chip" type="button" data-seed="magenta" aria-pressed="false" aria-label="Magenta seed" style="--c: oklch(0.55 0.3 328)"></button>
+        <button class="chip" type="button" data-seed="cream" aria-pressed="false" aria-label="glass's cream" style="--c: #d4b27d"></button>
+    </div>
+    <p class="note">Both run the same clock and the same satellites. Move the pointer over either one, or press it: on the left the body shudders each time its mood changes, and harder the longer the page has been open. A stand-in for glass's shader, drawn from its own arithmetic: it shows shape and motion, not the shipped pixels.</p>
+
+    <h2>The body, four ways</h2>
+    <p>The same footprint and the same moment each time. A satellite is drawn 0.12 smaller than its radius says, so the design's small change of number draws a bead two thirds wider.</p>
+    <div class="stills">
+        <figure><div class="box" data-still="defaults"><canvas aria-label="glass's default Blob"></canvas></div><figcaption><h3>glass's default</h3><span>Body 0.22, three satellites that never leave the skin</span></figcaption></figure>
+        <figure><div class="box" data-still="preset"><canvas aria-label="The hero preset as it ships"></canvas></div><figcaption><h3>The hero preset as shipped</h3><span>Body 0.22, four of 0.10 on a 0.30 orbit</span></figcaption></figure>
+        <figure><div class="box" data-still="color"><canvas aria-label="color's hero today"></canvas></div><figcaption><h3>color today</h3><span>Body 0.29, four of 0.15 on 0.40: beads 0.03 across the radius</span></figcaption></figure>
+        <figure><div class="box" data-still="design"><canvas aria-label="The design"></canvas></div><figcaption><h3>The design</h3><span>Body 0.29, four of 0.17 on 0.365: beads 0.05</span></figcaption></figure>
+    </div>
+
+    <h2>The colour</h2>
+    <p>The body is painted by sliding along the palette's ramp with a noise. Today that noise never passes four fifths, so the ramp's light end is never painted and the middle of the body sits on the wrong side of the seed. The change spreads it over the whole ramp.</p>
+    <div class="ramps">
+        <div><div class="rampbar" id="ramp-today" style="--from: 0%; --span: 79.8%; --mean: 39.9%"><i></i><b></b></div><p class="note">Today: the first 80 % of the ramp, centred at 40 %</p></div>
+        <div><div class="rampbar" id="ramp-design" style="--from: 0%; --span: 100%; --mean: 50%"><i></i><b></b></div><p class="note">The design: the whole ramp, centred on its middle</p></div>
+    </div>
+</main>
+<script id="engine">
+// A stand-in for glass's Blob: the same field arithmetic (a body circle and satellites
+// joined by the circular smooth-min, each satellite's distance pushed out by
+// (1 - opacity) * 0.3 of the canvas), the satellites' phase machine, the fission beat,
+// the mood's ease, the body's breath and the pulse spring a pinch kicks, transcribed from
+// release/11.2.0 (b172fbfed): useBlobSatellites.ts, satelliteKinematics.ts, easing.ts,
+// constants.ts, useBlobPointer.ts, bodyBreath.ts, uploadBlobUniforms.ts. It leaves out
+// the edge noise, the lighting and the pointer's lean, so it shows geometry and motion,
+// never the shipped pixels. Units are the config's own: the wrapper's half-width is 0.5.
+(function (global) {
+    const TAU = Math.PI * 2;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
+    function mulberry32(a) {
+        return () => {
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    const AROUSAL = { idle: 0.35, curious: 0.5, sleepy: 0.1, excited: 1.0 };
+    const TRANSITION_MS = { idle: 1500, curious: 800, sleepy: 2500, excited: 600 };
+    const IDLE_SLEEP_MS = 6000, PULSE_OMEGA = 18, PULSE_ZETA = 0.35;
+    const BASE_OPACITY = 0.75, ORBIT_BLEND_MS = 2000, MERGE_STAGGER_MS = 3000;
+    const FISSION_BEAT_MS = 5200, FISSION_PROB_AT_FULL = 0.75, GATHER_END = 0.3;
+    const OPACITY_CUT = 0.3 * 1.6;      // the shader's 0.3 of the canvas, in the wrapper's units
+    const SATELLITES = { mergeDuration: 1800, absorbed: [2000, 4000], emergeDuration: 2200, orbit: [8000, 14000] };
+
+    // easing.ts fissionSnap, as shipped.
+    function snapToday(x) {
+        if (x < GATHER_END) return -0.06 * Math.sin((x / GATHER_END) * Math.PI);
+        if (x < 0.55) { const s = (x - GATHER_END) / 0.25; return (1 - (1 - s) ** 3) * 1.12; }
+        const r = (x - 0.55) / 0.45;
+        return 1 + Math.cos(r * Math.PI) * 0.12 * (1 - r);
+    }
+    // The design's: every leg leaves rest at no speed and stops; it passes its apex once, by 4 %.
+    function snapDesign(x) {
+        if (x < GATHER_END) return -0.03 * (1 - Math.cos((x / GATHER_END) * TAU));
+        if (x < 0.55) return smooth((x - GATHER_END) / 0.25) * 1.04;
+        return 1 + 0.04 * (1 - smooth((x - 0.55) / 0.45));
+    }
+
+    const VARIANTS = {
+        // glass's defaults: a bonded breath, the orbit inside the skin, no fission.
+        defaults: { body: 0.22, orbit: 0.17, sat: 0.082, count: 3, ecc: 0.05, smoothK: 0.05, fission: 0, today: true },
+        // BLOB_HERO as it ships (presets.ts:41-61).
+        preset: { body: 0.22, orbit: 0.3, sat: 0.1, count: 4, ecc: 0.04, smoothK: 0.06, fission: 0, today: true },
+        // color's hero (value.js HeroBlob.vue on origin/master b447e4304), on 11.2.0's engine.
+        color: { body: 0.29, orbit: 0.4, sat: 0.15, count: 4, ecc: 0.03, smoothK: 0.05, fission: 0.8, today: true },
+        // The design.
+        design: { body: 0.29, orbit: 0.365, sat: 0.17, count: 4, ecc: 0.03, smoothK: 0.05, fission: 0.8, today: false },
+    };
+
+    function createBlob(name, seed, overrides) {
+        const v = Object.assign({}, VARIANTS[name], overrides || {});
+        const rng = mulberry32(seed);
+        const rand = (lo, hi) => lo + rng() * (hi - lo);
+        const drawn = Math.max(0, v.sat - (1 - BASE_OPACITY) * OPACITY_CUT);
+        // The fission reach. Shipped: two constants tuned at a 0.22 body and a 0.30 orbit.
+        // Design: from the geometry. The bead tucks under the skin, then stands a neck's
+        // length (1.6 bands) clear of it, which keeps its far edge inside the box.
+        const reachMin = v.today ? 0.18 : v.body - drawn;
+        const reachMax = v.today ? 0.4 : v.body + drawn + 1.6 * v.smoothK;
+        const scaleFloor = v.today ? 0.78 : 0.93;
+        const snap = v.today ? snapToday : snapDesign;
+
+        const s = {
+            name, v, drawn, reachMin, reachMax,
+            timeSec: 0, simMs: 0, breathPhase: 0,
+            mood: "idle", arousal: AROUSAL.idle, from: AROUSAL.idle, to: AROUSAL.idle, mt: 1, mdur: 1, hold: 0,
+            pulse: 0, pulseVel: 0, clicked: false, pointerActive: false, lastPointerMs: 0,
+            sats: [], sources: [], blends: [], fissioner: -1, lastMerge: -Infinity, lastSpeed: NaN,
+            forceSplit: false, splits: 0,
+        };
+        const speedOf = (a) => lerp(0.4, 2.2, a), wobbleOf = (a) => lerp(0.5, 2.0, a);
+
+        function randomizeOrbit(o, now) {
+            o.timeOrigin = now;
+            o.angularSpeed = 0.08 + rng() * 0.16;
+            o.phaseOffset = rng() * TAU;
+            const baseR = v.orbit * (0.85 + rng() * 0.2), ecc = v.ecc * (0.3 + rng() * 0.7);
+            o.rx = baseR * (1 - ecc); o.ry = baseR * (1 + ecc);
+            o.w1 = 0.015 + rng() * 0.02; o.wf1 = 0.08 + rng() * 0.22;
+            o.w2 = 0.01 + rng() * 0.015; o.wf2 = 0.18 + rng() * 0.32;
+            o.pxa = 0.03 + rng() * 0.05; o.pxf = 0.06 + rng() * 0.18; o.pxp = rng() * TAU;
+            o.pya = 0.03 + rng() * 0.05; o.pyf = 0.07 + rng() * 0.17; o.pyp = rng() * TAU;
+        }
+        function orbitPos(o, now) {
+            const t = (now - o.timeOrigin) / 1000;
+            const angle = o.angularSpeed * speedOf(s.arousal) * t + o.phaseOffset;
+            const wob = wobbleOf(s.arousal) * (o.w1 * Math.sin(o.wf1 * t) + o.w2 * Math.sin(o.wf2 * t + 1.3));
+            return {
+                x: (o.rx + wob) * Math.cos(angle) + o.pxa * Math.sin(o.pxf * t + o.pxp),
+                y: (o.ry + wob) * Math.sin(angle) + o.pya * Math.cos(o.pyf * t + o.pyp),
+            };
+        }
+        for (let i = 0; i < v.count; i++) {
+            const o = { phase: "orbiting", start: 0, dur: rand(...SATELLITES.orbit) * (0.35 + (0.65 * i) / v.count), fissioning: false, snapFired: false, sx: 0, sy: 0, ex: 0, ey: 0 };
+            randomizeOrbit(o, 0);
+            o.phaseOffset = (i / v.count) * TAU + rng() * 0.6;
+            s.sats.push(o);
+            s.sources.push({ x: 0, y: 0, radius: v.sat, opacity: BASE_OPACITY, fissioning: false, band: 1 });
+            s.blends.push({ x: 0, y: 0, start: 0 });
+        }
+
+        function setMood(mood) {
+            if (mood === s.mood) return;
+            s.mood = mood; s.from = s.arousal; s.to = AROUSAL[mood]; s.mt = 0; s.mdur = TRANSITION_MS[mood];
+        }
+        function kick(amp, fromPinch) {
+            s.pulseVel += amp * PULSE_OMEGA;
+            // Shipped: a pinch's kick goes through pointer.click, and a click excites the mood.
+            if (!fromPinch || v.today) s.clicked = true;
+        }
+
+        function tickSatellites(now) {
+            const mergeRate = lerp(2.0, 0.3, s.arousal);
+            const speed = speedOf(s.arousal);
+            if (speed !== s.lastSpeed && Number.isFinite(s.lastSpeed)) {
+                for (const o of s.sats) o.phaseOffset += o.angularSpeed * (s.lastSpeed - speed) * ((now - o.timeOrigin) / 1000);
+            }
+            s.lastSpeed = speed;
+            const eff = clamp01(v.fission * (0.4 + 0.6 * clamp01((2.0 - mergeRate) / 1.7)));
+            for (let i = 0; i < s.sats.length; i++) {
+                const o = s.sats[i], src = s.sources[i];
+                const t = clamp01(o.dur > 0 ? (now - o.start) / o.dur : 1);
+                const go = (phase, dur) => { o.phase = phase; o.start = now; o.dur = dur; };
+                if (o.phase === "orbiting") {
+                    // A split asked for by hand (the page's "Split now") takes a satellite with
+                    // no other drawn one within a sixth of a turn, so the page shows a bead with
+                    // a neck of its own. The colony's own splits ask nothing of the kind.
+                    const room = !s.forceSplit || s.sources.every((q, j) => {
+                        if (j === i || q.opacity < 0.05 || Math.hypot(q.x, q.y) < v.body * 0.5) return true;
+                        let turn = Math.abs(Math.atan2(q.y, q.x) - Math.atan2(src.y, src.x));
+                        if (turn > Math.PI) turn = TAU - turn;
+                        return turn > TAU / 6;
+                    });
+                    const forced = s.forceSplit && s.fissioner < 0 && room && now - s.blends[i].start > ORBIT_BLEND_MS;
+                    if (t >= 1 || forced) {
+                        if (!forced && now - s.lastMerge < MERGE_STAGGER_MS * mergeRate) { o.start = now; o.dur = rand(...SATELLITES.orbit); }
+                        else if (forced || (eff > 0 && s.fissioner < 0 && rng() < eff * FISSION_PROB_AT_FULL)) {
+                            o.sx = src.x; o.sy = src.y; o.fissioning = true; o.snapFired = false;
+                            s.fissioner = i; s.forceSplit = false; s.splits++; go("fissioning", FISSION_BEAT_MS); s.lastMerge = now;
+                        } else {
+                            const p = orbitPos(o, now), d = Math.hypot(p.x, p.y), sc = d > 0.01 ? 0.08 / d : 0;
+                            o.sx = p.x; o.sy = p.y; o.ex = p.x * sc; o.ey = p.y * sc; go("merging", SATELLITES.mergeDuration); s.lastMerge = now;
+                        }
+                    }
+                } else if (o.phase === "fissioning") {
+                    if (t >= 1) {
+                        o.fissioning = false; if (s.fissioner === i) s.fissioner = -1;
+                        Object.assign(s.blends[i], { x: src.x, y: src.y, start: now });
+                        go("orbiting", rand(...SATELLITES.orbit));
+                    }
+                } else if (o.phase === "merging") {
+                    if (t >= 1) go("absorbed", rand(...SATELLITES.absorbed));
+                } else if (o.phase === "absorbed") {
+                    if (t >= 1) {
+                        randomizeOrbit(o, now);
+                        const f = orbitPos(o, now + 3000), d = Math.hypot(f.x, f.y), sc = d > 0.01 ? 0.08 / d : 0;
+                        o.ex = f.x; o.ey = f.y; o.sx = f.x * sc; o.sy = f.y * sc; go("emerging", SATELLITES.emergeDuration);
+                    }
+                } else if (o.phase === "emerging") {
+                    if (t >= 1) {
+                        Object.assign(s.blends[i], { x: o.ex, y: o.ey, start: now });
+                        o.timeOrigin = now; o.phaseOffset = Math.atan2(o.ey, o.ex);
+                        go("orbiting", rand(...SATELLITES.orbit));
+                    }
+                }
+                const pt = clamp01(o.dur > 0 ? (now - o.start) / o.dur : 1);
+                let x, y, opacity = BASE_OPACITY, scale = 1, band = 1;
+                if (o.phase === "orbiting") {
+                    const p = orbitPos(o, now), b = s.blends[i], be = now - b.start;
+                    if (b.start > 0 && be < ORBIT_BLEND_MS) { const e = smooth(clamp01(be / ORBIT_BLEND_MS)); x = lerp(b.x, p.x, e); y = lerp(b.y, p.y, e); }
+                    else { x = p.x; y = p.y; }
+                } else if (o.phase === "merging") {
+                    const e = pt * pt; x = lerp(o.sx, o.ex, e); y = lerp(o.sy, o.ey, e);
+                    opacity = pt > 0.85 ? lerp(BASE_OPACITY, 0, (pt - 0.85) / 0.15) : BASE_OPACITY; scale = lerp(1, 0.65, e);
+                } else if (o.phase === "absorbed") { x = 0; y = 0; opacity = 0; scale = 0.5; }
+                else if (o.phase === "emerging") {
+                    const e = 1 - (1 - pt) * (1 - pt); x = lerp(o.sx, o.ex, e); y = lerp(o.sy, o.ey, e);
+                    opacity = pt < 0.1 ? lerp(0, BASE_OPACITY, pt / 0.1) : BASE_OPACITY; scale = lerp(0.65, 1, e);
+                } else {
+                    const reachT = snap(pt), gather = smooth(clamp01(pt / GATHER_END));
+                    const reach = lerp(Math.hypot(o.sx, o.sy), reachMin + (reachMax - reachMin) * reachT, gather);
+                    const p = orbitPos(o, now), d = Math.hypot(p.x, p.y);
+                    const dx = d > 1e-4 ? p.x / d : Math.cos(o.phaseOffset), dy = d > 1e-4 ? p.y / d : Math.sin(o.phaseOffset);
+                    x = dx * reach; y = dy * reach;
+                    scale = lerp(1, lerp(scaleFloor, 1, clamp01(reachT)), gather);
+                    // The neck thins. Shipped: every satellite shares one band, and the token
+                    // that was to drop the fissioner's (`fissioning`) has no reader. Design: the
+                    // fissioner's own band eases to half across the snap and back as it returns.
+                    if (!v.today) band = 1 - 0.5 * smooth(clamp01((pt - GATHER_END) / 0.25)) * (1 - smooth(clamp01((pt - 0.8) / 0.2)));
+                    if (!o.snapFired && pt >= 0.42) {
+                        o.snapFired = true;
+                        // Shipped: 0.18 + 0.22 * amp, capped at 0.4. Design: an eighth of it.
+                        kick(v.today ? Math.min(0.4, 0.18 + 0.22 * eff) : Math.min(0.05, 0.02 + 0.03 * eff), true);
+                    }
+                }
+                src.x = x; src.y = y; src.radius = v.sat * scale; src.opacity = opacity; src.fissioning = o.fissioning; src.band = band;
+            }
+        }
+
+        s.step = function (dtMs) {
+            const dt = dtMs / 1000;
+            s.timeSec += dt; s.simMs += dtMs;
+            // The mood (useBlobMood.update, then tick).
+            const idleMs = s.timeSec * 1000 - s.lastPointerMs;
+            if (s.clicked) { s.clicked = false; s.hold = 900; setMood("excited"); }
+            else if (s.hold <= 0) setMood(s.pointerActive ? "curious" : idleMs > IDLE_SLEEP_MS ? "sleepy" : "idle");
+            if (s.hold > 0) s.hold = Math.max(0, s.hold - dtMs);
+            if (s.mt < 1) { s.mt = Math.min(1, s.mt + dtMs / s.mdur); s.arousal = lerp(s.from, s.to, easeInOut(s.mt)); }
+            // The pulse spring (useBlobPointer.tick).
+            if (s.pulse !== 0 || s.pulseVel !== 0) {
+                s.pulseVel += (-PULSE_OMEGA * PULSE_OMEGA * s.pulse - 2 * PULSE_ZETA * PULSE_OMEGA * s.pulseVel) * dt;
+                s.pulse = Math.max(-0.9, s.pulse + s.pulseVel * dt);
+                if (Math.abs(s.pulse) < 1e-4 && Math.abs(s.pulseVel) < 1e-4) { s.pulse = 0; s.pulseVel = 0; }
+            }
+            tickSatellites(s.simMs);
+            // The breath. Shipped: its phase is the page's time times the mood's rate, so a
+            // change of mood replays the whole elapsed phase while the mood eases. Design
+            // (and the fix it rests on): the phase adds each frame's own step.
+            const rate = 0.3 * lerp(0.15, 1.5, s.arousal) * TAU;
+            s.breathPhase = v.today ? s.timeSec * rate : s.breathPhase + dt * rate;
+        };
+        s.bodyRadius = function () {
+            const ph = s.breathPhase;
+            const breath = (Math.sin(ph) + 0.5 * Math.sin(ph * 1.4444 + 1.7) + 0.28 * Math.sin(ph * 0.31 + 4.1)) / 1.78;
+            const room = Math.max(0, 0.5 - v.body - 0.02);
+            const amp = Math.max(-room, Math.min(room, (0.008 * lerp(0.008, 0.05, s.arousal)) / 0.015 + s.pulse * 0.5));
+            return v.body + breath * amp;
+        };
+        // The smooth-min band, one for every satellite: the worst-case orbit widens it
+        // (uploadBlobUniforms.ts), by 1.25 at color's values and not at all at the design's.
+        s.bands = function () {
+            const nominal = v.smoothK * lerp(0.85, 1.35, s.arousal);
+            const gap = Math.max(0, v.orbit * 1.2 * (1 + v.ecc) - v.sat - v.body);
+            return { nominal, wide: nominal * (nominal > 0 ? Math.min(1.25, 1 + gap / nominal) : 1) };
+        };
+        return s;
+    }
+
+    function smin(a, b, k) {
+        k *= 3.414213562;
+        const h = Math.max(k - Math.abs(a - b), 0) / k;
+        return Math.min(a, b) - k * 0.5 * (1 + h - Math.sqrt(1 - h * (h - 2)));
+    }
+    // The field's distance at (x, y), from a frame's body radius, sources and bands.
+    function fieldAt(x, y, bodyR, sources, bands) {
+        let d = Math.hypot(x, y) - bodyR;
+        for (const q of sources) {
+            const ds = Math.hypot(x - q.x, y - q.y) - q.radius + (1 - q.opacity) * OPACITY_CUT;
+            d = smin(d, ds, bands.wide * (q.band || 1));
+        }
+        return d;
+    }
+    // Rasterise a frame at n by n samples over the canvas (1.6 wrappers wide). Returns the
+    // coverage, the furthest drawn point (by radius, and by the box's own axes) and the area of
+    // any drawn pixels that stand free of the body.
+    function measure(blob, n) {
+        const bodyR = blob.bodyRadius(), bands = blob.bands(), src = blob.sources;
+        const half = 0.8, cell = (2 * half) / n;
+        let area = 0, reach = 0, box = 0;
+        const grid = new Uint8Array(n * n);
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+            const x = -half + (i + 0.5) * cell, y = -half + (j + 0.5) * cell;
+            if (fieldAt(x, y, bodyR, src, bands) < 0) {
+                grid[j * n + i] = 1; area++;
+                const r = Math.hypot(x, y); if (r > reach) reach = r;
+                // The wrapper cuts the goo at its box, a square: past 0.5 on either axis is cut.
+                const e = Math.max(Math.abs(x), Math.abs(y)); if (e > box) box = e;
+            }
+        }
+        // Flood from the centre: drawn cells the flood does not reach are a free bead.
+        const stack = [((n >> 1) * n) + (n >> 1)]; let joined = 0;
+        if (grid[stack[0]]) { grid[stack[0]] = 2; }
+        while (stack.length) {
+            const c = stack.pop(); if (grid[c] !== 2) continue; joined++;
+            const i = c % n, j = (c / n) | 0;
+            if (i > 0 && grid[c - 1] === 1) { grid[c - 1] = 2; stack.push(c - 1); }
+            if (i < n - 1 && grid[c + 1] === 1) { grid[c + 1] = 2; stack.push(c + 1); }
+            if (j > 0 && grid[c - n] === 1) { grid[c - n] = 2; stack.push(c - n); }
+            if (j < n - 1 && grid[c + n] === 1) { grid[c + n] = 2; stack.push(c + n); }
+        }
+        return { area: area * cell * cell, reach, box, free: (area - joined) * cell * cell, bodyR };
+    }
+    global.BlobSim = { createBlob, fieldAt, measure, VARIANTS, snapToday, snapDesign, OPACITY_CUT, BASE_OPACITY };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// Page chrome only: the theme and a Reduce Motion stand-in for a reviewer who has not
+// set the system preference. The designs below read [data-rm] and the media query alike.
+(() => {
+    const root = document.documentElement;
+    const q = (s) => document.querySelector(s);
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const params = new URLSearchParams(location.search);
+    const theme = params.get("theme") || (dark ? "dark" : "light");
+    let theming = 0;
+    const setTheme = (t, tween) => {
+        // A press on the toggle tweens every colour; the page's first paint does not.
+        if (tween) { root.dataset.theming = ""; clearTimeout(theming); theming = setTimeout(() => { delete root.dataset.theming; }, 260); }
+        root.dataset.theme = t; const b = q("#theme"); if (b) b.setAttribute("aria-pressed", String(t === "dark"));
+    };
+    const setRm = (on) => { if (on) root.dataset.rm = ""; else delete root.dataset.rm; const b = q("#rm"); if (b) b.setAttribute("aria-pressed", String(on)); };
+    setTheme(theme);
+    setRm(params.has("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    q("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+    q("#rm")?.addEventListener("click", () => setRm(!("rm" in root.dataset)));
+})();
+
+const { createBlob, fieldAt, measure } = BlobSim;
+const root = document.documentElement;
+
+// ── Colour: OKLCh ramps, a noise that slides along them ──────────────────────────────
+function oklabToRgb(L, a, b) {
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+}
+const gamma = (x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
+function oklchToSrgb(L, C, h) {
+    // Bring the chroma in until the colour fits sRGB, the hue and lightness kept.
+    for (let i = 0; i < 24; i++) {
+        const rgb = oklabToRgb(L, C * Math.cos((h * Math.PI) / 180), C * Math.sin((h * Math.PI) / 180));
+        if (rgb.every((c) => c >= -1e-4 && c <= 1 + 1e-4)) return rgb.map((c) => Math.round(255 * gamma(Math.min(1, Math.max(0, c)))));
+        C *= 0.94;
+    }
+    return [128, 128, 128];
+}
+function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+const SEEDS = {
+    // The hero's ramp as the Blob lane records it: four stops from h-24 to h+24, L climbing 0.18 from the seed's.
+    green: [0, 1, 2, 3].map((i) => oklchToSrgb(0.65 + 0.06 * i, 0.3 + 0.03 * Math.sin((Math.PI * i) / 3), 126 + 16 * i)),
+    magenta: [0, 1, 2, 3].map((i) => oklchToSrgb(0.55 + 0.06 * i, 0.37 + 0.03 * Math.sin((Math.PI * i) / 3), 304 + 16 * i)),
+    // glass's own default stops (types.ts).
+    cream: ["#b5947f", "#d4b27d", "#dad6b1"].map(hexToRgb),
+};
+function lutOf(stops) {
+    const lut = new Uint8ClampedArray(256 * 3);
+    for (let i = 0; i < 256; i++) {
+        const t = (i / 255) * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(t)), f = t - k;
+        for (let c = 0; c < 3; c++) lut[i * 3 + c] = stops[k][c] + (stops[k + 1][c] - stops[k][c]) * f;
+    }
+    return lut;
+}
+// A tiling three-octave value noise at glass's gain of 0.42: 0.5, 0.21 and 0.0882, so it
+// tops out at 0.7982 and averages 0.40, as the shader's does.
+const NOISE = 128;
+const noise = (() => {
+    const out = new Float32Array(NOISE * NOISE);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    [[4, 0.5], [8, 0.21], [16, 0.0882]].forEach(([cells, amp]) => {
+        const g = new Float32Array(cells * cells).map(rnd);
+        for (let y = 0; y < NOISE; y++) for (let x = 0; x < NOISE; x++) {
+            const fx = (x / NOISE) * cells, fy = (y / NOISE) * cells, x0 = Math.floor(fx), y0 = Math.floor(fy);
+            const tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+            const at = (i, j) => g[((j + cells) % cells) * cells + ((i + cells) % cells)];
+            out[y * NOISE + x] += amp * ((at(x0, y0) * (1 - sx) + at(x0 + 1, y0) * sx) * (1 - sy) + (at(x0, y0 + 1) * (1 - sx) + at(x0 + 1, y0 + 1) * sx) * sy);
+        }
+    });
+    return out;
+})();
+
+// ── Drawing one frame of the field onto a canvas 1.6 wrappers wide ───────────────────
+function draw(canvas, blob, lut, spread) {
+    const n = canvas.width, ctx = canvas.getContext("2d");
+    const img = (canvas._img ||= ctx.createImageData(n, n)), px = img.data;
+    px.fill(0);
+    const bodyR = blob.bodyRadius(), bands = blob.bands(), src = blob.sources.filter((q) => q.opacity > 0.02);
+    const cell = 1.6 / n, inner = Math.max(0, bodyR - 2 * cell), inner2 = inner * inner;
+    let outer = bodyR + bands.wide * 2;
+    for (const q of src) outer = Math.max(outer, Math.hypot(q.x, q.y) + q.radius + bands.wide * 2);
+    const outer2 = outer * outer, drift = blob.simMs * 0.00005 * NOISE * 2;
+    const gain = spread ? 1 / 0.7982 : 1;
+    for (let j = 0; j < n; j++) {
+        const y = -0.8 + (j + 0.5) * cell;
+        for (let i = 0; i < n; i++) {
+            const x = -0.8 + (i + 0.5) * cell, r2 = x * x + y * y;
+            if (r2 > outer2) continue;
+            let alpha = 255;
+            if (r2 > inner2) {
+                const d = fieldAt(x, y, bodyR, src, bands);
+                if (d > cell * 1.5) continue;
+                if (d > -cell * 1.5) {
+                    // One pixel of edge whatever the field's slope there (a neck's saddle is shallow).
+                    const slope = Math.hypot(fieldAt(x + cell, y, bodyR, src, bands) - d, fieldAt(x, y + cell, bodyR, src, bands) - d) || cell;
+                    const cover = 0.5 - d / slope;
+                    if (cover <= 0) continue;
+                    if (cover < 1) alpha = 255 * cover;
+                }
+            }
+            const u = ((x * 2 * NOISE * 0.5 + drift) | 0) & (NOISE - 1), v = ((y * 2 * NOISE * 0.5 + NOISE * 8) | 0) & (NOISE - 1);
+            const t = Math.min(255, (noise[v * NOISE + u] * gain * 255) | 0) * 3, o = (j * n + i) * 4;
+            px[o] = lut[t]; px[o + 1] = lut[t + 1]; px[o + 2] = lut[t + 2]; px[o + 3] = alpha;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+}
+function size(canvas) {
+    const css = canvas.getBoundingClientRect().width, dpr = Math.min(1.5, devicePixelRatio || 1);
+    const n = Math.max(64, Math.round(css * dpr));
+    if (canvas.width !== n) { canvas.width = n; canvas.height = n; canvas._img = null; }
+}
+
+// ── The two live panes ───────────────────────────────────────────────────────────────
+const SEED = 0x51f15e;
+let seedName = "green", lut = lutOf(SEEDS.green), speed = 1, aged = false;
+// A change of seed: the palette in flight, from the one painted to the one chosen.
+let lutFrom = null, lutTo = lut, lutAt = 0;
+function easePalette(now) {
+    if (!lutFrom) return false;
+    const t = Math.min(1, (now - lutAt) / 200), e = t * t * (3 - 2 * t);
+    for (let i = 0; i < lut.length; i++) lut[i] = lutFrom[i] + (lutTo[i] - lutFrom[i]) * e;
+    if (t >= 1) lutFrom = null;
+    return true;
+}
+const panes = [...document.querySelectorAll("[data-blob]")].map((box) => ({
+    box, name: box.dataset.blob, canvas: box.querySelector("canvas"),
+    reading: document.querySelector(`[data-reading="${box.dataset.blob}"]`),
+    blob: null, prevArea: null, beat: null,
+}));
+function reset() {
+    for (const p of panes) {
+        p.blob = createBlob(p.name, SEED);
+        const age = aged ? 300 : 0;
+        p.blob.timeSec = age; p.blob.lastPointerMs = age * 1000;
+        p.prevArea = null; p.beat = null;
+        for (let f = 0; f < 480; f++) p.blob.step(1000 / 60);   // eight seconds in: the colony has settled
+        p.reading.textContent = "Waiting for a split.";
+    }
+}
+function track(p, dtMs) {
+    const m = measure(p.blob, 72);
+    const step = p.prevArea ? (Math.abs(m.area - p.prevArea) / p.prevArea) * 100 * (16.67 / Math.max(4, dtMs)) : 0;
+    p.prevArea = m.area;
+    const splitting = p.blob.fissioner >= 0;
+    if (splitting && !p.beat) p.beat = { max: 0, free: 0, tail: 1500 };
+    if (p.beat) {
+        p.beat.max = Math.max(p.beat.max, step);
+        if (splitting && m.free > 0) p.beat.free += dtMs;
+        if (!splitting && (p.beat.tail -= dtMs) <= 0) {
+            p.reading.textContent = `Last split: at most ${p.beat.max.toFixed(1)} % of its area changed in one frame, and the bead stood free for ${(p.beat.free / 1000).toFixed(1)} s.`;
+            p.beat = null;
+        } else p.reading.textContent = "Splitting.";
+    }
+}
+let last = 0;
+function frame(now) {
+    const dt = Math.min(50, last ? now - last : 16.7) * speed;
+    last = now;
+    const still = "rm" in root.dataset;
+    if (easePalette(now)) stills();
+    for (const p of panes) {
+        size(p.canvas);
+        if (!still) { p.blob.step(dt); track(p, dt); }
+        draw(p.canvas, p.blob, lut, p.name === "design");
+    }
+    requestAnimationFrame(frame);
+}
+const press = (el, on) => el.setAttribute("aria-pressed", String(on));
+for (const p of panes) {
+    const each = (fn) => panes.forEach((q) => fn(q.blob));
+    p.box.addEventListener("pointerenter", () => each((b) => { b.pointerActive = true; }));
+    p.box.addEventListener("pointermove", () => each((b) => { b.lastPointerMs = b.timeSec * 1000; }));
+    p.box.addEventListener("pointerleave", () => each((b) => { b.pointerActive = false; b.lastPointerMs = b.timeSec * 1000; }));
+    p.box.addEventListener("pointerdown", () => each((b) => { b.pulseVel += 0.5 * 18; b.clicked = true; }));
+}
+document.querySelector("#split").addEventListener("click", () => panes.forEach((p) => { p.blob.forceSplit = true; }));
+document.querySelector("#slow").addEventListener("click", (e) => { speed = speed === 1 ? 0.25 : 1; press(e.currentTarget, speed !== 1); });
+document.querySelector("#aged").addEventListener("click", (e) => {
+    aged = !aged; press(e.currentTarget, aged);
+    // The two panes start again at their new age behind a short fade, not in one frame.
+    panes.forEach((p) => { p.canvas.style.opacity = 0; });
+    setTimeout(() => { reset(); panes.forEach((p) => { p.canvas.style.opacity = ""; }); }, 150);
+});
+function paintRamps() {
+    // Seven samples of the ramp, at sixths: exact for three stops and for four.
+    const to = lutOf(SEEDS[seedName]);
+    for (const id of ["ramp-today", "ramp-design"]) for (let i = 0; i < 7; i++) {
+        const o = Math.round((i / 6) * 255) * 3;
+        document.getElementById(id).style.setProperty("--r" + i, `rgb(${to[o]} ${to[o + 1]} ${to[o + 2]})`);
+    }
+}
+let stillBlobs = null;
+function stills() {
+    stillBlobs ||= [...document.querySelectorAll("[data-still]")].map((box) => {
+        const b = createBlob(box.dataset.still, SEED);
+        for (let f = 0; f < 60 * 22; f++) b.step(1000 / 60);   // 22 s in: a bead stands clear on both hero forms
+        return { box, b };
+    });
+    for (const { box, b } of stillBlobs) {
+        const c = box.querySelector("canvas");
+        size(c);
+        draw(c, b, lut, box.dataset.still === "design");
+    }
+}
+for (const chip of document.querySelectorAll(".chip")) chip.addEventListener("click", () => {
+    // A new seed eases in over 200 ms, as glass's Blob eases its own palette.
+    seedName = chip.dataset.seed; lutFrom = lut.slice(); lutTo = lutOf(SEEDS[seedName]); lutAt = performance.now();
+    document.querySelectorAll(".chip").forEach((c) => press(c, c === chip));
+    paintRamps();
+});
+reset(); paintRamps(); stills();
+addEventListener("resize", stills);
+requestAnimationFrame(frame);
+// For a reader's own probe: step both panes without the frame clock.
+window.blobMock = { panes, reset };
+</script>
+</body>
+</html>
