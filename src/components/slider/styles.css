@@ -394,6 +394,43 @@
     transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
+/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take the press plate
+   of a Dialog's close button, the page's ink at `--fill-selected`, laid over their paint on
+   a `::before` and eased on the press clock both ways. The two plates move as one, so a
+   thumb a site paints in the fill's colour stays the fill's end on every frame, and the
+   thumb's own background is never touched. A thumb takes its plate where it paints its
+   colour (the mask): glass's own thumb names none and is the ink already, and a
+   translucent thumb takes a share, since the fill's plate shows through it. The fill's
+   plate is masked whole, so both plates blend by the same path to the last bit. The plates
+   follow `data-held`, which a mouse's main button sets at the press and a finger once its
+   slide starts, and which a disabled slider never takes. Under forced colours the system
+   colours stand, with no plate. */
+@media not (forced-colors: active) {
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        mask-image: linear-gradient(#000, #000);
+        transition: background-color var(--spring-press-duration) var(--spring-press);
+    }
+
+    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
+        mask-image: linear-gradient(
+            var(--slider-thumb-bg, transparent),
+            var(--slider-thumb-bg, transparent)
+        );
+    }
+
+    .glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+        background-color: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-selected) * 100%),
+            transparent
+        );
+    }
+}
+
 /* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
@@ -666,6 +703,7 @@
     .glass-slider[data-held] .slider-range,
     .glass-slider:active .slider-range,
     .glass-slider:not(:active):not([data-held]) .slider-range,
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
     .glass-loupe,
     .glass-loupe:not([data-engaged]),
     .glass-loupe-clone {

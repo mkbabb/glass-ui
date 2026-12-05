@@ -133,9 +133,23 @@ export function useDockHold(
         window.removeEventListener("pointerup", onWindowRelease);
         window.removeEventListener("pointercancel", onWindowRelease);
         window.removeEventListener("blur", onWindowRelease);
+        window.removeEventListener("contextmenu", onWindowMenu, true);
+    }
+
+    // A context menu takes the press's release (WebKit sends none after it, for a
+    // Control-click as for a right press), so its opening ends the hold. A page that
+    // cancels it opens no menu and the release still comes, so the event is read once its
+    // dispatch is over, after the page's own handlers.
+    function onWindowMenu(event: Event): void {
+        setTimeout(() => {
+            if (!event.defaultPrevented) onWindowRelease(event);
+        }, 0);
     }
 
     function onPress(event: Event): void {
+        // Only a primary press is the hand, as for the slider's own grab. A `touchstart`
+        // has no button.
+        if (((event as Partial<PointerEvent>).button ?? 0) !== 0) return;
         const free = !held.value;
         acquire();
         if (free && held.value) owner = pointerOf(event);
@@ -145,9 +159,11 @@ export function useDockHold(
         window.removeEventListener("pointerup", onWindowRelease);
         window.removeEventListener("pointercancel", onWindowRelease);
         window.removeEventListener("blur", onWindowRelease);
+        window.removeEventListener("contextmenu", onWindowMenu, true);
         window.addEventListener("pointerup", onWindowRelease);
         window.addEventListener("pointercancel", onWindowRelease);
         window.addEventListener("blur", onWindowRelease);
+        window.addEventListener("contextmenu", onWindowMenu, true);
     }
 
     let host: HTMLElement | null = null;
@@ -173,6 +189,7 @@ export function useDockHold(
             window.removeEventListener("pointerup", onWindowRelease);
             window.removeEventListener("pointercancel", onWindowRelease);
             window.removeEventListener("blur", onWindowRelease);
+            window.removeEventListener("contextmenu", onWindowMenu, true);
         }
         release();
     });

@@ -40,10 +40,13 @@ renamed.
 
 - **A slider's thumb and fill hold their shape.** The thumb is in place on its first
   frame, at 0 and 100 as well as between. A held fill is never scaled, so it no longer
-  stretches, squashes or swings past the thumb, and its end stays at the thumb. A press on
-  a disabled slider holds, changes and animates nothing, and a held fill no longer frosts
-  and thins under the finger. On a screen that does not hover, the fill keeps its rest
-  strength after a tap, and the spectrum's thumb takes no hover ring.
+  stretches, squashes or swings past the thumb, and its end stays at the thumb. While a
+  slider is held, by the main mouse button or by a finger once it slides, its fill and a
+  thumb coloured with `--slider-thumb-bg` take a light wash of the text colour, easing in
+  and out, or at once under reduced motion; the thumb's own background stays as you set
+  it. A press on a disabled slider holds, changes and animates nothing, and a held fill no
+  longer frosts and thins under the finger. On a screen that does not hover, the fill
+  keeps its rest strength after a tap, and the spectrum's thumb takes no hover ring.
 
 - **A range rings its focused end, on keyboard focus only.** On a two-value range the end
   with keyboard focus shows a ring, in `Highlight` under forced colours. A mouse press, a
