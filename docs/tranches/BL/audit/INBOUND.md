@@ -538,3 +538,5 @@ Measured on atlas `df36993` with 11.2.0-rc.3 planted (production Pages f13b7437,
   - The leaving pane is absolutely inset in `.dock-layers`, which lays out 0 px across in the collapse's first frame, so a centred 80 px pane steps 36 px. `--dock-pane-shift` holds the main axis only.
   - Ask: hold a leaving pane's cross size and start edge through a collapse, or morph the cross axis with GS-03.
   - Booking: 11.3.0, the dock-redesign minor, beside GS-03 (B19). Atlas carries the cross axis itself until then (Dock.css:72-90).
+
+- **R-340's source (atlas, 2026-12-05 00:56):** the 11-12 study is `~/.dev-logs/design-study/PRECEPTS.md`, whose section 1 holds the precepts and section 3 the 30-check rubric; its critiques are in `~/.dev-logs/design-study/critique/`. Booking: the next booking pass reads them and places each held fix (11.2.1 or later), as the reply to atlas promised. Atlas also named the 11-19 study, which sits under the owner's private O41 folder; seats do not open it.

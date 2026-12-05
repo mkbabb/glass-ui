@@ -496,3 +496,10 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **The reply to atlas** was corrected (G-1 in 11.2.1, rc.4 published, the PlateDock fit note) and sent.
 - **The shadow-root menu lane launched** in the relay's seat: `wf_5f1f0d5c-5c1`, task `wh8invp5d`.
 - **Not deleted:** the permission check refused the relay's trees (about 490 MB, `design/atlas-relay-1204/trees/`); they go to the owner's housekeeping question.
+- **Atlas (00:56):**
+  - It filed the reply and holds 150 px as G-1's default.
+  - PlateDock's fit() reading `columnGap` off a `display: contents` element is booked in its own lane.
+  - holdEnterOnSeat goes after its hover census on rc.4.
+  - It deletes three carries: the print transition, the `:empty` copies and SvfTable's sticky.
+  - It reads PagerDots at 320 on rc.4 and films G-2's drag close on rc.5.
+  - R-340's study is `~/.dev-logs/design-study/PRECEPTS.md`, filed in INBOUND for the next booking pass.
