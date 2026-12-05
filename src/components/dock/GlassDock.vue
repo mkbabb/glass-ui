@@ -512,7 +512,7 @@ function onFullKeydown(event: KeyboardEvent): void {
    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
    stays, and taking it would send its own focus return to a live trigger and re-expand
    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
-   seat takes it. */
+   seat takes it, never the inert copy a reduced-motion fade holds beside it. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
     const active = document.activeElement;
@@ -524,7 +524,7 @@ watch(visualExpanded, async (isExpanded, was) => {
     await nextTick();
     const target = persistentFace()
         ? dockEl.value?.querySelector<HTMLElement>(
-              `.dock-persistent :is(${FOCUSABLE_SELECTOR})`,
+              `.dock-persistent:not([data-copy]) :is(${FOCUSABLE_SELECTOR})`,
           )
         : summaryEl.value;
     if (!target || target.hasAttribute("inert")) return;

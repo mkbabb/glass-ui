@@ -20,8 +20,10 @@
        per-swap morph scalar + the synchronously-set `.expanded`/`.collapsed` class:
        the box width AND the root padding/radius plus flat-layer opacity move on ONE clock. The
        per-frame writes drive the registered `<number>` scalar; the `calc()` reads
-       below interpolate composited. Under PRM the spring's `respectReducedMotion`
-       settles instantly (the scalar jumps 0→1 in one frame → the chrome snaps). */
+       below interpolate composited. Under PRM no morph runs: the dock lands in its
+       posture at once and the plate cross-fades between its two boxes (dockMorphMeasure's
+       `fade`). [2026-12-01 · 11.2.0] ~~the scalar jumps 0→1 in one frame → the chrome
+       snaps~~. */
 
     /* `--dock-expand-t` — the directional expanded-ness. `--dock-morph-t` is a
        REGISTERED `@property` (initial-value 0), so it is NEVER guaranteed-invalid:

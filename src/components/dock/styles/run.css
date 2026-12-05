@@ -609,9 +609,10 @@
 
     /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
        A run whose destination carries `aria-current` paints ONE selected plate, on the
-       run itself, and `useDockRunMark` moves it between seats on the dock spring
-       (reduced motion cuts it in one frame). The plate is one inert element the run
-       renders while it is marked, `.dock-run-mark` (GlassDock.vue): absolute, so its
+       run itself, and `useDockRunMark` moves it between seats on the dock spring (under
+       reduced motion it is not drawn, and the two seats' own plates cross-fade, below).
+       The plate is one inert element the run renders while it is marked,
+       `.dock-run-mark` (GlassDock.vue): absolute, so its
        containing block is the run's scrolled padding box and it scrolls with the seats
        natively, and out of flow, so the horizontal run's `::before` and `::after` stay
        its reserve boxes. It is no seat (`:not(.dock-run-mark)` above, `isRunSeat` in
@@ -648,15 +649,10 @@
 
     /* Under reduced motion the mark does not travel: it is not drawn, and the selected
        seat paints the same plate itself. A change of destination cross-fades the two
-       seats' plates over `--duration-fast` on `--exit-curve`, in place. */
+       seats' plates in place (the reduced-motion layer, at the end of this file). */
     @media (prefers-reduced-motion: reduce) {
         .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
             display: none;
-        }
-
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > *,
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] * {
-            transition: background-color var(--duration-fast) var(--exit-curve) !important;
         }
 
         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
@@ -1152,5 +1148,44 @@
     to {
         border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
         border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+    }
+}
+
+/* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
+   specific than its zero clock, so a site's own transition on a seat, in its own
+   stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
+   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
+     the destination leaves and the one it reaches, wherever each sits in the run, and
+     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
+     component's own rule in this layer keeps its fade there (the disclosure chevron's
+     cross-fade, utilities/a11y-overrides.css).
+   - The open seat's exchange eases on the same clock, as a table column's width does
+     under reduced motion: the seat that opens grows as the one that closes shrinks, and
+     the seats between move over a fade's length. A run that gains its first destination
+     or loses its last eases the same way, and the dock's box with it. So the rule reaches
+     every seat of the run, as the exchange's own clock does (above): which seat opens
+     next is not known before it does.
+   [2026-12-03 · 11.2.0] ~~`background-color` over `--duration-fast`, `!important`, on
+   every child of a marked run~~: it took a site's own transition off the seat, and the
+   exchange landed in one frame. ~~What a seat holds at the weight of three classes~~: it
+   took the chevron's cross-fade off every dock Select. */
+@layer reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
+        :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                inline-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                block-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
     }
 }

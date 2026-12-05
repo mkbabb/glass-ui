@@ -1,5 +1,7 @@
 import { onScopeDispose, watch, type Ref } from "vue";
 
+import { isOwnAnimation } from "../../../composables/motion/core/ownAnimation";
+import { frameStep } from "../../../composables/motion/spring/exitClock";
 import { isRunSeat } from "./useDockRunMark";
 
 type Axis = "horizontal" | "vertical";
@@ -119,6 +121,76 @@ function restSize(
     );
 }
 
+/* ── The reduced-motion fade's geometry (`fade` below) ─────────────────────────────── */
+
+const CORNERS = [
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
+] as const;
+
+/** A CSS time in milliseconds, written in `ms` or `s`; `fallback` when it is neither. */
+function milliseconds(time: string, fallback: number): number {
+    const value = Number.parseFloat(time);
+    if (!Number.isFinite(value) || value < 0) return fallback;
+    return time.trim().endsWith("ms") ? value : value * 1000;
+}
+
+type Rounded = { left: number; top: number; right: number; bottom: number; radii: number[] };
+
+/** A box's four corner radii, in the page's pixels, as its computed corners give them. */
+function cornersOf(corners: readonly string[], box: DOMRect, k: number): number[] {
+    const most = Math.min(box.width, box.height) / 2;
+    return corners.map((corner) => {
+        const first = corner.trim().split(/\s+/)[0] ?? "0";
+        const value = Number.parseFloat(first) || 0;
+        return Math.min(most, first.endsWith("%") ? (value / 100) * box.width : value * k);
+    });
+}
+
+/** Where two rounded boxes overlap: the common rectangle, each corner rounded as the box
+ *  whose corner it is (the rounder where both are). `null` where they do not overlap. */
+function overlapOf(a: DOMRect, ra: number[], b: DOMRect, rb: number[]): Rounded | null {
+    const left = Math.max(a.left, b.left);
+    const top = Math.max(a.top, b.top);
+    const right = Math.min(a.right, b.right);
+    const bottom = Math.min(a.bottom, b.bottom);
+    if (right - left < 1 || bottom - top < 1) return null;
+    // Corners run top-left, top-right, bottom-right, bottom-left, as `CORNERS` does.
+    const corner = (box: DOMRect, radii: number[], i: number) => {
+        const start = i === 0 || i === 3;
+        const x = start ? box.left - left : box.right - right;
+        const y = i < 2 ? box.top - top : box.bottom - bottom;
+        return Math.abs(x) < 0.5 && Math.abs(y) < 0.5 ? radii[i] : 0;
+    };
+    const radii = [0, 1, 2, 3].map((i) => Math.max(corner(a, ra, i), corner(b, rb, i)));
+    return { left, top, right, bottom, radii };
+}
+
+/** A rounded box as an SVG path, in the coordinates of an element placed at `box`. */
+function roundedPath(o: Rounded, box: DOMRect, k: number): string {
+    const x0 = (o.left - box.left) / k;
+    const y0 = (o.top - box.top) / k;
+    const x1 = (o.right - box.left) / k;
+    const y1 = (o.bottom - box.top) / k;
+    const [tl, tr, br, bl] = o.radii.map((r) => r / k);
+    return (
+        `M${x0 + tl},${y0} H${x1 - tr} A${tr},${tr} 0 0 1 ${x1},${y0 + tr} V${y1 - br} ` +
+        `A${br},${br} 0 0 1 ${x1 - br},${y1} H${x0 + bl} A${bl},${bl} 0 0 1 ${x0},${y1 - bl} ` +
+        `V${y0 + tl} A${tl},${tl} 0 0 1 ${x0 + tl},${y0} Z`
+    );
+}
+
+/** Clip the overlap out of a copy placed at `box`, keeping its shadow round it. */
+function clipOut(el: HTMLElement, o: Rounded, box: DOMRect, k: number): void {
+    const m = 400;
+    const w = box.width / k;
+    const h = box.height / k;
+    const outer = `M${-m},${-m} H${w + m} V${h + m} H${-m} Z`;
+    el.style.setProperty("clip-path", `path(evenodd, "${outer} ${roundedPath(o, box, k)}")`);
+}
+
 export interface UseDockExpandedSizeOptions {
     rootEl: Ref<HTMLElement | null>;
     contentEl: Ref<HTMLElement | null>;
@@ -146,6 +218,12 @@ export interface UseDockExpandedSizeReturn {
     anchor: () => void;
     /** Clear the origins `anchor` wrote. The morph calls this when it settles. */
     release: () => void;
+    /**
+     * Under reduced motion, where the dock lands in its new posture at once, cross-fade the
+     * plate between the box `first` read and the box it now rests in, and hold the face that
+     * left at the box it painted while it fades. The morph calls this after it lands.
+     */
+    fade: () => void;
 }
 
 type Span = { start: number; size: number };
@@ -636,11 +714,40 @@ export function useDockExpandedSize(
     let firstScroll: { left: number; top: number } | null = null;
 
     function rigidRegions(root: HTMLElement): HTMLElement[] {
-        return [...root.querySelectorAll<HTMLElement>(":scope > .dock-controls > .dock-persistent")];
+        return [
+            ...root.querySelectorAll<HTMLElement>(
+                ":scope > .dock-controls > .dock-persistent:not([data-copy])",
+            ),
+        ];
     }
 
     function panes(): HTMLElement[] {
         return [expandedEl.value, collapsedEl.value].filter((el): el is HTMLElement => !!el);
+    }
+
+    /** What the reduced-motion fade carries besides the plate and the faces: each
+     *  persistent region, and whatever a host placed in the dock's own box (a rim). */
+    function carried(root: HTMLElement): HTMLElement[] {
+        const own = [...root.children].filter(
+            (el): el is HTMLElement =>
+                el instanceof HTMLElement &&
+                !el.matches(".dock-plate, .dock-controls, .dock-run-status, [data-copy]"),
+        );
+        return [...rigidRegions(root), ...own];
+    }
+
+    /** What a region's fade in is set on: a region placed in the dock's box, or each box a
+     *  persistent region's content makes, as a filter on the region would make it the box
+     *  that a rim in its slot is placed in. A `display: contents` wrapper makes no box and
+     *  a filter on it paints nothing, so the fade goes through it to what it holds. The
+     *  region's own paint and a bare text node in it take no fade. */
+    function facesOf(region: HTMLElement): Array<HTMLElement | SVGElement> {
+        if (!region.matches(".dock-persistent")) return [region];
+        const boxes = (el: Element): Array<HTMLElement | SVGElement> =>
+            getComputedStyle(el).display === "contents"
+                ? [...el.children].flatMap(boxes)
+                : el instanceof HTMLElement || el instanceof SVGElement ? [el] : [];
+        return [...region.children].flatMap(boxes);
     }
 
     function first(): void {
@@ -650,8 +757,542 @@ export function useDockExpandedSize(
         firstBoxes = new Map(
             [root, ...rigidRegions(root), ...panes()].map((el) => [el, span(el, a)] as const),
         );
+        const style = getComputedStyle(root);
+        const plate = root.querySelector<HTMLElement>(":scope > .dock-plate:not([data-copy])");
+        const ink = plate ? getComputedStyle(plate) : null;
+        firstPaint = {
+            boxes: new Map(
+                [root, ...panes(), ...allCopies(root), ...carried(root)].map(
+                    (el) => [el, el.getBoundingClientRect()] as const,
+                ),
+            ),
+            radius: style.borderRadius,
+            corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
+            rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
+            shadow: style.boxShadow,
+            plate: Object.fromEntries(
+                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+                    (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
+                ),
+            ),
+        };
         const run = expandedEl.value;
         firstScroll = run ? { left: run.scrollLeft, top: run.scrollTop } : null;
+    }
+
+    /*
+     * THE REDUCED-MOTION CROSS-FADE. Under reduced motion the dock lands in its new posture
+     * in one frame, and nothing travels. What it painted must not cut either. The plate and
+     * the root's shadow stand down, and copies of the plate (`[data-copy]`) carry the
+     * change over `--dock-fade-reduced` on `--exit-curve`:
+     * - Where the two boxes overlap, one copy holds the glass at full strength throughout,
+     *   its ink eased from the old posture's to the new's, the veil's tier with it (a static
+     *   plate paints its veil as an image, on that tier). So the plate there never thins
+     *   and no second backdrop stacks on it.
+     * - Outside the overlap, the old box's glass fades out, in the paint and the tier it
+     *   showed, and the new box's fades in, each with its own shadow.
+     * - The two edges cross-fade, the old one out and the new one in.
+     * Each persistent region, and anything a host placed in the dock's box (a border rim),
+     * that the change moved fades out at the box it painted, as a copy that holds glass's
+     * own animations (a rim's glide) and runs the page's, as the region fades in where it
+     * now stands. The face that left fades out (layers.css) at the box it painted. The fade's
+     * own strength is a filter, `opacity()`, never an element's opacity, which stays the
+     * host's: a host's fade of the dock (a veil), running at the change or begun during it,
+     * goes on under the fade, the plate's copies taking the plate's opacity each frame, and
+     * the fade ends on it. At the end the plate is back where its copies stood. A change
+     * back to the box a running fade leaves (an open closed at once) plays that fade back
+     * from where it stands, the overlap still held and each region taking up the strength
+     * its copy there shows and, of glass's own animations, what the copy drew. Any other
+     * change made while a fade runs fades every copy out from the strength it shows, the
+     * overlap's in the look its ease shows, and fades the new box in.
+     * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
+     * it runs starts paused at its first keyframe, written in the element's own style too,
+     * so the change's first frame paints the start whether or not the engine has applied an
+     * animation made in the same task; a region's faces have their own style back from the
+     * second frame (`ownFilters`). They step together from that frame on, the faces'
+     * own fades and the leaving face's hide with them, and a long frame (the change's own
+     * layout and paint) carries at most 33 ms of the fade.
+     * [2026-12-01 · 11.2.0] ~~the box and the plate changed size in one frame while only
+     * the faces faded~~. [2026-12-03 · 11.2.0] ~~two whole copies crossing over~~: where
+     * the boxes overlapped they composited to three quarters at the middle of the fade, and
+     * the persistent regions and a rim in the box moved in one frame. ~~The fade on the
+     * page's clock~~: a frame after a fold on scroll came up to 70 ms late and drew half the
+     * fade, and WebKit could paint the first frame before the fade had started.
+     * [2026-12-04 · 11.2.0] ~~the fade set the plate's and each region's opacity~~: a host's
+     * fade of the dock was held off where the dock went and cut to when the fade ended.
+     * ~~The copies took the veil's tier from the dock~~: a static plate's veil changed tier
+     * in the change's first frame.
+     */
+    let firstPaint: {
+        boxes: Map<HTMLElement, DOMRect>;
+        radius: string;
+        corners: string[];
+        rounds: Map<HTMLElement, string>;
+        shadow: string;
+        plate: Record<string, string>;
+    } | null = null;
+    let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+    let ownShadow: string | null = null;
+    const shadowBack = (root: HTMLElement) => {
+        // A shadow the page has written there since (its write drops the priority) is the page's.
+        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
+        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
+        else root.style.removeProperty("box-shadow");
+    };
+    /** Each fade in where a region stands, with the filter its own style had before and the
+     *  one the fade wrote there. */
+    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+    /** The region each region copy was made from, and each of glass's own animations the
+     *  region has run since (a rim's glide): the time the copy holds one that was running
+     *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
+    const regionOf = new WeakMap<
+        HTMLElement,
+        [region: HTMLElement, drew: Map<Animation, number | null>]
+    >();
+    /** Glass's own animations a copy handed its times to, each with the time the fade's
+     *  clock has carried it to. */
+    let handed: Array<[animation: Animation, at: number]> = [];
+
+    /** Step a fade's paused animations together, one frame at a time, from the frame the
+     *  change is first drawn in, by `frameStep`, until each reaches its end. The handed
+     *  ones are left running and set to the same clock each frame, holding no fade, until
+     *  one stops running or its next step reaches its end. Each frame notes glass's own
+     *  animations a region begins while a copy of it shows, so a change back finds one that
+     *  has ended by then. */
+    function step(clock: NonNullable<typeof fading>): void {
+        let last: number | null = null;
+        let lifted = false;
+        const tick = (now: number) => {
+            if (fading !== clock) return;
+            if (last === null) clock.adopt();
+            else if (!lifted) {
+                lifted = true;
+                ownFilters();
+            }
+            clock.follow();
+            const by = last === null ? 0 : frameStep(now, last);
+            last = now;
+            for (const copy of rootEl.value ? allCopies(rootEl.value) : []) {
+                const [region, drew] = regionOf.get(copy) ?? [];
+                for (const animation of region?.getAnimations({ subtree: true }) ?? []) {
+                    if (!isOwnAnimation(animation) || drew?.has(animation)) continue;
+                    drew?.set(animation, 0);
+                }
+            }
+            let running = false;
+            for (const animation of clock.runs) {
+                if (animation.playState !== "paused") continue;
+                const end = Number(animation.effect?.getComputedTiming().endTime) || 0;
+                const at = Math.min(end, (Number(animation.currentTime) || 0) + by);
+                animation.currentTime = at;
+                if (at < end) running = true;
+            }
+            handed = handed.filter((held) => {
+                const [animation] = held;
+                held[1] += by;
+                const end = Number(animation.effect?.getComputedTiming().endTime);
+                if (animation.playState !== "running" || !(held[1] < end)) return false;
+                animation.currentTime = held[1];
+                return true;
+            });
+            if (running) requestAnimationFrame(tick);
+            else clock.done();
+        };
+        requestAnimationFrame(tick);
+    }
+
+    /** Give each face a region's fade in is set on the filter its own style had. The fade's
+     *  second frame does it, once the fade's animation paints its start: the first
+     *  keyframe's write starts a host's transition of the face's filter in WebKit, which
+     *  then turns back under the fade and is done long before the fade lets go. */
+    function ownFilters(): void {
+        for (const [el, , own, wrote] of regionFades) {
+            // A filter the page has written there since is the page's.
+            if (el.style.getPropertyValue("filter") !== wrote) continue;
+            if (own) el.style.setProperty("filter", own);
+            else el.style.removeProperty("filter");
+        }
+    }
+
+    /** End the regions' fades in. Each face takes its own filter back, and its style is
+     *  read, while its fade still holds the filter; only then does the fade go. Landing in
+     *  one style change with the cancel (a change in the fade's first frame), the write
+     *  would start a host's transition of the face's filter in WebKit from the first
+     *  keyframe. */
+    function letGo(): void {
+        ownFilters();
+        for (const [el] of regionFades) void getComputedStyle(el).filter;
+        for (const [, animation] of regionFades) animation.cancel();
+        regionFades = [];
+        handed = [];
+    }
+
+    /** Take a copy away with every animation set on it, so none outlives it. */
+    function drop(copy: HTMLElement): void {
+        for (const animation of copy.getAnimations({ subtree: true })) animation.cancel();
+        copy.remove();
+    }
+
+    /** Every copy the fade placed: the plate's and the carried regions'. */
+    function allCopies(root: HTMLElement): HTMLElement[] {
+        return [
+            ...root.querySelectorAll<HTMLElement>(":scope > [data-copy], :scope > .dock-controls > [data-copy]"),
+        ];
+    }
+
+    /** Hold a pane at a painted box (`null` lets it go); `k` is the dock's scale. */
+    function hold(pane: HTMLElement, box: DOMRect | null, k: number): void {
+        for (const property of ["box-sizing", "width", "height", "right", "bottom", "translate"]) {
+            pane.style.removeProperty(property);
+        }
+        if (!box) return;
+        pane.style.setProperty("box-sizing", "border-box");
+        pane.style.setProperty("width", `${box.width / k}px`);
+        pane.style.setProperty("height", `${box.height / k}px`);
+        pane.style.setProperty("right", "auto");
+        pane.style.setProperty("bottom", "auto");
+        const at = pane.getBoundingClientRect();
+        pane.style.setProperty(
+            "translate",
+            `${(box.left - at.left) / k}px ${(box.top - at.top) / k}px`,
+        );
+    }
+
+    function fade(): void {
+        const root = rootEl.value;
+        const paint = firstPaint;
+        const held = firstScroll;
+        firstBoxes = null;
+        firstPaint = null;
+        firstScroll = null;
+        const plate = root?.querySelector<HTMLElement>(":scope > .dock-plate:not([data-copy])");
+        const was = root ? paint?.boxes.get(root) : undefined;
+        if (!root || !plate || !paint || !was || typeof plate.animate !== "function") return;
+        const base = plate.getBoundingClientRect();
+        const k = base.width / getSize(plate, "horizontal");
+        if (!(k > 0)) return;
+
+        // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+        // veil that hides it), with a running fade's stand-down lifted for the read.
+        shadowBack(root);
+        plate.style.removeProperty("visibility");
+        const style = getComputedStyle(root);
+        const shadow = style.boxShadow;
+        const ink = getComputedStyle(plate);
+        const tier = ink.getPropertyValue("--dock-expand-t").trim();
+        const timing = {
+            duration: milliseconds(style.getPropertyValue("--dock-fade-reduced"), 140),
+            easing: style.getPropertyValue("--exit-curve").trim() || "ease-out",
+            fill: "forwards" as const,
+        };
+        // The plate's opacity stays the host's (a veil fading it goes on under the fade); its
+        // copies take it each frame. The fade's own strength is a filter, `opacity()` after an
+        // element's own filter, so it never sets an element's opacity, and a host's fade of a
+        // seat, running at the change or begun during it, shows through and is where it ends.
+        const live = () => getComputedStyle(plate).opacity;
+        const strength = live();
+        const fadeOf = (el: Element) => {
+            const k = /opacity\(([^)]+)\)$/.exec(getComputedStyle(el).filter)?.[1];
+            return k ? Number.parseFloat(k) / (k.endsWith("%") ? 100 : 1) : 1;
+        };
+        // Each animation starts paused, at its first keyframe in the element's own style as
+        // well, and `step` plays them together.
+        const runs: Animation[] = [];
+        const start = (el: HTMLElement | SVGElement, frames: Keyframe[]) => {
+            for (const [property, value] of Object.entries(frames[0] ?? {})) {
+                el.style.setProperty(property.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), String(value));
+            }
+            const animation = el.animate(frames, timing);
+            animation.pause();
+            runs.push(animation);
+            return animation;
+        };
+        const fadeBy = (el: HTMLElement | SVGElement, from: number, to: number) => {
+            const own = getComputedStyle(el).filter.replace(/^none$/, "");
+            return start(el, [{ filter: `${own} opacity(${from})`.trim() }, { filter: `${own} opacity(${to})`.trim() }]);
+        };
+        const fadeIn = (el: HTMLElement | SVGElement, from = 0) => fadeBy(el, from, 1);
+        const fadeOut = (el: HTMLElement | SVGElement, from = 1) => fadeBy(el, from, 0);
+        // A copy sits in the root's padding box, as the plate does, at a painted box.
+        const place = (el: HTMLElement, box: DOMRect) => {
+            el.style.setProperty("position", "absolute");
+            el.style.setProperty("inset", "auto");
+            el.style.setProperty("margin", "0");
+            el.style.setProperty("box-sizing", "border-box");
+            el.style.setProperty("left", `${(box.left - base.left) / k}px`);
+            el.style.setProperty("top", `${(box.top - base.top) / k}px`);
+            el.style.setProperty("width", `${box.width / k}px`);
+            el.style.setProperty("height", `${box.height / k}px`);
+        };
+        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). Each
+        // keeps the veil's tier it was cut at, and the copy that leaves the paint it showed,
+        // so neither the dock's next change nor a host rule keyed on the posture's class
+        // restyles it while it fades.
+        const old = { radius: paint.radius, shadow: paint.shadow, plate: paint.plate };
+        const copy = (part: "glass" | "edge", box: DOMRect, look?: typeof old) => {
+            const el = plate.cloneNode(false) as HTMLElement;
+            el.removeAttribute("style");
+            el.setAttribute("data-copy", part);
+            el.style.setProperty("opacity", strength);
+            el.style.setProperty("transition", "none", "important");
+            el.style.setProperty("pointer-events", "none");
+            el.style.setProperty("clip-path", "none");
+            el.style.setProperty("--dock-expand-t", tier);
+            if (look) {
+                el.style.setProperty("border-radius", look.radius);
+                for (const [property, value] of Object.entries(look.plate)) {
+                    if (value) el.style.setProperty(property, value);
+                }
+            }
+            if (part === "glass") {
+                el.style.setProperty("border-color", "transparent");
+                el.style.setProperty("box-shadow", look ? look.shadow : shadow);
+            } else {
+                el.style.setProperty("background", "transparent");
+                el.style.setProperty("backdrop-filter", "none");
+                el.style.setProperty("box-shadow", "none");
+                el.style.setProperty("--glass-grain-opacity", "0");
+            }
+            place(el, box);
+            return el;
+        };
+
+        // A fade already running. A change back to the box the running fade leaves plays
+        // its copies back from where they stand: the leaving box's copies return, the others
+        // fade out with the look they showed, and the overlap stays held while its ink eases
+        // back. Any other change: each copy keeps the box it painted, the hold the look its
+        // ease showed, and fades out from the strength it shows; the new box fades in whole.
+        // A copy sits in the root, so the change moved it with the root: put it back first.
+        const running = allCopies(root);
+        for (const el of running) {
+            const painted = paint.boxes.get(el);
+            if (painted) place(el, painted);
+        }
+        const near = (a: DOMRect, b: DOMRect) =>
+            Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.right - b.right), Math.abs(a.bottom - b.bottom)) < 0.5;
+        const back = running.filter((el) => (el.dataset.copy === "glass" || el.dataset.copy === "edge") && near(el.getBoundingClientRect(), base));
+        const returning = back.some((el) => el.dataset.copy === "glass");
+        let returned: Animation | null = null;
+        for (const el of running) {
+            const from = fadeOf(el);
+            const now = getComputedStyle(el);
+            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter, "--dock-t": now.getPropertyValue("--dock-t") };
+            for (const animation of el.getAnimations()) {
+                if (fading?.runs.includes(animation)) animation.cancel();
+            }
+            el.style.removeProperty("filter");
+            if (returning && el.dataset.copy === "hold") {
+                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter, "--dock-t": tier }]);
+            } else if (returning && back.includes(el)) {
+                const animation = fadeIn(el, from);
+                if (el.dataset.copy === "glass") returned = animation;
+            } else {
+                // The copy the playback lets go keeps the look it showed: its glass or its
+                // edge, as the posture it was cut in painted it; a hold, the ink and tier its
+                // ease showed.
+                const part = el.dataset.copy;
+                if (part === "hold") {
+                    el.style.setProperty("background-color", look.backgroundColor);
+                    el.style.setProperty("backdrop-filter", look.backdropFilter);
+                    el.style.setProperty("--dock-t", look["--dock-t"]);
+                }
+                if (returning && (part === "glass" || part === "edge")) {
+                    el.style.setProperty("border-radius", old.radius);
+                    const keep = part === "glass" ? ["background-color", "backdrop-filter"] : ["border-color"];
+                    for (const property of keep) {
+                        if (old.plate[property]) el.style.setProperty(property, old.plate[property]);
+                    }
+                }
+                fadeOut(el, from);
+            }
+        }
+        const larger = base.width * base.height >= was.width * was.height;
+        const enterGlass = returning ? null : copy("glass", base);
+        const enterEdge = returning ? null : copy("edge", base);
+        if (enterGlass && enterEdge && running.length === 0) {
+            // The overlap, held by one copy at full strength whose ink and veil's tier ease to
+            // the new posture's (the tier on `--dock-t`, a registered number, as the dock's
+            // own does not interpolate); outside it, each box's glass has its own fade.
+            const overlap = overlapOf(was, cornersOf(paint.corners, was, k), base, cornersOf(CORNERS.map((c) => ink.getPropertyValue(c)), base, k));
+            const leaveGlass = copy("glass", was, old);
+            const leaveEdge = copy("edge", was, old);
+            const glasses = larger ? [leaveGlass, enterGlass] : [enterGlass, leaveGlass];
+            plate.after(...glasses, leaveEdge, enterEdge);
+            fadeOut(leaveGlass);
+            fadeOut(leaveEdge);
+            if (overlap) {
+                for (const el of [leaveGlass, enterGlass]) clipOut(el, overlap, el === leaveGlass ? was : base, k);
+                const holding = copy("glass", base);
+                holding.setAttribute("data-copy", "hold");
+                holding.style.setProperty("box-shadow", "none");
+                holding.style.setProperty("clip-path", `path("${roundedPath(overlap, base, k)}")`);
+                holding.style.setProperty("--dock-expand-t", "var(--dock-t)");
+                leaveEdge.before(holding);
+                start(holding, [
+                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter, "--dock-t": paint.plate["--dock-expand-t"] || tier },
+                    { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter, "--dock-t": tier },
+                ]);
+            }
+        } else if (enterGlass && enterEdge) {
+            plate.after(enterGlass, enterEdge);
+        }
+        if (enterEdge) fadeIn(enterEdge);
+        const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
+        if (!enter) return;
+        plate.style.setProperty("visibility", "hidden");
+        ownShadow = root.style.getPropertyValue("box-shadow");
+        root.style.setProperty("box-shadow", "none", "important");
+
+        // Each region the change moved fades out where it painted, as a copy, as it fades
+        // in where it stands. A copy is inert, with no id or name, and keeps the radius it
+        // showed (a border rim takes the root's).
+        const fadeNow = new Map(carried(root).map((region) => [region, fadeOf(facesOf(region)[0] ?? region)] as const));
+        letGo();
+        for (const region of carried(root)) {
+            const from = paint.boxes.get(region);
+            const at = region.getBoundingClientRect();
+            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
+            // A clone takes no animation: each one in the region (a rim's glide, a transition)
+            // is set on the copy, so the copy paints what the region painted. Glass's own, and
+            // any that is not running, are held where they stand, so nothing of glass's moves
+            // at the old place while it fades. A page's own that runs on the document's clock
+            // runs on in the copy from its start time at its rate (from its time, before it
+            // has a start), so the copy shows the page's time. One on a scroll's timeline (its
+            // time a percentage) is left out. Only glass's own are noted.
+            const ghost = region.cloneNode(true) as HTMLElement;
+            const nodes = [region, ...region.querySelectorAll("*")];
+            const copies = [ghost, ...ghost.querySelectorAll("*")];
+            const holds = new Map<Animation, number | null>();
+            for (const animation of region.getAnimations({ subtree: true })) {
+                const effect = animation.effect;
+                const time = animation.currentTime;
+                if (isOwnAnimation(animation)) holds.set(animation, null);
+                if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
+                if (typeof time !== "number") continue;
+                const twin = copies[nodes.indexOf(effect.target)];
+                if (!twin) continue;
+                const held = twin.animate(effect.getKeyframes(), {
+                    ...effect.getTiming(),
+                    composite: effect.composite,
+                    pseudoElement: effect.pseudoElement,
+                });
+                const runs = animation.playState === "running" && !holds.has(animation);
+                if (runs && animation.timeline === held.timeline) {
+                    held.playbackRate = animation.playbackRate;
+                    if (animation.startTime === null) held.currentTime = time;
+                    else held.startTime = animation.startTime;
+                    continue;
+                }
+                held.pause();
+                held.currentTime = time;
+                if (!holds.has(animation)) continue;
+                holds.set(animation, animation.playState === "running" ? time : null);
+            }
+            regionOf.set(ghost, [region, holds]);
+            ghost.setAttribute("data-copy", "region");
+            ghost.setAttribute("aria-hidden", "true");
+            ghost.inert = true;
+            for (const named of [ghost, ...ghost.querySelectorAll("[id], [name]")]) {
+                named.removeAttribute("id");
+                named.removeAttribute("name");
+            }
+            ghost.style.setProperty("pointer-events", "none");
+            ghost.style.setProperty("border-radius", paint.rounds.get(region) ?? "");
+            place(ghost, from);
+            if (region.classList.contains("dock-persistent-start")) region.before(ghost);
+            else region.after(ghost);
+            // The copy's stylesheet starts its CSS animations afresh (an entrance the region
+            // has ended would run again): the copy keeps only those set above, and its own on
+            // a scroll's timeline, which it was not given.
+            const page = ghost.ownerDocument.timeline;
+            for (const css of ghost.getAnimations({ subtree: true })) {
+                if ("animationName" in css && css.timeline === page) css.cancel();
+            }
+            fadeOut(ghost, fadeNow.get(region));
+            // A copy of it still fading where it now stands (a change back) hands the region
+            // its strength, so that place never dims, and the time of each of glass's own
+            // animations (a rim's glide) the copy drew running, so the place goes on from what
+            // the copy drew; one begun since the copy was made goes on from its start. Either,
+            // though it has ended since, so glides that add up stay in step. Those are set to
+            // the fade's clock each frame for its length, as the change's long frame would
+            // otherwise carry them on in one step. A page's own animations are never touched:
+            // the region keeps them on the page's clock, as its copy did.
+            const left = running.find(
+                (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+            );
+            const drew = left && regionOf.get(left)?.[1];
+            const now = region.getAnimations({ subtree: true }).filter(isOwnAnimation);
+            for (const animation of drew ? new Set([...drew.keys(), ...now]) : []) {
+                const time = drew?.has(animation) ? drew.get(animation) : 0;
+                const end = Number(animation.effect?.getComputedTiming().endTime);
+                const state = animation.playState;
+                if (time == null || state === "paused" || state === "idle") continue;
+                if (animation.playbackRate !== 1 || !(time < end)) continue;
+                if (typeof animation.currentTime !== "number") continue;
+                animation.currentTime = time;
+                handed.push([animation, time]);
+            }
+            const kept = left ? fadeOf(left) : 0;
+            if (left) drop(left);
+            for (const el of facesOf(region)) {
+                const own = el.style.getPropertyValue("filter");
+                const fade = fadeIn(el, kept);
+                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
+            }
+        }
+
+        // The face that left fades out where it painted (a run keeps the scroll it showed).
+        for (const pane of panes()) {
+            const leaving = !pane.classList.contains("is-active");
+            hold(pane, leaving ? (paint.boxes.get(pane) ?? null) : null, k);
+            if (leaving && pane === expandedEl.value && held) {
+                if (pane.scrollLeft !== held.left || pane.scrollTop !== held.top) {
+                    pane.scrollTo({ left: held.left, top: held.top, behavior: "instant" });
+                }
+            }
+        }
+
+        // The faces' own fades (layers.css) step on the same clock: those running now, and
+        // from its start those the change's own patch starts after this (the leaving face's
+        // hide), taken on its first frame, so the face hides when its fade ends.
+        const adopt = (from?: number) => {
+            for (const pane of panes()) {
+                for (const animation of pane.getAnimations()) {
+                    if (!("transitionProperty" in animation) || runs.includes(animation)) continue;
+                    animation.pause();
+                    if (from !== undefined) animation.currentTime = from;
+                    runs.push(animation);
+                }
+            }
+        };
+        adopt();
+
+        // The plate comes back when every fade has run its length, with nothing between.
+        const clock = {
+            runs,
+            adopt: () => adopt(0),
+            follow: () => {
+                const opacity = live();
+                for (const el of allCopies(root)) {
+                    if (el.matches(".dock-plate")) el.style.setProperty("opacity", opacity);
+                }
+            },
+            done: () => {
+                fading = null;
+                for (const animation of runs) {
+                    if (animation.playState === "paused") animation.finish();
+                }
+                for (const el of allCopies(root)) drop(el);
+                letGo();
+                plate.style.removeProperty("visibility");
+                shadowBack(root);
+                ownShadow = null;
+                for (const pane of panes()) hold(pane, null, 1);
+            },
+        };
+        fading = clock;
+        step(clock);
     }
 
     function release(): void {
@@ -814,5 +1455,5 @@ export function useDockExpandedSize(
         }
     }
 
-    return { measure: () => capture(true), first, anchor, release };
+    return { measure: () => capture(true), first, anchor, release, fade };
 }

@@ -149,9 +149,10 @@
     }
 
     /* Under reduced motion a posture or face change cross-fades in place. The box lands
-       at once (the spring lands in one frame) and nothing travels; the leaving pane
-       fades out over `--dock-fade-reduced` (shell.css) on `--exit-curve` and then hides,
-       and the entering pane fades in on the same clock and shows at once. `!important`,
+       at once and nothing travels; the leaving pane fades out over `--dock-fade-reduced`
+       (shell.css) on `--exit-curve`, at the box it painted, and then hides, and the
+       entering pane fades in on the same clock and shows at once. The plate cross-fades
+       between its two boxes on the same clock (dockMorphMeasure's `fade`). `!important`,
        as the reduced-motion fallback is a later layer.
        [2026-11-28 · 11.1.2] ~~over `--duration-fast`~~ (200 ms): a reduced-motion fade
        keeps a clock of 150 ms or less. */
@@ -208,8 +209,8 @@
        middle), and on the dock spring each fade lasts about 80 ms or more with no 60 Hz
        step above 0.25. The entering face is the pane, the one box every seat it brings
        is in, whatever the host authored inside it. At rest neither rule applies, so a
-       settle changes no opacity. Under reduced motion the scalar lands in one frame and
-       the panes' own fade (above) carries the change.
+       settle changes no opacity. Under reduced motion no morph runs: the dock lands at
+       once and the panes' own fade (above) carries the change.
        [2026-11-23 · 11.1.2] ~~`opacity: calc(1 - var(--dock-morph-t))` on the
        leaving pane~~ and ~~the per-child reveal~~ (below): the leaving face held 0.7
        while the entering face reached 0.6 in the same frame, and the entering seats went

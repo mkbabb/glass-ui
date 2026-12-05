@@ -26,7 +26,7 @@ export interface UseDockMorphOrchestratorOptions {
      */
     geometry: Pick<
         UseDockExpandedSizeReturn,
-        "first" | "measure" | "anchor" | "release"
+        "first" | "measure" | "anchor" | "release" | "fade"
     >;
 }
 
@@ -81,6 +81,16 @@ export function useDockMorphOrchestrator(
         if (!element) return;
 
         options.onMorphActiveChange?.(true);
+        // Under reduced motion the dock lands in its new posture at once, and nothing
+        // travels: the plate cross-fades between its two boxes (`fade`) and the faces fade
+        // on their own clock (layers.css).
+        // [2026-12-01 · 11.2.0] ~~the spring jumped its scalar 0 to 1 in one frame~~, and
+        // the plate changed size in that frame.
+        if (prefersReducedMotion.value) {
+            settle();
+            geometry.fade();
+            return;
+        }
         element.setAttribute("data-morphing", "");
 
         const liveScalar = Number.parseFloat(
@@ -100,8 +110,7 @@ export function useDockMorphOrchestrator(
                 // nothing moves after the spring first reaches its target. Its own settle
                 // waits for |v| < 1e-3/s and came 280 to 300 ms later, with the reserved
                 // box and the scale held through that pause, then stepped. A live spring
-                // only: under reduced motion it has settled already and `onSettle` lands
-                // it.
+                // only: a spring that has settled already lands through `onSettle`.
                 if (value >= 1 && dockSpring.live) settle();
             },
             onSettle: settle,

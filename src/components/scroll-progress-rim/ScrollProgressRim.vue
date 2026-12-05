@@ -34,6 +34,7 @@ function frameOfChange(): number {
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
+import { ownAnimation } from "../../composables/motion/core/ownAnimation";
 import type { ScrollProgressRimProps } from "./types";
 
 defineOptions({ name: "ScrollProgressRim" });
@@ -132,7 +133,8 @@ onMounted(listenForTheReader);
  *  engine that cannot read the stylesheet's curve (`linear()` came in Safari 17.2) glides
  *  on `ease-out`; one that refuses the glide draws the change in its frame. The glide
  *  fills backwards: an engine can draw the change's first frame at a time before the
- *  glide's start (WebKit does), and that frame then draws where the ring stood. */
+ *  glide's start (WebKit does), and that frame then draws where the ring stood. The glide
+ *  is marked as glass's own, so a dock's reduced-motion fade may take it up. */
 function glide(by: number): Animation | null {
     const el = rim.value;
     if (!el || typeof el.animate !== "function") return null;
@@ -143,9 +145,11 @@ function glide(by: number): Animation | null {
     const curve = style.getPropertyValue("--_scroll-progress-rim-ease").trim();
     for (const easing of [curve || "ease-out", "ease-out"]) {
         try {
-            return el.animate(
-                { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
-                { duration, easing, composite: "add", fill: "backwards" },
+            return ownAnimation(
+                el.animate(
+                    { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
+                    { duration, easing, composite: "add", fill: "backwards" },
+                ),
             );
         } catch {
             // The next curve, else none.

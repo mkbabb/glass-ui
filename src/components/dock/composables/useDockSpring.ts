@@ -11,11 +11,11 @@ import { frameStep } from "../../../composables/motion/spring/exitClock";
  * continuous re-base, and teardown live here — the sole `new SpringProgress` site.
  *
  * `SpringProgress` carries no static value.js edge, so this leaf never imports
- * `AnimationGroup`/`./engine`. The dock morph is ALWAYS PRM-aware: the one spring is
- * armed with `respectReducedMotion: true`, which JUMPS the scalar 0→target in one frame
- * under `prefers-reduced-motion: reduce` (no in-between motion frames — no
- * blur/sliver). `DOCK_SPRING` stays byte-fenced in `../constants`; the caller
- * passes its `.response`/`.dampingFraction` through.
+ * `AnimationGroup`/`./engine`. The spring is ALWAYS PRM-aware: it is armed with
+ * `respectReducedMotion: true`, which JUMPS the scalar 0→target in one frame under
+ * `prefers-reduced-motion: reduce`, so a caller that must not cut fades instead (the
+ * dock morph runs no spring there: `useDockMorph`). `DOCK_SPRING` stays byte-fenced in
+ * `../constants`; the caller passes its `.response`/`.dampingFraction` through.
  *
  * THE CLOCK IS CAPPED AT ONE 30 HZ FRAME. The spring is ticked here, on each animation
  * frame, by the time since the frame before it, held to one 30 Hz frame (`frameStep`,
