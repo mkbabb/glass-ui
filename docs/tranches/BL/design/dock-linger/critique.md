@@ -294,3 +294,158 @@ The fix: the note says the rail "follows the same rule … waits by its dwell". 
   - `c2x` is `c2` with the one `onFocusIn` line in B3;
   - `build-menu.sh` builds the menu page, and the build's `tools/r2/build.sh` builds the witness.
 - `engine.sh`, `webkit-rest.sh`, `probe.mjs`, `md.py` and `table.py` read them. `mutate.sh` and `units.sh` run the unit checks.
+
+## Round 3 (critic: claude-opus-5-5, 2026-12-05, 03:12 to 04:00 by this Mac's clock)
+
+**Verdict: holds after fixes.** Round 2's items are cured as the record says. Every witness the brief names bites on the base and holds on the cure in both engines, light and dark, with and without Reduce Motion. Two items block. Both are faults this row adds or makes worse. Both reach glass's own overlays at their defaults, and each has a cure at the root of five or six lines, read in both engines on a probe tree.
+- **B5.** After a mouse pick, a glass Select hands focus back to its trigger with a ring, and `focusRests` reads that as keyboard focus. A hover dock that a reader used only with the mouse then stays open after the pointer passes over it and leaves. The base folds it six seconds after that leave.
+- **B6.** The gap fold happens at glass's default offset too. Suppose a no-hold DropdownMenu is open and the pointer leaves the dock onto the page beside it, then moves into the menu. The dock folds about 0.7 s after the leave and takes the menu with it before the pick. The base keeps both, and the pick lands. The record says only an offset wider than the dock's padding causes this.
+
+### What I read and on what
+
+- `release/11.2.0` read `90cb12268` at 03:12 (`~/Programming/.glass-release-1120` HEAD and the main checkout's ref; newest tag `v11.2.0-rc.4`). At 03:58 it read `544f552aa`, the shadow-root menu row (landed 03:44). That row changes no dock file, and `cure.patch` applies there. Every reading below ran on `90cb12268`.
+- `cure.patch` is `7ab178e10142c847275a58cb44d2ba2ddad6b6a46b4d3b967ae6adb01df0903b`, the sha in LANDING. It applies cleanly and touches 8 files (+494 −88).
+- Trees, each its own git root with `node_modules` a link (`tools/critic-r3/tree.sh`):
+  - `k3b0`: `git archive 90cb12268` without `docs/`;
+  - `k3`: the same with the cure;
+  - `k3k`: `k3` with B5's probe cure, and `k3p`: `k3` with B6's probe cure (below). Neither is ever a patch to land;
+  - `k3stk`, for the stack.
+- I read every file in the record folder, every hunk of the patch, the cured `useDockState.ts` in full, rounds 1 and 2 of this file, and the round-3 driver's rulings.
+- Consumers, read only: atlas's newest line (`.u-build/o65-maps-atlas` at `eb4e7cd`, 03:15, glass 11.2.0-rc.3), and value.js (`b447e4304`), keyframes (`fae4b7c4`), fourier (`8fa4188`) and daraksha (`2ae018b`) at `origin/master`. Also glass's own demo docks (`demo/stories/dock/*`, `demo/shell/*`).
+
+### What holds, read again independently
+
+- **Units** (vitest, two workers):
+  - the rule file: 18 of 18 pass on the cure; on the base, with the file copied in, 16 fail and 2 pass, as ROOT says (`readings/critic-r3/unit-rule-k3.log`, `unit-rule-k3b0.log`);
+  - the dock folder and the build's 18 neighbours (less drive-tokens) on the cure: 57 files, 542 passed, 2 expected fails, 1 skipped (`unit-dock-k3.log`). That is the build's 539 on `76414be25` plus the touch-press row's tests.
+- **Types.** `vue-tsc --noEmit -p tsconfig.src.json` on the cure: clean.
+- **Browser.** My page (`tools/critic-r3/slim/mounts/k3.vue`) is the build's round-3 witness with three more seats: a text field, Speed (a glass Select that takes no hold, as in glass's own transport story) and Scene (a glass Select that holds the dock while open, keyframes' recipe). The probe (`tools/critic-r3/probe.mjs`) launches one browser per run and opens one context per cell, both closed in a `finally`. It serves the build through `page.route` with no server. Chromium runs through `guarded`, WebKit through `guarded --exclusive webkit`. Each time runs from the event to the class change that starts the fold. In brackets: the fold's in-between width frames in its first 1.2 s, and under Reduce Motion the most animations running in the dock in any of those frames.
+
+The brief's witnesses, base / cure:
+
+| cell | Chromium 149, light, full | Chromium 149, dark, reduce | WebKit 26.5, light, full | WebKit 26.5, dark, reduce |
+| --- | --- | --- | --- | --- |
+| sweep | 6,013 ms (31 f) / 414 ms (30 f) | 6,012 ms (0 f, 8 a) / 412 ms (0 f, 8 a) | 6,022 ms (14 f) / 418 ms (16 f) | 6,013 ms (0 f, 8 a) / 415 ms (0 f, 8 a) |
+| d4800 | 6,012 ms / 2,436 ms | 6,011 ms / 2,436 ms | 6,022 ms / 2,431 ms | 6,017 ms / 2,430 ms |
+| rest 8 s | – | open / open | – | open / open |
+| focus 3 s | 6,012 ms / 1,531 ms | 6,014 ms / 1,525 ms | 6,020 ms / 1,539 ms | 6,013 ms / 1,536 ms |
+| escape | 14 ms (31 f) / 11 ms (31 f) | 11 ms (0 f, 8 a) / 9 ms (0 f, 8 a) | 16 ms / 23 ms | 15 ms (0 f, 8 a) / 16 ms (0 f, 8 a) |
+| outside | 12 ms / 11 ms | 11 ms (0 f, 9 a) / 9 ms (0 f, 9 a) | 20 ms / 19 ms | 19 ms (0 f, 9 a) / 19 ms (0 f, 9 a) |
+
+- A sweep folds about 0.41 s after the leave, 4.8 s inside waits about 2.43 s, and 3 s of focus waits about 1.53 s. A resting pointer holds the dock, and Escape and a press outside fold it at once, in both engines, light and dark, with and without Reduce Motion.
+- Under Reduce Motion the width lands in one frame on both trees, and 8 to 9 animations run in the dock during the fold. That is GM-12's fade, so the reduced fold is a fade on both trees, never a cut.
+- A minute inside was not read again in a browser. The ceiling is six seconds, as ruled, and the unit "a minute inside lingers six seconds" passes.
+- Round 2's items, read again on my page: `kbreturn` (open 9 s after Back, then Escape folds it in 10 ms in Chromium and 19 ms in WebKit; base 6,818 and 6,825 ms), `clickleave` (413 and 423 ms; base 6,011 and 6,019) and `menupick` (411 and 424 ms; base open at 15 s), light with full motion.
+- **Stack** (`k3stk`; `readings/critic-r3/stk/`):
+  - M-26 and GM-12 as landed read as LANDING says. On the head without M-26, or without only M-26's `useDockState.ts` hunks, the cure fails at `useDockState.ts:504`. GM-12 does not reverse on the head (`dockMorphMeasure.ts:121`). Under the cure, GM-12's README hunks reverse and M-26's state hunks do not.
+  - The three rows in review were re-cut after LANDING was written (N10). As they stand, each applies before the cure and after it, and both orders give tree `66d950db`, with the cure and the run mark each reversing on it.
+- **Semver.** `package.json` has 70 entries. `./dock` maps to `dist/dock.js`, and the dock barrel does not re-export `constants.ts`, so `DOCK_COLLAPSE_DELAY_MS` and `dockLinger` are on no entry. No public name is added or removed.
+- **Writing law.** `rg -P -i -f register-lint.pattern` finds 0 hits in ROOT.md, LANDING.md, SITES.md and cure.patch. The added src lines carry no ids. The nine notes are signed "Thanks,\nMike".
+- **Consumers' own menus** hold their docks, as ROOT says: fourier's Sections (`holdDockWhileOpen`), keyframes' Selects and surface menu (its popup mutex, `ChromeDock.vue:413`; `TransportDock.vue:387`) and its `MbabbMenu` (`useOptionalDockContext`), value.js's popup mutex (`Dock.vue:256`), daraksha's linger block and `dockHold.ts`, and atlas's rail lists (its portal claim). Atlas's figure dock pins on a press. No consumer meets B6 today. B5 reaches consumers, below.
+
+### Blocking
+
+**B5. A glass Select's returned focus holds a dock that the reader used only with the mouse.**
+
+How it reads (`readings/critic-r3/*-sel.json`, `*-new-dr.json`, `*-smoke*.json`):
+- After a mouse pick, glass's Select puts focus back on its trigger, and the trigger matches `:focus-visible`, in both engines (`ringAfterPick: true` on every tree). The focus inside the open listbox matches it too (`ringInMenu: true`). `focusRests()` takes that as keyboard focus.
+- Cell `selpass`: hover the dock open, 1 s, click Speed (no hold), move to an item, 1.5 s, click it, move back over the dock, 1.5 s, leave. Cell `selheldpass` is the same with Scene (held). Base / cure / `k3k`:
+
+| cell | Chromium, light, full | Chromium, dark, reduce | WebKit, light, full | WebKit, dark, reduce |
+| --- | --- | --- | --- | --- |
+| selpass | 6,013 ms / open at 12 s / 1,419 ms | 6,009 ms / open at 12 s / 1,414 ms | 6,018 ms / open at 12 s / 1,445 ms | 6,019 ms / open at 12 s / 1,438 ms |
+| selheldpass | 6,010 ms / open at 12 s / 1,425 ms | – | 6,022 ms / open at 12 s / 1,433 ms | – |
+
+- On the cure, focus is still on the Select's trigger, with a ring, 12 s after the leave. A press outside then folds the dock in 8 to 21 ms.
+- `selheld` (the held Select, no pass): open 10 s after the pick on the base, the cure and `k3k`, in both engines. This is round 2's B3 for a Select. Round 3's `onFocusIn` line does not reach it, because the returned focus shows a ring.
+- WebKit's `selpick`: after the pick, the pointer's path over the page crossed the dock. The base folds 6,192 ms after the pick, and the cure is open at 10 s.
+
+Why it blocks:
+- It is the fault class of round 2's B3, an unheld hover dock that does not fold after mouse use. This time it is worse than the base: the base folded six seconds after the pointer next left, and the cure waits for a press outside or for focus to move.
+- The record says otherwise. The README holds the dock for "keyboard focus (focus that shows a ring)". The CHANGELOG says the focus "a menu or popover hands back after a mouse closed it" doesn't hold. And SITES tells keyframes and value.js their docks now fold after a mouse pick.
+- It reaches sites today:
+  - keyframes' chrome dock (the scene and controls Selects) and transport dock (the channel Select), all held and all glass Selects;
+  - value.js's dock (`DockViewSelect`, a glass Select held through its mutex);
+  - atlas's rail lists (`DockSectionSelect`, `DockDashboardSelectLive`, `DockSavedViewsLive`). These return focus to their trigger by default. Atlas's own bloom reads keyboard focus by a key (`holdsKeyboardFocus = keyed && …`, `Dock.vue:206`) and lets go, glass's `release()` starts the linger, and the ring re-arms it. That is by reading; I did not run atlas's page.
+  - glass's own transport story (`demo/stories/dock/transport.stage.vue`, Speed, no hold).
+
+The cure, at the root: read keyboard focus from the reader's last input, as atlas's rail and daraksha's linger block already do, in place of `:focus-visible`. `k3k` carries it (+6 −1 in `useDockState.ts`):
+- a module flag `let keyed = false;` beside the pointer record;
+- `keyed = false;` in the record's `pointerdown`;
+- one more record entry, `["keydown", () => (keyed = true)]`;
+- `focusRests()` asks `keyed &&` where it asked `at.matches(":focus-visible") &&`.
+
+Escape counts as a key, so the atlas panel's case (B1 and B2) is kept.
+
+What `k3k` reads:
+- `selpass` and `selheldpass` fold by half the dwell (1,414 to 1,445 ms) in both engines;
+- `kbreturn` holds (open at 9 s, then Escape folds it in 11 ms in Chromium and 22 ms in WebKit);
+- `clickleave` folds at 413 and 418 ms, and `menupick` at 413 and 421 ms;
+- `field` holds, because typing is keys.
+
+The rule file's five focus cases stand in for the keyboard with `focus()` and happy-dom's `:focus-visible`. With the key read, each needs a `keydown` first (`k3k`: 13 pass, those 5 fail; `unit-rule-k3k.log`). Add a case for a pointer pick whose returned focus shows a ring: it holds nothing.
+
+**B6. The gap fold happens at glass's default offset, on a path that leaves the dock beside the menu.**
+
+How it reads:
+- Cell `dogleg`:
+  - hover the dock open, 1 s, click Views (a glass DropdownMenu, no hold, default 4 px offset; it opens below, 128 by 114 px, overlapping the 56 px dock's lower edge by 4 px);
+  - move along the dock to 30 px left of the menu, then 24 px past the dock's lower edge onto the page, then right into "List";
+  - rest 1.5 s, and pick if the menu is still there.
+- Base / cure / `k3p`:
+
+| | Chromium, light, full | Chromium, dark, reduce | WebKit, light, full | WebKit, dark, reduce |
+| --- | --- | --- | --- | --- |
+| base | menu open at the rest, pick lands | the same | the same | the same |
+| cure | folds 698 ms after the leave, menu gone, no pick | 689 ms, no pick | 732 ms, no pick | 737 ms, no pick |
+| `k3p` | menu open, pick lands, folded by 8 s | the same | the same | the same |
+
+- `k3k` reads as the cure (695 and 728 ms), so B5's cure does not touch this.
+- The base keeps the dock because the leave starts its six-second window, and the pick's returned focus clears that window (base `onFocusIn`).
+- A Select reached along the same path holds on the cure (`seldogleg`, Chromium): its listbox focus shows a ring. Under B5's cure it would meet this as the menu does.
+
+Why it blocks:
+- ROOT says that at glass's default offset the leave goes straight into the menu, so the wait never starts. SITES tells sites that only "a side offset wider than the dock's own padding" meets it. In fact any path from the dock onto the page while a no-hold menu is open starts the wait, at any offset.
+- Here the fold closes a menu under a reader moving to it, 0.7 s after the leave, where the base let the pick land.
+- No consumer meets it today, since each of their menus holds its dock. Glass's DropdownMenu at its defaults does meet it, as does any site that adopts one in a hover dock.
+
+The cure, at the root: at the timer, an open overlay of the dock's own holds it, as resting keyboard focus does. `k3p` carries it (+5 −1):
+- `const portalOpen = () => !!dockId && !!globalThis.document?.querySelector(\`[data-glass-dock-owner="${dockId}"]\`);`
+- the timer's `if (focusRests()) return scheduleCollapse();` becomes `if (focusRests() || portalOpen()) return scheduleCollapse();`.
+
+It counts no pointer time on the portal, so ruling (b) stands. It holds while an overlay of the dock's own is open, as `keep-dock-open` does, and the dock folds within one linger after the overlay closes.
+
+If the orchestrator rules against it, the README, SITES and the CHANGELOG line must say that at any offset, a path from the dock onto the page while a no-hold menu is open starts the wait, and the fold takes the menu.
+
+### Not blocking, to fix in the same pass
+
+**N8. The CHANGELOG line's last sentence** says "A dock that opens on a press … keep[s] the six-second window". A press opens a dock pinned, and a pinned dock has no window: it folds on a press outside, Escape or focus leaving. Only a press dock mounted open has the window, from mount. SITES' general bullet says this correctly; the CHANGELOG line should match it.
+
+**N9. A field the reader typed in now holds the dock.** `field` (Chromium, light, full): hover open, click the text field, type, leave. The base folds 6,012 ms after the leave with focus in the field, and the cure is open at 12 s (also on `k3k`, since typing is keys). It is a change consumers will see, and the CHANGELOG names only keyboard focus. Name fields in the CHANGELOG and the README.
+
+**N10. LANDING's stack table is stale on two rows.**
+- The run mark was re-cut to `e99a0faa…` (03:27). It now touches `src/components/dock/README.md`, which the cure also changes; LANDING says "No shared file". Both orders still apply and give one tree.
+- The shadow-root menu was re-cut to `b8400c52…` (03:16) and landed as `544f552aa` at 03:44. It shares no file with the cure.
+
+Restate the base as `544f552aa`.
+
+**N11. The B3 unit** stands in a returned focus with no ring. Glass's Select returns focus with one in both engines. B5's added case covers it.
+
+### Notes for the orchestrator
+
+- **Ruling (b) and B6.** The ruling deferred counting the pointer's time on a portal. B6's cure counts nothing: it holds while the dock's own overlay is open. The alternative cure is for glass's DropdownMenu and Select to take the dock's hold, as Popover's `keep-dock-open` does, which is wider than this row.
+- **B5 and B6 together.** I read each probe cure alone and never both together. They change different lines: B5's changes the read in `focusRests()`, and B6's adds a check at the timer.
+- **Not run, by me:**
+  - Safari, devices and Firefox; touch in an engine;
+  - the consumers' own pages (atlas's rail in B5 is by reading);
+  - the `tests-visual` specs and the bundle ratchet;
+  - a minute inside in a browser;
+  - `rest` in light with full motion;
+  - `selheld`, `selheldpass` and `field` in dark with Reduce Motion, and `field` in WebKit;
+  - `k3k` and `k3p` over the brief's full matrix: each read only the cells named above.
+
+### Trees
+
+- Mine (`trees/k3b0`, `k3`, `k3k`, `k3p`, `k3stk`, 29 MB each, and `k3chk`, 1.3 MB, an archive of the dock folder at `544f552aa` for the apply check) were deleted between 03:58 and 03:59, once their readings were taken. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+- The rounds-2 and -3 trees of the build and the round-2 critic (`c2`, `c2b0`, `c2x`, `r3`, `r3b0`, `r3x`, `r3stk`, `.r3stk-landed`, `.r3stk-jxuU`) are not mine and remain.
+- `tools/critic-r3/` remakes mine. `tree.sh 90cb12268 <name> [patch]` makes a tree; `k3k` and `k3p` are `k3` with the edits above. `build.sh` builds the page, and `engine.sh` runs the probe. Readings are in `readings/critic-r3/`.

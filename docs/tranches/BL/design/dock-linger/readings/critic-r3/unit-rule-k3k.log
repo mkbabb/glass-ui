@@ -1,0 +1,116 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k3k
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (18 tests | 5 failed) 217ms
+   × a dock opened by focus folds by its focus dwell 22ms
+   × focus in a menu of its own counts as time inside 10ms
+   × focus resting in it holds it when the last hold lets go; its leaving starts the linger 9ms
+   × focus resting in a menu of its own holds it; leaving the menu for the page folds it 10ms
+   × keyboard focus in a dock inside a shadow root holds it too 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a dock opened by focus folds by its focus dwell
+AssertionError: folded 1550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:105:66
+    103|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    104|     await d.wait(100);
+    105|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    106| }
+    107|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:182:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus in a menu of its own counts as time inside
+AssertionError: folded 1550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:105:66
+    103|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    104|     await d.wait(100);
+    105|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    106| }
+    107|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:194:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in it holds it when the last hold lets go; its leaving starts the linger
+AssertionError: focus never left; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:205:75
+    203|     d.vm.release();
+    204|     await d.wait(10_000);
+    205|     expect(d.expanded(), "focus never left; open 10 s after the releas…
+       |                                                                           ^
+    206|     d.outside.focus();
+    207|     await foldsAt(d, 6000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in a menu of its own holds it; leaving the menu for the page folds it
+AssertionError: focus in its menu; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:218:76
+    216|     d.vm.release();
+    217|     await d.wait(10_000);
+    218|     expect(d.expanded(), "focus in its menu; open 10 s after the relea…
+       |                                                                            ^
+    219|     d.outside.focus();
+    220|     await d.wait(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > keyboard focus in a dock inside a shadow root holds it too
+AssertionError: focus inside the shadow root holds it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:321:76
+    319|     handle.onMouseLeave();
+    320|     vi.advanceTimersByTime(10_000);
+    321|     expect(handle.expanded.value, "focus inside the shadow root holds …
+       |                                                                            ^
+    322|     button.blur();
+    323|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 13 passed (18)
+   Start at  03:51:51
+   Duration  1.68s (transform 703ms, setup 67ms, import 1.04s, tests 217ms, environment 185ms)
+

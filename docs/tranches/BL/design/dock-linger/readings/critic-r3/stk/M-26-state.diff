@@ -1,0 +1,35 @@
+commit a3201a55f6ee037eb74b8656bacd6f5afb3ac4a6
+Author: Mike Babb <mike7400@gmail.com>
+Date:   Sat Dec 5 01:51:36 2026 -0500
+
+    feat(dock): a dock's capsule, whose seats part from the folded dock when it opens
+    
+    GlassDock's #capsule slot holds one to three seats that sit inside the folded dock. When the dock opens they part from its end into a capsule of their own, --dock-capsule-gap (default 0.5rem) away, and when it folds they merge back: the seam rounds first and the gap opens last, on the dock's one spring. A press on a capsule seat is a press inside the dock, so it never folds or moves it. While every child of the run and of the capsule is a declared seat, the dock and its capsule are one toolbar with one Tab stop. Under reduced motion each body's glass fades out where it stood and in where it lands, by the dock's own fade.
+    
+    The capsule slot's M-26 (docs/tranches/BL/design/capsule-slot, rows/M-26.patch; round 4's critic is clean).
+
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index a76ddf932..8d2dfce63 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -345,6 +345,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         const seat = target instanceof Element ? target.closest(".dock-persistent") : null;
+         return !!seat && !!root?.contains(seat);
+     };
++    const onCapsule = (target: EventTarget | null) =>
++        target instanceof Element && !!target.closest(".dock-capsule");
+ 
+     function cancelLongPress() {
+         if (longPressTimer) {
+@@ -501,7 +503,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         for (const [type, listener] of pressListeners) {
+             window.addEventListener(type, listener, true);
+         }
+-        seatAct = onSeat(e.target);
++        // A capsule seat's press on an open dock is a press inside the dock that uses it,
++        // not a reader come for one seat: the pointer that leaves after it takes the idle
++        // window, never the fold at once. Folded, it is a seat's press like any other.
++        seatAct = onSeat(e.target) && !(state.value !== "collapsed" && onCapsule(e.target));
+         // A seat's press drops a running wait. No wait runs while the intent is armed,
+         // so the arm stays: a move onto the face after it is a hover.
+         if (seatAct && hoverIntentTimer) clearHoverIntent();

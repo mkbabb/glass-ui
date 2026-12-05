@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r3x
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (18 tests | 1 failed) 198ms
+   × the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:105:66
+    103|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    104|     await d.wait(100);
+    105|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    106| }
+    107|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:282:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  02:03:05
+   Duration  1.49s (transform 570ms, setup 75ms, import 835ms, tests 198ms, environment 208ms)
+

@@ -1,0 +1,35 @@
+rev 90cb12268; cure c9df3130db4e0fd3
+  menu-shadow-1120.patch 9c00a713fcaa12cd
+  r68-1-1120.patch bee5177321d8f4c2
+  gr-1-1120.patch 9f4c92d59559d64e
+1. cure on 90cb12268: applies
+   tree d733787ba89e64cb16294a530601247aa7ac6b2d
+2. GM-12 taken out under the cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121
+error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply
+   the cure on 90cb12268 without GM-12: applies
+2. M-26 taken out under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1 error: tests/components/custom/dock/GlassDock.capsule.test.ts: patch does not apply 
+   the cure on 90cb12268 without M-26: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+3. menu-shadow-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree a66f3b46affd20837e72fe63fd285d162268d4b3
+3. r68-1-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree cd70f3babcc637787e1715e4890a9bf073b0ad98
+3. gr-1-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree 12e15b1aa7afb219866ffc31c9a2497385255671
+full: 90cb12268 + cure + menu-shadow + run mark + caption: tree c0f15747acec6452a67636ec85e139fa1c10b2c1
+   reverse gr-1-1120 on full: applies
+   reverse r68-1-1120 on full: applies
+   reverse menu-shadow-1120 on full: applies
+   reverse the cure on full: applies
+d8b5e3c gr-1-1120
+7026839 r68-1-1120
+2a2cdf0 menu-shadow-1120
+2a95698 cure
+d5f6b3f release/11.2.0 90cb12268
+stack tree left at full for the units; patches of GM-12 and M-26 as landed in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/.r3stk-jxuU

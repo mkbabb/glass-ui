@@ -534,3 +534,10 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Home Assistant was told, and its ownPress and tripwires go when it adopts 11.2.0. HA-DDM-2 (focus to body after an item closes a menu in a shadow root) is booked for 11.2.1.
 - **rc.5 so far:** eight rows on release/11.2.0. The run-mark lane (R68-1, GR-1) and dwell-fold round 3 are still in review.
 - **B24 launched (03:47)** in the shadow-root row's seat: `bl-1200-census.js`, the read-only census of 12.0.0's removals with their MIGRATION rows, in `BM/build/census-12/`. Glass seats: the run-mark lane, dwell-fold round 3, B21 and B24.
+
+## 2026-12-05 03:55 to 04:02: the dwell fold's last round
+
+- **Dwell-fold round 3** (`wf_63ff4f46-662`) holds after fixes. B3 is cured: the focus an overlay hands back after a mouse closes it no longer cancels the wait, and panellong and menupick fold at about 0.41 s. The critic read two new regressions against the base, each with a cure it witnessed:
+  - B5: a glass Select hands back ringed (`:focus-visible`) focus after a mouse pick, which focusRests reads as the keyboard's, so the dock never folds (the base folds at 6 s). The cure (k3k) reads keyboard focus from the last input.
+  - B6: at glass's default 4 px offset, a pointer leaving the dock for its own open no-hold menu folds the dock under it before the pick. The cure (k3p): an open portal of the dock's own re-arms the wait.
+- **Ruling (04:02):** round 4 is the last. It takes both cures as they read, with one critic and no new scope. If it does not hold, the dwell fold moves to rc.6 or 11.2.1, and rc.5 ships without it (atlas's 6 s hold stays until then). Launched as `bl-1120-dock-linger-r4.js`, `wf_890d3ea7-727`.

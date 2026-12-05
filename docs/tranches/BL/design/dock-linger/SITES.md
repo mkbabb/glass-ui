@@ -4,13 +4,27 @@ One note per site with a dock. Each says what that site's docks do on rc.5 again
 release it has today. The rule is the same everywhere:
 
 - When the pointer and keyboard focus leave a dock that folds, it waits half the time they
-  spent inside it since it last opened, at least 0.4 s and at most 6 s, then folds.
+  spent inside it since it last opened, at least 0.4 s and at most 6 s, then folds. A pass
+  across a dock folds it about 0.4 s after the pointer leaves, and a reader who has worked
+  in it for 12 s or more still finds it waiting 6 s.
 - Coming back within the wait cancels it, and the time inside adds up across returns. Focus
-  in a menu or popover the dock opened counts as time inside.
+  from the keyboard in a menu or popover the dock opened counts as time inside.
 - A pointer resting on the dock holds it open, as before. Keyboard focus resting in it, or in
   a menu or popover it opened, now holds it open the same way, and the wait starts when
-  focus leaves. The focus a click leaves on a button doesn't count, so a dock you clicked in
-  and moved away from still folds by the rule above.
+  focus leaves. The focus a click leaves on a button doesn't count, and neither does the
+  focus a menu or popover hands back to its button after a mouse closed it. So a dock you
+  clicked in and moved away from still folds by the rule above.
+- When a hold of yours, or a glass menu or popover that holds the dock, lets go with the
+  pointer off the dock, the wait starts then. The pointer's time on that menu or popover
+  isn't counted yet, only its time in the dock itself, so after a pick off the dock the wait
+  can be as short as 0.4 s. A glass menu or select that takes no hold, closed by a mouse off
+  the dock, leaves the dock open until the next press outside or pass over it, as today.
+  One case gets shorter: if such a menu, select or popover opens with a gap between it and
+  the dock (a side offset wider than the dock's own padding), the pointer crossing that gap
+  starts the wait, and the dock folds about 0.4 s later and takes the menu with it, where it
+  used to give you six seconds. Holding the dock while your own overlay is open, as each of
+  your docks does today, avoids it. Counting the pointer's time on a dock's own menus, and
+  holding the dock while the pointer is on one, is planned for 11.3.0.
 - Unchanged: Escape and a press outside fold it at once through the same eased fold, and the
   hover still has to dwell before it opens one.
 - Unchanged as well: a dock that opens on a press (it folds on a press outside, Escape or
@@ -23,18 +37,19 @@ release it has today. The rule is the same everywhere:
 Hi atlas,
 
 Thanks for flagging the figure dock that stays open six seconds on rc.3. That's 11.2.0's
-one fixed wait, and rc.5 replaces it with the dwell rule your own glass line had, with one
-difference at the top end. Here is what each of your docks does on rc.5.
+one fixed wait. rc.5 replaces it with the dwell rule your own glass line had, with a higher
+top. Here is what each of your docks does on rc.5.
 
 - **The figure docks** (the tools on each figure, opening on a hover after 120 ms): when
   the pointer leaves, the dock waits half the time it was in there. A pointer that brushes
   a figure's dock on its way somewhere folds it about 0.4 s after it leaves. After 4.8 s in
-  the dock it waits 2.4 s, which is the longest your line ever waited. This is the
-  difference: past that, the wait keeps growing, up to 6 s after 12 s or more in the dock,
-  where your line stops at 2.4 s. I kept six seconds at the top because 3.6 s felt too short
-  to me after working in a dock on daraksha. If six seconds feels long on a page of
-  figures, please tell me which figure and how long you'd been in it. Your comment at the
-  top of the plate dock promises 400 to 2,400 ms, so it will want the new top.
+  the dock it waits 2.4 s, the longest your line ever waited. Past that the wait keeps
+  growing, to 6 s after 12 s or more in the dock, where your line stops at 2.4 s. I kept
+  six seconds at the top because 3.6 s felt too short to me after working in a dock on
+  daraksha. If six seconds feels long on a page of figures, please tell me which figure and
+  how long you'd been in it. The comment at the top of the plate dock says the tray waits
+  glass's 6 s until a later glass brings a fold of 400 to 2,400 ms. On rc.5 it's half the
+  time spent in the tray, from 0.4 s to 6 s, so the comment will want the new numbers.
 - **The Options and Download panels.** A press anywhere in the tray pins it, as now, so a
   panel opened with the mouse closes back into a pinned tray, and the tray stays until
   Escape, a press outside or a sheet folds it. Nothing changes there. From the keyboard
@@ -44,10 +59,15 @@ difference at the top end. Here is what each of your docks does on rc.5.
   in it, so the next Escape folds it at once, as your comment expects, and tabbing out of
   the tray starts the wait by the time focus spent there, up to six seconds.
 - **A tray pinned by a press** stays held, as now; nothing changes until your hold lets go.
-- **The page rail** (on a desk, on every page but home) follows the same rule. When the
-  bloom or the portal pin lets go with the pointer gone, the rail waits by its dwell if a
-  pointer or focus has been in it since it opened, and a short grace and six seconds if
-  neither has, as today.
+- **The page rail** (on a desk, on every page but home) waits twice on rc.5 until you drop
+  its own wait. The rail runs its own half-the-dwell linger (`useLinger`, 0.4 s to 2.4 s)
+  and holds glass's dock until it lapses. When it lets go, glass now starts its own wait by
+  the same dwell. In my test of that pattern, after 4 s in the rail your linger let go about
+  2.0 s after the pointer left, and the rail folded about 4.1 s after it. On rc.3 and rc.4
+  it was your linger and then 6.8 s more, about 8.9 s. Glass now does what your linger
+  does, so you can drop it on this release: let the rail's bloom go when the pointer
+  leaves, and glass waits half the time spent in the rail, from 0.4 s to 6 s. Escape, a
+  press outside and focus leaving still fold it as they do today.
 - **The reading dock** on a phone opens on a press, so it is unchanged. On a desk it never
   folds.
 - **The bar, the plate controls and the scene head** never fold. No change.
@@ -84,11 +104,15 @@ Hi value.js,
 
 On a desk your dock mounts open. If nobody touches it, it still folds six seconds after the
 page loads, as today. Once the pointer or keyboard focus has been in it, leaving starts the
-new wait: half the time spent inside, from 0.4 s to 6 s. Focus in a glass menu or popover
-opened from the dock counts as time in it, so a reader who spends a while in a menu gets
-the longer wait when they leave. If keyboard focus is back in the dock when one of your
-holds lets go, the dock now stays open until focus leaves instead of folding out from under
-it. On a phone the dock never folds, as now.
+new wait: half the time spent inside, from 0.4 s to 6 s. Keyboard focus in a glass menu or
+popover opened from the dock counts as time in it, and if it's back in the dock when one of
+your holds lets go, the dock now stays open until focus leaves instead of folding out from
+under it.
+
+When a mouse closes one of your menus or popovers with the pointer off the dock, your hold
+lets go and the dock now folds by the rule, counting only the time the pointer spent in the
+dock itself, so as soon as 0.4 s after. Until now the button that menu handed focus back to
+kept the dock open until the next press outside. On a phone the dock never folds, as now.
 
 If a smoke test of yours hovers the dock, moves away and checks it a few seconds later, it
 will find it folded about 0.4 s after the leave.
@@ -104,6 +128,10 @@ Hi keyframes,
   pointer or focus spent in it, from 0.4 s to 6 s, where it waited six seconds every time.
   Keyboard focus resting in it holds it open.
 - **The transport dock** on a desk does the same. On a phone it never folds, as now.
+- **Your menus in those docks** hold the dock while open, as now. When a mouse closes one
+  with the pointer off the dock, the dock now folds by the rule, counting only the time the
+  pointer spent in the dock itself, so as soon as 0.4 s after. Until now it stayed open
+  until the next press outside.
 - **The ribbon bar and the timeline** never fold. No change.
 
 A press outside or Escape still folds the chrome dock at once.
@@ -117,8 +145,13 @@ Hi fourier,
 
 - **The app dock** (folded until a hover opens it): it now waits half the time the pointer
   or focus spent in it, from 0.4 s to 6 s. A pass across it on the way to the canvas folds
-  it about 0.4 s later; after a while in the dock's selects it waits longer, up to 6 s.
-  Keyboard focus resting in it holds it open.
+  it about 0.4 s later, and after a while in the dock it waits longer, up to 6 s. Keyboard
+  focus resting in it holds it open.
+- **The Sections menu and the About popover** hold the dock while open, as now. When a
+  mouse picks a section or closes About with the pointer off the dock, the dock now folds by
+  the rule, counting only the time the pointer spent in the dock itself before the menu, so
+  as soon as 0.4 s after the pick. Until now it stayed open until the next press outside.
+  The time spent in the menu itself isn't counted yet; that's planned for 11.3.0.
 - **The stage dock** in its folded form opens on a press, so it is unchanged. Wide, it
   never folds.
 - **The paper's drawer header, the animation controls and the editor controls** never
@@ -140,7 +173,10 @@ Hi daraksha,
   holds it, is yours and stays as it is.
 - **The controls seat**, when it holds several controls, folds on glass's own wait, so it
   now waits by dwell from 0.4 s to 6 s, where it waited six seconds. If keyboard focus is
-  in it when your hold lets go, it stays open until focus leaves.
+  in it when your hold lets go, it stays open until focus leaves. If a mouse closed the
+  dialog it held for, with the pointer off the dock, it now folds by the rule, as soon as
+  0.4 s after, where the focus the dialog handed back used to keep it open until the next
+  press outside.
 - **The phrase tray** opens on a press, so it is unchanged.
 - **The head dock and the theme dock** never fold. No change.
 

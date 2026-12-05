@@ -1,0 +1,45 @@
+rev 90cb12268; cure 7ab178e10142c847
+  menu-shadow-1120.patch 524249bfc8bcd021
+  r68-1-1120.patch bee5177321d8f4c2
+  gr-1-1120.patch 9f4c92d59559d64e
+1. cure on 90cb12268: applies
+   tree 4263ade87b7c8936ce9414364c01c00aff1af791
+2. GM-12 taken out under the cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121
+error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply
+   the cure on 90cb12268 without GM-12: applies
+2. M-26 taken out under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1 error: tests/components/custom/dock/GlassDock.capsule.test.ts: patch does not apply 
+   the cure on 90cb12268 without M-26: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+3. menu-shadow-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree 038e1a4921bcda3e26401ee8a772a7141ee52dc4
+3. r68-1-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree 3e4718bd624b3e0c16479ecc1a12e46efcc91dcb
+3. gr-1-1120 on 90cb12268: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree 277b25d7c54350dbc66c532a4ae9af3b13e80699
+full: 90cb12268 + cure + menu-shadow + run mark + caption: tree af687b64e1e817c01f8fb54ade9fa33e510fdcef
+   reverse gr-1-1120 on full: applies
+   reverse r68-1-1120 on full: applies
+   reverse menu-shadow-1120 on full: applies
+   reverse the cure on full: applies
+1e18351 gr-1-1120
+0c9364f r68-1-1120
+5558283 menu-shadow-1120
+6065980 cure
+d5f6b3f release/11.2.0 90cb12268
+stack tree left at full for the units; patches of GM-12 and M-26 as landed in /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/.r3stk-landed
+-- shared files, the final patch (03:09); line 2's 'without GM-12' read nothing, because GM-12's whole reversal failed first
+a. GM-12 reversed whole on the head, no cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121
+b. GM-12's README.md (its one file shared with the cure) reversed under the cure: applies
+   the cure on the head with GM-12's README reversed: applies
+c. M-26 reversed whole on the head, no cure: applies
+d. M-26's src/components/dock/composables/useDockState.ts reversed under the cure: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:503
+d. M-26's src/components/dock/README.md reversed under the cure: applies
+d. M-26's tests/components/custom/dock/GlassDock.capsule.test.ts reversed under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1
+e. the cure on the head with M-26's three shared files reversed: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504
+back at full: 1e18351 gr-1-1120 tree af687b64e1e817c01f8fb54ade9fa33e510fdcef
