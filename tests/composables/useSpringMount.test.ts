@@ -11,6 +11,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { mount as vueMount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useSpringMount, type SpringMountRef } from "@glass/composables/motion";
+import * as useSpringModule from "@glass/composables/motion/spring/useSpring";
+import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
 function mountHost(opts: {
     initialOpen?: boolean;
@@ -376,6 +378,51 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
         await nextTick();
         expect(sm.position.value).toBe(1);
         expect(sm.present.value).toBe(false);
+        wrapper.unmount();
+    });
+});
+
+describe("useSpringMount — the row is read at each open", () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it("rides the row its preset getter names at the open, from where the surface stands", async () => {
+        const spy = vi.spyOn(useSpringModule, "useSpring");
+        const row = ref<"present" | "panel">("present");
+        const open = ref(false);
+        const Host = defineComponent({
+            setup() {
+                useSpringMount({ open, preset: () => row.value });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        const present = springPreset("present");
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy.mock.calls[0][1]).toMatchObject({
+            response: present.response,
+            dampingFraction: present.dampingFraction,
+            initial: 1,
+        });
+
+        row.value = "panel";
+        open.value = true;
+        await nextTick();
+        const panel = springPreset("panel");
+        expect(spy).toHaveBeenCalledTimes(2);
+        expect(spy.mock.calls[1][1]).toMatchObject({
+            response: panel.response,
+            dampingFraction: panel.dampingFraction,
+            initial: 1,
+        });
+
+        // The same row at the next open builds nothing.
+        open.value = false;
+        await nextTick();
+        open.value = true;
+        await nextTick();
+        expect(spy).toHaveBeenCalledTimes(2);
         wrapper.unmount();
     });
 });

@@ -49,12 +49,23 @@
 // instead, over the travel row's exit clock held to at most `--duration-fast`,
 // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
 // fades out.
+//
+// THE FRAME CLOCK. What script moves on the page's frames (the spring's legs, the floor's
+// spring, and the path the engine plays on its own) steps once per animation frame by the
+// time since the last frame held to one 30 Hz frame (`frameStep`), as `useSpring` and the
+// exit clock do. A long frame (a body that mounts, a table that renders) then covers at
+// most 33 ms of the motion and delays the rest, instead of skipping a stretch of it. The
+// slide the compositor plays keeps the compositor's clock.
 
 import { computed, nextTick, onScopeDispose, ref, watch, type Ref } from "vue";
-import { SpringProgress } from "@mkbabb/keyframes.js";
+import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
 import { motionTempo } from "../../../composables/motion/core/motionTempo";
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
-import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
+import {
+    frameStep,
+    readExitClock,
+    runExitClock,
+} from "../../../composables/motion/spring/exitClock";
 import { springPreset } from "../../../composables/motion/spring/springPresets";
 import { nearestRung, resolveRelease } from "./projection";
 import {
@@ -72,6 +83,37 @@ import type { SidePlacement } from "../motion";
 /** The two legs, each naming the canon row it rides. */
 const LEG_PRESET = { travel: "bloom", rung: "dock" } as const;
 type Leg = keyof typeof LEG_PRESET;
+
+/**
+ * Steps the spring `live()` names once per animation frame, by the frame's interval held to
+ * one 30 Hz frame (`frameStep`), and hands each value to `frame`, until it settles or the
+ * loop stops. It reads the live spring on each frame, so a leg that re-seats it runs on
+ * without a restart. keyframes.js's own `play` loop is never armed.
+ */
+function frameLoop(
+    live: () => SpringProgress | null,
+    frame: (value: number, spring: SpringProgress) => void,
+) {
+    const frames = new RAFPlayback();
+    let last = 0;
+    return {
+        run() {
+            const s = live();
+            if (!s) return;
+            if (s.settled) return frame(s.value, s);
+            if (frames.running) return;
+            last = performance.now();
+            frames.loop((now) => {
+                const s = live();
+                if (!s) return false;
+                frame(s.tickDt(frameStep(now, last)), s);
+                last = Math.max(now, last);
+                return !s.settled;
+            });
+        },
+        stop: () => frames.stop(),
+    };
+}
 
 export interface UseSheetDetentsOptions {
     /** The reka root's open state. */
@@ -278,6 +320,7 @@ export function useSheetSlide(
     function onFrame(value: number) {
         t.value = value;
     }
+    const steps = frameLoop(() => spring, onFrame);
 
     /** The ladder's lowest rung above 0. */
     const lowest = () => Math.min(1, ...ladder().filter((rung) => rung > 0));
@@ -287,6 +330,10 @@ export function useSheetSlide(
     // Where the floor heads; it only ever lowers while the sheet comes in.
     let floorAim = 0;
     let floorSpring: SpringProgress | null = null;
+    const floorSteps = frameLoop(
+        () => floorSpring,
+        (x, s) => (floor.value = Math.max(s.target, x)),
+    );
     // The floor's path over the running slide, by the ms since it started.
     let slideFloor: Track | null = null;
 
@@ -341,7 +388,6 @@ export function useSheetSlide(
             return;
         }
         const row = springPreset(LEG_PRESET.rung);
-        const aim = floorAim;
         floorSpring = new SpringProgress({
             response: row.response * tempo,
             dampingFraction: row.dampingFraction,
@@ -349,8 +395,8 @@ export function useSheetSlide(
             initialVelocity: velocity,
             respectReducedMotion: true,
         });
-        floorSpring.target = aim;
-        floorSpring.play((x) => (floor.value = Math.max(aim, x)));
+        floorSpring.target = floorAim;
+        floorSteps.run();
     }
 
     // ── the slide ─────────────────────────────────────────────────────────────
@@ -401,7 +447,7 @@ export function useSheetSlide(
         if (to === 1) aimFloor();
         const path = trackFloor();
         stopSlide();
-        spring?.stop();
+        steps.stop();
         slideFloor = path;
         held.value = at;
         // The scalar is the size the box rests at, or, on its own, how much of it is in.
@@ -592,7 +638,7 @@ export function useSheetSlide(
                 ? spring
                 : seatSpring(nextLeg, live, velocity);
         s.target = fraction;
-        s.play(onFrame);
+        steps.run();
         if (fraction > 0) detent.value = fraction;
     }
 
@@ -608,6 +654,7 @@ export function useSheetSlide(
     /** The end of a faded close: the scalar goes to 0 and the mount is released. */
     function gone() {
         stopSlide();
+        steps.stop();
         spring?.dispose();
         spring = null;
         leg = null;
@@ -635,11 +682,11 @@ export function useSheetSlide(
         const faded = fade(0, gone);
         if (faded) {
             takeOver();
-            spring?.stop();
+            steps.stop();
             return;
         }
         const rate = now ? now.velocity : (spring?.velocity ?? 0);
-        spring?.stop();
+        steps.stop();
         const row = springPreset(LEG_PRESET.travel);
         const peak = peakOf(value, rate, row.response * tempo, row.dampingFraction);
         const at = Math.min(1, Math.max(now ? (held.value ?? 0) : value, peak));
@@ -664,7 +711,7 @@ export function useSheetSlide(
             settle(rung, "rung");
             if (!fade(1, () => (opacity.value = null))) clearFade();
         });
-        if (faded) spring?.stop();
+        if (faded) steps.stop();
         else settle(rung, "rung");
     }
 
@@ -720,7 +767,7 @@ export function useSheetSlide(
      *  the press, so the point pressed stays under the finger. */
     function beginDrag(event: PointerEvent) {
         takeOver();
-        spring?.stop();
+        steps.stop();
         dragging.value = true;
         span = dragSpan(side());
         startCoord = pressCoord;
@@ -811,7 +858,7 @@ export function useSheetSlide(
                 const at = now ? (held.value ?? rung) : rung;
                 if (fade(1, () => (opacity.value = null)) || at <= 0) {
                     stopSlide();
-                    spring?.stop();
+                    steps.stop();
                     held.value = null;
                     t.value = rung;
                     return;
@@ -877,6 +924,8 @@ export function useSheetSlide(
         releaseDrag();
         stopSlide();
         stopFade();
+        steps.stop();
+        floorSteps.stop();
         spring?.dispose();
         spring = null;
         floorSpring?.dispose();

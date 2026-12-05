@@ -31,16 +31,20 @@
 // THE EXIT CLOCK IS CAPPED AT ONE 30 HZ FRAME: it advances each frame by the frame's
 // interval held to one 30 Hz frame (`frameStep`, `./exitClock`), so the exit, and under
 // reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
-// entrance's spring runs on keyframes.js's own loop, which that cap does not reach.
+// entrance's spring steps on the same cap (`useSpring`).
 
 import {
     computed,
+    effectScope,
     nextTick,
     onMounted,
     onScopeDispose,
     readonly,
     ref,
+    shallowRef,
+    toValue,
     watch,
+    type MaybeRefOrGetter,
     type Ref,
 } from "vue";
 import { useSpring, type SpringRef } from "./useSpring";
@@ -74,8 +78,8 @@ export interface UseSpringMountOptions {
      * `.value` is read-only here, so the Readonly satisfies the contract.
      */
     open: Readonly<Ref<boolean>>;
-    /** Preset name (default `smooth`). */
-    preset?: SpringPreset;
+    /** The row the entrance rides, or a getter read at each open (default `panel`). */
+    preset?: MaybeRefOrGetter<SpringPreset>;
     /** Honor `prefers-reduced-motion`. Default true. */
     respectReducedMotion?: boolean;
     /**
@@ -133,8 +137,8 @@ const EXIT_EDGE = 1e-3;
 const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
 
 export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
-    const presetName = options.preset ?? "panel";
-    const preset = SPRING_PRESETS[presetName];
+    const presetOf = (): SpringPreset => toValue(options.preset) ?? "panel";
+    let presetName = presetOf();
     // Always seat the spring AT the off-screen position (1) and let the
     // mount watch drive the target → 0 transition on the first frame. This
     // makes the entrance read consistently — without this, an already-open
@@ -156,14 +160,34 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     // re-fire a no-op. The flag is the cleanest single-source signal.
     let pendingDismiss = false;
 
-    const spring = useSpring(target, {
-        response: preset.response,
-        dampingFraction: preset.dampingFraction,
-        initial: 1, // start off-screen / scaled-small
-        settleThreshold: EXIT_EDGE,
-        velocitySettleThreshold: 1e-3,
-        respectReducedMotion: options.respectReducedMotion !== false,
-    });
+    // The spring lives in its own scope, so a row change at an open builds the next one
+    // from where the surface stands and disposes the last.
+    function build(name: SpringPreset, initial: number, initialVelocity: number): SpringRef {
+        const row = SPRING_PRESETS[name];
+        return useSpring(target, {
+            response: row.response,
+            dampingFraction: row.dampingFraction,
+            initial,
+            initialVelocity,
+            settleThreshold: EXIT_EDGE,
+            velocitySettleThreshold: 1e-3,
+            respectReducedMotion: options.respectReducedMotion !== false,
+        });
+    }
+    let springScope = effectScope(true);
+    // Start off-screen / scaled-small.
+    const springRef = shallowRef<SpringRef>(springScope.run(() => build(presetName, 1, 0))!);
+    /** Rides `name` from here on, continuous in position and velocity. */
+    function ride(name: SpringPreset): void {
+        if (name === presetName) return;
+        const { value, velocity } = springRef.value;
+        const scope = effectScope(true);
+        const next = scope.run(() => build(name, value.value, velocity.value))!;
+        springScope.stop();
+        springScope = scope;
+        springRef.value = next;
+        presetName = name;
+    }
 
     // The exit tween's position while it runs; null when the spring owns the position.
     const exitPosition = ref<number | null>(null);
@@ -181,7 +205,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
         const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
         if (!exit || typeof requestAnimationFrame !== "function") return false;
         stopExit();
-        const from = exitPosition.value ?? spring.value.value;
+        const from = exitPosition.value ?? springRef.value.value.value;
         exitPosition.value = from;
         // The spring heads for the same end underneath, so a reversal retargets it.
         target.value = to;
@@ -189,7 +213,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
             exit,
             (k) => (exitPosition.value = from + (to - from) * k),
             () => {
-                spring.reset(to, 0);
+                springRef.value.reset(to, 0);
                 exitPosition.value = null;
             },
         );
@@ -201,6 +225,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     onMounted(() => {
         if (options.open.value) {
             void nextTick(() => {
+                ride(presetOf());
                 if (!tween(0)) target.value = 0;
             });
         }
@@ -215,10 +240,11 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
             if (next) present.value = true; // mount before anything else can early-return
             if (isDragging.value) return; // drag owns the target while active
             if (next) {
+                ride(presetOf());
                 if (tween(0)) return;
                 if (exitPosition.value !== null) {
                     stopExit();
-                    spring.reset(exitPosition.value, 0);
+                    springRef.value.reset(exitPosition.value, 0);
                     exitPosition.value = null;
                 }
                 target.value = 0;
@@ -231,7 +257,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
 
     // On-settle dismiss hook: consumes the one-shot `pendingDismiss` flag.
     const stopSettleWatch = watch(
-        () => spring.isSettled.value,
+        () => springRef.value.isSettled.value,
         (settled) => {
             if (settled && pendingDismiss && target.value >= 1) {
                 pendingDismiss = false;
@@ -248,7 +274,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     // sheet kept its scrim mounted and the body scroll-locked, and the page ate the reader's
     // next scroll or tap (U/B7b M1, repair round 1). At the edge the surface is under a pixel
     // from fully off and its scrim alpha is ~0, so nothing visible is cut short.
-    //   • gated on the spring POSITION (`spring.value.value`), not the local `target`
+    //   • gated on the spring POSITION (`springRef.value.value.value`), not the local `target`
     //     ref: `target` flips synchronously on close while the position is still 0, so
     //     the guard only holds once the exit has actually arrived.
     //   • watched as a CONDITION, not an edge: under PRM the snap lands the position at 1
@@ -256,7 +282,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     //   • independent of the `pendingDismiss` drag branch (that one still waits the settle).
     // `!open` keeps a re-open-mid-exit mounted.
     const stopPresentWatch = watch(
-        () => exitPosition.value === null && spring.value.value >= 1 - EXIT_EDGE && !options.open.value,
+        () => exitPosition.value === null && springRef.value.value.value >= 1 - EXIT_EDGE && !options.open.value,
         (dismissed) => {
             if (dismissed) present.value = false;
         },
@@ -299,6 +325,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     }
 
     onScopeDispose(() => {
+        springScope.stop();
         stopExit();
         stopOpenWatch();
         stopSettleWatch();
@@ -306,7 +333,7 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     });
 
     return {
-        position: computed(() => exitPosition.value ?? spring.value.value),
+        position: computed(() => exitPosition.value ?? springRef.value.value.value),
         present: readonly(present),
         isDragging: computed(() => isDragging.value),
         dragHandlers: {

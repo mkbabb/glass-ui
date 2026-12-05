@@ -22,6 +22,7 @@
 // comes, so a control the slide carried on had moved out from under it.
 
 import { SpringProgress } from "@mkbabb/keyframes.js";
+import { frameStep } from "../../../composables/motion/spring/exitClock";
 import type { SidePlacement } from "../motion";
 
 /** The elements a leg moves: the plate, and its frost sampler and scrim where it has them. */
@@ -236,12 +237,15 @@ function pathAt(path: { q: number[]; v: number[] }, ms: number, held: boolean) {
 /**
  * Plays one leg on the page's frames where there is no box to hand the compositor (the
  * engine on its own): the same path, handed to `frame` as a progress on each frame, the
- * first frame's as `playTravel`'s. Calls `done` on the frame that reaches the end.
+ * first frame's as `playTravel`'s. Each later frame covers its interval held to one 30 Hz
+ * frame (`frameStep`), as the engine's spring does. Calls `done` on the frame that reaches
+ * the end.
  */
 export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () => void): Travel {
     const path = samplePath(leg);
     const end = (path.q.length - 1) * STEP_MS;
-    let origin = leg.from > 0 ? performance.now() : null;
+    // The last frame's time, or null before a leg from past the edge has painted its first.
+    let last = leg.from > 0 ? performance.now() : null;
     let ms = 0;
     let raf = 0;
     let stopped = false;
@@ -249,8 +253,8 @@ export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () =>
     const tick = (time: number) => {
         raf = 0;
         if (stopped || held) return;
-        origin ??= time - FIRST_FRAME_MS;
-        ms = Math.min(end, Math.max(0, time - origin));
+        ms = Math.min(end, last === null ? FIRST_FRAME_MS : ms + frameStep(time, last));
+        last = Math.max(time, last ?? time);
         frame(pathAt(path, ms, false).q);
         if (ms >= end) {
             stopped = true;
@@ -270,7 +274,7 @@ export function playPath(leg: TravelLeg, frame: (q: number) => void, done: () =>
         now: () => pathAt(path, ms, held),
         hold() {
             // Not before its first frame, as `playTravel`'s.
-            if (stopped || held || origin === null) return false;
+            if (stopped || held || last === null) return false;
             held = true;
             halt();
             return true;

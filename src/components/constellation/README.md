@@ -246,7 +246,7 @@ Three properties make the warp read as a real spring chasing a real node:
   critically-damped integrator (`x += v·dt; v += (−2ζω·v − ω²·(x−target))·dt`, with `ω = 2π/response`,
   `ζ = dampingFraction` — the keyframes.js `(response, dampingFraction)` PARAM model reused, but NOT
   its rAF) advanced **inside the substrate's single rAF** (`warpStep` is called from `stepField`).
-  `useSpring` wraps `SpringProgress.play()`, which spawns its OWN rAF bound to a reactive ref — a
+  `useSpring` steps a `SpringProgress` on its OWN rAF, bound to a reactive ref — a
   SECOND rAF would DEFEAT the offscreen/tab-hidden/PRM freeze the whole `useCanvas2D` substrate
   exists to provide. The `dt` is clamped (~50 ms) so a tab-throttle / offscreen-park-resume gap
   cannot teleport the mark.
