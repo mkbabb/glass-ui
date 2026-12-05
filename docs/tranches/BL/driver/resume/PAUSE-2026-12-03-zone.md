@@ -503,3 +503,4 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - It deletes three carries: the print transition, the `:empty` copies and SvfTable's sticky.
   - It reads PagerDots at 320 on rc.4 and films G-2's drag close on rc.5.
   - R-340's study is `~/.dev-logs/design-study/PRECEPTS.md`, filed in INBOUND for the next booking pass.
+- **GR-1 (01:43):** atlas's rc.4 adoption reads the -sm rung at 12.2 px in a narrow mouse window. Ruled: the caption floors at 14 px below 768 px for every pointer (the owner's 14 px rule). Added as a second row to the queued `bl-1205-run-mark.js` (not yet launched, so its text could change). Atlas and Gregg's asks close with it. Atlas keeps its two md carries until then and lands the rest of rc.4.

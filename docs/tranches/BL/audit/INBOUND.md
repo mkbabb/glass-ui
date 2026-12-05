@@ -540,3 +540,7 @@ Measured on atlas `df36993` with 11.2.0-rc.3 planted (production Pages f13b7437,
   - Booking: 11.3.0, the dock-redesign minor, beside GS-03 (B19). Atlas carries the cross axis itself until then (Dock.css:72-90).
 
 - **R-340's source (atlas, 2026-12-05 00:56):** the 11-12 study is `~/.dev-logs/design-study/PRECEPTS.md`, whose section 1 holds the precepts and section 3 the 30-check rubric; its critiques are in `~/.dev-logs/design-study/critique/`. Booking: the next booking pass reads them and places each held fix (11.2.1 or later), as the reply to atlas promised. Atlas also named the 11-19 study, which sits under the owner's private O41 folder; seats do not open it.
+
+- **GR-1 (atlas, 2026-12-05 01:43, from its rc.4 adoption):** the -sm control rung falls under 14 px in a mouse window narrower than 768 px (12.18 px at 390, 12.03 at 320). rc.4 floors the caption only under a coarse pointer. Gregg's pass 45 row 2 asks the same.
+  - **Ruling (01:43):** floor the caption step, and so the -sm rung, at 14 px below 768 px whatever the pointer, under the owner's rule that nothing readable goes under 14 px. Wider mouse windows keep today's step.
+  - Booking: rc.5, as the second row of `bl-1205-run-mark.js`.
