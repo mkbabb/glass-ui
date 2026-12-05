@@ -19,6 +19,7 @@ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "./ModalOverlay.vue";
 import { DIALOG_ORIGIN } from "./origin";
+import { originFrame, readOrigin as readOriginBox, type OriginBox } from "../_shared/overlay/origin";
 import { useResizeObserver } from "../../composables/dom";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
@@ -106,23 +107,14 @@ useOverlayOutside(
 // frame lerps the plate's centre and size between that rect and its own resting box on the
 // mount position. Both rects are read at each edge, the opener's at the open and again at
 // the close (it keeps the open's rect if it has left the page), the plate's own once it is
-// laid out. Without one, the plate blooms in place.
-type Box = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
+// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
+// every surface with an origin reads (`_shared/overlay/origin.ts`).
+type Box = OriginBox;
 const origin = inject(DIALOG_ORIGIN, () => null);
 const from = shallowRef<Box | null>(null);
 const rest = shallowRef<Box | null>(null);
 
-function readOrigin(): Box | null {
-    const source = origin();
-    if (!source) return null;
-    const rect =
-        source instanceof Element
-            ? source.isConnected
-                ? source.getBoundingClientRect()
-                : null
-            : source;
-    return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
-}
+const readOrigin = (): Box | null => readOriginBox(origin());
 
 /** The plate's own box, without the frame this component writes on `transform`. */
 function restRect(el: HTMLElement): Box | null {
@@ -195,14 +187,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         // Until the plate is laid out its resting box is unknown, and it paints nothing.
         if (!rest.value)
             return { transform: "none", scale: "1", opacity: "0", transition: "none" };
-        const a = from.value;
-        const b = rest.value;
-        const x = (a.x + a.width / 2 - (b.x + b.width / 2)) * p;
-        const y = (a.y + a.height / 2 - (b.y + b.height / 2)) * p;
-        const sx = 1 - p + (a.width / b.width) * p;
-        const sy = 1 - p + (a.height / b.height) * p;
         return {
-            transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`,
+            transform: originFrame(from.value, rest.value, p),
             transformOrigin: "50% 50%",
             scale: "1",
             opacity: String(1 - p),

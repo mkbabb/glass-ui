@@ -50,8 +50,11 @@ describe("Dialog root — the origin", () => {
     it("declares an element or a rect on the ROOT, typed", () => {
         const source = readFileSync("src/components/dialog/Dialog.vue", "utf8");
         expect(source).toMatch(/origin\?:\s*DialogOrigin/);
+        // The type is the shared origin rule's, the one the ExpandableContainer reads too.
         const types = readFileSync("src/components/dialog/origin.ts", "utf8");
-        expect(types).toMatch(/DialogOrigin\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
+        expect(types).toMatch(/DialogOrigin\s*=\s*OriginSource/);
+        const shared = readFileSync("src/components/_shared/overlay/origin.ts", "utf8");
+        expect(shared).toMatch(/OriginSource\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
     });
 
     it("never forwards it into the DOM", async () => {
