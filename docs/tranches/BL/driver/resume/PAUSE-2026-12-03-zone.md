@@ -432,3 +432,6 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **The owner was given the four questions** with the mock paths.
 - `bm-b22-design.js`'s private-path line is rewritten now that its run has ended.
 - **The dwell fold launched** in B22's seat: `wf_193a8e0c-75e`, task `wwvd20vr5`. Glass holds four: slider-press critic 3, GM-12 round 17, the atlas relay and the dwell fold.
+- **value-js-b4 (20:59): a touch-opened dock trigger keeps its press.** On a phone, a pick from a touch-opened dock menu folds the dock and leaves the trigger drawn and pressable outside the plate. Chromium 12 of 12 on 11.1.4, 0 of 6 on 11.1.0; WebKit 10 of 10. It blocks fourier PR #39.
+  - Cause, per value.js's trace and confirmed on read: the opening tap's click lands on the menu's portal layer, so useDockClickIntegrity never clears its press target.
+  - The lane `bl-1204-dock-press.js` is written and queued first for the next free seat. It is cut for rc.5 and an 11.1.5, and reads value.js's two smaller rows (the seal's glyph sliver under Reduce Motion; the bare view-transition swap, which goes to 11.2.1). value.js was told.
