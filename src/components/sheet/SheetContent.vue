@@ -1,23 +1,13 @@
 <script setup lang="ts">
-import {
-    type HTMLAttributes,
-    computed,
-    type CSSProperties,
-    onScopeDispose,
-    ref,
-    watch,
-} from "vue";
+import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "vue";
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
     useForwardPropsEmits,
 } from "reka-ui";
-import { SpringProgress } from "@mkbabb/keyframes.js";
 import { cn } from "../_shared/class-names";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
-import { springPreset } from "../../composables/motion/spring/springPresets";
-import { motionTempo } from "../../composables/motion/core/motionTempo";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { Motion, Surface } from "../_shared/axes";
@@ -40,7 +30,7 @@ import {
     sheetSlideTransform,
     type SidePlacement,
 } from "./motion";
-import { useSheetDetents } from "./detents/use";
+import { useSheetSlide } from "./detents/use";
 import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
@@ -172,74 +162,40 @@ watch(
 );
 watch(detentModel, (value) => emits("update:detent", value));
 
-const sheetDetents = useSheetDetents({
-    open: dialogRoot.open,
-    side: () => props.side,
-    // A sheet with no ladder still hands the engine a legal one; `detented` gates every
-    // consumer of it, so the engine simply never runs.
-    ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
-    detent: detentModel,
-    requestClose: () => dialogRoot.onOpenChange(false),
-});
-
-// THE WAY IN AND THE WAY OUT. Below the floor named here a detented sheet's scrim fades
-// to 0 and a side plate slides past its edge (`data-past-edge`), so neither is cut in as
-// the sheet mounts nor cut out as it unmounts. On the way in the floor is the lowest
-// rung as the open starts, until the sheet first reaches it. On the way out it is the
-// lower of that rung and where the box stood when the close began, so the scrim fades on
-// from what it shows. Between the two it is 0: a sheet that has been up and is brought
-// down while it stays open (a drag, a release its host keeps open) keeps the law's dim
-// and its side plate's floor on screen, the reader's handle on it.
-//
-// A host can set a new ladder while the sheet comes in (a body that lays out late sets
-// the lowest rung to its own height). The floor never takes a new rung in one frame, or
-// the dim would step: a lower one it travels to on the spring the box itself travels a
-// rung on, and a higher one it leaves, since the law already holds above the floor.
-const lowestRung = computed(() => Math.min(1, ...ladder.value.filter((rung) => rung > 0)));
-const edgeFloor = ref(lowestRung.value);
-let edgeComing = true;
-let floorSpring: SpringProgress | null = null;
-function seatFloor(value: number) {
-    floorSpring?.dispose();
-    floorSpring = null;
-    edgeFloor.value = value;
-}
-watch(
-    () => dialogRoot.open.value,
-    (isOpen) => {
-        const t = Math.max(0, sheetDetents.t.value);
-        edgeComing = isOpen;
-        if (isOpen) {
-            if (t <= 1e-4) seatFloor(lowestRung.value);
-            else lowerFloor(lowestRung.value);
-        } else if (edgeFloor.value === 0) seatFloor(Math.min(lowestRung.value, t));
+// A detented sheet's open and close slide the plate, its frost sampler and its scrim by
+// the compositor (`detents/travel.ts`); with motion off nothing slides, and a sheet
+// without detents slides by its own spring (`springStyle`). The sampler follows the
+// plate in the sheet's root, and the scrim comes before that root. The scrim fades on the
+// slide's clock: below the engine's floor it scales to 0, so it fades in from 0 as the
+// sheet comes in and out to 0 as it leaves.
+const sibling = (el: Element | null, slot: string): HTMLElement | null =>
+    el instanceof HTMLElement && el.dataset.slot === slot ? el : null;
+const sheetDetents = useSheetSlide(
+    {
+        open: dialogRoot.open,
+        side: () => props.side,
+        // A sheet with no ladder still hands the engine a legal one; `detented` gates
+        // every consumer of it, so the engine simply never runs.
+        ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
+        detent: detentModel,
+        requestClose: () => dialogRoot.onOpenChange(false),
     },
-    { flush: "sync" },
-);
-function lowerFloor(rung: number) {
-    if (!edgeComing || edgeFloor.value <= 0) return;
-    if (rung >= (floorSpring?.target ?? edgeFloor.value)) return;
-    if (!floorSpring) {
-        const row = springPreset("dock");
-        floorSpring = new SpringProgress({
-            response: row.response * motionTempo(),
-            dampingFraction: row.dampingFraction,
-            initial: edgeFloor.value,
-            respectReducedMotion: true,
-        });
-    }
-    floorSpring.target = rung;
-    floorSpring.play((value) => (edgeFloor.value = value));
-}
-watch(lowestRung, lowerFloor);
-watch(
-    [() => sheetDetents.t.value, edgeFloor, lowestRung],
-    ([t, floor, rung]) => {
-        if (dialogRoot.open.value && floor > 0 && t >= Math.max(floor, rung) - 1e-3)
-            seatFloor(0);
+    {
+        parts: () => {
+            const plate = live.value && detented.value ? resolveContentEl() : null;
+            if (!plate) return null;
+            return {
+                plate,
+                halo: sibling(plate.nextElementSibling, "glass-graded-halo"),
+                scrim: sibling(
+                    plate.parentElement?.previousElementSibling ?? null,
+                    "modal-scrim",
+                ),
+            };
+        },
+        scrim: scrimDetentRamp,
     },
 );
-onScopeDispose(() => floorSpring?.dispose());
 
 // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
 // which the plate and its frost sampler both take, so the two leave as one. A detented
@@ -259,8 +215,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
     const opacity = fade.value === null ? undefined : fadeOf(fade.value);
     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
-    // box takes: the stylesheet translates only the part of the box that is not up, which
-    // is the rise into place on the open leg and the floor's slide below its smallest rung.
+    // box takes: the stylesheet translates only the part of the box below the floor of its
+    // smallest rung. Its open and close are the engine's slide, a transform over these.
     if (detented.value) {
         return {
             "--detent-t": String(sheetDetents.t.value),
@@ -318,11 +274,12 @@ const closingInert = computed(() =>
     live.value && !dialogRoot.open.value ? "" : undefined,
 );
 // The scrim reads the SAME live scalar as the surface, so the two can never desync
-// through an interrupt — the rung scalar when there is a ladder, the slide otherwise.
+// through an interrupt — the rung scalar when there is a ladder, the slide otherwise. A
+// detented sheet's is the slide's own while one runs, and takes the floor from it after.
 const scrimAlpha = computed(() => {
     if (!live.value) return null;
     return detented.value
-        ? scrimDetentRamp(sheetDetents.t.value, edgeFloor.value) *
+        ? scrimDetentRamp(sheetDetents.t.value, sheetDetents.floor.value) *
               (sheetDetents.opacity.value ?? 1)
         : scrimOpacity(springMount.position.value);
 });
@@ -584,7 +541,6 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
-                :data-past-edge="detented && live && edgeFloor > 0 ? '' : undefined"
                 :data-flush="edgeGap < 0.5 ? '' : undefined"
                 :data-dragging="sheetDetents.dragging.value ? '' : undefined"
                 :data-scroll="props.scroll ? '' : undefined"

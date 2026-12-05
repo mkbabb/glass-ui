@@ -59,10 +59,12 @@
  * rung by construction, makes `0` a legal rung (so a dismiss has somewhere to land), and
  * leaves the frost sampling a stationary box.
  *
- * The honest cost is that `block-size` animates on layout rather than on the compositor.
- * It is paid for with `contain: layout paint` on an out-of-flow element — the containment
- * that keeps the work inside the sheet's own subtree — and the fps budget is the
- * falsifier, not a fallback: there is no second geometry waiting behind this one.
+ * The size changes on layout, not on the compositor, and it changes only where the box
+ * must take a new size: under a finger and on a rung change. That work is kept inside the
+ * sheet's own subtree by `contain: layout paint` on an out-of-flow element. The open and
+ * the close do not resize: the box takes the size it rests at and slides whole past its
+ * edge by a transform the compositor runs (`detents/travel.ts`), so a long frame on the
+ * page's thread neither stops it nor lands it as one jump.
  *
  * NO MASKING FALLBACK: the registered initial is `0`, the DISMISSED state. An unwritten
  * scalar collapses the sheet to nothing and the dead writer is visible in one glance; a
@@ -748,9 +750,10 @@
      *
      * On the way in the box takes the rung it opens to on its first frame
      * (`--_detent-size`, written beside the scalar) and the same slide carries it in from
-     * past the edge: what shows is still the scalar's share of the viewport, and the head
-     * and its actions rise with the plate to where they rest. Unwritten, the size is the
-     * scalar. */
+     * past the edge, and on the way out back past it at the size it stands at: a transform
+     * the compositor runs (`detents/travel.ts`), with the scalar held at that size, so the
+     * head and the actions travel with the plate and the box never shrinks as it leaves.
+     * Unwritten, the size is the scalar. */
     :where(
         [data-slot="sheet-content"][data-detents][data-side="bottom"],
         [data-slot="sheet-content"][data-detents][data-side="top"]
@@ -795,22 +798,9 @@
         [data-slot="sheet-content"][data-detents][data-side="left"],
         [data-slot="sheet-content"][data-detents][data-side="right"]
     ) {
-        width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
+        width: calc(clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvw);
         max-width: 100dvw;
         height: 100%;
-        /* The padding and the inner edge are a width the box cannot narrow past. On the way
-         * in and the way out (`data-past-edge`, written by the sheet) the box stays that
-         * wide near 0 and the plate slides past its edge by the difference: what shows is
-         * the scalar's share of the viewport, and at 0 none of it is on screen as it
-         * mounts or unmounts. A sheet brought down while it stays open keeps that width on
-         * screen as its handle. `100%` in `translate` is the box's own width. */
-        --_sheet-past-edge: max(0px, 100% - clamp(0, var(--detent-t), 1) * 100dvw);
-    }
-    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="right"]) {
-        translate: var(--_sheet-past-edge) 0;
-    }
-    :where([data-slot="sheet-content"][data-detents][data-past-edge][data-side="left"]) {
-        translate: calc(-1 * var(--_sheet-past-edge)) 0;
     }
 
     /* The sheet plate's own proportion — the space rungs, so the mobile transposition

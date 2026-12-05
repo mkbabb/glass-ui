@@ -85,26 +85,16 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         // of the rung its floor will not shrink to, the rung's box less the scalar while it
         // rises into place, and nothing at a resting rung at or above the floor. As the
         // scalar runs to 0 on a close the plate leaves past the edge instead of unmounting
-        // half painted. A side plate slides by the width its padding and inner edge will not
-        // narrow past, so at 0 none of it is left at its edge either, on the way in and the
-        // way out only: brought down while it stays open, it keeps that width on screen.
+        // half painted.
         const css = read("src/components/sheet/styles.css");
         const detentRules = rules(css, /\[data-detents\]/).join("\n");
         expect(detentRules).not.toMatch(/\btransform\s*:/);
         const translates = detentRules.match(/\btranslate\s*:[^;]*;/g) ?? [];
-        expect(translates.length).toBe(4);
-        expect(translates.filter((t) => t.includes("var(--_sheet-below-floor)"))).toHaveLength(2);
-        expect(translates.filter((t) => t.includes("var(--_sheet-past-edge)"))).toHaveLength(2);
+        expect(translates.length).toBe(2);
+        for (const t of translates) expect(t).toContain("var(--_sheet-below-floor)");
         expect(detentRules).toMatch(
             /--_sheet-below-floor:\s*max\(\s*0px,\s*max\(var\(--_sheet-floor\), var\(--_sheet-size\)\)\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvh\s*\)/,
         );
-        expect(detentRules).toMatch(
-            /--_sheet-past-edge:\s*max\(\s*0px,\s*100%\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvw\s*\)/,
-        );
-        const gated = rules(css, /\[data-detents\]\[data-past-edge\]/).filter((body) =>
-            body.includes("var(--_sheet-past-edge)"),
-        );
-        expect(gated).toHaveLength(2);
     });
 
     it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {

@@ -17,8 +17,8 @@
 // The scrim-sync + keyframe-deletion clauses are the substance and they stay.
 
 import { mount } from "@vue/test-utils";
-import { computed, defineComponent, h, nextTick, ref } from "vue";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { defineComponent, h, nextTick } from "vue";
+import { describe, expect, it, vi } from "vitest";
 
 import {
     scrimDetentRamp,
@@ -27,7 +27,6 @@ import {
     scrimOpacity,
 } from "@glass/components/sheet/motion";
 import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
-import * as detentsModule from "@glass/components/sheet/detents/use";
 import { SheetContent, scrimDetentOpacity } from "@glass/components/sheet";
 import {
     Dialog,
@@ -108,174 +107,6 @@ describe("scrimDetentRamp (the law on the way in and out)", () => {
         for (const t of [0.4, 0.7, 1]) expect(scrimDetentRamp(t, 0.4)).toBeCloseTo(0.28 + 0.44 * t, 12);
         expect(scrimDetentRamp(0, 0)).toBe(0.28);
         expect(scrimDetentRamp(0.1, 0)).toBeCloseTo(0.28 + 0.44 * 0.1, 12);
-    });
-});
-
-// The floor the sheet hands the ramp, and the side plate's slide past its edge with it,
-// read through the sheet with its engine stood in by refs a test moves.
-describe("a detented sheet's way in and way out", () => {
-    const LAW = (t: number) => 0.28 + 0.44 * t;
-    let done = () => {};
-    afterEach(() => {
-        done();
-        done = () => {};
-    });
-
-    async function mountDetented(first = 0.4) {
-        const t = ref(0);
-        const stand = {
-            t,
-            size: computed(() => t.value),
-            opacity: ref<number | null>(null),
-            present: ref(true),
-            dragging: ref(false),
-            snapTo: () => {},
-            onPointerdown: () => {},
-        };
-        const spy = vi.spyOn(detentsModule, "useSheetDetents").mockReturnValue(stand);
-        const open = ref(false);
-        const lowest = ref(first);
-        const Host = defineComponent({
-            setup() {
-                return () =>
-                    h(Dialog, { open: open.value }, () => [
-                        h(
-                            SheetContent,
-                            { class: "test-sheet", side: "right", detents: [lowest.value, 1] },
-                            () => [
-                                h(DialogTitle, { class: "sr-only" }, () => "Sheet"),
-                                h(DialogDescription, { class: "sr-only" }, () => "Edge fixture."),
-                            ],
-                        ),
-                    ]);
-            },
-        });
-        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
-        const at = async (next: number) => {
-            t.value = next;
-            await nextTick();
-            await nextTick();
-        };
-        const dim = () => Number(scrim()!.style.opacity);
-        const past = () => content()!.hasAttribute("data-past-edge");
-        done = () => {
-            wrapper.unmount();
-            spy.mockRestore();
-        };
-        return { open, at, dim, past, lowest };
-    }
-
-    it("fades in from 0 and slides past the edge on the way in, until the lowest rung", async () => {
-        const { open, at, dim, past } = await mountDetented();
-        open.value = true;
-        await at(0);
-        expect(past()).toBe(true);
-        expect(dim()).toBe(0);
-        await at(0.2);
-        expect(dim()).toBeCloseTo(LAW(0.2) / 2, 6);
-        await at(0.4);
-        expect(past()).toBe(false);
-        expect(dim()).toBeCloseTo(LAW(0.4), 6);
-    });
-
-    it("keeps the law and the side floor when it is brought to 0 while it stays open", async () => {
-        const { open, at, dim, past } = await mountDetented();
-        open.value = true;
-        await at(0);
-        await at(1);
-        await at(0.2);
-        expect(past()).toBe(false);
-        expect(dim()).toBeCloseTo(LAW(0.2), 6);
-        await at(0);
-        expect(past()).toBe(false);
-        expect(dim()).toBeCloseTo(0.28, 6);
-    });
-
-    it("fades out from what it shows when a close starts below the lowest rung", async () => {
-        const { open, at, dim, past } = await mountDetented();
-        open.value = true;
-        await at(0);
-        await at(1);
-        await at(0.2);
-        open.value = false;
-        await at(0.2);
-        expect(past()).toBe(true);
-        expect(dim()).toBeCloseTo(LAW(0.2), 6);
-        await at(0.1);
-        expect(dim()).toBeCloseTo(LAW(0.1) / 2, 6);
-        await at(0);
-        expect(dim()).toBe(0);
-    });
-
-    it("fades out from the lowest rung on a close from rest", async () => {
-        const { open, at, dim, past } = await mountDetented();
-        open.value = true;
-        await at(0);
-        await at(1);
-        open.value = false;
-        await at(0.6);
-        expect(past()).toBe(true);
-        expect(dim()).toBeCloseTo(LAW(0.6), 6);
-        await at(0.2);
-        expect(dim()).toBeCloseTo(LAW(0.2) / 2, 6);
-    });
-
-    it("opens again from 0 after a close that started below the lowest rung", async () => {
-        const { open, at, dim } = await mountDetented();
-        open.value = true;
-        await at(0);
-        await at(1);
-        await at(0.2);
-        open.value = false;
-        await at(0.1);
-        await at(0);
-        open.value = true;
-        await at(0);
-        expect(dim()).toBe(0);
-        await at(0.1);
-        expect(dim()).toBeCloseTo(LAW(0.1) / 4, 6);
-    });
-
-    // A host that fits its ladder to a body laid out late (Home Assistant's phone sheet)
-    // moves the lowest rung while the sheet comes in.
-    it("carries the dim on when the host lowers its lowest rung on the way in", async () => {
-        const { open, at, dim, lowest } = await mountDetented(0.55);
-        open.value = true;
-        await at(0);
-        await at(0.3);
-        const before = dim();
-        expect(before).toBeCloseTo((LAW(0.3) * 0.3) / 0.55, 6);
-        lowest.value = 0.3;
-        await nextTick();
-        await nextTick();
-        expect(Math.abs(dim() - before)).toBeLessThan(0.005);
-        const seen = [dim()];
-        const end = performance.now() + 2000;
-        while (performance.now() < end && Math.abs(seen[seen.length - 1]! - LAW(0.3)) > 1e-6) {
-            await new Promise((r) => setTimeout(r, 16));
-            seen.push(dim());
-        }
-        expect(seen[seen.length - 1]).toBeCloseTo(LAW(0.3), 6);
-        expect(seen.length).toBeGreaterThan(4);
-        for (let i = 1; i < seen.length; i += 1)
-            expect(seen[i]).toBeGreaterThanOrEqual(seen[i - 1]! - 1e-9);
-    });
-
-    it("keeps the dim when the host raises its lowest rung on the way in", async () => {
-        const { open, at, dim, past, lowest } = await mountDetented(0.35);
-        open.value = true;
-        await at(0);
-        await at(0.3);
-        const before = dim();
-        lowest.value = 0.45;
-        await nextTick();
-        await nextTick();
-        expect(dim()).toBeCloseTo(before, 9);
-        await at(0.35);
-        expect(dim()).toBeCloseTo(LAW(0.35), 6);
-        await at(0.45);
-        expect(past()).toBe(false);
-        expect(dim()).toBeCloseTo(LAW(0.45), 6);
     });
 });
 

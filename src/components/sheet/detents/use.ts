@@ -8,9 +8,31 @@
 // span a drag maps against is the VIEWPORT — a constant, so the gesture needs no
 // `getBoundingClientRect` on any path at all.
 //
-// The open leg is the one place the size holds still: the box takes the rung it opens to
-// on its first frame (`size`) and the scalar says how much of it is up, so the sheet
-// rises into place by a translate with its head and its actions where they will rest.
+// THE OPEN AND THE CLOSE ARE A SLIDE, not a resize. The box takes the size it will rest
+// at (`size`) and slides in from past its edge, or out past it at the size it stands at,
+// by a transform the compositor runs (`travel.ts`), with its head and its actions where
+// they rest; the scrim fades on the same clock. Script moves the box only while a finger
+// holds it, and on a rung change, where the box takes a new size. The engine on its own,
+// with no box handed to it, runs the same path through the scalar on the page's frames.
+//
+// THE SCRIM'S FLOOR. Below it the scrim scales with the scalar down to 0, so it fades
+// in as the sheet comes in and out as it leaves. Coming in it is the lowest rung, until
+// the box first reaches it; leaving it is the lower of that rung and where the box
+// stood; between the two it is 0 and the scrim is the law. A host can set a lower rung
+// while the sheet comes in (a body that lays out late fits the ladder to its height):
+// the floor never takes it in one frame, or the dim would step, but lowers to it on the
+// rung leg's spring. A slide carries the floor's path in its own keyframes, and a box
+// the script takes from a slide (a finger, a rung write) takes the floor where the
+// slide had it.
+//
+// A PRESS holds a slide where it stands until the press ends or becomes the drag, then
+// the open runs on from there: a control the slide carries is where the click that
+// follows the press finds it, and a drag starts from the point pressed. A rung written under the press waits for it to end, and
+// the open then runs on toward that rung.
+//
+// THE HOST CLOSES. A release toward the edge asks the host to close, and the sheet leaves
+// when the dialog's open state turns false. A host that keeps it open in its answer sees
+// it spring back to the rung it left, at once; a close that comes later leaves from there.
 //
 // The scalar is a Vue ref bound through the render, not an inline style written onto a
 // live-resolved element. That is not a preference: the shipped engine wrote onto a root
@@ -20,11 +42,11 @@
 //
 // REGISTERS, read from the canon at construction and never as a literal: open and close
 // are room-sized growth (`bloom`), rung-to-rung travel is coordinated travel (`dock`).
-// A leg change re-seats a fresh spring at the live `(value, velocity)`, so the
-// trajectory stays continuous across the register change.
+// A leg change starts from the live `(value, velocity)`, so the trajectory stays
+// continuous across the register change, a slide's included.
 //
-// REDUCED MOTION: the spring lands the box on its rung at once, and the sheet fades in
-// and out instead, over the travel row's exit clock held to at most `--duration-fast`,
+// REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
+// instead, over the travel row's exit clock held to at most `--duration-fast`,
 // on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
 // fades out.
 
@@ -35,6 +57,16 @@ import { readReducedMotion } from "../../../composables/motion/core/useReducedMo
 import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
 import { springPreset } from "../../../composables/motion/spring/springPresets";
 import { nearestRung, resolveRelease } from "./projection";
+import {
+    canTravel,
+    peakOf,
+    playPath,
+    playTravel,
+    trackOf,
+    type Track,
+    type Travel,
+    type TravelParts,
+} from "./travel";
 import type { SidePlacement } from "../motion";
 
 /** The two legs, each naming the canon row it rides. */
@@ -55,18 +87,16 @@ export interface UseSheetDetentsOptions {
 }
 
 export interface UseSheetDetentsReturn {
-    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. */
+    /** The live size fraction. Bound as `--detent-t`; also the scrim's input. While the
+     *  sheet slides in or out it is the size the box rests at, and the slide is the
+     *  transform's; on its own, with no box to slide, it is how much of that box is in. */
     t: Readonly<Ref<number>>;
-    /**
-     * The fraction the box is sized at. While the sheet rises into place on its open leg
-     * it is the rung it rises to, and `t` is how much of that box is up; at any other
-     * time it is `t`.
-     */
+    /** The fraction the box is sized at: the size it holds while it slides, else `t`. */
     size: Readonly<Ref<number>>;
     /** The sheet's opacity while it fades in or out under reduced motion; null otherwise. */
     opacity: Readonly<Ref<number | null>>;
-    /** Mount hold — true until the close has run: the dismissing spring reaching 0, or
-     *  the fade out under reduced motion. */
+    /** Mount hold — true until the close has run: the slide out past the edge, or the
+     *  fade out under reduced motion. */
     present: Readonly<Ref<boolean>>;
     /** True while a pointer drag is in flight. */
     dragging: Readonly<Ref<boolean>>;
@@ -76,8 +106,21 @@ export interface UseSheetDetentsReturn {
     onPointerdown(event: PointerEvent): void;
 }
 
-/** The dismissed edge: a sheet this close to 0 shows under a pixel of itself. */
-const EXIT_EDGE = 1e-3;
+/** What the sheet hands the engine beside its options: the elements the open and the
+ *  close slide (null where nothing slides; without them a leg lands at once), and the
+ *  scrim's opacity at a scalar and a floor, for the slide's fade. Not part of the
+ *  package's surface: `SheetContent` imports it from this module. */
+export interface SheetSlide {
+    parts: () => TravelParts | null;
+    scrim: (t: number, floor: number) => number;
+}
+
+/** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
+ *  with `t` down to 0; 0 once the sheet is up. While a slide runs, its keyframes carry
+ *  the floor. */
+export interface SheetSlideReturn extends UseSheetDetentsReturn {
+    floor: Readonly<Ref<number>>;
+}
 
 /** Controls own their gestures; a drag never starts on one. A slider is a control
  *  with a drag of its own (it takes the press itself, and reka captures the pointer
@@ -105,6 +148,15 @@ function onControl(event: Event, sheet: EventTarget): boolean {
         if (node.matches(INTERACTIVE)) control = true;
     }
     return control;
+}
+
+/** Whether a press is on a native select, looked for as `onControl` looks. */
+function onSelect(event: Event, sheet: EventTarget | null): boolean {
+    for (const node of event.composedPath()) {
+        if (node === sheet) break;
+        if (node instanceof HTMLSelectElement) return true;
+    }
+    return false;
 }
 
 /** How far a press moves along the sheet's axis before it is the sheet's drag, in px. Short
@@ -154,14 +206,22 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
 export function useSheetDetents(
     options: UseSheetDetentsOptions,
 ): UseSheetDetentsReturn {
+    const { t, size, opacity, present, dragging, snapTo, onPointerdown } =
+        useSheetSlide(options, null);
+    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
+}
+
+/** The engine as the sheet runs it: `useSheetDetents` with the slide, and the floor. */
+export function useSheetSlide(
+    options: UseSheetDetentsOptions,
+    sheet: SheetSlide | null,
+): SheetSlideReturn {
     const { open, side, ladder, detent, requestClose } = options;
 
     const t = ref(0);
-    // The rung the box holds while the sheet rises into place, or null when the box is
-    // the scalar. The rise ends when its leg settles, on a drag or on a rung change; a
-    // close during the rise slides the box back down at that size.
-    const rising = ref<number | null>(null);
-    const size = computed(() => rising.value ?? t.value);
+    // The size the box holds while it slides, or null when the box is the scalar.
+    const held = ref<number | null>(null);
+    const size = computed(() => held.value ?? t.value);
     const present = ref(open.value);
     const dragging = ref(false);
     const opacity = ref<number | null>(null);
@@ -217,22 +277,320 @@ export function useSheetDetents(
 
     function onFrame(value: number) {
         t.value = value;
-        if (rising.value !== null && spring?.settled) rising.value = null;
-        // A closing sheet lets go past its edge: its spring rings below 0 out of sight.
-        const past = spring?.settled || value <= EXIT_EDGE;
-        if (!open.value && spring?.target === 0 && past) present.value = false;
+    }
+
+    /** The ladder's lowest rung above 0. */
+    const lowest = () => Math.min(1, ...ladder().filter((rung) => rung > 0));
+
+    // ── the scrim's floor ─────────────────────────────────────────────────────
+    const floor = ref(0);
+    // Where the floor heads; it only ever lowers while the sheet comes in.
+    let floorAim = 0;
+    let floorSpring: SpringProgress | null = null;
+    // The floor's path over the running slide, by the ms since it started.
+    let slideFloor: Track | null = null;
+
+    function seatFloor(value: number) {
+        floorSpring?.dispose();
+        floorSpring = null;
+        slideFloor = null;
+        floor.value = value;
+        floorAim = value;
+    }
+
+    /** The floor and its rate now: the slide's path, else the spring's, else its value. */
+    function floorNow(): { value: number; velocity: number } {
+        if (slideFloor) return slideFloor(travel ? travel.now().ms : 0);
+        if (floorSpring) return { value: floor.value, velocity: floorSpring.velocity };
+        return { value: floor.value, velocity: 0 };
+    }
+
+    /** The floor's path from where it stands toward its aim, on the rung leg's spring. */
+    function trackFloor(): Track {
+        const { value, velocity } = floorNow();
+        floorSpring?.dispose();
+        floorSpring = null;
+        const row = springPreset(LEG_PRESET.rung);
+        return trackOf(
+            value,
+            velocity,
+            floorAim,
+            row.response * tempo,
+            row.dampingFraction,
+        );
+    }
+
+    /** Lowers the floor's aim to a lower lowest rung while the sheet comes in; true when
+     *  it moved. */
+    function aimFloor(): boolean {
+        const rung = lowest();
+        if (!open.value || floorAim <= 0 || rung >= floorAim) return false;
+        floorAim = rung;
+        return true;
+    }
+
+    /** The floor goes on toward its aim from where it stands, on the script's clock. */
+    function playFloor() {
+        const { value, velocity } = floorNow();
+        slideFloor = null;
+        floorSpring?.dispose();
+        floorSpring = null;
+        floor.value = value;
+        if (Math.abs(value - floorAim) < 1e-4) {
+            floor.value = floorAim;
+            return;
+        }
+        const row = springPreset(LEG_PRESET.rung);
+        const aim = floorAim;
+        floorSpring = new SpringProgress({
+            response: row.response * tempo,
+            dampingFraction: row.dampingFraction,
+            initial: value,
+            initialVelocity: velocity,
+            respectReducedMotion: true,
+        });
+        floorSpring.target = aim;
+        floorSpring.play((x) => (floor.value = Math.max(aim, x)));
+    }
+
+    // ── the slide ─────────────────────────────────────────────────────────────
+    // The running slide, or the open waiting for its box to be in the document.
+    let travel: Travel | null = null;
+    let pending: { from: number; velocity: number } | null = null;
+
+    /** Where a slide stands, as the scalar and its rate per second, or null when none
+     *  runs. */
+    function sliding(): { value: number; velocity: number } | null {
+        const at = held.value ?? 0;
+        if (travel) {
+            const { q, velocity } = travel.now();
+            return { value: q * at, velocity: velocity * at };
+        }
+        if (pending) return { value: pending.from * at, velocity: pending.velocity * at };
+        return null;
+    }
+
+    function stopSlide() {
+        releaseHold();
+        pending = null;
+        travel?.stop();
+        travel = null;
+        slideFloor = null;
+    }
+
+    /** Ends any slide where it stands and hands the box back to the scalar, and the scrim's
+     *  floor to the script; returns the scalar's rate per second, or null when no slide
+     *  ran. */
+    function takeOver(): number | null {
+        const now = sliding();
+        if (slideFloor) playFloor();
+        stopSlide();
+        if (!now) return null;
+        held.value = null;
+        t.value = now.value;
+        return now.velocity;
     }
 
     /**
-     * Settle toward `fraction` on `nextLeg`, preserving the live (value, velocity). With
-     * `hold`, the box keeps that rung's size while the scalar settles.
+     * Slides the box, at the size `at` it rests at, from `from` (0 past the edge, 1 at
+     * rest) to `to`, leaving at `velocity` (progress per second). An open waits for the
+     * render that puts the box in the document, which comes before the frame is painted.
      */
-    function settle(fraction: number, nextLeg: Leg, hold: number | null = null) {
-        rising.value = hold;
+    function slide(to: 0 | 1, from: number, velocity: number, at: number) {
+        const resized = Math.abs(at - size.value) > 1e-6;
+        if (to === 1) aimFloor();
+        const path = trackFloor();
+        stopSlide();
+        spring?.stop();
+        slideFloor = path;
+        held.value = at;
+        // The scalar is the size the box rests at, or, on its own, how much of it is in.
+        t.value = sheet ? at : from * at;
+        const row = springPreset(LEG_PRESET.travel);
+        const leg = {
+            side: side(),
+            from,
+            to,
+            velocity,
+            response: row.response * tempo,
+            dampingFraction: row.dampingFraction,
+            scrim: (q: number, ms: number) =>
+                sheet ? sheet.scrim(q * at, path(ms).value) : 0,
+        };
+        const mine = { from, velocity };
+        const start = (again: boolean) => {
+            if (!sheet && typeof requestAnimationFrame === "function") {
+                // The engine on its own has no box to slide: the path runs the scalar.
+                pending = null;
+                travel = playPath(leg, (q) => (t.value = q * at), () => land(to, at));
+                return;
+            }
+            const parts = sheet?.parts() ?? null;
+            if (!canTravel(parts)) {
+                // The box can come in on the next frame; it is not painted before then.
+                if (again && typeof requestAnimationFrame === "function") {
+                    requestAnimationFrame(() => pending === mine && start(false));
+                    return;
+                }
+                pending = null;
+                land(to, at);
+                return;
+            }
+            pending = null;
+            travel = playTravel(parts, leg, () => land(to, at));
+        };
+        // A close from a box that keeps its size starts now. An open, and a close whose box
+        // takes a new size, wait for the render that lays the box out.
+        if (to === 0 && !resized) {
+            start(false);
+            return;
+        }
+        pending = mine;
+        void nextTick(() => pending === mine && start(true));
+    }
+
+    /** A slide has landed: an open rests at its size, and goes on to the model's rung if
+     *  it came back at another; a close lets the box go. */
+    function land(to: 0 | 1, at: number) {
+        if (to === 1) {
+            playFloor();
+            travel = null;
+            held.value = null;
+            t.value = at;
+            const rung = seatedRung();
+            if (Math.abs(rung - at) > 1e-3) settle(rung, "rung");
+            return;
+        }
+        // The close's keyframes hold their last frame until they are lifted. The plate and
+        // its sampler go with the box, but a root that keeps its content mounted keeps the
+        // scrim, and a fade left on it would write its 0 over every later open's dim. So
+        // the close is lifted once the render that lets the box go has run. The floor is
+        // seated where the next open starts it, so the scrim's own opacity is 0 too.
+        const close = travel;
+        travel = null;
+        seatFloor(lowest());
+        held.value = null;
+        t.value = 0;
+        present.value = false;
+        if (close) void nextTick(() => close.stop());
+    }
+
+    // The floor goes once the box, the script's, first reaches it and the lowest rung.
+    watch([t, floor, held], () => {
+        if (!open.value || held.value !== null || floor.value <= 0) return;
+        if (t.value >= Math.max(floor.value, lowest()) - 1e-3) seatFloor(0);
+    });
+
+    // ── a press that is not a drag ────────────────────────────────────────────
+    // The slide a press holds, or null; the pointers whose presses hold it; the frame that
+    // runs the open on once the last of them has ended; and whether a rung was written
+    // while it held.
+    let holding: Travel | null = null;
+    const pressing = new Set<number>();
+    let resume = 0;
+    let heldWrite = false;
+
+    /** Holds a slide where it stands under a press that is not the sheet's drag, until the
+     *  press ends; then the open runs on from there, from rest, toward the rung the model
+     *  holds then. The click that follows the press comes before the next frame. A press
+     *  that finds the slide held joins the hold, a second finger or the same pointer
+     *  pressing again before the open has run on, and the open runs on once the last
+     *  press has ended. A press ends on its release or on its click, whichever the page
+     *  sees first. A context menu or a native drag keeps both from the page, so either
+     *  ends every press of the hold, unless the page cancels it: then neither opens, and
+     *  the release and the click still come. A mouse's or a pen's press on a native
+     *  select is not held: its menu opens on the press and keeps the release, and the
+     *  choice is made in the menu, not in the box. */
+    function holdSlide(event: PointerEvent, sheet: EventTarget | null) {
+        const mine = travel;
+        if (!mine || mine.to !== 1 || typeof window === "undefined") return;
+        if (event.pointerType !== "touch" && onSelect(event, sheet)) return;
+        if (holding !== mine) {
+            releaseHold();
+            if (!mine.hold()) return;
+            holding = mine;
+            addEventListener("pointerup", endPress, true);
+            addEventListener("pointercancel", endPress, true);
+            addEventListener("click", endPress, true);
+            addEventListener("contextmenu", endPresses, true);
+            addEventListener("dragstart", endPresses, true);
+        }
+        pressing.add(event.pointerId);
+        if (resume) cancelAnimationFrame(resume);
+        resume = 0;
+    }
+
+    /** A press has ended: its release, or its click, which names its pointer (a click
+     *  that names none ends nothing). */
+    function endPress(event: MouseEvent) {
+        const id = (event as Partial<PointerEvent>).pointerId;
+        if (id === undefined || !pressing.delete(id) || pressing.size > 0) return;
+        resume = requestAnimationFrame(runOn);
+    }
+
+    /** A context menu or a native drag has opened: the page sees neither the release nor
+     *  the click of the press it came from, and an engine may name no pointer on it, so
+     *  every press ends. A page that cancels the event keeps the menu or the drag from
+     *  opening, and the press's release still comes, so the event is read once its
+     *  dispatch is over, after the page's own handlers. */
+    function endPresses(event: Event) {
+        const mine = holding;
+        setTimeout(() => {
+            if (event.defaultPrevented || !mine || holding !== mine) return;
+            pressing.clear();
+            if (!resume) resume = requestAnimationFrame(runOn);
+        }, 0);
+    }
+
+    /** The last press has ended: the open goes on from where it held. */
+    function runOn() {
+        resume = 0;
+        const mine = holding;
+        const wrote = heldWrite;
+        releaseHold();
+        const at = held.value;
+        if (!mine || travel !== mine || !at) return;
+        const value = mine.now().q * at;
+        if (wrote) openOn(value, 0);
+        else slide(1, value / at, 0, at);
+    }
+
+    function releaseHold() {
+        holding = null;
+        heldWrite = false;
+        pressing.clear();
+        if (resume) cancelAnimationFrame(resume);
+        resume = 0;
+        if (typeof window === "undefined") return;
+        removeEventListener("pointerup", endPress, true);
+        removeEventListener("pointercancel", endPress, true);
+        removeEventListener("click", endPress, true);
+        removeEventListener("contextmenu", endPresses, true);
+        removeEventListener("dragstart", endPresses, true);
+    }
+
+    /** The open goes on from `value`, moving at `velocity` (per second), toward the rung
+     *  the model holds: a slide at that rung's size while the box is below it, so the part
+     *  on screen holds and the rest of the box takes the new size past the edge; past it,
+     *  the rung leg from where the box stands. */
+    function openOn(value: number, velocity: number) {
+        const rung = seatedRung();
+        if (rung > 0 && value < rung) slide(1, value / rung, velocity / rung, rung);
+        else settle(rung, "rung");
+    }
+
+    /**
+     * Settle toward `fraction` on the rung leg, from the live (value, velocity): a slide
+     * that is running hands its own over.
+     */
+    function settle(fraction: number, nextLeg: Leg) {
+        const handed = takeOver();
         const live = t.value;
-        const velocity = spring?.velocity ?? 0;
+        const velocity = handed ?? spring?.velocity ?? 0;
         const s =
-            spring && leg === nextLeg ? spring : seatSpring(nextLeg, live, velocity);
+            spring && leg === nextLeg && handed === null
+                ? spring
+                : seatSpring(nextLeg, live, velocity);
         s.target = fraction;
         s.play(onFrame);
         if (fraction > 0) detent.value = fraction;
@@ -242,30 +600,55 @@ export function useSheetDetents(
         settle(nearestRung(fraction, ladder()), "rung");
     }
 
+    /** Whether the sheet is on its way out already. */
+    function closing(): boolean {
+        return fadeTo === 0 || (travel !== null && travel.to === 0);
+    }
+
     /** The end of a faded close: the scalar goes to 0 and the mount is released. */
     function gone() {
+        stopSlide();
         spring?.dispose();
         spring = null;
         leg = null;
-        rising.value = null;
+        held.value = null;
         t.value = 0;
         present.value = false;
     }
 
     /**
      * The close. Under reduced motion the box stays where it stands and the sheet fades
-     * out, then the scalar goes to 0 and the mount is released; otherwise the scalar
-     * settles to 0 on the travel leg.
+     * out, then the scalar goes to 0 and the mount is released; otherwise the box slides
+     * out past its edge from where it is, at the scalar's rate per second: a running
+     * leg's, else the spring's, which a release toward the edge seats at the finger's
+     * speed. The box keeps the size it stands at, or, while it still grows, takes the size
+     * the close's path reaches at its peak, so the rest of the growth plays as the slide's
+     * rise and the box turns on the frame it stops rising.
      */
     function leave() {
-        if (fadeTo === 0) return;
+        if (closing()) return;
+        const now = sliding();
+        const value = now ? now.value : t.value;
+        // A sheet that has been up fades its scrim out from what it shows; one still coming
+        // in keeps its floor.
+        if (floorNow().value <= 0) seatFloor(Math.min(lowest(), Math.max(0, value)));
         const faded = fade(0, gone);
         if (faded) {
+            takeOver();
             spring?.stop();
             return;
         }
-        settle(0, "travel", rising.value);
-        if (spring?.settled) present.value = false;
+        const rate = now ? now.velocity : (spring?.velocity ?? 0);
+        spring?.stop();
+        const row = springPreset(LEG_PRESET.travel);
+        const peak = peakOf(value, rate, row.response * tempo, row.dampingFraction);
+        const at = Math.min(1, Math.max(now ? (held.value ?? 0) : value, peak));
+        if (at <= 1e-4) {
+            stopSlide();
+            land(0, 0);
+            return;
+        }
+        slide(0, value / at, rate / at, at);
     }
 
     /**
@@ -307,6 +690,13 @@ export function useSheetDetents(
     let pressTime = 0;
 
     function onPointerdown(event: PointerEvent) {
+        startDrag(event);
+        // A press holds a slide where it stands: one that is not the sheet's drag until it
+        // ends, and an armed one until it ends or becomes the drag.
+        if (event.button === 0) holdSlide(event, event.currentTarget);
+    }
+
+    function startDrag(event: PointerEvent) {
         if (event.button !== 0 || pointerId !== null) return;
         const host = event.currentTarget as HTMLElement | null;
         if (!host) return;
@@ -329,8 +719,8 @@ export function useSheetDetents(
     /** The press has moved past the slop: from here it is the sheet's drag, measured from
      *  the press, so the point pressed stays under the finger. */
     function beginDrag(event: PointerEvent) {
+        takeOver();
         spring?.stop();
-        rising.value = null;
         dragging.value = true;
         span = dragSpan(side());
         startCoord = pressCoord;
@@ -411,21 +801,33 @@ export function useSheetDetents(
             if (isOpen) {
                 present.value = true;
                 tempo = motionTempo();
-                if (!spring) {
-                    t.value = 0;
-                    seatSpring("travel", 0, 0);
-                }
                 const rung = seatedRung();
-                settle(rung, "travel", rung);
-                if (!fade(1, () => (opacity.value = null))) clearFade();
+                if (rung > 0) detent.value = rung;
+                // A reopen during the close turns from where the box is, at its size, and
+                // keeps the close's floor; a sheet that comes in from its edge takes the
+                // lowest rung for its floor.
+                const now = sliding();
+                if (!now && t.value <= 1e-4) seatFloor(lowest());
+                const at = now ? (held.value ?? rung) : rung;
+                if (fade(1, () => (opacity.value = null)) || at <= 0) {
+                    stopSlide();
+                    spring?.stop();
+                    held.value = null;
+                    t.value = rung;
+                    return;
+                }
+                clearFade();
+                slide(1, now ? now.value / at : 0, now ? now.velocity / at : 0, at);
                 return;
             }
             if (!present.value) return;
             releaseDrag();
-            if (!spring) {
+            if (t.value === 0 && !travel && !pending && fadeTo === null) {
+                stopSlide();
                 clearFade();
+                seatFloor(0);
                 t.value = 0;
-                rising.value = null;
+                held.value = null;
                 present.value = false;
                 return;
             }
@@ -440,15 +842,46 @@ export function useSheetDetents(
         if (!open.value || dragging.value) return;
         if (typeof raw !== "number" || !Number.isFinite(raw)) return;
         const rung = nearestRung(raw, ladder());
-        if (!spring || Math.abs(spring.target - rung) > 1e-3) settle(rung, "rung");
+        const opening = (travel !== null && travel.to === 1) || pending !== null;
+        const heading = travel?.to === 0 ? 0 : opening ? (held.value ?? 0) : spring?.target;
+        if (heading !== undefined && Math.abs(heading - rung) <= 1e-3) return;
+        // A rung written while the sheet slides in (a host that fits its rung to the body
+        // as the body lays out) aims the open at it from where the box stands (`openOn`).
+        // Under a press that holds the slide it waits for the press to end, so the box
+        // stays where the press found it.
+        const aimed = aimFloor();
+        if (holding) {
+            heldWrite = true;
+            return;
+        }
+        const now = opening ? sliding() : null;
+        if (now) openOn(now.value, now.velocity);
+        else {
+            settle(rung, "rung");
+            if (aimed) playFloor();
+        }
+    });
+
+    // A lower rung set while the sheet comes in, with no rung written: a slide that brings
+    // it in plays again from where it stands with the floor's new path (once the press
+    // ends, under a press that holds it), and under the script the floor turns to it.
+    watch(lowest, () => {
+        if (!aimFloor() || holding) return;
+        const now = travel?.to === 1 || pending ? sliding() : null;
+        const at = held.value;
+        if (now && at) slide(1, now.value / at, now.velocity / at, at);
+        else if (!travel) playFloor();
     });
 
     onScopeDispose(() => {
         releaseDrag();
+        stopSlide();
         stopFade();
         spring?.dispose();
         spring = null;
+        floorSpring?.dispose();
+        floorSpring = null;
     });
 
-    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
+    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown };
 }

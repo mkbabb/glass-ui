@@ -29,6 +29,7 @@ useRootScrollLock(() => props.present);
 
 <template>
     <div
+        data-slot="modal-scrim"
         :data-state="root.open.value ? 'open' : 'closed'"
         :style="{ pointerEvents: root.open.value ? 'auto' : 'none' }"
         @mousedown.left.self.prevent
