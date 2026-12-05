@@ -1,0 +1,32 @@
+d9774934a93c6046  GM-12  dock-rail/rows/GM-12.patch
+744e3df20877e883  M-26  capsule-slot/rows/M-26.patch
+88a75ae8c32ff9b0  dwell  dock-linger/cure.patch
+bb4a4d2bdb597253  press  dock-press-1204/rows/press-1120.patch
+bee5177321d8f4c2  ours  r68-1-1120.patch
+9f4c92d59559d64e  ours  gr-1-1120.patch
+on 76414be25 as it stands:
+  GM-12: does not apply
+  M-26: already in (reverses)
+  dwell: applies
+  press: applies
+  r68-1-1120.patch: applies
+  gr-1-1120.patch: applies
+ours, then each row that applies:
+  GM-12 over ours: does not apply
+  M-26 over ours: already in (reverses)
+  dwell over ours: applies
+  press over ours: applies
+each row that applies on the head, then ours:
+  + dwell
+  + press
+  r68-1-1120.patch over them: applies
+  gr-1-1120.patch over them: applies
+ours first, then the same rows:
+  + dwell
+  + press
+either order gives the same tree: yes
+shared files with ours:
+  GM-12: a/src/components/dock/README.md a/src/components/dock/styles/run.css 
+  M-26: a/src/components/dock/README.md 
+  dwell: a/src/components/dock/README.md 
+  press: 

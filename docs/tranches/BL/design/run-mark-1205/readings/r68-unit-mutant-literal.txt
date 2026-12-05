@@ -1,0 +1,619 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-mark-1205/trees/m
+
+ ❯ tests/components/custom/dock/GlassDock.run-mark.test.ts (11 tests | 2 failed) 168ms
+     × is one plate on the run, under the seats, and the marked seat paints no plate of its own 5ms
+     × still marks a declared seat that a site holds in a group of its own 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own
+AssertionError: expected '\n\n@layer components {\n    \n    .g…' to match /\.dock-run\[data-marked\] \[data-glas…/
+
+- Expected:
+/\.dock-run\[data-marked\] \[data-glass-dock-seat\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/
+
++ Received:
+"
+
+@layer components {
+    
+    .glass-dock {
+        --dock-seat: var(--dock-control-size);
+        
+        --dock-run-gap: 0.5rem;
+        --dock-pitch: calc(var(--dock-seat) + var(--dock-run-gap));
+        
+        --dock-open-pitches: 3;
+        --dock-open-seat: calc(
+            var(--dock-open-pitches) * var(--dock-pitch) - var(--dock-run-gap)
+        );
+        
+        --dock-run-reserve-inline: round(up, var(--dock-ring-reserve), 1px);
+        --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
+    }
+
+    .glass-dock.vertical {
+        --dock-open-pitches: 2;
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-layers {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-layers {
+        margin-inline: max(
+            0px,
+            var(--dock-run-reserve-inline) - var(--dock-padding-inline, 0.5rem)
+        );
+    }
+
+    .glass-dock:not(.vertical) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-inline-start: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-inline-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+    }
+
+    .glass-dock:not(.vertical) > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        margin-inline-end: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock:not(.vertical):not(.collapsed)
+        > .dock-controls
+        > .dock-layers:has(+ .dock-persistent-end) {
+        margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+    }
+
+    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-layers {
+        
+        margin-block: max(
+            0px,
+            var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)
+        );
+    }
+
+    .glass-dock.vertical > .dock-controls > .dock-persistent + .dock-layers {
+        margin-block-start: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-block-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
+    }
+
+    .glass-dock.vertical > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        margin-block-end: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock.vertical:not(.collapsed)
+        > .dock-controls
+        > .dock-layers:has(+ .dock-persistent-end) {
+        margin-block-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-persistent + .dock-layers {
+        --dock-run-edge-start: 0;
+    }
+
+    .glass-dock > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        --dock-run-edge-end: 0;
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-persistent {
+        flex: 0 0 auto;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run {
+        
+        overflow-x: auto;
+        overflow-y: hidden;
+        
+        scroll-snap-type: x mandatory;
+        
+        scroll-padding-inline: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-inline));
+        
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        overscroll-behavior-y: auto;
+        scrollbar-width: none;
+        
+        min-inline-size: 0;
+        
+        
+        
+        box-sizing: content-box;
+        padding: var(--dock-run-reserve-block) var(--dock-run-reserve-inline);
+        margin: calc(-1 * var(--dock-run-reserve-block)) calc(-1 * var(--dock-run-reserve-inline));
+        
+        gap: var(--dock-run-gap);
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run::-webkit-scrollbar {
+        display: none;
+    }
+
+    
+    .glass-dock {
+        --dock-run-yield: 0;
+    }
+
+    .glass-dock[data-run-fits] {
+        --dock-run-yield: 1;
+    }
+
+    
+    .glass-dock[data-run-fits]:not(.vertical) :where(.dock-layers) > .dock-run {
+        overflow: visible;
+    }
+
+    
+    .glass-dock.vertical[data-run-fits] :where(.dock-layers) > .dock-run {
+        padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before,
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
+        content: \"\";
+        flex: 0 var(--dock-run-yield) auto;
+        inline-size: var(--dock-run-reserve-inline);
+        min-inline-size: var(--dock-ring-reserve);
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before {
+        margin-inline: calc(-1 * var(--dock-run-reserve-inline)) calc(-1 * var(--dock-run-gap));
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
+        margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+        scroll-snap-align: start;
+        flex: 0 0 auto;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group {
+        scroll-snap-align: none;
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group .dock-face.is-active > .dock-face-content > * {
+        scroll-snap-align: start;
+    }
+
+    
+    .glass-dock.vertical :where(.dock-layers) > .dock-run {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-padding-block: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-block));
+        touch-action: pan-y;
+        
+        overscroll-behavior-x: auto;
+        overscroll-behavior-y: contain;
+        min-block-size: 0;
+        
+    }
+
+    
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run {
+        touch-action: pan-x pan-y;
+    }
+
+    
+    .glass-dock[data-run=\"plain\"] :where(.dock-layers) > .dock-run {
+        overflow: clip;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current=\"false\"])) {
+        inline-size: var(--dock-open-seat);
+        
+    }
+
+    
+    .glass-dock.vertical :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock.vertical :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current=\"false\"])) {
+        inline-size: auto;
+        block-size: var(--dock-open-seat);
+    }
+
+    
+    :where(.glass-dock:not(.vertical) .dock-layers > .dock-run > :not(.dock-run-mark)) {
+        transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+    }
+    :where(.glass-dock.vertical .dock-layers > .dock-run > :not(.dock-run-mark)) {
+        transition: block-size var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+        position: absolute;
+        inset-block-start: var(--dock-run-mark-y);
+        inset-inline-start: var(--dock-run-mark-x);
+        z-index: -1;
+        width: var(--dock-run-mark-w);
+        height: var(--dock-run-mark-h);
+        border-radius: var(--dock-run-mark-r);
+        background: var(--dock-control-active-bg);
+        pointer-events: none;
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [data-glass-dock-seat] [aria-current]:not([aria-current=\"false\"]) {
+        background-color: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+            display: none;
+        }
+
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current=\"false\"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [data-glass-dock-seat] [aria-current]:not([aria-current=\"false\"]) {
+            background-color: var(--dock-control-active-bg);
+        }
+    }
+
+    
+
+    
+    .glass-dock {
+        timeline-scope: --dock-run;
+        
+        --dock-cross: var(
+            --dock-plate-cross-px,
+            calc(var(--dock-layer-height) + 2 * var(--dock-padding-block))
+        );
+        
+        --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));
+        --dock-cap-cut: var(--radius-card);
+    }
+
+    
+    .glass-dock.vertical {
+        --dock-cross: var(
+            --dock-plate-cross-px,
+            calc(var(--dock-control-size) + 2 * var(--dock-padding-inline))
+        );
+    }
+
+    .glass-dock.shape-rounded {
+        --dock-cap-rest: var(--radius-card);
+        --dock-cap-cut: var(--radius-xs);
+    }
+
+    .glass-dock.shape-card {
+        --dock-cap-rest: var(--dock-card-radius, var(--radius-dock-card));
+        --dock-cap-cut: var(--radius-lg);
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
+        overflow: clip;
+    }
+
+    
+    .glass-dock {
+        --dock-run-edge-start: 1;
+        --dock-run-edge-end: 1;
+        --dock-run-inset: max(
+            0px,
+            var(--dock-padding-inline, 0.5rem) - var(--dock-run-reserve-inline)
+        );
+    }
+
+    .glass-dock.vertical {
+        --dock-run-inset: max(
+            0px,
+            var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem)) +
+                max(0px, var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)) -
+                var(--dock-run-reserve-block)
+        );
+    }
+
+    
+    .glass-dock {
+        --dock-run-cross-half: calc(
+            var(--dock-cross) / 2 + var(--dock-run-reserve-block) -
+                var(--dock-padding-block, 0.375rem)
+        );
+    }
+
+    .glass-dock.vertical {
+        --dock-run-cross-half: calc(
+            var(--dock-cross) / 2 + var(--dock-run-reserve-inline) -
+                var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem))
+        );
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run.is-active {
+        scroll-timeline: --dock-run inline;
+        --dock-run-corner-rest: max(0px, var(--dock-cap-rest) - var(--dock-run-inset));
+        --dock-run-corner-cut: max(0px, var(--dock-cap-cut) - var(--dock-run-inset));
+    }
+
+    .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+        scroll-timeline: --dock-run block;
+    }
+
+    
+    @supports (animation-timeline: --dock-run) {
+        .glass-dock :where(.dock-layers) > .dock-run.is-active {
+            animation:
+                gl-dock-clip-inline-start linear both,
+                gl-dock-clip-inline-end linear both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+            animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+        }
+    }
+
+    
+    .glass-dock.shape-pill {
+        border-radius: var(--dock-cap-rest);
+    }
+
+    
+    .glass-dock.shape-pill[data-morphing]:not(.vertical) {
+        border-radius: calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06)) /
+            var(--dock-cap-rest);
+    }
+    .glass-dock.shape-pill[data-morphing].vertical {
+        border-radius: var(--dock-cap-rest) /
+            calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06));
+    }
+
+    
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock .dock-plate {
+                animation:
+                    gl-dock-cap-inline-start linear both,
+                    gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+
+            .glass-dock.vertical .dock-plate {
+                animation:
+                    gl-dock-cap-block-start linear both,
+                    gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock:not([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run.is-active {
+            animation: none;
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    
+    @supports not (animation-timeline: --dock-run) {
+        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"], .collapsed) .dock-plate,
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"], .collapsed) :where(.dock-layers) > .dock-run {
+        animation: none;
+    }
+
+    
+    .glass-dock .dock-run-status {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+
+@keyframes gl-dock-cap-inline-start {
+    from {
+        border-start-start-radius: var(--dock-cap-rest);
+        border-end-start-radius: var(--dock-cap-rest);
+    }
+    to {
+        border-start-start-radius: var(--dock-cap-cut);
+        border-end-start-radius: var(--dock-cap-cut);
+    }
+}
+
+@keyframes gl-dock-cap-inline-end {
+    from {
+        border-start-end-radius: var(--dock-cap-rest);
+        border-end-end-radius: var(--dock-cap-rest);
+    }
+    to {
+        border-start-end-radius: var(--dock-cap-cut);
+        border-end-end-radius: var(--dock-cap-cut);
+    }
+}
+
+@keyframes gl-dock-cap-block-start {
+    from {
+        border-start-start-radius: var(--dock-cap-rest);
+        border-start-end-radius: var(--dock-cap-rest);
+    }
+    to {
+        border-start-start-radius: var(--dock-cap-cut);
+        border-start-end-radius: var(--dock-cap-cut);
+    }
+}
+
+@keyframes gl-dock-cap-block-end {
+    from {
+        border-end-start-radius: var(--dock-cap-rest);
+        border-end-end-radius: var(--dock-cap-rest);
+    }
+    to {
+        border-end-start-radius: var(--dock-cap-cut);
+        border-end-end-radius: var(--dock-cap-cut);
+    }
+}
+
+
+@keyframes gl-dock-clip-inline-start {
+    from {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+    1% {
+        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+    }
+    to {
+        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+    }
+}
+
+@keyframes gl-dock-clip-inline-end {
+    from {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    1% {
+        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+    }
+    to {
+        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+    }
+}
+
+@keyframes gl-dock-clip-block-start {
+    from {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+    1% {
+        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+    }
+    to {
+        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
+        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
+    }
+}
+
+@keyframes gl-dock-clip-block-end {
+    from {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+    1% {
+        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+    }
+    to {
+        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+    }
+}
+
+
+@layer reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
+        :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                inline-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                block-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+    }
+}
+"
+
+ ❯ tests/components/custom/dock/GlassDock.run-mark.test.ts:102:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks a declared seat that a site holds in a group of its own
+AssertionError: expected null not to be null
+ ❯ tests/components/custom/dock/GlassDock.run-mark.test.ts:200:67
+    198|             await settle();
+    199|             await nextTick();
+    200|             expect(markOf(wrapper.find(".dock-run").element)).not.toBe…
+       |                                                                   ^
+    201|         } finally {
+    202|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  02:20:28
+   Duration  2.07s (transform 978ms, setup 79ms, import 1.40s, tests 168ms, environment 223ms)
+
+rc=1

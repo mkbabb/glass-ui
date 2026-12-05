@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-mark-1205/trees/k2b
+
+ ❯ tests/styles/proportion-register.cure.test.ts (24 tests | 1 failed) 38ms
+     × carries EXACTLY ONE width-conditional spacing declaration in src/styles 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/proportion-register.cure.test.ts > PROPORTION §1.1 — the library space series > carries EXACTLY ONE width-conditional spacing declaration in src/styles
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "src/styles/tokens/light-dark.css: @media (pointer: coarse), (width < 768px)",
+    "src/styles/tokens/sizing.css: @media (max-width: 768px)",
+  ]
+
+ ❯ tests/styles/proportion-register.cure.test.ts:250:34
+    248|
+    249|         // The caption floor's arm is type, not spacing: the one other…
+    250|         expect(widthConditional).toEqual([
+       |                                  ^
+    251|             "src/styles/tokens/light-dark.css: @media (pointer: coarse…
+    252|             "src/styles/tokens/sizing.css: @media (max-width: 768px)",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  04:12:01
+   Duration  485ms (transform 29ms, setup 52ms, import 65ms, tests 38ms, environment 210ms)
+
+rc=1

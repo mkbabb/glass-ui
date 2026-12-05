@@ -1,0 +1,249 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index ba23094..b3f7a90 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -149,9 +149,13 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+ 
+ - The consumer owns selection state. `DockControl.active` supplies pressed/selected
+   paint; richer radio or tab semantics should use `useSelectionGroup`.
+-- A navigation run marks its destination with `aria-current` (a `RouterLink` sets it).
++- A navigation run marks its destination with `aria-current` (a `RouterLink` sets it) on
++  a seat: a child of the run, or a declared seat (`data-glass-dock-seat`, which
++  `DockControl` carries) anywhere in the run, or an element inside one.
+   The dock then draws one selected plate for the run and glides it between controls on
+-  the dock spring; a control inside its own scrolling strip keeps its own selected fill.
++  the dock spring; a control inside its own scrolling strip keeps its own selected fill,
++  and a composite that is not a declared seat, such as `PagerDots`, keeps its own
++  marker on its current item.
+ - A `ScrollProgressRim edge="border"` in the `persistent` slot draws progress on the
+   dock's own border, at the plate's border width and corner.
+ - A press on a persistent seat is the seat's own act: it never expands the dock, by any
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index daebd5a..023a1af 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -1,7 +1,7 @@
+ // The run's ACTIVE MARK — one selected plate per navigation run, gliding between seats.
+ //
+ // A run used as navigation marks its destination with `aria-current` (RouterLink sets it
+-// natively; `useDockRun.openIndexOf` and run.css's open seat read the same predicate).
++// natively) on one of its seats (`DESTINATION`, below).
+ // Each seat used to paint its own selected plate, so a change of destination cut: one
+ // plate vanished and another appeared. This composable paints ONE plate for the run (the
+ // inert `.dock-run-mark` element the run renders while `marked`, run.css) and moves it
+@@ -42,7 +42,7 @@
+ 
+ import { onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
+ 
+-import { DOCK_SPRING } from "../constants";
++import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
+ import { useDockSpring } from "./useDockSpring";
+ 
+ export interface UseDockRunMarkOptions {
+@@ -60,6 +60,13 @@ export function isRunSeat(el: Element): boolean {
+ 
+ const CURRENT = '[aria-current]:not([aria-current="false"])';
+ 
++/** Where the run's destination stands: a current child of the run, or a declared seat
++ * anywhere in the run (a `DockControl` in a site's group or a layer) that is current or holds
++ * the current element. A composite the seat rule leaves undeclared (a pager, a step list) is
++ * no seat and keeps its own marker; one a site declares is a seat like any other. */
++const SEAT = `[${DOCK_SEAT_ATTR}]`;
++const DESTINATION = `:scope > ${CURRENT}, ${SEAT}${CURRENT}, :scope ${SEAT} ${CURRENT}`;
++
+ interface Box {
+     x: number;
+     y: number;
+@@ -77,13 +84,10 @@ function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
+     return false;
+ }
+ 
+-/** The run's destination: the first rendered `aria-current` element on its coordinates.
+- * A `<PagerDots>` current dot is a position inside the pager, never the run's
+- * destination, so the plate never glides onto it. */
++/** The run's destination: the first rendered `DESTINATION` on its coordinates. */
+ function destinationOf(run: HTMLElement): HTMLElement | null {
+-    for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
++    for (const el of run.querySelectorAll<HTMLElement>(DESTINATION)) {
+         if (el.getClientRects().length === 0) continue;
+-        if (el.closest('[data-slot="pager-dots"]')) continue;
+         return insideOwnScroller(el, run) ? null : el;
+     }
+     return null;
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index bd58fc4..4ea6f4b 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -626,7 +626,8 @@
+        no selected plate of its own (no fill, no rim or lift, no backdrop), so the run
+        shows one shape however the seat became current, `active` included. The run
+        carries `data-marked` while it renders the mark (GlassDock.vue), and the rules
+-       below read that.
++       below read that, on the seats the mark can reach (`DESTINATION`, useDockRunMark.ts):
++       a composite left undeclared in the run keeps its own marker.
+        [2026-11-28 · 11.1.2] ~~`.dock-run:has(> .dock-run-mark) > *`~~: the mark's
+        arrival or departure restyled every seat and everything inside them. */
+     .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+@@ -641,7 +642,9 @@
+         pointer-events: none;
+     }
+ 
+-    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
++    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
++    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
++    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
+         background-color: transparent;
+         box-shadow: none;
+         backdrop-filter: none;
+@@ -655,7 +658,9 @@
+             display: none;
+         }
+ 
+-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
++        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
++        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
++        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
+             background-color: var(--dock-control-active-bg);
+         }
+     }
+diff --git a/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
+index 3439169..4b9fb0e 100644
+--- a/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
++++ b/tests/components/custom/dock/GlassDock.run-mark-pager.test.ts
+@@ -1,6 +1,6 @@
+ // A PagerDots in a dock is never the run's destination.
+ //
+-// The run's mark glides one selected plate onto the first `aria-current` element on the
++// The run's mark glides one selected plate onto the current seat on the
+ // run's coordinates. A PagerDots in the `group` register marks its current dot with
+ // `aria-current="true"`, which is a position inside the pager, not a destination of the
+ // dock, so the plate must not glide onto it. The pager's pips and targets size by one
+diff --git a/tests/components/custom/dock/GlassDock.run-mark.test.ts b/tests/components/custom/dock/GlassDock.run-mark.test.ts
+index 74fdcb3..8e1e28c 100644
+--- a/tests/components/custom/dock/GlassDock.run-mark.test.ts
++++ b/tests/components/custom/dock/GlassDock.run-mark.test.ts
+@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ 
+ import { mount } from "@vue/test-utils";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ import { h, nextTick, ref } from "vue";
+ 
+ import GlassDock from "@glass/components/dock/GlassDock.vue";
+@@ -29,6 +29,22 @@ async function settle(): Promise<void> {
+ 
+ const markOf = (run: Element): Element | null => run.querySelector(":scope > .dock-run-mark");
+ 
++// happy-dom reads no `overflow` from a stylesheet (""), which the mark would take for a
++// scroller around a seat nested in the run; a browser reads `visible`, so resolve it the same way.
++function visibleOverflow() {
++    const real = window.getComputedStyle.bind(window);
++    return vi.spyOn(window, "getComputedStyle").mockImplementation(
++        (el, pseudo) =>
++            new Proxy(real(el, pseudo), {
++                get(target, prop) {
++                    const value = Reflect.get(target, prop, target);
++                    if ((prop === "overflowX" || prop === "overflowY") && value === "") return "visible";
++                    return typeof value === "function" ? value.bind(target) : value;
++                },
++            }),
++    );
++}
++
+ function navDock(current: { value: number | null }, wrap?: "scroller") {
+     const tabs = () =>
+         ["A", "B", "C"].map((label, i) =>
+@@ -100,8 +116,11 @@ describe("the run's active mark", () => {
+         expect(mark).not.toMatch(/translate:|\bleft:/);
+         expect(mark).toMatch(/background:\s*var\(--dock-control-active-bg\)/);
+         expect(RUN_CSS).toMatch(
+-            /\.dock-run\[data-marked\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
++            /\.dock-run\[data-marked\] \[data-glass-dock-seat\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
+         );
++        // Only the seats the mark can reach give up their plate, or take it back under
++        // reduced motion: a composite's own current item keeps its marker.
++        expect(RUN_CSS).not.toMatch(/\[data-marked\] \[aria-current\]/);
+         // The run says it is marked on its own element (GlassDock), so no rule asks a
+         // `:has()` about the mark: a `> *` subject part after one restyled the run's
+         // seats on every insertion in a page that marks its root as a `:has()` subject.
+@@ -113,6 +132,79 @@ describe("the run's active mark", () => {
+         expect(RUN_CSS).not.toMatch(/\.dock-run:has\(> \*\)/);
+     });
+ 
++    it("a current item inside a seat that is not the run's destination draws no mark", async () => {
++        // A composite in the run (a pager, a step list) marks its own current item; it is
++        // no seat, so the mark neither lands there nor passes over a current seat after it.
++        const spy = visibleOverflow();
++        const width = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth");
++        Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
++            configurable: true,
++            get(this: HTMLElement) {
++                return this.matches("a") ? 77 : 24;
++            },
++        });
++        const home = ref(false);
++        const wrapper = mount(GlassDock, {
++            props: { collapse: "open" as const },
++            slots: {
++                default: () => [
++                    h("button", { type: "button" }, "Back"),
++                    h("div", { role: "group", "aria-label": "Steps" }, [
++                        h("button", { type: "button" }, "1"),
++                        h("button", { type: "button", "aria-current": "true" }, "2"),
++                    ]),
++                    h("a", { href: "#home", "aria-current": home.value ? "page" : undefined }, "Home"),
++                ],
++            },
++            attachTo: document.body,
++        });
++        try {
++            await settle();
++            const run = wrapper.find(".dock-run").element as HTMLElement;
++            expect(markOf(run)).toBeNull();
++            expect(run.hasAttribute("data-marked")).toBe(false);
++            home.value = true;
++            await settle();
++            await nextTick();
++            expect(markOf(run)).not.toBeNull();
++            expect(run.style.getPropertyValue("--dock-run-mark-w")).toBe("77px");
++        } finally {
++            wrapper.unmount();
++            spy.mockRestore();
++            if (width) Object.defineProperty(HTMLElement.prototype, "offsetWidth", width);
++            else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetWidth;
++        }
++    });
++
++    it.each([
++        [
++            "a declared seat that a site holds in a group of its own",
++            () =>
++                h("div", { role: "group", "aria-label": "Sections" }, ["A", "B", "C"].map((label, i) =>
++                    h(DockControl, { shape: "tab", "aria-current": i === 1 ? "location" : undefined }, () => label),
++                )),
++        ],
++        [
++            "the current link inside a declared seat",
++            () => h("div", { "data-glass-dock-seat": "" }, h("a", { href: "#home", "aria-current": "page" }, "Home")),
++        ],
++    ])("still marks %s", async (_, slot) => {
++        const spy = visibleOverflow();
++        const wrapper = mount(GlassDock, {
++            props: { collapse: "open" as const },
++            slots: { default: slot },
++            attachTo: document.body,
++        });
++        try {
++            await settle();
++            await nextTick();
++            expect(markOf(wrapper.find(".dock-run").element)).not.toBeNull();
++        } finally {
++            wrapper.unmount();
++            spy.mockRestore();
++        }
++    });
++
+     it("is no seat: not a roving stop, and the run stays a toolbar of its seats", async () => {
+         const current = ref<number | null>(1);
+         const wrapper = mount(GlassDock, {

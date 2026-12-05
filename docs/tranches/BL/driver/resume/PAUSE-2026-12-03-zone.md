@@ -541,3 +541,13 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - B5: a glass Select hands back ringed (`:focus-visible`) focus after a mouse pick, which focusRests reads as the keyboard's, so the dock never folds (the base folds at 6 s). The cure (k3k) reads keyboard focus from the last input.
   - B6: at glass's default 4 px offset, a pointer leaving the dock for its own open no-hold menu folds the dock under it before the pick. The cure (k3p): an open portal of the dock's own re-arms the wait.
 - **Ruling (04:02):** round 4 is the last. It takes both cures as they read, with one critic and no new scope. If it does not hold, the dwell fold moves to rc.6 or 11.2.1, and rc.5 ships without it (atlas's 6 s hold stays until then). Launched as `bl-1120-dock-linger-r4.js`, `wf_890d3ea7-727`.
+
+## 2026-12-05 04:33 to 04:38: R68-1 and GR-1 land; rc.5 waits on the dwell fold
+
+- **The run-mark lane** (`wf_30013262-c34`, two rounds) holds after fixes.
+  - R68-1: the mark reads only the run's seats. The pager-only guard rc.4 added goes, and the claim is limited to a composite that is not a declared seat.
+  - GR-1: the caption floor sits under `@media (pointer: coarse), (width < 768px)`.
+  - Its one blocking item is the records' advice to declare a link's wrapper, which would make the wrapper a roving tab stop. The orchestrator corrected SITES, LANDING and ROOT to "declare the link itself".
+- **Landed** `bd36094db` (R68-1) and `3c9481d29` (GR-1) by `rc5-land-4.sh`, and pushed. The src type-check is clean. The dock and styles suites pass 855; the 2 failures are the archive's own (no dist/; a file under docs/) and fail on `544f552aa` too.
+- **Atlas told:** its two md carries go at rc.5, and its floors stay for the 768 to 1258 px mouse band.
+- **rc.5 now carries ten rows.** The dwell fold's round 4 (its last) decides whether it joins. Then the rc.5 release seat: the CHANGELOG with every row's corrected line (the touch-press clause, the run mark's link advice), the ratchet rebind, the release steps and the tag.

@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 023a1af..8c7a0aa 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -65,7 +65,7 @@ const CURRENT = '[aria-current]:not([aria-current="false"])';
+  * the current element. A composite the seat rule leaves undeclared (a pager, a step list) is
+  * no seat and keeps its own marker; one a site declares is a seat like any other. */
+ const SEAT = `[${DOCK_SEAT_ATTR}]`;
+-const DESTINATION = `:scope > ${CURRENT}, ${SEAT}${CURRENT}, :scope ${SEAT} ${CURRENT}`;
++const DESTINATION = `:scope > ${CURRENT}, ${SEAT}${CURRENT}`;
+ 
+ interface Box {
+     x: number;

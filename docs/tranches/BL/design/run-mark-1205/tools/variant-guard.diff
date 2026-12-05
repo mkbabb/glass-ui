@@ -1,0 +1,10 @@
+--- a/src/components/dock/composables/useDockRunMark.ts	2026-12-05 03:28:04
++++ b/src/components/dock/composables/useDockRunMark.ts	2026-12-05 03:28:04
+@@ -88,6 +88,7 @@
+ function destinationOf(run: HTMLElement): HTMLElement | null {
+     for (const el of run.querySelectorAll<HTMLElement>(DESTINATION)) {
+         if (el.getClientRects().length === 0) continue;
++        if (el.closest('[data-slot="pager-dots"]')) continue;
+         return insideOwnScroller(el, run) ? null : el;
+     }
+     return null;

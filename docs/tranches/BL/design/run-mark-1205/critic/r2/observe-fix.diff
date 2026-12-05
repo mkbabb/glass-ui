@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 023a1af..9c1423e 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -261,7 +261,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
+             childList: true,
+             subtree: true,
+             attributes: true,
+-            attributeFilter: ["aria-current"],
++            attributeFilter: ["aria-current", DOCK_SEAT_ATTR],
+         });
+         // Without a ResizeObserver (an embedded or older host) the mark still lands on
+         // each destination change; only a seat's own resize goes unread, as the dock's

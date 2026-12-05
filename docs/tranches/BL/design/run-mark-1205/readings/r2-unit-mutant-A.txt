@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-mark-1205/trees/c
+
+ ❯ tests/components/custom/dock/GlassDock.run-mark.test.ts (12 tests | 1 failed) 145ms
+     × still marks the current link inside a declared seat 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks the current link inside a declared seat
+AssertionError: expected null not to be null
+ ❯ tests/components/custom/dock/GlassDock.run-mark.test.ts:201:67
+    199|             await settle();
+    200|             await nextTick();
+    201|             expect(markOf(wrapper.find(".dock-run").element)).not.toBe…
+       |                                                                   ^
+    202|         } finally {
+    203|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (16)
+   Start at  03:29:59
+   Duration  1.66s (transform 1.30s, setup 111ms, import 2.00s, tests 213ms, environment 469ms)
+
+rc=1
