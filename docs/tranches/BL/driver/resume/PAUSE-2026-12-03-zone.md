@@ -533,3 +533,4 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - Landed as `544f552aa` (`rc5-land-3.sh`) and pushed. The src type-check is clean, and the overlay, dialog, sheet and dock suites pass 641. CI on `90cb12268` is green.
   - Home Assistant was told, and its ownPress and tripwires go when it adopts 11.2.0. HA-DDM-2 (focus to body after an item closes a menu in a shadow root) is booked for 11.2.1.
 - **rc.5 so far:** eight rows on release/11.2.0. The run-mark lane (R68-1, GR-1) and dwell-fold round 3 are still in review.
+- **B24 launched (03:47)** in the shadow-root row's seat: `bl-1200-census.js`, the read-only census of 12.0.0's removals with their MIGRATION rows, in `BM/build/census-12/`. Glass seats: the run-mark lane, dwell-fold round 3, B21 and B24.
