@@ -1,0 +1,225 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/node_modules/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=webkit-desktop",
+      "--workers=1",
+      "-g",
+      "still"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/readings/r3/x-base-webkit-desktop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 54683",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/",
+      "url": "http://localhost:54683",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1-reduce.spec.ts",
+      "file": "release-11-1-1-reduce.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "still · a Slider holds still under reduced motion",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3046,
+                  "error": {
+                    "message": "Error: the fill's ink holds rest, then the press, then rest, and no value between {\"clocks\":{\"root\":\"0s\",\"track\":\"0s\",\"fill\":\"0s\",\"plate\":\"0s\",\"thumb\":\"0s\"},\"transforms\":[\"none\"],\"runs\":[{\"value\":\"rgba(0, 0, 0, 0)\",\"frames\":70}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: the fill's ink holds rest, then the press, then rest, and no value between {\"clocks\":{\"root\":\"0s\",\"track\":\"0s\",\"fill\":\"0s\",\"plate\":\"0s\",\"thumb\":\"0s\"},\"transforms\":[\"none\"],\"runs\":[{\"value\":\"rgba(0, 0, 0, 0)\",\"frames\":70}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/release-11-1-1-reduce.spec.ts:539:113",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/release-11-1-1-reduce.spec.ts",
+                      "column": 113,
+                      "line": 539
+                    },
+                    "snippet": "  537 |     if (runs) {\n  538 |         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual([\"none\"]);\n> 539 |         expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);\n      |                                                                                                                 ^\n  540 |         expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);\n  541 |         expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);\n  542 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/release-11-1-1-reduce.spec.ts",
+                        "column": 113,
+                        "line": 539
+                      },
+                      "message": "Error: the fill's ink holds rest, then the press, then rest, and no value between {\"clocks\":{\"root\":\"0s\",\"track\":\"0s\",\"fill\":\"0s\",\"plate\":\"0s\",\"thumb\":\"0s\"},\"transforms\":[\"none\"],\"runs\":[{\"value\":\"rgba(0, 0, 0, 0)\",\"frames\":70}]}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  537 |     if (runs) {\n  538 |         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual([\"none\"]);\n> 539 |         expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);\n      |                                                                                                                 ^\n  540 |         expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);\n  541 |         expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);\n  542 |     }\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/release-11-1-1-reduce.spec.ts:539:113"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T01:08:45.375Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "still",
+                      "contentType": "application/json",
+                      "body": "eyJjbG9ja3MiOnsicm9vdCI6IjBzIiwidHJhY2siOiIwcyIsImZpbGwiOiIwcyIsInBsYXRlIjoiMHMiLCJ0aHVtYiI6IjBzIn0sInRyYW5zZm9ybXMiOlsibm9uZSJdLCJydW5zIjpbeyJ2YWx1ZSI6InJnYmEoMCwgMCwgMCwgMCkiLCJmcmFtZXMiOjcwfV19"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/test-results/release-11-1-1-reduce-stil-3c2d8--still-under-reduced-motion-webkit-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/r3/tests-visual/release-11-1-1-reduce.spec.ts",
+                    "column": 113,
+                    "line": 539
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-4709eeef56ff56e89a2a",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 482,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T01:08:42.563Z",
+    "duration": 6314.28,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -435,3 +435,12 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **value-js-b4 (20:59): a touch-opened dock trigger keeps its press.** On a phone, a pick from a touch-opened dock menu folds the dock and leaves the trigger drawn and pressable outside the plate. Chromium 12 of 12 on 11.1.4, 0 of 6 on 11.1.0; WebKit 10 of 10. It blocks fourier PR #39.
   - Cause, per value.js's trace and confirmed on read: the opening tap's click lands on the menu's portal layer, so useDockClickIntegrity never clears its press target.
   - The lane `bl-1204-dock-press.js` is written and queued first for the next free seat. It is cut for rc.5 and an 11.1.5, and reads value.js's two smaller rows (the seal's glyph sliver under Reduce Motion; the bare view-transition swap, which goes to 11.2.1). value.js was told.
+
+## 2026-12-04 21:10 to 21:30: the slider press sign is clean; rc.4 resumes
+
+- **Slider-press round 3** (`wf_bce5e991-870`) is clean. `cure.patch` is `48276b44` on `b172fbfed`.
+  - The held press is a `::before` plate of the page's ink at 12 % (`--fill-selected`) on the fill and the thumb, the Dialog close button's construction. It eases on the press clock and runs on a zero clock under reduced motion.
+  - The thumb's own background is untouched, so keyframes.js's and fourier-analysis's thumb specs hold. The translucent thumb steps less than the fill. The mixed-ink WebKit crash is cured at the root, because the plate never mixes, and the settle seam is 0.
+  - useDockHold takes the main button only, and a cancelled menu keeps the hold.
+- **rc4-release seat launched (21:30, Opus agent):** it lands the row with a shorter CHANGELOG sentence, rebinds the ratchet, takes CI green, reruns what the change reaches, A-B-As against rc.3, then tags v11.2.0-rc.4 and publishes under `next`. Letters and the main checkout's commit stay with the orchestrator.
+- **Queue:** `bl-1204-dock-press.js` (fourier's touch press) takes the next free seat, then capsule round 4 once GM-12 round 17 holds.

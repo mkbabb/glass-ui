@@ -1,0 +1,126 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3
+
+ ❯ tests/components/ui/slider/press-ink.test.ts (8 tests | 6 failed) 69ms
+     × lays the press plate, the page's ink at --fill-selected, over the fill and the thumb 5ms
+     × steps under data-held only, never on :active 1ms
+     × eases in and out on the press clock, and on a zero clock under reduced motion 1ms
+     × leaves the thumb's own background as the site set it, and masks its plate by that colour 1ms
+     × is not taken by a right-button press, where the main button takes it 37ms
+     × ends when a context menu opens, once the event's dispatch is over 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's ink > lays the press plate, the page's ink at --fill-selected, over the fill and the thumb
+AssertionError: expected '' to match /background-color: color-mix\( ?in okl…/
+
+- Expected:
+/background-color: color-mix\( ?in oklab, var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\), transparent ?\)/
+
++ Received:
+""
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:32:30
+     30| describe("a held slider's ink", () => {
+     31|     it("lays the press plate, the page's ink at --fill-selected, over …
+     32|         expect(bodyOf(HELD)).toMatch(
+       |                              ^
+     33|             /background-color: color-mix\( ?in oklab, var\(--foregroun…
+     34|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's ink > steps under data-held only, never on :active
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/ui/slider/press-ink.test.ts:45:33
+     43|     it("steps under data-held only, never on :active", () => {
+     44|         const painters = rules.filter((r) => /(?:^|; ?)(?:background-c…
+     45|         expect(painters.length).toBeGreaterThan(0);
+       |                                 ^
+     46|         for (const r of painters) for (const part of r.parts) expect(p…
+     47|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's ink > eases in and out on the press clock, and on a zero clock under reduced motion
+AssertionError: expected '' to contain 'transition: background-color var(--sp…'
+
+- Expected
++ Received
+
+- transition: background-color var(--spring-press-duration) var(--spring-press)
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:50:32
+     48|
+     49|     it("eases in and out on the press clock, and on a zero clock under…
+     50|         expect(bodyOf(PLATES)).toContain(`transition: background-color…
+       |                                ^
+     51|         const reduced = css.slice(css.indexOf("@media (prefers-reduced…
+     52|         expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?tr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > a held slider's ink > leaves the thumb's own background as the site set it, and masks its plate by that colour
+AssertionError: expected '' to match /mask-image: linear-gradient\( ?var\(-…/
+
+- Expected:
+/mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/
+
++ Received:
+""
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:67:61
+     65|                 expect(r.body).not.toMatch(/background/);
+     66|         expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-imag…
+     67|         expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
+       |                                                             ^
+     68|             /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, tr…
+     69|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > the hold the plates follow > is not taken by a right-button press, where the main button takes it
+AssertionError: a right-button press holds nothing: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:105:86
+    103|         press(root, "pointerdown", 2);
+    104|         await nextTick();
+    105|         expect(root.hasAttribute("data-held"), "a right-button press h…
+       |                                                                                      ^
+    106|         press(window, "pointerup", 2);
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/ui/slider/press-ink.test.ts > the hold the plates follow > ends when a context menu opens, once the event's dispatch is over
+AssertionError: the menu's opening ends the hold: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/ui/slider/press-ink.test.ts:125:84
+    123|         await afterDispatch();
+    124|         await nextTick();
+    125|         expect(root.hasAttribute("data-held"), "the menu's opening end…
+       |                                                                                    ^
+    126|         press(window, "pointerup", 0);
+    127|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 2 passed (8)
+   Start at  20:19:06
+   Duration  1.28s (transform 492ms, setup 67ms, import 770ms, tests 69ms, environment 201ms)
+

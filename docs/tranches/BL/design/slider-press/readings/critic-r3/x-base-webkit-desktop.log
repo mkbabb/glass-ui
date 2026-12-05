@@ -1,0 +1,58 @@
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/display/card.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/demo/stories/forms/inputs.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion (3.5s)
+
+
+  1) [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion 
+
+    Error: the fill's ink holds rest, then the press, then rest, and no value between {"clocks":{"root":"0s","track":"0s","fill":"0s","plate":"0s","thumb":"0s"},"transforms":["none"],"runs":[{"value":"rgba(0, 0, 0, 0)","frames":68}]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 1
+
+      537 |     if (runs) {
+      538 |         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
+    > 539 |         expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+          |                                                                                                                 ^
+      540 |         expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
+      541 |         expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
+      542 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/slider-press/trees/critic-r3/tests-visual/release-11-1-1-reduce.spec.ts:539:113
+
+    Error Context: test-results/release-11-1-1-reduce-stil-3c2d8--still-under-reduced-motion-webkit-desktop/error-context.md
+
+  1 failed
+    [webkit-desktop] › release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion 

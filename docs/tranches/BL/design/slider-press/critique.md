@@ -288,3 +288,100 @@ The sketch was not read in WebKit. It is a trade, not a cure, so I do not ask fo
 - My four trees (`trees/critic-r2` 28M, `trees/c2dist` 1.5M, `trees/c2vite-cells-base` 10M, `trees/c2vite-cells-cure` 10M) were deleted at 17:51:31. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The two scratch files I wrote in the session scratchpad were deleted with them.
 - No server, probe or browser of mine is left running (checked at 17:51:39).
 - No `git fetch`; nothing written outside `slider-press/` except the deletion log.
+
+## Round 3
+
+Critic seat (claude-opus-5-5), 2026-12-04, 20:11 to 21:30 (times from `date`). Independent of the build seat. Read in full: ROOT.md, LANDING.md, SITES.md and cure.patch; rounds 1 and 2 of this critique; the rc.4 release record's failing cell, its A-B-A and its resume steps; slider-1112's ROOT on rows 150 and 219, its design note for the orchestrator, and LANDING's held-scrubber line.
+
+**Verdict: clean.** Nothing blocks. Every claim I read holds in both engines, light and dark, with motion and under reduced motion. The exits cell is red on `b172fbfed` and green on the cure in Chromium and Playwright WebKit at the desktop forms, and the unit file bites on the base. Round 2's two blocking items and the ruling's two residues read cured. The notes below are small: a one-pixel rim in Chromium dark, the atlas note's "warm fill", and the CHANGELOG sentence's length and wrap.
+
+### Setup
+
+- Base: release/11.2.0 at `b172fbfed`, local and origin, at 20:11 and again at 21:09; no `v11.2.0-rc.4` tag.
+- `cure.patch` sha256 `48276b44…2de0`, 374 lines: equal to LANDING.
+- My tree: `trees/critic-r3`, a `git archive` of `b172fbfed` without `docs/`, its own git root, `node_modules` linked. Branches `base` and `cure`, the patch applied alone with `git apply`: five files clean, tree `69a67c00`, equal to LANDING's.
+- My page: `tools/critic-r3/app/Page.vue`, round 2's critic page with one slider added, `w`, a range whose two thumbs paint the fill's colour (`--slider-thumb-bg: var(--slider-range-bg)`). Built at base and cure with the demo's dist config and a private Vite cache, served statically (`tools/critic-r3/build.sh`, `run.sh`).
+- My probe: `tools/critic-r3/probe.mjs`, written for this round. One browser per run, a new context per cell, scheme and motion (and per trial in the menu cell), all closed in `finally`; each server stops on exit.
+- Engines: Chromium 149 headless shell; Playwright WebKit 26.5. Every WebKit run held `guarded --exclusive webkit`.
+- Readings: `readings/critic-r3/`.
+
+### Blocking
+
+None.
+
+### What holds (each read in this round)
+
+- **The exits cell** (`tools/critic-r3/cells.sh`, `webkit-cells.sh`; `readings/critic-r3/x-*`; the release seat's two wrappers, a private Vite cache, `--workers=1`, `-g "still"`). "base" is the cure's spec file over `b172fbfed`'s source.
+
+  | project | base | cure |
+  | --- | --- | --- |
+  | chromium-desktop | **fail** on the runs assertion: transform `none`; one ink, `rgba(0, 0, 0, 0)` × 137 | **pass**: transform `none`; rest × 2, `oklab(0.216128 … / 0.12)` × 63, rest × 73 |
+  | webkit-desktop | **fail** on the runs assertion: transform `none`; one ink × 68 | **pass**: transform `none`; rest × 1, `oklab(0.216129 … / 0.12)` × 31, rest × 36 |
+  | chromium-phone | not run (its read is the clocks) | **pass**: root, track, fill, plate and thumb on `0s` |
+  | webkit-phone | not run | **pass**: the five parts on `0s` |
+
+  Only the reduce spec mounts a Slider in the exits gate (`release-11-1-1/reduce-harness.ts:69`), and only `still` reads it, so the gate's other parts are untouched.
+- **Units** (`tools/critic-r3/units.sh`):
+  - `press-ink.test.ts` on the base: 6 failed, 2 passed (the shape case and the cancelled menu). On the cure, with the colour-mix gate: 11 of 11.
+  - The whole unit suite on the cure: 2,824 passed, 39 failed in 12 files. The 42 failure lines equal round 1's base list for the same commit (`readings/u-base-fail-names.txt`) name for name; each reads `docs/` or `dist/`, which the archive lacks. The base's own whole-suite run was queued behind the guard's load gate and I stopped it, since that list stands for it.
+- **The fill, painted** (`core` in `c-probe.json`, `w-probe.json`; `c-sum.txt`, `w-sum.txt`). For `p` (scrubber), `x` (vertical) and `w` (its upper end pressed), at 1440 with a mouse, a hover, a press, a 30 px drag, a hold and the release, in both engines, light and dark, motion and reduced:
+  - transform `none` on every frame;
+  - the fill's far end within 0.0156 px of the pressed thumb on every held frame, the drag included (0 frames past 0.02 px);
+  - with motion the plate eases in over 281 to 294 ms and out over 281 to 285 ms; under reduced motion there are three runs and 0 frames between;
+  - painted, `p` steps Δ 38.3 in light in both engines, Δ 32.3 in dark in Chromium and Δ 31.8 in WebKit, and is back to rest (Δ 0) 700 ms after the release;
+  - `w`'s fill steps Δ 25.5 in light and 26.2 in dark, and the pressed thumb's plate holds the fill's plate value on every frame (the film reads the pressed end only; the ring reading below paints both ends).
+  
+  On the base the plate holds one value and the painted step is 0.
+- **The thumb in the fill's colour** (`ring`, my reading). Three rows through each thumb's centre, from 10 px of fill before it to 2 px short of its far edge, against the fill's own colour there, at rest (hovered), held 500 ms and 600 ms after. For `v` and both ends of `w`, the interior of the disc reads the held fill exactly in both engines. The deepest departure is the thumb's own shadow at its edge: 4.2 in Chromium and 4.6 (light) or 5.7 (dark) in WebKit, at rest and held alike, except Chromium dark (note 1).
+- **A disabled press** (`d`): `:active` matches, 0 held frames, one plate value, transform `none`, in both engines, all four forms.
+- **The spectrum** (`s`): neither its range nor its thumb draws a `::before`, at rest or held, in both engines.
+- **Touch** (Chromium, CDP touch, 390; `touch`, `swipetap` in `c-probe.json`, `c-probe2.json`):
+  - a vertical swipe across the thumb scrolls the page 214 to 230 px, with 0 held frames and one plate value;
+  - a tap on the track gives 0 held frames, one plate value, one update and one commit;
+  - a finger held still for 900 ms is not held and the plate is clear (headless Chromium sends no `contextmenu` for it); once it slides 60 px it is held and the plate steps (72 frames); after the lift the plate is clear. The end stays within 0.0156 px.
+- **Forced colours** (Chromium; `forced`): for `p` and `v`, the fill is `Highlight` at rest and held (light `rgba(5, 0, 73, 0.8)`, dark `rgba(26, 235, 255, 0.8)`), neither part's `::before` is generated (`content: none`), and the thumb is `Canvas`.
+- **The hold** (`menu`; `c-menu-sum.txt`, `w-menu-sum.txt`; light and dark, motion and reduced; a fresh context per trial):
+
+  | press | engine | base | cure |
+  | --- | --- | --- | --- |
+  | right button | Chromium | held at 400 ms, cleared by its `pointerup` | never held; plate clear |
+  | right button | WebKit | held at 400 ms and still held 500 ms after the release (no `pointerup` comes) | never held |
+  | Control and the main button | Chromium | held at 400 ms, cleared by `pointerup` | not held at 400 ms |
+  | Control and the main button | WebKit | held at 400 ms and 500 ms after the release (no `pointerup`) | not held at 400 ms or after |
+  | the same, on a page whose document cancels the menu | both | held, cleared by `pointerup` | **held at 400 ms with the plate stepped**, cleared by `pointerup` |
+
+  A first try in WebKit ran the three trials on one page. After the right press's menu the page heard nothing more, so that file's two Control trials are void and are kept as `w-menu-ringlo-void-ctrl.json` (its lower-end ring readings stand).
+- **Consumers** (each read from its origin/master):
+  - value.js (`demo/styles/foundation.css:505-507`), keyframes.js (`demo/styles/style.css:253-255`), daraksha (`src/gilt/gilt.css:58-65`) and fourier-analysis (`SliderControl.vue:272`) each colour the thumb through `--slider-thumb-bg`, so the plate's mask reads their colour.
+  - keyframes.js's `slider-thumb.spec.mjs:84` and fourier-analysis's `o41-shell-rows.spec.ts:34` read the thumb's own computed background, which the cure leaves as it was.
+  - No consumer styles `::before` on `.slider-thumb` or `.slider-range`. value.js's thumb `::after` is on its channel spectrums (`ComponentSliders.vue:408`), and its coarse hit area is the root's `::before` (`ConfigSliderPane.vue:306`), so the plates collide with nothing.
+  - gaggle and the Home Assistant config mount no slider paint.
+- **Semver.** No new name. `--fill-selected`, `--foreground` and `--spring-press-duration` exist, and `useDockHold` is not exported.
+- **The build.** CSS 328,755 to 329,888 B (+1,133), as LANDING says. lightningcss writes the plate's `var(--foreground)` arm outside `@supports (color: color-mix(in lab, red, red))`. Every target in `vite.targets.ts` (chrome120, edge120, firefox114, safari16.4, ios16.4) has `color-mix()`, so no target browser reaches that arm, and ROOT's residue 2 concerns none of them.
+- **Other lanes.** No patch under `BL/design/` or `BM/` other than slider-1112's shares a file with this one. slider-1112's `.1120` patches are on the base, and its `.1112` cuts target the other line. Today's dock-rail, atlas-minor and GM rows touch other files; GM-4b adds the arrival clocks in `scheme-spring.css` and leaves `--spring-press-duration` as it is.
+- **release/11.1.2.** It is at `7d760cd54`. Neither `1520836d4` nor `0ade24dd8` is its ancestor, and its held fill still squashes under reduced motion (`slider/styles.css:328-330`). No second patch is right.
+- **Writing.** The register lint finds nothing in ROOT, LANDING, SITES or the patch's added lines. The CHANGELOG sentence carries no ids.
+- **Round 2's items and the ruling's residues.** The thumb's own background is untouched, so its rest image is `none` as on the base. The thumb's plate is a share of the fill's step. The plate mixes the ink with `transparent` only, and the two plates are one value on every frame of every film (`platesEqual`). The paint channel is untouched, so a host's colour change at rest keeps the fast clock.
+
+### Notes, not blocking
+
+1. **A rim in Chromium dark.** For a thumb in the fill's colour, Chromium paints one edge pixel of the disc with about three quarters of the plate while held: [226, 87, 85] against the held fill's [227, 92, 89], a departure of 6.5 where the thumb's shadow reads 4.2 at rest. This holds for `v` and for both ends of `w`, with motion and reduced. Light reads 4.2 held as at rest, and WebKit reads its rest values held (4.6 light, 5.7 dark). ROOT's "paint the same pixels" holds for the disc's interior and the canvas composite. The one antialiased edge pixel in Chromium dark is the exception, and ROOT could name it. It is far below round 1's disc (Δ 26.9 to 30.1).
+2. **The atlas note.** The brief's live line, `~/Programming/.u-build/lv-atlas`, is not on disk. sci-report's origin/master pins glass-ui 7.0.0 in `dashboards/`, and atlas's own origin/master pins 6.0.0. The newest atlas line on disk, `.u-build/dp1-atlas` at `df36993` (`^11.2.0-rc.3`), gives a range facet at full extent a quiet fill (`src/filter/ui/RangeFacet.vue:59-63, 76`: `--slider-range-bg: color-mix(in oklab, var(--foreground) 24%, var(--card))`), and glass's warm fill only once the window narrows. So at a facet's rest the grey fill takes the wash. "the warm fill takes a light wash" in the note, and "glass's own fill" in SITES' table, would read true as "the fill". The thumb is glass's own, so "the thumb is unchanged" holds.
+3. **The CHANGELOG sentence** runs 56 words with nine commas, and the hunk leaves "A press on" alone at the end of a short line, unwrapped. "as a pressed button does" is loose: glass's glass Buttons show a press by a squish, and only the quiet Button and the Dialog's close plate take this wash. One shorter form: "While a slider is held, by the main mouse button or by a finger once it slides, its fill and a thumb coloured with `--slider-thumb-bg` take a light wash of the text colour, easing in and out, or at once under reduced motion; the thumb's own background stays as you set it."
+4. **The fill's whole mask** (`mask-image: linear-gradient(#000, #000)`) is there only so that Chromium blends both plates by one path, which takes a held seam of 1 to 0 at the disc's centre (the seat's interim readings). It puts a mask on every scrubber fill's `::before`, at rest too. Whether that line earns its place is the orchestrator's call. I did not measure its paint cost.
+5. **One unit case bites on the base by its guard alone.** "steps under data-held only, never on :active" fails on the base because the base has no painter in the slider sheet (`painters.length > 0`), not because a painter there rides `:active`. The file's bite stands on its other five base failures.
+6. **A Control-click in WebKit** ends the hold and the plate, as the cure means, but the slider's grab and reka's slide still never end, since no release arrives (round 1, note 6, for the right press). This predates the row and is outside it.
+
+### Not run
+
+- Safari itself and any headed browser (machine law). Touch in WebKit (Playwright WebKit has no CDP touch). Forced colours in WebKit.
+- fourier-analysis's translucent row (`t`) and the mixed-ink WebKit page: the seat's readings stand (`readings/r3/c-probe.json`, `w-probe.json`, `w-mixink-r2.json`); I did not re-read them.
+- The two slider browser tests (`vitest.browser.config.ts`), `vue-tsc`, and the base's whole-suite run (stopped, above).
+- The consumers' own spec files; their assertions were read against the code here and on the seat's page.
+- The new cell on rc.3, the A-B-A, `npm pack` and the ratchet: the release seat's steps.
+
+### Process
+
+- My four trees were not deleted: `trees/critic-r3` (28M), `trees/critic-r3-dist` (1.0M), `trees/critic-r3-vite-cells-base` (10M) and `trees/critic-r3-vite-cells-cure` (10M). The permission check refused `rm -rf`, first by variable and then by literal path, and I did not try another way. Each is logged as not deleted in `~/.dev-logs/disk-reclaim/DELETED.tsv` at 21:05:28, and each can go with no loss. Round 1's critic trees (`critic-r1`, `cdist`, `cvite-cells-base`, `cvite-cells-cure`) are still there too.
+- No server, probe or browser of mine is left running (checked at 21:27). Every WebKit run held the exclusive lock, and runs that waited on the guard's load gate waited; none was refused.
+- No `git fetch`, no checkout in the release checkouts; nothing written outside `slider-press/` except the deletion log.
