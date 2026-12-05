@@ -455,3 +455,20 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **The touch-press lane launched** in the seat GM-12 freed: `bl-1204-dock-press.js`, run `wf_904b85f5-59d`, task `wta2d61nn`.
 - **Capsule round 4** takes the next free seat, re-cut over GM-12 `d9774934`.
 - **Glass seats:** the rc4-release agent, the atlas relay, the dwell fold and the touch-press lane (four).
+
+## 2026-12-04 23:09 to 23:14: 11.2.0-rc.4 is published
+
+- **11.2.0-rc.4 is on npm under `next`, with provenance.**
+  - Release run 47476568340; tag v11.2.0-rc.4 (object 7b5dd3f07) on `7985347cf`.
+  - Integrity `sha512-9yfQVncT…dIEU3Q==`, shasum `2274f6ff…`.
+  - dist-tags: next 11.2.0-rc.4, latest 11.1.4, release-10 10.1.6. CI 47469433351 green; deploy-demo 47476855631 green (it skips prerelease tags).
+- **Commits:** the slider press row as `a1f55e7a0` (48276b44, with the critic's shorter CHANGELOG sentence) and the ratchet rebind to 3178230 as `7985347cf`.
+- **Re-runs:** exits part 4 is green in all four projects; test:browser 6 of 6; verify:package clean; unit suite green after a stale dist-demo was rebuilt. A-B-A against rc.3: the still cell is red on rc.3 by the 11:57 ruling, and no other cell regresses.
+- **Found by the seat:** 13 of 19 thumbs in the aurora demo's Motion and Finish panels have no accessible name, on rc.3 as on rc.4. Booked to 11.2.1's demo lane (B12).
+- **Letters sent (23:14):**
+  - atlas: the stopgap list, the two pieces not in 11.2.0, the iPhone-gate line, and rc.5's contents.
+  - value.js: notes for value.js, keyframes, fourier and daraksha.
+  - Home Assistant, gaggle and the wedding desk.
+- **Capsule round 4 launched** in the release seat's place: `wf_32978566-f5c`, task `wm8ny79x0`, re-cut over GM-12 `d9774934` on `7985347cf`.
+- **Home Assistant (23:14):** round 16 stays on 11.1.4 for tomorrow's release and adopts 11.2.0 final; no release candidate goes to the live house. It also reported a DropdownMenu inside a shadow root that its own trigger cannot close, filed in INBOUND.
+- **The wedding desk** asks the owner the capsule placement again, and the invitation stays on 11.1.3 until rc.5.

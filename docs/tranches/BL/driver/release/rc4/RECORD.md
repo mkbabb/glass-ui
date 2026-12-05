@@ -107,3 +107,88 @@ No release run, no publish, no dist-tag change; `next` stays 11.2.0-rc.3 and `la
 - Removed from the worktree before stopping: `.rel-vite.config.ts`, `tests-visual/.rel-exits.config.ts`, `tests-visual/.rel-pf.config.ts`. The tree is clean at `b172fbfed`.
 - Deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` (11:53): `rel4/rc3-tree` (606 MB), `rel4/vite-cache-rc4` and `rel4/vite-cache-rc3` (11 MB each).
 - Kept in `~/.dev-logs/glass-1120/rel4/`: every log, the JSON reports, the pack of `0c8e590a6` (`pack-r1/`), and the scripts (`chain-a.sh`, `chain-b.sh` with the pixel-floor wrapper inline, `aba.sh`, `demo-probe.mjs`, `pf-renderer.mjs`).
+
+## Resume (2026-12-04 evening)
+
+The resume seat, 2026-12-04, from 21:30 (times are this Mac's, EST, from `date`). Model: claude-opus-5-5. Tree: the release worktree, `release/11.2.0` at `b172fbfed` when the seat began (clean, equal to origin, no `v11.2.0-rc.4` tag). Logs, scripts and readings: `~/.dev-logs/glass-1120/rel4r/`.
+
+The settlement is the slider press row (`docs/tranches/BL/design/slider-press/`, round 3, critic clean): a held slider shows its press in a plate of the page's ink on its fill and thumb, never in its shape, and the hold takes a primary press only and ends when a context menu opens unless the page cancels it. The exits `still` cell reads the press in the fill's plate.
+
+### R1. The row: `a1f55e7a0`
+
+- `cure.patch` sha256 `48276b44ce0c7278e2b5ebcfd703e5fb9b56eab7af9e653f73972193a2572de0` (374 lines), equal to LANDING. `git -C <worktree> apply --index --check -v`, then `apply --index`, on `b172fbfed`: all five files clean (`CHANGELOG.md`, `useDockHold.ts`, `slider/styles.css`, the reduce spec, `press-ink.test.ts` new), 237 lines added and 21 removed.
+- The CHANGELOG sentence: the round-3 critic's shorter form (critique.md, round 3, note 3) in place of the patch's 56-word one, and the bullet rewrapped at 90 columns, which also takes "A press on" off its short line. 52 words: "While a slider is held, by the main mouse button or by a finger once it slides, its fill and a thumb coloured with `--slider-thumb-bg` take a light wash of the text colour, easing in and out, or at once under reduced motion; the thumb's own background stays as you set it." `rg -P -i -f docs/tranches/BL/driver/register-lint.pattern` on the sentence, the bullet and the whole rc.4 section: no hit. The id scan (`O-`, `G-H`, `GM-`, `M-<n>`, `row <n>`, lane, tranche, `B<n>`): no hit.
+- Commit: "fix(slider): a held slider shows its press in a plate of the page's ink, and a right press or a cancelled menu leaves no hold", with a consumer-prose body and no internal ids (the lane-reference line left out; the body passes the same lint and id scan).
+
+### R2. The ratchet: `7985347cf`, CI green
+
+- `ratchet.sh`: `guarded --timeout 20 -- npm run build` on the clean committed tree at `a1f55e7a0` (queued 21:32 to about 21:44 for a heavy slot, all five held; not refused; rc 0 at 21:45:14), then `guarded --light --timeout 10 -- npm pack --ignore-scripts --json --pack-destination rel4r/pack-r2` (rc 0). Unpacked content (`tar -xOzf | wc -c`): **3,178,230 B**, equal to npm's `unpackedSize`; 921 entries (the new unit test is not packed); tarball 1,156,659 B.
+- `.bundle-ratchet` 3177153 -> 3178230 (+1,077 B). Commit: `chore(build): bundle-ratchet rebind 3177153 -> 3178230 (+1077 B: the held slider's press plate on its fill and thumb, and the hold's primary-press gate and context-menu end; measured by npm pack after the committed-tree build at a1f55e7a0)`.
+- Both commits pushed at 21:45 (`b172fbfed..7985347cf`). **ci.yml run 47469433351 on `7985347cf`: success** (02:45:50Z to 02:47:52Z; typecheck, demo:dist:build, build, npm test).
+
+### R3. What the row reaches, re-run on `7985347cf` (`chain-r.sh`, then `chain-aba.sh`)
+
+Each through `~/.claude/guard/guarded`; the exits and slider-spec runs through untracked wrappers (`.rel-vite.config.ts` and `tests-visual/.rel-exits.config.ts` from `driver/private-vite-cache/`, plus `tests-visual/.rel-sl.config.ts`, the base Playwright config over the same private-cache server), cache `rel4r/vite-cache-rc4`, `GLASS_UI_DEMO_OWN=1` on a free port per run. Reports `rel4r/x-<project>-4.json`, logs `rel4r/c-*.log`, summary `rel4r/c-summary.txt`.
+
+| step | command | result |
+| --- | --- | --- |
+| unit suite | `guarded --timeout 45 -- npx vitest run --maxWorkers=2` | rc 1: 339 files, 2,912 passed, 5 expected fail, **1 failed**: `tests/gates/boot-graph.test.ts`, "the dist-demo it measures is NEWER than every source": `dist-demo/` was the first seat's 10:39 build, older than the row's sources. Not a code failure; see the boot-graph row below |
+| test:browser | `guarded --timeout 30 -- npx vitest run --config vitest.browser.config.ts --maxWorkers=2` | rc 0: 2 files, 6 passed (`liquid-fill.tint-tween`, `slider.size-tokens`) |
+| verify:package | `guarded --timeout 15 -- npm run verify:package` | rc 0, CLEAN; ratchet 3,178,230 equal; roster 292 = 292 |
+| exits part 4, chromium-phone | `guarded --timeout 60 -- … playwright test -c .rel-exits.config.ts --project=chromium-phone --workers=1 -g "(site\|fade\|fold\|mark\|press\|still) · "` | 17 passed, 1 skipped (as on `b172fbfed`); `still` passes: root, track, fill, plate and thumb on `0s` |
+| exits part 4, chromium-desktop | the same, `--project=chromium-desktop` | **18 passed** (was 17 and 1 failed); `still`: transform `none` on every frame, plate rest × 2, `oklab(0.216128 … / 0.12)` × 60, rest × 73 |
+| exits part 4, webkit-phone | `guarded --exclusive webkit --timeout 60 -- …` `--project=webkit-phone` | 16 passed, 2 skipped (as before); `still`: the five clocks on `0s` |
+| exits part 4, webkit-desktop | the same, `--project=webkit-desktop` | **18 passed** (was 17 and 1 failed); `still`: transform `none`, plate rest × 1, `oklab(0.216129 … / 0.12)` × 31, rest × 37. Waited 22:05 to 22:16 on the webkit lock behind other sessions' runs |
+| slider specs | `guarded --timeout 20 -- … playwright test -c .rel-sl.config.ts slider-forced-colors.spec.ts a11y-slider.spec.ts --project=chromium-headless-new --workers=1` | rc 1: 4 passed (the three forced-colours arms, the configurator's LabeledSlider), **1 failed**: `a11y-slider · aurora — no nameless thumb`, 13 of 19 thumbs nameless. A-B-A below: red on rc.3 too |
+| demo build, then the boot-graph gate | `guarded --timeout 20 -- npm run demo:dist:build`, then `guarded --light --timeout 10 -- npx vitest run --maxWorkers=2 tests/gates/boot-graph.test.ts` | rc 0 (23:00 to 23:02), then rc 0: 1 file, 14 passed. With the unit suite's other 2,912 passes on the same head and ci.yml's whole suite green after its own demo build, the suite stands |
+
+Only the reduce spec mounts a Slider in the exits gate (`release-11-1-1/reduce-harness.ts:69`), all five of its cells are in part 4, and between `v11.2.0-rc.3` and this head the reduce spec is the only exits file that changed. `useDockHold`'s one caller in code is `Slider.vue`. So parts 1 to 3 hold from the first seat's chain. The three tests-visual specs about the slider itself were the other witnesses; `slider-spectrum-fallback.spec.ts` was left out (What was not run).
+
+### R3b. A-B-A against an archive of v11.2.0-rc.3 (`aba.sh`, `aba-sl.sh`)
+
+`git archive v11.2.0-rc.3` without `docs/tranches/` into `rel4r/rc3-tree` (647 MB), its own git root, `node_modules` linked to the main checkout, with the same wrappers and its own private cache (`rel4r/vite-cache-rc3`). Two branches there: `rc3-own`, the archive as it is, and `rc4-cell`, rc.4's reduce spec (from `a1f55e7a0`) over rc.3's source, so the B leg runs the changed cell. Each leg guarded, WebKit under `--exclusive webkit`. Logs and reports `rel4r/aba-<label>-<leg>.{log,json}`, summary `rel4r/aba-summary.txt`. Times 22:21 to 23:00, load 13 to 37.
+
+| cell | project | rc.4 (A1) | rc.3 (B) | rc.4 (A2) |
+| --- | --- | --- | --- | --- |
+| still · a Slider holds still under reduced motion | chromium-desktop | pass: transform `none`; plate rest × 2, held × 62, rest × 74 | fail, expected: transforms `none` and `matrix(1, 0, 0, 0.97, 0, 0)` (rc.3's squash), plate `rgba(0, 0, 0, 0)` × 134 (no `::before` drawn) | pass |
+| the same | webkit-desktop | pass: transform `none`; plate rest × 1, held × 31, rest × 36 | fail, expected: the squash, plate one value × 70 | pass |
+| the same | chromium-phone | pass (five clocks `0s`) | pass (rc.3's undrawn plate reads its initial `0s`) | pass |
+| the same | webkit-phone | pass | pass | pass |
+| a11y-slider · aurora — no nameless thumb | chromium-headless-new (B on `rc3-own`) | fail, 13 of 19 nameless | **fail, 13 of 19 nameless** | fail, 13 of 19 |
+
+- The still cell: green on rc.4 on every leg in all four projects. rc.3 reads red on the new cell at the desktop forms because it squashes the fill and draws no plate, which the 11:57 ruling expects; not a regression. rc.3's own transform cell passed in both desktop engines in the first seat's A-B-A (11:46, 11:51), unchanged since.
+- The a11y cell: red on rc.3 as on rc.4, so not a regression of this release. The nameless thumbs are the aurora demo's Motion panel (Pull, Drift, Hue drift, Breath, Breath time) and Finish panel (Saturation, Mottle, Stroke size, Impasto, Wet edge, Granulation, Weave, Paper grain): each has a text label beside it that never reaches its thumb. Demo markup, outside the package and outside this row. The page snapshot is kept as `rel4r/a11y-aurora-error-context-c.md`. Not fixed here (no code changes in this seat).
+- No cell is red on rc.4 and green on rc.3.
+
+### R4. Tag: `v11.2.0-rc.4`
+
+At 23:03, with the wrappers removed (`.rel-vite.config.ts`, `tests-visual/.rel-exits.config.ts`, `tests-visual/.rel-sl.config.ts`), the tree clean, `HEAD` = `@{u}` = `7985347cf`, CI green, and no rc.4 tag on either side: `git -C <worktree> tag -a v11.2.0-rc.4 -m "glass-ui v11.2.0-rc.4"`. Tag object `7b5dd3f07a1d5bc7c539fa0fab9056a99abe667d`, commit `7985347cf7e4c5116e62a9e6245608c1549ab0fc`. Pushed at 23:03:24 (`ls-remote` shows both).
+
+### R5. Release run and the registry
+
+- **release.yml run 47476568340** on `v11.2.0-rc.4` (04:03:26Z to 04:06:34Z, 23:03 to 23:06 here): success on every step (tag matches version, typecheck, build, verify:package, demo dist build, test, OIDC npm, dist-tag, publish). The dist-tag step: "publishing 11.2.0-rc.4 as next (registry latest: 11.1.4)". Publish: `npm publish --ignore-scripts --access public --provenance --tag "next"`; "Signed provenance statement with source and build information from GitHub Actions"; transparency log https://search.sigstore.dev/?logIndex=4263903777; 921 files.
+- **The registry document** (`registry-wait.sh`, read at 23:09; publish time 2026-12-05T04:09:37.814Z):
+  - integrity `sha512-9yfQVncTI95EEcXwB/puqMf4oNYwJ38BnT8XcgIJfAARotXcdQwN13QVi6c4t6h9R9VZIY0Rop/NiR8DdIEU3Q==`;
+  - shasum `2274f6ffccfce68702814379415bbddbca8e6054`;
+  - dist-tags: `next` 11.2.0-rc.4, `latest` 11.1.4, `release-10` 10.1.6;
+  - attestations: npm publish v0.1 and SLSA provenance v1.
+- **The tarball URL** `https://registry.npmjs.org/@mkbabb/glass-ui/-/glass-ui-11.2.0-rc.4.tgz` answered 200 at 23:09:55. Downloaded: sha1 and sha512 equal the document's shasum and integrity (`rel4r/registry-wait.log`).
+- The local pack of `a1f55e7a0` (R2) read `sha512-me78vK3h…xMxZow==`, shasum `a6d3b2cc`; release.yml packs its own build, so the registry's differs, as noted for step 5 above.
+- **deploy-demo.yml run 47476855631** (workflow_run after the release, 04:06:37Z to 04:06:55Z): success, and it deployed nothing, by design: its release-line step skips a tag that is not a plain vX.Y.Z ("tag 'v11.2.0-rc.4' is not a plain vX.Y.Z: nothing was deployed"); every build and deploy step skipped. Nothing was deployed from this Mac.
+
+### What was not run
+
+- Exits parts 1 to 3 in the four projects: the row reaches none of their cells (R3). The first seat's runs on `b172fbfed` stand for them.
+- The pixel floors (`substrate-paints-color.spec.ts`, the GPU lane) and the routed demo's boot-and-paint probe: the row touches no canvas, the aurora's and the Blob's included. `dist-demo/` was rebuilt for the boot-graph gate, but the probe was not re-run on it.
+- `slider-spectrum-fallback.spec.ts`: it writes its screenshots into `docs/tranches/AY/audit/visual/`, a tracked path, so a run would dirty the release tree before the tag. It reads the knob's own radius and the spectrum's corner shape; the plates change neither, and the spectrum draws none.
+- The other tests-visual specs that mention a slider (`release-10-1-5-critic-*`, `glass-cohesion`, `motion-*` and the rest): outside the release chain and not in this brief.
+- `npm run typecheck` locally: ci.yml run 47469433351 and release run 47476568340 each ran it green on this head.
+- rc.3's own transform cell as a B leg: the first seat's A-B-A has it (pass, both desktop engines); the B legs here ran the changed cell.
+- Real Safari, an iPhone or iPad, Firefox: none. WebKit is Playwright's build 2287. No headed browser, no screen capture.
+
+### Cleanup
+
+- Removed from the worktree before the tag: the three wrapper files. The tree is clean at `7985347cf`; `dist/`, `dist-demo/` and `tests-visual/test-results/` hold this seat's build and run outputs and are ignored.
+- Deleted at 23:10:39, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`: `rel4r/rc3-tree` (578 MB), `rel4r/vite-cache-rc4` (11 MB), `rel4r/vite-cache-rc3` (10 MB).
+- Kept in `~/.dev-logs/glass-1120/rel4r/`: every log and JSON report, the pack of `a1f55e7a0` (`pack-r2/`), the registry tarball (`registry-tgz/`), the registry readings, and the scripts (`ratchet.sh`, `chain-r.sh`, `chain-aba.sh`, `aba.sh`, `aba-sl.sh`, `still.mjs`, `registry-wait.sh`).
+- No server, browser or chain of this seat is left running (checked at 23:03). Every run went through the guard; the waits were queue waits for a heavy slot or the webkit lock, and none was refused. No `git fetch`. Nothing was committed in the main checkout, and no letter was sent.
