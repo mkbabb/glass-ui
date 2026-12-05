@@ -1,0 +1,1558 @@
+######## webkit: the page writes the seat's own filter during the fade (probe-c16w.mjs; sum-c16w2.py, sum-c16w.py)
+== webkit-write0.json webkit writeAt=0 refold=0
+  direct/cr14-base   write 67 | end (1492 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 100 ms (none -> brightness(0.5))
+  direct/b17-r16     write 40 | end (1497 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 39 | end (1498 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 267 ms (opacity(0.986864) -> brightness(0.5))
+  tfilter/cr14-base  write 69 | end (1502 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 285 ms (brightness(0.500023) -> brightness(0.5))
+  tfilter/b17-r16    write 40 | end (1499 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 42 | end (1497 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 246 ms (opacity(0.912162) -> brightness(0.5))
+== webkit-write1.json webkit writeAt=1 refold=0
+  direct/cr14-base   write 80 | end (1503 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 104 ms (none -> brightness(0.5))
+  direct/b17-r16     write 50 | end (1508 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 41 | end (1495 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 247 ms (opacity(0.930781) -> brightness(0.5))
+  tfilter/cr14-base  write 77 | end (1502 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 288 ms (brightness(0.500823) -> brightness(0.5))
+  tfilter/b17-r16    write 45 | end (1499 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 46 | end (1500 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 263 ms (opacity(0.99189) -> brightness(0.5))
+== webkit-write4.json webkit writeAt=4 refold=0
+  direct/cr14-base   write 131 | end (1498 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 132 ms (none -> brightness(0.5))
+  direct/b17-r16     write 123 | end (1499 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 125 | end (1503 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 253 ms (opacity(0.954397) -> brightness(0.5))
+  tfilter/cr14-base  write 146 | end (1498 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 362 ms (brightness(0.500023) -> brightness(0.5))
+  tfilter/b17-r16    write 147 | end (1497 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 122 | end (1502 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 252 ms (opacity(0.942771) -> brightness(0.5))
+== webkit-write1-rf.json webkit writeAt=1 refold=1
+  direct/b17-r16     write 42 | end (1500 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 45 | end (1499 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 88 ms (none -> brightness(0.5) opacity(1))
+== webkit-write0.json webkit writeAt=0 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 67}
+         -7.0 model 1.000 filter 'none'                                   inline '-'
+        100.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        112.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        125.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        144.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        160.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        176.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        191.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        210.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        232.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        243.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        275.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        293.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1492.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1492 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 40}
+        -20.0 model 1.000 filter 'none'                                   inline '-'
+         -2.0 model 1.000 filter 'none'                                   inline '-'
+         71.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         94.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        104.0 model 0.294 filter 'opacity(0.29357)'                       inline '-'
+        117.0 model 0.397 filter 'opacity(0.396963)'                      inline '-'
+        135.0 model 0.544 filter 'opacity(0.543507)'                      inline '-'
+        151.0 model 0.672 filter 'opacity(0.672379)'                      inline '-'
+        170.0 model 0.810 filter 'opacity(0.809665)'                      inline '-'
+        186.0 model 0.918 filter 'opacity(0.91845)'                       inline '-'
+        245.0 model 1.000 filter 'none'                                   inline '-'
+        253.0 model 1.000 filter 'none'                                   inline '-'
+        264.0 model 1.000 filter 'none'                                   inline '-'
+        280.0 model 1.000 filter 'none'                                   inline '-'
+        299.0 model 1.000 filter 'none'                                   inline '-'
+       1497.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1497 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 39}
+        -20.0 model 1.000 filter 'none'                                   inline '-'
+         -1.0 model 1.000 filter 'none'                                   inline '-'
+         78.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+        101.0 model 0.210 filter 'opacity(0.209879)'                      inline 'brightness(0.5)'
+        110.0 model 0.294 filter 'opacity(0.29357)'                       inline 'brightness(0.5)'
+        120.0 model 0.373 filter 'opacity(0.372802)'                      inline 'brightness(0.5)'
+        135.0 model 0.495 filter 'opacity(0.494555)'                      inline 'brightness(0.5)'
+        154.0 model 0.649 filter 'opacity(0.648539)'                      inline 'brightness(0.5)'
+        172.0 model 0.788 filter 'opacity(0.787652)'                      inline 'brightness(0.5)'
+        187.0 model 0.886 filter 'opacity(0.886253)'                      inline 'brightness(0.5)'
+        204.0 model 0.987 filter 'opacity(0.986864)'                      inline 'brightness(0.5)'
+        267.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        276.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        281.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        299.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1498.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1498 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 69}
+        -15.0 model 1.000 filter 'none'                                   inline '-'
+        104.0 model 1.000 filter 'brightness(0.874706)'                   inline 'brightness(0.5)'
+        115.0 model 1.000 filter 'brightness(0.835209)'                   inline 'brightness(0.5)'
+        119.0 model 1.000 filter 'brightness(0.821254)'                   inline 'brightness(0.5)'
+        135.0 model 1.000 filter 'brightness(0.764384)'                   inline 'brightness(0.5)'
+        151.0 model 1.000 filter 'brightness(0.717565)'                   inline 'brightness(0.5)'
+        169.0 model 1.000 filter 'brightness(0.665807)'                   inline 'brightness(0.5)'
+        187.0 model 1.000 filter 'brightness(0.619323)'                   inline 'brightness(0.5)'
+        203.0 model 1.000 filter 'brightness(0.582959)'                   inline 'brightness(0.5)'
+        226.0 model 1.000 filter 'brightness(0.538613)'                   inline 'brightness(0.5)'
+        236.0 model 1.000 filter 'brightness(0.525654)'                   inline 'brightness(0.5)'
+        252.0 model 1.000 filter 'brightness(0.508513)'                   inline 'brightness(0.5)'
+        271.0 model 1.000 filter 'brightness(0.500023)'                   inline 'brightness(0.5)'
+        285.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1502.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1502 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 40}
+        -18.0 model 1.000 filter 'none'                                   inline '-'
+         -2.0 model 1.000 filter 'none'                                   inline '-'
+         77.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+        100.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        112.0 model 0.301 filter 'opacity(0.301381)'                      inline '-'
+        121.0 model 0.381 filter 'opacity(0.38084)'                       inline '-'
+        138.0 model 0.527 filter 'opacity(0.527202)'                      inline '-'
+        153.0 model 0.641 filter 'opacity(0.64055)'                       inline '-'
+        171.0 model 0.780 filter 'opacity(0.780223)'                      inline '-'
+        188.0 model 0.899 filter 'opacity(0.899355)'                      inline '-'
+        255.0 model 1.000 filter 'none'                                   inline '-'
+        262.0 model 1.000 filter 'none'                                   inline '-'
+        265.0 model 1.000 filter 'none'                                   inline '-'
+        281.0 model 1.000 filter 'none'                                   inline '-'
+        298.0 model 1.000 filter 'none'                                   inline '-'
+       1499.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1499 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 42}
+        -18.0 model 1.000 filter 'none'                                   inline '-'
+         -5.0 model 1.000 filter 'none'                                   inline '-'
+         73.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         96.0 model 0.210 filter 'opacity(0.209879)'                      inline 'brightness(0.5)'
+        106.0 model 0.301 filter 'opacity(0.301381)'                      inline 'brightness(0.5)'
+        118.0 model 0.389 filter 'opacity(0.388894)'                      inline 'brightness(0.5)'
+        137.0 model 0.544 filter 'opacity(0.543507)'                      inline 'brightness(0.5)'
+        152.0 model 0.664 filter 'opacity(0.664455)'                      inline 'brightness(0.5)'
+        171.0 model 0.810 filter 'opacity(0.809665)'                      inline 'brightness(0.5)'
+        185.0 model 0.912 filter 'opacity(0.912162)'                      inline 'brightness(0.5)'
+        246.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        256.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        263.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        281.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        296.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1497.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1497 ms): yes
+== webkit-write1.json webkit writeAt=1 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 80}
+        -15.0 model 1.000 filter 'none'                                   inline '-'
+        104.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        118.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        121.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        135.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        153.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        169.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        188.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        201.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        229.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        235.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        253.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        267.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        286.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1503.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1503 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 50}
+        -20.0 model 1.000 filter 'none'                                   inline '-'
+         -7.0 model 1.000 filter 'none'                                   inline '-'
+         84.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+        107.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        118.0 model 0.301 filter 'opacity(0.301381)'                      inline '-'
+        132.0 model 0.405 filter 'opacity(0.405046)'                      inline '-'
+        147.0 model 0.544 filter 'opacity(0.543507)'                      inline '-'
+        163.0 model 0.664 filter 'opacity(0.664455)'                      inline '-'
+        181.0 model 0.802 filter 'opacity(0.802374)'                      inline '-'
+        197.0 model 0.918 filter 'opacity(0.91845)'                       inline '-'
+        259.0 model 1.000 filter 'none'                                   inline '-'
+        266.0 model 1.000 filter 'none'                                   inline '-'
+        276.0 model 1.000 filter 'none'                                   inline '-'
+        292.0 model 1.000 filter 'none'                                   inline '-'
+       1508.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1508 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 41}
+         -5.0 model 1.000 filter 'none'                                   inline '-'
+         68.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         89.0 model 0.210 filter 'opacity(0.209879)'                      inline 'brightness(0.5)'
+        100.0 model 0.294 filter 'opacity(0.29357)'                       inline 'brightness(0.5)'
+        117.0 model 0.429 filter 'opacity(0.429366)'                      inline 'brightness(0.5)'
+        133.0 model 0.568 filter 'opacity(0.56792)'                       inline 'brightness(0.5)'
+        149.0 model 0.688 filter 'opacity(0.688155)'                      inline 'brightness(0.5)'
+        167.0 model 0.824 filter 'opacity(0.824098)'                      inline 'brightness(0.5)'
+        183.0 model 0.931 filter 'opacity(0.930781)'                      inline 'brightness(0.5)'
+        247.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        261.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        278.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        295.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1495.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1495 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 77}
+        -15.0 model 1.000 filter 'none'                                   inline '-'
+         99.0 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+        110.0 model 1.000 filter 'brightness(0.871046)'                   inline 'brightness(0.5)'
+        120.0 model 1.000 filter 'brightness(0.835209)'                   inline 'brightness(0.5)'
+        136.0 model 1.000 filter 'brightness(0.780698)'                   inline 'brightness(0.5)'
+        154.0 model 1.000 filter 'brightness(0.720585)'                   inline 'brightness(0.5)'
+        169.0 model 1.000 filter 'brightness(0.676872)'                   inline 'brightness(0.5)'
+        188.0 model 1.000 filter 'brightness(0.629167)'                   inline 'brightness(0.5)'
+        203.0 model 1.000 filter 'brightness(0.59158)'                    inline 'brightness(0.5)'
+        226.0 model 1.000 filter 'brightness(0.548431)'                   inline 'brightness(0.5)'
+        236.0 model 1.000 filter 'brightness(0.532582)'                   inline 'brightness(0.5)'
+        253.0 model 1.000 filter 'brightness(0.512029)'                   inline 'brightness(0.5)'
+        271.0 model 1.000 filter 'brightness(0.500823)'                   inline 'brightness(0.5)'
+        288.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1502.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1502 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 45}
+        -17.0 model 1.000 filter 'none'                                   inline '-'
+          0.0 model 1.000 filter 'none'                                   inline '-'
+         73.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         95.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        104.0 model 0.294 filter 'opacity(0.29357)'                       inline '-'
+        121.0 model 0.421 filter 'opacity(0.421249)'                      inline '-'
+        137.0 model 0.560 filter 'opacity(0.55979)'                       inline '-'
+        154.0 model 0.696 filter 'opacity(0.696004)'                      inline '-'
+        172.0 model 0.824 filter 'opacity(0.824098)'                      inline '-'
+        186.0 model 0.918 filter 'opacity(0.91845)'                       inline '-'
+        250.0 model 1.000 filter 'none'                                   inline '-'
+        259.0 model 1.000 filter 'none'                                   inline '-'
+        265.0 model 1.000 filter 'none'                                   inline '-'
+        282.0 model 1.000 filter 'none'                                   inline '-'
+        299.0 model 1.000 filter 'none'                                   inline '-'
+       1499.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1499 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 46}
+        -18.0 model 1.000 filter 'none'                                   inline '-'
+         -3.0 model 1.000 filter 'none'                                   inline '-'
+         76.0 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+        100.0 model 0.210 filter 'opacity(0.209879)'                      inline 'brightness(0.5)'
+        110.0 model 0.294 filter 'opacity(0.29357)'                       inline 'brightness(0.5)'
+        120.0 model 0.373 filter 'opacity(0.372802)'                      inline 'brightness(0.5)'
+        136.0 model 0.511 filter 'opacity(0.510881)'                      inline 'brightness(0.5)'
+        153.0 model 0.641 filter 'opacity(0.64055)'                       inline 'brightness(0.5)'
+        170.0 model 0.780 filter 'opacity(0.780223)'                      inline 'brightness(0.5)'
+        186.0 model 0.893 filter 'opacity(0.89284)'                       inline 'brightness(0.5)'
+        204.0 model 0.992 filter 'opacity(0.99189)'                       inline 'brightness(0.5)'
+        263.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        271.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        281.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        298.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1500.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1500 ms): yes
+== webkit-write4.json webkit writeAt=4 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 131}
+        -19.0 model 1.000 filter 'none'                                   inline '-'
+         -2.0 model 1.000 filter 'none'                                   inline '-'
+        103.0 model 1.000 filter 'none'                                   inline '-'
+        115.0 model 1.000 filter 'none'                                   inline '-'
+        116.0 model 1.000 filter 'none'                                   inline '-'
+        132.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        149.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        164.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        182.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        199.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        223.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        232.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        248.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        265.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        281.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        300.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1498.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1498 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 123}
+        -16.0 model 1.000 filter 'none'                                   inline '-'
+         -1.0 model 1.000 filter 'none'                                   inline '-'
+         69.0 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         93.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        105.0 model 0.309 filter 'opacity(0.309221)'                      inline '-'
+        124.0 model 0.454 filter 'opacity(0.453772)'                      inline 'brightness(0.5)'
+        139.0 model 0.576 filter 'opacity(0.576041)'                      inline 'brightness(0.5)'
+        155.0 model 0.712 filter 'opacity(0.711617)'                      inline 'brightness(0.5)'
+        170.0 model 0.831 filter 'opacity(0.831237)'                      inline 'brightness(0.5)'
+        189.0 model 0.949 filter 'opacity(0.948631)'                      inline 'brightness(0.5)'
+        260.0 model 1.000 filter 'none'                                   inline '-'
+        268.0 model 1.000 filter 'none'                                   inline '-'
+        282.0 model 1.000 filter 'none'                                   inline '-'
+        300.0 model 1.000 filter 'none'                                   inline '-'
+       1499.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1499 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 125}
+        -14.0 model 1.000 filter 'none'                                   inline '-'
+         75.0 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         97.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        109.0 model 0.309 filter 'opacity(0.309221)'                      inline '-'
+        125.0 model 0.437 filter 'opacity(0.437493)'                      inline 'brightness(0.5)'
+        141.0 model 0.576 filter 'opacity(0.576041)'                      inline 'brightness(0.5)'
+        156.0 model 0.696 filter 'opacity(0.696004)'                      inline 'brightness(0.5)'
+        175.0 model 0.831 filter 'opacity(0.831237)'                      inline 'brightness(0.5)'
+        193.0 model 0.954 filter 'opacity(0.954397)'                      inline 'brightness(0.5)'
+        253.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        262.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        270.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        286.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1503.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1503 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 146}
+         -3.0 model 1.000 filter 'none'                                   inline '-'
+        106.0 model 1.000 filter 'none'                                   inline '-'
+        116.0 model 1.000 filter 'none'                                   inline '-'
+        130.0 model 1.000 filter 'none'                                   inline '-'
+        147.0 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+        163.0 model 1.000 filter 'brightness(0.931295)'                   inline 'brightness(0.5)'
+        178.0 model 1.000 filter 'brightness(0.871046)'                   inline 'brightness(0.5)'
+        197.0 model 1.000 filter 'brightness(0.807517)'                   inline 'brightness(0.5)'
+        213.0 model 1.000 filter 'brightness(0.754763)'                   inline 'brightness(0.5)'
+        233.0 model 1.000 filter 'brightness(0.693944)'                   inline 'brightness(0.5)'
+        247.0 model 1.000 filter 'brightness(0.655002)'                   inline 'brightness(0.5)'
+        261.0 model 1.000 filter 'brightness(0.619323)'                   inline 'brightness(0.5)'
+        279.0 model 1.000 filter 'brightness(0.57671)'                    inline 'brightness(0.5)'
+        295.0 model 1.000 filter 'brightness(0.548431)'                   inline 'brightness(0.5)'
+       1498.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1498 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 147}
+        -19.0 model 1.000 filter 'none'                                   inline '-'
+         -1.0 model 1.000 filter 'none'                                   inline '-'
+         75.0 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+        106.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        127.0 model 0.381 filter 'opacity(0.38084)'                       inline '-'
+        147.0 model 0.544 filter 'opacity(0.543507)'                      inline 'brightness(0.5)'
+        157.0 model 0.633 filter 'opacity(0.632541)'                      inline 'brightness(0.5)'
+        171.0 model 0.735 filter 'opacity(0.734806)'                      inline 'brightness(0.5)'
+        186.0 model 0.845 filter 'opacity(0.845352)'                      inline 'brightness(0.5)'
+        203.0 model 0.954 filter 'opacity(0.954397)'                      inline 'brightness(0.5)'
+        263.0 model 1.000 filter 'none'                                   inline '-'
+        270.0 model 1.000 filter 'none'                                   inline '-'
+        281.0 model 1.000 filter 'none'                                   inline '-'
+        299.0 model 1.000 filter 'none'                                   inline '-'
+       1497.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1497 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 122}
+        -17.0 model 1.000 filter 'none'                                   inline '-'
+         -1.0 model 1.000 filter 'none'                                   inline '-'
+         69.0 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         92.0 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+        105.0 model 0.317 filter 'opacity(0.317087)'                      inline '-'
+        122.0 model 0.454 filter 'opacity(0.453772)'                      inline 'brightness(0.5)'
+        137.0 model 0.584 filter 'opacity(0.584152)'                      inline 'brightness(0.5)'
+        155.0 model 0.727 filter 'opacity(0.727109)'                      inline 'brightness(0.5)'
+        172.0 model 0.845 filter 'opacity(0.845352)'                      inline 'brightness(0.5)'
+        187.0 model 0.943 filter 'opacity(0.942771)'                      inline 'brightness(0.5)'
+        252.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        267.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        283.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        299.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1502.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1502 ms): yes
+== webkit-write1-rf.json webkit writeAt=1 write=brightness(0.5) refold=1
+  direct/b17-r16 marks {'change': 0, 'write': 42, 'reopen': 42}
+        -17.0 model 1.000 filter 'none'                                   inline '-'
+          0.0 model 1.000 filter 'none'                                   inline '-'
+         89.0 model 1.000 filter 'opacity(1)'                             inline 'opacity(1)'
+        114.0 model 1.000 filter 'opacity(1)'                             inline 'opacity(1)'
+        122.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        137.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        156.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        171.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        188.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        204.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        223.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        237.0 model 1.000 filter 'opacity(1)'                             inline '-'
+        274.0 model 1.000 filter 'none'                                   inline '-'
+        286.0 model 1.000 filter 'none'                                   inline '-'
+        300.0 model 1.000 filter 'none'                                   inline '-'
+       1500.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1500 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 45, 'reopen': 46}
+        -17.0 model 1.000 filter 'none'                                   inline '-'
+         -1.0 model 1.000 filter 'none'                                   inline '-'
+         88.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5) opacity(1)'
+        109.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5) opacity(1)'
+        121.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        137.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        153.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        171.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        187.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        204.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        221.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        237.0 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        272.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        280.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        283.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        300.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1499.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1499 ms): yes
+######## webkit: a site's own box-shadow on the dock root (probe-c16s.mjs; sum-c16s.py)
+== webkit-shadow.json webkit 26.5
+  cr14-base (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       80.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      128.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      143.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      161.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      178.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      194.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      211.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      227.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      245.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      261.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      280.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      294.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                     1194.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: yes
+  b17-r16 (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      1.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       40.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       96.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      113.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      129.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      145.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      162.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      180.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      196.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      214.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      271.0 inline '-'                                computed 'color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px' copies -
+                      278.0 inline '-'                                computed 'color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px' copies -
+                      297.0 inline '-'                                computed 'color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px' copies -
+                     1198.0 inline '-'                                computed 'color(srgb 0.109804 0.098039 0.090196 / 0.12) 0px 0px 12px 0px' copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: NO
+  b17-cure (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       39.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       98.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      114.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      131.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      146.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      165.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      181.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      197.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      216.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      274.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      281.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      298.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                     1199.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: yes
+######## webkit: a change in the fold's first frame (probe-c16.mjs; sum-c15b.py)
+== webkit-rf1.json webkit refold=1 reclose=0
+  direct/b17-r16         marks {'change': 0, 'reopen': 46} | x=779 steps [(0.0, -1), (0.0, 96)] | x=918 steps [(0, -1), (0, 96)] | open place lowest after reopen (96, 1) | transition on the real dot from None
+  direct/b17-cure        marks {'change': 0, 'reopen': 49} | x=779 steps [(0.0, 101), (0, 127)] | x=918 steps [(0, 101), (0, 127)] | open place lowest after reopen (101, 1) | transition on the real dot from None
+  contents/b17-r16       marks {'change': 0, 'reopen': 43} | x=779 steps [(0.0, 92), (0, 114)] | x=918 steps [(0, 92), (0, 114)] | open place lowest after reopen (92, 1) | transition on the real dot from None
+  contents/b17-cure      marks {'change': 0, 'reopen': 48} | x=779 steps [(0.0, -1), (0.0, 97)] | x=918 steps [(0, -1), (0, 97)] | open place lowest after reopen (97, 1) | transition on the real dot from None
+  tfilter/b17-r16        marks {'change': 0, 'reopen': 51} | x=779 steps [(0.0, 112), (0, 136)] | x=918 steps [(0, 112), (0, 136)] | open place lowest after reopen (112, 1) | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0, 'reopen': 41} | x=779 steps [(0.0, -3), (0.0, 83)] | x=918 steps [(0, -3), (0, 83)] | open place lowest after reopen (83, 1) | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0, 'reopen': 39} | x=779 steps [(0.0, 83), (0, 101)] | x=918 steps [(0, 83), (0, 101)] | open place lowest after reopen (83, 1) | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0, 'reopen': 43} | x=779 steps [(0.0, 86), (0, 105)] | x=918 steps [(0, 86), (0, 105)] | open place lowest after reopen (86, 1) | transition on the real dot from None
+  tdelay/b17-r16         marks {'change': 0, 'reopen': 40} | x=779 steps [(0.0, 81), (0, 99)] | x=918 steps [(0, 81), (0, 99)] | open place lowest after reopen (81, 1) | transition on the real dot from None
+  tdelay/b17-cure        marks {'change': 0, 'reopen': 38} | x=779 steps [(0.0, -2), (0.0, 79)] | x=918 steps [(0, -2), (0, 79)] | open place lowest after reopen (79, 1) | transition on the real dot from None
+== webkit-rf1rc1.json webkit refold=1 reclose=1
+  tfilter/b17-r16        marks {'change': 0, 'reopen': 40, 'reclose': 117} | x=779 steps [(0.146, 285), (0.144, 303)] | x=918 steps [(-0.146, 285), (-0.144, 303)] | open place lowest after reopen (395, 0.0) | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0, 'reopen': 42, 'reclose': 100} | x=779 steps [(0.146, 274), (0.142, 239)] | x=918 steps [(-0.146, 274), (-0.142, 239)] | open place lowest after reopen (378, 0.0) | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0, 'reopen': 39, 'reclose': 98} | x=779 steps [(0.144, 288), (0.137, 240)] | x=918 steps [(-0.144, 288), (-0.137, 240)] | open place lowest after reopen (379, 0.0) | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0, 'reopen': 41, 'reclose': 96} | x=779 steps [(0.136, 254), (0.136, 288)] | x=918 steps [(-0.136, 254), (-0.136, 288)] | open place lowest after reopen (383, 0.0) | transition on the real dot from None
+######## webkit: a fold alone (probe-c16.mjs; sum-c15b.py)
+== webkit-plain.json webkit refold=0 reclose=0
+  direct/b17-r16         marks {'change': 0} | x=779 steps [(0.21, 81), (0.138, 134)] | x=918 steps [(-0.21, 81), (-0.138, 134)] | open place lowest after reopen None | transition on the real dot from None
+  direct/b17-cure        marks {'change': 0} | x=779 steps [(0.21, 82), (0.139, 133)] | x=918 steps [(-0.21, 82), (-0.139, 133)] | open place lowest after reopen None | transition on the real dot from None
+  contents/b17-r16       marks {'change': 0} | x=779 steps [(0.21, 89), (0.138, 125)] | x=918 steps [(-0.21, 89), (-0.138, 125)] | open place lowest after reopen None | transition on the real dot from None
+  contents/b17-cure      marks {'change': 0} | x=779 steps [(0.21, 85), (0.147, 135)] | x=918 steps [(-0.21, 85), (-0.147, 135)] | open place lowest after reopen None | transition on the real dot from None
+  tfilter/b17-r16        marks {'change': 0} | x=779 steps [(0.21, 77), (0.146, 124)] | x=918 steps [(-0.21, 77), (-0.146, 124)] | open place lowest after reopen None | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0} | x=779 steps [(0.21, 92), (0.143, 156)] | x=918 steps [(-0.21, 92), (-0.143, 156)] | open place lowest after reopen None | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0} | x=779 steps [(0.21, 94), (0.139, 135)] | x=918 steps [(-0.21, 94), (-0.139, 135)] | open place lowest after reopen None | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0} | x=779 steps [(0.21, 84), (0.146, 123)] | x=918 steps [(-0.21, 84), (-0.146, 123)] | open place lowest after reopen None | transition on the real dot from None
+  tdelay/b17-r16         marks {'change': 0} | x=779 steps [(0.21, 87), (0.142, 153)] | x=918 steps [(-0.21, 87), (-0.142, 153)] | open place lowest after reopen None | transition on the real dot from None
+  tdelay/b17-cure        marks {'change': 0} | x=779 steps [(0.21, 76), (0.138, 121)] | x=918 steps [(-0.21, 76), (-0.138, 121)] | open place lowest after reopen None | transition on the real dot from None
+######## chromium: the page writes the seat's own filter during the fade (probe-c16w.mjs; sum-c16w2.py, sum-c16w.py)
+== chromium-write0.json chromium writeAt=0 refold=0
+  direct/cr14-base   write 18 | end (1518 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 31.9 ms (none -> brightness(0.5))
+  direct/b17-r16     write 16.3 | end (1517 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 20.7 | end (1524.8 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 179.8 ms (opacity(0.95649) -> brightness(0.5))
+  tfilter/cr14-base  write 18.5 | end (1522.6 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 231 ms (brightness(0.501581) -> brightness(0.5))
+  tfilter/b17-r16    write 20.4 | end (1519.1 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 19.7 | end (1515.6 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 176 ms (opacity(0.966008) -> brightness(0.5))
+== chromium-write1.json chromium writeAt=1 refold=0
+  direct/cr14-base   write 23 | end (1525.9 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 39.9 ms (none -> brightness(0.5))
+  direct/b17-r16     write 29.2 | end (1527.6 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 26.9 | end (1523.3 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 175.6 ms (opacity(0.957624) -> brightness(0.5))
+  tfilter/cr14-base  write 21.1 | end (1517.9 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 243 ms (brightness(0.501566) -> brightness(0.5))
+  tfilter/b17-r16    write 19.6 | end (1521.1 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 24.4 | end (1523 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 183.4 ms (opacity(0.966008) -> brightness(0.5))
+== chromium-write4.json chromium writeAt=4 refold=0
+  direct/cr14-base   write 53.7 | end (1522.5 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 55.2 ms (none -> brightness(0.5))
+  direct/b17-r16     write 69.8 | end (1522.7 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 58.4 | end (1530.8 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 174.6 ms (opacity(0.908779) -> brightness(0.5))
+  tfilter/cr14-base  write 50.8 | end (1518.8 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 260.7 ms (brightness(0.50174) -> brightness(0.5))
+  tfilter/b17-r16    write 69.3 | end (1522.5 ms): own '-' computed 'none' | the page's value first shows: -
+  tfilter/b17-cure   write 54.8 | end (1522.7 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 198.9 ms (opacity(0.965456) -> brightness(0.5))
+== chromium-write1-rf.json chromium writeAt=1 refold=1
+  direct/b17-r16     write 24.6 | end (1523.8 ms): own '-' computed 'none' | the page's value first shows: -
+  direct/b17-cure    write 27.1 | end (1524.2 ms): own 'brightness(0.5)' computed 'brightness(0.5)' | the page's value first shows: 74.7 ms (none -> brightness(0.5) opacity(1))
+== chromium-write0.json chromium writeAt=0 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 18}
+        -15.2 model 1.000 filter 'none'                                   inline '-'
+         -6.9 model 1.000 filter 'none'                                   inline '-'
+         31.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         33.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         34.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         43.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         52.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         60.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         68.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         76.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         85.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         92.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        101.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        109.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        118.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        126.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        135.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        143.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        151.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        160.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        169.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        176.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        184.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        193.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        201.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        209.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        218.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        226.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        234.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        243.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        251.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        268.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        276.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        284.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        292.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1518.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1518 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 16.3}
+        -17.6 model 1.000 filter 'none'                                   inline '-'
+         -7.9 model 1.000 filter 'none'                                   inline '-'
+         -1.2 model 1.000 filter 'none'                                   inline '-'
+         23.7 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         26.2 model 0.041 filter 'opacity(0.041245)'                      inline '-'
+         38.1 model 0.147 filter 'opacity(0.146518)'                      inline '-'
+         47.9 model 0.207 filter 'opacity(0.207418)'                      inline '-'
+         58.5 model 0.270 filter 'opacity(0.270062)'                      inline '-'
+         68.6 model 0.329 filter 'opacity(0.328674)'                      inline '-'
+         70.5 model 0.391 filter 'opacity(0.391047)'                      inline '-'
+         79.2 model 0.472 filter 'opacity(0.472252)'                      inline '-'
+         88.7 model 0.538 filter 'opacity(0.537534)'                      inline '-'
+         98.8 model 0.606 filter 'opacity(0.605725)'                      inline '-'
+        108.4 model 0.672 filter 'opacity(0.672118)'                      inline '-'
+        117.9 model 0.734 filter 'opacity(0.733784)'                      inline '-'
+        137.8 model 0.860 filter 'opacity(0.859697)'                      inline '-'
+        139.6 model 0.906 filter 'opacity(0.906225)'                      inline '-'
+        148.2 model 0.965 filter 'opacity(0.965456)'                      inline '-'
+        174.0 model 1.000 filter 'none'                                   inline '-'
+        176.8 model 1.000 filter 'none'                                   inline '-'
+        177.5 model 1.000 filter 'none'                                   inline '-'
+        183.5 model 1.000 filter 'none'                                   inline '-'
+        191.9 model 1.000 filter 'none'                                   inline '-'
+        200.0 model 1.000 filter 'none'                                   inline '-'
+        208.2 model 1.000 filter 'none'                                   inline '-'
+        216.9 model 1.000 filter 'none'                                   inline '-'
+        225.2 model 1.000 filter 'none'                                   inline '-'
+        233.5 model 1.000 filter 'none'                                   inline '-'
+        241.8 model 1.000 filter 'none'                                   inline '-'
+        249.5 model 1.000 filter 'none'                                   inline '-'
+        258.6 model 1.000 filter 'none'                                   inline '-'
+        266.8 model 1.000 filter 'none'                                   inline '-'
+        273.6 model 1.000 filter 'none'                                   inline '-'
+        283.9 model 1.000 filter 'none'                                   inline '-'
+        291.5 model 1.000 filter 'none'                                   inline '-'
+       1517.0 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1517 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 20.7}
+        -17.2 model 1.000 filter 'none'                                   inline '-'
+         -9.0 model 1.000 filter 'none'                                   inline '-'
+         -0.4 model 1.000 filter 'none'                                   inline '-'
+         30.7 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         34.2 model 0.094 filter 'opacity(0.0937749)'                     inline 'brightness(0.5)'
+         47.6 model 0.209 filter 'opacity(0.208894)'                      inline 'brightness(0.5)'
+         60.2 model 0.272 filter 'opacity(0.272374)'                      inline 'brightness(0.5)'
+         62.1 model 0.337 filter 'opacity(0.337395)'                      inline 'brightness(0.5)'
+         73.1 model 0.405 filter 'opacity(0.404779)'                      inline 'brightness(0.5)'
+         85.3 model 0.533 filter 'opacity(0.533457)'                      inline 'brightness(0.5)'
+         97.9 model 0.609 filter 'opacity(0.608953)'                      inline 'brightness(0.5)'
+        110.1 model 0.739 filter 'opacity(0.739156)'                      inline 'brightness(0.5)'
+        135.1 model 0.861 filter 'opacity(0.861071)'                      inline 'brightness(0.5)'
+        137.3 model 0.916 filter 'opacity(0.915737)'                      inline 'brightness(0.5)'
+        147.8 model 0.956 filter 'opacity(0.95649)'                       inline 'brightness(0.5)'
+        179.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        183.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        184.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        191.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        199.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        207.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        215.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        224.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        232.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        241.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        249.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        257.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        266.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        274.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        283.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        291.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        297.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1524.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1524.8 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 18.5}
+        -19.7 model 1.000 filter 'none'                                   inline '-'
+        -10.7 model 1.000 filter 'none'                                   inline '-'
+         -2.3 model 1.000 filter 'none'                                   inline '-'
+         34.1 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         35.5 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         40.0 model 1.000 filter 'brightness(0.965585)'                   inline 'brightness(0.5)'
+         48.2 model 1.000 filter 'brightness(0.932733)'                   inline 'brightness(0.5)'
+         56.6 model 1.000 filter 'brightness(0.900597)'                   inline 'brightness(0.5)'
+         63.6 model 1.000 filter 'brightness(0.873863)'                   inline 'brightness(0.5)'
+         71.7 model 1.000 filter 'brightness(0.844644)'                   inline 'brightness(0.5)'
+         80.3 model 1.000 filter 'brightness(0.814942)'                   inline 'brightness(0.5)'
+         90.0 model 1.000 filter 'brightness(0.781919)'                   inline 'brightness(0.5)'
+         98.0 model 1.000 filter 'brightness(0.755942)'                   inline 'brightness(0.5)'
+        106.3 model 1.000 filter 'brightness(0.729641)'                   inline 'brightness(0.5)'
+        114.9 model 1.000 filter 'brightness(0.70466)'                    inline 'brightness(0.5)'
+        123.0 model 1.000 filter 'brightness(0.680721)'                   inline 'brightness(0.5)'
+        131.3 model 1.000 filter 'brightness(0.657598)'                   inline 'brightness(0.5)'
+        139.7 model 1.000 filter 'brightness(0.635896)'                   inline 'brightness(0.5)'
+        147.7 model 1.000 filter 'brightness(0.616115)'                   inline 'brightness(0.5)'
+        156.4 model 1.000 filter 'brightness(0.595944)'                   inline 'brightness(0.5)'
+        164.6 model 1.000 filter 'brightness(0.578089)'                   inline 'brightness(0.5)'
+        173.7 model 1.000 filter 'brightness(0.561687)'                   inline 'brightness(0.5)'
+        179.9 model 1.000 filter 'brightness(0.54838)'                    inline 'brightness(0.5)'
+        189.6 model 1.000 filter 'brightness(0.533122)'                   inline 'brightness(0.5)'
+        197.5 model 1.000 filter 'brightness(0.522419)'                   inline 'brightness(0.5)'
+        205.9 model 1.000 filter 'brightness(0.512963)'                   inline 'brightness(0.5)'
+        214.3 model 1.000 filter 'brightness(0.506011)'                   inline 'brightness(0.5)'
+        222.7 model 1.000 filter 'brightness(0.501581)'                   inline 'brightness(0.5)'
+        231.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        238.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        246.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        256.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        264.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        272.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        280.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        288.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        297.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1522.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1522.6 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 20.4}
+        -14.2 model 1.000 filter 'none'                                   inline '-'
+         -5.9 model 1.000 filter 'none'                                   inline '-'
+         29.9 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         32.8 model 0.150 filter 'opacity(0.149992)'                      inline '-'
+         45.2 model 0.210 filter 'opacity(0.209633)'                      inline '-'
+         46.8 model 0.273 filter 'opacity(0.273146)'                      inline '-'
+         56.6 model 0.338 filter 'opacity(0.338189)'                      inline '-'
+         67.7 model 0.405 filter 'opacity(0.404779)'                      inline '-'
+         90.2 model 0.541 filter 'opacity(0.540794)'                      inline '-'
+         92.6 model 0.608 filter 'opacity(0.608146)'                      inline '-'
+        101.2 model 0.665 filter 'opacity(0.664986)'                      inline '-'
+        112.5 model 0.740 filter 'opacity(0.739921)'                      inline '-'
+        134.0 model 0.855 filter 'opacity(0.854867)'                      inline '-'
+        136.1 model 0.916 filter 'opacity(0.916365)'                      inline '-'
+        177.2 model 1.000 filter 'none'                                   inline '-'
+        178.4 model 1.000 filter 'none'                                   inline '-'
+        185.7 model 1.000 filter 'none'                                   inline '-'
+        194.2 model 1.000 filter 'none'                                   inline '-'
+        202.3 model 1.000 filter 'none'                                   inline '-'
+        210.6 model 1.000 filter 'none'                                   inline '-'
+        219.1 model 1.000 filter 'none'                                   inline '-'
+        226.7 model 1.000 filter 'none'                                   inline '-'
+        235.9 model 1.000 filter 'none'                                   inline '-'
+        244.0 model 1.000 filter 'none'                                   inline '-'
+        252.5 model 1.000 filter 'none'                                   inline '-'
+        260.7 model 1.000 filter 'none'                                   inline '-'
+        269.2 model 1.000 filter 'none'                                   inline '-'
+        277.5 model 1.000 filter 'none'                                   inline '-'
+        285.8 model 1.000 filter 'none'                                   inline '-'
+        294.1 model 1.000 filter 'none'                                   inline '-'
+       1519.1 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1519.1 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 19.7}
+        -17.7 model 1.000 filter 'none'                                   inline '-'
+         -9.5 model 1.000 filter 'none'                                   inline '-'
+         -1.3 model 1.000 filter 'none'                                   inline '-'
+         27.9 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         30.5 model 0.094 filter 'opacity(0.0944152)'                     inline 'brightness(0.5)'
+         44.0 model 0.150 filter 'opacity(0.149992)'                      inline 'brightness(0.5)'
+         46.0 model 0.210 filter 'opacity(0.210372)'                      inline 'brightness(0.5)'
+         54.8 model 0.273 filter 'opacity(0.273146)'                      inline 'brightness(0.5)'
+         77.0 model 0.406 filter 'opacity(0.405588)'                      inline 'brightness(0.5)'
+         79.0 model 0.467 filter 'opacity(0.467358)'                      inline 'brightness(0.5)'
+         88.1 model 0.542 filter 'opacity(0.541609)'                      inline 'brightness(0.5)'
+         99.6 model 0.665 filter 'opacity(0.664986)'                      inline 'brightness(0.5)'
+        110.8 model 0.742 filter 'opacity(0.742217)'                      inline 'brightness(0.5)'
+        121.2 model 0.802 filter 'opacity(0.802133)'                      inline 'brightness(0.5)'
+        143.1 model 0.917 filter 'opacity(0.916992)'                      inline 'brightness(0.5)'
+        145.3 model 0.966 filter 'opacity(0.966008)'                      inline 'brightness(0.5)'
+        176.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        177.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        182.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        190.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        198.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        207.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        215.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        223.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        232.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        240.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        248.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        257.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        265.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        274.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        282.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        290.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        298.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1515.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1515.6 ms): yes
+== chromium-write1.json chromium writeAt=1 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 23}
+        -15.6 model 1.000 filter 'none'                                   inline '-'
+         -7.6 model 1.000 filter 'none'                                   inline '-'
+         39.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         41.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         43.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         51.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         59.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         68.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         76.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         84.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         93.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        101.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        109.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        118.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        126.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        135.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        143.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        151.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        160.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        168.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        177.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        184.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        192.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        201.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        209.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        216.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        226.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        234.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        242.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        251.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        267.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        275.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        284.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        292.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1525.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1525.9 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 29.2}
+        -14.4 model 1.000 filter 'none'                                   inline '-'
+         -6.3 model 1.000 filter 'none'                                   inline '-'
+         40.3 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         44.3 model 0.210 filter 'opacity(0.209879)'                      inline '-'
+         59.6 model 0.273 filter 'opacity(0.272631)'                      inline '-'
+         61.9 model 0.338 filter 'opacity(0.33766)'                       inline '-'
+         73.1 model 0.404 filter 'opacity(0.40424)'                       inline '-'
+         87.3 model 0.540 filter 'opacity(0.54025)'                       inline '-'
+        114.9 model 0.675 filter 'opacity(0.674754)'                      inline '-'
+        117.1 model 0.805 filter 'opacity(0.804569)'                      inline '-'
+        142.6 model 0.917 filter 'opacity(0.916574)'                      inline '-'
+        145.2 model 0.966 filter 'opacity(0.96564)'                       inline '-'
+        179.9 model 1.000 filter 'none'                                   inline '-'
+        182.6 model 1.000 filter 'none'                                   inline '-'
+        183.4 model 1.000 filter 'none'                                   inline '-'
+        185.5 model 1.000 filter 'none'                                   inline '-'
+        194.0 model 1.000 filter 'none'                                   inline '-'
+        202.4 model 1.000 filter 'none'                                   inline '-'
+        210.9 model 1.000 filter 'none'                                   inline '-'
+        218.5 model 1.000 filter 'none'                                   inline '-'
+        226.4 model 1.000 filter 'none'                                   inline '-'
+        235.9 model 1.000 filter 'none'                                   inline '-'
+        242.5 model 1.000 filter 'none'                                   inline '-'
+        252.4 model 1.000 filter 'none'                                   inline '-'
+        260.3 model 1.000 filter 'none'                                   inline '-'
+        268.2 model 1.000 filter 'none'                                   inline '-'
+        277.1 model 1.000 filter 'none'                                   inline '-'
+        284.2 model 1.000 filter 'none'                                   inline '-'
+        294.1 model 1.000 filter 'none'                                   inline '-'
+       1527.6 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1527.6 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 26.9}
+        -18.5 model 1.000 filter 'none'                                   inline '-'
+        -10.1 model 1.000 filter 'none'                                   inline '-'
+         -1.7 model 1.000 filter 'none'                                   inline '-'
+         37.3 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         40.7 model 0.151 filter 'opacity(0.151385)'                      inline 'brightness(0.5)'
+         56.9 model 0.274 filter 'opacity(0.273917)'                      inline 'brightness(0.5)'
+         71.2 model 0.339 filter 'opacity(0.338984)'                      inline 'brightness(0.5)'
+         73.6 model 0.406 filter 'opacity(0.405588)'                      inline 'brightness(0.5)'
+         85.1 model 0.542 filter 'opacity(0.541609)'                      inline 'brightness(0.5)'
+         98.6 model 0.667 filter 'opacity(0.666573)'                      inline 'brightness(0.5)'
+        111.7 model 0.743 filter 'opacity(0.742982)'                      inline 'brightness(0.5)'
+        126.0 model 0.862 filter 'opacity(0.861757)'                      inline 'brightness(0.5)'
+        152.6 model 0.958 filter 'opacity(0.957624)'                      inline 'brightness(0.5)'
+        175.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        178.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        181.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        189.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        197.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        206.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        214.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        222.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        230.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        239.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        248.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        256.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        264.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        272.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        280.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        289.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        298.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1523.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1523.3 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 21.1}
+        -15.5 model 1.000 filter 'none'                                   inline '-'
+         -7.1 model 1.000 filter 'none'                                   inline '-'
+         41.3 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         43.2 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         51.8 model 1.000 filter 'brightness(0.965424)'                   inline 'brightness(0.5)'
+         60.2 model 1.000 filter 'brightness(0.932578)'                   inline 'brightness(0.5)'
+         68.2 model 1.000 filter 'brightness(0.901953)'                   inline 'brightness(0.5)'
+         76.8 model 1.000 filter 'brightness(0.869696)'                   inline 'brightness(0.5)'
+         85.0 model 1.000 filter 'brightness(0.839897)'                   inline 'brightness(0.5)'
+         93.4 model 1.000 filter 'brightness(0.811034)'                   inline 'brightness(0.5)'
+        101.0 model 1.000 filter 'brightness(0.784764)'                   inline 'brightness(0.5)'
+        110.1 model 1.000 filter 'brightness(0.755177)'                   inline 'brightness(0.5)'
+        118.4 model 1.000 filter 'brightness(0.729825)'                   inline 'brightness(0.5)'
+        126.8 model 1.000 filter 'brightness(0.704837)'                   inline 'brightness(0.5)'
+        135.0 model 1.000 filter 'brightness(0.68089)'                    inline 'brightness(0.5)'
+        143.4 model 1.000 filter 'brightness(0.65749)'                    inline 'brightness(0.5)'
+        151.5 model 1.000 filter 'brightness(0.636049)'                   inline 'brightness(0.5)'
+        160.0 model 1.000 filter 'brightness(0.6153)'                     inline 'brightness(0.5)'
+        168.5 model 1.000 filter 'brightness(0.596078)'                   inline 'brightness(0.5)'
+        176.7 model 1.000 filter 'brightness(0.578006)'                   inline 'brightness(0.5)'
+        183.3 model 1.000 filter 'brightness(0.564846)'                   inline 'brightness(0.5)'
+        194.0 model 1.000 filter 'brightness(0.546783)'                   inline 'brightness(0.5)'
+        201.3 model 1.000 filter 'brightness(0.533651)'                   inline 'brightness(0.5)'
+        209.6 model 1.000 filter 'brightness(0.522369)'                   inline 'brightness(0.5)'
+        217.8 model 1.000 filter 'brightness(0.513022)'                   inline 'brightness(0.5)'
+        226.3 model 1.000 filter 'brightness(0.506052)'                   inline 'brightness(0.5)'
+        234.7 model 1.000 filter 'brightness(0.501566)'                   inline 'brightness(0.5)'
+        243.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        251.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        259.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        267.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        276.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        284.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        293.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1517.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1517.9 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 19.6}
+        -12.4 model 1.000 filter 'none'                                   inline '-'
+         -4.3 model 1.000 filter 'none'                                   inline '-'
+         27.8 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         31.2 model 0.161 filter 'opacity(0.161205)'                      inline '-'
+         44.9 model 0.222 filter 'opacity(0.221514)'                      inline '-'
+         56.9 model 0.285 filter 'opacity(0.284755)'                      inline '-'
+         58.9 model 0.346 filter 'opacity(0.346144)'                      inline '-'
+         69.6 model 0.418 filter 'opacity(0.417737)'                      inline '-'
+         94.7 model 0.547 filter 'opacity(0.547312)'                      inline '-'
+         96.7 model 0.620 filter 'opacity(0.62023)'                       inline '-'
+        107.8 model 0.687 filter 'opacity(0.687109)'                      inline '-'
+        132.9 model 0.875 filter 'opacity(0.874676)'                      inline '-'
+        135.0 model 0.921 filter 'opacity(0.921359)'                      inline '-'
+        176.3 model 1.000 filter 'none'                                   inline '-'
+        177.2 model 1.000 filter 'none'                                   inline '-'
+        179.4 model 1.000 filter 'none'                                   inline '-'
+        187.6 model 1.000 filter 'none'                                   inline '-'
+        194.1 model 1.000 filter 'none'                                   inline '-'
+        203.0 model 1.000 filter 'none'                                   inline '-'
+        212.0 model 1.000 filter 'none'                                   inline '-'
+        221.0 model 1.000 filter 'none'                                   inline '-'
+        229.0 model 1.000 filter 'none'                                   inline '-'
+        237.5 model 1.000 filter 'none'                                   inline '-'
+        245.9 model 1.000 filter 'none'                                   inline '-'
+        254.1 model 1.000 filter 'none'                                   inline '-'
+        261.6 model 1.000 filter 'none'                                   inline '-'
+        270.9 model 1.000 filter 'none'                                   inline '-'
+        279.3 model 1.000 filter 'none'                                   inline '-'
+        287.4 model 1.000 filter 'none'                                   inline '-'
+        295.7 model 1.000 filter 'none'                                   inline '-'
+       1521.1 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1521.1 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 24.4}
+        -18.1 model 1.000 filter 'none'                                   inline '-'
+        -11.3 model 1.000 filter 'none'                                   inline '-'
+         -1.6 model 1.000 filter 'none'                                   inline '-'
+         33.6 model 0.000 filter 'opacity(0)'                             inline 'brightness(0.5)'
+         37.4 model 0.151 filter 'opacity(0.150688)'                      inline 'brightness(0.5)'
+         52.3 model 0.210 filter 'opacity(0.210372)'                      inline 'brightness(0.5)'
+         54.3 model 0.274 filter 'opacity(0.273917)'                      inline 'brightness(0.5)'
+         66.1 model 0.338 filter 'opacity(0.338189)'                      inline 'brightness(0.5)'
+         79.7 model 0.473 filter 'opacity(0.473068)'                      inline 'brightness(0.5)'
+        106.0 model 0.675 filter 'opacity(0.675281)'                      inline 'brightness(0.5)'
+        119.8 model 0.738 filter 'opacity(0.738389)'                      inline 'brightness(0.5)'
+        122.0 model 0.793 filter 'opacity(0.793319)'                      inline 'brightness(0.5)'
+        133.8 model 0.913 filter 'opacity(0.912586)'                      inline 'brightness(0.5)'
+        146.9 model 0.966 filter 'opacity(0.966008)'                      inline 'brightness(0.5)'
+        183.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        185.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        186.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        189.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        198.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        206.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        214.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        223.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        231.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        239.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        248.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        256.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        264.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        273.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        281.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        289.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        298.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1523.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1523 ms): yes
+== chromium-write4.json chromium writeAt=4 write=brightness(0.5) refold=0
+  direct/cr14-base marks {'change': 0, 'write': 53.7}
+        -18.7 model 1.000 filter 'none'                                   inline '-'
+        -11.9 model 1.000 filter 'none'                                   inline '-'
+         -2.0 model 1.000 filter 'none'                                   inline '-'
+         40.9 model 1.000 filter 'none'                                   inline '-'
+         42.2 model 1.000 filter 'none'                                   inline '-'
+         48.3 model 1.000 filter 'none'                                   inline '-'
+         55.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         63.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         71.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         80.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         89.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+         97.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        105.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        114.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        122.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        131.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        138.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        147.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        156.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        162.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        173.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        181.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        189.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        195.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        205.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        214.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        222.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        230.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        239.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        247.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        255.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        264.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        272.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        280.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        289.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        296.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1522.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1522.5 ms): yes
+  direct/b17-r16 marks {'change': 0, 'write': 69.8}
+        -18.9 model 1.000 filter 'none'                                   inline '-'
+        -10.6 model 1.000 filter 'none'                                   inline '-'
+         -3.4 model 1.000 filter 'none'                                   inline '-'
+         37.2 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         40.9 model 0.149 filter 'opacity(0.148601)'                      inline '-'
+         56.4 model 0.279 filter 'opacity(0.278554)'                      inline '-'
+         70.9 model 0.337 filter 'opacity(0.336601)'                      inline 'brightness(0.5)'
+         83.8 model 0.479 filter 'opacity(0.478779)'                      inline 'brightness(0.5)'
+         85.9 model 0.547 filter 'opacity(0.547312)'                      inline 'brightness(0.5)'
+        111.5 model 0.681 filter 'opacity(0.680808)'                      inline 'brightness(0.5)'
+        114.1 model 0.746 filter 'opacity(0.746036)'                      inline 'brightness(0.5)'
+        125.6 model 0.863 filter 'opacity(0.863128)'                      inline 'brightness(0.5)'
+        139.5 model 0.921 filter 'opacity(0.921359)'                      inline 'brightness(0.5)'
+        177.4 model 1.000 filter 'none'                                   inline '-'
+        178.7 model 1.000 filter 'none'                                   inline '-'
+        180.9 model 1.000 filter 'none'                                   inline '-'
+        189.2 model 1.000 filter 'none'                                   inline '-'
+        197.8 model 1.000 filter 'none'                                   inline '-'
+        205.9 model 1.000 filter 'none'                                   inline '-'
+        214.3 model 1.000 filter 'none'                                   inline '-'
+        220.9 model 1.000 filter 'none'                                   inline '-'
+        231.4 model 1.000 filter 'none'                                   inline '-'
+        239.3 model 1.000 filter 'none'                                   inline '-'
+        247.7 model 1.000 filter 'none'                                   inline '-'
+        255.9 model 1.000 filter 'none'                                   inline '-'
+        264.1 model 1.000 filter 'none'                                   inline '-'
+        272.7 model 1.000 filter 'none'                                   inline '-'
+        281.0 model 1.000 filter 'none'                                   inline '-'
+        289.4 model 1.000 filter 'none'                                   inline '-'
+        297.1 model 1.000 filter 'none'                                   inline '-'
+       1522.7 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1522.7 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 58.4}
+        -19.8 model 1.000 filter 'none'                                   inline '-'
+        -10.9 model 1.000 filter 'none'                                   inline '-'
+         -2.6 model 1.000 filter 'none'                                   inline '-'
+         37.3 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         41.1 model 0.210 filter 'opacity(0.209633)'                      inline '-'
+         56.3 model 0.269 filter 'opacity(0.269292)'                      inline '-'
+         59.4 model 0.327 filter 'opacity(0.327091)'                      inline 'brightness(0.5)'
+         69.2 model 0.405 filter 'opacity(0.404779)'                      inline 'brightness(0.5)'
+         82.9 model 0.472 filter 'opacity(0.472252)'                      inline 'brightness(0.5)'
+        110.0 model 0.604 filter 'opacity(0.604111)'                      inline 'brightness(0.5)'
+        112.1 model 0.739 filter 'opacity(0.739156)'                      inline 'brightness(0.5)'
+        124.0 model 0.802 filter 'opacity(0.802133)'                      inline 'brightness(0.5)'
+        149.9 model 0.909 filter 'opacity(0.908779)'                      inline 'brightness(0.5)'
+        174.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        175.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        180.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        187.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        196.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        205.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        214.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        221.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        230.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        237.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        247.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        254.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        263.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        272.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        279.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        288.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        296.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1530.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1530.8 ms): yes
+  tfilter/cr14-base marks {'change': 0, 'write': 50.8}
+        -14.4 model 1.000 filter 'none'                                   inline '-'
+         -6.0 model 1.000 filter 'none'                                   inline '-'
+         41.2 model 1.000 filter 'none'                                   inline '-'
+         42.5 model 1.000 filter 'none'                                   inline '-'
+         44.7 model 1.000 filter 'none'                                   inline '-'
+         52.6 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         60.2 model 1.000 filter 'brightness(1)'                          inline 'brightness(0.5)'
+         69.4 model 1.000 filter 'brightness(0.962053)'                   inline 'brightness(0.5)'
+         77.8 model 1.000 filter 'brightness(0.929324)'                   inline 'brightness(0.5)'
+         86.1 model 1.000 filter 'brightness(0.897673)'                   inline 'brightness(0.5)'
+         94.4 model 1.000 filter 'brightness(0.867008)'                   inline 'brightness(0.5)'
+        102.7 model 1.000 filter 'brightness(0.83694)'                    inline 'brightness(0.5)'
+        109.7 model 1.000 filter 'brightness(0.812616)'                   inline 'brightness(0.5)'
+        119.4 model 1.000 filter 'brightness(0.780012)'                   inline 'brightness(0.5)'
+        127.7 model 1.000 filter 'brightness(0.753464)'                   inline 'brightness(0.5)'
+        136.1 model 1.000 filter 'brightness(0.727256)'                   inline 'brightness(0.5)'
+        144.5 model 1.000 filter 'brightness(0.702372)'                   inline 'brightness(0.5)'
+        151.4 model 1.000 filter 'brightness(0.68163)'                    inline 'brightness(0.5)'
+        159.8 model 1.000 filter 'brightness(0.659001)'                   inline 'brightness(0.5)'
+        169.4 model 1.000 filter 'brightness(0.633669)'                   inline 'brightness(0.5)'
+        178.9 model 1.000 filter 'brightness(0.6133)'                     inline 'brightness(0.5)'
+        185.6 model 1.000 filter 'brightness(0.594211)'                   inline 'brightness(0.5)'
+        194.1 model 1.000 filter 'brightness(0.576283)'                   inline 'brightness(0.5)'
+        202.3 model 1.000 filter 'brightness(0.560228)'                   inline 'brightness(0.5)'
+        209.5 model 1.000 filter 'brightness(0.547057)'                   inline 'brightness(0.5)'
+        218.8 model 1.000 filter 'brightness(0.53228)'                    inline 'brightness(0.5)'
+        227.3 model 1.000 filter 'brightness(0.52134)'                    inline 'brightness(0.5)'
+        235.6 model 1.000 filter 'brightness(0.512212)'                   inline 'brightness(0.5)'
+        244.1 model 1.000 filter 'brightness(0.505484)'                   inline 'brightness(0.5)'
+        251.1 model 1.000 filter 'brightness(0.50174)'                    inline 'brightness(0.5)'
+        260.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        269.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        277.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        285.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        293.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1518.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1518.8 ms): yes
+  tfilter/b17-r16 marks {'change': 0, 'write': 69.3}
+        -19.0 model 1.000 filter 'none'                                   inline '-'
+        -12.0 model 1.000 filter 'none'                                   inline '-'
+         -4.2 model 1.000 filter 'none'                                   inline '-'
+         36.7 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         40.7 model 0.161 filter 'opacity(0.161205)'                      inline '-'
+         56.0 model 0.285 filter 'opacity(0.284755)'                      inline '-'
+         70.3 model 0.351 filter 'opacity(0.350927)'                      inline 'brightness(0.5)'
+         72.2 model 0.418 filter 'opacity(0.417737)'                      inline 'brightness(0.5)'
+         82.9 model 0.554 filter 'opacity(0.553826)'                      inline 'brightness(0.5)'
+        110.5 model 0.678 filter 'opacity(0.678441)'                      inline 'brightness(0.5)'
+        113.0 model 0.752 filter 'opacity(0.752127)'                      inline 'brightness(0.5)'
+        124.2 model 0.869 filter 'opacity(0.868585)'                      inline 'brightness(0.5)'
+        151.7 model 0.976 filter 'opacity(0.975762)'                      inline 'brightness(0.5)'
+        179.8 model 1.000 filter 'none'                                   inline '-'
+        181.3 model 1.000 filter 'none'                                   inline '-'
+        189.1 model 1.000 filter 'none'                                   inline '-'
+        197.4 model 1.000 filter 'none'                                   inline '-'
+        204.7 model 1.000 filter 'none'                                   inline '-'
+        214.2 model 1.000 filter 'none'                                   inline '-'
+        222.5 model 1.000 filter 'none'                                   inline '-'
+        230.9 model 1.000 filter 'none'                                   inline '-'
+        237.6 model 1.000 filter 'none'                                   inline '-'
+        247.5 model 1.000 filter 'none'                                   inline '-'
+        254.5 model 1.000 filter 'none'                                   inline '-'
+        264.1 model 1.000 filter 'none'                                   inline '-'
+        272.5 model 1.000 filter 'none'                                   inline '-'
+        280.7 model 1.000 filter 'none'                                   inline '-'
+        288.2 model 1.000 filter 'none'                                   inline '-'
+        297.7 model 1.000 filter 'none'                                   inline '-'
+       1522.5 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1522.5 ms): NO
+  tfilter/b17-cure marks {'change': 0, 'write': 54.8}
+        -17.6 model 1.000 filter 'none'                                   inline '-'
+         -9.5 model 1.000 filter 'none'                                   inline '-'
+         -1.4 model 1.000 filter 'none'                                   inline '-'
+         33.5 model 0.000 filter 'opacity(0)'                             inline 'opacity(0)'
+         36.9 model 0.150 filter 'opacity(0.149992)'                      inline '-'
+         52.6 model 0.210 filter 'opacity(0.209633)'                      inline '-'
+         55.7 model 0.261 filter 'opacity(0.260844)'                      inline 'brightness(0.5)'
+         65.2 model 0.341 filter 'opacity(0.340573)'                      inline 'brightness(0.5)'
+         77.9 model 0.460 filter 'opacity(0.460021)'                      inline 'brightness(0.5)'
+         91.4 model 0.602 filter 'opacity(0.601688)'                      inline 'brightness(0.5)'
+        105.0 model 0.675 filter 'opacity(0.675281)'                      inline 'brightness(0.5)'
+        118.5 model 0.803 filter 'opacity(0.802864)'                      inline 'brightness(0.5)'
+        132.5 model 0.862 filter 'opacity(0.861757)'                      inline 'brightness(0.5)'
+        145.7 model 0.965 filter 'opacity(0.965456)'                      inline 'brightness(0.5)'
+        198.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        200.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        207.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        215.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        223.9 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        232.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        240.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        248.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        256.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        265.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        273.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        282.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        290.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        298.8 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1522.7 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1522.7 ms): yes
+== chromium-write1-rf.json chromium writeAt=1 write=brightness(0.5) refold=1
+  direct/b17-r16 marks {'change': 0, 'write': 24.6, 'reopen': 24.6}
+        -19.1 model 1.000 filter 'none'                                   inline '-'
+         -9.6 model 1.000 filter 'none'                                   inline '-'
+         -2.0 model 1.000 filter 'none'                                   inline '-'
+         68.2 model 1.000 filter 'opacity(1)'                             inline 'opacity(1)'
+         69.7 model 1.000 filter 'opacity(1)'                             inline 'opacity(1)'
+         87.4 model 1.000 filter 'opacity(1)'                             inline '-'
+         88.9 model 1.000 filter 'opacity(1)'                             inline '-'
+        100.4 model 1.000 filter 'opacity(1)'                             inline '-'
+        125.9 model 1.000 filter 'opacity(1)'                             inline '-'
+        127.3 model 1.000 filter 'opacity(1)'                             inline '-'
+        139.2 model 1.000 filter 'opacity(1)'                             inline '-'
+        151.7 model 1.000 filter 'opacity(1)'                             inline '-'
+        164.3 model 1.000 filter 'opacity(1)'                             inline '-'
+        177.8 model 1.000 filter 'opacity(1)'                             inline '-'
+        203.3 model 1.000 filter 'opacity(1)'                             inline '-'
+        204.9 model 1.000 filter 'opacity(1)'                             inline '-'
+        231.1 model 1.000 filter 'none'                                   inline '-'
+        232.5 model 1.000 filter 'none'                                   inline '-'
+        241.0 model 1.000 filter 'none'                                   inline '-'
+        248.9 model 1.000 filter 'none'                                   inline '-'
+        257.2 model 1.000 filter 'none'                                   inline '-'
+        265.1 model 1.000 filter 'none'                                   inline '-'
+        274.0 model 1.000 filter 'none'                                   inline '-'
+        282.2 model 1.000 filter 'none'                                   inline '-'
+        290.4 model 1.000 filter 'none'                                   inline '-'
+        298.9 model 1.000 filter 'none'                                   inline '-'
+       1523.8 model 1.000 filter 'none'                                   inline '-'
+     the page's write in the dot's style at the end (1523.8 ms): NO
+  direct/b17-cure marks {'change': 0, 'write': 27.1, 'reopen': 27.1}
+        -17.4 model 1.000 filter 'none'                                   inline '-'
+        -10.3 model 1.000 filter 'none'                                   inline '-'
+         -0.5 model 1.000 filter 'none'                                   inline '-'
+         74.7 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5) opacity(1)'
+         76.8 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5) opacity(1)'
+         95.8 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+         97.4 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        121.9 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        123.6 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        134.5 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        161.1 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        162.7 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        174.8 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        200.4 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        202.1 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        213.6 model 1.000 filter 'brightness(0.5) opacity(1)'             inline 'brightness(0.5)'
+        244.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        251.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        252.6 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        257.0 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        266.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        274.5 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        282.4 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        291.1 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+        299.3 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+       1524.2 model 1.000 filter 'brightness(0.5)'                        inline 'brightness(0.5)'
+     the page's write in the dot's style at the end (1524.2 ms): yes
+######## chromium: a site's own box-shadow on the dock root (probe-c16s.mjs; sum-c16s.py)
+== chromium-shadow.json chromium 149.0.7827.55
+  cr14-base (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      0.2 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       23.2 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       40.6 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       41.1 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       49.4 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       57.8 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       66.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       72.9 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       82.7 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       89.9 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       99.7 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      107.7 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      115.9 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                     1224.6 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: yes
+  b17-r16 (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      0.2 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       23.8 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       33.9 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       52.6 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       69.8 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       86.1 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       87.9 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      103.1 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      119.8 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      136.1 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      153.0 inline 'none'                             computed 'none'                                               copies glass:color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      185.4 inline '-'                                computed 'color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px' copies -
+                      185.5 inline '-'                                computed 'color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px' copies -
+                     1229.8 inline '-'                                computed 'color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px' copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: NO
+  b17-cure (the page's own: 0 0 0 3px rgb(0, 160, 0))
+     before             0.0 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     change (task)      0.1 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                       20.7 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       29.5 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       48.2 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       50.3 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       64.5 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       82.0 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                       98.1 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      113.9 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      130.1 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      162.3 inline 'none'                             computed 'none'                                               copies glass:rgb(0, 160, 0) 0px 0px 0px 3px; glass:rgb(0, 160, 0) 0px 0px 0px 3px; hold:none; edge:none; edge:none
+                      186.5 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                      193.2 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+                     1218.8 inline 'rgb(0, 160, 0) 0px 0px 0px 3px'   computed 'rgb(0, 160, 0) 0px 0px 0px 3px'                     copies -
+     the page's own shadow (as the root's style serialises it before the fold) in the root's style at the end: yes
+######## chromium: a change in the fold's first frame (probe-c16.mjs; sum-c15b.py)
+== chromium-rf1.json chromium refold=1 reclose=0
+  direct/b17-r16         marks {'change': 0, 'reopen': 25.4} | x=779 steps [(0.0, -8.1), (0.0, -0.5)] | x=918 steps [(0, -8.1), (0, -0.5)] | open place lowest after reopen (70.1, 1) | transition on the real dot from None
+  direct/b17-cure        marks {'change': 0, 'reopen': 25} | x=779 steps [(0.0, -10.6), (0.0, -1.9)] | x=918 steps [(0, -10.6), (0, -1.9)] | open place lowest after reopen (68.9, 1) | transition on the real dot from None
+  contents/b17-r16       marks {'change': 0, 'reopen': 26.6} | x=779 steps [(0.0, -11.8), (0.0, -2.2)] | x=918 steps [(0, -11.8), (0, -2.2)] | open place lowest after reopen (74.6, 1) | transition on the real dot from None
+  contents/b17-cure      marks {'change': 0, 'reopen': 27.9} | x=779 steps [(0.0, -3.8), (0.0, 73.2)] | x=918 steps [(0, -3.8), (0, 73.2)] | open place lowest after reopen (73.2, 1) | transition on the real dot from None
+  tfilter/b17-r16        marks {'change': 0, 'reopen': 29} | x=779 steps [(0.0, -4.1), (0.0, 71.7)] | x=918 steps [(0, -4.1), (0, 71.7)] | open place lowest after reopen (71.7, 1) | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0, 'reopen': 28.3} | x=779 steps [(0.0, -11.9), (0.0, -3.2)] | x=918 steps [(0, -11.9), (0, -3.2)] | open place lowest after reopen (76.2, 1) | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0, 'reopen': 27.5} | x=779 steps [(0.0, -9), (0.0, -0.9)] | x=918 steps [(0, -9), (0, -0.9)] | open place lowest after reopen (73.9, 1) | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0, 'reopen': 27.3} | x=779 steps [(0.0, -9.5), (0.0, -0.6)] | x=918 steps [(0, -9.5), (0, -0.6)] | open place lowest after reopen (67.4, 1) | transition on the real dot from None
+  tdelay/b17-r16         marks {'change': 0, 'reopen': 25.7} | x=779 steps [(0.0, -9.3), (0.0, -1.5)] | x=918 steps [(0, -9.3), (0, -1.5)] | open place lowest after reopen (68.6, 1) | transition on the real dot from None
+  tdelay/b17-cure        marks {'change': 0, 'reopen': 24.2} | x=779 steps [(0.0, -11.5), (0.0, -3)] | x=918 steps [(0, -11.5), (0, -3)] | open place lowest after reopen (59.8, 1) | transition on the real dot from None
+== chromium-rf1rc1.json chromium refold=1 reclose=1
+  tfilter/b17-r16        marks {'change': 0, 'reopen': 27.2, 'reclose': 71.1} | x=779 steps [(0.191, 214.7), (0.188, 180.3)] | x=918 steps [(-0.191, 214.7), (-0.189, 180.3)] | open place lowest after reopen (305.7, 0.0) | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0, 'reopen': 24.9, 'reclose': 67.1} | x=779 steps [(0.188, 239.2), (0.147, 188.7)] | x=918 steps [(-0.188, 239.2), (-0.147, 188.7)] | open place lowest after reopen (280.6, 0.0) | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0, 'reopen': 23.2, 'reclose': 64} | x=779 steps [(0.205, 186.7), (0.188, 153.6)] | x=918 steps [(-0.205, 186.7), (-0.188, 153.6)] | open place lowest after reopen (294.1, 0.0) | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0, 'reopen': 25.2, 'reclose': 64.3} | x=779 steps [(0.139, 220.3), (0.136, 187.9)] | x=918 steps [(-0.139, 220.3), (-0.136, 187.9)] | open place lowest after reopen (291.1, 0.0) | transition on the real dot from None
+######## chromium: a fold alone (probe-c16.mjs; sum-c15b.py)
+== chromium-plain.json chromium refold=0 reclose=0
+  direct/b17-r16         marks {'change': 0} | x=779 steps [(0.21, 41.1), (0.134, 86.8)] | x=918 steps [(-0.21, 41.1), (-0.134, 86.8)] | open place lowest after reopen None | transition on the real dot from None
+  direct/b17-cure        marks {'change': 0} | x=779 steps [(0.21, 41.6), (0.135, 73.1)] | x=918 steps [(-0.21, 41.6), (-0.135, 73.1)] | open place lowest after reopen None | transition on the real dot from None
+  contents/b17-r16       marks {'change': 0} | x=779 steps [(0.151, 38.7), (0.138, 85)] | x=918 steps [(-0.151, 38.7), (-0.138, 85)] | open place lowest after reopen None | transition on the real dot from None
+  contents/b17-cure      marks {'change': 0} | x=779 steps [(0.21, 38.3), (0.137, 112.8)] | x=918 steps [(-0.21, 38.3), (-0.137, 112.8)] | open place lowest after reopen None | transition on the real dot from None
+  tfilter/b17-r16        marks {'change': 0} | x=779 steps [(0.151, 37.5), (0.136, 83.2)] | x=918 steps [(-0.151, 37.5), (-0.136, 83.2)] | open place lowest after reopen None | transition on the real dot from None
+  tfilter/b17-cure       marks {'change': 0} | x=779 steps [(0.15, 32.3), (0.135, 90.8)] | x=918 steps [(-0.15, 32.3), (-0.135, 90.8)] | open place lowest after reopen None | transition on the real dot from None
+  tall/b17-r16           marks {'change': 0} | x=779 steps [(0.2, 114.7), (0.14, 41.2)] | x=918 steps [(-0.2, 114.7), (-0.14, 41.2)] | open place lowest after reopen None | transition on the real dot from None
+  tall/b17-cure          marks {'change': 0} | x=779 steps [(0.187, 82.8), (0.14, 37.3)] | x=918 steps [(-0.187, 82.8), (-0.14, 37.3)] | open place lowest after reopen None | transition on the real dot from None
+  tdelay/b17-r16         marks {'change': 0} | x=779 steps [(0.148, 37.7), (0.137, 110.3)] | x=918 steps [(-0.148, 37.7), (-0.137, 110.3)] | open place lowest after reopen None | transition on the real dot from None
+  tdelay/b17-cure        marks {'change': 0} | x=779 steps [(0.186, 126.3), (0.151, 38.3)] | x=918 steps [(-0.186, 126.3), (-0.151, 38.3)] | open place lowest after reopen None | transition on the real dot from None
+
+######## held clock (probe-c14.mjs; sum-c14.py), light and dark
+== chromium-c14.json chromium 149.0.7827.55 light
+  direct/b17-r16         expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-r16         collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-cure        expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-cure        collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  pseudo/b17-r16         expand   moved   139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.123, 3)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-r16         collapse moved  -139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.128, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-cure        expand   moved   139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.123, 3)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-cure        collapse moved  -139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.128, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  tfilter/b17-r16        expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-r16           expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-r16           collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-cure          expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 3)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-cure          collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.128, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+== chromium-c14-dark.json chromium 149.0.7827.55 dark
+  contents/b17-r16       expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 4)
+      now 0.00 0.04 0.13 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       collapse moved  -139px | first frame: now 0.038 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 4)
+      now 0.00 0.04 0.13 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      collapse moved  -139px | first frame: now 0.038 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 4)
+      now 0.00 0.04 0.13 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        collapse moved  -139px | first frame: now 0.038 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 4)
+      now 0.00 0.04 0.13 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       collapse moved  -139px | first frame: now 0.038 was 1.000 model 0 | largest step: now (0.124, 4) was (0.124, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+== webkit-c14.json webkit 26.5 light
+  direct/b17-r16         expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-r16         collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-cure        expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  direct/b17-cure        collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  pseudo/b17-r16         expand   moved   139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.123, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-r16         collapse moved  -139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.123, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-cure        expand   moved   139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.124, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  pseudo/b17-cure        collapse moved  -139px | first frame: now 1.000 was 1.000 model 1 | largest step: now (1.0, 0) was (0.123, 5)
+      now 0.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  tfilter/b17-r16        expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-r16           expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-r16           collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-cure          expand   moved   139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 3) was (0.124, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tall/b17-cure          collapse moved  -139px | first frame: now 0.052 was 1.000 model 0 | largest step: now (0.124, 5) was (0.123, 5)
+      now 0.00 0.05 0.14 0.24 0.36 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+== webkit-c14-dark.json webkit 26.5 dark
+  contents/b17-r16       expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 6)
+      now 0.00 0.04 0.12 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-r16       collapse moved  -139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 6)
+      now 0.00 0.04 0.12 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  contents/b17-cure      collapse moved  -139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 6)
+      now 0.00 0.04 0.12 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-r16        collapse moved  -139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       expand   moved   139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 6)
+      now 0.00 0.04 0.12 0.24 0.35 0.48 0.60 0.72 0.83 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+  tfilter/b17-cure       collapse moved  -139px | first frame: now 0.043 was 1.000 model 0 | largest step: now (0.124, 4) was (0.128, 5)
+      now 0.00 0.04 0.13 0.23 0.35 0.48 0.60 0.72 0.84 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | model 1 0 0.09 0.2 0.322 0.451 0.581 0.709 0.829 0.935 1 1 1 1 1 1 1
+
+######## the page's own clock (probe-c14rt.mjs; sum-c14rt.py)
+== chromium-c14rt.json chromium 149.0.7827.55
+  contents/b17-r16     expand   first 0 | largest later step (0.193, 125, 28) | lowest after 0.9: 0.971
+      0:0.0 32:0 36:0.157 53:0.217 55:0.281 68:0.405 82:0.48 97:0.616 125:0.809 140:0.868 155:0.971 164:1 167:1 183:1 191:1 199:1 208:1 216:1 224:1 233:1 241:1 250:1
+  contents/b17-r16     collapse first 0 | largest later step (0.196, 93, 14) | lowest after 0.9: 0.913
+      0:0.0 32:0 35:0.156 51:0.216 65:0.279 67:0.345 79:0.411 93:0.607 107:0.681 120:0.81 134:0.913 147:0.964 184:1 185:1 186:1 191:1 200:1 208:1 216:1 225:1 232:1 241:1
+  contents/b17-cure    expand   first 0 | largest later step (0.162, 146, 26) | lowest after 0.9: 0.964
+      0:0.0 28:0 31:0.099 49:0.156 63:0.279 65:0.333 78:0.48 106:0.617 108:0.68 120:0.802 146:0.964 167:1 173:1 175:1 183:1 191:1 199:1 208:1 216:1 223:1 231:1 240:1
+  contents/b17-cure    collapse first 0 | largest later step (0.15, 35, 3) | lowest after 0.9: 0.968
+      0:0.0 32:0 35:0.15 50:0.21 53:0.263 63:0.338 76:0.473 103:0.604 105:0.664 116:0.742 129:0.859 156:0.968 180:1 183:1 184:1 191:1 199:1 206:1 216:1 223:1 232:1 240:1
+  tfilter/b17-r16      expand   first 0 | largest later step (0.147, 106, 29) | lowest after 0.9: 0.917
+      0:0.0 28:0 31:0.089 49:0.152 63:0.274 65:0.333 78:0.462 106:0.609 120:0.74 122:0.803 135:0.917 149:0.966 171:1 190:1 192:1 199:1 208:1 216:1 224:1 233:1 241:1 248:1
+  tfilter/b17-r16      collapse first 0 | largest later step (0.15, 36, 3) | lowest after 0.9: 0.917
+      0:0.0 32:0 36:0.15 52:0.207 54:0.273 66:0.405 94:0.54 96:0.609 108:0.74 135:0.861 137:0.917 169:1 173:1 174:1 179:1 188:1 196:1 204:1 212:1 221:1 229:1 237:1
+  tfilter/b17-cure     expand   first 0 | largest later step (0.198, 106, 15) | lowest after 0.9: 0.917
+      0:0.0 28:0 32:0.15 48:0.21 49:0.274 77:0.408 79:0.473 90:0.542 106:0.74 135:0.862 137:0.917 150:0.966 172:1 176:1 191:1 195:1 203:1 211:1 220:1 228:1 236:1 245:1
+  tfilter/b17-cure     collapse first 0 | largest later step (0.203, 94, 28) | lowest after 0.9: 0.965
+      0:0.0 34:0 37:0.151 39:0.21 52:0.274 66:0.406 94:0.609 107:0.675 109:0.74 122:0.862 149:0.965 172:1 177:1 179:1 186:1 195:1 202:1 212:1 220:1 228:1 236:1 245:1
+  tall/b17-r16         expand   first 0 | largest later step (0.203, 96, 28) | lowest after 0.9: 1
+      0:0.0 32:0 35:0.144 53:0.205 55:0.277 68:0.408 96:0.611 110:0.678 112:0.732 126:0.86 162:1 167:1 168:1 172:1 180:1 189:1 197:1 205:1 214:1 221:1 230:1 239:1
+  tall/b17-r16         collapse first 0 | largest later step (0.15, 36, 3) | lowest after 0.9: 0.916
+      0:0.0 33:0 36:0.15 52:0.204 54:0.273 65:0.406 92:0.541 94:0.608 106:0.675 120:0.802 133:0.916 147:0.96 182:1 184:1 188:1 196:1 205:1 213:1 222:1 231:1 237:1 246:1
+  tall/b17-cure        expand   first 0 | largest later step (0.149, 33, 3) | lowest after 0.9: 0.916
+      0:0.0 30:0 33:0.149 51:0.21 53:0.272 66:0.405 80:0.541 94:0.597 108:0.74 122:0.862 136:0.916 159:1 178:1 180:1 186:1 194:1 204:1 210:1 220:1 228:1 237:1 244:1
+  tall/b17-cure        collapse first 0 | largest later step (0.14, 37, 3) | lowest after 0.9: 0.916
+      0:0.0 34:0 37:0.14 52:0.205 54:0.266 66:0.403 79:0.472 92:0.608 104:0.674 128:0.802 130:0.861 140:0.916 172:1 175:1 175:1 181:1 190:1 197:1 207:1 215:1 223:1 231:1
+== webkit-c14rt.json webkit 26.5
+  contents/b17-r16     expand   first 0 | largest later step (0.263, 232, 37) | lowest after 0.9: 1
+      0:0.0 64:0 195:0.21 232:0.473 242:0.554 254:0.659 270:0.775 286:0.888 326:1 338:1 360:1 368:1 379:1 399:1 414:1 431:1 457:1 464:1 479:1 498:1 514:1 531:1
+  contents/b17-r16     collapse first 0 | largest later step (0.229, 253, 33) | lowest after 0.9: 0.925
+      0:0.0 76:0 160:0.21 187:0.429 206:0.592 212:0.641 220:0.696 253:0.925 262:0.987 327:1 332:1 348:1 357:1 375:1 390:1 408:1 423:1 439:1 455:1 474:1 490:1 506:1
+  contents/b17-cure    expand   first 0 | largest later step (0.244, 157, 27) | lowest after 0.9: 0.912
+      0:0.0 56:0 130:0.21 157:0.454 172:0.584 180:0.649 198:0.795 216:0.912 227:0.982 258:1 264:1 284:1 286:1 301:1 319:1 334:1 351:1 367:1 386:1 402:1 418:1 438:1
+  contents/b17-cure    collapse first 0 | largest later step (0.211, 156, 25) | lowest after 0.9: 0.949
+      0:0.0 74:0 131:0.21 156:0.421 167:0.511 186:0.633 208:0.831 217:0.893 225:0.949 282:1 294:1 303:1 308:1 325:1 342:1 357:1 374:1 391:1 410:1 429:1 441:1 462:1
+  tfilter/b17-r16      expand   first 0 | largest later step (0.211, 155, 22) | lowest after 0.9: 0.912
+      0:0.0 74:0 133:0.21 155:0.421 174:0.576 180:0.633 187:0.688 207:0.838 218:0.912 232:0.982 271:1 277:1 313:1 322:1 325:1 348:1 359:1 374:1 397:1 409:1 429:1 443:1
+  tfilter/b17-r16      collapse first 0 | largest later step (0.21, 90, 23) | lowest after 0.9: 0.997
+      0:0.0 67:0 90:0.21 99:0.286 110:0.373 128:0.519 145:0.657 161:0.773 178:0.893 195:0.997 257:1 264:1 274:1 290:1 308:1 325:1 341:1 357:1 372:1 391:1 407:1 424:1
+  tfilter/b17-cure     expand   first 0 | largest later step (0.157, 87, 31) | lowest after 0.9: 0.935
+      0:0.0 56:0 87:0.157 102:0.291 112:0.37 119:0.435 136:0.581 151:0.701 170:0.836 185:0.935 221:1 232:1 246:1 264:1 279:1 297:1 312:1 330:1 346:1 361:1 380:1 396:1
+  tfilter/b17-cure     collapse first 0 | largest later step (0.21, 75, 19) | lowest after 0.9: 0.997
+      0:0.0 56:0 75:0.21 84:0.286 96:0.381 113:0.519 129:0.649 146:0.78 163:0.899 180:0.997 236:1 243:1 243:1 258:1 275:1 291:1 310:1 325:1 341:1 358:1 373:1 391:1
+  tall/b17-r16         expand   first 0 | largest later step (0.136, 81, 27) | lowest after 0.9: 0.964
+      0:0.0 54:0 81:0.136 91:0.245 103:0.338 120:0.467 135:0.598 152:0.732 170:0.864 187:0.964 223:1 232:1 233:1 248:1 266:1 282:1 298:1 313:1 332:1 348:1 366:1 382:1
+  tall/b17-r16         collapse first 0 | largest later step (0.21, 90, 22) | lowest after 0.9: 0.912
+      0:0.0 68:0 90:0.21 100:0.294 111:0.381 130:0.527 144:0.649 162:0.788 181:0.912 196:0.997 257:1 265:1 273:1 292:1 307:1 323:1 342:1 356:1 373:1 389:1 407:1 423:1
+  tall/b17-cure        expand   first 0 | largest later step (0.138, 122, 16) | lowest after 0.9: 0.969
+      0:0.0 55:0 83:0.136 94:0.245 106:0.338 122:0.476 139:0.606 155:0.74 171:0.85 189:0.969 225:1 234:1 235:1 251:1 267:1 284:1 300:1 317:1 334:1 351:1 367:1 385:1
+  tall/b17-cure        collapse first 0 | largest later step (0.21, 93, 21) | lowest after 0.9: 0.912
+      0:0.0 72:0 93:0.21 104:0.294 116:0.389 133:0.527 149:0.664 166:0.788 183:0.912 198:0.997 262:1 270:1 277:1 294:1 311:1 328:1 344:1 361:1 377:1 394:1 409:1 426:1
+
+######## S3 (probe-s3.mjs): the hold's --dock-t, background alpha and strength per frame
+== chromium 149.0.7827.55
+  b17-r16/1
+     open           plate [503, 434]  copies  0  -
+     fold 0         plate [646, 148]  copies  8  t 1.000 alpha 0.1000 k 1.000
+     fold 1         plate [646, 148]  copies  8  t 0.910 alpha 0.0964 k 1.000
+     fold 2         plate [646, 148]  copies  8  t 0.800 alpha 0.0920 k 1.000
+     change (task)  plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 0         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 1         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.910
+     open 2         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.800
+     open 3         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.678
+     open 4         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.549
+     open 5         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.419
+     open 6         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.291
+     open 7         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.171
+     open 8         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.065
+     open 9         plate [400, 640]  copies  0  -
+     open 10        plate [400, 640]  copies  0  -
+     open 11        plate [400, 640]  copies  0  -
+  b17-cure/1
+     open           plate [503, 434]  copies  0  -
+     fold 0         plate [646, 148]  copies  8  t 1.000 alpha 0.1000 k 1.000
+     fold 1         plate [646, 148]  copies  8  t 0.910 alpha 0.0964 k 1.000
+     fold 2         plate [646, 148]  copies  8  t 0.800 alpha 0.0920 k 1.000
+     change (task)  plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 0         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 1         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.910
+     open 2         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.800
+     open 3         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.678
+     open 4         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.549
+     open 5         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.419
+     open 6         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.291
+     open 7         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.171
+     open 8         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.065
+     open 9         plate [400, 640]  copies  0  -
+     open 10        plate [400, 640]  copies  0  -
+     open 11        plate [400, 640]  copies  0  -
+== webkit 26.5
+  b17-r16/1
+     open           plate [503, 434]  copies  0  -
+     fold 0         plate [646, 148]  copies  8  t 1.000 alpha 0.1000 k 1.000
+     fold 1         plate [646, 148]  copies  8  t 0.910 alpha 0.0964 k 1.000
+     fold 2         plate [646, 148]  copies  8  t 0.800 alpha 0.0920 k 1.000
+     change (task)  plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 0         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 1         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.910
+     open 2         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.800
+     open 3         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.678
+     open 4         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.549
+     open 5         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.419
+     open 6         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.291
+     open 7         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.171
+     open 8         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.065
+     open 9         plate [400, 640]  copies  0  -
+     open 10        plate [400, 640]  copies  0  -
+     open 11        plate [400, 640]  copies  0  -
+  b17-cure/1
+     open           plate [503, 434]  copies  0  -
+     fold 0         plate [646, 148]  copies  8  t 1.000 alpha 0.1000 k 1.000
+     fold 1         plate [646, 148]  copies  8  t 0.910 alpha 0.0964 k 1.000
+     fold 2         plate [646, 148]  copies  8  t 0.800 alpha 0.0920 k 1.000
+     change (task)  plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 0         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 1.000
+     open 1         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.910
+     open 2         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.800
+     open 3         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.678
+     open 4         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.549
+     open 5         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.419
+     open 6         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.291
+     open 7         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.171
+     open 8         plate [400, 640]  copies 12  t 0.800 alpha 0.0920 k 0.065
+     open 9         plate [400, 640]  copies  0  -
+     open 10        plate [400, 640]  copies  0  -
+     open 11        plate [400, 640]  copies  0  -
+
+######## webkit: the veil (sumveil.py, sumhost.py), the fold and the rim's hand-off (sum.mjs, sum9.mjs, rimsteps.mjs)
+== webkit-veil-before.json webkit 26.5 {'VEIL': True, 'VEIL_AFTER': 0, 'SCHEME': 'light'}
+  b17-r16/1 {'veil': -64, 'jump': 0, 'fold': 38} | largest step (size, at ms, frame ms): left (0.473, 71, 86) reached (0.038, 100, 29) glass (0.326, 71, 86) shadow (0.06, 100, 29)
+  b17-cure/1 {'veil': -64, 'jump': 0, 'fold': 51} | largest step (size, at ms, frame ms): left (0.431, 85, 86) reached (0.022, 115, 30) glass (0.3, 85, 86) shadow (0.058, 115, 30)
+== webkit-veil-after3.json webkit 26.5 {'VEIL': True, 'VEIL_AFTER': 3, 'SCHEME': 'light'}
+  b17-r16/1 {'jump': 0, 'fold': 44, 'veil': 113} | largest step (size, at ms, frame ms): left (0.215, 131, 14) reached (0.252, 258, 64) glass (0.316, 258, 64) shadow (0.054, 258, 64)
+  b17-cure/1 {'jump': 0, 'fold': 54, 'veil': 114} | largest step (size, at ms, frame ms): left (0.21, 104, 20) reached (0.251, 267, 61) glass (0.283, 267, 61) shadow (0.05, 267, 61)
+== webkit-veil-before.json webkit 26.5 {'VEIL': True, 'VEIL_AFTER': 0, 'SCHEME': 'light'}
+  b17-r16/1 {'veil': -64, 'jump': 0, 'fold': 38} | seat step (0.038, 165, 89) host region step (0.47300000000000003, 76, 18) | largest |seat - region*k| 0.001
+  b17-cure/1 {'veil': -64, 'jump': 0, 'fold': 51} | seat step (0.022, 180, 93) host region step (0.43100000000000005, 87, 14) | largest |seat - region*k| 0.001
+== webkit-veil-after3.json webkit 26.5 {'VEIL': True, 'VEIL_AFTER': 3, 'SCHEME': 'light'}
+  b17-r16/1 {'jump': 0, 'fold': 44, 'veil': 113} | seat step (0.252, 275, 16) host region step (0.28900000000000003, 275, 16) | largest |seat - region*k| 0.002
+  b17-cure/1 {'jump': 0, 'fold': 54, 'veil': 114} | seat step (0.251, 288, 19) host region step (0.263, 288, 19) | largest |seat - region*k| 0.004
+== webkit-fold.json (webkit 26.5)
+b17-r16/fold/1: fold @101; gaps 15 19 16 79 25 9 8 15 19 16 16 18 57 6 15; face0 0.21@25 face1 0.21@25 other 0.21; hold lowest 1; face0 0.024->hidden @284; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+b17-cure/fold/1: fold @108; gaps 16 17 17 82 24 10 7 14 18 16 17 16 58 7 14; face0 0.21@24 face1 0.21@24 other 0.21; hold lowest 1; face0 0.04->hidden @288; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.21,"lowest":0},"885":{"most":0.21,"lowest":0}}
+  fold: 2 reads; worst face0 0.21, face1 0.21, other 0.21
+== webkit-rj8-refold2.json (webkit 26.5)
+b17-r16 0.3-1-refold2: 1 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.176; drawn from 0.3 (lowest) to 1 (highest)
+b17-cure 0.3-1-refold2: 1 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.158; drawn from 0.3 (lowest) to 1 (highest)
+== webkit-rj8-refold2.json (webkit)
+b17-r16/rj8-0.3-1-refold2/1: step/frame ms from the hand-off: 0/68 0/52 0/16 0.036/6 0.086/13 0.144/17 0.176/18 0.133/14 0.175/20 0.126/14
+b17-cure/rj8-0.3-1-refold2/1: step/frame ms from the hand-off: 0/76 0/61 0/18 0.036/6 0.071/11 0.15/18 0.148/15 0.152/17 0.158/17 0.146/16
+
+######## chromium: the veil (sumveil.py, sumhost.py), the fold and the rim's hand-off (sum.mjs, sum9.mjs, rimsteps.mjs)
+== chromium-veil-before.json chromium 149.0.7827.55 {'VEIL': True, 'VEIL_AFTER': 0, 'SCHEME': 'light'}
+  b17-r16/1 {'veil': -65, 'jump': 0, 'fold': 30} | largest step (size, at ms, frame ms): left (0.194, 44, 6) reached (0.063, 44, 6) glass (0.131, 44, 6) shadow (0.013, 134, 16)
+  b17-cure/1 {'veil': -62, 'jump': 0, 'fold': 26} | largest step (size, at ms, frame ms): left (0.22, 41, 5) reached (0.075, 41, 5) glass (0.145, 41, 5) shadow (0.016, 116, 18)
+== chromium-veil-after3.json chromium 149.0.7827.55 {'VEIL': True, 'VEIL_AFTER': 3, 'SCHEME': 'light'}
+  b17-r16/1 {'jump': 0, 'fold': 23, 'veil': 54} | largest step (size, at ms, frame ms): left (0.196, 76, 5) reached (0.154, 201, 12) glass (0.154, 201, 12) shadow (0.058, 189, 52)
+  b17-cure/1 {'jump': 0, 'fold': 26, 'veil': 56} | largest step (size, at ms, frame ms): left (0.203, 90, 18) reached (0.154, 192, 9) glass (0.154, 192, 9) shadow (0.055, 183, 40)
+== chromium-veil-before.json chromium 149.0.7827.55 {'VEIL': True, 'VEIL_AFTER': 0, 'SCHEME': 'light'}
+  b17-r16/1 {'veil': -65, 'jump': 0, 'fold': 30} | seat step (0.063, 98.2, 24.0) host region step (0.13099999999999995, 98.2, 24.0) | largest |seat - region*k| 0.001
+  b17-cure/1 {'veil': -62, 'jump': 0, 'fold': 26} | seat step (0.075, 93.3, 25.8) host region step (0.14500000000000002, 93.3, 25.8) | largest |seat - region*k| 0.001
+== chromium-veil-after3.json chromium 149.0.7827.55 {'VEIL': True, 'VEIL_AFTER': 3, 'SCHEME': 'light'}
+  b17-r16/1 {'jump': 0, 'fold': 23, 'veil': 54} | seat step (0.15400000000000003, 249.7, 33.6) host region step (0.15400000000000003, 249.7, 33.6) | largest |seat - region*k| 0.001
+  b17-cure/1 {'jump': 0, 'fold': 26, 'veil': 56} | seat step (0.15400000000000003, 250.4, 33.5) host region step (0.15400000000000003, 250.4, 33.5) | largest |seat - region*k| 0.001
+== chromium-fold.json (chromium 149.0.7827.55)
+b17-r16/fold/1: fold @75.8; gaps 33.7 1.2 5.4 37.7 3.9 18.5 2.7 13.7 32.7 16 2.2 29.4 25.6 3.9 1; face0 0.16@3.9 face1 0.16@3.9 other 0.16; hold lowest 1; face0 0.035->hidden @220.5; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.16,"lowest":0},"885":{"most":0.16,"lowest":0}}
+b17-cure/fold/1: fold @79.4; gaps 37.5 1.2 2.6 41 3.6 18.5 2.2 30.4 2.3 30.3 2.4 13.6 57.6 1.7 4.8; face0 0.151@3.6 face1 0.151@3.6 other 0.151; hold lowest 1; face0 0.084->hidden @240.3; first: seat 0/1 glass [0,1] faces [1,0]; move-shown 0; per place {"746":{"most":0.151,"lowest":0},"885":{"most":0.151,"lowest":0}}
+  fold: 2 reads; worst face0 0.16, face1 0.16, other 0.16
+== chromium-rj8-refold2.json (chromium 149.0.7827.55)
+b17-r16 0.3-1-refold2: 1 reads; at the open box: hand-off step 0 of the jump at 0.79; largest step over the 9 frames after 0.16; drawn from 0.3 (lowest) to 1 (highest)
+b17-cure 0.3-1-refold2: 1 reads; at the open box: hand-off step 0 of the jump at 0.849; largest step over the 9 frames after 0.162; drawn from 0.3 (lowest) to 1 (highest)
+== chromium-rj8-refold2.json (chromium)
+b17-r16/rj8-0.3-1-refold2/1: step/frame ms from the hand-off: 0/44 0/46 0/2 0.107/17 0.075/11 0.066/3 0.16/25 0.08/2 0.157/11 0.076/12
+b17-cure/rj8-0.3-1-refold2/1: step/frame ms from the hand-off: 0/37 0/42 0/2 0.052/16 0.06/2 0.064/9 0.14/24 0.093/2 0.074/10 0.162/23

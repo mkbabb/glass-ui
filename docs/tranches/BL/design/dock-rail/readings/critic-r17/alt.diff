@@ -1,0 +1,67 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 7a7cc93..ea054be 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -832,14 +832,6 @@ export function useDockExpandedSize(
+         plate: Record<string, string>;
+     } | null = null;
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+-    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+-    let ownShadow: string | null = null;
+-    const shadowBack = (root: HTMLElement) => {
+-        // A shadow the page has written there since (its write drops the priority) is the page's.
+-        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
+-        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
+-        else root.style.removeProperty("box-shadow");
+-    };
+     /** Each fade in where a region stands, with the filter its own style had before and the
+      *  one the fade wrote there. */
+     let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+@@ -975,7 +967,7 @@ export function useDockExpandedSize(
+ 
+         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+         // veil that hides it), with a running fade's stand-down lifted for the read.
+-        shadowBack(root);
++        root.removeAttribute("data-fading");
+         plate.style.removeProperty("visibility");
+         const style = getComputedStyle(root);
+         const shadow = style.boxShadow;
+@@ -1141,8 +1133,8 @@ export function useDockExpandedSize(
+         const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
+-        ownShadow = root.style.getPropertyValue("box-shadow");
+-        root.style.setProperty("box-shadow", "none", "important");
++        // The root's shadow stands down by a rule (layers.css), so its own style stays the page's.
++        root.setAttribute("data-fading", "");
+ 
+         // Each region the change moved fades out where it painted, as a copy, as it fades
+         // in where it stands. A copy is inert, with no id or name, and keeps the radius it
+@@ -1286,8 +1278,7 @@ export function useDockExpandedSize(
+                 for (const el of allCopies(root)) drop(el);
+                 letGo();
+                 plate.style.removeProperty("visibility");
+-                shadowBack(root);
+-                ownShadow = null;
++                root.removeAttribute("data-fading");
+                 for (const pane of panes()) hold(pane, null, 1);
+             },
+         };
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index bc6ca6a..3a0bb7f 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -170,6 +170,13 @@
+         }
+     }
+ 
++    /* While the reduced-motion fade runs, its copies carry the dock's shadow and the dock's
++       own stands down: by a rule, so a `box-shadow` in the dock's own style is never written
++       and wins again when the fade ends. */
++    .glass-dock[data-fading] {
++        box-shadow: none !important;
++    }
++
+     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
+         opacity: 0;
+         visibility: hidden;

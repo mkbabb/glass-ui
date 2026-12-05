@@ -444,3 +444,14 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - useDockHold takes the main button only, and a cancelled menu keeps the hold.
 - **rc4-release seat launched (21:30, Opus agent):** it lands the row with a shorter CHANGELOG sentence, rebinds the ratchet, takes CI green, reruns what the change reaches, A-B-As against rc.3, then tags v11.2.0-rc.4 and publishes under `next`. Letters and the main checkout's commit stay with the orchestrator.
 - **Queue:** `bl-1204-dock-press.js` (fourier's touch press) takes the next free seat, then capsule round 4 once GM-12 round 17 holds.
+
+## 2026-12-04 21:40 to 21:39: GM-12 holds; the touch-press lane launched
+
+- **GM-12 round 17** (`wf_8f0fb4a6-1c7`) holds after fixes. `rows/GM-12.patch` is `d9774934…`, round 16's cure plus the round-16 critic's read cure, and it applies over release/11.2.0's new head `a1f55e7a0` (the slider press row landed by the rc4-release seat at 21:31).
+  - The critic's one blocking item, F1, is a record item: a `box-shadow` given in the dock's `style` through Vue shows twice during the 140 ms fade. No consumer does this, so under the 19:50 ruling it is a residual for 11.2.1.
+  - The orchestrator corrected ROOT, SITES and LANDING's release-note line, and added a landing note.
+  - The critic's root cure (`readings/critic-r17/alt.diff`: a `data-fading` attribute and a layered `box-shadow: none !important`, so glass never writes the root's style) and S1 (the priority of a site's `!important`) ride 11.2.1's reduced-motion lane.
+  - GM-12 lands in rc.5.
+- **The touch-press lane launched** in the seat GM-12 freed: `bl-1204-dock-press.js`, run `wf_904b85f5-59d`, task `wta2d61nn`.
+- **Capsule round 4** takes the next free seat, re-cut over GM-12 `d9774934`.
+- **Glass seats:** the rc4-release agent, the atlas relay, the dwell fold and the touch-press lane (four).

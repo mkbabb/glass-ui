@@ -2136,3 +2136,144 @@ With it both glass copies carry the site's shadow and the root has it back at th
 ### Trees
 
 `trees/cr16-cure` and `trees/cr16-alt` (29 MB each) were deleted at 19:48 once every reading above was taken, and `trees/cr16-r15` (28 MB) at 19:01; each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Each is remade by `tools/critic-r16/tree.sh` from `readings/critic-r16/cure-as-read.patch` (and, for `cr16-alt`, `alt.diff`; its commits are in `cr16-alt-log.txt`). The controls `cr15-cure` and `cr14-base` are other seats' and were read only. My tools are in `tools/critic-r16/` and my readings in `readings/critic-r16/`; the readings for B1 and B2 are `alt.diff`, `unit-cases.diff`, `<engine>-write*.json` and `<engine>-shadow.json`.
+
+## Round 17
+
+Written 2026-12-04 21:04 to 21:41 by an adversarial critic seat (claude-opus-5-5). It judges round 17's `ROOT.md`, `SITES.md`, `LANDING.md` and `cure.patch` (GM-12) against round 16's critique (B1, B2, S1, S2), the orchestrator's ruling of 19:50 (GM-12's last round: take the round-16 critic's read cure as it reads, with its three unit cases; a new case is a residual for 11.2.1's reduced-motion lane unless it is a regression against `b172fbfed` for a site that exists today), the brief, the owner's laws and the consumers.
+
+**Base.** `release/11.2.0` at `b172fbfed`, read with `git log` in `~/Programming/.glass-release-1120` at 21:04 and 21:27: unchanged, the newest tags `v11.1.4` and `v11.2.0-rc.3`. At 21:37 its head was `a1f55e7a0` (committed 21:31:50), the slider press row landed in an amended form (`CHANGELOG.md`, `useDockHold.ts`, the slider's `styles.css` and two tests; the lane's `cure.patch` `48276b44…` no longer reverse-applies, on its `CHANGELOG.md` hunk). In a scratch archive of `a1f55e7a0` (docs/ left out, removed after) `cure.patch` applies alone and over the sheet lane's `cure.patch`; GM-12 shares no file with that commit. My reads are of `b172fbfed`; none of them was taken again over `a1f55e7a0`. My trees, each an archive with docs/ left out, its own git root and `node_modules` a link (`tools/critic-r17/tree.sh`):
+
+- `trees/cr17-cure`: `b172fbfed` with `cure.patch` as I read it at 21:04 (`d9774934…`, kept as `readings/critic-r17/cure-as-read.patch`) committed. Its tree is `c7330a41…`, the tree LANDING names; in a scratch index, round 16's `cure.patch` (`c141ea8c…`), then the round-16 critic's `alt.diff` (`1e8e53a7…`), then its `unit-cases.diff` (`380ea738…`) give the same tree, so this round's change is those two files and nothing else;
+- `trees/cr17-r16`: `b172fbfed` with round 16's `cure.patch` committed (tree `7c959036…`), the browser control and the tree for the three cases over round 16's source;
+- `trees/cr17-base`: `b172fbfed` alone, the release control;
+- `trees/cr17-alt`: `cr17-cure` with a change of mine for the finding below (`readings/critic-r17/alt.diff`, `dockMorphMeasure.ts` +4 −13, code +3 −11, and `layers.css` +7), committed. A reading, not this lane's patch.
+
+`cure.patch` and `rows/GM-12.patch` were `d9774934…` at 21:04 and at 21:37. `rows/GM-5.patch` `6372b3b2…`, `rows/GM-4b.patch` `dae84744…`, `rows/GM-8.patch` `08ac83a6…`, `o29/GM-5.patch` `52f0aa03…` and `o29/GM-6.patch` `26f03bc1…` are unchanged, and the two ports are byte-identical to `r16/o29/`. Dock-frames' `cure-11.1.2.patch` is `89d20ea8…`.
+
+**Browser runs.** Every run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and cell, each closed in `finally`; no two of my browser runs overlapped (`readings/critic-r17/chain.log`). One trial in Chromium by hand (queued 21:11:55, run after a wait on the load, done 21:16:34; `trial-chromium.json`); then `tools/critic-r17/chain.sh`: WebKit's five parts in one run, queued 21:17:22, admitted 21:21:21 after a wait on the load, run to 21:24:27; Chromium's five, queued 21:24:33, admitted 21:27:16, run to 21:29:49; then the `alt` part in one WebKit run (queued 21:29:55, admitted 21:33:36 after a wait on the machine's WebKit lock, run to 21:34:30) and one Chromium run (21:34:54 to 21:35:40). The guard refused or stopped no run. Chromium: Playwright's headless shell 149.0.7827.55. WebKit: Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2, Reduce Motion on.
+
+The pages: the round-7 critic's (`tools/r10/slim`, fourier's dock shape `pdock`), built from each tree's own source under `guarded --light` (`tools/critic-r17/build-all.sh`), for the round-16 critic's probes as they stand (`probe-c16w.mjs`, `probe-c16s.mjs`, `probe-c16.mjs`) and the round-14 critic's `probe-c14.mjs`; and mine, `tools/critic-r17/slim` (built by `tools/critic-r17/build.sh` into each tree's `slim-dist-c17`): the same `pdock` mount with two params, `vs`, a `box-shadow` the site gives the dock through a Vue `:style` binding on `GlassDock` (as `<GlassDock style="box-shadow: …">` does), and `vf`, a `filter` it gives the trailing persistent seat the same way; either may end in `!important`. My probe `tools/critic-r17/probe-c17v.mjs` opens the dock, folds it, reads every frame for 1.2 s, opens it again and reads 1.2 s more: the root's own `box-shadow` and its priority, its computed `box-shadow`, each plate copy's part, shadow and filter, and the seat's own `filter` with its priority. Every figure below is in `readings/critic-r17/sums.txt` (`tools/critic-r17/sums.sh`; my `sum-c17v.py`, the round-16 critic's `sum-c16s.py`, `sum-c16w.py` and `sum-c16w2.py`, the round-15 critic's `sum-c15b.py`, the round-14 critic's `sum-c14.py`, the lane's `sumveil.py` and `sumhost.py`).
+
+**What I ran besides:**
+
+- **Units** (each under `guarded --light`, one at a time): the src type-check on the cure is clean (`cure.tsc-src.txt`). The fade's test file: 16 of 16 on the cure; on `cr17-r16` with the cure's test file the three new cases fail (`expected '' to be 'grayscale(1)'`, twice, and `expected '' to be '0 0 0 3px rgb(0, 160, 0)'`) and the thirteen before pass (`r16-fade-unit.txt`). The lane's test files on the cure: 41 files, 397 passed, 1 expected fail, 1 skipped, as ROOT says (`cure-units.txt`). Two cases of mine (`priority-cases.diff`: a `box-shadow` the root's own style gives with `!important`, and a `filter` a seat's own style gives with `!important`, each through a fold) fail on the cure (`expected '0 0 0 3px rgb(0, 160, 0) ' to be '0 0 0 3px rgb(0, 160, 0) important'`, and the same for `brightness(0.9)`; `cure-priority-fade-unit.txt`); added for one run and taken out again with `git -C` on the tree's own path.
+- **Stack** (`tools/critic-r17/stack.sh`, the builder's over `cr17-cure`'s root; `stack.txt`): line for line LANDING's. GM-4b, GM-8 and GM-5 reverse-apply, each with the patch-id of `2f2050b53`, `64ba4a8df` and `49cc730ea`; so do the surfaces lane's four and dock-safari's `landing-11.1.3.patch`. `cure.patch` (= `rows/GM-12.patch`) applies alone, over and under the sheet lane's `cure.patch` (`5d200f87…`) and the slider press lane's (`48276b44…`), sharing no file with either; in one order (the release, both, then GM-12) nothing fails. Dock-frames' release form `0f76cef5b` is an ancestor of `b172fbfed`, and the shared hunks with its `cure-11.1.2.patch` are LANDING's.
+- **Semver.** The cure names no custom property, export or attribute that the base and round 16 lack.
+- **Ports.** Atlas's line is still at `c51ee18a6`. Each port applies on the line alone, and GM-6 over GM-5 (`git apply --cached --check` in a scratch index over the line's tree, removed after; nothing of atlas's worktree written). Not type-checked or unit-run again: the bytes are unchanged and the round-13 critic ran them there (52 of 52).
+- **Consumers**, read-only from `origin/master`, at the commits the round-16 critic read: daraksha `2ae018b`, fourier `8fa4188`, keyframes `fae4b7c4`, sci-report `bbcbd503`, value.js `b447e4304`, Home Assistant `a820751bb`, gaggle `648b2b05`. One `GlassDock` carries a `style` binding, value.js's (`:style="heldInkStyle"`), whose object holds four ink custom properties and no `box-shadow`. None puts a `box-shadow` in a dock's `style`, none writes a seat's `filter` from script or a `:style` binding, and none gives a dock root's `box-shadow` or a seat's `filter` an `!important`.
+- **G-HF-CAR-1.** The base has not moved since round 16, so the reading stands as written.
+- **The record.** ROOT.md, SITES.md and LANDING.md pass `register-lint.pattern`; no added src comment carries an internal id; SITES has no internal id and ends "Thanks,\nMike".
+
+## The verdict
+
+Round 16's two blocks are cured as read, in both engines, by the round-16 critic's own probes on my tree: a `filter` the page writes into a persistent seat's style in the fold's own task, its first frame or its fourth (with and without the site's filter transition), or in the first frame with the dock opened again, is kept, where round 16 loses it in every cell; a `box-shadow` the page writes into the open root's style is kept through a fold, where round 16 ends on the stylesheet's. The three unit cases bite on round 16's source and pass on the cure. The fade's own cells I read again (held clock, light and dark; a reopen in the fold's first frame; a fold again one frame after) read as round 16 and its critic read them, to the thousandth where the clock is held. The round's change is the read cure and its cases, byte for byte.
+
+GM-12 holds as code under the ruling: nothing I found is a regression against `b172fbfed` for a site that exists today. It does not hold as recorded, on one finding (F1), which the record has to carry before the outward note goes:
+
+- **F1.** For the case B2 was framed on, a `box-shadow` in `GlassDock`'s own `style` given through Vue (`<GlassDock style="box-shadow: …">`, or a `:style` binding), the stand-down never reaches a frame. `GlassDock` renders again in the change's own task, after the fade has started (`settle()` clears the leaving face), and Vue writes the site's whole style back into the root, `box-shadow` included and without the stand-down's priority. So from the change's first frame the root paints the site's shadow on the new box at full strength, the arriving glass copy paints it there as well, and when the fade ends that copy goes in one frame. Both engines, light and dark, open and fold. ROOT's B2 table ("the root's own `box-shadow` during the fade: `none`") and SITES ("the glass of both shapes carries your shadow through the fade") were read with a script write after Vue's render only. No consumer puts a `box-shadow` in a dock's `style`, and the release shows the shadow on the new box in one frame too (it cuts the whole dock), so under the ruling this is a residual for 11.2.1, and the record must name it. A root cure that writes nothing into the root's style clears it in a few lines (`alt.diff`, below); taking it now is the orchestrator's call.
+
+## Blocking
+
+### F1 (the record). A `box-shadow` in the dock's own `style`, given through Vue, is never stood down
+
+**What happens** (the path read from the source; the probe reads its effect). `play()` under Reduce Motion calls `settle()`, which sets `leavingLayer` to `null`, and then `geometry.fade()`. Both run in the post-flush watcher of the change's render. The reactive write queues another render of `GlassDock`, which Vue's flush runs at once, after `fade()` has written `box-shadow: none !important` into the root's style. The root's template is `v-bind="$attrs"` merged with glass's own props, so each render builds a new style object from the site's `style` attribute, and Vue's `patchStyle` writes every key of it (`style[key] = value`): the site's `box-shadow` replaces the stand-down, priority empty. The first script after the flush (a microtask queued with the fold) already reads the site's value in the root's style, with all five plate copies up. Nothing writes the stand-down again. `shadowBack` sees no `important` and leaves the root as it is, so the end state is right: that part of B2 holds.
+
+**The reading** (`probe-c17v.mjs`, `sum-c17v.py`; `readings/critic-r17/<engine>-v.json`, `trial-chromium.json`). The site gives the open dock `:style="'box-shadow: 0 0 0 3px rgb(0, 160, 0)'"`, then the page folds it and opens it again:
+
+| tree | engine | the root's own `box-shadow` while the copies are up | the glass copies | the root's own `box-shadow` 1.2 s after each change |
+| --- | --- | --- | --- | --- |
+| the release (`cr17-base`) | Chromium and WebKit | (no copies; the dock cuts) | none | the site's, its priority kept |
+| round 16 (`cr17-r16`) | Chromium and WebKit | the site's, priority empty, in every row of fold and open, light and dark (12 to 16 rows in Chromium, 11 to 13 in WebKit) | both carry the stylesheet's shadow (round 16 had taken the site's away at the end of the open before, and its read comes after its removal) | empty after each |
+| the cure (`cr17-cure`) | Chromium and WebKit | the site's, priority empty, in every row of fold and open, light and dark (13 and 16 rows in Chromium, 11 and 12 in WebKit), from the first script after the flush (21.8 ms after the fold in Chromium and 33 ms in WebKit, before the fold's first frame); the root's computed shadow the site's in every row | both carry the site's shadow | the site's |
+| the same, the site's value with `!important` | Chromium and WebKit | the site's, `important` (Vue writes the priority) | both carry it | the site's, **its priority dropped** |
+
+**What the site sees.** From the change's first frame the new shape's shadow is painted twice: once by the root at full strength, once by the arriving glass copy at its fade's strength. The old shape's copy fades out. When the fade ends the arriving copy goes in one frame, at full strength. For an opaque ring the doubled paint does not show; for a translucent shadow of alpha `a` the new shape's shadow stands at up to `1 − (1 − a)²` during the fade and drops by `a(1 − a)` in one frame at its end (by the model, not read in pixels: 0.12 for a shadow 0.14 deep, as glass's own is at rest). The release shows the shadow on the new shape in one frame and nothing more, so the end step is the cure's own.
+
+**Who meets it.** Any site with a `box-shadow` in a `GlassDock`'s `style`, at every change under Reduce Motion, in both engines. None of the consumers does today. SITES asks every site to report "a doubled shadow" while telling a site with a shadow in the dock's `style` that "the glass of both shapes carries your shadow through the fade".
+
+**Why it blocks the record, not the code.** Under the ruling a new case that no site meets today is a residual, and this one is not worse than the release on the frame the release cuts. But ROOT's B2 cell and SITES' line were read only with a script write made after Vue's render, which no site does, and for the case they name (`<GlassDock style="box-shadow: …">`) they are wrong as read. ROOT, SITES and LANDING's release-note line must say that a `box-shadow` in the dock's own `style` shows on the new shape from the first frame of every change, beside the glass's own copy of it, and drops by that copy at the fade's end; and that an `!important` on it is not kept after a change. The builder's two named residuals ("a `box-shadow` the page writes … during the fade") are the same mechanism and understate its reach: no write during the fade is needed.
+
+**A root cure** (`readings/critic-r17/alt.diff`, read in `trees/cr17-alt`, a reading, not this lane's patch): stand the root's shadow down by an attribute and a rule, so glass never writes the root's style. Vue writes only the attributes it rendered, so `data-fading` stays while the fade runs; an author-`!important` declaration in `@layer components` wins over the site's inline value without a priority, and a site's own inline `!important` still wins over it.
+
+```ts
+// fade(), for the read (where it called shadowBack(root)):
+root.removeAttribute("data-fading");
+// the stand-down (where it recorded ownShadow and wrote none !important):
+root.setAttribute("data-fading", "");
+// done (where it called shadowBack(root) and cleared ownShadow):
+root.removeAttribute("data-fading");
+// ownShadow and shadowBack go.
+```
+
+```css
+/* layers.css, in @layer components */
+.glass-dock[data-fading] {
+    box-shadow: none !important;
+}
+```
+
+Read on `cr17-alt` beside the cure, in both engines (`<engine>-alt-v.json`, `-alt-shadow.json`, `-alt-write1.json`, `-alt-veil-after3.json`; the WebKit part 21:33:36 to 21:34:30 under the lock, Chromium's 21:34:54 to 21:35:40):
+
+| cell | engine | the cure | `cr17-alt` |
+| --- | --- | --- | --- |
+| the site's `box-shadow` through Vue, light and dark, fold and open: the root's computed shadow while the copies are up | Chromium | the site's ring in every row (13 to 16 rows) | `none` in every row (0 of 13 to 16 the ring); the root's own style the site's throughout, never written by glass |
+| | WebKit | the site's ring in every row (11 to 13) | `none` in every row (0 of 11 to 13) |
+| the same: the glass copies; the root's own style after each change | both | both carry the ring; the site's | both carry the ring; the site's |
+| the site's value with `!important` | both | the ring in every row; after each change the site's, priority dropped | the ring in every row (a site's inline `!important` wins over the rule, so it still paints beside the copies); after each change the site's, `important` |
+| the page's script write into the open root's style (`probe-c16s`) | both | the root's own `none` during the fade; the site's after | the root's own style the site's throughout, its computed `none` during the fade; the site's after |
+| a seat's filter through Vue (`seat`) | both | kept; the root's own `none`, `important`, during each fade | kept; the root's own style empty throughout |
+| the page writes the seat's filter in the fade's first frame (`direct`, `tfilter`) | Chromium | shows when the fade ends (167 to 173 ms); kept | shows when the fade ends (175 and 180 ms); kept |
+| | WebKit | shows at 244 and 247 ms; kept | shows at 240 and 243 ms; kept |
+| daraksha's veil three frames after the fold: the shadow's step at the fade's end; the seat against the host's value times the fade's strength | Chromium | 0.056; within 0.001 | 0.056; within 0.001 |
+| | WebKit | 0.052; within 0.004 | 0.050; within 0.001 |
+
+On `cr17-alt` the src type-check is clean and the fade's test file passes 16 of 16, the round-16 critic's shadow case among them; my root priority case passes there and the seat's still fails (`alt-fade-unit.txt`, `alt-priority-fade-unit.txt`). `alt.diff` is `dockMorphMeasure.ts` +4 −13 (code +3 −11) and `layers.css` +7, and it removes the priority marker and so both of the builder's named shadow residuals and the root's half of S1. It adds an attribute the root carries for the fade's 140 ms, which the record would name beside `[data-copy]` for tests; the capsule slot's re-cut meets the same three places (conflicts 1, 6 and 7), each a single line. I read none of the other cells on it.
+
+## Should fix
+
+- **S1. The priority of a site's own value.** `ownShadow` and a face's `own` are read with `getPropertyValue`, which drops the priority, and are written back without it. A `box-shadow` the root's own style gives with `!important`, or a `filter` a seat's own style gives with `!important`, is kept after a change but loses its priority, for good where a script set it (a Vue binding writes it again on its component's next render). It shows only where a stylesheet `!important` rule sets the same property on that element; I found none in glass's dock rules or the consumers. My two unit cases read it; `alt.diff` clears the root's, and the seat's needs the priority recorded with `own` and written back with it. A residual for 11.2.1, to be named.
+- **S2. My `seat-imp` browser cell did not take.** The seat's style held no `filter` on any of the three trees, the release included, so the browser read of a seat's `!important` filter is the unit case alone. The plain `seat` cell (`brightness(0.5)` through Vue) is kept through a fold and an open on all three trees in both engines.
+
+## Notes
+
+- **Round 16's B1, read again** (`probe-c16w.mjs`, `sum-c16w2.py`; `readings/critic-r17/<engine>-write0.json`, `-write1.json`, `-write4.json`, `-write1-rf.json`). The page writes `brightness(0.5)` into the dot's own style during a fold; the last read is about 1.5 s after it:
+
+  | cell | engine | the release (`cr17-base`) | round 16 (`cr17-r16`) | the cure |
+  | --- | --- | --- | --- | --- |
+  | written in the fold's own task, its first frame and its fourth (`direct`) | Chromium | shows in the next frame (30 to 46 ms after the fold); kept | never shows; 1.5 s after, the dot's own filter is empty and its computed `none`, in all three | shows when the fade ends (167 to 187 ms), in one frame; kept |
+  | | WebKit | shows in the next frame (93 to 135 ms); kept | never shows; empty and `none` | shows when the fade ends (242 to 245 ms), in one frame; kept |
+  | the same with the site's `transition: filter 200ms ease-out` (`tfilter`) | Chromium | the site's transition runs to it (by 236 to 257 ms); kept | never shows | shows when the fade ends (168 to 173 ms), in one frame; kept |
+  | | WebKit | the site's transition runs to it (by 278 to 331 ms); kept | never shows | shows when the fade ends (245 to 247 ms), in one frame; kept |
+  | written in the first frame with the dock opened again in it (`direct`) | Chromium | not read | never shows | shows from the next frame (56 ms), under the reopen's fade; kept |
+  | | WebKit | not read | never shows | shows from the next frame (87 ms), under the reopen's fade; kept |
+
+  ROOT's figures, read again within a read's spread. What it leaves (the page's value lands in one frame at the fade's end, and a site's own transition of it shows no frame) is the residual the ruling accepted, and ROOT and SITES name it.
+- **Round 16's B2, read again** (`probe-c16s.mjs`, `sum-c16s.py`; `<engine>-shadow.json`; a script write into the open root's style, after Vue's render). Both engines: on the release the site's ring throughout; on round 16 the root `none` during the fade, one glass copy carrying the stylesheet's `0 0 12px` shadow and the other the ring, and at the end the root's style empty and its computed shadow the stylesheet's; on the cure the root `none` (the stand-down) during the fade, both glass copies the ring, and the ring in the root's style at the end. As ROOT says, for a script write. F1 is the same case written by Vue.
+- **A seat's `filter` given through Vue** (`seat`, `brightness(0.5)` on the trailing persistent seat): kept through a fold and an open on all three trees, in both engines; the cure's root holds the stand-down (`none`, `important`) through both fades when the site's `style` carries no shadow.
+- **The fade's own cells** on the cure, one read each:
+
+  | cell | engine | the cure |
+  | --- | --- | --- |
+  | held clock (pixels), `contents` and `tfilter`, light, open and fold | both | 0.052 in the first frame, then at most 0.124 a frame |
+  | the same, dark | Chromium | 0.043 (open) and 0.038 (fold), then at most 0.124 |
+  | | WebKit | 0.043, then at most 0.124 |
+  | opened again in the fold's first frame (`tfilter`, `tall`): the seat at the open place | Chromium | 1 throughout; no transition (the reopen 21 to 24 ms after the fold) |
+  | | WebKit | 1 throughout; no transition (the reopen 40 ms after the fold) |
+  | the same, folded again one frame after (`tfilter`): the largest step at either place | Chromium | 0.144 and 0.132; no transition (round 16: 0.142 and 0.134) |
+  | | WebKit | 0.145 and 0.139; no transition (round 16: 0.152 and 0.138) |
+
+- **Not read by me this round:** a fold alone on the page's clock, S3's hold, the veil 60 ms before the fold, the fold on scroll, the rim's hand-off, the leak cells, keyframes' shape, a lens in a seat, daraksha's own Motion page, Safari, the ports' units, and the whole suite (the builder's run, `readings/r17/suite-diff.txt`: 2890 tests on the cure, 39 failing, none only on the cure).
+- **Per row, for LANDING's column:**
+  - GM-4b, GM-8 and GM-5 have landed;
+  - GM-12 is ready to land on its own once ROOT, SITES and LANDING carry F1 and S1 as residuals (and say SITES' shadow line as read); its code holds under the ruling as I read it. Taking `alt.diff` as well would clear F1, the builder's two named shadow residuals and the root's half of S1, and would need its cells read again by the builder (the shadow, the veil three frames after, the units);
+  - `cure.patch` is GM-12.
+
+### Deviations
+
+- One trial of my probe in Chromium by hand (21:11 to 21:16, `trial-chromium.json`), before the chain; nothing else of mine ran beside it.
+- My two priority cases were added to `cr17-cure`'s test file for one run, and the cure's test file was copied into `cr17-r16` for one run; each was taken out again with `git -C` on the tree's own path. Each tree's committed source is the patch's.
+- The `seat-imp` cell's setup did not take on any tree (S2); I did not chase why the seat's `:style` with `!important` reached no style there.
+
+### Trees
+
+`trees/cr17-base` and `trees/cr17-r16` (29 MB each) were deleted at 21:30 once their readings were taken, and `trees/cr17-cure` (30 MB) and `trees/cr17-alt` (29 MB) at 21:36; each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Each is remade by `tools/critic-r17/tree.sh` from `readings/critic-r17/cure-as-read.patch` (and `r16/cure.patch` for `cr17-r16`; for `cr17-alt`, `alt.diff` over `cr17-cure`; the commits are in `cr17-cure-log.txt` and `cr17-alt-log.txt`), and its pages by `tools/critic-r17/build-all.sh` and `build.sh`. My tools are in `tools/critic-r17/` (the page in `tools/critic-r17/slim`) and my readings in `readings/critic-r17/`; F1's are `<engine>-v.json`, `trial-chromium.json` and `<engine>-alt-*.json`, S1's `priority-cases.diff` and `cure-priority-fade-unit.txt`.

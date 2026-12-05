@@ -1,0 +1,20 @@
+== 20:44:38 M-26 6af83e433916aaed (12-04 14:07:35), GM-12 this round d9774934a93c6046
+over GM-12 this round: does not apply
+  error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807
+  error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply
+over GM-12 round 12: applies
+three-way merge of src/components/dock/composables/dockMorphMeasure.ts: 7 conflicts
+  conflict 1: this round's lines 978-979: shadowBack(root);
+     M-26 over round 12: root.style.removeProperty("box-shadow");
+  conflict 2: this round's lines 1028-1033: // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). Each
+     M-26 over round 12: // A copy of the plate, at a box: its glass (no edge) or its edge (no glass), or beside
+  conflict 3: this round's lines 1088-1088: const animation = fadeIn(el, from);
+     M-26 over round 12: const animation = start(el, [{ opacity: from }, { opacity: el.dataset.copy === "cast" ? 1 
+  conflict 4: this round's lines 1114-1117: // The overlap, held by one copy at full strength whose ink and veil's tier ease to
+     M-26 over round 12: // Each box the dock painted against each box it paints: one box for the plate,
+  conflict 5: this round's lines 1129-1134: holding.style.setProperty("clip-path", `path("${roundedPath(overlap, base, k)}")`);
+     M-26 over round 12: holding.style.setProperty("clip-path", `path("${roundedPath(overlap, to.box, k)}")`);
+  conflict 6: this round's lines 1143-1145: plate.style.setProperty("visibility", "hidden");
+     M-26 over round 12: plate.style.setProperty("opacity", "0");
+  conflict 7: this round's lines 1288-1290: plate.style.removeProperty("visibility");
+     M-26 over round 12: plate.style.removeProperty("opacity");

@@ -1,0 +1,129 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 0680bae..7a7cc93 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -832,8 +832,17 @@ export function useDockExpandedSize(
+         plate: Record<string, string>;
+     } | null = null;
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+-    /** Each fade in where a region stands, with the filter its own style had before. */
+-    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string]> = [];
++    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
++    let ownShadow: string | null = null;
++    const shadowBack = (root: HTMLElement) => {
++        // A shadow the page has written there since (its write drops the priority) is the page's.
++        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
++        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
++        else root.style.removeProperty("box-shadow");
++    };
++    /** Each fade in where a region stands, with the filter its own style had before and the
++     *  one the fade wrote there. */
++    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+     /** The region each region copy was made from, and each of glass's own animations the
+      *  region has run since (a rim's glide): the time the copy holds one that was running
+      *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
+@@ -898,7 +907,9 @@ export function useDockExpandedSize(
+      *  keyframe's write starts a host's transition of the face's filter in WebKit, which
+      *  then turns back under the fade and is done long before the fade lets go. */
+     function ownFilters(): void {
+-        for (const [el, , own] of regionFades) {
++        for (const [el, , own, wrote] of regionFades) {
++            // A filter the page has written there since is the page's.
++            if (el.style.getPropertyValue("filter") !== wrote) continue;
+             if (own) el.style.setProperty("filter", own);
+             else el.style.removeProperty("filter");
+         }
+@@ -964,7 +975,7 @@ export function useDockExpandedSize(
+ 
+         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+         // veil that hides it), with a running fade's stand-down lifted for the read.
+-        root.style.removeProperty("box-shadow");
++        shadowBack(root);
+         plate.style.removeProperty("visibility");
+         const style = getComputedStyle(root);
+         const shadow = style.boxShadow;
+@@ -1130,7 +1141,8 @@ export function useDockExpandedSize(
+         const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
+-        root.style.setProperty("box-shadow", "none");
++        ownShadow = root.style.getPropertyValue("box-shadow");
++        root.style.setProperty("box-shadow", "none", "important");
+ 
+         // Each region the change moved fades out where it painted, as a copy, as it fades
+         // in where it stands. A copy is inert, with no id or name, and keeps the radius it
+@@ -1225,7 +1237,8 @@ export function useDockExpandedSize(
+             if (left) drop(left);
+             for (const el of facesOf(region)) {
+                 const own = el.style.getPropertyValue("filter");
+-                regionFades.push([el, fadeIn(el, kept), own]);
++                const fade = fadeIn(el, kept);
++                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
+             }
+         }
+ 
+@@ -1273,7 +1286,8 @@ export function useDockExpandedSize(
+                 for (const el of allCopies(root)) drop(el);
+                 letGo();
+                 plate.style.removeProperty("visibility");
+-                root.style.removeProperty("box-shadow");
++                shadowBack(root);
++                ownShadow = null;
+                 for (const pane of panes()) hold(pane, null, 1);
+             },
+         };
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 3f86f62..1b3fc5f 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -527,6 +527,50 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(filtersOf(again)?.[1]).toBe("brightness(0.9) opacity(1)");
+     });
+ 
++    for (const at of [1, 4]) {
++        it(`leaves a filter the page writes into a seat's style in the fade's frame ${at}`, () => {
++            const d = fold();
++            frame();
++            d.change("folded");
++            for (let k = 0; k < at; k++) frame();
++            // The page writes the seat's filter, as a `:style` binding does.
++            d.icon.style.setProperty("filter", "grayscale(1)");
++            let frameCount = 0;
++            while (copies(d.root) > 0 && frameCount < 60) {
++                frame();
++                frameCount++;
++            }
++            frame();
++            expect(d.icon.style.getPropertyValue("filter")).toBe("grayscale(1)");
++        });
++    }
++
++    it("leaves a box-shadow in the dock root's own style, set before the change or during the fade", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 3px rgb(0, 160, 0)");
++        d.change("open");
++        frame();
++        frame();
++        d.root.style.setProperty("box-shadow", "none");
++        d.root.style.setProperty("box-shadow", "0 0 0 1px rgb(0, 0, 160)");
++        frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
++    });
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();

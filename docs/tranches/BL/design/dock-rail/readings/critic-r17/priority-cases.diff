@@ -1,0 +1,39 @@
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 1b3fc5f..1655fc4 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -571,6 +571,34 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
+     });
+ 
++    it("keeps the priority of a box-shadow the root's own style gives with !important", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.root.style.getPropertyPriority("box-shadow")}`).toBe("0 0 0 3px rgb(0, 160, 0) important");
++    });
++
++    it("keeps the priority of a filter a seat's own style gives with !important", () => {
++        const d = fold();
++        d.icon.style.setProperty("filter", "brightness(0.9)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.style.getPropertyPriority("filter")}`).toBe("brightness(0.9) important");
++    });
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();

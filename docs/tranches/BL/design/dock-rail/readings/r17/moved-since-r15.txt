@@ -1,0 +1,11 @@
+== src/components/dock/composables/dockMorphMeasure.ts
+  src 835-845 (r12 835,2) patch 284-294: -    /** Each fade in where a region stands, with the filter its own style had before. */
+  src 910-912 (r12 901,1) patch 359-361: -        for (const [el, , own] of regionFades) {
+  src 918-922 (r12 907,1) patch 367-371: -    /** End the regions' fades in. */
+  src 923-923 (r12 909,1) patch 372-372: -        for (const [, animation] of regionFades) animation.cancel();
+  src 925-926 (r12 910,0) patch 374-375: +        for (const [el] of regionFades) void getComputedStyle(el).filter;
+  src 978-978 (r12 962,1) patch 427-427: -        root.style.removeProperty("box-shadow");
+  src 1144-1145 (r12 1128,1) patch 593-594: -        root.style.setProperty("box-shadow", "none");
+  src 1240-1241 (r12 1223,1) patch 689-690: -                regionFades.push([el, fadeIn(el, kept), own]);
+  src 1289-1290 (r12 1271,1) patch 738-739: -                root.style.removeProperty("box-shadow");
+== src/components/dock/README.md
