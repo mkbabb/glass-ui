@@ -28,6 +28,7 @@ import { scrimOpacity } from "../sheet/motion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import {
     holdsFocus,
+    keepTriggerPress,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
@@ -406,6 +407,7 @@ const contentClass = computed(() =>
             @escape-key-down="refuse"
             @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuse($event)"
             @focus-outside="shadow.focusOutside"
+            @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
         >
             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                  via `closest`, never a Presence-transient `$el`. -->

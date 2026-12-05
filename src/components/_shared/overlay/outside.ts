@@ -125,3 +125,15 @@ export function outsideAttrs(
         onClick: answerTap,
     };
 }
+
+/**
+ * Cancels an outside event that passed through `trigger`: the press is the trigger's
+ * own, and its click toggles the surface. reka tests `trigger.contains(event.target)`
+ * from a listener on the document, which sees a press inside a shadow root as a press
+ * on the outermost host; the press's composed path holds every node it crossed.
+ */
+export function keepTriggerPress(event: Event, trigger?: Element | null): void {
+    const { detail } = event as CustomEvent<{ originalEvent?: Event } | null>;
+    if (trigger && detail?.originalEvent?.composedPath().includes(trigger))
+        event.preventDefault();
+}

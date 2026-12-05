@@ -1,4 +1,5 @@
 import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
+import { keepTriggerPress } from "./outside";
 
 type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
 type Anchor = Element | AnchorBox | null | undefined;
@@ -17,6 +18,7 @@ export interface AnchorBox {
  * the trigger, or with none to where it was at the open, and lifts reka's hide of the page
  * from that node's line; a reopen hands both back. At the unmount, focus left there or on
  * `body` goes to the trigger in place of reka's return, unless a press outside moved it.
+ * A press on the trigger is never outside, shadow root or not (`keepTriggerPress`).
  */
 export function useLeavingPopper(o: {
     open: () => boolean;
@@ -105,6 +107,7 @@ export function useLeavingPopper(o: {
         reference: computed(() => held.value ?? o.anchor() ?? undefined),
         inert: computed(() => (o.open() ? undefined : "")),
         outside: (event) => {
+            keepTriggerPress(event, o.trigger());
             if (!event.defaultPrevented) kept = true;
         },
         closeAutoFocus: (event) => {

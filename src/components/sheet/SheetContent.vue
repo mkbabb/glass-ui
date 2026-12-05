@@ -15,6 +15,7 @@ import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
 import {
     holdsFocus,
+    keepTriggerPress,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
@@ -538,6 +539,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 @wheel="keepWheel"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
                 @focus-outside="shadow.focusOutside"
+                @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"

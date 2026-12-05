@@ -229,6 +229,24 @@ describe("useLeavingPopper", () => {
         p.done();
     });
 
+    it("counts a press whose path holds its trigger as the trigger's own", () => {
+        const p = mountPopper();
+        // reka's outside event. The path runs through every shadow root, where the
+        // target reka reads is the outermost host (trigger-press.browser.test.ts).
+        const press = (path: EventTarget[]) =>
+            new CustomEvent("interact-outside", {
+                cancelable: true,
+                detail: { originalEvent: { composedPath: () => path } },
+            });
+        const own = press([p.trigger, p.scroller, document.body]);
+        p.leaving.outside(own);
+        expect(own.defaultPrevented).toBe(true);
+        const beside = press([p.field, document.body]);
+        p.leaving.outside(beside);
+        expect(beside.defaultPrevented).toBe(false);
+        p.done();
+    });
+
     it("returns focus left nowhere at the unmount, and keeps focus the reader moved", async () => {
         const p = mountPopper();
         p.open.value = false;
