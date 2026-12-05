@@ -106,6 +106,10 @@ export function useDockClickIntegrity(
     let settleDeadline = 0;
     let settleTimer: ReturnType<typeof setTimeout> | null = null;
     const pressKeepaliveLayer = ref<"full" | null>(null);
+    // The pointer of the latest press while it is down. A fold then is a fold mid-press,
+    // the one the keepalive is for. Once it lifts, the press's click may land on a layer
+    // over the dock, or never come, so the root may not hear the press end.
+    let pressPointer: number | null = null;
     // The last pointer position the root saw, and where it was at the latest flip.
     let pointerAt: { x: number; y: number } | null = null;
     let flipAt: { x: number; y: number } | null = null;
@@ -118,12 +122,25 @@ export function useDockClickIntegrity(
         pointerAt = { x: event.clientX, y: event.clientY };
     }
 
+    function onPointerUp(event: PointerEvent): void {
+        if (event.pointerId !== pressPointer) return;
+        pressPointer = null;
+        // Lifted off the dock, the press's click goes to the page, never to the kept control.
+        const root = rootEl.value;
+        if (root && !event.composedPath().includes(root)) clearPressKeepalive();
+    }
+
     watch(
         rootEl,
         (root, _, onCleanup) => {
             if (!root) return;
+            const doc = root.ownerDocument;
             root.addEventListener("pointermove", onPointerMove, { capture: true, passive: true });
-            onCleanup(() => root.removeEventListener("pointermove", onPointerMove, true));
+            doc.addEventListener("pointerup", onPointerUp, { capture: true, passive: true });
+            onCleanup(() => {
+                root.removeEventListener("pointermove", onPointerMove, true);
+                doc.removeEventListener("pointerup", onPointerUp, true);
+            });
         },
         { immediate: true, flush: "sync" },
     );
@@ -221,6 +238,7 @@ export function useDockClickIntegrity(
     function onPointerDownCapture(event: PointerEvent): void {
         clearPressKeepalive();
         pressTarget = event.target;
+        pressPointer = event.pointerId;
         pointerAt = { x: event.clientX, y: event.clientY };
         // A press that BEGINS while the box is still morphing is a race by
         // construction (the approach-hover already swapped the layer, but the layout
@@ -231,7 +249,9 @@ export function useDockClickIntegrity(
     }
 
     watch(visualExpanded, (expanded, wasExpanded) => {
-        if (wasExpanded && !expanded && pressTarget) armPressKeepalive(pressTarget);
+        if (wasExpanded && !expanded && pressTarget && pressPointer !== null) {
+            armPressKeepalive(pressTarget);
+        }
     });
 
     function onPointerCancelCapture(): void {
