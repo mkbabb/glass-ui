@@ -472,3 +472,11 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Capsule round 4 launched** in the release seat's place: `wf_32978566-f5c`, task `wm8ny79x0`, re-cut over GM-12 `d9774934` on `7985347cf`.
 - **Home Assistant (23:14):** round 16 stays on 11.1.4 for tomorrow's release and adopts 11.2.0 final; no release candidate goes to the live house. It also reported a DropdownMenu inside a shadow root that its own trigger cannot close, filed in INBOUND.
 - **The wedding desk** asks the owner the capsule placement again, and the invitation stays on 11.1.3 until rc.5.
+- **HA's full report on HA-DDM-1 (23:14):**
+  - Cause: reka's DismissableLayer reads `event.target` from a document listener, and DropdownMenuContent's trigger exemption uses `contains()`. The same pattern is in Popover's non-modal content and the Drawer. Glass's `outside()` never cancels.
+  - Fix: cancel `interactOutside` when the composed path holds the trigger. The lane `bl-1204-menu-shadow.js` is written and queued for the next free seat; HA was told.
+- **Atlas (23:14):** it is adopting rc.4 on u/rc4-atlas, pinned to exactly 11.2.0-rc.4 (npm's integrity matches).
+  - Stopgaps 1 to 4 are deleted, with no fallback kept. The phone action size should also cure its live F-4.
+  - It keeps the 22 caption floors under the owner's 14 px rule.
+  - Production is Pages f13b7437 on rc.3 since 21:22 (W0 plus /svf), the build to film the deck on.
+  - Its W1 and W2 briefs move the drag-to-close sheet and the carousel's mouse drag to 11.3.0.
