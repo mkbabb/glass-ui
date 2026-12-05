@@ -1,0 +1,29 @@
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 3f86f62..f694a6c 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -527,6 +527,24 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(filtersOf(again)?.[1]).toBe("brightness(0.9) opacity(1)");
+     });
+ 
++    for (const at of [1, 4]) {
++        it(`leaves a filter the page writes into a seat's style in the fade's frame ${at}`, () => {
++            const d = fold();
++            frame();
++            d.change("folded");
++            for (let k = 0; k < at; k++) frame();
++            // The page writes the seat's filter, as a `:style` binding does.
++            d.icon.style.setProperty("filter", "grayscale(1)");
++            let frameCount = 0;
++            while (copies(d.root) > 0 && frameCount < 60) {
++                frame();
++                frameCount++;
++            }
++            frame();
++            expect(d.icon.style.getPropertyValue("filter")).toBe("grayscale(1)");
++        });
++    }
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();

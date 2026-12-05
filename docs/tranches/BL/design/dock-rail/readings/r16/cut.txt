@@ -1,0 +1,26 @@
+tree /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-rail/trees/b16-cure: bdd0ec0 round 16: letGo gives each face its own filter back and reads its style before cancelling its fade; a unit case e38a3f7 r15-cure.patch (1275225c) 67f9be2 b172fbfed, docs/ left out 
+c141ea8c62899ac7646ce27669a6b34c3845e393f480764add8d9d07cc6da2ad  cure.patch
+c141ea8c62899ac7646ce27669a6b34c3845e393f480764add8d9d07cc6da2ad  rows/GM-12.patch
+dae84744542e49c52bc69fc603cc238c815021e532db90497dd8fb8a84d2d239  rows/GM-4b.patch
+6372b3b2d21c42c17cdcb85e0644cfb60087b7873ea25da724e660fe6372f15c  rows/GM-5.patch
+08ac83a66dd6431510a669dd0cd4fe5616c996a030c12246c2f2a6b403f8cba9  rows/GM-8.patch
+52f0aa035833e2f82b4046e710b6c618c9724706dcc0f298316b5bb3389f296c  o29/GM-5.patch
+26f03bc1faa72dc9fd66e2383aeef60bb80366d8ae3bd891ded60804d9df63b7  o29/GM-6.patch
+cure.patch 11 files +1332 -34
+rows/GM-12.patch 11 files +1332 -34
+rows/GM-4b.patch 5 files +123 -11
+rows/GM-5.patch 4 files +319 -35
+rows/GM-8.patch 7 files +115 -8
+o29/GM-5.patch 4 files +314 -35
+o29/GM-6.patch 2 files +75 -4
+against round 15:
+cure.patch changed
+rows/GM-5.patch unchanged
+rows/GM-12.patch changed
+rows/GM-4b.patch unchanged
+rows/GM-8.patch unchanged
+o29/GM-5.patch unchanged
+o29/GM-6.patch unchanged
+ .../dock/composables/dockMorphMeasure.ts           |  9 ++++--
+ .../custom/dock/dockMorphMeasure.fade.test.ts      | 33 +++++++++++++++++++++-
+ 2 files changed, 39 insertions(+), 3 deletions(-)

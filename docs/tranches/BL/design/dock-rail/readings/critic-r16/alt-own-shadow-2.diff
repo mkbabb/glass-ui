@@ -1,0 +1,24 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index e334143..7a7cc93 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -835,8 +835,8 @@ export function useDockExpandedSize(
+     /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+     let ownShadow: string | null = null;
+     const shadowBack = (root: HTMLElement) => {
+-        // A shadow the page has written there since is the page's.
+-        if (ownShadow === null || root.style.getPropertyValue("box-shadow") !== "none") return;
++        // A shadow the page has written there since (its write drops the priority) is the page's.
++        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
+         if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
+         else root.style.removeProperty("box-shadow");
+     };
+@@ -1142,7 +1142,7 @@ export function useDockExpandedSize(
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
+         ownShadow = root.style.getPropertyValue("box-shadow");
+-        root.style.setProperty("box-shadow", "none");
++        root.style.setProperty("box-shadow", "none", "important");
+ 
+         // Each region the change moved fades out where it painted, as a copy, as it fades
+         // in where it stands. A copy is inert, with no id or name, and keeps the radius it

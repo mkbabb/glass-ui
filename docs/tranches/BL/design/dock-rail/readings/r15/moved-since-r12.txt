@@ -1,0 +1,44 @@
+== src/components/dock/composables/dockMorphMeasure.ts
+  src 739-752 (r12 738,0) patch 188-201: +    /** What a region's fade in is set on: a region placed in the dock's box, or each box a
+  src 774-774 (r12 760,1) patch 223-223: -                ["background-color", "border-color", "backdrop-filter"].map(
+  src 789-790 (r12 775,1) patch 238-239: -     *   its ink eased from the old posture's to the new's. So the plate there never thins
+  src 792-793 (r12 777,2) patch 241-242: -     * - Outside the overlap, the old box's glass fades out, in the paint it showed, and the
+  src 798-807 (r12 783,7) patch 247-256: -     * now stands. The face that left fades out (layers.css) at the box it painted. At the end
+  src 811-812 (r12 793,1) patch 260-261: -     * animation made in the same task. They step together from that frame on, the faces'
+  src 821-824 (r12 801,0) patch 270-273: +     * [2026-12-04 · 11.2.0] ~~the fade set the plate's and each region's opacity~~: a host's
+  src 834-836 (r12 811,3) patch 283-285: -    let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
+  src 856-856 (r12 832,0) patch 305-305: +        let lifted = false;
+  src 860-864 (r12 835,0) patch 309-313: +            else if (!lifted) {
+  src 896-903 (r12 867,6) patch 345-352: -    /** End the regions' fades in, each region back to the opacity its own style gave it. */
+  src 905-910 (r12 873,0) patch 354-359: +    }
+  src 915-920 (r12 877,0) patch 364-369: +    /** Take a copy away with every animation set on it, so none outlives it. */
+  src 963-963 (r12 920,1) patch 412-412: -        plate.style.removeProperty("opacity");
+  src 967-967 (r12 923,0) patch 416-416: +        const tier = ink.getPropertyValue("--dock-expand-t").trim();
+  src 973-981 (r12 929,3) patch 422-430: -        const shown = (el: HTMLElement) => {
+  src 982-982 (r12 933,1) patch 431-431: -        const strength = shown(plate);
+  src 986-986 (r12 937,1) patch 435-435: -        const start = (el: HTMLElement, frames: Keyframe[]) => {
+  src 995-1000 (r12 946,2) patch 444-449: -        const fadeIn = (el: HTMLElement, to = strength) => start(el, [{ opacity: 0 }, { opacity: to }]);
+  src 1012-1015 (r12 959,3) patch 461-464: -        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). The
+  src 1021-1022 (r12 966,0) patch 470-471: +            el.style.setProperty("opacity", strength);
+  src 1025-1025 (r12 968,0) patch 474-474: +            el.style.setProperty("--dock-expand-t", tier);
+  src 1048-1049 (r12 991,2) patch 497-498: -        // back. Any other change: each copy keeps the box it painted and fades out from the
+  src 1062-1062 (r12 1005,1) patch 511-511: -            const from = shown(el);
+  src 1064-1064 (r12 1007,1) patch 513-513: -            const look = { backgroundColor: now.backgroundColor, backdropFilter: now.backdropFilter };
+  src 1068-1068 (r12 1010,0) patch 517-517: +            el.style.removeProperty("filter");
+  src 1070-1070 (r12 1012,1) patch 519-519: -                start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }
+  src 1072-1072 (r12 1014,1) patch 521-521: -                const animation = start(el, [{ opacity: from }, { opacity: strength }]);
+  src 1076-1077 (r12 1018,1) patch 525-526: -                // edge, as the posture it was cut in painted it.
+  src 1079-1083 (r12 1019,0) patch 528-532: +                if (part === "hold") {
+  src 1098-1100 (r12 1034,2) patch 547-549: -            // The overlap, held by one copy at full strength whose ink eases to the new
+  src 1114-1114 (r12 1048,0) patch 563-563: +                holding.style.setProperty("--dock-expand-t", "var(--dock-t)");
+  src 1117-1118 (r12 1051,2) patch 566-567: -                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter
+  src 1127-1127 (r12 1061,1) patch 576-576: -        plate.style.setProperty("opacity", "0");
+  src 1133-1133 (r12 1067,1) patch 582-582: -        const shownNow = new Map(carried(root).map((region) => [region, shown(region)] as const));
+  src 1195-1195 (r12 1129,1) patch 644-644: -            fadeOut(ghost, shownNow.get(region));
+  src 1219-1224 (r12 1153,5) patch 668-673: -            const kept = left ? shown(left) : 0;
+  src 1257-1262 (r12 1189,0) patch 706-711: +            follow: () => {
+  src 1268-1268 (r12 1195,1) patch 717-717: -                for (const el of allCopies(root)) el.remove();
+  src 1270-1270 (r12 1197,1) patch 719-719: -                plate.style.removeProperty("opacity");
+== src/components/dock/README.md
+  src 128-129 (r12 128,1) patch 35-36: -  where its two boxes overlap and cross-fades outside it, the faces, the persistent
+  src 133-141 (r12 132,2) patch 40-48: -  gains its first current seat or loses it. What fades out at its old place is a deep

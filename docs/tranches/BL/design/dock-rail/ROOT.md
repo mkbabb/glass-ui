@@ -1,36 +1,33 @@
 # Dock and rail: root
 
-Round 14 (build), 2026-12-04, Opus 5.5 (`claude-opus-5-5`). It answers the round-13 critic (`critique.md`, "Round 13": does not hold; B1 and B2; S1 to S3), and the item the orchestrator added at 15:22 from the capsule slot's round-3 critic (`capsule-slot/critique.md`, "Round 3", its first blocking item): under Reduce Motion a static plate's veil changes tier on the change's first frame (B3 below). The seat began at 13:08 and stopped at 13:51 on a usage limit, while writing the README's sentence in `trees/b14-cure`; it resumed at 14:46, read what it had written (the change, its test, the probes and two reads with no dock), kept it, and went on from there. The orchestrator stopped it at 15:22, as the cure's whole suite had just started, to add B3; it resumed at 15:22, kept everything written by then, and cured B3 on top of it. Round 12's record and patches are under `r12/`, round 11's under `r11/`, and so on back to `r1/`. This round's tools and readings are under `tools/r14/` and `readings/r14/`.
+Round 16 (build), 2026-12-04, Opus 5.5 (`claude-opus-5-5`). It answers the round-15 critic (`critique.md`, "Round 15": does not hold, on B1, a change made in the fade's first frame that takes a site's filter transition for the seat's own filter in WebKit; S1 to S3). Round 15's record and patches are under `r15/`, round 14's under `r14/`, and so on back to `r1/`. This round's tools and readings are under `tools/r16/` and `readings/r16/`. The seat began at 18:16.
 
-**Base.** `release/11.2.0` read with `git log` in `~/Programming/.glass-release-1120` at 13:08, at 14:47, at 15:23 and at 16:04: its head is `b172fbfed` (rc.4's version and changelog commit `0c8e590a6`, then its bundle-ratchet rebind), and rc.4 is not tagged (the newest tags are `v11.1.4` and `v11.2.0-rc.3`). Every tree of this round is cut at `b172fbfed`. GM-4b (`2f2050b53`), GM-8 (`64ba4a8df`) and GM-5 (`49cc730ea`) are in it, each with the patch-id of its row. Dock-frames' `cure-11.1.2.patch` is unchanged (`89d20ea8…`), and its release form `0f76cef5b` is an ancestor of `b172fbfed`. Atlas's line is still at `c51ee18a6`.
+**Base.** `release/11.2.0` read with `git log` in `~/Programming/.glass-release-1120` at 18:16 and at the round's end (LANDING.md, "The head the row is cut over"): its head is `b172fbfed`, as in round 15 (rc.4's version and changelog commit `0c8e590a6`, then its bundle-ratchet rebind), and the newest tags are `v11.1.4` and `v11.2.0-rc.3`. GM-4b (`2f2050b53`), GM-8 (`64ba4a8df`) and GM-5 (`49cc730ea`) are in it, each with the patch-id of its row (`readings/r16/stack.txt`). Dock-frames' `cure-11.1.2.patch` is unchanged (`89d20ea8…`), and its release form `0f76cef5b` is an ancestor of `b172fbfed`. Atlas's line is still at `c51ee18a6`.
 
-**Trees.** Each an archive of `b172fbfed` with docs/ left out, its own git root, `node_modules` a link to the main checkout's (`tools/r14/tree.sh`).
+**Trees.** Each an archive of `b172fbfed` with docs/ left out, its own git root, `node_modules` a link to the main checkout's (`tools/r16/tree.sh`).
 
-- `b14-base`: the release. The control.
-- `b14-r12`: the release with round 12's `rows/GM-12.patch` (`5d289cf5…`) committed. The control for B1 and B2.
-- `b14-cure`: the same as `b14-r12`, then this round's B1 and B2 committed (`63dc15e`, 15:28), then B3's change. `rows/GM-12.patch` and `cure.patch` are its diff against its root (`tools/r14/cut.sh`); they are the same file (`5c45888f…`).
-- `b14-pre` (15:27): the release with the row as written at 14:55, before B3 (`ed6f8fa8…`, kept as `readings/r14/r14-pre-veil-GM-12.patch`) committed. The control for B3.
+- `b16-cure`: the release with round 15's `cure.patch` (`1275225c…`, kept as `r15/cure.patch` and `readings/r16/r15-cure.patch`) committed, then this round's change committed (`bdd0ec0`). `rows/GM-12.patch` and `cure.patch` are its diff against its root (`tools/r16/cut.sh`); they are the same file (`c141ea8c…`).
+- `b16-r15`: the release with round 15's `cure.patch` committed, for the new fade test over round 15's source and over the swap alone; deleted at 18:19 once read.
+- The browser control is the round-15 critic's `cr15-cure` (round 15's `cure.patch` as that critic read it, `1275225c…`, byte for byte `r15/cure.patch`, and that critic's build of 17:45), read only.
 
-**Witness.** Every browser run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and read, each closed in `finally`; no two of my browser runs overlapped. `tools/r14/chain.sh` ran WebKit's parts in one run, which waited on the machine's WebKit lock behind other lanes' runs from 14:51 and ran 15:02 to 15:06, then Chromium's in one run, which waited for a slot from 15:06 and ran 15:11 to 15:16 (`readings/r14/chain.log`). `tools/r14/chain-x.sh` then ran two cells more in each engine the same way, WebKit 15:16 to 15:19 and Chromium 15:19 to 15:20, and began the cure's whole suite at 15:20, which the orchestrator's stop at 15:22 ended before it wrote a result. For B3, `tools/r14/chain-v.sh` ran WebKit's two parts, each its own run under the lock (15:31 to 15:33 and 15:33 to 15:34), then Chromium's two (15:34 to 15:35 and 15:35 to 15:36); then the split bands, Chromium's run waiting from 15:36 for a slot and for the machine's load to fall under 36, and running 15:56 to 15:57, then WebKit's, 15:59 to 16:01. The guard refused or stopped none of these runs. The engines: Playwright's Chromium headless shell 149.0.7827.55 and Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2, Reduce Motion on.
+**Witness.** Every browser run went through `guarded`, WebKit's through `guarded --exclusive webkit`; one browser per probe, a context per tree and cell, each closed in `finally`; no two of my browser runs overlapped. `tools/r16/chain.sh` ran WebKit's seven parts in one run under the lock, which it took at once (18:20 to 18:25), and Chromium's seven in one run (18:25 to 18:29); then `tools/r16/page.sh` ran once per engine (18:29) (`readings/r16/chain.log`). The guard refused or stopped none of them. The engines: Playwright's Chromium headless shell 149.0.7827.55 and Playwright's WebKit 26.5, which is not Safari. 1440 × 900 at device scale 2, Reduce Motion on.
 
-- The page: the round-7 critic's (`tools/r10/slim`, fourier's dock shape `pdock` with the fold on scroll, and daraksha's veil rules as `pd-veil`), built from each tree's own source under `guarded --light` at 13:48 (`tools/r14/build-all.sh`, `readings/r14/build.log`), and on `b14-cure` and `b14-pre` again at 15:30 after B3's change (`tools/r14/veil-build.sh`, `readings/r14/veil-build.log`).
-- For B3, the capsule slot critic's own page and `veil` cell (its `tools/critic-r3/`, copied to `tools/r14/veilcap/` with this lane's trees and the dock alone on each; nothing else changed), built at 15:30 on `b14-base`, `b14-pre` and `b14-cure`.
-- The probes, every one the painted read (each frame's row taken in a `ResizeObserver` on a 1 px beacon, after the frame's animation-frame callbacks, style and layout). `tools/r14/painted/probe.mjs` and `tools/r14/probe-xe.mjs` are round 10's painted probe and round 12's `probe-xe.mjs` with one change: what a frame paints of an element is its opacity times the `opacity()` in its filter (for a persistent region, times its first child's), and 0 where it is hidden, so a tree that sets the fade's strength on a filter reads as one that sets it on opacity. `tools/r14/probe-veil.mjs` is the round-13 critic's `veil` mode as a probe of its own, with the same read, per place; from 15:15 it also records, per row, the frame's animation time and the host's own opacity on the region and the plate. Round 12's `probe-xh.mjs` reads animation times only and runs as it stands. `probe-glass.mjs` and `probe-mech.mjs` read a bare page with no dock. The leak cells and the resting page are the round-13 critic's probes, unchanged.
+- The page: the round-7 critic's (`tools/r10/slim`, fourier's dock shape `pdock`, with the fold on scroll and daraksha's veil rules as `pd-veil`), built from `b16-cure`'s own source under `guarded --light` at 18:20 (`readings/r16/build.log`). Its bundle carries the change: `letGo` gives the faces their filters back, reads each face's `filter`, then cancels.
+- The round-15 critic's `tools/critic-r15/probe-c15.mjs`, as it stands, for B1: a red dot in the trailing persistent region, read on the page's own clock (each frame after its animation-frame callbacks, style and layout) by the model, the product of each element's opacity and every `opacity()` in its filter from the dot up to the dock's root. `REFOLD=n` opens the dock again n animation frames after the fold, and `RECLOSE=m` folds it again m frames after that; each row reads every dot, the real one and each copy's, with its filter and the animations on it. Modes: `direct` (no site transition); a site's unlayered transition on the dot, `tfilter` (`filter 200ms ease-out`), `tall` (`all 150ms ease`), `tlong` (`filter 600ms linear`) and `tdelay` (`filter 200ms ease-out 60ms`); `contents` (the dot inside a `display: contents` wrapper); and `rfilter` (the persistent region itself with `transition: filter 200ms ease-out`).
+- For the fade's own cells, the same probes round 15 and its critic read, as they stand: the round-14 critic's `probe-c14.mjs` (held clock, pixels) and `probe-c14rt.mjs` (the page's clock), `tools/r15/probe-s3.mjs`, `tools/r14/probe-veil.mjs`, `tools/r14/painted/probe.mjs` (`fold`, and `rj8` with the dock opened again two frames in) and `tools/r12/probe-xh.mjs` (a page's 3000 ms animation on the seat through a change back two frames in, 2 reads). `cr15-cure` beside `b16-cure` in every read but the two `rfilter` cells, which read the cure alone.
 
 ## The critique, item by item
 
-1. **B1, taken as the critic wrote it.** A copy goes with every animation set on it: `drop(copy)` cancels `copy.getAnimations({ subtree: true })` and removes the copy, at both places a copy is removed (a change back, and the fade's end). The test gains the case. Read: the critic's leak cells in both engines and the resting page in Chromium (below).
-2. **B2, cured at its root.** The fade no longer sets the opacity of the plate or of a seat. Its own strength is an `opacity()` filter after the element's own filter, so a host's opacity there, and a host's transition of it running at the change or begun during it, composes with the fade instead of being covered by it, and the fade ends on the host's value. The plate stands down by `visibility: hidden` in place of `opacity: 0`, and its copies take the plate's opacity in each frame of the fade. The critic's direction (an additive rise with no inline write) was read first, on a bare page, and loses the host's transition in Chromium (below), so it was not taken.
-3. **S1.** SITES' veil lines are rewritten with this round's reading, and say only what was read.
-4. **S2.** The README's sentence and the table of what a copy does with each kind of animation now say that the copy's animations end with it.
-5. **S3.** The leak cells and the resting page are this round's `leak` and `idle` parts (`tools/r14/engine.sh`), run on the critic's probes beside the fade's own cells, and stay in the lane's chain from now on.
-6. **B3 (the orchestrator's, 15:22), cured at its root in the fade.** Every plate copy keeps the veil's tier it was cut at (`--dock-expand-t` written on it), so the glass that leaves paints the old tier and the glass that comes the new one, whatever the dock does next; the copy that holds the overlap eases its tier from the old to the new on the fade's clock, on `--dock-t`, the plate's registered number. Read: the capsule critic's `veil` cell in both engines at 390 and 1440, light and dark, live and static, expand and fold (below).
+1. **B1, cured as the critic wrote it, the read its own statement.** `letGo` gives each face its own filter back, reads each face's computed `filter` while its fade still holds it, and only then cancels the fades (code +2 −1, its comment +5 −1). Read: every change-back cell the critic read, with `tlong` added and a second read of the first-frame cells, and the fade's own cells, in both engines.
+2. **S2.** The fade's unit test gains one case: a change back in the fade's first frame. At the cancel of the face's fade its inline filter is its own, and the read just before the cancel saw that filter with the fade still paused. It fails over round 15's source and over the swap alone (below).
+3. **S1.** SITES' figures for the reopen's frame are this round's reads; the busy page's figures are named as an earlier build's; the rim's hand-off says about a sixth in both.
+4. **S3.** SITES' paragraph on a seat's `filter` transition names the quick reopen and its reading.
 
 ## The rows
 
 | row | cause | cure |
 | --- | --- | --- |
-| GM-12 | Round 12's fade set its strength as the opacity of the plate and of each seat region, pinned in the element's own style, and composited above the host's: a host's fade of the dock was held off at the new place and cut to when the fade ended. A removed copy kept every animation set on it, with the copy, for the page's life. And every plate copy took the veil's tier from the dock, which lands in one frame, while the fade eased only the plate's colours: a static plate, whose veil is an image on that tier, changed tier in the change's first frame. | The fade's strength is an `opacity()` filter, and the plate's copies follow the plate's opacity, so the host's opacity is never covered; a copy is removed with its animations cancelled; each plate copy keeps the tier it was cut at, and the overlap's eases on the fade's clock. |
+| GM-12 | Round 12's fade set its strength as the opacity of the plate and of each seat region, which held a host's fade of the dock off and cut to it at the end; its copies kept their animations; every plate copy took the veil's tier from the dock. Round 14 moved the strength to an `opacity()` filter on each child of a region, which reaches no box through a `display: contents` child, and whose first-keyframe write starts a site's own filter transition in WebKit that outlives the fade. A hold let go by a change that is not a change back fell back to its first keyframe. Round 15's `letGo` cancelled a face's fade and gave the face its own filter back in one style change, which in WebKit starts a site's filter transition from the first keyframe when the dock changes again in the fade's first frame. | The fade's strength is an `opacity()` filter on each box a region's content makes, through a `display: contents` wrapper; each takes its own filter back on the fade's second frame, or, on a change before it, under its fade before the fade is cancelled; the plate's copies follow the plate's opacity; a copy goes with its animations; each plate copy keeps the tier it was cut at, and the overlap's eases on the fade's clock; a hold let go keeps the look it showed. |
 | GM-5 | Every new value restarted a clip-path glide on the dock spring. | Landed as `49cc730ea`. |
 | GM-4b | The published clocks run to 0.1 % of the end. | Landed as `2f2050b53`. |
 | GM-8 | A pressed dock trigger shrinks, and the list it opens was placed against the shrunken box. | Landed as `64ba4a8df`. |
@@ -39,7 +36,176 @@ G-HF-CAR-1 is a reading, after the rows.
 
 ## GM-12: a dock never cuts under Reduce Motion
 
-### B1: a copy's animations outlive it
+### Round 16, B1: a change in the fade's first frame, with a site's filter transition, in WebKit
+
+**Cause.** `start()` writes each animation's first keyframe into the element's own style. Round 15 gave a face its own filter back on the fade's second frame, while the fade's paused animation still holds the face's `filter`, and there WebKit starts no transition. A change made before that frame goes through `fade()`, which calls `letGo()`, and round 15's `letGo` cancelled each face's fade and then gave the face its own filter back, in one task. When the style was next resolved the fade was gone, so WebKit saw the face's own `filter` go from the write (`opacity(0)`, or the strength kept on a change back) to the site's value, and started the site's transition from the write. `fadeBy` then read the face's own filter from its computed style, which was that transition's first value, so the new fade ran from `opacity(0) opacity(k)` to `opacity(0) opacity(1)`: the seat showed 0 until the fade let go, and then the transition's value. Chromium starts no transition there. Round 15's B2 section below says that nothing in the seat's own style changes when the fade lets go; that holds for an open or a close, and not for a change made before the fade's second frame.
+
+**Cure** (`dockMorphMeasure.ts`, `letGo`: code +2 −1, its comment +5 −1; `readings/r16/r16-change.diff`). The round-15 critic's `alt-letgo-flush.diff`, with the read written as its own statement:
+
+```ts
+function letGo(): void {
+    ownFilters();
+    for (const [el] of regionFades) void getComputedStyle(el).filter;
+    for (const [, animation] of regionFades) animation.cancel();
+    regionFades = [];
+    handed = [];
+}
+```
+
+Each face takes its own filter back first; reading its computed `filter` resolves its style while its fade still holds the filter, so the restore lands in a style change of its own, under the fade, where WebKit starts no transition; the cancel lands in the next, where the face's own filter no longer changes. The swap alone, restore then cancel with no read, does not cure it: the critic read it (`cr15-alt`), and the cancel lands in the same style change as the restore. At the fade's end `letGo` finds each face's filter already its own (the second frame gave it back), so the read there costs one style resolution and changes nothing.
+
+**Readings** (`probe-c15.mjs`, the page's clock, the model; `readings/r16/<engine>-rf1-1.json`, `-rf1-2.json`, `-rf2.json`, `-rf3.json`, `-rf1rc1-1.json`, `-rf1rc1-2.json`, `-rf3rc2.json`, `-rf1-region.json`, `-rf3rc2-region.json`; the round-15 critic's `sum-c15b.py` and `sum-c15.py`; `readings/r16/sums.txt`). The dock is folded, then opened again n animation frames later. The open place is where the dock opens again; the folded place where it folds to.
+
+WebKit:
+
+| cell | round 15 (`cr15-cure`) | the cure (`b16-cure`) |
+| --- | --- | --- |
+| `direct`, opened again in the fold's first frame (2 reads; the reopen 27 to 44 ms after the fold in every first-frame cell, both trees) | 1 throughout | 1 throughout |
+| `tfilter`, the same | at the open place **1 → 0 in one frame** (53 and 86 ms after the fold), 0 until **0 → 0.996 and 0 → 0.972 in one frame** (231 and 282 ms); a `CSSTransition` on the seat from the reopen's frame | 1 throughout; no transition |
+| `tall` | **1 → 0** at 73 and 80 ms, **0 → 1 and 0 → 0.999** at 267 and 271 ms | 1 throughout; no transition |
+| `tdelay` | **1 → 0** at 71 and 90 ms, **0 → 0.963 and 0 → 0.997** at 261 and 291 ms | 1 throughout; no transition |
+| `tlong` | **1 → 0** at 67 and 86 ms, 0 until **0 → 0.362 and 0 → 0.285 in one frame** (247 and 300 ms), then the rest on the site's linear 600 ms | 1 throughout; no transition |
+| `tfilter`, `tall`, opened again two frames in (the reopen 79 to 90 ms after the fold) | the seat at the open place takes up its copy's 0.79 and rises, at most 0.21 a frame | the same |
+| `tfilter`, `tall`, three frames in | takes up 0.745 and 0.683, at most 0.21 a frame | takes up 0.722 and 0.659, at most 0.21 |
+| `tfilter`, `tall`, opened again in the first frame and folded again one frame after (2 reads each) | at the open place **1 → 0** (75 to 90 ms); at the folded place **0 → 1 in one frame** at the last fade's end (370 to 430 ms) in three reads, 0.27 in the fourth | at most 0.139 to 0.158 a frame at either place; no transition |
+| `tfilter`, opened again three frames in and folded again two frames after | at the folded place **0.33 in one frame** at 376 ms; a transition from 187 ms | at most 0.21, then 0.115; no transition |
+| `rfilter` (the region's own transition), opened again in the first frame; and three frames in, folded again two after | not read | 1 throughout; at most 0.21, then 0.098 |
+
+Chromium reads clean on both trees, as the critic read it: opened again in the fold's first frame (12 to 23 ms after it), the seat at the open place is 1 throughout in all five modes, with no transition; two and three frames in, at most 0.045 and 0.116 a frame; folded again one frame after, at most 0.136 to 0.206 a frame on round 15's and 0.138 to 0.202 on the cure; three in and folded two after, 0.149 and 0.161; `rfilter` 1 throughout, and 0.15. A fold alone (`plain`: `direct`, `contents`, `tfilter`, `tall`, `tlong`, `tdelay`) reads the same on both trees: at most 0.21 a frame in WebKit (the fade's own step over a long frame) and 0.135 to 0.151 in Chromium, the seat never back down.
+
+No cell of the cure carries more than 0.21 of the seat's change in one frame in either engine, and in none does a transition show on the seat.
+
+**The fade's own cells**, on `cr15-cure` and `b16-cure` side by side (`readings/r16/sums.txt`; 1 read each but the page's animation, 2):
+
+| cell | engine | round 15 | the cure |
+| --- | --- | --- | --- |
+| held clock (pixels), the dot where the region puts it: `direct`, `contents`, `tfilter`, `tall`, light, open and fold | both | 0.052 in the first frame, then at most 0.124 a frame | the same, to the thousandth |
+| the same, dark: `contents`, `tfilter` | Chromium | 0.043 and 0.038, then 0.124 | the same |
+| | WebKit | 0.043, then 0.124 | the same |
+| `pseudo`, the region's own `::before` | both | 1.00 in the first frame (named, not cured) | the same |
+| the page's clock, the model: `contents`, `tfilter`, `tall`, open and fold | Chromium | 0 in the first painted frame, then at most 0.114 to 0.145 a frame | 0, then at most 0.132 to 0.155, never back down |
+| | WebKit | 0, then at most 0.138 to 0.21 | 0, then at most 0.147 to 0.21, never back down |
+| S3: the hold's `--dock-t` and background alpha from the change on; its strength | both | 0.800 and 0.0920 throughout; 1, 0.91, 0.80, 0.678, 0.549, 0.419, 0.291, 0.171, 0.065, then gone | the same, frame for frame |
+| the fold on scroll: the largest one-frame step at either place; the overlap's lowest strength | Chromium | 0.21; 1 | 0.144; 1 |
+| | WebKit | 0.21; 1 | 0.21; 1 |
+| daraksha's veil 60 ms before the fold: the seat where the dock goes, its largest step; the seat against the host's value times the fade's strength | Chromium | 0.091; within 0.001 | 0.071; within 0.001 |
+| | WebKit | 0.023; within 0.001 | 0.039 (over a 91 ms frame); within 0.001 |
+| the veil three frames after the fold: the same | Chromium | 0.21; within 0.001 | 0.118; within 0.001 |
+| | WebKit | 0.211, the host's own falling 0.228 over the same frame; within 0.001 | 0.21 (over a 67 ms frame); within 0.001 |
+| the shadow's step at the fade's end, the veil three frames after (the named residual) | Chromium | 0.059 | 0.051 |
+| | WebKit | 0.050 | 0.050 |
+| the rim's hand-off, the dock opened again two frames into the fold: the step at the hand-off; the largest over the 9 frames after | Chromium | 0 at 0.85; 0.158 | 0 at 0.85; 0.153 |
+| | WebKit | 0 at 0.79; 0.17 | 0 at 0.79; 0.159 |
+| a page's 3000 ms animation, the dock opened again two frames in: the copy behind the page; the reopen frame's step (the page's own advance over that frame) | Chromium | 0, 0; 17.7 and 16.4 ms | 0, 0; 16.6 and 23.6 ms |
+| | WebKit | 0, 0; 71 and 65 ms | 0, 0; 64 and 82 ms, over frames read 51 and 70 ms after the one before |
+
+The first frame of every fold reads as before: the seat 0 at its new place and 1 at its old, the glass 0 and 1, the faces 1 and 0. The cure's Chromium fold came with even frames (its largest step 0.144); the 0.21 steps are the fade's own step over a long frame, as round 15 read.
+
+**The unit test** (`tests/components/custom/dock/dockMorphMeasure.fade.test.ts`, +32 −1). A new case gives the seat's icon its own `filter: brightness(0.9)`, folds, runs one frame (the fade's first: the icon's style holds the first keyframe, `brightness(0.9) opacity(0)`), and opens the dock again. It logs each read of the icon's computed style, with the icon's inline filter and its fade's state, and the cancel of the fade, with the inline filter then (the cancel wrapped on the fake animation). At the cancel the icon's filter is `brightness(0.9)`, the entry just before it is a read of `brightness(0.9)` with the fade `paused`, and the new fade ends on `brightness(0.9) opacity(1)`. Over round 15's source it fails (`expected -1 to be greater than 0`: no cancel sees the icon's own filter) and the other twelve pass (`readings/r16/r15-fade-unit.txt`); over the swap alone it fails at the read (`expected 'read brightness(0.9) opacity(0), the …' to be 'read brightness(0.9), the fade paused'`, `swap-fade-unit.txt`); on the cure all 13 pass (`cure-fade-unit.txt`). happy-dom starts no transitions, so the case reads the order, not the transition.
+
+Round 15's sections follow as written then, with their figures (`r15/ROOT.md`, `readings/r15/`); where this round read a cell again it is in the tables above.
+
+### Round 15, B1: a seat inside a `display: contents` wrapper
+
+**Cause.** At the place a persistent region moves to, round 14 set the fade's `opacity()` filter on each element child of the region (`facesOf`), so that a rim in the slot keeps the dock's box as its containing block. A child with `display: contents` generates no box, so a filter on it paints nothing, and what it holds painted at full strength from the change's first frame, beside its copy at the old place. daraksha's SiteDock fills `#persistent-end` with `<div id="dock-persistent-end" class="contents">`, into which its Motion page teleports Play and Throw.
+
+**Cure** (`dockMorphMeasure.ts`, `facesOf`: code +5 −1, its comment +5 −3; `readings/r15/r15-change.diff`): the faces are the boxes the region's content makes. A `display: contents` element is replaced by its children, at any depth; any other element child is a face. The comment above it names what takes no fade: the region's own paint (a background, a border, `::before`, `::after`) and a bare text node in the region or in such a wrapper. No consumer paints the region itself or places text in it bare (daraksha's HeadDock positions its two regions and gives them no paint, and it does not fold; fourier's and keyframes' regions hold one component each; read from each `origin/master`).
+
+**Readings** (`readings/r15/<engine>-c14.json`, `-c14-dark.json`, `-c14-base.json`, `-c14rt-1.json`, `-c14rt-2.json`, `-c14rt-dark.json`; `tools/critic-r14/sum-c14.py`, `sum-c14rt.py`; `readings/r15/sums.txt`). The dot where the real region now puts it: its share in the change's first frame, then its largest one-frame step, an open and a fold each.
+
+| cell | engine | the release | round 14 | the cure |
+| --- | --- | --- | --- | --- |
+| `contents`, held clock, light, pixels | Chromium | 1.00 and 0.92 in the first frame | 1.00 in the first frame, open and fold; the copy at the old place 1.00 too | 0.052 in the first frame, then 0.124 a frame at most; the copy 1.00, then falls |
+| | WebKit | 1.00 and 0.95 | 1.00; the copy 1.00 | 0.052, then 0.124 at most |
+| `contents`, held clock, dark | Chromium | not read (the critic: 1.00 in the first frame) | 1.00 | 0.043 and 0.038, then 0.124 at most |
+| | WebKit | not read | 1.00 | 0.043, then 0.124 at most |
+| `contents`, page clock, light, the model (2 reads, open and fold) | Chromium | not read | 1 in the first painted frame in all four | 0 in the first painted frame, then at most 0.132 to 0.150 a frame |
+| | WebKit | not read | 1 in all four | 0, then at most 0.152 to 0.21 a frame |
+| `contents`, page clock, dark (1 read) | Chromium | not read | 1 | 0, then at most 0.136 and 0.205 |
+| | WebKit | not read | 1 | 0, then at most 0.193 and 0.21 |
+| `direct` (the control), held clock, light and dark | both | 1.00 and 0.93 to 0.96 in the first frame (the critic, light) | 0.052 (dark 0.043), then 0.124 at most | the same as round 14 |
+| `pseudo`: the region's own `::before` | both | 1.00 (the critic) | 1.00 in the first frame; the copy 1.00 | **1.00 in the first frame; the copy 1.00**: what the region paints itself takes no fade, as named |
+
+The 0.21 on the page's own clock is the fade's own step over a long frame: its clock carries at most 33 ms of the 140 ms in one frame (round 14's cells read the same). In every `contents` read of the cure the dot rises from 0 at its new place on the fade's own curve, as `direct` does, in both engines and both schemes.
+
+### Round 15, B2: a site's own filter transition on a seat, in WebKit
+
+**Cause.** `start()` writes each animation's first keyframe into the element's own style, so the change's first frame paints the start in WebKit, which can paint a frame before it applies an animation made in the same task. On a seat, round 14 wrote `filter: … opacity(0)` there and gave the seat its own filter back only when the fade ended. In WebKit that write starts a site's own transition of the seat's `filter` (`transition: all`, or one naming `filter`, unlayered so `a11y-overrides.css` leaves its clock); it runs under the fade toward `opacity(0)`, and when the fade lets go the seat shows it, about 0 in one frame, then comes back. Chromium starts no transition of a property a script animation is running.
+
+**Cure** (`dockMorphMeasure.ts`: code +11 −3, comments +7 −2): `ownFilters()` gives each face its own inline filter back; the fade's clock calls it on the fade's second frame (`step`'s tick, once, the frame after `adopt`), and `letGo` calls it after cancelling. From the second frame the fade's paused animation paints the seat; a site's transition the write started turns back at once, under the fade, and is done long before the fade ends (it ran one frame forward), so nothing in the seat's own style changes when the fade lets go. (Round 16: that holds for an open or a close. A change made before the fade's second frame went through `letGo`, which cancelled the fades before giving the faces their filters back; cured above.) The fade's first frame is still painted from the element's own style in both engines.
+
+**Readings.** The dot where the real region puts it, with a site's transition on it. Held clock, pixels (`<engine>-c14.json`, `-c14-dark.json`):
+
+| cell | engine | round 14 | the cure |
+| --- | --- | --- | --- |
+| `tfilter` (`transition: filter 200ms ease-out`), light and dark | WebKit | 0.052 (dark 0.043) in the first frame, then **0.49 in one frame** at the fade's end (0.486 to 0.491, the tenth frame), open and fold | 0.052 (0.043), then 0.124 a frame at most |
+| | Chromium | 0.052 (0.043), then 0.124 at most | the same |
+| `tall` (`transition: all 150ms ease`), light | WebKit | 0.052, then **0.295 and 0.314 in one frame** at the end | 0.052, then 0.124 at most |
+| | Chromium | 0.052, then 0.124 at most | the same |
+
+Page clock, the model (`<engine>-c14rt-1.json`, `-2.json`, `-dark.json`; 2 reads of each in light, 1 of `tfilter` in dark; open and fold each):
+
+| cell | engine | round 14 | the cure |
+| --- | --- | --- | --- |
+| `tfilter` | WebKit | rises to 0.931 to 0.990, then **0 in one frame** at 222 to 258 ms after the change (frames of 33 to 60 ms), back above 0.9 100 to 130 ms later, in all six | 0 in the first painted frame, then rises at most 0.157 to 0.21 a frame, never back down (its lowest after first reaching 0.9: 0.925 to 1) |
+| | Chromium | 0, then at most 0.133 to 0.150 a frame | 0, then at most 0.141 to 0.21 |
+| `tall` | WebKit | rises to 0.906 to 0.997, then **0 in one frame** at 223 to 265 ms, in all four | 0, then at most 0.154 to 0.21 a frame, never back down (0.906 to 0.975) |
+| | Chromium | 0, then at most 0.149 to 0.150 | 0, then at most 0.150 to 0.21 |
+
+No frame of the cure carries more than 0.21 of the seat's change in either engine: the fade's own step over a long frame, as in `direct`.
+
+**The unit test** (`tests/components/custom/dock/dockMorphMeasure.fade.test.ts`). Round 14's case for a host's opacity now reads the seat's fade from its animation (`opacity(0)` to `opacity(1)`). A new case puts a button with its own `filter: brightness(0.9)` inside a `display: contents` wrapper in the seat and folds: the wrapper takes no animation; the button's fade runs from `brightness(0.9) opacity(0)` to `brightness(0.9) opacity(1)`; its style holds the first keyframe through the fade's first frame and is `brightness(0.9)` again from the second, the fade paused at 16 ms. Over round 14's source it fails (`expected [ FakeAnimation{ …(7) } ] to have a length of +0 but got 1`, the wrapper's animation) and the others pass (`readings/r15/r14-fade-unit.txt`).
+
+### Round 15, S3: a hold that a change other than a change back lets go
+
+**Cause.** A change made while a fade runs that does not return to the box the fade leaves cancels each copy's animation and fades every copy out. The hold's ease of the overlap's ink and tier was cancelled with the rest, and the hold fell back to its first keyframe, written into its style when it was made: the old posture's ink and the old veil tier, in one frame, as it began to fade out.
+
+**Cure** (`dockMorphMeasure.ts`: code +5; the three comments that say what a change mid-fade does, +6 −5): in that branch the hold takes the `background-color`, `backdrop-filter` and `--dock-t` its computed style showed (the `look` the loop already reads before it cancels) into its own style, then fades out as before.
+
+**Readings** (`probe-s3.mjs`, `readings/r15/<engine>-s3.json`; 2 reads per tree; the hold through the fold's first three frames, then from the change):
+
+| | engine | round 14 | the cure |
+| --- | --- | --- | --- |
+| the hold's `--dock-t` and background alpha: at the fold's third frame; then from the change on | Chromium | 0.800 and 0.0920; **then 1.000 and 0.1000 from the change's own task**, held there as it fades out | 0.800 and 0.0920; then 0.800 and 0.0920 throughout its fade out |
+| | WebKit | the same as Chromium, in both reads | the same as Chromium, in both reads |
+| the hold's strength from the change | both | 1, 0.91, 0.80, 0.678, 0.549, 0.419, 0.291, 0.171, 0.065, then gone | the same |
+
+The probe's dock has a live backdrop, so the tier's step reads here as the background's alpha; on a static backdrop the same step is the veil image's tier, which round 14's B3 band measured at up to 9.46 levels by day. A unit case reads the same from the hold's style with the engine's eased look stubbed in (`rgb(1, 2, 3)`, `blur(7px)`, `0.5`): over round 14's source it fails (`expected '' to be 'rgb(1, 2, 3)'`). The probe's change of size is the page's own (`min-inline-size` set in the same task as the open), so the copies at both old boxes move with the root's new layout in that frame; that is the construction's, not the fade's, and the probe reads only the hold's look.
+
+### Round 15, S1: the dock's shadow when a site turns it off during the fade (a named residual)
+
+By the orchestrator's ruling (17:09) this is accepted for 11.2.0 and its cure goes to 11.2.1's reduced-motion lane. With daraksha's veil set three frames after the fold (it turns the dock's shadow off with the plate), the shadow at the folded box rises with the incoming glass and then drops its whole remaining value in one frame at the fade's end: this round, 0.053 and 0.058 in Chromium (32 and 38 ms frames) and 0.056 and 0.051 in WebKit (60 and 65 ms frames) (`<engine>-veil-after3.json`, `sumveil.py`), where the shadow at rest is 0.12 to 0.14 and the release follows the site's 233 ms fade at most 0.015 a frame. Round 12 dropped 0.103 to 0.119 there. The copies carry the shadow the root had at the change while the root's own is held off, and a site's change of the root's shadow during the fade shows only when the hold lifts. With the veil set before the fold the shadow's largest step is 0.018 in Chromium and 0.059 and 0.063 in WebKit (over 31 and 39 ms frames), where round 14 read 0.013 to 0.014 and 0.040 to 0.062.
+
+### Round 15: the fade's own cells, and round 14's cures, read again
+
+On `b15-cure` against `cr14-cure`, the same probes (`readings/r15/sums.txt`, "the fade's own cells"):
+
+| cell | engine | round 14 | the cure |
+| --- | --- | --- | --- |
+| the fold on scroll: the largest one-frame step at either place; the overlap's lowest strength | Chromium | 0.212 and 0.16; 1 | 0.21 and 0.21; 1 |
+| | WebKit | 0.21, 0.21; 1 | 0.21, 0.21; 1 |
+| the fold in dark | Chromium | 0.209, 0.151; 1 | 0.15, 0.21; 1 |
+| | WebKit | 0.21, 0.21; 1 | 0.21, 0.21; 1 |
+| keyframes' shape (Play its one persistent seat), open then close: the largest step | Chromium | 0.122 to 0.136 | 0.113 to 0.147 |
+| | WebKit | 0.138 to 0.207 | 0.144 to 0.207 |
+| the rim's hand-off, the dock opened again two frames into the fold: the step at the hand-off; the largest over the 9 frames after | Chromium | 0 at 0.79; 0.155 to 0.157 | 0 at 0.79 to 0.792; 0.143 to 0.157 |
+| | WebKit | 0 at 0.79; 0.161 to 0.167 | 0 at 0.79; 0.166 |
+| a CSS entrance the page has ended, the copy at the old place: the largest step | Chromium | 0.210, 0.150 | 0.210, 0.210 |
+| | WebKit | 0.210, 0.210 | 0.210, 0.210 |
+| a page's 3000 ms animation, the dock opened again two frames in: the copy behind the page; the step at the reopen (the page's own advance over that frame) | Chromium | 0, 0; 26.6, 34 ms | 0, 0; 25, 33.2 ms |
+| | WebKit | 0, 0; 86, 88 ms | 0, 0; 86, 108 ms |
+| daraksha's veil 60 ms before the fold: the seat where the dock goes, its largest step; the seat against the host's value on its region times the fade's strength | Chromium | 0.080, 0.083; within 0.001 | 0.091, 0.083; within 0.001 |
+| | WebKit | 0.018, 0.016; within 0.001 | 0.022, 0.017; within 0.001 |
+| the veil three frames after the fold: the same | Chromium | 0.21, 0.187; within 0.001 | 0.15, 0.208; within 0.001 |
+| | WebKit | 0.233, 0.255, where the host's own value falls 0.259 and 0.302 over the same frame; within 0.003 | 0.241, 0.273, where the host's own falls 0.281 and 0.280; within 0.004 |
+| the leak cell (`inf`, 6 folds and opens): twins alive after two forced collections; removed copies | Chromium | 0; 0 | 0; 0 |
+| | WebKit: twins made, their state at the read | 24, idle | 24, idle |
+
+The first frame of every fold reads as before: the seat 0 at its new place and 1 at its old, the glass 0 and 1, the faces 1 and 0. The largest fold steps of 0.21 in Chromium are rows the painted read takes 2 to 4 ms after the frame before, the fade's own step over a long frame landing in them (the 33 ms cap); round 14's second fold read and this round's first dark one show 0.15 to 0.16 where the frames came evenly. B3's band (the capsule critic's `veil` cell) was not read again: this round changes no copy's tier and nothing a fold without a change mid-fade runs through.
+
+Round 14's three cures stand as round 14 read them; its sections follow, as written then, with their figures (`r14/ROOT.md`, `readings/r14/`). Where this round read a cell again it is in the table above.
+
+### Round 14, B1: a copy's animations outlive it
 
 **Cause.** For each animation in a moved region the fade sets a twin on the region's copy, and a copy is taken away by `remove()` alone, on a change back and at the fade's end. A paused animation, or a running one not yet finished, stays on the document's timeline when its target leaves the document, and keeps its target alive. So each removed copy that carried one stayed in memory with its subtree, and since round 12 a page's loop ran on in every removed copy, keeping the page's frames going after the page had stopped its own.
 
@@ -60,7 +226,7 @@ WebKit gives a script no way to force a collection, so its cells count what is s
 
 The resting page (Chromium; 12 folds and opens with a page's loop on the seat, then the page cancels its loop, so nothing on the page moves; the main thread's task time over 2 s at about 2.5, 8.6 and 14.6 s after the cancel; then, after two forced collections, Blink's count of live DOM nodes): the release 0.1, 0.1, 0.1 ms and 141 nodes; round 12 32.8, 32.9, 33.1 ms and 358; **the cure 0.1, 0.1, 0.1 ms and 142**. No style recalculation and no layout ran in any window. These are the critic's figures for its `cr13-alt`, read again on this round's tree.
 
-### B2: a host's fade of the dock
+### Round 14, B2: a host's fade of the dock
 
 **Cause.** At the place a region moves to, round 12's fade animated the region's own `opacity` from 0 to the value it read in the change's task, wrote that first keyframe into the region's style, and set the plate to `opacity: 0` and its copies' opacity from that read. A script animation on `opacity` covers the element's own opacity, CSS transitions on it included, and its keyframes were fixed at the change. So a host's transition of the dock already running at the change went on unseen under the fade, and a host's change during the fade started no transition at all (the element's own opacity was the fade's inline 0 before and after it). When the fade ended, the dock took the host's value in one frame.
 
@@ -132,7 +298,7 @@ So the 0.109 and 0.187 at the fade's end in Chromium's first read are that end o
 
 The first frame of every fold reads as before: the seat 0 at its new place and 1 at its old, the glass 0 and 1, the faces 1 and 0.
 
-### B3: a static plate's veil under Reduce Motion
+### Round 14, B3: a static plate's veil under Reduce Motion
 
 **Cause.** A static dock (`data-backdrop-mode="static"`) paints its plate as the live plate's veil laid over `--card` as an image, `linear-gradient(var(--glass-veil), var(--glass-veil)), var(--card)` (adaptive-legibility.css), and the veil's alpha is the tier the plate lerps on `--dock-expand-t` (dock.css). Under Reduce Motion that scalar takes its new value in the change's own frame, and every plate copy is a clone of the plate under the live root, so it reads the new value too. The fade's paint record (`first()`), the leaving copy's look and the overlap's ease carried `background-color`, `border-color` and `backdrop-filter` only. In the live mode the veil is the background colour, which they carry; in the static mode the colour is `--card` in both postures, so the overlap eased nothing, and the leaving glass, the coming glass and the overlap all painted the new tier from the change's first frame.
 
@@ -179,14 +345,14 @@ In the overlap by day the hold's tier now takes 9 frames of no more than a fifth
 
 **The unit test** gains one case: on a fold the glass that leaves keeps `--dock-expand-t: 1` and the glass that comes `0`; the hold reads `var(--dock-t)`, starts at `1`, and its ease carries `--dock-t` from `1` to `0`, paused and stepped on the fade's clock. Over the row at 14:55 it fails (`expected '' to be '1'`) and the other nine pass (`readings/r14/pre-fade-unit.txt`); on the cure all 10 pass (`cure-fade-unit.txt`).
 
-**What it leaves.** A change made during a fade that is not a change back (each copy fades out where it stands and the new box fades in) cancels the hold's ease, and the hold then shows its first keyframe's colour and tier as it fades out, not what it showed. That was so for its colour before this round; it is not read, and a change back, which is how a dock is changed inside 140 ms, does not take that path.
+**What it left** (round 15 cures it: "Round 15, S3" above). A change made during a fade that is not a change back (each copy fades out where it stands and the new box fades in) cancels the hold's ease, and the hold then shows its first keyframe's colour and tier as it fades out, not what it showed. That was so for its colour before this round; it is not read, and a change back, which is how a dock is changed inside 140 ms, does not take that path.
 
 ### What the filter brings with it
 
-- **A containing block.** A filter makes its element the containing block of absolutely and fixedly placed descendants, which an opacity does not. So at the new place the fade's filter is on each child of a persistent region, and a rim in the persistent slot, placed against the dock's box, keeps its box. A text node placed directly in a persistent slot, with no element around it, takes no filter, and would show at its new place at full strength in the change's first frame. No consumer places one there (fourier's `#persistent-end`, keyframes' `#persistent` and daraksha's seats each hold a component whose root is the seat), and it is not read. The copy at the old place is placed absolutely, so it is that containing block already.
+- **A containing block.** A filter makes its element the containing block of absolutely and fixedly placed descendants, which an opacity does not. So at the new place the fade's filter is on each box a persistent region's content makes, through a `display: contents` wrapper to what it holds (round 15), and a rim in the persistent slot, placed against the dock's box, keeps its box. What the region paints itself (a background, border, `::before` or `::after` a site gives it) and a text node placed bare in the region or in such a wrapper take no filter, and show at their new place at full strength in the change's first frame (the `pseudo` cell, round 15). No consumer paints a region itself or places text in one bare: fourier's `#persistent-end` and keyframes' `#persistent` each hold a component whose root is the seat; daraksha's SiteDock wraps its `#persistent-end` in a `display: contents` div that holds the Motion page's Play and Throw, which the walk reaches; daraksha's HeadDock places its two regions and paints neither, and does not fold (each read from its `origin/master`). The copy at the old place is placed absolutely, so it is that containing block already.
 - **A lens.** A filter on an element, like an opacity under 1, makes it the backdrop root of a lens inside it (morph.css's fence, "NO FILTER ON AN ANCESTOR OF A LENS", is about authored CSS at rest). Round 12's fade set the region's opacity for the same 140 ms. On a bare page (`probe-glass.mjs`, `readings/r14/glass-*.json`), a glass box at `filter: opacity(0.5)` paints as one at `opacity: 0.5` to within 2 levels of 255 in Chromium (mean 0.3) and 1 in WebKit (mean 0), and a glass box at full strength inside a parent at `filter: opacity(0.5)` paints as inside a parent at `opacity: 0.5` to within 1 level in both (means 0.13 and 0). A lens inside a seat in a dock is not read.
-- **A host's own filter on a seat.** The fade's filter is the element's own computed filter at the change with `opacity(k)` after it, so a host's filter shows through, held at its value at the change for the 140 ms. A dock icon button's press darkening (`brightness`, at most 4 %, `icon-button.css`) on a persistent seat pressed as the dock changes, or a host's filter transition on a seat, takes its live value when the fade ends. A host filter that itself ends in `opacity()` would be read as the fade's strength. None of these is read.
-- **The dock's shadow.** As in round 12, the root's `box-shadow` is off for the fade and the glass copies carry the shadow the root had at the change, now at the plate's opacity. A host that changes the root's shadow during the fade (daraksha's veil turns it off with the plate) has its own value show when the fade ends: the 0.046 to 0.052 step above, at the shadow's darkest point, where the shadow at rest is 0.12 to 0.14. Round 12 stepped 0.111 to 0.119 there. Curing it needs the copies to show the shadow the host's rule gives the root each frame while the root's own is held off, and I found no way to read that value without lifting the hold; it is not taken this round.
+- **A host's own filter on a seat.** The fade's filter is the element's own computed filter at the change with `opacity(k)` after it, so a host's filter shows through, held at its value at the change for the 140 ms. A dock icon button's press darkening (`brightness`, at most 4 %, `icon-button.css`) on a persistent seat pressed as the dock changes takes its live value when the fade ends. A host's transition of a seat's filter that the fade's first-keyframe write starts in WebKit turns back from the fade's second frame, under the fade (round 15's B2, read); one the host starts itself during the fade runs under the fade and shows when it ends, and a host filter that itself ends in `opacity()` would be read as the fade's strength (neither read).
+- **The dock's shadow.** As in round 12, the root's `box-shadow` is off for the fade and the glass copies carry the shadow the root had at the change, at the plate's opacity. A host that changes the root's shadow during the fade (daraksha's veil turns it off with the plate) has its own value show when the fade ends: 0.051 to 0.058 in one frame this round, where the shadow at rest is 0.12 to 0.14. Accepted for 11.2.0 as a named residual by the orchestrator's ruling, its cure for 11.2.1's reduced-motion lane ("Round 15, S1" above).
 
 ### What a copy does with each kind of animation in the region, at the fold
 
@@ -225,11 +391,11 @@ Landed as `64ba4a8df`, byte for byte `rows/GM-8.patch` (`08ac83a6…`). Round 6 
 
 ## G-HF-CAR-1: the carousel hero in WebKit with atlas's wheel
 
-A reading only, and it stands: no carousel or deck file changed between `d515ec44b` and `b172fbfed`. In WebKit with atlas's wheel the hero steps back about 21 px in every turn and then jumps 29 px on (`r1/ROOT.md`). The deck row for 11.2.x stands as written there.
+A reading only, and it stands: the release is unchanged since round 15 (`b172fbfed`), and no carousel or deck file changed between `d515ec44b` and `b172fbfed`. In WebKit with atlas's wheel the hero steps back about 21 px in every turn and then jumps 29 px on (`r1/ROOT.md`). The deck row for 11.2.x stands as written there.
 
 ## The ports for atlas's line
 
-Atlas's `u/sp-integ-glass-o29`, still at `c51ee18a6`. Neither port changed this round (`o29/GM-5.patch` `52f0aa03…`, `o29/GM-6.patch` `26f03bc1…`). GM-12 is not ported: the line has no fade.
+Atlas's `u/sp-integ-glass-o29`, still at `c51ee18a6`. Neither port changed this round (`o29/GM-5.patch` `52f0aa03…`, `o29/GM-6.patch` `26f03bc1…`, byte for byte `r15/o29/`). GM-12 is not ported: the line has no fade.
 
 - **`o29/GM-5.patch`** is the release row with the line's `0s` clock under Reduce Motion; its `.vue` is byte-identical to the release row's. Round 7 and its critic read it on the line in both engines, and the round-13 critic type-checked it and ran its test files there again (52 of 52). **Sound to port: yes**, with the five cases the release's commit names.
 - **`o29/GM-6.patch`** is round 1's, byte-identical: `02d13a4c7`'s `layoutBoxOf` and its unit test, onto the line's `useDockRunMark.ts`. **Sound to port as code**; not read in a browser on the line.
@@ -238,33 +404,33 @@ The line's suite, like for like (the round-7 critic's run, `readings/critic-r7/s
 
 ## Unit suites on the release
 
-- The fade's test file: 10 of 10 pass on the cure (`readings/r14/cure-fade-unit.txt`, 15:33); over round 12's source the two cases B1 and B2 added fail and the seven before pass, and over the row at 14:55 the case B3 added fails and the nine before pass (above).
-- The lane's test files (the rim's, the seam's, the dock's and the overlay's directories and the token mirror, `tools/r14/units.sh`, then `units-v.sh` on the cure from 15:33, each under `guarded --light`): the cure 41 files, 391 passed, 1 expected fail, 1 skipped; round 12's row 41, 388, 1, 1; the release 40, 381, 1, 1 (`readings/r14/b14-*-units.txt`). The skip is `dock-trigger-subpath.test.ts`, which waits on a built `dist/`.
-- The src type-check on the cure is clean (`cure.tsc-src.txt`, 15:30); the test type-check has the release's 2 errors, both in `FourierField.smoke.test.ts`'s self-import of a subpath that resolves only once `dist/` is built (`cure.tsc-test.txt`).
-- The cure's whole suite (`tools/suites.sh` under `guarded`, 16:01 to 16:04, `readings/suites/r14-cure.*`): the src type-check clean, the test type-check the release's 2 errors, and against the release at `b172fbfed` (round 12's `r12-base` run, `tools/r11/suite-diff.mjs`) 2884 tests against 2874, 39 failing in both, the same 42 failing names; none fails only on the cure. The 10 more are the fade's test file.
+- The fade's test file: 13 of 13 pass on the cure (`readings/r16/cure-fade-unit.txt`); over round 15's source the case this round adds fails and the twelve before pass (`r15-fade-unit.txt`), and over the swap alone the same (`swap-fade-unit.txt`).
+- The lane's test files (the rim's, the seam's, the dock's and the overlay's directories and the token mirror; `tools/r16/units.sh`, each under `guarded --light`): the cure 41 files, 394 passed, 1 expected fail, 1 skipped (`readings/r16/cure-units.txt`); round 15 read 41, 393, 1, 1. The skip is `dock-trigger-subpath.test.ts`, which waits on a built `dist/`.
+- The src type-check on the cure is clean (`cure.tsc-src.txt`); the test type-check has the release's 2 errors, both in `FourierField.smoke.test.ts`'s self-import of a subpath that resolves only once `dist/` is built (`cure.tsc-test.txt`).
+- The cure's whole suite (`tools/suites.sh` under `guarded`, 18:31 to 18:34, `readings/suites/r16-cure.*`): the src type-check clean, the test type-check the release's 2 errors, and against the release at `b172fbfed` (round 12's `r12-base` run, `tools/r11/suite-diff.mjs`) 2887 tests against 2874, 39 failing in both, the same 42 failing names; none fails only on the cure. Against round 15's cure (2886) the same 42 names. The 13 more than the release are the fade's test file.
 
 ## Where this lane meets the others
 
-LANDING.md has the stacks (`readings/r14/stack.txt`). On `b172fbfed` the one other lane's patch that still applies forward is the sheet lane's `cure.patch` (`5d200f87…`); GM-12 applies alone, over it and under it, and they share no file. The surfaces lane's four, GM-4b, GM-8, GM-5 and dock-safari's `landing-11.1.3.patch` reverse-apply. `cure.patch`, `rows/GM-12.patch` and `b14-cure`'s src and tests give one tree (`4034c81b…`; at 14:55, before B3, `dc7d7a2f…`). The capsule slot's `M-26.patch` (`6af83e43…`, cut over round 12's GM-12) does not apply over this round's; a three-way merge meets seven places in `dockMorphMeasure.ts`: four where M-26 handles the capsule's plate by its opacity as round 12 handled the dock's, and three where B3's tier meets M-26's `copy()`, overlap loop and hold. LANDING names every line of GM-12 that moved this round and the re-cut at each (`readings/r14/capsule-over-gm12.txt`).
+LANDING.md has the stacks (`readings/r16/stack.txt`). On `b172fbfed` two other lanes' patches still apply forward: the sheet lane's `cure.patch` (`5d200f87…`) and the slider press lane's `cure.patch` (`47d01a5f…`). GM-12 applies alone, over each and under each, shares no file with either, and in one order (the release, the slider press row, the sheet row, then GM-12) nothing fails (`readings/r16/order-rc4-rc5.txt`). The surfaces lane's four, GM-4b, GM-8, GM-5 and dock-safari's `landing-11.1.3.patch` reverse-apply. `cure.patch`, `rows/GM-12.patch` and `b16-cure`'s committed tree give one tree (`7c959036…`). The capsule slot's `M-26.patch` (`6af83e43…`, unchanged since 14:07, cut over round 12's GM-12) applies over round 12's GM-12 and not over this round's; a three-way merge of `dockMorphMeasure.ts` meets the same seven places as in round 15, each 5 lines lower from `letGo` on: this round's lines 968, 1017 to 1022, 1077, 1103 to 1106, 1118 to 1123, 1132 and 1275 (`readings/r16/capsule-over-gm12.txt`); this round's change to `letGo` merges with M-26 without a conflict. LANDING names every line of GM-12 that moved since round 12's row, by patch line and source line, and the re-cut at each.
 
 ## Trees and readings
 
-**Readings.** `readings/r14/` holds every browser read of the round (each named `<engine>-<cell>.json`, with its part's log), the chain log, the build log, the cut, the stack and capsule checks, the units, the fade test on each row, the type-checks, the change against round 12's row (`r14-change.diff`) and B3's change alone (`r14-veil-change.diff`). `readings/r14/r14-pre-veil-GM-12.patch` is the row as written at 14:55, and `stack-1455.txt` the stack read then. `readings/r14/sums.txt` has every figure above (`tools/r14/sums.sh`). `readings/r14/r12-GM-12.patch` is round 12's row as this round's trees took it.
+**Readings.** `readings/r16/` holds every browser read of the round (each named `<engine>-<cell>.json`, with its part's log), the chain log, the build log, the cut (`cut.txt`), the stack, order and capsule checks, the moved lines since round 12 (`moved-since-r12.txt`), the units, the fade test over round 15's source and over the swap alone, the type-checks, round 15's `cure.patch` as the tree took it (`r15-cure.patch`) and this round's change against it (`r16-change.diff`). `readings/r16/sums.txt` has every figure above (`tools/r16/sums.sh`).
 
-**Trees.** `trees/b14-base`, `b14-r12`, `b14-pre` and `b14-cure` (29 to 30 MB each) hold archives of the release, with round 12's row, the row at 14:55 or this round's, each tree's witness pages, and nothing of any branch; their `node_modules` are links to the main checkout's install. Their readings are taken. The permission check refused `rm -rf` of `b14-pre` by literal path at 16:04; I did not try another way, nor the other three. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` as not deleted, and can be removed with no loss. The trees of earlier rounds in `trees/` are not this round's.
+**Trees.** `trees/b16-cure` (the release with round 15's row and this round's change committed, and its witness page; 30 MB) was deleted at 18:36, once every reading above was taken, and `b16-r15` at 18:19; each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Either is remade by `tools/r16/tree.sh` (`b16-cure`: `tree.sh b16-cure b172fbfed readings/r16/r15-cure.patch`, then `git apply` of `readings/r16/r16-change.diff`). The critics' trees (`cr*`) are not this seat's and were left; `cr15-cure` was read only.
 
 ## Deviations
 
-- B3 came into the round at 15:22, after the row had been written at 14:55. It is cured on top of B1 and B2 in the same tree, and the row at 14:55 is kept as the control (`b14-pre`), not round 12's.
-- B3 is witnessed on the capsule slot critic's own page and probe, as that critic read it (device scale 1, Playwright's held clock), so its figures compare with that critic's; this lane's painted probe reads strengths, not a veil's luminance.
-- The brief's line for B3 is that no frame takes more than a third of the change. Every static cell of the cure is under it but one, Chromium's fold at 1440 by day (0.36 of a 2-level change, B3 above), and the live cells by night in Chromium, which B3 does not touch, read 0.29 to 0.57 of a 1 to 2 level change on the row before it as on the cure.
-- The cure's whole suite, begun at 15:20, was ended by the orchestrator's stop at 15:22 and run again on the final cure (below).
+- The browser control is the round-15 critic's built tree `cr15-cure`, read only, in place of a new archive of the same commit with the same patch: it holds `1275225c…`, byte for byte round 15's `cure.patch`, and its build is that critic's from 17:45. No file of it was written.
+- The fade's own cells were read once per tree this round (round 15 read them twice); the change-back cells at the fade's first frame twice, and the page's animation twice.
 
 ## Not run
 
-- After B3's change the leak cells, the resting page, keyframes' shape, the rim's hand-off, the ended entrance and the page's 3000 ms animation were not read again; B3 adds no animation (the hold's ease carries one more property), and a copy is still dropped with every animation on it. The fold and daraksha's veil were read again (above).
+- The `pseudo` cell is the region's own paint, which the cure leaves at full strength by design; it is read and named, not cured.
+- A seat a site puts in a region during the fade (a keyed swap, a new element) takes no fade at the new place: the faces are the boxes the region held at the change (the round-15 critic's note). Not read.
+- B3's band (the capsule critic's `veil` cell), keyframes' shape, the ended entrance and the leak cells were not read again: this round changes only the order of `letGo`'s steps, which none of them reaches differently. Round 15's reads stand.
+- daraksha's own Motion page: the `contents` cell is its shape on my copy of fourier's dock, not daraksha's SiteDock.
+- A lens inside a seat in a dock (unchanged from round 14).
 - The `veil` cell with a capsule: that is the capsule slot's re-cut over this row.
-- A change made during a fade that is not a change back (B3, "What it leaves").
-- The hold's tier ease on a browser that does not animate a registered custom property: the dock's own morph rides the registered `--dock-morph-t` already, so such a browser is outside what the dock supports today; not read.
 - GM-5, GM-4b and GM-8 have landed and were not read again this round, nor were the ports for atlas's line (unchanged).
 - Safari itself (no `safaridriver`, by the brief), and frame cost (no GPU lane). Playwright's WebKit is the engine build, not the app.

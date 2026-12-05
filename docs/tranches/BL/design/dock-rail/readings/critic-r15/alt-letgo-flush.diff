@@ -1,0 +1,18 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index ecfd077..32b8e57 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -904,10 +904,11 @@ export function useDockExpandedSize(
+         }
+     }
+ 
+-    /** End the regions' fades in. */
++    /** End the regions' fades in, each face's own filter back and its style read while its
++     *  fade still holds it, so the write starts no transition of a host's. */
+     function letGo(): void {
+-        for (const [, animation] of regionFades) animation.cancel();
+         ownFilters();
++        for (const [el, animation] of regionFades) void getComputedStyle(el).filter, animation.cancel();
+         regionFades = [];
+         handed = [];
+     }

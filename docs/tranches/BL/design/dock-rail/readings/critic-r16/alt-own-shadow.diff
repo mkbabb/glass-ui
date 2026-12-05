@@ -1,0 +1,46 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 54f8ae0..e334143 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -832,6 +832,14 @@ export function useDockExpandedSize(
+         plate: Record<string, string>;
+     } | null = null;
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
++    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
++    let ownShadow: string | null = null;
++    const shadowBack = (root: HTMLElement) => {
++        // A shadow the page has written there since is the page's.
++        if (ownShadow === null || root.style.getPropertyValue("box-shadow") !== "none") return;
++        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
++        else root.style.removeProperty("box-shadow");
++    };
+     /** Each fade in where a region stands, with the filter its own style had before and the
+      *  one the fade wrote there. */
+     let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+@@ -967,7 +975,7 @@ export function useDockExpandedSize(
+ 
+         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+         // veil that hides it), with a running fade's stand-down lifted for the read.
+-        root.style.removeProperty("box-shadow");
++        shadowBack(root);
+         plate.style.removeProperty("visibility");
+         const style = getComputedStyle(root);
+         const shadow = style.boxShadow;
+@@ -1133,6 +1141,7 @@ export function useDockExpandedSize(
+         const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
++        ownShadow = root.style.getPropertyValue("box-shadow");
+         root.style.setProperty("box-shadow", "none");
+ 
+         // Each region the change moved fades out where it painted, as a copy, as it fades
+@@ -1277,7 +1286,8 @@ export function useDockExpandedSize(
+                 for (const el of allCopies(root)) drop(el);
+                 letGo();
+                 plate.style.removeProperty("visibility");
+-                root.style.removeProperty("box-shadow");
++                shadowBack(root);
++                ownShadow = null;
+                 for (const pane of panes()) hold(pane, null, 1);
+             },
+         };

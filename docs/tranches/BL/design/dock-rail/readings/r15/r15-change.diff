@@ -1,0 +1,244 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index af7958c..0f112ad 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -133,7 +133,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   gains its first current seat or loses it. The fade leaves the opacity of the plate and
+   of each seat to the host: its own strength is an `opacity()` filter after the element's
+   own, so a host's fade of the dock (a veil), running at the change or begun during it,
+-  goes on under the fade, which ends on the host's value. What fades out at its old place
++  goes on under the fade, which ends on the host's value. Where a persistent region now
++  stands the fade is set on each box its content makes, through a `display: contents`
++  wrapper; the region's own background and pseudo-elements, and text placed in it bare,
++  show there at once. What fades out at its old place
+   is a deep clone, kept for the fade with its ids and names dropped, and taken away with
+   every animation set on it. In it glass's own animations
+   (a rim's glide) and any not running hold where they stood; the page's running ones run
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 47912e3..ecfd077 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -736,12 +736,18 @@ export function useDockExpandedSize(
+         return [...rigidRegions(root), ...own];
+     }
+ 
+-    /** What a region's fade in is set on: a region placed in the dock's box, or each child of
+-     *  a persistent region, as a filter there would make the region the box that a rim in
+-     *  its slot is placed in. */
++    /** What a region's fade in is set on: a region placed in the dock's box, or each box a
++     *  persistent region's content makes, as a filter on the region would make it the box
++     *  that a rim in its slot is placed in. A `display: contents` wrapper makes no box and
++     *  a filter on it paints nothing, so the fade goes through it to what it holds. The
++     *  region's own paint and a bare text node in it take no fade. */
+     function facesOf(region: HTMLElement): Array<HTMLElement | SVGElement> {
+         if (!region.matches(".dock-persistent")) return [region];
+-        return [...region.children].filter((el) => el instanceof HTMLElement || el instanceof SVGElement);
++        const boxes = (el: Element): Array<HTMLElement | SVGElement> =>
++            getComputedStyle(el).display === "contents"
++                ? [...el.children].flatMap(boxes)
++                : el instanceof HTMLElement || el instanceof SVGElement ? [el] : [];
++        return [...region.children].flatMap(boxes);
+     }
+ 
+     function first(): void {
+@@ -797,12 +803,13 @@ export function useDockExpandedSize(
+      * back to the box a running fade leaves (an open closed at once) plays that fade back
+      * from where it stands, the overlap still held and each region taking up the strength
+      * its copy there shows and, of glass's own animations, what the copy drew. Any other
+-     * change made while a fade runs fades every copy out from the strength it shows and
+-     * fades the new box in.
++     * change made while a fade runs fades every copy out from the strength it shows, the
++     * overlap's in the look its ease shows, and fades the new box in.
+      * THE FADE'S CLOCK is the one the dock's springs step by (`frameStep`). Every animation
+      * it runs starts paused at its first keyframe, written in the element's own style too,
+      * so the change's first frame paints the start whether or not the engine has applied an
+-     * animation made in the same task. They step together from that frame on, the faces'
++     * animation made in the same task; a region's faces have their own style back from the
++     * second frame (`ownFilters`). They step together from that frame on, the faces'
+      * own fades and the leaving face's hide with them, and a long frame (the change's own
+      * layout and paint) carries at most 33 ms of the fade.
+      * [2026-12-01 · 11.2.0] ~~the box and the plate changed size in one frame while only
+@@ -846,9 +853,14 @@ export function useDockExpandedSize(
+      *  has ended by then. */
+     function step(clock: NonNullable<typeof fading>): void {
+         let last: number | null = null;
++        let lifted = false;
+         const tick = (now: number) => {
+             if (fading !== clock) return;
+             if (last === null) clock.adopt();
++            else if (!lifted) {
++                lifted = true;
++                ownFilters();
++            }
+             clock.follow();
+             const by = last === null ? 0 : frameStep(now, last);
+             last = now;
+@@ -881,13 +893,21 @@ export function useDockExpandedSize(
+         requestAnimationFrame(tick);
+     }
+ 
+-    /** End the regions' fades in, each back to the filter its own style gave it. */
+-    function letGo(): void {
+-        for (const [el, animation, own] of regionFades) {
+-            animation.cancel();
++    /** Give each face a region's fade in is set on the filter its own style had. The fade's
++     *  second frame does it, once the fade's animation paints its start: the first
++     *  keyframe's write starts a host's transition of the face's filter in WebKit, which
++     *  then turns back under the fade and is done long before the fade lets go. */
++    function ownFilters(): void {
++        for (const [el, , own] of regionFades) {
+             if (own) el.style.setProperty("filter", own);
+             else el.style.removeProperty("filter");
+         }
++    }
++
++    /** End the regions' fades in. */
++    function letGo(): void {
++        for (const [, animation] of regionFades) animation.cancel();
++        ownFilters();
+         regionFades = [];
+         handed = [];
+     }
+@@ -1025,8 +1045,8 @@ export function useDockExpandedSize(
+         // A fade already running. A change back to the box the running fade leaves plays
+         // its copies back from where they stand: the leaving box's copies return, the others
+         // fade out with the look they showed, and the overlap stays held while its ink eases
+-        // back. Any other change: each copy keeps the box it painted and fades out from the
+-        // strength it shows, and the new box fades in whole.
++        // back. Any other change: each copy keeps the box it painted, the hold the look its
++        // ease showed, and fades out from the strength it shows; the new box fades in whole.
+         // A copy sits in the root, so the change moved it with the root: put it back first.
+         const running = allCopies(root);
+         for (const el of running) {
+@@ -1053,8 +1073,14 @@ export function useDockExpandedSize(
+                 if (el.dataset.copy === "glass") returned = animation;
+             } else {
+                 // The copy the playback lets go keeps the look it showed: its glass or its
+-                // edge, as the posture it was cut in painted it.
++                // edge, as the posture it was cut in painted it; a hold, the ink and tier its
++                // ease showed.
+                 const part = el.dataset.copy;
++                if (part === "hold") {
++                    el.style.setProperty("background-color", look.backgroundColor);
++                    el.style.setProperty("backdrop-filter", look.backdropFilter);
++                    el.style.setProperty("--dock-t", look["--dock-t"]);
++                }
+                 if (returning && (part === "glass" || part === "edge")) {
+                     el.style.setProperty("border-radius", old.radius);
+                     const keep = part === "glass" ? ["background-color", "backdrop-filter"] : ["border-color"];
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 49ca120..e3f5e15 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -15,7 +15,8 @@ import { mountComposable } from "../../../utils/mountComposable";
+  * no fill forwards, as the engines do. Each animation counts the script writes made to it.
+  * A copy goes with every animation set on it, and the fade leaves the opacity of the plate
+  * and of each seat to the host. Each plate copy keeps the veil's tier it was cut at, and
+- * the overlap's eases on the fade's clock.
++ * the overlap's eases on the fade's clock. The fade goes through a `display: contents`
++ * wrapper to what it holds, and gives each face its own filter back on its second frame.
+  */
+ 
+ let now = 0;
+@@ -136,6 +137,8 @@ function getAnimations(this: Element, options?: GetAnimationsOptions) {
+ }
+ 
+ const fake = (animation: Animation) => animation as unknown as FakeAnimation;
++const filtersOf = (animation?: Animation) =>
++    animation?.effect instanceof FakeKeyframeEffect && animation.effect.getKeyframes().map((k) => k.filter);
+ 
+ /** Run one animation frame `ms` after the last. */
+ function frame(ms = 16) {
+@@ -179,8 +182,8 @@ function dock() {
+     document.body.append(root);
+     let box = OPEN;
+     Object.defineProperty(plate, "offsetWidth", { get: () => box.width });
+-    const at = (to: "open" | "folded") => {
+-        box = to === "open" ? OPEN : FOLDED;
++    const at = (to: "open" | "folded", size = to === "open" ? OPEN : FOLDED) => {
++        box = size;
+         rects.set(root, box);
+         rects.set(plate, { ...box, left: 0, top: 0 });
+         plate.style.setProperty("--dock-expand-t", to === "open" ? "1" : "0");
+@@ -220,9 +223,9 @@ describe("the reduced-motion fade on a change back", () => {
+                 axis: ref("horizontal"),
+             }),
+         );
+-        const change = (to: "open" | "folded") => {
++        const change = (to: "open" | "folded", size?: Box) => {
+             sized.first();
+-            d.at(to);
++            d.at(to, size);
+             sized.fade();
+         };
+         return { ...d, change };
+@@ -457,7 +460,7 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(plates.length).toBeGreaterThan(0);
+         for (const el of plates) expect(el.style.getPropertyValue("opacity")).toBe("0.4");
+         // The fade's own strength is a filter on what the seat holds.
+-        expect(d.icon.style.getPropertyValue("filter")).toMatch(/opacity\(/);
++        expect(filtersOf(d.icon.getAnimations()[0])).toEqual(["opacity(0)", "opacity(1)"]);
+         let frameCount = 0;
+         while (copies(d.root) > 0 && frameCount < 60) {
+             frame();
+@@ -468,6 +471,60 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(d.icon.style.getPropertyValue("filter")).toBe("");
+     });
+ 
++    it("fades what a contents wrapper in a seat holds, its own filter back from the fade's second frame", () => {
++        const d = fold();
++        const wrapper = document.createElement("div");
++        wrapper.style.setProperty("display", "contents");
++        const play = document.createElement("button");
++        play.style.setProperty("filter", "brightness(0.9)");
++        wrapper.append(play);
++        d.seat.append(wrapper);
++        frame();
++        d.change("folded");
++        // The fade is on the box the wrapper's child makes; the change's first frame paints
++        // its start from the element's own style.
++        expect(wrapper.getAnimations()).toHaveLength(0);
++        const [rise] = play.getAnimations();
++        expect(filtersOf(rise)).toEqual(["brightness(0.9) opacity(0)", "brightness(0.9) opacity(1)"]);
++        frame();
++        expect(play.style.getPropertyValue("filter")).toBe("brightness(0.9) opacity(0)");
++        // From the second frame the fade's animation paints it, and its style is its own.
++        frame();
++        expect(play.style.getPropertyValue("filter")).toBe("brightness(0.9)");
++        expect(d.icon.style.getPropertyValue("filter")).toBe("");
++        expect(rise?.playState).toBe("paused");
++        expect(Number(rise?.currentTime)).toBe(16);
++    });
++
++    it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
++        const d = fold();
++        frame();
++        d.change("folded");
++        const hold = d.root.querySelector<HTMLElement>('[data-copy="hold"]');
++        frame();
++        frame();
++        // The engine's computed look of the hold, part of the way through its ease.
++        const real = window.getComputedStyle.bind(window);
++        vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element, pseudo?: string | null) => {
++            const style = real(el, pseudo);
++            if (el !== hold) return style;
++            const eased: Record<string, string> = { backgroundColor: "rgb(1, 2, 3)", backdropFilter: "blur(7px)", "--dock-t": "0.5" };
++            return new Proxy(style, {
++                get: (target, key) =>
++                    key === "getPropertyValue"
++                        ? (name: string) => eased[name] ?? target.getPropertyValue(name)
++                        : typeof key === "string" && key in eased ? eased[key] : Reflect.get(target, key),
++            });
++        });
++        // The dock changes again, to a box no copy painted: every copy fades out where it stands.
++        d.change("open", { left: 0, top: 0, width: 200, height: 50 });
++        expect(hold?.isConnected).toBe(true);
++        expect(hold?.style.getPropertyValue("background-color")).toBe("rgb(1, 2, 3)");
++        expect(hold?.style.getPropertyValue("backdrop-filter")).toBe("blur(7px)");
++        expect(hold?.style.getPropertyValue("--dock-t")).toBe("0.5");
++        expect(filtersOf(hold?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
++    });
++
+     it("keeps the veil's tier each plate copy was cut at, and eases the overlap's", () => {
+         const d = fold();
+         frame();

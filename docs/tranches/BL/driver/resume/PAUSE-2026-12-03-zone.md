@@ -411,3 +411,15 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - About twenty never-sent rows; its answers to the 12-04 notes; and its question of which of G1 to G16 and GL-5, GL-9, GL-10 and GL-15 are in rc.4 or rc.5.
   - Filed whole in `audit/INBOUND.md`'s new section. A triage run, `bl-1204-atlas-relay.js`, is written and queued for the next free seat, ahead of the dwell fold: it reads G-1 and G-2 for rc.5, books every row and drafts the answer. Atlas was told.
 - **Gregg pass 45 (19:37, sci-report-09):** four rows, filed in `audit/INBOUND.md`. Gregg is on 11.1.0 and re-pins to 11.1.4 after its pass.
+
+## 2026-12-04 19:47 to 19:50: GM-12 rounds 15 and 16; round 17 is the last
+
+- **Dock-rail rounds 15 and 16** (`wf_d0613766-a84`):
+  - Round 15 cured round 14's two blocks (the contents wrapper and the WebKit filter transition) and S3, and held after fixes on one more WebKit case: a second change before the fade's second frame.
+  - Round 16 cured that case. Its critic does not hold on two older blocks no round had read: B1, a seat filter the page writes during the fade is lost; B2, a box-shadow in the dock root's own style is removed at the first change under Reduce Motion. No consumer does either today.
+  - The critic read a cure in both engines (`readings/critic-r16/alt.diff`, +21 -7) with three unit cases. GM-12 is `c141ea8c` at round 16.
+- **Ruling (19:50):** one exception to the 17:09 cut rule. Round 17 takes the critic's read cure as it reads, with one critic and no new scope. If it does not hold, GM-12 moves to 11.2.1 with no further round.
+  - Why: a read cure is in hand, and the capsule needs GM-12's fade, or else it cuts under Reduce Motion.
+  - The critic's note that a page's new filter lands in one frame at the fade's end is accepted as a named residual for 11.2.1.
+- **Queue for free glass seats, in order:** rc4-release (once slider-press round 3 holds), `bl-1120-dock-rail-r17.js`, capsule round 4 (over GM-12's final form), the atlas relay triage, and the dwell fold.
+- **Seats:** glass runs slider-press round 3 and B22. The desk holds four until it reports two.

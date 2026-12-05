@@ -1,0 +1,73 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index ecfd077..0680bae 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -904,10 +904,15 @@ export function useDockExpandedSize(
+         }
+     }
+ 
+-    /** End the regions' fades in. */
++    /** End the regions' fades in. Each face takes its own filter back, and its style is
++     *  read, while its fade still holds the filter; only then does the fade go. Landing in
++     *  one style change with the cancel (a change in the fade's first frame), the write
++     *  would start a host's transition of the face's filter in WebKit from the first
++     *  keyframe. */
+     function letGo(): void {
+-        for (const [, animation] of regionFades) animation.cancel();
+         ownFilters();
++        for (const [el] of regionFades) void getComputedStyle(el).filter;
++        for (const [, animation] of regionFades) animation.cancel();
+         regionFades = [];
+         handed = [];
+     }
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index e3f5e15..3f86f62 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -16,7 +16,8 @@ import { mountComposable } from "../../../utils/mountComposable";
+  * A copy goes with every animation set on it, and the fade leaves the opacity of the plate
+  * and of each seat to the host. Each plate copy keeps the veil's tier it was cut at, and
+  * the overlap's eases on the fade's clock. The fade goes through a `display: contents`
+- * wrapper to what it holds, and gives each face its own filter back on its second frame.
++ * wrapper to what it holds, and gives each face its own filter back on its second frame,
++ * or, on a change before it, with its style read before its fade is cancelled.
+  */
+ 
+ let now = 0;
+@@ -496,6 +497,36 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(Number(rise?.currentTime)).toBe(16);
+     });
+ 
++    it("gives a face its own filter back and reads its style before a change in the fade's first frame cancels its fade", () => {
++        const d = fold();
++        d.icon.style.setProperty("filter", "brightness(0.9)");
++        frame();
++        d.change("folded");
++        frame();
++        const [rise] = d.icon.getAnimations();
++        expect(d.icon.style.getPropertyValue("filter")).toBe("brightness(0.9) opacity(0)");
++        // Each read of the face's style and the cancel of its fade, with its own filter then.
++        const seen: string[] = [];
++        const own = () => d.icon.style.getPropertyValue("filter");
++        const real = window.getComputedStyle.bind(window);
++        vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element, pseudo?: string | null) => {
++            if (el === d.icon) seen.push(`read ${own()}, the fade ${rise?.playState}`);
++            return real(el, pseudo);
++        });
++        const cancel = FakeAnimation.prototype.cancel;
++        vi.spyOn(fake(rise as Animation), "cancel").mockImplementation(function (this: FakeAnimation) {
++            seen.push(`cancel ${own()}`);
++            cancel.call(this);
++        });
++        // The dock opens again before the fade's second frame.
++        d.change("open");
++        const at = seen.indexOf("cancel brightness(0.9)");
++        expect(at).toBeGreaterThan(0);
++        expect(seen[at - 1]).toBe("read brightness(0.9), the fade paused");
++        const [again] = d.icon.getAnimations();
++        expect(filtersOf(again)?.[1]).toBe("brightness(0.9) opacity(1)");
++    });
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();
