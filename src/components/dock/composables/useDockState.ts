@@ -345,6 +345,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         const seat = target instanceof Element ? target.closest(".dock-persistent") : null;
         return !!seat && !!root?.contains(seat);
     };
+    const onCapsule = (target: EventTarget | null) =>
+        target instanceof Element && !!target.closest(".dock-capsule");
 
     function cancelLongPress() {
         if (longPressTimer) {
@@ -501,7 +503,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         for (const [type, listener] of pressListeners) {
             window.addEventListener(type, listener, true);
         }
-        seatAct = onSeat(e.target);
+        // A capsule seat's press on an open dock is a press inside the dock that uses it,
+        // not a reader come for one seat: the pointer that leaves after it takes the idle
+        // window, never the fold at once. Folded, it is a seat's press like any other.
+        seatAct = onSeat(e.target) && !(state.value !== "collapsed" && onCapsule(e.target));
         // A seat's press drops a running wait. No wait runs while the intent is armed,
         // so the arm stays: a move onto the face after it is a hover.
         if (seatAct && hoverIntentTimer) clearHoverIntent();

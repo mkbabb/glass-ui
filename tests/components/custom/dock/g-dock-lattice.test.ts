@@ -839,8 +839,9 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
         );
 
-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, and the
-        //    run's clip, which follows the plate's corner on the same timeline.
+        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, the run's
+        //    clip, which follows the plate's corner on the same timeline, and the dock's
+        //    own plate beside a capsule, whose trailing arm is the seam (capsule.css).
         const keyframed = bandCss()
             .flatMap(({ file, css }) =>
                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
@@ -855,6 +856,10 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             "gl-dock-cap-block-start",
             "gl-dock-cap-inline-end",
             "gl-dock-cap-inline-start",
+            "gl-dock-capsule-cap-block-end",
+            "gl-dock-capsule-cap-block-start",
+            "gl-dock-capsule-cap-inline-end",
+            "gl-dock-capsule-cap-inline-start",
             "gl-dock-clip-block-end",
             "gl-dock-clip-block-start",
             "gl-dock-clip-inline-end",
@@ -868,7 +873,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
         );
         expect(new Set(keyframed.map(({ file }) => file))).toEqual(
-            new Set([`${STYLES}/run.css`]),
+            new Set([`${STYLES}/capsule.css`, `${STYLES}/run.css`]),
         );
     });
 });

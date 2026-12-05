@@ -36,6 +36,11 @@ export interface UseDockRunOptions {
     statusEl: Ref<HTMLElement | null>;
     /** Resolved layout axis; selects the scroll axis and the arrow-key pair. */
     orientation: ComputedRef<"horizontal" | "vertical">;
+    /**
+     * The dock's capsule region, when `#capsule` is authored. Its declared seats follow
+     * the run's in one roving set, and the toolbar claim reads both containers.
+     */
+    capsuleEl?: Ref<HTMLElement | null>;
 }
 
 export interface UseDockRunReturn {
@@ -50,6 +55,8 @@ export interface UseDockRunReturn {
     /**
      * True while the run has a declared seat and every child is one, glass's
      * `<DockSeparator>` and reka's form `<select>` aside: the run's `role="toolbar"`.
+     * With a capsule, the capsule's children must hold to the same rule, and the claim is
+     * the dock root's.
      */
     toolbar: Readonly<Ref<boolean>>;
 }
@@ -139,7 +146,25 @@ function isToolbar(run: HTMLElement): boolean {
 }
 
 export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
-    const { runEl, statusEl, orientation } = options;
+    const { runEl, statusEl, orientation, capsuleEl } = options;
+
+    /*
+     * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
+     * run's declared seats, then the capsule's, in document order: one Tab stop for the
+     * pair, and the arrows cross the gap between them. A folded dock's run is inert, so
+     * its seats leave the set and the stop stands among the capsule's. A capsule seat is
+     * in no scroll port, so nothing reaches for it.
+     */
+    function capsule(): HTMLElement | null {
+        return capsuleEl?.value ?? null;
+    }
+
+    function rovingSet(run: HTMLElement): HTMLElement[] {
+        const region = capsule();
+        if (!region) return declaredSeatsOf(run);
+        const live = run.hasAttribute("inert") ? [] : declaredSeatsOf(run);
+        return [...live, ...declaredSeatsOf(region)];
+    }
 
     // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this
     // spring from its live (value, velocity) rather than racing a second episode — the
@@ -357,14 +382,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function syncRoving(): void {
         const run = runEl.value;
         if (!run) return;
-        toolbar.value = isToolbar(run);
+        const region = capsule();
+        toolbar.value = isToolbar(run) && (!region || isToolbar(region));
         // A child the run wrote into and that has since dropped its declaration gets
         // its authored `tabindex` back: the run writes nothing into an undeclared child,
         // and that includes not leaving its own past write behind.
-        for (const child of seatsOf(run)) {
+        for (const child of region ? [...seatsOf(run), ...seatsOf(region)] : seatsOf(run)) {
             if (!isDeclaredSeat(child)) release(child);
         }
-        const seats = declaredSeatsOf(run);
+        const seats = rovingSet(run);
         if (seats.length === 0) return;
         const openIdx = openIndexOf(seats);
         // A seat that already holds focus keeps the stop — re-seating it to the open
@@ -383,7 +409,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // engine's own scroll-into-view, which lands at the engine's anchor rather than
         // the lattice's and then fights the spring for the same scroll offset.
         // `preventScroll` refuses that, and reach owns the travel.
-        reach(seat);
+        if (!capsule()?.contains(seat)) reach(seat);
         writeStop(seat, 0);
         seat.focus({ preventScroll: true });
         syncRoving();
@@ -394,7 +420,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (!run) return;
         // A key pressed inside an undeclared child belongs to that child: `from` stays
         // −1 for it and the handler returns before claiming the key.
-        const seats = declaredSeatsOf(run);
+        const seats = rovingSet(run);
         if (seats.length === 0) return;
         const from = seats.findIndex((seat) => seat.contains(event.target as Node));
         if (from < 0) return;
@@ -494,6 +520,29 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return target.parentElement === run && !isDeclaredSeat(target);
     }
 
+    let capsuleMo: MutationObserver | null = null;
+
+    /** The capsule region's keys and seat set: bound while it is rendered. */
+    function watchCapsule(region: HTMLElement | null, was: HTMLElement | null): void {
+        was?.removeEventListener("keydown", onKeydown);
+        capsuleMo?.disconnect();
+        capsuleMo = null;
+        if (!region) return;
+        region.addEventListener("keydown", onKeydown);
+        capsuleMo = new MutationObserver((records) => {
+            if (records.some((record) => feedsRun(region, record))) syncRoving();
+        });
+        capsuleMo.observe(region, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "aria-hidden", "tabindex"],
+        });
+        syncRoving();
+    }
+
+    if (capsuleEl) watch(capsuleEl, watchCapsule, { flush: "post" });
+
     onMounted(() => {
         const run = runEl.value;
         if (!run) return;
@@ -529,6 +578,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
         mo?.disconnect();
+        if (capsuleEl) watchCapsule(null, capsule());
         stopGlide();
     });
 

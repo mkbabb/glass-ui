@@ -16,8 +16,9 @@
 // Tap-to-expand is unaffected — it is the `@click="onClickCollapsed"` on the summary
 // face, which is what actually fired it. This SFC composes the dual-layer grid, the
 // axis-aware expand/collapse transition, and the pointer/focus hold machinery.
-// The fission split facility is DEFINITION-ABSENT (decided-terminal;
-// clean break, no alias — demo-only spectacle + the prime Safari suspect).
+// The retired fission facility (its goo bridge and its `#split` slot) stays absent, with
+// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats are a
+// trailing persistent region whose plate parts from the dock's on the dock's own scalar.
 import {
     computed,
     nextTick,
@@ -117,6 +118,7 @@ const layersEl = useTemplateRef<HTMLElement>("layersEl");
 const fullEl = useTemplateRef<HTMLElement>("fullEl");
 const summaryEl = useTemplateRef<HTMLElement>("summaryEl");
 const statusEl = useTemplateRef<HTMLElement>("statusEl");
+const capsuleEl = useTemplateRef<HTMLElement>("capsuleEl");
 
 /* THE FOLDED FACE'S CONTENT IS THE DOCK'S TO STATE. The dock renders the summary, so it
    reads when the summary is empty and stamps it on its own root as `data-summary`
@@ -279,7 +281,7 @@ onBeforeUnmount(() => {
    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
    roving tabindex and the announcement all read the SAME seat list, so they live in
    one composable rather than three that must agree. */
-const { toolbar } = useDockRun({ runEl: fullEl, statusEl, orientation });
+const { toolbar, syncRoving } = useDockRun({ runEl: fullEl, statusEl, orientation, capsuleEl });
 /* One selected plate for a navigation run, gliding between `aria-current` seats: the
    run renders its inert `.dock-run-mark` while `marked` (run.css, THE ACTIVE MARK). */
 const { marked: runMarked } = useDockRunMark({ runEl: fullEl });
@@ -433,7 +435,36 @@ const {
    `#collapsed` that arrives later would sit in a summary with no role, tab stop or name. */
 const slots = useSlots();
 const persistentFace = (): boolean =>
-    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]);
+    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"] || !!slots.capsule);
+
+/* THE CAPSULE. Seats written in `#capsule` sit inside the folded face, as a trailing
+   persistent region (`.dock-persistent.dock-capsule`) that keeps its own pad, and stand
+   in a plate of their own (`.dock-capsule-plate`) while the dock is open or morphing:
+   the dock's plate rounds at the seam on the first part of the dock spring's scalar and
+   the gap opens on the last part (capsule.css). The region is rendered once and never
+   moved in the tree, so a focused or pressed seat, a tooltip and a popover anchor all
+   survive the split and the merge. A press on a capsule seat is a press inside the dock
+   (`useDockState`), and the pair is one toolbar under the name the host gives the dock:
+   the root claims the role, with one roving stop across the run's seats and the
+   capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
+   attribute, and the root keeps the attributes it had. */
+function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
+    if (!slots.capsule) return attrs;
+    return {
+        ...attrs,
+        "data-capsule": "",
+        role: toolbar.value ? "toolbar" : attrs.role,
+        "aria-orientation": toolbar.value ? orientation.value : attrs["aria-orientation"],
+    };
+}
+/* Folded, the run is inert and its seats leave the roving set; open, they return. */
+watch(
+    () => [outerCurrentLayer.value, !!slots.capsule],
+    () => {
+        if (slots.capsule) syncRoving();
+    },
+    { flush: "post" },
+);
 const summaryIsDisclosure = (): boolean =>
     outerCurrentLayer.value === "summary" && !persistentFace();
 /** Once the expand has patched the full face live, focus its first seat. The full face
@@ -488,13 +519,14 @@ function onSummaryFocusIn(event: FocusEvent): void {
 // that on Accordion/Collapsible too, and an open accordion in the pane owns no Escape,
 // so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE
 // `fullEl`. `closest()` walks the whole ancestor chain, so a dock hosted inside an open
-// Dialog would otherwise match the DIALOG and never Escape-collapse.
+// Dialog would otherwise match the DIALOG and never Escape-collapse. The capsule's seats
+// take the same Escape, and a layer open inside the capsule owns its own.
 function onFullKeydown(event: KeyboardEvent): void {
     if (event.key !== "Escape") return;
     const layer = (event.target as Element | null)?.closest?.(
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
-    if (layer && fullEl.value?.contains(layer)) return;
+    if (layer && (fullEl.value?.contains(layer) || capsuleEl.value?.contains(layer))) return;
     collapse();
 }
 
@@ -597,7 +629,7 @@ defineExpose({
 <template>
     <div
         ref="dockEl"
-        v-bind="$attrs"
+        v-bind="rootBindings($attrs)"
         class="glass-dock"
         :class="[
             orientation,
@@ -608,7 +640,7 @@ defineExpose({
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
         :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-held="graspHeld || undefined"
-        :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
+        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule ? '' : undefined"
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
@@ -727,8 +759,8 @@ defineExpose({
             <div
                 ref="fullEl"
                 :id="`${dockId}-full`"
-                :role="toolbar ? 'toolbar' : undefined"
-                :aria-orientation="toolbar ? orientation : undefined"
+                :role="toolbar && !$slots.capsule ? 'toolbar' : undefined"
+                :aria-orientation="toolbar && !$slots.capsule ? orientation : undefined"
                 :class="['dock-layer dock-layer--full dock-run', {
                     'is-active': outerCurrentLayer === 'full',
                     'is-leaving': outerLeavingLayer === 'full' || (pressKeepaliveLayer === 'full' && outerCurrentLayer !== 'full'),
@@ -792,11 +824,37 @@ defineExpose({
             to before. The greenfield dock ships BOTH persistent slots natively.
         -->
         <div
-            v-if="$slots['persistent-end']"
+            v-if="$slots['persistent-end'] && !$slots.capsule"
             class="dock-persistent dock-persistent-end"
         >
             <slot name="persistent-end" />
         </div>
+        <!--
+            THE CAPSULE (script, THE CAPSULE). One branch of the trailing region's own
+            condition, so a dock without `#capsule` keeps the one anchor it had. The
+            capsule's plate is a second `.dock-plate`, so every material rule of the plate
+            reaches it; it sits in `.dock-controls` (no box of its own), so its containing
+            block is the root's, as the plate's is, and no region's opacity is above its
+            lens. It carries the held register as the plate does: one hold, both bodies.
+        -->
+        <template v-else-if="$slots.capsule">
+            <div v-if="$slots['persistent-end']" class="dock-persistent dock-persistent-end">
+                <slot name="persistent-end" />
+            </div>
+            <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">
+                <slot name="capsule" />
+            </div>
+            <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
+                <template v-if="grasping">
+                    <span class="glass-grasp-carrier" data-grasp="rest"></span>
+                    <span
+                        class="glass-grasp-carrier"
+                        data-grasp="grasp"
+                        @transitionend="onGraspReleaseEnd"
+                    ></span>
+                </template>
+            </div>
+        </template>
         </div>
         <!-- /L1 .dock-controls -->
         <!--
@@ -809,7 +867,7 @@ defineExpose({
             the accessibility tree and silence the announcement it exists to carry.
         -->
         <div ref="statusEl" class="dock-run-status" role="status" aria-live="polite"></div>
-        <!-- The fission BRIDGE + `#split` slot are DEFINITION-ABSENT
-             (the whole fission facility retired decided-terminal; clean break, no alias). -->
+        <!-- The retired fission facility's bridge and `#split` slot stay absent, with no
+             alias; `#capsule` (above) is the trailing region of the dock's own. -->
     </div>
 </template>

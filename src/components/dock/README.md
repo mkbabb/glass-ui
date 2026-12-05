@@ -100,7 +100,45 @@ backdrop by default).
   no summary disclosure beside them.
 - `persistent`: leading controls present in collapsed and expanded states.
 - `persistent-end`: trailing controls present in both states.
+- `capsule`: trailing seats that sit inside the folded face and stand in a capsule of
+  their own, `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open. A
+  press on them is a press inside the dock.
 - `search`: a search field inside the dock's morph; authoring the slot enables it.
+
+### The capsule
+
+The root's box is the pair's box, folded and open, so you lay out one element. On an
+expand the corners at the seam round over the first part of the dock spring and the gap
+opens over its last part; a fold runs the same frames backwards. Under reduced motion
+each body's glass fades out where it stood and in where it stands, held at full strength
+wherever the glass covers the same place before and after, its tint and a static dock's
+veil easing across, and the pair's shadow fades from its old outline to its new one. The capsule's seats stay live through both, so a
+focused or pressed seat, a tooltip and a popover anchor survive the split and the merge.
+
+- While the slot is authored the root carries `data-capsule`, so a host rule can tell a
+  dock with a capsule from one without.
+- Both bodies are `.dock-plate`s, so a background or a backdrop filter a host writes on
+  `.glass-dock .dock-plate` paints both. The child form, `.glass-dock > .dock-plate`,
+  reaches the dock's own plate and not the capsule's, which sits in `.dock-controls`.
+  Written on `.glass-dock`, it would paint one pill across the pair, gap included.
+- The edge is the dock's own: colour it with `--dock-plate-expanded-border` and
+  `--dock-plate-collapsed-border`, and size it with `--dock-plate-border-width`, on
+  `.glass-dock`. The edges at the seam then fade in with the corners there as the dock
+  opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
+  that fade, and the seam shows as a line at full strength from the first frame of an
+  expand to the last frame of a fold.
+- The root casts one shadow for the pair, so a host's `box-shadow` goes on
+  `.glass-dock`.
+- Where the pair sits is your CSS. Centred (the default), the folded dock and the open
+  pair are both centred, and the capsule's seats travel with the dock's trailing edge.
+  To hold the capsule still, put the dock at the end of a wrapper as wide as the open
+  pair (`display: flex` on the wrapper, `margin-inline: auto 0` on `.glass-dock`): the
+  folded dock rests at the trailing end of the open footprint, where the capsule stands.
+- The pair is one toolbar: the root takes `role="toolbar"` and the `aria-label` you write
+  on `GlassDock`, while every child of the run and of the capsule is a declared seat
+  (`data-glass-dock-seat`). One Tab stop serves both, the arrows cross the gap, and
+  Escape on a capsule seat folds the dock with focus kept on the seat.
+- A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
 
 The dock rests as a capsule: its corner is half its cross extent in every posture, open,
 collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
