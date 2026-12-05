@@ -1,0 +1,88 @@
+2026-12-04 23:45:58 stack on r2-base (7985347cf, docs/ left out); G-1 is rows/G-1.patch as written at this time
+G-1 alone:
+  applies: rows/G-1.patch (33a13d47)
+  tree: 45582b8e
+rc.5 order, G-1 last:
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (88a75ae8)
+  applies: rows/press-1120.patch (5d63e5d2)
+  applies: rows/G-1.patch (33a13d47)
+  tree: 4b0c23f9
+G-1 first:
+  applies: rows/G-1.patch (33a13d47)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (88a75ae8)
+  applies: rows/press-1120.patch (5d63e5d2)
+  tree: 4b0c23f9
+G-1 then GM-12:
+  applies: rows/G-1.patch (33a13d47)
+  applies: rows/GM-12.patch (d9774934)
+  tree: efd4d748
+GM-12 then G-1:
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/G-1.patch (33a13d47)
+  tree: efd4d748
+atlas-minor's three rows in place of its cure.patch, G-1 last:
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/4-M-5.patch (e127c7d9)
+  applies: rows/5-M-4.patch (d19c1a2f)
+  applies: rows/7-M-11-dialog.patch (cf6dbb29)
+  applies: dock-linger/cure.patch (88a75ae8)
+  applies: rows/press-1120.patch (5d63e5d2)
+  applies: rows/G-1.patch (33a13d47)
+  tree: 4b0c23f9
+the capsule slot's M-26 (its re-cut owed), over G-1 and without it:
+  applies: rows/G-1.patch (33a13d47)
+  FAILS:   rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 45582b8e
+  FAILS:   rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: cfc08473
+inputs:
+5d200f87f8275a43cc07507cbb20779316c3e133e5b7b8f61979c03f8a2d4107  sheet-rows/cure.patch
+d9774934a93c6046714f6ac4142b40540364d77afc737d387d673921525caa33  dock-rail/rows/GM-12.patch
+20a8344d45f72f46b40ae9418534d90016a405714c19e55fde94acd521c31a5f  atlas-minor/cure.patch
+e127c7d9398024d84ffcf31cf5ff7eaa27cbb86c6b496fd322fecefed5725a94  atlas-minor/rows/4-M-5.patch
+d19c1a2fb493d45fb507bfc095d2dbd63025826ddf04da5cecc31ba724872da2  atlas-minor/rows/5-M-4.patch
+cf6dbb29584f3e186403c0facfd470fc0c1b1bb3f0f3464597e80c89e9abae89  atlas-minor/rows/7-M-11-dialog.patch
+88a75ae8c32ff9b039fea6a8fc9ef2064477fe6af3d0b01898f6556f827648ab  dock-linger/cure.patch
+5d63e5d2ade882b8d96f1698ba41e7ebbf9b3352e54aa5e42f5ebcbeba41c904  dock-press-1204/rows/press-1120.patch
+6af83e433916aaed8363953de8207b9ff4a0f50afff718d98d609ab80bdb8041  capsule-slot/rows/M-26.patch
+33a13d4718a2120525fbf393b7c95b8798fa3974f3daf7af56bbfd6153658f86  atlas-relay-1204/rows/G-1.patch
+
+2026-12-05 00:00:50 the capsule slot's M-26 as rewritten by its lane (8247dc97, Dec  4 23:48:22 2026):
+M-26 alone:
+  FAILS:   rows/M-26.patch (8247dc97): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: cfc08473
+the queue with M-26 after GM-12, G-1 last:
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/M-26.patch (8247dc97)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (88a75ae8)
+  applies: rows/press-1120.patch (5d63e5d2)
+  applies: rows/G-1.patch (33a13d47)
+  tree: 1d2d2b47
+G-1 first:
+  applies: rows/G-1.patch (33a13d47)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/M-26.patch (8247dc97)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (88a75ae8)
+  applies: rows/press-1120.patch (5d63e5d2)
+  tree: 1d2d2b47
+GM-12, M-26, G-1 and G-1, GM-12, M-26:
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/M-26.patch (8247dc97)
+  applies: rows/G-1.patch (33a13d47)
+  tree: dd07c0ba
+  applies: rows/G-1.patch (33a13d47)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/M-26.patch (8247dc97)
+  tree: dd07c0ba
+dwell fold now: 88a75ae8

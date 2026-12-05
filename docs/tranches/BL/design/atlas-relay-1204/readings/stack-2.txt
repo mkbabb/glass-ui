@@ -1,0 +1,41 @@
+2026-12-04 21:15:15
+== G-1 alone
+  applies: rows/G-1.patch (9ee81f0e)
+  tree: fdf1d38a
+== rc.4's slider press, MB-08, GM-12 (as read at 21:03), atlas-minor M-5, M-4, M-11-dialog, then G-1
+  applies: inputs/slider-press_cure.patch (48276b44)
+  applies: inputs/sheet-rows_cure.patch (5d200f87)
+  applies: inputs/dock-rail_rows_GM-12.patch (d9774934)
+  applies: inputs/atlas-minor_rows_4-M-5.patch (e127c7d9)
+  applies: inputs/atlas-minor_rows_5-M-4.patch (d19c1a2f)
+  applies: inputs/atlas-minor_rows_7-M-11-dialog.patch (cf6dbb29)
+  applies: rows/G-1.patch (9ee81f0e)
+  tree: 5c4f4487
+== G-1 first, then the same six
+  applies: rows/G-1.patch (9ee81f0e)
+  applies: inputs/slider-press_cure.patch (48276b44)
+  applies: inputs/sheet-rows_cure.patch (5d200f87)
+  applies: inputs/dock-rail_rows_GM-12.patch (d9774934)
+  applies: inputs/atlas-minor_rows_4-M-5.patch (e127c7d9)
+  applies: inputs/atlas-minor_rows_5-M-4.patch (d19c1a2f)
+  applies: inputs/atlas-minor_rows_7-M-11-dialog.patch (cf6dbb29)
+  tree: 5c4f4487
+== the live files now: slider-press, sheet-rows, dock-rail GM-12, atlas-minor cure, dock-linger cure, G-1
+  applies: slider-press/cure.patch (48276b44)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (e0ab44cc)
+  applies: rows/G-1.patch (9ee81f0e)
+  tree: 274c1a5f
+== capsule slot M-26 (round 3's cut) over MB-08 and GM-12
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  FAILS:   rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 769800e2
+README only: M-26's hunk, then G-1's
+  M-26 README applies
+  G-1 README applies over it
+README only: G-1's, then M-26's
+  G-1 README applies
+  M-26 README applies over it

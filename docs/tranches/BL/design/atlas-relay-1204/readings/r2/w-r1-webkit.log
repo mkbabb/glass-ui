@@ -1,0 +1,181 @@
+2026-12-04 22:53:50 tree r2-r1 (976fc33 G-1-round1.patch (9ee81f0e)) engine webkit file tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts (32e8bf67)
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-relay-1204/trees/r2-r1
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts (15 tests | 12 failed) 5564ms
+     × a 6 px gap: an open run that can clip keeps the gap off the leading region 19ms
+     × a 6 px gap: the trailing region keeps the reserve while open 22ms
+     × a 4 px gap: an open run that can clip keeps the gap off the leading region 19ms
+     × a 4 px gap: the trailing region keeps the reserve while open 19ms
+     × a 3 px gap: an open run that can clip keeps the gap off the leading region 12ms
+     × a 3 px gap: the trailing region keeps the reserve while open 23ms
+     × device scale 1, the page 0 px off: every point inside Enlarge is Enlarge's 504ms
+     × device scale 1, the page 0.3 px off: every point inside Enlarge is Enlarge's 432ms
+     × device scale 1, the page 0.5 px off: every point inside Enlarge is Enlarge's 426ms
+     × device scale 2, the page 0 px off: every point inside Enlarge is Enlarge's 393ms
+     × device scale 2, the page 0.3 px off: every point inside Enlarge is Enlarge's 520ms
+     × device scale 2, the page 0.5 px off: every point inside Enlarge is Enlarge's 564ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 6 px gap: an open run that can clip keeps the gap off the leading region
+AssertionError: expected 2 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 2
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:93:37
+     91|         it(`a ${gap} px gap: an open run that can clip keeps the gap o…
+     92|             const [start] = await room(`open-${gap}`);
+     93|             expect(start - RESERVE).toBe(gap);
+       |                                     ^
+     94|         });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 6 px gap: the trailing region keeps the reserve while open
+AssertionError: expected [ 6, 6 ] to deeply equal [ 6, 10 ]
+
+- Expected
++ Received
+
+  [
+    6,
+-   10,
++   6,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:99:35
+     97|             const [, end] = await room(`open-fits-${gap}`);
+     98|             const [, folded] = await room(`folded-${gap}`);
+     99|             expect([folded, end]).toEqual([gap, gap + RESERVE]);
+       |                                   ^
+    100|         });
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 4 px gap: an open run that can clip keeps the gap off the leading region
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:93:37
+     91|         it(`a ${gap} px gap: an open run that can clip keeps the gap o…
+     92|             const [start] = await room(`open-${gap}`);
+     93|             expect(start - RESERVE).toBe(gap);
+       |                                     ^
+     94|         });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 4 px gap: the trailing region keeps the reserve while open
+AssertionError: expected [ 4, 4 ] to deeply equal [ 4, 8 ]
+
+- Expected
++ Received
+
+  [
+    4,
+-   8,
++   4,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:99:35
+     97|             const [, end] = await room(`open-fits-${gap}`);
+     98|             const [, folded] = await room(`folded-${gap}`);
+     99|             expect([folded, end]).toEqual([gap, gap + RESERVE]);
+       |                                   ^
+    100|         });
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 3 px gap: an open run that can clip keeps the gap off the leading region
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:93:37
+     91|         it(`a ${gap} px gap: an open run that can clip keeps the gap o…
+     92|             const [start] = await room(`open-${gap}`);
+     93|             expect(start - RESERVE).toBe(gap);
+       |                                     ^
+     94|         });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The room beside a persistent region > a 3 px gap: the trailing region keeps the reserve while open
+AssertionError: expected [ 4, 4 ] to deeply equal [ 3, 7 ]
+
+- Expected
++ Received
+
+  [
+-   3,
+-   7,
++   4,
++   4,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:99:35
+     97|             const [, end] = await room(`open-fits-${gap}`);
+     98|             const [, folded] = await room(`folded-${gap}`);
+     99|             expect([folded, end]).toEqual([gap, gap + RESERVE]);
+       |                                   ^
+    100|         });
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 1, the page 0 px off: every point inside Enlarge is Enlarge's
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 1, the page 0.3 px off: every point inside Enlarge is Enlarge's
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 1, the page 0.5 px off: every point inside Enlarge is Enlarge's
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 2, the page 0 px off: every point inside Enlarge is Enlarge's
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 2, the page 0.3 px off: every point inside Enlarge is Enlarge's
+ FAIL  tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts > The seam between a persistent seat and a scrolled run > device scale 2, the page 0.5 px off: every point inside Enlarge is Enlarge's
+AssertionError: expected [ 'seat-2', 'seat-2', 'seat-2' ] to deeply equal [ 'enlarge', 'enlarge', 'enlarge' ]
+
+- Expected
++ Received
+
+  [
+-   "enlarge",
+-   "enlarge",
+-   "enlarge",
++   "seat-2",
++   "seat-2",
++   "seat-2",
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.webkit.browser.test.ts:143:40
+    141|                     expect(geo.scrolled).toBeGreaterThan(0);
+    142|                     expect(geo.peek).toBe(true);
+    143|                     expect(geo.points).toEqual(["enlarge", "enlarge", …
+       |                                        ^
+    144|
+    145|                     for (const d of [0.5, 0.25]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 3 passed (15)
+   Start at  22:53:53
+   Duration  10.17s (transform 65ms, setup 427ms, import 874ms, tests 5.56s, environment 2.65s)
+
+exit 1

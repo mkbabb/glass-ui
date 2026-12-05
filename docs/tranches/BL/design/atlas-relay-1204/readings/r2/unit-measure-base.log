@@ -1,0 +1,31 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-relay-1204/trees/r2-base
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.test.ts (36 tests | 1 failed) 184ms
+     × reserves the box the dock rests in 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.test.ts > the first expand reads the root with the run's fit > reserves the box the dock rests in
+AssertionError: the endpoint the first expand reserves: expected '596px' to be '592px' // Object.is equality
+
+Expected: "592px"
+Received: "596px"
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.test.ts:1037:78
+    1035|
+    1036|         expect(dock.root.hasAttribute("data-run-fits")).toBe(true);
+    1037|         expect(run.state.reserved, "the endpoint the first expand rese…
+       |                                                                              ^
+    1038|         run.unmount();
+    1039|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed (36)
+   Start at  23:12:08
+   Duration  3.18s (transform 333ms, setup 190ms, import 348ms, tests 184ms, environment 1.63s)
+
+exit 1

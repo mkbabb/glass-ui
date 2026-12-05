@@ -1,0 +1,29 @@
+2026-12-04 21:39:39
+base a1f55e7a0 (slider press landed)
+== G-1 alone
+  applies: atlas-relay-1204/rows/G-1.patch (9ee81f0e)
+  tree: 69602296
+== MB-08, GM-12, M-5, M-4, M-11-dialog, dwell fold (76f9cfa8), then G-1
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: dock-rail/rows/GM-12.patch (d9774934)
+  applies: atlas-minor/rows/4-M-5.patch (e127c7d9)
+  applies: atlas-minor/rows/5-M-4.patch (d19c1a2f)
+  applies: atlas-minor/rows/7-M-11-dialog.patch (cf6dbb29)
+  applies: dock-linger/cure.patch (76f9cfa8)
+  applies: atlas-relay-1204/rows/G-1.patch (9ee81f0e)
+  tree: 48570444
+== G-1 first, then the same six
+  applies: atlas-relay-1204/rows/G-1.patch (9ee81f0e)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: dock-rail/rows/GM-12.patch (d9774934)
+  applies: atlas-minor/rows/4-M-5.patch (e127c7d9)
+  applies: atlas-minor/rows/5-M-4.patch (d19c1a2f)
+  applies: atlas-minor/rows/7-M-11-dialog.patch (cf6dbb29)
+  applies: dock-linger/cure.patch (76f9cfa8)
+  tree: 48570444
+== M-26 (round 3 cut) alone and after G-1
+  FAILS:   capsule-slot/rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 7cf58049
+  applies: atlas-relay-1204/rows/G-1.patch (9ee81f0e)
+  FAILS:   capsule-slot/rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 69602296

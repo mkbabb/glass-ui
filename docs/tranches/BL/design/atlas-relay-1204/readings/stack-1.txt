@@ -1,0 +1,49 @@
+== G-1 alone
+  applies: rows/G-1.patch (6d43bac4)
+  tree: 30a321cd
+== slider-press, MB-08, GM-12
+  applies: slider-press/cure.patch (48276b44)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  tree: 2af8d021
+== slider-press, MB-08, GM-12, G-1
+  applies: slider-press/cure.patch (48276b44)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/G-1.patch (6d43bac4)
+  tree: 9d05ab4f
+== G-1 first, then slider-press, MB-08, GM-12
+  applies: rows/G-1.patch (6d43bac4)
+  applies: slider-press/cure.patch (48276b44)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  tree: 9d05ab4f
+== M-26 alone
+  FAILS:   rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 4b2c7209
+== MB-08, GM-12, M-26
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  FAILS:   rows/M-26.patch (6af83e43): error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  tree: 769800e2
+== MB-08, atlas-minor rows 4,5,7
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/4-M-5.patch (e127c7d9)
+  applies: rows/5-M-4.patch (d19c1a2f)
+  applies: rows/7-M-11-dialog.patch (cf6dbb29)
+  tree: 82221aba
+== slider, MB-08, GM-12, atlas-minor 4,5,7, G-1
+  applies: slider-press/cure.patch (48276b44)
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: rows/GM-12.patch (d9774934)
+  applies: rows/4-M-5.patch (e127c7d9)
+  applies: rows/5-M-4.patch (d19c1a2f)
+  applies: rows/7-M-11-dialog.patch (cf6dbb29)
+  applies: rows/G-1.patch (6d43bac4)
+  tree: 700238e1
+== dock-linger (in progress) over MB-08, atlas-minor cure, then G-1
+  applies: sheet-rows/cure.patch (5d200f87)
+  applies: atlas-minor/cure.patch (20a8344d)
+  applies: dock-linger/cure.patch (e0ab44cc)
+  applies: rows/G-1.patch (6d43bac4)
+  tree: a58dd064

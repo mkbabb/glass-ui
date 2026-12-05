@@ -1,0 +1,92 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/atlas-relay-1204/trees/w1
+
+ ❯ tests/components/custom/dock/dock-persistent-room.browser.test.ts (6 tests | 6 failed) 177ms
+     × horizontal, a 6 px gap: the same room folded and open, never under the ring's reach 7ms
+     × horizontal, a 4 px gap: the same room folded and open, never under the ring's reach 2ms
+     × horizontal, a 3 px gap: the same room folded and open, never under the ring's reach 2ms
+     × vertical, a 6 px gap: the same room folded and open, never under the ring's reach 1ms
+     × vertical, a 4 px gap: the same room folded and open, never under the ring's reach 2ms
+     × vertical, a 3 px gap: the same room folded and open, never under the ring's reach 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > horizontal, a 6 px gap: the same room folded and open, never under the ring's reach
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > vertical, a 6 px gap: the same room folded and open, never under the ring's reach
+AssertionError: expected [ 10, 10 ] to deeply equal [ 6, 6 ]
+
+- Expected
++ Received
+
+  [
+-   6,
+-   6,
++   10,
++   10,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.browser.test.ts:66:30
+     64|                 const folded = await room(`${axis}-folded-${gap}`);
+     65|                 const open = await room(`${axis}-open-${gap}`);
+     66|                 expect(open).toEqual(folded);
+       |                              ^
+     67|                 expect(open).toEqual([Math.max(gap, 4), Math.max(gap, …
+     68|             });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > horizontal, a 4 px gap: the same room folded and open, never under the ring's reach
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > vertical, a 4 px gap: the same room folded and open, never under the ring's reach
+AssertionError: expected [ 8, 8 ] to deeply equal [ 4, 4 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+-   4,
++   8,
++   8,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.browser.test.ts:66:30
+     64|                 const folded = await room(`${axis}-folded-${gap}`);
+     65|                 const open = await room(`${axis}-open-${gap}`);
+     66|                 expect(open).toEqual(folded);
+       |                              ^
+     67|                 expect(open).toEqual([Math.max(gap, 4), Math.max(gap, …
+     68|             });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > horizontal, a 3 px gap: the same room folded and open, never under the ring's reach
+ FAIL  tests/components/custom/dock/dock-persistent-room.browser.test.ts > The room beside a persistent region > vertical, a 3 px gap: the same room folded and open, never under the ring's reach
+AssertionError: expected [ 7, 7 ] to deeply equal [ 3, 3 ]
+
+- Expected
++ Received
+
+  [
+-   3,
+-   3,
++   7,
++   7,
+  ]
+
+ ❯ tests/components/custom/dock/dock-persistent-room.browser.test.ts:66:30
+     64|                 const folded = await room(`${axis}-folded-${gap}`);
+     65|                 const open = await room(`${axis}-open-${gap}`);
+     66|                 expect(open).toEqual(folded);
+       |                              ^
+     67|                 expect(open).toEqual([Math.max(gap, 4), Math.max(gap, …
+     68|             });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  20:55:13
+   Duration  813ms (transform 23ms, setup 50ms, import 176ms, tests 177ms, environment 254ms)
+
+exit 1

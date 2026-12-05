@@ -1300,3 +1300,11 @@ The owner's order of 2026-12-04 (pick up the last month's tranches in totality; 
 - Retired: 23 wave rows in `waves/INDEX.md`, each with its reason.
 
 Where this section and a row above disagree, the placement file's row wins for the rows it names.
+
+## 10. Atlas's 12-04 relay (the triage run's bookings; merged 2026-12-05 00:54)
+
+Atlas's relay of 2026-12-04 (G-1, G-2, its never-sent rows and its question 7) was triaged by `bl-1204-atlas-relay.js`, two rounds; its rows are part of this train as written in `RELEASE-TRAIN-ATLAS-1204.md` (rows 250 to 254 in 11.2.1, M-27, T-51 and F-38, and the changed rows it names). The answer went to atlas from `design/atlas-relay-1204/ATLAS-REPLY.md`.
+
+- **G-2** is MB-08's (rc.5): the whole-sheet slide ends wholly off screen; its cell joins MB-08's witnesses.
+- **G-1 (M-27) moves from rc.5 to 11.2.1** (ruled 00:54). It has been in glass since 10.1.5 (`3d811caba`), so it is not a regression of 11.2.0. Both rounds' cuts kept atlas's figure dock still on open, but each brought a fault the critic read: a scrolled seat taking presses inside Enlarge's edge, then a 4 px step and a ResizeObserver loop at the fit edge, keyed on `data-run-fits`. The 11.2.1 cure is one rule that keeps the room off any reading the room changes: `max(gap, reserve + 2px)` beside the leading region, folded and open, with the run's box and clip about 2 px off a persistent seat. Its cost is atlas's figure dock resting at 150 px instead of 148. That width is the owner's call; the default is 150 (the critic's other shape, `calc(gap + reserve)`, rests at 152).
+

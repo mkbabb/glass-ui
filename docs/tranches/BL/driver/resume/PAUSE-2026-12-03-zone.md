@@ -484,3 +484,15 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - R68-1 (the owner's squared run mark under a pager's dot) goes to rc.5 as `bl-1205-run-mark.js`, queued after the shadow-root menu lane.
   - R68-2 (a vertical dock's leaving pane steps on its cross axis) goes to 11.3.0 beside GS-03.
   - Both are filed in INBOUND.
+
+## 2026-12-05 00:50 to 00:54: the atlas relay closes; G-1 to 11.2.1; the shadow-root menu lane
+
+- **The atlas relay triage** (`wf_5506397d-2dd`, two rounds):
+  - G-2 is MB-08's (rc.5).
+  - Question 7 is answered in full.
+  - Every never-sent row is booked: rows 250 to 254 (11.2.1), T-51, F-38, and changed rows across 11.3.0 to 12.0.0, with twelve closed with reasons.
+  - G-1 does not hold after round 2: keying the room on `data-run-fits` brought a 4 px step and a ResizeObserver loop at the fit edge, and the run abutting Enlarge at the cockpit gap.
+- **Ruling (00:54):** G-1 has been in glass since 10.1.5, so it moves to 11.2.1 with the critic's one-rule shape, `max(gap, reserve + 2px)`. That costs atlas's figure dock 2 px at rest (150 px); the owner's call, 150 by default. RELEASE-TRAIN.md section 10 points at `RELEASE-TRAIN-ATLAS-1204.md`.
+- **The reply to atlas** was corrected (G-1 in 11.2.1, rc.4 published, the PlateDock fit note) and sent.
+- **The shadow-root menu lane launched** in the relay's seat: `wf_5f1f0d5c-5c1`, task `wh8invp5d`.
+- **Not deleted:** the permission check refused the relay's trees (about 490 MB, `design/atlas-relay-1204/trees/`); they go to the owner's housekeeping question.

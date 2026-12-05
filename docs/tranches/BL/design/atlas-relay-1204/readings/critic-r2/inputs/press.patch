@@ -1,0 +1,104 @@
+diff --git a/src/components/dock/composables/useDockClickIntegrity.ts b/src/components/dock/composables/useDockClickIntegrity.ts
+index 3f4779d..5e21838 100644
+--- a/src/components/dock/composables/useDockClickIntegrity.ts
++++ b/src/components/dock/composables/useDockClickIntegrity.ts
+@@ -106,6 +106,10 @@ export function useDockClickIntegrity(
+     let settleDeadline = 0;
+     let settleTimer: ReturnType<typeof setTimeout> | null = null;
+     const pressKeepaliveLayer = ref<"full" | null>(null);
++    // The pointer of the latest press while it is down. A fold then is a fold mid-press,
++    // the one the keepalive is for. Once it lifts, the press's click may land on a layer
++    // over the dock, or never come, so the root may not hear the press end.
++    let pressPointer: number | null = null;
+     // The last pointer position the root saw, and where it was at the latest flip.
+     let pointerAt: { x: number; y: number } | null = null;
+     let flipAt: { x: number; y: number } | null = null;
+@@ -118,12 +122,21 @@ export function useDockClickIntegrity(
+         pointerAt = { x: event.clientX, y: event.clientY };
+     }
+ 
++    function onPointerUp(event: PointerEvent): void {
++        if (event.pointerId === pressPointer) pressPointer = null;
++    }
++
+     watch(
+         rootEl,
+         (root, _, onCleanup) => {
+             if (!root) return;
++            const doc = root.ownerDocument;
+             root.addEventListener("pointermove", onPointerMove, { capture: true, passive: true });
+-            onCleanup(() => root.removeEventListener("pointermove", onPointerMove, true));
++            doc.addEventListener("pointerup", onPointerUp, { capture: true, passive: true });
++            onCleanup(() => {
++                root.removeEventListener("pointermove", onPointerMove, true);
++                doc.removeEventListener("pointerup", onPointerUp, true);
++            });
+         },
+         { immediate: true, flush: "sync" },
+     );
+@@ -221,6 +234,7 @@ export function useDockClickIntegrity(
+     function onPointerDownCapture(event: PointerEvent): void {
+         clearPressKeepalive();
+         pressTarget = event.target;
++        pressPointer = event.pointerId;
+         pointerAt = { x: event.clientX, y: event.clientY };
+         // A press that BEGINS while the box is still morphing is a race by
+         // construction (the approach-hover already swapped the layer, but the layout
+@@ -231,7 +245,9 @@ export function useDockClickIntegrity(
+     }
+ 
+     watch(visualExpanded, (expanded, wasExpanded) => {
+-        if (wasExpanded && !expanded && pressTarget) armPressKeepalive(pressTarget);
++        if (wasExpanded && !expanded && pressTarget && pressPointer !== null) {
++            armPressKeepalive(pressTarget);
++        }
+     });
+ 
+     function onPointerCancelCapture(): void {
+diff --git a/tests/components/custom/dock/GlassDock.press-keepalive.test.ts b/tests/components/custom/dock/GlassDock.press-keepalive.test.ts
+index 7c9bd63..bbd481b 100644
+--- a/tests/components/custom/dock/GlassDock.press-keepalive.test.ts
++++ b/tests/components/custom/dock/GlassDock.press-keepalive.test.ts
+@@ -35,7 +35,7 @@ function mountPressCollapseDock() {
+         },
+     });
+     const wrapper = mount(Host, { attachTo: document.body });
+-    return { wrapper, activate };
++    return { wrapper, activate, dock };
+ }
+ 
+ describe("GlassDock press-origin keepalive", () => {
+@@ -126,4 +126,33 @@ describe("GlassDock press-origin keepalive", () => {
+ 
+         wrapper.unmount();
+     });
++
++    // A touch that opens a menu on its press sends its click to the layer the menu lays
++    // over the page (Chromium), or sends none (WebKit); a mouse released past the dock
++    // clicks the page. A fold after that press has lifted is not a fold mid-press.
++    it.each([
++        ["its click lands outside the dock", true],
++        ["no click follows", false],
++    ])("keeps nothing live through a fold after the press has lifted and %s", async (_, clicked) => {
++        const { wrapper, dock } = mountPressCollapseDock();
++        await new Promise((resolve) => setTimeout(resolve, 50));
++        await wrapper.vm.$nextTick();
++
++        const other = wrapper.get<HTMLElement>("[data-testid='other']");
++        const full = wrapper.get<HTMLElement>(".dock-layer--full");
++        const layer = document.body.appendChild(document.createElement("div"));
++
++        await other.trigger("pointerdown", { button: 0 });
++        await other.trigger("pointerup", { button: 0 });
++        if (clicked) layer.click();
++        dock.value?.collapse();
++        await wrapper.vm.$nextTick();
++
++        expect(full.classes()).not.toContain("is-press-keepalive");
++        expect(full.attributes("inert")).toBe("");
++        expect(other.attributes("data-dock-press-origin")).toBeUndefined();
++
++        layer.remove();
++        wrapper.unmount();
++    });
+ });

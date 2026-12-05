@@ -1,0 +1,168 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 0ef0bc0..7997a80 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -105,7 +105,9 @@ backdrop by default).
+ The dock rests as a capsule: its corner is half its cross extent in every posture, open,
+ collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
+ A host sets `--radius-dock: 1rem` for the bar corner. Each persistent
+-region keeps `--dock-layer-gap` toward the run, in both orientations.
++region keeps `--dock-layer-gap` toward the run (or the focus ring's reach, where that is
++larger), in both orientations and both postures, so opening the dock never moves a
++persistent seat.
+ 
+ ## Interaction contracts
+ 
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index ed47ba8..e8aba0a 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -158,15 +158,14 @@
+        negative margin (the run rule below), so its scroll clip reaches
+        `--dock-run-reserve-*` past its slot. That reach lands in room the dock owns,
+        never on a neighbour. Beside a persistent region, leading or trailing, the slot
+-       keeps the reserve and the family gap, so the gap lies between the region and the
+-       run's clip, and no scrolled seat paints under a persistent seat or takes its
+-       hit. At the dock's edge the slot keeps whatever the reserve needs past the
+-       dock's own padding (none at the house geometry). The cross axis scrolls nothing
+-       and keeps the full hand-back. The room is the visible run's, so a collapsed dock
+-       (whose run is the inactive pane) keeps its own geometry, and the family gap
+-       beside a persistent region holds in both postures. These rules are the
+-       one owner of the layers' scroll-axis margins (`morph.css`'s empty-summary
+-       collapse zeroes them). */
++       keeps the larger of the family gap and the reserve, in both postures: the run's
++       clip never reaches a persistent seat, so no scrolled seat paints under one or
++       takes its hit, and opening the dock moves no persistent seat. At the dock's edge
++       the open slot keeps whatever the reserve needs past the dock's own padding (none
++       at the house geometry); a collapsed dock, whose run is the inactive pane, keeps
++       its own geometry there. The cross axis scrolls nothing and keeps the full
++       hand-back. These rules are the one owner of the layers' scroll-axis margins
++       (`morph.css`'s empty-summary collapse zeroes them). */
+     .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-layers {
+         margin-inline: max(
+             0px,
+@@ -175,21 +174,11 @@
+     }
+ 
+     .glass-dock:not(.vertical) > .dock-controls > .dock-persistent + .dock-layers {
+-        margin-inline-start: var(--dock-layer-gap, 0.375rem);
+-    }
+-
+-    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+-        margin-inline-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
++        margin-inline-start: max(var(--dock-layer-gap, 0.375rem), var(--dock-run-reserve-inline));
+     }
+ 
+     .glass-dock:not(.vertical) > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+-        margin-inline-end: var(--dock-layer-gap, 0.375rem);
+-    }
+-
+-    .glass-dock:not(.vertical):not(.collapsed)
+-        > .dock-controls
+-        > .dock-layers:has(+ .dock-persistent-end) {
+-        margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
++        margin-inline-end: max(var(--dock-layer-gap, 0.375rem), var(--dock-run-reserve-inline));
+     }
+ 
+     .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-layers {
+@@ -202,21 +191,11 @@
+     }
+ 
+     .glass-dock.vertical > .dock-controls > .dock-persistent + .dock-layers {
+-        margin-block-start: var(--dock-layer-gap, 0.375rem);
+-    }
+-
+-    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+-        margin-block-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
++        margin-block-start: max(var(--dock-layer-gap, 0.375rem), var(--dock-run-reserve-block));
+     }
+ 
+     .glass-dock.vertical > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+-        margin-block-end: var(--dock-layer-gap, 0.375rem);
+-    }
+-
+-    .glass-dock.vertical:not(.collapsed)
+-        > .dock-controls
+-        > .dock-layers:has(+ .dock-persistent-end) {
+-        margin-block-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
++        margin-block-end: max(var(--dock-layer-gap, 0.375rem), var(--dock-run-reserve-block));
+     }
+ 
+     /* Which of the run's scroll-axis edges is the plate's own edge (1) and which lies
+diff --git a/tests/components/custom/dock/dock-persistent-room.browser.test.ts b/tests/components/custom/dock/dock-persistent-room.browser.test.ts
+new file mode 100644
+index 0000000..ad8d3d2
+--- /dev/null
++++ b/tests/components/custom/dock/dock-persistent-room.browser.test.ts
+@@ -0,0 +1,71 @@
++// The room between a persistent region and the run is one length in both postures.
++//
++// The run's clip reaches the ring reserve past its slot, so the slot beside a persistent
++// region keeps at least that much room. When the open dock kept the family gap plus the
++// reserve and the folded dock the gap alone, every dock that opened grew by the reserve,
++// and an end-anchored dock slid its leading persistent seats by it from under a resting
++// pointer. The room is now the larger of the gap and the reserve, folded and open.
++//
++// A REAL ENGINE, because the witness is a resolved length: happy-dom drops every `@layer`
++// block and resolves no `round()` or `max()`. The page is the bundled Chromium Playwright
++// installs; the CSS is run.css's source bytes, with the lengths it reads (the gap, the
++// ring's reach and the pads) set on the dock as the density rungs and ring tokens set them.
++
++import { readFileSync } from "node:fs";
++import { chromium, type Browser, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const RUN = readFileSync("src/components/dock/styles/run.css", "utf8");
++
++const dock = (id: string, cls: string, gap: number) =>
++    `<div id="${id}" class="glass-dock ${cls}" style="--dock-layer-gap:${gap}px;--dock-ring-reserve:4px;` +
++    `--dock-padding-inline:8px;--dock-padding-block:6px"><div class="dock-controls">` +
++    `<div class="dock-persistent dock-persistent-start"></div><div class="dock-layers"></div>` +
++    `<div class="dock-persistent dock-persistent-end"></div></div></div>`;
++
++const GAPS = [6, 4, 3];
++const BODY = GAPS.flatMap((gap) => [
++    dock(`h-folded-${gap}`, "collapsed", gap),
++    dock(`h-open-${gap}`, "expanded", gap),
++    dock(`v-folded-${gap}`, "vertical collapsed", gap),
++    dock(`v-open-${gap}`, "vertical expanded", gap),
++]).join("");
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    browser = await chromium.launch();
++    page = await browser.newPage();
++    await page.setContent(`<style>${RUN}</style>${BODY}`);
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** The layers' used margins on the dock's scroll axis, start and end, in px. */
++async function room(id: string) {
++    return page.evaluate((dockId) => {
++        const root = document.getElementById(dockId)!;
++        const cs = getComputedStyle(root.querySelector(".dock-layers")!);
++        const vertical = root.classList.contains("vertical");
++        return [
++            parseFloat(vertical ? cs.marginTop : cs.marginLeft),
++            parseFloat(vertical ? cs.marginBottom : cs.marginRight),
++        ];
++    }, id);
++}
++
++describe("The room beside a persistent region", () => {
++    for (const axis of ["h", "v"] as const) {
++        for (const gap of GAPS) {
++            it(`${axis === "h" ? "horizontal" : "vertical"}, a ${gap} px gap: the same room folded and open, never under the ring's reach`, async () => {
++                const folded = await room(`${axis}-folded-${gap}`);
++                const open = await room(`${axis}-open-${gap}`);
++                expect(open).toEqual(folded);
++                expect(open).toEqual([Math.max(gap, 4), Math.max(gap, 4)]);
++            });
++        }
++    }
++});

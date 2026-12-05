@@ -1,0 +1,374 @@
+fix(slider): a held slider shows its press in its ink
+
+For release/11.2.0 at b172fbfed (rc.4's version and ratchet commits, untagged). One row: the press plate on the slider's fill and thumb, the hold's primary press and context-menu end, a unit test, the reduced-motion exits cell and the rc.4 CHANGELOG bullet. Apply with git apply from the repo root; it applies alone.
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b13183f..7b01586 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -40,7 +40,11 @@ renamed.
+ 
+ - **A slider's thumb and fill hold their shape.** The thumb is in place on its first
+   frame, at 0 and 100 as well as between. A held fill is never scaled, so it no longer
+-  stretches, squashes or swings past the thumb, and its end stays at the thumb. A press on
++  stretches, squashes or swings past the thumb, and its end stays at the thumb. While a
++  slider is held, with the main mouse button or once a finger starts to slide it, its
++  fill, and a thumb coloured with `--slider-thumb-bg`, take a light wash of the text
++  colour, as a pressed button does, easing in and out, or at once under reduced motion,
++  and the thumb's own background stays as you set it. A press on
+   a disabled slider holds, changes and animates nothing, and a held fill no longer frosts
+   and thins under the finger. On a screen that does not hover, the fill keeps its rest
+   strength after a tap, and the spectrum's thumb takes no hover ring.
+diff --git a/src/components/dock/composables/useDockHold.ts b/src/components/dock/composables/useDockHold.ts
+index 4fbbce9..2d0b27b 100644
+--- a/src/components/dock/composables/useDockHold.ts
++++ b/src/components/dock/composables/useDockHold.ts
+@@ -133,9 +133,23 @@ export function useDockHold(
+         window.removeEventListener("pointerup", onWindowRelease);
+         window.removeEventListener("pointercancel", onWindowRelease);
+         window.removeEventListener("blur", onWindowRelease);
++        window.removeEventListener("contextmenu", onWindowMenu, true);
++    }
++
++    // A context menu takes the press's release (WebKit sends none after it, for a
++    // Control-click as for a right press), so its opening ends the hold. A page that
++    // cancels it opens no menu and the release still comes, so the event is read once its
++    // dispatch is over, after the page's own handlers.
++    function onWindowMenu(event: Event): void {
++        setTimeout(() => {
++            if (!event.defaultPrevented) onWindowRelease(event);
++        }, 0);
+     }
+ 
+     function onPress(event: Event): void {
++        // Only a primary press is the hand, as for the slider's own grab. A `touchstart`
++        // has no button.
++        if (((event as Partial<PointerEvent>).button ?? 0) !== 0) return;
+         const free = !held.value;
+         acquire();
+         if (free && held.value) owner = pointerOf(event);
+@@ -145,9 +159,11 @@ export function useDockHold(
+         window.removeEventListener("pointerup", onWindowRelease);
+         window.removeEventListener("pointercancel", onWindowRelease);
+         window.removeEventListener("blur", onWindowRelease);
++        window.removeEventListener("contextmenu", onWindowMenu, true);
+         window.addEventListener("pointerup", onWindowRelease);
+         window.addEventListener("pointercancel", onWindowRelease);
+         window.addEventListener("blur", onWindowRelease);
++        window.addEventListener("contextmenu", onWindowMenu, true);
+     }
+ 
+     let host: HTMLElement | null = null;
+@@ -173,6 +189,7 @@ export function useDockHold(
+             window.removeEventListener("pointerup", onWindowRelease);
+             window.removeEventListener("pointercancel", onWindowRelease);
+             window.removeEventListener("blur", onWindowRelease);
++            window.removeEventListener("contextmenu", onWindowMenu, true);
+         }
+         release();
+     });
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 252d33d..3e463b4 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -394,6 +394,43 @@
+     transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+ }
+ 
++/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take the press plate
++   of a Dialog's close button, the page's ink at `--fill-selected`, laid over their paint on
++   a `::before` and eased on the press clock both ways. The two plates move as one, so a
++   thumb a site paints in the fill's colour stays the fill's end on every frame, and the
++   thumb's own background is never touched. A thumb takes its plate where it paints its
++   colour (the mask): glass's own thumb names none and is the ink already, and a
++   translucent thumb takes a share, since the fill's plate shows through it. The fill's
++   plate is masked whole, so both plates blend by the same path to the last bit. The plates
++   follow `data-held`, which a mouse's main button sets at the press and a finger once its
++   slide starts, and which a disabled slider never takes. Under forced colours the system
++   colours stand, with no plate. */
++@media not (forced-colors: active) {
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++        border-radius: inherit;
++        mask-image: linear-gradient(#000, #000);
++        transition: background-color var(--spring-press-duration) var(--spring-press);
++    }
++
++    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
++        mask-image: linear-gradient(
++            var(--slider-thumb-bg, transparent),
++            var(--slider-thumb-bg, transparent)
++        );
++    }
++
++    .glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
++        background-color: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--fill-selected) * 100%),
++            transparent
++        );
++    }
++}
++
+ /* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
+ .glass-slider:not(:active):not([data-held]) .slider-range {
+     transition:
+@@ -666,6 +703,7 @@
+     .glass-slider[data-held] .slider-range,
+     .glass-slider:active .slider-range,
+     .glass-slider:not(:active):not([data-held]) .slider-range,
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
+     .glass-loupe,
+     .glass-loupe:not([data-engaged]),
+     .glass-loupe-clone {
+diff --git a/tests-visual/release-11-1-1-reduce.spec.ts b/tests-visual/release-11-1-1-reduce.spec.ts
+index 4228eed..6807014 100644
+--- a/tests-visual/release-11-1-1-reduce.spec.ts
++++ b/tests-visual/release-11-1-1-reduce.spec.ts
+@@ -25,9 +25,10 @@
+ //            keep scale 1 and their width on every frame of the hold, and the held
+ //            control's fill differs from its fill at rest, a quarter of its crop or more
+ //            changing colour
+-//   still    a Slider holds still: its root, track, fill and thumb change on a zero
+-//            clock, and with the mouse its fill holds three runs of one value through a
+-//            held press and its release, rest, pressed, rest, with no value between
++//   still    a Slider holds still: its root, track, fill, the fill's press plate and
++//            thumb change on a zero clock, and with the mouse its fill takes no
++//            transform through a held press and its release, and its press plate holds
++//            three runs of one value, rest, pressed, rest, with no value between
+ import { expect, test, type CDPSession, type Page } from "@playwright/test";
+ import { PNG } from "pngjs";
+ import { firstFrame, gotoReady, isPhone, lastBefore, markFilm, press, pressOn, startFilm, stopFilm, type Film, type Frame } from "./release-11-1-1/film";
+@@ -483,26 +484,31 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+     await open(page, REDUCE);
+     const root = '[data-testid="r-slider"] .glass-slider';
+     const clocks = await page.locator(root).evaluate((el) => {
+-        const read = (part: Element | null) => (part ? getComputedStyle(part).transitionDuration : "absent");
+-        return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(el.querySelector(".slider-range")), thumb: read(el.querySelector(".slider-thumb")) };
++        const read = (part: Element | null, pseudo?: string) => (part ? getComputedStyle(part, pseudo).transitionDuration : "absent");
++        const fill = el.querySelector(".slider-range");
++        return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
+     });
+     const zero = (d: string) => d.split(",").every((v) => parseFloat(v) === 0);
+-    // A held press and its release, filmed on the fill from rest to rest. The film is
+-    // judged by the order of the values it holds, with no mark on the input: the frames
+-    // fall into runs of one value each, and a still press is three runs, rest, pressed,
+-    // rest. A held press needs a mouse; at the phone form the clocks are the read.
++    // A held press and its release, filmed on the fill from rest to rest. The fill keeps
++    // its shape, so its transform is none on every frame, and the press shows in its ink:
++    // the plate laid over it, its `::before`'s background colour. The ink is judged by the
++    // order of the values it holds, with no mark on the input: the frames fall into runs
++    // of one value each, and a still press is three runs, rest, pressed, rest. A held
++    // press needs a mouse; at the phone form the clocks are the read.
+     let runs: { value: string; frames: number }[] | null = null;
++    let transforms: string[] | null = null;
+     if (!isPhone(project)) {
+         const box = (await page.locator(root).boundingBox())!;
+         await page.mouse.move(box.x + box.width * 0.4, box.y + box.height / 2);
+         await page.waitForTimeout(80);
+         await page.evaluate(() => {
+-            const w = window as unknown as { __fill: { t0: number; frames: { t: number; value: string }[]; stop: boolean } };
++            const w = window as unknown as { __fill: { t0: number; frames: { t: number; value: string; transform: string }[]; stop: boolean } };
+             const fill = document.querySelector('[data-testid="r-slider"] .slider-range')!;
+-            const film = { t0: performance.now(), frames: [] as { t: number; value: string }[], stop: false };
++            const film = { t0: performance.now(), frames: [] as { t: number; value: string; transform: string }[], stop: false };
+             w.__fill = film;
+             const tick = (now: number) => {
+-                film.frames.push({ t: now - film.t0, value: getComputedStyle(fill).transform });
++                const plate = getComputedStyle(fill, "::before").backgroundColor;
++                film.frames.push({ t: now - film.t0, value: plate, transform: getComputedStyle(fill).transform });
+                 if (!film.stop) requestAnimationFrame(tick);
+             };
+             requestAnimationFrame(tick);
+@@ -512,24 +518,26 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+         await page.waitForTimeout(500);
+         await page.mouse.up();
+         await page.waitForTimeout(600);
+-        const frames = await page.evaluate(() => {
+-            const f = (window as unknown as { __fill: { frames: { value: string }[]; stop: boolean } }).__fill;
++        const film = await page.evaluate(() => {
++            const f = (window as unknown as { __fill: { frames: { value: string; transform: string }[]; stop: boolean } }).__fill;
+             f.stop = true;
+-            return f.frames.map((x) => x.value);
++            return f.frames;
+         });
++        transforms = [...new Set(film.map((x) => x.transform))];
+         runs = [];
+-        for (const value of frames) {
++        for (const { value } of film) {
+             const last = runs[runs.length - 1];
+             if (last && last.value === value) last.frames++;
+             else runs.push({ value, frames: 1 });
+         }
+     }
+-    const at = JSON.stringify({ clocks, runs });
++    const at = JSON.stringify({ clocks, transforms, runs });
+     await info.attach("still", { body: at, contentType: "application/json" });
+     for (const [part, d] of Object.entries(clocks)) expect(zero(d), `the ${part} changes on a zero clock ${at}`).toBe(true);
+     if (runs) {
+-        expect(runs.length, `the fill holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+-        expect(runs[1].value, `the press reached the fill ${at}`).not.toBe(runs[0].value);
+-        expect(runs[2].value, `the release returned the fill to rest ${at}`).toBe(runs[0].value);
++        expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
++        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
++        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
++        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
+     }
+ });
+diff --git a/tests/components/ui/slider/press-ink.test.ts b/tests/components/ui/slider/press-ink.test.ts
+new file mode 100644
+index 0000000..5349766
+--- /dev/null
++++ b/tests/components/ui/slider/press-ink.test.ts
+@@ -0,0 +1,149 @@
++// A held slider shows the hand in its ink, never in its shape. While held, the fill and the
++// thumb each take the press plate of a Dialog's close button, `--fill-selected` of the page's
++// ink laid over them on a `::before`, eased in and out on the press clock. The thumb's own
++// background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
++// painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
++// mouse's main button sets at the press and a finger once its slide starts, and which a
++// disabled slider never takes; `:active` also matches a disabled press and a finger that has
++// not yet moved. A press of another button is not the hand, and a context menu, which takes
++// the press's release, ends the hold unless the page cancels it.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "")
++    .replace(/\s+/g, " ");
++const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
++    parts: selector.split(/,(?![^(]*\))/).map((s) => s.trim()),
++    body: body.trim(),
++}));
++const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
++const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
++const HELD = '.glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before';
++const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
++const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
++const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++
++describe("a held slider's ink", () => {
++    it("lays the press plate, the page's ink at --fill-selected, over the fill and the thumb", () => {
++        expect(bodyOf(HELD)).toMatch(
++            /background-color: color-mix\( ?in oklab, var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\), transparent ?\)/,
++        );
++        expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
++        // The fill's plate is masked whole, as the thumb's is masked by its colour, so the
++        // two blend by one path.
++        expect(bodyOf(PLATES)).toContain("mask-image: linear-gradient(#000, #000)");
++        // Forced colours keep their system colours: no plate is drawn there.
++        expect(css).toMatch(new RegExp(`@media not \\(forced-colors: active\\) \\{ ?${esc(PLATES)} \\{`));
++    });
++
++    it("steps under data-held only, never on :active", () => {
++        const painters = rules.filter((r) => /(?:^|; ?)(?:background-color|--liquid-fill-paint):/.test(r.body));
++        expect(painters.length).toBeGreaterThan(0);
++        for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
++    });
++
++    it("eases in and out on the press clock, and on a zero clock under reduced motion", () => {
++        expect(bodyOf(PLATES)).toContain(`transition: background-color ${PRESS_CLOCK}`);
++        const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
++        expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
++    });
++
++    it("keeps its shape: no rule on the fill moves it", () => {
++        for (const r of rules) {
++            if (!r.parts.some((part) => /\.slider-range(?:::before)?$/.test(part))) continue;
++            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++        }
++    });
++
++    it("leaves the thumb's own background as the site set it, and masks its plate by that colour", () => {
++        for (const r of rules)
++            if (r.parts.some((part) => part.endsWith(".slider-thumb") && part.includes("[data-held]")))
++                expect(r.body).not.toMatch(/background/);
++        expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-image/);
++        expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
++            /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/,
++        );
++    });
++});
++
++describe("the hold the plates follow", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    const press = (target: EventTarget, type: string, button: number) =>
++        target.dispatchEvent(
++            new PointerEvent(type, {
++                bubbles: true,
++                cancelable: true,
++                pointerId: 1,
++                pointerType: "mouse",
++                button,
++                buttons: type === "pointerdown" ? (button === 2 ? 2 : 1) : 0,
++            }),
++        );
++    const menu = () =>
++        window.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 0, ctrlKey: true }));
++    const afterDispatch = () => new Promise((resolve) => setTimeout(resolve, 0));
++    const held = async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Volume" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        return { wrapper, root: wrapper.element as HTMLElement };
++    };
++
++    it("is not taken by a right-button press, where the main button takes it", async () => {
++        const { wrapper, root } = await held();
++        press(root, "pointerdown", 2);
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "a right-button press holds nothing").toBe(false);
++        press(window, "pointerup", 2);
++
++        press(root, "pointerdown", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "the main button holds").toBe(true);
++        press(window, "pointerup", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held")).toBe(false);
++        wrapper.unmount();
++    });
++
++    it("ends when a context menu opens, once the event's dispatch is over", async () => {
++        const { wrapper, root } = await held();
++        press(root, "pointerdown", 0);
++        await nextTick();
++        expect(root.hasAttribute("data-held")).toBe(true);
++        menu();
++        await afterDispatch();
++        await nextTick();
++        expect(root.hasAttribute("data-held"), "the menu's opening ends the hold").toBe(false);
++        press(window, "pointerup", 0);
++        wrapper.unmount();
++    });
++
++    it("holds through a context menu the page cancels, until the release", async () => {
++        const { wrapper, root } = await held();
++        const cancel = (event: Event) => event.preventDefault();
++        window.addEventListener("contextmenu", cancel);
++        try {
++            press(root, "pointerdown", 0);
++            await nextTick();
++            menu();
++            await afterDispatch();
++            await nextTick();
++            expect(root.hasAttribute("data-held"), "a cancelled menu opens nothing").toBe(true);
++            press(window, "pointerup", 0);
++            await nextTick();
++            expect(root.hasAttribute("data-held"), "the release still ends it").toBe(false);
++        } finally {
++            window.removeEventListener("contextmenu", cancel);
++            wrapper.unmount();
++        }
++    });
++});

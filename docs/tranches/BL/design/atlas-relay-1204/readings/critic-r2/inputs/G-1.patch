@@ -1,0 +1,303 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 0ef0bc0..9fb4e8d 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -105,7 +105,8 @@ backdrop by default).
+ The dock rests as a capsule: its corner is half its cross extent in every posture, open,
+ collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
+ A host sets `--radius-dock: 1rem` for the bar corner. Each persistent
+-region keeps `--dock-layer-gap` toward the run, in both orientations.
++region keeps `--dock-layer-gap` toward the run, in both orientations, and the leading one
++at least the focus ring's reach, so opening a dock whose seats fit never moves it.
+ 
+ ## Interaction contracts
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index f8bccbd..f9a4c8b 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -256,6 +256,11 @@ export function useDockExpandedSize(
+ 
+         const a = axis.value;
+         const expanded = full.classList.contains("is-active");
++        // The run's fit sets the room beside a leading persistent region (run.css, THE
++        // ROOM FOR THE RESERVE), so it is published before the root is read: at rest, an
++        // expand's arm included, the root read below is the box the dock rests in.
++        // Through a morph the call changes nothing (`publishYield` holds the reading).
++        publishYield(root, full);
+         // At rest the root is laid out in its own posture, so that posture's endpoint is
+         // the root's box as it stands: `restSize` would set overrides that change nothing
+         // and force the page through two more layouts to read the same number. A capture
+@@ -355,8 +360,11 @@ export function useDockExpandedSize(
+      * whose overflow vanished while it was scrolled does not hold the keyframe its
+      * inactive timeline last resolved. The span is read from the seats' layout boxes
+      * (`offset*`), and neither it nor the port depends on the yield, so the flag is a
+-     * pure reading of the layout. It is read wherever an endpoint is, since the same
+-     * observers see the port and the seats change.
++     * pure reading of the layout. Beside a leading persistent region the flag also sets
++     * the room (run.css, THE ROOM FOR THE RESERVE), which on a dock held at its cap comes
++     * out of the port: the port is the reserve wider while the flag stands, so across
++     * that width the flag keeps the reading it last took. It is read wherever an
++     * endpoint is, since the same observers see the port and the seats change.
+      *
+      * IT IS THE EXPANDED RUN'S READING AT REST, in every frame. It is read only while
+      * the full pane is the active one. At rest (an expand's arm, post-flush and before
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index ed47ba8..2f2eb78 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -155,18 +155,24 @@
+     }
+ 
+     /* THE ROOM FOR THE RESERVE, on the scroll axis. The run hands its reserve back by a
+-       negative margin (the run rule below), so its scroll clip reaches
++       negative margin (the run rule below), so its box and its scroll clip reach
+        `--dock-run-reserve-*` past its slot. That reach lands in room the dock owns,
+-       never on a neighbour. Beside a persistent region, leading or trailing, the slot
++       never on a neighbour. Beside a persistent region, an open run that can clip
+        keeps the reserve and the family gap, so the gap lies between the region and the
+        run's clip, and no scrolled seat paints under a persistent seat or takes its
+-       hit. At the dock's edge the slot keeps whatever the reserve needs past the
+-       dock's own padding (none at the house geometry). The cross axis scrolls nothing
+-       and keeps the full hand-back. The room is the visible run's, so a collapsed dock
+-       (whose run is the inactive pane) keeps its own geometry, and the family gap
+-       beside a persistent region holds in both postures. These rules are the
+-       one owner of the layers' scroll-axis margins (`morph.css`'s empty-summary
+-       collapse zeroes them). */
++       hit. A horizontal run whose seats all fit (`data-run-fits`) clips nothing (A RUN
++       WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT, below), so beside a leading region
++       it keeps the room the collapsed dock keeps there, the larger of the gap and the
++       reserve: the run's box stays off the region, and opening the dock moves no
++       persistent seat. A trailing region keeps the reserve whenever the dock is open:
++       the seats of a run that fits can still run past its slot toward its end by up
++       to twice the reserve (THE RESERVE YIELDS TO THE ROOM LEFT WHEN EVERY SEAT SHOWS,
++       below). A vertical run is a port in both states. At the dock's edge the slot
++       keeps whatever the reserve needs past the dock's own padding (none at the house
++       geometry). The cross axis scrolls nothing and keeps the full hand-back. The room
++       is the visible run's, so a collapsed dock (whose run is the inactive pane) keeps
++       its own geometry. These rules are the one owner of the layers' scroll-axis
++       margins (`morph.css`'s empty-summary collapse zeroes them). */
+     .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-layers {
+         margin-inline: max(
+             0px,
+@@ -175,10 +181,13 @@
+     }
+ 
+     .glass-dock:not(.vertical) > .dock-controls > .dock-persistent + .dock-layers {
+-        margin-inline-start: var(--dock-layer-gap, 0.375rem);
++        margin-inline-start: max(var(--dock-layer-gap, 0.375rem), var(--dock-run-reserve-inline));
+     }
+ 
+-    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
++    .glass-dock:not(.vertical):not(.collapsed):not([data-run-fits])
++        > .dock-controls
++        > .dock-persistent
++        + .dock-layers {
+         margin-inline-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+     }
+ 
+diff --git a/tests/components/custom/dock/dock-persistent-room.browser.test.ts b/tests/components/custom/dock/dock-persistent-room.browser.test.ts
+new file mode 100644
+index 0000000..6407f05
+--- /dev/null
++++ b/tests/components/custom/dock/dock-persistent-room.browser.test.ts
+@@ -0,0 +1,159 @@
++// The room between a persistent region and the run.
++//
++// The run's box and clip reach the ring reserve past its slot. An open run that can clip
++// keeps the family gap between a persistent seat and its clip, so a scrolled seat neither
++// paints under a persistent seat nor takes its hit. A horizontal run whose seats all fit
++// clips nothing, so beside the leading region it keeps the room the collapsed dock keeps,
++// and opening the dock moves no persistent seat; an end-anchored dock slid its leading
++// seats by the reserve from under a resting pointer when the open room alone held it.
++//
++// A REAL ENGINE, because the witnesses are resolved lengths and hit tests: happy-dom drops
++// every `@layer` block, resolves no `round()` or `max()`, and lays nothing out. The page is
++// the bundled Chromium Playwright installs; the CSS is run.css's source bytes, with the
++// lengths it reads set on the dock as the density rungs and ring tokens set them, and the
++// few layout rules of the dock's other partials that the seam needs.
++
++import { readFileSync } from "node:fs";
++import { chromium, type Browser, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const RUN = readFileSync("src/components/dock/styles/run.css", "utf8");
++const RESERVE = 4;
++
++const dock = (id: string, cls: string, gap: number, fits: boolean) =>
++    `<div id="${id}" class="glass-dock ${cls}"${fits ? " data-run-fits" : ""} ` +
++    `style="--dock-layer-gap:${gap}px;--dock-ring-reserve:${RESERVE}px;` +
++    `--dock-padding-inline:8px;--dock-padding-block:6px"><div class="dock-controls">` +
++    `<div class="dock-persistent dock-persistent-start"></div><div class="dock-layers"></div>` +
++    `<div class="dock-persistent dock-persistent-end"></div></div></div>`;
++
++const GAPS = [6, 4, 3];
++const ROOM_BODY = GAPS.flatMap((gap) => [
++    dock(`folded-${gap}`, "collapsed", gap, false),
++    dock(`folded-fits-${gap}`, "collapsed", gap, true),
++    dock(`open-fits-${gap}`, "expanded", gap, true),
++    dock(`open-${gap}`, "expanded", gap, false),
++]).join("");
++
++// The seam: an open dock whose run overflows (no `data-run-fits`), Table and Enlarge in the
++// leading region, at the cockpit gap, where the gap equals the reserve. The run rests at an
++// interior snap point, so the seat before it peeks at the clip's leading edge and the rest
++// of that seat lies under the clip, beside Enlarge.
++const SEAM_LAYOUT = `
++body { margin: 0; }
++.stage { padding: 60px 0 0 calc(100px + var(--dx)); }
++.glass-dock { display: inline-flex; box-sizing: border-box; inline-size: 300px;
++  padding: 6px 8px; --dock-layer-gap: 4px; --dock-ring-reserve: ${RESERVE}px;
++  --dock-control-size: 40px; --dock-padding-inline: 8px; --dock-padding-block: 6px; }
++.dock-controls { display: flex; align-items: center; flex: 1 1 auto; min-inline-size: 0; }
++.dock-persistent { display: flex; gap: var(--dock-layer-gap); }
++.dock-layers { display: grid; }
++.dock-run { display: flex; position: relative; }
++button { inline-size: 40px; block-size: 40px; padding: 0; border: 0; margin: 0; }`;
++
++const SEATS = Array.from({ length: 12 }, (_, i) => `<button data-c="seat-${i + 1}"></button>`).join("");
++const SEAM_BODY =
++    `<div class="stage"><div class="glass-dock expanded"><div class="dock-controls">` +
++    `<div class="dock-persistent dock-persistent-start"><button data-c="table"></button>` +
++    `<button data-c="enlarge"></button></div><div class="dock-layers">` +
++    `<div class="dock-layer dock-layer--full dock-run is-active">${SEATS}</div></div></div></div></div>`;
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    browser = await chromium.launch();
++    page = await browser.newPage();
++    await page.setContent(`<style>${RUN}</style>${ROOM_BODY}`);
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** The layers' used inline margins, start and end, in px. */
++async function room(id: string) {
++    return page.evaluate((dockId) => {
++        const cs = getComputedStyle(document.querySelector(`#${dockId} .dock-layers`)!);
++        return [parseFloat(cs.marginLeft), parseFloat(cs.marginRight)];
++    }, id);
++}
++
++describe("The room beside a persistent region", () => {
++    for (const gap of GAPS) {
++        it(`a ${gap} px gap: opening a dock whose seats fit keeps the leading room`, async () => {
++            const [folded] = await room(`folded-${gap}`);
++            const [foldedFits] = await room(`folded-fits-${gap}`);
++            const [open] = await room(`open-fits-${gap}`);
++            expect([folded, foldedFits, open]).toEqual(Array(3).fill(Math.max(gap, RESERVE)));
++        });
++
++        it(`a ${gap} px gap: an open run that can clip keeps the gap off the leading region`, async () => {
++            const [start] = await room(`open-${gap}`);
++            expect(start - RESERVE).toBe(gap);
++        });
++
++        it(`a ${gap} px gap: the trailing region keeps the reserve while open`, async () => {
++            const [, end] = await room(`open-fits-${gap}`);
++            const [, folded] = await room(`folded-${gap}`);
++            expect([folded, end]).toEqual([gap, gap + RESERVE]);
++        });
++    }
++});
++
++describe("The seam between a persistent seat and a scrolled run", () => {
++    for (const scale of [1, 2]) {
++        for (const dx of [0, 0.3, 0.5]) {
++            it(`device scale ${scale}, the page ${dx} px off: every point inside Enlarge is Enlarge's`, async () => {
++                const context = await browser.newContext({
++                    viewport: { width: 800, height: 300 },
++                    deviceScaleFactor: scale,
++                });
++                try {
++                    const seam = await context.newPage();
++                    await seam.setContent(
++                        `<style>${RUN}</style><style>${SEAM_LAYOUT}</style>` +
++                            `<style>:root { --dx: ${dx}px; }</style>${SEAM_BODY}`,
++                    );
++                    const geo = await seam.evaluate(async () => {
++                        const run = document.querySelector<HTMLElement>(".dock-run")!;
++                        run.scrollBy({ left: 70, behavior: "instant" });
++                        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
++                        const e = document.querySelector('[data-c="enlarge"]')!.getBoundingClientRect();
++                        const r = run.getBoundingClientRect();
++                        const peek = [...run.children].find((s) => {
++                            const b = s.getBoundingClientRect();
++                            return b.left < r.left && b.right > r.left;
++                        });
++                        const name = (t: EventTarget | null) =>
++                            (t as Element | null)?.closest?.("[data-c]")?.getAttribute("data-c") ?? "other";
++                        const w = window as unknown as { hits: string[][] };
++                        w.hits = [];
++                        for (const type of ["pointerover", "click"])
++                            document.addEventListener(type, (ev) => w.hits.push([type, name(ev.target)]), true);
++                        const points = [0.05, 0.25, 0.5].map((d) => {
++                            const x = e.right - d;
++                            return name(document.elementFromPoint(x, e.top + e.height / 2));
++                        });
++                        return { right: e.right, y: e.top + e.height / 2, peek: !!peek, points, scrolled: run.scrollLeft };
++                    });
++                    // The scene holds: the run scrolled and a seat lies across its leading clip.
++                    expect(geo.scrolled).toBeGreaterThan(0);
++                    expect(geo.peek).toBe(true);
++                    expect(geo.points).toEqual(["enlarge", "enlarge", "enlarge"]);
++
++                    for (const d of [0.5, 0.25]) {
++                        await seam.mouse.move(geo.right - d, geo.y);
++                        await seam.mouse.down();
++                        await seam.mouse.up();
++                    }
++                    const hits = await seam.evaluate(() => (window as unknown as { hits: string[][] }).hits);
++                    expect(hits.filter(([, c]) => c !== "enlarge")).toEqual([]);
++                    expect(hits.filter(([t]) => t === "click")).toHaveLength(2);
++                } finally {
++                    await context.close();
++                }
++            });
++        }
++    }
++});
+diff --git a/tests/components/custom/dock/dockMorphMeasure.test.ts b/tests/components/custom/dock/dockMorphMeasure.test.ts
+index 177a441..95bc11e 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.test.ts
+@@ -1006,3 +1006,35 @@ describe("the start-anchored rail", () => {
+         dock.unmount();
+     });
+ });
++
++// The run's fit sets the room beside a leading persistent region (run.css, THE ROOM FOR THE
++// RESERVE): the gap where the seats fit, the gap and the ring's 4 px reserve where the run
++// can clip. A dock that has never opened carries no fit, so its first expand read the root
++// with the wider room, the morph reserved a box 4 px too wide, and the dock stepped back by
++// those 4 px when the fit came in mid-morph.
++describe("the first expand reads the root with the run's fit", () => {
++    it("reserves the box the dock rests in", async () => {
++        const dock = dockModel();
++        Object.defineProperty(dock.model.chrome, "expanded", {
++            get: () => (dock.root.hasAttribute("data-run-fits") ? 24 : 28),
++        });
++        // One seat as wide as the run's content, in a run that shows it whole.
++        const seat = dock.full.firstElementChild as HTMLElement;
++        Object.defineProperties(seat, {
++            offsetParent: { get: () => dock.full },
++            offsetLeft: { get: () => 0 },
++            offsetWidth: { get: () => dock.model.span },
++        });
++        Object.defineProperty(dock.full, "clientWidth", { get: () => dock.model.span });
++        dock.posture("collapsed");
++        const run = orchestrated(dock);
++        expect(dock.root.hasAttribute("data-run-fits"), "a dock that has never opened").toBe(false);
++
++        run.expanded.value = true;
++        await nextTick();
++
++        expect(dock.root.hasAttribute("data-run-fits")).toBe(true);
++        expect(run.state.reserved, "the endpoint the first expand reserves").toBe("592px");
++        run.unmount();
++    });
++});
