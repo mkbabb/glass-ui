@@ -329,3 +329,116 @@ Chromium and WebKit, 390 and 1440, light and dark, unless named.
 7. **WebKit's own clock and the third.** On the page's own clock, under this machine's load (27 to 33), Playwright WebKit painted a morph in 17 to 19 frames, and four readings passed the brief's third: the gap 0.373 (390, light, held at the end, an expand), the seam 0.341 (390, light, centred, an expand), and the run's visible end 0.35 and 0.335 (folds at 390, centred). In the cell with the gap's 0.373, the dock's own width stepped 0.205 of its travel in the same frame. The gap opens on the last 0.55 of the scalar, so a frame of the scalar moves it 1/0.55 as far: 0.205 × 1.82 = 0.373. On the held 16 ms clock every share is under a third (What held). I read it as frame length, not the build; the windows are DESIGN §3.1's.
 8. **Unread here**: LANDING's table of hunks shared with GM-12 (the same bytes as round 2's, which round 2's critic recounted); the per-frame identity with the static backdrop, `#persistent-end` and vertical (round 2's critic read them on the same script and style bytes); the rims, the reversal and the postures (the build's, same bytes); Safari (no `safaridriver`, by the brief); frame cost (no GPU lane). Playwright WebKit is the engine build, not the app.
 9. **My trees.** `trees/critic-r3b` (15:14), `trees/critic-r3g` (15:17) and `trees/critic-r3` (15:20) are deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`; the readings are in `readings/critic-r3/`. The others under `trees/` are the build seat's and round 2's critic's, and I left them.
+
+## Round 4
+
+Critic seat, 2026-12-05, 01:08 to 01:48 EST (this Mac's clock), Opus 5.5 (`claude-opus-5-5`). I did not write the patch. I read DESIGN.md in full (with the orchestrator's calls of 09:07), the build's round-4 ROOT.md, SITES.md and LANDING.md, and `rows/M-26.patch` in full (sha256 `744e3df2…`, 13 files, +1601 −51, 49 hunks, the counts LANDING gives), with the base files they cite.
+
+**Verdict: clean.** Nothing blocks. The code held everywhere I pushed on it, in Chromium and Playwright WebKit, light and dark, at 390 and 1440, with motion and under Reduce Motion. This round's cure, the static veil's tier carried through the capsule's hold, reads as the build reads it. I tried five things no earlier round had read: the lens at the seam over a backdrop with a hard edge; the grasp register on the capsule's plate; a host's own `--dock-capsule-gap`; the presses, taps and keys under Reduce Motion; and a `#capsule` that is written but renders nothing. Only the last finds a fault in the code, and neither site meets it (note 1). The other notes are one stale step in SITES, one line of the README, two matters of the base (notes 2 and 4) and two of the design (notes 5 and 7).
+
+### What I ran
+
+- **The base.** `release/11.2.0` at `7985347cf` (the `v11.2.0-rc.4` tag), read with `git -C ~/Programming/.glass-release-1120 log` at 01:08 and again at 01:44; it did not move. GM-12 is `d9774934…` (`rows/GM-12.patch` and `cure.patch`, the bytes M-26 is cut over). M-26 had the same bytes at both reads.
+- **My trees** (`tools/tree.sh`), each a `git archive` of `7985347cf` with docs/ left out, its own git root, node_modules a link to the main checkout's:
+  - `trees/critic-r4b`: the archive (`a71914e`) and GM-12 (`d5998cf`);
+  - `trees/critic-r4`: the archive (`8b8d338`), GM-12 (`b3c1173`) and M-26 (`034ebcf`). M-26 applies on the head with GM-12 and not on the bare head. With it on, GM-12 no longer reverse-applies;
+  - `trees/critic-r4f`: `critic-r4` with one capsule rule leaked onto every dock (`.glass-dock[data-capsule]:not(.collapsed)` written as `.glass-dock:not(.collapsed)`), the identity witness's falsifier.
+- **Stacking** (`tools/stack.sh` and `tools/stack-rc5.sh` over `critic-r4b`'s two commits; `readings/critic-r4/stack.txt`, `stack-rc5.txt`): line for line the build's lists. Every order of the rc.5 queue read applies and gives one tree (`d9bfaa6d`). GM-12 with G-1 and M-26 in either order gives `14b36a9e`, and with the dwell fold `4a031b18`. G-1 has since moved from rc.5 to 11.2.1 (RELEASE-TRAIN, ruled 00:54); it applies on either side of M-26. No patch under design/ newer than M-26's touches a dock file.
+- **The hunks shared with GM-12** (`tools/shared.py`; `shared.txt`): LANDING's table exactly. Ten hunks meet GM-12's lines (file hunks 1 and 7 to 15) and two are near (6 and 18), all in `dockMorphMeasure.ts`, none in GM-12's hand-off.
+- **Units** (`vitest run --maxWorkers=2 tests/components/custom/dock/` on `critic-r4`, under `guarded`; `vitest-dock.txt`): 39 files, 358 passed, 1 expected fail, 1 skipped, the build's figures.
+  - A falsifier no round had run: with the capsule region's `@keydown="onFullKeydown"` taken out, "Escape on a capsule seat folds the dock and focus stays on the seat" fails, 1 of 13 (`falsify-escape.txt`). I restored the file with `git -C`.
+  - Two reads of my own in happy-dom, each a scratch test file deleted after its run: a `#capsule` written but rendering nothing (`empty-capsule.json`, note 1), and the grasp hold taken through the dock's exposed `keepOpen("grasp")` (`grasp-unit.json`).
+- **Browser.** The build's witness page and probe, copied to `tools/critic-r4/`. I added a slider in the run (`slider=1`), a host stylesheet in place before mount (`EXTRA_CSS`), a host gap for `phases` (`PHASES_G`), Reduce Motion for any cell (`FORCE_RM`), and four cells: `lens`, `grasp`, `graspdiag` and `edge`.
+  - Every run was headless and under `guarded`: Chromium's headless shell, and Playwright WebKit under `--exclusive webkit`. Each used one browser and a new context per cell, and closed each page, context and the browser in `finally`. No server ran: Playwright's router serves each tree's page.
+  - Frame cells step the held page clock, 16 ms a frame. Chromium's `phases` samples the page's own clock, WebKit's the held clock. The times are in `readings/critic-r4/chain.log`.
+  - Chromium, 01:16 to 01:17: `lens` and `grasp` (`chromium-lens-grasp.json`).
+  - Chromium, 01:19 to 01:25: `grasp`, `ident`, `phases`, `rm`, `press`, `presstap`, `restcap`, `keys`, `stage` and `tracker`, at 390 and 1440, light and dark: 51 cells, no error (`chromium.json`, `chromium-sum.txt`).
+  - Chromium, 01:25 to 01:27: `graspdiag`; `ident` against `critic-r4f`; `phases` with a host gap of 1rem (390 and 1440) and of 0 (1440).
+  - WebKit, 01:27 to 01:31: `ident`, `phases` (held clock), `rm`, `press`, `presstap`, `keys` and `stage`: 35 cells, no error (`webkit.json`, `webkit-sum.txt`).
+  - Chromium, 01:31 to 01:36: `veil`, `site` and `edge`, then `grasp` on the centred dock.
+  - Chromium, 01:40 to 01:43: `press`, `presstap`, `restcap` and `keys` under Reduce Motion (`chromium-rm-presses.json`).
+  - WebKit, 01:43 to 01:47: `veil`, then `press`, `presstap` and `keys` under Reduce Motion, at 390 and 1440, light and dark: no error (`webkit-veil-rm-presses.json`, `webkit-veil-sum.txt`).
+  - One run of mine was stopped, by me, before it started: the WebKit `veil` run queued at 01:36 behind three other sessions' WebKit runs (exit 143 at 01:40). I stopped it so the Chromium run above would not wait on the WebKit lock, and folded its cells into the one WebKit run after it. No run was refused.
+- **Consumers**, read only, with `git grep` at origin/master for `#capsule`, `v-slot:capsule`, `slot="capsule"`, `dock-capsule`, `data-capsule`, `--dock-capsule` and `capsule-gap`: no hit in sci-report (`bbcbd503`), value.js (`b447e4304`), keyframes.js (`fae4b7c4`), fourier-analysis (`8fa4188`), daraksha (`2ae018b`), gaggle (`648b2b05`) or hassio-config (`a820751bb`). atlas's live line `~/Programming/.u-build/lv-atlas` is not on disk. No consumer writes the slot, so each renders the unauthored dock.
+- **The two sites**, as SITES describes them. The invitation is `~/Programming/wedding`, branch `refine` at `4be4436` (it has no origin/master); `SiteDock.vue` and `src/styles.css` last changed there at `5071173` (Dec 4, 21:25). The tracker's `NavDock.vue` is unchanged since Dec 2, 22:38 (not a git repository).
+- **The records** pass `register-lint.pattern`, and no added line of the patch carries an internal id.
+
+### What held, read here
+
+Chromium and WebKit, 390 and 1440, light and dark, unless named.
+
+- **The dock with the slot unauthored** (`ident`, `critic-r4b` against `critic-r4`, `cap=0`, with motion and under Reduce Motion; the rest and 40 frames each of an expand and a fold): 0 of 81 frames differ in all 8 cells in each engine, in the DOM, every element's computed style (58 properties) and every box. The frames move: 37 distinct with motion, 21 under Reduce Motion (18 of them in the fade). **The witness bites**: against `critic-r4f`, 40 of 81 frames differ with motion and 49 of 81 under Reduce Motion (Chromium, 1440, light; `chromium-ident-falsifier.json`).
+- **The four phases** (`phases`, centred and held at the end): every position check is within 0.008 px in Chromium and 0.009 px in WebKit. The checks are the gap against the part, the seam against the neck, the capsule's plate on its region, the dock plate's start on the root, the run never past the dock's plate, and the bodies never over each other.
+  - The largest one-frame step is 0.162 of its travel in Chromium on its own clock (the run's visible end, a fold at 390, dark, centred), and 0.279 in WebKit on the held clock (the same quantity, 390, light, centred).
+  - The capsule travels 0 px held at the end, and 104 px (390) and 180 px (1440) centred. The seam rests at 16 px over an overflowing run and at 28 px where it fits.
+- **A host's own gap** (new; Chromium, light, the rule in place before mount). With `--dock-capsule-gap: 1rem` on `.glass-dock`, the gap opens to 16 px and tracks the part to 0.008 px, and its largest step is 0.146 of its travel. With `0px`, the bodies never overlap, and at the open rest they meet at their round seam corners. The token works as a host writes it.
+- **Reduce Motion** (`rm`), the build's reading row for row in both engines:
+  - 9 frames of fade, and the root's shadow `none` for the fade;
+  - the old cast falls 1 → 0.065 as the new rises 0 → 0.935, summing to 1 on every frame, largest step 0.13; no frame with two casts or none; no glass copy with a shadow;
+  - the capsule's plate stood down for the fade and back at its end; its seats never inert, their least strength 0.8 held at the end and 0 centred (GM-12's rule for a region).
+- **The static veil** (`veil`, this round's cure; Chromium): the build's figures to the hundredth.
+  - By day in the static mode, the capsule's plate takes at most 0.197 of its 9.46-level change on an expand and 0.194 on a fold. The dock's plate beside it takes at most 0.292 (390, a fold).
+  - On the change's first frame the copies carry the tiers the build reports: the leaving glass at 0.06, the entering glass at 0.10 at strength 0, the holds starting at 0.06.
+  - With no capsule, `critic-r4b` and `critic-r4` read the same in every cell. By night the changes sit at the 8-bit floor, as ROOT's "What does not hold" item 1 says.
+  - WebKit: by day in the static mode the capsule's plate takes at most 0.20 of its change (8.09 levels; 1440, an expand), and the dock's plate 0.223 (390, a fold). By night the capsule's plate changes by under one level (0.57 to 1.04), at the size of WebKit's band noise, as the build reads it. My figures differ from the build's by that noise, within 0.04 of a share.
+- **The invitation's CSS** (`site`, Chromium), line for line the build's summary:
+  - Through the dock's edge tokens, each seam edge's alpha is the top edge's × the neck on every frame (worst difference 0), 0.0127 on an expand's first frame by day and 0.0104 by night. A host `border` paints the seam at full alpha from the first frame (0.54).
+  - Under Reduce Motion every host's cast steps 0.13, and the strip across the seam eases at 0.13 to 0.16 of its change a frame.
+  - `plateshadow` drops its shadow for the fade and takes it back in one frame (0.308 of the strip's change at 1440 by day). The README no longer offers that host.
+- **Presses, taps, the pointer resting, the switch** (`press`, `presstap`, `restcap`; with motion in both engines, and under Reduce Motion in Chromium):
+  - The open press dock at 390 by touch: a tap on the switch, then the song, moves nothing over 123 to 131 frames (64 to 68 in WebKit). The dock never folds, and the theme turns.
+  - The hover dock at 1440: the pointer resting on the folded capsule for 184 to 185 frames (96 in WebKit) neither opens nor moves it. Opened from the summary, a press on the switch and one in the gap (which hit-tests as the root) move nothing, and it stays open while the pointer leaves after them.
+  - The folded press dock at 390 (FROM-TRACKER section 6's posture): a tap on the switch turns the theme and leaves the dock folded and still (114 frames, 59 in WebKit), and so does a tap on the song. The summary's tap opens it, a tap on the switch keeps it open and still, and a tap outside folds it.
+  - `restcap`: after a press on the song, the pointer kept on it 8 s and then in the gap 8 s. The dock is open at every one-second sample, with 0 px over 962 to 967 frames each, and folds on its own window once the pointer leaves (open at 1 to 5 s, folded from 6), centred and held at the end.
+  - Under Reduce Motion (new; Chromium, 390 and 1440, light and dark, `chromium-rm-presses.json`), every one of those readings is the same, frame counts within two. In WebKit under Reduce Motion (`press` and `presstap`, 390 and 1440, light and dark) they are the same too, with 0 px moved over 54 to 97 frames.
+- **Keys** (`keys`, 1440), the same key for key in both engines, with motion and under Reduce Motion:
+  - Folded: one stop among the capsule's seats (Tab goes summary, switch, out).
+  - Open: one stop for the pair. The arrows run from day to stay, cross the gap to theme and song, and stop at song. Home and End are day and song. Escape on song folds the dock with focus kept on song.
+  - The root is `role="toolbar"`, named "Cards, day and night, and the song", and the run claims no role. On the hover dock, Shift+Tab onto the folded switch opens it in that frame, with focus still on the switch 900 ms later.
+- **Both placements** (`stage`, the demo's own stage, both engines): one dock, `role="toolbar"`, named "Cards, day and night, and the music".
+  - Held at the end, the capsule travels 0 px through the idle fold at 390 and 1440 (at 1440 a 480 px row for a 462 px pair).
+  - Centred, it travels 100 px at 390 and 156 px at 1440.
+- **The tracker's posture** (`tracker`, Chromium): the root is a toolbar and the run claims no role. The capsule is 110 px (390, coarse) and 102 px (1440), 8 px off the run, its plate shown at rest. A press on the switch moves nothing over 150 frames, and the dock never folds.
+- **The lens at the seam** (new; `lens`, Chromium, the live backdrop, held at the end). The page was given a hard edge (#262626 against #d9d9d9) at the folded seam. M-26 makes no step of its own here.
+  - On an expand's first frame the strip across the seam goes from the folded plate's blurred ramp (90 to 154) to the raw edge (38 against 206), and stays raw until the settle. There the open bodies' lenses take it, each sampling only its own box: 38 in the gap, 215 on the capsule's leading edge.
+  - The `#persistent-end` twin, one plate throughout, reads the same raw edge from the first frame to the settle (38 against 206). In this engine the base's plate does not blur during a morph, so no join between the two bodies can show there.
+  - The settle's step is the same in both: 0.99 of the change left of the seam with the capsule against 0.99 for the twin; right of it 0.87 against 0.58, where the capsule's open lens samples only the bright side.
+  - So DESIGN §3.4's "paints the same pill" on the first frame cannot be read in Chromium. What the cell reads is the base's lens dropping out for the morph (note 4). `chromium-lens-sum.txt`.
+- **The grasp register on both bodies** (new; unit, `grasp-unit.json`). With the hold taken, the root and both plates carry `data-held`, and both plates mount the rest and grasp carriers. Let go, both drop `data-held` and keep their carriers for the release's transition. In the browser my slider landed outside the dock's visible run at every width and placement, in the base as on the patch (`graspdiag`), so I did not read a held slider's paint on the capsule's plate.
+- **First paint.** The measure's first capture rides the ResizeObserver's initial delivery, after layout and before paint (`attach()` in `dockMorphMeasure.ts`), and `publishCapsule` runs at the head of every capture. So a dock mounted open, as the invitation's is, has `--dock-capsule-px` for its first painted frame. Read in the code.
+- **Semver.** The new public names are the `#capsule` slot, `--dock-capsule-gap` and `data-capsule`. No prop, emit, exposed member or export is added. GlassDock declares no typed slots, so `#capsule` needs no type entry. `--dock-capsule-px`, `--dock-capsule-reach` and `--dock-capsule-clip` are inline lengths the measure writes and clears, as it does `--dock-morph-origin`. The classes and keyframes appear only with the slot authored.
+- **SITES against the sites as they stand.**
+  - The invitation: steps 1, 2, 3 and 5 still describe it. The second dock, `.actions-seat`, `holdCards` and `freeCards` and the `.theme-wrap` span with its capture-phase turn are there as step 1 and 2 say. The border, background colour, backdrop filter and shadow sit on `.glass-dock`, and `--card` is `--plate`, as step 3 says.
+  - Step 5: `.cards-seat` is a flex row (`display: flex; justify-content: center`), and `openW` takes the dock's width while it is expanded, which with the capsule is the pair's. So `margin-inline: auto 0` on `.cards-seat > .glass-dock` holds the capsule still with the open pair centred.
+  - The run's `seat-pill dock-run-mark` span, new since round 3, carries the dock's mark class, so the run counts it as no seat and the toolbar claim stands.
+  - The tracker's four steps describe its `NavDock.vue`.
+
+### Notes (not blocking)
+
+1. **A `#capsule` that is written but renders nothing.**
+   - Vue counts the slot as authored whenever the host writes the template. So a capsule whose one seat sits behind a false `v-if` stamps `data-capsule` and renders the region and its plate. It also takes the toolbar role off the run, which keeps it with no capsule at all: in `empty-capsule.json` the root and the run both claim no role, against the run's `toolbar` with no slot.
+   - Open, the empty region is its two pads, so the measure writes K = 16 px, and a 16 px sliver of glass stands 8 px off the dock's end. I computed that from capsule.css and did not capture it.
+   - Neither site writes a conditional seat in the capsule.
+   - The cure: count the slot as authored only when it renders an element. The dock already reads its slots in render, and the base's persistent regions have the same shape. Or the README says that the template, not its content, authors the capsule.
+2. **The dock plate's inline edge mid-morph** (new; `edge`, Chromium, a 1 px strong edge given through the dock's tokens, the static backdrop, a flat page; `chromium-edge-sum.txt`).
+   - Nothing counter-scales the plate's inline border width on the morph axis, so the edge thins with the plate: by s on a dock without a capsule, by m beside one.
+   - On an expand's first frame the leading edge's depth falls from 140.8 levels to 52.6 in the `#persistent-end` twin (1440, held at the end; 0.999 of its change in one frame), and to 25.4 beside the capsule (1.0). At 390 it falls to 72.6 against 44.6. Both are one-frame steps, and the base's is already over the third.
+   - Beside a capsule, m is the main body's own scale: the scale that body would take as a dock of its own, which is what each site's first dock takes today.
+   - The cure belongs to the base, in the dock lane: counter-scale the plate's inline edge width by its net scale on the axis (s, or m beside a capsule). SITES step 3 puts the invitation's rule on that edge, where it will thin as the rule on the invitation's cards dock does today.
+3. **SITES, the invitation's step 4.**
+   - The site already anchors `#song-links` to the song seat: `anchor-name: --song-seat` is on `.song-seat` and `position-anchor` on `.song-links` (`src/styles.css` at `refine`), with a fixed fallback above the dock's end. It no longer places the links against `.actions-seat`, so the step asks for what the site has.
+   - What the move needs is what the snippet shows: `#song-links` comes out of `.actions-seat` into the `<nav>`, after the dock.
+   - A one-line edit.
+4. **The base's lens mid-morph** (outside this row). In Chromium's headless shell the plate's backdrop blur is absent on every frame of a morph, with a capsule or without (`lens`: the twin reads the raw page from the first frame to the settle), and it comes back at the settle in one frame. If the GPU lane or Safari reads the same, the dock's glass changes in one frame at both ends of every morph. It is not M-26's; I note it for the orchestrator.
+5. **The seam's notch by area at 60 Hz.**
+   - On the held 16 ms clock the neck's window is four frames, and the seam's corner steps up to 0.24 of its travel a frame, under the third.
+   - The notch the corner cuts grows as its square, so a strip across the seam reads 0.37 to 0.42 of its change on one frame: in the default dock (`control`) as with the invitation's tokens (`site`, the build's reading and mine).
+   - The brief's third holds for the corner and the gap. The notch's area follows from the design's windows (DESIGN §3.1), not from the build.
+6. **The README's capsule section** has one unwrapped line of 133 characters ("veil easing across, … so a") among lines wrapped at about 88.
+7. **The orchestrator's call on two shadows** (DESIGN §8: "A site that wants two can put a shadow on `.dock-plate`"). Under Reduce Motion such a shadow is gone for the fade's 9 frames and comes back in one (`plateshadow`), so the call holds with motion only. The README no longer offers it; if the call stands, the README could say so.
+8. **Unread here:**
+   - Safari (no `safaridriver`, by the brief), frame cost (no GPU lane), and WebKit's pixels where blur matters.
+   - The demo site live. Round 1's critic read it; this round's `stage` cell loads the demo's own `capsule.stage.vue`, and `capsule.vue` has changed since only in its snippet and its end rule.
+   - `postures`, `reverse`, `cap`, `hold`, `inflight`, `rims`, `twin`, `pad` and `leave`: the build read them this round on the same bytes, and earlier critics read most of them.
+   - The bundle's packed size: LANDING names the ratchet's rebind at landing.
+9. **My trees.** `trees/critic-r4f` is deleted (01:39) and logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. `trees/critic-r4` and `trees/critic-r4b` (29 MB each) are still on disk: their readings are taken, and this session's permission check refused their `rm -rf`, first by a variable path and then by a literal one. Both are logged in `DELETED.tsv` as not deleted, and they can go with no loss. `trees/critic-r2` and `trees/critic-r2b` are round 2's critic's, and I left them.

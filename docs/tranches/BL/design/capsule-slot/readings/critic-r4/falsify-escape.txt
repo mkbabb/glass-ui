@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-slot/trees/critic-r4
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (13 tests | 1 failed) 853ms
+     × Escape on a capsule seat folds the dock and focus stays on the seat 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > Escape on a capsule seat folds the dock and focus stays on the seat
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:189:54
+    187|         await nextTick();
+    188|         await nextTick();
+    189|         expect(root.classList.contains("collapsed")).toBe(true);
+       |                                                      ^
+    190|         expect(document.activeElement).toBe(seat("c1"));
+    191|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  01:23:18
+   Duration  1.66s (transform 388ms, setup 68ms, import 412ms, tests 853ms, environment 180ms)
+

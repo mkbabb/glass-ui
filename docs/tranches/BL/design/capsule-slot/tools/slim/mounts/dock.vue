@@ -29,6 +29,10 @@ const place = q.get("place") ?? "centred";
 const nocol = q.get("nocol") === "1";
 const vertical = q.get("orient") === "vertical";
 const bm = (q.get("bm") ?? "live") as "live" | "static";
+// grp=0|1: tab seats with words, wrapped (1) or not (0) in a `contents` group as the tracker's
+// pages are (the round-3 critic's).
+const grp = q.get("grp");
+const WORDS: Record<string, string> = { day: "The day", place: "The place", food: "Food", photos: "Photographer", gifts: "Gifts", stay: "Stay" };
 if (q.get("rtl") === "1") document.documentElement.dir = "rtl";
 const SEATS = [
     { id: "day", icon: CalendarDays },
@@ -65,6 +69,17 @@ onMounted(() => requestAnimationFrame(() => (ready.value = true)));
                 aria-label="Cards, day and night, and the song"
                 collapsed-label="Open the dock"
             >
+                <div v-if="grp === '1'" class="contents" role="group" aria-label="Pages">
+                    <DockControl v-for="s in SEATS" :key="s.id" shape="tab" :data-seat="s.id" :aria-current="current === s.id ? 'page' : undefined" @click="current = s.id">
+                        <span class="inline-flex items-center gap-2 whitespace-nowrap"><component :is="s.icon" class="h-4 w-4" aria-hidden="true" /><span>{{ WORDS[s.id] }}</span></span>
+                    </DockControl>
+                </div>
+                <template v-else-if="grp === '0'">
+                    <DockControl v-for="s in SEATS" :key="s.id" shape="tab" :data-seat="s.id" :aria-current="current === s.id ? 'page' : undefined" @click="current = s.id">
+                        <span class="inline-flex items-center gap-2 whitespace-nowrap"><component :is="s.icon" class="h-4 w-4" aria-hidden="true" /><span>{{ WORDS[s.id] }}</span></span>
+                    </DockControl>
+                </template>
+                <template v-else>
                 <DockControl
                     v-for="s in SEATS"
                     :key="s.id"
@@ -75,6 +90,7 @@ onMounted(() => requestAnimationFrame(() => (ready.value = true)));
                 >
                     <component :is="s.icon" class="h-4 w-4" aria-hidden="true" />
                 </DockControl>
+                </template>
                 <template v-if="!nocol" #collapsed>
                     <CalendarDays class="h-4 w-4" aria-hidden="true" />
                 </template>
@@ -119,7 +135,6 @@ body {
 .stage[data-orient="vertical"] { place-items: center start; }
 .stage[data-orient="vertical"] .row { inline-size: auto; block-size: 80vh; flex-direction: column; justify-content: center; }
 .stage[data-place="end"] .row {
-    justify-content: flex-end;
     inline-size: min(100%, 400px);
 }
 .stage[data-place="end"] .row .glass-dock {

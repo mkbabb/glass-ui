@@ -1,3 +1,7 @@
+// Round 4: the round-3 critic's probe (the build's round-3 cells, and the critic's realrule,
+// presstap, restcap and grp at the end), with the defaults r4 and r4b. Round 3's is r3/probe.r3.mjs.
+// GM-12's fade now sets its strength as an `opacity()` filter and stands the plates down with
+// `visibility`, so a copy's or a seat's strength is read as its opacity times that filter's.
 // probe.mjs <engine> <out.json> <cells> [widths] [schemes]: the capsule's browser witness, round 3
 // (round 2's cells, and `site` at the end). Round 2's copy is r2/tools/probe.mjs.
 // Each tree's page (tools/slim) is served from <tree>/slim-dist under http://<tree>.test/slim/.
@@ -61,8 +65,8 @@ const [engine = "chromium", outPath, cellArg = "phases", widthArg = "390,1440", 
 const cells = cellArg.split(",");
 const widths = widthArg.split(",").map(Number);
 const schemes = schemeArg.split(",");
-const TREE = process.env.TREE ?? "r3";
-const BASE = process.env.BASE ?? "base12";
+const TREE = process.env.TREE ?? "r4";
+const BASE = process.env.BASE ?? "r4b";
 const req = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
 const pw = req("playwright");
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
@@ -187,7 +191,7 @@ const SNAP = `(props) => {
 }`;
 
 async function identRun(browser, tree, opts) {
-    const { ctx, page } = await open(browser, tree, "cap=0&collapse=closed", opts);
+    const { ctx, page } = await open(browser, tree, "cap=0&collapse=closed" + (process.env.IDENT_EXTRA ? "&" + process.env.IDENT_EXTRA : ""), opts);
     try {
         // The same normalisation on both trees: CSS transitions run on the engine's own
         // clock, which no script can hold, so they are made instant; the page's script clock
@@ -234,7 +238,7 @@ function firstDiff(a, b) {
 
 async function ident(browser, out) {
     for (const width of widths) for (const scheme of schemes) for (const rm of ["no-preference", "reduce"]) {
-        const key = `ident ${BASE}/${TREE} ${width} ${scheme} ${rm}`;
+        const key = `ident ${BASE}/${TREE} ${width} ${scheme} ${rm}${process.env.IDENT_EXTRA ? " " + process.env.IDENT_EXTRA : ""}`;
         try {
             const base = await identRun(browser, BASE, { width, scheme, rm });
             const build = await identRun(browser, TREE, { width, scheme, rm });
@@ -287,7 +291,7 @@ const GEOM = `() => {
         m: root.hasAttribute('data-morphing') ? 1 : 0,
         e: root.classList.contains('expanded') ? 1 : 0,
         mt: root.style.getPropertyValue('--dock-morph-t'),
-        corner: root.style.getPropertyValue('--dock-capsule-corner'),
+        corner: root.style.getPropertyValue('--_dock-capsule-corner'),
         root: R(root), row: R(row), main: R(main), cp: R(cp), region: R(region), run: R(run),
         cpVis: ccs.visibility, cpOp: +ccs.opacity,
         mainTR: mcs.borderTopRightRadius, mainTL: mcs.borderTopLeftRadius, cpTL: ccs.borderTopLeftRadius, cpTR: ccs.borderTopRightRadius,
@@ -403,9 +407,22 @@ function analysePhase(rows, dir, G) {
 async function phases(browser, out) {
     const extra = process.env.PHASES_EXTRA ?? "";
     for (const width of widths) for (const scheme of schemes) for (const place of ["centred", "end"]) {
-        const key = `phases ${TREE} ${width} ${scheme} ${place}${extra ? " " + extra : ""}`;
+        const key = `phases ${TREE} ${width} ${scheme} ${place}${extra ? " " + extra : ""}${process.env.PHASES_HELD === "1" ? " held" : ""}`;
         await cell(out, key, browser, TREE, `cap=1&collapse=closed&place=${place}${extra ? "&" + extra : ""}`, { width, scheme }, async (page) => {
             const G = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5);
+            if (process.env.PHASES_HELD === "1") {
+                // critic round 3: the same frames on the held page clock, one 16 ms step a frame.
+                const step = await held(page);
+                const read = () => page.evaluate((f) => (0, eval)(f)(), GEOM);
+                const rows = [await read()];
+                await page.evaluate(() => window.__dock.expand());
+                for (let i = 0; i < 45; i++) { await step(); rows.push(await read()); }
+                const iF = rows.length;
+                await page.evaluate(() => window.__dock.collapse());
+                for (let i = 0; i < 45; i++) { await step(); rows.push(await read()); }
+                const strip = (o) => ({ ...o, restFolded: undefined, restOpen: undefined });
+                return { G, held: true, expand: strip(analysePhase(rows.slice(0, iF), "expand", G)), fold: strip(analysePhase(rows.slice(iF - 1), "fold", G)) };
+            }
             await sample(page, GEOM);
             await sleep(120);
             await mark(page, "expand");
@@ -443,11 +460,12 @@ const RM_READ = `() => {
     const main = root.querySelector(':scope > .dock-plate:not([data-copy])');
     const cp = root.querySelector('.dock-capsule-plate:not([data-copy])');
     const B = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => +v.toFixed(1)); };
+    const S = (cs) => { const m = /opacity\\(([^)]+)\\)$/.exec(cs.filter); const f = m ? parseFloat(m[1]) / (m[1].endsWith('%') ? 100 : 1) : 1; return +cs.opacity * f; };
     const copies = [...root.querySelectorAll('[data-copy]')].map((c) => {
         const cs = getComputedStyle(c);
-        return { k: c.dataset.copy, op: +(+cs.opacity).toFixed(3), box: B(c), sh: cs.boxShadow === 'none' ? null : cs.boxShadow.slice(0, 48) };
+        return { k: c.dataset.copy, op: +S(cs).toFixed(3), box: B(c), sh: cs.boxShadow === 'none' ? null : cs.boxShadow.slice(0, 48) };
     });
-    const seats = [...root.querySelectorAll('.dock-capsule:not([data-copy]) [data-seat]')].map((s) => +getComputedStyle(s).opacity);
+    const seats = [...root.querySelectorAll('.dock-capsule:not([data-copy]) [data-seat]')].map((s) => +S(getComputedStyle(s)).toFixed(3));
     return {
         e: root.classList.contains('expanded') ? 1 : 0,
         rootShadow: getComputedStyle(root).boxShadow,
@@ -1113,16 +1131,17 @@ const SITE_RM_READ = `() => {
     const main = root.querySelector(':scope > .dock-plate:not([data-copy])');
     const cp = root.querySelector('.dock-capsule-plate:not([data-copy])');
     const B = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => +v.toFixed(1)); };
+    const S = (cs) => { const m = /opacity\\(([^)]+)\\)$/.exec(cs.filter); const f = m ? parseFloat(m[1]) / (m[1].endsWith('%') ? 100 : 1) : 1; return +cs.opacity * f; };
     const copies = [...root.querySelectorAll('[data-copy]')].map((c) => {
         const cs = getComputedStyle(c);
-        return { k: c.dataset.copy, op: +(+cs.opacity).toFixed(3), box: B(c), sh: cs.boxShadow === 'none' ? null : cs.boxShadow.slice(0, 64), bg: cs.backgroundColor };
+        return { k: c.dataset.copy, op: +S(cs).toFixed(3), box: B(c), sh: cs.boxShadow === 'none' ? null : cs.boxShadow.slice(0, 64), bg: cs.backgroundColor };
     });
-    const seats = [...root.querySelectorAll('.dock-capsule:not([data-copy]) [data-seat]')].map((s) => +getComputedStyle(s).opacity);
+    const seats = [...root.querySelectorAll('.dock-capsule:not([data-copy]) [data-seat]')].map((s) => +S(getComputedStyle(s)).toFixed(3));
     const mcs = getComputedStyle(main), ccs = getComputedStyle(cp);
     return {
         e: root.classList.contains('expanded') ? 1 : 0,
         rootShadow: getComputedStyle(root).boxShadow,
-        root: B(root), main: B(main), mainOp: +mcs.opacity, mainBg: mcs.backgroundColor, mainSh: mcs.boxShadow,
+        root: B(root), main: B(main), mainOp: +mcs.opacity, mainVis: mcs.visibility, mainBg: mcs.backgroundColor, mainSh: mcs.boxShadow,
         cp: B(cp), cpOp: +ccs.opacity, cpVis: ccs.visibility, cpSh: ccs.boxShadow,
         copies, seats, capInert: !!root.querySelector('.dock-capsule')?.closest('[inert]'),
     };
@@ -1227,7 +1246,7 @@ async function siteRm(page) {
             restBg: [frames[0].mainBg, frames.at(-1).mainBg],
             glassBg: [...new Set(glass)],
             castSh: [...new Set(casts)],
-            bodyShadow: frames.map((f) => ((f.mainOp > 0 && f.mainSh !== "none") || (f.cpVis !== "hidden" && f.cpOp > 0 && f.cpSh !== "none") || f.copies.some((c) => c.k !== "cast" && c.sh) ? 1 : 0)),
+            bodyShadow: frames.map((f) => ((f.mainVis !== "hidden" && f.mainOp > 0 && f.mainSh !== "none") || (f.cpVis !== "hidden" && f.cpOp > 0 && f.cpSh !== "none") || f.copies.some((c) => c.k !== "cast" && c.sh) ? 1 : 0)),
             seam: seriesSummary(seamM, "mean"),
             under: seriesSummary(underM, "mean"),
         };
@@ -1313,10 +1332,11 @@ const VEIL_READ = `() => {
     const cp = root.querySelector('.dock-capsule-plate:not([data-copy])');
     const B = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => +v.toFixed(1)); };
     const img = (el) => getComputedStyle(el).backgroundImage.slice(0, 140);
+    const S = (cs) => { const m = /opacity\\(([^)]+)\\)$/.exec(cs.filter); const f = m ? parseFloat(m[1]) / (m[1].endsWith('%') ? 100 : 1) : 1; return +cs.opacity * f; };
     return {
         t: getComputedStyle(root).getPropertyValue('--dock-expand-t').trim(),
         main: B(main), mainImg: img(main), cp: cp ? B(cp) : null, cpImg: cp ? img(cp) : null,
-        copies: [...root.querySelectorAll('[data-copy]')].filter((c) => c.dataset.copy === 'glass' || c.dataset.copy === 'hold').map((c) => ({ k: c.dataset.copy, op: +(+getComputedStyle(c).opacity).toFixed(3), box: B(c), img: img(c) })),
+        copies: [...root.querySelectorAll('[data-copy]')].filter((c) => c.dataset.copy === 'glass' || c.dataset.copy === 'hold').map((c) => ({ k: c.dataset.copy, op: +S(getComputedStyle(c)).toFixed(3), box: B(c), img: img(c) })),
     };
 }`;
 async function veil(browser, out) {
@@ -1325,8 +1345,10 @@ async function veil(browser, out) {
         runs.push({ tree: BASE, cap: 0, bm }, { tree: TREE, cap: 0, bm }, { tree: TREE, cap: 1, bm });
     }
     for (const width of widths) for (const scheme of schemes) for (const r of runs) {
-        const key = `veil ${r.tree} cap${r.cap} ${r.bm} ${width} ${scheme}`;
-        await cell(out, key, browser, r.tree, `cap=${r.cap}&collapse=closed&place=end&bm=${r.bm}`, { width, scheme, rm: "reduce", dpr: 1 }, async (page) => {
+        // VEIL_PLACE=centred reads the centred dock (round 4); the default is the dock held at the end.
+        const place = process.env.VEIL_PLACE ?? "end";
+        const key = `veil ${r.tree} cap${r.cap} ${r.bm} ${width} ${scheme}${place === "end" ? "" : " " + place}`;
+        await cell(out, key, browser, r.tree, `cap=${r.cap}&collapse=closed&place=${place}&bm=${r.bm}`, { width, scheme, rm: "reduce", dpr: 1 }, async (page) => {
             await sleep(300);
             const step = await held(page);
             const read = () => page.evaluate((f) => (0, eval)(f)(), VEIL_READ);
@@ -1435,7 +1457,175 @@ function colMeans(buf) {
     return cols;
 }
 
-const CELLS = { ident, phases, rm, press, keys, tracker, leave, pad, inflight, twin, stage, postures, cap, hold, rims, zoom, reverse, site, veil, sitecols, sitelook };
+
+// ── critic round 3 ─────────────────────────────────────────────────────────────────────
+// realrule: the invitation's rule token as its CSS writes it (a relative colour of a registered
+// colour, its alpha a registered number), given to the dock's edge tokens as SITES step 3 says,
+// against the same colour written as a literal. Every frame of an expand and a fold: each seam
+// edge's colour and alpha against the top edge's x the neck; the page still alive at the end.
+const RULE_REAL = `
+@property --gilt-body { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.11 82); }
+@property --rule-alpha { syntax: "<number>"; inherits: true; initial-value: 0.55; }
+:root { --gilt-body: oklch(55% 0.11 82); --rule-alpha: 0.55; --rule: oklch(from var(--gilt-body) l c h / var(--rule-alpha)); --card: oklch(98.5% 0.008 84); }
+:root.dark { --gilt-body: oklch(72% 0.12 88); --rule-alpha: 0.45; --card: oklch(22.5% 0.045 356); }
+.glass-dock { --dock-plate-expanded-border: var(--rule); --dock-plate-collapsed-border: var(--rule); --dock-plate-border-width: 1px; box-shadow: 0 6px 20px oklch(20% 0.03 356 / 0.12); }`;
+const RULE_LIT = `
+:root { --rule: oklch(55% 0.11 82 / 0.55); --card: oklch(98.5% 0.008 84); }
+:root.dark { --rule: oklch(72% 0.12 88 / 0.45); --card: oklch(22.5% 0.045 356); }
+.glass-dock { --dock-plate-expanded-border: var(--rule); --dock-plate-collapsed-border: var(--rule); --dock-plate-border-width: 1px; box-shadow: 0 6px 20px oklch(20% 0.03 356 / 0.12); }`;
+async function realrule(browser, out) {
+    const query = "cap=1&collapse=closed&on=hover&bm=static&place=end";
+    for (const width of widths) for (const scheme of schemes) for (const [name, css] of [["real", RULE_REAL], ["literal", RULE_LIT]]) {
+        await cell(out, `realrule ${width} ${scheme} ${name}`, browser, TREE, query, { width, scheme, dpr: 1 }, async (page) => {
+            await page.addStyleTag({ content: css });
+            await sleep(300);
+            const step = await held(page);
+            const read = () => page.evaluate((f) => (0, eval)(f)(), SITE_READ);
+            const rows = [];
+            const restFolded = await read();
+            for (const act of ["expand", "collapse"]) {
+                await page.evaluate((a) => window.__dock[a](), act);
+                for (let i = 0; i < 30; i++) { await step(); const f = await read(); f.act = act; rows.push(f); }
+            }
+            const w = 0.55;
+            let worst = 0, morphing = 0, firstExpand = null;
+            for (const f of rows) {
+                if (!f.m) continue;
+                morphing++;
+                const mt = parseFloat(f.mt);
+                const T = f.e ? mt : 1 - mt;
+                const neck = Math.min(1, Math.max(0, T / w));
+                worst = Math.max(worst, Math.abs(f.mainSeam - f.mainTop * neck));
+                if (f.cpVis !== "hidden") worst = Math.max(worst, Math.abs(f.cpSeam - f.cpTop * neck));
+                if (!firstExpand && f.act === "expand") firstExpand = { T: +T.toFixed(4), mainTop: f.mainTop, mainSeam: f.mainSeam, cpSeam: f.cpSeam, colour: f.mainSeamC };
+            }
+            const restOpen = rows.filter((f) => f.act === "expand").at(-1);
+            const alive = await page.evaluate(() => !!document.querySelector(".glass-dock") && document.readyState);
+            return { morphing, worstSeamVsTopNeck: +worst.toFixed(4), firstExpand, restOpen: { mainTop: restOpen.mainTop, mainSeam: restOpen.mainSeam, cpTop: restOpen.cpTop, cpSeam: restOpen.cpSeam, colour: restOpen.mainSeamC, w: restOpen.mainW }, restFolded: { mainTop: restFolded.mainTop, mainSeam: restFolded.mainSeam, colour: restFolded.mainSeamC }, alive };
+        });
+    }
+}
+
+// presstap: a folded press dock at 390 by touch. A tap on the capsule's switch, then on its song
+// seat: the dock stays folded and nothing moves, the theme turns. Then the summary opens it, a tap
+// on the switch keeps it open and still, and a tap outside folds it.
+async function presstap(browser, out) {
+    for (const scheme of schemes) {
+        await cell(out, `presstap 390 touch closed/press ${scheme}`, browser, TREE, "cap=1&collapse=closed&on=press", { width: 390, touch: true, scheme }, async (page) => {
+            await sample(page, BOXES);
+            await sleep(800);
+            const T = () => page.evaluate(() => performance.now() - window.__S.t0);
+            const dark = () => page.evaluate(() => document.documentElement.classList.contains("dark"));
+            const posture = () => page.evaluate(() => (document.querySelector(".glass-dock").classList.contains("expanded") ? "open" : "folded"));
+            const d0 = await dark();
+            const t1 = await T();
+            await page.tap("[data-seat=theme]");
+            await sleep(900);
+            const d1 = await dark();
+            const p1 = await posture();
+            const t2 = await T();
+            await page.tap("[data-seat=song]");
+            await sleep(900);
+            const p2 = await posture();
+            const t3 = await T();
+            await page.tap(".dock-layer--summary");
+            await sleep(900);
+            const p3 = await posture();
+            const t4 = await T();
+            await page.tap("[data-seat=theme]");
+            await sleep(900);
+            const p4 = await posture();
+            const d4 = await dark();
+            const t5 = await T();
+            await page.touchscreen.tap(195, 120);
+            await sleep(900);
+            const p5 = await posture();
+            const { rows } = await stop(page);
+            return {
+                foldedThemeTap: { posture: p1, turned: d1 !== d0, still: still(rows, t1, t2) },
+                foldedSongTap: { posture: p2, still: still(rows, t2, t3) },
+                summaryTap: p3,
+                openThemeTap: { posture: p4, turned: d4 !== d1, still: still(rows, t4, t5) },
+                outsideTap: p5,
+            };
+        });
+    }
+}
+
+// restcap: a hover dock at 1440, opened from the summary. A press on the song seat with the
+// pointer kept on it for 8 s, then the pointer kept in the gap for 8 s: the dock stays open and
+// still. Then the pointer leaves: the dock folds on its own window.
+async function restcap(browser, out) {
+    for (const scheme of schemes) for (const place of ["centred", "end"]) {
+        await cell(out, `restcap 1440 ${scheme} ${place}`, browser, TREE, `cap=1&collapse=closed&on=hover&place=${place}`, { width: 1440, scheme }, async (page) => {
+            await sample(page, BOXES);
+            const at = async (sel) => { const b = await page.locator(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+            const T = () => page.evaluate(() => performance.now() - window.__S.t0);
+            const posture = () => page.evaluate(() => (document.querySelector(".glass-dock").classList.contains("expanded") ? "open" : "folded"));
+            await page.mouse.move(10, 10);
+            await sleep(200);
+            const sm = await at(".dock-layer--summary");
+            await page.mouse.move(sm.x, sm.y, { steps: 6 });
+            await sleep(1500);
+            const opened = await posture();
+            const song = await at("[data-seat=song]");
+            await page.mouse.move(song.x, song.y, { steps: 6 });
+            await sleep(400);
+            await page.mouse.down();
+            await page.mouse.up();
+            const t1 = await T();
+            const samples1 = [];
+            for (let i = 0; i < 8; i++) { await sleep(1000); samples1.push(await posture()); }
+            const gap = await page.evaluate(() => {
+                const root = document.querySelector(".glass-dock");
+                const main = root.querySelector(":scope > .dock-plate").getBoundingClientRect();
+                const cp = root.querySelector(".dock-capsule-plate").getBoundingClientRect();
+                const x = (main.right + cp.left) / 2, y = (cp.top + cp.bottom) / 2;
+                return { x, y, hit: document.elementFromPoint(x, y)?.className ?? null };
+            });
+            await page.mouse.move(gap.x, gap.y, { steps: 3 });
+            const t2 = await T();
+            const samples2 = [];
+            for (let i = 0; i < 8; i++) { await sleep(1000); samples2.push(await posture()); }
+            const t3 = await T();
+            await page.mouse.move(gap.x, 40, { steps: 6 });
+            const samples3 = [];
+            for (let i = 0; i < 8; i++) { await sleep(1000); samples3.push(await posture()); }
+            const { rows } = await stop(page);
+            return { opened, onSong: samples1, onSongStill: still(rows, t1, t2), gapHit: gap.hit, inGap: samples2, inGapStill: still(rows, t2, t3), afterLeave: samples3 };
+        });
+    }
+}
+
+// grp: the tracker's posture (a dock that never folds, a capsule) with tab seats that carry words,
+// their run wrapped in a `contents` group as the tracker's is (grp=1) or not (grp=0), on the
+// witness page (round 4: TREE's own page, which takes grp=). The root's and the run's role, each
+// seat's width and whether its word overflows it, with "The day" current and then "Photographer",
+// and the Tab stops among the run's seats and among the capsule's.
+const GRP_READ = `() => {
+    const root = document.querySelector('.glass-dock');
+    const seats = [...root.querySelectorAll('.dock-run [data-seat]')];
+    return {
+        role: root.getAttribute('role'), runRole: root.querySelector('.dock-run').getAttribute('role'),
+        seats: seats.map((s) => { const r = s.getBoundingClientRect(); return { id: s.dataset.seat, w: +r.width.toFixed(1), cur: s.getAttribute('aria-current') === 'page', over: s.scrollWidth > s.clientWidth + 1 }; }),
+        tabbable: [...root.querySelectorAll('.dock-run [data-seat]')].filter((s) => s.getAttribute('tabindex') !== '-1').length,
+        capsuleStops: [...new Set(root.querySelectorAll('.dock-capsule button, .dock-capsule [data-glass-dock-seat]'))].filter((s) => s.tabIndex >= 0).length,
+    };
+}`;
+async function grp(browser, out) {
+    for (const g of ["1", "0"]) for (const scheme of schemes) {
+        await cell(out, `grp ${g} 1440 ${scheme}`, browser, TREE, `cap=1&collapse=never&grp=${g}`, { width: 1440, scheme }, async (page) => {
+            await sleep(500);
+            const before = await page.evaluate((f) => (0, eval)(f)(), GRP_READ);
+            await page.click("[data-seat=photos]");
+            await sleep(900);
+            const after = await page.evaluate((f) => (0, eval)(f)(), GRP_READ);
+            return { before, after };
+        });
+    }
+}
+
+const CELLS = { grp, realrule, presstap, restcap, ident, phases, rm, press, keys, tracker, leave, pad, inflight, twin, stage, postures, cap, hold, rims, zoom, reverse, site, veil, sitecols, sitelook };
 const out = { engine, at: new Date().toISOString(), widths, schemes, tree: TREE };
 const browser = await pw[engine].launch({ headless: true });
 try {

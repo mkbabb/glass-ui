@@ -1,0 +1,27 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/critic1
+
+ ❯ tests/design/drive-tokens.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design/drive-tokens.test.ts [ tests/design/drive-tokens.test.ts ]
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/critic1/docs/design/tunable-anim.md'
+ ❯ read tests/design/drive-tokens.test.ts:30:39
+     28| // ───────────────────────────────────────────────────────────────────…
+     29|
+     30| const read = (rel: string): string => readFileSync(join(process.cwd(),…
+       |                                       ^
+     31|
+     32| /** The `| drive | token | … |` rows between `## Kind 5` and the next …
+ ❯ tests/design/drive-tokens.test.ts:67:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  165 passed | 1 expected fail (166)
+   Start at  23:03:00
+   Duration  8.93s (transform 1.09s, setup 984ms, import 3.79s, tests 5.43s, environment 4.13s)
+

@@ -24,5 +24,5 @@ export default defineConfig({
     cacheDir: resolve(tree, ".vite-capsule"),
     resolve: { alias: { "@glass": resolve(tree, "src") } },
     plugins: [tailwindcss(), vue(), fold()],
-    build: { cssTarget: glassCssTarget, outDir: resolve(tree, "slim-dist"), emptyOutDir: true, assetsDir: "assets" },
+    build: { cssTarget: glassCssTarget, outDir: resolve(tree, process.env.SLIM_OUT ?? "slim-dist"), emptyOutDir: true, assetsDir: "assets" },
 });

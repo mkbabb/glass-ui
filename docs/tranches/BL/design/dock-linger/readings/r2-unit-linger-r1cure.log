@@ -1,0 +1,115 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r2b0
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (17 tests | 5 failed) 172ms
+   × focus resting in it holds it when the last hold lets go; its leaving starts the linger 11ms
+   × focus resting in a menu of its own holds it; leaving the menu for the page folds it 9ms
+   × focus that left through a menu of its own is not counted in a later opening 12ms
+   × keyboard focus in a dock inside a shadow root holds it too 2ms
+   × a press in the release's grace starts the idle window again, never an earlier linger 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in it holds it when the last hold lets go; its leaving starts the linger
+AssertionError: focus never left; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:205:75
+    203|     d.vm.release();
+    204|     await d.wait(10_000);
+    205|     expect(d.expanded(), "focus never left; open 10 s after the releas…
+       |                                                                           ^
+    206|     d.outside.focus();
+    207|     await foldsAt(d, 6000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in a menu of its own holds it; leaving the menu for the page folds it
+AssertionError: focus in its menu; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:218:76
+    216|     d.vm.release();
+    217|     await d.wait(10_000);
+    218|     expect(d.expanded(), "focus in its menu; open 10 s after the relea…
+       |                                                                            ^
+    219|     d.outside.focus();
+    220|     await d.wait(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus that left through a menu of its own is not counted in a later opening
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:105:66
+    103|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    104|     await d.wait(100);
+    105|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    106| }
+    107|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:252:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > keyboard focus in a dock inside a shadow root holds it too
+AssertionError: focus inside the shadow root holds it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:303:76
+    301|     handle.onMouseLeave();
+    302|     vi.advanceTimersByTime(10_000);
+    303|     expect(handle.expanded.value, "focus inside the shadow root holds …
+       |                                                                            ^
+    304|     button.blur();
+    305|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a press in the release's grace starts the idle window again, never an earlier linger
+AssertionError: open 5,950 ms after the press: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:329:68
+    327|     );
+    328|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
+    329|     expect(handle.expanded.value, "open 5,950 ms after the press").toB…
+       |                                                                    ^
+    330|     vi.advanceTimersByTime(100);
+    331|     expect(handle.expanded.value, "folded 6,050 ms after the press").t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  23:48:54
+   Duration  1.69s (transform 651ms, setup 80ms, import 1.02s, tests 172ms, environment 232ms)
+

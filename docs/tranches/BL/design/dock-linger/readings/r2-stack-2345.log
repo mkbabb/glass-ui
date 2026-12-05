@@ -1,0 +1,50 @@
+5d200f87f8275a43  sheet-rows/cure.patch
+20a8344d45f72f46  atlas-minor/cure.patch
+d9774934a93c6046  dock-rail/rows/GM-12.patch
+6af83e433916aaed  capsule-slot/rows/M-26.patch
+5d63e5d2ade882b8  dock-press-1204/rows/press-1120.patch
+865e30a9ba93c1dd  atlas-relay-1204/rows/G-1.patch
+88a75ae8c32ff9b0  dock-linger/tools/r2/final.patch
+on mb (MB-08):
+  GM-12: applies
+  M-26 whole: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  atlas-minor: applies
+  cure: applies
+on am (MB-08, atlas-minor; the cure's base):
+  GM-12: applies
+  M-26 whole: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  M-26's two shared files: applies
+  touch-press: applies
+  G-1: applies
+  cure: applies
+on amc (+ cure):
+  GM-12 after: applies
+  M-26 whole after: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  M-26's two shared files after: applies
+  touch-press after: applies
+  G-1 after: applies
+  cure: reverses
+on mb:
+on mbg (MB-08, GM-12):
+  M-26 whole: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807
+  M-26's two shared files: applies
+  atlas-minor: applies
+  cure: applies
+on mbgma (MB-08, GM-12, M-26's two shared files, atlas-minor: rc.5's order to here):
+  cure: applies
+on mbgmac (+ cure):
+  cure: reverses
+  GM-12: reverses
+  touch-press: applies
+  G-1: applies
+on amc:
+cure first, then GM-12 and M-26's two files: tree 8c1556b6; rc.5's order: tree 8c1556b6; same: yes
+on mbgmac:
+full (rc.5's order, then touch-press and G-1): tree 9d0d1f13
+25ff894 full
+40d3f09 mbgmac
+44c5625 mbgma
+f63fd23 mbgm
+c3ed82d mbg
+b92c13d mb
+4343433 base

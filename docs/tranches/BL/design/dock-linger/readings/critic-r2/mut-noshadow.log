@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/c2
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (17 tests | 1 failed) 169ms
+   × keyboard focus in a dock inside a shadow root holds it too 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > keyboard focus in a dock inside a shadow root holds it too
+AssertionError: focus inside the shadow root holds it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:303:76
+    301|     handle.onMouseLeave();
+    302|     vi.advanceTimersByTime(10_000);
+    303|     expect(handle.expanded.value, "focus inside the shadow root holds …
+       |                                                                            ^
+    304|     button.blur();
+    305|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  01:37:06
+   Duration  1.27s (transform 443ms, setup 60ms, import 724ms, tests 169ms, environment 176ms)
+

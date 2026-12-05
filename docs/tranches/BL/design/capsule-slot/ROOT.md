@@ -1,177 +1,218 @@
-# The capsule slot: build, round 3
+# The capsule slot: build, round 4
 
-Build seat, round 3, 2026-12-04, 13:15 to 14:32 EST (this Mac's clock), Opus 5.5 (`claude-opus-5-5`). Row M-26. The design is `DESIGN.md` and `mock.html` beside this file, with the orchestrator's calls of 09:07. This round cures the one blocking item of round 2's critique (`critique.md`, "Round 2"): the advice to hosts on styling `.dock-plate`, in SITES.md, the README hunk and ROOT.md. It also takes the critique's notes. This file covers the build, each reading and what was not run. `LANDING.md` has the patch and what it stacks with; `SITES.md` has the notes for the invitation and the tracker. Round 2's records, patch and tools are in `r2/`, unchanged, and round 1's are in `r1/`.
+Build seat, round 4, 2026-12-04 23:13 to 12-05 01:07 EST (this Mac's clock), Opus 5.5 (`claude-opus-5-5`). Row M-26. The design is `DESIGN.md` and `mock.html` beside this file, with the orchestrator's calls of 09:07. This round re-cuts the patch over `release/11.2.0` at `7985347cf` with GM-12's final row under it, and cures the two blocking items and the notes of round 3's critique (`critique.md`, "Round 3"). This file covers the build, each reading and what was not run. `LANDING.md` has the patch and what it stacks with; `SITES.md` has the notes for the invitation and the tracker. Round 3's records, patch, probe and witness page are in `r3/`, unchanged; round 2's are in `r2/` and round 1's in `r1/`.
 
 ## The base
 
-- `release/11.2.0` at `b172fbfed` (rc.4), read with `git -C ~/Programming/.glass-release-1120` at the start of the round (13:15) and again at its end (14:31). It has not moved since round 2.
-- GM-12 is `design/dock-rail/rows/GM-12.patch` at `5d289cf5…`, the same bytes as that lane's `cure.patch`, at the start and at the end. It has not moved since round 2 either.
-- **The tree** (`tools/tree.sh`): `trees/r3`, a `git archive` of `b172fbfed` with docs/ left out, made its own git root, with node_modules a link to the main checkout's. It holds the archive (`021ed79`) and GM-12 (`0175282`). Round 2's `M-26.patch` was applied in its working tree, and its src, tests and demo were then byte-identical to round 2's build tree, `trees/cut12` (`diff -rq`). The README edit below followed.
-- **The tree without the patch**: round 2's `trees/base12`, the archive (`6a5f3d1`) and GM-12 (`8a96826`), clean against that commit in src, tests and demo. This round rebuilt only its witness page, for the `veil` cell.
-- `rows/M-26.patch` is `trees/r3`'s working tree against `0175282`, with the witness page and its build output left out (`tools/cut.sh`, a scratch index). It applies on `0175282` and not on `021ed79` (`tools/stack.sh`).
+- `release/11.2.0` at `7985347cf` (the `v11.2.0-rc.4` tag), read with `git -C ~/Programming/.glass-release-1120 log` at 23:13 and again at 00:55, unmoved. Since round 3's `b172fbfed` it holds the slider press row (`a1f55e7a0`) and its ratchet rebind. The row touches `useDockHold.ts` in the dock and no file M-26 changes.
+- GM-12 is `design/dock-rail/rows/GM-12.patch`, sha256 `d9774934a93c6046714f6ac4142b40540364d77afc737d387d673921525caa33`, the same bytes as that lane's `cure.patch`, read at 23:13 and again at 00:55, unmoved (kept as `readings/r4/GM-12.as-read.patch`). It is round 17's row, which closed GM-12.
+- **The trees** (`tools/tree.sh`), each a `git archive` of `7985347cf` with docs/ left out, its own git root, node_modules a link to the main checkout's:
+  - `trees/r4b`: the archive (`302127d`) and GM-12 (`071276a`), clean: the dock with no patch, for the `ident` and `veil` cells.
+  - `trees/r4`: the archive (`144d116`) and GM-12 (`563c7aa`), with M-26 in its working tree.
+- `rows/M-26.patch` is `trees/r4`'s working tree against `563c7aa`, with the witness page and its build output left out (`tools/cut.sh`, a scratch index). It applies on `563c7aa` and not on `144d116`.
+
+## The re-cut
+
+Round 3's patch applied to every file but `dockMorphMeasure.ts` (`git apply --exclude`). That file was merged three ways with `git merge-file`: round 3's GM-12 (`5d289cf5…`, round 3's tree's committed file) as the base, GM-12's final row as one side, and round 3's tree with M-26 as the other. It met seven places, the seven the dock-rail lane's LANDING.md names ("The capsule slot over GM-12"), and each is taken as that table says:
+
+1. **The read** (`fade()`): `shadowBack(root)`, the plate's `visibility` lifted, then the capsule plate's.
+2. **`copy()`**: the `cast` part and its comment kept beside GM-12's tier clause; every copy takes the veil's tier (`--dock-expand-t: tier`), and a copy with a look takes the look's.
+3. **A returning copy**: GM-12's `fadeIn(el, from)` for every copy that comes back, the cast's included. The strength is now the filter's, and a plate copy's opacity is the plate's, set each frame. M-26 no longer changes this line.
+4. **The overlap loop**: one loop over each pair of bodies, with GM-12's tier clause in its comment.
+5. **The hold**: B1, below.
+6. **The stand-down**: `visibility: hidden` on the plate and the capsule plate, then GM-12's two lines as written (the root's own `box-shadow` recorded, then `none !important`), then the pair's cast. Round 3's `fadeIn(castIn, 1)` and `fadeOut(castOut, 1)` are now `fadeIn(castIn)` and `fadeOut(castOut)`: with the start as the second argument, round 3's call would have started the new cast at full strength beside the old one.
+7. **The fade's end**: both plates' `visibility` lifted, then `shadowBack(root)` and `ownShadow = null`.
+
+The patch adds no `root.style.removeProperty("box-shadow")` and no `box-shadow: none` on the root without its priority (`rg` over its added lines). The cast's copies read `shadow`, computed after `shadowBack`, so a shadow a site gives in the dock's own `style` reaches the cast as it reaches GM-12's glass copies.
+
+Beyond the seven:
+
+- **The capsule plate's opacity stays the host's.** GM-12's copies follow the plate's opacity each frame (`follow`). The capsule's copies are clones of the dock's plate, so they would have followed the dock plate's opacity, and a host rule that fades only one plate would have shown on the other for the fade. They are marked in a `WeakSet` (`ofCapsule`) and take the capsule plate's opacity when made and on every frame.
+- **The copies' animations go with them.** GM-12's `drop(copy)` cancels every animation set on a copy as it is removed. The capsule's copies are taken away through `allCopies` with the rest, so they take it with no change of theirs.
+- **Off the atlas relay's lines.** G-1 (`design/atlas-relay-1204/rows/G-1.patch`, `33a13d47…`, a new row for rc.5) inserts five lines in `capture()` after `const expanded`. Round 3's `publishCapsule(root, a)` sat between `const a` and `const expanded`, so G-1 did not apply over M-26. The call now sits above `const a` as `publishCapsule(root, axis.value)`. It still runs before the root is read; the order beside G-1's `publishYield` does not matter, since each writes a different property. The two apply in either order (LANDING.md).
+- **Off GM-12's lines.** The `ofCapsule` set is declared beside M-26's own `firstCorner` and not beside GM-12's `regionOf`, so it adds no hunk that meets GM-12. M-26 meets GM-12's lines in ten hunks, as in round 3, all in the fade and the first paint, and none in GM-12's hand-off (`facesOf`, `ownFilters`, `letGo`, the region loop); LANDING.md names each.
 
 ## The cures
 
-1. **A host border on `.dock-plate` beat the seam's fade.**
-   - **Root.** Round 2's records told the invitation, and every host through the README, to put its border on `.dock-plate`. `capsule.css` draws the two seam edges in the components layer: `border-inline-end-color` on the dock's plate and `border-inline-start-color` on the capsule's, each the plate's edge ink with its alpha times the seam factor. A host's `border` on the same element, from Tailwind's utilities layer or unlayered, comes later in the cascade and wins whatever its specificity, so the seam edges painted at the host's full colour from an expand's first frame.
-   - The dock already takes a host's edge colour and width through its own tokens. dock.css composes the edge from `--dock-plate-expanded-border` and `--dock-plate-collapsed-border`, at `--dock-plate-border-width` (shell.css), and `capsule.css` derives the seam's ink from that composed colour, so an edge given there follows the neck. The README named none of the three; only dock.css's comment did.
-   - **Cure.** The records route the border through those tokens.
-     - **The README hunk.** The first bullet now says a background or a backdrop filter a host writes on `.dock-plate` paints both bodies. A new bullet names the three tokens as the way to colour and size the edge on `.glass-dock`, and says a `border` or `border-color` on `.dock-plate` overrides the seam's fade, from an expand's first frame to a fold's last.
-     - **SITES.md, the invitation's step 3.** The border comes off `.glass-dock`: its colour goes to the two edge tokens and its width to `--dock-plate-border-width: 1px`, all on `.glass-dock`. A line says a `border` or `border-color` on `.dock-plate` wins over the dock's edge.
-     - **SITES.md, the rest of step 3, which departs from the critique's wording.** The critique's cure kept the invitation's background colour and backdrop filter, moved to `.dock-plate`. This round's step deletes them instead (the `sitelook` reading below):
-       - The invitation runs `backdrop-mode="static"`, and its `--card` is its `--plate`, so the dock paints an opaque plate with the veil over it, and that plate covers the root's background and backdrop filter today. With them and without them the plate reads the same: 228.9 by day and 22.6 by night, the spread 0.4 to 0.5.
-       - Moved onto `.dock-plate`, they replace the opaque card with the translucent plate colour and a lens, and the plate reads 221.7 to 222.9 by day and 28.3 to 29.5 by night. It is see-through, which the invitation's dock is not today.
-       - They also brought a one-frame flare to the seam crease, at 1440 in dark: the `tokens` host in the `site` cell, below.
-       - Left on `.glass-dock` with the capsule, they paint the gap: it reads flat, 242.5 at a spread of 0 by day and 32.1 by night, where the page shows its stripes (spread 21 to 24) when they are gone.
-     - **ROOT.md.** This file gives no such advice.
-   - **Not taken.** Making the seam's ink win over a host border, with `!important` in the components layer. The seam would then take the dock's ink while the other edges took the host's, two colours on one body at rest. The tokens are already how a host colours the dock's edge.
-   - **Reading.** The `site` and `sitelook` cells, below.
-2. **The per-body shadow.**
-   - **Root.** Round 2's README and ROOT.md told a host that wanted a shadow under each body to put it on `.dock-plate`.
-     - Under reduced motion beside a capsule, the fade sets both live plates to opacity 0, and gives every copy but the two cast copies `box-shadow: none` (`copy()`). Such a shadow is gone for the whole fade and back in one frame at its end.
-     - It also never paints under a body at rest, the reading below shows. The plate's own extent `clip-path` (dock.css:93, read from the code) holds what the plate paints to its box. It shows only across the gap.
-     - The design's call is one cast, from the root.
-   - **Cure.** The line is gone from the README. The bullet now says the root casts one shadow for the pair, so a host's `box-shadow` goes on `.glass-dock`, which is where the cast copies read it. ROOT.md no longer offers it. The fade is unchanged.
-   - **Reading.** The `site` cell's `plateshadow` host, below.
-
-**The critique's notes.**
-
-1. **SITES.md, the tracker's step 4,** now says `collapse="open"` still folds the dock by itself about six seconds after the pointer and focus leave it, the first of the two reasons the tracker's own comment gives for `:collapse="false"`. The slot cures only the second. The tracker writes no glass or border on its dock, so step 3's advice has no counterpart there.
-2. **LANDING.md** notes the `.bundle-ratchet` rebind M-26 takes when it lands, after GM-12's, and lists `slider-press/cure.patch` among the patches that still apply with M-26 on.
-3. **`#capsule` beside `#persistent-end`** is under "What does not hold", item 6: toggling the slot at run time remounts the end region.
-4. **The unread items.** The live backdrop's lens at the join is under "Not run". A per-body host shadow under motion no longer arises, since the README no longer offers that shadow.
-5. **The demo's end snippet** is left as written: the stage it shows holds the width, and the capsule holds still without it.
-6. **The trees**: see "Not run".
+1. **B1: the static veil under reduced motion.**
+   - **Root.** A static plate paints its veil as an image over `--card`, on the tier `--dock-expand-t`, which lands in one frame under reduced motion. Round 3's `bodyOf` recorded each body's colours and not its tier, and the hold eased the two colours alone. In the static mode the colour is `--card` in both postures, so the hold eased nothing, and each copy painted the new tier from the first frame. GM-12's final row cures the dock's own plate: its paint record takes `--dock-expand-t`, each copy keeps the tier it was cut at, and its hold eases the tier on `--dock-t`, a registered number, with `--dock-expand-t: var(--dock-t)` on the hold.
+   - **Cure.** M-26 takes the same addition in its own code. `bodyOf` records `--dock-expand-t` with the colours, so a leaving capsule copy keeps the tier it painted (through `copy()`'s look). Each side of an overlap carries its tier as `--dock-t` (the dock plate's from GM-12's paint record, the capsule's from `bodyOf`, the entering dock plate's `tier`), and each hold, the capsule's among them, sets `--dock-expand-t: var(--dock-t)` and eases `--dock-t` from the leaving side's tier to the entering side's.
+   - **Readings.** The `veil` cell, below, in both engines. By day in the static mode, no frame of the capsule's plate takes more than 0.207 of its veil's change, and none of the dock's plate beside it more than 0.292, on an expand or a fold, at 390 and at 1440, in Chromium and in WebKit. Round 3 took the capsule's whole change on the first frame. By night the change is 1.6 levels or less and moves in steps of under one 8-bit level (below).
+   - **Unit test.** The fade's test reads each hold's `--dock-t` keyframes (`["0", "1"]` on an expand over the capsule's place, `["1", "0"]` on a fold) and the leaving capsule copy's `--dock-expand-t` (`"1"`). With `bodyOf` left without the tier, the fold case fails (`readings/r4/falsifiers.txt`).
+2. **B2: SITES, the tracker's step 3.**
+   - **Root.** The step told the tracker to take out its `role="group"` div for the toolbar role, and did not say what the div does. The dock's open-seat rule (run.css) widens the current seat to the run's open width and eases each seat's width, and it reaches only the run's direct children. Inside the tracker's `display: contents` group the page seats are not direct children, so each stays its words' width, as the tracker's own comment says it set them to.
+   - **Cure.** Step 3 now says what the div does and gives both choices. Kept: each page seat keeps its words' width and its own Tab stop, the search and the switch share one stop in the capsule, and the pair claims no role. Taken out: the pair is one toolbar with one stop and the arrows cross the gap, and from 1120 px the current page's seat takes the run's open width whatever its word ("The day" from 110 px to 136, "Photographer" from 152 px to 136 with its word overflowing). Below 1120 px the tracker's `--dock-open-pitches: 1` holds it to one seat.
+   - **Reading.** The `grp` cell on this round's tree, below. Kept: no role, six Tab stops in the run and one in the capsule, and each seat its words' width (110.2 px and 152.3 px) whichever is current. Taken out: the root a toolbar with one stop for the pair, and the current seat 136 px, Photographer's word overflowing it.
+3. **The notes.**
+   - **The plate selector.** The README's bullet now says a background or backdrop filter on `.glass-dock .dock-plate` paints both bodies, and that the child form `.glass-dock > .dock-plate` reaches the dock's own plate and not the capsule's, which sits in `.dock-controls`. The plate stays where it is. Moving it to a child of the root would take a second `v-if` anchor on the root, a comment node a dock without the slot would also render, so the DOM would no longer be identical. SITES step 3 says the same to the invitation, and the release-note line names the descendant form.
+   - **`--dock-capsule-corner`** is gone. The measure writes the fold's armed corner over `--_dock-capsule-corner` in the root's own style, which wins over the rule's `var(--dock-cap-rest)` for the fold's length, and `release()` clears it. No public-looking name is read at rest.
+   - **The release-note line** in LANDING keeps the README's condition: while every child of the run and of the capsule is a declared seat. SITES's opening says the same.
+   - **The placement rule** drops `justify-content: flex-end` in the README, the demo's end rule and snippet, SITES step 5 and the witness page's end rule. The dock is `inline-flex`, so its auto margin works only as a flex item: the wrapper keeps `display: flex`, and `margin-inline: auto 0` on `.glass-dock` takes the free space. SITES step 5 now changes the invitation's own `margin-inline: 0` on `.cards-seat > .glass-dock`, whose seat is a flex row already. The `stage` cell reads the demo's end placement with the rule as it now stands.
+   - **The rm, veil and site cells** are read again over the re-cut in both engines, below.
 
 ## The build
 
-`rows/M-26.patch`: 13 files, +1545 −49, 49 hunks. It is round 2's patch with the README's capsule bullets rewritten: the `diff` of the two patches is the README hunk's body, its header (`+100,40` to `+100,46`) and its `index` line. Every byte of script, style, test and demo is round 2's, and so is every hunk but that one. `r2/ROOT.md`, "The build", and `r1/ROOT.md` describe the code.
+`rows/M-26.patch`: 13 files, +1601 −51, 49 hunks. Against round 3's: `dockMorphMeasure.ts` (the re-cut, B1, the capsule copies' opacity, the corner's name, the publish moved), `capsule.css` (the corner's rule and its comment), the README (the selector and the placement), the demo's `capsule.vue` and `capsule.stage.vue` (the placement rule), and the fade's unit test. Every other file is round 3's, byte for byte. `r2/ROOT.md`, "The build", and `r1/ROOT.md` describe the code.
 
 ## Readings
 
-This round's readings are in `readings/r3/`. Every browser run was headless and under `guarded`, and WebKit ran under `--exclusive webkit`. Each run used one browser and a new context per cell, and closed the page, the context and the browser in `finally`. No server ran: Playwright's router serves each tree's witness page from `<tree>/slim-dist`. Frames are read on the held page clock, one 16 ms step a frame, at a device scale of 1.
+This round's readings are in `readings/r4/`. Every browser run was headless and under `guarded`, and WebKit ran under `--exclusive webkit`. Each run used one browser and a new context per cell, and closed the page, the context and the browser in `finally`. No server ran: Playwright's router serves each tree's witness page from `<tree>/slim-dist`. The probe is the round-3 critic's (`tools/probe.mjs`: round 3's cells and the critic's `realrule`, `presstap`, `restcap` and `grp`), and the witness page is the critic's, which takes `grp=` (`tools/slim`). The frame-by-frame cells step Playwright's held page clock, 16 ms a frame; `phases` in Chromium samples the page's own clock, and in WebKit the held clock (`PHASES_HELD=1`). The chain and its times are in `tools/prep.sh`, `tools/chain.sh` and `readings/r4/chain.log`.
 
-### The hosts
+### Units, falsifiers and types
 
-The `site` cell (`tools/probe.mjs`) puts a host's CSS on the witness page in an unlayered sheet, which comes after the library's components layer as Tailwind's utilities layer does. It uses the invitation's page shape: `backdrop-mode="static"`, with the dock held at the end of its row, so the seam stands at one x through both changes. The stand-ins for the invitation's tokens are its rule (a gilt at 55 % by day and 45 % by night), its `--plate`, and `--card` set to the plate. Every host but the control keeps the invitation's box shadow, and its dark twin, on `.glass-dock`.
+- **The dock's units** (`vitest run --maxWorkers=2 tests/components/custom/dock/` on `trees/r4`, under `guarded --light`; `vitest-dock.txt`): 39 files, 358 passed, 1 expected fail, 1 skipped, exit 0. The folder holds the capsule's two files (`GlassDock.capsule.test.ts`, 13 tests; `dockMorphMeasure.capsule-fade.test.ts`, 5), GM-12's fade test and the lattice gate.
+- **The fade's test bites** (`falsifiers.txt`). Six changes to the final `dockMorphMeasure.ts`, each made, the capsule fade file run, and the file copied back and compared byte for byte:
+  - `bodyOf` without the tier: the fold case fails;
+  - the holds' keyframes without `--dock-t` (round 3's): both hold cases fail;
+  - `fadeIn(castIn, 1)` (round 3's call under GM-12's new signature): the cast case fails;
+  - the stand-down written without its priority: the cast case and the host case fail;
+  - the capsule's copies on the dock plate's opacity: the host case fails;
+  - no stand-down for the capsule's plate: the expand's hold case fails.
+- **Types** (`vue-tsc`, `suites/r4.typecheck.txt`): src and demo exit 0. The tests' project exits 2 with the two errors round 2 read on both its trees, in `FourierField.smoke.test.ts`, which imports the built `fourier-math` entry a tree does not have.
+- **The whole unit suite** (`vitest run --maxWorkers=2 --reporter=json` on `trees/r4b` and on `trees/r4`, one after the other under `guarded`; `suites/`): `r4b` 2898 tests, 2845 passed, 39 failed, 14 skipped; `r4` 2916 tests, 2863 passed, 39 failed, 14 skipped. The 18 more tests are the capsule's two files. `tools/failing.cjs` compares the failures by name: 42 entries in both (39 tests and 3 files that fail to load), none only in one (`suites/failing.txt`). They read the built `dist/` and `dist-demo/`, the docs tree the archive leaves out, and the `fourier-math` entry, none of which a tree has, as in round 2.
 
-| host | on `.dock-plate` | on `.glass-dock` |
+### The dock with no capsule is unchanged (`ident`)
+
+`trees/r4b` against `trees/r4`, `cap=0`, at rest and 40 frames each of an expand and a fold, with motion and under reduced motion, 390 and 1440, light and dark: 0 of 81 frames differ in each of the 8 cells, in Chromium (`chromium.json`) and in WebKit (`webkit-b.json`). Each frame compares the dock's DOM, every element's computed style (the probe's 58 properties) and every box. The frames do move: 37 distinct with motion, 21 under reduced motion, 18 of them in the fade.
+
+### The four phases (`phases`)
+
+The capsule dock, centred and held at the end, 390 and 1440, light and dark, every painted frame of an expand and a fold.
+
+- **Chromium**, the page's own clock (34 to 35 frames a change): every position check within 0.01 px (the gap against the part, the seam against the neck, the capsule's plate on its region, the dock plate's start on the root, the run never past the dock's plate, the bodies never over each other). The largest one-frame step is 0.157 of its travel (the run's visible end, a fold at 390 held at the end); the seam's 0.152, the gap's 0.152, the root's 0.084.
+- **WebKit**, the held clock, 16 ms a frame: every check within 0.009 px; the largest step 0.279 (the run's visible end, a fold at 390 centred), the seam's 0.248, the gap's 0.244, the root's 0.133.
+- The capsule travels 0 px held at the end, and 104 px (390) and 180 px (1440) centred. The seam rests at the cut cap's 16 px where the run overflows and at 28 where it fits.
+
+### Reduce Motion, the live backdrop (`rm`)
+
+390 and 1440, light and dark, held at the end and centred, an expand and a fold on the held clock, in both engines (`chromium.json`, `webkit-a.json`). A copy's or a seat's strength is read as its opacity times its filter's `opacity()`.
+
+| check, every cell | Chromium | WebKit |
 | --- | --- | --- |
-| `control` | nothing | nothing |
-| `border` (round 2's step 3) | the border, the background colour, the backdrop filter | the shadow |
-| `tokens` (the critique's cure) | the background colour, the backdrop filter | the edge tokens, the shadow |
-| `dropped` (this round's step 3) | nothing | the edge tokens, the shadow |
-| `plateshadow` (round 2's README line; reduced motion only) | `box-shadow: 0 8px 14px rgb(0 0 0 / 0.5)` | nothing |
+| frames of fade | 9 | 9 |
+| the root's shadow | `none` for the fade, back on the frame after | the same |
+| the old cast against the new | 1 → 0.065 as 0 → 0.935, summing to 1 on every frame; largest step 0.13 | the same |
+| a frame with two casts, or with none | none | none |
+| a glass, edge or hold copy with a shadow | none | none |
+| the capsule's plate | stood down (`visibility`) for the fade, back at its end | the same |
+| the capsule's seats inert | never | never |
+| the capsule's seats' least strength, held at the end | 0.8, their rest | 0.8 |
+| the band under the open dock (the cast), largest step over travel | 0.15 to 0.17 by day, 0.24 to 0.32 by night (a change of 2.3 to 2.5 levels) | 0.17 to 0.19 by day, 0.19 to 0.23 by night (1.7 to 1.8 levels) |
 
-### With motion (`site`, Chromium: `chromium-site.json`, `chromium-look.json`; WebKit: `webkit.json`)
+Centred, the capsule's region moves, so GM-12's rule for a region applies to it. Its copy fades out where the seats stood as the seats fade in where they stand, from 0, on the filter. Their least strength reads 0 there. Round 3 read 0.8 through the same change: under round 12's fade the strength sat on the region's own opacity, which the seat read does not include.
 
-390 and 1440, light and dark, a whole expand and a whole fold, 17 morphing frames each. On every morphing frame: each seam edge's alpha (the dock plate's trailing border, the capsule plate's leading one) against its plate's top edge × the neck. While the bodies still touch, and at the folded rest after a fold: a 12 px strip across the seam, read as its largest column change from the same strip at the folded rest.
+### The static veil under reduced motion (`veil`, B1)
 
-| check | `control` | `border` | `tokens` | `dropped` |
+The critic's cell: the dock held at the end of its row, an expand and a fold on the held clock, each at rest and 14 steps; every frame, the mean of a band inside a body's plate, 3 px under its top edge and clear of its seats, at the box the body has open. Static and live backdrop; `trees/r4b` and `trees/r4` with no capsule, and `trees/r4` with one. `chromium-veil-sum.txt`, `webkit-veil-sum.txt`.
+
+**By day, the static mode, beside the capsule**: the largest one-frame step over the change.
+
+| band | Chromium 390 | Chromium 1440 | WebKit 390 | WebKit 1440 |
 | --- | --- | --- | --- | --- |
-| seam edge's alpha against top edge × neck, worst over every frame (Chromium) | 0 | 0.54 by day, 0.44 by night | 0 | 0 |
-| seam edge's alpha on the first frame, T 0.013, by day and by night (top edge's) | 0.0019 (0.08) | 0.55 and 0.45 (the same) | 0.013 and 0.010 (0.55 and 0.45) | 0.013 and 0.010 (0.55 and 0.45) |
-| the strip on an expand's first frame, levels of 255 | 0.4 to 0.6 | 58 to 69 | 1.5 to 2.2 | 1.1 to 2.1 |
-| the strip on a fold's last touching frame, then at the folded rest | 0.4 to 0.6, then 0 | 59 to 69, then 0 | 1.0 to 2.1, then 0 | 0.4 to 0.5, then 0 |
-| WebKit: worst; first frame; the strip first; the strip at the fold's end | 0; 0.0019; 0.1 to 0.2; 0.1 to 0.2, then 0 to 0.1 | 0.54 and 0.44; 0.55 and 0.45; 58.6 to 67.8; 58.4 to 67.8, then 0 to 0.2 | 0; 0.013 and 0.010; 1.6 to 1.8; 0.2 to 0.4, then 0 to 0.2 | 0; 0.013 and 0.010; 1.9 to 2.0; 0.2, then 0 |
+| the capsule's plate, expand | 1.86 / 9.46 (0.197) | 1.86 / 9.46 (0.197) | 1.62 / 7.83 (0.207) | 1.62 / 7.83 (0.207) |
+| the capsule's plate, fold | 1.84 / 9.47 (0.194) | 1.84 / 9.47 (0.194) | 1.33 / 7.83 (0.170) | 1.33 / 8.17 (0.163) |
+| the dock's plate, expand | 0.92 / 3.77 (0.244) | 1.55 / 8.49 (0.183) | 1.22 / 6.32 (0.193) | 1.56 / 8.55 (0.182) |
+| the dock's plate, fold | 1.10 / 3.77 (0.292) | 1.67 / 8.49 (0.197) | 1.41 / 6.32 (0.223) | 1.69 / 8.55 (0.198) |
 
-- **Round 2's advice (`border`)** paints the seam at the host's full alpha from the first frame of an expand to the last frame of a fold, a 1 px line 58 to 69 levels off the glass, which goes out in one frame at the settle. Through the dock's tokens (`tokens`, `dropped`) both seam edges are the top edge's alpha × the neck on every frame, so the line rises from 1 to 2 levels on the first frame.
-- **A flare with `tokens` at 1440 in dark.** On one frame of each change (T 0.094 on the expand, T 0.032 on the fold), the strip's brightest column moves one pixel to the left and the strip reads brighter (19.5 levels) than on the frame after (`sitecols`, `chromium-veil.json`). It repeated exactly in a second pass. Neither `control` nor `dropped` shows it: the one thing `tokens` adds is the background colour and backdrop filter on both plates. This round's step 3 deletes them, so it was not taken further.
-- **The strip's step within the neck window.** It is 0.37 to 0.42 of its travel in every host, the control included. The neck's window (T 0 to 0.45) spans four 16 ms frames on the held clock, and the neck itself steps 0.24 of its travel a frame there. Round 2's `phases` cell read the seam's corner on the page's own clock (0.225 of its travel at most in Chromium, 0.31 in WebKit; `r2/ROOT.md`).
+- **Round 3** (the critic's reading over round 12's GM-12): the capsule's plate took 9.46 of 9.46 levels on the change's first frame in Chromium and 7.83 of 7.83 in WebKit. Here it eases over the fade's 9 frames, and no step is over 0.21 of the change.
+- **The copies on the change's first frame**, in the static mode by day (1440, Chromium): on an expand the folded dock's leaving glass keeps the folded tier (veil alpha 0.06), the dock's and the capsule's entering glass carry the open tier (0.10) at strength 0, and the two holds start at 0.06 and ease to 0.10. On a fold the holds start at 0.10. Round 3 read 0.10 on every copy from the first frame.
+- **By night** the dock's plate beside the capsule eases in both engines (at most 0.146 to 0.156 of a change of 13.5 to 18.5 levels). The capsule's plate's change by night is small: 1.6 levels in Chromium, and under one level in WebKit (0.56 to 1.04). In Chromium it falls in two steps of 0.72 to 0.94 of a level, four or five frames apart, so each step is about half the change. A third of 1.6 levels is half of one 8-bit level, so no capture can show a smaller step there. Round 3 took the whole change on the first frame. WebKit's band moves by up to 0.83 of a level both ways across the fade, at the size of its noise.
+- **The dock with no capsule** reads the same on `r4b` and on `r4` to the hundredth in every cell, in both engines. Its largest share is 0.363, a step of 0.73 of a level in a change of 2.01 levels (1440, by day, a fold, Chromium). That is GM-12's own, and it is under one 8-bit level.
+- **The live backdrop**: the capsule's plate at most 0.235 of its change by day (Chromium) and 0.215 (WebKit); the dock's plate 0.183.
+- **Centred** (`VEIL_PLACE=centred`, Chromium, `chromium-veil-centred.json`): here the capsule's open plate lies outside the folded dock's box, so its glass fades in on the new tier rather than being held. By day in the static mode the capsule's plate takes at most 0.19 of its change (8.4 levels) on any frame, at 390 and 1440. The dock's plate takes at most 0.197 at 390; at 1440 its band changes by 2.6 levels, and its largest step, 0.97 of a level, is 0.372 of that, at the same 8-bit floor as the dock with no capsule above. By night the capsule's plate eases (0.144 of a 19.2-level change), and so does the dock's at 1440 (0.154 of 13.9); at 390 the dock's band changes by 1.6 levels, in two steps of 0.72 to 0.94 of a level, as the capsule's does held at the end.
 
-### Under reduced motion (`site`, the same files)
+### The invitation's CSS (`site`)
 
-The same hosts and `plateshadow`, an expand and a fold, each at rest and 14 steps. Every frame: the root's shadow, each copy's kind, strength, shadow and background, whether either body paints a shadow, and the means of the strip across the seam and of a band 2 px under the open dock plate.
+The round-3 cell, its hosts as round 3 had them: `control`; `border` (round 2's step 3); `tokens` (round 2's critique's cure); `dropped` (SITES step 3); `plateshadow` (round 2's README line, under reduced motion only). The invitation's page shape: `backdrop-mode="static"`, the dock held at the end. Both engines (`chromium-site-sum.txt`, `webkit-site-sum.txt`).
 
-| check, every cell (Chromium) | result |
-| --- | --- |
-| frames of fade | 9 |
-| the cast's strength at the old outline plus at the new | 1 on every frame, its largest step 0.13 |
-| a frame with two casts, or with none | none |
-| the cast copies' shadow | the root's: the library's for `control` and `plateshadow`, the invitation's `0 6px 20px` for `border`, `tokens` and `dropped` |
-| a glass or edge copy with a shadow | none |
-| the glass and hold copies' background | the live plate's: the library's ink, the host's plate colour (`border`, `tokens`), or the opaque card (`dropped`) |
-| the capsule's seats below their rest opacity | never (0.8, their rest) |
-| WebKit | the same on every row |
+- **With motion** (17 morphing frames a change): through the dock's tokens (`tokens`, `dropped`) each seam edge's alpha is the top edge's × the neck on every frame (worst difference 0), 0.0127 on the first frame by day and 0.0104 by night, against 0.55 and 0.45. On an expand's first frame the strip across the seam reads 1.1 to 2.2 levels off the folded rest. `border` paints the seam at the host's full alpha from the first frame (worst 0.54 by day, 0.44 by night), as round 3 read. The strip's largest step within the neck window is 0.37 to 0.38 of its travel for `dropped` in both engines, and 0.38 to 0.42 for the control in Chromium and 0.43 to 0.46 in WebKit. The window is four held-clock frames, and the neck itself steps 0.24 of its travel a frame there. `tokens` repeats round 3's one-frame flare at 1440 in dark (0.497 and 0.462); its host is not advised.
+- **Under reduced motion**, every host: 9 frames of fade, the cast's largest step 0.13, no frame with two casts or none, no glass copy with a shadow, the capsule's seats at 0.8. Every host but `plateshadow`: the strip across the seam now eases by day as by night, its largest step 0.126 to 0.167 of its change in Chromium and 0.134 to 0.170 in WebKit. Round 3 read 0.42 to 0.73 on the change's first frame by day, the static veil. The band under the dock: at most 0.21 of its change in Chromium and 0.25 in WebKit (by night, a change of 2.6 levels).
+- **`plateshadow`**, read again once the probe counted a plate stood down by `visibility` as unpainted (the first read took its computed shadow as painted; `chromium-plateshadow.json`, `webkit-plateshadow.json`): in both engines the plate paints its shadow at rest, no body paints it on any of the fade's 9 frames, and it is back on the frame after, as round 3 read. Across the gap the strip takes that return in one frame by day: 5.31 of a 17.24-level change at 1440 (0.308) in Chromium, 3.82 of 15.91 (0.240) in WebKit. That host is round 2's README line, which the README no longer offers; the root's one shadow fades on the fade's clock.
 
-- **`plateshadow`.** The plate paints its shadow at rest, no body paints it on any of the fade's 9 frames, and it is back on the frame after.
-  - A band 2 px under the open dock plate reads the same as the control's on every frame (1440, light: 219.9 at rest folded, 210.1 open, in both), so the shadow does not paint under the body.
-  - Across the gap the strip reads 4.5 levels darker at the open rest than the control's. It comes back there in one frame at the fade's end, a step of 4.9 levels.
-- **The one-frame step in the strip by day** (0.42 to 0.73 of its travel at the change's first frame in every host, and 0.13 to 0.16 by night) is the static veil's, described next. It is not a host's.
+### The invitation's rule token (`realrule`)
 
-### The static veil under reduced motion (`veil`, `chromium-veil.json`; WebKit `webkit.json`)
+Both engines, 390 and 1440, light and dark, the rule as the invitation writes it (a relative colour of a registered colour, its alpha a registered number) against the same colour as a literal: on every frame of an expand and a fold each seam edge's alpha is the top edge's × the neck (worst difference 0); 0.0127 against 0.55 on the first frame by day and 0.0104 against 0.45 by night; at the open rest both edges 0.55 or 0.45, 1 px, the colour the literal's; the page alive at the end of every cell.
 
-A finding outside this row's cures, and the one thing read this round that does not hold. The dock is held at the end; there is an expand and a fold on the held clock, each at rest and 14 steps. Each frame reads the mean of a band inside a body's plate, 3 px under its top edge and clear of its seats, at the box the body has open. The trees are `base12` (GM-12 alone) and `r3`, each with no capsule, and `r3` with one, in live and static backdrop mode.
+### A press, a tap and the switch on the capsule (`press`, `presstap`, `restcap`, `pad`, `leave`)
 
-| band, by day (1440) | live: largest step / travel | static: largest step / travel |
+- **`press`**, both engines: the open press dock at 390 by touch, a tap on the switch then the song: 0 px over 123 to 136 frames (Chromium) and 64 to 68 (WebKit), never folded, the theme turned. The hover dock at 1440: the pointer resting on the folded capsule (181 to 182 frames, 97 in WebKit), 0 px and not opened; opened from the summary, a press on the switch and one in the gap (which hit-tests as the root), 0 px, open; the pointer leaving after them, open for every frame read.
+- **`presstap`**, both engines (FROM-TRACKER section 6's posture, folded): a folded press dock at 390 by touch. A tap on the switch turns the theme and leaves the dock folded and still (0 px over 112 to 119 frames, 58 to 60 in WebKit); so does a tap on the song. The summary's tap opens it, a tap on the switch keeps it open and still and turns the theme, and a tap outside folds it.
+- **`restcap`**, both engines: the hover dock at 1440, opened from the summary; after a press on the song, the pointer kept on it 8 s and then in the gap 8 s: open at every one-second sample, 0 px over about 965 frames each (about 485 in WebKit). Once it leaves, the dock folds on its own window (open at 1 to 5 s, folded from 6). Centred and held at the end.
+- **11.1.4's hover rule** (`pad`, Chromium, 1440): the pointer resting on the capsule's block pad or its leading edge does not open the folded dock; on the summary's pad it does. `leave`: after a press on the switch, a leave at once leaves the dock open at every sample over 1.5 s.
+
+### Keys (`keys`)
+
+Both engines, 1440, the same sequence key for key. Folded: one stop among the capsule's seats (Tab goes summary, switch, out; Shift+Tab back). Open: one stop for the pair; the arrows run day to stay, cross the gap to theme and song, and stop at song; Home and End are day and song; Escape on song folds the dock with focus kept on song, which is then the folded stop. The root is `role="toolbar"`, named "Cards, day and night, and the song", and the run claims no role. On the hover dock, Shift+Tab onto the folded switch opens it in that frame, focus still on the switch 900 ms later, and ArrowLeft crosses to stay.
+
+### Both placements (`stage`)
+
+The demo's own stage, both engines: one dock, `role="toolbar"`, "Cards, day and night, and the music". Held at the end, with the end rule as it now stands (`margin-inline: auto 0`, no `justify-content`), the capsule travels 0 px through the idle fold at 390 and 1440; at 1440 the row is 480 px for a 462 px pair, and the folded dock rests at 810 to 960, the row's end. Centred, it travels 100 px at 390 and 156 at 1440. At 390 the open pair is cut to the stage's 330 px row and its run scrolls.
+
+### The folded twin (`twin`)
+
+Chromium, 390 and 1440, light and dark: `#capsule` against a `#persistent-end` twin of the same seats, folded at rest. No computed difference in the plate's paint, the shadows equal, the capsule's plate hidden, the roots 150 against 148 px.
+
+### The tracker's group (`grp`, B2)
+
+Chromium, 1440, light and dark, on this round's tree: tab seats with words, in the tracker's posture (a capsule, never folding).
+
+| | with the seats in a `display: contents` group | without it |
 | --- | --- | --- |
-| the dock's plate, no capsule, `base12` | 2.1 / 13.4 expand; 2.6 / 14.7 fold | 2.7 / 4.7 expand (frame 1); 9.0 / 11.0 fold (frame 1) |
-| the dock's plate, no capsule, `r3` | the same values to the level | the same values to the level |
-| the capsule's plate, `r3` | 1.7 / 7.9 expand; 1.9 / 8.1 fold | 9.5 / 9.5 expand and fold, both at frame 1 |
-| WebKit, `base12`; `r3` with no capsule within 0.6 of a level of it in both modes; the capsule's plate | 2.2 / 13.3 expand; 2.1 / 13.3 fold; the capsule's 1.6 / 8.1 and 1.7 / 7.9 | 2.5 / 6.8 expand and 7.9 / 11.9 fold, both at frame 1; the capsule's 7.8 / 7.8 expand and 7.8 / 8.2 fold, both at frame 1 |
+| the root's role, the run's | none, none | `toolbar`, none |
+| Tab stops in the run, in the capsule | 6, 1 | 1, 0 |
+| "The day" current | 110.2 px, its words' width | 136 px |
+| "Photographer" current | 152.3 px | 136 px, its word overflowing |
 
-- **Why.** A static plate paints its veil as an image over `--card` (`linear-gradient(var(--glass-veil), …), var(--card)`, adaptive-legibility.css), and the veil's alpha is lerped on `--dock-expand-t`. GM-12's fade keeps a leaving copy's `background-color` and `backdrop-filter` inline (`paint.plate`), and its hold copy eases those two (`inkNow`). Neither carries `background-image`. Under reduced motion the scalar lands in one frame, so every glass and hold copy recomputes the veil from the new scalar on the change's first frame. The computed images read that: at rest the folded veil's alpha is 0.06; on the first frame every copy's is the open 0.10.
-- **Size.** By day the open veil is about 9 levels darker on a light card. By night it is 1 to 2 levels, a dark ink on a dark card.
-- **Whose.** The dock with no capsule steps the same on GM-12 alone as with M-26, so the step is GM-12's. The capsule inherits it. Its plate, held at the end, is held by one copy for the whole fade (round 2's cure for the dip at mid-fade). That copy eases the same two properties, so in static mode the capsule's band takes the whole change on the first frame.
-- **Not cured here.** The cure belongs in GM-12's fade: its ink record and its copies keep the static veil (the leaving copy the veil it painted, the hold easing from that veil to the new one). That is the dock-rail lane's code, and its round is running. M-26's hold names the two properties it eases (`from.ink`, `to.ink`), so it takes the same addition, re-cut over GM-12's.
-- **Who sees it.** The invitation runs the static mode, and Reduce Motion is the owner's own check. Round 2's `rm` cells and the critics' all ran in live mode, so no earlier reading met it.
+### The round-3 cells over the code this round touched
 
-### At rest: the invitation's look (`sitelook`, `chromium-look.json`; WebKit `webkit.json`)
+`chromium-extra.json` and `webkit-extra.json`, run after the chain.
 
-390 and 1440, light and dark, with no capsule and with one, open and folded. Three hosts: `today` (the invitation's CSS as it stands: the border, the 999 px radius, the background colour, the backdrop filter and the shadow on `.glass-dock`), `tokens` and `dropped`. Each reads the dock plate's computed background, lens and edge, the root's box, a band in the dock plate clear of its seats, and, open with a capsule, the gap.
-
-| reading (Chromium) | `today` | `tokens` | `dropped` |
-| --- | --- | --- | --- |
-| the open plate's band, by day / by night (mean, spread) | 228.9, 0.4 / 22.6, 0.5 | 221.7 to 222.9, 0.6 / 28.3 to 29.5, 0.6 to 0.7 | 228.9, 0.4 / 22.6, 0.5 |
-| the plate's background and lens | the opaque card with the veil; no lens | the plate colour at 0.78 with the veil; `blur(16px) saturate(1.3)` | as `today` |
-| the edges | the root's 1 px rule outside, the plate's own 8 % edge inside | the rule on the plate, 1 px | as `tokens` |
-| the root's box | 58 px tall | 56 px tall | 56 px tall |
-| the gap, open with a capsule (mean, spread), by day / by night | 242.5 to 244.5, 0 / 30.3 to 32.1, 0 to 0.1 | the page: 216.9 to 223.5, 23.4 to 23.8 / 52.6 to 58.5, 21.0 to 21.4 | as `tokens` |
-| WebKit | the open band 229.0 / 22.4; root 58 px; the gap 242.1 to 243.6 by day, spread about 5 (the root's colour over stripes its captures do not blur) | the open band 222.3 to 223.1 / 29.0 to 29.6, spread 4.1 to 4.5 (the stripes through the see-through plate); root 56 px; the gap is the page, spread 21 to 24 | the open band 229.0 / 22.4; root 56 px; the gap is the page |
+- **`reverse`**, both engines, 390 and 1440, centred and held at the end, an expand folded back at 0.3 and 0.7 of its travel: the fold arms the seam's corner in the root's own style under its new name (16 px over the overflowing run, 28 px where it fits), and the seam's corner never steps more than 4.2 px a frame in Chromium (2.0 to 4.2) or 7 px of 28 in WebKit on its own clock (22 to 26 frames a change), with no frame where the bodies lie over each other by more than 0.01 px.
+- **`postures`**, both engines: right to left at 1440 and 390, and vertical. The seam's largest step is 0.248 of its travel on an expand and 0.21 on a fold, the bodies never over each other.
+- **`cap`**, Chromium, 390: the dock with no capsule over an overflowing run's fold reads the same on `r4b` and `r4` (its trailing corner 17.5 px open, the rest corner from the fold's first frame).
+- **`hold`**, Chromium, 390, touch, over the release's hold fix (`a1f55e7a0`): a 700 ms hold on the folded capsule's switch pins the dock open and the release presses nothing; it folds again from outside, and a tap then turns the theme.
+- **`inflight`**, Chromium, 1440: a press on the switch while the expand is in flight leaves the dock open on every sample and turns the theme.
+- **`tracker`**, Chromium, 390 and 1440 (the dock that never folds): the root a toolbar and the run no role, the capsule 110 px (390, coarse) and 102 px (1440) at 8 px off the run, its plate shown at rest; a press on the switch moves nothing over 150 frames, and the dock never folds.
+- **`rims`**, Chromium, the open pair at rest: the gap reads the same bytes with the root's shadow and without it, so the root's inset rims do not draw across the gap.
 
 ### Stacking and the hunks shared with GM-12
 
-`readings/r3/stack.txt` and `readings/r3/shared.txt`, over `trees/r3`'s two commits. The list is round 2's with two changes: the sheet lane's `cure.patch` is now `5d200f87…`, and `slider-press/cure.patch` (`b83fefdf…`) is added. Both share no file with M-26 and apply with it on. The hunks that meet GM-12's lines are round 2's ten, all in `dockMorphMeasure.ts`; LANDING.md has the table.
-
-### Unit suites
-
-`vitest run --maxWorkers=2 tests/components/custom/dock/` on `trees/r3`, under `guarded` (`readings/r3/vitest-dock.txt`): 39 files, 348 passed, 1 expected fail, 1 skipped, exit 0. The folder holds the capsule's two files (`GlassDock.capsule.test.ts`, 13 tests; `dockMorphMeasure.capsule-fade.test.ts`, 4), GM-12's fade test and the lattice gate. The run reads the README-only change over round 2's bytes; round 2's whole-suite comparison and its falsifiers stand (`r2/ROOT.md`).
-
-### Carried from round 2
-
-Every reading in `r2/ROOT.md` was taken over the same script, style, test and demo bytes as this patch's, with only the README different. No test reads the dock's README (`rg` over `tests/`). Those readings stand: the dock with no capsule unchanged per frame (`ident`, both engines), the four phases, reduced motion in live mode, the presses, hovers and switch, the keys, the tracker's posture, the rims, the folded twin, the demo's stage, right to left and vertical, and the reversal.
+`readings/r4/stack.txt`, `stack-rc5.txt` and `shared.txt`; LANDING.md has both lists.
 
 ## What does not hold
 
-1. **The static veil under reduced motion** (above). GM-12's fade, inherited by the capsule's hold: by day, in static mode, a body's veil changes from the folded tier to the open one, or back, on the change's first frame. That is 9 to 9.5 levels, and on the capsule's held plate the whole change. It is not cured here; it goes to the dock-rail lane.
+1. **The third by night, at the 8-bit floor.** In the static mode by night a body's veil changes by 1.6 levels or less where a band sits over the old tier and the new one held in one place. That is the capsule's plate held at the end, and the dock's plate at 390 centred. The change falls in two steps of 0.72 to 0.94 of a level, each about half of it. A third of it is under one 8-bit level, so no capture can read a smaller step. By day, and wherever the change is larger, no frame takes more than 0.21 of it in either engine. The same floor shows on GM-12's own dock with no capsule by day (0.73 of a level in a change of 2.01).
+2. **GM-12's residuals, which the capsule takes with it** (the dock-rail lane's LANDING.md, the orchestrator's landing note): a `box-shadow` given in the dock's `style` through Vue shows twice during the 140 ms fade, and a site's `!important` shadow comes back without its priority. Beside a capsule the second showing is drawn by the cast copies with the root. Not read here; that lane's cure rides 11.2.1's reduced-motion work.
+3. **The toolbar beside `#persistent` or `#persistent-end`** (the round-3 critic's note 6). The root claims the role, so a persistent region's seats, which keep their own Tab stops (DESIGN §4.3), sit inside the toolbar. DESIGN §4.2 binds the claim to the root, and neither site has a persistent region beside the capsule. It is for the design.
 
-Carried, not read:
+Carried from round 3, not read:
 
-2. **Shapes other than the pill.** Mid-morph the dock plate's leading corners paint the rest corner × m along the axis; only the pill's are counter-scaled, as the dock without a capsule counter-scales only the pill's.
-3. **`DockCrossfade` faces** in the run are not under the run's clip; a face that overflows the dock's plate mid-morph could show in the gap.
-4. **A capsule first rendered after mount** is measured at the dock's next capture (a morph, or a resize the dock observes).
-5. **The capsule's plate sits inside `.dock-controls`**, after the dock's plate in document order, with the root as its containing block; GM-12's `:scope > .dock-plate` still finds the dock's plate first.
-6. **`#capsule` toggled at run time beside `#persistent-end`.** The end region is in a different `v-if` branch with the slot and without it (`GlassDock.vue`, the `v-else-if="$slots.capsule"` template), so a host that adds or removes `#capsule` after mount remounts the `#persistent-end` region, and a seat focused there loses focus. It adds to item 4.
+4. **Shapes other than the pill.** Mid-morph the dock plate's leading corners paint the rest corner × m along the axis; only the pill's are counter-scaled, as the dock without a capsule counter-scales only the pill's.
+5. **`DockCrossfade` faces** in the run are not under the run's clip; a face that overflows the dock's plate mid-morph could show in the gap.
+6. **A capsule first rendered after mount** is measured at the dock's next capture (a morph, or a resize the dock observes).
+7. **The capsule's plate sits inside `.dock-controls`**, after the dock's plate in document order, with the root as its containing block. GM-12's `:scope > .dock-plate` still finds the dock's plate first. A host rule written `.glass-dock > .dock-plate` reaches only the dock's own plate; the README now says so. daraksha's veil uses that form (`src/veil/veil.css:39`), and daraksha has no capsule.
+8. **`#capsule` toggled at run time beside `#persistent-end`.** The end region sits in a different `v-if` branch with the slot and without it, so a host that adds or removes `#capsule` after mount remounts the `#persistent-end` region, and a seat focused there loses focus.
 
 ## Not run
 
-- **The whole suite and the types.** This round ran the dock's own tests (above). The script, style, test and demo bytes are round 2's, so its whole-suite run and `vue-tsc` on `cut12` stand (`r2/ROOT.md`, "Unit suites and types").
-- **Round 2's browser cells** (`ident`, `phases`, `rm`, `press`, `keys`, `tracker`, `leave`, `pad`, `inflight`, `twin`, `stage`, `postures`, `cap`, `hold`, `rims`, `reverse`). Their readings were taken over the same script and style bytes, and they stand.
-- **The live backdrop's lens at the join** at an expand's first frames: the striped page cannot show it.
-- **WebKit's pixels where blur matters.** Playwright WebKit's captures paint no backdrop blur, so there the `tokens` plate and the `today` gap read over unblurred stripes. The edges' alphas, the copies' strengths, boxes, shadows and backgrounds were read frame by frame as in Chromium.
-- **A cure for the static veil.** It is GM-12's fade (above).
-- **The sites.** Neither the invitation nor the tracker was built with the patch. `SITES.md` is the note for each, and the `site` and `sitelook` cells stand in for the invitation's CSS on the witness page: its `--rule`, `--plate`, `--card`, border, radius, background, backdrop filter and shadows, copied by value. Its page, fonts and glyphs were not.
+- **The live backdrop's lens at the join** on an expand's first frames: the striped page cannot show it.
+- **WebKit's pixels where blur matters.** Playwright WebKit's captures paint no backdrop blur. The edges' alphas, the copies' strengths, boxes, shadows and backgrounds were read frame by frame as in Chromium.
+- **`sitelook`, `sitecols` and `zoom`.** The invitation's look at rest, the token host's flare column by column, and the 4x capture. Nothing at rest changed but the corner's rule, which reads the same value at rest, and the base. Round 3's readings of them stand as round 3's.
+- **The sites.** Neither the invitation nor the tracker was built with the patch. `SITES.md` is the note for each. The `site`, `realrule` and `grp` cells stand in for their CSS and their seats on the witness page, copied by value; their pages, fonts and glyphs were not.
 - **Safari.** The shipping app was not run (no `safaridriver`, by the brief). Playwright WebKit is the engine build, not the app.
 - **Frame cost.** Not read. Chromium ran its default headless shell, not the GPU lane.
-- **Items 2 to 6 under "What does not hold".**
-- **Two runs stopped before they started.**
-  - The witness build waited 27 minutes for the heavy pool's load gate (load 41 to 58 against 36). I stopped it and ran the same build with `guarded --light`, since round 2's took 4 s at 0.11 GB.
-  - The first WebKit run waited for the `webkit` lock. I stopped it so that it would not overlap this seat's Chromium runs of the new cells, and queued one WebKit run with every cell (`readings/r3/webkit-site.stopped.log`).
-- **The trees are not deleted.** The session's permission check refused the `rm -rf` of round 2's `base` by literal path. It and `build`, `r1`, `r1old` and `cut12` (29 MB each, node_modules a link) are logged as not deleted in `~/.dev-logs/disk-reclaim/DELETED.tsv` and can go with no loss. `r3` and `base12` hold this round's patch source and witness pages. The critic's `critic-r1`, `critic-r2` and `critic-r2b` are the critic's.
+- **Items 2 to 8 under "What does not hold".**
+- **Runs stopped before they started** (`chain.log`). The first chain waited for the heavy pool's load gate (load 58 against 36), and I stopped it to move the measure's publish off G-1's lines. The second prep waited six minutes for a heavy slot at the witness build, with 21 runs live, and I stopped it and ran the build, the units and the type-check under `guarded --light`, as round 3 did for the same page (4 s, 0.11 GB). The browser runs were heavy and browser-pool runs throughout. No run was refused.
+
+## Trees
+
+- `trees/r4` and `trees/r4b` are deleted now their readings are taken (01:07), each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Either comes back with `tools/tree.sh r4 7985347cf readings/r4/GM-12.as-read.patch`, then `git apply rows/M-26.patch` in it for `r4`, and `tools/build.sh` for its witness page.
+- Also deleted this round and logged: `base`, `build`, `r1`, `r1old`, `cut12` (rounds 1 and 2, which round 3's permission check had refused), and `base12` and `r3` (round 3's, their readings taken and their patch kept in `r3/rows/`). About 29 MB each.
+- `trees/critic-r2` and `trees/critic-r2b` are round 2's critic's, and are left for that seat.
 
 ## Tools
 
-- `tools/tree.sh` makes a tree; `tools/build.sh` builds the witness page into it (this round with `guarded --light`: round 2's build of the same page took 4 s at 0.11 GB).
-- `tools/slim/` is the witness page. This round it takes `bm=static` (the static backdrop mode), from the critic's round-2 copy.
-- `tools/probe.mjs` runs round 2's cells and this round's `site`, `sitelook`, `sitecols` and `veil`. `TREE` and `BASE` name the trees it reads (default `r3` and `base12`); `SITE_HOSTS` narrows the `site` cell's hosts.
-- `tools/cut.sh` cuts the patch; `tools/stack.sh` reads how it stacks; `tools/shared.py` finds its hunks that meet GM-12's lines; `tools/failing.cjs` compares two suites' failing tests by name.
+- `tools/tree.sh` makes a tree; `tools/build.sh` builds the witness page into it (`tools/slim`, the round-3 critic's page with the end rule's `justify-content` dropped).
+- `tools/probe.mjs` runs the cells; `TREE` and `BASE` name the trees (default `r4` and `r4b`), and `VEIL_PLACE=centred` reads the veil cell on the centred dock. `tools/sum.mjs` (the critic's) and `tools/veil-sum.mjs` summarise a run.
+- `tools/prep.sh` builds the page, runs the dock's units and the type-check, then `tools/chain.sh`, the browser runs one at a time.
+- `tools/cut.sh` cuts the patch; `tools/stack.sh` and `tools/stack-rc5.sh` read how it stacks; `tools/shared.py` finds its hunks that meet GM-12's lines; `tools/failing.cjs` compares two suites' failing tests by name.

@@ -1,0 +1,28 @@
+chromium start 23:47:21
+chromium stopped before it started (waiting for headroom, load 58 > 36): the measure's publish was moved off the atlas row's lines; the page is rebuilt and the chain run again 23:49:07
+prep start 00:02:46
+prep stopped 00:09:12 after 6 minutes queued for a heavy slot at the build (21 runs live); run again with the build, the units and the type-check under --light (round 3's build of the same page: 4 s, 0.11 GB)
+prep start 00:09:22
+build r4 exit 0 00:10:27
+units exit 0 00:10:45
+types src+demo exit 0 tests exit 2  00:11:16
+chromium start 00:11:16
+chromium exit 0 00:21:10
+webkit A queued 00:21:10
+webkit A exit 0 00:28:37
+webkit B queued 00:28:37
+webkit B exit 0 00:34:18
+site plateshadow chromium start 00:34:18
+site plateshadow chromium exit 0 00:34:39
+site plateshadow webkit exit 0 00:46:44
+veil centred chromium start 00:46:44
+veil centred chromium exit 0 00:48:13
+chain done 00:48:13
+extra chromium start 00:48:20
+extra chromium exit 0 00:49:16
+extra webkit exit 0 00:54:13
+suite r4b start 00:54:13
+suite r4b exit 1 00:59:33
+suite r4 start 00:59:33
+suite r4 exit 1 01:06:56
+suites done 01:06:56

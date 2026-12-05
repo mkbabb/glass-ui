@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/c2
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (17 tests | 3 failed) 177ms
+   × focus resting in it holds it when the last hold lets go; its leaving starts the linger 12ms
+   × focus resting in a menu of its own holds it; leaving the menu for the page folds it 9ms
+   × keyboard focus in a dock inside a shadow root holds it too 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in it holds it when the last hold lets go; its leaving starts the linger
+AssertionError: focus never left; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:205:75
+    203|     d.vm.release();
+    204|     await d.wait(10_000);
+    205|     expect(d.expanded(), "focus never left; open 10 s after the releas…
+       |                                                                           ^
+    206|     d.outside.focus();
+    207|     await foldsAt(d, 6000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in a menu of its own holds it; leaving the menu for the page folds it
+AssertionError: focus in its menu; open 10 s after the release: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:218:76
+    216|     d.vm.release();
+    217|     await d.wait(10_000);
+    218|     expect(d.expanded(), "focus in its menu; open 10 s after the relea…
+       |                                                                            ^
+    219|     d.outside.focus();
+    220|     await d.wait(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > keyboard focus in a dock inside a shadow root holds it too
+AssertionError: focus inside the shadow root holds it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:303:76
+    301|     handle.onMouseLeave();
+    302|     vi.advanceTimersByTime(10_000);
+    303|     expect(handle.expanded.value, "focus inside the shadow root holds …
+       |                                                                            ^
+    304|     button.blur();
+    305|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  01:37:12
+   Duration  1.42s (transform 523ms, setup 73ms, import 817ms, tests 177ms, environment 187ms)
+

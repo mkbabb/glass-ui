@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/c2
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (17 tests | 1 failed) 185ms
+   × a linger that lapses under a resting pointer folds nothing; the leave starts it again 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a linger that lapses under a resting pointer folds nothing; the leave starts it again
+AssertionError: a resting pointer holds it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:276:65
+    274|     handle.release();
+    275|     vi.advanceTimersByTime(8000);
+    276|     expect(handle.expanded.value, "a resting pointer holds it").toBe(t…
+       |                                                                 ^
+    277|     resting.v = false;
+    278|     handle.onMouseLeave();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  01:37:19
+   Duration  1.52s (transform 518ms, setup 73ms, import 835ms, tests 185ms, environment 241ms)
+

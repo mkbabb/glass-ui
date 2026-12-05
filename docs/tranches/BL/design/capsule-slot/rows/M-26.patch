@@ -1,9 +1,9 @@
 diff --git a/demo/stories/dock/capsule.stage.vue b/demo/stories/dock/capsule.stage.vue
 new file mode 100644
-index 0000000..f446470
+index 0000000..2eaeef4
 --- /dev/null
 +++ b/demo/stories/dock/capsule.stage.vue
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,103 @@
 +<script setup lang="ts">
 +// The capsule: day and night and the music ride inside the folded dock, and stand off its
 +// end in a capsule of their own while it is open. A press on either is a press inside the
@@ -98,9 +98,8 @@ index 0000000..f446470
 +/* Held at the end: the dock sits at the end of a row at least as wide as the open pair
 +   (five cards and the capsule: 462 px), so the capsule stands still through a fold and
 +   the folded dock rests beside where it stood. The dock's own auto margins would centre
-+   it, so the row gives them up. */
++   it, so it keeps only the leading one, which takes the row's free space. */
 +.capsule-row[data-placement="end"] {
-+    justify-content: flex-end;
 +    inline-size: min(100%, 30rem);
 +}
 +
@@ -110,7 +109,7 @@ index 0000000..f446470
 +</style>
 diff --git a/demo/stories/dock/capsule.vue b/demo/stories/dock/capsule.vue
 new file mode 100644
-index 0000000..ed87ab7
+index 0000000..0e4b762
 --- /dev/null
 +++ b/demo/stories/dock/capsule.vue
 @@ -0,0 +1,65 @@
@@ -148,7 +147,7 @@ index 0000000..ed87ab7
 +
 +<!-- Held at the end: the capsule stays put through a fold. -->
 +<style>
-+.dock-row { display: flex; justify-content: flex-end; }
++.dock-row { display: flex; }
 +.dock-row .glass-dock { margin-inline: auto 0; }
 +</style>`;
 +</script>
@@ -358,7 +357,7 @@ index e5a51d8..9db401c 100644
      </div>
  </template>
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index dbd77df..60612ed 100644
+index 0f112ad..ba23094 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
 @@ -100,8 +100,46 @@ backdrop by default).
@@ -376,15 +375,16 @@ index dbd77df..60612ed 100644
 +expand the corners at the seam round over the first part of the dock spring and the gap
 +opens over its last part; a fold runs the same frames backwards. Under reduced motion
 +each body's glass fades out where it stood and in where it stands, held at full strength
-+wherever the glass covers the same place before and after, and the pair's shadow fades
-+from its old outline to its new one. The capsule's seats stay live through both, so a
++wherever the glass covers the same place before and after, its tint and a static dock's
++veil easing across, and the pair's shadow fades from its old outline to its new one. The capsule's seats stay live through both, so a
 +focused or pressed seat, a tooltip and a popover anchor survive the split and the merge.
 +
 +- While the slot is authored the root carries `data-capsule`, so a host rule can tell a
 +  dock with a capsule from one without.
 +- Both bodies are `.dock-plate`s, so a background or a backdrop filter a host writes on
-+  `.dock-plate` paints both. Written on `.glass-dock`, it would paint one pill across the
-+  pair, gap included.
++  `.glass-dock .dock-plate` paints both. The child form, `.glass-dock > .dock-plate`,
++  reaches the dock's own plate and not the capsule's, which sits in `.dock-controls`.
++  Written on `.glass-dock`, it would paint one pill across the pair, gap included.
 +- The edge is the dock's own: colour it with `--dock-plate-expanded-border` and
 +  `--dock-plate-collapsed-border`, and size it with `--dock-plate-border-width`, on
 +  `.glass-dock`. The edges at the seam then fade in with the corners there as the dock
@@ -396,9 +396,8 @@ index dbd77df..60612ed 100644
 +- Where the pair sits is your CSS. Centred (the default), the folded dock and the open
 +  pair are both centred, and the capsule's seats travel with the dock's trailing edge.
 +  To hold the capsule still, put the dock at the end of a wrapper as wide as the open
-+  pair (`display: flex; justify-content: flex-end`, with `margin-inline: auto 0` on
-+  `.glass-dock`): the folded dock rests at the trailing end of the open footprint, where
-+  the capsule stands.
++  pair (`display: flex` on the wrapper, `margin-inline: auto 0` on `.glass-dock`): the
++  folded dock rests at the trailing end of the open footprint, where the capsule stands.
 +- The pair is one toolbar: the root takes `role="toolbar"` and the `aria-label` you write
 +  on `GlassDock`, while every child of the run and of the capsule is a declared seat
 +  (`data-glass-dock-seat`). One Tab stop serves both, the arrows cross the gap, and
@@ -409,7 +408,7 @@ index dbd77df..60612ed 100644
  collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
  A host sets `--radius-dock: 1rem` for the bar corner. Each persistent
 diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
-index c39e747..dc7bc66 100644
+index 7a7cc93..60dcf6b 100644
 --- a/src/components/dock/composables/dockMorphMeasure.ts
 +++ b/src/components/dock/composables/dockMorphMeasure.ts
 @@ -182,13 +182,14 @@ function roundedPath(o: Rounded, box: DOMRect, k: number): string {
@@ -430,7 +429,7 @@ index c39e747..dc7bc66 100644
  }
  
  export interface UseDockExpandedSizeOptions {
-@@ -239,6 +240,97 @@ type FirstBoxes = Map<Element, Span>;
+@@ -239,6 +240,99 @@ type FirstBoxes = Map<Element, Span>;
  const ORIGIN = "--dock-morph-origin";
  const PANE_SHIFT = "--dock-pane-shift";
  const REGION_SHIFT = "--dock-region-shift";
@@ -441,8 +440,9 @@ index c39e747..dc7bc66 100644
 +const CAPSULE_REACH = "--dock-capsule-reach";
 +const CAPSULE_CLIP = "--dock-capsule-clip";
 +/* The corner the dock's own plate showed at the seam when a fold armed, at full seam: the
-+   fold takes it down the neck from there (capsule.css). */
-+const CAPSULE_CORNER = "--dock-capsule-corner";
++   fold takes it down the neck from there (capsule.css). Written over the rule's own value
++   on the root for the fold's length, so it is the dock's alone. */
++const CAPSULE_CORNER = "--_dock-capsule-corner";
 +
 +/** The capsule region (`#capsule`), when authored: the live one, never a fade's copy. */
 +function capsuleOf(root: HTMLElement): HTMLElement | null {
@@ -457,7 +457,8 @@ index c39e747..dc7bc66 100644
 +}
 +
 +/** One body of the dock's glass as the reduced-motion fade reads it: the box it paints, its
-+ *  corners, and its look. */
++ *  corners, and its look (its veil's tier with its colours: a static plate paints its veil as
++ *  an image, on that tier). */
 +type Body = { box: DOMRect; corners: string[]; radius: string; look: Record<string, string> };
 +
 +/** Beside a capsule the root's box is the pair's, so the fade reads each body for itself:
@@ -472,7 +473,7 @@ index c39e747..dc7bc66 100644
 +        corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
 +        radius: style.borderRadius,
 +        look: Object.fromEntries(
-+            ["background-color", "border-color", "backdrop-filter"].map(
++            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
 +                (property) => [property, style.getPropertyValue(property)] as const,
 +            ),
 +        ),
@@ -528,15 +529,15 @@ index c39e747..dc7bc66 100644
  /** Two whole-pixel reads of one box under an ancestor `zoom` differ by up to 2 px. */
  const ENDPOINT_BAND_PX = 2;
  
-@@ -333,6 +425,7 @@ export function useDockExpandedSize(
+@@ -331,6 +425,7 @@ export function useDockExpandedSize(
+         const full = expandedEl.value;
+         const summary = collapsedEl.value;
          if (!root || !layers || !full || !summary) return;
++        publishCapsule(root, axis.value);
  
          const a = axis.value;
-+        publishCapsule(root, a);
          const expanded = full.classList.contains("is-active");
-         // At rest the root is laid out in its own posture, so that posture's endpoint is
-         // the root's box as it stands: `restSize` would set overrides that change nothing
-@@ -483,6 +576,26 @@ export function useDockExpandedSize(
+@@ -483,6 +578,26 @@ export function useDockExpandedSize(
          root.toggleAttribute("data-run-fits", fits);
      }
  
@@ -563,7 +564,7 @@ index c39e747..dc7bc66 100644
      /**
       * Observe the boxes an endpoint depends on. A pane stretched over the root does not
       * resize when its content does, so its children are observed too, and re-observed
-@@ -498,6 +611,8 @@ export function useDockExpandedSize(
+@@ -498,6 +613,8 @@ export function useDockExpandedSize(
          for (const el of [root, root?.parentElement, contentEl.value, ...panes]) {
              if (el) observer.observe(el);
          }
@@ -572,16 +573,19 @@ index c39e747..dc7bc66 100644
          for (const pane of panes) {
              for (const child of pane?.children ?? []) if (isRunSeat(child)) observer.observe(child);
          }
-@@ -712,6 +827,8 @@ export function useDockExpandedSize(
+@@ -712,6 +829,11 @@ export function useDockExpandedSize(
       * the arm's last layout read, gives it back to a leaving run that moved.
       */
      let firstScroll: { left: number; top: number } | null = null;
 +    /** Beside a capsule, the seam's corner as the morph arms (`seamCornerOf`). */
 +    let firstCorner: string | null = null;
++    /** The reduced-motion fade's copies of the capsule's plate, which take that plate's
++     *  opacity (`fade`). */
++    const ofCapsule = new WeakSet<HTMLElement>();
  
      function rigidRegions(root: HTMLElement): HTMLElement[] {
          return [
-@@ -761,9 +878,11 @@ export function useDockExpandedSize(
+@@ -775,9 +897,11 @@ export function useDockExpandedSize(
                      (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
                  ),
              ),
@@ -593,16 +597,16 @@ index c39e747..dc7bc66 100644
      }
  
      /*
-@@ -807,6 +926,8 @@ export function useDockExpandedSize(
+@@ -830,6 +954,8 @@ export function useDockExpandedSize(
          rounds: Map<HTMLElement, string>;
          shadow: string;
          plate: Record<string, string>;
 +        /** Beside a capsule, the two bodies and the pair's cast (`pairOf`). */
 +        pair: Pair | null;
      } | null = null;
-     let fading: { runs: Animation[]; adopt: () => void; done: () => void } | null = null;
-     /** Each region's fade in where it stands, with the opacity its own style had before. */
-@@ -908,16 +1029,24 @@ export function useDockExpandedSize(
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+     /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+@@ -967,16 +1093,24 @@ export function useDockExpandedSize(
          firstPaint = null;
          firstScroll = null;
          const plate = root?.querySelector<HTMLElement>(":scope > .dock-plate:not([data-copy])");
@@ -621,14 +625,14 @@ index c39e747..dc7bc66 100644
  
          // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
          // veil that hides it), with a running fade's stand-down lifted for the read.
-         root.style.removeProperty("box-shadow");
-         plate.style.removeProperty("opacity");
+         shadowBack(root);
+         plate.style.removeProperty("visibility");
 +        const capsulePlate = pair ? capsulePlateOf(root) : null;
-+        capsulePlate?.style.removeProperty("opacity");
++        capsulePlate?.style.removeProperty("visibility");
          const style = getComputedStyle(root);
          const shadow = style.boxShadow;
          const ink = getComputedStyle(plate);
-@@ -951,16 +1080,17 @@ export function useDockExpandedSize(
+@@ -1020,17 +1154,17 @@ export function useDockExpandedSize(
              el.style.setProperty("inset", "auto");
              el.style.setProperty("margin", "0");
              el.style.setProperty("box-sizing", "border-box");
@@ -639,21 +643,22 @@ index c39e747..dc7bc66 100644
              el.style.setProperty("width", `${box.width / k}px`);
              el.style.setProperty("height", `${box.height / k}px`);
          };
--        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). The
--        // copy that leaves keeps the paint it showed, so a host rule keyed on the posture's
--        // class does not restyle it while it fades.
+-        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass). Each
+-        // keeps the veil's tier it was cut at, and the copy that leaves the paint it showed,
+-        // so neither the dock's next change nor a host rule keyed on the posture's class
+-        // restyles it while it fades.
 -        const old = { radius: paint.radius, shadow: paint.shadow, plate: paint.plate };
 -        const copy = (part: "glass" | "edge", box: DOMRect, look?: typeof old) => {
 +        // A copy of the plate, at a box: its glass (no edge) or its edge (no glass), or beside
-+        // a capsule the pair's cast alone (no glass, no edge). The copy that leaves keeps the
-+        // paint it showed, so a host rule keyed on the posture's class does not restyle it
-+        // while it fades.
++        // a capsule the pair's cast alone (no glass, no edge). Each keeps the veil's tier it
++        // was cut at, and the copy that leaves the paint it showed, so neither the dock's next
++        // change nor a host rule keyed on the posture's class restyles it while it fades.
 +        const old = { radius: pair?.main.radius ?? paint.radius, shadow: paint.shadow, plate: paint.plate };
 +        const copy = (part: "glass" | "edge" | "cast", box: DOMRect, look?: typeof old) => {
              const el = plate.cloneNode(false) as HTMLElement;
              el.removeAttribute("style");
              el.setAttribute("data-copy", part);
-@@ -974,11 +1104,12 @@ export function useDockExpandedSize(
+@@ -1047,11 +1181,12 @@ export function useDockExpandedSize(
              }
              if (part === "glass") {
                  el.style.setProperty("border-color", "transparent");
@@ -668,7 +673,7 @@ index c39e747..dc7bc66 100644
                  el.style.setProperty("--glass-grain-opacity", "0");
              }
              place(el, box);
-@@ -998,7 +1129,16 @@ export function useDockExpandedSize(
+@@ -1071,7 +1206,16 @@ export function useDockExpandedSize(
          }
          const near = (a: DOMRect, b: DOMRect) =>
              Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.right - b.right), Math.abs(a.bottom - b.bottom)) < 0.5;
@@ -686,34 +691,33 @@ index c39e747..dc7bc66 100644
          const returning = back.some((el) => el.dataset.copy === "glass");
          let returned: Animation | null = null;
          for (const el of running) {
-@@ -1011,7 +1151,7 @@ export function useDockExpandedSize(
-             if (returning && el.dataset.copy === "hold") {
-                 start(el, [look, { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter }]);
-             } else if (returning && back.includes(el)) {
--                const animation = start(el, [{ opacity: from }, { opacity: strength }]);
-+                const animation = start(el, [{ opacity: from }, { opacity: el.dataset.copy === "cast" ? 1 : strength }]);
-                 if (el.dataset.copy === "glass") returned = animation;
-             } else {
-                 // The copy the playback lets go keeps the look it showed: its glass or its
-@@ -1030,36 +1170,97 @@ export function useDockExpandedSize(
+@@ -1110,39 +1254,106 @@ export function useDockExpandedSize(
          const larger = base.width * base.height >= was.width * was.height;
          const enterGlass = returning ? null : copy("glass", base);
          const enterEdge = returning ? null : copy("edge", base);
-+        // Beside a capsule its plate is a body of its own, with its own glass and edge.
++        // Beside a capsule its plate is a body of its own, with its own glass and edge, at the
++        // capsule plate's opacity (a host's, which `follow` keeps them on).
 +        const capsuleCopies = (body: Body) => {
 +            const look = { radius: body.radius, shadow: "none", plate: body.look };
-+            return { glass: copy("glass", body.box, look), edge: copy("edge", body.box, look) };
++            const parts = { glass: copy("glass", body.box, look), edge: copy("edge", body.box, look) };
++            for (const el of [parts.glass, parts.edge]) {
++                ofCapsule.add(el);
++                if (capsulePlate) el.style.setProperty("opacity", getComputedStyle(capsulePlate).opacity);
++            }
++            return parts;
 +        };
 +        const capsuleIn = capsuleNow && !returning ? capsuleCopies(capsuleNow) : null;
          if (enterGlass && enterEdge && running.length === 0) {
--            // The overlap, held by one copy at full strength whose ink eases to the new
--            // posture's; outside it, each box's glass has its own fade.
+-            // The overlap, held by one copy at full strength whose ink and veil's tier ease to
+-            // the new posture's (the tier on `--dock-t`, a registered number, as the dock's
+-            // own does not interpolate); outside it, each box's glass has its own fade.
 -            const overlap = overlapOf(was, cornersOf(paint.corners, was, k), base, cornersOf(CORNERS.map((c) => ink.getPropertyValue(c)), base, k));
 +            // Each box the dock painted against each box it paints: one box for the plate,
 +            // and beside a capsule one for the capsule's plate where it showed or shows.
-+            // Where two overlap, one copy holds the glass at full strength, its ink eased to
-+            // the new posture's, and both boxes' glass is cut out there; outside, each box's
-+            // glass has its own fade.
++            // Where two overlap, one copy holds the glass at full strength, its ink and veil's
++            // tier eased to the new posture's (the tier on `--dock-t`, a registered number, as
++            // the dock's own does not interpolate), and both boxes' glass is cut out there;
++            // outside, each box's glass has its own fade.
              const leaveGlass = copy("glass", was, old);
              const leaveEdge = copy("edge", was, old);
              const glasses = larger ? [leaveGlass, enterGlass] : [enterGlass, leaveGlass];
@@ -741,12 +745,12 @@ index c39e747..dc7bc66 100644
 +                glass,
 +                box,
 +                corners: cornersOf(corners, box, k),
-+                ink: { "background-color": look["background-color"] ?? "", "backdrop-filter": look["backdrop-filter"] ?? "" },
++                ink: { "background-color": look["background-color"] ?? "", "backdrop-filter": look["backdrop-filter"] ?? "", "--dock-t": look["--dock-expand-t"] ?? "" },
 +                cut: [],
 +            });
 +            const leaving = [side(leaveGlass, was, pair?.main.corners ?? paint.corners, paint.plate)];
 +            if (pair?.capsule && capsuleOut) leaving.push(side(capsuleOut.glass, pair.capsule.box, pair.capsule.corners, pair.capsule.look));
-+            const inkNow = { "background-color": ink.backgroundColor, "backdrop-filter": ink.backdropFilter };
++            const inkNow = { "background-color": ink.backgroundColor, "backdrop-filter": ink.backdropFilter, "--dock-expand-t": tier };
 +            const entering = [side(enterGlass, base, CORNERS.map((c) => ink.getPropertyValue(c)), inkNow)];
 +            if (capsuleNow && capsuleIn) entering.push(side(capsuleIn.glass, capsuleNow.box, capsuleNow.corners, capsuleNow.look));
 +            const holds: Array<[overlap: Rounded, from: Side, to: Side]> = [];
@@ -766,12 +770,13 @@ index c39e747..dc7bc66 100644
                  holding.style.setProperty("box-shadow", "none");
 -                holding.style.setProperty("clip-path", `path("${roundedPath(overlap, base, k)}")`);
 +                holding.style.setProperty("clip-path", `path("${roundedPath(overlap, to.box, k)}")`);
+                 holding.style.setProperty("--dock-expand-t", "var(--dock-t)");
                  leaveEdge.before(holding);
                  start(holding, [
--                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter },
--                    { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter },
-+                    { backgroundColor: from.ink["background-color"] || to.ink["background-color"], backdropFilter: from.ink["backdrop-filter"] || to.ink["backdrop-filter"] },
-+                    { backgroundColor: to.ink["background-color"], backdropFilter: to.ink["backdrop-filter"] },
+-                    { backgroundColor: paint.plate["background-color"] || ink.backgroundColor, backdropFilter: paint.plate["backdrop-filter"] || ink.backdropFilter, "--dock-t": paint.plate["--dock-expand-t"] || tier },
+-                    { backgroundColor: ink.backgroundColor, backdropFilter: ink.backdropFilter, "--dock-t": tier },
++                    { backgroundColor: from.ink["background-color"] || to.ink["background-color"], backdropFilter: from.ink["backdrop-filter"] || to.ink["backdrop-filter"], "--dock-t": from.ink["--dock-t"] || to.ink["--dock-t"] || tier },
++                    { backgroundColor: to.ink["background-color"], backdropFilter: to.ink["backdrop-filter"], "--dock-t": to.ink["--dock-t"] || tier },
                  ]);
              }
          } else if (enterGlass && enterEdge) {
@@ -785,9 +790,10 @@ index c39e747..dc7bc66 100644
 +        }
          const enter = returned ?? (enterGlass ? fadeIn(enterGlass) : null);
          if (!enter) return;
-         plate.style.setProperty("opacity", "0");
-+        capsulePlate?.style.setProperty("opacity", "0");
-         root.style.setProperty("box-shadow", "none");
+         plate.style.setProperty("visibility", "hidden");
++        capsulePlate?.style.setProperty("visibility", "hidden");
+         ownShadow = root.style.getPropertyValue("box-shadow");
+         root.style.setProperty("box-shadow", "none", "important");
 +        // THE PAIR'S CAST. Beside a capsule the root casts one shadow for both bodies, and it
 +        // takes its new box at once, so the cast cross-fades as the glass does: a copy that
 +        // draws the shadow alone fades out at the box the root had and one fades in at the box
@@ -798,21 +804,32 @@ index c39e747..dc7bc66 100644
 +                rootWas && running.length === 0 ? copy("cast", rootWas, { radius: pair.radius, shadow: paint.shadow, plate: {} }) : null;
 +            const castIn = copy("cast", rootBox, { radius: style.borderRadius, shadow, plate: {} });
 +            plate.before(...(castOut ? [castOut] : []), castIn);
-+            if (castOut) fadeOut(castOut, 1);
-+            fadeIn(castIn, 1);
++            if (castOut) fadeOut(castOut);
++            fadeIn(castIn);
 +        }
  
          // Each region the change moved fades out where it painted, as a copy, as it fades
          // in where it stands. A copy is inert, with no id or name, and keeps the radius it
-@@ -1195,6 +1396,7 @@ export function useDockExpandedSize(
-                 for (const el of allCopies(root)) el.remove();
-                 letGo();
-                 plate.style.removeProperty("opacity");
-+                capsulePlate?.style.removeProperty("opacity");
-                 root.style.removeProperty("box-shadow");
-                 for (const pane of panes()) hold(pane, null, 1);
+@@ -1274,8 +1485,9 @@ export function useDockExpandedSize(
+             adopt: () => adopt(0),
+             follow: () => {
+                 const opacity = live();
++                const capsuleOpacity = capsulePlate ? getComputedStyle(capsulePlate).opacity : opacity;
+                 for (const el of allCopies(root)) {
+-                    if (el.matches(".dock-plate")) el.style.setProperty("opacity", opacity);
++                    if (el.matches(".dock-plate")) el.style.setProperty("opacity", ofCapsule.has(el) ? capsuleOpacity : opacity);
+                 }
              },
-@@ -1208,6 +1410,13 @@ export function useDockExpandedSize(
+             done: () => {
+@@ -1286,6 +1498,7 @@ export function useDockExpandedSize(
+                 for (const el of allCopies(root)) drop(el);
+                 letGo();
+                 plate.style.removeProperty("visibility");
++                capsulePlate?.style.removeProperty("visibility");
+                 shadowBack(root);
+                 ownShadow = null;
+                 for (const pane of panes()) hold(pane, null, 1);
+@@ -1300,6 +1513,13 @@ export function useDockExpandedSize(
          if (!root) return;
          for (const el of [root, ...rigidRegions(root), contentEl.value]) el?.style.removeProperty(ORIGIN);
          for (const region of rigidRegions(root)) region.style.removeProperty(REGION_SHIFT);
@@ -826,7 +843,7 @@ index c39e747..dc7bc66 100644
          for (const pane of panes()) pane.style.removeProperty(PANE_SHIFT);
          // At a settle (the morph flag already cleared) the run is at rest again.
          if (expandedEl.value) publishYield(root, expandedEl.value);
-@@ -1329,6 +1538,19 @@ export function useDockExpandedSize(
+@@ -1421,6 +1641,19 @@ export function useDockExpandedSize(
              }
          }
  
@@ -846,7 +863,7 @@ index c39e747..dc7bc66 100644
          const layersSize = getSize(layers, a);
          if (layersSize > 0) {
              layers.style.setProperty(
-@@ -1361,6 +1583,29 @@ export function useDockExpandedSize(
+@@ -1453,6 +1686,29 @@ export function useDockExpandedSize(
              if (!now) continue;
              pane.style.setProperty(PANE_SHIFT, percent((to.start - now.start) / k, size));
          }
@@ -1030,7 +1047,7 @@ index a76ddf9..8d2dfce 100644
          if (seatAct && hoverIntentTimer) clearHoverIntent();
 diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
 new file mode 100644
-index 0000000..91eb43d
+index 0000000..c79263b
 --- /dev/null
 +++ b/src/components/dock/styles/capsule.css
 @@ -0,0 +1,400 @@
@@ -1098,9 +1115,9 @@ index 0000000..91eb43d
 +        --_dock-capsule-m: max(var(--_dock-main-m, 1), 0.06);
 +        /* The seam's corner at full seam: the rest corner, or through a fold the corner
 +           the plate showed as the fold armed (an overflowing run's cut cap), which the
-+           measure writes as `--dock-capsule-corner`, so the fold takes it down the neck
-+           from there. */
-+        --_dock-capsule-corner: var(--dock-capsule-corner, var(--dock-cap-rest));
++           measure writes over this value in the root's own style for the fold's length,
++           so the fold takes it down the neck from there. */
++        --_dock-capsule-corner: var(--dock-cap-rest);
 +    }
 +
 +    /* The seam's two edges: the plate's edge ink as dock.css composes it on the plate,
@@ -1709,10 +1726,10 @@ index 0000000..07b1236
 +});
 diff --git a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
 new file mode 100644
-index 0000000..83d3f0c
+index 0000000..5660ebb
 --- /dev/null
 +++ b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
-@@ -0,0 +1,269 @@
+@@ -0,0 +1,313 @@
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +import { ref } from "vue";
 +import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorphMeasure";
@@ -1724,8 +1741,11 @@ index 0000000..83d3f0c
 + * shadow alone, with the root's own shadow down for the fade. Each body's glass fades out
 + * where it stood and in where it stands, and where a body covers a place before and after
 + * (the folded dock over the capsule held at the end), one copy holds the glass there at full
-+ * strength. A dock without the slot fades as before. happy-dom has no Web Animations, so
-+ * the fade runs over a small model of them: one clock, paused animations the fade steps.
++ * strength, its ink and its veil's tier eased on the fade's clock. A dock without the slot
++ * fades as before. The fade's strength is an `opacity()` filter, so a host's opacity on
++ * either plate is left to the host, and each plate's copies take it. happy-dom has no Web
++ * Animations, so the fade runs over a small model of them: one clock, paused animations
++ * the fade steps.
 + */
 +
 +let now = 0;
@@ -1777,9 +1797,11 @@ index 0000000..83d3f0c
 +    cancel() {
 +        this.state = "idle";
 +    }
-+    /** The opacity the animation paints now, on a linear curve. */
-+    opacity(): number {
-+        const [from, to] = this.effect.getKeyframes().map((frame) => Number(frame.opacity));
++    /** The strength the animation's `opacity()` filter paints now, on a linear curve. */
++    strength(): number {
++        const [from, to] = this.effect
++            .getKeyframes()
++            .map((frame) => Number(/opacity\(([^)]+)\)$/.exec(String(frame.filter ?? ""))?.[1]));
 +        const p = Math.min(1, this.time / (this.effect.getComputedTiming().endTime || 1));
 +        return from + (to - from) * p;
 +    }
@@ -1814,10 +1836,11 @@ index 0000000..83d3f0c
 +    return { left, top, width, height, x: left, y: top, right: left + width, bottom: top + height, toJSON() {} } as DOMRect;
 +}
 +
-+/** Each posture's cast, as a stylesheet gives it: the fade lifts the root's inline
-+ *  stand-down to read the posture's own. */
++/** Each posture's cast, and the capsule's plate not painted folded, as a stylesheet gives
++ *  them: the fade lifts its inline stand-downs to read the posture's own. */
 +const SHEET = `.glass-dock.folded { box-shadow: 0 0 12px rgba(0, 0, 0, 0.12); }
-+.glass-dock.open { box-shadow: 0 0 20px rgba(0, 0, 0, 0.14); }`;
++.glass-dock.open { box-shadow: 0 0 20px rgba(0, 0, 0, 0.14); }
++.glass-dock.folded .dock-capsule-plate { visibility: hidden; }`;
 +
 +/** The posture's boxes, with the capsule held at the row's end: the folded dock rests
 + *  where the capsule stands, and opening grows the dock's own body away from it. */
@@ -1857,7 +1880,8 @@ index 0000000..83d3f0c
 +        rects.set(plate, AT[to].plate);
 +        rects.set(region, CAPSULE_REGION);
 +        rects.set(capsulePlate, CAPSULE_PLATE);
-+        capsulePlate.style.setProperty("visibility", to === "open" ? "visible" : "hidden");
++        // The veil's tier, which a static plate paints its veil on: 0 folded, 1 open.
++        for (const el of [plate, capsulePlate]) el.style.setProperty("--dock-expand-t", to === "open" ? "1" : "0");
 +    };
 +    const shadowAt = (to: keyof typeof AT) => {
 +        const was = posture;
@@ -1891,7 +1915,8 @@ index 0000000..83d3f0c
 +}
 +
 +const copiesOf = (root: HTMLElement, kind: string) => [...root.querySelectorAll<HTMLElement>(`:scope > [data-copy="${kind}"]`)];
-+const opacity = (el: HTMLElement) => (animationsOf.get(el) ?? []).at(-1)?.opacity() ?? Number.NaN;
++const strength = (el: HTMLElement) => (animationsOf.get(el) ?? []).at(-1)?.strength() ?? Number.NaN;
++const tiers = (el: HTMLElement) => (animationsOf.get(el) ?? []).at(-1)?.effect.getKeyframes().map((k) => k["--dock-t"]);
 +const placed = (el: HTMLElement) => [el.style.left, el.style.width];
 +
 +describe("the reduced-motion fade beside a capsule", () => {
@@ -1920,6 +1945,7 @@ index 0000000..83d3f0c
 +        expect(folded).not.toBe(open);
 +        d.change("folded", "open");
 +        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
++        expect(d.root.style.getPropertyPriority("box-shadow")).toBe("important");
 +        const [out, into] = copiesOf(d.root, "cast");
 +        expect(copiesOf(d.root, "cast")).toHaveLength(2);
 +        expect(placed(out!)).toEqual(["200px", "100px"]);
@@ -1928,10 +1954,12 @@ index 0000000..83d3f0c
 +        expect(into!.style.boxShadow).toBe(open);
 +        // No glass copy casts: the pair has one shadow, on every frame.
 +        for (const glass of copiesOf(d.root, "glass")) expect(glass.style.boxShadow).toBe("none");
++        // The old cast starts whole and the new one from nothing.
++        expect([strength(out!), strength(into!)]).toEqual([1, 0]);
 +        for (let i = 0; i < 4; i++) frame();
-+        expect(opacity(out!) + opacity(into!)).toBeCloseTo(1, 6);
-+        expect(opacity(into!)).toBeGreaterThan(0);
-+        expect(opacity(into!)).toBeLessThan(1);
++        expect(strength(out!) + strength(into!)).toBeCloseTo(1, 6);
++        expect(strength(into!)).toBeGreaterThan(0);
++        expect(strength(into!)).toBeLessThan(1);
 +        for (let i = 0; i < 12; i++) frame();
 +        expect(d.root.querySelectorAll("[data-copy]")).toHaveLength(0);
 +        expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
@@ -1946,16 +1974,20 @@ index 0000000..83d3f0c
 +        expect(holds).toHaveLength(1);
 +        expect(placed(holds[0]!)).toEqual(["198px", "102px"]);
 +        expect(holds[0]!.style.clipPath).toMatch(/^path\("/);
-+        // It never fades: only its ink eases.
-+        expect(holds[0]!.style.opacity).toBe("");
++        // It never fades: only its ink and its veil's tier ease, from the folded dock's to
++        // the open capsule's.
++        expect(holds[0]!.style.filter).toBe("");
++        expect(holds[0]!.style.getPropertyValue("--dock-expand-t")).toBe("var(--dock-t)");
++        expect(tiers(holds[0]!)).toEqual(["0", "1"]);
 +        // The leaving body's glass and the capsule's entering glass are cut out there.
 +        const glass = copiesOf(d.root, "glass");
 +        const leaving = glass.find((el) => el.style.left === "200px");
 +        const capsuleIn = glass.find((el) => el.style.left === "198px");
 +        expect(leaving?.style.clipPath).toMatch(/^path\(evenodd/);
 +        expect(capsuleIn?.style.clipPath).toMatch(/^path\(evenodd/);
-+        expect(d.capsulePlate.style.opacity).toBe("0");
++        expect(d.capsulePlate.style.visibility).toBe("hidden");
 +        for (let i = 0; i < 16; i++) frame();
++        expect(d.capsulePlate.style.visibility).toBe("");
 +        expect(d.capsulePlate.style.opacity).toBe("");
 +    });
 +
@@ -1968,8 +2000,37 @@ index 0000000..83d3f0c
 +        const holds = copiesOf(d.root, "hold");
 +        expect(holds).toHaveLength(1);
 +        // Placed from the root's new box, which starts at 200: the folded body's whole box,
-+        // which lies over the capsule's 198 to 300.
++        // which lies over the capsule's 198 to 300. Its tier eases from the open capsule's to
++        // the folded dock's, and the capsule's leaving glass keeps the tier it painted.
 +        expect(placed(holds[0]!)).toEqual(["0px", "100px"]);
++        expect(tiers(holds[0]!)).toEqual(["1", "0"]);
++        const capsuleOut = copiesOf(d.root, "glass").find((el) => el.style.left === "-2px");
++        expect(capsuleOut?.style.getPropertyValue("--dock-expand-t")).toBe("1");
++    });
++
++    it("leaves each plate's opacity and the dock's own shadow to the host", () => {
++        const d = fadeOf(true);
++        d.root.style.setProperty("box-shadow", "0 2px 4px red");
++        d.plate.style.setProperty("opacity", "0.75");
++        d.capsulePlate.style.setProperty("opacity", "0.5");
++        d.change("folded", "open");
++        // The capsule's copies take its plate's opacity, the dock's its own, each frame.
++        const glass = copiesOf(d.root, "glass");
++        const capsuleIn = glass.find((el) => el.style.left === "198px");
++        const leaving = glass.find((el) => el.style.left === "200px");
++        frame();
++        expect(capsuleIn?.style.opacity).toBe("0.5");
++        expect(leaving?.style.opacity).toBe("0.75");
++        d.capsulePlate.style.setProperty("opacity", "0.25");
++        frame();
++        expect(capsuleIn?.style.opacity).toBe("0.25");
++        expect(d.capsulePlate.style.opacity).toBe("0.25");
++        // The cast that comes draws the dock's own shadow, and it is back when the fade ends.
++        const [, into] = copiesOf(d.root, "cast");
++        expect(into!.style.boxShadow).toBe("0 2px 4px red");
++        for (let i = 0; i < 16; i++) frame();
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 2px 4px red");
++        expect(d.root.style.getPropertyPriority("box-shadow")).toBe("");
 +    });
 +
 +    it("leaves a dock without the slot to fade as it did, each glass copy with its own shadow", () => {

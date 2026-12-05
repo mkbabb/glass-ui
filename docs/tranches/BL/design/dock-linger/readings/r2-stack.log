@@ -1,0 +1,63 @@
+5d200f87f8275a43  sheet-rows/cure.patch
+20a8344d45f72f46  atlas-minor/cure.patch
+d9774934a93c6046  dock-rail/rows/GM-12.patch
+744e3df20877e883  capsule-slot/rows/M-26.patch
+bb4a4d2bdb597253  dock-press-1204/rows/press-1120.patch
+33a13d4718a21205  atlas-relay-1204/rows/G-1.patch
+88a75ae8c32ff9b0  dock-linger/cure.patch
+on mb (MB-08):
+  GM-12: applies
+  M-26 whole: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  atlas-minor: applies
+  cure: applies
+on am (MB-08, atlas-minor; the cure's base):
+  GM-12: applies
+  M-26 whole: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  M-26's two shared files: applies
+  touch-press: applies
+  G-1: applies
+  cure: applies
+on amc (+ cure):
+  GM-12 after: applies
+  M-26 whole after: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182
+  M-26's two shared files after: applies
+  touch-press after: applies
+  G-1 after: applies
+  cure: reverses
+on mb:
+on mbg (MB-08, GM-12):
+  M-26 whole: applies
+  M-26's two shared files: applies
+  atlas-minor: applies
+  cure: applies
+on mbgma (MB-08, GM-12, M-26's two shared files, atlas-minor: rc.5's order to here):
+  cure: applies
+on mbgmac (+ cure):
+  cure: reverses
+  GM-12: reverses
+  touch-press: applies
+  G-1: applies
+on amc:
+cure first, then GM-12 and M-26's two files: tree 56adf9d3; rc.5's order: tree 56adf9d3; same: yes
+on mbgmac:
+full (rc.5's order, then touch-press and G-1): tree a1f7f8c1
+fe7c29a full
+9b62fb2 mbgmac
+ecf3baa mbgma
+0dc5520 mbgm
+d05c145 mbg
+636a0df mb
+c3ac481 base
+on mbg:
+on mbgWa (MB-08, GM-12, M-26 whole, atlas-minor: rc.5's order to here):
+  cure: applies
+on mbgWac (+ cure):
+  cure: reverses
+  M-26 whole: reverses
+  touch-press: applies
+  G-1: applies
+on amcg:
+  on amcg (cure, then GM-12): M-26 whole applies
+cure first, then GM-12 and M-26 whole: tree 9fcef37b; rc.5's order: tree 9fcef37b; same: yes
+on mbgWac:
+fullW (rc.5's order with M-26 whole, then touch-press and G-1): tree d9bfaa6d

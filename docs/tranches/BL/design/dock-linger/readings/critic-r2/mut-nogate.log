@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/c2
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (17 tests | 1 failed) 194ms
+   × the focus a press leaves on a control does not hold it 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the focus a press leaves on a control does not hold it
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:105:66
+    103|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    104|     await d.wait(100);
+    105|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    106| }
+    107|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  01:36:59
+   Duration  1.97s (transform 640ms, setup 64ms, import 1.36s, tests 194ms, environment 194ms)
+

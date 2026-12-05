@@ -1,0 +1,53 @@
+5d200f87f8275a43  sheet-rows/cure.patch
+20a8344d45f72f46  atlas-minor/cure.patch
+d9774934a93c6046  dock-rail/rows/GM-12.patch
+6af83e433916aaed  capsule-slot/rows/M-26.patch
+76f9cfa8c27afa87  dock-linger/cure.patch
+on mb (MB-08 alone):
+  GM-12: applies
+  M-26: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  atlas-minor: applies
+  cure: applies
+on am (MB-08, atlas-minor; the cure's base):
+  GM-12: applies
+  M-26: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  cure: applies
+on amc (the cure's base + cure):
+  GM-12 after the cure: applies
+  M-26 after the cure: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:182 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  cure: reverses
+on mb:
+on mbg (MB-08, GM-12):
+  M-26: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+  atlas-minor: applies
+  cure: applies
+on mbga (MB-08, GM-12, atlas-minor; rc.5's order without M-26):
+  cure: applies
+  M-26: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+on mbgac (+ cure):
+  cure: reverses
+  GM-12: reverses
+  M-26: does NOT apply: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:807 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+on amc:
+on amcg (cure, then GM-12):
+  tree equals mbgac: yes
+trees: am 21a37cdd amc 89f945c2 mbgac a22d1bed amcg a22d1bed
+the lane tree's 588d4df: 21a37cdd
+M-26's useDockState.ts and README.md hunks alone:
+  on am: apply
+  on amc: apply
+  on mbga: apply
+  on mbgac: apply
+  the cure over them (on mbga): applies
+  either order gives the same tree: yes (5ccc7759)
+
+slider-press cure.patch 48276b44ce0c7278 (read 21:30): applies on am and on amc; the cure applies over it. Files: CHANGELOG.md, useDockHold.ts, slider/styles.css, a reduce spec, press-ink test; none is the cure's.
+atlas relay rows/G-1.patch 9ee81f0e26337db1 (in progress in its lane, read 21:30): applies on am and on amc; the cure applies over it (README.md shared, other paragraphs).
+release/11.2.0 at 7985347cf (read 21:46; the slider press row a1f55e7a0 and its ratchet rebind landed since b172fbfed):
+  sheet-rows/cure.patch: applies
+  atlas-minor/cure.patch: applies
+  cure.patch: applies over 7985347cf, MB-08 and atlas-minor
+  src/components/dock/composables/useDockState.ts: same blob as the round tree
+  src/components/dock/constants.ts: same blob as the round tree
+  src/components/dock/README.md: same blob as the round tree
+  GM-12 over it: applies

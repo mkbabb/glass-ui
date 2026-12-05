@@ -504,3 +504,20 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - It reads PagerDots at 320 on rc.4 and films G-2's drag close on rc.5.
   - R-340's study is `~/.dev-logs/design-study/PRECEPTS.md`, filed in INBOUND for the next booking pass.
 - **GR-1 (01:43):** atlas's rc.4 adoption reads the -sm rung at 12.2 px in a narrow mouse window. Ruled: the caption floors at 14 px below 768 px for every pointer (the owner's 14 px rule). Added as a second row to the queued `bl-1205-run-mark.js` (not yet launched, so its text could change). Atlas and Gregg's asks close with it. Atlas keeps its two md carries until then and lands the rest of rc.4.
+
+## 2026-12-05 01:45 to 01:58: the capsule is clean; rc.5's first six rows land
+
+- **Capsule round 4** (`wf_32978566-f5c`) is clean. M-26 is `744e3df2` over `7985347cf` with GM-12 `d9774934` under it.
+  - The static veil is cured: by day the capsule's plate takes at most 0.207 of the change in any frame.
+  - The tracker's step 3 is corrected, and the README notes are taken.
+  - The unauthored dock is identical to the head on every frame.
+- **rc.5's first landing** (`~/.dev-logs/glass-1120/rc5-land-1.sh`, pushed), in atlas-minor LANDING's order:
+  - MB-08 `6c1f96f17`, GM-12 `a763218bb`, M-26 `a3201a55f`, M-5 `a3ef59df9`, M-4 `4db900890`, M-11-dialog `76414be25`.
+  - On an archive of the head: both type-checks are clean. The dock, sheet, dialog, composable and public-surface tests pass 1018; the 7 public-surface built-dist checks need dist/, and with a build they pass 100 of 100.
+  - The ratchet rebind is left to the rc.5 release seat.
+- **The dwell fold** (`wf_193a8e0c-75e`, two rounds) holds after fixes on two items:
+  - B3: a hover-opened dock never folds once a mouse closes one of its own overlays with the pointer off the dock, on the base too, against the row's README;
+  - B4: the atlas rail note.
+- **Ruling (01:58):** the 6 s ceiling stays (O-306). Round 3 takes B3's one-line cure and B4. Pointer time on a portal counted as dwell is a residual for 11.3.0. Launched as `bl-1120-dock-linger-r3.js` (`wf_63ff4f46-662`), re-cut on the landed head.
+- **The run-mark lane** (R68-1 and GR-1) launched in the capsule's seat: `wf_30013262-c34`.
+- **Glass seats:** the touch-press critic 2, the shadow-root menu build, the run-mark lane and the dwell fold round 3.

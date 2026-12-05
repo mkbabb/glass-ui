@@ -1,0 +1,33 @@
+# 2026-12-05 00:11 over the final dockMorphMeasure.ts (sha256 9e2a9e7c2cf2); each change made, the capsule fade test file run under guarded --light, the file copied back and compared
+## bodyOf without the tier
+× holds the capsule's place on a fold, where the folded dock comes to cover it 15ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 4 passed (5)
+restored byte-identical
+## the holds without the tier (round 3's keyframes)
+× holds the glass at full strength where the folded dock covered the capsule's plate 14ms
+× holds the capsule's place on a fold, where the folded dock comes to cover it 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 3 passed (5)
+restored byte-identical
+## the new cast faded in from full (round 3's fadeIn(castIn, 1))
+× cross-fades the pair's one cast between the root's old box and its new one 63ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 4 passed (5)
+restored byte-identical
+## the stand-down written without its priority
+× cross-fades the pair's one cast between the root's old box and its new one 99ms
+× leaves each plate's opacity and the dock's own shadow to the host 132ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 3 passed (5)
+restored byte-identical
+## the capsule copies on the dock plate's opacity
+× leaves each plate's opacity and the dock's own shadow to the host 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 4 passed (5)
+restored byte-identical
+## no stand-down for the capsule's plate
+× holds the glass at full strength where the folded dock covered the capsule's plate 15ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 4 passed (5)
+restored byte-identical
