@@ -42,3 +42,12 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - four keep or strike proposals rest on consumer dependence alone, against the owner's 2026-07-16 ruling.
 
 **After the reboot:** a census round 2 takes these seven, rewritten from `bl-1200-census.js` with them as its feedback. If B21's own critic misses the order point, B21's next round is told.
+
+## 04:42: the two runs in flight stopped before the 16M line (zone 15975221)
+
+- The dwell fold's round 4 (`wf_890d3ea7-727`, task `wt28aq2m9`) was stopped with its build done and its critic in flight. B21 (`wf_a687947a-972`, task `w39fvit9k`) was stopped in its round-3 build. They were stopped so no critic returns a verdict on reads the guard refused. No guarded run of either was left running.
+- **After the reboot, resume each by its run ID with its own script:**
+  - `bl-1120-dock-linger-r4.js` from `wf_890d3ea7-727`: build 4 replays and critic 4 reruns;
+  - `BM/driver/bm-13-field.js` from `wf_a687947a-972`: rounds 1 and 2 replay and build 3 reruns, reading its partial work.
+- The wedding desk paused at 04:41 (`wf_581c47a6-2d2`; its record is `~/Documents/wedding-venue-scout/RESUME-2026-11-30.md`) and holds 0 seats.
+- Glass holds 0 seats.
