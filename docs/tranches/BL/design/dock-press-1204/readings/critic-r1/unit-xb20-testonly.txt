@@ -1,0 +1,29 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-press-1204/trees/xb20
+
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts (5 tests | 2 failed) 332ms
+     × keeps nothing live through a fold after the press has lifted and its click lands outside the dock 63ms
+     × keeps nothing live through a fold after the press has lifted and no click follows 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and its click lands outside the dock
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and no click follows
+AssertionError: expected [ 'dock-layer', …(4) ] to not include 'is-press-keepalive'
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts:151:36
+    149|         await wrapper.vm.$nextTick();
+    150|
+    151|         expect(full.classes()).not.toContain("is-press-keepalive");
+       |                                    ^
+    152|         expect(full.attributes("inert")).toBe("");
+    153|         expect(other.attributes("data-dock-press-origin")).toBeUndefin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  23:48:05
+   Duration  1.30s (transform 418ms, setup 76ms, import 450ms, tests 332ms, environment 253ms)
+

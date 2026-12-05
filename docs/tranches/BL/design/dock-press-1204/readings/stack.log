@@ -1,0 +1,40 @@
+5d200f87f8275a43  MB-08  sheet-rows/cure.patch
+d9774934a93c6046  GM-12  dock-rail/rows/GM-12.patch
+6af83e433916aaed  M-26  capsule-slot/rows/M-26.patch
+20a8344d45f72f46  atlas-minor  atlas-minor/cure.patch
+9ee81f0e26337db1  G-1  atlas-relay-1204/rows/G-1.patch
+76f9cfa8c27afa87  dwell  dock-linger/cure.patch
+5d63e5d2ade882b8  press  rows/press-1120.patch
+on the head as it stands (a1f55e7a0):
+  MB-08: applies
+  GM-12: applies
+  M-26: does not apply
+  atlas-minor: does not apply
+  G-1: applies
+  dwell: applies
+  press: applies
+on the head + press:
+  MB-08: applies
+  GM-12: applies
+  M-26: does not apply
+  atlas-minor: does not apply
+  G-1: applies
+  dwell: applies
+rc.5's order, each row that applies, then press:
+  + MB-08
+  + GM-12
+  - M-26 (does not apply here; left out)
+  + atlas-minor
+  + G-1
+  + dwell
+  press over them: applies
+press first, then the same rows:
+  + MB-08
+  + GM-12
+  - M-26 (does not apply here; left out)
+  + atlas-minor
+  + G-1
+  + dwell
+On branch master
+nothing to commit, working tree clean
+either order gives the same tree: yes (397e2b86)

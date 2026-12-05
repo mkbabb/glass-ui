@@ -1,0 +1,30 @@
+diff --git a/src/components/dock/composables/useDockClickIntegrity.ts b/src/components/dock/composables/useDockClickIntegrity.ts
+--- a/src/components/dock/composables/useDockClickIntegrity.ts
++++ b/src/components/dock/composables/useDockClickIntegrity.ts
+@@ -118,12 +118,25 @@ export function useDockClickIntegrity(
+         pointerAt = { x: event.clientX, y: event.clientY };
+     }
+ 
++    /** A press whose click lands outside the dock (on a layer a menu laid over it, or
++        past its edge) ends there, as a cancelled one does: the root never sees that click. */
++    function onDocumentClick(event: MouseEvent): void {
++        const root = rootEl.value;
++        if (root && event.composedPath().includes(root)) return;
++        onPointerCancelCapture();
++    }
++
+     watch(
+         rootEl,
+         (root, _, onCleanup) => {
+             if (!root) return;
++            const doc = root.ownerDocument;
+             root.addEventListener("pointermove", onPointerMove, { capture: true, passive: true });
+-            onCleanup(() => root.removeEventListener("pointermove", onPointerMove, true));
++            doc.addEventListener("click", onDocumentClick, true);
++            onCleanup(() => {
++                root.removeEventListener("pointermove", onPointerMove, true);
++                doc.removeEventListener("click", onDocumentClick, true);
++            });
+         },
+         { immediate: true, flush: "sync" },
+     );

@@ -1,0 +1,42 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-press-1204/trees/b20
+
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts (6 tests | 3 failed) 399ms
+     × retires the origin without activation when its press lifts off the dock 65ms
+     × keeps nothing live through a fold after the press has lifted and its click lands outside the dock 59ms
+     × keeps nothing live through a fold after the press has lifted and no click follows 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > retires the origin without activation when its press lifts off the dock
+AssertionError: expected [ 'dock-layer', …(4) ] to not include 'is-press-keepalive'
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts:150:36
+    148|
+    149|         expect(activate).not.toHaveBeenCalled();
+    150|         expect(full.classes()).not.toContain("is-press-keepalive");
+       |                                    ^
+    151|         expect(full.attributes("inert")).toBe("");
+    152|         expect(origin.attributes("data-dock-press-origin")).toBeUndefi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and its click lands outside the dock
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and no click follows
+AssertionError: expected [ 'dock-layer', …(4) ] to not include 'is-press-keepalive'
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts:180:36
+    178|         await wrapper.vm.$nextTick();
+    179|
+    180|         expect(full.classes()).not.toContain("is-press-keepalive");
+       |                                    ^
+    181|         expect(full.attributes("inert")).toBe("");
+    182|         expect(other.attributes("data-dock-press-origin")).toBeUndefin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  00:30:29
+   Duration  1.53s (transform 492ms, setup 77ms, import 531ms, tests 399ms, environment 315ms)
+
+rc=1

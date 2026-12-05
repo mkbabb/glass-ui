@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-press-1204/trees/c20
+
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts (6 tests | 1 failed) 391ms
+     × keeps only the collapse-origin control live through its click, then retires it 69ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps only the collapse-origin control live through its click, then retires it
+AssertionError: expected [ 'dock-layer', …(3) ] to include 'is-press-keepalive'
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts:98:32
+     96|
+     97|         await origin.trigger("pointerup", { button: 0 });
+     98|         expect(full.classes()).toContain("is-press-keepalive");
+       |                                ^
+     99|         await origin.trigger("click");
+    100|         await wrapper.vm.$nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:30:45
+   Duration  1.34s (transform 404ms, setup 74ms, import 432ms, tests 391ms, environment 241ms)
+
+rc=1

@@ -521,3 +521,8 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Ruling (01:58):** the 6 s ceiling stays (O-306). Round 3 takes B3's one-line cure and B4. Pointer time on a portal counted as dwell is a residual for 11.3.0. Launched as `bl-1120-dock-linger-r3.js` (`wf_63ff4f46-662`), re-cut on the landed head.
 - **The run-mark lane** (R68-1 and GR-1) launched in the capsule's seat: `wf_30013262-c34`.
 - **Glass seats:** the touch-press critic 2, the shadow-root menu build, the run-mark lane and the dwell fold round 3.
+- **The touch-press row** (`wf_904b85f5-59d`, two rounds) holds after fixes.
+  - Cure: choice (a), read at the press's own pointerup, plus the critic's variant that a pointerup off the dock retires the keepalive. `cec95c8e5` (11.1.2's touch clear layer) is what exposed it. The patch `bb4a4d2b` is the same bytes for 11.2.0 and 11.1.2.
+  - The two blocking items are prose and record: the CHANGELOG clause "or is never sent" (read only in Playwright WebKit), and LANDING's base. The rc.5 release seat writes the CHANGELOG line with those corrections, three older mouse cases, and "a scroll that folds it".
+- **Landed** as `90cb12268` on release/11.2.0 (`rc5-land-2.sh`) and pushed. Its src type-check is clean and the dock suite passes 363. CI on the six rows (`76414be25`) is green (47491559301).
+- **value.js told:** it re-reads #39 against rc.5, and an 11.1.5 is cut if fourier must stay on 11.1.x. The keepalive's paint-order defect (a quick press that folds the dock never clicks the kept control, on the base too) goes to 11.2.1's dock rows.

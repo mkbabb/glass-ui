@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-press-1204/trees/b20
+
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts (5 tests | 2 failed) 330ms
+     × keeps nothing live through a fold after the press has lifted and its click lands outside the dock 63ms
+     × keeps nothing live through a fold after the press has lifted and no click follows 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and its click lands outside the dock
+ FAIL  tests/components/custom/dock/GlassDock.press-keepalive.test.ts > GlassDock press-origin keepalive > keeps nothing live through a fold after the press has lifted and no click follows
+AssertionError: expected [ 'dock-layer', …(4) ] to not include 'is-press-keepalive'
+ ❯ tests/components/custom/dock/GlassDock.press-keepalive.test.ts:151:36
+    149|         await wrapper.vm.$nextTick();
+    150|
+    151|         expect(full.classes()).not.toContain("is-press-keepalive");
+       |                                    ^
+    152|         expect(full.attributes("inert")).toBe("");
+    153|         expect(other.attributes("data-dock-press-origin")).toBeUndefin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  22:14:02
+   Duration  1.38s (transform 387ms, setup 67ms, import 410ms, tests 330ms, environment 379ms)
+
+rc=1
