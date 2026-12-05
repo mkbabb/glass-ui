@@ -524,3 +524,17 @@ Source: sci-report `atlas/docs/tranches/U/design/o45-1201/CHECK-W0-3-chromium.md
 
 - **HA-DDM-1 (hassio-config-5d, heads-up; its full report follows with file and line):** inside a shadow root (Home Assistant's), a DropdownMenu cannot be closed by its own trigger under a mouse, in Chromium and WebKit; touch is fine. The press on the open trigger counts as an outside press and closes the menu, and the click opens it again about 130 ms later. Likely cause: reka-ui 2.11's DismissableLayer tests `triggerElement.contains(event.target)` from a document listener, where `event.target` is retargeted to the shadow host. Likely cure: read `event.composedPath()`, or prevent the dismiss when the path holds the trigger. Booking: 11.2.1's surfaces lane (a cure; glass supports shadow roots since row 85), or rc.5 if the cure is a few lines and its lane holds before rc.5's cut.
 - **DEMO-A11Y-1 (the rc.4 release seat):** 13 of 19 slider thumbs in the aurora demo's Motion and Finish panels have no accessible name; their text labels never reach the thumb. The same on rc.3. Booking: 11.2.1's demo lane (B12).
+
+## 2026-12-05 00:49: atlas's O68 rows from the owner's screenshots of production (sci-report-6e)
+
+Measured on atlas `df36993` with 11.2.0-rc.3 planted (production Pages f13b7437, the owner's screenshots of 12-04 21:38).
+
+- **R68-1 (the owner: "why is this squared?"):** the dock's run mark marks an `aria-current` inside a seat and copies that element's square corner.
+  - Repro: a horizontal dock whose slot holds a Button, a PagerDots and a Button. The mark draws as a 24 x 24 square under the chosen dot (44 x 44 under a coarse pointer) and glides dot to dot beside PagerDots's own worm. Under Reduce Motion the dot's button paints the active fill itself.
+  - Cause: `useDockRunMark.ts` finds its destination at any depth and copies its corner; the open seat and `useDockRun` read only the run's seats.
+  - Ask: mark only a seat of the run.
+  - Booking: rc.5, lane `bl-1205-run-mark.js`, queued.
+- **R68-2 (the owner: "this section teleports right when collapsing"):** a vertical dock's collapse lays the leaving pane into the destination's cross size.
+  - The leaving pane is absolutely inset in `.dock-layers`, which lays out 0 px across in the collapse's first frame, so a centred 80 px pane steps 36 px. `--dock-pane-shift` holds the main axis only.
+  - Ask: hold a leaving pane's cross size and start edge through a collapse, or morph the cross axis with GS-03.
+  - Booking: 11.3.0, the dock-redesign minor, beside GS-03 (B19). Atlas carries the cross axis itself until then (Dock.css:72-90).

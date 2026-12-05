@@ -480,3 +480,7 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
   - It keeps the 22 caption floors under the owner's 14 px rule.
   - Production is Pages f13b7437 on rc.3 since 21:22 (W0 plus /svf), the build to film the deck on.
   - Its W1 and W2 briefs move the drag-to-close sheet and the carousel's mouse drag to 11.3.0.
+- **Atlas O68 (00:49):**
+  - R68-1 (the owner's squared run mark under a pager's dot) goes to rc.5 as `bl-1205-run-mark.js`, queued after the shadow-root menu lane.
+  - R68-2 (a vertical dock's leaving pane steps on its cross axis) goes to 11.3.0 beside GS-03.
+  - Both are filed in INBOUND.
