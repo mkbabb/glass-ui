@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { h, nextTick, ref } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
@@ -28,6 +28,22 @@ async function settle(): Promise<void> {
 }
 
 const markOf = (run: Element): Element | null => run.querySelector(":scope > .dock-run-mark");
+
+// happy-dom reads no `overflow` from a stylesheet (""), which the mark would take for a
+// scroller around a seat nested in the run; a browser reads `visible`, so resolve it the same way.
+function visibleOverflow() {
+    const real = window.getComputedStyle.bind(window);
+    return vi.spyOn(window, "getComputedStyle").mockImplementation(
+        (el, pseudo) =>
+            new Proxy(real(el, pseudo), {
+                get(target, prop) {
+                    const value = Reflect.get(target, prop, target);
+                    if ((prop === "overflowX" || prop === "overflowY") && value === "") return "visible";
+                    return typeof value === "function" ? value.bind(target) : value;
+                },
+            }),
+    );
+}
 
 function navDock(current: { value: number | null }, wrap?: "scroller") {
     const tabs = () =>
@@ -100,8 +116,11 @@ describe("the run's active mark", () => {
         expect(mark).not.toMatch(/translate:|\bleft:/);
         expect(mark).toMatch(/background:\s*var\(--dock-control-active-bg\)/);
         expect(RUN_CSS).toMatch(
-            /\.dock-run\[data-marked\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
+            /\.dock-run\[data-marked\] \[data-glass-dock-seat\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
         );
+        // Only the seats the mark can reach give up their plate, or take it back under
+        // reduced motion: a composite's own current item keeps its marker.
+        expect(RUN_CSS).not.toMatch(/\[data-marked\] \[aria-current\]/);
         // The run says it is marked on its own element (GlassDock), so no rule asks a
         // `:has()` about the mark: a `> *` subject part after one restyled the run's
         // seats on every insertion in a page that marks its root as a `:has()` subject.
@@ -111,6 +130,79 @@ describe("the run's active mark", () => {
         expect(RUN_CSS).not.toMatch(/data-run-mark/);
         expect(RUN_CSS).toMatch(/\.dock-run:has\(> :not\(\.dock-run-mark\)\)::before/);
         expect(RUN_CSS).not.toMatch(/\.dock-run:has\(> \*\)/);
+    });
+
+    it("a current item inside a seat that is not the run's destination draws no mark", async () => {
+        // A composite in the run (a pager, a step list) marks its own current item; it is
+        // no seat, so the mark neither lands there nor passes over a current seat after it.
+        const spy = visibleOverflow();
+        const width = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth");
+        Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+            configurable: true,
+            get(this: HTMLElement) {
+                return this.matches("a") ? 77 : 24;
+            },
+        });
+        const home = ref(false);
+        const wrapper = mount(GlassDock, {
+            props: { collapse: "open" as const },
+            slots: {
+                default: () => [
+                    h("button", { type: "button" }, "Back"),
+                    h("div", { role: "group", "aria-label": "Steps" }, [
+                        h("button", { type: "button" }, "1"),
+                        h("button", { type: "button", "aria-current": "true" }, "2"),
+                    ]),
+                    h("a", { href: "#home", "aria-current": home.value ? "page" : undefined }, "Home"),
+                ],
+            },
+            attachTo: document.body,
+        });
+        try {
+            await settle();
+            const run = wrapper.find(".dock-run").element as HTMLElement;
+            expect(markOf(run)).toBeNull();
+            expect(run.hasAttribute("data-marked")).toBe(false);
+            home.value = true;
+            await settle();
+            await nextTick();
+            expect(markOf(run)).not.toBeNull();
+            expect(run.style.getPropertyValue("--dock-run-mark-w")).toBe("77px");
+        } finally {
+            wrapper.unmount();
+            spy.mockRestore();
+            if (width) Object.defineProperty(HTMLElement.prototype, "offsetWidth", width);
+            else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetWidth;
+        }
+    });
+
+    it.each([
+        [
+            "a declared seat that a site holds in a group of its own",
+            () =>
+                h("div", { role: "group", "aria-label": "Sections" }, ["A", "B", "C"].map((label, i) =>
+                    h(DockControl, { shape: "tab", "aria-current": i === 1 ? "location" : undefined }, () => label),
+                )),
+        ],
+        [
+            "the current link inside a declared seat",
+            () => h("div", { "data-glass-dock-seat": "" }, h("a", { href: "#home", "aria-current": "page" }, "Home")),
+        ],
+    ])("still marks %s", async (_, slot) => {
+        const spy = visibleOverflow();
+        const wrapper = mount(GlassDock, {
+            props: { collapse: "open" as const },
+            slots: { default: slot },
+            attachTo: document.body,
+        });
+        try {
+            await settle();
+            await nextTick();
+            expect(markOf(wrapper.find(".dock-run").element)).not.toBeNull();
+        } finally {
+            wrapper.unmount();
+            spy.mockRestore();
+        }
     });
 
     it("is no seat: not a roving stop, and the run stays a toolbar of its seats", async () => {

@@ -1,6 +1,6 @@
 // A PagerDots in a dock is never the run's destination.
 //
-// The run's mark glides one selected plate onto the first `aria-current` element on the
+// The run's mark glides one selected plate onto the current seat on the
 // run's coordinates. A PagerDots in the `group` register marks its current dot with
 // `aria-current="true"`, which is a position inside the pager, not a destination of the
 // dock, so the plate must not glide onto it. The pager's pips and targets size by one

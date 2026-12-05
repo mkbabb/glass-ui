@@ -626,7 +626,8 @@
        no selected plate of its own (no fill, no rim or lift, no backdrop), so the run
        shows one shape however the seat became current, `active` included. The run
        carries `data-marked` while it renders the mark (GlassDock.vue), and the rules
-       below read that.
+       below read that, on the seats the mark can reach (`DESTINATION`, useDockRunMark.ts):
+       a composite left undeclared in the run keeps its own marker.
        [2026-11-28 · 11.1.2] ~~`.dock-run:has(> .dock-run-mark) > *`~~: the mark's
        arrival or departure restyled every seat and everything inside them. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
@@ -641,7 +642,9 @@
         pointer-events: none;
     }
 
-    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
         background-color: transparent;
         box-shadow: none;
         backdrop-filter: none;
@@ -655,7 +658,9 @@
             display: none;
         }
 
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [aria-current]:not([aria-current="false"]) {
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
             background-color: var(--dock-control-active-bg);
         }
     }

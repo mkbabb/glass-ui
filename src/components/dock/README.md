@@ -149,9 +149,13 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
 
 - The consumer owns selection state. `DockControl.active` supplies pressed/selected
   paint; richer radio or tab semantics should use `useSelectionGroup`.
-- A navigation run marks its destination with `aria-current` (a `RouterLink` sets it).
+- A navigation run marks its destination with `aria-current` (a `RouterLink` sets it) on
+  a seat: a child of the run, or a declared seat (`data-glass-dock-seat`, which
+  `DockControl` carries) anywhere in the run, or an element inside one.
   The dock then draws one selected plate for the run and glides it between controls on
-  the dock spring; a control inside its own scrolling strip keeps its own selected fill.
+  the dock spring; a control inside its own scrolling strip keeps its own selected fill,
+  and a composite that is not a declared seat, such as `PagerDots`, keeps its own
+  marker on its current item.
 - A `ScrollProgressRim edge="border"` in the `persistent` slot draws progress on the
   dock's own border, at the plate's border width and corner.
 - A press on a persistent seat is the seat's own act: it never expands the dock, by any
