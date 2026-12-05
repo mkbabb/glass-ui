@@ -1,0 +1,183 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/r2b
+
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > page: one press on the open trigger makes one change
+OBS webkit touch menu page: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > page: one press on the open trigger makes one change 2356ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > root: one press on the open trigger makes one change
+OBS webkit touch menu root: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > root: one press on the open trigger makes one change 2125ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > root-body: one press on the open trigger makes one change
+OBS webkit touch menu root-body: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > menu > root-body: one press on the open trigger makes one change 2183ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > page: one press on the open trigger makes one change
+OBS webkit touch popover page: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > page: one press on the open trigger makes one change 2219ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > root: one press on the open trigger makes one change
+OBS webkit touch popover root: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > root: one press on the open trigger makes one change 2211ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > root-body: one press on the open trigger makes one change
+OBS webkit touch popover root-body: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > popover > root-body: one press on the open trigger makes one change 2228ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > page: one press on the open trigger makes one change
+OBS webkit touch dialog page: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > page: one press on the open trigger makes one change 2150ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > root: one press on the open trigger makes one change
+OBS webkit touch dialog root: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > root: one press on the open trigger makes one change 2120ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > root-body: one press on the open trigger makes one change
+OBS webkit touch dialog root-body: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > dialog > root-body: one press on the open trigger makes one change 2146ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > page: one press on the open trigger makes one change
+OBS webkit touch sheet page: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > page: one press on the open trigger makes one change 2190ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > root: one press on the open trigger makes one change
+OBS webkit touch sheet root: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > root: one press on the open trigger makes one change 2205ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > root-body: one press on the open trigger makes one change
+OBS webkit touch sheet root-body: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > touch, default spring > sheet > root-body: one press on the open trigger makes one change 2187ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > page: one press on the open trigger makes one change
+OBS webkit mouse menu page: true -> false focus=body
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > page: one press on the open trigger makes one change 2183ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root: one press on the open trigger makes one change
+OBS webkit mouse menu root: true -> false -> true focus=menu-content
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root: one press on the open trigger makes one change 2186ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root-body: one press on the open trigger makes one change
+OBS webkit mouse menu root-body: true -> false -> true focus=menu-content
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root-body: one press on the open trigger makes one change 2168ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > page: one press on the open trigger makes one change
+OBS webkit mouse popover page: true -> false focus=body
+
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root: one press on the open trigger makes one change
+OBS webkit mouse popover root: true -> false -> true focus=inner
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > page: one press on the open trigger makes one change 2192ms
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root: one press on the open trigger makes one change 2161ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root-body: one press on the open trigger makes one change
+OBS webkit mouse popover root-body: true -> false -> true focus=inner
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root-body: one press on the open trigger makes one change 2158ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > page: one press on the open trigger makes one change
+OBS webkit mouse dialog page: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > page: one press on the open trigger makes one change 2113ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root: one press on the open trigger makes one change
+OBS webkit mouse dialog root: true -> false -> true focus=body
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root: one press on the open trigger makes one change 2124ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root-body: one press on the open trigger makes one change
+OBS webkit mouse dialog root-body: true -> false -> true focus=body
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root-body: one press on the open trigger makes one change 2125ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > page: one press on the open trigger makes one change
+OBS webkit mouse sheet page: true -> false focus=trigger
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > page: one press on the open trigger makes one change 2187ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root: one press on the open trigger makes one change
+OBS webkit mouse sheet root: true -> false -> true focus=body
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root: one press on the open trigger makes one change 2197ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root-body: one press on the open trigger makes one change
+OBS webkit mouse sheet root-body: true -> false -> true focus=body
+
+ × tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root-body: one press on the open trigger makes one change 2205ms
+   → one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > page: Shift+Tab from the content back to the trigger
+OBS webkit keyboard popover page: focus inner -> inner, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > page: Shift+Tab from the content back to the trigger 1661ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > root: Shift+Tab from the content back to the trigger
+OBS webkit keyboard popover root: focus inner -> inner, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > root: Shift+Tab from the content back to the trigger 1588ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > root-body: Shift+Tab from the content back to the trigger
+OBS webkit keyboard popover root-body: focus inner -> inner, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, popover > root-body: Shift+Tab from the content back to the trigger 1574ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > page: Shift+Tab from the content back to the trigger
+OBS webkit keyboard dialog page: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > page: Shift+Tab from the content back to the trigger 1580ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > root: Shift+Tab from the content back to the trigger
+OBS webkit keyboard dialog root: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > root: Shift+Tab from the content back to the trigger 1596ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > root-body: Shift+Tab from the content back to the trigger
+OBS webkit keyboard dialog root-body: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, dialog > root-body: Shift+Tab from the content back to the trigger 1698ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > page: Shift+Tab from the content back to the trigger
+OBS webkit keyboard sheet page: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > page: Shift+Tab from the content back to the trigger 1572ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > root: Shift+Tab from the content back to the trigger
+OBS webkit keyboard sheet root: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > root: Shift+Tab from the content back to the trigger 1529ms
+stdout | tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > root-body: Shift+Tab from the content back to the trigger
+OBS webkit keyboard sheet root-body: focus dialog-close -> dialog-close, open=true
+
+ ✓ tests/components/_shared/critic2/critic2.browser.test.ts > keyboard, sheet > root-body: Shift+Tab from the content back to the trigger 1492ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > menu > root-body: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > popover > root-body: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > dialog > root-body: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root: one press on the open trigger makes one change
+ FAIL  tests/components/_shared/critic2/critic2.browser.test.ts > mouse, default spring > sheet > root-body: one press on the open trigger makes one change
+AssertionError: one change, to closed: expected [ 'true', 'false', 'true' ] to deeply equal [ 'true', 'false' ]
+
+- Expected
++ Received
+
+  [
+    "true",
+    "false",
++   "true",
+  ]
+
+ ❯ tests/components/_shared/critic2/critic2.browser.test.ts:86:52
+     84|                 const f = await flips(page);
+     85|                 console.log(`OBS ${E} ${pointer} ${kind} ${where}: ${f…
+     86|                 expect(f, "one change, to closed").toEqual(["true", "f…
+       |                                                    ^
+     87|             }),
+     88|         );
+ ❯ onPage tests/components/_shared/critic2/critic2.browser.test.ts:52:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 25 passed (33)
+   Start at  03:36:10
+   Duration  68.37s (transform 73ms, setup 114ms, import 336ms, tests 67.51s, environment 228ms)
+
+rc=1

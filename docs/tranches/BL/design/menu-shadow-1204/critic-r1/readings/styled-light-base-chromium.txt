@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/c1
+
+stderr | tests/components/_shared/critic/critic.browser.test.ts
+Found 1 warning while optimizing generated CSS:
+
+[2m│   }[22m
+[2m│   .text-\[length\:var\(…\)\] {[22m
+[2m│[22m     font-size: var(…);
+[2m┆[22m                    [33m[2m^--[22m Unexpected token Ident("…")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[length\:…\] {[22m
+
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled > menu page: its own trigger closes it once; beside and outside close it 2402ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > menu shadow: its own trigger closes it once; beside and outside close it 820ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > menu shadow-body: its own trigger closes it once; beside and outside close it 811ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled > popover page: its own trigger closes it once; beside and outside close it 2357ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > popover shadow: its own trigger closes it once; beside and outside close it 822ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > popover shadow-body: its own trigger closes it once; beside and outside close it 811ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled > dialog page: its own trigger closes it once; beside and outside close it 2350ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > dialog shadow: its own trigger closes it once; beside and outside close it 841ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > dialog shadow-body: its own trigger closes it once; beside and outside close it 835ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled > sheet page: its own trigger closes it once; beside and outside close it 2352ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > sheet shadow: its own trigger closes it once; beside and outside close it 835ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled > sheet shadow-body: its own trigger closes it once; beside and outside close it 842ms
+   → closed by its trigger: expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > menu shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > menu shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > popover shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > popover shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > dialog shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > dialog shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > sheet shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled > sheet shadow-body: its own trigger closes it once; beside and outside close it
+AssertionError: closed by its trigger: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ closesOnce tests/components/_shared/critic/critic.browser.test.ts:113:57
+    111|     expect(await isOpen(page), "open").toBe(true);
+    112|     await press(page, "trigger", how);
+    113|     expect(await isOpen(page), "closed by its trigger").toBe(false);
+       |                                                         ^
+    114|     await page.waitForTimeout(300);
+    115|     expect(await isOpen(page), "still closed").toBe(false);
+ ❯ onPage.motion tests/components/_shared/critic/critic.browser.test.ts:243:29
+ ❯ onPage tests/components/_shared/critic/critic.browser.test.ts:79:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 4 passed (12)
+   Start at  02:55:41
+   Duration  17.41s (transform 26ms, setup 44ms, import 238ms, tests 16.90s, environment 116ms)
+
+rc=1

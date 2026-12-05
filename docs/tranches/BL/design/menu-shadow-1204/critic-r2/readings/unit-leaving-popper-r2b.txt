@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/r2b
+
+ ❯ tests/components/_shared/leaving-popper.test.ts (12 tests | 1 failed) 163ms
+     × counts a press whose path holds its trigger as the trigger's own 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/leaving-popper.test.ts > useLeavingPopper > counts a press whose path holds its trigger as the trigger's own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/_shared/leaving-popper.test.ts:243:38
+    241|         const own = press([p.trigger, p.scroller, document.body]);
+    242|         p.leaving.outside(own);
+    243|         expect(own.defaultPrevented).toBe(true);
+       |                                      ^
+    244|         const beside = press([p.field, document.body]);
+    245|         p.leaving.outside(beside);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  03:35:47
+   Duration  1.67s (transform 643ms, setup 72ms, import 1.02s, tests 163ms, environment 234ms)
+
+rc=1

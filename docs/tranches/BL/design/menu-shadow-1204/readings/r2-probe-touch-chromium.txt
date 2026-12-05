@@ -1,0 +1,58 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/ht2
+
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, on the page, spring on
+PROBE dialog | on the page | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, on the page, spring on 2010ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, spring on
+PROBE dialog | in a shadow root | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, its content in body, spring on
+PROBE dialog | in a shadow root, its content in body | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, spring on 1972ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, on the page, spring on
+PROBE sheet | on the page | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, its content in body, spring on 1986ms
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, on the page, spring on 1990ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, spring on
+PROBE sheet | in a shadow root | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, spring on 1987ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, its content in body, spring on
+PROBE sheet | in a shadow root, its content in body | spring on | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, its content in body, spring on 1997ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, on the page, spring off
+PROBE dialog | on the page | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, on the page, spring off 1988ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, spring off
+PROBE dialog | in a shadow root | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, spring off 1999ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, its content in body, spring off
+PROBE dialog | in a shadow root, its content in body | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: true
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > dialog, in a shadow root, its content in body, spring off 1973ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, on the page, spring off
+PROBE sheet | on the page | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, on the page, spring off 1973ms
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, spring off
+PROBE sheet | in a shadow root | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: false
+
+stdout | tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, its content in body, spring off
+PROBE sheet | in a shadow root, its content in body | spring off | focus 100:dialog-close 200:dialog-close 300:dialog-close 500:dialog-close 800:dialog-close 1200:dialog-close | a tap at 1200 ms leaves it open: true
+
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, spring off 1972ms
+ ✓ tests/components/_shared/touch-probe.browser.test.ts > sheet, in a shadow root, its content in body, spring off 1964ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:13:41
+   Duration  25.51s (transform 45ms, setup 82ms, import 330ms, tests 24.63s, environment 265ms)
+
+rc=0

@@ -1,0 +1,78 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/m
+
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu > on the page: its own trigger closes it, and it stays closed 1381ms
+ × tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root: its own trigger closes it, and it stays closed 749ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root, its content in body: its own trigger closes it, and it stays closed 756ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu > on the page: a press beside it closes it, in its tree or not 1363ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root: a press beside it closes it, in its tree or not 1387ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root, its content in body: a press beside it closes it, in its tree or not 1372ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover > on the page: its own trigger closes it, and it stays closed 1363ms
+ × tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root: its own trigger closes it, and it stays closed 723ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root, its content in body: its own trigger closes it, and it stays closed 712ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover > on the page: a press beside it closes it, in its tree or not 1330ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root: a press beside it closes it, in its tree or not 1332ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root, its content in body: a press beside it closes it, in its tree or not 1352ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a dialog > on the page: its own trigger closes it, and it stays closed 1339ms
+ × tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root: its own trigger closes it, and it stays closed 723ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root, its content in body: its own trigger closes it, and it stays closed 726ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a dialog > on the page: a press beside it closes it, in its tree or not 1332ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root: a press beside it closes it, in its tree or not 1316ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root, its content in body: a press beside it closes it, in its tree or not 1314ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a sheet > on the page: its own trigger closes it, and it stays closed 1315ms
+ × tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root: its own trigger closes it, and it stays closed 718ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root, its content in body: its own trigger closes it, and it stays closed 708ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a sheet > on the page: a press beside it closes it, in its tree or not 1327ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root: a press beside it closes it, in its tree or not 1328ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root, its content in body: a press beside it closes it, in its tree or not 1316ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu opened by touch > on the page: a tap on its trigger closes it, and it stays closed 1013ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu opened by touch > in a shadow root: a tap on its trigger closes it, and it stays closed 1005ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a menu opened by touch > in a shadow root, its content in body: a tap on its trigger closes it, and it stays closed 1007ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover opened by touch > on the page: a tap on its trigger closes it, and it stays closed 1008ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover opened by touch > in a shadow root: a tap on its trigger closes it, and it stays closed 1018ms
+ ✓ tests/components/_shared/trigger-press.browser.test.ts > a popover opened by touch > in a shadow root, its content in body: a tap on its trigger closes it, and it stays closed 1020ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a menu > in a shadow root, its content in body: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a popover > in a shadow root, its content in body: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a dialog > in a shadow root, its content in body: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root: its own trigger closes it, and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a sheet > in a shadow root, its content in body: its own trigger closes it, and it stays closed
+AssertionError: closed by its trigger: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/_shared/trigger-press.browser.test.ts:102:65
+    100|             expect(await isOpen(page), "open").toBe(true);
+    101|             await press(page, "trigger");
+    102|             expect(await isOpen(page), "closed by its trigger").toBe(f…
+       |                                                                 ^
+    103|             await page.waitForTimeout(300);
+    104|             expect(await isOpen(page), "still closed").toBe(false);
+ ❯ onPage tests/components/_shared/trigger-press.browser.test.ts:71:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 22 passed (30)
+   Start at  01:23:40
+   Duration  34.65s (transform 33ms, setup 68ms, import 298ms, tests 33.96s, environment 188ms)
+
+rc=1

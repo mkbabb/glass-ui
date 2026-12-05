@@ -1,0 +1,12 @@
+diff --git a/src/components/_shared/overlay/outside.ts b/src/components/_shared/overlay/outside.ts
+index 27aa9cc..0768479 100644
+--- a/src/components/_shared/overlay/outside.ts
++++ b/src/components/_shared/overlay/outside.ts
+@@ -134,6 +134,6 @@ export function outsideAttrs(
+  */
+ export function keepTriggerPress(event: Event, trigger?: Element | null): void {
+     const { detail } = event as CustomEvent<{ originalEvent?: Event } | null>;
+-    if (trigger && detail?.originalEvent?.composedPath().includes(trigger))
++    if (trigger && trigger.contains(event.target as Node))
+         event.preventDefault();
+ }

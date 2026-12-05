@@ -1,0 +1,348 @@
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index ce6ce41..d925abd 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -16,7 +16,12 @@ export {
+ } from "./leave-finished";
+ export { holdsFocus, returnFocusQuietly } from "./focus-return";
+ export { isTeleportedTarget } from "./isTeleportedTarget";
+-export { answerTap, outsideAttrs, useOverlayOutside } from "./outside";
++export {
++    answerTap,
++    keepTriggerPress,
++    outsideAttrs,
++    useOverlayOutside,
++} from "./outside";
+ export {
+     useDockParticipation,
+     useHoldToken,
+diff --git a/src/components/_shared/overlay/leaving-popper.ts b/src/components/_shared/overlay/leaving-popper.ts
+index c21db2f..0c0fb37 100644
+--- a/src/components/_shared/overlay/leaving-popper.ts
++++ b/src/components/_shared/overlay/leaving-popper.ts
+@@ -1,4 +1,5 @@
+ import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
++import { keepTriggerPress } from "./outside";
+ 
+ type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
+ type Anchor = Element | AnchorBox | null | undefined;
+@@ -17,6 +18,7 @@ export interface AnchorBox {
+  * the trigger, or with none to where it was at the open, and lifts reka's hide of the page
+  * from that node's line; a reopen hands both back. At the unmount, focus left there or on
+  * `body` goes to the trigger in place of reka's return, unless a press outside moved it.
++ * A press on the trigger is never outside, shadow root or not (`keepTriggerPress`).
+  */
+ export function useLeavingPopper(o: {
+     open: () => boolean;
+@@ -105,6 +107,7 @@ export function useLeavingPopper(o: {
+         reference: computed(() => held.value ?? o.anchor() ?? undefined),
+         inert: computed(() => (o.open() ? undefined : "")),
+         outside: (event) => {
++            keepTriggerPress(event, o.trigger());
+             if (!event.defaultPrevented) kept = true;
+         },
+         closeAutoFocus: (event) => {
+diff --git a/src/components/_shared/overlay/outside.ts b/src/components/_shared/overlay/outside.ts
+index 36a03e8..27aa9cc 100644
+--- a/src/components/_shared/overlay/outside.ts
++++ b/src/components/_shared/overlay/outside.ts
+@@ -125,3 +125,15 @@ export function outsideAttrs(
+         onClick: answerTap,
+     };
+ }
++
++/**
++ * Cancels an outside event that passed through `trigger`: the press is the trigger's
++ * own, and its click toggles the surface. reka tests `trigger.contains(event.target)`
++ * from a listener on the document, which sees a press inside a shadow root as a press
++ * on the outermost host; the press's composed path holds every node it crossed.
++ */
++export function keepTriggerPress(event: Event, trigger?: Element | null): void {
++    const { detail } = event as CustomEvent<{ originalEvent?: Event } | null>;
++    if (trigger && detail?.originalEvent?.composedPath().includes(trigger))
++        event.preventDefault();
++}
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 876bb1b..1f917c9 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -17,6 +17,7 @@ import { scrimOpacity } from "../sheet/motion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import {
+     holdsFocus,
++    keepTriggerPress,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -284,6 +285,7 @@ const contentClass = computed(() =>
+             @escape-key-down="refuse"
+             @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuse($event)"
+             @focus-outside="shadow.focusOutside"
++            @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+         >
+             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                  via `closest`, never a Presence-transient `$el`. -->
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 9b16a1a..1ec6c66 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -25,6 +25,7 @@ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+ import {
+     holdsFocus,
++    keepTriggerPress,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -581,6 +582,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 @wheel="keepWheel"
+                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+                 @focus-outside="shadow.focusOutside"
++                @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+                 :data-side="props.side"
+                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                 :data-detents="detented ? '' : undefined"
+diff --git a/tests/components/_shared/leaving-popper.test.ts b/tests/components/_shared/leaving-popper.test.ts
+index e3adbf6..33a8dca 100644
+--- a/tests/components/_shared/leaving-popper.test.ts
++++ b/tests/components/_shared/leaving-popper.test.ts
+@@ -229,6 +229,24 @@ describe("useLeavingPopper", () => {
+         p.done();
+     });
+ 
++    it("counts a press whose path holds its trigger as the trigger's own", () => {
++        const p = mountPopper();
++        // reka's outside event. The path runs through every shadow root, where the
++        // target reka reads is the outermost host (trigger-press.browser.test.ts).
++        const press = (path: EventTarget[]) =>
++            new CustomEvent("interact-outside", {
++                cancelable: true,
++                detail: { originalEvent: { composedPath: () => path } },
++            });
++        const own = press([p.trigger, p.scroller, document.body]);
++        p.leaving.outside(own);
++        expect(own.defaultPrevented).toBe(true);
++        const beside = press([p.field, document.body]);
++        p.leaving.outside(beside);
++        expect(beside.defaultPrevented).toBe(false);
++        p.done();
++    });
++
+     it("returns focus left nowhere at the unmount, and keeps focus the reader moved", async () => {
+         const p = mountPopper();
+         p.open.value = false;
+diff --git a/tests/components/_shared/trigger-press.browser.test.ts b/tests/components/_shared/trigger-press.browser.test.ts
+new file mode 100644
+index 0000000..d2106fe
+--- /dev/null
++++ b/tests/components/_shared/trigger-press.browser.test.ts
+@@ -0,0 +1,133 @@
++// A press on an open surface's own trigger closes it once and leaves it closed, in an
++// open shadow root as on the page; a press beside it still closes it.
++//
++// reka's layer hears an outside press on the document and tests its trigger with
++// `contains(event.target)`. Inside a shadow root the document sees the outermost host
++// as the target, so the press read as outside: the surface closed on pointerdown and
++// the trigger's click opened it again. happy-dom does not retarget, so this needs a
++// real engine. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
++//
++// The page is the fixture, built by Vite in memory, with no stylesheet: reka places
++// the plate inline, and the touch veil's box is inline.
++
++import { fileURLToPath } from "node:url";
++import vue from "@vitejs/plugin-vue";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, test } from "vitest";
++import type { Surface, Where } from "./trigger-press.fixture";
++
++type Fixture = typeof import("./trigger-press.fixture");
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++
++let browser: Browser;
++let bundle = "";
++
++beforeAll(async () => {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify: false,
++            lib: {
++                entry: at("./trigger-press.fixture.ts"),
++                formats: ["iife"],
++                name: "fixture",
++            },
++        },
++    });
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output)
++                if (file.type === "chunk") bundle += file.code;
++    browser = await engine.launch();
++}, 120_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** Runs `body` on a fresh page holding `kind` mounted `where`, then closes it. */
++async function onPage(
++    kind: Surface,
++    where: Where,
++    touch: boolean,
++    body: (page: Page) => Promise<void>,
++): Promise<void> {
++    const context = await browser.newContext({ hasTouch: touch });
++    try {
++        const page = await context.newPage();
++        await page.addScriptTag({ content: bundle });
++        await page.evaluate(
++            ([k, w]) => (window as unknown as { fixture: Fixture }).fixture.mount(k, w),
++            [kind, where] as const,
++        );
++        await body(page);
++    } finally {
++        await context.close();
++    }
++}
++
++/** A press at the centre of the element named `testid`, then time for a reopen. */
++async function press(page: Page, testid: string, touch = false): Promise<void> {
++    const box = await page.getByTestId(testid).boundingBox();
++    if (!box) throw new Error(`${testid} has no box`);
++    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
++    await (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
++    await page.waitForTimeout(300);
++}
++
++const isOpen = async (page: Page) =>
++    (await page.getByTestId("trigger").getAttribute("aria-expanded")) === "true";
++
++const SURFACES: Surface[] = ["menu", "popover", "dialog", "sheet"];
++const PLACES: Where[] = [
++    "on the page",
++    "in a shadow root",
++    "in a shadow root, its content in body",
++];
++
++describe.each(SURFACES)("a %s", (kind) => {
++    test.each(PLACES)("%s: its own trigger closes it, and it stays closed", (where) =>
++        onPage(kind, where, false, async (page) => {
++            await press(page, "trigger");
++            expect(await isOpen(page), "open").toBe(true);
++            await press(page, "trigger");
++            expect(await isOpen(page), "closed by its trigger").toBe(false);
++            await page.waitForTimeout(300);
++            expect(await isOpen(page), "still closed").toBe(false);
++            await press(page, "trigger");
++            expect(await isOpen(page), "open again").toBe(true);
++        }),
++    );
++
++    test.each(PLACES)("%s: a press beside it closes it, in its tree or not", (where) =>
++        onPage(kind, where, false, async (page) => {
++            for (const elsewhere of ["beside", "outside"]) {
++                await press(page, "trigger");
++                expect(await isOpen(page), "open").toBe(true);
++                await press(page, elsewhere);
++                expect(await isOpen(page), `closed by ${elsewhere}`).toBe(false);
++            }
++        }),
++    );
++});
++
++describe.each(["menu", "popover"] as const)("a %s opened by touch", (kind) => {
++    test.each(PLACES)("%s: a tap on its trigger closes it, and it stays closed", (w) =>
++        onPage(kind, w, true, async (page) => {
++            await press(page, "trigger", true);
++            expect(await isOpen(page), "open").toBe(true);
++            await press(page, "trigger", true);
++            expect(await isOpen(page), "closed").toBe(false);
++            await page.waitForTimeout(300);
++            expect(await isOpen(page), "still closed").toBe(false);
++        }),
++    );
++});
+diff --git a/tests/components/_shared/trigger-press.fixture.ts b/tests/components/_shared/trigger-press.fixture.ts
+new file mode 100644
+index 0000000..0c85e86
+--- /dev/null
++++ b/tests/components/_shared/trigger-press.fixture.ts
+@@ -0,0 +1,70 @@
++// The page `trigger-press.browser.test.ts` drives: one surface, its trigger, a button
++// beside the trigger in the same tree, and a button on the page. The surface is mounted
++// on the page or in an open shadow root; in a shadow root its content goes into a layer
++// in that root (where a web component carrying its own styles puts it) or to `body`.
++import { createApp, h } from "vue";
++import { ConfigProvider } from "reka-ui";
++import {
++    DropdownMenu,
++    DropdownMenuContent,
++    DropdownMenuItem,
++    DropdownMenuTrigger,
++} from "@glass/components/menu";
++import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
++import {
++    Dialog,
++    DialogContent,
++    DialogTitle,
++    DialogTrigger,
++} from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++export type Surface = "menu" | "popover" | "dialog" | "sheet";
++export type Where =
++    | "on the page"
++    | "in a shadow root"
++    | "in a shadow root, its content in body";
++
++const trigger = { "data-testid": "trigger" };
++const content = { "data-testid": "content" };
++
++function surface(kind: Surface) {
++    if (kind === "menu")
++        return h(DropdownMenu, null, () => [
++            h(DropdownMenuTrigger, trigger, () => "Open"),
++            h(DropdownMenuContent, content, () => h(DropdownMenuItem, () => "One")),
++        ]);
++    if (kind === "popover")
++        return h(Popover, null, () => [
++            h(PopoverTrigger, trigger, () => "Open"),
++            h(PopoverContent, { ...content, ariaLabel: "Panel" }, () => "Panel"),
++        ]);
++    const Content = kind === "dialog" ? DialogContent : SheetContent;
++    return h(Dialog, { modal: false }, () => [
++        h(DialogTrigger, trigger, () => "Open"),
++        h(Content, { ...content, motion: "off" }, () => h(DialogTitle, () => "Panel")),
++    ]);
++}
++
++export function mount(kind: Surface, where: Where): void {
++    document.body.style.margin = "0";
++    const outside = document.createElement("button");
++    outside.dataset.testid = "outside";
++    outside.textContent = "On the page";
++    outside.style.cssText = "position:fixed;right:16px;bottom:16px";
++    const host = document.createElement("div");
++    document.body.append(host, outside);
++    const tree = where === "on the page" ? host : host.attachShadow({ mode: "open" });
++    const row = document.createElement("div");
++    row.style.cssText = "display:flex;gap:240px;padding:24px";
++    const at = document.createElement("div");
++    const beside = document.createElement("button");
++    beside.dataset.testid = "beside";
++    beside.textContent = "Beside";
++    const layer = document.createElement("div");
++    row.append(at, beside);
++    tree.append(row, layer);
++    const config = where === "in a shadow root" ? { teleportTo: layer } : {};
++    const render = () => h(ConfigProvider, config, () => surface(kind));
++    createApp({ render }).mount(at);
++}

@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/r2b
+
+stderr | tests/components/_shared/critic/critic.browser.test.ts
+Found 1 warning while optimizing generated CSS:
+
+[2m│   }[22m
+[2m│   .text-\[length\:var\(…\)\] {[22m
+[2m│[22m     font-size: var(…);
+[2m┆[22m                    [33m[2m^--[22m Unexpected token Ident("…")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[length\:…\] {[22m
+
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > menu page: its own trigger closes it once; beside and outside close it 2805ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > menu shadow: its own trigger closes it once; beside and outside close it 965ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > menu shadow-body: its own trigger closes it once; beside and outside close it 977ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > popover page: its own trigger closes it once; beside and outside close it 2466ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > popover shadow: its own trigger closes it once; beside and outside close it 932ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > popover shadow-body: its own trigger closes it once; beside and outside close it 905ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > dialog page: its own trigger closes it once; beside and outside close it 2444ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > dialog shadow: its own trigger closes it once; beside and outside close it 1001ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > dialog shadow-body: its own trigger closes it once; beside and outside close it 997ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > sheet page: its own trigger closes it once; beside and outside close it 2539ms
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > sheet shadow: its own trigger closes it once; beside and outside close it 984ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ × tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > sheet shadow-body: its own trigger closes it once; beside and outside close it 1005ms
+   → closed by its trigger: expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > menu shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > menu shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > popover shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > popover shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > dialog shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > dialog shadow-body: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > sheet shadow: its own trigger closes it once; beside and outside close it
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > styled, dark, reduced motion > sheet shadow-body: its own trigger closes it once; beside and outside close it
+AssertionError: closed by its trigger: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ closesOnce tests/components/_shared/critic/critic.browser.test.ts:113:57
+    111|     expect(await isOpen(page), "open").toBe(true);
+    112|     await press(page, "trigger", how);
+    113|     expect(await isOpen(page), "closed by its trigger").toBe(false);
+       |                                                         ^
+    114|     await page.waitForTimeout(300);
+    115|     expect(await isOpen(page), "still closed").toBe(false);
+ ❯ onPage.motion tests/components/_shared/critic/critic.browser.test.ts:243:29
+ ❯ onPage tests/components/_shared/critic/critic.browser.test.ts:79:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 4 passed (12)
+   Start at  03:42:41
+   Duration  20.17s (transform 40ms, setup 68ms, import 374ms, tests 19.19s, environment 357ms)
+
+rc=1

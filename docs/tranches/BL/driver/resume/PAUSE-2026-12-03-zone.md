@@ -527,3 +527,9 @@ Atlas (sci-report-6e) was told that the o29 port is sound, with S1 and S2. The w
 - **Landed** as `90cb12268` on release/11.2.0 (`rc5-land-2.sh`) and pushed. Its src type-check is clean and the dock suite passes 363. CI on the six rows (`76414be25`) is green (47491559301).
 - **value.js told:** it re-reads #39 against rc.5, and an 11.1.5 is cut if fourier must stay on 11.1.x. The keepalive's paint-order defect (a quick press that folds the dock never clicks the kept control, on the base too) goes to 11.2.1's dock rows.
 - **B21 launched (02:06)** in the spare seat the touch-press row freed: `BM/driver/bm-13-field.js`. BM-13 moves FourierField onto @mkbabb/fourier 0.2.0 (on npm as latest) for 11.4.0, cut on release/11.2.0 because master's source trails the release line until 11.2.0 merges. Glass seats: the shadow-root menu row, the run-mark lane, dwell-fold round 3 and B21.
+- **The shadow-root menu row** (`wf_5f1f0d5c-5c1`, two rounds) holds with nothing blocking.
+  - Cure: `keepTriggerPress` reads the press's composed path in the leaving popper's `outside()` (DropdownMenu, Popover) and in Dialog's and Sheet's `@interact-outside`. A non-modal Dialog or Sheet tapped in Chromium was also reopening, and is cured.
+  - Its witness has 36 cases in Chromium and WebKit.
+  - Landed as `544f552aa` (`rc5-land-3.sh`) and pushed. The src type-check is clean, and the overlay, dialog, sheet and dock suites pass 641. CI on `90cb12268` is green.
+  - Home Assistant was told, and its ownPress and tripwires go when it adopts 11.2.0. HA-DDM-2 (focus to body after an item closes a menu in a shadow root) is booked for 11.2.1.
+- **rc.5 so far:** eight rows on release/11.2.0. The run-mark lane (R68-1, GR-1) and dwell-fold round 3 are still in review.

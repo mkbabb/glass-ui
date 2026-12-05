@@ -1,0 +1,11 @@
+read 2026-12-05 03:40:49 on release/11.2.0 at 90cb12268 (trees/r2s, trees/r2s2; git apply only)
+33a13d4718a21205  atlas-relay-1204/rows/G-1.patch
+7ab178e10142c847  dock-linger/cure.patch
+9f4c92d59559d64e  run-mark-1205/rows/gr-1-1120.patch
+e99a0faaedcdfa6b  run-mark-1205/rows/r68-1-1120.patch
+b8400c52838420ee  menu-shadow-1204/rows/menu-shadow-1120.patch
+the four in order, then menu-shadow: applies
+menu-shadow, then the four: each applies
+both orders give tree 3ce41647fac17107b4be4b6255f5f1852c4768dd
+keepTriggerPress lines kept: outside.ts 1, leaving-popper.ts 3, DialogContent.vue 2, SheetContent.vue 2
+patch index lines match 90cb12268's blobs for all six changed files; git apply -v: every hunk clean, no offset

@@ -1,0 +1,64 @@
+read 2026-12-05 03:17:15, release/11.2.0 at 90cb12268
+5d200f87f8275a43  MB-08  sheet-rows/cure.patch
+d9774934a93c6046  GM-12  dock-rail/rows/GM-12.patch
+744e3df20877e883  M-26  capsule-slot/rows/M-26.patch
+20a8344d45f72f46  atlas-minor  atlas-minor/cure.patch
+bb4a4d2bdb597253  press  dock-press-1204/rows/press-1120.patch
+33a13d4718a21205  G-1  atlas-relay-1204/rows/G-1.patch
+7ab178e10142c847  dwell  dock-linger/cure.patch
+9f4c92d59559d64e  gr-1  run-mark-1205/rows/gr-1-1120.patch
+bee5177321d8f4c2  r68-1  run-mark-1205/rows/r68-1-1120.patch
+b8400c52838420ee  menu-shadow  rows/menu-shadow-1120.patch
+on the head as it stands (90cb12268):
+  MB-08: does not apply
+  GM-12: does not apply
+  M-26: already in (reverses)
+  atlas-minor: already in (reverses)
+  press: already in (reverses)
+  G-1: applies
+  dwell: applies
+  gr-1: applies
+  r68-1: applies
+  menu-shadow: applies
+on the head + menu-shadow:
+  MB-08: does not apply
+  GM-12: does not apply
+  M-26: does not apply
+  atlas-minor: does not apply
+  press: does not apply
+  G-1: applies
+  dwell: applies
+  gr-1: applies
+  r68-1: applies
+rc.5's order, each row that applies, then menu-shadow:
+  - MB-08 (does not apply here; left out)
+  - GM-12 (does not apply here; left out)
+  - M-26 (does not apply here; left out)
+  - atlas-minor (does not apply here; left out)
+  - press (does not apply here; left out)
+  + G-1
+  + dwell
+  + gr-1
+  + r68-1
+  menu-shadow over them: applies
+menu-shadow first, then the same rows:
+  - MB-08 (does not apply here; left out)
+  - GM-12 (does not apply here; left out)
+  - M-26 (does not apply here; left out)
+  - atlas-minor (does not apply here; left out)
+  - press (does not apply here; left out)
+  + G-1
+  + dwell
+  + gr-1
+  + r68-1
+On branch master
+nothing to commit, working tree clean
+either order gives the same tree: yes (37c589fc)
+the files menu-shadow shares with a row:
+  MB-08: src/components/sheet/SheetContent.vue 
+  atlas-minor: src/components/dialog/DialogContent.vue 
+the stacked tree keeps each menu-shadow line:
+  src/components/_shared/overlay/outside.ts  <- export function keepTriggerPress
+  src/components/_shared/overlay/leaving-popper.ts  <- keepTriggerPress(event, o.trigger());
+  src/components/dialog/DialogContent.vue src/components/sheet/SheetContent.vue  <- @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+rc=0

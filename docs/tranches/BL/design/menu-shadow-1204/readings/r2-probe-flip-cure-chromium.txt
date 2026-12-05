@@ -1,0 +1,42 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/hp2
+
+stdout | tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, spring on
+FLIP dialog | in a shadow root | spring on | 1ms pointerdown, 2ms click, 3ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, spring on 1809ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, its content in body, spring on
+FLIP dialog | in a shadow root, its content in body | spring on | 1ms pointerdown, 2ms focusin, 2ms click, 3ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, its content in body, spring on 1811ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, spring on
+FLIP sheet | in a shadow root | spring on | 1ms pointerdown, 2ms click, 4ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, spring on 1755ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, its content in body, spring on
+FLIP sheet | in a shadow root, its content in body | spring on | 2ms pointerdown, 2ms focusin, 3ms click, 4ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, its content in body, spring on 1759ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, spring off
+FLIP dialog | in a shadow root | spring off | 2ms pointerdown, 2ms click, 4ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, spring off 1790ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, its content in body, spring off
+FLIP dialog | in a shadow root, its content in body | spring off | 1ms pointerdown, 2ms focusin, 2ms click, 3ms expanded=false | open at the end: false
+
+stdout | tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, spring off
+FLIP sheet | in a shadow root | spring off | 1ms pointerdown, 2ms click, 3ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > dialog, in a shadow root, its content in body, spring off 1742ms
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, spring off 1721ms
+stdout | tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, its content in body, spring off
+FLIP sheet | in a shadow root, its content in body | spring off | 1ms pointerdown, 2ms focusin, 2ms click, 3ms expanded=false | open at the end: false
+
+ ✓ tests/components/_shared/touch-flip.browser.test.ts > sheet, in a shadow root, its content in body, spring off 1736ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  03:22:16
+   Duration  15.81s (transform 46ms, setup 81ms, import 332ms, tests 14.84s, environment 333ms)
+
+rc=0

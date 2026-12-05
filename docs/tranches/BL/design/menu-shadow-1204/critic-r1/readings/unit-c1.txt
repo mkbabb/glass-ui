@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/c1
+
+ ❯ tests/components/_shared/leaving-popper.test.ts (12 tests | 1 failed) 188ms
+     × counts a press whose path holds its trigger as the trigger's own 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/leaving-popper.test.ts > useLeavingPopper > counts a press whose path holds its trigger as the trigger's own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/_shared/leaving-popper.test.ts:243:38
+    241|         const own = press([p.trigger, p.scroller, document.body]);
+    242|         p.leaving.outside(own);
+    243|         expect(own.defaultPrevented).toBe(true);
+       |                                      ^
+    244|         const beside = press([p.field, document.body]);
+    245|         p.leaving.outside(beside);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 50 passed (51)
+      Tests  1 failed | 370 passed (371)
+   Start at  03:01:06
+   Duration  42.75s (transform 3.69s, setup 2.76s, import 17.66s, tests 43.12s, environment 12.18s)
+
+rc=1

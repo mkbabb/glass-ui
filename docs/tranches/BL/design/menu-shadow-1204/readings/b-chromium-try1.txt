@@ -1,0 +1,49 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/b
+
+ ❯ tests/components/_shared/trigger-press.browser.test.ts (30 tests | 8 failed) 35469ms
+     × on the shadow, a press on its open trigger closes it and it stays closed 779ms
+     × on the shadow, content in body, a press on its open trigger closes it and it stays closed 794ms
+     × on the shadow, a press on its open trigger closes it and it stays closed 712ms
+     × on the shadow, content in body, a press on its open trigger closes it and it stays closed 743ms
+     × on the shadow, a press on its open trigger closes it and it stays closed 753ms
+     × on the shadow, content in body, a press on its open trigger closes it and it stays closed 752ms
+     × on the shadow, a press on its open trigger closes it and it stays closed 763ms
+     × on the shadow, content in body, a press on its open trigger closes it and it stays closed 763ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a menu > on the shadow, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a menu > on the shadow, content in body, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a popover > on the shadow, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a popover > on the shadow, content in body, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a dialog > on the shadow, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a dialog > on the shadow, content in body, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a sheet > on the shadow, a press on its open trigger closes it and it stays closed
+ FAIL  tests/components/_shared/trigger-press.browser.test.ts > a sheet > on the shadow, content in body, a press on its open trigger closes it and it stays closed
+AssertionError: closed by its trigger: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/_shared/trigger-press.browser.test.ts:91:65
+     89|             expect(await isOpen(page), "open").toBe(true);
+     90|             await press(page, "trigger");
+     91|             expect(await isOpen(page), "closed by its trigger").toBe(f…
+       |                                                                 ^
+     92|             await page.waitForTimeout(300);
+     93|             expect(await isOpen(page), "still closed").toBe(false);
+ ❯ onPage tests/components/_shared/trigger-press.browser.test.ts:64:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 22 passed (30)
+   Start at  01:03:20
+   Duration  36.56s (transform 45ms, setup 78ms, import 442ms, tests 35.47s, environment 379ms)
+
+rc=1

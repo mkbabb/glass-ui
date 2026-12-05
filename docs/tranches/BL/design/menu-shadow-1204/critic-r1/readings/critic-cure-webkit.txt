@@ -1,0 +1,156 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menu-shadow-1204/trees/c1s
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > menu nested: its own trigger closes it once 1667ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > menu nested-body: its own trigger closes it once 1541ms
+ × tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > menu closed: its own trigger closes it once 944ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > popover nested: its own trigger closes it once 1509ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > popover nested-body: its own trigger closes it once 1516ms
+ × tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > popover closed: its own trigger closes it once 902ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > dialog nested: its own trigger closes it once 1511ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > dialog nested-body: its own trigger closes it once 1527ms
+ × tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > dialog closed: its own trigger closes it once 893ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > sheet nested: its own trigger closes it once 1508ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > sheet nested-body: its own trigger closes it once 1517ms
+ × tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > sheet closed: its own trigger closes it once 893ms
+   → closed by its trigger: expected true to be false // Object.is equality
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > menu nested: a press beside, then outside, closes it 1511ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > popover nested: a press beside, then outside, closes it 1520ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > dialog nested: a press beside, then outside, closes it 1515ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > sheet nested: a press beside, then outside, closes it 1516ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the dock seat's pointerdown trigger > menu-pd page: its own trigger closes it once 1526ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the dock seat's pointerdown trigger > menu-pd shadow: its own trigger closes it once 1517ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the dock seat's pointerdown trigger > menu-pd shadow-body: its own trigger closes it once 1517ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a popover with no trigger, against a reference > page: a press beside, then outside, closes it 1546ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a popover with no trigger, against a reference > shadow: a press beside, then outside, closes it 1592ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a popover with no trigger, against a reference > shadow-body: a press beside, then outside, closes it 1614ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > dialog page: a tap on its trigger closes it once 1587ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > dialog shadow: a tap on its trigger closes it once 1537ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > dialog shadow-body: a tap on its trigger closes it once 1526ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > sheet page: a tap on its trigger closes it once 1533ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > sheet shadow: a tap on its trigger closes it once 1531ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > a non-modal dialog and sheet by touch > sheet shadow-body: a tap on its trigger closes it once 1518ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > dialog page, motion on: its own trigger closes it once 1505ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > dialog shadow, motion on: its own trigger closes it once 1506ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > dialog shadow-body, motion on: its own trigger closes it once 1510ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > sheet page, motion on: its own trigger closes it once 1513ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > sheet shadow, motion on: its own trigger closes it once 1519ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > the spring's motion on (dialog and sheet) > sheet shadow-body, motion on: its own trigger closes it once 1517ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > two menus in one tree > page: B's trigger closes A and opens B 918ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > two menus in one tree > shadow: B's trigger closes A and opens B 904ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: a right press on its open trigger
+OBS right-press menu page {"active":"body","focusVisible":false,"expanded":"true"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: a right press on its open trigger 1204ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: a right press on its open trigger
+OBS right-press menu shadow {"active":"body","focusVisible":false,"expanded":"true"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: a right press on its open trigger 1145ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover page: a right press on its open trigger
+OBS right-press popover page {"active":"body","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover shadow: a right press on its open trigger
+OBS right-press popover shadow {"active":"body","focusVisible":false,"expanded":"true"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > popover page: a right press on its open trigger 1146ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > popover shadow: a right press on its open trigger 1151ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: focus after its trigger closes it
+OBS focus-open menu page {"active":"content","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: focus after its trigger closes it
+OBS focus-trigger-close menu page {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: focus after its trigger closes it 1216ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: focus after its trigger closes it
+OBS focus-open menu shadow {"active":"content","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: focus after its trigger closes it
+OBS focus-trigger-close menu shadow {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: focus after its trigger closes it 1197ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover page: focus after its trigger closes it
+OBS focus-open popover page {"active":"body","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover page: focus after its trigger closes it
+OBS focus-trigger-close popover page {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > popover page: focus after its trigger closes it 1231ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover shadow: focus after its trigger closes it
+OBS focus-open popover shadow {"active":"body","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > popover shadow: focus after its trigger closes it
+OBS focus-trigger-close popover shadow {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd page: focus after its trigger closes it
+OBS focus-open menu-pd page {"active":"content","focusVisible":true,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd page: focus after its trigger closes it
+OBS focus-trigger-close menu-pd page {"active":"body","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > popover shadow: focus after its trigger closes it 1223ms
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd page: focus after its trigger closes it 1220ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd shadow: focus after its trigger closes it
+OBS focus-open menu-pd shadow {"active":"content","focusVisible":true,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd shadow: focus after its trigger closes it
+OBS focus-trigger-close menu-pd shadow {"active":"body","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu-pd shadow: focus after its trigger closes it 1239ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > dialog page: focus after its trigger closes it
+OBS focus-open dialog page {"active":"dialog-close","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > dialog page: focus after its trigger closes it
+OBS focus-trigger-close dialog page {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > dialog page: focus after its trigger closes it 1201ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > dialog shadow: focus after its trigger closes it
+OBS focus-open dialog shadow {"active":"dialog-close","focusVisible":false,"expanded":"true"}
+
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > dialog shadow: focus after its trigger closes it
+OBS focus-trigger-close dialog shadow {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > dialog shadow: focus after its trigger closes it 1230ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: focus after an item closes it
+OBS focus-item-close menu page {"active":"trigger","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu page: focus after an item closes it 1218ms
+stdout | tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: focus after an item closes it
+OBS focus-item-close menu shadow {"active":"body","focusVisible":false,"expanded":"false"}
+
+ ✓ tests/components/_shared/critic/critic.browser.test.ts > readings > menu shadow: focus after an item closes it 1199ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > menu closed: its own trigger closes it once
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > popover closed: its own trigger closes it once
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > dialog closed: its own trigger closes it once
+ FAIL  tests/components/_shared/critic/critic.browser.test.ts > deeper and closed shadow roots > sheet closed: its own trigger closes it once
+AssertionError: closed by its trigger: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ closesOnce tests/components/_shared/critic/critic.browser.test.ts:113:57
+    111|     expect(await isOpen(page), "open").toBe(true);
+    112|     await press(page, "trigger", how);
+    113|     expect(await isOpen(page), "closed by its trigger").toBe(false);
+       |                                                         ^
+    114|     await page.waitForTimeout(300);
+    115|     expect(await isOpen(page), "still closed").toBe(false);
+ ❯ onPage tests/components/_shared/critic/critic.browser.test.ts:79:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 46 passed (50)
+   Start at  02:59:08
+   Duration  69.25s (transform 33ms, setup 61ms, import 233ms, tests 68.74s, environment 119ms)
+
+rc=1
