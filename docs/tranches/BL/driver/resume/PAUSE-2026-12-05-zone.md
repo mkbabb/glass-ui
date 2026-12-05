@@ -29,3 +29,16 @@ Each resumes with `Workflow({scriptPath, resumeFromRunId})`: finished seats repl
 ## Nothing else is in flight
 
 The wedding desk, atlas and the other sessions hold their own state. Crons stay off.
+
+## 04:42: B24's round 1 closed (zone 15965655)
+
+The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` and `MIGRATION.md`. 21 refs across 12 sites were read, and the P-6 pass counts 477 runtime names: 199 read by a site, 40 by the demo only, 238 by nobody. Its critic does not hold it, on seven items:
+- Z-12 (`--dock-morph-t`, read by atlas, daraksha and gaggle) has no census;
+- the placement's Z-20 and Z-21 tables are censused only in part;
+- RULINGS-6's 12.0.0 list was declined;
+- the HandMark row leaves out W-B.16's renames;
+- the FourierField maths table is not equivalent: the package truncates in amplitude order, glass in array order, so `chainAt(..., {order: "frequency"})` is needed. This bears on B21, which is in flight;
+- removing DockControl's `asChild` conflicts with Z-22's link verb;
+- four keep or strike proposals rest on consumer dependence alone, against the owner's 2026-07-16 ruling.
+
+**After the reboot:** a census round 2 takes these seven, rewritten from `bl-1200-census.js` with them as its feedback. If B21's own critic misses the order point, B21's next round is told.
