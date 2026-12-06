@@ -368,6 +368,14 @@
         outline-offset: calc(-1 * var(--focus-ring-width));
     }
 
+    /* Under forced colours the selected tab's indicator draws a Highlight edge where the
+       ring sits, so the ring steps one width further in and reads as a second line. */
+    @media (forced-colors: active) {
+        .segmented-tab:focus-visible {
+            outline-offset: calc(-2 * var(--focus-ring-width));
+        }
+    }
+
     /* The underline strip has no trim, so a focus ring drawn outside the tab falls past
        the strip's padding box, where the strip clips it. The tab draws the ring inside
        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px

@@ -506,6 +506,16 @@
         cursor: not-allowed;
     }
 
+    /* Under forced colours a disabled Button's words and edge take the system's
+       disabled ink; without it the forced palette drew them as a live command's. */
+    @media (forced-colors: active) {
+        .button:disabled,
+        .button[aria-disabled="true"] {
+            --button-ink: GrayText;
+            border-color: GrayText;
+        }
+    }
+
     /* Reachable at last: on HEAD this sat under `:disabled { pointer-events: none }`,
        which no cursor can resolve through. */
     .button[data-loading] {

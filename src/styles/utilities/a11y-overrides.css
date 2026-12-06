@@ -203,6 +203,26 @@
             outline-offset: 2px;
         }
 
+        /* Every other ring takes the same system ink and keeps its own place: several
+           are drawn inside their control, where a ring moved outside would be cut. The
+           Slider, the disclosure, the command palette, the switch family and the Timeline
+           key theirs beside their own forced arms. */
+        .card[role="option"]:focus-visible,
+        .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible),
+        [data-slot="dialog-close"]:focus-visible,
+        .sortable-handle:focus-visible,
+        .segmented-tab:focus-visible,
+        .fading-scroll:focus-visible,
+        .popover-content:focus-visible,
+        .input-bar:focus-within {
+            outline-color: Highlight;
+        }
+
+        /* A selected card's mark is its border here, since its inner band is a shadow. */
+        .data-table-card.data-table-row-interactive[data-state="selected"] {
+            border-color: Highlight;
+        }
+
         /* Structural edges borne ONLY by box-shadow (the hairline catch-light + the
            dock SHELL pill edge) also vanish — restore a real border so the silhouette
            survives. CanvasText is the system text/border color. The `.glass-dock`

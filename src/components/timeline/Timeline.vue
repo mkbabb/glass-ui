@@ -595,6 +595,14 @@ defineExpose({ value });
         outline-offset: 2px;
     }
 
+    /* Under forced colours the ring is the system's `Highlight`. It is keyed here, at the
+       scoped rule's own weight, which a shared arm would not outrank. */
+    @media (forced-colors: active) {
+        .tl__mark:focus-visible {
+            outline-color: Highlight;
+        }
+    }
+
     .tl__disc {
         display: grid;
         place-items: center;
