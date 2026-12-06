@@ -110,3 +110,6 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **Round 7** (03:28), the last for 11.2.0. It cures the rule rather than the path: only focus the keyboard placed holds the dock, and the hand-off's own focus neither reopens the dock nor holds it. It also runs a sweep of every key after a mouse click on both face types. Run `wf_a2a0ac78-b1e`.
   - If it does not hold, 11.2.0 final ships without the fold, and the fold moves to 11.2.1.
 - **Trees:** the permission check refused deleting the round-6 trees (`dock-linger/trees/` r6, r6b0, r6x, r6stk and k6, k6b0, k6h, k6stk, about 230 MB). They are listed for the owner.
+- **The invitation is live on rc.5 with the capsule** held still (Pages 8aa802fb). The desk's independent live check passed the dock in every cell, and the desk is at zero seats.
+- **04:50: glass takes the two seats** for the 11.2.1 controls lane (B10, `wf_2ef21e81-40e`) and surfaces lane (`wf_67a9a2db-352`). Glass now holds six: the dwell fold r7, reduced, menus, sheets, controls and surfaces.
+- **Still to launch for 11.2.1:** B5 (the dock, after the dwell fold lands), B9 (the rings, after menus' Tooltip and controls' Button rows) and B12 (the demo).
