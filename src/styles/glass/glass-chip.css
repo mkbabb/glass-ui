@@ -10,6 +10,9 @@
         --accent-band-strength: max(18%, calc(var(--chip-tint-floor) + 10%));
         position: relative;
         isolation: isolate;
+        /* The resting ink lives here rather than in a utility class: a utility outranks
+           this layer, and it kept a selected Chip's label in the muted ink on its band. */
+        color: var(--muted-foreground);
         background-image: linear-gradient(
             var(--glass-fill-tinted),
             var(--glass-fill-tinted)
@@ -43,10 +46,23 @@
         color: var(--accent-ink);
     }
 
+    /* In dark a selected Chip's words take the page's ink. A concrete tone's ink is
+       solved against the light card (useAccentTone; the Chip passes no surface), and
+       over the dark band it all but vanished. Solved against the dark card it still
+       reads under the page's ink, since the flood lifts the band past the band the
+       solve works from. */
+    .dark .glass-chip[data-mode="selectable"][data-state="on"] {
+        color: var(--foreground);
+    }
+
+    /* The flood is light added over the band. It lies under the words, in the Chip's
+       own stacking context (`isolation: isolate` above): over them it washed a dark
+       ink to 2 to 3:1 in light. */
     .glass-chip[data-mode="selectable"]::after {
         content: "";
         position: absolute;
         inset: 0;
+        z-index: -1;
         border-radius: inherit;
         pointer-events: none;
         background: radial-gradient(

@@ -24,7 +24,9 @@
    Tokens (inline defaults, the shared value-marks vocabulary):
      · --value-mark-position — the fraction along the track (set per dot).
      · --value-mark-size     — the dot diameter (default 0.375rem).
-     · --value-mark-color    — the dot fill (default foreground @ 34%).
+     · --value-mark-color    — the dot fill (default foreground @ 34%). The Slider
+                               seats its own default through `--_value-mark-default`,
+                               private to glass; a site sets this one, which wins.
      · --value-mark-inset    — the main-axis inset at both ends (default 0).
 
    @layer components, @import-ed in glass.css alongside the track-well +
@@ -109,7 +111,7 @@
         border-radius: 50%;
         background: var(
             --value-mark-color,
-            color-mix(in srgb, var(--foreground) 34%, transparent)
+            var(--_value-mark-default, color-mix(in srgb, var(--foreground) 34%, transparent))
         );
         transform: translate(-50%, -50%);
     }

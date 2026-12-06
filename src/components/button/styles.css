@@ -11,13 +11,14 @@
    secondary-destructive that were pixel-identical modulo one font-weight.
 
    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
-   selectors. Three carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+   selectors. Four carry a HUE and belong to `[data-tone]`: `--button-tone` (the
    command's hue at full strength, which the fills and the engaged ink read),
    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
-   (the receded hue the chromeless arms rest on). Two carry a ROLE and belong to
-   `[data-emphasis]`: `--button-ink` (the label) and `--button-edge` (the perimeter).
-   Tone re-points the three hues in ONE rule; emphasis picks which hue each role
-   reads; the cascade does the product, and no selector names two axes.
+   (the receded hue the chromeless arms rest on) and the private `--_button-tone-ink`
+   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`).
+   Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
+   `--button-edge` (the perimeter). Tone re-points the hues; emphasis picks which hue
+   each role reads; the cascade does the product, and no selector names two axes.
 
    NOTHING IS MINTED. Gaps read the §1.1 rank series (`--space-atom` 8 /
    `--space-residue` 4), so the mobile transposition — 8→4, 4→4 — arrives from the ONE
@@ -217,6 +218,12 @@
         --button-tone: var(--destructive);
         --button-accent: var(--destructive);
         --button-quiet-ink: var(--destructive);
+        /* A quiet Button's words step toward the page's ink while it is hovered, held or
+           on, as the neutral tone's muted words step to the full ink. Under them the
+           tone's fill reaches 0.24 (held while on), which lifts a dark ground toward the
+           red; drawn 30% toward the page's ink, the words read 4.8:1 and up over it on a
+           dark page or card. */
+        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
         --button-edge: color-mix(
             in oklab,
             var(--destructive) calc(var(--ink-perimeter) * 100%),
@@ -227,6 +234,18 @@
             var(--glass-veil),
             var(--destructive) var(--feedback-tone-strength)
         );
+    }
+
+    /* In light the destructive tone's words are ink, not plate: `--destructive` at full
+       chroma read 4.4:1 on a light page and 3.4:1 on a light card as the quiet and text
+       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest on a
+       page or a card. The fill a hover, a press or the on state lays under them darkens
+       the ground, so there they step to 50%, which reads 4.9:1 and up on a light card
+       held while on. */
+    .button[data-tone="destructive"]:not(.dark *) {
+        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
+        --button-accent: var(--button-quiet-ink);
+        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
     }
 
     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
@@ -304,7 +323,7 @@
         }
 
         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
-            --button-ink: var(--button-tone);
+            --button-ink: var(--_button-tone-ink, var(--button-tone));
             background: color-mix(
                 in oklab,
                 var(--button-tone) calc(var(--fill-hover) * 100%),
@@ -320,8 +339,10 @@
     /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
        the squish (and under reduced motion the fill step below), the quiet arm steps its
        fill from the transient rung to the persistent one, the text arm gains the
-       transient fill under its accent. One drive, three carriers. */
+       transient fill under its accent. One drive, three carriers. A held quiet Button's
+       words take the ink a hover gives them, which a touch has no hover to set. */
     .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
+        --button-ink: var(--_button-tone-ink, var(--button-tone));
         background: color-mix(
             in oklab,
             var(--button-tone) calc(var(--fill-selected) * 100%),
@@ -357,7 +378,7 @@
             [aria-disabled="true"],
             [data-loading]
         ) {
-        --button-ink: var(--button-tone);
+        --button-ink: var(--_button-tone-ink, var(--button-tone));
     }
 
     @media (hover: hover) {
@@ -478,7 +499,10 @@
        component's guard covers every non-native host. */
     .button:disabled,
     .button[aria-disabled="true"] {
-        --button-ink: oklch(from var(--foreground) l 0 h / var(--opacity-disabled));
+        /* 0.6 of the page's ink: at the shared 0.5 a disabled label read 2.6 to 3.1:1 on
+           a light card or page, under the 3:1 that keeps it visible; at 0.6 it reads 3.1
+           and up, still well under the 10:1 of a live one. */
+        --button-ink: oklch(from var(--foreground) l 0 h / 0.6);
         cursor: not-allowed;
     }
 

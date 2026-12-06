@@ -469,13 +469,16 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
             live(STYLES).match(
                 /\.button\[data-tone="destructive"\][^{]*\{([\s\S]*?)\n    \}/g,
             ) ?? [];
-        expect(blocks.length).toBe(1);
+        // The tone's block, and its light arm for the words' ink.
+        expect(blocks.length).toBe(2);
         // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
         // — the capsule's rim and lift ARE the elevation channel; not a fourth
         // boundary ink — the edge is the perimeter rung at the tone's hue.
-        expect(blocks[0]).not.toMatch(/\n\s*background:/);
-        expect(blocks[0]).not.toMatch(/\n\s*box-shadow:/);
-        expect(blocks[0]).not.toMatch(/--shadow-sm/);
+        for (const block of blocks) {
+            expect(block).not.toMatch(/\n\s*background:/);
+            expect(block).not.toMatch(/\n\s*box-shadow:/);
+            expect(block).not.toMatch(/--shadow-sm/);
+        }
         expect(blocks[0]).toMatch(/var\(--feedback-tone-strength\)/);
         expect(blocks[0]).toMatch(/var\(--ink-perimeter\)/);
     });

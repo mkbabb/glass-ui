@@ -258,6 +258,11 @@
        the fill's colour shows no line round a thumb of another colour. */
     --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
     --value-mark-inset: calc(var(--slider-lane-cut) / 2);
+    /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
+       dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
+       up in both. It is the register's default here, so a site's `--value-mark-color`
+       still wins. */
+    --_value-mark-default: var(--foreground);
 }
 
 .glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
