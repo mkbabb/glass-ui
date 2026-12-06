@@ -44,11 +44,11 @@ Here's what each site writes to move over.
    }
    ```
 
-3. In `src/styles.css` (`@utility site-dock`), take the border, the background colour and the backdrop filter off `.glass-dock`. The border goes to the dock's own edge tokens, still on `.glass-dock`. The dock then draws it on both bodies, and the two edges where they meet fade in with the rounding corners as it opens and out as it folds:
+3. In `src/styles.css` (`@utility site-dock`), take the border, the background colour, the backdrop filter and the `border-radius: 999px` off `.glass-dock`. The dock's own pill corner rounds both bodies; a radius of yours on `.glass-dock` is inherited by the capsule's plate and scaled down with it, so the open dock's seam end comes out square. The border goes to the dock's own edge tokens, still on `.glass-dock`. The dock then draws it on both bodies, and the two edges where they meet fade in with the rounding corners as it opens and out as it folds:
 
    ```css
    & .glass-dock {
-       /* the rest as it is, less the border, the background colour and the backdrop filter */
+       /* the rest as it is, less the border, the background colour, the backdrop filter and the border-radius */
        --dock-plate-expanded-border: var(--rule);
        --dock-plate-collapsed-border: var(--rule);
        --dock-plate-border-width: 1px;
@@ -89,7 +89,7 @@ Here's what each site writes to move over.
 ```
 
 1. Put the search seat, with its tooltip, and the `DarkModeToggle`, with `data-glass-dock-seat`, in the pages' dock's `#capsule`, and delete the second `GlassDock` (`hq-dock__side`) and its CSS rule.
-2. The row's `gap` has nothing left to space, and `.hq-dock__shell`'s `margin-inline: 0` can go with it.
+2. The row's `gap` has nothing left to space, and `.hq-dock__shell`'s `margin-inline: 0` can go with it. If your NavDock puts a `border-radius` on `.glass-dock`, drop it too: the dock's own pill corner rounds both bodies, and a radius of yours is inherited by the capsule's plate and squares the open dock's seam end.
 3. The `role="group"` div around the page seats is yours to keep or take out, and it decides how the page seats size and take focus. The dock's open-seat rule, which widens the current seat to the run's open width and eases each seat's width, reaches only the run's own children. Inside your `display: contents` group the page seats aren't the run's children, so the rule passes them by, which is why each seat is its own words wide today, as your comment says.
    - **Keep it**, and nothing on the page seats changes: each stays its words' width whichever page is current, and each keeps its own Tab stop. The search and the switch share one Tab stop in the capsule. The pair claims no toolbar role, as your dock claims none today.
    - **Take it out**, and every child of the run is a declared seat, so the pair becomes one toolbar under the dock's `aria-label`, with one Tab stop, and the arrow keys cross from the pages to the search and the switch. The cost is on the page seats: from 1120 px up the current page's seat takes the run's open width whatever its word. On a test page with your words that was 136 px, so "The day" grew from 110 px to 136, and "Photographer" narrowed from 152 px to 136, with its word running out past the seat. Below 1120 px your `--dock-open-pitches: 1` already holds the current seat to one seat's width.

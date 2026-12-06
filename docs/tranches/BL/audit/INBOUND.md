@@ -545,3 +545,9 @@ Measured on atlas `df36993` with 11.2.0-rc.3 planted (production Pages f13b7437,
   - **Ruling (01:43):** floor the caption step, and so the -sm rung, at 14 px below 768 px whatever the pointer, under the owner's rule that nothing readable goes under 14 px. Wider mouse windows keep today's step.
   - Booking: rc.5, as the second row of `bl-1205-run-mark.js`.
 - **HA-DDM-2 (the shadow-root menu row's critics, 2026-12-05 03:46):** in a shadow root, focus falls to body after a menu item closes the menu, because `lost()` reads `document.activeElement`, which is the host there. Booking: 11.2.1's surfaces lane, beside the sub-menu and Command list reads. A closed shadow root is not covered by the composed-path read; named in the row's ROOT.
+
+## 2026-12-06 01:16: the wedding desk on rc.5's capsule (glass-ui-cb)
+
+The invitation's capsule works on rc.5: an 8 px gap open and 0 folded, a press holds the dock, and Reduce Motion cross-fades.
+- **DOCK-BYTES:** rc.5 added 7.9 KB gzipped to the invitation's JS, all glass's. The dock chunk grew 5,938 B gzipped (dock.js 53.8 to 78.9 KB raw) and the popover's leaving-popper 1,750 B. Under the owner's parsimony law the dock gives back what it can. Booking: 11.2.1's dock lane (B5) measures what rc.5's dock rows added (GM-12's fade, the capsule slot, the touch press, the run mark) and slims each to its root, with npm pack and the chunk's gzip before and after.
+- **CAPSULE-RADIUS:** a site's `border-radius` on `.glass-dock` (the invitation's 999px) is inherited by the capsule's plate and scaled down by 56/1998 with it, so the open dock's seam end comes out square. The capsule notes now tell the invitation and the tracker to drop it. Booking: 11.2.1's dock lane, so the capsule's plate takes glass's own corner whatever the host sets on `.glass-dock`.

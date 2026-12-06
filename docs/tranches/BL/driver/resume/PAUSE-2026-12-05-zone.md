@@ -92,3 +92,6 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - The desk takes a third seat for about 90 minutes to prep the capsule in its own worktree. Glass holds three, so the count is six.
 - **B6, the 11.2.1 menus lane** (`bl-1121-menus.js`), is written and queued for the next free glass seat.
 - **close-1120 (11.2.0 final) waits for the dwell fold's round 5.** Its merges (release/11.1.2 into master, master into release/11.2.0) touch the main checkout, so the orchestrator runs them, not a seat.
+- **The desk is back to two seats (01:16).** The invitation's capsule works on rc.5.
+  - B6, the menus lane, launched: `wf_3efb905d-18a`, task `wbkrf5h14`.
+  - The desk's two findings: DOCK-BYTES (rc.5's dock chunk grew 25 KB raw) and CAPSULE-RADIUS (a host's border-radius on `.glass-dock` squares the seam). Both are filed in INBOUND for 11.2.1's dock lane. The capsule notes' step 3 now tells the invitation and the tracker to drop the radius.
