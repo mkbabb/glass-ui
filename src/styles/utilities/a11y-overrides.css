@@ -35,7 +35,9 @@
      replaces any other layered one, a utility's included, so nothing a utility moves
      travels; a site's own rule outside any layer still wins. While the scheme flips its
      colours change with the page. The rule weighs nothing, so a dock run's own reduced
-     fade (run.css) outranks it. */
+     fade (run.css) outranks it.
+   - A Button runs its own list the same way, so its hover, its press and a toggle's on
+     fill fade and its press keeps its size. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         *,
@@ -96,6 +98,7 @@
         :where(:root:not([data-glass-scheme-flip]))
             :where(
                 .control-surface,
+                .button,
                 .interactive-item,
                 .glass-menu-row,
                 .dock-icon-button,

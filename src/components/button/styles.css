@@ -43,6 +43,18 @@
         --button-quiet-ink: var(--muted-foreground);
         --button-ink: var(--button-tone);
         --button-edge: transparent;
+        /* The glass plate's hover step, read by the hover and by the reduced-motion
+           press below, which steps on from it. */
+        --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
+           the words, the edge and the lift on the control clock and the ring on its own,
+           so a hover, a press and a toggle fade there. No scale. */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         display: inline-flex;
         min-inline-size: 0;
         max-inline-size: 100%;
@@ -247,13 +259,12 @@
            of the seat's, so the rung steps a tenth over it; the full share would
            overshoot the seat over a bright page. It tweens on the button's
            `background-color` leg; nothing follows the pointer. The step is named,
-           `--button-hover-veil`, so the press below steps on from it. */
+           `--button-hover-veil` on `.button`, so the press below steps on from it. */
         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
                 :disabled,
                 [aria-disabled="true"],
                 [data-loading]
             ) {
-            --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
             --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
         }
 
@@ -377,19 +388,36 @@
 
     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
        scale there), so the glass arms show it as a fill step past the hover, the way a
-       dock seat's press climbs past its hover. In light the plate takes one rung more of
-       its veil ink than it shows hovered (no hover on a coarse pointer, so one rung over
-       rest there). In dark it lifts further toward the foreground, by the 11% the seat's
-       dark press uses (tokens/dark-arm.css); the dark arm comes after the dark hover arm,
-       at the same weight, so it wins while both match. */
+       dock seat's press climbs past its hover. In light the plate takes the hover's step
+       and two rungs more of its veil ink, on a fine pointer and a coarse one alike: a
+       coarse pointer has no hover, and one rung over rest read 2 in oklab, under what an
+       eye takes for a press. In dark it lifts toward the foreground by 16%, twice the
+       hover's 8%: the dock seat's 11% press sits 3 points past that hover and read 1.6
+       to 2.4 past it, too small a step when no squish rides with it. A host fill hides
+       the veil, so in light that fill steps 16% toward the foreground, twice its hover's
+       8%. With no host fill `--glass-capsule-fill` is unset, the mix is invalid, and the
+       fallback paints the capsule's rest fill, so the veil's step shows: that is the
+       switch between the two. The dark arm comes after the dark hover arm, at the same
+       weight, so it wins while both match. */
     @media (prefers-reduced-motion: reduce) {
         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                 :disabled,
                 [aria-disabled="true"]
             ) {
             --glass-veil-rung: calc(
-                var(--glass-veil-rest) + var(--button-hover-veil, 0) + var(--glass-veil-step)
+                var(--glass-veil-rest) + var(--button-hover-veil) + 2 * var(--glass-veil-step)
             );
+        }
+
+        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
+                [data-tone="destructive"]
+            ):active:not(:disabled, [aria-disabled="true"]) {
+            --_button-host-press: color-mix(
+                in oklab,
+                var(--glass-capsule-fill),
+                var(--foreground) 16%
+            );
+            background-color: var(--_button-host-press, var(--glass-capsule-rest));
         }
 
         .dark
@@ -401,7 +429,7 @@
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--foreground) 11%
+                var(--foreground) 16%
             );
         }
     }
