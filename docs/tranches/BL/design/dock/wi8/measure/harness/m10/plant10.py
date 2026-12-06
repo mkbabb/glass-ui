@@ -39,6 +39,16 @@ add("cand-ru143", "RU-143 candidate: a carried quantity lands on the first frame
      (B, "                [f.q.x.d, f.q.x.v] = step(f.q.x.d, f.q.x.v, dt);\n                [f.q.y.d, f.q.y.v] = step(f.q.y.d, f.q.y.v, dt);\n                if (reduce || (Math.abs(f.q.x.d) < SNAP_PX && Math.abs(f.q.x.v) < SNAP_V)) (f.q.x.d = 0), (f.q.x.v = 0);\n                if (reduce || (Math.abs(f.q.y.d) < SNAP_PX && Math.abs(f.q.y.v) < SNAP_V)) (f.q.y.d = 0), (f.q.y.v = 0);",
          "                const fx0 = f.q.x.d, fy0 = f.q.y.d;\n                [f.q.x.d, f.q.x.v] = step(f.q.x.d, f.q.x.v, dt);\n                [f.q.y.d, f.q.y.v] = step(f.q.y.d, f.q.y.v, dt);\n                if (reduce || f.q.x.d * fx0 <= 0 || Math.abs(f.q.x.d) < SNAP_PX) (f.q.x.d = 0), (f.q.x.v = 0);\n                if (reduce || f.q.y.d * fy0 <= 0 || Math.abs(f.q.y.d) < SNAP_PX) (f.q.y.d = 0), (f.q.y.v = 0);")])
 
+# H3 (RU-129, RU-128): RU-128's cure read as a candidate (S4 builds it). Inside a dock, DockCrossfade neither observes nor
+# measures: `dockBody` is read above the measure, `measurePeak` returns at once when it exists, and the resize observer
+# is registered only outside a dock. The tip, which has no guard, is RU-128's plant state.
+X = D + "DockCrossfade.vue"
+add("cand-ru128", "RU-128 candidate: inside a dock, DockCrossfade neither observes nor measures",
+    [(X, "const peak = ref(0);\n", "const dockBody = useOptionalDockBody();\nconst peak = ref(0);\n"),
+     (X, "function measurePeak(): void {\n    let max = 0;", "function measurePeak(): void {\n    if (dockBody) return;\n    let max = 0;"),
+     (X, "useResizeObserver(rootEl, () => measurePeak());", "if (!dockBody) useResizeObserver(rootEl, () => measurePeak());"),
+     (X, "const dockBody = useOptionalDockBody();\nif (dockBody) {", "if (dockBody) {")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":
