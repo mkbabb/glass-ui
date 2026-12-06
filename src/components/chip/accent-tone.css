@@ -6,7 +6,8 @@
    contrast-SAFE three-channel tonal set:
 
      --accent-band  active BAND — the bolder selected fill.
-     --accent-edge  active EDGE — the active rim hairline.
+     --accent-edge  active EDGE — the selected border's colour. A Chip draws no
+                                 border, so it paints nothing there.
      --accent-ink   label INK  — the contrast-SAFE label colour ON the band, written
                                  by useAccentTone (the JS half) via value.js
                                  safeAccentColor; the CSS fallback is the warm ink.
@@ -15,12 +16,11 @@
    NOT `in srgb` (the `--surface-tint-*` brand-overlay fence). This is the
    CONTROL tonal-FILL register (the plate background + the contrast-safe ink), a
    DISTINCT seam from the `--glass-accent` glass-RIM axis (decoration on a glass
-   plate) — the two COMPOSE on a chip that is both a glass surface and a tonal
-   control (the rim from `--glass-accent`, the fill from `--accent-tone`); they
-   never fork, never write each other's channels.
+   plate). A Chip composes `.glass-capsule`, whose rim is the inset pair, and reads
+   no `--glass-accent`: that axis reaches the ladder plates' borders only.
 
-   Consumers can retune active fill and rim strength through
-   `--accent-band-strength` and `--accent-edge-strength`.
+   Consumers can retune the active fill's strength through `--accent-band-strength`.
+   `--accent-edge-strength` sets the edge's, which no Chip draws.
 
    @import-ed by glass.css in cascade order IMMEDIATELY AFTER ladder.css (the same
    @layer components; this is the SOLE writer of the `--accent-*` channels, read at

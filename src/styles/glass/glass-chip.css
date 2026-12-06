@@ -24,8 +24,18 @@
         --chip-tint-floor: 15%;
     }
 
-    /* A selected Chip keeps its size: the fill, the border and the flood below carry
-       the selection, so a full-width Chip never runs wider than its box. */
+    /* In light a Chip at rest is its fill and its rim. The floating rung's veil, the rim
+       and the capsule's lift together read heavy beside the dark Chip, so the light Chip
+       takes the quiet rung and no lift. The lift is a clear shadow rather than `none`,
+       which would void the rim legs listed beside it. */
+    .glass-chip:not(.dark *) {
+        --glass-veil-tier: var(--glass-veil-quiet);
+        --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
+    }
+
+    /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
+       selection, so a full-width Chip never runs wider than its box. The capsule draws
+       no border, so the border colour here and in the contrast arm paints nothing. */
     .glass-chip[data-mode="selectable"][data-state="on"] {
         --chip-flood-t: 1;
         background-color: var(--accent-band);
@@ -57,6 +67,13 @@
     .glass-chip--icon,
     .glass-chip--icon.glass-capsule {
         border-radius: var(--radius-circle);
+    }
+
+    /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
+    .glass-chip--icon > svg:not([class*="size-"]) {
+        flex: none;
+        inline-size: var(--ui-glyph);
+        block-size: var(--ui-glyph);
     }
 
     .glass-chip__content {
