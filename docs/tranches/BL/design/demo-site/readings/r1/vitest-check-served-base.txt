@@ -1,0 +1,58 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/demo-site/trees/base
+
+ ❯ tests/scripts/check-served.cure.test.ts (20 tests | 2 failed) 8ms
+     × fails a root path that names no file answered by the SPA index 3ms
+     × fails a root miss that kept a cacheable Cache-Control 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/check-served.cure.test.ts > headerProblems > fails a root path that names no file answered by the SPA index
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "a root path that names no file answered 200, not 404",
+- ]
++ []
+
+ ❯ tests/scripts/check-served.cure.test.ts:117:76
+    115|         // every icon path on the 11.1.0 demo: /favicon.ico answered t…
+    116|         const spa = res(200, { "cache-control": "no-transform", "conte…
+    117|         expect(headerProblems({ index, asset, miss, rootMiss: spa }, C…
+       |                                                                            ^
+    118|             "a root path that names no file answered 200, not 404",
+    119|         ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/scripts/check-served.cure.test.ts > headerProblems > fails a root miss that kept a cacheable Cache-Control
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "a root path that names no file is cacheable (public, max-age=600)",
+- ]
++ []
+
+ ❯ tests/scripts/check-served.cure.test.ts:124:77
+    122|     it("fails a root miss that kept a cacheable Cache-Control", () => {
+    123|         const kept = res(404, { "cache-control": "public, max-age=600"…
+    124|         expect(headerProblems({ index, asset, miss, rootMiss: kept }, …
+       |                                                                             ^
+    125|             "a root path that names no file is cacheable (public, max-…
+    126|         ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  06:22:28
+   Duration  260ms (transform 26ms, setup 38ms, import 18ms, tests 8ms, environment 101ms)
+

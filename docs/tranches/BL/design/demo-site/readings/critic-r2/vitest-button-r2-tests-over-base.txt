@@ -1,0 +1,109 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/demo-site/trees/critic-r2/base
+
+ ❯ tests/components/button/Button.test.ts (28 tests | 5 failed) 93ms
+     × a loading command keeps its focus seat and its own cursor 7ms
+     × work that starts again while the mark leaves turns the same mark back 3ms
+     × an asChild command that is loading stays its child and shows no mark 3ms
+     × the surface cross-fade survives reduced motion 2ms
+     × under reduced motion the mark's slot eases its width and fades, in the reduced-motion layer 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > a loading command keeps its focus seat and its own cursor
+Error: Unable to get .button-mark within: <button data-slot="button" data-emphasis="secondary" data-tone="neutral" data-size="md" data-control-target="" data-press-armed="" type="button" class="button tap-squish focus-ring glass-capsule glass-capsule-hover" style="--glass-btn-press-t: 0.0000; --flex-vel: 0.0000;">
+  <!-- The library's ONE work-in-flight mark (#28 W-FEEDBACK-MOTION). No
+             <Transition>: the ring hands off to the label the moment the work ends,
+             which is the hand-off the register names, and a <Transition> here would
+             schedule a rAF shim this component's contract asserts it leaves none of
+             (the EasingPicker precedent). -->
+  <!--v-if-->Saving
+</button>
+ ❯ DOMWrapper.get ../../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7182:15
+ ❯ tests/components/button/Button.test.ts:251:29
+    249|         // The mark leaves under its <Transition>, the clock its slot …
+    250|         // hidden once the leave ends.
+    251|         const mark = button.get(".button-mark");
+       |                             ^
+    252|         expect(mark.classes()).toContain("glass-dot-ring-leave-active"…
+    253|         await frames();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > work that starts again while the mark leaves turns the same mark back
+AssertionError: expected [ 'glass-dot-ring', 'button-mark' ] to include 'glass-dot-ring-enter-from'
+ ❯ tests/components/button/Button.test.ts:265:32
+    263|         const mark = button.get(".button-mark").element;
+    264|         const ring = button.get(".glass-dot-ring").element;
+    265|         expect(mark.classList).toContain("glass-dot-ring-enter-from");
+       |                                ^
+    266|         await frames();
+    267|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > an asChild command that is loading stays its child and shows no mark
+AssertionError: expected undefined to be 'button' // Object.is equality
+
+- Expected:
+"button"
+
++ Received:
+undefined
+
+ ❯ tests/components/button/Button.test.ts:288:46
+    286|         });
+    287|         const link = wrapper.get("a");
+    288|         expect(link.attributes("data-slot")).toBe("button");
+       |                                              ^
+    289|         expect(link.attributes("aria-busy")).toBe("true");
+    290|         expect(wrapper.find(".glass-dot-ring").exists()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > the surface cross-fade survives reduced motion
+AssertionError: expected [ Array(1) ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/components/button/Button.test.ts:332:21
+    330|             return css.slice(open);
+    331|         });
+    332|         expect(prm).toHaveLength(2);
+       |                     ^
+    333|         const press = prm.filter((block) => /--glass-veil-rung:/.test(…
+    334|         expect(press).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > under reduced motion the mark's slot eases its width and fades, in the reduced-motion layer
+AssertionError: expected '\n' to match /@media \(prefers-reduced-motion: redu…/
+
+- Expected:
+/@media \(prefers-reduced-motion: reduce\)/
+
++ Received:
+"
+"
+
+ ❯ tests/components/button/Button.test.ts:347:23
+    345|         const css = live(STYLES);
+    346|         const layer = css.slice(css.indexOf("@layer reduced-motion"));
+    347|         expect(layer).toMatch(/@media \(prefers-reduced-motion: reduce…
+       |                       ^
+    348|         const slot = layer.match(/\.button > \.button-mark\s*\{([^}]*)…
+    349|         expect(slot![1]).toContain("transition-property: opacity, inli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 23 passed (28)
+   Start at  08:08:37
+   Duration  1.01s (transform 354ms, setup 105ms, import 517ms, tests 93ms, environment 155ms)
+

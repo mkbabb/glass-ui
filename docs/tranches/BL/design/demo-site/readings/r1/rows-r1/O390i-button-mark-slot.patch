@@ -1,0 +1,160 @@
+From 9984cd8876dbec2597e31040ad604ae149ab6289 Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:47:41 -0500
+Subject: [PATCH] fix(button): the in-flight mark's slot opens and closes with
+ it
+
+A Button that started loading grew by the mark and its gap, 24 px at md, in one frame,
+and lost them in one frame when the work ended, moving its label and its neighbours. The
+mark now sits in its own slot, which opens from no width over the ring's fission and
+closes over its re-fusion, taking the gap back with it; the ring fills the slot and, on
+the way out, fades and draws home inside it under the register's leave. An asChild
+Button renders no mark, so its child stays the Button. Under reduced motion the slot
+changes at once, as every transition does there.
+---
+ src/components/button/Button.vue       | 15 ++++++----
+ src/components/button/styles.css       | 38 +++++++++++++++++++++++---
+ tests/components/button/Button.test.ts | 19 ++++++++++++-
+ 3 files changed, 61 insertions(+), 11 deletions(-)
+
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index a0d5aeb..7dc52a9 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -184,12 +184,15 @@ function guardDisabledActivation(event: MouseEvent): void {
+         @keyup="press.handlers.onKeyup"
+         @blur="press.handlers.onBlur"
+     >
+-        <!-- The library's ONE work-in-flight mark (#28 W-FEEDBACK-MOTION). No
+-             <Transition>: the ring hands off to the label the moment the work ends,
+-             which is the hand-off the register names, and a <Transition> here would
+-             schedule a rAF shim this component's contract asserts it leaves none of
+-             (the EasingPicker precedent). -->
+-        <DotRing v-if="loading" class="button-mark" />
++        <!-- The library's one work-in-flight mark (`DotRing`). It leaves under the
++             register's <Transition>, which is the clock its slot closes on
++             (`styles.css`): the label beside it stays, so nothing lands in the mark's
++             place, and without the leave the Button lost the mark's width in one frame.
++             With `asChild` the child is the whole Button and takes no mark: the
++             <Transition> would be the first child and take the child's props. -->
++        <Transition v-if="!asChild" name="glass-dot-ring">
++            <span v-if="loading" class="button-mark"><DotRing /></span>
++        </Transition>
+         <slot />
+     </Primitive>
+ </template>
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 9cdcc39..bbcf4d8 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -49,7 +49,9 @@
+         min-block-size: var(--button-size);
+         align-items: center;
+         justify-content: center;
+-        gap: var(--space-atom);
++        /* The gap, named so the in-flight mark's slot can take it back while it opens. */
++        --_button-gap: var(--space-atom);
++        gap: var(--_button-gap);
+         padding-inline: calc(var(--button-size) / 2 - var(--space-residue));
+         /* ONE geometry for every cell. The edge is present and transparent at rest so
+            a toned command re-points its COLOUR alone — an edge that exists only on the
+@@ -120,10 +122,38 @@
+     }
+ 
+     /* The in-flight mark rides the glyph rung, so it occupies the label slot a leading
+-       icon would and inherits the label ink through `currentColor`. */
++       icon would and inherits the label ink through `currentColor`.
++       The slot opens when the work starts and closes when it ends, on the ring's own
++       clocks (`dot-ring.css`): from no width, with the gap after it taken back, so the
++       label moves by the mark and its gap over the fission instead of in one frame. The
++       ring fills the slot, so it grows and shrinks with it, and inside it the register's
++       leave arms fade it and draw its mass home. The slot is its own box, the
++       <Transition>'s root, because in Playwright's WebKit the element that runs the
++       ring's keyframes did not transition its width or its margin. */
+     .button > .button-mark {
+         flex: none;
++        display: inline-flex;
+         inline-size: var(--ui-glyph);
++        transition:
++            inline-size var(--spring-dock-duration) var(--spring-dock),
++            margin-inline-end var(--spring-dock-duration) var(--spring-dock);
++    }
++
++    .button-mark > .glass-dot-ring {
++        inline-size: 100%;
++    }
++
++    .button > .button-mark.glass-dot-ring-enter-from,
++    .button > .button-mark.glass-dot-ring-leave-to {
++        inline-size: 0;
++        margin-inline-end: calc(-1 * var(--_button-gap));
++    }
++
++    .button > .button-mark.glass-dot-ring-leave-active {
++        transition:
++            opacity var(--spring-dock-exit-duration) var(--exit-curve),
++            inline-size var(--spring-dock-exit-duration) var(--exit-curve),
++            margin-inline-end var(--spring-dock-exit-duration) var(--exit-curve);
+     }
+ 
+     /* ── The emphasis ladder — three channels, one rung each ──────────────────
+@@ -303,13 +333,13 @@
+     /* ── The box axis — four rungs, one derived pad, one gap pair, three type faces ── */
+     .button[data-size="xs"] {
+         --button-size: var(--control-h-xs);
+-        gap: var(--space-residue);
++        --_button-gap: var(--space-residue);
+         font-size: var(--control-text-sm);
+     }
+ 
+     .button[data-size="sm"] {
+         --button-size: var(--control-h-sm);
+-        gap: var(--space-residue);
++        --_button-gap: var(--space-residue);
+         font-size: var(--control-text-sm);
+     }
+ 
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 3735657..682e320 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -243,9 +243,24 @@ describe("Button §5 STATE — three states that differ", () => {
+ 
+         await wrapper.setProps({ loading: false });
+         expect(button.attributes("aria-busy")).toBeUndefined();
++        // The mark leaves under its <Transition>, the clock its slot closes on, and is
++        // gone once the leave ends.
++        expect(button.find(".button-mark").classes()).toContain("glass-dot-ring-leave-active");
++        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
+         expect(button.find(".glass-dot-ring").exists()).toBe(false);
+     });
+ 
++    it("an asChild command that is loading stays its child and shows no mark", () => {
++        const wrapper = mount({
++            components: { Button },
++            template: '<Button as-child loading><a href="/docs">Docs</a></Button>',
++        });
++        const link = wrapper.get("a");
++        expect(link.attributes("data-slot")).toBe("button");
++        expect(link.attributes("aria-busy")).toBe("true");
++        expect(wrapper.find(".glass-dot-ring").exists()).toBe(false);
++    });
++
+     it("a loading command still refuses to activate — including a form submit", () => {
+         const onSubmit = vi.fn();
+         const wrapper = mount({
+@@ -324,8 +339,10 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
+         }
+         // (b) every other pad and gap reads the rank series; no other calc, no breakpoint.
+         expect(css).not.toMatch(/@media\s*\(max-width/);
++        // `gap` reads its rung through `--_button-gap`, which the loading mark's slot
++        // also reads; the rung itself is the `--_button-gap:` declarations below.
+         const others = (css.match(/(padding-inline|gap):[^;]*;/g) ?? []).filter(
+-            (decl) => decl !== `padding-inline: ${STADIUM_PAD};`,
++            (decl) => decl !== `padding-inline: ${STADIUM_PAD};` && decl !== "gap: var(--_button-gap);",
+         );
+         expect(others.length).toBeGreaterThan(0);
+         for (const decl of others) {
+-- 
+2.50.1 (Apple Git-155)
+

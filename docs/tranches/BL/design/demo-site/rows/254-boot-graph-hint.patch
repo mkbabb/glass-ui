@@ -1,0 +1,29 @@
+From abe5de53ffcfe58171762e227acf7ff7e5d81f6a Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:54:13 -0500
+Subject: [PATCH] test(boot-graph): the missing-build hint says npm test does
+ not build the demo
+
+The build arm's failure message told a reader that `npm test` builds the demo dist
+first. It does not: the test script is `vitest run`, with no pretest, and only CI builds
+the dist before the tests. The message now names the command and says so.
+---
+ tests/gates/boot-graph.test.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/gates/boot-graph.test.ts b/tests/gates/boot-graph.test.ts
+index e63baa8..e69eb96 100644
+--- a/tests/gates/boot-graph.test.ts
++++ b/tests/gates/boot-graph.test.ts
+@@ -533,7 +533,7 @@ describe("gate:boot-graph — build arm", () => {
+     // OPEN-P0: fail loud, never skip. A skipped measurement greens a regressed graph.
+     const built = existsSync(indexHtml);
+     const buildHint =
+-        "dist-demo/index.html is absent — run `npm run demo:dist:build` (npm test runs it first)";
++        "dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests)";
+ 
+     it("the built demo has a dist-demo to measure", () => {
+         expect(built, buildHint).toBe(true);
+-- 
+2.50.1 (Apple Git-155)
+

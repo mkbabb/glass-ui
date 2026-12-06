@@ -1,0 +1,928 @@
+From b82e8cdd3c18540e0cbb26722342a0e37247bd28 Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:22:48 -0500
+Subject: [PATCH 1/4] fix(demo): the site serves its icon set, and a root path
+ that names no file answers 404
+
+The index links an SVG favicon, a 180 px apple-touch-icon and a web manifest from
+demo/public/icons/, where it declared an empty icon. On Cloudflare Pages a root path with
+a dot in its one segment is looked up in that folder (demo/public/_redirects), so
+/favicon.svg, /apple-touch-icon.png and /manifest.webmanifest answer their files and any
+other such name, /favicon.ico among them, answers icons/404.html with a 404 and no-store,
+where every one of them answered the page's HTML with a 200. /index.html keeps its 308
+to /, client routes have no dot and still get the app, and a miss under /assets/ keeps
+its own 404. The library build copies none of it. check-served reads each icon at its
+path and, under --headers, at its root name, and a root path that names no file.
+---
+ .github/workflows/deploy-demo.yml      |   7 +++--
+ .gitignore                             |   2 ++
+ demo/_headers                          |   5 +--
+ demo/public/_redirects                 |   9 ++++++
+ demo/public/icons/404.html             |   4 +++
+ demo/public/icons/apple-touch-icon.png | Bin 0 -> 16273 bytes
+ demo/public/icons/favicon.svg          |  17 ++++++++++
+ demo/public/icons/manifest.webmanifest |  10 ++++++
+ demo/vite.demo-dist.config.ts          |   5 ++-
+ index.html                             |   6 +++-
+ scripts/check-served.mjs               |  42 ++++++++++++++++---------
+ tests/scripts/check-served.test.ts     |  20 ++++++++++++
+ vite.config.ts                         |   4 +++
+ 13 files changed, 111 insertions(+), 20 deletions(-)
+ create mode 100644 demo/public/_redirects
+ create mode 100644 demo/public/icons/404.html
+ create mode 100644 demo/public/icons/apple-touch-icon.png
+ create mode 100644 demo/public/icons/favicon.svg
+ create mode 100644 demo/public/icons/manifest.webmanifest
+
+diff --git a/.github/workflows/deploy-demo.yml b/.github/workflows/deploy-demo.yml
+index 298d887..c8cd4e8 100644
+--- a/.github/workflows/deploy-demo.yml
++++ b/.github/workflows/deploy-demo.yml
+@@ -99,13 +99,16 @@ jobs:
+             - if: steps.line.outputs.go == 'true'
+               run: npm ci
+             # assets/404.html makes a miss under /assets/ a 404 with no-store instead of the
+-            # SPA index with `immutable` (docs/release-infra/asset-miss.md).
+-            - name: Build the demo (dist-demo/, with _headers and assets/404.html)
++            # SPA index with `immutable` (docs/release-infra/asset-miss.md). _redirects sends a
++            # root path that names a file to icons/, where a miss meets icons/404.html.
++            - name: Build the demo (dist-demo/, with _headers, _redirects and the 404 pages)
+               if: steps.line.outputs.go == 'true'
+               run: |
+                   npm run demo:dist:build
+                   test -s dist-demo/_headers || { echo "::error title=headers::dist-demo/_headers was not written"; exit 1; }
+                   test -s dist-demo/assets/404.html || { echo "::error title=asset-miss::dist-demo/assets/404.html was not written"; exit 1; }
++                  test -s dist-demo/_redirects || { echo "::error title=redirects::dist-demo/_redirects was not written"; exit 1; }
++                  test -s dist-demo/icons/404.html || { echo "::error title=icon-miss::dist-demo/icons/404.html was not written"; exit 1; }
+             - name: Credentials present?
+               id: creds
+               if: steps.line.outputs.go == 'true'
+diff --git a/.gitignore b/.gitignore
+index 6e3d062..9ae6d6b 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,6 +5,8 @@ dist/
+ # public domain). The π painterly-statistics gate anchors its atomicity-congruence read
+ # against this crop; it must be TRACKED past the *.png ignore.
+ !tests-visual/fixtures/*.png
++# The demo's apple-touch-icon.
++!demo/public/icons/*.png
+ # AX.W54 — the archived visual-evidence protocol: every live-verified wave's
+ # captured DELTA screenshots live under docs/tranches/*/audit/visual/ and MUST be
+ # TRACKED past the *.png ignore (the cardinal-lesson artefact — the
+diff --git a/demo/_headers b/demo/_headers
+index f6ac713..b9ad22c 100644
+--- a/demo/_headers
++++ b/demo/_headers
+@@ -6,8 +6,9 @@
+ #
+ # Every response but a 404 carries `no-transform`: the edge may not rewrite the HTML,
+ # so no analytics beacon is injected. scripts/check-live.mjs proves it after each
+-# deploy. Pages replaces a 404's Cache-Control with `no-store`, and the only 404 here
+-# is a miss under /assets/, answered by assets/404.html (docs/release-infra/asset-miss.md).
++# deploy. Pages replaces a 404's Cache-Control with `no-store`. The 404s here are a miss
++# under /assets/, answered by assets/404.html (docs/release-infra/asset-miss.md), and a
++# root path that names a file not in /icons/, answered by icons/404.html (_redirects).
+ # style-src allows inline styles: reka-ui's SelectViewport injects a <style> each
+ # time a Select opens (the scrollbar-hiding rule for [data-reka-select-viewport]).
+ # Pages merges every matching rule, so a hashed asset gets `immutable` and `no-transform`.
+diff --git a/demo/public/_redirects b/demo/public/_redirects
+new file mode 100644
+index 0000000..51ebb36
+--- /dev/null
++++ b/demo/public/_redirects
+@@ -0,0 +1,9 @@
++# Cloudflare Pages reads this from dist-demo/. A root path that names a file (a dot in
++# its one segment) is looked up in /icons/: the icon set answers at the names browsers
++# ask for (/favicon.svg, /apple-touch-icon.png), and any other such name meets
++# icons/404.html, a 404 that no cache keeps. Client routes have no dot, and every other
++# path is untouched: /assets/ keeps its own 404 page, and the rest get the app.
++# /index.html keeps the answer Pages gives it without this file. A static rule is
++# matched before the dynamic one, and only above it.
++/index.html  /  308
++/:file.:ext  /icons/:file.:ext  200
+diff --git a/demo/public/icons/404.html b/demo/public/icons/404.html
+new file mode 100644
+index 0000000..5bf294f
+--- /dev/null
++++ b/demo/public/icons/404.html
+@@ -0,0 +1,4 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Not found</title>
++<p>No such file.</p>
+diff --git a/demo/public/icons/apple-touch-icon.png b/demo/public/icons/apple-touch-icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..1e9c9f9e3220c213471d5ad5cd6cae09fb2bc407
+GIT binary patch
+literal 16273
+zcmZ|0byQSu)HX~=#}LxUfRxhRFi4A}0us_lNDB%G%z$(bARs9qAV`;VcS%ckcgHYH
+zeDiys^?u)4-&)Tf6Kl?#`|SHZ=iYl?*WOo@o{l;hF(WY+78cn{4VBlJ&$|C!ggBV@
+zn##oYSXdNTFI8R`_+}jkn$+42cv={JT5EsErV+)8j3c4_`uODw+V@jQFU?*#k_gsl
+z50MYWR`n#&%*Fs+!mpi~!L^W}CrQZl1kRYpFQ^`A@b!|9l17@Gy7-)(YR;t^rW<~0
+zesEL9YVEPk|JAIMZ7R|Mzbut0dN>1bfp`kBCcwE5q)uU0#*2YW(}Pobzii3sW9yyH
+zX+i_iJW>R6rWH@Bb0%B>jAjZ&nJ0XUWv+|?(@F|@&LiH9>=ShDJI~`p%9V$jwFVP&
+zYPVZt%s8J9#8ctCn!B$rV(js?;lnk>-3elnB(&|GiVHYjxkBUn0CK{!zD-YPJR}w%
+z(u^p`x{6jN!rXhRA{dPo3VRS?&MOY>vb;l6CG0sX`gPid(ko7pCc@<(brR!GLg(LD
+zaP2<Mk&@5$Prf`5-NhQIoOX%-NWN`?Yqh4Mv!qL=ar?DN8|#zIxKW+>qg2aS@o2FW
+zhxZvdX}d{kJb(4fYfE-5hNQ#o$tYUO`QF?nLKExg@pkq@MuRt(k}Ky&hZYQ}?X%6o
+zl~PWg$9BA4sDIp`ikI@KU-uiI@q+h$iOudec=6RBjsXmt4561iw!>f_>D?=n3uj8x
+zFT~ERqq$uOrmiheE#(<~b~;j?=fr8#D-Et{N~Z)R*M+2N8*n<m`sxImeBaXfu~;ya
+znUX2U11B@BYl<tyeLbR=YK;qbA*nauvC~19-eyEy3J;k!LeJcHHW(<x0Gf9sX4+(5
+z>P~tN%QFT?q)Zgy#8WeXaCBH}l|s3|p#s%nkNAdYfzuT_E7G&(qIm{AOS!^FqUV6L
+zVbE)T4twtlK-w5c1l6VDuWHYL)d#DeE=hqHqu9=SI7png)aO3nEi5I@-YstCRk@hk
+zD08C|V2Q1W)pLLy%UVB`#!l&?$`Y&9kGw_l0no3_N6veX5ycL5QNZ-lr?o{ws3b_P
+z@s<Z8Iw%9;xZW-j1<BRoM)yeR@mYGr2VO#7o+Q?`>!R2uUp*m17hmLu(XM#)Xg=Lk
+zxK}3tr**3_!Som0m_T*cDN@e0mrxIWvA~L*oo_Jp5oa<r)QkQ|;{ro}ZG)0-n*DB3
+z%hoVq5p!dFonB~#H$lbBXQ3|54}6IT<&y}=ItOa9OFFvxM=Vgi2jsznUY8KYMN3VB
+zeytM-F@>dyAJMX~YHa`~IstN%py)|KA>3&9d!A+CmJi)!F@Nx(s_2BQeCZl28gQpK
+z>P3$R%jh)5ARU2^#wdM{L~3NdbxVCV|5#VG^=FjlPl$m;?^GP(H>?_f@|1%|7}=cY
+zPY*O7En)sBinRU*5}RFJ=nbbv+JX?aJUUgMb-JKm)G}e%1G$j>{ZvvAqw&X|kQrBs
+zSv}L2aX|jM{U4cta8w@m18>$ou-YE>d<Ntl&xI8q3yEY5^79j>u00224TBoBM>|0}
+z*U;y%L>EP$@;idf|8+)yLWtw#;(qD$IWFde*}x`ovGRh>6F>wi&!i}=qeK7^6nF*2
+z*jvMv>b9-h2Ms)j_8b74udS>ObUIw(KFu|7!_^(&Ar%nEQ{cz=yz4P835;<M8^AZ7
+zU;lU!gJ(n+djV3RsJs_tl~kgN>jP0J{c_oI2}0**<pupvTGIf%Yrx9+oLCKJpvfP`
+zH@Y#Xyu!*EN|h+!$pwG^7ZLDdr(y>iT2%0xdxC~223SPK7zjL!IcW!IeuNB$5r~~{
+z{kVV<4H~@j{|V^@t2*;aMU=FrZhn6b!^RAH)V|D^Vf0ilc#B{QD7qPu^jRn!qSZ;7
+zHYn{Y^Y<bOHOZJmjtClp1(SlR5}|+p=Y|PqqVh&)+O7c<uweCp|CV#?nm`pj$lX=a
+zZjB4d`2XKIfTpBp*b<r0*yJuy=HA&$yPO^?{44W+Cw^FQ`t!nA*@;seTsN_4aRfY;
+zi#R-=Wc=^gEDW~EAA3J>2t@V|KQZ#@o90>O*$TCR<<;B`{0l8|QdRHVb{)!mP9{y3
+z{L4C)UFW?>j^1dk;UQj4D&4`nUfXAj9GN0~k`LCCfn$QjT|YB?AS?67u05*~@D8En
+zaP#j%KJM!)&H-A+nOAKIe~L!OPl)2F%p>}ZuxotgA_Efc6FxrXeR)<GB`w7Xd=36!
+zJvej~Hm~bdcDcVNR<r13`b{2Z@UwS;t)EYr3$GSmPQV5031v?6T*rAe3JG28Xp4a!
+z7N+QltCVCjb7U}43?_8Idm3bY2HviTy<Mx%X#^9E>Q&#<I%S{KIBNy{m3#<I?ym_L
+ze!iQs*8q=4xxP3-l<4H%5#Qgxu0&nrypa0F;=qoO#K+bARDkV>N4J9uE0z*EE-^@&
+zXsg|=k+XIy%PHz<W3>i$sgItmp!e6m>D~c-%OGg>Q^vySqT%m<F9#~~!NJ}{wr|C4
+zE82HlcCz>W-ZUJgMwBw1@J&A^<mpp5%Bn!9>6|AdP`BYFZO}-Uu!ClQSs?EqyXe0z
+zz_b&ec4yv&N?qsfpvx5-krjdb=CwQV-(==zz&AzXf&uXKF6x}4Y#D;)z4i&2+t#d4
+zoV5n^;V!h#)vE&>Sn7Yr*RM25e7S1blFaFoeQTTfrxz-<sVXA~VBJfaDjp6nd;Ru|
+z^Uc5Gu{3Dh9dzg})?^DdEv6QY9b}`E`&hRJbrCY9c(8C0vJT+^7w`PL=k5?fZ|^<O
+zv3N^Rj(#0)<yG;h18on+#E26s^0h08;)_ZgoyBLT1km}o)gD4=Kr)r(7x}y$ohf=n
+zBh@tMeJDySSs;*dWFb2gm?8B@s~2E$#erCNXTT%~x!&&YT@OY&WY7mWhHVPhUno|Y
+z>DBq@dsUnjDH0Ulc87xKaU|F)KJkvx5BP7*b;t*tLb^{+$Pv#TEY=CoWf%Ed<{{K;
+zFMK<bh8YNiMoM7n1ooprz*em&AZFt|U2`DEf7NmRuTL;wNR4@nPvp-d8isHlZo>d0
+z34OGFAAc$FWU^tLy3{gD8{&ID5aCXL68cd+0!YB;M}fK+27-G!JgA5fQc~!&XkhIX
+z09;u@76aKk;}5(j{o)sv85R+3MQi;!X!@n<a@R3T<CB;-^?^c!y_kW7Ye#nGn`Qt~
+z`d@>T9cVA0vE@<sy8t8`WqEHxiV*ceyJ*11_&_D%y>r0u^(X@OY~exoA1~xOZbF{|
+z=E;hpoErEGsx$S4UyWFzc2*B+t>zN9hwBB(w@%u$b4hp|>-%k&o1G<2)5>MH;>>2r
+zjdh*C-*&Jg1&?#UmV)I6J8wQ5Bx_44ePet)Dr^)ysrfp4i*2<{0gggf#omOBgM7h?
+z@n|hi4_r{Qu@WxG-psOScDXz0U5BZ;?2Q@P<}`00%got4Lp94ropNjW*abRQ8SiEu
+zQm$>~H9nDuNU4hmtxG8AjP<I{wJ`mpxtRV?{zc7o0!;lzT&q`2j5d805(t|^(=@ng
+zv*h4_wz-G@<t5ev5tzWA<;n4__<Sp*5W**iZ2D(;@7h*(jFtbM)~$9@C+f*j+sXy}
+z&qZ9R{gHrJBI`}XAk@`px{{dR^4-6pv$-O{lBWCl;i_U)YKFZqdpVI7rhIqg-Nn+H
+zybfZ2G@Y?X3^p)=J_RM}dT$QszC%xtkT`dsba!(Qv7C>bo_N|*UMyF#)~8N-1YE)Q
+z;SY_Tnb-JMzMT(LCqY#zY?f!km)rRW`J<=6n_&iL&bDbfKJ7#<8`g5SSv?oNt687B
+z_M5e2?vlfha){K{xqS&MihD!7el4dACG5Mu@dmx`-1er3U$Wp!-B0np%&^+n4gWK8
+z!H)M1Pal9b_8hD(KSu}VCDus`;(#mn>ofJM$ejIb2nVCOinw6OFGKrQ2MITF^kK*P
+zjpRa_A}^A97W4&j>1C<2*m6x252SS5oEkO#_SVs=^wZ#gx1n2vO?}QZp$j_ffr1Z=
+zN}onw-??aPYN)|#=19(WXFrxIETCPM7r+O8wO|_UgN4CFB2gtP9Z8R;rCC2&7XQA?
+zdigWHl6ul@a-|*rm9twOk(}BAOtLZfbm6?{?jmR4Z>H~&2$Qm50SRI~=S~gn(VuAA
+zsZI6>ZPl)Ho)ldpGUcWyY?MduuSfdoaRHcX|7U#}YV++J_<rujD)&p9FQ;nx7~ist
+z2xI%r;VKiTrrPlXC^??PL`fjY<5h5MlZrxdsK5{b)!V->6%X^fHv}py`zI?b6v!Tb
+z?(b*^Lj&ZI)kUs++ORx&`{LiQE=_x&{Tu!5Iq9bDN2tjMz<9v(rDG06uCtJ`tW6vP
+zKLTqq-iT3D6Az(xIOC4m+7Sf5{7YtI@N*?7ysNJok5tIV?F4n+ba7%<{k9WE%rQDR
+zLc;&V2~B&s>(>e0<QXPNxwh1pWj)8OO|cWG37jjl^qj2RDxu$#O4GnHY{54VV8$QW
+z9S{@^*s)D<#pBS?V=TSaKLoac{B}nc65bKhcp->Exd=!D|M!0y2#PfQb#>hwq(esw
+zEIsEUb%S@t^Lbb2S?ogK(M_AA1(6ZXXjc_3C}E2rsII6YKsBHkK`T?i(-<kTbpd~0
+z`uixQ76+8{d;y&8uTj40Ab@6lk-+?Nq0L5s(RQ^gFYeis_Kd3)P2AO0q~dmM1jYCY
+zJ(}U;yvz$0lY)ic9I3Z3?7@-H(oHAUAN6Hd%N>Z2Fz%e!Ax(A+l*!AeRADnSvvGOZ
+z=1aGErJ~Q_pw+wQ+?p&GAv^xfR29~o!Iy7de!FD*uEIzi)ZgZd6n6Ewji^MBow^0P
+zL$V}J=G0}0kT1~HIhhZ`z!H>P94;^?O~*AMXTxk(P}pZM+V&>BUoKa?%6s%~L{mg(
+z<08S;gBY#%<aXqOtMc~Sx$==0`tWWKh-|DS-O-ma>7P%G-AH*QE7%s))3!am9OBi&
+z3C2?V_YsxClMrMc`$_ybHI{*JaFa3t&3u~9^u0_j|GN&}*v3VO{>+Z(AtHab++o`0
+zS1+tU&AVT)1Q+z{63PgoLQhN%OM&fVm0Y&eW8c)?6_bzd%RovNVV=8^5dZW2e4SCk
+zBQM>7_iNE>pP&2f6t2ucwhzU@vSO^Ml(3D$qF7*pFfJyuE1<Rco>K@Z4!3*?q!wGY
+zd~T_Kf6g3aZX?hk_T}NB;=-PpTRfxv<RI4vlktgmd{dW_@T3B>_5fVAZACEw_Sx{<
+z^9E0Ot3&PrZ-j`b_WGVK)4_ac8h+~7)y852;;N$x7AEL8B8n(sF3@%OF(%S4E7)Fj
+zhw>LQD^Yuuq57d=w5ZHiP*nlTkEvJQq3`m5qL%nR`cT+uY-*p^`lUz?dMr*n>*lWC
+z-S5Fek=~7Ij;`h3od4zbYi_gv6ZQI54<D{?_KMTL;qkI8hz;*w>9J`2l>f^G5RCSN
+zg4Bxsf=b%|oaf6tZ$FRHtw1hT`lXL#Cd?-OX`-gGe+WB+R#?Wc#11v%f*&8f?*^c*
+zbuQg6VVy*zH+0oJzomGDvh=carT&uTZ8DUUf$E3<Ik~k-g0~ht6rKslvoY6hSVDyE
+z`YL~uK)D~j!H9+8AX<Gy66|lzaramDy3xk*YelT1dN`m^)d4Xq=l9*Qv|x(*2ygW9
+zLapUP#%KQ>wht#^8eQ?M@%>BVAjxJw(Nz)#cpjCj5Dv{2X(98sNs+Axo&Y>4s!-Zz
+z!l&2#c4v?8Lj@2^X;A64<#q+|iF;S9W1zlg=G?*nV)-qKzwDhO)Pn>BbNCMd>FKel
+zn^PV9RiG5j?S)PW=J(mXD!C^({thX&Krf#mD}LlaHNS(-4x;1Av7*UE-Bt|J9U4ou
+zgMk#2OSx6yE=N<E@1nQVclVy<r&vLT&g6AMFNlg2*S>s`+lZjNAg`OYw++1R_j$K#
+zycj_<u=}0B@?Ns|i(hE|lSprChW{`#!`n^cgJy36^q^d67!U)l6x!e^9cvwD3c5<c
+z#cHwIpDp}`tnoi~=x>LmxsF*`SeD++oO{{@8U!$_uGtF0yuNa+3h$d2b5sa*L}$?7
+z=M10dcV31BFE`mgF9Dj?K&$vCGN+4x`;gtY3kD@J=IiQ`=t$;gc{seHVGu{*4-dOQ
+zBG4j2IVDgz0j`eT>`Spk)QqKWEOWY4pPDz<`Rowq_6lu$?{XFed#qCQtL`&!a#O&t
+zqZ~pn-!&xoXa(LCJe$EP3tRnctU&AAFBR>F{(EubvrMmw47vU2AA)j#{LLUtP4m>f
+z0g%0v&w5RFnge;pCmd4PmY;>*>&SnoBdPo(rfwT9>F$Q!PYF6KX(SP*3A=al1g+(2
+zB80kzX|9-7-|&pv-6lZO24sBI`JhzkL86%-0)qY7I35(&OHr_Fx??J8C_N7r-29We
+zP6y)Qb4p^Ge!PSRq8RkP(l7?%y&2&)uagO3ZbMbyrdS?YN>##RKg_>lYCJu01>FUD
+zB!>iuZA4Vg(TBvQ<J6tAmy6GL0>XJQNa5Et|CCbfs5)z@2qzEB{mld0g6Dh-Wnv<O
+z*`@Ge{yHbWK;Wm_Jk)f@PlHUaWn854KsuMfGfkg!Xe=iwC}BedCK?49&6aPu{b%W2
+z?d<W`$E7n-@1e3B*zVY1#?~i}$2)qVL+NU>39MHCwg1ZWz&Eq0GAPzW<0|*Q_%cRX
+zk0E3T_4*-Yozwb;?cMSUL)(3p<b~%sHE`XuL}3n%aPPdl=h{mP0<Iv~HwLue5xZM>
+zG~nY12uF<D74)Y&uO&jdA^X?W*Uj&a%Wd9%-X}759}5c2{yBrVMh6`eH|Y#v(Ou^e
+zeSFu2oova~q*%%C^0Wp9BgLTP@lS_&trvD@p#yVkpH2w3Ly`e4W!EfdDvI$!%64^l
+zM7)=-h7c243I}O>zK(l}AXl7#;{Fp_l9d(gpjy-`n+WL5FSIr7+kEz|Kesa(Nt*h$
+zPE?{b?G>&P37hwe-(gj$6FQpPwbA*M^v4sg$qN1r@0ne0{75CF1%7su_ua1rc-_vj
+zY)mm~^8Wsh(kVpcDaR6jy-P{Mrb$iSDTH*A!UudEB&{5-ses`w3h34g5>0xUH-06Z
+z&|)cCSe_<AgEG2BO?Zs*B4kP4uAM5lPmc_*)JmLA|8@1A60c4kL`C_%trR1fB|3hb
+zIMFo#jvXOODT=r>+fYvz;KSwKB=Ckql*k_^5;kC2G>1T#HPCure3AY8vnRe;YhCzm
+z9q`5dUDr$hyYGEZI*}rA?qh-%Auz7HkD-Iiyee@D$=;$g=j?GU=h#E9o_@?7x@YFD
+zn$cpb21cIP<$t;BhfR$PS)A0^NVu(MAEjn#j;19GoabjkwB|r!cmDAN-Q>4_K~&(n
+z`+@F!fC=|JVigenwsL8{*TvOjWFCA%MyNq?CmX7x_#*=bX?LGudYu)OaD9mb>YfSd
+z1X#8%n&k!jE=-EECsD>Kdn>%?b)hZldipg^Home|r1@Ip)NR9YZW+9WFG6c_)1=NI
+z!JG=2VIfax2=zXLcAQ^fudwYCTmw?Ztg(W$25LMeu7J%Am!o@p8~f$urt;orZ9sSM
+z+5IH^Z@^b<wjXapd_|@OdpbW{<rp{}dkwx7Bc8<jc>l;|$i~YyG22!VjN*xlER}xS
+znZu@Wt}&6Q#{Q4OIdxCYpaSUU*XX~}dRGE<8E`|tZ!AsKNiTKZ79M3E?Jr2Q&z76G
+zhvp_cwPerj;uf)2i~~N*fbapUmAeGDYsf!_nWC-rKhC~>Y}1A1HJ^uE1|Jmh)!gie
+zqR-d*wc*8i*1No`BkzyDE#fBc!myKE&li<4MJzot;=X?Pp0-Fm=WW!{bkpv<z4=^H
+z--{$Qbt;f;Z1Um=$R8$l39viB@gpyUjDp|^$eM;$(l(aU(~P*k#!SC5ke0aCbnJC@
+zGH4-+dB@AX4-NA1PV7oiUbucV+^1B>Q&%(^!;dE3)m#CIs-puLVi$6Y!K-vKIk8Iq
+z9<HlRA^x(bFHi5^`z!=PiNf<TE=VFThEiYL_PP|N2;2a&k*w9x0YC5<ou}IG3APu@
+zga!CbIz5b<Hh-7_Ei4Cwc#BI68EXGnkL-!$6vGH`da!7YwJb(P=x%I(M-Dhof-Y!3
+z>J=A$1mH>4N5LsSAQYSKGW%ygcfZzuaOeWeU7BRYjPE36f7%#GJOFwZn0=bZw&Qd9
+z88(_;0U>2+-LLq_G=25iLfz-IDsbeTnQ^<^B{u?Vbod2x%;jmP&y->Rq04XSuaPM3
+zv#}5Hw%nhC45NcYx(G|vx}$=Gx80*vbpsUAb}9LZ@OTJn*IIW3vdpkf9_6hzMf}E(
+zg!zoZBTlmpwkAQlz%LWOzKpz*kZ<>*QxCr<HhbO*$qWTPs~g0}w?k-1BwhnJVzCuJ
+z@8W)|F}Wb+5Tq-Gc6$nI_T2-Xi7or0a7QFU*0u1{`1==eQ0dhR%_r?QyfF%QgtfRB
+zKpy`JJ#p|_iEw%o*eybg*k1>dA$!8Pzc@|yomp!)eUfD@Py(O67-hH!A?B7sQzRCE
+z{H<A!m??&_O5cn=(};WYGUqR^c_;3-TXh>N#y=DqSJ6#mF3aC8BacJrSufp@u8gLH
+zZpK@RZB?80i(rAWY6;wF8tnKN=n2*|c0Y?D(76U|U^&dIq8j<*N2ci31?-e78=RYJ
+zZBXgdNRNIt2FB@$ozY>RJ?jN2W>qI-;eH(549PU^(3DfIV_Q^l!QBJm^+zJV_XdYr
+z40zy$frsIa67DUP@Q~b)-*4zRS=Or$fiiLIiudMD1f;L**MY`YP}IWoEim5I*s7@o
+zJ3#WEnL$)%LIROv;kay091O37@zS*CgGPNkX>f8ZU68*AU;ZWc+IzgQVB^y0tD+!M
+z5C=EjqOgDst^2f@&%32PT9<YU`2m>b>15(Lbelin&S+R#&4}bu9EUOBsV#n$cP~^4
+ztycoMO?Li8C#}Y0R*mnHHKN%nxEK26om0aaTL4`Fs%r)Zt2-qKn0Ae?hX;<`VG!lp
+zVm&)_Ia&9w$9XGrj*FLCEcQgae~_|2TU*lCi)25pN3y;OSB?vrFB7PM%|>1X+5h+c
+zE+I*qZ*(c^qMtU^Q!^Ilb^L>*pfXcBPwiMIzSb>(eb)C`8ea@<U)Chcm-g9$RNHzQ
+z4F!VjuCzAhX=cK{r_OBun609y%gCa2wB6S}iO;9?rA`L6)e(1#ti!GW1JcPQeC+Tp
+z3<&i4tX(ZWc2gd;?&xw{!S{#jf#C|IvLMO66h5U+4aUmuu(=>nNtZPbyZJ#<(AL}u
+zFz5#84F*1L_7vFE+!US>4Eh;9zsO96z4oxPw{YChW6lg+;WY|WBpKPuWq>k=p!A;-
+z5TiVk;p%6}bY8T}Ew%j?H2k|#HX$yOuL}}}L+P>KBf5tb+n~fQ^#+XU2VFJ_2Ija=
+z-<VWQC>cyz1`&gz88`pv{RwtSW~VrHv7(SW4*afTJtS=m*T6UuA?4pwnv0@=ddU2S
+zZE#h${8y_xmIfa!-<a>$OoQO405!I9JZvWtgral{W@k7Pq0oFRFFgCpHi?=4v1ak}
+zY`Vq+Hy4|cc7|niiM7dc>}u->#P0=91nKVX%C_uZ+wR3+^<v2WFLBnEWQxryxVrm7
+zX-6PrAp1$j$zo%r=Bl#Hlb!qt&}N+`0!w3$r)G?DAZGJrKj`q;OQIGBg}AZ~QZ^AV
+zy(hn|{`O9^e9V#Tw>krTk=sc^dHcG(;f0jGR1;(TV6BO&B=#v#Z*2{Rh3{m$1{A(~
+zbmV>2o|)YyfBEqZES>Fa2(I2sWBR6g9r!-frkl<csjSM{`52nJ4)nXxe~HeeNsuwM
+zGVF%BSQ}>HFkeXlqgM@2n)Gy))8+3DUwCIJ2d`L1IY5%Lw({pdjJmB+U>-NlC!etx
+zUNyti-QP=BNGVt`oE_tljFkSF4<VGsnzzAU7=JvW@IkJc@`K`Uh#ewQUa4IW5RiOt
+zp46TB);U_;PS!R6n+Wt(_hGVgAL#-r_M{7G&2B{vN{9OkoaDehmf2Jd3gOC5spmpw
+z&i1ezuK;#`5-P{bAjN)Y!mkj<*>D~qM%7V5{bFlb-9m|pPW))fSVyKkV6+(QP%h2$
+zNatPc2ZWWY-XuCUAk}h{nIkJ`p6=T*uAwr??>YmG;pYR;pYr+EWvX}P@pE!^Go}zF
+zHO>8QKw2#DqABIq0LfWS5QXSIa1kix1Jzv80jN`bid3-5V@d*A6+(L9hH1ECpah+d
+zup6^|Ad!2CLyia-w%Ayn`9UlxgQ%~B@+yVL=GYhf$Wf5XiH%;|f4ha}9n?DGHzZv@
+z03CFBH1cS4uubOx_W+2X`)v(G;NBHMdIuJhCH3y!Nh`%tezjyQi8zmXo(5*7<m4WN
+zCGG)~IcyFa^L<(3^#)c7`#?ei>~#{N6}H2BmNic>^iZ`3We;%+orCEcSwopCqij%L
+zF(OoYHr7k*T-l}v^K9^MlBb0NBPKyO_CXM)3MO-QO`JP@Eg8dp=)4!!!Ea75N5`XJ
+zc}kGM?xTc+ccTo7@s^Lm6E*Xw+=ADI6OcawvJpRWP(K%anI36Ar;rZ++syD_EZ5pm
+z0Akv+`fn<xKN>JsxGAcOeF-Np-qw5Jd_I^bgjx+78vnsM0NuXWw!SzpZl^VXStl8a
+z3;&9xBLvZ-*N^1&Tt?58eIdI~8FDmo2oD_`0aX(Ip+fU&lv7$SZYg_~#Pc0+s~qw2
+z$De6R?y_7ObMmEYqjMd@&T?sMEtWzRBh#+||IWT4!z*aLNS#(rnp<qz{xT{C0~2nw
+z7h%{+=pYd#B1R&L3M;?Y9AkxmtH%ugmkT(@R)8nWWys;Mej-0}&yy#ldYc<*)Y~qQ
+z9dr9lElXKAg?7dpRjrF;Z_CNIvA}TUX(nh5afi@BnTV(uzbK&GCI+@HIP)UbtCgui
+z(J;;&hBwg%MH9WyvV1#v+~B20e|_5h71=N3$R)<ObLo}&u9L9Xx^Nh!gqhIuMJURg
+z6hpmDb$^R*kY{e3<(EkiMUFf-MweC{UxBJ<>z3z#^tW9eM?#*dD6FOVh-))Hj|WZ>
+z5F-YE@ZYOP0V#AdE`ErNi;|^0B`<$1E}=MID;~g%rFeMF0y2OF8t9sMiXC=FnM?__
+zpz^#P4-dpE2H>NDM@6b)AZZ&EKi%{EAHCk87GCAI#ab@~977L)cGNrz?=JfcI&xIs
+ztP@zj4g;1<fmB?(c5~x^3CFCv)Dod0iFY1>q5<(<{`7kqpRuq+Dux_rkr`B$l;OfG
+zBVNB%7}p7JpqC~KkwCF&^+E_ovB$|&2Hbrc&cBOKHk?NIe3e()&lpc}A2<Y3iqM4o
+zMX}uz$c|eFZ4o@)8{=%SVn4llv;64UH7TDrdH83IEj52-&FX*L3T`ZBQjFrh;Th4K
+z3I5qr)HeX_BRv$=)qJ)1rU#sWjiAjksEX}grti8AOfYwKEPuMjrTc!C`UX0qQ^T^B
+z6$|W|Bz4{8Lg^m?FS1{7DL5xzgyb6_E!g@&R1&ZlOiRFK8r=tB@%q9nIlBE=+{D8t
+z*tP&Fkd+Y%d-?{zZ;BPM4a|l|_>%~SOMc7sm(P0lW<&<Bn~Bpbi9U#j&%A8elMCYo
+z^gpe?7dhk23DXz(fH(T%Luf~8E#aU}lF|_A)XJ8h;RmzwF#1^uON$!>ZwGRTVHt&+
+zc@uaENHa%IjNa}rGyg_e*ZVMoVRRbs2+%{48An9|9jl-o<yE9GUX6Z89ZKz;J`Gq;
+za8w1QzYh%RT%<VtIn^FpWo74IZ%s>mmdK-e)k;{)zfkXjG<bcZ97<&ovjaZn*1<{5
+z3Ms-S{|!kdcDe?SfpX6W-7+Z<$|}rTfBzb{m<e_vpW$eZ3Fa*38sa`u*Wn*xr#CJ+
+zbG<>3Y!C=N3U`7#U8_c&GtksX#-w9>)7G!X5qA5Zk==u++{?>Be<cQadf(+I1C;Zv
+znY)?h|N21W6_BdwJ>tA?5DyNiNR)NBzx^DL@rm?o#U24E$P7lQF#Q3~+lJ@x=?<9h
+z@puOzLXon=`v}N7mP3qWUyoSlWUDV(<J|^50n=Lr5T@^98}wU#5Ne29N^d}UG~;37
+zZtG&3i5YrT081&)m^lgJy${r4E5BIRxPeag|6)RVD#rT>JNW%dN9k{hK0;v_>zdu=
+zt4%rJ)0013cv0u<SDL#Q{7Ci(dFUW)H9{r7m72+HB%hmBlHoJzanKPn&v?2%GT6Bc
+zZ6aIS)^%z;2A@0xHfK0>%dmDllA=P|wpMRYDG$^=ydwDsd6C5(2g^$kVn69%-2;Xn
+zEI4sSH~u6faumdUBiIPFf6(jirKZ<Lvd2cXutz^JwSp6DaUL*e(VkURi{rWVy(n2!
+zgArVvhH{1ze)fMwnX}(ddc2P5JV@a}pTpSJ#`Q0u`7<C4W7L9u7xT*fQ&_+GPrQu?
+z%~}gJG6M%UTunTjNC%BJkqQwqWXP5}3;P?W_<_D&92GCabyOA4&TY}9hU+U>*I26k
+zJM3U!+m86#2+)+Z#96K#mG$XAEd=hbD`>)P>dX!P77+s1ZU`T&_!q=yx7>PwZFfAg
+z2G+f2FC0P>BZQ)`IS`$_xEkE7=HmX+ewhUEy>cRGg7#GFy35y<y{4cr#2D))@S-;=
+zije67H>giR*vJl+H=ow)#r8|jUYUvX*O%llvZEebYVe6iz(aT^K23hX@daj+CEP$$
+zl`@vTB*O>JZ?n%WY-$@EKo8Eme%fqxR;ycH2}bF?yrN^(R|`bxL)><u-Ev9BAEJO<
+zTLda<@3K|@T3E1|{CGRa=zMA}E|Qx>oYb}~BsVsW%WLd?W=Y81#aB5{-oh|GrG?9!
+z0TH`~p5A%sjbX4~r2m{-Bg<(s_|_;DS*Qm0nNcR|`0n%CuI$GqUOnVhOXEF4z1-Cf
+zVP)}Sm~{`Ebye(<2}t{M_z%bo%$hXDC%|<(hG>JUU(d77u({I0+g(Q)?ftc>jXZ!r
+z{QP45jDg$t3l6$7+Dowuw0&^(60t>i4Q;#mB$?D=)YH`@S`@9pQO3#x1!wggcO5iA
+z7u6C6;wAxdq1-tMFl-Yv1>7kN=xrJF8jVSfXwQT)dG~&thb#^~ef}6}n3_}GBqH$j
+zroT(xf+)Pp)dn9WY>p-b{aTT(T(#jk2N-?CM^$^>w+XE^HWYnnLmj-?7})0orv;Hs
+z7NsZ>`hi7{`_h(w5CgE%zdAL332$%2E)dN_w1)Kp40C`z1rQ1_)|`-r?M_jvUOQye
+z`S;+R5!O}Iq|_xbAI-nOmW)R|Pbw`{n?8%d2$&hrjz}3hcBSVh>sE-K!-7=5Ab+<$
+z`9e`CAN*+H!tBRg+*MPxYzt(0udZ*BAbQB<Eu!?xu~(S5_?Scm)yl!NfW!9sZ`8oH
+zd)_O-D4$22HiG?`c4sqwZ$l#DF8W<-+ZOs*>?#36ARE&;@S5;+=w1+m`&}jExYd6s
+zu4k;`$?vWO(XJ1Cl+YtL@SWOgCE?j2a?M9BktNS!A{H!2l{~v;w_fZ5Rm`U{8LI@`
+zdH#zG*dQf_Z*yFn=eDCaNj35bHl;H^s+Xevm7d0N^)n6ZAEwZP29E|4kAN9}>*}H~
+zpuJwuocwBUzriR()ZuaoYEUEB?@qc!{mV#Y{@rWD&;%YmVBEL!E%P8_RHWr=zb8j3
+zqgQWXj%l{v#*(X0B8WjR#YUPX_I_Y`Qt8|A##%u)ZBO2WrY{RE?+z)o)`3o^fP9Ff
+z$e;bAZ<u8b#>9pOANR5rPWz=wKEOLxaq1Ac(HxVoSYjtvoxK?%kO+tqVKu6}52Syr
+zh2k^K=paW#M!)KZx|qF2pYQ2v%f$4aE52+C_26xT@KwA>SPH3@Z}XxvPpta2+{C~U
+zBp@hQz3~jwRP!Lsg9xGmU|1iQj{AD1(kFL1Nlhs<rK$btyY;G~acQ@DL0-C1z?uS0
+z&Y=-~VO>K)Lx?jX_l{CT-0LSQG4Pia8$J)}#hx_PZaS3@|B|tEIbCX&>lbZ5@0}+~
+zIB8?j@fzsJ@p2FJk6_HRrL<&Y^%U&V;Xl-k-yDeGH?!Z!BWMZ_9z16kCffNEcl;+k
+zu_`dSYN`9qlFDbOoKpuk9U^uSQpJ<4USz(I0eR#aZo)GKvuiV4$9UC?)6Tj^y>_1s
+zY#%zbJvm9kmh)M4y4yMd251UjAepH^@mgrbW!Pltx=pI9tPb+eAJk#ZAENdSJ+-G?
+z_dfMXDK0bRcQ3KG_COzp8U^U}@a(<U)k|0pft2hiGoX2sgfg@9+8kGe-ttIZ<Q#(T
+z74H|ne@NE5(|F_u-vhF;e_H#uC=5*7J}Z9=@2x%nnz^@aS@L4#m%C;*!RFbISNg2)
+z?6PJVL*#UxgC7_|KK=4}!i~bF0!7}jS?d~yux4Lw!V+%)o&8r_8zsz@_Q=Oh=0}~-
+z01FOtyzn+itXLfi7ur~6e#fN!IXC>QjU-Dr)X=sAfs3I`y-j;FXg%J+2OR6}Gp_JS
+z()K%TKb^LFEvOCU*jxv9>Jlg^of%|q7;!F*pZ9#n4!XUc2pGU*%pU!*GlUcfc3U&0
+zPh-az2KlCFH8=pB_UdkIwTSM?l8^-%re^<(_!qShyPuyVT8al50(Qr%p(T3Q0zMX0
+zp?!XlZ-$=tz4=u6ncn9sh3CN*6oxz7dCNEvdR6xl5GN6wLd$T$UeA3546md9<_jd`
+zq91qmj3IK6wPB+A7Ib{n6tE5C`Qbdir}Ne4XD>j81n1tw<U5F#-qv=mi2(SSw(ZYO
+zm#vTY0sqEMS0I)tB0reZgAkctm@rk=;JO)k4Ip7@$Uz5d%YKw$J^({5CL`LEqVL-d
+zj2BcY*aj-no<<t9W3X@K#m~BrBsut63ULb!U-c*Boom?a&giuf`OMD0$CD0+ZA~e+
+zu33ClZs1akn-h4?TPoWg18BZ$3e>>{C^0^uA@)H&-SqlqYXbCH&~nu)gCJH?@^}w{
+zq=OgDYDJSwEvui945BHvuK2PB@c94P{d<%sf0dN{CjN68X3-zvQEiBZi=VUabB3QQ
+zpSIvEL4t#T^nTSZ9pa~q3#AGhY9xG473RnYn5^8&p%v|Kt#Mhf(P`RfOcayqIjai7
+zI3PF3owUz_huuZb;_>hs=pDY7XGCg0W02=~=%ZMFo7IQ09o!P$y;}xQ4Jx=7q%l60
+zDBT0t?+4I46jP*Y>SHzwaH9ZF3+g%BnQB8V+d^BS>g8rYJ=Is2Bsij)sY29f#|8o`
+zTGXV>xTgmSyHmZXhQ9caVWq9*{_u!JPU5d)85~*24ZO3b;LBf?e4*ih331z=r|jT@
+zH!Hok#E8gJ-I+!lat6!b3?k6w)pI4Z<3@z~^AOc6n(>E%L=#vq^(l?yR`tR{efeVG
+zp7zKrTPYpCU`{WHV~_A4@DO<OAgxuTpug0MNqBuM0){do+1Y%~7R#F6IL81Wd|TMr
+z1TkO2fge*&<L#8wZb}VS>1p3!HB4SJ(RKaX`jDN#{(*%bp%@O7(nhb_YRkP9iVX#N
+z0ptq48+8(eFr9jBovxZy3JdPlj#b%F{a4Wm$x%>WI9>iCWrXZW%Y<C<kLaGPRTu52
+zrjIR<Nypkg(M{U*%71Z#vlzJJY|=>@qR(IWgm!dKH`wW%OCdkz!eW8=+xW%&BV;Dw
+z%Qr9X+XcG;8q7Ea;Kd0L4%iAkx`65<FuyqA_c8L8S_E&%O5{cAV)X!=IDH=>@|n`@
+z>bl#|EQi4SxWAc@2R_&!C-c*Hf$$;JVss8pH2ai8ntA`X%P-J`u>fA{?}LeIJkOrB
+zW&L5k3Z!9bi3H}VAd)UZ4g|J$=<h5Y;~BvFDSx_bbG#+m8e%>>lX*N4tciYpD^l*p
+zdd_}^I?jO{zeP_Nk3FkN@A3ZyIYz;dac?barP+D?W7X;_OLGDj(YthNy6>A+uRDq}
+zzJ25wE4!jkJ7>?*yt|=SBIh_7l6n4-rAJ)v7i6%S=LTSU5I3XC*3XxAp5M?Yh5pT*
+z6%*g@c%vvw?%pA7(UJFBKH>P~e@)q0{g@7291P{sEIhD+P>j{ErjD2eoubzJvVk4$
+zZ<OzPf^0{|W)<!j?x>krKq5*UvTyACOge1JYH>kSxM6kEG0)*)tslK&hi>+&N6tXy
+z*MRjqk<FFhcW6DYt1Df(omDR}7L$?<ifj0vl{w4ur%!fwCem&yi4Ul;umDg0(+F%$
+zgS>Cu`%bKI&{7h}o+PMyp#NDvnFG-0tP#kNo@w@g81J;AphZ-Dz<T^p@tDK|q%+%T
+zV<iLqA%vTF0d1WQ9->oD&YYzj<4>r5_SpBEFju@(OlA!#j{w(!0V&;3-r96P-m}u&
+zgzWaZAC-ZMP@GbtF?HuVzxbR;lrUpC`bKg^`pwpP&sdSgJ1OMo-j|rGgo&rAMaJO?
+zok9o-zLdkaO|2Wm%{G6k^>3GJeW_&b=rj?SL{jXZVl|+W;osC$_jJxb5)!w>+L7Xi
+zWlW*W2hn1pH^v;APK^k;gqoof&h|PbsIczNY-d5E9*wBC=<zWAeyIl!n6UA~!uZ49
+zyBej8gdP~szwg>DHx~GA{MkACV#3Ts8Zp((c<Z>5Xz~T_BQS<6dm$)H1e%wjN)BJW
+z9NsL-`P?CE%NZ9(=H1<Yy6e+k-u>VzVvp(Lr+T$Me*;~e%Yhp-mR9oAv(|AyRGf1S
+zNrR@MixyN%^d0zq9O+*!89@7>D|cWybSLtZPVMft?qR2L6%j@v0hdI1u*ttFVyy@-
+zlb3#irW{CakbX#T*L_!e0BR3Q^G`&pRE?|*-xLL$e1E+s?a6$#>3+5Z^0L2}&Z##u
+z9pkE($X+=;c2RiXukwuE+=_DHNIWfmoo{YB)TAeu9iB?&RR&z}ra2HRx;Skf>9FQP
+zdA@^3#F@Aua?rBPflIsbe4r=fhPsvDTTv1tpx3i3JvQOkYs9Nw04x7LZcZ=-JAPy-
+zsiGX(x>rD;kIznb+ab5A3#5gKS})yc-~)&O7E@mY(cI$3L<QGr|7Y?0UCA!cj;e!7
+zkTpJn<DQ@xvpxuejV?0xU4>-r`e5MCa7O*01*u9+3nrB9h3&)2NXXURmshXs-S^+U
+zuK-DTHACPt9>`w|)9!x?-o{y#2yPH00jU9i8}%T?(~AwwC$<&7hAw8y-}5Y{|FZfy
+z_|_Qo-6*W`R;-^w>UUyv<^O>oIhowf#HYFV@$PG@zPC&3mc~lH<s9Hn4#eQjebtMj
+zMFW|*&)i@|9#<d#c2qC7Xfzd<dY{_2?5VKm!=IPWh8w2J!XI6+5xmLv<QkUcX)$v>
+zu|1vnjXI2`2KBpL^*Q0v3C5o-6ZwA%YL(Y9B=ye=cQ)!G4_bA}8NuCw-FfvoO85C*
+zr!V$+J=-)y1*k2PkiMV#NQZF$^y#2Br+ReJdTLgJG@^bR1}7U)v^7vZRXzzdU}7p2
+ztN%C}%+N}8AXie;;n(-r$r_i<HExT#usryKzi1DX7QKGJa8FPNizpr-pO1&k^eIK+
+zI=8f6`!|CmAs1gQ((XLtur;dvcY)S{TE{9c!HUZYruh2bmnHf^gW2?ck^Cc9lzz+w
+z8eMx!p9KOotM8$p!_PBn{YkM^btkPC{kJioWUv;J%qbX%hqgKpGn&3oCa>L8UhSp2
+zgRXYm4(i|gd>0SfbsDrtI?A8{8Oz(PJUh>CemIB6ZNTA}{2*l(bwO6g_pf`X8~2W>
+zg}ruTEXic1>l(phR%EE-@L#NQ%#C7T=8i0EUMs2fnOu|~`Z?qy+yI;!BxPxAgl$tJ
+z#qXH98e8`2jZb|1{WI76-F$a6qX<Z49lD`nCC$M=DkcsQr(Ggd*QX~HAN#TWR5uCr
+z;WD)<b}U@3v@#Pv)gD`cJ4;I_M~YlMT99LfT?@5sg{pV>^dm~%<JAdQd-!+RwV8&t
+z=&|b9EI;Hg=~w%m2G~}$yo=OKNn3P0P=i<SkcFjy^rox5)E@x>r`>_4e&Q{8j^C-!
+z<b9LnW|`yQ0heW(<GjnaA09BUS$zAxht^)q9=rLTpt9+X019b6S^EZyut6w$o<%HN
+zD6{rz!K|eRZkNuCWz%GRW_KGKo|>619v$3wt#{ww$K0jMH&n*3z5bM_(T&v&pn+kl
+zW+pnoRvA7hGl4$J61jh6_{E)(6-6en+5np=!l&KXT^<i;-kSDD?KP-voqUJXAva&S
+zndP4R#*^q&IL~MCs&V-PKutQPz%4s&MuPQ}aoMae;DuD@y+i4_a;|Ev4mS0HnxVh3
+zsUY7Ec=tG;989rsbeQc6c(wUAzsTz1s^8Jd%3Y<=i8VNC;zQAKjE(Dv9M_e??)7Ph
+z7v1<c=rW=3g<J1R{lgD`@gF`%8xLphZ7>nolee=g0n&fSR2iR@Q#D{Qa1MF%D5DDm
+zF2(G!urzs7Q{R_)B9wO^=Df@jKla!Dy5nNl=j|`{ebC64!4O#6k1V$}`E61G3%U0x
+z(|uuj9q-x3RK5i6b^G_Ml+N8&STtz9EE!O=A{uPe=_EC6VyB8^k>-Er6eGD<_&fIY
+zuyMBS-%eNG71GP$rW1`QjH@cAg!z;&el@CDf^WR)IhsRy+ip{f<%eR=>$F^U8k@hp
+ze|&cVXOQ{4!g&epZR<5;JBbY;ef5d;k=8aaTH2HwjFHUrYLDEWYsGV#3PLukcLqTJ
+zEKOr8rfa!G^fm^by@>PiQI~X&J9Wc2h8ym`GX5&B-j?M2A)qq%RD~BAm1|!cy@eOO
+z^}o8JB;ae9XM$TkyFxE7EchY+n%}h(9qeomPoIZu1lzp*`xPUM8Vv^$+a~QrTw5Y`
+zL9CWpWdAjE)zawTo&rIynJy0p&y{sups!<~3N`Q<>Mu@F@UnNkvXUN^{C1z>Pu+}P
+zW9}cOOVr-qr><#d<+lq!ElbhiLkvmVjw)}(b?SGQ=8k5@fw9Vk{)#90iE(LDY0aNb
+z{z%>lm<zO01Y4_hL({ABN@JH?N1Y<<h#O~LvtiE;KIZ$?3r+jnk3I43jLo)_!+i^u
+zcw`Ohnl4d{K%N8i0Un6l>-Fxi!T}bGfPLE;d`K|a2e^Dy>%X3tAM`J2?_?WhxA^rv
+zyvoXT+(~4A$fmuz;cy^bI&DWtwL|f6VuDwA&(6%7MVi65AH5O_t<kUx>RsTWAb6`(
+zV6$Y_6ce9M+yMg^r}MA_{5gh!KN}IL-7gH3zQSB9-5u7DrwtD?<cUw0D7ZRr^x6T(
+z7TO^47FIu={)RIQdGg+OCy;x>iG@b_`<YTVwDk~}2GKxBy+&ClZk37&Fc7Q<A=v%V
+z8!!T8cEdjr4)y2kJM)}YC=^MEmxJs664NMdE!HLf4%0qwL$^`m#98aZNnPWc!BH-*
+z6N_<2<gEvCc7G8=;TYA07;qd^n*YGmo_y1(K;-=(mG<6P91t<;Vz1*OCE9B=7Krf<
+z=isy_AWf8~BErh)tun;b^>mq`MSI%J<WNxXF7-RL64s?3fvTk<qwp&i$%f<l$em|f
+zvYG5HCk;*f{oJfCs#lMmJA*h78V5r#Y|;NT56b5N2j&^&6y)!BXEb6II5HEQc`r(8
+zgMposKTWug&Ct(|pzT>*5#}Y#UGI$RKBVkCO|_oK8c3wtfe<)t--kk|?|l8|GE`4v
+zcqS5|TCh%X#QrYu9Qz*#9y!`h5eW%}_>yb6<fIfB%KeU`2<<lp*mUO^tj@@aOq7U1
+z!rvCWmN)2l?wtB58vdeQ{kq#&sEYUNhsz=!?gvTldV-`~!aA_S3C9zG!PT5;Pf(cW
+zlfJq+newB+pWfezcJc?-M^6&Z_Vg~7$&8A|LpZ~eST&<B5oQ)3tuo6Y_|c`%1;VKo
+zHM?@eQrJ>z<ocex#orL5=&2+s<ut16*gX|J)#Wf$Z|8b!5dZq8y$MK59zyICM8o7V
+z%cJV#h*~9Hu-&#7a1DKLU|YmkALe4GDqjZ9MG%R`Rf7jV>G+}w%Q{NsFL>A&Ef;J`
+z!FD^Pw~APwBpf#QOtSQ?MER$G2Gj=`XO92eW#z9?Sdjw#Qh`&9ckGh`9F4JnJ6uZ1
+zJ53RP?Ay#c4pj(yxtguiku~zv6iUJ)Z(M<nb8Bkqc2bn6XGR4&uK@U|I;)nO>M1()
+zhLBPoKFn6)`=cl_r?euRu?iwgR9q(z69zpr@bD8Y?&-b|wsfy#UvRcHc+UTO>z<D9
+zLV1k&kNVK99s1kn&ZYhfT&_Rdv-q8I3cpHCy70kuy3q|)Y@?F~7@ngTAME`{U7_Li
+zCBPGYM}gS-0YXoef!5lt?%eNJ9M*yMXap|LsN;sZ3$zo8pQ^P9l*)!gW-yggjSoxo
+z|Lg*gcY^GY9#*IqH_A&kxg`XPh<qmoeiYl%Y;i}|Tdpg>yd*|=!&!TU5nyWY4I%Oa
+zP^u$_xd+%!yb^|$ce(<!M%>SC9za#^FUr8vDrH0p(_NtE2}<%Y(4f)(ktja;QTX|?
+z<!F(qWE{iK7o7uy<279QUCD{T6DLRDYwmM^f*Ix+FTN*Wp+qYl>SaQTKN{&37~+D~
+zSrNF5u;A%?^}D4<uTa91{-!L;&jgWFxzjip5gp(wN?(;X8-cr_g0}jk6bA%KBYQyP
+zV{OtmO-ns8yQCK?=!AR%;76pg=mQUb{*B*Hh}a>b_z<{rHoU2Y*iu0|!h#&fF-=+q
+zX_K**O8)Ds7*w~rx6IY7MyqoTFmlL8K|@jcJOyN^$@8kH|8K^+*U<EPf`wtvBcLhF
+z`N>*Os396N+Ke>Q|I8pj5mUuJ&b>^cM&g>v^GrG`-P_244B!M0Z7HdcNS1na+W*&R
+zQ>5)zrD%*|(WIl8dIWAlhG}wQ_aNs)*08td*pXol<c|R`6;Tsjv(Hta{{*ID0g81F
+zYyaoQ_6z38d(^=rVEq104BYU6-gMOS36Qt=uU}CV|C`bJ7XY%sG*j;XB(TQ*xw}9h
+zro4mt&|Prz8m8SKnT)Xgc~>XbsNb&0w_g`TjogyD2AD62n+ampv)Dzop4;MPat0)(
+zRd<R}h`OL3h3cJCPJ_fAAMJRfurU{v&iEgjF^W#-O2ha6tJy-xd^lz~;$Dql4B;BP
+zR@Xo~W<5HhpT-PpeNl#j=AtIyZ8Uc5J7kra5RAOEOkVE_3TQyF(M-KWD33B=F(*T`
+zu79KwNDk9Q;$_o%{Dd&8p<!r@o*s=}$YTt`e8K+@E#qP()HTk#TL09;{DSpTRY#>l
+I$?EI>1BDp`R{#J2
+
+literal 0
+HcmV?d00001
+
+diff --git a/demo/public/icons/favicon.svg b/demo/public/icons/favicon.svg
+new file mode 100644
+index 0000000..28fddce
+--- /dev/null
++++ b/demo/public/icons/favicon.svg
+@@ -0,0 +1,17 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
++    <defs>
++        <linearGradient id="field" x1="0" y1="1" x2="1" y2="0">
++            <stop offset="0" stop-color="#ae3f2c" />
++            <stop offset="0.4" stop-color="#db687a" />
++            <stop offset="0.75" stop-color="#f99f5d" />
++            <stop offset="1" stop-color="#f8cd7d" />
++        </linearGradient>
++        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
++            <stop offset="0" stop-color="#fff" stop-opacity="0.55" />
++            <stop offset="1" stop-color="#fff" stop-opacity="0.16" />
++        </linearGradient>
++    </defs>
++    <rect width="64" height="64" rx="14" fill="url(#field)" />
++    <circle cx="32" cy="32" r="19" fill="url(#glass)" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5" />
++    <path d="M 15.6 22.5 A 19 19 0 0 1 48.4 22.5" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="2.5" stroke-linecap="round" />
++</svg>
+diff --git a/demo/public/icons/manifest.webmanifest b/demo/public/icons/manifest.webmanifest
+new file mode 100644
+index 0000000..df56525
+--- /dev/null
++++ b/demo/public/icons/manifest.webmanifest
+@@ -0,0 +1,10 @@
++{
++    "name": "Glass UI",
++    "short_name": "Glass UI",
++    "start_url": "/",
++    "background_color": "#fcf1e6",
++    "icons": [
++        { "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
++        { "src": "/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
++    ]
++}
+diff --git a/demo/vite.demo-dist.config.ts b/demo/vite.demo-dist.config.ts
+index d78d241..b6401af 100644
+--- a/demo/vite.demo-dist.config.ts
++++ b/demo/vite.demo-dist.config.ts
+@@ -78,7 +78,8 @@ function pagesHeaders(): Plugin {
+ // tree and serves the SPA index only when there is none, so `assets/404.html` turns
+ // misses under /assets/ into 404s while every client route still gets the index. Pages
+ // replaces the Cache-Control of every 404 with `no-store`, so the `immutable` rule
+-// never reaches a miss. Record: docs/release-infra/asset-miss.md.
++// never reaches a miss. Record: docs/release-infra/asset-miss.md. A root path that names a
++// file takes the same walk from /icons/ (demo/public/_redirects).
+ function pagesAssetMiss(): Plugin {
+     return {
+         name: "glass-ui:pages-asset-miss",
+@@ -99,6 +100,8 @@ export default defineConfig({
+     // (e.g. `/dock/overview`) must resolve its built `/assets/*.js` from the
+     // server root, not relative to the route path.
+     base: "/",
++    // The icon set, `_redirects` and `icons/404.html`, copied to dist-demo/ as they are.
++    publicDir: resolve(__dirname, "public"),
+     resolve: {
+         // The `@glass` source alias (`@glass/*` → `src/*`), mirrored
+         // from the dev `vite.config.ts`. A stale alias = broken build (492 demo
+diff --git a/index.html b/index.html
+index f6421f4..715cfe1 100644
+--- a/index.html
++++ b/index.html
+@@ -18,7 +18,11 @@
+             name="description"
+             content="Glassmorphic design system — Vue 3.5 components, glass tokens, motion primitives."
+         />
+-        <link rel="icon" href="data:," />
++        <!-- The icon set lives in demo/public/icons/. A root path that names a file
++             answers from that folder, or a 404 (demo/public/_redirects). -->
++        <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
++        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
++        <link rel="manifest" href="/icons/manifest.webmanifest" />
+         <title>glass-ui Feature Demo</title>
+ 
+         <!-- Brand faces (Plus Jakarta Sans + Fira Code) are the PUBLISHED
+diff --git a/scripts/check-served.mjs b/scripts/check-served.mjs
+index 732bebf..1b531b3 100644
+--- a/scripts/check-served.mjs
++++ b/scripts/check-served.mjs
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env node
+ // The site serves THIS build: the hashed asset set the live index.html references
+ // equals the built dist-demo/index.html's, every hashed file in dist-demo/assets is
+-// served as itself (right size, not the HTML fallback with a 200), and a deep link
+-// answers the built index.
++// served as itself (right size, not the HTML fallback with a 200), as is every file of
++// the icon set in dist-demo/icons, and a deep link answers the built index.
+ //
+ //   node scripts/check-served.mjs <origin> [--tries N] [--headers]
+ //
+@@ -10,7 +10,9 @@
+ // has no nearest-404.html walk): the index carries dist-demo/_headers' CSP and
+ // `no-transform`, a hashed asset carries `immutable`, a path under /assets/ that
+ // matches no file answers 404 with `no-store`, and asking for it again is not a
+-// cf-cache-status HIT (docs/release-infra/asset-miss.md).
++// cf-cache-status HIT (docs/release-infra/asset-miss.md). Through _redirects, each icon
++// is served at its root name too, and a root path that names no file answers 404 with
++// `no-store`.
+ //
+ // Each asset that is not served as built is named by its mode. `html-for-js` is a
+ // script answered 200 text/html: the SPA index, served by an edge that did not have
+@@ -49,9 +51,10 @@ export function summarize(unserved) {
+ /**
+  * The Pages-only contract: the index's headers, a hit's `immutable`, a miss's 404 +
+  * `no-store`, and the same miss asked again not answered from the edge's cache (a zone
+- * Cache Rule can override origin Cache-Control; only a second request shows it).
++ * Cache Rule can override origin Cache-Control; only a second request shows it). A root
++ * path that names no file answers 404 + `no-store` (_redirects and icons/404.html).
+  */
+-export function headerProblems({ index, asset, miss, missAgain }, csp) {
++export function headerProblems({ index, asset, miss, missAgain, rootMiss }, csp) {
+     const out = [];
+     if (!cacheControl(index).includes("no-transform")) out.push("no `no-transform` on the index");
+     if (index.headers.get("content-security-policy") !== csp) out.push("the index's CSP is not dist-demo/_headers'");
+@@ -64,6 +67,9 @@ export function headerProblems({ index, asset, miss, missAgain }, csp) {
+     // first answer it means the zone caches what the origin forbids.
+     else if (missAgain?.headers.get("cf-cache-status") === "HIT")
+         out.push("the edge cached a `no-store` miss under /assets/ (cf-cache-status HIT on the second request): a zone Cache Rule overrides the origin");
++    if (rootMiss && rootMiss.status !== 404) out.push(`a root path that names no file answered ${rootMiss.status}, not 404`);
++    else if (rootMiss && !/\bno-store\b/.test(cacheControl(rootMiss)))
++        out.push(`a root path that names no file is cacheable (${cacheControl(rootMiss) || "no Cache-Control"})`);
+     return out;
+ }
+ 
+@@ -84,19 +90,26 @@ async function main(args) {
+     const built = assetsIn(readFileSync(`${DIST}/index.html`, "utf8"));
+     if (built.size === 0) throw new Error(`${DIST}/index.html references no hashed assets`);
+     const csp = readFileSync(`${DIST}/_headers`, "utf8").match(/Content-Security-Policy: (.+)/)?.[1].trim();
+-    // assets/404.html is the miss page, not a hashed asset: Pages answers it at /assets/404.
++    // assets/404.html and icons/404.html are miss pages, not files of the build: Pages
++    // answers each at its path without `.html`.
+     const files = readdirSync(`${DIST}/assets`).filter((f) => f !== "404.html");
++    const icons = readdirSync(`${DIST}/icons`).filter((f) => f !== "404.html");
++    const census = [
++        ...files.map((f) => ({ file: `assets/${f}`, built: `${DIST}/assets/${f}` })),
++        ...icons.map((f) => ({ file: `icons/${f}`, built: `${DIST}/icons/${f}` })),
++        ...(checkHeaders ? icons.map((f) => ({ file: f, built: `${DIST}/icons/${f}` })) : []),
++    ];
+     const get = (path) => fetch(new URL(path, origin), { cache: "no-store" });
+ 
+     async function unservedAssets() {
+         const unserved = [];
+-        for (let i = 0; i < files.length; i += 16) {
++        for (let i = 0; i < census.length; i += 16) {
+             await Promise.all(
+-                files.slice(i, i + 16).map(async (file) => {
++                census.slice(i, i + 16).map(async ({ file, built }) => {
+                     try {
+-                        const r = await get(`assets/${file}`);
++                        const r = await get(file);
+                         const bytes = (await r.arrayBuffer()).byteLength;
+-                        const mode = assetMode(file, r, bytes, statSync(`${DIST}/assets/${file}`).size);
++                        const mode = assetMode(file, r, bytes, statSync(built).size);
+                         if (!mode) return;
+                         const status = r.headers.get("cf-cache-status");
+                         const age = r.headers.get("age");
+@@ -119,8 +132,9 @@ async function main(args) {
+         const miss = await get(missPath);
+         await Promise.all([asset.arrayBuffer(), miss.arrayBuffer()]);
+         const missAgain = await get(missPath);
+-        await missAgain.arrayBuffer();
+-        return [...problems, ...headerProblems({ index, asset, miss, missAgain }, csp)];
++        const rootMiss = await get(`served-check-miss-${Date.now()}.png`);
++        await Promise.all([missAgain.arrayBuffer(), rootMiss.arrayBuffer()]);
++        return [...problems, ...headerProblems({ index, asset, miss, missAgain, rootMiss }, csp)];
+     }
+ 
+     let last = [];
+@@ -134,10 +148,10 @@ async function main(args) {
+                 last = await unservedAssets();
+                 const problems = await siteProblems(res);
+                 if (last.length === 0 && problems.length === 0) {
+-                    console.log(`served-build PASS: ${origin} serves the built asset set (${built.size} in the index, ${files.length} in ${DIST}/assets) and a deep link${checkHeaders ? ", with the built headers, an immutable hit and a 404 no-store miss the edge did not cache" : ""}`);
++                    console.log(`served-build PASS: ${origin} serves the built asset set (${built.size} in the index, ${files.length} in ${DIST}/assets), the ${icons.length} icon files and a deep link${checkHeaders ? ", with the built headers, an immutable hit, the icons at their root names, a 404 no-store miss the edge did not cache and a 404 no-store root miss" : ""}`);
+                     process.exit(0);
+                 }
+-                const assets = last.length ? `${last.length} of ${files.length} assets not served as built: ${summarize(last)}` : "every asset served as built";
++                const assets = last.length ? `${last.length} of ${census.length} files not served as built: ${summarize(last)}` : "every file served as built";
+                 console.log(`try ${i}/${tries}: the index matches; ${assets}${problems.length ? `; ${problems.join("; ")}` : ""}`);
+             } else console.log(`try ${i}/${tries}: HTTP ${res.status}, ${served.size} served vs ${built.size} built`);
+         } catch (e) {
+diff --git a/tests/scripts/check-served.test.ts b/tests/scripts/check-served.test.ts
+index 6023f8f..d8b74c6 100644
+--- a/tests/scripts/check-served.test.ts
++++ b/tests/scripts/check-served.test.ts
+@@ -106,6 +106,26 @@ describe("headerProblems", () => {
+         ]);
+     });
+ 
++    it("passes a root path that names no file answered 404 no-store", () => {
++        const rootMiss = res(404, { "cache-control": "no-store", "content-type": "text/html" });
++        expect(headerProblems({ index, asset, miss, rootMiss }, CSP)).toEqual([]);
++    });
++
++    it("fails a root path that names no file answered by the SPA index", () => {
++        // every icon path on the 11.1.0 demo: /favicon.ico answered the page's HTML
++        const spa = res(200, { "cache-control": "no-transform", "content-type": "text/html; charset=utf-8" });
++        expect(headerProblems({ index, asset, miss, rootMiss: spa }, CSP)).toEqual([
++            "a root path that names no file answered 200, not 404",
++        ]);
++    });
++
++    it("fails a root miss that kept a cacheable Cache-Control", () => {
++        const kept = res(404, { "cache-control": "public, max-age=600" });
++        expect(headerProblems({ index, asset, miss, rootMiss: kept }, CSP)).toEqual([
++            "a root path that names no file is cacheable (public, max-age=600)",
++        ]);
++    });
++
+     it("keeps the index checks", () => {
+         const bare = res(200, { "content-security-policy": "default-src *" });
+         expect(headerProblems({ index: bare, asset, miss }, CSP)).toEqual([
+diff --git a/vite.config.ts b/vite.config.ts
+index 6858ddc..b14e24f 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -29,6 +29,9 @@ export default defineConfig({
+     // file in the tree (built demos and visual-test harnesses among them), and one that fails
+     // stops the scan, so nothing is pre-bundled and the first visit reloads as deps are found.
+     optimizeDeps: { entries: ["index.html"] },
++    // The demo's icon set, served at the dev server's root. The library build copies none
++    // of it (`copyPublicDir: false` below).
++    publicDir: "demo/public",
+     plugins: [
+         tailwindcss(),
+         vue(),
+@@ -60,6 +63,7 @@ export default defineConfig({
+     css: { lightningcss: glassLightningcss },
+     build: {
+         cssTarget: glassCssTarget,
++        copyPublicDir: false,
+         // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`
+         // makes the chunk import it, so `/styles` carries no component's scoped
+         // rules (they were one 40 KB `glass-ui.css` folded into the entry).
+-- 
+2.50.1 (Apple Git-155)
+
+
+From 01c2bbe4bfe2422a6bc821f0dbbbcbb75eefb328 Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:35:52 -0500
+Subject: [PATCH 2/4] fix(scroll-chrome): a chrome at rest paints no shadow
+
+The recipe's separation shadow rested at 6 % of the shadow colour, 2 px down with 8 px of
+blur, so a bar that had not collapsed showed a band under it, square wherever the bar had
+no radius. It now grows from none at rest; fully collapsed it is as before (8 px, 20 px,
+24 %). The comment says the recipe paints no plate and sets no corner, and that its shadow
+follows the chrome's own radius.
+---
+ src/styles/scroll-chrome.css | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/src/styles/scroll-chrome.css b/src/styles/scroll-chrome.css
+index c5ffef0..1dcfb49 100644
+--- a/src/styles/scroll-chrome.css
++++ b/src/styles/scroll-chrome.css
+@@ -50,8 +50,9 @@
+        0.28 → a 0.72 floor (the bar quiets but is NEVER invisible — the NN/g pale-fade
+        trap forbidden). A consumer that wants no quiet sets it 0. */
+     --chrome-fade-depth: 0.28;
+-    /* The shadow-lift strength — the separation shadow grows from rest → this as content
+-       scrolls under (Apple shadow-on-scroll). A paint prop, compositor-safe. */
++    /* The shadow-lift strength — the separation shadow grows from none at rest to 6% more
++       than this as content scrolls under (Apple shadow-on-scroll). A paint prop,
++       compositor-safe. */
+     --chrome-shadow-lift: 18%;
+ }
+ 
+@@ -78,18 +79,22 @@
+     }
+ 
+     /* The shadow LIFT — OUTSIDE the PRM gate (a paint cue, not a vestibular motion): the
+-       separation shadow strengthens as content scrolls under the chrome. `box-shadow` is a
++       separation shadow appears as content scrolls under the chrome. `box-shadow` is a
+        paint prop (compositor-safe, in the proof:no-layout-animation paint set, NOT the reflow
+        set). The lift composes the house `--shadow-color: var(--foreground)` so it re-tints
+-       light↔dark for free; the strength grows from a whisper at rest → `--chrome-shadow-lift`
+-       at fully collapsed. */
++       light↔dark for free; it grows from none at rest to 8px down, 20px of blur and
++       `6% + --chrome-shadow-lift` of the colour at fully collapsed.
++       The recipe paints no plate and sets no corner. A box shadow follows its box's own
++       border-radius, so the chrome that composes the recipe brings its plate and its radius
++       (a glass tier and a rounded class); on a square box with no plate the lift is a square
++       band. */
+     .scroll-chrome {
+-        box-shadow: 0 calc(2px + var(--chrome-collapse-t) * 6px)
+-            calc(8px + var(--chrome-collapse-t) * 12px)
++        box-shadow: 0 calc(var(--chrome-collapse-t) * 8px)
++            calc(var(--chrome-collapse-t) * 20px)
+             color-mix(
+                 in srgb,
+                 var(--shadow-color)
+-                    calc(6% + var(--chrome-collapse-t) * var(--chrome-shadow-lift)),
++                    calc(var(--chrome-collapse-t) * (6% + var(--chrome-shadow-lift))),
+                 transparent
+             );
+     }
+-- 
+2.50.1 (Apple Git-155)
+
+
+From 9984cd8876dbec2597e31040ad604ae149ab6289 Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:47:41 -0500
+Subject: [PATCH 3/4] fix(button): the in-flight mark's slot opens and closes
+ with it
+
+A Button that started loading grew by the mark and its gap, 24 px at md, in one frame,
+and lost them in one frame when the work ended, moving its label and its neighbours. The
+mark now sits in its own slot, which opens from no width over the ring's fission and
+closes over its re-fusion, taking the gap back with it; the ring fills the slot and, on
+the way out, fades and draws home inside it under the register's leave. An asChild
+Button renders no mark, so its child stays the Button. Under reduced motion the slot
+changes at once, as every transition does there.
+---
+ src/components/button/Button.vue       | 15 ++++++----
+ src/components/button/styles.css       | 38 +++++++++++++++++++++++---
+ tests/components/button/Button.test.ts | 19 ++++++++++++-
+ 3 files changed, 61 insertions(+), 11 deletions(-)
+
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index a0d5aeb..7dc52a9 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -184,12 +184,15 @@ function guardDisabledActivation(event: MouseEvent): void {
+         @keyup="press.handlers.onKeyup"
+         @blur="press.handlers.onBlur"
+     >
+-        <!-- The library's ONE work-in-flight mark (#28 W-FEEDBACK-MOTION). No
+-             <Transition>: the ring hands off to the label the moment the work ends,
+-             which is the hand-off the register names, and a <Transition> here would
+-             schedule a rAF shim this component's contract asserts it leaves none of
+-             (the EasingPicker precedent). -->
+-        <DotRing v-if="loading" class="button-mark" />
++        <!-- The library's one work-in-flight mark (`DotRing`). It leaves under the
++             register's <Transition>, which is the clock its slot closes on
++             (`styles.css`): the label beside it stays, so nothing lands in the mark's
++             place, and without the leave the Button lost the mark's width in one frame.
++             With `asChild` the child is the whole Button and takes no mark: the
++             <Transition> would be the first child and take the child's props. -->
++        <Transition v-if="!asChild" name="glass-dot-ring">
++            <span v-if="loading" class="button-mark"><DotRing /></span>
++        </Transition>
+         <slot />
+     </Primitive>
+ </template>
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 9cdcc39..bbcf4d8 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -49,7 +49,9 @@
+         min-block-size: var(--button-size);
+         align-items: center;
+         justify-content: center;
+-        gap: var(--space-atom);
++        /* The gap, named so the in-flight mark's slot can take it back while it opens. */
++        --_button-gap: var(--space-atom);
++        gap: var(--_button-gap);
+         padding-inline: calc(var(--button-size) / 2 - var(--space-residue));
+         /* ONE geometry for every cell. The edge is present and transparent at rest so
+            a toned command re-points its COLOUR alone — an edge that exists only on the
+@@ -120,10 +122,38 @@
+     }
+ 
+     /* The in-flight mark rides the glyph rung, so it occupies the label slot a leading
+-       icon would and inherits the label ink through `currentColor`. */
++       icon would and inherits the label ink through `currentColor`.
++       The slot opens when the work starts and closes when it ends, on the ring's own
++       clocks (`dot-ring.css`): from no width, with the gap after it taken back, so the
++       label moves by the mark and its gap over the fission instead of in one frame. The
++       ring fills the slot, so it grows and shrinks with it, and inside it the register's
++       leave arms fade it and draw its mass home. The slot is its own box, the
++       <Transition>'s root, because in Playwright's WebKit the element that runs the
++       ring's keyframes did not transition its width or its margin. */
+     .button > .button-mark {
+         flex: none;
++        display: inline-flex;
+         inline-size: var(--ui-glyph);
++        transition:
++            inline-size var(--spring-dock-duration) var(--spring-dock),
++            margin-inline-end var(--spring-dock-duration) var(--spring-dock);
++    }
++
++    .button-mark > .glass-dot-ring {
++        inline-size: 100%;
++    }
++
++    .button > .button-mark.glass-dot-ring-enter-from,
++    .button > .button-mark.glass-dot-ring-leave-to {
++        inline-size: 0;
++        margin-inline-end: calc(-1 * var(--_button-gap));
++    }
++
++    .button > .button-mark.glass-dot-ring-leave-active {
++        transition:
++            opacity var(--spring-dock-exit-duration) var(--exit-curve),
++            inline-size var(--spring-dock-exit-duration) var(--exit-curve),
++            margin-inline-end var(--spring-dock-exit-duration) var(--exit-curve);
+     }
+ 
+     /* ── The emphasis ladder — three channels, one rung each ──────────────────
+@@ -303,13 +333,13 @@
+     /* ── The box axis — four rungs, one derived pad, one gap pair, three type faces ── */
+     .button[data-size="xs"] {
+         --button-size: var(--control-h-xs);
+-        gap: var(--space-residue);
++        --_button-gap: var(--space-residue);
+         font-size: var(--control-text-sm);
+     }
+ 
+     .button[data-size="sm"] {
+         --button-size: var(--control-h-sm);
+-        gap: var(--space-residue);
++        --_button-gap: var(--space-residue);
+         font-size: var(--control-text-sm);
+     }
+ 
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 3735657..682e320 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -243,9 +243,24 @@ describe("Button §5 STATE — three states that differ", () => {
+ 
+         await wrapper.setProps({ loading: false });
+         expect(button.attributes("aria-busy")).toBeUndefined();
++        // The mark leaves under its <Transition>, the clock its slot closes on, and is
++        // gone once the leave ends.
++        expect(button.find(".button-mark").classes()).toContain("glass-dot-ring-leave-active");
++        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
+         expect(button.find(".glass-dot-ring").exists()).toBe(false);
+     });
+ 
++    it("an asChild command that is loading stays its child and shows no mark", () => {
++        const wrapper = mount({
++            components: { Button },
++            template: '<Button as-child loading><a href="/docs">Docs</a></Button>',
++        });
++        const link = wrapper.get("a");
++        expect(link.attributes("data-slot")).toBe("button");
++        expect(link.attributes("aria-busy")).toBe("true");
++        expect(wrapper.find(".glass-dot-ring").exists()).toBe(false);
++    });
++
+     it("a loading command still refuses to activate — including a form submit", () => {
+         const onSubmit = vi.fn();
+         const wrapper = mount({
+@@ -324,8 +339,10 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
+         }
+         // (b) every other pad and gap reads the rank series; no other calc, no breakpoint.
+         expect(css).not.toMatch(/@media\s*\(max-width/);
++        // `gap` reads its rung through `--_button-gap`, which the loading mark's slot
++        // also reads; the rung itself is the `--_button-gap:` declarations below.
+         const others = (css.match(/(padding-inline|gap):[^;]*;/g) ?? []).filter(
+-            (decl) => decl !== `padding-inline: ${STADIUM_PAD};`,
++            (decl) => decl !== `padding-inline: ${STADIUM_PAD};` && decl !== "gap: var(--_button-gap);",
+         );
+         expect(others.length).toBeGreaterThan(0);
+         for (const decl of others) {
+-- 
+2.50.1 (Apple Git-155)
+
+
+From abe5de53ffcfe58171762e227acf7ff7e5d81f6a Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:54:13 -0500
+Subject: [PATCH 4/4] test(boot-graph): the missing-build hint says npm test
+ does not build the demo
+
+The build arm's failure message told a reader that `npm test` builds the demo dist
+first. It does not: the test script is `vitest run`, with no pretest, and only CI builds
+the dist before the tests. The message now names the command and says so.
+---
+ tests/gates/boot-graph.test.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/gates/boot-graph.test.ts b/tests/gates/boot-graph.test.ts
+index e63baa8..e69eb96 100644
+--- a/tests/gates/boot-graph.test.ts
++++ b/tests/gates/boot-graph.test.ts
+@@ -533,7 +533,7 @@ describe("gate:boot-graph — build arm", () => {
+     // OPEN-P0: fail loud, never skip. A skipped measurement greens a regressed graph.
+     const built = existsSync(indexHtml);
+     const buildHint =
+-        "dist-demo/index.html is absent — run `npm run demo:dist:build` (npm test runs it first)";
++        "dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests)";
+ 
+     it("the built demo has a dist-demo to measure", () => {
+         expect(built, buildHint).toBe(true);
+-- 
+2.50.1 (Apple Git-155)
+

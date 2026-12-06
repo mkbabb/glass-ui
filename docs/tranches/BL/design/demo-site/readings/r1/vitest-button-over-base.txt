@@ -1,0 +1,48 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/demo-site/trees/base
+
+ ❯ tests/components/button/Button.test.ts (26 tests | 2 failed) 84ms
+     × a loading command keeps its focus seat and its own cursor 4ms
+     × an asChild command that is loading stays its child and shows no mark 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > a loading command keeps its focus seat and its own cursor
+Error: Cannot call classes on an empty DOMWrapper.
+ ❯ Object.get ../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:1482:27
+ ❯ tests/components/button/Button.test.ts:248:43
+    246|         // The mark leaves under its <Transition>, the clock its slot …
+    247|         // gone once the leave ends.
+    248|         expect(button.find(".button-mark").classes()).toContain("glass…
+       |                                           ^
+    249|         await new Promise((done) => requestAnimationFrame(() => reques…
+    250|         expect(button.find(".glass-dot-ring").exists()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > an asChild command that is loading stays its child and shows no mark
+AssertionError: expected undefined to be 'button' // Object.is equality
+
+- Expected:
+"button"
+
++ Received:
+undefined
+
+ ❯ tests/components/button/Button.test.ts:259:46
+    257|         });
+    258|         const link = wrapper.get("a");
+    259|         expect(link.attributes("data-slot")).toBe("button");
+       |                                              ^
+    260|         expect(link.attributes("aria-busy")).toBe("true");
+    261|         expect(wrapper.find(".glass-dot-ring").exists()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 24 passed (26)
+   Start at  06:57:37
+   Duration  905ms (transform 295ms, setup 52ms, import 492ms, tests 84ms, environment 156ms)
+

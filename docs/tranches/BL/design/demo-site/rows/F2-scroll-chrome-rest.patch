@@ -1,0 +1,62 @@
+From 01c2bbe4bfe2422a6bc821f0dbbbcbb75eefb328 Mon Sep 17 00:00:00 2001
+From: seat <seat@local>
+Date: Sun, 6 Dec 2026 06:35:52 -0500
+Subject: [PATCH] fix(scroll-chrome): a chrome at rest paints no shadow
+
+The recipe's separation shadow rested at 6 % of the shadow colour, 2 px down with 8 px of
+blur, so a bar that had not collapsed showed a band under it, square wherever the bar had
+no radius. It now grows from none at rest; fully collapsed it is as before (8 px, 20 px,
+24 %). The comment says the recipe paints no plate and sets no corner, and that its shadow
+follows the chrome's own radius.
+---
+ src/styles/scroll-chrome.css | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/src/styles/scroll-chrome.css b/src/styles/scroll-chrome.css
+index c5ffef0..1dcfb49 100644
+--- a/src/styles/scroll-chrome.css
++++ b/src/styles/scroll-chrome.css
+@@ -50,8 +50,9 @@
+        0.28 → a 0.72 floor (the bar quiets but is NEVER invisible — the NN/g pale-fade
+        trap forbidden). A consumer that wants no quiet sets it 0. */
+     --chrome-fade-depth: 0.28;
+-    /* The shadow-lift strength — the separation shadow grows from rest → this as content
+-       scrolls under (Apple shadow-on-scroll). A paint prop, compositor-safe. */
++    /* The shadow-lift strength — the separation shadow grows from none at rest to 6% more
++       than this as content scrolls under (Apple shadow-on-scroll). A paint prop,
++       compositor-safe. */
+     --chrome-shadow-lift: 18%;
+ }
+ 
+@@ -78,18 +79,22 @@
+     }
+ 
+     /* The shadow LIFT — OUTSIDE the PRM gate (a paint cue, not a vestibular motion): the
+-       separation shadow strengthens as content scrolls under the chrome. `box-shadow` is a
++       separation shadow appears as content scrolls under the chrome. `box-shadow` is a
+        paint prop (compositor-safe, in the proof:no-layout-animation paint set, NOT the reflow
+        set). The lift composes the house `--shadow-color: var(--foreground)` so it re-tints
+-       light↔dark for free; the strength grows from a whisper at rest → `--chrome-shadow-lift`
+-       at fully collapsed. */
++       light↔dark for free; it grows from none at rest to 8px down, 20px of blur and
++       `6% + --chrome-shadow-lift` of the colour at fully collapsed.
++       The recipe paints no plate and sets no corner. A box shadow follows its box's own
++       border-radius, so the chrome that composes the recipe brings its plate and its radius
++       (a glass tier and a rounded class); on a square box with no plate the lift is a square
++       band. */
+     .scroll-chrome {
+-        box-shadow: 0 calc(2px + var(--chrome-collapse-t) * 6px)
+-            calc(8px + var(--chrome-collapse-t) * 12px)
++        box-shadow: 0 calc(var(--chrome-collapse-t) * 8px)
++            calc(var(--chrome-collapse-t) * 20px)
+             color-mix(
+                 in srgb,
+                 var(--shadow-color)
+-                    calc(6% + var(--chrome-collapse-t) * var(--chrome-shadow-lift)),
++                    calc(var(--chrome-collapse-t) * (6% + var(--chrome-shadow-lift))),
+                 transparent
+             );
+     }
+-- 
+2.50.1 (Apple Git-155)
+

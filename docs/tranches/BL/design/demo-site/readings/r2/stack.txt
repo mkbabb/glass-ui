@@ -1,0 +1,22 @@
+5e8352d0f97b Dec  6 06:30:46 2026 reduced-1121
+528fbe8a9b50 Dec  6 07:23:49 2026 controls-1121
+bb92ccefa510 Dec  6 07:34:25 2026 surfaces-1121
+2305cac23209 Dec  6 05:16:29 2026 menus-1121
+126421447c89 Dec  6 06:03:49 2026 dock-linger
+3f2edd4ab8f0 Dec  6 04:22:29 2026 sheets-1121
+03246fb4dfdb Dec  6 07:30:44 2026 dock-1112
+16bac576534b Dec  6 07:53:55 2026 demo
+d6359f4c8c62 Dec  6 07:53:55 2026 button
+all lanes, then demo:
+reduced-1121 ok; controls-1121 ok; surfaces-1121 ok; menus-1121 ok; dock-linger ok; sheets-1121 ok; dock-1112 ok; demo ok; 
+demo, then all lanes:
+demo ok; reduced-1121 ok; controls-1121 ok; surfaces-1121 ok; menus-1121 ok; dock-linger ok; sheets-1121 ok; dock-1112 ok; 
+pair reduced-1121: reduced-1121 ok; demo ok;  | demo ok; reduced-1121 ok; 
+pair controls-1121: controls-1121 ok; demo ok;  | demo ok; controls-1121 ok; 
+pair surfaces-1121: surfaces-1121 ok; demo ok;  | demo ok; surfaces-1121 ok; 
+pair menus-1121: menus-1121 ok; demo ok;  | demo ok; menus-1121 ok; 
+pair dock-linger: dock-linger ok; demo ok;  | demo ok; dock-linger ok; 
+pair sheets-1121: sheets-1121 ok; demo ok;  | demo ok; sheets-1121 ok; 
+pair dock-1112: dock-1112 FAILS (error: patch failed: src/components/dock/composables/useDockState.ts:320 error: src/components/dock/composables/useDockState.ts: patch does not apply ); demo ok;  | demo ok; dock-1112 FAILS (error: patch failed: src/components/dock/composables/useDockState.ts:320 error: src/components/dock/composables/useDockState.ts: patch does not apply ); 
+button row alone: button ok; 
+controls then the button row: controls-1121 ok; button ok;  | the button row then controls: button ok; controls-1121 ok; 

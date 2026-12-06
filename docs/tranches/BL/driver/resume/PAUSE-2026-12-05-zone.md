@@ -182,3 +182,10 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - Row 225 (wrapping titles) breaks keyframes' 304 px side sheet and goes to the next surfaces round.
 - **The tenth dock pass for 11.3.0** (`dock-pass-10.js`, run `wf_9e2fef20-1af`) launched in the surfaces seat (08:11). Its harness, source, measure and verify seats follow RULINGS-9's final order and the totality additions. M0 merges the published tags v11.1.1 to v11.1.4 and v11.2.0-rc.5 (and v11.2.0 if tagged), never master. It recreates the wi8 worktree, which was removed for disk on 12-01.
 - **DOCK-BYTES ruling (08:28):** the dock lane's build seat asked by message. The two script costs (GM-12's fade +3,426 B and the capsule's script +1,688 B gzipped) go to 11.3.0 with the dock redesign, which deletes dockMorphMeasure.ts. The capsule's CSS slim (-152 B packed) lands in 11.2.1. The ruling is in `dock-1112/ORCH-RULINGS.md` (a live seat is never messaged), and the wedding desk is told.
+- **The 11.2.1 demo lane** (`wf_8b388fa3-b8f`, ended 08:29) holds after fixes. Four rows land in 11.2.1:
+  - the demo's icons and 404s;
+  - the scroll chrome's rest shadow;
+  - row 254's message;
+  - the loading Button's slot, with R2-1's two contract sentences in the landing commit.
+- **For the 11.2.1 close (N12):** the whole 11.2.1 stack's demo is 506,425 B eager against the boot-graph ceiling of 503,808.
+- **The 11.3.0 API lane** (B16, `bl-m1-api.js`) launched in the demo seat (08:30). It also takes the minors the menus lane routed: G-RC1-4/5, the Command search engine and PagerDots' #count.
