@@ -1094,3 +1094,123 @@ With a cure, ROOT's sentence, the README paragraph, the CHANGELOG line and SITES
   - `stack.sh` reads the stack;
   - `rule.sh <tree> <log> [extra test]` runs the rule file and the park cases, with `k7-adv.test.ts` (my four cases) as the extra.
   Readings are in `readings/critic-r7/`.
+
+## Round 8 (critic: claude-opus-5-5, 2026-12-06, 06:05 to 06:37 by this Mac's clock)
+
+**Verdict: holds after fixes.** Nothing blocks. B12 is cured as the record says: the Escape cells fold by the linger in both engines, and the keyboard's paths hold as in round 7. N22 and N23 hold. N25 is bound and reads clean in the consumers' source. On `24cb192d1` (rc.5 as tagged), every witness the brief names bites on the base and holds on the cure, in Chromium and Playwright WebKit, light and dark, with and without Reduce Motion. The stack, the semver and the writing law read as LANDING says. Three items are to fix in the same pass, none in `src`: the patch's tests pin Escape on the leading persistent region only, and removing both trailing bindings fails no test (N27); the outward texts say a mouse-opened overlay's returned focus holds only after Tab or an arrow, where a key typed in a field inside it counts too, as on fourier's About sign-in (N28); and on atlas, an Escape fold from the rail's lists or foot sends focus to the page, because atlas hides them on the disc (N29).
+
+### What I read and on what
+
+- `release/11.2.0` read `24cb192d1` at 06:05 and again at 06:31 (`~/Programming/.glass-release-1120` HEAD and the main checkout's ref). `v11.2.0-rc.5` is tagged on it; there is no `v11.2.0` tag.
+- `cure.patch` is `126421447c898c0ced8c8e4197b50def8b056951090c944ab412efa7b3797894`, the sha in LANDING. It applies cleanly on a `git archive` of `24cb192d1` without `docs/` (9 files, +965 −108; each file's counts match LANDING's list), and the cured tree is `3f0caaf5`, as LANDING says. The rule file has 47 cases. On the 11.2.0 close's candidate tree (`71de34c`), `git apply --check` passes (a check only; nothing was written there).
+- Trees, each its own git root with `node_modules` a link (`tools/critic-r8/tree.sh`): `k8b0`, the base; `k8`, the base with the cure; `k8stk` and its scratch `.k8stk-x`, for the stack.
+- I read every file in the record folder, every hunk of the patch and round 7 of this file. I also read the cure's `GlassDock.vue` template, its Escape handler and fold hand-off; `useDockState.ts`'s state setup, `collapse()`, `expand()` and `onClickCollapsed()`; the dock and composables barrels and `package.json`'s entries; and the `tests-visual/` specs that press Escape or read the README's `(6000 ms)`.
+- Consumers, read only:
+  - atlas's newest line (`.u-build/o65-maps-atlas` `3c13a9b`): `Dock.vue`, `Dock.css`, `useDockCollapse.ts`, `DockSearch.vue`, `DockSearchPalette.vue`;
+  - keyframes (`fae4b7c4`), fourier (`8fa4188`) and daraksha (`2ae018b`) at `origin/master`;
+  - Home Assistant at `master` and `hassos/master`, with no difference in `shell_dock.ts` or `dock_fold.ts` (its `origin/master`, `a820751bb`, has no dock);
+  - the invitation's `refine` branch (`SiteDock.vue`), and the tracker's `NavDock.vue` and `FilterDock.vue` (three docks, each `:collapse="false"`).
+
+### Round 7's items, read again
+
+- **B12.** Cured. The `focusin` record sets `keyFocus` only where `keyed && !handing && (nav || keyFocus === lastFocus)`, as `probe-k7h.diff` wrote it, with `nav` one regular expression. Escape closing a menu, select or popover a click opened folds the dock by the linger in every column read: with Escape before the leave (`menuescin`, `shareescin`), 952 to 980 ms after the leave, where the base waits 6,008 to 6,016 ms; with Escape after the leave (`menuesc`, `rateesc`), 698 to 922 ms after the Escape, where the base holds the dock until a press outside. The round-7 critic's case 1 passes on the cure.
+- **N22.** Holds. SITES' general bullet now ends with the keys that hold the dock after a click (Tab, an arrow, Home or End moving focus) and those that leave it to fold (Space, Enter, Page Down, a letter, Escape). `k1-ArrowRight` holds and `k1-Space` folds at the floor, in both engines.
+- **N23.** Holds. The atlas note says what 11.2.1 does once atlas lets its bloom go, and that the bloom holds the rail on that path today because it counts any key (`Dock.vue`'s `onKeyDown`, read).
+- **N24.** The clause now says the focus a mouse-opened overlay hands back leaves the dock to fold. True after a pick or an Escape with no key typed in it; see N28.
+- **N25.** Bound on the leading region and on the trailing region in both branches; the layer check reads the region the key came through. It reads clean in units and in the consumers' source (below), with N27 and N29 to fix.
+- **N26.** No new tree from the build; the old ones remain.
+
+### What holds, read again independently
+
+- **Units** (vitest, two workers, through `guarded --light`; `tools/critic-r8/rule.sh`):
+  - The rule file, the round-6 park cases, the round-7 critic's four cases and my first seven (`tools/critic-r8/k8-adv.test.ts`): 61 of 61 pass on the cure (`readings/critic-r8/unit-rule-k8.log`). On the base, 51 fail and 10 pass: the 9 ROOT names, and my case 3, which holds on both trees (`unit-rule-k8b0.log`). My eighth case (N28) passes on the cure (`unit-adv8-k8.log`).
+  - My cases, on the cure: Escape on the trailing persistent seat folds the dock at once, with and without a capsule beside it (cases 1 and 2; both fail on the base); an open inline layer in a persistent region keeps its own Escape (case 3); an open layer in the face does not take Escape from a persistent seat (case 4); a letter that moves focus in a menu a click opened, then Enter, folds by the wait (case 5, a trade ROOT names); a script's focus move into the dock after a Tab elsewhere, with no key between, holds it (case 6, the other trade ROOT names); an arrow and then a mouse pick in the same menu folds by the wait (case 7).
+  - The dock folder and the 18 neighbours, less drive-tokens, on the cure: 57 files, 574 passed, 2 expected fails, 1 skipped (`unit-dock-k8.log`), LANDING's figure.
+  - `vue-tsc -p tsconfig.src.json` on the cure: no errors (`tsc-src-k8.log`).
+  - `release-10-1-5.spec.ts`'s `m3 O-159`, replayed by node on the cure's sources: the README names every `DockProps` member and contains `(6000 ms)`.
+- **Stack** (`tools/critic-r8/stack.sh`, the build's script on my own tree; `readings/critic-r8/stack-24cb192d1.log`). It reads line for line as the build's log, the base commit's message aside:
+  - the row files' patch ids match the landed GM-12 and M-26;
+  - the cure applies on the head and reverses on the cured head;
+  - GM-12 as a whole does not reverse on the head, with or without the cure (`run.css:649`), and its README and `GlassDock.vue` hunks go back on top to `3f0caaf5`;
+  - the cure fails without M-26's `useDockState.ts`, `GlassDock.vue` and capsule-test hunks, and M-26's README and `dockMorphMeasure.ts` hunks go back on top to `3f0caaf5`.
+- **Semver.** `package.json` has 70 entries. `./dock` is the barrel, which exports `useDockState`'s types and not the function, and does not re-export `constants.ts`; the composables barrel takes `useDockState` alone from its module. So `DOCK_COLLAPSE_DELAY_MS` (still exported, still 6000), `dockLinger`, `handFocus` and `handingFocus` are on no entry. No public name is added or removed. Escape on a persistent seat folding the dock is a behaviour change in a patch release, which LANDING states.
+- **The numbers.** Half the dwell, 400 ms to 6 s, as round 1 ruled from O-306; accepted. 4.8 s inside is the red-green cell for the long end.
+- **Writing law.** `rg -P -i -f register-lint.pattern` finds no hit in ROOT.md, LANDING.md, SITES.md or cure.patch. The added src lines carry no ids. The nine notes are signed "Thanks,\nMike"; the only release names in them are public versions and a site's own branch names. The CHANGELOG line is 291 words; rc.5's longest bullet is 292.
+- **Escape on the persistent seats, in the consumers' source.**
+  - atlas: the search palette is a portalled `CommandDialog`, so an Escape in it never passes through the region. Atlas's own `onEscape` (capture, before glass) releases the bloom on an Escape with focus in the rail and no list open, so glass folding the rail at once is what atlas's code asks for.
+  - Home Assistant: its sheets are drawn outside the dock (`world.draw()`). It keeps a hold, which `collapse()` does not read, so Escape on the faces seat folds the dock as Escape in the run already does.
+  - keyframes: an Escape on Play also reaches keyframes' page-wide Escape ("Stop animation"), as one on Reset in the face already does.
+  - fourier: the end seat is the pane toggle; About sits in the face.
+  - daraksha: the motion page teleports seats into the end region, and their hints' content is portalled.
+  - An always-expanded dock (the tracker, the phone bars) takes `collapse()` from `pinned` to `pinned`, a no-op.
+- **Browser.** My page is the round-7 critic's (`tools/critic-r7/slim`), built from each tree's own src (`tools/critic-r8/build.sh`). My probe (`tools/critic-r8/probe.mjs`) is the build's round-8 probe with two more cells on the first dock, each a menu opened by a mouse click and closed by a key with the pointer on its trigger, then the leave, timed from the leave: `menuarrowesc` (Sections: ArrowDown moves focus to One, then Escape) and `menutype` (Views: the letter l moves focus to List by typeahead, then Enter picks it). One browser per run, one context per cell, each closed in a `finally`, the build served through `page.route`, with no server. Four runs, one at a time (`readings/critic-r8/matrix.log`): WebKit dark with Reduce Motion 06:16 to 06:21 (`guarded --exclusive webkit`), Chromium light 06:21 to 06:25, Chromium dark with Reduce Motion 06:25 to 06:28, WebKit light 06:28 to 06:31 (`--exclusive webkit`). None was refused or stopped, and no cell errored.
+
+Base / cure, as the build's table reads them (`readings/critic-r8/table.md`): times from the leave (or Escape, or the key) to the class change that starts the fold; `f`, in-between width frames in the fold's first 1.2 s; `a`, the most animations running in the dock in any of them; "open (outside N)", still open 12 s on, and a press outside then folded it in N ms; `esctab`, the fold from the Escape, then the fold after a hover of 1 s on One and a leave.
+
+| cell | chromium 149.0.7827.55, light, full | chromium 149.0.7827.55, dark, reduce | webkit 26.5, light, full | webkit 26.5, dark, reduce |
+| --- | --- | --- | --- | --- |
+| sweep | 6,008 ms (31 f) / 409 ms (31 f) | 6,009 ms (0 f, 8 a) / 407 ms (0 f, 8 a) | 6,015 ms (15 f) / 415 ms (16 f) | 6,012 ms (0 f, 8 a) / 412 ms (0 f, 8 a) |
+| d4800 | 6,010 ms (31 f) / 2,422 ms (31 f) | 6,008 ms (0 f, 8 a) / 2,422 ms (0 f, 8 a) | 6,014 ms (15 f) / 2,422 ms (15 f) | 6,012 ms (0 f, 8 a) / 2,422 ms (0 f, 8 a) |
+| rest | open / open | open / open | open / open | open / open |
+| focus | 6,008 ms (32 f) / 1,520 ms (32 f) | 6,008 ms (0 f, 8 a) / 1,517 ms (0 f, 8 a) | 6,014 ms (15 f) / 1,522 ms (15 f) | 6,010 ms (0 f, 8 a) / 1,523 ms (0 f, 8 a) |
+| escape | 8 ms (31 f) / 7 ms (31 f) | 7 ms (0 f, 8 a) / 6 ms (0 f, 8 a) | 17 ms (15 f) / 14 ms (16 f) | 10 ms (0 f, 8 a) / 10 ms (0 f, 8 a) |
+| outside | 7 ms (31 f) / 7 ms (31 f) | 9 ms (0 f, 9 a) / 8 ms (0 f, 9 a) | 14 ms (15 f) / 14 ms (15 f) | 10 ms (0 f, 9 a) / 9 ms (0 f, 9 a) |
+| menuesc | open (outside 7) / 698 ms | not run | not run | open (outside 11) / 715 ms |
+| rateesc | open (outside 8) / 881 ms | not run | not run | open (outside 14) / 922 ms |
+| menuescin | 6,010 ms / 952 ms | 6,008 ms / 953 ms | 6,016 ms / 968 ms | 6,011 ms / 974 ms |
+| shareescin | 6,010 ms / 955 ms | not run | not run | 6,012 ms / 980 ms |
+| esctab | Esc: open; 6,008 ms / Esc 5 ms; 885 ms | Esc: open; 6,010 ms / Esc 8 ms; 888 ms | Esc: open; 6,008 ms [Home focused by script after the Tab] / Esc 6 ms; 908 ms [Home focused by script after the Tab] | Esc: open; 6,010 ms [Home focused by script after the Tab] / Esc 8 ms; 911 ms [Home focused by script after the Tab] |
+| kbreturn | 6,815 ms / open Esc 8 | not run | not run | 6,817 ms / open Esc 12 |
+| k1-ArrowRight | 6,010 ms / open (outside 8) | not run | not run | 6,011 ms / open (outside 11) |
+| k1-Space | 6,010 ms / 410 ms | not run | not run | 6,013 ms / 412 ms |
+| k2-Escape | 6 ms +reopen; 6,007 ms / 6 ms; 683 ms | not run | not run | 9 ms +reopen; 6,009 ms / 8 ms; 708 ms |
+| field | 6,010 ms / open (outside 8) (31 f) | not run | not run | 6,013 ms / open (outside 12) (0 f, 8 a) |
+| menuarrowesc | 6,010 ms / open (outside 7) | 6,008 ms / open (outside 7) | 6,015 ms / open (outside 14) | 6,012 ms / open (outside 11) |
+| menutype | 6,010 ms / 1,030 ms | not run | not run | 6,012 ms / 1,045 ms |
+
+- **The brief's witnesses**, in all four columns: a sweep folds 407 to 415 ms after the leave; 4.8 s inside waits 2,422 ms; 3 s of focus waits 1,517 to 1,523 ms after focus leaves; a resting pointer holds the dock; Escape and a press outside fold it in 6 to 14 ms (the base 7 to 17 ms). The base waits 6,008 to 6,015 ms on each wait. With full motion the fold travels through 31 or 32 in-between frames in Chromium and 15 or 16 in WebKit; under Reduce Motion it lands in one frame with 8 or 9 animations (GM-12's fade), the same on both trees. Every cell both of us read is within about 10 ms of the build's table.
+- **N25** (`esctab`): Escape with the keyboard's focus on Home folds the dock in 5 to 8 ms in all four columns, with no reopen and focus still on Home; the next hover folds by its dwell, 885 to 911 ms after the leave. On the base Escape does nothing there. In Chromium the Tab reaches Home; in WebKit Home is focused by script after the Tab's keydown, as in the build's probe.
+- **`menuarrowesc`** holds the dock on the cure in all four columns, until a press outside; the base folds it 6 s after the leave. That is the rule: the arrow moved focus, and Escape moved it on. It is the path the round-7 critic named when it proposed the narrowing, and ROOT's table lists it. **`menutype`** folds by the wait, 1,030 and 1,045 ms after the leave: a letter is no navigation key, as ROOT names.
+
+### Blocking
+
+None.
+
+### Not blocking, to fix in the same pass
+
+**N27. The patch's tests pin Escape on the leading persistent region only.** The rule file's N25 case and the round-7 critic's case 2 mount `#persistent`. I removed `@keydown="onFullKeydown"` from both trailing regions (`persistent-end` alone, and `persistent-end` beside a capsule) in the cure's tree and ran the dock folder: 39 files, 409 passed, none failed (`readings/critic-r8/mut-trailing-dock.log`; the file was put back from `tools/critic-r8/keep/`). SITES tells Home Assistant, fourier, daraksha, gaggle and atlas that Escape now folds the dock from a seat at its end. My cases 1 and 2 in `k8-adv.test.ts` read both bindings: they fail on the base, which has neither, and pass on the cure. Two such cases in the rule file would pin them.
+
+**N28. The outward texts say a mouse-opened overlay's returned focus holds only after Tab or an arrow; a key typed in a field inside it counts too.** By ROOT's rule sentence, a field a key typed into is the keyboard's, and the overlay's return moves focus on from it. So a popover opened with the mouse, with its field typed into and closed by Escape, hands back focus that holds the dock until focus leaves or a press (my case 8). Home and End are left out of the same sentences. Where the text says otherwise:
+- the README: "unless Tab or an arrow moved focus in it first";
+- SITES' general bullet: "unless Tab or an arrow moved focus inside it first";
+- the CHANGELOG line: "the focus a menu, select or popover opened with the mouse hands back on a pick or on Escape" leaves the dock to fold by the wait;
+- fourier's note: "Escape closing Sections or About after you opened it with the mouse does the same once the pointer is off the dock". About moves focus to its sign-in field (`user-slug-input`, from `onAboutFocus`) while sign-in is pending. A reader who clicks About, types a slug and presses Escape keeps the dock open until focus leaves. 11.2.0 kept it open on that path too (the returned focus cleared the wait, B3's shape), so the note is wrong, not the dock.
+
+The texts could name what moves focus as ROOT's sentence does: "unless a key moved focus in it, or typed in a field of it, first".
+
+**N29. On atlas, an Escape fold from the rail's lists or foot sends focus to the page.** SITES' general bullet says "Focus stays on the control", and glass leaves it there. But atlas's `Dock.css` sets `display: none` on the site layer (Dashboards, Search, Glossary, Saved views) and on `.dock-persistent-end` once the rail settles folded, so the focused button drops out of the focus order and focus goes to the body. On 11.2.0 the same happened 6.8 s after the bloom let go; now it happens as the fold settles. The atlas note says Escape "folds it at once and it stays folded, from the crest, the rail's list buttons and the foot". It could add that focus on a list button or the foot goes to the page as the rail folds, since atlas hides them on the disc, and that atlas's `onEscape` can move focus to the crest first. Read from source; atlas's page was not run.
+
+**N30. Trees.** Mine remain (Trees, below).
+
+### Notes for the orchestrator
+
+- **N27 to N29 are a test and text.** No line of `src` needs to change for them. With them, the patch holds.
+- **The mixed holds.** `menuarrowesc`, `k1-ArrowRight`, `field` and a typed overlay field each hold the dock after the pointer has gone, until focus leaves or a press, where rc.5 folded six seconds after the leave or held by B3's shape. Each is the rule as ROOT states it; B12's narrowing kept them on purpose. If the owner wants a mouse leave to end the keyboard's hold, that is a different rule, not a defect in this one.
+- **Not run, by me:**
+  - Safari, devices and Firefox; touch in an engine; a real app or tab switch;
+  - the consumers' own pages (N29 is read from source);
+  - Escape on a trailing persistent seat in a browser (units only; the page has no trailing region);
+  - the full unit suite past the dock folder and its neighbours; `tests-visual/` (the `m3 O-159` source check was replayed by node); the bundle ratchet;
+  - `vue-tsc` on `tests` (the build and the round-7 critic read it: the two `FourierField.smoke.test.ts` errors only);
+  - a minute inside, `railsim`, the hint cells, `ratepass`, `menupick` and `selpass` in a browser (the build and earlier critics read them).
+
+### Trees
+
+- Mine are `trees/k8b0` and `k8` (30 MB each), `k8stk` (29 MB) and its scratch `.k8stk-x` (488 KB). Every reading is taken. This session's permission check refused `rm -rf` on them, by a variable path and then by a literal one, so none was removed and no line went into `~/.dev-logs/disk-reclaim/DELETED.tsv`. They are left for the owner to delete and log.
+- `tools/critic-r8/` remakes and reads them:
+  - `tree.sh 24cb192d1 <name> [patch]` makes a tree; `k8` takes `cure-r8.patch`, a copy of `cure.patch`;
+  - `build.sh` builds the page; `engine.sh` and `matrix.sh` run the probe; `table.py` prints its readings;
+  - `stack.sh` reads the stack;
+  - `rule.sh <tree> <log> [extra test]` runs the rule file, the park cases and the round-7 critic's cases, with `k8-adv.test.ts` (my eight cases) as the extra.
+
+  Readings are in `readings/critic-r8/`.

@@ -163,3 +163,9 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **Row 190** (the firm plate, about 0.2 to 0.8 alpha on every floating surface) breaks value.js's own ink, at about 1.4:1. It goes to 11.3.0 for the owner's look, with a value.js note first.
 - The minors (G-RC1-4/5, G-CH-1/2, PagerDots' #count) are routed to B16.
 - **The 11.2.1 demo lane** (B12) launched in the menus seat (06:00): `wf_8b388fa3-b8f`.
+- **The dwell fold's round 8** (`wf_c092cdb3-028`) holds after fixes, with nothing blocking.
+  - B12 is cured: an Escape-closed overlay leaves the dock to fold by the linger, 698 to 980 ms after.
+  - Escape on a persistent seat now folds the dock.
+  - Units are 61/61. The patch applies on the 11.2.0 close's candidate.
+  - **Ready for 11.2.1**, with N27 to N29 (two test cases, two text fixes) made in the landing commit. See dock-linger/LANDING.md.
+- **The 11.2.1 dock lane** (B5, `bl-1121-dock.js`) launched in the fold's seat (06:35). It stacks over the fold and carries the audit's dock rows, DOCK-BYTES and CAPSULE-RADIUS.

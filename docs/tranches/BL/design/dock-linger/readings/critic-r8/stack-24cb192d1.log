@@ -1,0 +1,37 @@
+base release/11.2.0 24cb192d1 tree 6b9a985c7079abc25aa1cecdd2a5b864faecaa79
+GM-12 patch id: row 5e86d0bcf652dfd8 landed 5e86d0bcf652dfd8
+M-26 patch id: row e5404329f6817d00 landed e5404329f6817d00
+cure on the base: applies
+cured tree 3f0caaf5f728c32a40569cefe0cc65c390dc5038
+cure reversed on the cured head: applies
+GM-12 reversed on the base: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+GM-12 reversed under the cure: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+   GM-12's README.md hunks reversed under the cure: applies
+   the cure on the base less GM-12's README.md hunks: applies
+   then GM-12's README.md hunks on top: applies
+   tree 3f0caaf5f728c32a40569cefe0cc65c390dc5038
+   GM-12's GlassDock.vue hunks reversed under the cure: applies
+   the cure on the base less GM-12's GlassDock.vue hunks: applies
+   then GM-12's GlassDock.vue hunks on top: applies
+   tree 3f0caaf5f728c32a40569cefe0cc65c390dc5038
+   GM-12's dockMorphMeasure.ts hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121
+   GM-12's dockMorphMeasure.ts hunks do not reverse on the base
+   GM-12's run.css hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+   GM-12's run.css hunks do not reverse on the base
+M-26 reversed on the base: applies
+M-26 reversed under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1
+   M-26's README.md hunks reversed under the cure: applies
+   the cure on the base less M-26's README.md hunks: applies
+   then M-26's README.md hunks on top: applies
+   tree 3f0caaf5f728c32a40569cefe0cc65c390dc5038
+   M-26's useDockState.ts hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:503
+   the cure on the base less M-26's useDockState.ts hunks: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504
+   M-26's GlassDock.vue hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/GlassDock.vue:519
+   the cure on the base less M-26's GlassDock.vue hunks: FAILS: error: patch failed: src/components/dock/GlassDock.vue:517
+   M-26's GlassDock.capsule.test.ts hunks reversed under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1
+   the cure on the base less M-26's GlassDock.capsule.test.ts hunks: FAILS: error: tests/components/custom/dock/GlassDock.capsule.test.ts: No such file or directory
+   M-26's dockMorphMeasure.ts hunks reversed under the cure: applies
+   the cure on the base less M-26's dockMorphMeasure.ts hunks: applies
+   then M-26's dockMorphMeasure.ts hunks on top: applies
+   tree 3f0caaf5f728c32a40569cefe0cc65c390dc5038
+left at d67822f release/11.2.0 24cb192d1
