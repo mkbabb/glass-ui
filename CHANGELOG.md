@@ -1,5 +1,121 @@
 # Changelog
 
+## 11.2.0-rc.5 — 2026-12-05
+
+The fifth candidate for 11.2.0: rc.4 with the additions below. Nothing is removed or
+renamed.
+
+- **A Dialog grows from the control that opened it, and returns to it.** `Dialog`'s
+  `origin`, which it accepted and never read, is now read, and takes the control itself
+  as well as a rect in viewport coordinates: its type is `DialogOrigin`, on `/dialog`.
+  The plate grows from the origin's box as it opens and returns to it as it closes. A
+  control is read at the open and again at the close, so the plate lands where the
+  control then stands; one that has left the page keeps the rect read at the open. With
+  `null`, or no origin, the plate blooms in place. A plate that fills the room (half the
+  viewport or more each way) grows on the bloom spring. A plate whose body arrives late
+  waits at its start while its scrim comes in on its own clock, and a reopen before a
+  close ends brings the scrim in again from where it stands.
+
+- **A spring steps by its frame.** Every `useSpring` steps its spring on its own frame
+  loop by the frame's own length, so a stall moves it no further than one frame's
+  travel. A detented sheet's snap changes, throws, releases and spring backs, and its
+  scrim, step the same way: a snap change across a long stall moves the sheet a frame's
+  travel instead of most of the way. `useSpringMount`'s `preset` takes a ref or a
+  getter, read at each open. Its new `hold` option (default false) keeps an open waiting
+  at the dismissed end while the surface has no box to grow into, and the returned
+  `lead` is the position of what comes in with it and needs no box, such as a scrim,
+  which comes in on its own until the surface passes it.
+
+- **A detented sheet slides in and out whole.** Its open and close slide the box at the
+  size it stands at, with the scrim fading on the same clock; the close used to shrink
+  the box first. While it slides in, a press on a control holds it where it stands until
+  the press ends. A second finger, or a second press before the sheet moves on, joins
+  the hold, and the sheet comes the rest of the way once the last press lifts. A press
+  ends on its release, on its click, or on a context menu or a native drag that opens
+  from it; a menu or a drag the page cancels leaves the press to its release. A mouse's
+  press on a native select is not held. A detent set during that press waits for the
+  press to end. A detent set at any other time, or a finger that catches the sheet,
+  moves the box and the scrim on from where they stand.
+
+- **A menu, popover or non-modal sheet in a shadow root closes on its own trigger.**
+  Inside an open shadow root, a mouse press on the trigger of an open `DropdownMenu` or
+  `Popover`, or of a `Dialog` or `Sheet` with `modal` set to false, closed it and then
+  opened it again, so the trigger could open it but never close it: the outside-press
+  test read the event's target, which a shadow root retargets to its host. The surface
+  now reads the press's composed path, so a press on its own trigger closes it once and
+  leaves focus on the trigger, and a press anywhere else, inside the shadow root or out,
+  still closes it. In Chromium a tap on such a `Dialog` or `Sheet` whose content sat
+  outside the shadow root also closed it and opened it again, through the focus the tap
+  gives the trigger, and on the default motion closed it once more in the same tap; a
+  tap now closes it once. A closed shadow root is not covered.
+
+- **Captions and small controls read 14 px in a narrow window.** Below 768 px the
+  caption step floors at 14 px under every pointer, as it already did under touch, so
+  `sm` Buttons, Badge `sm`, menu labels and shortcuts, and captions read at least 14 px
+  in a narrow window under a mouse too (12.0 px at 320 and 12.2 px at 390 before). From
+  768 px up under a mouse the step is unchanged.
+
+- **A dock's capsule.** `GlassDock`'s `#capsule` slot holds one to three seats that sit
+  inside the folded dock. When the dock opens they part from its end into a capsule of
+  their own, `--dock-capsule-gap` (default `0.5rem`) away, and when it folds they merge
+  back: the seam rounds first and the gap opens last, on the dock's one spring. A press
+  on a capsule seat is a press inside the dock, so it never folds the dock or moves it.
+  While every child of the run and of the capsule is a declared seat, the dock and its
+  capsule are one toolbar under the dock's `aria-label`, with one Tab stop, and the
+  arrow keys cross the gap. Under reduced motion each body's glass fades out where it
+  stood and in where it stands, held at full strength where it covers the same place
+  before and after, and the pair's shadow fades from its old outline to its new one.
+  While the slot is authored the root carries `data-capsule`. A background or backdrop
+  filter on `.glass-dock .dock-plate` paints both bodies (`.glass-dock > .dock-plate`
+  reaches the dock's own); their edge takes its colour and width from
+  `--dock-plate-expanded-border`, `--dock-plate-collapsed-border` and
+  `--dock-plate-border-width` on the dock, so the edges at the seam fade with it. The
+  root casts the pair's one shadow. A dock without the slot is unchanged.
+
+- **Under reduced motion a dock fades instead of cutting.** A collapsing dock lands in
+  its new size at once and fades over 140 ms. Where its closed and open shapes overlap
+  the glass holds at full strength and its tint eases across; outside, the old shape's
+  glass fades out as the new one's fades in. The leaving face, the persistent seats and
+  anything placed in the dock's box fade out where they were and in where they are. What
+  fades out at the old place is a copy that holds what it showed, and the page's own
+  running animations run on in it on the page's clock. What a persistent region paints
+  itself (a background, border or pseudo-element), and text in it with no element
+  around it, show at the new place at once. A rail's highlight fades from the item left
+  to the item picked, and the open seat's width eases on the same clock. Opened and
+  closed again before the fade ends, the dock plays back from where it stands. The fade
+  never sets the opacity of the plate or of a seat (its strength is an `opacity()`
+  filter), so a page's own fade of the dock runs on under it. A `filter` the page sets
+  on a persistent seat and a `style` on the dock stay the page's; a `box-shadow` given
+  in the dock's `style` shows twice during the fade's 140 ms. A shadow the page turns
+  off, or a seat's `filter` it changes, during those 140 ms lands in one frame when the
+  fade ends. For those 140 ms the dock holds copies of its plate and of each seat region
+  that moved (`[data-copy]`), hidden from assistive tech and taking no input.
+  `DockCrossfade` faces still swap at once.
+
+- **A dock's run mark lands only on a seat.** The selected plate a navigation dock draws
+  and glides now marks a seat of the dock: a child of its run that carries
+  `aria-current`, or a declared seat (`data-glass-dock-seat`, which `DockControl`
+  carries) anywhere in the run that carries it or holds the element that does. A
+  composite in the dock that is not a declared seat and marks its own current item, such
+  as `PagerDots`, keeps its own marker: the dock draws no plate under that item, leaves
+  its fill alone while another seat is current, and under reduced motion no longer
+  paints it with the dock's selected fill. A current link held in a wrapper of the
+  site's own is marked when the link itself carries `data-glass-dock-seat`; put it on
+  the link, never on the wrapper, since a declared seat takes the run's roving tab stop.
+
+- **A dock trigger opened by touch lets go of its press.** On a touch screen, after you
+  tapped a dock's menu or list trigger, the next fold of the dock (a pick that folds it,
+  a scroll that folds it, its idle wait or a press outside) could leave that trigger
+  drawn at full strength, and pressable, beside the folded dock until your next press on
+  the dock. Since 11.1.2 the tap's click goes to the clear layer a touch-opened menu
+  lays over the page, so the dock never saw the press end. A dock now keeps a pressed
+  control drawn through a fold only when it folds while that press is still down, and
+  lets it go at the press's click or cancel, or as soon as the press lifts off the dock.
+  Three older mouse cases, each of which could leave a control drawn beside the folded
+  dock or the dock's other seats dead to a press, are fixed with it: a press dragged off
+  the dock and released there, a pick made by pressing a menu's trigger and releasing on
+  its item, and a fold by a press outside or by the idle wait after either.
+
 ## 11.2.0-rc.4 — 2026-12-04
 
 The fourth candidate for 11.2.0: rc.3 with the additions below. Nothing is removed or
