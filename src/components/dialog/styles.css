@@ -87,14 +87,33 @@
     }
 
     /* Description ink is `--foreground`, not `--muted-foreground`: at 18.608px the text is
-     * below the 18.66px large-text bound, so it owes the full 4.5:1. π-38 P8 measured the
-     * PAINTED plate (18% brown over the α0.50 scrim through blur(20px) saturate(1.5)) at
-     * 3.295:1 against even `--foreground` in light — the leg passes on the ink-identity
-     * arm alone; no token-level figure describes this plate's paint. */
+     * below the 18.66px large-text bound, so it owes the full 4.5:1. */
     :where([data-slot="dialog-description"]) {
         font-size: var(--type-body);
         line-height: var(--type-leading-body);
         color: var(--foreground);
+    }
+
+    /* THE LIGHT PLATE. The scrim dims a light page to a mid brown, and the glass plate at
+     * full level painted about rgb(116 107 98) over it: the words read 3.4:1, the muted
+     * line and a Separator's word 1.3:1, and even pure black reads under 4.5:1 there. In
+     * light the plate frosts halfway toward the card, and the firm plate's seat gives it
+     * its muted ink (glass/surface-axis.css): the words read 8:1, the muted line 5.3:1.
+     * Halfway is enough for that and keeps the Dialog glass; the firm plate's 0.25 is a
+     * panel's. The dark plate reads 9:1 and up as it stands. A request for more contrast
+     * or less transparency firms the plate further, as it does every plate. */
+    :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+        --glass-level: 0.5;
+    }
+    @media (prefers-contrast: more) {
+        :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+            --glass-level: 0.3;
+        }
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+            --glass-level: 0;
+        }
     }
 
     /* Footer: peer ↔ peer is the BODY rung, a row at EVERY viewport. The reversed column

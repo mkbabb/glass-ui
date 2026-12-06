@@ -119,7 +119,8 @@
         --glass-level: 0.25;
         backdrop-filter: var(--glass-blur-overlay);
     }
-    :where([data-plate="firm"]) {
+    /* The light glass Dialog seats the same ink (dialog/styles.css). */
+    :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
         --muted-foreground: hsl(28 25% 22%);
         --muted-foreground-strong: var(--muted-foreground);
     }
