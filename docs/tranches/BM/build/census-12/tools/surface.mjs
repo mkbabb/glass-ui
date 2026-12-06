@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 const D = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/census-12";
-const TREE = process.env.TREE || path.join(D, "trees/r1-544f552aa");
+const TREE = process.env.TREE || path.join(D, "trees/r3-24cb192d1");
 const require = createRequire(path.join(TREE, "package.json"));
 const ts = require("typescript");
 const { libraryEntryMap } = await import(path.join(TREE, "scripts/lib/subpath-policy.mjs"));

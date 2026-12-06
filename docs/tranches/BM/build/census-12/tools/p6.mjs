@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const D = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/census-12";
-const TREE = process.env.TREE || path.join(D, "trees/r1-544f552aa");
+const TREE = process.env.TREE || path.join(D, "trees/r3-24cb192d1");
 const read = (f) => fs.readFileSync(path.join(D, "readings", f), "utf8").trim().split("\n").slice(1).map((l) => l.split("\t"));
 const BUILT = /(^|\/)www\/glass\/|^bench\/paired\/sheets\/|^bench\/corpus\//;
 const surface = read("surface.tsv").filter((r) => r[2] === "value");

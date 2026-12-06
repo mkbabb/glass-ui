@@ -85,13 +85,45 @@ export const KEYS = [
   { id: "cut-cap", group: "Z-27", re: String.raw`--dock-cap-(?:rest|cut)\b|gl-dock-cap-|--dock-run\b` },
   { id: "earlier-major", group: "Z-27", re: String.raw`critical-partition|\buseBloomUp\b|\buseDockFission\b|\buseDockContextSilhouette\b|\buseLiquidSpine\b|canon/primitives\.json` },
   { id: "MetricStack", group: "Z-27", re: String.raw`\bMetricStack\b|metric-stack|\bmetric-cell\b|\bMetricCell\b|glass-ui/metric\b` },
+  // Round 2: Z-12 (W-I.8's 12.0.0 row)
+  { id: "--dock-morph-t", group: "Z-12", re: String.raw`--dock-morph-t\b` },
+  { id: "--dock-expand-t", group: "Z-12", re: String.raw`--dock-expand-t\b` },
+  { id: "dock-control-fill", group: "Z-12", re: String.raw`--dock-control-(?:hover|active|press)-bg\b` },
+  { id: "dock-seat-paint", group: "Z-12", re: String.raw`(?<![\w-])(?:dock-icon-button|dock-tab-button)(?![\w-])` },
+  { id: "expandOn-h", group: "Z-12", re: String.raw`\bexpandOn\s*:\s*["'\x60]press|expand-on=["']press|:expand-on=` },
+  // Round 2: RULINGS-6's 12.0.0 row (wi8)
+  { id: "dock-output-px", group: "RULINGS-6", re: String.raw`--dock-(?:expanded|collapsed|plate-cross)-px\b` },
+  { id: "dock-shape-class", group: "RULINGS-6", re: String.raw`(?<![\w-])shape-(?:pill|rounded|card)(?![\w-])|--dock-card-radius\b|--radius-dock-card\b` },
+  { id: "dock-collapse-h", group: "RULINGS-6", re: String.raw`\b(?:collapse|fitContent)\s*:\s*(?:false|true|["'\x60](?:open|closed)["'\x60])`, ctx: String.raw`GlassDock` },
+  // Round 2: the placement's Z-20 and Z-21, every row of each wave's MIGRATION table
+  { id: "--slider-touch-target", group: "Z-21", re: String.raw`--slider-touch-target\b` },
+  { id: "--glass-fill-tinted", group: "Z-21", re: String.raw`--glass-fill-tinted\b` },
+  { id: "data-mode-chip", group: "Z-21", re: String.raw`\[data-mode(?:=|\])`, ctx: String.raw`[Cc]hip` },
+  { id: "rung-classes", group: "Z-21", re: String.raw`(?<![\w-])glass-(?:wash|quiet|resting|floating|overlay|card)(?![\w-])` },
+  { id: "--radius-xl", group: "Z-21", re: String.raw`--radius-xl\b` },
+  { id: "dir-rtl", group: "Z-21", re: String.raw`\bdir=["']rtl["']|\bdir:\s*["']rtl["']|\[dir=["']?rtl` },
+  { id: "carousel-strip", group: "Z-21", re: String.raw`(?<![\w-])carousel-strip(?![\w-])` },
+  { id: "space-family", group: "Z-21", re: String.raw`--space-family\b|--ui-scale\b|--type-display-1\b|--control-text\b` },
+  { id: "--control-h-md", group: "Z-20", re: String.raw`--control-h-(?:sm|md|lg)\b` },
+  { id: "dead-classes", group: "Z-20", re: String.raw`(?<![\w-])(?:popover-content|input-pill|glass-top-layer|gold-shimmer|hover-lift(?:-[\w]+)?|liquid-stage|motion-calm|preserve-3d)(?![\w-])|\.ios\b|class=["'][^"']*(?<![\w-])ios(?![\w-])` },
+  { id: "tw-radius-lg", group: "Z-20", re: String.raw`(?<![\w-])rounded(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?-lg(?![\w-])|var\(--radius-lg\)` },
+  { id: "tw-shadow", group: "Z-20", re: String.raw`(?<![\w-])shadow-(?:sm|md|lg|xl|2xl)(?![\w-])|var\(--shadow-(?:sm|md|lg|xl|2xl)\)` },
+  { id: "tw-scale-decl", group: "Z-20", re: String.raw`--radius-lg\s*:|--shadow-(?:sm|md|lg|xl|2xl)\s*:` },
+  { id: "wc5-names", group: "Z-20", re: String.raw`\b(?:resolveCanvasColor|resolveTokenColor|stepField)\b|style\.colorScheme` },
+  { id: "wd1-types", group: "Z-20", re: String.raw`\b(?:SurfaceDecoration|ProgressOrientation|ScrollProgressRimOrientation|SegmentedTabsActivation|AuroraHarmony)\b` },
+  { id: "fonts-entry", group: "Z-20", re: String.raw`glass-ui/styles/fonts|Plus Jakarta Sans Fallback|glass-ui/fonts/` },
+  { id: "tw-animate", group: "Z-20", re: String.raw`tw-animate-css` },
+  // Round 2: the critique's notes
+  { id: "constellation-warp-knobs", group: "Z-27", re: String.raw`--constellation-warp-(?:response|zeta)\b` },
+  { id: "glass-loupe", group: "Z-2", re: String.raw`(?<![\w-])glass-loupe(?![\w-])` },
+  { id: "reveal-css", group: "Z-19", re: String.raw`deck/styles/(?:reveal|capture)\.css|glass-reveal\b` },
 ];
 
 // Template props, read from each tag of the component (a file must import the component from glass for a tag to count as glass's).
 export const COMP_PROPS = [
   { id: "DockBackgroundToggle-props", group: "Z-15", comp: ["DockBackgroundToggle"], props: ["paused", "pauseLabel", "playLabel", "update:paused"] },
   { id: "DockLayerGroup-props", group: "Z-15", comp: ["DockLayerGroup"], props: ["orientation", "switcherPosition", "motion", "showSwitcher"] },
-  { id: "DockControl-as", group: "Z-15", comp: ["DockControl"], props: ["as", "asChild"] },
+  { id: "DockControl-as", group: "Z-15", comp: ["DockControl"], props: ["as", "asChild", "type"] },
   { id: "DockSeparator-anchor", group: "Z-15", comp: ["DockSeparator"], props: ["anchor"] },
   { id: "GlassDock-props", group: "Z-15", comp: ["GlassDock"], props: ["*"] },
   { id: "SegmentedTabs-draggable", group: "BM-9", comp: ["SegmentedTabs"], props: ["draggable", "motion"] },
@@ -105,5 +137,11 @@ export const COMP_PROPS = [
   { id: "DarkModeToggle-disableTransitions", group: "Z-27", comp: ["DarkModeToggle"], props: ["disableTransitions"] },
   { id: "Popover-keepDockOpen", group: "Z-15", comp: ["Popover", "PopoverContent"], props: ["keepDockOpen"] },
   { id: "HandMark-tags", group: "Z-11", comp: ["HandMark"], props: ["*"] },
+  { id: "PagerDots-windowFit", group: "Z-21", comp: ["PagerDots"], props: ["windowFit"] },
+  { id: "Command-tags", group: "Z-21", comp: ["CommandList", "CommandDialog"], props: ["*"] },
+  { id: "Chip-remove", group: "Z-21", comp: ["Chip"], props: ["update:remove"] },
+  { id: "LabeledField-layout", group: "Z-21", comp: ["LabeledField", "LabeledInput", "LabeledSwitch", "LabeledSlider"], props: ["layout"] },
+  { id: "Carousel-tags", group: "Z-21", comp: ["Carousel", "CarouselContent"], props: ["*"] },
+  { id: "ControlsDock-tags", group: "Z-12", comp: ["ControlsDock"], props: ["*"] },
   { id: "Aurora-medium", group: "Z-23", comp: ["Aurora", "AuroraBackground"], props: ["medium", "config"] },
 ];

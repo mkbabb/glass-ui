@@ -1,4 +1,5 @@
-// The census's grep pass: read-only git grep, ls-tree and cat-file at each site's pinned sha, and on the glass tree.
+// The census's grep pass: read-only git grep and git log at each site's pinned sha, and on the glass tree.
+// Round 2: whole files are read with `git grep -n -e "^"` (every line, with its path and number), not cat-file.
 // node tools/run.mjs   (writes readings/hits.tsv, readings/props.tsv, readings/imports.tsv, readings/refs.tsv)
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -6,7 +7,7 @@ import path from "node:path";
 import { KEYS, COMP_PROPS } from "./keys.mjs";
 
 const D = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/census-12";
-const TREE = process.env.TREE || path.join(D, "trees/r1-544f552aa");
+const TREE = process.env.TREE || path.join(D, "trees/r3-24cb192d1");
 const OUT = path.join(D, "readings");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -25,8 +26,8 @@ const sites = fs.readFileSync(path.join(D, "tools/sites.tsv"), "utf8").trim().sp
   const [site, repo, ref, sha, date, glass] = l.split("\t");
   return { site, repo, ref, sha, date, glass, spec: SITE_SPEC };
 });
-const treeSha = git(TREE, ["rev-parse", "--short", "HEAD"]).trim();
-const refs = [{ site: "glass", repo: TREE, ref: "release/11.2.0@544f552aa (tree)", sha: treeSha, date: "2026-12-05 03:44", glass: "self", spec: GLASS_SPEC }, ...sites];
+const treeSha = git(TREE, ["log", "-1", "--format=%h"]).trim();
+const refs = [{ site: "glass", repo: TREE, ref: "release/11.2.0@24cb192d1 (tree)", sha: treeSha, date: "2026-12-05 23:33", glass: "self", spec: GLASS_SPEC }, ...sites];
 
 const esc = (s) => String(s).replace(/\t/g, " ").replace(/\s+/g, " ").trim();
 const hits = [];
@@ -147,17 +148,24 @@ for (const r of refs) {
   const pat = `@mkbabb/glass-ui|<(?:${compNames.map((c) => `${c}|${kebab(c)}`).join("|")})(?=[\\s/>])`;
   const files = git(r.repo, ["grep", "-l", "-I", "-P", "-e", pat, r.sha, "--", ...r.spec]).split("\n").filter(Boolean).map((l) => l.slice(r.sha.length + 1));
   if (files.length) {
-    const batch = spawnSync("git", ["-C", r.repo, "cat-file", "--batch"], { input: files.map((f) => `${r.sha}:${f}`).join("\n") + "\n", maxBuffer: 1 << 30 });
-    const buf = batch.stdout;
-    let off = 0, fi = 0;
-    while (off < buf.length && fi < files.length) {
-      const nl = buf.indexOf(10, off);
-      const header = buf.slice(off, nl).toString();
-      const size = Number(header.split(" ")[2]);
-      if (Number.isNaN(size)) { off = nl + 1; fi++; continue; }
-      const text = buf.slice(nl + 1, nl + 1 + size).toString("utf8");
-      off = nl + 1 + size + 1;
-      const p = files[fi++];
+    // Every line of each file, by git grep (grep, log, show and ls-tree only on the sites).
+    const texts = new Map();
+    for (let i = 0; i < files.length; i += 200) {
+      const chunk = files.slice(i, i + 200).map((f) => `:(literal)${f}`);
+      const all = git(r.repo, ["grep", "-n", "-I", "--no-color", "-e", "^", r.sha, "--", ...chunk]);
+      for (const line of all.split("\n")) {
+        if (!line) continue;
+        const rest = line.slice(r.sha.length + 1);
+        const m = rest.match(/^(.*?):(\d+):(.*)$/);
+        if (!m) continue;
+        if (!texts.has(m[1])) texts.set(m[1], []);
+        texts.get(m[1])[Number(m[2]) - 1] = m[3];
+      }
+    }
+    for (const p of files) {
+      const arr = texts.get(p);
+      if (!arr) continue;
+      const text = Array.from(arr, (x) => x ?? "").join("\n");
       if (r.site !== "glass") parseImports(r, p, text);
       parseTags(r, p, text);
     }

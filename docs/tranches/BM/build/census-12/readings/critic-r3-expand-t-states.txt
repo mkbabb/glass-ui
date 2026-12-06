@@ -1,0 +1,17 @@
+tools/critic-r3/expand-t-states.mjs, critic round 3, 2026-12-06. Chromium under guarded; WebKit under guarded --exclusive webkit.
+
+chromium 149.0.7827.55
+  as it stands (dock.css:79)
+    mount frame, open:            style="" parseFloat(style)=NaN computed="1"
+    content change, open dock:    style="1.0000" leaving-layer opacity=1
+  the census's rewrite
+    mount frame, open:            style="" parseFloat(style)=NaN computed="1"
+    content change, open dock:    style="1.0000" leaving-layer opacity=0
+
+webkit 26.5
+  as it stands (dock.css:79)
+    mount frame, open:            style="" parseFloat(style)=NaN computed="1"
+    content change, open dock:    style="1.0000" leaving-layer opacity=1
+  the census's rewrite
+    mount frame, open:            style="" parseFloat(style)=NaN computed="1"
+    content change, open dock:    style="1.0000" leaving-layer opacity=0

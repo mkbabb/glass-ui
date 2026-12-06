@@ -95,3 +95,7 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **The desk is back to two seats (01:16).** The invitation's capsule works on rc.5.
   - B6, the menus lane, launched: `wf_3efb905d-18a`, task `wbkrf5h14`.
   - The desk's two findings: DOCK-BYTES (rc.5's dock chunk grew 25 KB raw) and CAPSULE-RADIUS (a host's border-radius on `.glass-dock` squares the seam). Both are filed in INBOUND for 11.2.1's dock lane. The capsule notes' step 3 now tells the invitation and the tracker to drop the radius.
+- **The census** closed after three rounds (`wf_25cf8470-b2a`).
+  - Round 2 cured all seven of round 1's items and added Z-12, the Z-20/21 waves and RULINGS-6 on wi8. The FourierField call is corrected to `chainAt(..., {order: 'frequency'})`, witnessed equal to glass.
+  - Round 3's critic leaves two record corrections, appended to CENSUS.md for the 12.0.0 lanes: `--dock-plate-border-width` stays public (rc.5's capsule README names it), and R-339's count is eleven props (wi8 has no `pinned`).
+- **The 11.2.1 sheets lane** launched in the census's seat (01:25): `bl-1121-sheets.js`. The dock lane (B5) waits for the dwell fold to land, since both touch the dock.

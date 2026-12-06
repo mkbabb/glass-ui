@@ -1,0 +1,25 @@
+
+N = 16, harmonics = floor(N / 2) = 8; fourier fdee343 Fri Dec 4 12:27:22 2026 -0500
+  glass dftFromPoints order (16 terms): 0, 1, -1, 2, -2, 3, -3, …
+  spectrumOf slots (17):            0, 1, -1, 2, -2, 3, -3, …
+  toComponents(spectrumOf) order:      1, 3, -2, -4, 0, -3, -5, …
+  coefficients, glass term j against spectrum slot j: largest difference 4.93e-16
+  the spectrum's last slot (frequency -8) holds (0, 0); glass leaves that term out
+  partialSumAt(dftFromPoints(points), 0.37, 3)               = (-0.584547, 0.728969)
+  chainAt(spectrumOf(flat, 8), 0.37, 3, { order: "frequency" }) last pair = (-0.584547, 0.728969)
+  evaluateAt(fromComponents(dftFromPoints(points)), 0.37, 3)   = (-0.222813, 1.400153)   (amplitude order)
+  chainAt(spectrumOf(flat, 8), 0.37, 3) last pair (default order) = (-0.222813, 1.400153)
+  positionsAt(dftFromPoints(points), 0.37, 3) against chainAt(…, { order: "frequency" }): largest difference 1.11e-16 over 4 points
+  untruncated: partialSumAt = (-0.314969, 1.325481), evaluateAt = (-0.314969, 1.325481)
+
+N = 15, harmonics = floor(N / 2) = 7; fourier fdee343 Fri Dec 4 12:27:22 2026 -0500
+  glass dftFromPoints order (15 terms): 0, 1, -1, 2, -2, 3, -3, …
+  spectrumOf slots (15):            0, 1, -1, 2, -2, 3, -3, …
+  toComponents(spectrumOf) order:      1, 3, -2, -4, 0, -3, -7, …
+  coefficients, glass term j against spectrum slot j: largest difference 3.31e-16
+  partialSumAt(dftFromPoints(points), 0.37, 3)               = (-0.584547, 0.728969)
+  chainAt(spectrumOf(flat, 7), 0.37, 3, { order: "frequency" }) last pair = (-0.584547, 0.728969)
+  evaluateAt(fromComponents(dftFromPoints(points)), 0.37, 3)   = (-0.222813, 1.400153)   (amplitude order)
+  chainAt(spectrumOf(flat, 7), 0.37, 3) last pair (default order) = (-0.222813, 1.400153)
+  positionsAt(dftFromPoints(points), 0.37, 3) against chainAt(…, { order: "frequency" }): largest difference 0.00e+0 over 4 points
+  untruncated: partialSumAt = (-0.314969, 1.325481), evaluateAt = (-0.314969, 1.325481)
