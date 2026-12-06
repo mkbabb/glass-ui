@@ -1,0 +1,57 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k4b0
+
+ × tests/components/custom/dock/k4-edges.test.ts > Meta pressed alone after a mouse press leaves the focus the pointer's 32ms
+   → folded 450 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/k4-edges.test.ts > Shift pressed alone after a mouse press leaves the focus the pointer's 6ms
+   → folded 450 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/k4-edges.test.ts > a pointer that leaves across a hint of its own folds within a wait of the hint's close 4ms
+   → folded within a wait of the hint's close: expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/k4-edges.test.ts > Meta pressed alone after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/k4-edges.test.ts > Shift pressed alone after a mouse press leaves the focus the pointer's
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k4-edges.test.ts:65:59
+     63|     expect(d.expanded(), "open 350 ms after the leave").toBe(true);
+     64|     await d.wait(100);
+     65|     expect(d.expanded(), "folded 450 ms after the leave").toBe(false);
+       |                                                           ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/k4-edges.test.ts > a pointer that leaves across a hint of its own folds within a wait of the hint's close
+AssertionError: folded within a wait of the hint's close: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k4-edges.test.ts:81:70
+     79|     hint.remove();
+     80|     await d.wait(1200);
+     81|     expect(d.expanded(), "folded within a wait of the hint's close").t…
+       |                                                                      ^
+     82| });
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  00:05:10
+   Duration  875ms (transform 369ms, setup 47ms, import 526ms, tests 43ms, environment 137ms)
+

@@ -1,0 +1,97 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r4x
+
+ ❯ tests/components/custom/dock/GlassDock.linger-r4.test.ts (20 tests | 4 failed) 209ms
+   × the focus a press leaves on a control does not hold it 17ms
+   × the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger 7ms
+   × after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves 6ms
+   × an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger-r4.test.ts > the focus a press leaves on a control does not hold it
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger-r4.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger-r4.test.ts:248:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger-r4.test.ts > the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger-r4.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger-r4.test.ts:295:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger-r4.test.ts > after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger-r4.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger-r4.test.ts:311:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger-r4.test.ts > an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes
+AssertionError: its menu is open: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger-r4.test.ts:322:46
+    320|     d.leave();
+    321|     await d.wait(5000);
+    322|     expect(d.expanded(), "its menu is open").toBe(true);
+       |                                              ^
+    323|     await press(item);
+    324|     item.parentElement!.remove();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+   Start at  04:08:36
+   Duration  1.38s (transform 503ms, setup 58ms, import 806ms, tests 209ms, environment 158ms)
+

@@ -1,0 +1,27 @@
+rev 544f552aa; cure e5ea0d75cb465c9b
+  r68-1-1120.patch e99a0faaedcdfa6b
+  gr-1-1120.patch 9f4c92d59559d64e
+1. cure on 544f552aa: applies
+   tree efd5ea225360bf65f540b4db427d267a505c1ea1
+2. GM-12 taken out under the cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+   GM-12 taken out on 544f552aa: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+2. M-26 taken out under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1 error: tests/components/custom/dock/GlassDock.capsule.test.ts: patch does not apply 
+   M-26 taken out on 544f552aa: applies
+   the cure on 544f552aa without M-26: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+3. r68-1-1120 on 544f552aa: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree f84893b269d6815afa79a76abe5d8a62cb357ba8
+3. gr-1-1120 on 544f552aa: applies
+   then the cure: applies
+   after the cure: applies
+   both orders: same tree af9ca5757a78ef2db0c01377fce06a5b2c8010c1
+rows first: 544f552aa + run mark + caption + cure: tree 0d9c056cf437a8595a091790dd1d417a51393856
+cure first: 544f552aa + cure + run mark + caption: tree 0d9c056cf437a8595a091790dd1d417a51393856
+   reverse gr-1-1120 on it: applies
+   reverse r68-1-1120 on it: applies
+   reverse the cure on it: applies
+stack tree left at the full stack (cure first) for the units
+under the cure (full stack), GM-12.readme reversed: applies
+under the cure (full stack), M-26.readme reversed: applies
+under the cure (full stack), M-26.state reversed: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1

@@ -62,3 +62,8 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **Ruling (23:27):** rc.5 is cut now from the ten landed rows, without waiting on the dwell fold. About 19 hours went to the zone pause, and atlas's 9 December is the bound. The dwell fold lands for 11.2.0 final if its round 4 holds, else 11.2.1. The rc.5 release seat was launched as an Opus agent; its record goes to `driver/release/rc5/RECORD.md`.
 - **The census's round 2 launched:** `bl-1200-census-r2.js`, taking round 1's seven items.
 - After the reboot this session is `glass-ui-c6`. The only peer listed is `glass-ui-cb`; atlas, Home Assistant and value.js have not reappeared yet. Glass holds four seats: the dwell fold's critic, B21, the rc.5 seat and the census.
+- **The dwell fold's round 4** (`wf_890d3ea7-727`) holds after fixes. B5 and B6 are cured: a Select's ringed focus no longer holds the dock, and the dock's own open menu re-arms the wait.
+  - B7 (code, new in this row): any keydown set the keyboard flag, so a bare modifier after a click held the dock open. The critic read a cure in both engines (`probe-k4p.diff`, first hunk).
+  - B8: the records still name rc.5, and a leave across a dock control's hint never folds (base and cure alike). The critic read the one-token cure (b).
+  - rc.5's seat had committed its version and ratchet (head `24cb192d1`) during that round.
+- **Ruling (00:16):** round 5 is narrow and final: B7's read cure, B8 choice (b), and the records to 11.2.0 final. Launched as `bl-1120-dock-linger-r5.js`.

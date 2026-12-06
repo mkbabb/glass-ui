@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k4
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (20 tests | 1 failed) 148ms
+   × an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes
+AssertionError: its menu is open: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:322:46
+    320|     d.leave();
+    321|     await d.wait(5000);
+    322|     expect(d.expanded(), "its menu is open").toBe(true);
+       |                                              ^
+    323|     await press(item);
+    324|     item.parentElement!.remove();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  23:37:57
+   Duration  984ms (transform 359ms, setup 48ms, import 527ms, tests 148ms, environment 144ms)
+

@@ -1,0 +1,238 @@
+// r4 probe.mjs <chromium|webkit> <out.json> <treeDir,...> <cell,...> <scheme,...> <motion,...>
+// The round-3 critic's probe, with one more cell (dogleg24: Layouts, a no-hold DropdownMenu
+// 24 px off the dock), over the round-4 page (tools/r4/slim): one browser per run, one
+// context per cell, each closed in a finally; the build served from <treeDir>/slim-dist
+// through page.route (no server). Times are the page's own performance.now() from the
+// event to the class change that starts the fold. `anims` is the most animations running
+// in the dock's subtree in any frame of the fold's first 1.2 s (the reduced fade's read).
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, extname, basename } from "node:path";
+import { chromium, webkit } from "/Users/mkbabb/Programming/glass-ui/node_modules/playwright/index.mjs";
+
+const [engine, out, treesArg, cellsArg, schemesArg, motionsArg] = process.argv.slice(2);
+const trees = treesArg.split(",");
+const cells = cellsArg.split(",");
+const schemes = schemesArg.split(",");
+const motions = motionsArg.split(",");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function cell(browser, tree, name, scheme, motion) {
+    const dist = join(tree, "slim-dist");
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 640 }, colorScheme: scheme, reducedMotion: motion === "reduce" ? "reduce" : "no-preference" });
+    try {
+        const page = await ctx.newPage();
+        await page.route("http://slim.local/**", (route) => {
+            const p = new URL(route.request().url()).pathname.replace(/^\/slim\//, "") || "index.html";
+            const file = join(dist, p);
+            if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
+            return route.fulfill({ status: 200, contentType: TYPES[extname(file)] ?? "application/octet-stream", body: readFileSync(file) });
+        });
+        await page.goto(`http://slim.local/slim/index.html${scheme === "dark" ? "?scheme=dark" : ""}`);
+        await page.waitForFunction(() => window.__ready === true, null, { timeout: 15000 });
+        const err = await page.evaluate(() => window.__error ?? null);
+        if (err) throw new Error(err);
+        const dock = page.getByTestId("dock");
+        const box0 = await dock.boundingBox();
+        const cx = box0.x + box0.width / 2, cy = box0.y + box0.height / 2;
+        const isOpen = () => dock.evaluate((el) => el.classList.contains("expanded"));
+        const where = () => page.evaluate(() => window.__where());
+        const ring = () => page.evaluate(() => !!document.activeElement?.matches(":focus-visible"));
+        const waitOpen = () => page.waitForFunction(() => document.querySelector("[data-testid=dock]").classList.contains("expanded"), null, { timeout: 3000 });
+        const visible = async (id) => (await page.getByTestId(id).count()) > 0 && (await page.getByTestId(id).first().isVisible());
+        await page.mouse.move(5, 5);
+        const hoverOpen = async () => { await page.mouse.move(cx, cy, { steps: 4 }); await waitOpen(); };
+        const leave = async () => { const b = await dock.boundingBox(); await page.mouse.move(cx, b.y + b.height + 160, { steps: 2 }); };
+        const marks = () => page.evaluate(() => window.__log.marks);
+        const foldAfter = async (kind, cap) => {
+            const t0 = Date.now();
+            while (Date.now() - t0 < cap) {
+                const m = await marks();
+                const a = [...m].reverse().find((x) => x.kind === kind);
+                const f = a && m.find((x) => x.kind === "fold" && x.t >= a.t);
+                if (f) return { ms: +(f.t - a.t).toFixed(1), foldWhere: f.where, foldRing: f.ring };
+                await sleep(50);
+            }
+            return { ms: null, note: `open ${cap} ms after ${kind}` };
+        };
+        const morph = async () => {
+            await sleep(1300);
+            const { widths: w, anims } = await page.evaluate(() => window.__log);
+            if (!w.length) return null;
+            const from = w[0], to = w[w.length - 1];
+            return { frames: w.length, between: w.filter((x) => Math.abs(x - from) > 0.5 && Math.abs(x - to) > 0.5).length, anims: Math.max(0, ...anims) };
+        };
+        const outsidePress = async () => { await page.mouse.move(1240, 600, { steps: 2 }); await page.mouse.down(); await page.mouse.up(); };
+        /** Off the dock onto the page beside the overlay, then into it: a path that leaves the
+         *  dock where the overlay does not cover its edge. */
+        const dogleg = async (contentId, itemId) => {
+            const mb = await page.getByTestId(contentId).boundingBox();
+            const db = await dock.boundingBox();
+            const below = mb.y >= db.y + db.height / 2;
+            let xe = mb.x - 30;
+            if (xe < db.x + 12) xe = Math.min(mb.x + mb.width + 30, db.x + db.width - 12);
+            await page.mouse.move(xe, db.y + db.height / 2, { steps: 6 });
+            await page.mouse.move(xe, below ? db.y + db.height + 24 : db.y - 24, { steps: 4 });
+            const ib = await page.getByTestId(itemId).boundingBox();
+            await page.mouse.move(ib.x + ib.width / 2, ib.y + ib.height / 2, { steps: 6 });
+            return { below, menu: mb, dock: db };
+        };
+        const r = { tree: basename(tree), cell: name, scheme, motion };
+        if (name === "sweep" || /^d\d+$/.test(name)) {
+            await hoverOpen();
+            if (name !== "sweep") await sleep(Number(name.slice(1)));
+            await leave();
+            Object.assign(r, await foldAfter("leave", 9000));
+            r.morph = await morph();
+        } else if (name === "rest") {
+            await hoverOpen(); await sleep(8000); r.openAfter8s = await isOpen();
+        } else if (name === "focus") {
+            await page.focus("#before"); await page.keyboard.press("Tab"); await waitOpen();
+            await sleep(3000); await page.keyboard.press("Shift+Tab");
+            r.focusOut = await where();
+            Object.assign(r, await foldAfter("focusout", 9000));
+            r.morph = await morph();
+        } else if (name === "escape") {
+            await page.focus("#before"); await page.keyboard.press("Tab"); await waitOpen();
+            await sleep(1000); await page.keyboard.press("Escape");
+            Object.assign(r, await foldAfter("escape", 9000)); r.morph = await morph();
+        } else if (name === "outside") {
+            await hoverOpen(); await sleep(1000); await leave(); await sleep(100);
+            await page.mouse.down(); await page.mouse.up();
+            Object.assign(r, await foldAfter("outside", 9000)); r.morph = await morph();
+        } else if (name === "dogleg" || name === "dogleg24" || name === "seldogleg") {
+            // A no-hold overlay (Views, a DropdownMenu at glass's default 4 px offset; Layouts,
+            // one 24 px off the dock; Speed, a Select), reached along a path that leaves the
+            // dock for the page beside it.
+            const [trigger, content, item] = name === "dogleg" ? ["Views", "views", "view-two"] : name === "dogleg24" ? ["Layouts", "layouts", "layout-two"] : ["Speed", "speed", "speed-two"];
+            await hoverOpen(); await sleep(1000);
+            await page.getByRole(name === "seldogleg" ? "combobox" : "button", { name: trigger }).click();
+            await page.getByTestId(content).waitFor({ state: "visible", timeout: 3000 });
+            await sleep(200);
+            r.geometry = await dogleg(content, item);
+            const lv = (await marks()).filter((m) => m.kind === "leave");
+            r.leaves = lv.map((m) => m.to);
+            await sleep(1500);
+            r.menuOpenAfterRest = await visible(content);
+            r.dockOpenAfterRest = await isOpen();
+            const f = await foldAfter("leave", 50);
+            r.foldMsAfterLeave = f.ms;
+            if (r.menuOpenAfterRest) {
+                const ib = await page.getByTestId(item).boundingBox();
+                await page.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2);
+                await sleep(150);
+                r.picked = (await marks()).some((m) => m.kind === "pick") || (name === "seldogleg" && (await page.getByRole("combobox", { name: trigger }).innerText()).includes("2"));
+            } else r.picked = false;
+            await page.mouse.move(1200, 600, { steps: 3 });
+            await sleep(6500);
+            r.dockOpenAt8s = await isOpen();
+        } else if (name === "selpick" || name === "selheld") {
+            // selpick: Speed, a glass Select that takes no hold; selheld: Scene, one that holds
+            // the dock while open (keyframes' recipe). Reached straight from the trigger, rested
+            // on, picked by the mouse; then the pointer wanders the page off the dock.
+            const [trigger, content, item] = name === "selpick" ? ["Speed", "speed", "speed-two"] : ["Scene", "scene", "scene-b"];
+            await hoverOpen(); await sleep(1000);
+            await page.getByRole("combobox", { name: trigger }).click();
+            await page.getByTestId(content).waitFor({ state: "visible", timeout: 3000 });
+            await sleep(200);
+            r.inMenu = await where(); r.ringInMenu = await ring();
+            const ib = await page.getByTestId(item).boundingBox();
+            await page.mouse.move(ib.x + ib.width / 2, ib.y + ib.height / 2, { steps: 8 });
+            r.leaves = (await marks()).filter((m) => m.kind === "leave").map((m) => m.to);
+            await sleep(1500);
+            r.menuOpenAfterRest = await visible(content);
+            await page.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2);
+            await page.evaluate(() => window.__log.marks.push({ kind: "pick", t: performance.now() }));
+            await sleep(150);
+            r.afterPick = await where(); r.ringAfterPick = await ring();
+            await page.mouse.move(40, 40, { steps: 3 }); await sleep(500); await page.mouse.move(1200, 600, { steps: 3 });
+            Object.assign(r, await foldAfter("pick", 10000));
+            if (r.ms === null) { await outsidePress(); const o = await foldAfter("outside", 3000); r.outsideMs = o.ms; }
+        } else if (name === "selpass" || name === "selheldpass") {
+            // A mouse picks from a glass Select (Speed, no hold; Scene, held), then the pointer
+            // passes over the dock and leaves it. Focus stays where the Select returned it.
+            const [trigger, content, item] = name === "selpass" ? ["Speed", "speed", "speed-two"] : ["Scene", "scene", "scene-b"];
+            await hoverOpen(); await sleep(1000);
+            await page.getByRole("combobox", { name: trigger }).click();
+            await page.getByTestId(content).waitFor({ state: "visible", timeout: 3000 });
+            await sleep(200);
+            const ib = await page.getByTestId(item).boundingBox();
+            await page.mouse.move(ib.x + ib.width / 2, ib.y + ib.height / 2, { steps: 8 });
+            await sleep(1500);
+            await page.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2);
+            await sleep(300);
+            r.afterPick = await where(); r.ringAfterPick = await ring();
+            await page.mouse.move(cx, cy, { steps: 4 });
+            await sleep(1500);
+            r.openOnPass = await isOpen();
+            await leave();
+            Object.assign(r, await foldAfter("leave", 12000));
+            r.atEnd = await where(); r.ringAtEnd = await ring();
+            if (r.ms === null) { await outsidePress(); const o = await foldAfter("outside", 3000); r.outsideMs = o.ms; }
+        } else if (name === "kbreturn") {
+            // The build's B1 witness: Tab in, arrow to Share, Enter, focus to Back, 3 s, Enter on
+            // Back (atlas's close order); Escape if still open 9 s later.
+            await page.focus("#before"); await page.keyboard.press("Tab"); await waitOpen();
+            for (let i = 0; i < 10 && (await where()) !== "dock:Share"; i++) await page.keyboard.press("ArrowRight");
+            r.onShare = await where();
+            await page.keyboard.press("Enter");
+            await page.getByTestId("panel").waitFor({ state: "visible", timeout: 3000 });
+            await page.focus("#back");
+            await sleep(3000);
+            await page.keyboard.press("Enter");
+            await sleep(150);
+            r.afterBack = await where(); r.ringAfterBack = await ring();
+            Object.assign(r, await foldAfter("done", 9000));
+            if (r.ms === null) { await page.keyboard.press("Escape"); const e = await foldAfter("escape", 3000); r.escapeMs = e.ms; }
+        } else if (name === "clickleave") {
+            await hoverOpen(); await sleep(300);
+            const b = await page.getByRole("button", { name: "Bold" }).boundingBox();
+            await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+            await sleep(100);
+            r.afterClick = await where(); r.ringAfterClick = await ring();
+            await leave();
+            Object.assign(r, await foldAfter("leave", 9000));
+        } else if (name === "menupick") {
+            // The build's B3 witness: the held DropdownMenu, picked by the mouse off the dock.
+            await hoverOpen(); await sleep(500);
+            await page.getByRole("button", { name: "Sections" }).click();
+            await page.getByTestId("menu").waitFor({ state: "visible", timeout: 3000 });
+            const ib = await page.getByTestId("item-two").boundingBox();
+            await page.mouse.move(ib.x + ib.width / 2, ib.y + ib.height / 2, { steps: 3 });
+            await sleep(2000);
+            await page.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2);
+            await sleep(150);
+            r.afterPick = await where(); r.ringAfterPick = await ring();
+            await page.mouse.move(40, 40, { steps: 3 }); await sleep(500); await page.mouse.move(1200, 600, { steps: 3 });
+            Object.assign(r, await foldAfter("pick", 15000));
+        } else if (name === "field") {
+            // A mouse click into a text field in the dock, a few keys, then the pointer leaves.
+            await hoverOpen(); await sleep(500);
+            await page.click("#field"); await page.keyboard.type("abc");
+            r.inField = await where(); r.ringInField = await ring();
+            await leave();
+            Object.assign(r, await foldAfter("leave", 12000));
+            r.atEnd = await where();
+            if (r.ms === null) { await outsidePress(); const o = await foldAfter("outside", 3000); r.outsideMs = o.ms; r.morph = await morph(); }
+        } else throw new Error(`no cell ${name}`);
+        return r;
+    } finally {
+        await ctx.close();
+    }
+}
+
+const browser = await (engine === "webkit" ? webkit : chromium).launch({ headless: true });
+const results = [];
+try {
+    for (const scheme of schemes) for (const motion of motions) for (const spec of trees) for (const name of cells) {
+        const [tree, only] = spec.split("#");
+        if (only && !only.split("+").includes(name)) continue;
+        let r;
+        try { r = await cell(browser, tree, name, scheme, motion); } catch (e) { r = { tree: basename(tree), cell: name, scheme, motion, error: String(e).slice(0, 300) }; }
+        results.push(r);
+        console.log(JSON.stringify(r));
+        writeFileSync(out, JSON.stringify({ engine, version: browser.version(), results }, null, 1));
+    }
+} finally {
+    await browser.close();
+}

@@ -1,0 +1,29 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index b94ed13..9d02bee 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -143,7 +143,14 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+             if (hitOf(e)?.closest("select")) forgetPointer();
+         },
+     ],
+-    ["keydown", () => (keyed = true)],
++    [
++        "keydown",
++        (e) => {
++            const k = e as KeyboardEvent;
++            const bare = k.key === "Shift" || k.key === "Control" || k.key === "Alt" || k.key === "Meta";
++            if (!bare && !k.metaKey && !k.ctrlKey && !k.altKey) keyed = true;
++        },
++    ],
+     [
+         "pointerout",
+         (e) => {
+@@ -869,7 +876,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                     root.contains(e.relatedTarget)
+                 )
+                     return;
+-                if (isTeleportedTarget(e.relatedTarget, dockId)) return;
++                if (isTeleportedTarget(e.relatedTarget, dockId)) return scheduleCollapse();
+             }
+             if (afterSeat) collapse();
+             else scheduleCollapse();

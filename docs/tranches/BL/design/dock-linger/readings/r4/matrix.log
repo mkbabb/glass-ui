@@ -1,0 +1,18 @@
+== webkit lf 04:08:16
+rc=0 04:14:04
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== webkit dr 04:14:04
+stopped the matrix at 04:16:41 while webkit dr waited for the lock; reordered: chromium lf, chromium dr, then webkit dr
+== chromium lf 04:16:46
+rc=0 04:21:19
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium dr 04:21:19
+== webkit dr (queued early) 04:21:59
+stopped the chain's shell at 04:22:29 so it does not start its own webkit dr; chromium dr runs on; webkit dr is queued early by webkit-early.sh
+requeued webkit dr at 04:22:50: the first wrapper's wait matched its own command line
+== webkit dr (queued early) 04:22:59
+requeued webkit dr at 04:23:17 to also wait for the seat's unit run
+== webkit dr (queued early) 04:23:24
+rc=0 04:25:54
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796412623 slope=44.4/s inuse=60185 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+rc=0 04:37:50

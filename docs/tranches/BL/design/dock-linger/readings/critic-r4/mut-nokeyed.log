@@ -1,0 +1,76 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k4
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (20 tests | 3 failed) 111ms
+   × the focus a press leaves on a control does not hold it 9ms
+   × the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger 6ms
+   × after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the focus a press leaves on a control does not hold it
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:248:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:295:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:120:66
+    118|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    119|     await d.wait(100);
+    120|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    121| }
+    122|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:311:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  23:37:56
+   Duration  810ms (transform 308ms, setup 42ms, import 450ms, tests 111ms, environment 101ms)
+

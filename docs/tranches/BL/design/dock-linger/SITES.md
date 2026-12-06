@@ -11,20 +11,20 @@ release it has today. The rule is the same everywhere:
   from the keyboard in a menu or popover the dock opened counts as time inside.
 - A pointer resting on the dock holds it open, as before. Keyboard focus resting in it, or in
   a menu or popover it opened, now holds it open the same way, and the wait starts when
-  focus leaves. The focus a click leaves on a button doesn't count, and neither does the
-  focus a menu or popover hands back to its button after a mouse closed it. So a dock you
-  clicked in and moved away from still folds by the rule above.
-- When a hold of yours, or a glass menu or popover that holds the dock, lets go with the
-  pointer off the dock, the wait starts then. The pointer's time on that menu or popover
-  isn't counted yet, only its time in the dock itself, so after a pick off the dock the wait
-  can be as short as 0.4 s. A glass menu or select that takes no hold, closed by a mouse off
-  the dock, leaves the dock open until the next press outside or pass over it, as today.
-  One case gets shorter: if such a menu, select or popover opens with a gap between it and
-  the dock (a side offset wider than the dock's own padding), the pointer crossing that gap
-  starts the wait, and the dock folds about 0.4 s later and takes the menu with it, where it
-  used to give you six seconds. Holding the dock while your own overlay is open, as each of
-  your docks does today, avoids it. Counting the pointer's time on a dock's own menus, and
-  holding the dock while the pointer is on one, is planned for 11.3.0.
+  focus leaves. Focus counts as the keyboard's when the reader's last press was a key, not
+  a click or a tap, so a field they're typing in holds the dock too. After a click it
+  doesn't count: not the focus a click leaves on a button, and not the focus a menu,
+  select or popover hands back to its button after a mouse pick or close, even where the
+  browser draws a focus ring on it. So a dock you used with the mouse and moved away from
+  still folds by the rule above.
+- A menu, select or popover the dock opened keeps the dock open while it's open, whichever
+  way the pointer took to reach it, at any offset. The pointer's time on it isn't counted
+  yet, only its time in the dock itself. When it closes with the pointer off the dock, the
+  dock folds within one wait, which after a pick off the dock can be as short as 0.4 s. A
+  hold of yours that lets go with the pointer off the dock starts the wait then too. One
+  case stays as today: a glass menu or select that takes no hold, reached straight from the
+  dock and closed by a mouse pick, leaves the dock open until the next press outside or pass
+  over it. Counting the pointer's time on a dock's own menus is planned for 11.3.0.
 - Unchanged: Escape and a press outside fold it at once through the same eased fold, and the
   hover still has to dwell before it opens one.
 - Unchanged as well: a dock that opens on a press (it folds on a press outside, Escape or
@@ -68,6 +68,10 @@ top. Here is what each of your docks does on rc.5.
   does, so you can drop it on this release: let the rail's bloom go when the pointer
   leaves, and glass waits half the time spent in the rail, from 0.4 s to 6 s. Escape, a
   press outside and focus leaving still fold it as they do today.
+- **The rail's lists** (sections, dashboards and saved views) put focus back on their
+  button after a pick. After a mouse pick that focus no longer holds glass's dock, so once
+  your bloom lets go the rail folds by the wait, as your own bloom already reads it. After
+  a pick from the keyboard, focus on the button holds the rail until it leaves.
 - **The reading dock** on a phone opens on a press, so it is unchanged. On a desk it never
   folds.
 - **The bar, the plate controls and the scene head** never fold. No change.
@@ -112,7 +116,10 @@ under it.
 When a mouse closes one of your menus or popovers with the pointer off the dock, your hold
 lets go and the dock now folds by the rule, counting only the time the pointer spent in the
 dock itself, so as soon as 0.4 s after. Until now the button that menu handed focus back to
-kept the dock open until the next press outside. On a phone the dock never folds, as now.
+kept the dock open until the next press outside. The view select works the same way: after
+a mouse pick it puts focus back on its button, and because that focus came from a click it
+doesn't hold the dock, so passing back over the dock and leaving folds it by the rule. On a
+phone the dock never folds, as now.
 
 If a smoke test of yours hovers the dock, moves away and checks it a few seconds later, it
 will find it folded about 0.4 s after the leave.
@@ -131,7 +138,10 @@ Hi keyframes,
 - **Your menus in those docks** hold the dock while open, as now. When a mouse closes one
   with the pointer off the dock, the dock now folds by the rule, counting only the time the
   pointer spent in the dock itself, so as soon as 0.4 s after. Until now it stayed open
-  until the next press outside.
+  until the next press outside. After a mouse pick, the scene, controls and channel selects
+  put focus back on their button; that focus doesn't hold the dock, so passing back over
+  the dock and leaving folds it by the rule too. After a pick from the keyboard, focus on
+  the button holds the dock until it leaves.
 - **The ribbon bar and the timeline** never fold. No change.
 
 A press outside or Escape still folds the chrome dock at once.
