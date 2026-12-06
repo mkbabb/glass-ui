@@ -1,0 +1,66 @@
+== g14 [s4-channel] chromium playwright.config.ts chromium-headless-new,coarse-touch release-11-0-2.spec.ts:810  2026-12-06 09:24:21 load { 10.25 9.60 9.05 }
+applied s4-channel - RU-95 plant: the channel restored inside the dock (fill, rim, shadow and lens)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none (1.5s)
+  ✘  2 [coarse-touch] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none (1.4s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Object {}
+    + Object {
+    +   "live Home": Array [
+    +     "dock-icon-button glass-capsule: blur(20px) saturate(1.5)",
+    +   ],
+    + }
+
+      819 |         }
+      820 |     }
+    > 821 |     expect(hits).toEqual({});
+          |                  ^
+      822 | });
+      823 |
+      824 | // The body's reach as the GPU draws it: every WebGL2 draw's `uBodyRadius + |uPulseAmp| +
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:821:18
+
+    Error Context: .pw-out/release-11-0-2-static-·-a--d6ddd--dock-s-controls-carry-none-chromium-headless-new/error-context.md
+
+  2) [coarse-touch] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Object {}
+    + Object {
+    +   "live Home": Array [
+    +     "dock-icon-button glass-capsule: blur(20px) saturate(1.5)",
+    +   ],
+    + }
+
+      819 |         }
+      820 |     }
+    > 821 |     expect(hits).toEqual({});
+          |                  ^
+      822 | });
+      823 |
+      824 | // The body's reach as the GPU draws it: every WebGL2 draw's `uBodyRadius + |uPulseAmp| +
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:821:18
+
+    Error Context: .pw-out/release-11-0-2-static-·-a--d6ddd--dock-s-controls-carry-none-coarse-touch/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none 
+    [coarse-touch] › tests-visual/release-11-0-2.spec.ts:810:1 › static · a live dock's active control carries no lens of its own, and a static dock's controls carry none 
+rc=1 2026-12-06 09:24:29
+reverted s4-channel
+tree clean: 677 src files equal HEAD

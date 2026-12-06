@@ -21,6 +21,24 @@ def add(name, what, reps):
 add("noguard", "RU-123 control: RU-38's guard removed (useDockBody.ts:1237, onResize's early return)",
     [(B, "        if (synced && entries.every(heldSize)) return;\n        sync(\"ro\");", "        void synced;\n        sync(\"ro\");")])
 
+# H2 (RU-168): O-268's writer back. The carrier reads boxes in page coordinates whatever the layer, so a dock in a fixed
+# layer reads as moved on every sync while the page scrolls (S6's cure, `readLayer`, made inert).
+add("o268", "RU-168 plant: O-268's writer back (rectOf in page coordinates inside a fixed layer)",
+    [(B, "        FIXED = fixedLayer;\n    }", "        FIXED = false;\n    }")])
+
+# H2 (RU-168, RU-143): the landing at the first crossing, read as a candidate (S2 builds it). Each carried quantity lands
+# when its new displacement has the other sign from its last or lies inside the threshold, in place of "near and slow".
+# The tip is RU-143's plant state. The seat's clip width (`cw`) keeps its own rule.
+add("cand-ru143", "RU-143 candidate: a carried quantity lands on the first frame it crosses zero or falls inside SNAP_PX",
+    [(B, "                [q.d, q.v] = step(q.d, q.v, dt);\n                if (Math.abs(q.d) < SNAP_PX && Math.abs(q.v) < SNAP_V) (q.d = 0), (q.v = 0);",
+         "                const d0 = q.d;\n                [q.d, q.v] = step(q.d, q.v, dt);\n                if (q.d * d0 <= 0 || Math.abs(q.d) < SNAP_PX) (q.d = 0), (q.v = 0);"),
+     (B, "            [scrollQ.d, scrollQ.v] = step(scrollQ.d, scrollQ.v, dt);\n            if (Math.abs(scrollQ.d) < SNAP_PX && Math.abs(scrollQ.v) < SNAP_V) (scrollQ.d = 0), (scrollQ.v = 0);",
+         "            const s0 = scrollQ.d;\n            [scrollQ.d, scrollQ.v] = step(scrollQ.d, scrollQ.v, dt);\n            if (scrollQ.d * s0 <= 0 || Math.abs(scrollQ.d) < SNAP_PX) (scrollQ.d = 0), (scrollQ.v = 0);"),
+     (B, "                [t.x.d, t.x.v] = step(t.x.d, t.x.v, dt);\n                [t.y.d, t.y.v] = step(t.y.d, t.y.v, dt);\n                if (Math.abs(t.x.d) < SNAP_PX && Math.abs(t.x.v) < SNAP_V) (t.x.d = 0), (t.x.v = 0);\n                if (Math.abs(t.y.d) < SNAP_PX && Math.abs(t.y.v) < SNAP_V) (t.y.d = 0), (t.y.v = 0);",
+         "                const x0 = t.x.d, y0 = t.y.d;\n                [t.x.d, t.x.v] = step(t.x.d, t.x.v, dt);\n                [t.y.d, t.y.v] = step(t.y.d, t.y.v, dt);\n                if (t.x.d * x0 <= 0 || Math.abs(t.x.d) < SNAP_PX) (t.x.d = 0), (t.x.v = 0);\n                if (t.y.d * y0 <= 0 || Math.abs(t.y.d) < SNAP_PX) (t.y.d = 0), (t.y.v = 0);"),
+     (B, "                [f.q.x.d, f.q.x.v] = step(f.q.x.d, f.q.x.v, dt);\n                [f.q.y.d, f.q.y.v] = step(f.q.y.d, f.q.y.v, dt);\n                if (reduce || (Math.abs(f.q.x.d) < SNAP_PX && Math.abs(f.q.x.v) < SNAP_V)) (f.q.x.d = 0), (f.q.x.v = 0);\n                if (reduce || (Math.abs(f.q.y.d) < SNAP_PX && Math.abs(f.q.y.v) < SNAP_V)) (f.q.y.d = 0), (f.q.y.v = 0);",
+         "                const fx0 = f.q.x.d, fy0 = f.q.y.d;\n                [f.q.x.d, f.q.x.v] = step(f.q.x.d, f.q.x.v, dt);\n                [f.q.y.d, f.q.y.v] = step(f.q.y.d, f.q.y.v, dt);\n                if (reduce || f.q.x.d * fx0 <= 0 || Math.abs(f.q.x.d) < SNAP_PX) (f.q.x.d = 0), (f.q.x.v = 0);\n                if (reduce || f.q.y.d * fy0 <= 0 || Math.abs(f.q.y.d) < SNAP_PX) (f.q.y.d = 0), (f.q.y.v = 0);")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

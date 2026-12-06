@@ -1,0 +1,50 @@
+== g14faced [o268] chromium playwright.config.ts chromium-headless-new,coarse-touch m10-g14.spec.ts:114  2026-12-06 09:24:29 load { 9.96 9.56 9.04 }
+applied o268 - RU-168 plant: O-268's writer back (rectOf in page coordinates inside a fixed layer)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page (8.2s)
+  ✘  2 [coarse-touch] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page (8.1s)
+
+
+  1) [chromium-headless-new] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 46
+    Received:    245
+
+      147 |     expect(r.collapsed).toBe(true);
+      148 |     expect(r.morphFrames).toBeGreaterThan(10);
+    > 149 |     expect(count).toBeLessThanOrEqual(r.morphFrames + 12);
+          |                   ^
+      150 | });
+      151 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:149:19
+
+    Error Context: .pw-out/m10-g14-m10-faced-·-727-s--3a33a-h-frame-on-a-scrolling-page-chromium-headless-new/error-context.md
+
+  2) [coarse-touch] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 46
+    Received:    243
+
+      147 |     expect(r.collapsed).toBe(true);
+      148 |     expect(r.morphFrames).toBeGreaterThan(10);
+    > 149 |     expect(count).toBeLessThanOrEqual(r.morphFrames + 12);
+          |                   ^
+      150 | });
+      151 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:149:19
+
+    Error Context: .pw-out/m10-g14-m10-faced-·-727-s--3a33a-h-frame-on-a-scrolling-page-coarse-touch/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page 
+    [coarse-touch] › tests-visual/m10-g14.spec.ts:114:1 › m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page 
+rc=1 2026-12-06 09:24:52
+reverted o268
+tree clean: 677 src files equal HEAD

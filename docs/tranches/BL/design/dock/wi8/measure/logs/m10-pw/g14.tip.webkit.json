@@ -1,0 +1,1279 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/m10-g14.config.ts",
+      "m10-g14.spec.ts",
+      "release-11-0-2.spec.ts:810",
+      "release-11-0-2.spec.ts:1563",
+      "--project=webkit",
+      "--project=webkit-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "m10-g14.spec.ts",
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-touch",
+        "name": "webkit-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "m10-g14.spec.ts",
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "m10-g14.spec.ts",
+      "file": "m10-g14.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "m10 unrestated · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":44,\"byItem\":{\"Volume\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":81.16,\"worstCut\":0},\"Inside\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":129.16,\"worstCut\":0.01},\"Settings\":{\"frames\":21,\"insideClip\":21,\"outsideClip\":0,\"worstOut\":177.16,\"worstCut\":0},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":74.06,\"worstCut\":0},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":26.06,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":81.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":129.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":177.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":37.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":85.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":133.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":1.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":49.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":20.45,\"cut\":0,\"insideClip\":true,\"o\":0.63},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":68.45,\"cut\":0,\"insideClip\":true,\"o\":0.63},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":41.77,\"cut\":0,\"insideClip\":true,\"o\":0.75}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11576,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 46\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 81.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 129.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 177.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 38.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 86.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 134.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 1.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 49.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 20.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 68.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 41.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.0 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.7 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 3.3 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 165.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 28.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 76.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 41.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 89.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 12.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 60.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 22.5 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 46\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 81.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 129.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 177.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 38.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 86.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 134.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 1.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 49.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 20.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 68.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 41.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.0 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.7 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 3.3 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 165.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 28.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 76.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 41.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 89.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 12.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 60.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 22.5 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 46\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 81.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 129.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 177.2 px outside at opacity 0.13\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 38.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 86.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 134.0 px outside at opacity 0.33\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 1.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 49.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.8 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 20.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 68.5 px outside at opacity 0.63\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 41.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.0 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.7 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 3.3 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 46.0 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 165.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 28.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 76.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.3 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 41.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 89.8 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 12.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 60.6 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 22.5 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 19.9 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 47.7 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 26.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 74.1 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:11.362Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":44,\"byItem\":{\"Volume\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":81.16,\"worstCut\":0},\"Inside\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":129.16,\"worstCut\":0.01},\"Settings\":{\"frames\":21,\"insideClip\":21,\"outsideClip\":0,\"worstOut\":177.16,\"worstCut\":0},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":74.06,\"worstCut\":0},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":26.06,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":81.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":129.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":177.16,\"cut\":0,\"insideClip\":true,\"o\":0.13},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":37.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":85.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":133.97,\"cut\":0,\"insideClip\":true,\"o\":0.33},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":1.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":49.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.77,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":20.45,\"cut\":0,\"insideClip\":true,\"o\":0.63},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":68.45,\"cut\":0,\"insideClip\":true,\"o\":0.63},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":41.77,\"cut\":0,\"insideClip\":true,\"o\":0.75}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-abe08-the-fold-and-unfold-at-1440-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-5c895ad8576bfc82a99e",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":42,\"byItem\":{\"Volume\":{\"frames\":13,\"insideClip\":13,\"outsideClip\":0,\"worstOut\":118.07,\"worstCut\":0.01},\"Inside\":{\"frames\":21,\"insideClip\":21,\"outsideClip\":0,\"worstOut\":148.07,\"worstCut\":0.01},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":59.86,\"worstCut\":0.01},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":11.86,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":118.07,\"cut\":0,\"insideClip\":true,\"o\":0.12},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":148.07,\"cut\":0,\"insideClip\":true,\"o\":0.12},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":77.59,\"cut\":0,\"insideClip\":true,\"o\":0.34},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":107.59,\"cut\":0,\"insideClip\":true,\"o\":0.34},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":49.46,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":79.46,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Volume\",\"out\":23.71,\"cut\":0,\"insideClip\":true,\"o\":0.64},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":53.71,\"cut\":0,\"insideClip\":true,\"o\":0.64},{\"at\":\"light expand frame 12\",\"id\":\"Volume\",\"out\":3.8,\"cut\":0,\"insideClip\":true,\"o\":0.75},{\"at\":\"light expand frame 12\",\"id\":\"Inside\",\"out\":33.8,\"cut\":0,\"insideClip\":true,\"o\":0.75},{\"at\":\"light expand frame 13\",\"id\":\"Inside\",\"out\":19.66,\"cut\":0,\"insideClip\":true,\"o\":0.83},{\"at\":\"light expand frame 14\",\"id\":\"Inside\",\"out\":8.6,\"cut\":0,\"insideClip\":true,\"o\":0.89}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11403,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 118.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 148.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 77.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 107.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 49.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 79.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 23.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 53.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 3.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 33.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 19.7 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 8.6 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Inside 0.8 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 7.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 103.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 133.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 67.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 97.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 69.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 16.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 46.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 28.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.3 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 6.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 6.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 118.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 148.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 77.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 107.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 49.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 79.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 23.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 53.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 3.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 33.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 19.7 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 8.6 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Inside 0.8 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 7.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 103.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 133.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 67.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 97.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 69.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 16.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 46.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 28.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.3 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 6.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 6.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 118.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 148.1 px outside at opacity 0.12\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 77.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 107.6 px outside at opacity 0.34\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 49.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 79.5 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 23.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 53.7 px outside at opacity 0.64\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 3.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 33.8 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 19.7 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 8.6 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Inside 0.8 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 13.4 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 7.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.9 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 103.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 133.8 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 67.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 97.6 px outside at opacity 0.40\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 69.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 16.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 46.1 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 28.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.3 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 6.0 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.7 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 6.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 36.5 px outside at opacity 0.47\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 11.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 29.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 59.9 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:23.441Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":42,\"byItem\":{\"Volume\":{\"frames\":13,\"insideClip\":13,\"outsideClip\":0,\"worstOut\":118.07,\"worstCut\":0.01},\"Inside\":{\"frames\":21,\"insideClip\":21,\"outsideClip\":0,\"worstOut\":148.07,\"worstCut\":0.01},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":59.86,\"worstCut\":0.01},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":11.86,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":118.07,\"cut\":0,\"insideClip\":true,\"o\":0.12},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":148.07,\"cut\":0,\"insideClip\":true,\"o\":0.12},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":77.59,\"cut\":0,\"insideClip\":true,\"o\":0.34},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":107.59,\"cut\":0,\"insideClip\":true,\"o\":0.34},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":49.46,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":79.46,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Volume\",\"out\":23.71,\"cut\":0,\"insideClip\":true,\"o\":0.64},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":53.71,\"cut\":0,\"insideClip\":true,\"o\":0.64},{\"at\":\"light expand frame 12\",\"id\":\"Volume\",\"out\":3.8,\"cut\":0,\"insideClip\":true,\"o\":0.75},{\"at\":\"light expand frame 12\",\"id\":\"Inside\",\"out\":33.8,\"cut\":0,\"insideClip\":true,\"o\":0.75},{\"at\":\"light expand frame 13\",\"id\":\"Inside\",\"out\":19.66,\"cut\":0,\"insideClip\":true,\"o\":0.83},{\"at\":\"light expand frame 14\",\"id\":\"Inside\",\"out\":8.6,\"cut\":0,\"insideClip\":true,\"o\":0.89}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-20660--the-fold-and-unfold-at-390-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-9ee258fdba105a9a4a0c",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":56,\"byItem\":{\"Home\":{\"frames\":9,\"insideClip\":9,\"outsideClip\":0,\"worstOut\":77.45,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":29.45,\"worstCut\":0.01},\"Volume\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":90.04,\"worstCut\":0},\"Inside\":{\"frames\":12,\"insideClip\":12,\"outsideClip\":0,\"worstOut\":138.04,\"worstCut\":0.01},\"Settings\":{\"frames\":25,\"insideClip\":25,\"outsideClip\":0,\"worstOut\":186.04,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":0.97,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":0.97,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":90.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":138.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":186.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":46.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":94.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":142.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":5.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":53.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":101.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":25.68,\"cut\":0,\"insideClip\":true,\"o\":0.62}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11454,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 58\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 90.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 138.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 186.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 46.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 94.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 142.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 5.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 53.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 101.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 25.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 73.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 46.7 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 29.8 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 17.9 px outside at opacity 0.88\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 7.7 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light expand frame 16: Settings 1.1 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 70.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 118.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 34.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 82.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 11.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.5 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 58\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 90.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 138.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 186.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 46.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 94.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 142.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 5.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 53.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 101.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 25.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 73.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 46.7 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 29.8 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 17.9 px outside at opacity 0.88\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 7.7 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light expand frame 16: Settings 1.1 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 70.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 118.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 34.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 82.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 11.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.5 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 58\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 90.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 138.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 186.0 px outside at opacity 0.10\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 46.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 94.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 142.2 px outside at opacity 0.31\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 5.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 53.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 101.2 px outside at opacity 0.50\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 25.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 73.7 px outside at opacity 0.62\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 46.7 px outside at opacity 0.75\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 29.8 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 17.9 px outside at opacity 0.88\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 7.7 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"light expand frame 16: Settings 1.1 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 70.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 118.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.1 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 34.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 82.2 px outside at opacity 0.58\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 11.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.5 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:35.271Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":56,\"byItem\":{\"Home\":{\"frames\":9,\"insideClip\":9,\"outsideClip\":0,\"worstOut\":77.45,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":29.45,\"worstCut\":0.01},\"Volume\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":90.04,\"worstCut\":0},\"Inside\":{\"frames\":12,\"insideClip\":12,\"outsideClip\":0,\"worstOut\":138.04,\"worstCut\":0.01},\"Settings\":{\"frames\":25,\"insideClip\":25,\"outsideClip\":0,\"worstOut\":186.04,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":0.97,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":0.97,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":90.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":138.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":186.04,\"cut\":0,\"insideClip\":true,\"o\":0.1},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":46.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":94.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":142.24,\"cut\":0,\"insideClip\":true,\"o\":0.31},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":5.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":53.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":101.21,\"cut\":0,\"insideClip\":true,\"o\":0.5},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":25.68,\"cut\":0,\"insideClip\":true,\"o\":0.62}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-903c7-the-fold-and-unfold-at-1440-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-bb7f56d15ead2caa1fb8",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":53,\"byItem\":{\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":78.48,\"worstCut\":0},\"Inside\":{\"frames\":12,\"insideClip\":12,\"outsideClip\":0,\"worstOut\":126.48,\"worstCut\":0.01},\"Settings\":{\"frames\":25,\"insideClip\":25,\"outsideClip\":0,\"worstOut\":174.48,\"worstCut\":0.01},\"Home\":{\"frames\":8,\"insideClip\":8,\"outsideClip\":0,\"worstOut\":79,\"worstCut\":0.01},\"Search\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":31,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":64.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":112.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":160.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":24.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":72.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":120.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":37.8,\"cut\":0,\"insideClip\":true,\"o\":0.57},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":85.8,\"cut\":0,\"insideClip\":true,\"o\":0.57},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":10.46,\"cut\":0,\"insideClip\":true,\"o\":0.69},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":58.46,\"cut\":0,\"insideClip\":true,\"o\":0.69},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":38.7,\"cut\":0,\"insideClip\":true,\"o\":0.78},{\"at\":\"light expand frame 13\",\"id\":\"Settings\",\"out\":23.04,\"cut\":0,\"insideClip\":true,\"o\":0.86}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11466,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 55\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 64.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 112.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 160.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 37.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 85.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.9 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 4.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 78.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 126.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 174.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 36.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 84.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 132.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 47.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 95.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 17.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 65.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 44.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 27.1 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 14.7 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 6.4 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"dark expand frame 15: Settings 0.5 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 55\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 64.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 112.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 160.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 37.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 85.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.9 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 4.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 78.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 126.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 174.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 36.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 84.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 132.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 47.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 95.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 17.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 65.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 44.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 27.1 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 14.7 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 6.4 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"dark expand frame 15: Settings 0.5 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 55\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 64.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 112.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 160.6 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 24.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 72.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 120.6 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 37.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 85.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 10.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 58.5 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 38.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 23.0 px outside at opacity 0.86\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 12.9 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 4.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 2.0 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Search 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 2.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.2 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 29.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 78.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 126.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 174.5 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 36.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 84.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 132.3 px outside at opacity 0.35\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 47.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 95.2 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 17.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 65.8 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 44.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 27.1 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 14.7 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 6.4 px outside at opacity 0.93\",\u001b[39m\n\u001b[31m+   \"dark expand frame 15: Settings 0.5 px outside at opacity 0.96\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.2 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.2 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 3.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 51.9 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 31.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 79.0 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:47.179Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":53,\"byItem\":{\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":78.48,\"worstCut\":0},\"Inside\":{\"frames\":12,\"insideClip\":12,\"outsideClip\":0,\"worstOut\":126.48,\"worstCut\":0.01},\"Settings\":{\"frames\":25,\"insideClip\":25,\"outsideClip\":0,\"worstOut\":174.48,\"worstCut\":0.01},\"Home\":{\"frames\":8,\"insideClip\":8,\"outsideClip\":0,\"worstOut\":79,\"worstCut\":0.01},\"Search\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":31,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":64.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":112.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":160.59,\"cut\":0,\"insideClip\":true,\"o\":0.22},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":24.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":72.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":120.6,\"cut\":0,\"insideClip\":true,\"o\":0.41},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":37.8,\"cut\":0,\"insideClip\":true,\"o\":0.57},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":85.8,\"cut\":0,\"insideClip\":true,\"o\":0.57},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":10.46,\"cut\":0,\"insideClip\":true,\"o\":0.69},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":58.46,\"cut\":0,\"insideClip\":true,\"o\":0.69},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":38.7,\"cut\":0,\"insideClip\":true,\"o\":0.78},{\"at\":\"light expand frame 13\",\"id\":\"Settings\",\"out\":23.04,\"cut\":0,\"insideClip\":true,\"o\":0.86}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-61363--the-fold-and-unfold-at-390-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-67c33a7d5cd257ea3b12",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "layouts are counted over CDP",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "line": 115,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 238,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:59.044Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "layouts are counted over CDP",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "line": 115,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-90b4b186a2c581dd1136",
+          "file": "m10-g14.spec.ts",
+          "line": 114,
+          "column": 1
+        },
+        {
+          "title": "m10 unrestated · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":46,\"byItem\":{\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":75.1,\"worstCut\":0},\"Inside\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":123.1,\"worstCut\":0.01},\"Settings\":{\"frames\":23,\"insideClip\":23,\"outsideClip\":0,\"worstOut\":175.1,\"worstCut\":0.02},\"Home\":{\"frames\":7,\"insideClip\":7,\"outsideClip\":0,\"worstOut\":77.41,\"worstCut\":0.02},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":25.41,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":75.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":123.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":175.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":27.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":75.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":127.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":39.86,\"cut\":0,\"insideClip\":true,\"o\":0.53},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":91.86,\"cut\":0,\"insideClip\":true,\"o\":0.53},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":13.21,\"cut\":0,\"insideClip\":true,\"o\":0.65},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":65.21,\"cut\":0,\"insideClip\":true,\"o\":0.65},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":39.28,\"cut\":0,\"insideClip\":true,\"o\":0.77},{\"at\":\"light expand frame 13\",\"id\":\"Settings\",\"out\":24.93,\"cut\":0,\"insideClip\":true,\"o\":0.83}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11499,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 48\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 27.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 75.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 127.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 39.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 91.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 13.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 65.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 39.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 24.9 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 11.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 2.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 66.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 114.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 36.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 88.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 62.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 37.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 21.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 1.4 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 48\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 27.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 75.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 127.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 39.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 91.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 13.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 65.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 39.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 24.9 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 11.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 2.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 66.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 114.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 36.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 88.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 62.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 37.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 21.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 1.4 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 48\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.1 px outside at opacity 0.16\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 27.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 75.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 127.0 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 39.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 91.9 px outside at opacity 0.53\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 13.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 65.2 px outside at opacity 0.65\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 39.3 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 24.9 px outside at opacity 0.83\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 11.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 2.3 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 0.8 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 22.2 px outside at opacity 0.70\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 50.6 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.4 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 66.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 114.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 166.5 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 24.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 72.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 124.6 px outside at opacity 0.39\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 36.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 88.0 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 10.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 62.1 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 37.0 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 21.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 9.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 1.4 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 17.4 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 45.5 px outside at opacity 0.49\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 18.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 70.9 px outside at opacity 0.26\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:46.441Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":46,\"byItem\":{\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":75.1,\"worstCut\":0},\"Inside\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":123.1,\"worstCut\":0.01},\"Settings\":{\"frames\":23,\"insideClip\":23,\"outsideClip\":0,\"worstOut\":175.1,\"worstCut\":0.02},\"Home\":{\"frames\":7,\"insideClip\":7,\"outsideClip\":0,\"worstOut\":77.41,\"worstCut\":0.02},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":25.41,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":75.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":123.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":175.1,\"cut\":0,\"insideClip\":true,\"o\":0.16},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":27.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":75.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":127.01,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":39.86,\"cut\":0,\"insideClip\":true,\"o\":0.53},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":91.86,\"cut\":0,\"insideClip\":true,\"o\":0.53},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":13.21,\"cut\":0,\"insideClip\":true,\"o\":0.65},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":65.21,\"cut\":0,\"insideClip\":true,\"o\":0.65},{\"at\":\"light expand frame 12\",\"id\":\"Settings\",\"out\":39.28,\"cut\":0,\"insideClip\":true,\"o\":0.77},{\"at\":\"light expand frame 13\",\"id\":\"Settings\",\"out\":24.93,\"cut\":0,\"insideClip\":true,\"o\":0.83}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-abe08-the-fold-and-unfold-at-1440-webkit-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-74c725eba9ed88eeaf66",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":42,\"byItem\":{\"Volume\":{\"frames\":14,\"insideClip\":14,\"outsideClip\":0,\"worstOut\":114.65,\"worstCut\":0.01},\"Inside\":{\"frames\":20,\"insideClip\":20,\"outsideClip\":0,\"worstOut\":136.65,\"worstCut\":0},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":60.31,\"worstCut\":0.01},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":8.31,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":114.65,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":136.65,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":78.17,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":100.17,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":46.67,\"cut\":0,\"insideClip\":true,\"o\":0.55},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":68.67,\"cut\":0,\"insideClip\":true,\"o\":0.55},{\"at\":\"light expand frame 11\",\"id\":\"Volume\",\"out\":25.78,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":47.78,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 12\",\"id\":\"Volume\",\"out\":8.33,\"cut\":0,\"insideClip\":true,\"o\":0.76},{\"at\":\"light expand frame 12\",\"id\":\"Inside\",\"out\":30.33,\"cut\":0,\"insideClip\":true,\"o\":0.76},{\"at\":\"light expand frame 13\",\"id\":\"Inside\",\"out\":15.68,\"cut\":0,\"insideClip\":true,\"o\":0.85},{\"at\":\"light expand frame 14\",\"id\":\"Inside\",\"out\":6.28,\"cut\":0,\"insideClip\":true,\"o\":0.9}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11465,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 114.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 136.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 78.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 100.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 8.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 30.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 15.7 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 6.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 112.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 134.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 72.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 94.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Volume 5.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 27.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.0 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 5.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 114.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 136.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 78.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 100.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 8.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 30.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 15.7 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 6.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 112.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 134.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 72.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 94.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Volume 5.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 27.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.0 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 5.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 114.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 136.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 78.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 100.2 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Volume 8.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Inside 30.3 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Inside 15.7 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Inside 6.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 112.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 134.3 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 72.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 94.4 px outside at opacity 0.41\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Volume 46.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 68.7 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Volume 25.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 47.8 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Volume 5.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Inside 27.5 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Inside 15.0 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Inside 5.3 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Inside 14.3 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Volume 15.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 37.3 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 8.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Volume 38.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 60.3 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:58.326Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":42,\"byItem\":{\"Volume\":{\"frames\":14,\"insideClip\":14,\"outsideClip\":0,\"worstOut\":114.65,\"worstCut\":0.01},\"Inside\":{\"frames\":20,\"insideClip\":20,\"outsideClip\":0,\"worstOut\":136.65,\"worstCut\":0},\"Home\":{\"frames\":6,\"insideClip\":6,\"outsideClip\":0,\"worstOut\":60.31,\"worstCut\":0.01},\"Search\":{\"frames\":2,\"insideClip\":2,\"outsideClip\":0,\"worstOut\":8.31,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":114.65,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":136.65,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":78.17,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":100.17,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Volume\",\"out\":46.67,\"cut\":0,\"insideClip\":true,\"o\":0.55},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":68.67,\"cut\":0,\"insideClip\":true,\"o\":0.55},{\"at\":\"light expand frame 11\",\"id\":\"Volume\",\"out\":25.78,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":47.78,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 12\",\"id\":\"Volume\",\"out\":8.33,\"cut\":0,\"insideClip\":true,\"o\":0.76},{\"at\":\"light expand frame 12\",\"id\":\"Inside\",\"out\":30.33,\"cut\":0,\"insideClip\":true,\"o\":0.76},{\"at\":\"light expand frame 13\",\"id\":\"Inside\",\"out\":15.68,\"cut\":0,\"insideClip\":true,\"o\":0.85},{\"at\":\"light expand frame 14\",\"id\":\"Inside\",\"out\":6.28,\"cut\":0,\"insideClip\":true,\"o\":0.9}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-20660--the-fold-and-unfold-at-390-webkit-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-aa6bb384f1fa076e1dfb",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":54,\"byItem\":{\"Home\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":80.91,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":28.91,\"worstCut\":0.01},\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":72.7,\"worstCut\":0},\"Inside\":{\"frames\":11,\"insideClip\":11,\"outsideClip\":0,\"worstOut\":120.7,\"worstCut\":0.01},\"Settings\":{\"frames\":24,\"insideClip\":24,\"outsideClip\":0,\"worstOut\":172.7,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":1.45,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":1.45,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":72.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":120.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":172.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":32.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":80.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":132.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":45.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":15.38,\"cut\":0,\"insideClip\":true,\"o\":0.66},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":67.38,\"cut\":0,\"insideClip\":true,\"o\":0.66}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11506,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 72.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 120.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 172.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 33.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 81.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 133.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 15.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 67.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 45.4 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.2 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 16.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 6.2 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 67.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 115.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 167.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 21.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 69.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 121.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 91.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 7.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 59.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 39.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 12.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.8 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 72.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 120.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 172.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 33.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 81.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 133.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 15.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 67.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 45.4 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.2 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 16.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 6.2 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 67.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 115.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 167.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 21.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 69.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 121.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 91.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 7.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 59.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 39.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 12.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.8 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.5 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 72.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 120.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 172.7 px outside at opacity 0.18\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 33.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 81.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 133.0 px outside at opacity 0.36\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 15.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 67.4 px outside at opacity 0.66\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 45.4 px outside at opacity 0.76\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 26.2 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 16.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 6.2 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 20.8 px outside at opacity 0.74\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.0 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 67.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 115.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 167.1 px outside at opacity 0.21\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 21.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 69.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 121.1 px outside at opacity 0.42\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 39.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 91.6 px outside at opacity 0.55\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 7.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 59.9 px outside at opacity 0.69\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 39.7 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 12.8 px outside at opacity 0.91\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 3.8 px outside at opacity 0.95\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 4.5 px outside at opacity 0.89\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 26.9 px outside at opacity 0.68\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 2.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 54.8 px outside at opacity 0.43\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 28.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 80.9 px outside at opacity 0.19\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:10.278Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":54,\"byItem\":{\"Home\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":80.91,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":28.91,\"worstCut\":0.01},\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":72.7,\"worstCut\":0},\"Inside\":{\"frames\":11,\"insideClip\":11,\"outsideClip\":0,\"worstOut\":120.7,\"worstCut\":0.01},\"Settings\":{\"frames\":24,\"insideClip\":24,\"outsideClip\":0,\"worstOut\":172.7,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":1.45,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":1.45,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":72.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":120.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":172.7,\"cut\":0,\"insideClip\":true,\"o\":0.18},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":32.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":80.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":132.96,\"cut\":0,\"insideClip\":true,\"o\":0.36},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":45.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":15.38,\"cut\":0,\"insideClip\":true,\"o\":0.66},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":67.38,\"cut\":0,\"insideClip\":true,\"o\":0.66}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-903c7-the-fold-and-unfold-at-1440-webkit-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-0cbcbc064ad4f5b6f22a",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 unrestated · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "unrestated",
+                  "description": "{\"fails\":54,\"byItem\":{\"Home\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":77.75,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":25.75,\"worstCut\":0.01},\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":75.57,\"worstCut\":0},\"Inside\":{\"frames\":11,\"insideClip\":11,\"outsideClip\":0,\"worstOut\":123.57,\"worstCut\":0.01},\"Settings\":{\"frames\":24,\"insideClip\":24,\"outsideClip\":0,\"worstOut\":175.57,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":1.67,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":1.67,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":75.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":123.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":175.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":30.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":78.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":130.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":45.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":12.32,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":64.32,\"cut\":0,\"insideClip\":true,\"o\":0.67}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11438,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 30.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 78.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 130.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 12.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 64.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 43.1 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 27.9 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 14.6 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 5.8 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 169.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 7.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 55.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 107.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 35.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 87.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 5.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 57.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 40.8 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 13.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 4.6 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 30.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 78.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 130.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 12.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 64.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 43.1 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 27.9 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 14.6 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 5.8 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 169.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 7.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 55.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 107.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 35.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 87.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 5.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 57.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 40.8 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 13.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 4.6 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                      "column": 27,
+                      "line": 110
+                    },
+                    "snippet": "  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "column": 27,
+                        "line": 110
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light expand frame 8: Home 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Search 1.7 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Volume 75.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Inside 123.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 8: Settings 175.6 px outside at opacity 0.17\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Volume 30.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Inside 78.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 9: Settings 130.5 px outside at opacity 0.37\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Inside 45.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 10: Settings 97.5 px outside at opacity 0.52\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Inside 12.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 11: Settings 64.3 px outside at opacity 0.67\",\u001b[39m\n\u001b[31m+   \"light expand frame 12: Settings 43.1 px outside at opacity 0.77\",\u001b[39m\n\u001b[31m+   \"light expand frame 13: Settings 27.9 px outside at opacity 0.84\",\u001b[39m\n\u001b[31m+   \"light expand frame 14: Settings 14.6 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"light expand frame 15: Settings 5.8 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Home 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 4: Settings 23.8 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Home 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 5: Settings 51.5 px outside at opacity 0.46\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"light collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Home 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Search 1.2 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Volume 69.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Inside 117.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 7: Settings 169.9 px outside at opacity 0.20\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Volume 7.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Inside 55.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 8: Settings 107.8 px outside at opacity 0.48\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Inside 35.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 9: Settings 87.8 px outside at opacity 0.57\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Inside 5.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 10: Settings 57.1 px outside at opacity 0.71\",\u001b[39m\n\u001b[31m+   \"dark expand frame 11: Settings 40.8 px outside at opacity 0.78\",\u001b[39m\n\u001b[31m+   \"dark expand frame 12: Settings 24.5 px outside at opacity 0.85\",\u001b[39m\n\u001b[31m+   \"dark expand frame 13: Settings 13.4 px outside at opacity 0.90\",\u001b[39m\n\u001b[31m+   \"dark expand frame 14: Settings 4.6 px outside at opacity 0.94\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Home 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 3: Settings 1.2 px outside at opacity 0.92\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Home 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 4: Settings 22.3 px outside at opacity 0.72\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Home 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Search 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Inside 1.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 5: Settings 53.2 px outside at opacity 0.44\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Home 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Search 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Inside 25.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+   \"dark collapse frame 6: Settings 77.8 px outside at opacity 0.22\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |             }\n  109 |             info.annotations.push({ type: \"unrestated\", description: JSON.stringify({ fails: fails.length, byItem, first: items.slice(0, 12) }) });\n> 110 |             expect(fails).toEqual([]);\n      |                           ^\n  111 |         });\n  112 |     }\n  113 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts:110:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:22.221Z",
+                  "annotations": [
+                    {
+                      "type": "unrestated",
+                      "description": "{\"fails\":54,\"byItem\":{\"Home\":{\"frames\":10,\"insideClip\":10,\"outsideClip\":0,\"worstOut\":77.75,\"worstCut\":0.01},\"Search\":{\"frames\":5,\"insideClip\":5,\"outsideClip\":0,\"worstOut\":25.75,\"worstCut\":0.01},\"Volume\":{\"frames\":4,\"insideClip\":4,\"outsideClip\":0,\"worstOut\":75.57,\"worstCut\":0},\"Inside\":{\"frames\":11,\"insideClip\":11,\"outsideClip\":0,\"worstOut\":123.57,\"worstCut\":0.01},\"Settings\":{\"frames\":24,\"insideClip\":24,\"outsideClip\":0,\"worstOut\":175.57,\"worstCut\":0.01}},\"first\":[{\"at\":\"light expand frame 8\",\"id\":\"Home\",\"out\":1.67,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Search\",\"out\":1.67,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Volume\",\"out\":75.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Inside\",\"out\":123.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 8\",\"id\":\"Settings\",\"out\":175.57,\"cut\":0,\"insideClip\":true,\"o\":0.17},{\"at\":\"light expand frame 9\",\"id\":\"Volume\",\"out\":30.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Inside\",\"out\":78.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 9\",\"id\":\"Settings\",\"out\":130.53,\"cut\":0,\"insideClip\":true,\"o\":0.37},{\"at\":\"light expand frame 10\",\"id\":\"Inside\",\"out\":45.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 10\",\"id\":\"Settings\",\"out\":97.49,\"cut\":0,\"insideClip\":true,\"o\":0.52},{\"at\":\"light expand frame 11\",\"id\":\"Inside\",\"out\":12.32,\"cut\":0,\"insideClip\":true,\"o\":0.67},{\"at\":\"light expand frame 11\",\"id\":\"Settings\",\"out\":64.32,\"cut\":0,\"insideClip\":true,\"o\":0.67}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/m10-g14-m10-unrestated-·-a-61363--the-fold-and-unfold-at-390-webkit-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "column": 27,
+                    "line": 110
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-c19a9c8c762e27222232",
+          "file": "m10-g14.spec.ts",
+          "line": 75,
+          "column": 9
+        },
+        {
+          "title": "m10 faced · :727's idle fold on a dock with one glyph in #collapsed lays out once per morph frame on a scrolling page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "layouts are counted over CDP",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                    "line": 115,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:34.056Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "layouts are counted over CDP",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/m10-g14.spec.ts",
+                        "line": 115,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "cfe8e0b7528c11ffaca5-80328e87f3138286ea5c",
+          "file": "m10-g14.spec.ts",
+          "line": 114,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "static · a live dock's active control carries no lens of its own, and a static dock's controls carry none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:19:59.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-2d2758d4c60836286a43",
+          "file": "release-11-0-2.spec.ts",
+          "line": 810,
+          "column": 1
+        },
+        {
+          "title": "fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.014389437499971791,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11297,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:01.095Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.014389437499971791,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-353add8cda8a02a0895f",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.009291072753910612,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:12.396Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.009291072753910612,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-9fd0522a1a7b9dbb5fbc",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.011981084960950739,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11273,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:23.668Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.011981084960950739,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-f2cf87995e3e4c7badf4",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.011981084960950739,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:20:34.946Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.011981084960950739,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-731faa73fe37810a03b4",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "static · a live dock's active control carries no lens of its own, and a static dock's controls carry none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:34.464Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-0908fa3dabd2eec96f49",
+          "file": "release-11-0-2.spec.ts",
+          "line": 810,
+          "column": 1
+        },
+        {
+          "title": "fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.012191296875016633,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:36.132Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.012191296875016633,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-fb8c2d4a1f3b718fb337",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.014795747070312615,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:47.416Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.014795747070312615,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-e1ad6e704b517038795b",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.014701738281246435,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:21:58.676Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.014701738281246435,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-e7c2d95f51c331de9321",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        },
+        {
+          "title": "fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fold",
+                  "description": "{\"worst\":{\"out\":0.013351382812516022,\"step\":-0.05},\"fails\":[]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11278,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T14:22:09.990Z",
+                  "annotations": [
+                    {
+                      "type": "fold",
+                      "description": "{\"worst\":{\"out\":0.013351382812516022,\"step\":-0.05},\"fails\":[]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-f3a00beb8641bfe6596e",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1563,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T14:19:11.094Z",
+    "duration": 190196.983,
+    "expected": 10,
+    "skipped": 2,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

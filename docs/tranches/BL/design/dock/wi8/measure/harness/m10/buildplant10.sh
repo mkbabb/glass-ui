@@ -2,7 +2,7 @@
 # buildplant10.sh <plant>[+<plant>...]: MEASURE-10 part H. The plant applied to .m10-tip's src (m10/plant10.py), the demo
 # built to .m10-tip/dist-plant (VITE_DOCK_HOLD=1, source maps) under the guard, the plant reverted and the tree checked
 # clean (pm/clean.py) whatever the build did. The item that reads it deletes dist-plant when its cells are read.
-set -u
+set -u; export PYTHONDONTWRITEBYTECODE=1
 H="$(cd "$(dirname "$0")/.." && pwd)"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip
 L="$H/../logs"; NAME="$1"
 python3 "$H/m10/plant10.py" "$T" "$NAME" apply || exit 2

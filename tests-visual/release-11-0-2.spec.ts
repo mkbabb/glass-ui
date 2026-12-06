@@ -802,11 +802,23 @@ test("hold · a keep-dock-open Popover in the dock's slot holds it past the idle
     expect(folded, "after collapse()").toEqual({ expanded: false, open: false });
 });
 
-test("static · a live dock's active control keeps its capsule lens", async ({ page }) => {
-    await page.goto("/tests-visual/release-11-0-2/static-harness.html?mode=live");
-    await page.locator("body[data-ready='1'] .static-dock").waitFor();
-    await page.waitForTimeout(600);
-    expect(await filtered(page, "Home")).toHaveLength(1);
+// W-I.8 RU-125: restated to the look the owner ruled. O-232 (`9d0b77e12`) cured the static dock, whose
+// controls draw no backdrop-filter (`:584`, unchanged); "a live dock's active control keeps its capsule lens"
+// was this test's scope guard, not a cure. RU-95 took the lens inside a dock away (BM law 1: one backdrop per
+// container), so a live dock's active controls, the icon and the tab, carry no lens of their own, and a static
+// dock's controls carry none.
+test("static · a live dock's active control carries no lens of its own, and a static dock's controls carry none", async ({ page }) => {
+    const hits: Record<string, string[]> = {};
+    for (const mode of ["live", "static"] as const) {
+        await page.goto(`/tests-visual/release-11-0-2/static-harness.html?mode=${mode}`);
+        await page.locator("body[data-ready='1'] .static-dock").waitFor();
+        await page.waitForTimeout(600);
+        for (const label of mode === "live" ? ["Home", "Day"] : ["Home", "Search", "Motion", "Day", "Week"]) {
+            const read = await filtered(page, label);
+            if (read.length) hits[`${mode} ${label}`] = read;
+        }
+    }
+    expect(hits).toEqual({});
 });
 
 // The body's reach as the GPU draws it: every WebGL2 draw's `uBodyRadius + |uPulseAmp| +
