@@ -45,8 +45,23 @@
          * exemption. No manufactured stretch
          * rides with it: `--lq-stretch-x` on a 20px thumb is 1.2px, and minting a 1.25
          * to make it visible is a value invented against no law (R12, routed to
-         * MOTION-CANON LAW-0c). Honest travel on a correct clock. */
-        transition: translate var(--spring-dock-duration) var(--spring-dock);
+         * MOTION-CANON LAW-0c). Honest travel on a correct clock. The plate and its
+         * lift change with the disabled state, on the face's own clock. */
+        transition:
+            translate var(--spring-dock-duration) var(--spring-dock),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard);
+    }
+
+    /* A disabled Switch's mark is its thumb, so the thumb recedes with the ink: its plate
+       at the disabled rung's 45 % and no lift. The box and the seat stay. */
+    .switch:is(:disabled, [data-disabled]) .switch__thumb {
+        background-color: color-mix(in oklab, var(--card) 45%, transparent);
+        box-shadow: none;
     }
 
     /* travel = face inline − face block = 44 − 24 = 20 = the thumb. */
@@ -58,9 +73,4 @@
         translate: calc(var(--control-bit-face-block) - var(--control-bit-face-inline));
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .switch__thumb {
-            transition: none;
-        }
-    }
 }

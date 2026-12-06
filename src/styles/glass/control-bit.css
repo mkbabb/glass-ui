@@ -237,6 +237,15 @@
         cursor: not-allowed;
     }
 
+    /* An unchecked face's fill recedes with the ink, as the checked fill does below. */
+    .control-bit:is(:disabled, [data-disabled]):not(
+            [data-state="checked"],
+            [data-state="indeterminate"]
+        )
+        .control-bit__face {
+        background-color: color-mix(in oklab, var(--control-bit-fill) 45%, transparent);
+    }
+
     .control-bit:is(:disabled, [data-disabled]):is(
             [data-state="checked"],
             [data-state="indeterminate"]

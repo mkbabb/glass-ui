@@ -29,12 +29,13 @@
    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
      faces on the control clock instead of turning.
    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
-     switch face and mark, a field, a tab, the enlarged view's trigger) runs the list its
-     own stylesheet states as `--_transition-reduced`: its fill, rim, label and shadow on
-     the control clock, and no press, lift or size. The list replaces any other layered
-     one, a utility's included, so nothing a utility moves travels; a site's own rule
-     outside any layer still wins. While the scheme flips its colours change with the
-     page. The rule weighs nothing, so a dock run's own reduced fade (run.css) outranks it. */
+     switch face and mark, a switch's thumb, a field, a tab, the enlarged view's trigger)
+     runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
+     label and shadow on the control clock, and no press, lift or size. The list
+     replaces any other layered one, a utility's included, so nothing a utility moves
+     travels; a site's own rule outside any layer still wins. While the scheme flips its
+     colours change with the page. The rule weighs nothing, so a dock run's own reduced
+     fade (run.css) outranks it. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         *,
@@ -104,6 +105,7 @@
                 .dock-dropdown-trigger,
                 .control-bit__face,
                 .control-bit__mark,
+                .switch__thumb,
                 .field-control,
                 .segmented-tab,
                 .expandable-container [data-part="trigger"]
