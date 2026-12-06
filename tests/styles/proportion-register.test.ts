@@ -248,7 +248,7 @@ describe("PROPORTION §1.1 — the library space series", () => {
 
         // The caption floor's arm is type, not spacing: the one other width query here.
         expect(widthConditional).toEqual([
-            "src/styles/tokens/light-dark.css: @media (pointer: coarse), (width < 768px)",
+            "src/styles/tokens/light-dark.css: @media (width < 768px)",
             "src/styles/tokens/sizing.css: @media (max-width: 768px)",
         ]);
     });

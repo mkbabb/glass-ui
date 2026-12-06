@@ -49,8 +49,8 @@
     --field-text-floor: 0px;
     /* THE CAPTION FLOOR: the least size the caption step (`--type-caption`,
        typography/scale.css) paints. 12px in a mouse window 768px or wider; light-dark.css
-       lifts it to 14px on touch and below 768px. Declared here, ahead of that arm, so the
-       arm's value is the one those screens read. */
+       lifts it to 14px on touch (its coarse block) and below 768px (its width block).
+       Declared here, ahead of those arms, so their value is the one those screens read. */
     --type-caption-floor: 0.75rem;
     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
