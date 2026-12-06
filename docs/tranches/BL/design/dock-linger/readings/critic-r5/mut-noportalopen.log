@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k5
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (25 tests | 2 failed) 212ms
+   × an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes 12ms
+   × a pointer that leaves onto a menu or hint of its own folds within a wait of its close 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes
+AssertionError: its menu is open: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:353:46
+    351|     d.leave();
+    352|     await d.wait(5000);
+    353|     expect(d.expanded(), "its menu is open").toBe(true);
+       |                                              ^
+    354|     await press(item);
+    355|     item.parentElement!.remove();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a menu or hint of its own folds within a wait of its close
+AssertionError: open while it is: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:367:46
+    365|     d.root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget:…
+    366|     await d.wait(3000);
+    367|     expect(d.expanded(), "open while it is").toBe(true);
+       |                                              ^
+    368|     hint.remove();
+    369|     await d.wait(600);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  01:07:55
+   Duration  904ms (transform 295ms, setup 41ms, import 442ms, tests 212ms, environment 105ms)
+

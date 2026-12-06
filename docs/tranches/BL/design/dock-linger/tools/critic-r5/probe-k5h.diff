@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 13777c9..82c2f3e 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -676,7 +676,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        not dwell. */
+     const portalOpen = () =>
+         !!dockId &&
+-        !!globalThis.document?.querySelector(`[data-glass-dock-owner="${dockId}"]`);
++        !!globalThis.document?.querySelector(`[data-glass-dock-owner="${dockId}"]:not([data-reveal=tooltip])`);
+ 
+     function scheduleCollapse(ms = linger() ?? idleWindow) {
+         if (isQuiet()) return;

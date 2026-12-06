@@ -1,8 +1,8 @@
 diff --git a/src/components/dock/README.md b/src/components/dock/README.md
-index ba23094..01eb662 100644
+index b3f7a90..cf988a2 100644
 --- a/src/components/dock/README.md
 +++ b/src/components/dock/README.md
-@@ -60,9 +60,21 @@ that dock stays closed until the pointer moves. A pointer resting on the persist
+@@ -60,9 +60,20 @@ that dock stays closed until the pointer moves. A pointer resting on the persist
  or the plate around them, leaves the dock folded, so the first click acts on the seat; a
  move from there onto the face starts the wait. A dock whose folded face is its persistent
  seats (an empty summary) opens on a hover anywhere on it.
@@ -14,15 +14,14 @@ index ba23094..01eb662 100644
 +(6000 ms), then folds: a sweep past folds soon after, and a reader who worked in the dock
 +finds it waiting. Coming back within the wait cancels it. A pointer resting on the dock
 +holds it open, and so does keyboard focus in it or in a menu or popover of its own, which
-+counts as time inside. Focus is the keyboard's when the last press was a key, so a field
-+being typed in holds the dock, and the focus a menu or select hands back after a pointer
-+pick does not. An open menu or popover of its own keeps the dock open too, but the
-+pointer's time on it is not counted: once it closes with the pointer off the dock, the
-+dock folds within one wait. A menu that takes no hold, reached straight from the dock and
-+closed by a pick, leaves no wait running, so the dock stays open until the next press
-+outside or pass over it. A press outside or Escape folds it at once. A dock mounted
-+`"open"` that no pointer or focus has reached folds on the idle window: six seconds after
-+mount, or a short grace and six seconds after the `release()` that lets its last hold go.
++counts as time inside. Focus is the keyboard's when the last press was a key, other than
++a modifier alone or a shortcut, so a field being typed in holds the dock, and the focus a
++menu or select hands back after a pointer pick does not. An open menu, popover or hint of
++its own keeps the dock open too, however the pointer reached it, but the pointer's time
++on it is not counted: once it closes with the pointer off the dock, the dock folds within
++one wait. A press outside or Escape folds it at once. A dock mounted `"open"` that no
++pointer or focus has reached folds on the idle window: six seconds after mount, or a short
++grace and six seconds after the `release()` that lets its last hold go.
 +The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
  posture from outside.
  
@@ -53,7 +52,7 @@ index 3b591b2..076a446 100644
       *                         opens it, pinned. Hover and focus are inert; Escape, a
       *                         press outside, or focus leaving the dock and its portals
 diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
-index 8d2dfce..b94ed13 100644
+index 8d2dfce..13777c9 100644
 --- a/src/components/dock/composables/useDockState.ts
 +++ b/src/components/dock/composables/useDockState.ts
 @@ -7,12 +7,13 @@ import {
@@ -81,17 +80,18 @@ index 8d2dfce..b94ed13 100644
      onMouseLeave: (e?: MouseEvent) => void;
      /** Focusin handler — transitions `collapsed → hover` (keyboard parity with mouse). */
      onFocusIn: () => void;
-@@ -104,6 +105,9 @@ export interface UseDockStateReturn {
+@@ -104,6 +105,10 @@ export interface UseDockStateReturn {
  let pointerX = NaN;
  let pointerY = NaN;
  let pointerWatchers = 0;
 +/* Whether the reader's last press was a key: a keydown sets it and a pointer's press
-+   clears it. */
++   clears it. A bare modifier, or a key held with Meta, Control or Alt (a shortcut, an
++   app switch), leaves it as it was. */
 +let keyed = false;
  
  function forgetPointer() {
      pointerX = NaN;
-@@ -135,9 +139,11 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+@@ -135,9 +140,22 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
      [
          "pointerdown",
          (e) => {
@@ -99,11 +99,30 @@ index 8d2dfce..b94ed13 100644
              if (hitOf(e)?.closest("select")) forgetPointer();
          },
      ],
-+    ["keydown", () => (keyed = true)],
++    [
++        "keydown",
++        (e) => {
++            const k = e as KeyboardEvent;
++            const bare =
++                k.key === "Shift" ||
++                k.key === "Control" ||
++                k.key === "Alt" ||
++                k.key === "Meta";
++            if (!bare && !k.metaKey && !k.ctrlKey && !k.altKey) keyed = true;
++        },
++    ],
      [
          "pointerout",
          (e) => {
-@@ -195,12 +201,13 @@ function watchPointer(): () => void {
+@@ -173,6 +191,7 @@ function watchPointer(): () => void {
+             window.removeEventListener(type, listener, { capture: true });
+         }
+         forgetPointer();
++        keyed = false;
+     };
+ }
+ 
+@@ -195,12 +214,13 @@ function watchPointer(): () => void {
   * ```
   */
  export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
@@ -122,7 +141,7 @@ index 8d2dfce..b94ed13 100644
          rootEl,
          alwaysExpanded = false,
          expandOn = "hover",
-@@ -246,6 +253,31 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -246,6 +266,31 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
      let installClickAwayFrame: number | null = null;
      let isCollapsing = false;
  
@@ -154,7 +173,7 @@ index 8d2dfce..b94ed13 100644
      /* The hover intent dwell is a genuine sweep-past guard. A collapsed→hover expansion
         from a pointer moving in (`startHoverIntent`) is deferred briefly;
         a spurious enter from a fast cursor sweep is canceled by the immediately-following
-@@ -496,7 +528,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -496,7 +541,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
      function onPressStart(e: PointerEvent) {
          if (press) dropPress();
          press = "down";
@@ -163,7 +182,7 @@ index 8d2dfce..b94ed13 100644
          // A touch pointer never enters or leaves, so without this a dock mounted open
          // folded under a finger panning its run.
          if (collapseTimer) scheduleCollapse();
-@@ -504,8 +536,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -504,8 +549,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
              window.addEventListener(type, listener, true);
          }
          // A capsule seat's press on an open dock is a press inside the dock that uses it,
@@ -174,7 +193,7 @@ index 8d2dfce..b94ed13 100644
          seatAct = onSeat(e.target) && !(state.value !== "collapsed" && onCapsule(e.target));
          // A seat's press drops a running wait. No wait runs while the intent is armed,
          // so the arm stays: a move onto the face after it is a hover.
-@@ -564,6 +596,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -564,6 +609,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
          // nothing.
          if (state.value !== "collapsed") intentArmed = false;
          if (state.value !== "collapsed") hoverArmed = false;
@@ -187,7 +206,7 @@ index 8d2dfce..b94ed13 100644
          if (onStateChange && prevState !== state.value) {
              onStateChange(state.value, prevState);
          }
-@@ -589,28 +627,54 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -589,28 +640,54 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
          removeClickAway?.();
      }
  
@@ -230,8 +249,8 @@ index 8d2dfce..b94ed13 100644
 +        );
 +    };
 +
-+    /* An open menu or popover of its own starts the wait again too: a pointer can leave
-+       the dock for the page on its way into one that takes no hold. Its time there is
++    /* An open menu, popover or hint of its own starts the wait again too, however the
++       pointer reached it: straight from the dock, or across the page. Its time there is
 +       not dwell. */
 +    const portalOpen = () =>
 +        !!dockId &&
@@ -251,7 +270,7 @@ index 8d2dfce..b94ed13 100644
      }
  
      /* `scheduleCollapse`/`collapse` must NOT fire a synthetic
-@@ -751,6 +815,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -751,6 +828,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
      }
  
      function onMouseEnter() {
@@ -260,7 +279,7 @@ index 8d2dfce..b94ed13 100644
          if (isQuiet() || pressOnly()) return;
          clearTimer();
          // The root's `pointerenter` has started the hover or armed the intent. An enter it
-@@ -782,6 +848,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -782,6 +861,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
      function onMouseLeave(e?: MouseEvent) {
          hoverArmed = false;
          pointerAt = null;
@@ -269,7 +288,28 @@ index 8d2dfce..b94ed13 100644
          if (isQuiet() || pressOnly()) return;
          // A leave cancels any pending hover-intent dwell: a
          // sweeping-edge enter immediately chased by a leave never commits the expand.
-@@ -812,8 +880,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -792,7 +873,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         if (state.value === "hover") {
+             // Something is explicitly holding the dock open (dropdown, edit, etc.)
+             if (keepOpenCount.value > 0) return;
+-            // Mouse moved to a descendant or teleported child (dropdown, popover)
++            // Mouse moved to a descendant: still inside. Onto a teleported child of its
++            // own (menu, popover, hint), the wait starts as on any leave and holds
++            // while that child is open (`portalOpen`).
+             if (e) {
+                 const root = rootEl.value;
+                 if (
+@@ -801,7 +884,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                     root.contains(e.relatedTarget)
+                 )
+                     return;
+-                if (isTeleportedTarget(e.relatedTarget, dockId)) return;
++                if (isTeleportedTarget(e.relatedTarget, dockId))
++                    return scheduleCollapse();
+             }
+             if (afterSeat) collapse();
+             else scheduleCollapse();
+@@ -812,8 +896,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
      // --- Focus handlers ---
  
      function onFocusIn() {
@@ -283,7 +323,7 @@ index 8d2dfce..b94ed13 100644
          if (state.value === "collapsed") {
              if (pressHolds()) {
                  expandOnPressEnd = "focus";
-@@ -831,6 +903,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -831,6 +919,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
              (!!e.relatedTarget && root.contains(e.relatedTarget as Node)) ||
              // Focus moved to a teleported element (dropdown content, select, popover)
              isTeleportedTarget(e.relatedTarget, dockId);
@@ -291,7 +331,7 @@ index 8d2dfce..b94ed13 100644
          // A focus that leaves before its press resolves no longer asks for the expand.
          if (!stays && expandOnPressEnd === "focus") expandOnPressEnd = null;
          if (pressOnly()) {
-@@ -871,16 +944,22 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -871,16 +960,22 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
          if (kind === "grasp") graspCount.value = Math.max(0, graspCount.value - 1);
          keepOpenCount.value = Math.max(0, keepOpenCount.value - 1);
          if (keepOpenCount.value === 0 && state.value === "hover") {
@@ -317,7 +357,7 @@ index 8d2dfce..b94ed13 100644
              );
          }
      }
-@@ -958,11 +1037,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+@@ -958,11 +1053,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
          syncDerived();
      }
  
@@ -365,6 +405,22 @@ index 1a66190..7eca031 100644
  /* Morph-settle window for the click-integrity guard
   * (`useDockClickIntegrity`). After the dock flips collapsed→expanded (a tap or a
   * hover-approach click that initiated the expand), the layer swap shifts every
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index a3ec18b..033160b 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -50,8 +50,9 @@ const placementProps = computed(() => ({
+    dock-anchored icon's own tooltip read as "the pointer left the dock" and
+    collapsed the thing the pointer was still pointing at. The hint takes no HOLD
+    — a hint is not a hand and must not pin the dock open — only the stamp, so
+-   click-away and pointer-out can tell a dock's own overlay from the page, and the
+-   close: the posture edge that hides its trigger closes it through reka's root.
++   click-away and pointer-out can tell a dock's own overlay from the page and the
++   dock's wait counts it as open while it is mounted, and the close: the posture
++   edge that hides its trigger closes it through reka's root.
+    [2026-11-23 · 11.1.2] A hint passed no close, so one opened from the
+    collapsed seal stayed open through a hover open and followed the hidden seal along
+    the open dock (Playwright WebKit). */
 diff --git a/tests/components/custom/dock/GlassDock.capsule.test.ts b/tests/components/custom/dock/GlassDock.capsule.test.ts
 index 07b1236..f3d2019 100644
 --- a/tests/components/custom/dock/GlassDock.capsule.test.ts
@@ -432,15 +488,16 @@ index 5caf7ba..0000000
 -});
 diff --git a/tests/components/custom/dock/GlassDock.linger.test.ts b/tests/components/custom/dock/GlassDock.linger.test.ts
 new file mode 100644
-index 0000000..dea4e68
+index 0000000..f3a1447
 --- /dev/null
 +++ b/tests/components/custom/dock/GlassDock.linger.test.ts
-@@ -0,0 +1,407 @@
+@@ -0,0 +1,451 @@
 +// The linger: a dock the pointer or focus leaves folds after half the time they spent
 +// inside it since it opened, at least 400 ms and at most six seconds. A pointer resting
 +// on it, or keyboard focus resting in it or in a menu of its own, holds it open; focus is
-+// the keyboard's when a key was the last input. An open menu of its own starts the wait
-+// again. A dock mounted open that neither has reached keeps the six-second idle window.
++// the keyboard's when the last input was a key, not a modifier alone or a shortcut. An
++// open menu or hint of its own starts the wait again, however the pointer reached it. A
++// dock mounted open that neither has reached keeps the six-second idle window.
 +import { mount } from "@vue/test-utils";
 +import { afterEach, beforeEach, expect, it, vi } from "vitest";
 +import { defineComponent, h, nextTick, ref } from "vue";
@@ -686,6 +743,36 @@ index 0000000..dea4e68
 +    await foldsAt(d, 400);
 +});
 +
++for (const [label, init] of [
++    ["Meta", { key: "Meta", metaKey: true }],
++    ["Shift", { key: "Shift", shiftKey: true }],
++    ["Meta+S", { key: "s", metaKey: true }],
++] as const)
++    it(`${label} after a mouse press leaves the focus the pointer's`, async () => {
++        const d = mountDock();
++        await d.hoverOpen();
++        await press(d.control());
++        d.control().focus();
++        d.leave();
++        await d.wait(150);
++        window.dispatchEvent(new KeyboardEvent("keydown", init));
++        await d.wait(200);
++        expect(d.expanded(), "open 350 ms after the leave").toBe(true);
++        await d.wait(100);
++        expect(d.expanded(), "folded 450 ms after the leave").toBe(false);
++    });
++
++it("a key pressed while an earlier dock was mounted is forgotten once no dock is", async () => {
++    mountDock();
++    key();
++    undo.pop()!();
++    const d = mountDock();
++    await d.hoverOpen();
++    d.control().focus();
++    d.leave();
++    await foldsAt(d, 400);
++});
++
 +it("focus that left through a menu of its own is not counted in a later opening", async () => {
 +    const d = mountDock();
 +    const item = d.menuItem();
@@ -762,6 +849,19 @@ index 0000000..dea4e68
 +    item.parentElement!.remove();
 +    await d.wait(600);
 +    expect(d.expanded(), "folded within a linger of the close").toBe(false);
++});
++
++it("a pointer that leaves onto a menu or hint of its own folds within a wait of its close", async () => {
++    const d = mountDock();
++    await d.hoverOpen();
++    await d.wait(1000);
++    const hint = d.menuItem().parentElement!;
++    d.root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: hint }));
++    await d.wait(3000);
++    expect(d.expanded(), "open while it is").toBe(true);
++    hint.remove();
++    await d.wait(600);
++    expect(d.expanded(), "folded within a wait (500 ms) of its close").toBe(false);
 +});
 +
 +it("a linger that lapses under a resting pointer folds nothing; the leave starts it again", () => {

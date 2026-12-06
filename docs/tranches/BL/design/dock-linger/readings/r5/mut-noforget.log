@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r5
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (25 tests | 1 failed) 176ms
+   × a key pressed while an earlier dock was mounted is forgotten once no dock is 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a key pressed while an earlier dock was mounted is forgotten once no dock is
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:121:66
+    119|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    120|     await d.wait(100);
+    121|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    122| }
+    123|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:279:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  00:22:17
+   Duration  1.13s (transform 388ms, setup 51ms, import 577ms, tests 176ms, environment 155ms)
+

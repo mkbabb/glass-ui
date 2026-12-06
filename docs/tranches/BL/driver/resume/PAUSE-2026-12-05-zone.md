@@ -99,3 +99,7 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - Round 2 cured all seven of round 1's items and added Z-12, the Z-20/21 waves and RULINGS-6 on wi8. The FourierField call is corrected to `chainAt(..., {order: 'frequency'})`, witnessed equal to glass.
   - Round 3's critic leaves two record corrections, appended to CENSUS.md for the 12.0.0 lanes: `--dock-plate-border-width` stays public (rc.5's capsule README names it), and R-339's count is eleven props (wi8 has no `pinned`).
 - **The 11.2.1 sheets lane** launched in the census's seat (01:25): `bl-1121-sheets.js`. The dock lane (B5) waits for the dwell fold to land, since both touch the dock.
+- **The dwell fold's round 5** (`wf_83ff2f1a-8f0`) holds after fixes, with one item.
+  - B7 and B8 are cured, and every witness bites on the base and holds on the cure in both engines. The sweep folds at about 0.41 s; 4.8 s inside, at about 2.42 s.
+  - B9: a glass hint opened by the focus an overlay hands back after a mouse pick keeps the dock open. atlas's Rate path is worse than rc.5's 6 s. The critic read a one-token cure in both engines: portalOpen skips the hint.
+- **Round 6** (01:40), narrow and final: B9's read cure, a shorter CHANGELOG line (N15), doc comments without dockLinger (N16), and the Ctrl and Alt key cases (N17). Run `wf_f15da270-52f`. 11.2.0 final lands it if it holds; atlas's 9 December still stands.

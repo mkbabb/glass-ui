@@ -1,0 +1,23 @@
+rev 24cb192d1; cure 60fbb71726577a3e
+GM-12: row file d9774934a93c6046, patch id over src+tests 5e86d0bcf652dfd8; landed 5e86d0bcf652dfd8
+   files shared with the cure: src/components/dock/README.md
+M-26: row file 744e3df20877e883, patch id over src+tests e5404329f6817d00; landed e5404329f6817d00
+   files shared with the cure: src/components/dock/README.md src/components/dock/composables/useDockState.ts tests/components/custom/dock/GlassDock.capsule.test.ts
+1. cure on 24cb192d1: applies
+   tree 604efcddee9300b46808e4f3a3a767d24c053cf2
+2. GM-12 taken out under the cure: FAILS: error: patch failed: src/components/dock/styles/run.css:649 error: src/components/dock/styles/run.css: patch does not apply 
+   GM-12 taken out on 24cb192d1: FAILS: error: patch failed: src/components/dock/styles/run.css:649 error: src/components/dock/styles/run.css: patch does not apply 
+   under the cure, GM-12's README.md hunks reversed: applies
+   under the cure, GM-12's dockMorphMeasure.ts hunks reversed: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121 error: src/components/dock/composables/dockMorphMeasure.ts: patch does not apply 
+2. M-26 taken out under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1 error: tests/components/custom/dock/GlassDock.capsule.test.ts: patch does not apply 
+   M-26 taken out on 24cb192d1: applies
+   the cure on 24cb192d1 without M-26: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+   under the cure, M-26's README.md hunks reversed: applies
+   under the cure, M-26's useDockState.ts hunks reversed: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:503 error: src/components/dock/composables/useDockState.ts: patch does not apply 
+   under the cure, M-26's dockMorphMeasure.ts hunks reversed: applies
+   under the cure, M-26's capsule.test.ts hunks reversed: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1 error: tests/components/custom/dock/GlassDock.capsule.test.ts: patch does not apply 
+3. the cure reversed on the cured head: applies
+GM-12's README hunks taken out on 24cb192d1: applies
+   the cure there: applies
+   then GM-12's README hunks on top: applies
+   tree 604efcddee9300b46808e4f3a3a767d24c053cf2 (the cure on the head: 604efcddee9300b46808e4f3a3a767d24c053cf2)

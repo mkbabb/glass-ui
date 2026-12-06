@@ -611,3 +611,176 @@ A narrower first cut, which skipped only keys held with Meta, Control or Alt, re
   - `engine.sh` and `matrix.sh` run the probe, and `table.py` prints its readings;
   - `units.sh`, `mutate.sh` and `edges.sh` run the units.
   Readings are in `readings/critic-r4/`.
+
+## Round 5 (critic: claude-opus-5-5, 2026-12-06, 00:45 to 01:40 by this Mac's clock)
+
+**Verdict: holds after fixes.** Round 4's B7 and B8 are cured as the record says, and N12 to N14 read as it says. On `24cb192d1` (rc.5 as tagged) every witness the brief names bites on the base and holds on the cure in both engines, light and dark, with and without Reduce Motion. One item blocks:
+- **B9.** A hint counts as an open overlay of the dock's own (`portalOpen()`), and a glass hint opens on any focus its trigger takes that a press on that same trigger did not cause. That includes the focus a menu, select or popover hands back after a mouse pick or close. Where that trigger carries a hint, the dock never folds while the focus stays there. On one path the base folded it at six seconds, so the cure is worse than the base. Atlas's rail lists, fourier's About and keyframes' Editor surfaces have this shape, and the record tells each of them their dock now folds. A one-token cure at the root was read in both engines.
+
+### What I read and on what
+
+- `release/11.2.0` read `24cb192d1` at 00:46 and again at 01:38 (`~/Programming/.glass-release-1120` HEAD and the main checkout's ref). `v11.2.0-rc.5` is tagged on it.
+- `cure.patch` is `60fbb71726577a3e6ed865222670d06536f12c1fb6dde8636548b78641cb7484`, the sha in LANDING, and byte for byte `tools/r5/cure-r5.patch`. It applies cleanly (9 files, +614 −92), and the cured tree is `604efcdd`, as LANDING says.
+- Trees, each its own git root with `node_modules` a link (`tools/critic-r5/tree.sh`):
+  - `k5b0`: `git archive 24cb192d1` without `docs/`;
+  - `k5`: the same with the cure;
+  - `k5h`: `k5` with the one token in `tools/critic-r5/probe-k5h.diff` (B9). It is never a patch to land;
+  - `k5stk`, for the stack.
+- I read every file in the record folder, every hunk of the patch, the cured `onMouseLeave`, `onFocusIn`, `focusRests`, `portalOpen` and `release` in context, and rounds 1 to 4 of this file. I also read glass's Tooltip family and `overlayContentAttrs` (`_shared/overlay/content.ts`), reka-ui 2.10.1's `TooltipTrigger`, `GlassDock.vue`'s focus hand-off on a fold, and the release spec's `m3 O-159`.
+- Consumers, read only: atlas's newest line (`.u-build/o68-int1-atlas` at `f72b509`, 12-05 00:09, glass 11.2.0-rc.3; `lv-atlas` does not exist), and fourier (`8fa4188`), keyframes (`fae4b7c4`), value.js (`b447e4304`) and daraksha (`2ae018b`) at `origin/master`.
+
+### Round 4's items, read again
+
+- **B7 (a modifier alone).** Cured. `cmdkey` folds 408 to 414 ms after the leave and `modkey` 409 to 414 ms, in all four columns (base 6,007 to 6,017 ms). Mutations on `k5`, each line taken out, the rule file run, and the file restored with `git -C` (`readings/critic-r5/mut-*.log`):
+  - without the bare check, only the Shift case fails;
+  - without `!k.metaKey`, only Meta+S fails.
+- **B8 (the release named, the hint exit).** SITES' title, the atlas lines and LANDING's changelog heading name 11.2.0. `tipexit` folds 803 to 826 ms after the leave in all four columns, where the base is open 12 s after it. `menunohold` folds 406 to 622 ms after the pick, where the base is open 15 s after it. Without the leave's `scheduleCollapse()`, only the new portal-leave case fails.
+- **N12 to N14.** They read as the record says. Without `keyed = false` at the teardown, only the forgotten-key case fails. Without `|| portalOpen()` at the timer, 2 cases fail. Under B9's cure the N12 comment goes back to the base's.
+
+### What holds, read again independently
+
+- **Units** (vitest, two workers, through `guarded`):
+  - The rule file is 25 of 25 on the cure. On the base, with the file copied in, 23 fail and 2 pass, as ROOT says.
+  - The dock folder and the 18 neighbours, less drive-tokens, on the cure: 57 files, 552 passed, 2 expected fails, 1 skipped, LANDING's figure (`unit-dock-k5.log`).
+- **Types.** `vue-tsc --noEmit -p tsconfig.src.json` on the cure is clean.
+- **Stack** (`tools/critic-r5/stack.sh`, `readings/critic-r5/stack-24cb192d1.log`). Every line of LANDING's table reads as written:
+  - the landed GM-12 and M-26 have the row files' patch ids;
+  - the cure fails at `useDockState.ts:504` without M-26;
+  - under the cure, GM-12's README hunks reverse and M-26's state and capsule-test hunks do not;
+  - GM-12's README hunks out, then the cure, then those hunks back on top gives `604efcdd`;
+  - the cure reverses on the cured head.
+- **Semver.** `package.json` has 70 entries, and `./dock` is `dist/dock.js`. The dock barrel never re-exports `constants.ts`, so `DOCK_COLLAPSE_DELAY_MS` (still exported there, still 6000) and `dockLinger` are on no entry. No public name is added or removed.
+- **Writing law.** `rg -P -i -f register-lint.pattern` finds 0 hits in ROOT.md, LANDING.md, SITES.md and cure.patch. The added src lines carry no ids, and the nine notes are signed "Thanks,\nMike" with no internal ids.
+- **The release spec's source check** (`m3 O-159`) holds by reading: the README names `(6000 ms)` and the constant is 6000.
+- **Browser.** My page (`tools/critic-r5/slim/mounts/k5.vue`) is the build's round-5 page (the round-4 critic's `k4.vue`) with three more seats for B9. The probe (`tools/critic-r5/probe.mjs`) is the build's, with four more cells. It launches one browser per run, opens one context per cell, closes each in a `finally`, and serves the build through `page.route` with no server. Chromium ran through `guarded` and WebKit through `guarded --exclusive webkit`, one run at a time (`readings/critic-r5/matrix.log`, 01:04 to 01:32; the hint runs 00:53 to 01:04 and 01:32 to 01:36). No run was refused or stopped.
+
+The build's cells and `tipleave`, base / cure / `k5h` (each time runs from the event to the class change that starts the fold; in brackets, the fold's in-between width frames in its first 1.2 s, and under Reduce Motion the most animations running in the dock in any of those frames):
+
+| cell | Chromium 149, light, full | Chromium 149, dark, reduce | WebKit 26.5, light, full | WebKit 26.5, dark, reduce |
+| --- | --- | --- | --- | --- |
+| sweep | 6,010 ms (31 f) / 409 ms (31 f) / 410 ms (31 f) | 6,009 ms (0 f, 8 a) / 408 ms (0 f, 8 a) / 408 ms (0 f, 8 a) | 6,016 ms (15 f) / 417 ms (15 f) / 413 ms (16 f) | 6,013 ms (0 f, 8 a) / 413 ms (0 f, 8 a) |
+| d4800 | 6,011 ms (31 f) / 2,423 ms (32 f) | 6,009 ms (0 f, 8 a) / 2,422 ms (0 f, 8 a) | 6,015 ms (15 f) / 2,419 ms (15 f) | 6,013 ms (0 f, 8 a) / 2,422 ms (0 f, 8 a) |
+| rest 8 s | open / open | open / open | open / open | open / open |
+| focus 3 s | 6,010 ms / 1,521 ms | 6,008 ms / 1,519 ms | 6,017 ms / 1,522 ms | 6,015 ms / 1,528 ms |
+| escape | 8 ms (31 f) / 8 ms (32 f) / 8 ms (31 f) | 7 ms (0 f, 8 a) / 7 ms (0 f, 8 a) / 8 ms (0 f, 8 a) | 15 ms (15 f) / 16 ms (16 f) / 13 ms (16 f) | 11 ms (0 f, 8 a) / 12 ms (0 f, 8 a) |
+| outside | 7 ms / 7 ms / 9 ms | 6 ms (0 f, 9 a) / 6 ms (0 f, 9 a) / 6 ms (0 f, 9 a) | 14 ms / 20 ms / 13 ms | 10 ms (0 f, 9 a) / 11 ms (0 f, 9 a) |
+| kbreturn | 6,815 ms / open at 9 s, Esc 7 ms / open at 9 s, Esc 10 ms | 6,812 ms / open at 9 s, Esc 6 ms / open at 9 s, Esc 6 ms | 6,819 ms / open at 9 s, Esc 15 ms / open at 9 s, Esc 16 ms | 6,817 ms / open at 9 s, Esc 13 ms |
+| clickleave | 6,012 ms / 408 ms | 6,009 ms / 408 ms | 6,014 ms / 414 ms | 6,012 ms / 415 ms |
+| menupick | open at 15 s / 409 ms | open at 15 s / 409 ms | open at 15 s / 417 ms | open at 15 s / 415 ms |
+| selpass | 6,010 ms / 1,402 ms / 1,412 ms | 6,009 ms / 1,401 ms / 1,396 ms | 6,018 ms / 745 ms / 746 ms | 6,016 ms / 740 ms |
+| dogleg | open at 8 s / 390 ms after the pick / 394 ms | open at 8 s / 386 ms / 397 ms | open at 8 s / 383 ms / 380 ms | open at 8 s / 430 ms |
+| field | 6,009 ms / open at 12 s, outside 8 ms | 6,008 ms / open at 12 s, outside 6 ms | 6,016 ms / open at 12 s, outside 14 ms | 6,014 ms / open at 12 s, outside 12 ms |
+| menunohold | open at 15 s, outside 7 ms / 620 ms / 622 ms | open at 15 s, outside 6 ms / 620 ms / 621 ms | open at 15 s, outside 15 ms / 421 ms / 406 ms | open at 15 s, outside 14 ms / 420 ms |
+| modkey | 6,010 ms / 410 ms | 6,007 ms / 409 ms | 6,016 ms / 414 ms | 6,017 ms / 412 ms |
+| cmdkey | 6,012 ms / 410 ms | 6,009 ms / 408 ms | 6,013 ms / 414 ms | 6,013 ms / 413 ms |
+| tipexit | open at 12 s, outside 8 ms / 808 ms / 804 ms | open at 12 s, outside 6 ms / 806 ms / 803 ms | open at 12 s, outside 17 ms / 818 ms / 818 ms | open at 12 s, outside 11 ms / 826 ms |
+| tipleave | 6,008 ms / 793 ms / 784 ms | 6,009 ms / 788 ms / 788 ms | 6,020 ms / 804 ms / 804 ms | 6,013 ms / 809 ms |
+
+- These match the build's table within about 10 ms in every cell, on a page with three more seats in the dock.
+- A sweep folds about 0.41 s after the leave, 4.8 s inside waits about 2.42 s, and 3 s of focus waits about 1.52 s. A resting pointer holds the dock, and Escape and a press outside fold it at once through the same eased fold on both trees. All of this holds in both engines, light and dark.
+- Under Reduce Motion the wait matches full motion within about 10 ms. The width lands in one frame and 8 to 9 animations run in the dock: GM-12's fade on both trees, never a cut.
+- `selpass` in WebKit, light and dark, takes the path ROOT describes. The dock folds within one wait of the pick, the pass reopens it, and the leave folds it by the pass's dwell (740 and 745 ms). In Chromium it folds by half the whole dwell (1,401 and 1,402 ms). Both follow the rule.
+- A minute inside was not read again in a browser. The ruled six seconds is pinned by the rule file and read at 6,009 ms by round 4.
+
+### Blocking
+
+**B9. A hint that a returned focus opened holds the dock open for as long as that focus stays.**
+
+How it reads:
+- My page adds three seats whose overlay trigger sits inside a glass Tooltip, each in the shape a site uses:
+  - Info, a `keep-dock-open` Popover whose hint is off while it is open (fourier's About);
+  - Surf, a DropdownMenu held through `keepOpen`/`release`, hint always on (keyframes' Editor surfaces);
+  - Rate, a Select that takes no hold, hint off while open, its list anchored to the trigger (atlas's Dashboards and Saved views).
+- The cells:
+  - `infodone`: hover the dock open, 1 s, click Info, move onto its panel, 2 s, click Done, then move about the page off the dock.
+  - `surfpick` and `ratepick`: the same, picking an item.
+  - `ratepass`: pick from Rate, then move to Bold, rest 1.5 s, and leave straight down, never crossing Rate.
+- In every engine and column, on both trees, focus is back on the trigger after the close or pick, and its hint is open (`hintAfterClose: true`, one stamped element).
+
+Base / cure / `k5h`:
+
+| cell | Chromium 149, light, full | Chromium 149, dark, reduce | WebKit 26.5, light, full | WebKit 26.5, dark, reduce |
+| --- | --- | --- | --- | --- |
+| infodone | open at 15 s / open at 15 s / 660 ms | open at 15 s / open at 15 s / 658 ms | open at 15 s / open at 15 s / 673 ms | open at 15 s / open at 15 s |
+| surfpick | open at 15 s / open at 15 s / 656 ms | open at 15 s / open at 15 s / 658 ms | open at 15 s / open at 15 s / 667 ms | – |
+| ratepick | open at 15 s / open at 15 s / 385 ms | open at 15 s / open at 15 s / 382 ms | open at 15 s / open at 15 s / 335 ms | – |
+| ratepass | 6,011 ms / open at 12 s / 588 ms | 6,010 ms / open at 12 s / 1,416 ms | 6,020 ms / open at 12 s / 1,999 ms | 6,015 ms / open at 12 s |
+
+- `infodone` runs from Done, `surfpick` and `ratepick` from the pick, and `ratepass` from the leave. Wherever the cure is open, the hint is still standing at the end, and a press outside then folds the dock in 7 to 22 ms. A second WebKit light run gave `k5h` 682, 666, 344 and 1,987 ms (`webkit-hint-lf.json`).
+- On `k5h`, `ratepass` folds anywhere from 588 to 1,999 ms after the leave, depending on whether the dock folded after the pick and the pass reopened it (as in `selpass`).
+- Unit (`tools/critic-r5/k5-hint.test.ts`): a hint stamped with the dock's owner and `data-reveal="tooltip"` is mounted at the leave. The base folds by 6,050 ms, and the cure is open at 6,050 ms (`unit-hint-*.log`).
+
+Why it happens:
+- reka-ui's `TooltipTrigger` opens on focus unless its own press is down: `if (isPointerDown.value) return; if (ignoreNonKeyboardFocus && !:focus-visible) return; onOpen()`. Glass's Tooltip and provider leave `ignoreNonKeyboardFocus` at false. In any case, the focus a Select or menu returns after a pick shows a ring in both engines.
+- The hint closes on blur, on a press on its trigger, on the pointer leaving its trigger, on Escape and on a press outside. None of these comes while the reader's pointer is elsewhere.
+- The hint carries the owner stamp, so at each lapse `portalOpen()` starts the wait again. Round 4 added `portalOpen()`, and round 5's leave onto a portal leans on it.
+
+Why it blocks:
+- **It is worse than the base on `ratepass`, in both engines.** The base folds six seconds after the leave, and the cure never does.
+- **Atlas's rail meets it, by reading.** `Dock.vue` (lines 636 to 646) seats `DockDashboardSelect` and `DockSavedViews` with `hint="right"`. Each list's trigger sits in `DockHint`, a glass Tooltip that is off while the list is open, and `returnFocus` defaults to true, so a mouse pick puts focus back on the trigger and opens the hint.
+  - When atlas's bloom lets go, the base waits a grace and six seconds and folds, because its timer reads no portal.
+  - The cure starts the linger, and `portalOpen()` then restarts it for as long as the hint stands.
+  - So the rail and the hint stay up until the reader's next press. My Rate seat is this pattern.
+- **The record says otherwise:**
+  - The CHANGELOG line says that "neither does the focus a menu, select or popover hands back after a mouse pick or close", and that "a dock whose held menu or popover you closed with the pointer elsewhere now folds by its wait". It also says "a menu that takes no hold picked straight from the dock" now lets it fold.
+  - SITES, atlas: "After a mouse pick that focus no longer holds glass's dock, so once your bloom lets go the rail folds by the wait."
+  - SITES, fourier: after a mouse "closes About with the pointer off the dock, the dock now folds by the rule". About's trigger sits in a Tooltip (`AppDock.vue` lines 716 to 721), so `infodone` is that path.
+  - SITES, keyframes: "When a mouse closes one with the pointer off the dock, the dock now folds by the rule." Editor surfaces sits in a Tooltip that is on whenever the pointer hovers (`ChromeDock.vue` lines 587 to 603), so `surfpick` is that path.
+- **One more path, by reading, not run.** On a fold from inside, the dock hands focus to its first persistent seat when it has a persistent face (`GlassDock.vue` lines 548 to 566). A hint on that seat opens on that focus. The fold's posture edge does not close a persistent seat's overlay, so the next time a hover opens that dock, the hint holds it.
+
+The cure, at the root, is one token, read on `k5h` (`tools/critic-r5/probe-k5h.diff`). `portalOpen()` leaves the hint out:
+
+```ts
+        !!globalThis.document?.querySelector(
+            `[data-glass-dock-owner="${dockId}"]:not([data-reveal=tooltip])`,
+        );
+```
+
+- `data-reveal="tooltip"` is what `TooltipContent` writes through `overlayContentAttrs` for the hint role. `data-slot="tooltip-content"` would do as well.
+- The hint keeps its stamp for pointer-out and click-away, and takes no hold, which is what its comment said before round 5.
+
+What `k5h` reads:
+- The four hint cells fold by the rule, 335 to 682 ms after the close or pick, and 588 to 1,999 ms after the `ratepass` leave.
+- `tipexit` folds at 803 to 818 ms and `tipleave` at 784 to 804 ms. `menunohold` folds 406 to 622 ms after the pick, `dogleg` 380 to 397 ms after the pick, and `selpass` at 746, 1,396 and 1,412 ms. A sweep folds at 408 to 413 ms, Escape and a press outside fold at once, and `kbreturn` holds. Each reads as on the cure.
+- The rule file is 25 of 25, and the dock folder and neighbours give 552 passed, as on the cure. My hint unit is 3 of 3 (base 1 of 3, cure 1 of 3).
+- One change, not read in a browser: a pointer that leaves across a hint and stays on it now sees the dock fold at its wait, and the hint goes with it. The base kept the dock open until the next press; round 5 keeps it open until the hint closes. `tipexit` moves on past the hint and reads the same on both.
+
+With it:
+- Drop the `TooltipContent.vue` hunk. The base comment ("a hint is not a hand and must not pin the dock open") is right again, and the patch is back to 8 files.
+- In the README, the CHANGELOG line, ROOT's table and SITES' general bullet, "a menu, select, popover or hint … keeps the dock open" becomes a menu, select or popover. The hint-exit sentences stay true (`tipexit`).
+- In the rule file, the case "a pointer that leaves onto a menu or hint of its own" stamps an element with no role. Mark it as a menu, and add the hint cases from `k5-hint.test.ts`.
+
+If the orchestrator would rather keep hints in `portalOpen()`, the other root is the hint: glass's Tooltip would open only on keyboard focus. reka's `ignoreNonKeyboardFocus` is not enough for that, because the focus returned after a pick shows a ring, and the change is wider than this row. The CHANGELOG line and the atlas, fourier and keyframes notes would then have to say that the focus returned to a hinted trigger holds the dock until the next press.
+
+### Not blocking, to fix in the same pass
+
+**N15. The CHANGELOG line is 427 words.** rc.5's nine bullets run from 75 to 292 words. The line could state the rule, what a reader now sees and what is kept, and leave the edge cases to the README.
+
+**N16. Public doc comments name `dockLinger`, which no entry exports.** These are `DockProps.expandOn` (`useDockShellProps.ts`, which reaches `/dock`'s types) and `UseDockStateOptions.collapseDelay` (a type on `/dock`). Give the numbers, or say "the dwell linger" without the name.
+
+**N17. The Control and Alt branches of the key filter have no case.** ROOT says they are read only in source. A Ctrl+key case would pin `!k.ctrlKey`, if wanted.
+
+### Notes for the orchestrator
+
+- **B9's two cures.** The one-token `portalOpen()` cure stays inside this row and was read on `k5h` in both engines. The Tooltip cure is wider and was not read.
+- **Not run, by me:**
+  - Safari, devices and Firefox; touch in an engine;
+  - the consumers' own pages (atlas's rail by reading, with my Rate seat in its shape);
+  - the persistent-face hand-off path under B9;
+  - the `tests-visual` specs, beyond reading `m3 O-159`;
+  - the bundle ratchet;
+  - a minute inside, `railsim` and `panellong` in a browser;
+  - `k5h` beyond the cells named;
+  - in WebKit dark, only `infodone` and `ratepass` of the hint cells.
+
+### Trees
+
+- Mine (`trees/k5b0`, `k5` and `k5h`, 29 MB each) were deleted at 01:37, and `k5stk` (29 MB) with its scratch `.k5stk-landed` at 01:05, once their readings were taken. Each is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+- `trees/c2`, `c2b0` and `c2x` are round 2's critic's and remain.
+- `tools/critic-r5/` remakes mine and reads them:
+  - `tree.sh 24cb192d1 <name> [patch]` makes a tree; `k5h` is `k5` with `probe-k5h.diff`;
+  - `build.sh` builds the page;
+  - `engine.sh` and `matrix.sh` run the probe, and `md.py` and `table.py` print its readings;
+  - `stack.sh` reads the stack;
+  - `k5-hint.test.ts` is the hint unit.
+  Readings are in `readings/critic-r5/`.

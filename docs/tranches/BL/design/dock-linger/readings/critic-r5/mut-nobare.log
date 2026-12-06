@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k5
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (25 tests | 1 failed) 126ms
+   × Shift after a mouse press leaves the focus the pointer's 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Shift after a mouse press leaves the focus the pointer's
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:268:63
+    266|         expect(d.expanded(), "open 350 ms after the leave").toBe(true);
+    267|         await d.wait(100);
+    268|         expect(d.expanded(), "folded 450 ms after the leave").toBe(fal…
+       |                                                               ^
+    269|     });
+    270|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  01:07:35
+   Duration  915ms (transform 317ms, setup 48ms, import 469ms, tests 126ms, environment 155ms)
+

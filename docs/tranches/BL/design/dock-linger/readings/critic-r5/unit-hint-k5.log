@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k5
+
+ ❯ tests/critic/k5-hint.test.ts (3 tests | 2 failed) 40ms
+   × a hint its returned focus opened does not keep the dock open past the longest wait 29ms
+   × a hint its returned focus opened does not hold the dock: the leave folds it by the dwell 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic/k5-hint.test.ts > a hint its returned focus opened does not keep the dock open past the longest wait
+AssertionError: folded 6,050 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/critic/k5-hint.test.ts:65:61
+     63|     d.leave();
+     64|     await d.wait(6050);
+     65|     expect(d.expanded(), "folded 6,050 ms after the leave").toBe(false…
+       |                                                             ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/critic/k5-hint.test.ts > a hint its returned focus opened does not hold the dock: the leave folds it by the dwell
+AssertionError: folded 600 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/critic/k5-hint.test.ts:78:59
+     76|     expect(d.expanded(), "open 450 ms after the leave (a dwell of 1 s …
+     77|     await d.wait(150);
+     78|     expect(d.expanded(), "folded 600 ms after the leave").toBe(false);
+       |                                                           ^
+     79| });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  01:06:42
+   Duration  763ms (transform 280ms, setup 35ms, import 454ms, tests 40ms, environment 109ms)
+

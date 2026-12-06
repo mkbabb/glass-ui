@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r5
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (25 tests | 1 failed) 193ms
+   × a pointer that leaves onto a menu or hint of its own folds within a wait of its close 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a menu or hint of its own folds within a wait of its close
+AssertionError: folded within a wait (500 ms) of its close: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:370:72
+    368|     hint.remove();
+    369|     await d.wait(600);
+    370|     expect(d.expanded(), "folded within a wait (500 ms) of its close")…
+       |                                                                        ^
+    371| });
+    372|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  00:22:12
+   Duration  1.02s (transform 381ms, setup 39ms, import 572ms, tests 193ms, environment 114ms)
+
