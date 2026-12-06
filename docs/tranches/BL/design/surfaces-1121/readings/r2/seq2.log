@@ -1,0 +1,52 @@
+== r2 webkit-desktop extra 06:39:27
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  11 passed (10.2s)
+== r2 webkit-phone extra 06:39:42
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  11 passed (10.0s)
+== base webkit-phone extra 06:40:35
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  8 failed
+  3 passed (13.9s)
+exit 1
+== base webkit-desktop extra 06:40:53
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  8 failed
+  3 passed (13.6s)
+exit 1
+== r2 chromium-phone extra 06:41:25
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  11 passed (5.4s)
+== base chromium-phone extra 06:41:34
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  8 failed
+  3 passed (7.8s)
+exit 1
+== r2 chromium-desktop extra 06:41:47
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  11 passed (5.3s)
+== base chromium-desktop extra 06:41:56
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+  8 failed
+  3 passed (7.9s)
+exit 1
+== checks 06:42:09
+== 06:42:09 units
+      Tests  2 failed | 894 passed | 2 expected fail | 13 skipped (911)
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+ Test Files  2 failed | 99 passed | 4 skipped (105)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== 06:42:56 vue-tsc
+src clean
+tests errors:
+tests/components/fourier-field/FourierField.smoke.test.ts(18,30): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+tests/components/fourier-field/FourierField.smoke.test.ts(19,66): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+== 06:43:07 build and pack
+build rc=0
+pack rc=0
+unpacked bytes 3234394; .bundle-ratchet 3233902; difference 492
+      Tests  104 passed (104)
+ Test Files  2 passed (2)
+== 06:43:18 done
+== done2 06:43:22

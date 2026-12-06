@@ -1,0 +1,57 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 9 tests using 1 worker
+
+[1/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 5:20:50 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":14,"during":["outside"],"end":"outside"}
+
+[2/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 5:20:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":17,"during":["outside"],"end":"outside"}
+
+[3/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:20:53 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":14,"during":["outside"],"end":"outside"}
+
+[4/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:20:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":14,"during":["outside"],"end":"outside"}
+
+[5/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 5:20:55 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[6/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 5:20:56 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[7/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 5:20:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[8/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 5:20:58 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[9/9] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":[],"option":["option:box-shadow","option:box-shadow"]}
+
+  9 passed (11.9s)

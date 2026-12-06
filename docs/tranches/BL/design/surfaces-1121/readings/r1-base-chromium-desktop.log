@@ -1,0 +1,326 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 20 tests using 1 worker
+
+[1/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 5:13:36 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":24,"during":["outside","opener"],"end":"opener"}
+
+  1) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-d5a4b-cus-where-the-person-put-it-chromium-desktop/error-context.md
+
+
+[2/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 5:13:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":29,"during":["outside","opener"],"end":"opener"}
+
+  2) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-89f82-cus-where-the-person-put-it-chromium-desktop/error-context.md
+
+
+[3/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:13:38 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":24,"during":["outside","opener"],"end":"opener"}
+
+  3) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-4416a-erson-put-it-Reduce-Motion--chromium-desktop/error-context.md
+
+
+[4/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:13:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":26,"during":["outside","opener"],"end":"opener"}
+
+  4) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-49c00-erson-put-it-Reduce-Motion--chromium-desktop/error-context.md
+
+
+[5/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":4,"window":0,"host":2},"condensed":"true"}
+
+  5) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      47 |     }
+      48 |     log("card-listen", { listens, condensed });
+    > 49 |     expect(listens.document).toBe(0);
+         |                              ^
+      50 |     expect(listens.host).toBeGreaterThan(0);
+      51 |     expect(condensed).toBe("true");
+      52 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:49:30
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-liste-75c34-ing-one-listens-on-its-host-chromium-desktop/error-context.md
+
+
+[6/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"auto","flips":2,"moved":2,"firstMoved":[[20,4,"true"],[10,26,"false"]]}
+
+  6) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   Array [
+    +     20,
+    +     4,
+    +     "true",
+    +   ],
+    +   Array [
+    +     10,
+    +     26,
+    +     "false",
+    +   ],
+    + ]
+
+      78 |     const moved = trail.filter(([s, t]) => Math.abs(s - t) > 0.6);
+      79 |     log("card-anchor", { anchor, flips, moved: moved.length, firstMoved: moved.slice(0, 6) });
+    > 80 |     expect(moved).toEqual([]);
+         |                   ^
+      81 |     expect(flips).toBe(2);
+      82 | });
+      83 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:80:19
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-ancho-0e459-croll-across-its-thresholds-chromium-desktop/error-context.md
+
+
+[7/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+  7) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 329.5
+    Received:    336
+
+      94 |     const r = await shell(page);
+      95 |     log("shell-floor block 345", r);
+    > 96 |     expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 16 + 0.5);
+         |                        ^
+      97 |     expect(r.width).toBeCloseTo(313, 0);
+      98 | });
+      99 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:96:24
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-77c5d-tays-inside-a-345-px-column-chromium-desktop/error-context.md
+
+
+[8/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"min(320px, 100%)"}
+
+[9/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"min(320px, 100%)"}
+
+[10/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+[11/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"min(320px, 100%)"}
+
+[12/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 5:13:44 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[13/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 5:13:45 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[14/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 5:13:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[15/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 5:13:47 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[16/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+S1 toast bottom-right {"top":771.03125,"bottom":884,"left":1036,"right":1424,"vh":900,"vw":1440}
+
+[17/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+S1 toast top-right {"top":16,"bottom":128.96875,"vh":900}
+
+[18/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+S1 truncate {"height":632.84375,"oneLine":90.40625,"whiteSpace":"normal","mode":"wrap","style":"balance","lineStyle":"balance","overflow":true}
+
+  8) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 90.40625
+    Received: 632.84375
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   542.4375
+
+      176 |     });
+      177 |     log("truncate", r);
+    > 178 |     expect(r.height).toBeCloseTo(r.oneLine, 0);
+          |                      ^
+      179 |     expect(r.overflow).toBe(true);
+      180 | });
+      181 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:178:22
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-truncate-·-a6fd5--truncate-stays-on-one-line-chromium-desktop/error-context.md
+
+
+[19/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+S1 opaque {"self":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"under":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"live":["blur(20px) saturate(1.5)","color(srgb 0.20397 0.148263 0.0829736 / 0.18)"],"shell":"none","regions":[["configurator-stage","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],["configurator-aside","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"]]}
+
+  9) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      198 |     log("opaque", r);
+      199 |     expect(r.live[0]).not.toBe("none");
+    > 200 |     expect(r.self[0]).toBe("none");
+          |                       ^
+      201 |     expect(r.under[0]).toBe("none");
+      202 |     for (const [, f] of r.regions) expect(f).toBe("none");
+      203 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:200:23
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-opaque-·-a-47a44-level-0-samples-no-backdrop-chromium-desktop/error-context.md
+
+
+[20/20] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":["rest:box-shadow","rest:box-shadow"],"option":["option:box-shadow"]}
+
+  10) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "rest:box-shadow",
+    +   "rest:box-shadow",
+    + ]
+
+      232 |     const option = await page.evaluate(() => (window as any).__runs.filter((r: string) => r.startsWith("option:")));
+      233 |     log("card-press", { rest, option });
+    > 234 |     expect(rest).toEqual([]);
+          |                  ^
+      235 | });
+      236 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:234:18
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-press-1ed74--a-focus-or-press-inside-it-chromium-desktop/error-context.md
+
+
+  10 failed
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+  10 passed (16.8s)
+exit 1

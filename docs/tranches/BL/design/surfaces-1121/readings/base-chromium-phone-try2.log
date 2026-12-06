@@ -1,0 +1,134 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 10 tests using 1 worker
+
+[1/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"auto","flips":2,"moved":3,"firstMoved":[[22,8,"true"],[24,10,"true"],[10,24,"false"]]}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   Array [
+    +     22,
+    +     8,
+    +     "true",
+    +   ],
+    +   Array [
+    +     24,
+    +     10,
+    +     "true",
+    +   ],
+    +   Array [
+    +     10,
+    +     24,
+    +     "false",
+    +   ],
+    + ]
+
+      77 |     const moved = trail.filter(([s, t]) => Math.abs(s - t) > 0.6);
+      78 |     log("card-anchor", { anchor, flips, moved: moved.length, firstMoved: moved.slice(0, 6) });
+    > 79 |     expect(moved).toEqual([]);
+         |                   ^
+      80 |     expect(flips).toBe(2);
+      81 | });
+      82 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:79:19
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-ancho-0e459-croll-across-its-thresholds-chromium-phone/error-context.md
+
+
+[2/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 329.5
+    Received:    336
+
+      93 |     const r = await shell(page);
+      94 |     log("shell-floor block 345", r);
+    > 95 |     expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 16 + 0.5);
+         |                        ^
+      96 |     expect(r.width).toBeCloseTo(313, 0);
+      97 | });
+      98 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:95:24
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-77c5d-tays-inside-a-345-px-column-chromium-phone/error-context.md
+
+
+[3/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"min(320px, 100%)"}
+
+[4/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"min(320px, 100%)"}
+
+[5/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+[6/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"min(320px, 100%)"}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 329.5
+    Received:    332.5
+
+      103 |         log(`shell-floor ${host} ${width}`, r);
+      104 |         expect(r.width).toBeGreaterThanOrEqual(floor - 0.5);
+    > 105 |         expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 16 + 0.5);
+          |                            ^
+      106 |     });
+      107 |
+      108 | for (const modal of [true, false])
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:105:28
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-e2a1b-oor-in-a-center-345-px-wide-chromium-phone/error-context.md
+
+
+[7/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 5:10:18 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[8/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 5:10:19 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[9/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 5:10:20 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[10/10] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 5:10:21 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:110:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+  3 failed
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide 
+  7 passed (9.3s)
+exit 1

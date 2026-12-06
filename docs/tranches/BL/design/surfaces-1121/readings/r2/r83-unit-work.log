@@ -1,0 +1,50 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/work
+
+ ❯ tests/components/card/chs-r2.test.ts (4 tests | 2 failed) 27ms
+     × a header given shrink after it mounts starts listening on its host 6ms
+     × a header that loses shrink stops listening, and listens nowhere else 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/card/chs-r2.test.ts > CardHeader's scroll reading > a header given shrink after it mounts starts listening on its host
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/components/card/chs-r2.test.ts:55:37
+     53|         await frame();
+     54|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+     55|         expect(scrolls(spies.host)).toBeGreaterThan(0);
+       |                                     ^
+     56|     });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/card/chs-r2.test.ts > CardHeader's scroll reading > a header that loses shrink stops listening, and listens nowhere else
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+  ]
+
+ ❯ tests/components/card/chs-r2.test.ts:62:66
+     60|         await wrapper.setProps({ shrink: false });
+     61|         await frame();
+     62|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+       |                                                                  ^
+     63|         expect(scrolls(spies.hostOff)).toBeGreaterThan(0);
+     64|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  06:22:20
+   Duration  650ms (transform 200ms, setup 36ms, import 344ms, tests 27ms, environment 128ms)
+

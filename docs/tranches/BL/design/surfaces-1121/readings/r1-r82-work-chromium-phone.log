@@ -1,0 +1,21 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 4 tests using 1 worker
+
+[1/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":0,"window":0,"host":2},"condensed":"true"}
+
+[2/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"none","flips":2,"moved":0,"firstMoved":[]}
+
+[3/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+S1 title-glide condense {"before":57.7,"after":48.6,"first":0.012500000000002842,"largest":0.8000000000000043,"path":[57.7,57.6,57.5,57.4,57.2,56.9,56.5,56]}
+
+[4/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+S1 title-glide release {"before":48.6,"after":57.6,"first":0.16840705871582173,"largest":1.3000000000000043,"path":[48.4,48.4,48.5,48.6,48.7,48.9,49.2,49.6]}
+
+  4 passed (3.5s)

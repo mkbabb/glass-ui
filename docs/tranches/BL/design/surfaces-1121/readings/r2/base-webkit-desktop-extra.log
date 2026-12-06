@@ -1,0 +1,209 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+Running 11 tests using 1 worker
+
+[1/11] [webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+[webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+C1 two-line {"linesBefore":2,"linesAfter":2,"before":94.4,"after":94.4,"first":0.021874999999994316,"largest":16.200000000000003,"path":[94.4,78.2,94.4,78.2,94.4,78.2,94.4,78.2,94.4,94.4,94.4,94.4]}
+
+  1) [webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   16.200000000000003
+
+      64 |         const largest = Math.max(...steps);
+      65 |         log(`two-line${reduce ? " reduce" : ""}`, { linesBefore: before.lines, linesAfter: lines, before: Math.round(before.c * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 12) });
+    > 66 |         if (!reduce) expect(largest).toBeLessThan(4);
+         |                                      ^
+      67 |     });
+      68 |
+      69 | test("option · what the selectable Card's descendant-focus lift reaches", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/c1.spec.ts:66:38
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-two-line-·-26156-tre-travels-on-the-condense-webkit-desktop/error-context.md
+
+
+[2/11] [webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+[webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+C1 two-line reduce {"linesBefore":2,"linesAfter":2,"before":94.4,"after":94.4,"first":0.021874999999994316,"largest":16.200000000000003,"path":[94.4,78.2,94.4,78.2,94.4,78.2,94.4,78.2,94.4,94.4,94.4,94.4]}
+
+[3/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+R2 two-line md condense {"lines":[2,2],"before":94.4,"after":94.4,"first":16.221874999999997,"largest":16.221874999999997,"path":[78.2,94.4,78.2,94.4,78.2,94.4,78.2,94.4,78.2,94.4]}
+
+  2) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 4
+    Received:   0.021874999999994316
+
+       98 |             // The jump lands on the flip's frame. A later step can carry two frames of the
+       99 |             // glide when a read misses a frame, so it is held under 6 px (the base jumps 10 to 17).
+    > 100 |             expect(Math.abs(path.at(-1)! - before.c)).toBeGreaterThan(4);
+          |                                                       ^
+      101 |             expect(steps[0]).toBeLessThan(1);
+      102 |             expect(largest).toBeLessThan(6);
+      103 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:100:55
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-two-line-·-d6f16-on-the-condense-never-jumps-webkit-desktop/error-context.md
+
+
+[4/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+R2 two-line md release {"lines":[2,2],"before":94.4,"after":94.4,"first":0.021874999999994316,"largest":0.021874999999994316,"path":[94.4,94.4,94.4,94.4,94.4,94.4,94.4,94.4,94.4,94.4]}
+
+  3) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 4
+    Received:   0.021874999999994316
+
+       98 |             // The jump lands on the flip's frame. A later step can carry two frames of the
+       99 |             // glide when a read misses a frame, so it is held under 6 px (the base jumps 10 to 17).
+    > 100 |             expect(Math.abs(path.at(-1)! - before.c)).toBeGreaterThan(4);
+          |                                                       ^
+      101 |             expect(steps[0]).toBeLessThan(1);
+      102 |             expect(largest).toBeLessThan(6);
+      103 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:100:55
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-two-line-·-b3af1--on-the-release-never-jumps-webkit-desktop/error-context.md
+
+
+[5/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+R2 two-line sm condense {"lines":[2,2],"before":90.4,"after":90.4,"first":0.021874999999994316,"largest":16.200000000000003,"path":[90.4,74.2,90.4,74.2,90.4,74.2,90.4,74.2,90.4,90.4]}
+
+  4) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 4
+    Received:   0.021874999999994316
+
+       98 |             // The jump lands on the flip's frame. A later step can carry two frames of the
+       99 |             // glide when a read misses a frame, so it is held under 6 px (the base jumps 10 to 17).
+    > 100 |             expect(Math.abs(path.at(-1)! - before.c)).toBeGreaterThan(4);
+          |                                                       ^
+      101 |             expect(steps[0]).toBeLessThan(1);
+      102 |             expect(largest).toBeLessThan(6);
+      103 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:100:55
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-two-line-·-0a0f8-on-the-condense-never-jumps-webkit-desktop/error-context.md
+
+
+[6/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+R2 two-line sm release {"lines":[2,2],"before":90.4,"after":90.4,"first":0.021874999999994316,"largest":0.021874999999994316,"path":[90.4,90.4,90.4,90.4,90.4,90.4,90.4,90.4,90.4,90.4]}
+
+  5) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 4
+    Received:   0.021874999999994316
+
+       98 |             // The jump lands on the flip's frame. A later step can carry two frames of the
+       99 |             // glide when a read misses a frame, so it is held under 6 px (the base jumps 10 to 17).
+    > 100 |             expect(Math.abs(path.at(-1)! - before.c)).toBeGreaterThan(4);
+          |                                                       ^
+      101 |             expect(steps[0]).toBeLessThan(1);
+      102 |             expect(largest).toBeLessThan(6);
+      103 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:100:55
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-two-line-·-11ff2--on-the-release-never-jumps-webkit-desktop/error-context.md
+
+
+[7/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+R2 reduce {"before":94.4,"after":94.4,"seen":[{"c":78.2,"running":1,"name":"card-title-condense"},{"c":94.4,"running":1,"name":"card-title-release"},{"c":78.2,"running":1,"name":"card-title-condense"},{"c":94.4,"running":1,"name":"card-title-release"},{"c":78.2,"running":1,"name":"card-title-condense"},{"c":94.4,"running":1,"name":"card-title-release"},{"c":78.2,"running":1,"name":"card-title-condense"},{"c":94.4,"running":1,"name":"card-title-release"}]}
+
+  6) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not 94.4
+
+      124 |     // Every frame shows the title where it stood or where it lands, never a keyframe between,
+      125 |     // and the reduced rule is the one that applies: no animation is named on the title.
+    > 126 |     expect(after).not.toBe(before.c);
+          |                       ^
+      127 |     expect(seen.every((s) => s.running === 0 && (s.c === before.c || s.c === after))).toBe(true);
+      128 |     expect(seen.every((s) => s.name === "none")).toBe(true);
+      129 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:126:23
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-reduce-·-u-f1b8b-tion-and-paints-no-keyframe-webkit-desktop/error-context.md
+
+
+[8/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a light page under print emulation
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a light page under print emulation
+R2 print light {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(252, 241, 230)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(28, 25, 23)","background":"rgb(251, 250, 248)","scheme":"light"},"heading":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light"},"cardText":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light","filter":"none"}}
+
+[9/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a dark page under print emulation
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a dark page under print emulation
+R2 print dark {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(43, 34, 27)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(233, 230, 226)","background":"rgb(11, 10, 9)","scheme":"light"},"heading":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light"},"cardText":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light","filter":"none"}}
+
+[10/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+R2 tier {"surface":"opaque","card":"none","rung":"blur(20px) saturate(1.5)"}
+
+  7) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      164 |         expect(r.surface).toBe("opaque");
+      165 |         expect(r.card).toBe("none");
+    > 166 |         expect(r.rung).toBe("none");
+          |                        ^
+      167 |     });
+      168 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:166:24
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-tier-·-a-g-be2b1-ue-tier-samples-no-backdrop-webkit-desktop/error-context.md
+
+
+[11/11] [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+[webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+R2 tier dark {"surface":"opaque","card":"none","rung":"blur(20px) saturate(1.5)"}
+
+  8) [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      164 |         expect(r.surface).toBe("opaque");
+      165 |         expect(r.card).toBe("none");
+    > 166 |         expect(r.rung).toBe("none");
+          |                        ^
+      167 |     });
+      168 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/r2.spec.ts:166:24
+
+    Error Context: tests-visual/test-results/surfaces1121-r2-tier-·-a-g-245f5-r-samples-no-backdrop-dark--webkit-desktop/error-context.md
+
+
+  8 failed
+    [webkit-desktop] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop 
+    [webkit-desktop] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark) 
+  3 passed (13.6s)
+exit 1

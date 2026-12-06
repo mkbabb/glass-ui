@@ -1,0 +1,143 @@
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index 1dc89be..0443b88 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -146,15 +146,15 @@ const showActions = computed(
+             :data-state="stateAttr"
+             @click="onToggle"
+         >
+-            <div class="configurator-layer-heading flex min-w-0 items-baseline gap-2">
++            <div class="configurator-layer-heading flex min-w-0 flex-wrap items-baseline gap-x-2">
+                 <!-- Section label:
+                      section (√φ subheading / 600 via .configurator-section-label),
+                      NOT a row — a rung above the body-row label register.
+                      The class consumes the minted --configurator-section-{size,weight}. -->
+-                <span class="configurator-section-label truncate">{{ label }}</span>
++                <span class="configurator-section-label wrap-anywhere">{{ label }}</span>
+                 <span
+                     v-if="sub"
+-                    class="truncate text-micro font-mono text-muted-foreground"
++                    class="wrap-anywhere text-micro font-mono text-muted-foreground"
+                 >
+                     {{ sub }}
+                 </span>
+diff --git a/src/components/configurator/ConfiguratorRow.vue b/src/components/configurator/ConfiguratorRow.vue
+index 4c26c35..d55b7cf 100644
+--- a/src/components/configurator/ConfiguratorRow.vue
++++ b/src/components/configurator/ConfiguratorRow.vue
+@@ -121,7 +121,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+         :data-size="resolvedSize"
+     >
+         <div class="flex items-baseline justify-between gap-3">
+-            <div class="flex min-w-0 items-baseline gap-2">
++            <div class="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                 <!-- Secondary label register: the row label
+                      is the SECONDARY rung — ~~the body size (text-small / 500)~~
+                      [2026-09-22 · BK register wave 10-1 — Label's own `.label`
+@@ -133,7 +133,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+                      section → row → token. -->
+                 <Label
+                     :id="labelId"
+-                    class="truncate"
++                    class="wrap-anywhere"
+                 >
+                     {{ label }}
+                 </Label>
+@@ -141,13 +141,13 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+                      paired inline with the primary, distinct from the mono `name`. -->
+                 <span
+                     v-if="sub"
+-                    class="truncate text-small font-normal text-muted-foreground"
++                    class="wrap-anywhere text-small font-normal text-muted-foreground"
+                 >
+                     {{ sub }}
+                 </span>
+                 <span
+                     v-if="name"
+-                    class="truncate text-micro font-mono text-muted-foreground"
++                    class="wrap-anywhere text-micro font-mono text-muted-foreground"
+                 >
+                     {{ name }}
+                 </span>
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index de5bbed..57df1dd 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -190,18 +190,21 @@
+      * as a subgrid, so its label and chevron sit on the SAME tracks the `#actions`
+      * slot reads; the actions are the trigger's sibling (a button may not contain
+      * interactive content) stacked above it in track 2. With no actions, track 2 is
+-     * empty and the label-to-chevron spacing is the chevron's own margin. */
++     * empty and the label-to-chevron spacing is the chevron's own margin. The label
++     * and sub-label wrap rather than ellipsize, so the row aligns to its top and the
++     * actions and chevron centre on the label's first line. */
+     .configurator-layer-header {
++        --_label-line: calc(var(--configurator-section-size) * var(--type-leading-body));
+         display: grid;
+         grid-template-columns: minmax(0, 1fr) auto auto;
+-        align-items: center;
++        align-items: start;
+     }
+     .configurator-layer-header > .configurator-layer-trigger {
+         grid-row: 1;
+         grid-column: 1 / -1;
+         display: grid;
+         grid-template-columns: subgrid;
+-        align-items: center;
++        align-items: start;
+     }
+     .configurator-layer-trigger > .configurator-layer-heading {
+         grid-column: 1;
+@@ -209,10 +212,15 @@
+     .configurator-layer-trigger > .configurator-layer-chevron {
+         grid-column: 3;
+         margin-inline-start: var(--space-atom);
++        /* The 1rem chevron (`h-4`), centred on the label's first line. */
++        margin-block-start: calc((var(--_label-line) - 1rem) / 2);
+     }
+     .configurator-layer-header > .configurator-layer-actions {
+         grid-row: 1;
+         grid-column: 2;
++        /* The trigger's one-line height, its `py-2` included, so the centred actions
++           sit on the label's first line. */
++        min-block-size: calc(var(--_label-line) + 1rem);
+         margin-inline-start: var(--space-atom);
+         position: relative;
+         z-index: 1;
+diff --git a/src/components/easing/EasingPicker.vue b/src/components/easing/EasingPicker.vue
+index 1aab93e..0262ebb 100644
+--- a/src/components/easing/EasingPicker.vue
++++ b/src/components/easing/EasingPicker.vue
+@@ -578,21 +578,24 @@ onUnmounted(() => {
+             </div>
+ 
+             <!-- THE LITERAL CHIP IS THE COPY CONTROL. One print of the literal in the
+-                 whole editor, and it is the thing you click to take it. -->
++                 whole editor, and it is the thing you click to take it. It wraps rather
++                 than ellipsize, and the glyph stays on its first line. -->
+             <Button
+                 emphasis="quiet"
+-                class="min-w-0 gap-2"
++                class="min-w-0 py-2"
+                 :aria-label="copyLabel"
+                 :aria-disabled="copyState === 'pending' || undefined"
+                 :data-reparse-ok="reparseOk"
+                 @click="copy"
+             >
+-                <code ref="readoutEl" class="min-w-0 truncate text-micro select-text">{{
+-                    readoutLiteral
+-                }}</code>
+-                <DotRing v-if="copyState === 'pending'" class="size-4 shrink-0" />
+-                <Check v-else-if="copyState === 'copied'" class="size-4 shrink-0" aria-hidden="true" />
+-                <Copy v-else class="size-4 shrink-0" aria-hidden="true" />
++                <span class="flex min-w-0 items-start gap-2">
++                    <code ref="readoutEl" class="min-w-0 wrap-anywhere text-start text-micro leading-4 select-text">{{
++                        readoutLiteral
++                    }}</code>
++                    <DotRing v-if="copyState === 'pending'" class="size-4 shrink-0" />
++                    <Check v-else-if="copyState === 'copied'" class="size-4 shrink-0" aria-hidden="true" />
++                    <Copy v-else class="size-4 shrink-0" aria-hidden="true" />
++                </span>
+             </Button>
+ 
+             <template v-if="playback">

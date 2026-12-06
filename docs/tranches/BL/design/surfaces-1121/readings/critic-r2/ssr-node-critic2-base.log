@@ -1,0 +1,106 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic2-base
+
+stderr | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stdout | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog
+SSR Dialog open=true provider=false {"error":"ReferenceError: window is not defined","dialog":false}
+
+stderr | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+stdout | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+SSR Dialog open=true provider=true {"error":"ReferenceError: window is not defined","dialog":false}
+
+stderr | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stdout | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet
+SSR Sheet open=true provider=false {"error":"ReferenceError: window is not defined","dialog":false}
+
+stderr | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+stdout | tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+SSR Sheet open=true provider=true {"error":"ReferenceError: window is not defined","dialog":false}
+
+ ❯ tests/ssr1121/ssr-node.test.ts (8 tests | 4 failed) 13ms
+     × open Dialog 3ms
+     × open Dialog in a ConfigProvider 1ms
+     × open Sheet 0ms
+     × open Sheet in a ConfigProvider 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog
+ FAIL  tests/ssr1121/ssr-node.test.ts > node, no DOM > open Dialog in a ConfigProvider
+ FAIL  tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet
+ FAIL  tests/ssr1121/ssr-node.test.ts > node, no DOM > open Sheet in a ConfigProvider
+AssertionError: expected ReferenceError: window is not defined to be null
+
+- Expected:
+null
+
++ Received:
+ReferenceError {
+  "message": "window is not defined",
+}
+
+ ❯ tests/ssr1121/ssr-node.test.ts:23:35
+     21|                     try { html = await renderToString(app); } catch (e…
+     22|                     console.log(`SSR ${name} open=${open} provider=${p…
+     23|                     expect(error).toBeNull();
+       |                                   ^
+     24|                 });
+     25| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  07:04:27
+   Duration  667ms (transform 352ms, setup 0ms, import 555ms, tests 13ms, environment 0ms)
+

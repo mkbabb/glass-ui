@@ -1,0 +1,84 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base
+
+ ❯ tests/components/card/chs-r2.test.ts (4 tests | 3 failed) 33ms
+     × a header that does not shrink listens nowhere 17ms
+     × a header given shrink after it mounts starts listening on its host 5ms
+     × a header that loses shrink stops listening, and listens nowhere else 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/card/chs-r2.test.ts > CardHeader's scroll reading > a header that does not shrink listens nowhere
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+    0,
+  ]
+
+ ❯ tests/components/card/chs-r2.test.ts:41:87
+     39|     it("a header that does not shrink listens nowhere", async () => {
+     40|         const { spies } = await header(false);
+     41|         expect([scrolls(spies.document), scrolls(spies.window), scroll…
+       |                                                                                       ^
+     42|     });
+     43|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/card/chs-r2.test.ts > CardHeader's scroll reading > a header given shrink after it mounts starts listening on its host
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+  ]
+
+ ❯ tests/components/card/chs-r2.test.ts:54:66
+     52|         await wrapper.setProps({ shrink: true });
+     53|         await frame();
+     54|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+       |                                                                  ^
+     55|         expect(scrolls(spies.host)).toBeGreaterThan(0);
+     56|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/card/chs-r2.test.ts > CardHeader's scroll reading > a header that loses shrink stops listening, and listens nowhere else
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+  ]
+
+ ❯ tests/components/card/chs-r2.test.ts:62:66
+     60|         await wrapper.setProps({ shrink: false });
+     61|         await frame();
+     62|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+       |                                                                  ^
+     63|         expect(scrolls(spies.hostOff)).toBeGreaterThan(0);
+     64|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  06:22:15
+   Duration  798ms (transform 257ms, setup 51ms, import 406ms, tests 33ms, environment 191ms)
+

@@ -1,0 +1,748 @@
+diff --git a/src/components/_shared/overlay/focus-return.ts b/src/components/_shared/overlay/focus-return.ts
+index 2c53e36..3f27ea2 100644
+--- a/src/components/_shared/overlay/focus-return.ts
++++ b/src/components/_shared/overlay/focus-return.ts
+@@ -5,11 +5,17 @@
+  * figure plate, a section), and the bare focus scrolls the page to it on every close.
+  * Glass owns the return instead: the same element, with `preventScroll`. A consumer
+  * that cancels the event (its own `@close-auto-focus` runs first) keeps its say.
++ *
++ * The return is for focus the plate holds or has dropped: inside the plate, which fires
++ * the event before it leaves the page, or on `<body>`. Focus anywhere else was put there,
++ * by the person (a field beside a non-modal dialog) or by the close itself, and stays.
+  */
+ export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined) {
+     return (event: Event): void => {
+         if (event.defaultPrevented) return;
+         event.preventDefault();
++        const at = document.activeElement;
++        if (at && at !== document.body && !holdsFocus(event.target as Element)) return;
+         trigger()?.focus({ preventScroll: true });
+     };
+ }
+diff --git a/src/components/_shared/overlay/shortcuts.ts b/src/components/_shared/overlay/shortcuts.ts
+index fffebc4..c0bba0e 100644
+--- a/src/components/_shared/overlay/shortcuts.ts
++++ b/src/components/_shared/overlay/shortcuts.ts
+@@ -33,7 +33,8 @@ export function useModalShortcutBarrier(active: () => boolean): void {
+         active,
+         (isActive) => {
+             if (!isActive) release();
+-            else resume ??= suspendShortcuts();
++            // No barrier where there is no keyboard: a server never releases one.
++            else if (typeof window !== "undefined") resume ??= suspendShortcuts();
+         },
+         { immediate: true },
+     );
+diff --git a/src/components/card/CardHeader.vue b/src/components/card/CardHeader.vue
+index 69608e1..0a3aab2 100644
+--- a/src/components/card/CardHeader.vue
++++ b/src/components/card/CardHeader.vue
+@@ -1,6 +1,6 @@
+ <script setup lang="ts">
+-import { computed, ref, watch, type HTMLAttributes } from "vue";
+-import { useScrollTrigger } from "../../composables/motion/scroll/useScrollTrigger";
++import { computed, nextTick, ref, watch, type HTMLAttributes } from "vue";
++import { createScrollReader } from "../../composables/motion/scroll/scrollReader";
+ import { cn } from "../_shared/class-names";
+ 
+ const props = defineProps<{
+@@ -29,6 +29,8 @@ const condensed = ref(false);
+ /* Armed by the FIRST real crossing, never at mount: the scale glide is a
+    response to a threshold the reader crossed, not an entrance animation. */
+ const glide = ref(false);
++/* How far the title's centre moved at the last flip; the glide starts from there. */
++const shift = ref(0);
+ const scrollRoot = computed(() =>
+     props.shrink
+         ? (root.value?.closest<HTMLElement>(".card-scroll-host") ?? null)
+@@ -42,6 +44,25 @@ function hasRoomToCondense(host: HTMLElement): boolean {
+     return overflow > header.getBoundingClientRect().height / 2 + CONDENSE_PX;
+ }
+ 
++function titleCentre(): number {
++    const box = root.value
++        ?.querySelector(':scope > [data-slot="card-title"]')
++        ?.getBoundingClientRect();
++    return box ? box.top + box.height / 2 : 0;
++}
++
++/* The box flips at once; the title is read where it stood and where the flip put it, so
++   the glide starts from its own place at any line count, size or padding. The glide is
++   dropped for the second read, so that read is the layout's and not a frame of a glide. */
++async function flip(next: boolean): Promise<void> {
++    const from = titleCentre();
++    glide.value = false;
++    condensed.value = next;
++    await nextTick();
++    shift.value = from - titleCentre();
++    glide.value = true;
++}
++
+ function syncInitialState(): void {
+     const host = scrollRoot.value;
+     /* A re-resolved scroll root is a NEW binding, not a crossing. Whatever the
+@@ -52,26 +73,28 @@ function syncInitialState(): void {
+         !!host && host.scrollTop >= CONDENSE_PX && hasRoomToCondense(host);
+ }
+ 
+-useScrollTrigger(scrollRoot, {
+-    trackProgress: false,
+-    triggers: [
+-        { at: CONDENSE_PX, direction: "down", id: "condense" },
+-        { at: RELEASE_PX, direction: "up", id: "expand" },
+-    ],
+-    onCross(id) {
+-        const host = scrollRoot.value;
+-        /* Compute the NEXT state first. The glide is armed by an actual FLIP,
+-           never by a crossing: a condense crossing on a header with no room to
+-           condense changes nothing, and a glide that answers no change is an
+-           animation on a state that never moved. */
+-        const next = id === "condense" ? !!host && hasRoomToCondense(host) : false;
+-        if (next === condensed.value) return;
+-        glide.value = true;
+-        condensed.value = next;
++/* The header reads its host's scroll, and only while it shrinks: the reader starts when
++   `shrink` finds a host and stops when it loses one. A header without `shrink` has no host,
++   and the shared reader would take no host as the window. */
++watch(
++    scrollRoot,
++    (host, _, onCleanup) => {
++        syncInitialState();
++        if (!host) return;
++        const reader = createScrollReader(host, () => {
++            /* Compute the NEXT state first. The glide is armed by an actual FLIP,
++               never by a crossing: a condense crossing on a header with no room to
++               condense changes nothing, and a glide that answers no change is an
++               animation on a state that never moved. */
++            const next = condensed.value
++                ? host.scrollTop >= RELEASE_PX
++                : host.scrollTop >= CONDENSE_PX && hasRoomToCondense(host);
++            if (next !== condensed.value) void flip(next);
++        });
++        onCleanup(reader.stop);
+     },
+-});
+-
+-watch(scrollRoot, syncInitialState, { immediate: true, flush: "post" });
++    { immediate: true, flush: "post" },
++);
+ </script>
+ 
+ <template>
+@@ -80,6 +103,7 @@ watch(scrollRoot, syncInitialState, { immediate: true, flush: "post" });
+         data-slot="card-header"
+         :data-condensed="shrink ? String(condensed) : undefined"
+         :data-shrink-glide="glide || undefined"
++        :style="glide ? { '--_title-shift': `${shift}px` } : undefined"
+         :aria-live="shrink ? 'polite' : undefined"
+         :class="cn('card-header', shrink && 'card-header--shrink', props.class)"
+     >
+diff --git a/src/components/card/scroll.css b/src/components/card/scroll.css
+index 3f9baa2..b08150f 100644
+--- a/src/components/card/scroll.css
++++ b/src/components/card/scroll.css
+@@ -40,6 +40,10 @@
+     .card-scroll-host {
+         contain: layout style paint;
+         overflow-y: auto;
++        /* The header's condense changes its height, and the engine's scroll anchoring
++           answers by moving the scroll back across the threshold, which flips the
++           header again. The host keeps its scroll where the reader put it. */
++        overflow-anchor: none;
+         mask-image: linear-gradient(
+             to bottom,
+             black calc(100% - var(--fade-end)),
+@@ -106,25 +110,30 @@
+     }
+ 
+     /* THE GLIDE. The box is already correct the instant the threshold is crossed;
+-       the glyphs travel to it on the compositor from the size they just left —
+-       √φ in, 1/√φ out, the same ratio the two rungs are apart. `data-shrink-glide`
+-       is set on the FIRST crossing only, so a card that mounts already-condensed
+-       does not play an entrance nobody asked for. */
++       the glyphs travel to it on the compositor from the size and the place they
++       just left — √φ in, 1/√φ out, the same ratio the two rungs are apart, from
++       the offset the header measured at the flip. `data-shrink-glide` is set on
++       the FIRST crossing only, so a card that mounts already-condensed does not
++       play an entrance nobody asked for. */
+     @keyframes card-title-condense {
+         from {
+             scale: 1.272;
++            translate: 0 var(--_title-shift);
+         }
+         to {
+             scale: 1;
++            translate: 0 0;
+         }
+     }
+ 
+     @keyframes card-title-release {
+         from {
+             scale: 0.786151;
++            translate: 0 var(--_title-shift);
+         }
+         to {
+             scale: 1;
++            translate: 0 0;
+         }
+     }
+ 
+@@ -168,7 +177,9 @@
+             transition: none;
+         }
+ 
+-        .card-header--shrink[data-shrink-glide] > [data-slot="card-title"] {
++        /* The glide rules' own weight, so this one wins over both. */
++        .card-header--shrink[data-shrink-glide][data-condensed]
++            > [data-slot="card-title"] {
+             animation: none;
+         }
+     }
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 93af44b..fd8959c 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -91,33 +91,6 @@
+         box-shadow: var(--card-cast);
+     }
+ 
+-    /* ── DESCENDANT FOCUS — the group lifts ONE rung while the control inside it
+-       is being operated by KEYBOARD (`:has(:focus-visible)`, never pointer).
+-       This is the second half of `.glass-card`'s split (C-4): the material half
+-       folds onto `.glass-resting` (#86), the focus-elevation half re-homes here,
+-       keyed on `.card`, with no `:where(.glass-card, .card)` widening. `:has()`
+-       is Baseline on the target set, so it is the sole mechanism — the legacy
+-       `.is-focus-within` class fallback had no toggler on disk and does not
+-       travel.
+-
+-       ONE LEG MOVES, not the list: `--card-cast-rung` is the ladder's own next
+-       rung (resting → floating), substituted into the cast stated once above, so
+-       the lift cannot fork the stack and the focus-ring composition still
+-       appends to the same `--card-cast`.
+-
+-       THE EDGE lifts seam → edge, which is the elevated arm a flush card does
+-       not otherwise wear; an already-elevated card is already there and this is
+-       a no-op for it. It does NOT go on to `--ink-perimeter` (0.48): the
+-       register reserves that rung for a CONTROL's own edge and the focus ring,
+-       and a group that merely CONTAINS a focused control must not out-shout the
+-       control's own ring. (`.glass-card`'s predecessor lifted 4% → 5%, a step
+-       under the noise floor — it declared an intent it never painted.) The
+-       declaration sits after `.card[data-shadow]`, whose specificity it ties. */
+-    .card:has(:focus-visible) {
+-        --card-cast-rung: var(--glass-shadow-floating);
+-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
+-    }
+-
+     /* ── ENGAGEMENT — the register the card advertised and never wore.
+        `.glass-card` (glass/surfaces.css) owns a focus/hover composition under a
+        comment asserting that `<Card>` "owns its own hover composition"; `<Card>`
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index 1dc89be..0443b88 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -146,15 +146,15 @@ const showActions = computed(
+             :data-state="stateAttr"
+             @click="onToggle"
+         >
+-            <div class="configurator-layer-heading flex min-w-0 items-baseline gap-2">
++            <div class="configurator-layer-heading flex min-w-0 flex-wrap items-baseline gap-x-2">
+                 <!-- Section label:
+                      section (√φ subheading / 600 via .configurator-section-label),
+                      NOT a row — a rung above the body-row label register.
+                      The class consumes the minted --configurator-section-{size,weight}. -->
+-                <span class="configurator-section-label truncate">{{ label }}</span>
++                <span class="configurator-section-label wrap-anywhere">{{ label }}</span>
+                 <span
+                     v-if="sub"
+-                    class="truncate text-micro font-mono text-muted-foreground"
++                    class="wrap-anywhere text-micro font-mono text-muted-foreground"
+                 >
+                     {{ sub }}
+                 </span>
+diff --git a/src/components/configurator/ConfiguratorRow.vue b/src/components/configurator/ConfiguratorRow.vue
+index 4c26c35..d55b7cf 100644
+--- a/src/components/configurator/ConfiguratorRow.vue
++++ b/src/components/configurator/ConfiguratorRow.vue
+@@ -121,7 +121,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+         :data-size="resolvedSize"
+     >
+         <div class="flex items-baseline justify-between gap-3">
+-            <div class="flex min-w-0 items-baseline gap-2">
++            <div class="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                 <!-- Secondary label register: the row label
+                      is the SECONDARY rung — ~~the body size (text-small / 500)~~
+                      [2026-09-22 · BK register wave 10-1 — Label's own `.label`
+@@ -133,7 +133,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+                      section → row → token. -->
+                 <Label
+                     :id="labelId"
+-                    class="truncate"
++                    class="wrap-anywhere"
+                 >
+                     {{ label }}
+                 </Label>
+@@ -141,13 +141,13 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+                      paired inline with the primary, distinct from the mono `name`. -->
+                 <span
+                     v-if="sub"
+-                    class="truncate text-small font-normal text-muted-foreground"
++                    class="wrap-anywhere text-small font-normal text-muted-foreground"
+                 >
+                     {{ sub }}
+                 </span>
+                 <span
+                     v-if="name"
+-                    class="truncate text-micro font-mono text-muted-foreground"
++                    class="wrap-anywhere text-micro font-mono text-muted-foreground"
+                 >
+                     {{ name }}
+                 </span>
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 56a5cba..57df1dd 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -66,10 +66,14 @@
+          * which makes the box's inline size independent of its CONTENTS — so its
+          * min-content contribution is ZERO. In a definite track that is harmless; as a
+          * flex item it is fatal, and `flex-shrink` collapses the whole studio to 0px with
+-         * its controls intact and unpaintable. Same hazard, same cure, same reasoning as
+-         * `demo/chassis/section/StorySection.vue` — `min()`-guarded so the floor can
+-         * still fall below itself inside a phone-width column. */
+-        min-inline-size: min(20rem, 100%);
++         * its controls intact and unpaintable. The floor is the box's own intrinsic size,
++         * which a flex row or a grid track sizes it from, and the column caps it, so it
++         * can still fall below itself inside a phone-width column. A floor in percent
++         * counted the shell's own margins as room, and ran past a column narrower than
++         * 20rem plus them. A grid track that sizes from content (`auto`, `1fr`) holds the
++         * floor even below 20rem: `minmax(0, 1fr)` gives it the column instead. */
++        contain-intrinsic-inline-size: 20rem;
++        max-inline-size: 100%;
+     }
+ 
+     .configurator > .configurator-presets,
+@@ -186,18 +190,21 @@
+      * as a subgrid, so its label and chevron sit on the SAME tracks the `#actions`
+      * slot reads; the actions are the trigger's sibling (a button may not contain
+      * interactive content) stacked above it in track 2. With no actions, track 2 is
+-     * empty and the label-to-chevron spacing is the chevron's own margin. */
++     * empty and the label-to-chevron spacing is the chevron's own margin. The label
++     * and sub-label wrap rather than ellipsize, so the row aligns to its top and the
++     * actions and chevron centre on the label's first line. */
+     .configurator-layer-header {
++        --_label-line: calc(var(--configurator-section-size) * var(--type-leading-body));
+         display: grid;
+         grid-template-columns: minmax(0, 1fr) auto auto;
+-        align-items: center;
++        align-items: start;
+     }
+     .configurator-layer-header > .configurator-layer-trigger {
+         grid-row: 1;
+         grid-column: 1 / -1;
+         display: grid;
+         grid-template-columns: subgrid;
+-        align-items: center;
++        align-items: start;
+     }
+     .configurator-layer-trigger > .configurator-layer-heading {
+         grid-column: 1;
+@@ -205,10 +212,15 @@
+     .configurator-layer-trigger > .configurator-layer-chevron {
+         grid-column: 3;
+         margin-inline-start: var(--space-atom);
++        /* The 1rem chevron (`h-4`), centred on the label's first line. */
++        margin-block-start: calc((var(--_label-line) - 1rem) / 2);
+     }
+     .configurator-layer-header > .configurator-layer-actions {
+         grid-row: 1;
+         grid-column: 2;
++        /* The trigger's one-line height, its `py-2` included, so the centred actions
++           sit on the label's first line. */
++        min-block-size: calc(var(--_label-line) + 1rem);
+         margin-inline-start: var(--space-atom);
+         position: relative;
+         z-index: 1;
+diff --git a/src/components/easing/EasingPicker.vue b/src/components/easing/EasingPicker.vue
+index 1aab93e..0262ebb 100644
+--- a/src/components/easing/EasingPicker.vue
++++ b/src/components/easing/EasingPicker.vue
+@@ -578,21 +578,24 @@ onUnmounted(() => {
+             </div>
+ 
+             <!-- THE LITERAL CHIP IS THE COPY CONTROL. One print of the literal in the
+-                 whole editor, and it is the thing you click to take it. -->
++                 whole editor, and it is the thing you click to take it. It wraps rather
++                 than ellipsize, and the glyph stays on its first line. -->
+             <Button
+                 emphasis="quiet"
+-                class="min-w-0 gap-2"
++                class="min-w-0 py-2"
+                 :aria-label="copyLabel"
+                 :aria-disabled="copyState === 'pending' || undefined"
+                 :data-reparse-ok="reparseOk"
+                 @click="copy"
+             >
+-                <code ref="readoutEl" class="min-w-0 truncate text-micro select-text">{{
+-                    readoutLiteral
+-                }}</code>
+-                <DotRing v-if="copyState === 'pending'" class="size-4 shrink-0" />
+-                <Check v-else-if="copyState === 'copied'" class="size-4 shrink-0" aria-hidden="true" />
+-                <Copy v-else class="size-4 shrink-0" aria-hidden="true" />
++                <span class="flex min-w-0 items-start gap-2">
++                    <code ref="readoutEl" class="min-w-0 wrap-anywhere text-start text-micro leading-4 select-text">{{
++                        readoutLiteral
++                    }}</code>
++                    <DotRing v-if="copyState === 'pending'" class="size-4 shrink-0" />
++                    <Check v-else-if="copyState === 'copied'" class="size-4 shrink-0" aria-hidden="true" />
++                    <Copy v-else class="size-4 shrink-0" aria-hidden="true" />
++                </span>
+             </Button>
+ 
+             <template v-if="playback">
+diff --git a/src/components/toast/Toaster.vue b/src/components/toast/Toaster.vue
+index d75b2bd..04aada8 100644
+--- a/src/components/toast/Toaster.vue
++++ b/src/components/toast/Toaster.vue
+@@ -74,23 +74,14 @@ const VIEWPORT_PAD = "p-4";
+ const VIEWPORT_WIDTH = "md:max-w-[420px]";
+ 
+ // Per-position anchor: `[direction, edge]`. `direction` is the flex stack
+-// order (placed BEFORE the padding); `edge` is the responsive anchor
+-// (placed AFTER the padding). Bottom anchors stack newest-at-bottom via
+-// the mobile-top reverse + the `sm:` bottom override; top anchors stack
+-// newest-on-top with a plain `flex-col` and drop the reverse.
++// order (placed BEFORE the padding); `edge` is the anchor (placed AFTER the
++// padding). A position names its edge at every width: a bottom anchor sits on
++// the bottom edge on a phone too, stacked as it is above `sm`. A centred bottom
++// toast is the full width below `sm`, so only `sm` centres it.
+ const VIEWPORT_ANCHOR: Record<ToasterPosition, readonly [string, string]> = {
+-    "bottom-right": [
+-        "flex-col-reverse",
+-        "sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col",
+-    ],
+-    "bottom-left": [
+-        "flex-col-reverse",
+-        "sm:bottom-0 sm:left-0 sm:top-auto sm:flex-col",
+-    ],
+-    "bottom-center": [
+-        "flex-col-reverse",
+-        "sm:bottom-0 sm:left-1/2 sm:top-auto sm:-translate-x-1/2 sm:flex-col",
+-    ],
++    "bottom-right": ["flex-col", "top-auto bottom-0 right-0"],
++    "bottom-left": ["flex-col", "top-auto bottom-0 left-0"],
++    "bottom-center": ["flex-col", "top-auto bottom-0 sm:left-1/2 sm:-translate-x-1/2"],
+     "top-right": ["right-0 flex-col", ""],
+     "top-left": ["left-0 flex-col", ""],
+     "top-center": ["left-1/2 -translate-x-1/2 flex-col", ""],
+diff --git a/src/composables/keyboard/useKeyboardShortcuts.ts b/src/composables/keyboard/useKeyboardShortcuts.ts
+index aa0644e..375e512 100644
+--- a/src/composables/keyboard/useKeyboardShortcuts.ts
++++ b/src/composables/keyboard/useKeyboardShortcuts.ts
+@@ -348,11 +348,12 @@ const useShortcutRegistry = createGlobalState(() => {
+     const counter = { seq: 0 };
+     const version = ref(0);
+ 
+-    useEventListener(window, "keydown", (e: KeyboardEvent) => {
++    // The window by default, and nothing on a server, where an open Dialog still renders.
++    useEventListener("keydown", (e: KeyboardEvent) => {
+         dispatchShortcut(shortcuts, barriers, "keydown", e);
+     });
+ 
+-    useEventListener(window, "keyup", (e: KeyboardEvent) => {
++    useEventListener("keyup", (e: KeyboardEvent) => {
+         dispatchShortcut(shortcuts, barriers, "keyup", e);
+     });
+ 
+diff --git a/src/styles/glass/ladder-undershadow.css b/src/styles/glass/ladder-undershadow.css
+index 9f28a80..17841ad 100644
+--- a/src/styles/glass/ladder-undershadow.css
++++ b/src/styles/glass/ladder-undershadow.css
+@@ -17,6 +17,15 @@
+            uses. There is no second axis left to zero — the earned-darken clamp rides
+            the veil's alpha, and at level 0 that alpha is multiplied out. */
+         --glass-level: 0;
++        /* The rungs' blur recipes are composed where they are declared, so the level
++           does not reach them here, and at level 0 a recipe would still sample the
++           backdrop it can no longer show. The plate, and every rung inside it, samples
++           nothing. */
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
+     }
+ 
+     /* ── Content-aware under-shadow modifier ──────────────
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index c723b1d..95e8503 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -86,6 +86,12 @@
+            the token ladder already speaks. */
+         background: color-mix(in srgb, var(--card), transparent 0%);
+         backdrop-filter: none;
++        /* A rung inside samples nothing either, as inside `.glass-opaque`. */
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
+     }
+ 
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+diff --git a/src/styles/typography/semantic.css b/src/styles/typography/semantic.css
+index 6ea3331..2411931 100644
+--- a/src/styles/typography/semantic.css
++++ b/src/styles/typography/semantic.css
+@@ -89,7 +89,7 @@
+     font-weight: var(--type-weight-display);
+     /* Balance multi-line display headlines. Text-only (no box) so
+        balance is safe; degrades to unbalanced wrapping with zero break. */
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ /* `.text-hero` — the poster-type hero register. Ceiling pegs to
+@@ -123,7 +123,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display-mega {
+@@ -133,7 +133,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display-5 {
+@@ -143,7 +143,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display-4 {
+@@ -153,7 +153,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display-3 {
+@@ -163,7 +163,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display-2 {
+@@ -173,7 +173,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-display {
+@@ -183,7 +183,7 @@
+     letter-spacing: var(--type-tracking-display);
+     font-optical-sizing: auto;
+     font-weight: var(--type-weight-display);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ /* ═══════════════════════════════════════════════
+@@ -195,7 +195,7 @@
+     line-height: var(--type-leading-heading);
+     letter-spacing: var(--type-tracking-tight);
+     font-weight: var(--type-weight-title);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-heading {
+@@ -203,7 +203,7 @@
+     font-size: var(--type-heading);
+     line-height: var(--type-leading-heading);
+     font-weight: var(--type-weight-heading);
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ @utility text-subheading {
+@@ -211,7 +211,7 @@
+     font-size: var(--type-subheading);
+     line-height: var(--type-leading-body);
+     font-weight: 600;
+-    text-wrap: balance;
++    text-wrap-style: balance;
+ }
+ 
+ /* Canonical dock control label register — text labels INSIDE
+@@ -249,7 +249,7 @@
+     font-weight: 400;
+     /* `pretty` fixes orphans/rivers in prose. Prose registers
+        only (not every text class); degrades to default wrapping, zero break. */
+-    text-wrap: pretty;
++    text-wrap-style: pretty;
+ }
+ 
+ @utility text-body {
+@@ -257,7 +257,7 @@
+     font-size: var(--type-body);
+     line-height: var(--type-leading-body);
+     font-weight: 400;
+-    text-wrap: pretty;
++    text-wrap-style: pretty;
+ }
+ 
+ @utility text-small {
+diff --git a/tests/components/card/card-header-scroll.test.ts b/tests/components/card/card-header-scroll.test.ts
+new file mode 100644
+index 0000000..806e22b
+--- /dev/null
++++ b/tests/components/card/card-header-scroll.test.ts
+@@ -0,0 +1,69 @@
++// A CardHeader reads scroll only while it shrinks, and only its host's: one that does not
++// shrink adds no scroll listener, where the page's own scroll used to stand in for the host
++// it does not have, and one given `shrink` or losing it after it mounts starts or stops.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++import { CardHeader } from "@glass/components/card";
++
++const frame = () => new Promise((r) => setTimeout(r, 0));
++const scrolls = (spy: { mock: { calls: unknown[][] } }) =>
++    spy.mock.calls.filter(([type]) => type === "scroll").length;
++
++afterEach(() => {
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++async function header(shrink: boolean) {
++    const host = document.createElement("div");
++    host.className = "card-scroll-host";
++    document.body.append(host);
++    const spies = {
++        host: vi.spyOn(host, "addEventListener"),
++        hostOff: vi.spyOn(host, "removeEventListener"),
++        document: vi.spyOn(document, "addEventListener"),
++        window: vi.spyOn(window, "addEventListener"),
++    };
++    const wrapper = mount(CardHeader, {
++        props: { shrink },
++        slots: { default: "Title" },
++        attachTo: host,
++    });
++    await nextTick();
++    await frame();
++    return { wrapper, spies };
++}
++
++describe("CardHeader's scroll reading", () => {
++    it("a header that does not shrink listens nowhere", async () => {
++        const { spies } = await header(false);
++        expect([
++            scrolls(spies.document),
++            scrolls(spies.window),
++            scrolls(spies.host),
++        ]).toEqual([0, 0, 0]);
++    });
++
++    it("a header that shrinks listens on its host", async () => {
++        const { spies } = await header(true);
++        expect([scrolls(spies.document), scrolls(spies.window)]).toEqual([0, 0]);
++        expect(scrolls(spies.host)).toBeGreaterThan(0);
++    });
++
++    it("a header given shrink after it mounts starts listening on its host", async () => {
++        const { wrapper, spies } = await header(false);
++        await wrapper.setProps({ shrink: true });
++        await frame();
++        expect([scrolls(spies.document), scrolls(spies.window)]).toEqual([0, 0]);
++        expect(scrolls(spies.host)).toBeGreaterThan(0);
++    });
++
++    it("a header that loses shrink stops listening, and listens nowhere else", async () => {
++        const { wrapper, spies } = await header(true);
++        await wrapper.setProps({ shrink: false });
++        await frame();
++        expect([scrolls(spies.document), scrolls(spies.window)]).toEqual([0, 0]);
++        expect(scrolls(spies.hostOff)).toBeGreaterThan(0);
++    });
++});
+diff --git a/tests/composables/useKeyboardShortcuts.server.test.ts b/tests/composables/useKeyboardShortcuts.server.test.ts
+new file mode 100644
+index 0000000..5268106
+--- /dev/null
++++ b/tests/composables/useKeyboardShortcuts.server.test.ts
+@@ -0,0 +1,54 @@
++// The shortcut registry where there is no window, as on a server rendering a page. It names
++// no `window` of its own (its listeners go to VueUse's window, which a server does not have),
++// and an open overlay raises no barrier there, since a server never disposes the scope that
++// would release it.
++import { effectScope } from "vue";
++import { describe, expect, it, vi } from "vitest";
++
++const raised = vi.hoisted(() => ({ count: 0 }));
++vi.mock("@glass/composables/keyboard", async (original) => {
++    const keyboard = await original<typeof import("@glass/composables/keyboard")>();
++    return {
++        ...keyboard,
++        suspendShortcuts: () => {
++            raised.count++;
++            return keyboard.suspendShortcuts();
++        },
++    };
++});
++
++async function withoutWindow(run: () => Promise<void>) {
++    const kept = Object.getOwnPropertyDescriptor(globalThis, "window")!;
++    Reflect.deleteProperty(globalThis, "window");
++    try {
++        expect("window" in globalThis).toBe(false);
++        await run();
++    } finally {
++        Object.defineProperty(globalThis, "window", kept);
++    }
++}
++
++describe("the shortcut registry with no window", () => {
++    it("takes a shortcut", async () => {
++        vi.resetModules();
++        const { registerShortcut } = await import("@glass/composables/keyboard");
++        await withoutWindow(async () => {
++            expect(() => registerShortcut("mod+k", () => {})()).not.toThrow();
++        });
++    });
++
++    it("raises no barrier for an open overlay", async () => {
++        const { useModalShortcutBarrier } = await import(
++            "@glass/components/_shared/overlay"
++        );
++        await withoutWindow(async () => {
++            const scope = effectScope();
++            raised.count = 0;
++            expect(() =>
++                scope.run(() => useModalShortcutBarrier(() => true)),
++            ).not.toThrow();
++            expect(raised.count).toBe(0);
++            scope.stop();
++        });
++    });
++});

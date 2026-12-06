@@ -1,0 +1,165 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 9 tests using 1 worker
+
+[1/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 5:22:45 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":21,"during":["outside","opener"],"end":"opener"}
+
+  1) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-d5a4b-cus-where-the-person-put-it-chromium-desktop/error-context.md
+
+
+[2/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 5:22:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":24,"during":["outside","opener"],"end":"opener"}
+
+  2) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-89f82-cus-where-the-person-put-it-chromium-desktop/error-context.md
+
+
+[3/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:22:47 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":24,"during":["outside","opener"],"end":"opener"}
+
+  3) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-4416a-erson-put-it-Reduce-Motion--chromium-desktop/error-context.md
+
+
+[4/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:22:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":27,"during":["outside","opener"],"end":"opener"}
+
+  4) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-49c00-erson-put-it-Reduce-Motion--chromium-desktop/error-context.md
+
+
+[5/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 5:22:50 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[6/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 5:22:51 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[7/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 5:22:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[8/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 5:22:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[9/9] [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":["rest:box-shadow","rest:box-shadow"],"option":["option:box-shadow"]}
+
+  5) [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "rest:box-shadow",
+    +   "rest:box-shadow",
+    + ]
+
+      232 |     const option = await page.evaluate(() => (window as any).__runs.filter((r: string) => r.startsWith("option:")));
+      233 |     log("card-press", { rest, option });
+    > 234 |     expect(rest).toEqual([]);
+          |                  ^
+      235 | });
+      236 |
+      237 | for (const dir of ["condense", "release"] as const)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:234:18
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-press-1ed74--a-focus-or-press-inside-it-chromium-desktop/error-context.md
+
+
+  5 failed
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+    [chromium-desktop] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+  4 passed (11.1s)
+exit 1

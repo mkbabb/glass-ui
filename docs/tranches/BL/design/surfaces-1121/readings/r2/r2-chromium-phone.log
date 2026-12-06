@@ -1,0 +1,391 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 66 tests using 1 worker
+
+[1/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+C1 narrow row {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[2/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+C1 narrow row margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r2/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-af95d--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[3/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+C1 narrow grid {"column":[0,288],"shell":[0,320],"width":320,"docWidth":390}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 288.5
+    Received:    320
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r2/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-b9b09-288-px-grid-stays-inside-it-chromium-phone/error-context.md
+
+
+[4/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+C1 narrow grid margins {"column":[0,288],"shell":[16,336],"width":320,"docWidth":390}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    336
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r2/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-690c8--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[5/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+C1 narrow fr {"column":[0,288],"shell":[0,320],"width":320,"docWidth":390}
+
+  4) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 288.5
+    Received:    320
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r2/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-0fc38-a-288-px-fr-stays-inside-it-chromium-phone/error-context.md
+
+
+[6/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+C1 narrow fr margins {"column":[0,288],"shell":[16,336],"width":320,"docWidth":390}
+
+  5) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    336
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r2/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-f277f--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[7/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+C1 narrow column {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[8/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+C1 narrow column margins {"column":[0,288],"shell":[16,272],"width":256,"docWidth":390}
+
+[9/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+C1 narrow block {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[10/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+C1 narrow block margins {"column":[0,288],"shell":[16,272],"width":256,"docWidth":390}
+
+[11/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+C1 shrink-late {"condensed":"true"}
+
+[12/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+C1 two-line {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.9,"first":0.07500000000000284,"largest":2.1000000000000085,"path":[82.3,82.3,82.1,81.9,81.5,81.1,80.5,79.7,78.8,77.8,76.7,74.6]}
+
+[13/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+C1 two-line reduce {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.8,"first":14.575000000000003,"largest":14.575000000000003,"path":[67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8]}
+
+[14/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+C1 option {"option":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":false,"active":"option"},"rest":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":true,"active":"press"}}
+
+[15/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+C1 opaque dark {"dark":true,"self":"none","under":"none","live":"blur(20px) saturate(1.5)","regions":["none","none"]}
+
+[16/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+
+[WebServer] 6:36:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+C1 close-button dialog {"end":"opener"}
+
+[17/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+
+[WebServer] 6:36:58 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+C1 close-button sheet {"end":"opener"}
+
+[18/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:152:1 › probe · the condensing title's animation under Reduce Motion
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:152:1 › probe · the condensing title's animation under Reduce Motion
+C1 probe reduce-glide {"seen":["none/1e-05s/0","none/1e-05s/0","none/1e-05s/0","none/1e-05s/0"]}
+
+[19/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-left toast sits at the bottom, inside the screen
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-left toast sits at the bottom, inside the screen
+C1 toast bottom-left {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[20/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-center toast sits at the bottom, inside the screen
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-center toast sits at the bottom, inside the screen
+C1 toast bottom-center {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[21/66] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:187:1 › probe · a rung inside Card's opaque tier (`[data-surface=opaque]`)
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:187:1 › probe · a rung inside Card's opaque tier (`[data-surface=opaque]`)
+C1 probe undersurface {"level":"0","filter":"none"}
+
+[22/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px block with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px block with 16 px margins (inside)
+R2 floor block 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[23/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px column with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px column with 16 px margins (inside)
+R2 floor column 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[24/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px block with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px block with 16 px margins (inside)
+R2 floor block 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[25/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column with 16 px margins (inside)
+R2 floor column 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[26/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row (inside)
+R2 floor row 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[27/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column (inside)
+R2 floor column 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[28/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib (floor)
+R2 floor rowsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[29/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib with 16 px margins (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib with 16 px margins (floor)
+R2 floor rowsib 600 margins {"column":[0,600],"shell":[16,336],"width":320}
+
+[30/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px gridsib (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px gridsib (floor)
+R2 floor gridsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[31/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid (read)
+R2 floor grid 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[32/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px fr (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px fr (read)
+R2 floor fr 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[33/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row with 16 px margins (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row with 16 px margins (read)
+R2 floor row 288 margins {"column":[0,288],"shell":[16,304],"width":288}
+
+[34/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid with 16 px margins (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid with 16 px margins (read)
+R2 floor grid 288 margins {"column":[0,288],"shell":[16,336],"width":320}
+
+[35/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:55:1 › shrink-lost · a header that loses shrink stops reading and never reads the page
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:55:1 › shrink-lost · a header that loses shrink stops reading and never reads the page
+R2 shrink-lost {"condensed":"true","before":{"document":0,"window":0},"after":{"document":0,"window":0}}
+
+[36/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+R2 two-line md condense {"lines":[2,2],"before":82.4,"after":68.1,"first":0.025000000000005684,"largest":1.1000000000000085,"path":[82.4,82.3,82.1,81.9,81.6,81.1,80.6,79.8,78.9,77.9]}
+
+[37/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+R2 two-line md release {"lines":[2,2],"before":68.1,"after":82,"first":0.07146835327148438,"largest":1.1000000000000085,"path":[68,68,68.1,68.2,68.4,68.7,69.1,69.6,70.3,71.2]}
+
+[38/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+R2 two-line sm condense {"lines":[2,2],"before":78.4,"after":68,"first":0.025000000000005684,"largest":0.9000000000000057,"path":[78.4,78.3,78.2,78,77.8,77.5,77,76.4,75.9,75]}
+
+[39/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+R2 two-line sm release {"lines":[2,2],"before":68,"after":78.1,"first":0.10180053710936932,"largest":0.9000000000000057,"path":[67.9,68,68,68.1,68.3,68.5,68.8,69.2,69.8,70.4]}
+
+[40/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+R2 reduce {"before":82.4,"after":67.8,"seen":[{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"}]}
+
+[41/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:130:5 › print read · a light page under print emulation
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:130:5 › print read · a light page under print emulation
+R2 print light {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(252, 241, 230)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(28, 25, 23)","background":"rgb(251, 250, 248)","scheme":"light"},"heading":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light"},"cardText":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light","filter":"none"}}
+
+[42/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:130:5 › print read · a dark page under print emulation
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:130:5 › print read · a dark page under print emulation
+R2 print dark {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(43, 34, 27)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(233, 230, 226)","background":"rgb(11, 10, 9)","scheme":"light"},"heading":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light"},"cardText":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light","filter":"none"}}
+
+[43/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:153:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:153:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+R2 tier {"surface":"opaque","card":"none","rung":"none"}
+
+[44/66] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:153:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:153:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+R2 tier dark {"surface":"opaque","card":"none","rung":"none"}
+
+[45/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 6:37:08 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":24,"during":["outside"],"end":"outside"}
+
+[46/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 6:37:09 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":29,"during":["outside"],"end":"outside"}
+
+[47/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 6:37:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":24,"during":["outside"],"end":"outside"}
+
+[48/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 6:37:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":26,"during":["outside"],"end":"outside"}
+
+[49/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":0,"window":0,"host":1},"condensed":"true"}
+
+[50/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"none","flips":2,"moved":0,"firstMoved":[]}
+
+[51/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,329],"width":313,"min":"0px"}
+
+[52/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"0px"}
+
+[53/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"auto"}
+
+[54/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"auto"}
+
+[55/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"auto"}
+
+[56/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 6:37:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[57/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 6:37:14 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[58/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 6:37:15 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[59/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 6:37:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[60/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+S1 toast bottom-right {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[61/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+S1 toast top-right {"top":16,"bottom":122.21875,"vh":844}
+
+[62/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+S1 truncate {"height":58.359375,"oneLine":58.359375,"whiteSpace":"nowrap","mode":"nowrap","style":"balance","lineStyle":"balance","overflow":true}
+
+[63/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+S1 opaque {"self":["none","color(srgb 0.994 0.96 0.926)"],"under":["none","color(srgb 0.994 0.96 0.926)"],"live":["blur(20px) saturate(1.5)","color(srgb 0.20397 0.148263 0.0829736 / 0.18)"],"shell":"none","regions":[["configurator-stage","none","color(srgb 0.994 0.96 0.926)"],["configurator-aside","none","color(srgb 0.994 0.96 0.926)"]]}
+
+[64/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":[],"option":["option:box-shadow"]}
+
+[65/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+S1 title-glide condense {"before":57.7,"after":48.6,"first":0.012500000000002842,"largest":0.7000000000000028,"path":[57.7,57.6,57.5,57.4,57.2,56.9,56.5,56.1]}
+
+[66/66] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+S1 title-glide release {"before":48.5,"after":57.7,"first":0.018978118896484375,"largest":0.7000000000000028,"path":[48.5,48.5,48.5,48.6,48.8,49,49.3,49.6]}
+
+  5 failed
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+  61 passed (29.4s)
+exit 1

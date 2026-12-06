@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+C1 two-line {"linesBefore":2,"linesAfter":2,"before":82.4,"after":68,"first":5.275000000000006,"largest":5.275000000000006,"path":[77.1,77,77,76.8,76.6,76.3,75.9,75.5,75,74.2,73.6,72.9]}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   5.275000000000006
+
+      64 |         const largest = Math.max(...steps);
+      65 |         log(`two-line${reduce ? " reduce" : ""}`, { linesBefore: before.lines, linesAfter: lines, before: Math.round(before.c * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 12) });
+    > 66 |         if (!reduce) expect(largest).toBeLessThan(4);
+         |                                      ^
+      67 |     });
+      68 |
+      69 | test("option · what the selectable Card's descendant-focus lift reaches", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-cure/tests-visual/surfaces1121/c1.spec.ts:66:38
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-two-line-·-26156-tre-travels-on-the-condense-chromium-phone/error-context.md
+
+
+[2/2] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+C1 two-line reduce {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.8,"first":14.575000000000003,"largest":14.575000000000003,"path":[67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8]}
+
+  1 failed
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+  1 passed (2.7s)
+exit 1

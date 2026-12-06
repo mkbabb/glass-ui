@@ -173,3 +173,11 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - The fade keeps a page's names, but the browser's crossing lifts an overlapped named element. In WebKit it also blanks glass inside a named element (fourier's header dock), in one frame at each end.
   - Ruling: rows 01-06 and 08-13 land in 11.2.1. **Row 07 goes to the owner** (the bare swap or the fade with those cuts, plus the critic's translate/scale/rotate guard).
 - **The 11.2.1 rings lane** (B9, `bl-1121-rings.js`) launched in the reduced lane's seat (07:14). It stacks over the ready menus, fold, reduced and sheets rows.
+- **The 11.2.1 surfaces lane** (`wf_67a9a2db-352`) closed after three rounds. Rows 1 to 10 land in 11.2.1:
+  - the server render;
+  - non-modal focus;
+  - 83 and 82 (the header's scroll and the title's glide);
+  - O-100 and O-213 (the configurator's floor);
+  - 80, 227, 181 and 185.
+  - Row 225 (wrapping titles) breaks keyframes' 304 px side sheet and goes to the next surfaces round.
+- **The tenth dock pass for 11.3.0** (`dock-pass-10.js`, run `wf_9e2fef20-1af`) launched in the surfaces seat (08:11). Its harness, source, measure and verify seats follow RULINGS-9's final order and the totality additions. M0 merges the published tags v11.1.1 to v11.1.4 and v11.2.0-rc.5 (and v11.2.0 if tagged), never master. It recreates the wi8 worktree, which was removed for disk on 12-01.

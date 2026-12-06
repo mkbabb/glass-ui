@@ -1,0 +1,114 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 4 tests using 1 worker
+
+[1/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":4,"window":0,"host":2},"condensed":"true"}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      47 |     }
+      48 |     log("card-listen", { listens, condensed });
+    > 49 |     expect(listens.document).toBe(0);
+         |                              ^
+      50 |     expect(listens.host).toBeGreaterThan(0);
+      51 |     expect(condensed).toBe("true");
+      52 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:49:30
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-liste-75c34-ing-one-listens-on-its-host-chromium-phone/error-context.md
+
+
+[2/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"auto","flips":2,"moved":2,"firstMoved":[[20,6,"true"],[10,24,"false"]]}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   Array [
+    +     20,
+    +     6,
+    +     "true",
+    +   ],
+    +   Array [
+    +     10,
+    +     24,
+    +     "false",
+    +   ],
+    + ]
+
+      78 |     const moved = trail.filter(([s, t]) => Math.abs(s - t) > 0.6);
+      79 |     log("card-anchor", { anchor, flips, moved: moved.length, firstMoved: moved.slice(0, 6) });
+    > 80 |     expect(moved).toEqual([]);
+         |                   ^
+      81 |     expect(flips).toBe(2);
+      82 | });
+      83 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:80:19
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-ancho-0e459-croll-across-its-thresholds-chromium-phone/error-context.md
+
+
+[3/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+S1 title-glide condense {"before":57.7,"after":48.4,"first":9.287500000000001,"largest":9.287500000000001,"path":[48.4,48.4,48.4,48.4,48.4,48.4,48.4,48.4]}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   9.287500000000001
+
+      259 |         log(`title-glide ${dir}`, { before: Math.round(before * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 8) });
+      260 |         expect(Math.abs(path.at(-1)! - before)).toBeGreaterThan(4);
+    > 261 |         expect(largest).toBeLessThan(4);
+          |                         ^
+      262 |     });
+      263 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:261:25
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-title-glid-88c11-on-the-condense-never-jumps-chromium-phone/error-context.md
+
+
+[4/4] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+S1 title-glide release {"before":48.4,"after":57.7,"first":9.285939407348636,"largest":9.285939407348636,"path":[57.7,57.7,57.7,57.7,57.7,57.7,57.7,57.7]}
+
+  4) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   9.285939407348636
+
+      259 |         log(`title-glide ${dir}`, { before: Math.round(before * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 8) });
+      260 |         expect(Math.abs(path.at(-1)! - before)).toBeGreaterThan(4);
+    > 261 |         expect(largest).toBeLessThan(4);
+          |                         ^
+      262 |     });
+      263 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:261:25
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-title-glid-dee22--on-the-release-never-jumps-chromium-phone/error-context.md
+
+
+  4 failed
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps 
+exit 1

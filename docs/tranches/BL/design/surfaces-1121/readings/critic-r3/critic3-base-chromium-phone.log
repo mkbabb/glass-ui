@@ -1,0 +1,423 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 29 tests using 1 worker
+
+[1/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+C3 kf Physics bake 260 {"header":[258,54.8],"labelTrack":0,"label":{"lines":["Physics"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-Ph-7241b-ide-bake-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[2/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+C3 kf Physics bake 260 fix {"header":[258,54.8],"labelTrack":89.1,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":96.9,"height":44,"lines":["Bake to","keyframes"],"clipped":false}}
+
+[3/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+C3 kf Physics to 260 {"header":[258,54.8],"labelTrack":50.6,"label":{"lines":["Physics"],"midWord":false,"ellipsis":true,"shows":"Phy","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-Ph-5307e-eside-to-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[4/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+C3 kf Physics to 260 fix {"header":[258,54.8],"labelTrack":89.1,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":96.9,"height":44,"lines":["To","keyframes"],"clipped":false}}
+
+[5/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+C3 kf Stagger reel 260 {"header":[258,54.8],"labelTrack":49.8,"label":{"lines":["Stagger"],"midWord":false,"ellipsis":true,"shows":"Sta","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":78.2,"height":44,"lines":["Reel"],"clipped":false}}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-St-c76a2-ide-reel-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[6/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+C3 kf Stagger reel 260 fix {"header":[258,54.8],"labelTrack":90.6,"label":{"lines":["Stagger"],"midWord":false,"ellipsis":false,"shows":"Stagger","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":48,"height":44,"lines":["Reel"],"clipped":false}}
+
+[7/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+C3 kf Transform matrix icon 260 {"header":[258,54.8],"labelTrack":132,"label":{"lines":["Transform matrix"],"midWord":false,"ellipsis":true,"shows":"Transform","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":54,"height":54,"lines":[],"clipped":false}}
+
+  4) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-ma-bb1e7-ide-icon-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[8/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+C3 kf Transform matrix icon 260 fix {"header":[258,54.8],"labelTrack":193.9,"label":{"lines":["Transform matrix"],"midWord":false,"ellipsis":false,"shows":"Transform matrix","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":44,"height":54,"lines":[],"clipped":false}}
+
+[9/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+C3 kf Spring Keyframes to 260 {"header":[258,54.8],"labelTrack":50.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"Spri","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  5) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-O-138-74101-eside-to-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[10/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+C3 kf Spring Keyframes to 260 fix {"header":[258,54.8],"labelTrack":205.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":48,"height":44,"lines":["To","keyframes"],"clipped":true}}
+
+[11/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+C3 kf Physics bake 358 sub {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.528,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[12/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+C3 kf Physics bake 358 sub fix {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.528,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[13/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 800 {"header":[798,54.8],"labelTrack":598.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":false,"shows":"--keyframes-spring-stiffness","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[14/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 340 {"header":[338,54.8],"labelTrack":138.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"Sprin","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":true,"shows":"--keyfram","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  6) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      137 |         log(`overlap ${width}`, g);
+      138 |         for (const p of [g.label, g.sub!]) {
+    > 139 |             expect(p.ellipsis).toBe(false);
+          |                                ^
+      140 |             expect(p.overlap).toBe(false);
+      141 |             expect(p.pastHeading).toBe(false);
+      142 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:139:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-overlap-·--2276f-vron-or-runs-past-its-track-chromium-phone/error-context.md
+
+
+[15/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 220 {"header":[218,54.8],"labelTrack":18.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  7) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      137 |         log(`overlap ${width}`, g);
+      138 |         for (const p of [g.label, g.sub!]) {
+    > 139 |             expect(p.ellipsis).toBe(false);
+          |                                ^
+      140 |             expect(p.overlap).toBe(false);
+      141 |             expect(p.pastHeading).toBe(false);
+      142 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/c3.spec.ts:139:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-overlap-·--424fa-vron-or-runs-past-its-track-chromium-phone/error-context.md
+
+
+[16/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+C3 picker 358 {"bezier":{"picker":526,"controls":156,"chip":40,"below":542,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":"bar"},"steps":{"picker":526,"controls":156,"chip":40,"below":542,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[542,542,542,542,542,542]}
+
+[17/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+C3 picker 240 {"bezier":{"picker":514,"controls":262,"chip":40,"below":530,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":null},"steps":{"picker":514,"controls":262,"chip":40,"below":530,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[530,530,530,530,530,530]}
+
+[18/29] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:182:1 › kfhide · keyframes' rule still hides the literal chip
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:182:1 › kfhide · keyframes' rule still hides the literal chip
+C3 kfhide {"display":"none","width":0,"codeIsChild":true}
+
+[19/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+R3 stretch {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[20/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+R3 stretch dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[21/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+R3 stretch site {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[22/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+R3 stretch site dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[23/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+R3 layer 800 {"header":54.8,"label":{"ellipsis":true,"hidden":false,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":false,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  8) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--64a4e-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[24/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 340 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  9) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--f9681-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[25/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 220 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  10) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--ffae9-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[26/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+R3 row 420 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.9],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.6],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  11) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-41d58-lipsize-its-reset-on-line-1-chromium-phone/error-context.md
+
+
+[27/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+R3 row 220 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.9],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.6],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  12) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-f7c73-lipsize-its-reset-on-line-1-chromium-phone/error-context.md
+
+
+[28/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+R3 easing 358 {"code":{"ellipsis":true,"hidden":true,"lines":1,"top":454.1,"line1":[454.1,467.9],"rects":1},"glyph":461,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  13) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-2b65c-le-its-copy-glyph-on-line-1-chromium-phone/error-context.md
+
+
+[29/29] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+R3 easing 240 {"code":{"ellipsis":true,"hidden":true,"lines":1,"top":394.1,"line1":[394.1,407.9],"rects":1},"glyph":401,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  14) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-base/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-06a67-le-its-copy-glyph-on-line-1-chromium-phone/error-context.md
+
+
+  14 failed
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+  15 passed (13.4s)
+exit 1

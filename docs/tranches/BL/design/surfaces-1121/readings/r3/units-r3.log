@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/r3
+
+ ❯ tests/components/easing.contract.test.ts (33 tests | 1 failed) 306ms
+     × keeps the plot's role='img' — the selector value.js reads 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/easing.contract.test.ts > G-E10 SEAM+NO-META — one published seam, and no tranche archaeology > keeps the plot's role='img' — the selector value.js reads
+AssertionError: the consumer addendum this assertion cites must exist: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/easing.contract.test.ts:793:11
+    791|             ),
+    792|             "the consumer addendum this assertion cites must exist",
+    793|         ).toBe(true);
+       |           ^
+    794|     });
+    795|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 60 passed (61)
+   Start at  07:34:29
+   Duration  1.93s (transform 680ms, setup 173ms, import 1.67s, tests 444ms, environment 800ms)
+

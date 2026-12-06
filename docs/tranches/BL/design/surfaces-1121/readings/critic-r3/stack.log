@@ -1,0 +1,41 @@
+reduced-1121 5e8352d0
+menus-1121 2305cac2
+sheets-1121 3f2edd4a
+controls-1121 528fbe8a
+dock-1112 03246fb4
+demo-site 16bac576
+dock-linger 12642144
+-- the five others first, then this cure
+applied reduced-1121
+applied menus-1121
+applied sheets-1121
+applied controls-1121
+error: patch failed: src/components/dock/composables/useDockState.ts:320
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+error: tests/components/custom/dock/GlassDock.linger.test.ts: No such file or directory
+FAILED dock-1112
+cure applies
+demo-site applies after all six
+-- the dwell fold, then this cure
+cure applies over the dwell fold
+-- this cure first, then the five in turn
+applied reduced-1121
+applied menus-1121
+applied sheets-1121
+applied controls-1121
+error: patch failed: src/components/dock/composables/useDockState.ts:320
+error: src/components/dock/composables/useDockState.ts: patch does not apply
+error: tests/components/custom/dock/GlassDock.linger.test.ts: No such file or directory
+FAILED dock-1112
+-- row 225 alone, then menus-1121 (the easing neighbour)
+menus applies over 225
+-- the dwell fold, dock-1112, the four, then this cure
+applied dock-linger
+applied dock-1112
+applied reduced-1121
+applied menus-1121
+applied sheets-1121
+applied controls-1121
+cure applies over all six
+-- the dwell fold, this cure, then dock-1112
+dock-1112 applies over the fold and this cure

@@ -1,0 +1,94 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base
+
+stderr | tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Dialog renders
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Dialog in a ConfigProvider renders
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DialogContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Sheet renders
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <App>
+
+stderr | tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Sheet in a ConfigProvider renders
+[Vue warn]: Unhandled error during execution of watcher callback 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+[Vue warn]: Unhandled error during execution of setup function 
+  at <SheetContent> 
+  at <DialogRoot data-slot="dialog" defaultOpen=true onUpdate:open=fn  ... > 
+  at <Dialog defaultOpen=true > 
+  at <ConfigProvider> 
+  at <App>
+
+ ❯ tests/components/dialog/dialog-ssr-open.test.ts (4 tests | 4 failed) 15ms
+     × an open Dialog renders 11ms
+     × an open Dialog in a ConfigProvider renders 1ms
+     × an open Sheet renders 1ms
+     × an open Sheet in a ConfigProvider renders 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Dialog renders
+ FAIL  tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Dialog in a ConfigProvider renders
+ FAIL  tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Sheet renders
+ FAIL  tests/components/dialog/dialog-ssr-open.test.ts > an open Dialog and Sheet on a server > an open Sheet in a ConfigProvider renders
+ReferenceError: window is not defined
+ ❯ src/composables/keyboard/useKeyboardShortcuts.ts:351:22
+    349|     const version = ref(0);
+    350|
+    351|     useEventListener(window, "keydown", (e: KeyboardEvent) => {
+       |                      ^
+    352|         dispatchShortcut(shortcuts, barriers, "keydown", e);
+    353|     });
+ ❯ ../../../../../../../node_modules/@vueuse/shared/dist/index.js:175:28
+ ❯ EffectScope.run ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:96:16
+ ❯ ../../../../../../../node_modules/@vueuse/shared/dist/index.js:175:18
+ ❯ suspendShortcuts src/composables/keyboard/useKeyboardShortcuts.ts:430:35
+ ❯ immediate src/components/_shared/overlay/shortcuts.ts:36:29
+ ❯ callWithErrorHandling ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ callWithAsyncErrorHandling ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:207:17
+ ❯ baseWatchOptions.call ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:886:47
+ ❯ job ../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1928:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  05:04:36
+   Duration  835ms (transform 710ms, setup 85ms, import 1.07s, tests 29ms, environment 253ms)
+

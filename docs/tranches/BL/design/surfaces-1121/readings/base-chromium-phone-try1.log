@@ -1,0 +1,312 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/demo/stories/display/atoms.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 11 tests using 1 worker
+
+[1/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 5:01:38 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":25,"during":["outside","opener"],"end":"opener"}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      31 |         const end = await page.evaluate(() => (window as any).__where());
+      32 |         log(`focus-outside ${kind}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 33 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      34 |         expect(end).toBe("outside");
+      35 |     });
+      36 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:33:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-d5a4b-cus-where-the-person-put-it-chromium-phone/error-context.md
+
+
+[2/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 5:01:39 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":29,"during":["outside","opener"],"end":"opener"}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      31 |         const end = await page.evaluate(() => (window as any).__where());
+      32 |         log(`focus-outside ${kind}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 33 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      34 |         expect(end).toBe("outside");
+      35 |     });
+      36 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:33:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-89f82-cus-where-the-person-put-it-chromium-phone/error-context.md
+
+
+[3/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:37:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:37:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":4,"window":0,"host":2},"condensed":"true"}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:37:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      46 |     }
+      47 |     log("card-listen", { listens, condensed });
+    > 48 |     expect(listens.document).toBe(0);
+         |                              ^
+      49 |     expect(listens.host).toBeGreaterThan(0);
+      50 |     expect(condensed).toBe("true");
+      51 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:48:30
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-liste-75c34-ing-one-listens-on-its-host-chromium-phone/error-context.md
+
+
+[4/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"auto","flips":2,"moved":2,"firstMoved":[[20,6,"true"],[10,24,"false"]]}
+
+  4) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   Array [
+    +     20,
+    +     6,
+    +     "true",
+    +   ],
+    +   Array [
+    +     10,
+    +     24,
+    +     "false",
+    +   ],
+    + ]
+
+      77 |     const moved = trail.filter(([s, t]) => Math.abs(s - t) > 0.6);
+      78 |     log("card-anchor", { anchor, flips, moved: moved.length, firstMoved: moved.slice(0, 6) });
+    > 79 |     expect(moved).toEqual([]);
+         |                   ^
+      80 |     expect(flips).toBe(2);
+      81 | });
+      82 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:79:19
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-ancho-0e459-croll-across-its-thresholds-chromium-phone/error-context.md
+
+
+[5/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:83:1 › shell floor · a detached Configurator with an 8 px margin stays inside a 329 px column
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:83:1 › shell floor · a detached Configurator with an 8 px margin stays inside a 329 px column
+S1 shell-floor 329 {"column":[0,329],"shell":[0,329],"width":329}
+
+  5) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:83:1 › shell floor · a detached Configurator with an 8 px margin stays inside a 329 px column 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 321.5
+    Received:    329
+
+      89 |     });
+      90 |     log("shell-floor 329", r);
+    > 91 |     expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 8 + 0.5);
+         |                        ^
+      92 |     expect(r.width).toBeCloseTo(313, 0);
+      93 | });
+      94 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:91:24
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-6c00c-tays-inside-a-329-px-column-chromium-phone/error-context.md
+
+
+[6/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:95:1 › shell floor · a detached Configurator keeps its 320 px floor where it has the room
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:95:1 › shell floor · a detached Configurator keeps its 320 px floor where it has the room
+S1 shell-floor 600 {"width":600,"minInline":"min(320px, 100%)"}
+
+  6) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:95:1 › shell floor · a detached Configurator keeps its 320 px floor where it has the room 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 584
+    Received: 600
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   16
+
+      100 |     });
+      101 |     log("shell-floor 600", r);
+    > 102 |     expect(r.width).toBeCloseTo(584, 0);
+          |                     ^
+      103 | });
+      104 |
+      105 | test("toast · a bottom toast sits at the bottom of the screen", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:102:21
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-8d170-floor-where-it-has-the-room-chromium-phone/error-context.md
+
+
+[7/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:105:1 › toast · a bottom toast sits at the bottom of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:105:1 › toast · a bottom toast sits at the bottom of the screen
+S1 toast bottom-right {"top":16,"bottom":122.21875,"left":16,"right":374,"vh":844,"vw":390}
+
+  7) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:105:1 › toast · a bottom toast sits at the bottom of the screen 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 40
+    Received:   721.78125
+
+      113 |     });
+      114 |     log("toast bottom-right", r);
+    > 115 |     expect(r.vh - r.bottom).toBeLessThan(40);
+          |                             ^
+      116 | });
+      117 |
+      118 | test("toast · a top toast sits at the top of the screen", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:115:29
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-toast-·-a--f47e6-at-the-bottom-of-the-screen-chromium-phone/error-context.md
+
+
+[8/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:118:1 › toast · a top toast sits at the top of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:118:1 › toast · a top toast sits at the top of the screen
+S1 toast top-right {"top":16,"bottom":122.21875,"vh":844}
+
+[9/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:131:1 › truncate · a display heading that wears truncate stays on one line
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:131:1 › truncate · a display heading that wears truncate stays on one line
+S1 truncate {"height":291.796875,"oneLine":58.359375,"whiteSpace":"normal","mode":"wrap","style":"balance","lineStyle":"balance","overflow":false}
+
+  8) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:131:1 › truncate · a display heading that wears truncate stays on one line 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 58.359375
+    Received: 291.796875
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   233.4375
+
+      147 |     });
+      148 |     log("truncate", r);
+    > 149 |     expect(r.height).toBeCloseTo(r.oneLine, 0);
+          |                      ^
+      150 |     expect(r.overflow).toBe(true);
+      151 | });
+      152 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:149:22
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-truncate-·-a6fd5--truncate-stays-on-one-line-chromium-phone/error-context.md
+
+
+[10/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:153:1 › opaque · a glass rung at level 0 samples no backdrop
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:153:1 › opaque · a glass rung at level 0 samples no backdrop
+S1 opaque {"self":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"under":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"live":["blur(20px) saturate(1.5)","color(srgb 0.20397 0.148263 0.0829736 / 0.18)"],"shell":"none","regions":[["configurator-stage","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],["configurator-aside","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"]]}
+
+  9) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:153:1 › opaque · a glass rung at level 0 samples no backdrop 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      169 |     log("opaque", r);
+      170 |     expect(r.live[0]).not.toBe("none");
+    > 171 |     expect(r.self[0]).toBe("none");
+          |                       ^
+      172 |     expect(r.under[0]).toBe("none");
+      173 |     for (const [, f] of r.regions) expect(f).toBe("none");
+      174 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:171:23
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-opaque-·-a-47a44-level-0-samples-no-backdrop-chromium-phone/error-context.md
+
+
+[11/11] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:176:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:176:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":["rest:box-shadow"],"option":["option:box-shadow"]}
+
+  10) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:176:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "rest:box-shadow",
+    + ]
+
+      203 |     const option = await page.evaluate(() => (window as any).__runs.filter((r: string) => r.startsWith("option:")));
+      204 |     log("card-press", { rest, option });
+    > 205 |     expect(rest).toEqual([]);
+          |                  ^
+      206 | });
+      207 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base/tests-visual/surfaces1121/s1.spec.ts:205:18
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-press-1ed74--a-focus-or-press-inside-it-chromium-phone/error-context.md
+
+
+  10 failed
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:37:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:83:1 › shell floor · a detached Configurator with an 8 px margin stays inside a 329 px column 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:95:1 › shell floor · a detached Configurator keeps its 320 px floor where it has the room 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:105:1 › toast · a bottom toast sits at the bottom of the screen 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:131:1 › truncate · a display heading that wears truncate stays on one line 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:153:1 › opaque · a glass rung at level 0 samples no backdrop 
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:176:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+  1 passed (11.3s)
+exit 1

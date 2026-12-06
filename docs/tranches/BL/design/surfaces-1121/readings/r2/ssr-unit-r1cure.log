@@ -1,0 +1,36 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/work
+
+ ❯ tests/composables/kbd-server-r2.test.ts (2 tests | 1 failed) 57ms
+     × raises no barrier for an open overlay 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/kbd-server-r2.test.ts > the shortcut registry with no window > raises no barrier for an open overlay
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/composables/kbd-server-r2.test.ts:46:34
+     44|             raised.count = 0;
+     45|             expect(() => scope.run(() => useModalShortcutBarrier(() =>…
+     46|             expect(raised.count).toBe(0);
+       |                                  ^
+     47|             scope.stop();
+     48|         });
+ ❯ withoutWindow tests/composables/kbd-server-r2.test.ts:25:15
+ ❯ tests/composables/kbd-server-r2.test.ts:42:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:21:10
+   Duration  314ms (transform 57ms, setup 35ms, import 10ms, tests 57ms, environment 105ms)
+

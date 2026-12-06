@@ -1,0 +1,627 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+Running 39 tests using 1 worker
+
+[1/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+C1 narrow row {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[2/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+C1 narrow row margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  1) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-af95d--px-margins-stays-inside-it-webkit-phone/error-context.md
+
+
+[3/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+C1 narrow grid {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[4/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+C1 narrow grid margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  2) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-690c8--px-margins-stays-inside-it-webkit-phone/error-context.md
+
+
+[5/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+C1 narrow fr {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[6/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+C1 narrow fr margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  3) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-f277f--px-margins-stays-inside-it-webkit-phone/error-context.md
+
+
+[7/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+C1 narrow column {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[8/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+C1 narrow column margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  4) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-7bf75--px-margins-stays-inside-it-webkit-phone/error-context.md
+
+
+[9/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+C1 narrow block {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[10/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+C1 narrow block margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  5) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-2cd3e--px-margins-stays-inside-it-webkit-phone/error-context.md
+
+
+[11/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+C1 shrink-late {"condensed":"true"}
+
+[12/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+C1 two-line {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.8,"first":14.575000000000003,"largest":14.575000000000003,"path":[67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8]}
+
+  6) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   14.575000000000003
+
+      64 |         const largest = Math.max(...steps);
+      65 |         log(`two-line${reduce ? " reduce" : ""}`, { linesBefore: before.lines, linesAfter: lines, before: Math.round(before.c * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 12) });
+    > 66 |         if (!reduce) expect(largest).toBeLessThan(4);
+         |                                      ^
+      67 |     });
+      68 |
+      69 | test("option · what the selectable Card's descendant-focus lift reaches", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:66:38
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-two-line-·-26156-tre-travels-on-the-condense-webkit-phone/error-context.md
+
+
+[13/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+C1 two-line reduce {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.8,"first":14.575000000000003,"largest":14.575000000000003,"path":[67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8]}
+
+[14/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+C1 option {"option":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":false,"active":"option"},"rest":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":false,"active":null}}
+
+  7) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "press"
+    Received: null
+
+      86 |     log("option", { option, rest });
+      87 |     expect(option.active).toBe("option");
+    > 88 |     expect(rest.active).toBe("press");
+         |                         ^
+      89 | });
+      90 |
+      91 | test("opaque dark · a glass rung at level 0 samples no backdrop in dark", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:88:25
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-option-·-w-522bc-scendant-focus-lift-reaches-webkit-phone/error-context.md
+
+
+[15/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+C1 opaque dark {"dark":true,"self":"blur(20px) saturate(1.5)","under":"blur(20px) saturate(1.5)","live":"blur(20px) saturate(1.5)","regions":["blur(20px) saturate(1.5)","blur(20px) saturate(1.5)"]}
+
+  8) [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      106 |     expect(r.dark).toBe(true);
+      107 |     expect(r.live).not.toBe("none");
+    > 108 |     expect(r.self).toBe("none");
+          |                    ^
+      109 |     expect(r.under).toBe("none");
+      110 |     for (const f of r.regions) expect(f).toBe("none");
+      111 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/c1.spec.ts:108:20
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-opaque-dar-30d73-samples-no-backdrop-in-dark-webkit-phone/error-context.md
+
+
+[16/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+
+[WebServer] 5:56:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+C1 close-button dialog {"end":"opener"}
+
+[17/39] [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+
+[WebServer] 5:56:30 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+C1 close-button sheet {"end":"opener"}
+
+[18/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 5:56:32 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":14,"during":["outside","opener"],"end":"opener"}
+
+  9) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-d5a4b-cus-where-the-person-put-it-webkit-phone/error-context.md
+
+
+[19/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 5:56:33 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":14,"during":["outside","opener"],"end":"opener"}
+
+  10) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-89f82-cus-where-the-person-put-it-webkit-phone/error-context.md
+
+
+[20/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:56:35 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":14,"during":["outside","opener"],"end":"opener"}
+
+  11) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-4416a-erson-put-it-Reduce-Motion--webkit-phone/error-context.md
+
+
+[21/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 5:56:36 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":14,"during":["outside","opener"],"end":"opener"}
+
+  12) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |         const end = await page.evaluate(() => (window as any).__where());
+      33 |         log(`focus-outside ${kind}${reduce ? " reduce" : ""}`, { frames: frames.length, during: [...new Set(frames)], end });
+    > 34 |         expect(frames.every((w) => w === "outside")).toBe(true);
+         |                                                      ^
+      35 |         expect(end).toBe("outside");
+      36 |     });
+      37 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:34:54
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-focus-outs-49c00-erson-put-it-Reduce-Motion--webkit-phone/error-context.md
+
+
+[22/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":4,"window":0,"host":2},"condensed":"true"}
+
+  13) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      47 |     }
+      48 |     log("card-listen", { listens, condensed });
+    > 49 |     expect(listens.document).toBe(0);
+         |                              ^
+      50 |     expect(listens.host).toBeGreaterThan(0);
+      51 |     expect(condensed).toBe("true");
+      52 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:49:30
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-liste-75c34-ing-one-listens-on-its-host-webkit-phone/error-context.md
+
+
+[23/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"auto","flips":2,"moved":2,"firstMoved":[[20,5,"true"],[10,25,"false"]]}
+
+  14) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   Array [
+    +     20,
+    +     5,
+    +     "true",
+    +   ],
+    +   Array [
+    +     10,
+    +     25,
+    +     "false",
+    +   ],
+    + ]
+
+      78 |     const moved = trail.filter(([s, t]) => Math.abs(s - t) > 0.6);
+      79 |     log("card-anchor", { anchor, flips, moved: moved.length, firstMoved: moved.slice(0, 6) });
+    > 80 |     expect(moved).toEqual([]);
+         |                   ^
+      81 |     expect(flips).toBe(2);
+      82 | });
+      83 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:80:19
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-ancho-0e459-croll-across-its-thresholds-webkit-phone/error-context.md
+
+
+[24/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+  15) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 329.5
+    Received:    336
+
+      94 |     const r = await shell(page);
+      95 |     log("shell-floor block 345", r);
+    > 96 |     expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 16 + 0.5);
+         |                        ^
+      97 |     expect(r.width).toBeCloseTo(313, 0);
+      98 | });
+      99 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:96:24
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-77c5d-tays-inside-a-345-px-column-webkit-phone/error-context.md
+
+
+[25/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"min(320px, 100%)"}
+
+[26/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"min(320px, 100%)"}
+
+[27/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"min(320px, 100%)"}
+
+[28/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"min(320px, 100%)"}
+
+[29/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 5:56:43 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[30/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 5:56:44 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[31/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 5:56:45 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[32/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 5:56:46 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[33/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+S1 toast bottom-right {"top":16,"bottom":122.21875,"left":16,"right":374,"vh":844,"vw":390}
+
+  16) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 40
+    Received:   721.78125
+
+      142 |     });
+      143 |     log("toast bottom-right", r);
+    > 144 |     expect(r.vh - r.bottom).toBeLessThan(40);
+          |                             ^
+      145 | });
+      146 |
+      147 | test("toast · a top toast sits at the top of the screen", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:144:29
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-toast-·-a--f47e6-at-the-bottom-of-the-screen-webkit-phone/error-context.md
+
+
+[34/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+S1 toast top-right {"top":16,"bottom":122.21875,"vh":844}
+
+[35/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+S1 truncate {"height":350.15625,"oneLine":58.359375,"whiteSpace":"normal","mode":"wrap","style":"balance","lineStyle":"balance","overflow":false}
+
+  17) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 58.359375
+    Received: 350.15625
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   291.796875
+
+      176 |     });
+      177 |     log("truncate", r);
+    > 178 |     expect(r.height).toBeCloseTo(r.oneLine, 0);
+          |                      ^
+      179 |     expect(r.overflow).toBe(true);
+      180 | });
+      181 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:178:22
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-truncate-·-a6fd5--truncate-stays-on-one-line-webkit-phone/error-context.md
+
+
+[36/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+S1 opaque {"self":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"under":["blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],"live":["blur(20px) saturate(1.5)","color(srgb 0.203993 0.148252 0.08296 / 0.18)"],"shell":"none","regions":[["configurator-stage","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"],["configurator-aside","blur(20px) saturate(1.5)","color(srgb 0.994 0.96 0.926)"]]}
+
+  18) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(20px) saturate(1.5)"
+
+      198 |     log("opaque", r);
+      199 |     expect(r.live[0]).not.toBe("none");
+    > 200 |     expect(r.self[0]).toBe("none");
+          |                       ^
+      201 |     expect(r.under[0]).toBe("none");
+      202 |     for (const [, f] of r.regions) expect(f).toBe("none");
+      203 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:200:23
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-opaque-·-a-47a44-level-0-samples-no-backdrop-webkit-phone/error-context.md
+
+
+[37/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":["rest:box-shadow","rest:box-shadow","rest:box-shadow"],"option":["option:box-shadow","option:box-shadow"]}
+
+  19) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "rest:box-shadow",
+    +   "rest:box-shadow",
+    +   "rest:box-shadow",
+    + ]
+
+      232 |     const option = await page.evaluate(() => (window as any).__runs.filter((r: string) => r.startsWith("option:")));
+      233 |     log("card-press", { rest, option });
+    > 234 |     expect(rest).toEqual([]);
+          |                  ^
+      235 | });
+      236 |
+      237 | for (const dir of ["condense", "release"] as const)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:234:18
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-card-press-1ed74--a-focus-or-press-inside-it-webkit-phone/error-context.md
+
+
+[38/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+S1 title-glide condense {"before":57.7,"after":48.4,"first":9.287500000000001,"largest":9.287500000000001,"path":[48.4,48.4,48.4,48.4,48.4,48.4,48.4,48.4]}
+
+  20) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   9.287500000000001
+
+      259 |         log(`title-glide ${dir}`, { before: Math.round(before * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 8) });
+      260 |         expect(Math.abs(path.at(-1)! - before)).toBeGreaterThan(4);
+    > 261 |         expect(largest).toBeLessThan(4);
+          |                         ^
+      262 |     });
+      263 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:261:25
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-title-glid-88c11-on-the-condense-never-jumps-webkit-phone/error-context.md
+
+
+[39/39] [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+[webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+S1 title-glide release {"before":48.4,"after":57.7,"first":9.293750000000003,"largest":9.293750000000003,"path":[57.7,57.7,57.7,57.7,57.7,57.7,57.7,57.7]}
+
+  21) [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 4
+    Received:   9.293750000000003
+
+      259 |         log(`title-glide ${dir}`, { before: Math.round(before * 10) / 10, after: path.at(-1), first: steps[0], largest, path: path.slice(0, 8) });
+      260 |         expect(Math.abs(path.at(-1)! - before)).toBeGreaterThan(4);
+    > 261 |         expect(largest).toBeLessThan(4);
+          |                         ^
+      262 |     });
+      263 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic-base/tests-visual/surfaces1121/s1.spec.ts:261:25
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-title-glid-dee22--on-the-release-never-jumps-webkit-phone/error-context.md
+
+
+  21 failed
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches 
+    [webkit-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion) 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion) 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps 
+    [webkit-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps 
+  18 passed (38.4s)
+exit 1

@@ -1,0 +1,55 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+Running 2 tests using 1 worker
+
+[1/2] [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier
+[webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier
+C2 inside {"opaque":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.994 0.96 0.926)"},"deep":{"filter":"blur(0px) saturate(1.71)","fill":"color(srgb 0.994 0.96 0.926)"},"search":{"filter":"none","fill":"color(srgb 0.203993 0.148252 0.08296 / 0.18)"},"track":{"filter":"none","fill":"color(srgb 0.203993 0.148252 0.08296 / 0.1)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"tier":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.994 0.96 0.926)"},"deep":{"filter":"blur(0px) saturate(1.71)","fill":"color(srgb 0.994 0.96 0.926)"},"search":{"filter":"none","fill":"color(srgb 0.203993 0.148252 0.08296 / 0.18)"},"track":{"filter":"none","fill":"color(srgb 0.203993 0.148252 0.08296 / 0.1)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"fieldHover":{"opaque":"none","tier":"none"}}
+
+  1) [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(0px) saturate(1.71)"
+
+      61 |         for (const scope of ["opaque", "tier"]) {
+      62 |             expect((r as any)[scope].plain.filter).toBe("none");
+    > 63 |             expect((r as any)[scope].deep.filter).toBe("none");
+         |                                                   ^
+      64 |         }
+      65 |     });
+      66 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic2-cure/tests-visual/surfaces1121/c2.spec.ts:63:51
+
+    Error Context: tests-visual/test-results/surfaces1121-c2-inside-·-w-26cc2-late-and-Card-s-opaque-tier-webkit-desktop/error-context.md
+
+
+[2/2] [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark)
+[webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark)
+C2 inside dark {"opaque":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.2074 0.165013 0.1326)"},"deep":{"filter":"blur(0px) saturate(1.8)","fill":"color(srgb 0.2074 0.165013 0.1326)"},"search":{"filter":"none","fill":"color(srgb 0.092767 0.050346 0.00879 / 0.22)"},"track":{"filter":"none","fill":"color(srgb 0.092767 0.050346 0.00879 / 0.14)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"tier":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.2074 0.165013 0.1326)"},"deep":{"filter":"blur(0px) saturate(1.8)","fill":"color(srgb 0.2074 0.165013 0.1326)"},"search":{"filter":"none","fill":"color(srgb 0.092767 0.050346 0.00879 / 0.22)"},"track":{"filter":"none","fill":"color(srgb 0.092767 0.050346 0.00879 / 0.14)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"fieldHover":{"opaque":"none","tier":"none"}}
+
+  2) [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(0px) saturate(1.8)"
+
+      61 |         for (const scope of ["opaque", "tier"]) {
+      62 |             expect((r as any)[scope].plain.filter).toBe("none");
+    > 63 |             expect((r as any)[scope].deep.filter).toBe("none");
+         |                                                   ^
+      64 |         }
+      65 |     });
+      66 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic2-cure/tests-visual/surfaces1121/c2.spec.ts:63:51
+
+    Error Context: tests-visual/test-results/surfaces1121-c2-inside-·-w-8fa07-nd-Card-s-opaque-tier-dark--webkit-desktop/error-context.md
+
+
+  2 failed
+    [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier 
+    [webkit-desktop] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark) 
+exit 1

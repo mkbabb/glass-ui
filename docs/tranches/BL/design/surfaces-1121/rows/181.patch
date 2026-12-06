@@ -1,0 +1,37 @@
+diff --git a/src/styles/glass/ladder-undershadow.css b/src/styles/glass/ladder-undershadow.css
+index 9f28a80..17841ad 100644
+--- a/src/styles/glass/ladder-undershadow.css
++++ b/src/styles/glass/ladder-undershadow.css
+@@ -17,6 +17,15 @@
+            uses. There is no second axis left to zero — the earned-darken clamp rides
+            the veil's alpha, and at level 0 that alpha is multiplied out. */
+         --glass-level: 0;
++        /* The rungs' blur recipes are composed where they are declared, so the level
++           does not reach them here, and at level 0 a recipe would still sample the
++           backdrop it can no longer show. The plate, and every rung inside it, samples
++           nothing. */
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
+     }
+ 
+     /* ── Content-aware under-shadow modifier ──────────────
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index c723b1d..95e8503 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -86,6 +86,12 @@
+            the token ladder already speaks. */
+         background: color-mix(in srgb, var(--card), transparent 0%);
+         backdrop-filter: none;
++        /* A rung inside samples nothing either, as inside `.glass-opaque`. */
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
+     }
+ 
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────

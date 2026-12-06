@@ -1,0 +1,132 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic2-base
+
+stderr | tests/composables/useKeyboardShortcuts.server.test.ts > the shortcut registry with no window > raises no barrier for an open overlay
+[Vue warn]: Unhandled error during execution of watcher callback
+
+ ❯ tests/composables/useKeyboardShortcuts.server.test.ts (2 tests | 2 failed) 208ms
+     × takes a shortcut 165ms
+     × raises no barrier for an open overlay 43ms
+ ❯ tests/components/card/card-header-scroll.test.ts (4 tests | 3 failed) 29ms
+     × a header that does not shrink listens nowhere 15ms
+     × a header given shrink after it mounts starts listening on its host 5ms
+     × a header that loses shrink stops listening, and listens nowhere else 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useKeyboardShortcuts.server.test.ts > the shortcut registry with no window > takes a shortcut
+AssertionError: expected [Function] to not throw an error but 'ReferenceError: window is not defined' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"ReferenceError: window is not defined"
+
+ ❯ tests/composables/useKeyboardShortcuts.server.test.ts:36:69
+     34|         const { registerShortcut } = await import("@glass/composables/…
+     35|         await withoutWindow(async () => {
+     36|             expect(() => registerShortcut("mod+k", () => {})()).not.to…
+       |                                                                     ^
+     37|         });
+     38|     });
+ ❯ withoutWindow tests/composables/useKeyboardShortcuts.server.test.ts:25:15
+ ❯ tests/composables/useKeyboardShortcuts.server.test.ts:35:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/composables/useKeyboardShortcuts.server.test.ts > the shortcut registry with no window > raises no barrier for an open overlay
+AssertionError: expected [Function] to not throw an error but 'ReferenceError: window is not defined' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"ReferenceError: window is not defined"
+
+ ❯ tests/composables/useKeyboardShortcuts.server.test.ts:49:19
+     47|             expect(() =>
+     48|                 scope.run(() => useModalShortcutBarrier(() => true)),
+     49|             ).not.toThrow();
+       |                   ^
+     50|             expect(raised.count).toBe(0);
+     51|             scope.stop();
+ ❯ withoutWindow tests/composables/useKeyboardShortcuts.server.test.ts:25:15
+ ❯ tests/composables/useKeyboardShortcuts.server.test.ts:44:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/card/card-header-scroll.test.ts > CardHeader's scroll reading > a header that does not shrink listens nowhere
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+    0,
+  ]
+
+ ❯ tests/components/card/card-header-scroll.test.ts:45:12
+     43|             scrolls(spies.window),
+     44|             scrolls(spies.host),
+     45|         ]).toEqual([0, 0, 0]);
+       |            ^
+     46|     });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/card/card-header-scroll.test.ts > CardHeader's scroll reading > a header given shrink after it mounts starts listening on its host
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+  ]
+
+ ❯ tests/components/card/card-header-scroll.test.ts:58:66
+     56|         await wrapper.setProps({ shrink: true });
+     57|         await frame();
+     58|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+       |                                                                  ^
+     59|         expect(scrolls(spies.host)).toBeGreaterThan(0);
+     60|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/card/card-header-scroll.test.ts > CardHeader's scroll reading > a header that loses shrink stops listening, and listens nowhere else
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+  ]
+
+ ❯ tests/components/card/card-header-scroll.test.ts:66:66
+     64|         await wrapper.setProps({ shrink: false });
+     65|         await frame();
+     66|         expect([scrolls(spies.document), scrolls(spies.window)]).toEqu…
+       |                                                                  ^
+     67|         expect(scrolls(spies.hostOff)).toBeGreaterThan(0);
+     68|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 1 passed (6)
+   Start at  07:04:07
+   Duration  657ms (transform 272ms, setup 78ms, import 393ms, tests 238ms, environment 223ms)
+

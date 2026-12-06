@@ -1,0 +1,203 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 28 tests using 1 worker
+
+[1/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+C3 kf Physics bake 260 {"header":[258,287.7],"labelTrack":0,"label":{"lines":["P","h","y","s","i","c","s"],"midWord":true,"ellipsis":false,"shows":"Physics","overlap":true,"pastHeading":true,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+  1) [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+
+    Error: label overlaps the actions or chevron
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+      121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+    > 122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+          |                                                                              ^
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+      125 |                 expect(c).toBeGreaterThanOrEqual(g.line1[0]!);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-cure/tests-visual/surfaces1121/c3.spec.ts:122:78
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-Ph-7241b-ide-bake-in-a-260-px-header-webkit-phone/error-context.md
+
+
+[2/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+C3 kf Physics bake 260 fix {"header":[258,54.8],"labelTrack":98.2,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":87.8,"height":44,"lines":["Bake to","keyframes"],"clipped":true}}
+
+[3/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+C3 kf Physics to 260 {"header":[258,93.6],"labelTrack":50.6,"label":{"lines":["Phy","sics"],"midWord":true,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[4/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+C3 kf Physics to 260 fix {"header":[258,54.8],"labelTrack":98.2,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":87.8,"height":44,"lines":["To","keyframes"],"clipped":false}}
+
+[5/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+C3 kf Stagger reel 260 {"header":[258,132.4],"labelTrack":49.8,"label":{"lines":["Sta","gge","r"],"midWord":true,"ellipsis":false,"shows":"Stagger","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":78.2,"height":44,"lines":["Reel"],"clipped":false}}
+
+[6/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+C3 kf Stagger reel 260 fix {"header":[258,54.8],"labelTrack":96.7,"label":{"lines":["Stagger"],"midWord":false,"ellipsis":false,"shows":"Stagger","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":48,"height":44,"lines":["Reel"],"clipped":false}}
+
+[7/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+C3 kf Transform matrix icon 260 {"header":[258,93.6],"labelTrack":132,"label":{"lines":["Transform","matrix"],"midWord":false,"ellipsis":false,"shows":"Transform matrix","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":54,"height":54,"lines":[],"clipped":false}}
+
+[8/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+C3 kf Transform matrix icon 260 fix {"header":[258,93.6],"labelTrack":132,"label":{"lines":["Transform","matrix"],"midWord":false,"ellipsis":false,"shows":"Transform matrix","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":54,"height":54,"lines":[],"clipped":false}}
+
+[9/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+C3 kf Spring Keyframes to 260 {"header":[258,248.9],"labelTrack":50.6,"label":{"lines":["Spri","ng","Key","fra","me","s"],"midWord":true,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[10/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+C3 kf Spring Keyframes to 260 fix {"header":[258,93.6],"labelTrack":133.2,"label":{"lines":["Spring","Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":52.8,"height":44,"lines":["To","keyframes"],"clipped":true}}
+
+[11/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+C3 kf Physics bake 358 sub {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.527998,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[12/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+C3 kf Physics bake 358 sub fix {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.527998,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[13/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 800 {"header":[798,54.8],"labelTrack":598.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":false,"shows":"--keyframes-spring-stiffness","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":43.6},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[14/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 340 {"header":[338,121.1],"labelTrack":138.6,"label":{"lines":["Spring","Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832001,"top":25},"sub":{"lines":["--keyframes-spring-","stiffness"],"midWord":true,"ellipsis":false,"shows":"--keyframes-spring-stiffness","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":102.6},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[15/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 220 {"header":[218,726.8],"labelTrack":18.6,"label":{"lines":["S","p","ri","n","g","K","e","yf","r","a","m","e","s"],"midWord":true,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":true,"lineHeight":38.832001,"top":25},"sub":{"lines":["--","ke","yf","ra","me","s-","sp","ri","ng","-","st","if","fn","es","s"],"midWord":true,"ellipsis":false,"shows":"--keyframes-spring-stiffness","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":529.6},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  2) [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      139 |             expect(p.ellipsis).toBe(false);
+      140 |             expect(p.overlap).toBe(false);
+    > 141 |             expect(p.pastHeading).toBe(false);
+          |                                   ^
+      142 |         }
+      143 |     });
+      144 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-cure/tests-visual/surfaces1121/c3.spec.ts:141:35
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-overlap-·--424fa-vron-or-runs-past-its-track-webkit-phone/error-context.md
+
+
+[16/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+C3 picker 358 {"bezier":{"picker":536,"controls":166,"chip":50,"below":552,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":"bar"},"steps":{"picker":526,"controls":156,"chip":40,"below":542,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[542,542,542,542,542,542]}
+
+  3) [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes 
+
+    Error: the picker's height in Steps
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 536
+    Received: 526
+
+      175 |         const steps = await m();
+      176 |         log(`picker ${width}`, { bezier, steps, belowFrames: frames });
+    > 177 |         expect(steps.picker, "the picker's height in Steps").toBe(bezier.picker);
+          |                                                              ^
+      178 |     });
+      179 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-cure/tests-visual/surfaces1121/c3.spec.ts:177:62
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-picker-·-t-20ed8-ps-one-height-in-both-modes-webkit-phone/error-context.md
+
+
+[17/28] [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+[webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+C3 picker 240 {"bezier":{"picker":524,"controls":272,"chip":50,"below":540,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":"bar"},"steps":{"picker":514,"controls":262,"chip":40,"below":530,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[530,530,530,530,530,530]}
+
+  4) [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes 
+
+    Error: the picker's height in Steps
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 524
+    Received: 514
+
+      175 |         const steps = await m();
+      176 |         log(`picker ${width}`, { bezier, steps, belowFrames: frames });
+    > 177 |         expect(steps.picker, "the picker's height in Steps").toBe(bezier.picker);
+          |                                                              ^
+      178 |     });
+      179 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/critic3-cure/tests-visual/surfaces1121/c3.spec.ts:177:62
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-picker-·-t-4febe-ps-one-height-in-both-modes-webkit-phone/error-context.md
+
+
+[18/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+R3 stretch {"visible":true,"rest":"0 4px 20px c","focused":"0 4px 20px c"}
+
+[19/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+R3 stretch dark {"visible":true,"rest":"0 4px 20px c","focused":"0 4px 20px c"}
+
+[20/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+R3 stretch site {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[21/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+R3 stretch site dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[22/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+R3 layer 800 {"header":54.8,"label":{"ellipsis":false,"hidden":false,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":false,"hidden":false,"lines":1,"top":345.6,"line1":[345.6,359.3],"rects":1},"chevron":346.4,"action":346.4}
+
+[23/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 340 {"header":121.1,"label":{"ellipsis":false,"hidden":false,"lines":2,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":false,"hidden":false,"lines":2,"top":404.6,"line1":[404.6,418.4],"rects":1},"chevron":346.4,"action":346.4}
+
+[24/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 220 {"header":726.8,"label":{"ellipsis":false,"hidden":false,"lines":13,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":false,"hidden":false,"lines":15,"top":831.6,"line1":[831.6,845.3],"rects":1},"chevron":346.4,"action":346.4}
+
+[25/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+R3 row 420 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":false,"hidden":false,"lines":1,"top":26.9,"line1":[26.9,46.8],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":false,"hidden":false,"lines":1,"top":27.1,"line1":[27.1,46.7],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":false,"hidden":false,"lines":1,"top":46.8,"line1":[46.8,60.5],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+[26/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+R3 row 220 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":false,"hidden":false,"lines":1,"top":26.9,"line1":[26.9,46.8],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":false,"hidden":false,"lines":1,"top":46.8,"line1":[46.8,66.4],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":false,"hidden":false,"lines":1,"top":66.4,"line1":[66.4,80.1],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+[27/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+R3 easing 358 {"code":{"ellipsis":false,"hidden":false,"lines":2,"top":450,"line1":[450,466],"rects":1},"glyph":458,"chip":{"height":50,"pad":"8px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+[28/28] [webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+[webkit-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+R3 easing 240 {"code":{"ellipsis":false,"hidden":false,"lines":2,"top":390,"line1":[390,406],"rects":1},"glyph":398,"chip":{"height":50,"pad":"8px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  4 failed
+    [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+    [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+    [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes 
+    [webkit-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes 
+  24 passed (21.1s)
+exit 1

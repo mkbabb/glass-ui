@@ -1,0 +1,61 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base
+
+stderr | tests/composables/kbd-server-r2.test.ts > the shortcut registry with no window > raises no barrier for an open overlay
+[Vue warn]: Unhandled error during execution of watcher callback
+
+ ❯ tests/composables/kbd-server-r2.test.ts (2 tests | 2 failed) 82ms
+     × takes a shortcut 23ms
+     × raises no barrier for an open overlay 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/kbd-server-r2.test.ts > the shortcut registry with no window > takes a shortcut
+AssertionError: expected [Function] to not throw an error but 'ReferenceError: window is not defined' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"ReferenceError: window is not defined"
+
+ ❯ tests/composables/kbd-server-r2.test.ts:36:69
+     34|         const { registerShortcut } = await import("@glass/composables/…
+     35|         await withoutWindow(async () => {
+     36|             expect(() => registerShortcut("mod+k", () => {})()).not.to…
+       |                                                                     ^
+     37|         });
+     38|     });
+ ❯ withoutWindow tests/composables/kbd-server-r2.test.ts:25:15
+ ❯ tests/composables/kbd-server-r2.test.ts:35:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/kbd-server-r2.test.ts > the shortcut registry with no window > raises no barrier for an open overlay
+AssertionError: expected [Function] to not throw an error but 'ReferenceError: window is not defined' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"ReferenceError: window is not defined"
+
+ ❯ tests/composables/kbd-server-r2.test.ts:45:84
+     43|             const scope = effectScope();
+     44|             raised.count = 0;
+     45|             expect(() => scope.run(() => useModalShortcutBarrier(() =>…
+       |                                                                                    ^
+     46|             expect(raised.count).toBe(0);
+     47|             scope.stop();
+ ❯ withoutWindow tests/composables/kbd-server-r2.test.ts:25:15
+ ❯ tests/composables/kbd-server-r2.test.ts:42:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:20:55
+   Duration  374ms (transform 78ms, setup 40ms, import 16ms, tests 82ms, environment 127ms)
+

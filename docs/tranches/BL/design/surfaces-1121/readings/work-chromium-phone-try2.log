@@ -1,0 +1,51 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 6 tests using 1 worker
+
+[1/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:53:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"none","flips":2,"moved":0,"firstMoved":[]}
+
+[2/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:91:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,329],"width":313,"min":"0px"}
+
+[3/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"0px"}
+
+[4/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"auto"}
+
+[5/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"auto"}
+
+[6/6] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"auto"}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 329.5
+    Received:    332.5
+
+      103 |         log(`shell-floor ${host} ${width}`, r);
+      104 |         expect(r.width).toBeGreaterThanOrEqual(floor - 0.5);
+    > 105 |         expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - 16 + 0.5);
+          |                            ^
+      106 |     });
+      107 |
+      108 | for (const modal of [true, false])
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/work/tests-visual/surfaces1121/s1.spec.ts:105:28
+
+    Error Context: tests-visual/test-results/surfaces1121-s1-shell-floo-e2a1b-oor-in-a-center-345-px-wide-chromium-phone/error-context.md
+
+
+  1 failed
+    [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:100:5 › shell floor · the studio keeps its floor in a center 345 px wide 
+  5 passed (3.4s)
+exit 1

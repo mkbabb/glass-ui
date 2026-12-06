@@ -1,0 +1,42 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base
+
+ ❯ tests/components/card/card-header-scroll.test.ts (2 tests | 1 failed) 20ms
+     × a header that does not shrink listens nowhere 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/card/card-header-scroll.test.ts > CardHeader's scroll reading > a header that does not shrink listens nowhere
+AssertionError: expected [ [ 'scroll', …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "scroll",
++     [Function schedule],
++     {
++       "passive": true,
++     },
++   ],
++ ]
+
+ ❯ tests/components/card/card-header-scroll.test.ts:28:41
+     26|             await nextTick();
+     27|             await frame();
+     28|             expect(scrolls(onDocument)).toEqual([]);
+       |                                         ^
+     29|             expect(scrolls(onWindow)).toEqual([]);
+     30|             if (shrink) expect(scrolls(onHost).length).toBeGreaterThan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  05:08:10
+   Duration  730ms (transform 448ms, setup 113ms, import 697ms, tests 51ms, environment 347ms)
+

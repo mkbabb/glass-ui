@@ -1,0 +1,201 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 11 tests using 1 worker
+
+[1/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+R3 stretch {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[2/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+R3 stretch dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[3/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+R3 stretch site {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[4/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+R3 stretch site dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[5/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+R3 layer 800 {"header":54.8,"label":{"ellipsis":true,"hidden":false,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":false,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  1) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--64a4e-ction-and-chevron-on-line-1-chromium-desktop/error-context.md
+
+
+[6/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 340 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  2) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--f9681-ction-and-chevron-on-line-1-chromium-desktop/error-context.md
+
+
+[7/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 220 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  3) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--ffae9-ction-and-chevron-on-line-1-chromium-desktop/error-context.md
+
+
+[8/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+R3 row 420 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":26,"line1":[26,46.4],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":25,"line1":[25,48],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  4) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-41d58-lipsize-its-reset-on-line-1-chromium-desktop/error-context.md
+
+
+[9/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+R3 row 220 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":26,"line1":[26,46.4],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":25,"line1":[25,48],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  5) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-f7c73-lipsize-its-reset-on-line-1-chromium-desktop/error-context.md
+
+
+[10/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+R3 easing 358 {"code":{"ellipsis":true,"hidden":false,"lines":1,"top":436.7,"line1":[436.7,450.5],"rects":1},"glyph":443.6,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1), 0px)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  6) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-2b65c-le-its-copy-glyph-on-line-1-chromium-desktop/error-context.md
+
+
+[11/11] [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+[chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+R3 easing 240 {"code":{"ellipsis":true,"hidden":true,"lines":1,"top":366.7,"line1":[366.7,380.5],"rects":1},"glyph":373.6,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1), 0px)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  7) [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/surfaces-1121/trees/base3/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-06a67-le-its-copy-glyph-on-line-1-chromium-desktop/error-context.md
+
+
+  7 failed
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+    [chromium-desktop] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+  4 passed (7.2s)
+exit 1
