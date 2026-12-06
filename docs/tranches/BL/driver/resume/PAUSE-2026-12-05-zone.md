@@ -67,3 +67,9 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - B8: the records still name rc.5, and a leave across a dock control's hint never folds (base and cure alike). The critic read the one-token cure (b).
   - rc.5's seat had committed its version and ratchet (head `24cb192d1`) during that round.
 - **Ruling (00:16):** round 5 is narrow and final: B7's read cure, B8 choice (b), and the records to 11.2.0 final. Launched as `bl-1120-dock-linger-r5.js`.
+- **B21 (BM-13)** is clean after three rounds.
+  - FourierField computes through `@mkbabb/fourier` ^0.2.0. The fit equals glass's to the bit on every glass figure, a repeated index's coefficients are folded before the package, and paint is unchanged in Chromium on Metal.
+  - `cure.patch` `f6ac98ca` lands on master for 11.4.0 once 11.2.0 merges, with a ratchet rebind.
+  - **Ruling (00:20):** the demo's Heart preset changes the order of its exactly-equal terms, so its partial sums at N 3, 6 and 7 draw the equal rings in another order. The full curve is the same and sites' paint is unchanged. It lands as built (the build's option 1), since keeping glass's own DFT for the demo would undo the wave.
+- **B11, the 11.2.1 reduced-motion lane, launched (00:20)** in B21's seat: `bl-1121-reduced.js`. It carries its plan rows plus 11.2.0's reduced-motion residuals: GM-12's doubled shadow (the critic's alt.diff) and end steps, Gregg's two cuts, the bare route swap, atlas's exits and the capsule plate's shadow.
+- **Glass seats:** the rc.5 release seat, dwell-fold round 5, the census round 2 critic and B11.

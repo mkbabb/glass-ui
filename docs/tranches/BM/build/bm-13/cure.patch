@@ -1,0 +1,279 @@
+diff --git a/demo/stories/substrates/fourier-field/fGlyphPoints.ts b/demo/stories/substrates/fourier-field/fGlyphPoints.ts
+index e5196c3..a25cd45 100644
+--- a/demo/stories/substrates/fourier-field/fGlyphPoints.ts
++++ b/demo/stories/substrates/fourier-field/fGlyphPoints.ts
+@@ -1,9 +1,9 @@
+ // The ℱ (U+2131 SCRIPT CAPITAL F) outline as a hand-traced, closed point set,
+-// normalized to a unit box centered on the origin. It feeds `dftFromPoints`
+-// (the forward DFT) so the wordmark egg can reconstruct the glyph as an epicycle
+-// curve. A hand-traced set (over SVG `getPointAtLength` on a variable font) is
+-// the robust path — deterministic, no font-metrics dependency, and
+-// `dftFromPoints` is general so any point set drives it.
++// normalized to a unit box centered on the origin. It feeds `spectrumOf` (the
++// forward transform, from `@mkbabb/fourier`) so the wordmark egg can reconstruct
++// the glyph as an epicycle curve. A hand-traced set (over SVG `getPointAtLength`
++// on a variable font) is the robust path — deterministic, no font-metrics
++// dependency, and the transform is general so any point set drives it.
+ //
+ // The trace walks ONE continuous stroke that reads as an ℱ: down the slanted
+ // stem, a small foot serif, back up, the top bar, and the middle bar — a single
+diff --git a/demo/stories/substrates/fourier-field/fourier-paths.ts b/demo/stories/substrates/fourier-field/fourier-paths.ts
+index cd735c9..a115ab4 100644
+--- a/demo/stories/substrates/fourier-field/fourier-paths.ts
++++ b/demo/stories/substrates/fourier-field/fourier-paths.ts
+@@ -1,20 +1,15 @@
+ // The curated shape-trace path library for the foreground Fourier studio
+ // studio. Each entry is a closed point set in a centered
+ // unit box (x,y ∈ roughly [-0.5, 0.5]; y grows DOWNWARD, screen convention) fed
+-// through `dftFromPoints` — the forward DFT — to produce the SAME-engine spectrum
+-// that `partialSumAt`, `positionsAt` reconstruct. This is `dftFromPoints`'s
+-// Studio consumer face: the forward
+-// transform gains a rendered consumer beyond its E1 easter-egg use, and the ℱ
+-// wordmark is drawn by its own Fourier epicycles.
++// through `spectrumOf`, `@mkbabb/fourier`'s forward transform, to produce the
++// spectrum the field reconstructs, so the ℱ wordmark is drawn by its own Fourier
++// epicycles.
+ //
+ // The ℱ wordmark reuses the hand-traced glyph the redraw egg already ships
+ // (./fGlyphPoints.ts — colocated with this, its ONE consumer, at the eggs delete) — one source of truth for the brand outline. The
+ // heart + star are authored here as their own closed parametric curves.
+ 
+-import {
+-    dftFromPoints,
+-    type BasisComponent,
+-} from "@glass/components/fourier-field";
++import { spectrumOf, toComponents, type BasisComponent } from "@mkbabb/fourier";
+ import { fGlyphPoints } from "./fGlyphPoints";
+ 
+ /** A curated trace source: a label + the closed point set + its DFT spectrum. */
+@@ -26,9 +21,9 @@ export interface FourierShape {
+     /** The closed outline, centered unit box, resampled uniformly by arc length. */
+     readonly points: readonly [number, number][];
+     /**
+-     * The forward-DFT spectrum the SAME engine (`partialSumAt`/`positionsAt`)
+-     * reconstructs. Frequencies are already in epicycle order (0, +1, -1, +2, …);
+-     * the DC (index 0) term is the centroid (≈0 since the outlines are centered).
++     * The forward transform's spectrum, every harmonic to Nyquist, in frequency
++     * order (0, +1, -1, +2, …); the DC (index 0) term is the centroid (≈0 since
++     * the outlines are centered).
+      */
+     readonly spectrum: BasisComponent[];
+ }
+@@ -127,16 +122,21 @@ function starPoints(points = 5, samples = 256): [number, number][] {
+ 
+ /**
+  * Build a {@link FourierShape} from a label and closed point set. This is the sole
+- * forward-DFT call site and each shape is memoized at module load.
++ * forward-transform call site and each shape is memoized at module load. The
++ * package lists components by amplitude; the shape keeps them in frequency order.
+  */
+ function makeShape(key: string, label: string, points: [number, number][]): FourierShape {
+-    return { key, label, points, spectrum: dftFromPoints(points) };
++    const flat = Float64Array.from(points.flat());
++    const spectrum = toComponents(spectrumOf(flat, points.length / 2)).sort(
++        (a, b) => Math.abs(a.index) - Math.abs(b.index) || b.index - a.index,
++    );
++    return { key, label, points, spectrum };
+ }
+ 
+ /**
+  * The curated trace library — the ℱ wordmark (the brand mark, reused from the
+- * redraw egg), a heart, and a 5-point star. Each carries its forward-DFT spectrum
+- * ready for the studio's `partialSumAt`/`positionsAt` reconstruction.
++ * redraw egg), a heart, and a 5-point star. Each carries its spectrum, ready for
++ * the field's mint.
+  */
+ export const FOURIER_SHAPES: readonly FourierShape[] = [
+     makeShape("f-mark", "ℱ wordmark", fGlyphPoints(160)),
+diff --git a/package-lock.json b/package-lock.json
+index 3bdb1ea..b529e4c 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,6 +11,9 @@
+             "workspaces": [
+                 "tests-visual"
+             ],
++            "dependencies": {
++                "@mkbabb/fourier": "^0.2.0"
++            },
+             "devDependencies": {
+                 "@lucide/vue": "^1.20.0",
+                 "@mkbabb/keyframes.js": "^6.0.0",
+@@ -325,6 +328,12 @@
+                 "vue": ">=3.0.1"
+             }
+         },
++        "node_modules/@mkbabb/fourier": {
++            "version": "0.2.0",
++            "resolved": "https://registry.npmjs.org/@mkbabb/fourier/-/fourier-0.2.0.tgz",
++            "integrity": "sha512-NzgH3wS8cE8zREJledNcGRP2RU4XEGm3OPpQpxlO3toi8svNa814NTXjfnoa+YoP4n0YSJaYSuobhFpIEE04Gw==",
++            "license": "MIT"
++        },
+         "node_modules/@mkbabb/glass-ui-tests-visual": {
+             "resolved": "tests-visual",
+             "link": true
+diff --git a/package.json b/package.json
+index 6778c63..4ab6a1d 100644
+--- a/package.json
++++ b/package.json
+@@ -503,6 +503,9 @@
+     "engines": {
+         "node": ">=22"
+     },
++    "dependencies": {
++        "@mkbabb/fourier": "^0.2.0"
++    },
+     "peerDependencies": {
+         "@lucide/vue": "^1.16.0",
+         "@mkbabb/keyframes.js": "^6.0.0",
+diff --git a/scripts/profile-bundle.mjs b/scripts/profile-bundle.mjs
+index fe4c24a..79aa000 100644
+--- a/scripts/profile-bundle.mjs
++++ b/scripts/profile-bundle.mjs
+@@ -653,7 +653,8 @@ if (criticalPath.violations.length > 0) anyBudgetExceeded = true;
+ //
+ // The source externalization invariant requires every JS runtime peer the src/
+ // graph imports is in `libraryExternal` (E1) and every entry there is a declared
+-// peer (E2). Its build-side mirror runs in enforced bundle profiling: an
++// peer (E2), or `@mkbabb/fourier`, glass's one runtime dependency, external for the
++// same reason. Its build-side mirror runs in enforced bundle profiling: an
+ // externalized peer must ship as an EXTERNAL `from "<peer>"` import in dist, NEVER
+ // inlined. The @lucide/vue icon peer (39 src imports) was MISSING from
+ // libraryExternal, so Vite BUNDLED it — the `createLucideIcon` factory + every icon
+diff --git a/src/components/fourier-field/FourierField.vue b/src/components/fourier-field/FourierField.vue
+index 22aa643..4e0a532 100644
+--- a/src/components/fourier-field/FourierField.vue
++++ b/src/components/fourier-field/FourierField.vue
+@@ -5,12 +5,8 @@ import { cssToOklch } from "../../composables/color";
+ import { resolveTokenColor } from "../../composables/dom";
+ import { useGlobalDark } from "../../composables/dark";
+ import { mulberry32, hashString } from "../../composables/glass/procedural/prng";
+-import {
+-    makeEllipticSpectrum,
+-    makeHarmonicFigure,
+-    FOURIER_FIGURES,
+-    type BasisComponent,
+-} from "./math";
++import type { BasisComponent } from "@mkbabb/fourier";
++import { makeEllipticSpectrum, makeHarmonicFigure, FOURIER_FIGURES } from "./math";
+ import { mintSpectrum, type MintedSpectrum } from "./renderer/mint";
+ import {
+     DEFAULT_FOURIER_CONFIG,
+diff --git a/src/components/fourier-field/README.md b/src/components/fourier-field/README.md
+index 4336df1..720b358 100644
+--- a/src/components/fourier-field/README.md
++++ b/src/components/fourier-field/README.md
+@@ -24,7 +24,8 @@ parameter currently is. Nothing decorative moves, so anything that moves is deri
+ 
+ `mintSpectrum` runs once per source or seed: forward DFT → hoist the DC term as the fit
+ anchor → sort by amplitude → keep a term only if it moves the curve by at least half a
+-device pixel at the reference stage. Amplitude order is what makes the assembly claim
++device pixel at the reference stage. The evaluator the fit walks is `@mkbabb/fourier`'s.
++Amplitude order is what makes the assembly claim
+ true — every step of the N axis adds the largest remaining correction. The fit is fixed
+ under N, so the figure never rescales while you drag.
+ 
+diff --git a/src/components/fourier-field/renderer/mint.ts b/src/components/fourier-field/renderer/mint.ts
+index 31b3d87..7584b03 100644
+--- a/src/components/fourier-field/renderer/mint.ts
++++ b/src/components/fourier-field/renderer/mint.ts
+@@ -1,7 +1,7 @@
+ // THE MINT — the one pipeline every spectrum enters and the one place a term count is
+ // decided. Run ONCE per source/seed, never per frame and never on an N edit.
+ //
+-//   points → dftFromPoints → hoist DC (the fit anchor) → sort by |c| descending
++//   points → the forward transform → hoist DC (the fit anchor) → sort by |c| descending
+ //     → paint-floor: keep a term iff it MOVES THE CURVE by at least half a device pixel
+ //       at the reference stage
+ //     → emit; the loop bound is the emitted array's length
+@@ -18,7 +18,7 @@
+ // diagonal, is at least `FOURIER_PAINT_FLOOR_PX` device pixels — i.e. iff a reader could
+ // see it. The floor keys to PAINT, never to the largest coefficient.
+ 
+-import { comp, partialSumAt, type BasisComponent } from "../math";
++import { evaluateAt, fromComponents, type BasisComponent } from "@mkbabb/fourier";
+ 
+ /**
+  * The reference stage diagonal in device px — the derivation is on the line above. Every
+@@ -61,12 +61,32 @@ function boundCurve(terms: readonly BasisComponent[]): {
+     maxX: number;
+     maxY: number;
+ } {
++    // A spectrum holds one coefficient per frequency, so terms that share an index add, as
++    // the GPU's sum adds them.
++    const byIndex = new Map<number, BasisComponent>();
++    for (const c of terms) {
++        const p = byIndex.get(c.index);
++        if (!p) {
++            byIndex.set(c.index, c);
++            continue;
++        }
++        const re = p.coefficient[0] + c.coefficient[0];
++        const im = p.coefficient[1] + c.coefficient[1];
++        const amplitude = Math.hypot(re, im);
++        const phase = Math.atan2(im, re);
++        byIndex.set(c.index, { index: c.index, coefficient: [re, im], amplitude, phase });
++    }
++    const spectrum = fromComponents([...byIndex.values()]);
++    // Every other slot of the spectrum is zero and the evaluator walks by amplitude, so its
++    // first `byIndex.size` vectors carry the whole sum: the walk costs the terms, not the
++    // highest index.
++    const n = byIndex.size;
+     let minX = Infinity;
+     let minY = Infinity;
+     let maxX = -Infinity;
+     let maxY = -Infinity;
+     for (let i = 0; i < FIT_SAMPLES; i++) {
+-        const [x, y] = partialSumAt(terms, i / FIT_SAMPLES);
++        const [x, y] = evaluateAt(spectrum, i / FIT_SAMPLES, n);
+         if (x < minX) minX = x;
+         if (y < minY) minY = y;
+         if (x > maxX) maxX = x;
+@@ -98,7 +118,12 @@ export function mintSpectrum(raw: readonly BasisComponent[]): MintedSpectrum {
+         .sort((a, b) => b.amplitude - a.amplitude);
+ 
+     if (ordered.length === 0) {
+-        const only = comp(1, 0.5, 0);
++        const only: BasisComponent = {
++            index: 1,
++            coefficient: [0.5, 0],
++            amplitude: 0.5,
++            phase: 0,
++        };
+         return finalize([only], dc);
+     }
+ 
+diff --git a/src/components/fourier-field/renderer/uniforms.ts b/src/components/fourier-field/renderer/uniforms.ts
+index bc8c31f..240751b 100644
+--- a/src/components/fourier-field/renderer/uniforms.ts
++++ b/src/components/fourier-field/renderer/uniforms.ts
+@@ -19,7 +19,7 @@ import {
+     FOURIER_TAIL_CHROMA_FLOOR,
+     MAX_FOURIER_STOPS,
+ } from "../constants";
+-import type { BasisComponent } from "../math";
++import type { BasisComponent } from "@mkbabb/fourier";
+ import type { MintedSpectrum } from "./mint";
+ 
+ /** One phasor lane in the storage buffer: (re, im, index, _pad). */
+diff --git a/vite.library.ts b/vite.library.ts
+index c502645..88fac6e 100644
+--- a/vite.library.ts
++++ b/vite.library.ts
+@@ -22,7 +22,9 @@ export function libraryFileName(_format: string, entryName: string) {
+ // (abrogated at BB.W-DRAWER-ABROGATE — the house reka substrate owns the snap
+ // math now) externalized packages no longer in the graph — removed (no alias).
+ // Every JS runtime peer the source imports is externalized here, and every entry
+-// here is a declared peer or a subpath of one (E1/E2, scripts/profile-bundle.mjs).
++// here is a declared peer or a subpath of one (E1/E2, scripts/profile-bundle.mjs),
++// or `@mkbabb/fourier`, glass's one runtime dependency, kept external so a page that
++// imports the package itself loads one copy of it.
+ // The peer set is larger: `tailwindcss` and `tw-animate-css` are CSS-plane peers,
+ // `vue-component-type-helpers` is type-only, and the bare `@mkbabb/value.js` root is
+ // neither imported nor externalized — only its /color, /css and /easing subpaths are.
+@@ -35,4 +37,5 @@ export const libraryExternal = [
+     "@mkbabb/value.js/css",
+     "@mkbabb/value.js/easing",
+     "@lucide/vue",
++    "@mkbabb/fourier",
+ ];

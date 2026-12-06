@@ -1,0 +1,122 @@
+node v26.0.0 rows pass false shared-index RED on round 1 and GREEN on round 2 true
+PASS figure:trefoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS figure:quatrefoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS figure:pentafoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS figure:hexafoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS figure:spiro 3/3 term 0 phase 0 scalar 0 bit-identical 
+PASS shape:f-mark 61/61 term 3.958693182287698e-16 phase 1.0434431096939534e-12 scalar 1.3322676295501878e-15  
+FAIL shape:heart 8/8 term 0.03125000000000006 phase 3.141592653589792 scalar 4.440892098500626e-16  set-equal=true by-index=2.220446049250313e-16 order 1,3,2,-2,-3,-4,4,-1 -> 1,3,-2,2,-3,-1,-4,4
+PASS shape:star 18/18 term 4.631711680858075e-16 phase 4.922728891187944e-13 scalar 2.220446049250313e-16  
+PASS mint only, glass's DFT input:f-mark 61/61 term 0 phase 0 scalar 0 bit-identical 
+PASS mint only, glass's DFT input:heart 8/8 term 0 phase 0 scalar 0 bit-identical 
+PASS mint only, glass's DFT input:star 18/18 term 0 phase 0 scalar 0 bit-identical 
+PASS transform only, 11.x mint:f-mark 61/61 term 3.958693182287698e-16 phase 1.0434431096939534e-12 scalar 1.3322676295501878e-15  
+FAIL transform only, 11.x mint:heart 8/8 term 0.03125000000000006 phase 3.141592653589792 scalar 4.440892098500626e-16  set-equal=true by-index=2.220446049250313e-16 order 1,3,2,-2,-3,-4,4,-1 -> 1,3,-2,2,-3,-1,-4,4
+PASS transform only, 11.x mint:star 18/18 term 4.631711680858075e-16 phase 4.922728891187944e-13 scalar 2.220446049250313e-16  
+PASS story:elliptic 15/15 term 0 phase 0 scalar 0 bit-identical 
+PASS story:f-mark 61/61 term 3.958693182287698e-16 phase 1.0434431096939534e-12 scalar 1.3322676295501878e-15  
+FAIL story:heart 8/8 term 0.03125000000000006 phase 3.141592653589792 scalar 4.440892098500626e-16  set-equal=true by-index=2.220446049250313e-16 order 1,3,2,-2,-3,-4,4,-1 -> 1,3,-2,2,-3,-1,-4,4
+PASS story:star 18/18 term 4.631711680858075e-16 phase 4.922728891187944e-13 scalar 2.220446049250313e-16  
+PASS story:trefoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS story:quatrefoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS story:pentafoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS story:hexafoil 2/2 term 0 phase 0 scalar 0 bit-identical 
+PASS story:spiro 3/3 term 0 phase 0 scalar 0 bit-identical 
+PASS story:elliptic@richness=0 4/4 term 0 phase 0 scalar 0 bit-identical 
+PASS story:elliptic@richness=1 26/26 term 0 phase 0 scalar 0 bit-identical 
+PASS field:elliptic seed="" 15/15 term 0 phase 0 scalar 0 bit-identical 
+PASS field:elliptic seed="smoke" 15/15 term 0 phase 0 scalar 0 bit-identical 
+PASS field:elliptic seed="hero" 15/15 term 0 phase 0 scalar 0 bit-identical 
+PASS field:elliptic seed="final" 15/15 term 0 phase 0 scalar 0 bit-identical 
+PASS blank input 1/1 term 0 phase 0 scalar 0 bit-identical 
+round1 vs round2 bit-identical figure:trefoil 2/2
+round1 vs round2 bit-identical figure:quatrefoil 2/2
+round1 vs round2 bit-identical figure:pentafoil 2/2
+round1 vs round2 bit-identical figure:hexafoil 2/2
+round1 vs round2 bit-identical figure:spiro 3/3
+round1 vs round2 bit-identical shape(package):f-mark 61/61
+round1 vs round2 bit-identical shape(package):heart 8/8
+round1 vs round2 bit-identical shape(package):star 18/18
+round1 vs round2 bit-identical shape(glass DFT):f-mark 61/61
+round1 vs round2 bit-identical shape(glass DFT):heart 8/8
+round1 vs round2 bit-identical shape(glass DFT):star 18/18
+round1 vs round2 bit-identical seed:"" 15/15
+round1 vs round2 bit-identical seed:"smoke" 15/15
+round1 vs round2 bit-identical seed:"hero" 15/15
+round1 vs round2 bit-identical seed:"final" 15/15
+round1 vs round2 bit-identical blank 1/1
+round1 vs round2 bit-identical story:elliptic@0 4/4
+round1 vs round2 bit-identical story:elliptic@0.5 15/15
+round1 vs round2 bit-identical story:elliptic@1 26/26
+round1 vs round2 bit-identical story:f-mark@0.5 61/61
+round1 vs round2 bit-identical story:heart@0.5 8/8
+round1 vs round2 bit-identical story:star@0.5 18/18
+shared recipe (1, 0.6, 0), (1, 0.3, 0.25), (-2, 0.25, 0) round2 PASS 0 round1 FAIL 2.332526712201265
+shared the trefoil and the pentafoil crossfaded at 0.5 by concatenation round2 PASS 0 round1 FAIL 0.387663980104186
+shared the hero seed's figure listed twice round2 PASS 2.6645352591003757e-15 round1 FAIL 0.5000000000000002
+fractional {"round2":0.24238369742458038,"round1":0.24238369742458038}
+sparse {"top":64,"pass":true,"identicalBits":true,"ms11x":0.209,"msRound1":5.655,"msRound2":0.144}
+sparse {"top":512,"pass":true,"identicalBits":true,"ms11x":0.166,"msRound1":35.752,"msRound2":0.274}
+sparse {"top":4096,"pass":true,"identicalBits":true,"ms11x":0.201,"msRound1":256.107,"msRound2":0.871}
+sparse {"top":32768,"pass":true,"identicalBits":true,"ms11x":0.131,"msRound1":2061.72,"msRound2":8.147}
+order: truncation {"input":"16 samples of x = cos θ + 0.4 cos 2θ + 0.2 sin 3θ, y = 0.7 sin θ − 0.3 sin 2θ + 0.15 cos 5θ; t = 0.37; 3 terms","indicesGlass":"0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8","indicesPackage":"1,-2,-1,3,-3,-5,5,2,4,0,6,-4,7,-7,8,-6,-8","glassPartialSumAt":[-0.6845471059286888,0.510278039194988],"glassPositionsAtTip":[-0.6845471059286888,0.510278039194988],"packageEvaluateAt":[-0.7065237877639483,0.8595873941448829],"packageChainAmplitudeTip":[-0.7065237877639483,0.8595873941448829],"packageChainFrequencyTip":[-0.6845471059286888,0.510278039194988],"glassFullSum":[-0.5821785157906759,0.8978538455673399],"packageFullSum":[-0.5821785157906759,0.8978538455673399]}
+order: frequency chain against glass's array sum, every k: 0 | amplitude evaluator against it, by k: 0.85 0.35 0.35 0.481 0.25 0.199 0.198 0.15 0.15 0.075 7.08e-16 9.99e-16 8.88e-16 6.11e-16 6.66e-16 4.44e-16
+order: the mint's walk is the full sum on every input: true
+  walk figure:trefoil terms 2 walk 2 nonzero 2 vs every slot 0 vs glass 0
+  walk figure:quatrefoil terms 2 walk 2 nonzero 2 vs every slot 0 vs glass 0
+  walk figure:pentafoil terms 2 walk 2 nonzero 2 vs every slot 0 vs glass 0
+  walk figure:hexafoil terms 2 walk 2 nonzero 2 vs every slot 0 vs glass 0
+  walk figure:spiro terms 3 walk 3 nonzero 3 vs every slot 0 vs glass 0
+  walk shape(package):f-mark terms 160 walk 160 nonzero 159 vs every slot 0 vs glass 0
+  walk shape(package):heart terms 256 walk 256 nonzero 255 vs every slot 0 vs glass 0
+  walk shape(package):star terms 256 walk 256 nonzero 255 vs every slot 0 vs glass 0
+  walk shape(glass DFT):f-mark terms 159 walk 159 nonzero 159 vs every slot 0 vs glass 0
+  walk shape(glass DFT):heart terms 255 walk 255 nonzero 255 vs every slot 0 vs glass 0
+  walk shape(glass DFT):star terms 255 walk 255 nonzero 255 vs every slot 0 vs glass 0
+  walk seed:"" terms 15 walk 15 nonzero 15 vs every slot 0 vs glass 0
+  walk seed:"smoke" terms 15 walk 15 nonzero 15 vs every slot 0 vs glass 0
+  walk seed:"hero" terms 15 walk 15 nonzero 15 vs every slot 0 vs glass 0
+  walk seed:"final" terms 15 walk 15 nonzero 15 vs every slot 0 vs glass 0
+  walk blank terms 0 walk 0 nonzero 0 vs every slot 0 vs glass 0
+  walk recipe (1, 0.6, 0), (1, 0.3, 0.25), (-2, 0.25, 0) terms 3 walk 2 nonzero 2 vs every slot 0 vs glass 2.220446049250313e-16
+  walk the trefoil and the pentafoil crossfaded at 0.5 by concatenation terms 4 walk 3 nonzero 3 vs every slot 0 vs glass 2.220446049250313e-16
+  walk the hero seed's figure listed twice terms 30 walk 15 nonzero 15 vs every slot 0 vs glass 2.6645352591003757e-15
+  walk sparse, top index 64 terms 3 walk 3 nonzero 3 vs every slot 0 vs glass 0
+  walk sparse, top index 512 terms 3 walk 3 nonzero 3 vs every slot 0 vs glass 0
+  walk sparse, top index 4096 terms 3 walk 3 nonzero 3 vs every slot 0 vs glass 0
+  walk sparse, top index 32768 terms 3 walk 3 nonzero 3 vs every slot 0 vs glass 0
+harmonics {"samples":15,"halfEqualsFloor":true,"termsGlass":15,"termsPackage":15,"extra":[],"sameOrder":true,"maxCoefficientDiff":3.3676765080296414e-16}
+harmonics {"samples":16,"halfEqualsFloor":true,"termsGlass":16,"termsPackage":17,"extra":[{"index":-8,"amplitude":0}],"sameOrder":true,"maxCoefficientDiff":1.942890293094024e-16}
+harmonics {"samples":17,"halfEqualsFloor":true,"termsGlass":17,"termsPackage":17,"extra":[],"sameOrder":true,"maxCoefficientDiff":5.224578939412502e-16}
+harmonics {"samples":160,"halfEqualsFloor":true,"termsGlass":160,"termsPackage":161,"extra":[{"index":-80,"amplitude":0}],"sameOrder":true,"maxCoefficientDiff":2.3987756225807288e-15}
+harmonics {"samples":256,"halfEqualsFloor":true,"termsGlass":256,"termsPackage":257,"extra":[{"index":-128,"amplitude":0}],"sameOrder":true,"maxCoefficientDiff":3.262039076357137e-15}
+drawn figure:trefoil 0
+drawn figure:quatrefoil 0
+drawn figure:pentafoil 0
+drawn figure:hexafoil 0
+drawn figure:spiro 0
+drawn shape:f-mark 1.842276331487369e-15
+drawn shape:heart 0.15625000000000036
+drawn shape:star 1.1657341758564144e-15
+drawn mint only, glass's DFT input:f-mark 0
+drawn mint only, glass's DFT input:heart 0
+drawn mint only, glass's DFT input:star 0
+drawn transform only, 11.x mint:f-mark 1.842276331487369e-15
+drawn transform only, 11.x mint:heart 0.15625000000000036
+drawn transform only, 11.x mint:star 1.1657341758564144e-15
+drawn story:elliptic 0
+drawn story:f-mark 1.842276331487369e-15
+drawn story:heart 0.15625000000000036
+drawn story:star 1.1657341758564144e-15
+drawn story:trefoil 0
+drawn story:quatrefoil 0
+drawn story:pentafoil 0
+drawn story:hexafoil 0
+drawn story:spiro 0
+drawn story:elliptic@richness=0 0
+drawn story:elliptic@richness=1 0
+drawn field:elliptic seed="" 0
+drawn field:elliptic seed="smoke" 0
+drawn field:elliptic seed="hero" 0
+drawn field:elliptic seed="final" 0
+drawn blank input 0
