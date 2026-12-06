@@ -88,3 +88,7 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - the CHANGELOG's 11.2.0 section folding rc.1 to rc.5;
   - a note that the sheet row removes the undocumented `data-past-edge` attribute;
   - then close-1120 by the totality plan, ahead of atlas's 9 December.
+- **The wedding desk (00:33):** the invitation adopts rc.5's capsule with "hold still" as the default placement. The owner hasn't picked; centring it is a margin change. The menu words went live as a hotfix (Pages 60e83ebe).
+  - The desk takes a third seat for about 90 minutes to prep the capsule in its own worktree. Glass holds three, so the count is six.
+- **B6, the 11.2.1 menus lane** (`bl-1121-menus.js`), is written and queued for the next free glass seat.
+- **close-1120 (11.2.0 final) waits for the dwell fold's round 5.** Its merges (release/11.1.2 into master, master into release/11.2.0) touch the main checkout, so the orchestrator runs them, not a seat.
