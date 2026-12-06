@@ -203,6 +203,8 @@ const leaving = useLeavingPopper({
               restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
     content: () => document.getElementById(selectRoot?.contentId ?? ""),
+    // A list opened and picked by a pointer hands the trigger back without the ring.
+    quiet: () => openInput?.input.value === "pointer",
 });
 
 const dock = useDockParticipation({

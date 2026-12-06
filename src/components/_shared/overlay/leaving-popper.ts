@@ -26,6 +26,9 @@ export function useLeavingPopper(o: {
     trigger: () => HTMLElement | null | undefined;
     /** The content, or an element around it, while it is mounted. */
     content: () => unknown;
+    /** True when the close came from a pointer, so the trigger takes focus without the
+     * keyboard ring (a pointer pick leaves the trigger as a click leaves a button). */
+    quiet?: () => boolean;
 }): {
     reference: ComputedRef<Element | AnchorBox | undefined>;
     inert: ComputedRef<"" | undefined>;
@@ -46,6 +49,8 @@ export function useLeavingPopper(o: {
     };
     const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
     const lost = (active = document.activeElement) => active === document.body || !!own(active);
+    const hand = (to: HTMLElement) =>
+        to.focus({ preventScroll: true, focusVisible: o.quiet?.() ? false : undefined });
     // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
     const tick = () => {
         const h = held.value;
@@ -97,7 +102,7 @@ export function useLeavingPopper(o: {
                         node.removeAttribute("aria-hidden");
                         lifted.push(node);
                     }
-                to.focus({ preventScroll: true });
+                hand(to);
             }
         },
         { flush: "post" },
@@ -114,7 +119,7 @@ export function useLeavingPopper(o: {
             const to = trigger();
             if (event.defaultPrevented || !to) return;
             event.preventDefault();
-            if (!kept && lost()) to.focus({ preventScroll: true });
+            if (!kept && lost()) hand(to);
         },
     };
 }

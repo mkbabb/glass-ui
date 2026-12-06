@@ -81,6 +81,51 @@
         );
     }
 
+    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
+       the mask clips whatever paints outside the port's box. While it is focused, four
+       more mask layers hold the ring's band opaque along each edge, so the fade keeps
+       its place and the ring shows whole. */
+    .fading-scroll:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        mask-size:
+            100% 100%,
+            100% var(--focus-ring-width),
+            100% var(--focus-ring-width),
+            var(--focus-ring-width) 100%,
+            var(--focus-ring-width) 100%;
+        mask-position: 0 0, top, bottom, left, right;
+        mask-repeat: no-repeat;
+    }
+    .fading-scroll--x:focus-visible {
+        mask-image:
+            linear-gradient(
+                to right,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+    .fading-scroll--y:focus-visible {
+        mask-image:
+            linear-gradient(
+                to bottom,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+
     /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
        timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
        Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
